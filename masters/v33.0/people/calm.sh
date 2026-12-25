@@ -95,4 +95,8 @@ node tools/evenwalk.mjs $T/2.glb Quick_Walk $T/3.glb Walk_Hurry period=1 reach=1
 node tools/shoulders.mjs $T/3.glb $T/4.glb --cm 24.1 "Walk_Even=17.6,-7.0,-1.8" "Walk_Hurry=17.6,-7.0,-1.8"
 node tools/carriage.mjs $T/4.glb assets/p55zav.glb --cm 40 "Walk_Even=trunk=1;twist=9;fold=4,4;palm=22,24;arms=8,-5,7,-5" "Walk_Hurry=trunk=3;twist=9;fold=4,4;palm=22,24;arms=8,-5,7,-5"
 rm -r $T
+# HIS HIPS AS A MAN'S (R263, 25 Dec 2026: "Zavier's walking animations move his hips too much that he looks like he is catwalking"): that walk is hers, a woman's, and his hips tipped 14.1 degrees in all through a stride and turned 12.1; men's tip some 8 and women's 11 to 12, and turn 8 (tools/carriage.mjs says whose numbers). His feet stay where they were to a millimetre or two, his trunk and arms as they were held
+node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Walk_Even=pelvis=6.5,8,4" "Walk_Hurry=pelvis=7,9,4"
+# SHE WAITS UNEASY, NOT SHAKING (R263: "way too fidgety that she looks crazy, slow it down and ease it more"): last of hers, on her stand as all of the above leaves it
+node tools/takesoft.mjs assets/p55cheryl.glb assets/p55cheryl.glb Shaken:0.933:4.467:0.45 Idle_Calm Shaken soft=0.22 size=0.8 share=0.85
 # LEFT TO THE LAST BIT AS THEY WERE, for a hand does something in each: Casual_Walk (the arm that pulls the case), Walk_Flee (her hand at door 916), Step_Back, the fall, both seated takes, the doze. Proved: node tools/sametakes.mjs <the file before> <the file now>

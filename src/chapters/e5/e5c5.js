@@ -617,7 +617,7 @@
        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl fc82a96d1f18, p55cherylh 9d5dce75419a, p55clerk 0be2b44b6945, p55drv 6593cf0f4a0c, p55zav 36828a5d3fe2, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 9090c15184c4, p55cherylh 9d5dce75419a, p55clerk 0be2b44b6945, p55drv 6593cf0f4a0c, p55zav b0ef06b887b5, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
     const TWINS55 = {
       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
@@ -11384,7 +11384,9 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
       /* HER FEAR ON HER FEET (24 Dec 2026, the mirror's film read frame by frame: she stood stooped, both knees bent 50 degrees and her head 18 cm before her hips, for two seconds as he asked if she was hurt; and so in the corridor of ending A and at his door). Meshy's Tremble is right above
          the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* (R263, 25 Dec 2026: "cheryl's fidgeting anxious animation during the 2 decisions outside zavier's room is way too fidgety that she looks crazy, slow it down and ease it more") Its three and a half seconds came round again and again, her head flung at up to 42 cm a second and her elbow at 58 (somebody who stands
+         and waits: 11 to 13). Now those same moves once in ten seconds, the tremble smoothed out of them, on her calm stand, which breathes: 13 and 12 (tools/takesoft.mjs, read by tools/fidget.mjs; people/calm.sh) */
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0, 9.967, 0] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig; and Desk_Stand, 25 Dec 2026: his Idle_3 with both forearms at rest on the desk's top, for he spoke with both arms hanging dead behind it:
          tools/handsrest.mjs, clerk.sh; made for the place he stands at, b_world.js STATION.lobby), standing behind the desk in his rest and speaking in it (no
@@ -11406,7 +11408,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes.
          (23 Dec 2026: that fight's fingers came with its two takes, a hand hooked at the knuckles as he walks and a finger bent 20 degrees sideways as he stands: both takes leave his fingers as
          he was modelled now, together and a little bent, and his wrists as he stands: people/calm.sh) */
-      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', /* (R263: "move his hips too much that he looks like he is catwalking": hers laid on him, his hips tipped 14 degrees in all; 6.5 and 7 now, a man's some 8, turned 8 and 9 for 12, his feet where they were: people/calm.sh) */ loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -12048,7 +12050,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
       /* (she waits at his door in her fear, not her rest: Shaken, her arms in and a glance back over her shoulder toward
          her own room. Her rest take holds her arms out from her sides and read as a mannequin there, on a phone and a
          desktop alike: CP5.1's pictures, 18 Dec 2026) */
-      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Shaken', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
+      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Shaken', 1.4); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
     }
     /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open

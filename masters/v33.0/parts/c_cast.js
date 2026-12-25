@@ -59,7 +59,9 @@
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
       /* HER FEAR ON HER FEET (24 Dec 2026, the mirror's film read frame by frame: she stood stooped, both knees bent 50 degrees and her head 18 cm before her hips, for two seconds as he asked if she was hurt; and so in the corridor of ending A and at his door). Meshy's Tremble is right above
          the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* (R263, 25 Dec 2026: "cheryl's fidgeting anxious animation during the 2 decisions outside zavier's room is way too fidgety that she looks crazy, slow it down and ease it more") Its three and a half seconds came round again and again, her head flung at up to 42 cm a second and her elbow at 58 (somebody who stands
+         and waits: 11 to 13). Now those same moves once in ten seconds, the tremble smoothed out of them, on her calm stand, which breathes: 13 and 12 (tools/takesoft.mjs, read by tools/fidget.mjs; people/calm.sh) */
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0, 9.967, 0] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig; and Desk_Stand, 25 Dec 2026: his Idle_3 with both forearms at rest on the desk's top, for he spoke with both arms hanging dead behind it:
          tools/handsrest.mjs, clerk.sh; made for the place he stands at, b_world.js STATION.lobby), standing behind the desk in his rest and speaking in it (no
@@ -81,7 +83,7 @@
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes.
          (23 Dec 2026: that fight's fingers came with its two takes, a hand hooked at the knuckles as he walks and a finger bent 20 degrees sideways as he stands: both takes leave his fingers as
          he was modelled now, together and a little bent, and his wrists as he stands: people/calm.sh) */
-      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', /* (R263: "move his hips too much that he looks like he is catwalking": hers laid on him, his hips tipped 14 degrees in all; 6.5 and 7 now, a man's some 8, turned 8 and 9 for 12, his feet where they were: people/calm.sh) */ loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];

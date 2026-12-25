@@ -352,7 +352,7 @@
       /* (she waits at his door in her fear, not her rest: Shaken, her arms in and a glance back over her shoulder toward
          her own room. Her rest take holds her arms out from her sides and read as a mannequin there, on a phone and a
          desktop alike: CP5.1's pictures, 18 Dec 2026) */
-      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Shaken', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
+      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Shaken', 1.4); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
     }
     /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open
