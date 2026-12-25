@@ -1,0 +1,27 @@
+{
+ "id": "25022807-HOWED",
+ "by": "H-OWED",
+ "commit": "220cc44db05a438583ecb89173db8a1066eae020",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "again: e5c1",
+   "run": "NODRAW=1 timeout 1500 node tools/exam/exam.mjs e5c1 --screens phone --only play-phone-A --out $FARM_OUT; grep \"late \\|silent\\|two lines\" $FARM_OUT/e5c1/play-phone-A/log.txt | cut -c1-160",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "again: e4c5",
+   "run": "NODRAW=1 timeout 1500 node tools/exam/exam.mjs e4c5 --screens phone --only play-phone-A --out $FARM_OUT; grep \"late \\|silent\\|two lines\" $FARM_OUT/e4c5/play-phone-A/log.txt | cut -c1-160",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "again: e5c3",
+   "run": "NODRAW=1 timeout 1500 node tools/exam/exam.mjs e5c3 --screens phone --only play-phone-A --out $FARM_OUT; grep \"late \\|silent\\|two lines\" $FARM_OUT/e5c3/play-phone-A/log.txt | cut -c1-160",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25022807-HOWED.patch"
+}
