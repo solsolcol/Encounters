@@ -24,22 +24,24 @@ for (const { w, h, bars } of PAGES) {
   const p = await openPlay(b, true, errs);
   await p.setViewportSize({ width: w, height: h });
   await steady(p);
-  for (const [what, at] of AT) {
+  const again = [...AT]; let tries = 0; for (let i = 0; i < again.length; i++) { const [what, at] = again[i];
     /* (the point in the world: three metres before him and 0.8 m under his eye, so it falls low on the page) */
     const q = at || await run(p, `const c = E.camera; c.updateMatrixWorld(); const V = E.yaw.position.constructor, d = new V(0, 0, -1).transformDirection(c.matrixWorld), o = new V().setFromMatrixPosition(c.matrixWorld); return JSON.stringify({ x: o.x + d.x * 3, y: o.y + d.y * 3 - 0.8, z: o.z + d.z * 3 });`);
     await run(p, `window.__mk = K.event({ kind: 'timed', ring: true, at: ${q}, word: 'Catch her', open: 0, close: 900 });`);
     await until(p, `(E.kitDebug().event || {}).started && !document.getElementById('evQuick').classList.contains('hide')`);
-    const read = (id) => p.evaluate(([id, q]) => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => {
-      const E = window.__enc, A = (0, eval)('(' + q + ')'), r = document.querySelector('#' + id + ' .qdot').getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    /* THE FIRST FRAME IT IS DRAWN IN, whenever that is (press: the button goes down once the reader stands ready). It used to be read two frames after the press: on a machine with too much to do two frames are longer than the answer's
+       own life, and what is gone has no place: "-453.9 px down, -195 px across" is the page's corner, a red of builds 242's crowd and no fault (25 Dec 2026; alone, 30 of 30). A page so slow that no frame shows it at all is asked again */
+    const read = (id, press) => p.evaluate(([id, q, press]) => new Promise(res => { const t0 = performance.now(), look = () => { const r = document.querySelector('#' + id + ' .qdot').getBoundingClientRect(); if (r.width > 0 && r.height > 0) see(r); else if (performance.now() - t0 > 6000) res(null); else requestAnimationFrame(look); };
+      if (press) { window.__enc.evPress(); window.__enc.evRelease(); requestAnimationFrame(look); } else requestAnimationFrame(() => requestAnimationFrame(look));
+      const see = (r) => { const E = window.__enc, A = (0, eval)('(' + q + ')'), W = innerWidth, H = innerHeight;
       let x = A.sx * W, y = A.sy * H;
       if (A.sx === undefined) { const c = E.camera; c.updateMatrixWorld(); const v = new E.yaw.position.constructor(A.x, A.y, A.z).project(c); x = (v.x * 0.5 + 0.5) * W; y = (-v.y * 0.5 + 0.5) * H; }
-      res({ dx: +((r.left + r.right) / 2 - x).toFixed(1), dy: +((r.top + r.bottom) / 2 - y).toFixed(1), y: Math.round(y), H }); }))), [id, q]);
-    const m = await read('evQuick');
-    await run(p, `E.evPress(); E.evRelease();`);
-    const f = await read('evQuickFx');
+      res({ dx: +((r.left + r.right) / 2 - x).toFixed(1), dy: +((r.top + r.bottom) / 2 - y).toFixed(1), y: Math.round(y), H }); }; }), [id, q, !!press]);
+    const m = await read('evQuick'), f = await read('evQuickFx', true);
+    if ((!m || !f) && tries++ < 3) { await until(p, `!K.eventActive()`); again.push([what, at]); console.log(`     ${w}x${h} · ${what}: ${m ? 'its answer' : 'the ring'} was never drawn (a frame longer than it lasts): asked again`); continue; }
     for (const [name, z] of [['the ring', m], ['its answer', f]]) {
-      n++; const ok = Math.abs(z.dx) <= 1 && Math.abs(z.dy) <= 1; if (!ok) bad++;
-      console.log(`${ok ? 'ok  ' : 'FAIL'} ${w}x${h}${bars ? ` (bars ${bars})` : ''} · ${what} (at ${z.y} of ${z.H}): ${name} ${ok ? 'on it' : `${z.dy} px down, ${z.dx} px across`}`);
+      n++; const ok = !!z && Math.abs(z.dx) <= 1 && Math.abs(z.dy) <= 1; if (!ok) bad++;
+      console.log(`${ok ? 'ok  ' : 'FAIL'} ${w}x${h}${bars ? ` (bars ${bars})` : ''} · ${what}${z ? ` (at ${z.y} of ${z.H})` : ''}: ${name} ${ok ? 'on it' : z ? `${z.dy} px down, ${z.dx} px across` : 'never drawn, four times over'}`);
     }
     await until(p, `!K.eventActive()`);
   }

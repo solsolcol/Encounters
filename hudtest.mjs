@@ -84,7 +84,8 @@ if (part('states')) { const bad = [];
 if (part('motion')) { const o = path.join(OUT, 'motion');
   const r = run('motion', ['tools/hud/hudmotion.mjs'], { OUT: o, CTX: 'phone', ONLY: 'st', SIZES: '390x844,740x340' });
   checks.nothingMovesAfterItIsDrawn = r.code === 0;
-  console.log(`nothing moves after it is drawn (${r.secs} s): ${r.last}`); }
+  console.log(`nothing moves after it is drawn (${r.secs} s): ${r.last}`);
+  if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /HOPS [1-9]|DID NOT FINISH/.test(l)).slice(0, 12).join('\n  ')); }      // (which state, which page, what moved and by how much: until 25 Dec 2026 a red one said only how many)
 
 if (part('phone')) { const r = run('phone', ['tools/hud/phonetest.mjs'], { OUT: '', SIZES: '384x832' });
   checks.aPhoneIsAPhoneWhateverItSays = r.code === 0;

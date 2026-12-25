@@ -114,6 +114,11 @@ def job(id_, n):
           if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
         V['secs'] = round(time.time() - t1)
+        # A RELEASE'S OWN SUITE SAYS NO RED FOR THE CROWD (MAIN, 25 Dec 2026: build 242's `hud realpage`, read as a mark at the page's corner, was an answer that had lived and gone between two frames; alone, 30 of 30): what opens a browser and is red, or late, is asked once more when the machine is quiet, nothing beside it but what is at work already, and only that second answer counts. The first one's words stay (words-first.txt, first.json)
+        if id_.startswith('build-') and V['verdict'] != 'ok' and not light(id_, n):
+            if not (o / 'first.json').exists(): (o / 'first.json').write_text(json.dumps(dict(V, name=j['name']))); shutil.copy(o / 'words.txt', o / 'words-first.txt'); (JOBS / f'0.050000000_{id_}_{n:02d}').write_text(''); print(V['verdict'], V['secs'], j['name'], '· asked once more, in a quiet machine'); return
+            V['verdict'] += ', twice: the second time in a quiet machine'
+        elif (o / 'first.json').exists(): V['crowd'] = json.loads((o / 'first.json').read_text())['verdict']
     L = [l for l in (o / 'words.txt').read_text(errors='replace').split('\n') if l.strip()]; V.update(name=j['name'], all=round(time.time() - t0), last='\n'.join(L[-12:])[-1500:]); (o / 'verdict.json').write_text(json.dumps(V)); print(V['verdict'], V['secs'], j['name'])
     if V['verdict'].startswith('RED'): since_when(id_, j)
     with Lock(F / 'w' / (id_ + '.lock')):
@@ -281,6 +286,7 @@ def weight(id_, i):
         try: j = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]; KNOWN[id_, i, 'w'] = 5. if HEAVY.search(j['run']) or re.match(r'motion|lists|proof|plant |final (e\d|ch)|chapter (e\d|ch)|five ', j['name']) else 1.4
         except (OSError, ValueError, IndexError): return 1.4
     return KNOWN[id_, i, 'w']
+def quiet(id_, i): return (F / 'out' / id_ / f'{int(i):02d}' / 'first.json').exists() and not (F / 'out' / id_ / f'{int(i):02d}' / 'verdict.json').exists()
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
@@ -305,10 +311,13 @@ def lanes():
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
         y = F / 'still.jobs'; idle = {(l.split()[0], int(l.split()[1])) for l in y.read_text().split('\n') if len(l.split()) == 2} if y.exists() and time.time() - y.stat().st_mtime < 20 else set()      # (jobs made to stand still for a while, by whoever writes their names here: they weigh nothing)
+        still_ = any(quiet(*r[5]) for r in run if r[5])      # (one of those is at work: little is begun beside it)
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
             # AND NOT PAST THREE AND A HALF THOUSAND THREADS (six jobs of the farm always): the real work of all together, read half a minute a line for two hours (pulse.log): 8 cores with one to two thousand of them, 4.9 with two and a half, 3.3 to 4.6 with four to five, 1.8 with seven (a page in Chrome is 130, one of plain Node eleven)
-            if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2) or len(run) >= 6 and PULSE['threads'] + 130 * young > 3500: break
+            q2 = quiet(*at.split('_')[1:])
+            if q2 and (still_ or PULSE['threads'] + 130 * young > 2200 and time.time() - (JOBS / at).stat().st_mtime < 900): continue      # (a red one asked again waits until there is room round it, a quarter of an hour at the most, and one goes at a time)
+            if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2) or (len(run) >= 6 or still_) and PULSE['threads'] + 130 * young > (1800 if still_ else 3500): break
             if sum(weight(*r[5]) for r in run if r[5] and (r[5][0], int(r[5][1])) not in idle) + weight(*at.split('_')[1:]) > 2.5 * n: continue
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)

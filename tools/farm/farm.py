@@ -565,6 +565,8 @@ def harness(names, o):
         out[at:at] = [('walk ' + k, go('walk', f'WALK_ONLY={k} ', k == 'e5c5'), HARD['walk']) for k in K]
     if 'hud' in pick and HUDS:      # (its eight checks, a machine each)
         P = re.findall(r"'(\w+)'", re.search(r'const PARTS = \[([^\]]*)\]', (R / 'hudtest.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'hud'); out[at:at + 1] = [('hud ' + k, f'HUD_ONLY={k} node runtests.mjs hud', HARD['hud']) for k in P if 'hud ' + k not in CARD]
+    if any(j[0] == 'ways' for j in out):      # (every chapter by every way in: forty minutes one after another, and a build's suite stopped it there with no answer, 242 to 244; in six it is eight)
+        K = re.findall(r"'(\w+)'", re.search(r'export const KEYS = \[([^\]]*)\]', (R / 'tools/net/ways.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'ways'); out[at:at + 1] = [(f'ways {i + 1}', 'node waystest.mjs ' + ' '.join(K[i::6]) + ' --out $FARM_OUT/ways', 40) for i in range(6)]
     if net:      # (how every chapter moves, sounds and reads, held against what is kept of it: tools/net; the chapters in lots of about a machine's few minutes, read off its own list; one still being made is left out)
         S = R / 'tools/net/stamps.json'; S = json.loads(S.read_text(encoding='utf-8')) if S.exists() else {}; m = re.search(r'const LOT = (\[\[.*?\]\])', (R / 'tools/net/net.mjs').read_text(encoding='utf-8')) if (R / 'tools/net/net.mjs').exists() else None
         if not m: print('tools/net/net.mjs names no lots: no chapter is held against what is kept of it', file=sys.stderr)      # (never among the answer: the plan on GitHub reads it as one)
