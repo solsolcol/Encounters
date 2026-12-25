@@ -1,0 +1,15 @@
+{
+ "id": "25022521-HBODY",
+ "by": "H-BODY",
+ "commit": "5530366075933e82070940a3fc50f50c19631a3b",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "the arm tools on trial",
+   "run": "node --check tools/carriage.mjs",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25022521-HBODY.patch"
+}
