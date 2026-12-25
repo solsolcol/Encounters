@@ -1,0 +1,21 @@
+{
+ "id": "25024038-HOWEDlamp",
+ "by": "H-OWED-lamp",
+ "commit": "e4e26c3e302c63db64d4464284cdeca26a6fce8b",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "lamp: e2c3, phone",
+   "run": "SORT=1 node waystest.mjs e2c3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c4, phone",
+   "run": "SORT=1 node waystest.mjs e5c4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25024038-HOWEDlamp.patch"
+}
