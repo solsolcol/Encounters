@@ -1,0 +1,15 @@
+{
+ "id": "25075548-LCAM",
+ "by": "L-CAM",
+ "commit": "c36a33447aed0061909cb88921a3d253a5f6d80e",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075548-LCAM.patch"
+}
