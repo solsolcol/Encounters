@@ -1,0 +1,16 @@
+{
+ "id": "25041545-HLTRACE2",
+ "by": "HL-TRACE2",
+ "commit": "89834d97b5b25169c3c73158e4af8f9914e8f195",
+ "rank": 1.0,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holds trace",
+   "run": "bash farm-with/own9.sh trace",
+   "mins": 75,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25041545-HLTRACE2.patch"
+}
