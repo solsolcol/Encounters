@@ -1,0 +1,49 @@
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -3248,7 +3248,10 @@
+     // read it, so the scene holds its own reference
+     let prayerArmL = null;
+ 
+-    camTo(0, 2.6, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, INSIDE, smoothK);
++    /* (v35.0) HE STOPS IN FRONT OF THE OLD MAN, NOT IN HIS HAIR. INSIDE was measured for the stand-in that sat there; since v5.06 a man STANDS on that spot, his face 40 cm
++       from it, so the lens went up into his head, and his topknot swung through the picture of the god. A pace back, the boy sees him whole before the altar. */
++    const BEFORE = { x: 0.00, y: 1.50, z: -3.86 }, FACE = { x: -0.29, y: 1.43, z: -5.55 }, HOME = new THREE.Vector3();
++    camTo(0, 2.6, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, BEFORE, smoothK);
+     yawTo(0, 2.6, s.yawRot, 0, smoothK);
+     pitchTo(0, 2.6, s.pitchX, -0.04, smoothK);
+     /* the viewmodel's rest levels are the CHAPTER's now (daylight reaches
+@@ -3327,8 +3330,15 @@
+       for (const l of stage.tentLights) l.intensity = REST_TENT * Math.max(0.05, fl);
+       stage.key.intensity = REST_KEY * Math.max(0.05, fl);
+     }, rawK);
+-    camTo(3.4, 8.4, INSIDE, { x: -0.18, y: 1.54, z: -5.55 }, rawK);
+-    pitchTo(3.4, 8.4, -0.04, 0.06, rawK);
++    /* (v35.0) HE SHUTS HIS EYES as his hands meet. When they open he is in the ritual space itself and there is only the god; the old man is behind him, out of his sight
++       (he stood on this very spot), until he is on the lens at 8.9. */
++    camTo(2.6, 3.66, BEFORE, { x: 0.00, y: 1.50, z: -4.00 }, smoothK);
++    fade(3.36, 3.60, 0, 1);
++    step(3.66, () => { HOME.copy(stage.medium.position); stage.medium.position.set(0, 0, -2.6); });
++    camTo(3.70, 8.4, { x: -0.01, y: 1.615, z: -5.03 }, { x: -0.18, y: 1.54, z: -5.55 }, rawK);
++    pitchTo(3.70, 8.4, -0.034, 0.06, rawK);
++    fade(3.76, 4.20, 1, 0);
++    step(8.9, () => { stage.medium.position.copy(HOME); });      // (back on his spot, for the step below that borrows him)
+     tr(3.4, 8.4, k => { camera.rotation.z = 0.11 * Math.sin(k * Math.PI * 1.3); }, rawK);
+     /* The hands shake as it goes wrong — but only half as far as they used
+        to, and centred on the clasp's height rather than swinging 5 cm above
+@@ -3388,9 +3398,13 @@
+ 
+     /* 9.0-11.6  he goes over backwards, and the room goes with him — and the
+        man's face does not follow him down. It stays exactly where it was. */
+-    camTo(9.0, 10.8, { x: -0.18, y: 1.54, z: -5.55 },
+-                     { x: 0.42, y: 1.06, z: -3.90 }, rawK);
+-    pitchTo(9.0, 10.8, 0.06, 0.46, rawK);
++    /* (v35.0: in the half second when everything stops he comes level, so that on the frame the old man is there his face is in the middle of the picture and over the hands;
++       and he goes over from rest and comes to rest, two tenths of a second each: the lens set off and stopped dead) */
++    camTo(8.4, 8.9, { x: -0.18, y: 1.54, z: -5.55 }, FACE, smoothK); pitchTo(8.4, 8.9, 0.06, -0.05, smoothK);
++    const overK = k => k < 0.1 ? k * k / 0.18 : k > 0.9 ? 1 - (1 - k) * (1 - k) / 0.18 : (k - 0.05) / 0.9;
++    camTo(9.0, 10.8, FACE,
++                     { x: 0.42, y: 1.06, z: -3.90 }, overK);
++    pitchTo(9.0, 10.8, -0.05, 0.46, overK);
+     /* Ends on sin(1.4*PI) = -0.95, so it would hold sixteen degrees of roll
+        for as long as the scene runs. The settle below is pushed later and
+        therefore wins. */

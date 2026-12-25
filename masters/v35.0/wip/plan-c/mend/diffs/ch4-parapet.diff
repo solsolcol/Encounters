@@ -1,0 +1,15 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -380,8 +380,10 @@
+     ocFloor.rotation.x = -Math.PI / 2;
+     ocFloor.position.set(DOORM.x + 1.0, 0.0005, R.zNear + 0.925);
+     outCorr.add(ocFloor);
+-    const parapet = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.05, 0.14), matWall);
+-    parapet.position.set(DOORM.x + 1.0, 0.525, R.zNear + 1.95);
++    /* (v35.0) the parapet ends at the flat's own wall: it went on through it and stood half a metre into the corridor inside, a brown box between the two doors */
++    const parX0 = DOORM.x - 2.0, parX1 = CORR.x0 - 0.35 - R.wall / 2;
++    const parapet = new THREE.Mesh(new THREE.BoxGeometry(parX1 - parX0, 1.05, 0.14), matWall);
++    parapet.position.set((parX0 + parX1) / 2, 0.525, R.zNear + 1.95);
+     outCorr.add(parapet); walls.push(parapet);
+     const ocCeil = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.9), matCeil);
+     ocCeil.rotation.x = Math.PI / 2;

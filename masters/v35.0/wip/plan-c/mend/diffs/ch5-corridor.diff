@@ -1,0 +1,31 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -324,6 +324,28 @@
+     calBar.rotation.y = -Math.PI / 2;
+     calBar.position.set(CORR.x1 + 0.282, 1.68, hz0 + 1.2);
+     hall.add(calBar);
++    /* (v35.0) A DOOR HAS A FRAME AND A KNOB, AND A CALENDAR HAS ITS MONTH. Lit, the two doors and the calendar were flush pale boards and nothing said what they were:
++       in the morning's light, four sheets of blank paper. The frame and the knob are chapter 2's own (these are its doors, seen from the other side), his own stands
++       ajar on a dark room, and the free calendar from the provision shop has its days on it. All of it added; the doors themselves are as they were. */
++    {
++      const matJamb = new THREE.MeshStandardMaterial({ color: 0xa79f8f, roughness: 0.8 }), face = CORR.x0 - 0.35 + R.wall / 2;
++      const bit = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); hall.add(o); return o; };
++      for (const z of [hz0 + 0.85, hz0 + 2.3]) {
++        for (const s of [-1, 1]) bit(0.05, 2.03, 0.05, face + 0.02, 1.015, z + s * 0.432, matJamb);
++        bit(0.05, 0.052, 0.914, face + 0.02, 2.01, z, matJamb);
++      }
++      bit(0.004, 1.97, 0.81, face + 0.002, 0.985, hz0 + 0.85, new THREE.MeshStandardMaterial({ color: 0x0b0a0c, roughness: 1 }));      // the dark of his room, behind the leaf
++      const knob = (door, z) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 9), matMetal), r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 14), matMetal); r.rotation.z = Math.PI / 2; k.position.set(0.062, 0.04, z); r.position.set(0.03, 0.04, z); door.add(k, r); };
++      knob(bedDoor, 0.33); knob(maDoor, -0.33);
++      const cv = document.createElement('canvas'); cv.width = 300; cv.height = 420;
++      const x = cv.getContext('2d'); x.fillStyle = '#d9d2bf'; x.fillRect(0, 0, 300, 420); x.textAlign = 'center'; x.textBaseline = 'middle';
++      x.fillStyle = '#8c1f18'; x.font = 'bold 40px Arial, Helvetica, sans-serif'; x.fillText('AUGUST', 150, 112);
++      'SMTWTFS'.split('').forEach((d, i) => { x.fillStyle = i ? '#4a443c' : '#8c1f18'; x.font = 'bold 19px Arial, Helvetica, sans-serif'; x.fillText(d, 36 + i * 38, 156); });
++      for (let n = 1; n <= 31; n++) { const i = (n + 3) % 7, w = Math.floor((n + 3) / 7); x.fillStyle = i ? '#38332c' : '#a02a20'; x.font = '23px Arial, Helvetica, sans-serif'; x.fillText(String(n), 36 + i * 38, 194 + w * 40); }
++      x.strokeStyle = 'rgba(60,50,40,0.35)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(18, 172); x.lineTo(282, 172); x.stroke();
++      const month = new THREE.CanvasTexture(cv); month.colorSpace = THREE.SRGBColorSpace; month.anisotropy = 4;
++      calendar.material.map = month; calendar.material.color.set(0xffffff); calendar.material.needsUpdate = true;
++    }
+ 
+     /* ------------------------------------------------------ the front door */
+     /* Hinged at its low-x jamb and it opens INWARD, into the flat. The sign

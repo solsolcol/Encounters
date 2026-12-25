@@ -1,0 +1,467 @@
+{
+ "ch1": {
+  "mb": 5.666537284851074,
+  "people_mb": 2.1246185302734375,
+  "n": 12,
+  "people": [
+   "young"
+  ]
+ },
+ "ch2": {
+  "mb": 3.5319652557373047,
+  "people_mb": 1.3761138916015625,
+  "n": 10,
+  "people": [
+   "mother"
+  ]
+ },
+ "ch3": {
+  "mb": 28.51671028137207,
+  "people_mb": 10.139759063720703,
+  "n": 26,
+  "people": [
+   "encik",
+   "granny",
+   "scold",
+   "sitangry",
+   "sitclap",
+   "sitman",
+   "sitshout",
+   "sitwoman",
+   "standman",
+   "tangki"
+  ]
+ },
+ "ch4": {
+  "mb": 1.824056625366211,
+  "people_mb": 0.0,
+  "n": 7,
+  "people": []
+ },
+ "ch5": {
+  "mb": 4.251432418823242,
+  "people_mb": 1.9425201416015625,
+  "n": 10,
+  "people": [
+   "mother",
+   "tangki"
+  ]
+ },
+ "chtest": {
+  "mb": 1.3909683227539062,
+  "people_mb": 0.9505233764648438,
+  "n": 3,
+  "people": [
+   "rifle"
+  ]
+ },
+ "e2c1": {
+  "mb": 17.697349548339844,
+  "people_mb": 13.031150817871094,
+  "n": 12,
+  "people": [
+   "admintee",
+   "botak",
+   "encik2",
+   "fbosling",
+   "sleepanim"
+  ]
+ },
+ "e2c2": {
+  "mb": 17.660503387451172,
+  "people_mb": 12.16299819946289,
+  "n": 13,
+  "people": [
+   "admintee",
+   "encik",
+   "encik2",
+   "fbosling",
+   "sleepanim"
+  ]
+ },
+ "e2c3": {
+  "mb": 13.03231430053711,
+  "people_mb": 3.7309226989746094,
+  "n": 8,
+  "people": [
+   "fbosling"
+  ]
+ },
+ "e2c4": {
+  "mb": 11.475212097167969,
+  "people_mb": 4.681446075439453,
+  "n": 13,
+  "people": [
+   "fbosling",
+   "rifle"
+  ]
+ },
+ "e2c5": {
+  "mb": 11.734046936035156,
+  "people_mb": 8.102104187011719,
+  "n": 9,
+  "people": [
+   "admintee",
+   "botak",
+   "encik2",
+   "rifle"
+  ]
+ },
+ "e3c1": {
+  "mb": 59.75172424316406,
+  "people_mb": 14.44659423828125,
+  "n": 31,
+  "people": [
+   "ajarn",
+   "customer",
+   "monk",
+   "sitangry",
+   "sitclap",
+   "sitman",
+   "sitshout",
+   "sitwoman",
+   "standman"
+  ]
+ },
+ "e3c2": {
+  "mb": 25.133567810058594,
+  "people_mb": 4.606899261474609,
+  "n": 20,
+  "people": [
+   "cg_man2",
+   "cg_man2hd",
+   "cg_woman2",
+   "cg_woman2hd",
+   "monkrow"
+  ]
+ },
+ "e3c3": {
+  "mb": 91.7512264251709,
+  "people_mb": 18.60311508178711,
+  "n": 39,
+  "people": [
+   "botak",
+   "cg_man2hd",
+   "cg_woman2hd",
+   "medium",
+   "monkshop",
+   "owner",
+   "sitclap",
+   "sitman",
+   "sitshout",
+   "sitwoman",
+   "staffman"
+  ]
+ },
+ "e3c4": {
+  "mb": 107.94716262817383,
+  "people_mb": 17.819595336914062,
+  "n": 44,
+  "people": [
+   "admintee",
+   "botak",
+   "granny",
+   "monkshop",
+   "owner",
+   "sitman",
+   "sitwoman",
+   "staffman",
+   "towkay",
+   "yinkeeper"
+  ]
+ },
+ "e3c5": {
+  "mb": 89.23772811889648,
+  "people_mb": 7.502986907958984,
+  "n": 26,
+  "people": [
+   "monkshop",
+   "owner",
+   "sitman",
+   "sitwoman"
+  ]
+ },
+ "e4c1": {
+  "mb": 90.58113956451416,
+  "people_mb": 22.327037811279297,
+  "n": 65,
+  "people": [
+   "e4dog",
+   "e4noi",
+   "e4pong",
+   "e4stall",
+   "firstmaster",
+   "fmshadow",
+   "owner",
+   "sitangry",
+   "sitclap",
+   "sitman",
+   "sitshout",
+   "sitwoman",
+   "staffman"
+  ]
+ },
+ "e4c2": {
+  "mb": 46.111663818359375,
+  "people_mb": 16.623878479003906,
+  "n": 40,
+  "people": [
+   "e4pong",
+   "e4stall",
+   "lersichin",
+   "sitangry",
+   "sitwoman",
+   "staffman"
+  ]
+ },
+ "e4c3": {
+  "mb": 217.3015480041504,
+  "people_mb": 100.31196212768555,
+  "n": 213,
+  "people": [
+   "e4bench",
+   "e4benchf",
+   "e4benchh",
+   "e4benchm",
+   "e4boy",
+   "e4boyf",
+   "e4boym",
+   "e4dancera",
+   "e4danceraf",
+   "e4danceram",
+   "e4dancerb",
+   "e4dancerbf",
+   "e4dancerbm",
+   "e4deva",
+   "e4devaf",
+   "e4devah",
+   "e4devam",
+   "e4devb",
+   "e4devbf",
+   "e4devbm",
+   "e4devc",
+   "e4devcf",
+   "e4devch",
+   "e4devcm",
+   "e4devd",
+   "e4devdf",
+   "e4devdm",
+   "e4deve",
+   "e4devef",
+   "e4devem",
+   "e4devf",
+   "e4devff",
+   "e4devfh",
+   "e4devfm",
+   "e4devg",
+   "e4devgf",
+   "e4devgm",
+   "e4devh",
+   "e4devhf",
+   "e4devhm",
+   "e4girl",
+   "e4girlf",
+   "e4girlm",
+   "e4hermita",
+   "e4hermitaf",
+   "e4hermitah",
+   "e4hermitam",
+   "e4hermitb",
+   "e4hermitbf",
+   "e4hermitbh",
+   "e4hermitbm",
+   "e4monkb",
+   "e4monkbf",
+   "e4monkbm",
+   "e4monkc",
+   "e4monkcf",
+   "e4monkcm",
+   "e4red",
+   "e4redf",
+   "e4redh",
+   "e4redm",
+   "e4ton",
+   "e4tonf",
+   "e4tonh",
+   "e4tonm",
+   "e4white",
+   "e4whitef",
+   "e4whiteh",
+   "e4whitem",
+   "monkrow",
+   "monkshop",
+   "pho",
+   "phof"
+  ]
+ },
+ "e4c4": {
+  "mb": 88.24872779846191,
+  "people_mb": 35.29065704345703,
+  "n": 62,
+  "people": [
+   "p4amma",
+   "p4ammah",
+   "p4ammam",
+   "p4appa",
+   "p4large",
+   "p4mala",
+   "p4malah",
+   "p4malam",
+   "p4oppress",
+   "p4ravi",
+   "p4ravih",
+   "p4ravim",
+   "p4wander",
+   "pho"
+  ]
+ },
+ "e4c5": {
+  "mb": 142.37865924835205,
+  "people_mb": 47.71668243408203,
+  "n": 93,
+  "people": [
+   "e4ton",
+   "e4tonf",
+   "e4tonh",
+   "e4tonm",
+   "p5collector",
+   "p5jun",
+   "p5junh",
+   "p5junm",
+   "p5koh",
+   "p5kohh",
+   "p5kohm",
+   "p5pho",
+   "p5praicome",
+   "p5praiheavy",
+   "p5praihide",
+   "p5zavier",
+   "p5zavierh",
+   "pho"
+  ]
+ },
+ "e5c1": {
+  "mb": 110.48999214172363,
+  "people_mb": 33.196144104003906,
+  "n": 79,
+  "people": [
+   "hands",
+   "p51grace",
+   "p51graceh",
+   "p51marcus",
+   "p51marcush",
+   "p5pho",
+   "pho"
+  ]
+ },
+ "e5c2": {
+  "mb": 75.41722106933594,
+  "people_mb": 35.74860382080078,
+  "n": 68,
+  "people": [
+   "e4deva",
+   "e4devam",
+   "e4devb",
+   "e4devbm",
+   "e4devc",
+   "e4devcm",
+   "e4devd",
+   "e4devdm",
+   "e4deve",
+   "e4devem",
+   "e4devf",
+   "e4devfm",
+   "e4devg",
+   "e4devgm",
+   "e4devh",
+   "e4devhm",
+   "p4mala",
+   "p4malam",
+   "p4ravi",
+   "p4ravim",
+   "p52darren",
+   "p52darrenh",
+   "p5jun",
+   "p5junm",
+   "p5koh",
+   "p5kohm",
+   "pho"
+  ]
+ },
+ "e5c3": {
+  "mb": 50.2606258392334,
+  "people_mb": 17.717693328857422,
+  "n": 32,
+  "people": [
+   "e4dog",
+   "p53desmond",
+   "p53desmondh",
+   "p53lily",
+   "p53lilyh",
+   "p53pim",
+   "p53pimh"
+  ]
+ },
+ "e5c4": {
+  "mb": 133.23740577697754,
+  "people_mb": 72.42497253417969,
+  "n": 85,
+  "people": [
+   "p4malah",
+   "p4malam",
+   "p4ravih",
+   "p4ravim",
+   "p51marcus",
+   "p51marcush",
+   "p52darren",
+   "p52darrenh",
+   "p53desmondh",
+   "p53lilyh",
+   "p54benny",
+   "p54bennyh",
+   "p54desmond",
+   "p54gpontianak",
+   "p54gredlady",
+   "p54gsoldier",
+   "p54gsoldierfar",
+   "p54jason",
+   "p54jasonh",
+   "p54lily",
+   "p54mala",
+   "p54meiling",
+   "p54meilingh",
+   "p54ravi",
+   "p54rose",
+   "p54roseh",
+   "p54ryan",
+   "p54ryanh"
+  ]
+ },
+ "e5c5": {
+  "mb": 62.4747200012207,
+  "people_mb": 21.661643981933594,
+  "n": 80,
+  "people": [
+   "e4devaf",
+   "e4devam",
+   "e4devbf",
+   "e4devbm",
+   "e4devcf",
+   "e4devcm",
+   "e4devdf",
+   "e4devdm",
+   "e4devef",
+   "e4devem",
+   "e4devff",
+   "e4devfm",
+   "e4devgf",
+   "e4devgm",
+   "p55cheryl",
+   "p55cherylh",
+   "p55clerk",
+   "p55drv",
+   "p55zav",
+   "p55zavh"
+  ]
+ }
+}

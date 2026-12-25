@@ -1,0 +1,21 @@
+[
+ {"key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 6},
+ {"key": "e4suvfar", "file": "assets/e4suvfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 6},
+ {"key": "e4moto", "file": "assets/e4moto.glb", "shares": [0.5, 0.25, 0.1], "gloss": 2},
+ {"key": "w55foodcart", "file": "assets/w55foodcart.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 4},
+ {"key": "w55plant", "file": "assets/w55plant.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 1.5},
+ {"key": "w55sofa", "file": "assets/w55sofa.glb", "shares": [0.25, 0.08], "gloss": 2},
+ {"key": "w55chair", "file": "assets/w55chair.glb", "shares": [0.25, 0.06], "gloss": 2},
+ {"key": "w55taxi", "file": "assets/w55taxi.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 6},
+ {"key": "w55napkin", "file": "assets/w55napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+ {"key": "w55handset", "file": "assets/w55handset.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+ {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.75, "min": 10000},
+ {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.65, "min": 10000},
+ {"key": "w55wires", "file": "assets/w55wires.glb", "shares": [0.5, 0.22], "only": ["w55wires_near"], "min": 3000, "gloss": 2},
+ {"key": "w55mstand", "file": "assets/w55mstand.glb", "shares": [0.5, 0.22], "only": ["w55mstand_near"], "min": 3000, "gloss": 2},
+ {"key": "w55tuk", "file": "assets/w55tuk.glb", "shares": [0.5, 0.22], "only": ["w55tuk_near"], "min": 3000, "gloss": 4},
+ {"key": "w55bus", "file": "assets/w55bus.glb", "shares": [0.5, 0.22], "only": ["w55bus_near"], "min": 3000, "gloss": 4},
+ {"key": "w55grill", "file": "assets/w55grill.glb", "shares": [0.5, 0.22], "only": ["w55grill_near"], "min": 3000, "gloss": 3},
+ {"key": "w55fruit", "file": "assets/w55fruit.glb", "shares": [0.5, 0.22], "only": ["w55fruit_near"], "min": 3000, "gloss": 3},
+ {"key": "w55trash", "file": "assets/w55trash.glb", "shares": [0.5, 0.22], "only": ["w55trash_near"], "min": 3000, "gloss": 2}
+]

@@ -1,0 +1,14 @@
+# netrows.py <the net's words> [out]: the net's meant rows of e4c4's movement, made from what `node tools/net/net.mjs check e4c4 --words 600` told of the last cut: read every one before it is handed over
+import re,json,sys
+WHY={'lens':"his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later",'body':"people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool",'sound':'with the picture it belongs to, a fifth to a third of a second sooner or later','line':"with the picture it belongs to, a fifth to a third of a second sooner or later",'words':'the trance lasts 0.2 s longer','light':'the trance lasts 0.2 s longer: the same flicker, later','look':'the trance lasts 0.2 s longer','length':'the trance lasts 0.2 s longer','seen':'the water of ending B is thrown 0.2 s later','paint':'the water of ending B is thrown 0.2 s later','mover':'the water of ending B is thrown 0.2 s later; what hangs on his eyes goes with them'}
+R=[dict(chapter='e4c4',seg='*',kind='body|mover|thing',who='p4wander*|hit:p4wander*',why="the lost green spirits stay on their own spots: their take slid them up to two metres over the floor and threw them back at every turn of it"),dict(chapter='e4c4',seg='*',kind='body|mover',who='p4oppress*|p4appa*|hit:p4oppress*|hit:p4appa*',why="the thing on her back claws and cries at its takes' own pace, one giving way to the next in a third of a second"),dict(chapter='e4c4',seg='film trance|ending *',kind='thing|mover',who='output_unwrapped*|group #*',why="his teacher's stool with the two bowls on it stands where nobody's skin comes over it (her son stood in it all the time the question waited)"),dict(chapter='e4c4',seg='phase *|press *|play begins',kind='body',who='p4ravi|p4mala|p4amma',why=WHY['body'])]
+skip=re.compile('p4wander|p4oppress|p4appa|output_unwrapped|group #'); G={}; seg=''
+for l in open(sys.argv[1],encoding='utf-8'):
+    m=re.match(r'e4c4 \u00b7 (.+?) \u00b7 \d+ difference',l)
+    if m: seg=m[1]; continue
+    m=re.match(r'    (\w+)\s+(?:([\d.]+)(?: to ([\d.]+))? s)?\s+(\S.*)$',l)
+    if not m or not seg or m[1] not in WHY or skip.search(m[4].split(',')[0]): continue
+    if m[1]=='body' and re.match('phase|press|play begins',seg): continue
+    k=(seg,m[1],m[4].split(',')[0] if m[1]=='body' else ''); a=float(m[2] or 0); b=float(m[3] or m[2] or 0); q=G.setdefault(k,[a,b]); q[0]=min(q[0],a); q[1]=max(q[1],b)
+for (s,k,w),(a,b) in G.items(): R.append(dict(chapter='e4c4',seg=s,kind=k,**({'who':w} if w else {}),**{'from':a,'to':b},why=WHY[k]))
+out='[\n'+',\n'.join('  '+json.dumps(r,ensure_ascii=False) for r in R)+'\n]\n'; open(sys.argv[2],'w',encoding='utf-8').write(out) if len(sys.argv)>2 else print(out); print(len(R),'rows')

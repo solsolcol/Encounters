@@ -1,0 +1,40 @@
+--- a/src/chapters/e3/e3c2.js
++++ b/src/chapters/e3/e3c2.js
+@@ -2985,11 +2985,14 @@
+     const fmWall = new THREE.MeshStandardMaterial({ map: fWallMap, color: 0xb0a693, roughness: 0.96, metalness: 0 });
+     const fmCeil = new THREE.MeshStandardMaterial({ color: 0xcac4b6, roughness: 0.99 });
+     const fmFloor = new THREE.MeshStandardMaterial({ map: h.tex(makeTerrazzo4(THREE, cnv)), roughness: 0.6, metalness: 0.02 });
++    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
++       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
++    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
+     const fmMetal = new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.5, metalness: 0.8 });
+     const fmCream = new THREE.MeshStandardMaterial({ color: 0xe4ddcb, roughness: 0.65 });
+     const fmLacquer = new THREE.MeshStandardMaterial({ map: h.tex(ctx.makeLacquer()), roughness: 0.42, metalness: 0.18 });
+     const fmGlass = new THREE.MeshStandardMaterial({ color: 0x2a3040, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.30 });
+-    { const fl = new THREE.Mesh(new THREE.PlaneGeometry(FR.x * 2, FR.z + FR.zNear), fmFloor);
++    { const fl = new THREE.Mesh(laid(FR.x * 2, FR.z + FR.zNear), fmFloor);
+       fl.rotation.x = -Math.PI / 2; fl.position.z = (FR.zNear - FR.z) / 2; F.add(fl);
+       const ce = new THREE.Mesh(new THREE.PlaneGeometry(FR.x * 2, FR.z + FR.zNear), fmCeil);
+       ce.rotation.x = Math.PI / 2; ce.position.set(0, FR.h, (FR.zNear - FR.z) / 2); F.add(ce); }
+@@ -3009,7 +3012,7 @@
+       fwall(FR.wall, FR.h, FR.zNear - (KDOOR.z + KDOOR.w / 2), xKit, FR.h / 2, (FR.zNear + KDOOR.z + KDOOR.w / 2) / 2);
+       fwall(FR.wall, FR.h - KDOOR.h, KDOOR.w, xKit, (FR.h + KDOOR.h) / 2, KDOOR.z);
+       const kit = new THREE.Group(); kit.position.set(-FR.x - 1.0, 0, KDOOR.z); F.add(kit);
+-      const kf = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.2), fmFloor); kf.rotation.x = -Math.PI / 2; kit.add(kf);
++      const kf = new THREE.Mesh(laid(2.0, 2.2), fmFloor); kf.rotation.x = -Math.PI / 2; kit.add(kf);
+       const kb = new THREE.Mesh(new THREE.PlaneGeometry(2.2, FR.h), fmWall); kb.rotation.y = Math.PI / 2; kb.position.set(-1.0, FR.h / 2, 0); kit.add(kb);
+       fbox(0.6, 1.5, 0.55, -0.6, 0.75, 0.6, fmCream, kit);                                     // the fridge you can barely make out
+       for (const kz of [-1.1, 1.1]) fbox(2.0, FR.h, 0.1, 0, FR.h / 2, kz, fmWall, kit);
+@@ -3441,10 +3444,10 @@
+      (ch4 makeTerrazzo4 and its v5.30 field, seeded here), and its dusk over
+      the block for the window, ch4's daylight stops painted on a dome */
+   function makeTerrazzo4(THREE, cnv) {
+-    const s = 256, [c, x] = cnv(s), r = rng(64);
++    const s = 512, [c, x] = cnv(s), r = rng(64);
+     x.fillStyle = '#7d766b'; x.fillRect(0, 0, s, s);
+     const chips = ['#a49c8e', '#cdc5b4', '#57524a', '#b8a890', '#8d9188'];
+-    for (let i = 0; i < 900; i++) {
++    for (let i = 0; i < 3600; i++) {
+       x.fillStyle = chips[(r() * chips.length) | 0];
+       x.globalAlpha = 0.5 + r() * 0.5;
+       const rr = 1 + r() * 3.4;

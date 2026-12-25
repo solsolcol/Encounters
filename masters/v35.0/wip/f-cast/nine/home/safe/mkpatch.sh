@@ -1,0 +1,6 @@
+# mkpatch.sh <out> : my patch against the project's own commit, without Desk A's shut lids (hers comes by her own patch; the two lie together)
+cd /root/fcast; rm -rf /tmp/pp; mkdir -p /tmp/pp/a /tmp/pp/b; F=$(cd enc && git diff --name-only -- tools masters | grep -v faceraw.mjs; cd /root/fcast/enc && ls tools/face/eyelines.py tools/face/lipline.py tools/face/shell.py tools/face/worn.py masters/v32.0/people/heads.sh)
+for f in $(echo $F | tr ' ' '\n' | sort -u); do mkdir -p /tmp/pp/a/$(dirname $f) /tmp/pp/b/$(dirname $f); (cd enc; git show HEAD:$f > /tmp/pp/a/$f 2>/dev/null) || rm -f /tmp/pp/a/$f; cp enc/$f /tmp/pp/b/$f; done
+mkdir -p enc/tools/gpu; cp /workspace/fcast/faceenv.sh /tmp/pp/b/tools/gpu/faceenv.sh 2>/dev/null || (mkdir -p /tmp/pp/b/tools/gpu; cp /workspace/fcast/faceenv.sh /tmp/pp/b/tools/gpu/faceenv.sh)
+(mkdir -p /tmp/dr/tools/face; cp /tmp/pp/b/tools/face/lidatlas.py /tmp/dr/tools/face/; cd /tmp/dr; git init -q . 2>/dev/null; git apply -R /root/fcast/deska.diff; cp tools/face/lidatlas.py /tmp/pp/b/tools/face/lidatlas.py)
+cd /tmp/pp; git diff --no-index --src-prefix= --dst-prefix= a b > $1; wc -c $1; grep "^diff --git" $1 | wc -l; cd /root/fcast/enc; git log -1 --format='base %H'

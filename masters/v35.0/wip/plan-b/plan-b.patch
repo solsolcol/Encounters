@@ -1,0 +1,139 @@
+diff --git a/docs/V35.0-E5C1.md b/docs/V35.0-E5C1.md
+index 7ee92b3..e58de3f 100644
+--- a/docs/V35.0-E5C1.md
++++ b/docs/V35.0-E5C1.md
+@@ -49,7 +49,7 @@ The survey's 4.3, whole. Above all: the stair from above; the seesaw; the cord's
+ 
+ From blind judges who did not know which version was new, seen in both versions or in the better one, and from what its makers left alone (each a lead: today's picture is looked at before anything is moved; what PLAN-B and PLAN-C had already mended is left out).
+ 
+-- [ ] THE MAN IN HIS GLASS, on a desktop (endings A 23.6, B 45, C 39.6 s): the judge who chose the new picture six times out of six still wrote "his feet hang in the air, well above the balcony floor; he reads as floating outside the window and not as standing in the flat; as small as the potted plant" (on a phone, where the call in his hand covers the legs, it was right). PLAN-B moved him over the phone there, a third larger and with no feet, after that judge: no stranger has seen it yet.
++- [ ] THE MAN IN HIS GLASS, on a desktop (endings A 23.6, B 45, C 39.6 s): the judge who chose the new picture six times out of six still wrote "his feet hang in the air, well above the balcony floor; he reads as floating outside the window and not as standing in the flat; as small as the potted plant" (on a phone, where the call in his hand covers the legs, it was right). PLAN-B moved him over the phone there, a third larger and with no feet, after that judge: a blind judge: three of three for the new. What he still saw, small: a pale speck in his chest "like a hole" (A, C), his outline's rough edges, the leaves milky green where the pale light lies (B), the call's time dimmer behind him (B: words the player reads, to be drawn as they were), the light round him "like a lamp on the block behind"; Grandmaster Pho flat is Chad's own pick, struck from the list.
+ - [ ] THINGS MOVE WITH NO HAND ON THEM: the pills on the bare counter, the ball of thread, the key tag at the reader, the telephone, the street door and her door.
+ - [ ] The telephone stands in the air and covers what he looks at (endings B and D at his window).
+ - [ ] The teacher glows, flat orange skin and a white robe, in a dark street and on a dark stair; on the stair his right arm is a stump. The young man's head whips from front to back in one picture there (opening 28 to 30 s).
+diff --git a/docs/V35.0-E5C4.md b/docs/V35.0-E5C4.md
+index 9f28ea9..1fe875b 100644
+--- a/docs/V35.0-E5C4.md
++++ b/docs/V35.0-E5C4.md
+@@ -43,3 +43,10 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] Ryan's eyelids are strips of pale plaster near (ending A 112 s). Auntie Lily leans back from the ankles and her blouse has torn wedges at both armpits (opening 17 and 49 s).
+ - [ ] The fall is a man sitting back in the air with no stumble (ending D 24.6 s); the old man's sleeve goes through the boy's arm (D 54.6 s); the torch's light leaves two men at one stroke (turn, 0.8 s).
+ - [ ] Two glitches of one picture each: it brightens (ending D 24.6 s) and the bowl vanishes just before the cut (ending C 80.5 s). At the balcony on a phone the town's picture ends in mid sky with a straight edge (ending C 80.6 s): a small step of the lens to the left hides it.
++
++**READ AGAIN AS IT IS LIVE** (build 244, 25 Dec 2026, every moment of the list, full size, a phone and a desktop; PLAN-B):
++- GONE with its movement: the picture that brightens (D 24.6), the bowl gone before the cut (C 80.5), Auntie Lily's lean and her torn armpits (17 and 49 s; a dotted line at both sleeve hems is left), the sleeve through the boy's arm (D 54.6).
++- NOT A FAULT OF THE LIGHT: at the turn (0.03 to 0.23 s) it leaves two men at one stroke because it is his own torch, going round with his head in a third of a second. The people's own tint (c_cast.js NIGHT54) was asked picture by picture and does not change. It belongs to the camera's first second.
++- THE TOWN'S EDGE (C 80.6, and the first seconds on the balcony in all four endings): mended, the picture goes on 38 degrees past each end, turned back on itself. Seen in the game, old beside new (C 80.6 on a phone: the straight edge and the bare sky beside it are gone, the block goes on to the picture's side; a desktop whole); the other moments look into the room, where the walls are its own.
++- THE ARMS: masters/v32.0/people/arms.sh, the seven of this chapter and the three of episode 5 chapter 3; measured, not yet laid in the files, photographed or judged.
++- OTHERS': Ryan's lids, the worst thing in the balcony's pictures, and the smiles (F-CAST's nine heads). The fall is a slip backwards (runs at 24.9 s, sits back in the air at 25.5, on his side from 25.9): a stumble forward needs another take. D 48 and A 112 on a phone hold a half empty room, the people at the right edge or past it (the camera's).
+diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
+index aab2b7d..d3e7284 100644
+--- a/masters/v32.0/parts/c_ymorning.js
++++ b/masters/v32.0/parts/c_ymorning.js
+@@ -74,11 +74,13 @@
+          the kind of view a 26th floor in the east has (other towers, the pool at a tower's foot, rain trees, the expressway,
+          the sea with its ships; a picture made for it, w54view, its top fifth faded into the sky), on a curved wall 60 m out
+          round the living room, 130 degrees of it facing the glass, its horizon at his eye: drawn as it is (no light, no fog),
+-         behind everything of the flat. Unseen until its picture lands (v4.7) */
+-      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
+-        const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
+-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
++         behind everything of the flat. Unseen until its picture lands (v4.7). (v35.0: a lens that stands at the rail and looks down on Ryan looks 63 degrees aside, and a phone's or a desktop's picture
++         reaches past the photograph's end there: a straight edge stood in mid air beside the end wall, the haze behind it. Past each end the picture goes on 38 degrees more, turned back on itself: the towers at its left
++         end stand as a pair, the block at its right end turns a corner to us) */
++      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, PAST = 14, COLS = N + 2 * PAST, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
++        const pos = new Float32Array((COLS + 1) * 6), uv = new Float32Array((COLS + 1) * 4), idx = [];
++        for (let i = 0; i <= COLS; i++) { const n = i - PAST, th = A - 2 * A * n / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th), u = n < 0 ? -n / N : n > N ? 2 - n / N : n / N;
++          pos.set([x, top, z, x, bot, z], i * 6); uv.set([u, 0, u, 1], i * 4); if (i < COLS) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+         const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+         const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
+diff --git b/masters/v32.0/people/arms.sh b/masters/v32.0/people/arms.sh
+new file mode 100644
+index 0000000..32b338e
+--- /dev/null
++++ b/masters/v32.0/people/arms.sh
+@@ -0,0 +1,16 @@
++#!/bin/sh
++# arms.sh [out folder, or none: into assets] : HOW THE ARMS OF THE PEOPLE OF EPISODE 5 CHAPTERS 3 AND 4 HANG (25 Dec 2026, v35.0; two judges put it above any framing: "in nearly every wide picture they stand with their arms held off the body, palms open"). Meshy's takes were made on another body: laid on ours the upper arms stand 11 to 19 degrees off the sides,
++# the hands 5 to 10 cm off the thighs, the backs of both hands to the world as they walk. The shoulder and the elbow alone are turned (tools/carriage.mjs says what every word means; docs/research/V34.0-BODIES.md where the numbers come from): no wrist, no hand, no finger. Each number is what it is to BE, so a second run changes nothing.
++# Only takes in which an arm HANGS: the stand, the walk, the listen and the chat, and the hanging arm of a talk with one hand (only=L). As they came, to the last bit: hands in pockets, the runs, the fall, the kneel, every seat, a talk with both hands. A broad body has no room: Lily, Rose, Benny and Jason walk with their arms nearly as wide as before, the hand turned and going forward, no longer across the belly.
++# All of these bodies were made here: Ryan, Jason, Benny, Rose, Mei Ling (masters/v32.0/people), Desmond, Lily, Pim (masters/v31.0/people). After it: node tools/sametakes.mjs <before> <after>
++set -e; cd "$(dirname "$0")/../../.."; O=${1:-assets}; mkdir -p "$O"
++node tools/carriage.mjs assets/p54lily.glb "$O/p54lily.glb" --cm 34.3 "Idle_3=fold=22,26;elbow=15,13;palm=16,22;arms=8,0,7,1;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=18,24;arms=14.5,-2,17.8,-2" "Talk_with_Right_Hand_Open=only=L;fold=20;elbow=18;palm=12;arms=8,-2;rest=0.3,0.3,0.5"
++node tools/carriage.mjs assets/p54rose.glb "$O/p54rose.glb" --cm 34.3 "Idle_3=fold=26,20;elbow=13,16;palm=20,14;arms=7,1,8,0;rest=0.2,0.2,0.6" "Walking=fold=10,8;palm=22,17;arms=14,-2,18.8,-2" "Talk_with_Right_Hand_Open=only=L;fold=22;elbow=16;palm=16;arms=8,-2;rest=0.3,0.3,0.5"
++node tools/carriage.mjs assets/p54ryan.glb "$O/p54ryan.glb" --cm 37.9 "Idle_4=fold=18,22;elbow=15,12;palm=14,20;arms=6,-5,7,-6;rest=0.2,0.3,0.6" "Walking=fold=8,10;palm=20,25;arms=8.5,-2,12,-2" "Listening_Gesture=arms=9,-6,11.5,-9" "Stand_and_Chat=arms=11,3,12,-9"
++node tools/carriage.mjs assets/p54jason.glb "$O/p54jason.glb" --cm 35.7 "Long_Breathe_and_Look_Around=fold=24,20;elbow=24,27;palm=18,24;arms=12,-14,11,-11;rest=0.3,0.3,0.4" "Walking=fold=8,10;palm=24,20;arms=13.5,-2,16.5,-2"
++node tools/carriage.mjs assets/p54desmond.glb "$O/p54desmond.glb" --cm 37.9 "Walking=fold=8,10;palm=20,24;arms=10,-2,12.5,-2"
++node tools/carriage.mjs assets/p54benny.glb "$O/p54benny.glb" --cm 35.7 "Walking=fold=10,8;palm=24,19;arms=13.5,-2,16,-2"
++node tools/carriage.mjs assets/p54meiling.glb "$O/p54meiling.glb" --cm 35.0 "Walking=fold=8,10;palm=16,21;arms=9,-2,13.5,-2" "Talk_with_Right_Hand_Open=only=L;fold=20;elbow=17;palm=14;arms=6,-3;rest=0.4,0.4,0.4"
++node tools/carriage.mjs assets/p53desmond.glb "$O/p53desmond.glb" --cm 37.9 "Idle_3=fold=20,24;elbow=14,12;palm=18,25;arms=6,0,7,0;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=20,24;arms=10,-2,12.5,-2" "Listening_Gesture=arms=9,-6,11.5,-9" "Stand_and_Chat=arms=11,3,12,-9"
++node tools/carriage.mjs assets/p53lily.glb "$O/p53lily.glb" --cm 34.3 "Idle_3=fold=22,26;elbow=15,13;palm=16,22;arms=8,0,7,1;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=18,24;arms=14.5,-2,17.8,-2" "Talk_with_Right_Hand_Open=only=L;fold=20;elbow=18;palm=12;arms=8,-2;rest=0.3,0.3,0.5"
++node tools/carriage.mjs assets/p53pim.glb "$O/p53pim.glb" --cm 36.0 "Idle_3=fold=26,20;elbow=16,13;palm=22,15;arms=6,0,7,0;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=17,22;arms=9.5,-2,13.5,-2" "Talk_with_Right_Hand_Open=only=L;fold=22;elbow=17;palm=15;arms=6,-3;rest=0.4,0.4,0.4"
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index 6af576e..6d89383 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -11222,11 +11222,13 @@
+          the kind of view a 26th floor in the east has (other towers, the pool at a tower's foot, rain trees, the expressway,
+          the sea with its ships; a picture made for it, w54view, its top fifth faded into the sky), on a curved wall 60 m out
+          round the living room, 130 degrees of it facing the glass, its horizon at his eye: drawn as it is (no light, no fog),
+-         behind everything of the flat. Unseen until its picture lands (v4.7) */
+-      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
+-        const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
+-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
++         behind everything of the flat. Unseen until its picture lands (v4.7). (v35.0: a lens that stands at the rail and looks down on Ryan looks 63 degrees aside, and a phone's or a desktop's picture
++         reaches past the photograph's end there: a straight edge stood in mid air beside the end wall, the haze behind it. Past each end the picture goes on 38 degrees more, turned back on itself: the towers at its left
++         end stand as a pair, the block at its right end turns a corner to us) */
++      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, PAST = 14, COLS = N + 2 * PAST, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
++        const pos = new Float32Array((COLS + 1) * 6), uv = new Float32Array((COLS + 1) * 4), idx = [];
++        for (let i = 0; i <= COLS; i++) { const n = i - PAST, th = A - 2 * A * n / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th), u = n < 0 ? -n / N : n > N ? 2 - n / N : n / N;
++          pos.set([x, top, z, x, bot, z], i * 6); uv.set([u, 0, u, 1], i * 4); if (i < COLS) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+         const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+         const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
+diff --git a/tools/carriage.mjs b/tools/carriage.mjs
+index b665069..7336550 100644
+--- a/tools/carriage.mjs
++++ b/tools/carriage.mjs
+@@ -27,6 +27,7 @@
+                hang=<left>[,<right>]  both arms out from the shoulder until the nearest of forearm and hand is so many centimetres off the clothes (tools/armgap.mjs; not for a loose coat, whose side goes with the arm: use arms)
+                rest=<left>,<right>[,<deep>]  AN ARM AT REST TOUCHES: out from the shoulder, or in, until the hand, from the knuckles down, is so many centimetres (0: touching, -0.5: laid on) from the cloth beside it as somebody in front sees it, height by height at the same depth (its wrist touching the shirt's hem, the hand below hung 2 to 4 cm off); the forearm may press a loose hem in by
+                                <deep> (1.6 unless said). For anyone in a shirt; `hang` keeps to the nearest point in space, which is the hem, and leaves the hand off the thigh
++               only=<L|R>      fold, elbow, palm, arms and rest for that arm alone: somebody who talks with one hand, the other hanging
+                tilt=<deg>[,<cm>]  the shoulders' slope, their left higher +, and with it how far the neck stands to their left of the hips' middle: by the spine's bones, the lowest one amount and the highest another; the head as it was. Over a leg that bears the weight the
+                                shoulders go down on that side by some 2 degrees, and the neck stands over the hips' middle or a little to that foot
+                sway=<deg>      how far the shoulders rock from side to side over the whole take, brought down to so many degrees about their own middle, the neck's place with them; a smaller rocking is left as it is (a talk taken on two legs, laid on one, carried her neck 4 cm to the side of the free leg: "she tips over with no hip under it")
+@@ -87,9 +88,10 @@ const kneeOf = (a, s, t, over) => { const h = wp(world(a, B[s].hip, t, over)), k
+ /* the way a body faces, by its hips, and by how it was modelled for which side of them is the front: told by where its toes were, a foot that hangs behind it in its stride turned the whole body round for three pictures of a walk (25 Dec 2026) */
+ const frame = (a, t) => { const l = wp(world(a, B.L.hip, t)), r = wp(world(a, B.R.hip, t)), side = l.clone().sub(r).setY(0).normalize(), fwd = side.clone().cross(up0); if (side0.clone().cross(up0).dot(fwd0) < 0) fwd.negate(); return { side, fwd, mid: l.add(r).multiplyScalar(0.5) }; };
+ const hit = new Map(), touch = (nm, n, w = 'rotation') => { if (!hit.has(nm)) hit.set(nm, new Set()); hit.get(nm).add(n.getName() + ' ' + w); };
+-for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!m) die('not a recipe: ' + R0); const nm = m[1], a = root.listAnimations().find(x => x.getName() === nm); if (!a) die('no take ' + nm + ' (it has ' + root.listAnimations().map(x => x.getName()).join(', ') + ')'); const W = Object.fromEntries(m[2].split(';').map(x => { const i = x.indexOf('='); return i < 0 ? [x, true] : /^(on|legs)=/.test(x) ? [x.slice(0, i), x.slice(i + 1).split(':')] : [x.slice(0, i), x.slice(i + 1).split(',').map(Number)]; })), T1 = Math.max(...a.listChannels().map(c => times(c).at(-1))), words = [];
++for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!m) die('not a recipe: ' + R0); const nm = m[1], a = root.listAnimations().find(x => x.getName() === nm); if (!a) die('no take ' + nm + ' (it has ' + root.listAnimations().map(x => x.getName()).join(', ') + ')'); const W = Object.fromEntries(m[2].split(';').map(x => { const i = x.indexOf('='); return i < 0 ? [x, true] : /^(on|legs|only)=/.test(x) ? [x.slice(0, i), x.slice(i + 1).split(':')] : [x.slice(0, i), x.slice(i + 1).split(',').map(Number)]; })), T1 = Math.max(...a.listChannels().map(c => times(c).at(-1))), words = [];
+   U = CM / wp(world(a, B.L.hip, 0)).distanceTo(wp(world(a, B.L.knee, 0))); const mids = m[3] !== undefined ? [+m[3]] : Array.from({ length: 48 }, (_, i) => T1 * (i + 0.5) / 48);
+-  for (const k in W) if (!['sole', 'lean', 'tall', 'arms', 'swing', 'elbow', 'fore', 'trunk', 'on', 'neck', 'toes', 'track', 'palm', 'tilt', 'weight', 'hang', 'legs', 'fold', 'turn', 'sway', 'sit', 'rest', 'twist'].includes(k)) die('no such word: ' + k);
++  for (const k in W) if (!['sole', 'lean', 'tall', 'arms', 'swing', 'elbow', 'fore', 'trunk', 'on', 'neck', 'toes', 'track', 'palm', 'tilt', 'weight', 'hang', 'legs', 'fold', 'turn', 'sway', 'sit', 'rest', 'twist', 'only'].includes(k)) die('no such word: ' + k);
++  if (W.only && !SD[W.only[0]]) die('only=L or only=R'); const ARMS = W.only ? { [W.only[0]]: SD[W.only[0]] } : SD;      // (whose hanging arm the words fold, elbow, palm, arms and rest are for)
+   ON = null; if (W.on) { if (W.sole || W.lean || W.tall) die('on= goes with the trunk, the neck and the arms alone'); const b = root.listAnimations().find(x => x.getName() === W.on[0]); if (!b) die('no take ' + W.on[0]); ON = { a, b, t: +W.on[1] || 0 }; }
+   if (W.legs) { const b = root.listAnimations().find(x => x.getName() === W.legs[0]), t0 = +W.legs[1] || 0; if (!b) die('no take ' + W.legs[0]); let far = 0; for (const n of LOW) { const c = chan(a, n); if (!c) continue; const q = own(b, n, t0).clone().normalize(), T = times(c); for (const t of T) far = Math.max(far, 2 * Math.acos(Math.min(1, Math.abs(q.dot(own(a, n, t).normalize())))) * D); put(a, n, T.map(() => q.clone())); touch(nm, n); } const c = chan(a, HP, 'translation'); if (c) { const v = own(b, HP, t0, 'translation').clone(); put(a, HP, times(c).map(() => v.clone()), 'translation'); touch(nm, HP, 'translation'); } words.push(`on the hips and legs of ${W.legs[0]} at ${t0} s, held (the furthest any turned: ${far.toFixed(0)} degrees)`); }
+   /* somebody seated: how far each piece of the back leans, by the pieces people are measured by. The hips turn about the line through both hip joints, the thighs left as they lie; each bone of the spine and the neck turned once by what its own piece asks; the head faces as it did */
+@@ -142,7 +144,7 @@ for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!
+     const palm = (s) => ring(hang[s], (t) => palmOf(a, s, t)), held = (s) => { let o = 0, f = 0; for (const t of mids) { const F = frame(a, t), e = FR(s, t).sub(AR(s, t)); o += Math.atan2(e.x * sg(s), -e.y) * D; f += Math.atan2(e.z, -e.y) * D; } return [o / mids.length, f / mids.length]; }, bent = (s) => mids.reduce((x, t) => { const e = FR(s, t); return x + e.clone().sub(AR(s, t)).angleTo(HR(s, t).sub(e)) * D; }, 0) / mids.length;
+     /* where the hand goes when the elbow bends: so many degrees inward of straight ahead */
+     const fold = (s) => ring(hang[s], (t) => { const F = frame(a, t), u = FR(s, t).sub(AR(s, t)).normalize(), d = hinge(s).clone().applyQuaternion(wq(world(a, B[s].arm, t))).cross(u); return Math.atan2(-d.dot(F.side) * sg(s), d.dot(F.fwd)) * D; });
+-    for (const s in SD) { const wP = W.palm ? of(W.palm, s) : null, wA = W.arms ? (s === 'R' && W.arms.length > 2 ? W.arms.slice(2, 4) : W.arms.slice(0, 2)) : null, wF = W.fold ? of(W.fold, s) : null, wE = W.fold && W.elbow ? of(W.elbow, s) : null; hang[s] = mids.filter(t => HR(s, t).sub(AR(s, t)).normalize().y < -0.85); if ((W.palm || W.fold) && hang[s].length < 3) die(nm + ': ' + s + ' arm never hangs'); if (W.palm && !PALM[s]) die('no hand to read: ' + s);
++    for (const s in ARMS) { const wP = W.palm ? of(W.palm, s) : null, wA = W.arms ? (s === 'R' && W.arms.length > 2 ? W.arms.slice(2, 4) : W.arms.slice(0, 2)) : null, wF = W.fold ? of(W.fold, s) : null, wE = W.fold && W.elbow ? of(W.elbow, s) : null; hang[s] = mids.filter(t => HR(s, t).sub(AR(s, t)).normalize().y < -0.85); if ((W.palm || W.fold) && hang[s].length < 3) die(nm + ': ' + s + ' arm never hangs'); if (W.palm && !PALM[s]) die('no hand to read: ' + s);
+       const pWas = W.palm ? palm(s) : 0, aWas = held(s), fWas = W.fold ? fold(s) : 0, eWas = bent(s); let whole = 0, lower = 0; const near = (d) => d - 360 * Math.round(d / 360);
+       for (let r = 0; r < 16; r++) { let e = 0; const reach = (t) => HR(s, t).sub(AR(s, t)).normalize();
+         if (wA) { const now = held(s), dO = wA[0] - now[0], dF = wA[1] - now[1]; e = Math.max(e, Math.hypot(dO, dF)); if (Math.hypot(dO, dF) >= 0.1) { const off = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -dF / D).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), dO * sg(s) / D)); turn(s, B[s].arm, (t, q) => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(off).multiply(P).multiply(q); }); } }
+@@ -154,7 +156,7 @@ for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!
+   if (W.hang) { const G = GAP || (GAP = gapper(nodes, sk, cm)), few = mids.filter((_, i) => i % 4 === 1), read = (s) => few.map(t => G((n) => world(a, n, t), s, U)); for (const s in SD) { const want = W.hang[s === 'L' ? 0 : W.hang.length - 1], was = read(s); let now = was, sum = 0; for (let i = 0; i < 7; i++) { const g = Math.min(...now.map(x => Math.min(x.fore, x.hand))), d = Math.max(-6, Math.min(6, (want - g) * 1.15)); if (Math.abs(want - g) < 0.12) break; sum += d; const off = (t) => new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1)), c = chan(a, B[s].arm); put(a, B[s].arm, times(c).map(t => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(off(t)).multiply(P).multiply(own(a, B[s].arm, t)); })); now = read(s); }
+       const say = (R) => ['elbow', 'fore', 'hand'].map(k => Math.min(...R.map(x => x[k])).toFixed(1) + '..' + Math.max(...R.map(x => x[k])).toFixed(1)).join(' '); touch(nm, B[s].arm); words.push(`${s} arm ${sum.toFixed(1)} degrees out: elbow, forearm, hand ${say(was)} to ${say(now)} cm off the cloth`); } }
+   /* an arm that rests against them: out from the shoulder, or in, until the hand touches the cloth beside it as one in front sees it, the forearm pressing a loose hem in by so much and no more; read over the moments in which it hangs, by the middle of them */
+-  if (W.rest) { const G = GAP || (GAP = gapper(nodes, sk, cm)), deep = W.rest[2] === undefined ? 1.6 : W.rest[2], few = mids.filter((_, i) => i % 3 === 1), midOf = (v) => v.slice().sort((x, y) => x - y)[Math.floor(v.length / 2)]; for (const s in SD) { const hb = N(SD[s] + 'Hand'), low = few.filter(t => { const v = wp(world(a, hb, t)).sub(wp(world(a, B[s].arm, t))).normalize(); return v.y < -0.93; }); if (low.length < 3) die(nm + ': ' + s + ' arm hardly ever hangs'); const want = W.rest[s === 'L' ? 0 : 1], read = () => { const R = low.map(t => G.aside((n) => world(a, n, t), s, U, frame(a, t).side)); return [midOf(R.map(x => x.hand.low)), midOf(R.map(x => Math.min(x.fore.least, x.hand.least))), midOf(R.map(x => x.hand.most))]; }, was = read(); let now = was, sum = 0;
++  if (W.rest) { const G = GAP || (GAP = gapper(nodes, sk, cm)), deep = W.rest[2] === undefined ? 1.6 : W.rest[2], few = mids.filter((_, i) => i % 3 === 1), midOf = (v) => v.slice().sort((x, y) => x - y)[Math.floor(v.length / 2)]; for (const s in ARMS) { const hb = N(SD[s] + 'Hand'), low = few.filter(t => { const v = wp(world(a, hb, t)).sub(wp(world(a, B[s].arm, t))).normalize(); return v.y < -0.93; }); if (low.length < 3) die(nm + ': ' + s + ' arm hardly ever hangs'); const want = W.rest[s === 'L' ? 0 : 1], read = () => { const R = low.map(t => G.aside((n) => world(a, n, t), s, U, frame(a, t).side)); return [midOf(R.map(x => x.hand.low)), midOf(R.map(x => Math.min(x.fore.least, x.hand.least))), midOf(R.map(x => x.hand.most))]; }, was = read(); let now = was, sum = 0;
+       for (let i = 0; i < 9; i++) { const e = Math.max(want - now[0], -deep - now[1]), d = Math.max(-6, Math.min(6, e * 1.25)); if (Math.abs(e) < 0.12) break; sum += d; const c = chan(a, B[s].arm); put(a, B[s].arm, times(c).map(t => { const P = wq(world(a, par(B[s].arm), t)), R = new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1)); return P.clone().invert().multiply(R).multiply(P).multiply(own(a, B[s].arm, t)); })); now = read(); }
+       /* and moment by moment: a body that shifts takes the arm that lies against it along, so the hand stays where it touches; an arm that is raised to say something is let go, and taken back as it comes down */
+       const n = Math.max(6, Math.min(90, Math.round(T1 / 0.15))), TS = Array.from({ length: n }, (_, i) => T1 * i / (n - 1)), DG = new Float64Array(n), turnAt = (t, d) => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1))).multiply(P).multiply(own(a, B[s].arm, t)); }, look = (t, d) => { const over = new Map([[B[s].arm, { q: turnAt(t, d) }]]), R = G.aside((m) => world(a, m, t, over), s, U, frame(a, t).side); return [R.hand.low, Math.min(R.fore.least, R.hand.least)]; };

@@ -1,0 +1,4 @@
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; D=$S/ag/desk-b; cd /home/user/Encounters; rm -rf $D/t/note; mkdir -p $D/t/note/a/src $D/t/note/b/src $D/t/note/a/tools/probes $D/t/note/b/tools/probes
+git show HEAD:src/main.js > $D/t/note/a/src/main.js; cp $D/t/note/a/src/main.js $D/t/note/b/src/main.js; python3 -I $D/note.py $D/t/note/b/
+git show HEAD:tools/probes/loadprof.mjs > $D/t/note/a/tools/probes/loadprof.mjs; sed "s#'../testlib.mjs'#'../../testlib.mjs'#" $D/t/lp/loadprof.mjs > $D/t/note/b/tools/probes/loadprof.mjs; sed "s#const { LAUNCH, PAGE, toPlay } = await import(process.env.TESTLIB || '../../testlib.mjs');#const { LAUNCH, PAGE, toPlay } = await import('../../testlib.mjs');#" $D/t/lp/readback.mjs > $D/t/note/b/tools/probes/readback.mjs
+(cd $D/t/note && git diff --no-index a b | sed 's#a/a/#a/#g; s#b/b/#b/#g; s#a/b/#a/#g' > $D/hold-note.diff); cd /home/user/Encounters; git apply --check $D/hold-note.diff && echo "lays on $(git log -1 --format=%h)"

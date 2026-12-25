@@ -1,0 +1,211 @@
+--- a/src/faces/head.mjs
++++ b/src/faces/head.mjs
+@@ -49,12 +49,17 @@
+   const amt = (k) => k in H.D ? [H.D[k], H.D[k]] : [H.D[k + 'Left'], H.D[k + 'Right']];
+   for (const k in T) { const a = A[T[k]], id = [], d = []; if (k[0] === '+') { for (let i = 0; i < n; i++) { const z = a.getZ(i); if (z < -1e-6) { id.push(i); d.push(z); } } const [x, y] = k.slice(1).split('+').map(amt); if (id.length) pr.push({ x, y, id: Uint16Array.from(id), d: Float32Array.from(d) }); continue; }
+     if (!(k in H.D)) throw new Error('the mouth moves by ' + k + ', the face does not'); for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (x * x + y * y + z * z > 1e-12) { id.push(i); d.push(x, y, z); } } if (id.length) mv.push({ k: H.D[k], id: Uint16Array.from(id), d: Float32Array.from(d) }); }
+-  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined; return { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN) };
++  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined;
++  /* (24 Dec 2026, H-SPEED: 80,000 sums a frame for two people, half of them for a mouth nobody saw.) WORKED OUT WHEN ITS POINTS ARE ASKED FOR, and three asks only for what stands in the picture it is drawing, a mirror's or the screen's; so does whoever reads them otherwise (the motion check) */
++  const Z = { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN), raw: at.array, due: false }; Object.defineProperty(at, 'array', { get: () => { if (Z.due) hdMouthLay(Z); return Z.raw; }, set: (a) => { Z.raw = a; } }); return Z;
+ }
+ export function hdMouthSet(Z, H) {
+-  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; const a = Z.at.array, dz = Z.dz; a.set(Z.P0); dz.fill(0);
++  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; Z.due = true; Z.at.needsUpdate = true;
++}
++function hdMouthLay(Z) {
++  Z.due = false; const w = Z.last, a = Z.raw, dz = Z.dz; a.set(Z.P0); dz.fill(0);
+   for (const m of Z.mv) { const k = w[m.k]; if (!k) continue; const id = m.id, d = m.d; for (let j = 0; j < id.length; j++) { const i = id[j] * 3, q = j * 3; a[i] += d[q] * k; a[i + 1] += d[q + 1] * k; a[i + 2] += d[q + 2] * k; } }
+   for (const c of Z.pr) { const k = Math.min(1, 0.25 * (w[c.x[0]] + w[c.x[1]]) * (w[c.y[0]] + w[c.y[1]])); if (k < 1e-3) continue; const id = c.id, d = c.d; for (let j = 0; j < id.length; j++) { const z = d[j] * k; if (z < dz[id[j]]) dz[id[j]] = z; } }
+-  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i]; Z.at.needsUpdate = true;
++  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i];
+ }
+ export function hdLash(H, mesh) { const D = mesh.morphTargetDictionary, W = mesh.morphTargetInfluences, w = H.w; for (const k in D) W[D[k]] = k === 'blinkHalf' ? 4 * w[H.J.blink] * (1 - w[H.J.blink]) : w[H.D[k]] || 0; }
+--- a/src/faces/mix.mjs
++++ b/src/faces/mix.mjs
+@@ -150,7 +150,9 @@
+ const lay = (out) => { for (let i = 0; i < M; i++) out[i] = out[i] * (1 - C[i]) + V[i]; }, clear = () => { V.fill(0); C.fill(0); };
+ /* (R186, 24 Dec 2026: the stiffness at the start of every line of hers was this: a voice claims the mouth, and her own resting mouth was claimed with it, so her corners jumped 2 mm in a sixth of a second as she began and back as she ended. A resting face is not a feeling: a voice moves the lips FROM it) */
+ const RS = new Float64Array(M), layFrom = (out) => { for (let i = 0; i < M; i++) out[i] = RS[i] * C[i] + out[i] * (1 - C[i]) + V[i]; };
+-const spread = (take) => { for (let a = 0; a < NA; a++) for (const [i, k, s] of AU[AUS[a]]) { const x = s === 2 ? 0.5 * (X[0][a] + X[1][a]) : X[s][a], w = s === 2 ? 0.5 * (T[0][a] + T[1][a]) : T[s][a]; V[i] += x * k; if (take) C[i] = Math.max(C[i], take * w * Math.min(1, k * 2)); } };
++/* (24 Dec 2026, H-SPEED: this is asked twenty-eight times a frame for two faces, and taking each row apart by name made 170 KB of rubbish a frame for the collector.) The rows laid out flat once, in their own order: the same sums in the same order, to the bit */
++const RW = AUS.flatMap((n, a) => AU[n].map(([i, k, s]) => [a, i, k, s])), RA = Uint8Array.from(RW, r => r[0]), RI = Uint8Array.from(RW, r => r[1]), RK = Float64Array.from(RW, r => r[2]), RT = Uint8Array.from(RW, r => r[3]);
++const spread = (take) => { const X0 = X[0], X1 = X[1], T0 = T[0], T1 = T[1]; for (let j = 0; j < RA.length; j++) { const a = RA[j], i = RI[j], k = RK[j], s = RT[j]; V[i] += (s === 2 ? 0.5 * (X0[a] + X1[a]) : s === 1 ? X1[a] : X0[a]) * k; if (take) C[i] = Math.max(C[i], take * (s === 2 ? 0.5 * (T0[a] + T1[a]) : s === 1 ? T1[a] : T0[a]) * Math.min(1, k * 2)); } };
+ const zero = () => { for (const s of [0, 1]) { X[s].fill(0); T[s].fill(0); } };
+ const BELL = [[-1, 0.055], [-0.62, 0.14], [-0.30, 0.205], [0, 0.20], [0.30, 0.205], [0.62, 0.14], [1, 0.055]], EO = new Float64Array(M), EA = new Float64Array(M);      // (a bell in seven moments; its weights add to one)
+ const EVEN = NAMES.map((n, i) => /^(mouth|jaw).*Left$/.test(n) && I[n.slice(0, -4) + 'Right'] !== undefined && n !== 'mouthLeft' && n !== 'jawLeft' ? [i, I[n.slice(0, -4) + 'Right']] : null).filter(Boolean), ASIDE = ['mouthLeft', 'mouthRight', 'jawLeft', 'jawRight'].map(n => I[n]).filter(i => i !== undefined), SMILES = ['mouthSmileLeft', 'mouthSmileRight', 'mouthDimpleLeft', 'mouthDimpleRight', 'cheekSquintLeft', 'cheekSquintRight'].map(n => I[n]);
+@@ -159,7 +161,7 @@
+ function happens(P, E, t, SHOWS) { for (const e of E) { if (e[2] > t) break; if (t > e[4] + e[5] + 0.06) continue; for (const s of [0, 1]) { const u = t - P.late[s]; let w = window1(u, e[2], e[4], e[3], e[5]); if (w <= 0) continue; T[s][e[0]] = 1 - (1 - T[s][e[0]]) * (1 - w); const since = u - e[2] - e[3]; if (e[6] && since > 0) w *= 1 - (1 - e[7]) * step(since / (e[6] * 1.6)); if (e[8] && since > 0) w *= 1 - e[9] * wave(since / e[8]); const ln = e[10] ? (s === P.lead ? Math.max(0, -e[10]) : Math.max(0, e[10])) : 0; X[s][e[0]] = 1 - (1 - X[s][e[0]]) * (1 - Math.min(1, e[1] * SHOWS) * (1 - ln) * w); } } }
+ /* EVERYTHING FELT AT A MOMENT, over a person's own rest: the mood, the listening, the events of a line, the real brows under it. Nothing of the voice, the lids' blink or the eyes */
+ function felt(P, q, t, env, live, SHOWS, hush, out) {
+-  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
++  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (let j = 0; j < P.rest.length; j++) out[P.rest[j][0]] = P.rest[j][1];
+   /* THE SCENE'S MOOD: a slow ground, one passing into the next, breathing a third of itself; and the little that never stops in a living face */
+   clear(); zero(); let from = 0; for (let j = q.mood.length - 1; j >= 0; j--) if (t - q.mood[j].t >= (q.mood[j].secs || 2)) { from = j; break; }
+   for (let j = from; j < q.mood.length; j++) { const m = q.mood[j]; if (t < m.t) break; const w = step((t - m.t) / (m.secs || 2)); for (const s of [0, 1]) { for (let a = 0; a < NA; a++) X[s][a] *= 1 - w; for (let n = 0; n < m.p.length; n++) { const [a, v] = m.p[n]; X[s][a] += v * (m.k ?? 1) * SHOWS * w * (1 - 0.5 * (1 - 0.8 * hush) * wave((live - P.late[s]) / (m.w + 0.9 * n) + 0.37 * n + chance(n, P.seed))); } } }
+@@ -180,9 +182,9 @@
+   for (const l of q.say) { const B = l.track && l.track.bed; if (!B || (l.score && l.score.blank)) continue; const u = heard ? heard(l, t - l.t) : t - l.t; if (u < -0.2 || u > B.secs + 0.2) continue;
+     for (const s of [0, 1]) { BV.fill(0); read(B, u - P.late[s], BV); for (let j = 0; j < BV.length; j++) { const i = BEDI[j][s]; out[i] = 1 - (1 - Math.min(1, out[i])) * (1 - Math.min(0.9, BV[j] * BEDK * P.bed * SHOWS * (1 - 0.8 * hush))); } } }
+   /* a smile is as much as is theirs to show, and a mouth is even: both corners do the same thing, and nothing slides to one side */
+-  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); for (const k of ASIDE) out[k] = 0;
++  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } for (const k of ASIDE) out[k] = 0;
+   /* HELD (`hold`): everything felt so far, over their own resting face, drawn in under this person's own limit, muscle by muscle: unbroken, and nearly itself where it is small */
+-  if (P.hold > 0) { S0.fill(0); for (const [i, v] of P.rest) S0[i] = v; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
++  if (P.hold > 0) { S0.fill(0); for (let j = 0; j < P.rest.length; j++) S0[P.rest[j][0]] = P.rest[j][1]; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
+   /* THE EYES STAND OPEN (`lids`): the lid that comes down, the lid drawn up, the cheek under it and the nose beside it all take from one opening; together they may take this much of it and no more. Sleep, a blink and eyes cast down are not felt, and are laid later */
+   if (P.lids < 1) for (const L of LID) { let c = 0; for (let k = 0; k < 4; k++) c += out[L[k]] * LIDK[k]; if (c > 1e-4) { const w = P.lids * (1 - Math.exp(-c / P.lids)) / c; for (let k = 0; k < 4; k++) out[L[k]] *= w; } }
+ }
+@@ -200,7 +202,7 @@
+   for (const k of q.keep) { if (t < k.t || t > k.to + k.b) continue; const w = window1(t, k.t, k.to, k.a, k.b); clear(); for (const [i, v] of k.v) { V[i] = v * w; C[i] = w; } lay(out); }
+   if (over && over.w > 0) { clear(); for (const [i, v] of over.v) { V[i] = v * over.w; C[i] = over.w; } lay(out); }
+   /* THEY SETTLE: uneven as this person is, two against each other giving way, nothing over the top; and the lips meet where the voice shuts them, by this head's own measure */
+-  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
++  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
+   out[I.browInnerUp] = Math.max(out[I.browInnerUp], 0.5 * (out[I.browInnerUpLeft] + out[I.browInnerUpRight])); for (let i = 0; i < M; i++) out[i] = soft(out[i]);
+   /* (`mouthClose` is the share of an open jaw's gap the lips take back: a voice's own face says it for its own jaw, so 0.9 of it on a jaw this head has hardly opened drove the two lips 24 mm through one another. It is what gives way: more of it where the lips stand open and should be shut, less where they are pressed past what the voice has them) */
+   /* A MOUTH OPENS WITH ITS JAW. The voice's own model (it speaks for another face) will part the lips eleven millimetres with the jaw all but shut: on a head with real teeth that is both rows bared, a grimace. In one open moment
+--- a/src/faces/surface.mjs
++++ b/src/faces/surface.mjs
+@@ -28,8 +28,9 @@
+   const g = mesh.geometry, p = g.attributes.position, n = p.count, A = g.morphAttributes.position, D = mesh.morphTargetDictionary || {}, la = A && A['lookX' in D ? D.lookX : 8], out = new Uint8Array(n * 4), mx = new Float32Array(n), my = new Float32Array(n), k = S.k, P3 = flat(p, n, 3, Float64Array), lx = la ? flat(la, n, 1, Float64Array) : null; let top = 0;
+   for (let i = 0; i < n; i++) { const x = P3[i * 3], y = P3[i * 3 + 1]; mx[i] = S.x0 + (S.at[0] * x + S.at[1] * y + S.at[2]) * S.mm[0]; my[i] = S.y1 - (S.at[3] * x + S.at[4] * y + S.at[5]) * S.mm[1]; if (lx) { const v = lx[i] < 0 ? -lx[i] : lx[i]; if (v > top) top = v; } }
+   /* the piece's own border (the edges only one triangle has, two points at one place being one), its holes left out: whatever colours the whole skin is gone over the last 16 mm before it, as the head beyond is another piece */
+-  const key = new Map(), id = new Int32Array(n), ix = g.index; for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
+-  const E = new Float64Array(ix.count); for (let t = 0; t < ix.count; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
++  /* (24 Dec 2026, H-SPEED: of the triangles only the MODEL'S OWN: lighter lists of it may lie behind them in the same index (b_world.js CUT55), and counted too, each of their edges had another like it and half the border was lost: the skin over the neck changed by a few levels the day the lists fitted the face again) */
++  const key = new Map(), id = new Int32Array(n), ix = g.index, IN = Math.min(ix.count, (g.userData && g.userData.own) || ix.count); for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
++  const E = new Float64Array(IN); for (let t = 0; t < IN; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
+   const mm = S.mm[0] * Math.hypot(S.at[0], S.at[1]), C = 16 * k, grid = new Map(), cell = (a, b, c) => ((a + 32768) * 65536 + (b + 32768)) * 65536 + (c + 32768), seen = new Uint8Array(n);
+   const edge = (i) => { if (seen[i] || (Math.abs(mx[i]) < 38 * k && my[i] < 8 * k && my[i] > S.y[2] - 30 * k)) return; seen[i] = 1; const z = P3[i * 3 + 2] * mm, w = cell(Math.floor(mx[i] / C), Math.floor(my[i] / C), Math.floor(z / C)); let G = grid.get(w); if (!G) grid.set(w, G = []); G.push(mx[i], my[i], z); };
+   for (let e = 0; e < E.length; e++) { const q = E[e]; if ((e && E[e - 1] === q) || (e + 1 < E.length && E[e + 1] === q)) continue; edge(Math.floor(q / n)); edge(q % n); }
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1096,7 +1096,7 @@
+         const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
+         geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
+         world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
+-          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
++          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.userData = { ...s.userData, own: G.at[0].n }; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
+           CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
+         CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
+       return false; }
+@@ -4331,6 +4331,11 @@
+     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
+     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
+     for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
++    /* (v34.0, 24 Dec 2026, H-SPEED) WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine goes over the whole world, 2,300 things and as many bones, to see which has moved: the floor and the street nobody is in, and whoever is not in the scene, half of them. In a
++       film and in play a hidden place or person is passed over, and gone through as it is shown (its own numbers say what has changed since, so nothing is ever left where it stood); under the curtain, where everything is drawn once, nothing is passed over. Whoever asks where a hidden
++       thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
++    const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
++    for (const g of [g9, g12, gL, gLin]) rests(g);
+     function worldTick(cam, r) {
+       cityTick();
+       cam.getWorldPosition(_camW); pplShow(cam);
+@@ -4338,7 +4343,8 @@
+       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
+          the lens stands in is never rightly hidden: when it is, every place is put right again) */
+       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
+-      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
++      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; own.updateMatrixWorld(); }      // (v34.0: the engine went over the world before this: what it passed over is gone through as it is shown)
++      for (const P of people) if (P.group) rests(P.group);
+       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
+       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+         if (up !== upW) { upW = up;
+@@ -4352,7 +4358,7 @@
+       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+          there or gone by the order two things happened to be drawn in) */
+-      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
+       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
+       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
+--- a/tools/cutlists.mjs
++++ b/tools/cutlists.mjs
+@@ -4,16 +4,17 @@
+    are, and one small file holds every list), and carries how far it strays from the whole model: its shape and its picture together (a picture slid over the surface counts as metres slid).
+    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
+    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
+-   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
+-     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
++   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again: which nobody saw for five builds (24 Dec 2026: the two leads' heads made again in 173 to 175, 144,000
++   triangles more in every soft-focus frame). So the file keeps the sha1 of every model it was cut from, and build.py STOPS while one of them is another file now.
++     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is>, "of": { "face": [0.25, 0.1] } (a mesh by name with shares of its own) }]
+    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
+    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
+-import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
++import fs from 'node:fs'; import crypto from 'node:crypto'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+ import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+ await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+-const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
+-for (const S of spec) { const d = await io.read(S.file), rep = [];
++const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'), made = {}; let total = 0;
++for (const S of spec) { const d = await io.read(S.file), rep = []; made[S.file] = crypto.createHash('sha1').update(fs.readFileSync(S.file)).digest('hex');
+   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
+   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }
+     const p = prims[0], ia = p.getIndices(), pos = p.getAttribute('POSITION'); if (!ia || p.getMode() !== 4) continue; const I = new Uint32Array(ia.getArray()), T0 = I.length / 3; if (T0 < (S.min || 2000)) continue; if (S.only && !S.only.includes(node.getName())) continue;
+@@ -24,11 +25,11 @@
+     /* (a list for the depth alone, `shape`: only the shape counts, no picture and no light on it) */
+     const span = MS.getScale(P, 3), mpu = a2 > 1e-9 ? Math.sqrt(a3 / a2) : 0, WU = S.shape ? 0 : mpu / span, WN = S.shape ? 0 : 0.02; for (let i = 0; i < N; i++) { A[5 * i] = U[2 * i]; A[5 * i + 1] = U[2 * i + 1]; if (nor) { nor.getElement(i, n3); A.set(n3, 5 * i + 2); } }
+     const toM = S.tall ? S.tall / tallIn : 0; let prev = T0; const line = [];
+-    for (const sh of S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
++    for (const sh of (S.of && S.of[node.getName()]) || S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
+       { const [remap] = MeshoptEncoder.reorderMesh(idx, true, true), back = new Map(); for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) back.set(remap[i], i); for (let i = 0; i < idx.length; i++) idx[i] = back.get(idx[i]); }
+       const e = err * span, q = D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx)).setBuffer(buf));
+       scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0, g: S.gloss || 1 }, toM ? { w: +toM.toPrecision(5) } : {})));
+       line.push(`${n} strays ${toM ? (e * toM * 1000).toFixed(2) + ' mm' : (e * Math.max(...node.getWorldScale()) * 1000).toFixed(1) + ' mm'}`); }
+     rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
+   console.log(S.key + (S.shape ? ' (depth)' : '') + ' · ' + rep.join(' · ')); }
+-D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
++scene.setExtras({ made }); D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
+--- a/build.py
++++ b/build.py
+@@ -1502,6 +1502,14 @@
+     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
+ assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
+ 
++# THE LIGHTER LISTS ARE CUT FROM OTHER MODELS' OWN TRIANGLES (assets/w55cuts.glb: tools/cutlists.mjs). A model made again no longer fits its lists, and the game then draws it whole and says nothing: the two leads' heads were made again in builds
++# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the sha1 of each model it was cut from: one that is another file now stops the build (24 Dec 2026, H-SPEED)
++def _lists_fresh(p='assets/w55cuts.glb'):
++    b = pathlib.Path(p).read_bytes(); made = (json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['scenes'][0].get('extras') or {}).get('made') or {}
++    old = [f for f, h in made.items() if not pathlib.Path(f).exists() or hashlib.sha1(pathlib.Path(f).read_bytes()).hexdigest() != h]
++    assert made and not old, f'{p}: ' + (f'its lists were cut from another {", ".join(old)} than the one here' if old else 'it does not say what its lists were cut from') + ', so those models would be drawn whole a second time in every soft-focus frame. Cut them again: node tools/cutlists.mjs masters/v33.0/props/cuts.json ' + p
++_lists_fresh()
++
+ def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
+     assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'
+     return text.replace(old, new)
+--- a/docs/WORKFLOW.md
++++ b/docs/WORKFLOW.md
+@@ -101,6 +101,8 @@
+ 
+ **A trap of kept builds** (H-BROWSER): with `ENC_DISTLINK=1` a kept build shares each file's bytes with `assets/`. A recipe that writes INTO an old .glb, .json or sound (`open(..., 'wb')`, `cat >`) changes that file in every kept build that has it, under its old name. Write a new file beside it, then `mv` it over; never write into the old one.
+ 
++**A model made again needs its lighter lists cut again** (H-SPEED). `assets/w55cuts.glb` holds lighter lists of other files' own triangles (the street's and the lobby's things, the two leads for the soft focus). A file made again (a lead's body or face, a car) no longer fits them and is drawn whole, with no word: 144,000 triangles more in every soft-focus frame from build 173 to 197. Last of all, after the file is final: `node tools/cutlists.mjs masters/v33.0/props/cuts.json assets/w55cuts.glb` (40 s). `build.py` stops until it is done.
++
+ **Where time hides** (each was found by measuring, never by guessing): the build made 188,000 searches in python (49 s, now 1 s: one table read once); the deploy asked the live site 895 questions one after another (90 s, now 3) and laid the files one by one inside Netlify (290 s in all, now 75); the finale searched 31 bodies at every loading for a fault that is not there (8.8 s of work, now 0.26). When something is slow: time its parts first, then mend the largest.
+ 
+ ---
+--- a/docs/OPEN-ITEMS.md
++++ b/docs/OPEN-ITEMS.md
+@@ -712,3 +712,6 @@
+ - **G (24 Dec 2026, found by the faces' research): episode 4 chapter 4's films draw Amma, Mala and Ravi from their lighter bodies however near the lens comes** (Amma at 0.74 m, Mala 0.95, Ravi 0.67; 185 s of readable faces; their full
+   bodies are loaded and hidden). Its films never call the code that chooses the body (src/chapters/e4/e4c4.js: `peopleLevels` runs only in play; every later chapter calls it in films too). Against v26.5, live since that chapter's build. An
+   old chapter's fault: listed for his word, not touched (v26.12).
++- **H (24 Dec 2026, found by H-SPEED while proving the frames' cost): episode 5 chapter 4's opening film is not quite the same picture from one start to the next.** The same build beside itself on a phone's page, the same seconds,
++  eleven starts: in five of them, at 3, 10 and 20 s of the opening, 28,000 to 83,000 of the picture's 1.3 million points differ by a level or two (under a thousand of them by more), which nobody could see; and in one start the picture at
++  3 s stood at another moment of the shot (the lens 6 cm aside, a body 25 cm). So something there waits on a file or on the real clock; what it is was not looked for. An old chapter's finding: listed for his word, not touched (v26.12).
+--- a/masters/v33.0/props/cuts.json
++++ b/masters/v33.0/props/cuts.json
+@@ -10,8 +10,8 @@
+  {"key": "w52chair", "file": "assets/w52chair.glb", "shares": [0.25, 0.08], "min": 1000, "gloss": 2},
+  {"key": "w52napkin", "file": "assets/w52napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+  {"key": "e4phone", "file": "assets/e4phone.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+- {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.75, "min": 10000},
+- {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.65, "min": 10000},
++ {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.75, "min": 10000},
++ {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.65, "min": 10000},
+  {"key": "w55wires", "file": "assets/w55wires.glb", "shares": [0.5, 0.22], "only": ["w55wires_near"], "min": 3000, "gloss": 2},
+  {"key": "w55mstand", "file": "assets/w55mstand.glb", "shares": [0.5, 0.22], "only": ["w55mstand_near"], "min": 3000, "gloss": 2},
+  {"key": "w55tuk", "file": "assets/w55tuk.glb", "shares": [0.5, 0.22], "only": ["w55tuk_near"], "min": 3000, "gloss": 4},

@@ -1,0 +1,7 @@
+/* lens.js : every move of the lens between two of its keys that goes round faster than a hand gathers speed: the shot, its time, its angle, how much longer it wants to be. TRY = film */
+const [F] = String(window.__TRY).split(' '); const R = []; const V = new THREE.Vector3();
+await PLAY(F, (t) => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements; R.push([t, -e[8], -e[9], -e[10], FM5.shot, camera.fov, e[12], e[13], e[14]]); return 0; });
+const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 57.2958, out = []; let i0 = 0;
+for (let i = 1; i <= R.length; i++) if (i === R.length || R[i][4] !== R[i0][4]) { const a = R[i0], b = R[i - 1], T = b[0] - a[0]; let top = 0, at = 0, tz = 0, w = 0; for (let k = i0 + 2; k < i; k++) { const v1 = ang(R[k - 1], R[k]) * 30, v0 = ang(R[k - 2], R[k - 1]) * 30; if (Math.abs(v1 - v0) > top) { top = Math.abs(v1 - v0); at = R[k][0]; } tz = Math.max(tz, Math.abs(R[k][5] - 2 * R[k - 1][5] + R[k - 2][5]) * 30); w = Math.max(w, Math.hypot(...[6, 7, 8].map(j => R[k][j] - 2 * R[k - 1][j] + R[k - 2][j])) * 30); }
+  const A = ang(a, b); if (top > 7 || tz > 7 || w > 0.18) out.push(F + ' ' + a[0].toFixed(2) + '-' + b[0].toFixed(2) + ' ' + a[4] + ' ' + A.toFixed(0) + ' deg in ' + T.toFixed(2) + ' s | look ' + top.toFixed(1) + ' at ' + at.toFixed(2) + ' zoom ' + tz.toFixed(1) + ' (' + a[5].toFixed(0) + '>' + b[5].toFixed(0) + ') way ' + w.toFixed(2)); i0 = i; }
+return 'moves ' + F + '\n' + out.join('\n');

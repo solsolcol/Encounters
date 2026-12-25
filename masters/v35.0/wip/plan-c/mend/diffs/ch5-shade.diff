@@ -1,0 +1,17 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -1361,6 +1361,14 @@
+         maMixer.update(dt * 0.9);
+         headLook(maHead, ma, maLook, dt, w);
+       }
++      if (!LOW) shadesGo();
++    }
++    /* (v35.0) A SHADOW GOES WITH WHOEVER CASTS IT. The shadow maps are drawn on demand (v15.0, when nothing that casts one moved), and nobody asked for them as these two walk: on a desktop he came to the table and his
++       stood by the door, five metres behind him. While one of them is on the move, comes or goes, they are drawn again; standing still they cost nothing, and a phone draws none and never comes here. */
++    const SHADES = [{ g: tangki, x: 99, z: 99 }, { g: ma, x: 99, z: 99 }]; let signWas = null;
++    function shadesGo() {
++      const sign = tangProps.some(m => m.visible); if (sign !== signWas) { signWas = sign; redoShadows(); }       // (his signboard, when it leaves his hand and when it comes back)
++      for (const a of SHADES) { const x = a.g.visible ? a.g.position.x : 99, z = a.g.visible ? a.g.position.z : 99; if (Math.abs(x - a.x) + Math.abs(z - a.z) > 0.02) { a.x = x; a.z = z; redoShadows(); } }
+     }
+ 
+     function updateNotes(dt, t) {

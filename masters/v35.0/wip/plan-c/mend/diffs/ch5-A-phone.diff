@@ -1,0 +1,32 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -1973,8 +1973,12 @@
+             duck, stage, ghostOpacity, handsRoot } = api;
+     const Y_TANG = faceFrom(ATTABLE.x, ATTABLE.z, stage.tangki.position.x, stage.tangki.position.z);
+     const RISEN = { x: 1.25, y: EYE, z: 1.3 };
+-    const HALLCAM = { x: 1.15, y: EYE, z: 2.2 };
+-    const HALLIN = { x: 2.05, y: EYE, z: 3.4 };   // corridor CENTRE, half a metre in
++    /* (v35.0) on a phone the lens goes straight to the corridor's mouth, clear of him, stops there and widens: half a metre in, all a phone saw of the corridor was
++       its bare end wall, for ten seconds of what he says about it */
++    const N = narrowOf(api);
++    const HALLCAM = { x: 1.15 + 0.95 * N, y: EYE, z: 2.2 - 0.2 * N };
++    const HALLIN = { x: 2.05 + 0.05 * N, y: EYE, z: 3.4 - 0.95 * N };   // corridor CENTRE, half a metre in
++    if (N) { api.lens(18.0, 23.0, 72, 72 + 16 * N, smoothK); api.lens(30.0, 32.5, 72 + 16 * N, 72, smoothK); }
+     const Y_HALL = faceFrom(HALLCAM.x, HALLCAM.z, 2.05, stage.R.zNear + 2.2);
+ 
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+@@ -2037,11 +2041,12 @@
+        HALLCAM and, held from inside, turned half the frame into the
+        corridor's right wall at grazing angle.                            */
+     camTo(22.5, 25.5, HALLCAM, HALLIN, smoothK);
+-    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2);
++    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2) - 0.10 * N;
+     yawTo(22.5, 25.5, Y_HALL, Y_HALLIN, smoothK);
+ 
+     // 30-33.5 back to the room; a soft close
+-    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(HALLIN.x, HALLIN.z, 1.3, -0.6), smoothK);
++    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(2.05, 3.4, 1.3, -0.6), smoothK);
++    if (N) camTo(30.0, 33.0, HALLIN, { x: 2.05, y: EYE, z: 3.4 }, smoothK);      // (he turns round into the corridor and ends where he always ended: the old man, and the room behind him)
+     sfx(32.7, 'chime', 0.45);
+     sfx(34.1, 'breath', 0.5);
+     tr(34.0, 35.8, k => { duck('v5room', 0.5 + 0.5 * k); }, rawK);

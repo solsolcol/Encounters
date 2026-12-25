@@ -1,0 +1,6 @@
+#!/bin/sh
+# make.sh : ex4/next.diff (known.mjs, `big`, the ends of the check and of the desk's page) over the newest tip and, while it is not merged, over ex3/next.diff
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-tools; D=$S/ex4; R=/home/user/Encounters; cd $D; rm -rf x; mkdir -p x/a; cd $R; for f in $(git ls-files tools/filmcheck tools/lift.py | grep -v "/last\|/pass\|/baseline\|/allow"); do mkdir -p $D/x/a/$(dirname $f); git show HEAD:$f > $D/x/a/$f; done; cd $D/x; W="the tip"
+grep -q "NO LIST IS LAID" a/tools/filmcheck/filmcheck.mjs || { (cd a && git apply --unsafe-paths $S/ex3/next.diff) || exit 1; W="the guard (ex3/next.diff)"; }
+cp -r a b; python3 -I $D/edit7.py b/ || exit 1; [ -f $D/V35.0-KNOWN-SEEN.md ] && mkdir -p b/docs && cp $D/V35.0-KNOWN-SEEN.md b/docs/; for f in filmcheck known; do node --check b/tools/filmcheck/$f.mjs || exit 1; done; python3 -I -m py_compile b/tools/lift.py || exit 1; find b -name __pycache__ -type d | while read q; do rm -r "$q"; done
+git diff --no-index a b | sed 's#^diff --git a/a/#diff --git a/#; s#^diff --git a/b/#diff --git a/#; s# b/b/# b/#; s#^--- a/a/#--- a/#; s#^+++ b/b/#+++ b/#' > $D/next.diff; cat $S/ex3/next.diff $D/next.diff > $D/both.diff; echo "over $W on $(cd $R; git log -1 --format=%h): $(grep -c '^+++ ' $D/next.diff) files, $(wc -c < $D/next.diff) bytes"

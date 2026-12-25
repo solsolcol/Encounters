@@ -1,0 +1,38 @@
+# HANDOVER · H-LIGHT, the light on people and places (25 Dec 2026, 08:15 UTC; stopped because Chad's week of usage is nearly used up, R260)
+You know nothing yet: read CLAUDE.md, docs/WORKFLOW.md, then this. STATE.md beside this is the diary. Every path here is inside this folder unless it begins with the repository's own folders. Nothing below needs a rented machine except where said.
+
+## WHAT THE LANE IS FOR
+The light of the finale (chapter e5c5; its parts masters/v33.0/parts, the light on people b_worldz_people.js, the lobby b_world.js) and then the same light on people in the older chapters, e5c4 first (parts masters/v32.0/parts). A piece is ONE patch over the newest tip, checked, judged blind, then MAIN reads it whole, commits and deploys. This lane commits nothing.
+
+## FINISHED (live or committed)
+- The lobby's first piece: live in build 240, judged 9 of 9. The lobby's second piece (red velvet sofas, her hair by day, pots' shade, the door head's step, the glass's edges): committed, judged 7 of 7, in build 246. out/lobby2.diff is that patch, kept only as a record.
+
+## IN HAND 1: THE FINALE'S THIRD PIECE OF LIGHT: out/third.diff (over e2726816, sha256 90eed514b868dcdd0f743e4e1d0bc0a7ca04b34538bbd77755d50d21bdf4cf1b)
+Made by flr/lay_third.py (every change with its reason in the code's own notes) through mk_third.sh. WHAT A PLAYER SEES:
+1. Zavier's hair from behind by night is black hair with a soft band of shine, strand by strand, no flat black cut-out (ending A 40 to 42.5, 96.5 to 98.5, 103.5 to 105.5 s of the film's own clock; also the desk in ending D, 160 s).
+2. Her hair near and from in front (vision glimpse2 5.5 s, knock 27 s, mirror 28 s) shows its strands, and a soft shade stands on the forehead just under the hair line; the clerk's hair the same (ending A 183.5 s).
+3. Black trousers and a man's back in a wide shot are lit as the woman beside him is (ending C 144 s): folds seen, not cut out of black paper. A back near the lens is as it was.
+4. The loose glowing patches on the lobby's walls were painted ovals halfway up the wall, one per ceiling lamp. Each is now the arch its own lamp throws, starting under it (ending D 160, C 144, B 168 s).
+NUMBERS: table PLSTR (hair by night: lamps beyond, room's shine, strand by strand) and PLSTRL (half of it in the lobby); PLWHO.fringe of p55cheryl and p55clerk; legs' cloth floor x 1.8; PLN.wide [0.55, 3.0, 5.5]; arch opacity 0.08. Pictures were read at PLSTR p55zav [0.9,1.7,0.9] and [0.6,1.2,0.9], legs x 2.2, arch 0.10 and 0.06, clerk's fringe 0.35: all good, a little strong at the top; the numbers in the patch stand between what was seen and were NOT drawn themselves. By day nothing changes except the soft shade under her hair line and the legs' floor.
+DONE: assembles, node --check, git apply --check, no page errors on the card with the trial version. NOT DONE: the farm's check, both screens' pairs, a blind judge.
+THE NEXT COMMANDS, from the repository's folder (W = this folder):
+    bash $W/mk_third.sh                                  # makes out/third.diff again over the last commit; it stops with the line that moved if a text changed (mend flr/lay_third.py there)
+    python3 -I tools/farm/farm.py check --patch $W/out/third.diff --by H-LIGHT        # must say 4 ok
+    python3 -I tools/farm/farm.py film e5c5 glimpse2=4-6 knock=26-28 endA=40-43 endB=167-169 endC=143-145 endD=159-161 --patch $W/out/third.diff --pages phone,desk --by H-LIGHT     # leaves a judge's folder and its key under /tmp/enc-farm/films/<ask>/
+    then a blind judge on that folder (never shown the key), and out/third.diff with the verdict to MAIN.
+THE COMMIT'S WORDS: "The finale's light, third piece: hair by night strand by strand, the soft shade under a hair line, dark cloth and backs in wide shots, the lobby's lamps on its walls" / Chapters: e5c5 / Films: e5c5 / Gone, meant: the painted oval under each of the lobby's wall lamps (the lamp's own arch in its place).
+
+## IN HAND 2: E5C4'S LIGHT ON PEOPLE: out/e5c4-light.diff (over e2726816, sha256 a9e184713d1c9672e043b786d142f9bd5a942ca4a72bea479d7193d566132f67). WAITS FOR THE FINALE'S CLOSE (MAIN's order)
+What it is: src/light (index.mjs the library, lifted.mjs made from the finale by tools/light/lift.mjs), a seam in the engine (docs/SEAMS.md, row 118; ctx.lib.light), the fixture's proof, and e5c4's own table (masters/v32.0/parts/c_cast.js: LAMPS54, LIGHT54; numbers in num.json). Sources: tree/ (library and lift), lay_engine.py, lay_fixture.py, lay_e5c4.py, seams_row.md; mk_e5c4.sh makes the patch over the last commit.
+What a player sees: people under the road's lamps lit by the lamp one sees, faces no longer burnt white at the fence, hair that shines in a band, dark clothes with folds; his torch lights whom it points at in play.
+CHECKED on it: motion check on both screens nothing new, leak and chapter tests ok (GitHub asks 25070355 and 25070828). NOT CHECKED: the fixture harness's answer for this patch, what it costs a frame, a judge.
+STILL TO MEND, from the whole set drawn (numbers kept in ff/pr/face.txt and ask.txt: skin's brightness, new beside today's; the pictures are gone, mkfull.py and f1..f3.json name every moment): (a) PLAY TURNED ROUND ON THE WALK BACK (phase back, 5 s) is 3 times today's brightness: a flash on the camera, what Chad refused in R41: take the torch's part ("beam" 0.55 of road) to about 0.2 and look at phase in, 4 and 20 s (1.8 times) too; (b) ending C 12 s and D 8 s, small figures far under the tree, 3 times brighter: lower "low" (0.8) or "lit" (5.5) of road there; (c) ending C 20 s and D 21 s are a sixth of today's: look whether they are still seen; (d) all else sits within a third of today's and looked right.
+THE NEXT COMMANDS: change num.json, bash mk_e5c4.sh, git apply --check, farm check and "harness fixture leak chapter blink" with --patch, "film e5c4 ..." pairs, a judge.
+TWO THINGS THAT MOVED: tools/light/lift.mjs stops at PLFLOOR (the shade under their feet reads differently in the finale since build 24x): the standing lifted.mjs works as it is; to lift again, take the new text into its PLFLOOR row. When the third piece above is in, uPlHb is three numbers, not two (index.mjs sets U.hb, lift.mjs reads "uniform vec2 uPlHb"): set the third to 0 there, or to 0.9 for hair by night strand by strand. Patches of L-CAM, E5C4-MOVE and F-CAST touch the same chapter: make this patch after theirs.
+
+## TRIED, NOT WORTH IT
+Hair: the room's shine more than doubled looks wet, times five silver. Arches at 0.4 are floodlights. The cloth's floor raised on the whole body greys his black shirt: legs only. A torch worked out point by point inside films brings the flash look back: whole body there. On GitHub's machines a page with three films or more dies of memory: one film a page (25 pictures take 12 to 22 minutes).
+
+## HOW TRIAL PICTURES WERE MADE (settings beside each other)
+python3 -I flr/lay_third.py <parts folder or the assembled chapter .js> lab  makes a version whose numbers a page can change (window.__S); th5a.json to th5c.json are lists of moments and settings; seelab.mjs <chapter> <list> <out> draws them (DESK=1 the desktop; CHFILE=<the lab chapter>, ENC_DIST=<a build>): on a rented card, or farm.py ask with --with seelab.mjs,<list>. The card's page plays ending A in the way that is 4 seconds longer: its 45 s is the film's 41 s. grid.py and sheet3.py lay settings side by side; mkjudge.py makes a judge's folder. flr/q6.js, q9.js, q10.js ask the films (tools/filmcheck/ask.mjs) in which seconds a head is seen from behind or near.
+NO TEXT, NOT KEPT: judge-lobby2 (pictures, verdict given), th1 (trial pictures): made again by the lines above.

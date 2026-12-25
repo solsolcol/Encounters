@@ -1,0 +1,37 @@
+{
+ "key": "ch5",
+ "out": "src/chapters/ch5.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "world.js",
+  "light.js",
+  "world_things.js",
+  "cast.js",
+  "play.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "world.js": [
+   "  /* ====================================================================== */",
+   "  /* THE WORLD                                                              */"
+  ],
+  "light.js": "    /* ------------------------------------------------------------ lighting */",
+  "world_things.js": "    /* ------------------------------------------------------ dining set --- */",
+  "cast.js": [
+   "    /* ================================================================== */",
+   "    /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */"
+  ],
+  "play.js": "    /* ------------------------------------------------------- dust and motes */",
+  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
+  "films.js": [
+   "  /* ====================================================================== */",
+   "  /* THE SCENES                                                             */"
+  ],
+  "endings.js": "  /* ------------------------------------------- A · SEEK EXPERIENCED GUIDANCE",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch5 = Object.assign(DATA, {"
+ }
+}

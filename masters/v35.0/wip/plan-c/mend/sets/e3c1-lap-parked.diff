@@ -1,0 +1,88 @@
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -2385,6 +2385,64 @@
+       }).catch(err => { console.warn(key + ' failed to load', err); ctx.loadFail && ctx.loadFail(key, err); rig.ready = true; });
+       return rig;
+     }
++    /* (v35.0) HIS HANDS LIE ON HIS KNEES, NOT IN THEM. The take he waits in was made on a slimmer body: in his wide trousers both hands hung inside the thighs, their middle 5 to 20 cm under
++       the cloth (measured on his own skin), and the fingertips came out through it. While that take plays, a hand that hangs lower than the top of its knee is brought onto it by the
++       shoulder and the elbow, the elbow close to his side, and laid flat over it: that asks a straighter wrist than the take's (10 degrees, where it bends the two back by 33 and 18); no finger is
++       touched. The right one leaves the knee as he speaks with it, as the take has it, and its elbow, which went into the other thigh as he leans, stands out beside it. `at`: where the wrist
++       rests, from the knee's joint, and `q`: how the hand lies there, both in his own axes: found on his own skin and cloth (a hundredth of the hand goes in deeper than 4 mm as he sits, 13 as he leans; the thumb lies under the edge of his sash).
++       `lies`: of the hand he speaks with, how much of it lies on the knee at each moment of the take; the rest is the take's own. */
++    const ramp01 = (x, w) => { const k = Math.min(1, Math.max(0, x / w)); return k * k * (3 - 2 * k); };
++    const KNEES = { Left: { at: [-0.053, 0.136, 0.041], q: [0.5579, -0.4809, -0.6670, 0.1121], palm: [-0.0659, -0.4536, 0.1367, 0.8782], mid: [0.039, 0.100, -0.020] }, Right: { at: [0.069, 0.118, 0.031], q: [-0.5198, -0.4906, -0.6873, -0.1289], palm: [-0.0610, 0.4491, -0.1377, 0.8807], mid: [-0.040, 0.110, -0.014], lies: t => t > 5 ? ramp01(t - 8.25, 0.72) : 1 - ramp01(t - 1.10, 0.40) } }, ELBOW_OUT = 45;
++    const _kA = new THREE.Vector3(), _kE = new THREE.Vector3(), _kH = new THREE.Vector3(), _kT = new THREE.Vector3(), _kX = new THREE.Vector3(), _kP = new THREE.Vector3(), _kO = new THREE.Vector3(), _kD = new THREE.Vector3(),
++          _kG = new THREE.Quaternion(), _kQ = new THREE.Quaternion(), _kR = new THREE.Quaternion(), _kS = new THREE.Quaternion(), _k1 = new THREE.Vector3(1, 1, 1);
++    /* THE SHADE UNDER THEM: on a phone nothing casts one, and without it they lay over the picture, not on him. Each hand is a flat (`palm`: how it lies in the hand's own bone, x across, y to the
++       fingertips, z out of its back; `mid`: its middle there, in metres). From every point of his own cloth one looks up toward the lamp: where the flat stands in the way the cloth is darker,
++       with a close edge where the hand touches it, wider and fainter the further it is off, and none from 17 cm. */
++    const HANDS = { value: [new THREE.Matrix4().makeTranslation(0, 9, 0), new THREE.Matrix4().makeTranslation(0, 9, 0)] };
++    function handShade(r) {
++      const seen = new Set(); r.model.traverse(o => { if (o.isSkinnedMesh) for (const m of [].concat(o.material)) seen.add(m); });
++      for (const m of seen) {
++        const was = m.onBeforeCompile;
++        m.onBeforeCompile = function (sh, rr) {
++          was.call(this, sh, rr); sh.uniforms.uHands = HANDS;
++          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vHandAt;').replace('#include <project_vertex>', '#include <project_vertex>\nvHandAt = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
++varying vec3 vHandAt; uniform mat4 uHands[2];
++float handDark(mat4 H) { vec3 q = (H * vec4(vHandAt, 1.0)).xyz, u = mat3(H) * vec3(0.0, 0.94, 0.34); float t = -q.z / max(u.z, 0.25); vec2 h = abs(q.xy + u.xy * t) - vec2(0.038, 0.088); float off = length(max(h, 0.0)) + min(max(h.x, h.y), 0.0), soft = 0.014 + 0.34 * max(t, 0.0); return (1.0 - smoothstep(-soft, soft, off)) * smoothstep(-0.006, 0.006, t) * (1.0 - smoothstep(0.03, 0.17, t)); }`)
++            .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= 1.0 - 0.55 * max(handDark(uHands[0]), handDark(uHands[1]));');
++        };
++        m.customProgramCacheKey = () => 'e3hands'; m.needsUpdate = true;
++      }
++    }
++    function armsFind(r) {
++      const bone = (n) => { let b = null; r.model.traverse(o => { if (!b && o.isBone && o.name.replace(/_\d+$/, '').endsWith(n)) b = o; }); return b; };
++      const L = ['Left', 'Right'].map(sd => ({ ...KNEES[sd], side: sd === 'Left' ? 1 : -1, sh: bone(sd + 'Arm'), el: bone(sd + 'ForeArm'), hd: bone(sd + 'Hand'), kn: bone(sd + 'Leg'), was: [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()], on: false }));
++      if (L.every(a => a.sh && a.el && a.hd && a.kn)) { r.arms = L; handShade(r); }
++    }
++    const boneTurn = (b, qWorld) => { b.parent.getWorldQuaternion(_kS); b.quaternion.copy(_kS.invert().multiply(qWorld)); b.updateWorldMatrix(false, true); };
++    function armsOff(r) { if (r.arms) for (const a of r.arms) if (a.on) { a.sh.quaternion.copy(a.was[0]); a.el.quaternion.copy(a.was[1]); a.hd.quaternion.copy(a.was[2]); a.on = false; } }
++    function armsOn(r) {
++      if (!r.arms) return;
++      const act = r.acts[AJ_REST], w = act && act.isRunning() ? act.getEffectiveWeight() : 0; r.group.getWorldQuaternion(_kG);
++      r.arms.forEach((a, i) => {
++        if (w > 0.004) armOn(a, act.time, w);
++        a.hd.getWorldQuaternion(_kR).multiply(_kS.fromArray(a.palm)); a.hd.getWorldPosition(_kH).add(_kX.fromArray(a.mid).applyQuaternion(_kR)); HANDS.value[i].compose(_kH, _kR, _k1).invert();
++      });
++    }
++    function armOn(a, t, w) {
++      a.sh.getWorldPosition(_kA); a.el.getWorldPosition(_kE); a.hd.getWorldPosition(_kH); a.kn.getWorldPosition(_kT);
++      const deep = ramp01(_kT.y + 0.10 - _kE.y, 0.10) * w, k = (a.lies ? a.lies(t) : 1) * w; if (k < 0.002 && deep < 0.002) return;
++      _kT.add(_kX.fromArray(a.at).applyQuaternion(_kG)); const A = _kE.distanceTo(_kA), B = _kH.distanceTo(_kE); _kT.lerpVectors(_kH, _kT, k); _kT.y += 0.3 * k * (1 - k);   // coming down onto the knee or leaving it, it goes over the cloth, not through it
++      _kX.subVectors(_kT, _kA); const d = Math.max(Math.abs(A - B) * 1.001, Math.min((A + B) * 0.999, _kX.length())); _kX.normalize(); _kT.copy(_kA).addScaledVector(_kX, d);
++      _kP.subVectors(_kE, _kA); _kP.addScaledVector(_kX, -_kP.dot(_kX)); if (_kP.lengthSq() < 1e-8) return; _kP.normalize();   // which way the elbow points
++      _kO.set(a.side, 0, 0).applyQuaternion(_kG); _kO.addScaledVector(_kX, -_kO.dot(_kX)).addScaledVector(_kP, -_kO.dot(_kP)).normalize(); const out = ELBOW_OUT * deep * Math.PI / 180; _kP.multiplyScalar(Math.cos(out)).addScaledVector(_kO, Math.sin(out));
++      a.was[0].copy(a.sh.quaternion); a.was[1].copy(a.el.quaternion); a.was[2].copy(a.hd.quaternion); a.on = true; a.hd.getWorldQuaternion(_kQ);
++      const c = (A * A + d * d - B * B) / (2 * A * d), s = Math.sqrt(Math.max(0, 1 - c * c));
++      _kD.copy(_kX).multiplyScalar(c).addScaledVector(_kP, s); a.sh.getWorldQuaternion(_kR); _kO.subVectors(_kE, _kA).normalize(); boneTurn(a.sh, _kR.premultiply(_kS.setFromUnitVectors(_kO, _kD)));
++      a.el.getWorldPosition(_kE); a.hd.getWorldPosition(_kH); a.el.getWorldQuaternion(_kR); _kO.subVectors(_kH, _kE).normalize(); _kD.subVectors(_kT, _kE).normalize();
++      boneTurn(a.el, _kR.premultiply(_kS.setFromUnitVectors(_kO, _kD)));
++      _kR.fromArray(a.q).premultiply(_kG); boneTurn(a.hd, _kQ.slerp(_kR, k));
++    }
+     /* THE HEAD, and why it is put back before the mixer runs: three.js's
+        PropertyMixer writes a bone only when the value differs from the one it
+        saved, so on a frame where a take holds the head still the mixer leaves
+@@ -2468,7 +2526,7 @@
+     const ajarn = mkRig('ajarn', { x: AJ.x, y: DAIS_TOP + AJ_RISE, z: AJ.z, ry: 0, height: 1.68,
+                                    sizeOn: 'Walking', sizeAt: 0, idle: AJ_WORK, seated: true,
+                                    then: (r) => {
+-                                     seatOnSkin(r, ajSeat, [AJ_WORK, AJ_BLESS, AJ_REST], () => r.play(AJ_WORK, 1, 0));
++                                     seatOnSkin(r, ajSeat, [AJ_WORK, AJ_BLESS, AJ_REST], () => r.play(AJ_WORK, 1, 0)); armsFind(r);
+                                      r.model.traverse(o => { if (o.isBone && /RightHand(_\d+)?$/.test(o.name) && !r.hand) r.hand = o;
+                                                              if (o.isBone && /RightHandMiddle\d/.test(o.name) && !r.tip) r.tip = o; });
+                                    } });
+@@ -3927,9 +3985,9 @@
+       // the mixers run in every state (v5.19): a cutscene owns the poses, never the clocks
+       for (const r of [ajarn, other, auntie, assistant, monk]) {
+         if (!r.mixer || !r.group.visible) continue;
+-        headPre(r); if (r === monk) monkArmPre();
++        headPre(r); if (r === monk) monkArmPre(); armsOff(r);
+         r.mixer.update(dt); rootComp(r); r.model && r.model.updateMatrixWorld(true);
+-        headPost(r, wdt); if (r === monk) monkArmPost(wdt);
++        headPost(r, wdt); if (r === monk) monkArmPost(wdt); armsOn(r);
+       }
+       lifeTick(t, wdt);
+       mixBeds(wdt);

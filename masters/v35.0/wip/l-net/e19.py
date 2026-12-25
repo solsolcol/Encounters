@@ -1,0 +1,37 @@
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a[:90],s.count(a)); s=s.replace(a,b)
+rep("""     node tools/net/net.mjs write [keys] [--build <dir> | --tree]      steps them and keeps what they do: tools/net/<key>.json.gz
+     node tools/net/net.mjs twice [keys]                               steps each twice and holds the two against one another: they must be the same
+""","""     node tools/net/net.mjs write [keys] [--build <dir> | --tree] [--open "<why>"]      steps them and keeps what they do: tools/net/<key>.json.gz (--open: a chapter still being made; it is not held until it is written again without that word)
+     node tools/net/net.mjs against [keys] [--from <dir or address>]   holds this build against another one, the live site if none is named: what a change to the engine does to a chapter still being made
+     node tools/net/net.mjs twice [keys]                               steps each twice and holds the two against one another: they must be the same
+""")
+rep("(WHAT is in a chapter; this is HOW it goes from moment to moment). */","(WHAT is in a chapter; this is HOW it goes from moment to moment).\n   What is meant lies in tools/net/allow/<key>-<n>.json and is read by itself (--allow <file>: another; --allow none: none); `write` lays the lists it has made good in allow/done. */")
+rep("'on', 'mins']), names = []","'on', 'mins', 'from', 'open']), names = []")
+rep("if (!['check', 'write', 'twice', 'diff', 'farm'].includes(verb))","if (!['check', 'write', 'twice', 'against', 'diff', 'farm', 'lots'].includes(verb))")
+rep("  if (verb === 'farm') { const LOT = [['e5c5'], ['e4c3'], ['e4c5'], ['e5c4'], ['e5c1'], ['e5c2'], ['e5c3', 'ch1'], ['e4c4', 'ch2'], ['e4c2', 'ch3'], ['e4c1', 'ch4'], ['e3c3', 'ch5'], ['e3c4', 'e3c5'], ['e2c1', 'e2c2'], ['e3c1', 'e3c2'], ['e2c3', 'e2c4', 'e2c5']].map(g => g.filter(k => keys.includes(k))).filter(g => g.length), al = opt('allow') ? opt('allow').split(',') : [], J = LOT.flatMap(g => ['net ' + g.join(' '), `node tools/net/net.mjs check ${g.join(' ')}","""  const STAMPS = path.join(KEPT, 'stamps.json'), stamps = () => { try { return JSON.parse(fs.readFileSync(STAMPS, 'utf8')); } catch { return {}; } }, stampOf = stamps(), being = (k) => (stampOf[k] || {}).open;
+  /* the chapters in lots of about the same time, a machine each; `lots`: those a build's own suite holds (tools/farm/farm.py asks) */
+  const LOT = [['e5c5'], ['e4c3'], ['e4c5'], ['e5c4'], ['e5c1'], ['e5c2'], ['e5c3', 'ch1'], ['e4c4', 'ch2'], ['e4c2', 'ch3'], ['e4c1', 'ch4'], ['e3c3', 'ch5'], ['e3c4', 'e3c5'], ['e2c1', 'e2c2'], ['e3c1', 'e3c2'], ['e2c3', 'e2c4', 'e2c5']].map(g => g.filter(k => keys.includes(k) && (verb !== 'lots' || !being(k)))).filter(g => g.length); if (verb === 'lots') { console.log(JSON.stringify(LOT)); process.exit(0); }
+  if (verb === 'farm') { const al = opt('allow') && opt('allow') !== 'none' ? opt('allow').split(',') : [], J = LOT.flatMap(g => ['net ' + g.join(' '), `node tools/net/net.mjs ${g.some(being) ? 'against' : 'check'} ${g.join(' ')}${opt('allow') === 'none' ? ' --allow none' : ''}""")
+rep("""  const RULES = opt('allow') ? opt('allow').split(',').flatMap(f => {""","""  const LISTS = path.join(HERE, 'allow'), lists = (ks) => fs.existsSync(LISTS) ? fs.readdirSync(LISTS).filter(f => /^\\w+-.*\\.json$/.test(f) && ks.includes(f.split('-')[0])).map(f => path.join(LISTS, f)) : [];
+  const RULES = !['check', 'against'].includes(verb) || opt('allow') === 'none' ? [] : (opt('allow') ? opt('allow').split(',') : lists(keys)).flatMap(f => {""")
+rep("{ console.error(`${f}: a line without its chapter, its kind or its reason: ${JSON.stringify(r)}`); process.exit(2); } return L; }) : [];","{ console.error(`${f}: a line without its chapter, its kind or its reason: ${JSON.stringify(r)}`); process.exit(2); } return L; });")
+rep("step = (key, to, extra = []) => new Promise(","step = (key, to, extra = [], dist = DIST) => new Promise(")
+rep("env: { ...process.env, ENC_DIST: DIST, ENC_ROOT: ROOT, NET_PAGE: PAGE }","env: { ...process.env, ENC_DIST: dist, ENC_ROOT: ROOT, NET_PAGE: PAGE }")
+rep(", STAMPS = path.join(KEPT, 'stamps.json'), stamps = () => { try { return JSON.parse(fs.readFileSync(STAMPS, 'utf8')); } catch { return {}; } }, stampOf = stamps(), untouched = ",", untouched = ")
+rep("T[key] = { build, mark: mark(K) };","T[key] = { build, mark: mark(K), ...(opt('open') ? { open: opt('open') } : verb !== 'write' && (T[key] || {}).open ? { open: T[key].open } : {}) };")
+rep("  /* a chapter stepped as it was kept:","""  /* the other build, for `against`: a folder, or a site; of a site only what this build has not (a chapter's script, a picture) is fetched */
+  const LIVE = 'https://masterz-encounters-game.netlify.app', bring = async (from) => { if (fs.existsSync(path.join(from, 'index.html'))) return path.resolve(from); const to = path.join(TMP, 'other'), as = path.join(to, 'assets'); fs.mkdirSync(as, { recursive: true }); const get = async (u) => { for (let i = 0; ; i++) try { const r = await fetch(from + u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return Buffer.from(await r.arrayBuffer()); } catch (e) { if (i > 3) throw e; await new Promise(ok => setTimeout(ok, 800 << i)); } }, h = await get('/index.html'); fs.writeFileSync(path.join(to, 'index.html'), h);
+    const N = new Set([...h.toString().matchAll(/[\\w-]+\\.[0-9a-f]{10}\\.js/g)].map(m => m[0])); for (const n of N) fs.writeFileSync(path.join(as, n), await get('/assets/' + n)); for (const n of [...N]) for (const m of fs.readFileSync(path.join(as, n), 'utf8').matchAll(/[A-Za-z0-9+\\/=]{400,}/g)) for (const q of Buffer.from(m[0], 'base64').toString('utf8').matchAll(/[\\w-]+\\.[0-9a-f]{10}\\.\\w+/g)) N.add(q[0]);
+    const L = [...N].filter(n => !fs.existsSync(path.join(as, n))); let got = 0; await Promise.all(Array.from({ length: 12 }, async () => { for (let n; (n = L.pop());) { const o = path.join(DIST, 'assets', n); if (fs.existsSync(o)) { try { fs.linkSync(o, path.join(as, n)); } catch { fs.copyFileSync(o, path.join(as, n)); } } else { fs.writeFileSync(path.join(as, n), await get('/assets/' + n)); got++; } } })); console.log(`against ${from}, build ${(/build (\\d+)/.exec(h.toString()) || [])[1] || '?'}: ${N.size} files, ${got} of them fetched`); return to; }, OTHER = verb === 'against' ? await bring(opt('from', LIVE)) : DIST;
+  /* a chapter stepped as it was kept:""")
+rep("const go = async (key, alone, tag) => {","const go = async (key, alone, tag, dist = DIST) => {")
+rep("step(key, f, alone.length ? ['--skip', alone.join(',')] : [])","step(key, f, alone.length ? ['--skip', alone.join(',')] : [], dist)")
+rep("is(l) ? step(key, P[i], ['--only', l]) : null","is(l) ? step(key, P[i], ['--only', l], dist) : null")
+rep("fs.renameSync(to + '.new', to); setStamp(","fs.renameSync(to + '.new', to); if (!opt('to')) for (const f of lists([key])) { fs.mkdirSync(path.join(LISTS, 'done'), { recursive: true }); fs.renameSync(f, path.join(LISTS, 'done', path.basename(f, '.json') + `-${K.build}.json`)); } setStamp(")
+rep("if (verb === 'check' && !fs.existsSync(kept))","if (verb === 'check' && being(key) && !names.length) { console.log(`${key} is still being made (${being(key)}): not held; net.mjs against ${key} holds it against the live build`); continue; } if (verb === 'check' && !fs.existsSync(kept))")
+rep("a = await go(key, [], 'a'); if","a = await go(key, [], 'a', OTHER); if")
+open(p,'w',encoding='utf-8').write(s); print('ok')

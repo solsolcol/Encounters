@@ -1,0 +1,279 @@
+diff --git a/masters/up/e2c3/parts/cast.js b/masters/up/e2c3/parts/cast.js
+index 5963ca6..4703410 100644
+--- a/masters/up/e2c3/parts/cast.js
++++ b/masters/up/e2c3/parts/cast.js
+@@ -117,6 +117,24 @@
+        (Mixamo keeps a sleeper's hips at standing height), so `lift` brings
+        the back down onto the litter; a body sinks a little into leaf litter
+        (the v9.3 law), which is where the last few centimetres go. */
++    /* (v35.0) A REAL FIELD PACK ON EACH BANK. A plain block stood for it, and in ending C it stands at his friend's elbow for twenty seconds. This is the pack off the men's own
++       backs: the triangles of his own model behind the shoulders, with their paint, laid down along the bank on its straps. Nothing is downloaded for it, its points are the
++       model's own, and the block stays if the model never lands. */
++    loadGltf('fbosling').then(gltf => {
++      if (!alive) return;
++      let man = null; gltf.scene.traverse(o => { if (o.isMesh && !man) man = o; });
++      const src = man && man.geometry, P = src && src.attributes.position, I = src && src.index; if (!P || !I) return;
++      const his = (i) => P.getZ(i) < -0.1207 && P.getY(i) > 0.035 && P.getY(i) < 0.759 && Math.abs(P.getX(i)) < 0.247, on = [];      // the model runs from -1 to 1 over his 1.74 m: a box behind the back
++      for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2); if (his(a) && his(b) && his(c)) on.push(a, b, c); }
++      if (on.length < 9000) { console.warn('e2c3: the field pack was not found on the soldier'); return; }
++      const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']) if (src.attributes[k]) geo.setAttribute(k, src.attributes[k]);
++      geo.setIndex(on); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.397, -0.23), 0.5);
++      const down = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));      // his height along the bank, his back on the ground
++      packs.forEach((block, i) => {
++        const at = new THREE.Group(), m = new THREE.Mesh(geo, man.material); at.position.set(0.55, 0.19, 0.49); at.rotation.set(0.18, (hash(i, 71) - 0.5) * 0.5, 0);
++        m.scale.setScalar(0.87); m.quaternion.copy(down); m.position.set(-0.345, -0.125, 0); m.castShadow = !LOW; m.receiveShadow = true; at.add(m); block.parent.add(at); block.visible = false;
++      });
++    }).catch(() => {});
+     const lie = mkRig('fbosling', { x: LIE1.x, z: LIE1.z, ry: LIE1.ry, height: 1.74, idle: 'Sleep_Normally', rate: 0.8, lift: -0.58 });   // measured: at −0.80 the field pack under his back went 0.255 m into the litter; he lies ON it
+ 
+     /* THE RUNNER — the same figure as the man in the shower, the tenth man and
+diff --git a/masters/up/e2c3/parts/endings.js b/masters/up/e2c3/parts/endings.js
+index 9532442..a7ccd2e 100644
+--- a/masters/up/e2c3/parts/endings.js
++++ b/masters/up/e2c3/parts/endings.js
+@@ -22,7 +22,7 @@
+     step(0, () => { handsRoot.visible = false; if (kit && kit.torchOn) kit.torchOn(true); if (kit && kit.hurt) { kit.hurt(null); kit.root(false); } });
+     /* the turn: slow off the mark, then the whip */
+     yawTo(0.25, 1.35, s.yawRot, Y1, k => k * k * (3 - 2 * k));
+-    pitchTo(0.25, 1.35, s.pitchX, -0.58, smoothK);
++    pitchTo(0.25, 1.35, s.pitchX, -0.50, smoothK);      // (v35.0: from -0.58, as far as his head needs: the man at the red lamp stood headless under the bar for seven seconds)
+     step(RUN_T0, () => {
+       const g = stage.runner;
+       g.group.position.set(AT.x, 0, AT.z);
+diff --git a/masters/up/e2c3/parts/world.js b/masters/up/e2c3/parts/world.js
+index 8c90bd0..a11fe20 100644
+--- a/masters/up/e2c3/parts/world.js
++++ b/masters/up/e2c3/parts/world.js
+@@ -52,6 +52,27 @@
+         cx.save(); cx.translate(x, y); cx.rotate(a); cx.beginPath(); cx.ellipse(0, 0, r, r * 0.45, 0, 0, 7); cx.fill(); cx.restore();
+       }
+     }, [14, 14]));
++    /* (v35.0) THE FLOOR HE LOOKS DOWN AT. One sheet of 512 points lay over eight and a half metres of it: a leaf was as long as his forearm, soft as smoke, and cut off along a
++       straight line wherever two sheets met. The same earth and the same leaves (a hand of browns, one green in ten) at their own size, 5 to 14 cm: a sheet over three metres,
++       leaf on leaf with its rib and the shade it throws, and one that runs over the sheet's edge goes on at the other side. (The heaps, the film's far ground and the pressed
++       patch keep the old sheet.) */
++    const floorTex = mt(paint(1024, (cx, S) => {
++      cx.fillStyle = '#14110d'; cx.fillRect(0, 0, S, S);
++      const leaf = (x, y, r, w, a, bend) => { cx.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), x, y); cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, -w * (1 + bend), r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - bend), -r, 0); };
++      for (let i = 0; i < 2700; i++) {
++        const X = hash(i, 11) * S, Y = hash(i, 12) * S, r = 9 + hash(i, 13) * 15, w = r * (0.44 + hash(i, 14) * 0.34), a = hash(i, 15) * Math.PI * 2, b = (hash(i, 16) - 0.5) * 0.7, g = hash(i, 17), up = 0.55 + 0.45 * i / 2700;
++        const tone = g < 0.1 ? [44 + g * 160, 66 + g * 110, 28] : [40 + g * 44, 29 + g * 30, 15 + g * 13], c = (k) => `rgb(${tone.map(v => Math.round(v * k)).join(',')})`;
++        for (let dx = 0; dx <= 1; dx++) for (let dy = 0; dy <= 1; dy++) {
++          const x = X + (dx ? (X < S / 2 ? S : -S) : 0), y = Y + (dy ? (Y < S / 2 ? S : -S) : 0); if (x < -26 || x > S + 26 || y < -26 || y > S + 26) continue;
++          leaf(x + 2.2, y + 2.8, r, w, a, b); cx.fillStyle = 'rgba(6,5,3,0.5)'; cx.fill();                       // the shade it throws on the ones under it
++          leaf(x, y, r, w, a, b); cx.fillStyle = c(up); cx.fill();
++          cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - b), r, 0); cx.quadraticCurveTo(0, b * w * -0.5, -r, 0); cx.fillStyle = 'rgba(0,0,0,0.20)'; cx.fill();      // the half that turns away
++          cx.beginPath(); cx.moveTo(-r * 1.12, 0); cx.quadraticCurveTo(0, -b * w * 0.5, r * 0.86, 0); cx.strokeStyle = c(up * 1.35); cx.lineWidth = 0.9; cx.stroke();                        // its rib and its stalk
++        }
++      }
++      cx.setTransform(1, 0, 0, 1, 0, 0);
++    }, [38, 38]));
++    floorTex.anisotropy = 8;
+     // a fern card: fronds on transparent, drawn from the base
+     const fernTex = mt(paint(256, (cx, S) => {
+       cx.clearRect(0, 0, S, S);
+@@ -84,7 +105,7 @@
+     };
+ 
+     /* --------------------------------------------------------- the ground */
+-    const matLitter = nfm({ map: litterTex, color: 0x9a8a6a, roughness: 1 });
++    const matLitter = nfm({ map: floorTex, color: 0x9a8a6a, roughness: 1 });
+     const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), matLitter);
+     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+     const matMud = nfm({ color: 0x0f0c08, roughness: 1 });
+@@ -96,13 +117,14 @@
+        shellscrape they digged"): a dark rectangle where the earth is gone,
+        the spoil heaped on the outer lip, a pack and a rifle on it. Each lies
+        tangent to the ring, outboard of its man. */
++    const packs = [];
+     for (const s of SCRAPES) {
+       const dx = s.x - CENTRE.x, dz = s.z - CENTRE.z, d = Math.hypot(dx, dz) || 1;
+       const ox = dx / d, oz = dz / d;                    // outward
+       const g = new THREE.Group(); g.position.set(s.x + ox * 0.95, 0, s.z + oz * 0.95); g.rotation.y = Math.atan2(ox, oz); world.add(g);
+       const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.62), matMud); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; g.add(hole);
+       const spoil = box(1.9, 0.20, 0.38, 0, 0.10, 0.48, matSpoil, g); spoil.rotation.x = 0.18;
+-      box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g);
++      packs.push(box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g));
+       const rifle = box(0.9, 0.05, 0.06, -0.35, 0.24, 0.50, matRifle, g); rifle.rotation.y = 0.12;
+     }
+ 
+diff --git a/src/chapters/e2/e2c3.js b/src/chapters/e2/e2c3.js
+index 010464f..8a23178 100644
+--- a/src/chapters/e2/e2c3.js
++++ b/src/chapters/e2/e2c3.js
+@@ -187,6 +187,27 @@
+         cx.save(); cx.translate(x, y); cx.rotate(a); cx.beginPath(); cx.ellipse(0, 0, r, r * 0.45, 0, 0, 7); cx.fill(); cx.restore();
+       }
+     }, [14, 14]));
++    /* (v35.0) THE FLOOR HE LOOKS DOWN AT. One sheet of 512 points lay over eight and a half metres of it: a leaf was as long as his forearm, soft as smoke, and cut off along a
++       straight line wherever two sheets met. The same earth and the same leaves (a hand of browns, one green in ten) at their own size, 5 to 14 cm: a sheet over three metres,
++       leaf on leaf with its rib and the shade it throws, and one that runs over the sheet's edge goes on at the other side. (The heaps, the film's far ground and the pressed
++       patch keep the old sheet.) */
++    const floorTex = mt(paint(1024, (cx, S) => {
++      cx.fillStyle = '#14110d'; cx.fillRect(0, 0, S, S);
++      const leaf = (x, y, r, w, a, bend) => { cx.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), x, y); cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, -w * (1 + bend), r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - bend), -r, 0); };
++      for (let i = 0; i < 2700; i++) {
++        const X = hash(i, 11) * S, Y = hash(i, 12) * S, r = 9 + hash(i, 13) * 15, w = r * (0.44 + hash(i, 14) * 0.34), a = hash(i, 15) * Math.PI * 2, b = (hash(i, 16) - 0.5) * 0.7, g = hash(i, 17), up = 0.55 + 0.45 * i / 2700;
++        const tone = g < 0.1 ? [44 + g * 160, 66 + g * 110, 28] : [40 + g * 44, 29 + g * 30, 15 + g * 13], c = (k) => `rgb(${tone.map(v => Math.round(v * k)).join(',')})`;
++        for (let dx = 0; dx <= 1; dx++) for (let dy = 0; dy <= 1; dy++) {
++          const x = X + (dx ? (X < S / 2 ? S : -S) : 0), y = Y + (dy ? (Y < S / 2 ? S : -S) : 0); if (x < -26 || x > S + 26 || y < -26 || y > S + 26) continue;
++          leaf(x + 2.2, y + 2.8, r, w, a, b); cx.fillStyle = 'rgba(6,5,3,0.5)'; cx.fill();                       // the shade it throws on the ones under it
++          leaf(x, y, r, w, a, b); cx.fillStyle = c(up); cx.fill();
++          cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - b), r, 0); cx.quadraticCurveTo(0, b * w * -0.5, -r, 0); cx.fillStyle = 'rgba(0,0,0,0.20)'; cx.fill();      // the half that turns away
++          cx.beginPath(); cx.moveTo(-r * 1.12, 0); cx.quadraticCurveTo(0, -b * w * 0.5, r * 0.86, 0); cx.strokeStyle = c(up * 1.35); cx.lineWidth = 0.9; cx.stroke();                        // its rib and its stalk
++        }
++      }
++      cx.setTransform(1, 0, 0, 1, 0, 0);
++    }, [38, 38]));
++    floorTex.anisotropy = 8;
+     // a fern card: fronds on transparent, drawn from the base
+     const fernTex = mt(paint(256, (cx, S) => {
+       cx.clearRect(0, 0, S, S);
+@@ -219,7 +240,7 @@
+     };
+ 
+     /* --------------------------------------------------------- the ground */
+-    const matLitter = nfm({ map: litterTex, color: 0x9a8a6a, roughness: 1 });
++    const matLitter = nfm({ map: floorTex, color: 0x9a8a6a, roughness: 1 });
+     const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), matLitter);
+     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+     const matMud = nfm({ color: 0x0f0c08, roughness: 1 });
+@@ -231,13 +252,14 @@
+        shellscrape they digged"): a dark rectangle where the earth is gone,
+        the spoil heaped on the outer lip, a pack and a rifle on it. Each lies
+        tangent to the ring, outboard of its man. */
++    const packs = [];
+     for (const s of SCRAPES) {
+       const dx = s.x - CENTRE.x, dz = s.z - CENTRE.z, d = Math.hypot(dx, dz) || 1;
+       const ox = dx / d, oz = dz / d;                    // outward
+       const g = new THREE.Group(); g.position.set(s.x + ox * 0.95, 0, s.z + oz * 0.95); g.rotation.y = Math.atan2(ox, oz); world.add(g);
+       const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.62), matMud); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; g.add(hole);
+       const spoil = box(1.9, 0.20, 0.38, 0, 0.10, 0.48, matSpoil, g); spoil.rotation.x = 0.18;
+-      box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g);
++      packs.push(box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g));
+       const rifle = box(0.9, 0.05, 0.06, -0.35, 0.24, 0.50, matRifle, g); rifle.rotation.y = 0.12;
+     }
+ 
+@@ -442,6 +464,24 @@
+        (Mixamo keeps a sleeper's hips at standing height), so `lift` brings
+        the back down onto the litter; a body sinks a little into leaf litter
+        (the v9.3 law), which is where the last few centimetres go. */
++    /* (v35.0) A REAL FIELD PACK ON EACH BANK. A plain block stood for it, and in ending C it stands at his friend's elbow for twenty seconds. This is the pack off the men's own
++       backs: the triangles of his own model behind the shoulders, with their paint, laid down along the bank on its straps. Nothing is downloaded for it, its points are the
++       model's own, and the block stays if the model never lands. */
++    loadGltf('fbosling').then(gltf => {
++      if (!alive) return;
++      let man = null; gltf.scene.traverse(o => { if (o.isMesh && !man) man = o; });
++      const src = man && man.geometry, P = src && src.attributes.position, I = src && src.index; if (!P || !I) return;
++      const his = (i) => P.getZ(i) < -0.1207 && P.getY(i) > 0.035 && P.getY(i) < 0.759 && Math.abs(P.getX(i)) < 0.247, on = [];      // the model runs from -1 to 1 over his 1.74 m: a box behind the back
++      for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2); if (his(a) && his(b) && his(c)) on.push(a, b, c); }
++      if (on.length < 9000) { console.warn('e2c3: the field pack was not found on the soldier'); return; }
++      const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']) if (src.attributes[k]) geo.setAttribute(k, src.attributes[k]);
++      geo.setIndex(on); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.397, -0.23), 0.5);
++      const down = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));      // his height along the bank, his back on the ground
++      packs.forEach((block, i) => {
++        const at = new THREE.Group(), m = new THREE.Mesh(geo, man.material); at.position.set(0.55, 0.19, 0.49); at.rotation.set(0.18, (hash(i, 71) - 0.5) * 0.5, 0);
++        m.scale.setScalar(0.87); m.quaternion.copy(down); m.position.set(-0.345, -0.125, 0); m.castShadow = !LOW; m.receiveShadow = true; at.add(m); block.parent.add(at); block.visible = false;
++      });
++    }).catch(() => {});
+     const lie = mkRig('fbosling', { x: LIE1.x, z: LIE1.z, ry: LIE1.ry, height: 1.74, idle: 'Sleep_Normally', rate: 0.8, lift: -0.58 });   // measured: at −0.80 the field pack under his back went 0.255 m into the litter; he lies ON it
+ 
+     /* THE RUNNER — the same figure as the man in the shower, the tenth man and
+@@ -1374,7 +1414,7 @@
+     step(0, () => { handsRoot.visible = false; if (kit && kit.torchOn) kit.torchOn(true); if (kit && kit.hurt) { kit.hurt(null); kit.root(false); } });
+     /* the turn: slow off the mark, then the whip */
+     yawTo(0.25, 1.35, s.yawRot, Y1, k => k * k * (3 - 2 * k));
+-    pitchTo(0.25, 1.35, s.pitchX, -0.58, smoothK);
++    pitchTo(0.25, 1.35, s.pitchX, -0.50, smoothK);      // (v35.0: from -0.58, as far as his head needs: the man at the red lamp stood headless under the bar for seven seconds)
+     step(RUN_T0, () => {
+       const g = stage.runner;
+       g.group.position.set(AT.x, 0, AT.z);
+diff --git a/tools/filmcheck/e2c3/baseline-phone.json b/tools/filmcheck/e2c3/baseline-phone.json
+new file mode 100644
+index 0000000..7460d67
+--- /dev/null
++++ b/tools/filmcheck/e2c3/baseline-phone.json
+@@ -0,0 +1,32 @@
++{
++ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
++ "at": "2026-12-25T04:53:45.876Z",
++ "sha1": "1c9b9ce5ee575e18633aed3cd5ee109f50caf650",
++ "faults": [
++  {"film":"intro","kind":"still","who":"his own eyes","t0":46.4,"t1":48.4,"n":11,"worst":2.1,"note":"seconds without a breath","seen":11,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":38.5,"t1":41.5,"n":16,"worst":2.08,"note":"m/s over the ground and no step in it","seen":16,"take":""},
++  {"film":"intro","kind":"pace","who":"his own eyes","t0":38.5,"t1":41.1,"n":14,"worst":2.08,"note":"m/s, faster than he walks","seen":14,"take":""},
++  {"film":"intro","kind":"snap","who":"fbosling 17","t0":33.7,"t1":33.7,"n":1,"worst":14.34,"note":"hips","seen":1,"take":"Walking"},
++  {"film":"endD","kind":"lens","who":"the camera","t0":5.67,"t1":7,"n":41,"worst":21.34,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
++  {"film":"endD","kind":"still","who":"his own eyes","t0":0.8,"t1":5.6,"n":25,"worst":4.8,"note":"seconds without a breath","seen":25,"take":""},
++  {"film":"endD","kind":"still","who":"his own eyes","t0":7,"t1":12,"n":26,"worst":5,"note":"seconds without a breath","seen":26,"take":""},
++  {"film":"endD","kind":"snap","who":"fbosling 6","t0":6,"t1":7.27,"n":13,"worst":70.77,"note":"head","seen":5,"take":"Running"},
++  {"film":"endD","kind":"snap","who":"fbosling 6","t0":6.03,"t1":7.07,"n":8,"worst":33.84,"note":"hips","seen":3,"take":"Running"},
++  {"film":"endD","kind":"pace","who":"fbosling 6","t0":6.93,"t1":7.57,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
++  {"film":"endA","kind":"lens","who":"the camera","t0":0.3,"t1":1.37,"n":33,"worst":34.78,"note":"its look, degrees/s changed in a frame","seen":33,"take":""},
++  {"film":"endA","kind":"still","who":"his own eyes","t0":1.37,"t1":11.57,"n":52,"worst":10.33,"note":"seconds without a breath","seen":52,"take":""},
++  {"film":"endA","kind":"snap","who":"fbosling 6","t0":0.67,"t1":1.9,"n":12,"worst":70.77,"note":"head","seen":7,"take":"Running"},
++  {"film":"endA","kind":"snap","who":"fbosling 6","t0":0.67,"t1":1.7,"n":8,"worst":33.84,"note":"hips","seen":4,"take":"Running"},
++  {"film":"endA","kind":"pace","who":"fbosling 6","t0":1.6,"t1":2.23,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
++  {"film":"endB","kind":"lens","who":"the camera","t0":3.47,"t1":3.53,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
++  {"film":"endB","kind":"lens","who":"the camera","t0":4.13,"t1":4.2,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
++  {"film":"endB","kind":"still","who":"his own eyes","t0":4.2,"t1":11.4,"n":37,"worst":7.3,"note":"seconds without a breath","seen":37,"take":""},
++  {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":1.2,"n":34,"worst":14.7,"note":"its look, degrees/s changed in a frame","seen":34,"take":""},
++  {"film":"endC","kind":"still","who":"his own eyes","t0":1.2,"t1":15,"n":70,"worst":13.8,"note":"seconds without a breath","seen":70,"take":""},
++  {"film":"endC","kind":"slide","who":"his own eyes","t0":18.23,"t1":18.63,"n":3,"worst":0.76,"note":"m/s over the ground and no step in it","seen":3,"take":""},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":41.45,"note":"head","seen":0,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":24.3,"note":"hips","seen":0,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":5,"t1":5,"n":1,"worst":51.91,"note":"handL","seen":1,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":177.33,"note":"handL","seen":0,"take":"Talk_with_Left_Hand_Raised"}
++ ]
++}
+diff --git a/tools/filmcheck/e2c3/baseline.json b/tools/filmcheck/e2c3/baseline.json
+new file mode 100644
+index 0000000..3d13d75
+--- /dev/null
++++ b/tools/filmcheck/e2c3/baseline.json
+@@ -0,0 +1,32 @@
++{
++ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
++ "at": "2026-12-25T04:53:37.280Z",
++ "sha1": "1c9b9ce5ee575e18633aed3cd5ee109f50caf650",
++ "faults": [
++  {"film":"intro","kind":"still","who":"his own eyes","t0":46.4,"t1":48.4,"n":11,"worst":2.1,"note":"seconds without a breath","seen":11,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":38.5,"t1":41.5,"n":16,"worst":2.08,"note":"m/s over the ground and no step in it","seen":16,"take":""},
++  {"film":"intro","kind":"pace","who":"his own eyes","t0":38.5,"t1":41.1,"n":14,"worst":2.08,"note":"m/s, faster than he walks","seen":14,"take":""},
++  {"film":"intro","kind":"snap","who":"fbosling 17","t0":33.7,"t1":33.7,"n":1,"worst":14.34,"note":"hips","seen":1,"take":"Walking"},
++  {"film":"endA","kind":"lens","who":"the camera","t0":0.3,"t1":1.37,"n":33,"worst":34.78,"note":"its look, degrees/s changed in a frame","seen":33,"take":""},
++  {"film":"endA","kind":"still","who":"his own eyes","t0":1.37,"t1":11.57,"n":52,"worst":10.33,"note":"seconds without a breath","seen":52,"take":""},
++  {"film":"endA","kind":"snap","who":"fbosling 6","t0":0.67,"t1":1.9,"n":12,"worst":70.77,"note":"head","seen":9,"take":"Running"},
++  {"film":"endA","kind":"snap","who":"fbosling 6","t0":0.67,"t1":1.7,"n":8,"worst":33.84,"note":"hips","seen":5,"take":"Running"},
++  {"film":"endA","kind":"pace","who":"fbosling 6","t0":1.6,"t1":2.23,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
++  {"film":"endB","kind":"lens","who":"the camera","t0":3.47,"t1":3.53,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
++  {"film":"endB","kind":"lens","who":"the camera","t0":4.13,"t1":4.2,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
++  {"film":"endB","kind":"still","who":"his own eyes","t0":4.2,"t1":11.4,"n":37,"worst":7.3,"note":"seconds without a breath","seen":37,"take":""},
++  {"film":"endD","kind":"lens","who":"the camera","t0":5.67,"t1":7,"n":41,"worst":21.34,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
++  {"film":"endD","kind":"still","who":"his own eyes","t0":0.8,"t1":5.6,"n":25,"worst":4.8,"note":"seconds without a breath","seen":25,"take":""},
++  {"film":"endD","kind":"still","who":"his own eyes","t0":7,"t1":12,"n":26,"worst":5,"note":"seconds without a breath","seen":26,"take":""},
++  {"film":"endD","kind":"snap","who":"fbosling 6","t0":6,"t1":7.27,"n":13,"worst":70.77,"note":"head","seen":7,"take":"Running"},
++  {"film":"endD","kind":"snap","who":"fbosling 6","t0":6.03,"t1":7.07,"n":8,"worst":33.84,"note":"hips","seen":4,"take":"Running"},
++  {"film":"endD","kind":"pace","who":"fbosling 6","t0":6.93,"t1":7.57,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
++  {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":1.2,"n":34,"worst":14.7,"note":"its look, degrees/s changed in a frame","seen":34,"take":""},
++  {"film":"endC","kind":"still","who":"his own eyes","t0":1.2,"t1":15,"n":70,"worst":13.8,"note":"seconds without a breath","seen":70,"take":""},
++  {"film":"endC","kind":"slide","who":"his own eyes","t0":18.23,"t1":18.63,"n":3,"worst":0.76,"note":"m/s over the ground and no step in it","seen":3,"take":""},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":41.45,"note":"head","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":24.3,"note":"hips","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":5,"t1":5,"n":1,"worst":51.91,"note":"handL","seen":1,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"endC","kind":"snap","who":"fbosling 2","t0":18.9,"t1":18.93,"n":2,"worst":177.33,"note":"handL","seen":2,"take":"Talk_with_Left_Hand_Raised"}
++ ]
++}
+diff --git a/tools/net/allow/e2c3-mend.json b/tools/net/allow/e2c3-mend.json
+new file mode 100644
+index 0000000..8ebb523
+--- /dev/null
++++ b/tools/net/allow/e2c3-mend.json
+@@ -0,0 +1,7 @@
++[
++  {"chapter": "e2c3", "seg": "*", "kind": "thing", "sign": "changed", "why": "leaves the size of leaves on the forest floor; a real field pack on each bank (the plain block stays in the code, hidden once the pack stands: R241)"},
++  {"chapter": "e2c3", "seg": "*", "kind": "thing", "sign": "new", "why": "leaves the size of leaves on the forest floor; a real field pack on each bank (the plain block stays in the code, hidden once the pack stands: R241)"},
++  {"chapter": "e2c3", "seg": "*", "kind": "thing", "sign": "gone", "why": "leaves the size of leaves on the forest floor; a real field pack on each bank (the plain block stays in the code, hidden once the pack stands: R241)"},
++  {"chapter": "e2c3", "seg": "ending A", "kind": "lens", "why": "the sentry at the red lamp keeps his head in the picture"},
++  {"chapter": "e2c3", "seg": "ending A", "kind": "mover", "why": "what moves with his eyes"}
++]

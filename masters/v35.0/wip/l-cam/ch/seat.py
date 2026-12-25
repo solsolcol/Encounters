@@ -2,7 +2,9 @@
 import sys
 R = sys.argv[1].rstrip('/') + '/'
 def ed(f, a, b):
-    s = open(R + f, encoding='utf-8').read(); assert s.count(a) == 1, (f, s.count(a)); open(R + f, 'w', encoding='utf-8').write(s.replace(a, b))
+    s = open(R + f, encoding='utf-8').read()
+    if b in s: return      # (in the game already: the first camera that carries it went in before this one)
+    assert s.count(a) == 1, (f, s.count(a), a[:80]); open(R + f, 'w', encoding='utf-8').write(s.replace(a, b))
 ed('src/films/over.mjs', "if (K.solid && K.solid(V)) return false; }", "if (K.solid && K.solid(V, E)) return false; }")
 ed('src/main.js', "  solid: v => BLOCKERS.some(b => b.containsPoint(v)), cue:", "  solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)\n  cue:")
 ed('src/films/over.mjs', "get laid() { return S.laid; },", "get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); },")
@@ -19,6 +21,8 @@ ed('src/films/over.mjs', "from higher up whoever stands behind them is in the pi
 # (and where the chapter puts the lens itself: five people in one small flat, or a sofa against a wall, leave a place or two and the chapter knows them)
 ed('src/films/over.mjs', "    const tried = []; let best = null; for (const q of [1, 0.78])", "    const own = C.eye && (Array.isArray(C.eye[0]) || C.eye[0] === null ? C.eye[nar ? 0 : 1] : C.eye); if (own) { const X = seenFrom(own[0], own[1], own[2]); X.how = ['eye', ...own]; return X; }\n    const tried = []; let best = null; for (const q of [1, 0.78])")
 ed('src/films/over.mjs', "`only` 'phone' | 'desktop': on that kind of screen alone", "`eye` [x, y, z]: the lens stands THERE, whoever is near ([a phone's, a desktop's]; null: found as ever), for a small room full of people; `only` 'phone' | 'desktop': on that kind of screen alone")
+# (a skin drawn away from its own bones, `detached`, is a PICTURE of somebody, as episode 5 chapter 1's window at night draws its people, never somebody who stands there: her standing double in the glass was a fourth person beside the sofa, whom every lens had to miss)
+ed('src/films/heads.mjs', "seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => up(p.mesh));", "seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => p.mesh.bindMode !== 'detached' && up(p.mesh));      // (a skin drawn away from its bones is a picture of somebody, in a mirror or a window: nobody stands there)")
 # (and the fixture's own proof of the four, inside its check of an added picture)
 import os
 if os.path.exists(R + 'fixturetest.mjs'):

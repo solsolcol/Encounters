@@ -1,0 +1,18 @@
+--- /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/m7/e5c1.live.js	2026-12-25 06:58:12.863398070 +0000
++++ /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/final/e5c1.js	2026-12-25 06:25:00.762300263 +0000
+@@ -263,7 +263,6 @@
+   const DATA = {
+     id: 1,
+     episode: 5,
+-    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Love Spell That Followed Me Home',
+     cardLabel: 'Chapter 1',
+@@ -14553,7 +14552,6 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
+-      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
+       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */

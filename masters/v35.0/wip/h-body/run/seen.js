@@ -1,0 +1,4 @@
+/* seen.js : where a person stands in the phone's picture: head, chest and hands (0 to 1 across and down) and how much of the picture's height the head takes */
+{ const t3 = FC55.tap, V = new THREE.Vector3(), M = new THREE.Matrix4(), f = (P, re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; }; FC55.tap = (P, F, o, k, tk) => { if (t3) t3(P, F, o, k, tk); const L = window.__B; if (!L || !L[P.key] || !L[P.key].length) return; const R = L[P.key][L[P.key].length - 1]; camera.updateWorldMatrix(true, false); M.copy(camera.matrixWorld).invert(); const T = Math.tan(camera.fov * Math.PI / 360), A = 390 / 844, C = ['C'];
+  for (const b of [P.head, P.head.parent.parent, f(P, /lefthand$/i), f(P, /righthand$/i)]) { b.getWorldPosition(V).applyMatrix4(M); const z = -V.z; C.push(z > 0.05 ? [+(0.5 + V.x / (2 * z * T * A)).toFixed(3), +(0.5 - V.y / (2 * z * T)).toFixed(3), +(0.23 / (2 * z * T)).toFixed(3)] : null); } R.push(C); }; }
+1

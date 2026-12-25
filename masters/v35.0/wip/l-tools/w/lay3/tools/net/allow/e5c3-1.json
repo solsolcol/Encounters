@@ -1,0 +1,147 @@
+[
+ {
+  "chapter": "e5c3",
+  "seg": "ending A",
+  "kind": "thing",
+  "most": 8.0,
+  "why": "Desmond stands 7 cm nearer the middle of the lobby lift: his shoulder and his arm stood 7 cm inside the car's wall (PLAN-B's e5c3-lift gave him the place across; this is the last of it)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending B",
+  "kind": "thing",
+  "most": 8.0,
+  "why": "Desmond stands 7 cm nearer the middle of the lobby lift: his shoulder and his arm stood 7 cm inside the car's wall (PLAN-B's e5c3-lift gave him the place across; this is the last of it)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C",
+  "kind": "thing",
+  "most": 8.0,
+  "why": "Desmond stands 7 cm nearer the middle of the lobby lift: his shoulder and his arm stood 7 cm inside the car's wall (PLAN-B's e5c3-lift gave him the place across; this is the last of it)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending D",
+  "kind": "thing",
+  "most": 8.0,
+  "why": "Desmond stands 7 cm nearer the middle of the lobby lift: his shoulder and his arm stood 7 cm inside the car's wall (PLAN-B's e5c3-lift gave him the place across; this is the last of it)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "film lift",
+  "kind": "mover",
+  "from": 0,
+  "to": 17,
+  "most": 24.0,
+  "why": "Desmond in the lift: out of its wall across (7 cm) and, until the cut to his face, 22 cm further from the lens, so that no sliver of his glasses stands at the frame's edge in the first shot"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending A",
+  "kind": "lens",
+  "from": 17.4,
+  "to": 30.3,
+  "most": 13.0,
+  "why": "his own eye goes 12 cm with Desmond, who stands that much further from the counter: his arm went into it, and the desk's lamp was cut by the frame's left edge"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending A",
+  "kind": "mover",
+  "from": 0,
+  "to": 40,
+  "most": 13.0,
+  "why": "Desmond at the counter and at 214, out of the counter and out of the door's frame by 12, 3 and 5 cm; facing him from there"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C|ending D",
+  "kind": "lens",
+  "from": 0,
+  "to": 5.4,
+  "most": 7.5,
+  "why": "Desmond stands 7 cm nearer the middle of the lobby lift, out of the car's wall, and the eye that sees him goes the 7 cm with him: the same picture of him"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C|ending D",
+  "kind": "lens",
+  "from": 7,
+  "to": 16,
+  "most": 0.4,
+  "why": "his steps' bob without its corner at every footfall (0.25 m/s changed in one frame, five times a second): the same height and the same steps, 2 mm off at the most"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C",
+  "kind": "lens",
+  "from": 12,
+  "to": 18.6,
+  "most": 13.0,
+  "why": "the look out of the lift as its tube flickers goes along its own line and turns with one movement: it was thrown (its aim an arm's length before the eye)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C",
+  "kind": "lens",
+  "from": 32,
+  "to": 33.8,
+  "most": 80.0,
+  "why": "the blow (Chad, R53 and R55): one flight from the blow to the wall, where it stood, jumped and stood again"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C",
+  "kind": "mover",
+  "from": 0,
+  "to": 67,
+  "most": 195.0,
+  "why": "what stands before his eyes in Spirit Vision (the thing, his breath) goes with the eye: the blow above, and his steps' 2 mm; the light and the shade that follow his look go with his head's turns"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C",
+  "kind": "seen",
+  "from": 32,
+  "to": 33,
+  "why": "the thing that throws him stays before him as he is thrown: it went out of the picture for two frames when the eye jumped",
+  "sign": "gone"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending D",
+  "kind": "lens",
+  "from": 22.4,
+  "to": 30.6,
+  "most": 14.0,
+  "why": "his head's turns, each as long as a neck takes and one movement from rest to rest: to the bag, the window, the television, the middle of the room (the first two went round in under half a second)"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending D",
+  "kind": "lens",
+  "from": 31.3,
+  "to": 35.2,
+  "most": 46.0,
+  "why": "the whisper behind him and the wail from the window, a turn each; and the blow (Chad, R52, R54): one flight from the blow to the wall"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending D",
+  "kind": "lens",
+  "from": 41,
+  "to": 48.4,
+  "most": 13.0,
+  "why": "at the counter as in A: 12 cm further from it, his eye with him"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending D",
+  "kind": "mover",
+  "from": 0,
+  "to": 90,
+  "most": 20.0,
+  "why": "Desmond at the counter and at 214 as in A; what stands before his eyes in Spirit Vision goes with the eye; the light and the shade that follow his look go with his head's turns"
+ }
+]

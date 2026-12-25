@@ -1,0 +1,3 @@
+#!/bin/bash
+# mk.sh <list.json> <address index> : the finale assembled with the floor as lay_floor.py has it now, sent up with its moments
+W=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-light5; cd $W; rm -rf p5; cp -r p5.base p5; python3 flr/lay_floor.py p5 lab || exit 1; cd /home/user/Encounters; timeout 200 python3 -I tools/assemble.py --chapter e5c5 --parts $W/p5 --out $W/flr/e5c5.new.js 2>&1 | tail -1 | cut -c1-120; node --check $W/flr/e5c5.new.js || exit 1; cd $W/flr; rm -rf f; mkdir f; cp e5c5.new.js $1 f/; tar czf f.tgz -C f .; rm -rf f; I=($(cat ../ids.txt) $(cat ../ids2.txt)); python3 -I ../slot.py put ${I[$2]} f.tgz; echo ${I[$2]}

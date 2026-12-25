@@ -1,0 +1,173 @@
+diff --git a/tools/filmcheck/e5c2/allow.json b/tools/filmcheck/e5c2/allow.json
+index c35b5a9..82aa52b 100644
+--- a/tools/filmcheck/e5c2/allow.json
++++ b/tools/filmcheck/e5c2/allow.json
+@@ -78,5 +78,25 @@
+   "t1": 36.3,
+   "worst": 40,
+   "why": "Chad (R116 of docs/V30.0-E5C2-PLAN.md): \"when player runs back to the shop, it should have a more natural camera shake and bob that looks like running\": his eyes as he runs"
++ },
++ {
++  "film": "endC",
++  "kind": "buzz",
++  "who": "darren",
++  "note": "head",
++  "t0": 38.6,
++  "t1": 43.5,
++  "worst": 3.9,
++  "why": "his own line there is \"My hands still cannot stop shaking.\" (Chad, R115 of docs/V30.0-E5C2-PLAN.md, asked for his sickness to be heard and seen): awake on the bench he shakes, 3 to 4 mm, by the chapter's own hand, until he sleeps"
++ },
++ {
++  "film": "endC",
++  "kind": "buzz",
++  "who": "darren",
++  "note": "hips",
++  "t0": 38.6,
++  "t1": 43.5,
++  "worst": 3.9,
++  "why": "his own line there is \"My hands still cannot stop shaking.\" (Chad, R115 of docs/V30.0-E5C2-PLAN.md, asked for his sickness to be heard and seen): awake on the bench he shakes, 3 to 4 mm, by the chapter's own hand, until he sleeps"
+  }
+ ]
+diff --git a/tools/filmcheck/e5c2/baseline-phone.json b/tools/filmcheck/e5c2/baseline-phone.json
+index 7748c5c..77e4af2 100644
+--- a/tools/filmcheck/e5c2/baseline-phone.json
++++ b/tools/filmcheck/e5c2/baseline-phone.json
+@@ -1,44 +1,11 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-24T22:15:39.552Z",
+- "sha1": "b7959566d620beb85267c8b7bfdd33609107e589",
++ "at": "2026-12-25T00:23:06.068Z",
++ "sha1": "60961857ac78f704a13410069828cd1c6714bab9",
+  "faults": [
+-  {"film":"endA","kind":"snap","who":"darren","t0":36,"t1":36.03,"n":2,"worst":72.22,"note":"head","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":105.34,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":48.03,"t1":48.07,"n":2,"worst":69.8,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"head","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"head","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":23.9,"t1":23.93,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":29.87,"t1":29.9,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"hips","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"hips","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":173.93,"note":"handL","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":317.42,"note":"handR","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":33.7,"note":"head","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":30.93,"note":"head","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":31.05,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.9,"t1":21.9,"n":1,"worst":24.21,"note":"hips","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":162.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":246.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":165.27,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":301.44,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":176.04,"note":"footL","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.07,"t1":20.07,"n":1,"worst":168.48,"note":"footR","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":18.43,"t1":18.8,"n":12,"worst":382.04,"note":"","seen":12,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":20.03,"t1":20.03,"n":1,"worst":780.95,"note":"","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":1453.37,"note":"","seen":1,"take":"Walking"}
++
+  ],
+  "other": [
+-  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, e#c#.js:#)"
++  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+  ]
+ }
+diff --git a/tools/filmcheck/e5c2/baseline.json b/tools/filmcheck/e5c2/baseline.json
+index 4577e7c..b5e9871 100644
+--- a/tools/filmcheck/e5c2/baseline.json
++++ b/tools/filmcheck/e5c2/baseline.json
+@@ -1,44 +1,11 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-24T22:14:31.486Z",
+- "sha1": "b7959566d620beb85267c8b7bfdd33609107e589",
++ "at": "2026-12-25T00:22:13.138Z",
++ "sha1": "60961857ac78f704a13410069828cd1c6714bab9",
+  "faults": [
+-  {"film":"endA","kind":"snap","who":"darren","t0":36,"t1":36.03,"n":2,"worst":72.22,"note":"head","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":105.34,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":48.03,"t1":48.07,"n":2,"worst":69.8,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"head","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"head","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":23.9,"t1":23.93,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":29.87,"t1":29.9,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"hips","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"hips","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":173.93,"note":"handL","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":317.42,"note":"handR","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":33.7,"note":"head","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":30.93,"note":"head","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":31.05,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.9,"t1":21.9,"n":1,"worst":24.21,"note":"hips","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":162.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":246.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":165.27,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":301.44,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":176.04,"note":"footL","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.07,"t1":20.07,"n":1,"worst":168.48,"note":"footR","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":18.43,"t1":18.8,"n":12,"worst":382.04,"note":"","seen":12,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":20.03,"t1":20.03,"n":1,"worst":780.95,"note":"","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":1453.37,"note":"","seen":1,"take":"Walking"}
++
+  ],
+  "other": [
+-  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, e#c#.js:#)"
++  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+  ]
+ }
+diff --git a/tools/net/allow/e5c2-1.json b/tools/net/allow/e5c2-1.json
+new file mode 100644
+index 0000000..a7c98a8
+--- /dev/null
++++ b/tools/net/allow/e5c2-1.json
+@@ -0,0 +1,31 @@
++[
++ {
++  "chapter": "e5c2",
++  "seg": "opening",
++  "kind": "body",
++  "who": "*p52darren*",
++  "from": 0,
++  "to": 24,
++  "most": 19,
++  "why": "Darren in the opening: his walk's cycle closes (it began with the same picture twice: he stood dead still once a step pair), his standing take closes, and he comes round the pillar and turns from the door along a round way (his body went round 60 and 90 degrees in one or two pictures at each corner)"
++ },
++ {
++  "chapter": "e5c2",
++  "seg": "opening",
++  "kind": "mover",
++  "from": 18,
++  "to": 22,
++  "most": 61,
++  "why": "the same: his facing round the corner and at the about-turn, 2 cm off the old way"
++ },
++ {
++  "chapter": "e5c2",
++  "seg": "ending A|ending C",
++  "kind": "body",
++  "who": "*p52darren*",
++  "from": 0,
++  "to": 53,
++  "most": 14,
++  "why": "Darren asleep and awake: his standing and sleeping takes close (each jumped once a round, his head by up to 14 cm), so from the first round on they are at another moment of the same take"
++ }
++]

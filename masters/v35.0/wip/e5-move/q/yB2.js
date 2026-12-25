@@ -1,0 +1,3 @@
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], D = 180 / Math.PI, d = new THREE.Vector3(), e = new THREE.Vector3(); const [X, T] = FM_('endB'); let y0 = null;
+for (let t = 22; t <= 29.4; t += 0.2) { X.frame(t); camera.updateMatrixWorld(true); camera.getWorldDirection(d); camera.getWorldPosition(e); let y = Math.atan2(-d.x, -d.z) * D; if (y0 != null) { while (y - y0 > 180) y -= 360; while (y - y0 < -180) y += 360; } y0 = y; R.push(t.toFixed(1) + ' ' + y.toFixed(1) + '/' + (Math.asin(d.y) * D).toFixed(1) + ' f' + camera.fov.toFixed(1) + ' @' + e.x.toFixed(3) + ',' + e.y.toFixed(3) + ',' + e.z.toFixed(3)); }
+return R.join('\n');

@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 140, "all": 162, "commit": "26356a11", "last": "laid 13 pieces\na120b9ab6c51\ne4c5 phone:  138s NOT PASSED: 0 new, 0 did not finish, 0 page errors (a chapter not built yet never passes a build)\ne4c5 desk:  139s NOT PASSED: 0 new, 0 did not finish, 0 page errors (a chapter not built yet never passes a build)\nM7 e4c5 desk 0 phone 0", "machine": ""}

@@ -1,0 +1,21 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 9f8f1bd..0757ed1 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2264,12 +2264,15 @@
+       const EXFL55 = { rim: [0.34, 0.44, 0.68], key: [0.14, 0.13, 0.14], face: [0.58, 0.52, 0.50], side: 1, prof: 0.4 };
+       function exGrade(t) {
+         if (!WORLD.gradeOver) return;
+-        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
++        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.05 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
+         const B0 = GRADES.LAMPS, C = EXGR.cold, c = smo(c01((t - T.link + 0.2) / 1.6)) * (1 - smo(c01((t - T.quiet) / 2.2)));
+         const wl = linkHeld != null ? Math.exp(-Math.pow((t - linkHeld + 0.4) / 0.8, 2)) : 0, g = {};
+         for (const q of ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split']) g[q] = B0[q] + ((C[q] != null ? C[q] : B0[q]) - B0[q]) * c;
+         for (const q of ['shadow', 'high']) g[q] = [0, 1, 2].map(i => B0[q][i] + ((C[q] || B0[q])[i] - B0[q][i]) * c);
+         g.glow += 1.1 * wl; g.knee = Math.max(0.3, g.knee - 0.3 * wl); g.black = Math.max(0, g.black - 0.02 * wl);
++        /* (24 Dec 2026, read in pictures ten a second, all four endings) THE WHITE OF THE CONNECTION WAS ORANGE: a lamp's light passes the glow's knee in red long before it does in blue, so her face, his back and the whole wall burned like a fire; and it began,
++           at its full strength, a sixth of a second BEFORE the picture changes. It begins with the picture of the glass now, and its colour goes as it comes: the room whitens, and warms again as it leaves */
++        { const wh = smo(c01(wl * 1.15)); g.sat *= 1 - 0.85 * wh; for (const i of [0, 1, 2]) { g.high[i] += ([1.03, 1.04, 1.08][i] - g.high[i]) * wh; g.shadow[i] += ([1, 1, 1.05][i] - g.shadow[i]) * wh; } }
+         /* (22 Dec 2026, every shot of it looked at: as the room goes cold and dark his face went with it, and what he feels is the picture. His own light up by as much as the grade takes away, colder at its edge) */
+         EXGR.on = true; WORLD.gradeOver(g, 0); filmLightSet(EXFL55);
+       }

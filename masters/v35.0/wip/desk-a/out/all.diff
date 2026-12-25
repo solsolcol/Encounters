@@ -1,0 +1,400 @@
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index 5a15882f..32c8788d 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1903,7 +1903,9 @@
+       /* (the picture at this share of the screen's own pixels, its edges smoothed by four samples: a phone's was 0.45 with
+          none, and its glass showed every edge of the room in steps (CP5.1's pictures, 18 Dec 2026); a phone is held to the
+          desktop's standard, v26.1) */
+-      const K = 0.62;
++      /* (24 Dec 2026, a blind judge of the mirror films: "the woman in the mirror wears another shirt ... her eyes are smears exactly where the shot is closest": the glass's picture has six tenths of the screen's points each way, and her stripes are finer than that) IN A FILM, WHERE SOMEBODY'S HEAD
++         STANDS LARGER THAN A TWELFTH OF THE PICTURE IN THE GLASS, IT HAS ALL OF THEM. Told at a cut alone (the lens gone a hand's breadth or more between two drawings), so that its sharpness never changes in a shot and its paper is cut anew only where the picture changes anyway */
++      let K = 0.62; const kAt = new THREE.Vector3(0, -999, 0), kV = new THREE.Vector3(), glassK = (v, th) => { if (kAt.distanceToSquared(v) > 0.04 || !F1.film) { let big = 0; if (F1.film) for (const w of ['cheryl', 'zavier']) { const P = cast[w]; if (P && P.ready && P.head && P.group.visible && !P.hidden) { P.head.getWorldPosition(kV); const d = kV.distanceTo(v); if (d < 6) big = Math.max(big, 0.25 / (2 * d * th)); } } K = big > 0.083 ? 1 : 0.62; } kAt.copy(v); };
+       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+             clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
+@@ -2012,8 +2014,7 @@
+       const draw = function (renderer, sc, camera) {
+         if (MIR.busy || !camera.isPerspectiveCamera) return;
+         renderer.getDrawingBufferSize(MIR.sz);
+-        const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K));
+-        if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
++        glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
+         at.setFromMatrixPosition(glass.matrixWorld); eye.setFromMatrixPosition(camera.matrixWorld);
+         rot.extractRotation(glass.matrixWorld); nrm.set(0, 0, 1).applyMatrix4(rot);
+         view.subVectors(at, eye); if (view.dot(nrm) > 0) return;                       // (the lens behind the glass)
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 6aafd1d1..1f9a36bb 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -1268,7 +1268,7 @@
+          and each left through the 0.9 m doorway 6 cm from its jamb. Each 0.38 m from a wall, 1.1 m from the other; out through the doorway's middle) */
+       const CARZ = [FL9.x - 0.42, FL9.z + 3.80], CARH = [FL9.x + 0.38, FL9.z + 4.46], CASEC = [FL9.x - 0.04, FL9.z + 4.64], VW = VZ, zw0 = T.hall + 1.0, hw0 = T.hall + 2.3;
+       /* (each out through the middle of the doorway, 0.88 m wide: straight out from where they stood, his shoulder went 11 cm into the door's jamb and hers into the other, tools/filmcheck) */
+-      const Z9 = [CARZ, [FL9.x - 0.06, FL9.z + 3.50], [FL9.x - 0.08, FL9.z + 3.05], [FL9.x - 0.34, FL9.z + 2.0], [FL9.x - 0.34, FL9.z - 12]], H9 = [CARH, [FL9.x + 0.01, FL9.z + 3.62], [FL9.x + 0.02, FL9.z + 3.05], [FL9.x + 0.36, FL9.z + 2.1], [FL9.x + 0.36, FL9.z - 12]];   // (to the doorway's middle INSIDE the car, then through it: from his corner the straight way out took his shoulder through the jamb)
++      const Z9 = [CARZ, [FL9.x - 0.25, FL9.z + 3.58], [FL9.x - 0.09, FL9.z + 3.34], [FL9.x - 0.07, FL9.z + 3.00], [FL9.x - 0.34, FL9.z + 1.6], [FL9.x - 0.34, FL9.z - 12]], H9 = [CARH, [FL9.x + 0.01, FL9.z + 3.62], [FL9.x + 0.02, FL9.z + 3.05], [FL9.x + 0.36, FL9.z + 2.1], [FL9.x + 0.36, FL9.z - 12]];   // (to the doorway's middle INSIDE the car, then through it: from his corner the straight way out took his shoulder through the jamb; he in one long line, a third of a metre aside over half a metre on: over a hand and a half he went sideways, one leg across the other, the fresh judge of 24 Dec 2026)
+       /* (before them down the corridor: the two at their cruise from before the cut to after it, the lens as far ahead of him all the way, she past his shoulder behind) */
+       const tk0 = T.hall + 4.3, tz0 = FL9.z - 9, ZTK = [[FL9.x - 0.36, tz0 + VW * 1.5], [FL9.x - 0.36, tz0 - 14]], HTK = [[FL9.x + 0.42, tz0 + 2.25 + VH * 1.5], [FL9.x + 0.42, tz0 - 14]], trackZ = () => tz0 - VW * (FT55 - tk0);
+       const D4 = [FL9.x + 0.12, dz + 0.12], D6 = [FL9.x + 0.22, dz6 + 0.05], HIN = [D6, [FL9.x + 0.75, dz6], [R6.X(0.5), dz6 + 0.02], ENTRY6.wait], ZIN = [D4, [FL9.x + 0.7, dz], [FL9.x + 1.5, dz]];   // (straight in down the middle of the passage and no further than it: 0.3 m on stands the wardrobe (he ended 17 cm inside it), and to the side his own door's leaf, tools/filmcheck)
+@@ -1282,12 +1282,18 @@
+       const LX0 = (() => { const x = cabX(T.zv55o8 + 1.62) + 9.5; let b = 1e9; for (let i = 0; i < 16; i++) { const q = LAMPX(i) - 1.7; if (q >= x && q < b) b = q; } return b < x + 22 ? b : x + 4; })();
+       /* (a phone's aim as the two of them come in: between them, so neither walks out of its narrow picture) */
+       const INP = () => { const a = cast.zavier.group.position, b = cast.cheryl.group.position; return [(a.x + b.x) / 2, 1.22, (a.z + b.z) / 2]; };
++      /* (24 Dec 2026, the once-over on three page shapes) A PICTURE THAT HOLDS TWO PEOPLE ON A PHONE HOLDS THEM ON EVERY PHONE: the lens written for a page of 384 x 650 is opened on a narrower one until it sees as far to either side (390 x 844 cut her head off beside the lift) */
++      const OUTP = () => { const a = cast.zavier.group.position, b = cast.cheryl.group.position; return [(a.x + b.x) / 2, 1.42, (a.z + b.z) / 2]; };      // (the lift's doors open on the two of them: he comes out first, she is behind him: both, on a phone too)
++      /* THE CLERK, A PHONE: from between the two of them, the rack of pigeonholes behind him all the way across: he looks to the right, at her, and her own pictures stay on the side where she looks to the left, at him (tools/lens/side.js). From behind her shoulder he stood before a bare
++         wall, the rack's edge at his ear. A desktop's stays over her shoulder, her whole head in it */
++      const CKS = (d) => ({ pe: [[LOB.x - 3.35, 1.60, LOB.z - 3.35]], side: [-0.12, d] });
++      const ACR = (deg, most = 66) => { const a = camera.aspect; return a >= 0.591 ? deg : Math.min(most, 2 * Math.atan(Math.tan(deg * Math.PI / 360) * 0.591 / a) * 180 / Math.PI); };
+       const c1 = T.ch55o7 + 3.72, tr0 = T.zv55o8 + 1.62, tr1 = T.zv55o8 + 3.62, EXT = (t) => t < T_IN || (t >= tr0 && t < tr1);
+       const SH = shotF, dT = T.desk;
+       const keys = [].concat(
+         SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
+         /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
+-        SH(T_IN, c1, 'window', CW([-1.66, 1.25, 0.40]), CW([0.02, 1.235, 0.83]), [46, 28], CW([-1.30, 1.25, 0.54]), CW([0.0, 1.235, 0.86]), [43, 26], { eyes: ['cheryl'], lift: 0.6, p: [null, CW([-0.36, 1.235, 0.87]), null, CW([-0.36, 1.235, 0.90])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.255, 0.80])], [T.ch55o7 - 0.05, CW([-0.45, 1.235, 0.82])]] }),
++        SH(T_IN, c1, 'window', CW([-1.66, 1.25, 0.40]), CW([0.02, 1.235, 0.83]), [46, 28], CW([-1.30, 1.25, 0.54]), CW([0.0, 1.235, 0.86]), [43, 26], { eyes: ['cheryl'], lift: 0.6, p: [null, CW([-0.36, 1.235, 0.87]), null, CW([-0.36, 1.235, 0.88])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.255, 0.80])], [T.ch55o7 - 0.05, CW([-0.45, 1.235, 0.82])]] }),
+         /* 2 · between the front seats, looking back at the two of them, the car behind them in the rear glass (a phone's narrow picture turns from her to him as he answers) */
+         SH(c1, T.ch55o8 - 0.35, 'two', CW([0.0, 1.25, -0.34]), CW([0.0, 1.215, 0.9]), [42, 34], CW([0.0, 1.25, -0.27]), CW([0.0, 1.215, 0.9]), [40, 33], { eyes: ['cheryl', 'zavier'], lift: 0.8, p: [null, PANP], focus: false }),
+         /* 3 · hers alone, turned to her window and the wet lights in it, room in the picture where she looks */
+@@ -1299,9 +1305,9 @@
+         SH(tr0, tr1, 'train', [LX0, 0.72, CAB.z - 2.9], [LX0 - 17, 7.2, CAB.z + 5.1], [76, 65], [LX0 + 0.25, 0.78, CAB.z - 2.9], [LX0 - 17, 7.7, CAB.z + 5.1], [75, 64], { focus: false }),
+         heldF(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CWF('zavier', [0.453, 1.258, 0.767]), [64, 34]),
+         /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging; the cab turns in, the lobby's lit glass swinging into the windscreen */
+-        SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.46]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 1.06]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false }),
++        SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.13]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 0.95]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false, p: [CW([0.0, 1.25, 1.46]), null, CW([0.0, 1.27, 1.06]), null] }),      // (a desktop: from between the two of them: from behind them the half of her head stood black at the picture's edge)
+         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
+-        SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [54, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [53, 38.5], { focus: false, p: [CW([0.26, 1.33, 0.60]), CW([-1.25, 1.06, 1.235]), CW([0.23, 1.33, 0.62]), CW([-1.25, 1.06, 1.235])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
++        SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [56, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [55, 38.5], { focus: false, p: [CW([0.26, 1.33, 0.60]), CW([-1.25, 1.06, 1.26]), CW([0.23, 1.33, 0.62]), CW([-1.25, 1.06, 1.26])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
+         heldF(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [64, 37]),
+         /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
+            some way after him with her case; the lens climbs the tower over them */
+@@ -1309,20 +1315,20 @@
+          keyAt(T.out + 2.7, 'hotel', [LOB.x - 1.25, GY_ROAD + 0.72, LOB.z + 18.8], [LOB.x - 0.05, 1.65, PO + 0.6], { fp: 52, fd: 42, focus: false }),
+          keyAt(T.in - 0.01, 'hotel', [LOB.x - 1.45, 1.0, LOB.z + 19.6], [LOB.x - 1.6, 18.0, PO - 0.5], { fp: 66, fd: 55, focus: false })],
+         /* INSIDE: the doors slide apart and they come in out of the night, toward the lens */
+-        SH(T.in, T.desk, 'in', [LOB.x + 1.0, 1.22, LOB.z - 3.7], [LOB.x + 0.02, 1.3, PO], [54, 36], [LOB.x + 0.85, 1.24, LOB.z - 3.8], [LOB.x - 1.0, 1.3, PO - 2.4], [58, 38], { focus: false, p: [null, INP, null, INP] }),
++        SH(T.in, T.desk, 'in', [LOB.x + 1.0, 1.22, LOB.z - 3.7], [LOB.x + 0.02, 1.3, PO], [54, 36], [LOB.x + 0.85, 1.24, LOB.z - 3.8], [LOB.x - 1.0, 1.3, PO - 2.4], [ACR(58), 38], { focus: false, p: [null, INP, null, INP] }),
+         /* THE DESK. the whole lobby, empty but for the three of them: he at the counter, she waiting behind with her case, and the lens coming in */
+         SH(dT, T.zv55o12 + 1.7, 'lobby', [LOB.x + 2.4, 0.8, LOB.z - 9.1], [LOB.x - 3.2, 1.28, LOB.z - 3.0], [62, 46], [LOB.x + 1.9, 0.9, LOB.z - 8.5], [LOB.x - 3.3, 1.3, LOB.z - 3.05], [58, 43], { focus: false }),
+         /* past the clerk at him, she small behind him in the lobby */
+         SH(T.zv55o12 + 1.7, T.ck55o1 - 0.12, 'atThem', [DESK.x0 - 0.52, 1.60, LOB.z - 4.22], [LOB.x - 2.80, 1.42, LOB.z - 3.10], [42, 35], [DESK.x0 - 0.44, 1.60, LOB.z - 4.18], [LOB.x - 2.80, 1.43, LOB.z - 3.08], [40, 33.5], { eyes: ['zavier'], p: [null, headAt('zavier', -0.1)] }),
+         /* past his shoulder at the clerk; and his key card laid before him */
+-        faceF(T.ck55o1 - 0.12, T.ck55o1 + 1.45, 'atHim', 'clerk', [LOB.x - 3.32, 1.62, LOB.z - 1.62], [0.18, 0.20], null, { side: [null, 0.12] }),      // (a phone: room on the side he looks to; he stood at the right, looking out of the picture)
++        faceF(T.ck55o1 - 0.12, T.ck55o1 + 1.45, 'atHim', 'clerk', [LOB.x - 3.24, 1.61, LOB.z - 4.50], [0.18, 0.20], null, { pe: [[LOB.x - 3.32, 1.62, LOB.z - 1.62]], side: [null, 0.20] }),      // (a phone: he looks to the right, at the two whose pictures look left. A desktop: he looks to the left, as he stands in the whole lobby just before and over her shoulder just after: a fresh judge, "turn the clerk's picture to look left; then all agree")
+         /* (24 Dec 2026, the blind judge: "the close shots of things are loose", the key card with the clerk's headless body over it. From straight over the counter's edge: his card, and nothing else) */
+         heldF(T.ck55o1 + 1.45, T.ch55o14 - 0.15, 'cards', [DESK.x1 + 0.135, DESK.top + 0.36, LOB.z - 3.065], [DESK.x1 - 0.032, DESK.top + 0.045, LOB.z - 3.100], [33, 25], { focus: false }),
+         /* she, who has stepped up to the counter for her own; the clerk over her shoulder; and she again */
+-        faceF(T.ch55o14 - 0.15, T.ck55o3 - 0.1, 'her', 'cheryl', [DESK.x0 + 0.49, 1.55, LOB.z - 3.70], [0.25, 0.33]),   // (her head goes 23 cm from side to side as she listens and talks: the lens goes with it now)
+-        faceF(T.ck55o3 - 0.1, T.ch55o12 - 0.15, 'atHim2', 'clerk', [LOB.x - 3.22, 1.60, LOB.z - 5.32], [0.19, 0.21], null, { side: [null, 0.20] }),
+-        faceF(T.ch55o12 - 0.15, T.ck55o2 - 0.12, 'her', 'cheryl', [DESK.x0 + 0.57, 1.545, LOB.z - 3.75], [0.28, 0.37]),
+-        faceF(T.ck55o2 - 0.12, T.ch55o11 - 0.15, 'atHim2', 'clerk', [LOB.x - 3.26, 1.60, LOB.z - 5.28], [0.20, 0.21], null, { side: [null, 0.24] }),      // (a desktop: her whole head beside him: it was half out of the picture)
++        faceF(T.ch55o14 - 0.15, T.ck55o3 - 0.1, 'her', 'cheryl', [DESK.x0 + 0.45, 1.55, LOB.z - 4.45], [0.25, 0.33], null, { pe: [[DESK.x0 + 0.49, 1.55, LOB.z - 3.70]] }),   // (her head goes 23 cm from side to side as she listens and talks: the lens goes with it now)
++        faceF(T.ck55o3 - 0.1, T.ch55o12 - 0.15, 'atHim2', 'clerk', [LOB.x - 3.22, 1.60, LOB.z - 5.32], [0.185, 0.19], null, CKS(0.26)),
++        faceF(T.ch55o12 - 0.15, T.ck55o2 - 0.12, 'her', 'cheryl', [DESK.x0 + 0.53, 1.545, LOB.z - 4.47], [0.28, 0.37], null, { pe: [[DESK.x0 + 0.57, 1.545, LOB.z - 3.75]] }),
++        faceF(T.ck55o2 - 0.12, T.ch55o11 - 0.15, 'atHim2', 'clerk', [LOB.x - 3.26, 1.60, LOB.z - 5.28], [0.185, 0.19], null, CKS(0.30)),      // (a desktop: her whole head beside him: it was half out of the picture)
+         /* the two of them along the counter, a good way apart, past the clerk */
+         SH(T.ch55o11 - 0.15, T.lift, 'atBoth', [DESK.x0 - 0.62, 1.64, LOB.z - 1.86], [HER_DESK.x + 0.10, 1.40, LOB.z - 3.34], [44, 37], [DESK.x0 - 0.66, 1.64, LOB.z - 1.82], [HER_DESK.x + 0.10, 1.39, LOB.z - 3.32], [45, 38], { eyes: ['cheryl', 'zavier'], lift: 0.8, p: [null, headAt('cheryl', -0.08)] }),
+         /* across the lobby after them to the brass doors */
+@@ -1331,7 +1337,7 @@
+            of the shot that stood still here: it "lost the slow push that landed as she lowers her eyes".) The lens goes in as her eyes go down, and is there when they are */
+         faceF(T.ride, T.hall - 0.35, 'car', 'cheryl', [FL9.x + 0.02, 1.50, FL9.z + 3.50], [0.35, 0.44], { on: [T.ride + 0.05, T.ride + 2.1], s: [0.43, 0.56], e: [FL9.x + 0.045, 1.50, FL9.z + 3.565] }, { focus: false, side: 0 }),      // (in the middle: beside her there is only the dark of the car)
+         /* from the corridor: the doors open on him, she behind him at the back of the car; he comes out first */
+-        SH(T.hall - 0.35, T.hall + 1.9, 'out9', [FL9.x + 0.30, 1.40, FL9.z + 0.85], [FL9.x - 0.22, 1.42, FL9.z + 3.9], [44, 36], [FL9.x + 0.32, 1.40, FL9.z + 0.70], [FL9.x - 0.20, 1.42, FL9.z + 3.9], [43, 35], { focus: false, eyes: ['zavier'], lift: 0.8, p: [null, goWith('zavier', 1.50, 0.02, 0, [FL9.x - 0.40, 1.50, FL9.z + 3.7])] }),
++        SH(T.hall - 0.35, T.hall + 1.9, 'out9', [FL9.x + 0.30, 1.40, FL9.z + 0.85], [FL9.x - 0.22, 1.42, FL9.z + 3.9], [ACR(50), 36], [FL9.x + 0.32, 1.40, FL9.z + 0.70], [FL9.x - 0.20, 1.42, FL9.z + 3.9], [ACR(49), 35], { focus: false, eyes: ['zavier'], lift: 0.8, p: [null, OUTP, null, OUTP] }),
+         /* the whole of it from the far end, the two of them tiny in it */
+         SH(T.hall + 1.9, tk0, 'far', [FL9.x, 0.95, FL9.z - 32.4], [FL9.x, 1.12, FL9.z + 3.2], [20, 17], [FL9.x, 0.97, FL9.z - 32.0], [FL9.x, 1.12, FL9.z + 3.2], [19, 16], { focus: false }),
+         SH(tk0, T.doors, 'before', () => [FL9.x + 0.02, 1.36, trackZ() - 2.65], () => [FL9.x - 0.12, 1.38, trackZ()], [48, 38], () => [FL9.x + 0.02, 1.37, trackZ() - 2.40], () => [FL9.x - 0.12, 1.39, trackZ()], [47, 37], { focus: false, eyes: ['zavier'], lift: 0.8 }),
+@@ -1426,7 +1432,7 @@
+         if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
+         /* (24 Dec 2026, H-REVIEW: each card went off the desk in the middle of a shot, nobody's hand near it) taken up on the next cut after it is time: no hand is drawn (R17) */
+         const cutAfter = (a) => { for (const K of keys) if (K.cut && K.t > a) return K.t; return a; };
+-        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < cutAfter(T.ck55o3 + 1.6), t >= T.ck55o3 + 0.5 && t < cutAfter(T.ch55o11 + 1.2));
++        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 1.45 && t < cutAfter(T.ck55o3 + 1.6), t >= T.ck55o3 - 0.1 && t < cutAfter(T.ch55o11 + 1.2));
+         /* the glass doors for the two of them, the lift's in the lobby at its bell, the car's shut as it goes up and opening on the corridor; its number climbing */
+         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
+         WORLD.liftDoors('L', t < T.ride ? smo(c01((t - T.lift - 0.7) / 1.0)) : 0);
+@@ -1500,7 +1506,7 @@
+         SH(k7b, T.zv55k5 - 0.15, 'empty', [FL9.x + 0.02, 1.02, FL9.z + 2.6], [FL9.x, 1.12, dz - 2], [24, 20], [FL9.x + 0.02, 1.02, FL9.z + 2.1], [FL9.x, 1.12, dz - 2], [23, 19], { focus: false }),
+         faceF(T.zv55k5 - 0.15, T.ch55k2 - 0.15, 'toHim', 'zavier', BZ, [0.30, 0.37]),
+         /* THE NEAREST PICTURE OF THIS FILM: her face as she works it out. It stands while she is only unpacking; from "so if it wasn't you" it goes in, and is there on "and it wasn't me" */
+-        faceF(T.ch55k2 - 0.15, k2b, 'close', 'cheryl', [FL9.x + 0.98, 1.50, dz - 0.36], [0.36, 0.48], { on: [T.ch55k2 + 2.6, T.ch55k2 + 5.6], s: [0.47, 0.63], e: [FL9.x + 0.84, 1.50, dz - 0.35] }),
++        /* (24 Dec 2026, a blind judge: "he looks left and she looks left, so they do not face each other") from the side of the line between them that his own picture is taken from: he looks left in his, she right in hers (tools/lens/side.js reads it for every film) */ faceF(T.ch55k2 - 0.15, k2b, 'close', 'cheryl', [FL9.x + 0.98, 1.50, dz + 0.36], [0.36, 0.48], { on: [T.ch55k2 + 2.6, T.ch55k2 + 5.6], s: [0.47, 0.63], e: [FL9.x + 0.84, 1.50, dz + 0.35] }, { side: [0.02, null] }),
+         /* "who was knocking?" from beside her own open door, and it goes on a moment after her: both of them seen (lower and further off, she alone and he half behind his door's frame, was tried and lost) */
+         SH(k2b, bk, 'behind6', FAR9(-0.52, 1.18, -1.22), [FL9.x + 0.40, 1.24, dz], [44, 34], FAR9(-0.34, 1.12, -1.10), [FL9.x + 0.46, 1.24, dz], [42, 32], { focus: false }),
+         [Object.assign(keyAt(bk, 'her', [D.at.x, EYE, D.at.z], herLive, { cut: true, fp: 58, fd: 50 }), {}),
+@@ -1553,7 +1559,7 @@
+         /* (it goes in as he gives up the easy answer, and is there on "that wall") */
+         faceF(0, T[rep] - 0.15, 'toHim', 'zavier', BZ, [0.23, 0.33], { on: [T[ans] + 1.9, T[ans] + 4.9], s: [0.32, 0.45], e: [BZ[0] + 0.14, BZ[1], BZ[2] - 0.05] }),
+         /* THE NEAREST of this one: "please don't tell me things like that"; and the blow, from the corridor's far end, both of them seen */
+-        faceF(T[rep] - 0.15, blow, 'close', 'cheryl', [FL9.x + 0.90, 1.50, dz - 0.36], [0.37, 0.50], { on: [T[rep] + 1.4, T[rep] + 4.4], s: [0.48, 0.64], e: [FL9.x + 0.78, 1.50, dz - 0.35] }),
++        faceF(T[rep] - 0.15, blow, 'close', 'cheryl', [FL9.x + 0.90, 1.50, dz + 0.36], [0.37, 0.50], { on: [T[rep] + 1.4, T[rep] + 4.4], s: [0.48, 0.64], e: [FL9.x + 0.78, 1.50, dz + 0.35] }, { side: [0.02, null] }),
+         /* the blow */
+         SH(blow, T.ch55k6 - 0.12, 'behind6', FAR9(-0.46, 1.16, -1.05), [FL9.x + 0.42, 1.28, dz], [42, 32], FAR9(-0.40, 1.15, -0.98), [FL9.x + 0.42, 1.28, dz], [41, 31], { focus: false }),
+         faceF(T.ch55k6 - 0.12, T.follow, 'strange', 'cheryl', [FL9.x - 0.40, 1.44, dz - 2.35], [0.22, 0.24], null, { side: [null, 0.16] }),
+@@ -1780,9 +1786,10 @@
+          start. As far as before, over a sixth of a second, and back once) */
+       /* (R198, 24 Dec 2026: Until Dawn's blows read picture by picture) A BLOW IS FELT. Theirs throw the lens 2 to 9 hundredths of the picture's height in a tenth to a quarter of a second,
+          TILT it one to three degrees, and it does not spring back: it settles over a second. Ours went a hundredth and a half with a fifth of a degree of tilt and was over. The kick, a
+-         third of it ringing out twice, the rest let go slowly; its size a share of the picture, whatever the lens */
+-      let e = 0, r = 0; for (const tb of times) { const d = t - tb; if (d >= 0 && d < 2.2) { const on = smo(c01(d / 0.13)); e += on * (0.62 * Math.exp(-d * 2.2) + 0.55 * Math.exp(-d * 5.5) * Math.sin(d * 19)); r += on * (0.75 * Math.exp(-d * 2.0) + 0.45 * Math.exp(-d * 5.0) * Math.sin(d * 16 + 0.6)); } }
+-      if (!e && !r) return; const th = 2 * Math.tan(camera.fov * Math.PI / 360);
++         third of it ringing out twice, the rest let go slowly; its size a share of the picture, whatever the lens. A phone's lens is wider, so the same share is more degrees: there it
++         takes as much longer to come, or it is a jerk (the motion check in a phone's frame: 22.5 degrees a second changed in one frame, 15 on a desktop) */
++      const th = 2 * Math.tan(camera.fov * Math.PI / 360), up = 0.13 * Math.max(1, th / 0.85); let e = 0, r = 0; for (const tb of times) { const d = t - tb; if (d >= 0 && d < 2.2) { const on = smo(c01(d / up)); e += on * (0.62 * Math.exp(-d * 2.2) + 0.55 * Math.exp(-d * 5.5) * Math.sin(d * 19)); r += on * (0.75 * Math.exp(-d * 2.0) + 0.45 * Math.exp(-d * 5.0) * Math.sin(d * 16 + 0.6)); } }
++      if (!e && !r) return;
+       pitch.rotation.x += 0.026 * th * k * e; yaw.rotation.y -= 0.019 * th * k * e; camera.rotation.z += 0.021 * k * r;
+       camera.updateMatrixWorld(true);
+     }
+@@ -1922,7 +1929,7 @@
+       const hisF = headAt('zavier', 0);
+       const keys = [].concat(
+         /* (from behind them, at the height of a chest: the two of them at the glass, watched; it creeps in, so slowly it is felt before it is seen) */
+-        SH(0, c1, 'room', E6(3.98, 1.12, 3.64), E6(5.22, 1.12, 1.43), [63, 45], E6(4.04, 1.14, 3.50), E6(5.21, 1.13, 1.43), [60, 42], { focus: false, on: [0.2, c1 - 0.05], eyes: ['cheryl', 'zavier'], lift: 0.5 }),
++        /* (24 Dec 2026, a blind judge: "neither of them stands in the glass": from here her face looks out of it, between the two of them) */ SH(0, c1, 'room', E6(5.00, 1.30, 3.84), E6(5.14, 1.22, 1.43), [67, 47], E6(4.97, 1.31, 3.66), E6(5.14, 1.23, 1.43), [66, 45], { focus: false, on: [0.2, c1 - 0.05], eyes: ['cheryl', 'zavier'], lift: 0.5, p: [null, E6(5.14, 1.10, 1.43), null, E6(5.14, 1.02, 1.43)] }),
+         /* (24 Dec 2026: it stood behind her, and as her eyes went to the wall there was only her hair to see, for a second and a half of what she says: from the glass's side now; she asks him, and her eyes go to the wall on "my wall") */
+         faceF(c1, T.zv55m5 - 0.15, 'toHer', 'cheryl', E6(4.66, 1.57, 0.84), [0.26, 0.32]),
+         /* the glass's own view of them: it stands while he hushes her; and in the quiet, where nobody speaks, it begins to come nearer, and is still coming when the first blow falls */
+@@ -1969,8 +1976,9 @@
+           if (t < T.back) eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
+         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
+         let kk = 0; for (const tb of blows) if (t >= tb) kk = Math.max(kk, Math.exp(-(t - tb) * 3.2));
+-        WORLD.mirrorAt('r916', Math.max(kk * 1.25, t >= T.b3 ? 0.45 : 0), t, -1, 0);
+-        { const d = t - T.b3, dip = d >= 0 && d < 1.6 ? 1 - 0.72 * Math.exp(-d * 2.6) * (0.6 + 0.4 * Math.sin(d * 46)) : 1; if (Math.abs(dip - (F1.dip6 || 1)) > 0.01) { F1.dip6 = dip; WORLD.light('r916Lamp', dip >= 0.995 ? null : dip); } }
++        const omen = c01((t - T.b1 + 1.6) / 0.25) * (1 - c01((t - T.b1 + 0.78) / 0.2));      // (24 Dec 2026: THE FIRST SIGN, a second and a half before the first blow: the frame ticks on its hooks and the lamp falters, and then nothing moves at all until it strikes)
++        WORLD.mirrorAt('r916', Math.max(kk * 1.25, 0.09 * omen, t >= T.b3 ? 0.45 : 0), t, -1, 0);
++        { const d = t - T.b3, d0 = t - T.b1 + 1.55, dip = d >= 0 && d < 1.6 ? 1 - 0.72 * Math.exp(-d * 2.6) * (0.6 + 0.4 * Math.sin(d * 46)) : d0 >= 0 && d0 < 0.9 ? 1 - 0.36 * Math.exp(-d0 * 3.4) * (0.55 + 0.45 * Math.sin(d0 * 41)) : 1; if (Math.abs(dip - (F1.dip6 || 1)) > 0.01) { F1.dip6 = dip; WORLD.light('r916Lamp', dip >= 0.995 ? null : dip); } }
+       }, (t) => { flinch(t, blows, t < T.b2 ? 1 : t < T.b3 ? 0.85 : 1.15); if (t >= T.trip) { if (cast.cheryl) tripMark(cast.cheryl); /* (where her arm is once she has been set down on the floor: it was read before, and the ring stood up to 18 cm off her arm late in the fall) */ leanTo(t); const k = smo(c01((t - T.trip) / 0.7)); camera.rotation.z += -0.055 * k * (FALL55.res === true && FALL55.at !== null ? 1 - smo(c01((t - FALL55.at) / 0.5)) : 1); }
+         if (t >= pov) herEyes(t, []); }, () => { if (kit && kit.smear && blur55) { blur55 = 0; kit.smear(0, { secs: 0.3, cine: true }); } hideF(cast.zavier); F1.eyesOn = null; F1.dip6 = 1; WORLD.light('r916Lamp', null); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+     }
+@@ -1989,7 +1997,7 @@
+         const cH = T.ch55m2 + 1.15;
+         keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + REACH[0], A[1] + REACH[1], A[2] + REACH[2]]; }, herMid, { cut: true, fp: 56, fd: 48 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
+                   ...SH(cH, T.zv55m6 - 0.15, 'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false, eyes: ['cheryl', 'zavier'], lift: 0.6 }),
+-                  ...faceF(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', 'zavier', E6(5.50, 1.45, 2.12), [0.28, 0.35], null, { pe: [E6(5.66, 1.45, 2.18)] }),
++                  ...faceF(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', 'zavier', E6(5.74, 1.47, 1.10), [0.28, 0.35]),
+                   ...SH(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', E6(4.72, 1.55, 0.92), herF, [36, 27], E6(4.80, 1.55, 0.97), herF, [32, 24], {}));
+       }
+       const say = T.ch55m4 + 3.9;
+@@ -2297,12 +2305,15 @@
+       const EXFL55 = { rim: [0.34, 0.44, 0.68], key: [0.14, 0.13, 0.14], face: [0.58, 0.52, 0.50], side: 1, prof: 0.4 };
+       function exGrade(t) {
+         if (!WORLD.gradeOver) return;
+-        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
++        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.05 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
+         const B0 = GRADES.LAMPS, C = EXGR.cold, c = smo(c01((t - T.link + 0.2) / 1.6)) * (1 - smo(c01((t - T.quiet) / 2.2)));
+         const wl = linkHeld != null ? Math.exp(-Math.pow((t - linkHeld + 0.4) / 0.8, 2)) : 0, g = {};
+         for (const q of ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split']) g[q] = B0[q] + ((C[q] != null ? C[q] : B0[q]) - B0[q]) * c;
+         for (const q of ['shadow', 'high']) g[q] = [0, 1, 2].map(i => B0[q][i] + ((C[q] || B0[q])[i] - B0[q][i]) * c);
+         g.glow += 1.1 * wl; g.knee = Math.max(0.3, g.knee - 0.3 * wl); g.black = Math.max(0, g.black - 0.02 * wl);
++        /* (24 Dec 2026, read in pictures ten a second, all four endings) THE WHITE OF THE CONNECTION WAS ORANGE: a lamp's light passes the glow's knee in red long before it does in blue, so her face, his back and the whole wall burned like a fire; and it began,
++           at its full strength, a sixth of a second BEFORE the picture changes. It begins with the picture of the glass now, and its colour goes as it comes: the room whitens, and warms again as it leaves */
++        { const wh = smo(c01(wl * 1.15)); g.sat *= 1 - 0.85 * wh; for (const i of [0, 1, 2]) { g.high[i] += ([1.03, 1.04, 1.08][i] - g.high[i]) * wh; g.shadow[i] += ([1, 1, 1.05][i] - g.shadow[i]) * wh; } }
+         /* (22 Dec 2026, every shot of it looked at: as the room goes cold and dark his face went with it, and what he feels is the picture. His own light up by as much as the grade takes away, colder at its edge) */
+         EXGR.on = true; WORLD.gradeOver(g, 0); filmLightSet(EXFL55);
+       }
+diff --git a/masters/v33.0/parts/c_zface.js b/masters/v33.0/parts/c_zface.js
+index c47226f1..5a1c2711 100644
+--- a/masters/v33.0/parts/c_zface.js
++++ b/masters/v33.0/parts/c_zface.js
+@@ -4,7 +4,7 @@
+        look at, and what happens to them: FACE.face (src/faces/mix.mjs), a function of the clock and nothing else. What is said here is only the chapter's own: who is who, the moods, how a face is laid on this
+        chapter's bodies. A body whose file still has the first eleven shapes takes the same script, said in those */
+     const SELF55 = {      // THE QUIET FACE (R184 to R186, 24 Dec 2026: Chad, of builds 175 and 176: "Cheryl's eyes are always half closed all the time and overly twitchy and overly dramatic. Zavier's eyes also have that problem plus he keeps emoting for no good reason ... a smirk and smug for no reason"; "more neutral, calm, pensive and not too expressive, but still reactive in small ways"; "ease the facial expressions they are extremely rigid and stiff looking"). Still, eyes open, and what comes comes slowly, is small, and stays. No recorded listener's fidgeting under it (`alive`), hardly any of a recorded talker's brows (`bed`), and no two blinks nearer than two seconds (`apart`: they had come 21 to 25 a minute, a third of them a flutter)
+-      cheryl: FACE.person({ seed: 5, lead: 'right', uneven: 0.08, shows: 0.62, hold: 0.5, blood: 0.6, smile: 0.6, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.55, alive: 0, rest: { mouthFrownLeft: 0.42, mouthFrownRight: 0.42 } }),      // (her model was made with the corners of her mouth 2.9 mm above the line of her lips, a smile that never left: at rest they come down two of those three)
++      cheryl: FACE.person({ seed: 5, lead: 'right', uneven: 0.08, shows: 0.62, hold: 0.5, blood: 0.6, smile: 0.6, frown: 0.55, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.55, alive: 0, rest: { mouthFrownLeft: 0.42, mouthFrownRight: 0.42 } }),      // (her model was made with the corners of her mouth 2.9 mm above the line of her lips, a smile that never left: at rest they come down two of those three)
+       zavier: FACE.person({ seed: 9, lead: 'left', uneven: 0.06, shows: 0.55, hold: 0.26, blood: 0.35, smile: 0, ease: 0.50, lids: 0.05, bed: 0.15, blink: 4.6, apart: 1.9, twice: 0, head: 0.35, alive: 0 }),
+       clerk: FACE.person({ seed: 14, lead: 'left', uneven: 0.06, shows: 0.5, hold: 0.35, blood: 0.6, smile: 0.8, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.5, alive: 0 }) };
+     /* what a scene is to them between the lines */
+diff --git a/masters/v33.0/parts/z_tail.js b/masters/v33.0/parts/z_tail.js
+index e899462b..d54c25ba 100644
+--- a/masters/v33.0/parts/z_tail.js
++++ b/masters/v33.0/parts/z_tail.js
+@@ -167,6 +167,7 @@
+     { const sfx = api.sfx;
+       /* (23 Dec 2026: each blow set so that its HIT falls as the glass shakes: two of the three takes hold their hit back 0.67 and 0.76 s (sound/picks.json `hit`; play has done so since R48) and were heard that
+          long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
++      sfx(T.b1 - 1.6, 'u55rattle', 0.14);      // (the first sign: c_yfilm.js `omen`)
+       sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
+       sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
+       sfx(T.trip + 0.02, 'u55quick', 0.8); }
+diff --git a/src/faces/lids.mjs b/src/faces/lids.mjs
+index 0af605c2..05c6adbd 100644
+--- a/src/faces/lids.mjs
++++ b/src/faces/lids.mjs
+@@ -12,7 +12,11 @@ export const lidU = (THREE) => ({ lp: { value: null }, ld: { value: null }, lr:
+    before any choice is, so no read stands in a branch, and none within half a point of a sheet's edge: a sheet repeats, and the
+    first row read with the last gave a place at the top of his brow the lid's own numbers, a row of white dots across it whenever the eye was not open (R165, seen in the game from the side). The shade painted on his open lid's skin comes down with the lid's edge (R165): taken off where the sheet has it, laid on over the
+    edge where it now is, narrower and fainter as the eye shuts; with none painted, both are 1. What it covers takes none of the eye's spark (fcLidK) */
+-const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; fcLidK = mix(kDL, kUL, upL) * inL; }';
++/* A SHUT EYE HAS A LINE, A FOLD AND A COLOUR OF ITS OWN (24 Dec 2026, seen full size in the game: "two pale smooth discs": the lashes are there, but a hair is thinner than a phone's point and went at two metres, and nothing else said where one lid ends and the other begins). As the lid comes
++   down: a soft dark line where the two meet, two thirds of a millimetre into the lid and four tenths below it, gone at both corners; shut, the fold, a quarter of the way down the lid from where the eye's own upper edge was, with a little shade over it; and the lid's skin, thinner than a cheek's, a touch darker and redder.
++   Never an outline: nothing at the sides, nothing on an open eye (the two lines he refused on 22 December, R130 to R132, ran round the whole lid) */
++const SHUTGLSL = '{ float shL = smoothstep(0.70, 1.0, uLdB) * ptL.a * inL, foL = (vL - 0.25) * hL, lnL = exp(-(dL * dL) / mix(9.0e-7, 3.4e-7, step(0.0, dL))) * wxL * smoothstep(0.30, 0.80, uLdB) * ptL.a * inL; diffuseColor.rgb *= mix(vec3(1.0), vec3(0.97, 0.90, 0.88), shL * wxL * smoothstep(-0.45, 0.20, vL) * (1.0 - smoothstep(0.97, 1.03, vL))); diffuseColor.rgb *= 1.0 - shL * wxL * smoothstep(0.0022, 0.0050, hL) * (0.17 * exp(-(foL * foL) / 5.0e-7) + 0.07 * exp(-max(-foL, 0.0) / 0.0016) * step(foL, 0.0)); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.24, 0.18, 0.17), 0.82 * lnL); } ';
++const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; ' + SHUTGLSL + 'fcLidK = mix(kDL, kUL, upL) * inL; }';
+ /* A LID THAT COMES DOWN OVER THE EYE (23 Dec 2026, R165). The blink shape brings the whole eye forward to the shut lid's surface, all at once: half shut, eye and lid stood together half way,
+    with the open lid's edge a notch over them. So each point takes its own share of it: the shut lid's height once the lid's edge has passed it (`v` of the lids' numbers: how far down the
+    eye a place lies), the eye's own until then, over a rounded edge a millimetre deep; what lies over the open edge goes with the edge; at the corners, where the lid travels no more than
+diff --git a/src/faces/mix.mjs b/src/faces/mix.mjs
+index c777a17d..4078b416 100644
+--- a/src/faces/mix.mjs
++++ b/src/faces/mix.mjs
+@@ -52,7 +52,7 @@ export const PLAYED = ('browInnerUp browDownLeft browDownRight browOuterUpLeft b
+ const PN = PLAYED.length, PI = PLAYED.map(n => n === 'browInnerUp' ? [I.browInnerUp, I.browInnerUpLeft, I.browInnerUpRight] : [I[n]]), PV = new Float64Array(PN), PH = new Float64Array(3), PIN = 1.05, PO = 1.2, PC = new Set(['mouthSmileLeft', 'mouthSmileRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthDimpleLeft', 'mouthDimpleRight'].map(n => I[n]));
+ /* (one stretch passing into the next: the first is kept whole until the second is all there, so the face is never on its way from two places at once) */
+ const playedAt = (a, t, heard) => { const u = (a.l && heard ? heard(a.l, t - a.t, true) : t - a.t) + a.A.pre, v = a.from === undefined ? u : Math.min(u, t - a.from); if (u <= 0 || v <= 0) return null; if (a.to !== undefined) return t < a.to ? [Math.min(u, a.A.secs), step(v / PIN)] : null; return u < a.A.secs ? [u, step(v / PIN) * (1 - step((u - a.A.secs + PO) / PO))] : null; };      // (`from`: a line said in play, which nobody knew of before: its stretch had begun a second earlier in nobody's sight, so it came in whole under a third of a second's easing and the brows were thrown up at the first word: 24 Dec 2026)
+-function played(P, q, t, heard, out) { let any = 0; for (const a of q.act) { const p = playedAt(a, t, heard); if (!p) continue; const [u, w] = p; any = Math.max(any, w); PV.fill(0); read(a.A.T, u, PV); for (let k = 0; k < PN; k++) for (const i of PI[k]) out[i] += (RS[i] + (P.smile !== 1 && SMILES.includes(i) ? PV[k] * P.smile : PV[k]) - out[i]) * w; } return any; }      // (`smile` holds here too, 24 Dec 2026: a performer's tucked corners came through the one door his ruling did not stand at, and he looked smug again, R185)
++function played(P, q, t, heard, out) { let any = 0; const down = P.frown === 1 ? 1 : P.frown + (1 - P.frown) * bare(q, t); for (const a of q.act) { const p = playedAt(a, t, heard); if (!p) continue; const [u, w] = p; any = Math.max(any, w); PV.fill(0); read(a.A.T, u, PV); for (let k = 0; k < PN; k++) for (const i of PI[k]) out[i] += (RS[i] + (P.smile !== 1 && SMILES.includes(i) ? PV[k] * P.smile : down < 1 && FROWNS.includes(i) ? down * (P.hold > 0 ? P.hold * (1 - Math.exp(-PV[k] / P.hold)) : PV[k]) : PV[k]) - out[i]) * w; } return any; }      // (`smile` holds here too, 24 Dec 2026: a performer's tucked corners came through the one door his ruling did not stand at, and he looked smug again, R185)
+ 
+ /* the smooth step every coming and going uses: its speed and its change of speed are nothing at both ends */
+ export const step = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+@@ -67,9 +67,9 @@ const wave = (x) => { x -= Math.floor(x); return x < 0.5 ? step(x * 2) : 1 - ste
+    four fifths of its size, a large one is held short of it, so a calm man still answers everything and never throws a face; speech is not held (his lips are his voice's). `blood`: how much of a feeling's colour and wet shows on their skin.
+    THE QUIET FACE (R185 and R186, 24 Dec 2026: "eyes are always half closed all the time and overly twitchy and overly dramatic ... a smirk and smug for no reason", "extremely rigid and stiff looking"). Measured on that build: her eyes stood under four fifths open 43 % of
+    the time, brows and lids turned back on themselves 33 times in ten seconds, one side of a mouth worked by itself nearly always. So: `ease`, seconds: whatever is felt comes and goes through one bell this wide, never quicker (0: as it was); `lids`: how much of the eye's
+-   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show. And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
+-export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, twice = 0.17, apart = 0 } = {}) {
+-  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, twice, apart }; }
++   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is). And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
++export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, twice = 0.17, apart = 0 } = {}) {
++  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, twice, apart }; }
+ /* two that pull against each other: each gives way by the other's strength */
+ const AGAINST = [['mouthSmile', 'mouthFrown', 0.9], ['eyeWide', 'eyeSquint', 0.35], ['browOuterUp', 'browDown', 0.35], ['mouthPucker', 'mouthStretch', 0.8], ['mouthFunnel', 'mouthPress', 0.8], ['mouthSmile', 'mouthPucker', 0.45], ['jawOpen', 'mouthPress', 0.85]]
+   .flatMap(([a, b, k]) => { const f = (n) => I[n] !== undefined ? [n] : [n + 'Left', n + 'Right'], A = f(a), B = f(b), o = []; for (let i = 0; i < Math.max(A.length, B.length); i++) o.push([I[A[i % A.length]], I[B[i % B.length]], k]); return o; });
+@@ -157,6 +157,9 @@ const EVEN = NAMES.map((n, i) => /^(mouth|jaw).*Left$/.test(n) && I[n.slice(0, -
+ const LID = [['eyeBlinkLeft', 'eyeSquintLeft', 'cheekSquintLeft', 'noseSneerLeft'], ['eyeBlinkRight', 'eyeSquintRight', 'cheekSquintRight', 'noseSneerRight']].map(a => a.map(n => I[n])), LIDK = [1, 0.235, 0.10, 0.073];      // (what each takes of an eye's opening at its full: measured on our heads)
+ /* every event's own muscle at this moment, into X and T */
+ function happens(P, E, t, SHOWS) { for (const e of E) { if (e[2] > t) break; if (t > e[4] + e[5] + 0.06) continue; for (const s of [0, 1]) { const u = t - P.late[s]; let w = window1(u, e[2], e[4], e[3], e[5]); if (w <= 0) continue; T[s][e[0]] = 1 - (1 - T[s][e[0]]) * (1 - w); const since = u - e[2] - e[3]; if (e[6] && since > 0) w *= 1 - (1 - e[7]) * step(since / (e[6] * 1.6)); if (e[8] && since > 0) w *= 1 - e[9] * wave(since / e[8]); const ln = e[10] ? (s === P.lead ? Math.max(0, -e[10]) : Math.max(0, e[10])) : 0; X[s][e[0]] = 1 - (1 - X[s][e[0]]) * (1 - Math.min(1, e[1] * SHOWS) * (1 - ln) * w); } } }
++/* how much of this moment is tears or a fright: a mouth may then go where it likes */
++const FROWNS = ['mouthFrownLeft', 'mouthFrownRight', 'mouthShrugLower'].map(n => I[n]).filter(i => i !== undefined), BARE = new Set(['near tears', 'frightened', 'terrified']);
++const bare = (q, t) => { let v = 0; for (const m of q.mood) { if (t < m.t) break; v += ((BARE.has(m.name) ? 1 : 0) - v) * step((t - m.t) / (m.secs || 2)); } return v; };
+ /* EVERYTHING FELT AT A MOMENT, over a person's own rest: the mood, the listening, the events of a line, the real brows under it. Nothing of the voice, the lids' blink or the eyes */
+ function felt(P, q, t, env, live, SHOWS, hush, out) {
+   const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
+@@ -183,6 +186,9 @@ function felt(P, q, t, env, live, SHOWS, hush, out) {
+   if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); for (const k of ASIDE) out[k] = 0;
+   /* HELD (`hold`): everything felt so far, over their own resting face, drawn in under this person's own limit, muscle by muscle: unbroken, and nearly itself where it is small */
+   if (P.hold > 0) { S0.fill(0); for (const [i, v] of P.rest) S0[i] = v; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
++  /* A MOUTH TURNED DOWN IS AS MUCH AS IS THEIRS TO SHOW (`frown`, 24 Dec 2026: her corners stand turned down at rest already, the cure for a smile her model was made with; a worried mood's own on top of that was a pout for as long as she listened). Laid last, over the hold, so
++     that it is the whole of it: never more than this share of what the hold lets through. Tears and a fright keep theirs */
++  if (P.frown !== 1) { const f = P.frown + (1 - P.frown) * bare(q, t); if (f < 1) for (const i of FROWNS) { const d = out[i] - RS[i]; if (d > 0) out[i] = RS[i] + d * f; } }
+   /* THE EYES STAND OPEN (`lids`): the lid that comes down, the lid drawn up, the cheek under it and the nose beside it all take from one opening; together they may take this much of it and no more. Sleep, a blink and eyes cast down are not felt, and are laid later */
+   if (P.lids < 1) for (const L of LID) { let c = 0; for (let k = 0; k < 4; k++) c += out[L[k]] * LIDK[k]; if (c > 1e-4) { const w = P.lids * (1 - Math.exp(-c / P.lids)) / c; for (let k = 0; k < 4; k++) out[L[k]] *= w; } }
+ }
+diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
+index 1df7aa3f..68b8b341 100644
+--- a/src/faces/skin.mjs
++++ b/src/faces/skin.mjs
+@@ -68,7 +68,9 @@ void fxSum() {
+ export function fxHook(sh, X, { lids = false } = {}) {
+   sh.uniforms.uFxT = X.U.t; sh.uniforms.uFxW = X.U.w; sh.uniforms.uFxB = X.U.b; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxHook: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
+   rep('#include <common>', DECL(lids, X.area));                       // (a hook laid before this one put its own words after the same line: they now stand after these, and lidW with them)
+-  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy);' : 'fxSum(); objectNormal += fxN + fxBN;');
++  /* (A SHUT LID IS LESS ROUND THAN THE BALL UNDER IT. Its paint is even, but the light on its own roundness made a pale bead of it in a dark ring: the lid's middle as bright as her cheek, the crease over it a third of that (ending C, second 144.8 to 149.7: asleep, her head down). On
++     the lid's own skin alone, by the lids' numbers, and only as far as the lid has come down, its roundness is turned seven tenths of the way to straight out of the face; open, nothing) */
++  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(normalize(objectNormal), vec3(0.0, 0.0, 1.0), 0.7 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
+   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
+ }
+ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
+diff --git a/tools/face/lidatlas.py b/tools/face/lidatlas.py
+index cd25fbb5..2ff25903 100644
+--- a/tools/face/lidatlas.py
++++ b/tools/face/lidatlas.py
+@@ -153,7 +153,12 @@ def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line
+     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
+     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
+     wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
+-    sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; return out * (1 - (sh * inl)[..., None])
++    sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; out = out * (1 - (sh * inl)[..., None])
++    # a shut eye's line, fold and colour (24 Dec 2026, lids.mjs SHUTGLSL, term for term; the game lays them on light, this on the paint as it is stored: so each share to the power of 1 / 2.2)
++    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v - 0.25) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
++    out = out * (1 + (np.array([0.97, 0.90, 0.88], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
++    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.17 * np.exp(-(fo * fo) / 5.0e-7) + 0.07 * np.exp(-np.maximum(-fo, 0) / 0.0016) * (fo <= 0))) ** (1 / 2.2))[..., None]
++    return out * (1 + (np.array([0.24, 0.18, 0.17], np.float32) - 1) * (0.82 * ln)[..., None]) ** (1 / 2.2)
+ if __name__ == '__main__':
+     D = dict(np.load(sys.argv[1], allow_pickle=True)); T = np.asarray(Image.open(sys.argv[2]).convert('RGB'), np.float32) / 255; S = build(D, T); P8, D8 = sheets(S)
+     Image.fromarray(P8, 'RGBA').save(sys.argv[3]); Image.fromarray(D8, 'RGBA').save(sys.argv[4]); print('wrote', sys.argv[3], P8.shape[1], 'x', P8.shape[0], 'and', sys.argv[4], D8.shape[1], 'x', D8.shape[0])
+diff --git a/tools/gpu/q/cutoff.js b/tools/gpu/q/cutoff.js
+new file mode 100644
+index 00000000..00482ab7
+--- /dev/null
++++ b/tools/gpu/q/cutoff.js
+@@ -0,0 +1,15 @@
++/* cutoff.js · WHO IS CUT BY THE PICTURE'S SIDE? (24 Dec 2026, the once-over of the opening on three page shapes.) A question for tools/gpu/ask.mjs (ENC_DIST, CHFILE as ever), about 20 s a film: every person standing in a wide or half picture (a face under a quarter of its height) whose body, by their
++   bones, goes over the left or the right edge, on a phone (390 x 844), a phone's page between its browser's bars (384 x 650) and a desktop; and every face with something solid, or another's head, between it and the lens. tools/lens/edge.py is the same question of the heads in close pictures.
++   The films: WANT, below. A person walking out of the picture, or a door sliding open, is in the list too: look before mending */
++const WANT = globalThis.WANT || ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'endA', 'endB', 'endC', 'endD'], out = [], v = new THREE.Vector3(), E = new THREE.Vector3(), B = {}; for (const w of ['cheryl', 'zavier', 'clerk', 'driver']) { const P = cast[w]; if (!P || !P.group) continue; const o = B[w] = {}; P.group.traverse(b => { if (!b.isBone) return; const n = b.name.replace(/^mixamorig:?/, ''); if (/^(Head|LeftArm|RightArm|Hips|LeftHand|RightHand|LeftForeArm|RightForeArm|LeftFoot|RightFoot)$/i.test(n)) o[n] = b; }); }
++const RC = new THREE.Raycaster(), D = new THREE.Vector3(), Q = new THREE.Vector3(), BX = new THREE.Box3(), RY = new THREE.Ray(), HP = new THREE.Vector3(); RC.camera = camera; let root = cast.cheryl.group; while (root.parent) root = root.parent; const M = []; root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) return; const m = [].concat(o.material)[0]; if (!m || m.transparent || m.opacity < 0.9 || m.depthWrite === false) return; for (let q = o; q; q = q.parent) for (const n in cast) if (cast[n] && cast[n].group === q) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); M.push(o); });
++const seen = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; }, nameOf = (o) => { for (let g = o; g; g = g.parent) if (g.name) return g.name; return '?'; };
++const before = (p, w) => { D.copy(p).sub(E); const L = D.length() - 0.05; D.normalize(); RY.set(E, D); RC.set(E, D); RC.near = 0.02; RC.far = L; for (const u in cast) { const O = cast[u]; if (u === w || !O || !O.head || O.hidden || !O.group.visible) continue; O.head.getWorldPosition(Q); Q.y += 0.08; const s = Q.sub(E).dot(D); if (s > 0.05 && s < L - 0.1 && Q.addScaledVector(D, -s).length() < 0.105) return u + "'s head"; } for (const o of M) { if (!seen(o)) continue; o.updateWorldMatrix(true, false); BX.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (!BX.containsPoint(E)) { const q = RY.intersectBox(BX, HP); if (!q || q.distanceTo(E) > L) continue; } if (RC.intersectObject(o, false).length) return nameOf(o); } return ''; };
++for (const k of WANT) for (const [an, asp] of [['phone', 390 / 844], ['low', 384 / 650], ['desk', 16 / 9]]) { camera.aspect = asp; camera.updateProjectionMatrix(); const [X, T] = FILM(k), END = T.end != null ? T.end : T.stop, KS = F1.keysOf[Object.keys(F1.keysOf).find(q => q === k) || k] || [], cuts = KS.filter((q, i) => q.cut || !i); let c = 0, n = 0; const R = {}, H = {};
++  for (let t = 0; t < END - 0.05; t += 1 / 15, n++) { camera.aspect = asp; X.frame(t); while (c + 1 < cuts.length && cuts[c + 1].t <= t) c++; yaw.updateMatrixWorld(true); camera.updateMatrixWorld(true); camera.getWorldPosition(E); const e = camera.matrixWorld.elements, th = Math.tan(camera.fov * Math.PI / 360), on = (q) => { const x = q.x - E.x, y = q.y - E.y, z = q.z - E.z, d = -(x * e[8] + y * e[9] + z * e[10]); return d < 0.1 ? null : [(x * e[0] + y * e[1] + z * e[2]) / (d * th * asp), (x * e[4] + y * e[5] + z * e[6]) / (d * th), d]; };
++    for (const w in B) { const P = cast[w]; if (P.hidden || !P.group.visible || !B[w].Head) continue; P.group.updateMatrixWorld(true); const h = on(B[w].Head.getWorldPosition(v)); if (!h || h[2] < 0.2) continue; const S = 0.19 / (2 * h[2] * th * 0.78), key = c + '|' + w; if (S < 0.015) continue;
++      if (S > 0.07 && n % 5 === 0 && typeof EYEHB !== 'undefined' && EYEHB[w]) for (const a of EYEHB[w]) { const p = P.head.localToWorld(new THREE.Vector3(a[0], a[1], a[2])), q = on(p); if (!q || Math.abs(q[0]) > 1 || Math.abs(q[1]) > 0.78) continue; const by = before(p, w); if (by) { const r = H[key + '|' + by] = H[key + '|' + by] || [t, t]; r[1] = t; } }
++      if (S > 0.25) continue; const pad = 0.06 / (h[2] * th * asp); let a = 9, b = -9; for (const m in B[w]) { const q = on(B[w][m].getWorldPosition(v)); if (q && Math.abs(q[1]) < 0.8) { a = Math.min(a, q[0] - pad); b = Math.max(b, q[0] + pad); } } if (a > 1 || b < -1) continue; const r = R[key] = R[key] || { n: 0, c: 0, a: 9, b: -9, S: 0, h: [9, -9], t: [1e9, 0] }; r.n++; r.S += S; if (a < -1 || b > 1) { r.c++; r.a = Math.min(r.a, a); r.b = Math.max(r.b, b); r.h = [Math.min(r.h[0], h[0]), Math.max(r.h[1], h[0])]; r.t = [Math.min(r.t[0], t), Math.max(r.t[1], t)]; } } }
++  if (X.end) X.end(); for (const q in R) { const r = R[q], [i, w] = q.split('|'); if (r.c > 3) out.push([k, an, cuts[i].t.toFixed(2), cuts[i].name, w + ' cut in ' + r.c + ' of ' + r.n, r.t.map(x => x.toFixed(1)).join('-') + ' s', 'size ' + (100 * r.S / r.n).toFixed(0) + '%', 'body ' + r.a.toFixed(2) + ' .. ' + r.b.toFixed(2), 'head ' + r.h.map(x => x.toFixed(2)).join(' .. ')].join(' | ')); }
++  for (const q in H) { const [i, w, by] = q.split('|'); out.push([k, an, cuts[i].t.toFixed(2), cuts[i].name, w + "'s eyes behind " + by, H[q].map(x => x.toFixed(1)).join('-') + ' s'].join(' | ')); } }
++return out.join('\n') || 'nobody is cut, no face is covered';
+diff --git a/tools/lens/README.md b/tools/lens/README.md
+index c979de85..eaaa7cf5 100644
+--- a/tools/lens/README.md
++++ b/tools/lens/README.md
+@@ -4,7 +4,9 @@ Written for the finale (docs/research/V34.0-LENS.md: what was measured, and what
+ - `python cmp.py <name>=<npz>[,<npz>]` that reading in numbers, one film beside another: shot lengths, the hand in five bands of pace, the slow part, the pushes, the faces.
+ - `CHFILE=<assembled chapter> ENC_DIST=<a build> node tools/lens/track.mjs <folder> [film ...]` every film's lens as it is, thirty times a second, on a phone's frame and a desktop's, nothing drawn (two minutes).
+ - `python3 sizes.py <folder> <film> phone [q]` a film's curve of sizes: every picture, how large each face stands in it, where its two eyes are, which way it looks (section 5 of the study: a film's sizes are written down before a shot is touched, and read here after).
+-- `python3 edge.py <folder> [film ...]` every picture where a head stands ON the picture's edge: neither whole, nor gone, nor cut on purpose (what a fresh judge calls "a shoulder with no head", "hair resting on the edge"), both screens.
++- `ENC_DIST=<a build> node tools/gpu/ask.mjs tools/lens/side.js` (on a machine with a card) WHO LOOKS ACROSS THE PICTURE WHICH WAY: every single of a face, on which side the other one stands from there, and every pair of singles one after the other where both look the same way (the line between the two is crossed, and they no longer seem to face each other). Two who both look at a thing (the glass) are listed too and are right as they are.
++- `python3 edge.py <folder> [film ...]` every picture where a head stands ON the picture's edge: neither whole, nor gone, nor cut on purpose (what a fresh judge calls "a shoulder with no head", "hair resting on the edge"), every page the track holds. `ASPS=phone,low,desk` on the track adds the page a phone's browser leaves between its own bars (384 x 650, wider for its height): two people whole on it can be cut on 390 x 844, and one wholly out of a tall page stood on its edge as a body without a head (the lift's doors, 24 Dec 2026).
++- `node tools/gpu/ask.mjs tools/gpu/q/cutoff.js` (the rented machine) the same question of BODIES, in the wide and half pictures, on all three pages: who goes over the picture's side, and whose eyes have a post, a door or another's head before them. Somebody walking out, or a door sliding open, is listed too: look before mending.
+ - `node tools/lens/track.mjs - tools/lens/sight.js` whether anything stands between the lens and the face it looks at, every shot, both frames.
+ - `python vad.py <video or address> <from s> <secs> <out.npy> <silero_vad.onnx>` where somebody speaks in a film (for cuts.py); `python shock.py <npz ...>` its blows, how far and how fast.
+ - `python3 shots.py <folder> phone` every shot: how long, what the lens does, who speaks, how big the faces are. `hand.py`, `push.py`, `cuts.py` its hand, its pushes, where its cuts land against the lines. `heads.py <before> <after>` a face cut by the picture's edge, a phone and a desktop. `room.py` how much nearer each face could come. `jolt.py` the motion check's own limits, on a phone's frame too (the check itself reads one wide frame).
+diff --git a/tools/lens/edge.py b/tools/lens/edge.py
+index eff3c91d..c088054a 100644
+--- a/tools/lens/edge.py
++++ b/tools/lens/edge.py
+@@ -3,10 +3,10 @@
+ import sys, json, os, numpy as np
+ D = sys.argv[1]; FL = sys.argv[2:] or sorted({f.rsplit('.', 2)[0] for f in os.listdir(D) if f.endswith('.json')})
+ for F in FL:
+-    for N in ('phone', 'desk'):
++    for N in ('phone', 'low', 'desk'):
+         p = f'{D}/{F}.{N}.json'
+         if not os.path.exists(p) or not os.path.getsize(p): continue
+-        d = json.load(open(p)); R = d['rows']; K = [k for k in d['keys'] if k[2]] if d['keys'] and d['keys'][0][2] else ([d['keys'][0]] if d['keys'] else []) + [k for k in d['keys'][1:] if k[2]]; A = 390 / 844 if N == 'phone' else 1280 / 720
++        d = json.load(open(p)); R = d['rows']; K = [k for k in d['keys'] if k[2]] if d['keys'] and d['keys'][0][2] else ([d['keys'][0]] if d['keys'] else []) + [k for k in d['keys'][1:] if k[2]]; A = {'phone': 390 / 844, 'low': 384 / 650, 'desk': 1280 / 720}[N]
+         for i, k in enumerate(K):
+             t0 = k[0]; t1 = K[i + 1][0] if i + 1 < len(K) else d['end']; rs = [r for r in R if t0 + 0.03 <= r[0] < t1 - 0.03]
+             if len(rs) < 6: continue
+diff --git a/tools/lens/side.js b/tools/lens/side.js
+new file mode 100644
+index 00000000..5bb62908
+--- /dev/null
++++ b/tools/lens/side.js
+@@ -0,0 +1,9 @@
++/* side.js · THE LINE BETWEEN TWO PEOPLE WHO TALK (24 Dec 2026, a blind judge of build 201: "he looks left and she looks left, so they do not face each other"). Every single face of every film, and on which side of its picture the other one stands; two singles that follow one another in a talk
++   must have each other on opposite sides. By where they stand, never by where they look that second. On a machine with a card:   ENC_DIST=<a build> node tools/gpu/ask.mjs tools/lens/side.js */
++const V3 = THREE.Vector3, out = [], KO = (k) => { const K = F1.keysOf || {}, n = Object.keys(K).find(q => q === k.replace(/[xp]$/, '').replace(/Held$/, '').replace(/H$/, '')); return n ? K[n] : []; }; let bad = 0; const headOf_ = (P) => { P.group.updateWorldMatrix(true, true); return P.head.getWorldPosition(new V3()); };
++for (const k of 'open knock knockB mirror mirrorB endA endB endC endD'.split(' ')) { let X; try { [X] = FILM(k); } catch (e) { out.push(k + ' not opened: ' + e.message); continue; } const keys = KO(k); if (!keys.length) { out.push(k + ' has no keys'); continue; } let last = null; const end = keys[keys.length - 1].t;
++  for (let t = 0; t < end; t += 0.1) { X.frame(t); let a = 0; for (let j = 0; j < keys.length && keys[j].t <= t; j++) if (keys[j].cut) a = j; const A = keys[a], who = A.at && A.at.who; if (!who) { if (last && last.a !== a) last.gap = true; continue; } if (last && last.a === a) continue; if (t < A.t + 0.25) continue;
++    const P = cast[who], h = headOf_(P); yaw.updateMatrixWorld(true); camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements, on = {}; for (const w of ['cheryl', 'zavier', 'clerk']) { const Q = cast[w]; if (w === who || !Q || !Q.ready || !Q.group.visible) continue; const p = headOf_(Q), d = p.distanceTo(h); if (d < 3) on[w] = [((p.x - h.x) * e[0] + (p.y - h.y) * e[1] + (p.z - h.z) * e[2]) / d, d]; }
++    const row = { a, t: A.t, who, on, gap: false }, c = last && last.who !== who && on[last.who] && last.on[who] && Math.sign(on[last.who][0]) === Math.sign(last.on[who][0]) && Math.min(Math.abs(on[last.who][0]), Math.abs(last.on[who][0])) > 0.08; if (c) bad++;
++    out.push(`${k} ${A.t.toFixed(2)} ${A.name} ${who}: ${Object.entries(on).map(([w, v]) => w + ' ' + (v[0] > 0 ? 'right' : 'left') + ' ' + Math.abs(v[0]).toFixed(2)).join(', ') || 'alone'}${c ? '   SAME SIDE: ' + last.who + ' at ' + last.t.toFixed(2) + ' has ' + who + ' there too' + (last.gap ? ' (another picture between)' : '') : ''}`); last = row; } }
++out.push(bad + ' pairs of singles break the line'); return out.join('\n');
+diff --git a/tools/lens/track.mjs b/tools/lens/track.mjs
+index 2185bacc..d88165c0 100644
+--- a/tools/lens/track.mjs
++++ b/tools/lens/track.mjs
+@@ -1,4 +1,4 @@
+-/* track.mjs <out folder> [film ...] | - <question.js> : every film's lens as it really is, thirty times a second, on a phone's frame and a desktop's, nothing drawn. CHFILE, ENC_DIST as the motion check's; ASPS=phone,desk */
++/* track.mjs <out folder> [film ...] | - <question.js> : every film's lens as it really is, thirty times a second, on a phone's frame and a desktop's, nothing drawn. CHFILE, ENC_DIST as the motion check's; ASPS=phone,desk (or phone,low,desk: `low` is the page a phone's browser leaves between its own bars, 384 x 650, wider for its height: who is wholly out of the one's picture may stand on the edge of the other's) */
+ import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs';
+ const [, , OUT, ...ONLY] = process.argv, DIST = process.env.ENC_DIST, CH = 'e5c5', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); if (OUT !== '-') fs.mkdirSync(OUT, { recursive: true });
+ const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => /^e5c5\.[0-9a-f]+\.js$/.test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8')), fn = fs.readFileSync(new URL('./track.js', import.meta.url), 'utf8');
+@@ -9,5 +9,5 @@ await p.route(/\/assets\/e5c5\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, co
+ await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 900000, polling: 300 }); await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); }); await new Promise(r => setTimeout(r, 1500)); log('open', asset);
+ if (/\.js$/.test(ONLY[0] || '')) { console.log(await p.evaluate((js) => window.__labEval(js), fs.readFileSync(ONLY[0], 'utf8'))); await b.close(); process.exit(0); }      // (a question asked inside the chapter: sight.js)
+ const call = (a) => p.evaluate(({ fn, a }) => window.__labEval('(' + fn + ')(' + a + ')'), { fn, a }), films = ONLY.length ? ONLY : JSON.parse(await call("''"));
+-for (const f of films) for (const [n, s] of [['phone', 390 / 844], ['desk', 1280 / 720]]) { if (process.env.ASPS && !process.env.ASPS.includes(n)) continue; const file = path.join(OUT, f + '.' + n + '.json'); if (fs.existsSync(file)) continue; try { const d = await call(JSON.stringify(f) + ',' + s + ',30'); fs.writeFileSync(file, d); log(f, n, (d.length / 1e6).toFixed(1) + ' MB'); } catch (e) { log(f, n, 'FAILED', String(e.message).slice(0, 300)); } }
++for (const f of films) for (const [n, s] of [['phone', 390 / 844], ['low', 384 / 650], ['desk', 1280 / 720]]) { if (!(process.env.ASPS || 'phone,desk').includes(n)) continue; const file = path.join(OUT, f + '.' + n + '.json'); if (fs.existsSync(file)) continue; try { const d = await call(JSON.stringify(f) + ',' + s + ',30'); fs.writeFileSync(file, d); log(f, n, (d.length / 1e6).toFixed(1) + ' MB'); } catch (e) { log(f, n, 'FAILED', String(e.message).slice(0, 300)); } }
+ await b.close(); log('TRACK_DONE');

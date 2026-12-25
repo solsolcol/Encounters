@@ -1,0 +1,8 @@
+/* the falling mirror's mark, as evQuickFrame lays it, on this page's size: the most its ring is past each edge while it closes, in B, C and D; and the seconds of the film the rest needs */
+const W = innerWidth, H = innerHeight, out = { page: [W, H] }, QM = 38, v = new THREE.Vector3();
+for (const k of ['endB', 'endC', 'endD']) { const [X, T] = FILM(k), tc = k === 'endC' ? T.dm + 2.9 : T.catch; X.frame(Math.max(0.1, (Number.isFinite(T.hook) ? T.hook : T.dm) - 3)); const at = FILMSAPI.films.hookAt(), rows = []; let worst = 0, raw = 1e9;
+  for (let i = 0; i <= 34; i++) { const t = tc + i / 30, q = Math.min(1, (t - tc) / 1.15); X.frame(t); camera.updateMatrixWorld(true); v.set(at.x, at.y, at.z).project(camera); const mx = Math.min(0.5, Math.max(0.06, QM / Math.max(1, W))), rx = v.x * 0.5 + 0.5, ry = -v.y * 0.5 + 0.5, sx = Math.max(mx, Math.min(1 - mx, rx)), sy = Math.max(0.08, Math.min(0.9, ry)), R = 30 * (1 + (1 - q) * 1.8);
+    const past = Math.max(0, R - sx * W, sx * W + R - W, R - sy * H, sy * H + R - H); worst = Math.max(worst, past); raw = Math.min(raw, rx * W); if (i % 11 === 0) rows.push([+(t - tc).toFixed(2), Math.round(rx * W), Math.round(ry * H), +past.toFixed(1), +camera.fov.toFixed(1)]); }
+  out[k] = { catchAt: +tc.toFixed(2), change: +T.change.toFixed(2), worstPast: +worst.toFixed(1), cornerLeastX: Math.round(raw), 'after|x|y|past|lens': rows, asked: Number.isFinite(T.zv55c2) ? undefined : undefined };
+  for (const n of Object.keys(T)) if (/^zv55|^ch55|^ck55/.test(n) && T[n] > T.change + 30 && T[n] < T.change + 60) (out[k].lines || (out[k].lines = {}))[n] = +T[n].toFixed(2); }
+return out;

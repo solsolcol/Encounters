@@ -1,0 +1,5 @@
+const out = []; await PLAY('endA', (t, W) => { if (out.length) return 0; const P = cast.phoS, V = new THREE.Vector3(), B = (n) => { let b = null; P.group.traverse(o => { if (!b && o.isBone && new RegExp(n + '$', 'i').test(o.name)) b = o; }); return b; }, R = B('RightHand'), L = B('LeftHand'), H = B('Head'); const inv = new THREE.Matrix4();
+  const p = (b) => { b.getWorldPosition(V); V.applyMatrix4(inv); return V.x.toFixed(2) + ' ' + V.y.toFixed(2) + ' ' + V.z.toFixed(2); };
+  for (let tt = 0; tt <= 2.61; tt += 0.1) { pose(P, 'Sit_Cheer_with_Left_Hand', tt, false); P.group.updateWorldMatrix(true, true); inv.copy(P.group.matrixWorld).invert(); out.push(tt.toFixed(1) + '  R ' + p(R) + '  L ' + p(L) + '  head ' + p(H)); }
+  const r = restOf5('phoS', 5); pose(P, r[0], r[1], r[2]); P.group.updateWorldMatrix(true, true); inv.copy(P.group.matrixWorld).invert(); out.push('rest R ' + p(R) + '  L ' + p(L) + '  head ' + p(H) + ' dur ' + P.acts.Sit_Cheer_with_Left_Hand.getClip().duration.toFixed(2)); return 0; }, 5, 5.2);
+return out.join('\n');

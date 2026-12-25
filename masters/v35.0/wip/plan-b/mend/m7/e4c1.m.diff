@@ -1,0 +1,10 @@
+--- /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/m7/e4c1.live.js	2026-12-25 06:58:13.093199452 +0000
++++ /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/final/e4c1.js	2026-12-25 05:51:40.438752732 +0000
+@@ -144,7 +144,6 @@
+   const DATA = {
+     id: 1,
+     episode: 4,
+-    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Master I Did Not Know',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Master I Did Not Know',

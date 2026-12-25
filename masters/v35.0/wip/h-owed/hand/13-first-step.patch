@@ -1,0 +1,12 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -14428,6 +14428,9 @@
+    in the engine's own house. These are in the SHARED pack, so they are the
+    one set that can be warmed unconditionally at boot. */
+ for (const n of ['hudok', 'hudnext', 'hudfail']) WARM_WANT.add(n);
++/* (24 Dec 2026, the exam (H-OWED): AND HIS FIRST FOOTSTEP AND THE FIRST CLICK. Both were first unpacked when they were asked for, so the first step a player took in every sitting was silent, on every phone and desktop, and on a desktop the
++   first button he pressed in play too) */
++for (const n of ['uiclick', 'step1', 'step2', 'step3', 'step4']) WARM_WANT.add(n);
+ /* v14.7: and the Item Unlocked splash's sting, for the same reason — it is
+    the ENGINE's (`kit.unlock`), in the shared pack, and the frame it plays on
+    is the frame the player picked the thing up. */

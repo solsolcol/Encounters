@@ -1,0 +1,140 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -324,6 +324,28 @@
+     calBar.rotation.y = -Math.PI / 2;
+     calBar.position.set(CORR.x1 + 0.282, 1.68, hz0 + 1.2);
+     hall.add(calBar);
++    /* (v35.0) A DOOR HAS A FRAME AND A KNOB, AND A CALENDAR HAS ITS MONTH. Lit, the two doors and the calendar were flush pale boards and nothing said what they were:
++       in the morning's light, four sheets of blank paper. The frame and the knob are chapter 2's own (these are its doors, seen from the other side), his own stands
++       ajar on a dark room, and the free calendar from the provision shop has its days on it. All of it added; the doors themselves are as they were. */
++    {
++      const matJamb = new THREE.MeshStandardMaterial({ color: 0xa79f8f, roughness: 0.8 }), face = CORR.x0 - 0.35 + R.wall / 2;
++      const bit = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); hall.add(o); return o; };
++      for (const z of [hz0 + 0.85, hz0 + 2.3]) {
++        for (const s of [-1, 1]) bit(0.05, 2.03, 0.05, face + 0.02, 1.015, z + s * 0.432, matJamb);
++        bit(0.05, 0.052, 0.914, face + 0.02, 2.01, z, matJamb);
++      }
++      bit(0.004, 1.97, 0.81, face + 0.002, 0.985, hz0 + 0.85, new THREE.MeshStandardMaterial({ color: 0x0b0a0c, roughness: 1 }));      // the dark of his room, behind the leaf
++      const knob = (door, z) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 9), matMetal), r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 14), matMetal); r.rotation.z = Math.PI / 2; k.position.set(0.062, 0.04, z); r.position.set(0.03, 0.04, z); door.add(k, r); };
++      knob(bedDoor, 0.33); knob(maDoor, -0.33);
++      const cv = document.createElement('canvas'); cv.width = 300; cv.height = 420;
++      const x = cv.getContext('2d'); x.fillStyle = '#d9d2bf'; x.fillRect(0, 0, 300, 420); x.textAlign = 'center'; x.textBaseline = 'middle';
++      x.fillStyle = '#8c1f18'; x.font = 'bold 40px Arial, Helvetica, sans-serif'; x.fillText('AUGUST', 150, 112);
++      'SMTWTFS'.split('').forEach((d, i) => { x.fillStyle = i ? '#4a443c' : '#8c1f18'; x.font = 'bold 19px Arial, Helvetica, sans-serif'; x.fillText(d, 36 + i * 38, 156); });
++      for (let n = 1; n <= 31; n++) { const i = (n + 3) % 7, w = Math.floor((n + 3) / 7); x.fillStyle = i ? '#38332c' : '#a02a20'; x.font = '23px Arial, Helvetica, sans-serif'; x.fillText(String(n), 36 + i * 38, 194 + w * 40); }
++      x.strokeStyle = 'rgba(60,50,40,0.35)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(18, 172); x.lineTo(282, 172); x.stroke();
++      const month = new THREE.CanvasTexture(cv); month.colorSpace = THREE.SRGBColorSpace; month.anisotropy = 4;
++      calendar.material.map = month; calendar.material.color.set(0xffffff); calendar.material.needsUpdate = true;
++    }
+ 
+     /* ------------------------------------------------------ the front door */
+     /* Hinged at its low-x jamb and it opens INWARD, into the flat. The sign
+@@ -372,8 +394,10 @@
+     ocFloor.rotation.x = -Math.PI / 2;
+     ocFloor.position.set(DOORM.x + 1.0, 0.0005, R.zNear + 0.925);
+     outCorr.add(ocFloor);
+-    const parapet = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.05, 0.14), matWall);
+-    parapet.position.set(DOORM.x + 1.0, 0.525, R.zNear + 1.95);
++    /* (v35.0) the parapet ends at the flat's own wall: it went on through it and stood half a metre into the corridor inside, a brown box between the two doors */
++    const parX0 = DOORM.x - 2.0, parX1 = CORR.x0 - 0.35 - R.wall / 2;
++    const parapet = new THREE.Mesh(new THREE.BoxGeometry(parX1 - parX0, 1.05, 0.14), matWall);
++    parapet.position.set((parX0 + parX1) / 2, 0.525, R.zNear + 1.95);
+     outCorr.add(parapet); walls.push(parapet);
+     const ocCeil = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.9), matCeil);
+     ocCeil.rotation.x = Math.PI / 2;
+@@ -1646,6 +1670,9 @@
+   /* ====================================================================== */
+   /* THE SCENES                                                             */
+   /* ====================================================================== */
++  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
++     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
++  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
+   /* Where the camera lives in this flat, in one place, so six scenes agree: */
+   const EYE = 1.62;                                  // standing
+   const SEATED = 1.18;                               // on the dining chair
+@@ -1970,8 +1997,12 @@
+             duck, stage, ghostOpacity, handsRoot } = api;
+     const Y_TANG = faceFrom(ATTABLE.x, ATTABLE.z, stage.tangki.position.x, stage.tangki.position.z);
+     const RISEN = { x: 1.25, y: EYE, z: 1.3 };
+-    const HALLCAM = { x: 1.15, y: EYE, z: 2.2 };
+-    const HALLIN = { x: 2.05, y: EYE, z: 3.4 };   // corridor CENTRE, half a metre in
++    /* (v35.0) on a phone the lens goes straight to the corridor's mouth, clear of him, stops there and widens: half a metre in, all a phone saw of the corridor was
++       its bare end wall, for ten seconds of what he says about it */
++    const N = narrowOf(api);
++    const HALLCAM = { x: 1.15 + 0.95 * N, y: EYE, z: 2.2 - 0.2 * N };
++    const HALLIN = { x: 2.05 + 0.05 * N, y: EYE, z: 3.4 - 0.95 * N };   // corridor CENTRE, half a metre in
++    if (N) { api.lens(18.0, 23.0, 72, 72 + 16 * N, smoothK); api.lens(30.0, 32.5, 72 + 16 * N, 72, smoothK); }
+     const Y_HALL = faceFrom(HALLCAM.x, HALLCAM.z, 2.05, stage.R.zNear + 2.2);
+ 
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+@@ -2034,11 +2065,12 @@
+        HALLCAM and, held from inside, turned half the frame into the
+        corridor's right wall at grazing angle.                            */
+     camTo(22.5, 25.5, HALLCAM, HALLIN, smoothK);
+-    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2);
++    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2) - 0.10 * N;
+     yawTo(22.5, 25.5, Y_HALL, Y_HALLIN, smoothK);
+ 
+     // 30-33.5 back to the room; a soft close
+-    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(HALLIN.x, HALLIN.z, 1.3, -0.6), smoothK);
++    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(2.05, 3.4, 1.3, -0.6), smoothK);
++    if (N) camTo(30.0, 33.0, HALLIN, { x: 2.05, y: EYE, z: 3.4 }, smoothK);      // (he turns round into the corridor and ends where he always ended: the old man, and the room behind him)
+     sfx(32.7, 'chime', 0.45);
+     sfx(34.1, 'breath', 0.5);
+     tr(34.0, 35.8, k => { duck('v5room', 0.5 + 0.5 * k); }, rawK);
+@@ -2069,7 +2101,9 @@
+     });
+     camTo(0, 2.2, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
+     yawTo(0, 2.2, s.yawRot, Y_NOTE, smoothK);
+-    pitchTo(0, 2.2, s.pitchX, -0.54, smoothK);
++    /* (v35.0) -0.31, from -0.54: tilted that far down at the note, the upper bar cut his head off at the eyes on a phone and at the mouth on a desktop, and he
++       speaks here. The note lies in the lower half of the picture still. */
++    pitchTo(0, 2.2, s.pitchX, -0.31, smoothK);
+ 
+     /* 3-6 the morning drains: the world outside whites into the fog, the
+        room's fill dies, the altar ember goes out. Sound first, then light. */
+@@ -2105,7 +2139,7 @@
+       stage.altLight.intensity = 0.9;
+       camera.rotation.z = 0;
+     });
+-    pitchTo(19.5, 22.0, -0.54, -0.10, smoothK);
++    pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
+ 
+     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue
+        waited on a 9.33 s take that has been 6.53 s since v5.15, so four
+@@ -2249,14 +2283,17 @@
+   function scLearn(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             duck, stage, ghostOpacity, handsRoot } = api;
+-    const WATCH = { x: 0.35, y: EYE, z: 0.5 };
+-    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27);
+-    const ALTCAM = { x: -1.45, y: EYE, z: -0.55 };
+-    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15);
++    /* (v35.0) on a phone he watches from a step further back, turned between the two of them: from here he stood 39 degrees off the note and a phone sees 18 to a
++       side, so he spoke and took it outside the picture of an empty table. The same at the altar: she gave her thanks as an arm at the edge. */
++    const N = narrowOf(api);
++    const WATCH = { x: 0.35 + 0.10 * N, y: EYE, z: 0.5 + 1.05 * N };
++    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27) + 0.195 * N;
++    const ALTCAM = { x: -1.45 + 0.55 * N, y: EYE, z: -0.55 + 0.60 * N };
++    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15) + 0.078 * N;
+ 
+     const turnTo = mkTurn(api);
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+-    camTo(0, 2.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);
++    camTo(0, 2.4 + 1.1 * N, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);      // (a phone's place is a step further off: at the same walk)
+     yawTo(0, 2.4, s.yawRot, Y_TBL, smoothK);
+     pitchTo(0, 2.4, s.pitchX, -0.18, smoothK);
+ 
+@@ -2348,7 +2385,11 @@
+     // he turns from the altar to the boy — the whole way round, on the take
+     turnTo(27.5, faceFrom(-2.35, -1.75, -2.85, -2.15) + Math.PI,
+            faceFrom(-2.35, -1.75, ALTCAM.x, ALTCAM.z) + Math.PI, 1, 'idle');
+-    camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
++    if (N) {      // (v35.0: a phone's lens stood further back for the two of them: it comes in to him as he turns round to speak, and from there goes on as it always did)
++      const IN = { x: ALTCAM.x + (-1.45 - ALTCAM.x) * N, y: EYE, z: ALTCAM.z + (-0.55 - ALTCAM.z) * N }, Y_HIM = faceFrom(-1.53, -0.64, -2.35, -1.75) + 0.024;
++      camTo(28.0, 31.6, ALTCAM, IN, smoothK); yawTo(28.0, 31.6, Y_ALT, Y_ALT + (Y_HIM - Y_ALT) * N, smoothK);
++      camTo(31.6, 44.5, IN, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
++    } else camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
+     sfx(28.2, 't5learnD2');                       // 5.56 s
+     sfx(35.0, 'v5learnD');                        // 5.15 s
+     sfx(41.0, 'chime', 0.5);

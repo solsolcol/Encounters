@@ -1,0 +1,457 @@
+  function build(ctx) {
+    const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
+            assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
+            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
+
+    const owned = [];
+    let alive = true;
+
+    /* ------------------------------------------------------------- the map */
+    const H = { x: 9.0, z: 7.0, h: 4.2, wall: 0.18 };
+    const ROW_Z = [-4.6, -1.55, 1.55, 4.6];
+    const TBL = { x0: -2.9, x1: 4.1, w: 0.80, top: 0.76, bench: 0.68, seat: 0.46, benchW: 0.32 };
+    const OURS = 2;                                    // the section's table
+    const ENC = { x: 7.6, z: -5.6 };                    // his corner
+    ENC.ry = Math.atan2(1.0 - ENC.x, 0 - ENC.z);        // a model faces +z at ry 0: aimed at the hall's middle
+    const COUNTER = { x: -7.4, d: 0.8, z0: -4.2, z1: 4.2, h: 0.92 };
+    const PK = { x: 0, z: -80 };                        // the night pocket's origin
+
+    /* ----------------------------------------------------------- textures */
+    const noteTex = makeHellNote();                     // the contract wants one
+    const terrazzo = makeTerrazzo(THREE, cnv);
+    const pinkTex = makeLaminate(THREE, cnv);
+    const menuTex = makeMenu(THREE, cnv);
+    const clock = makeClock(THREE, cnv);
+    const signTex = makeSign(THREE, cnv, 'RETURN YOUR TRAYS HERE', '#1d3a5f');
+    const wasteTex = makeSign(THREE, cnv, 'TAKE WHAT YOU EAT · NO WASTAGE', '#8a2a1e');
+    const grassTex = makeGrass ? makeGrass() : null;
+    const cTex = makeConcrete ? makeConcrete() : null;
+    const tarmacTex = makeTarmac(THREE, cnv);
+    const tileTex = makeTiles(THREE, cnv);
+    const boardTex = makeBoard(THREE, cnv);
+    const streakTex = makeStreaks(THREE, cnv);
+    const winView = makeWinView(THREE, cnv);
+    const dotTex = ctx.makeSoftDot ? ctx.makeSoftDot('rgba(255,244,220,0.9)', 'rgba(255,244,220,0)') : null;
+    const paint = (S, fn, repeat) => {
+      const [c, cx] = cnv(S); fn(cx, S);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+      return t;
+    };
+    const madeTex = [noteTex, terrazzo, pinkTex, menuTex, clock.tex, signTex, wasteTex, tarmacTex, tileTex, boardTex, streakTex, winView];
+
+    const matWall = new THREE.MeshStandardMaterial({ color: 0xe6dfcd, roughness: 0.96 });
+    const matDado = new THREE.MeshStandardMaterial({ color: 0x6f8f6a, roughness: 0.9 });
+    const matCeil = new THREE.MeshStandardMaterial({ color: 0xd9d6cc, roughness: 0.99 });
+    const matFloor = new THREE.MeshStandardMaterial({ map: terrazzo, roughness: 0.55, metalness: 0.02 });
+    const matPink = new THREE.MeshStandardMaterial({ map: pinkTex, roughness: 0.35, metalness: 0.02 });
+    const matSteel = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.35, metalness: 0.85 });
+    const matFrame = new THREE.MeshStandardMaterial({ color: 0x4d5257, roughness: 0.5, metalness: 0.7 });
+    const matBench = new THREE.MeshStandardMaterial({ color: 0xc46f86, roughness: 0.5 });
+    const matTray = new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 0.7 });
+    const matPlate = new THREE.MeshStandardMaterial({ color: 0xf0ede4, roughness: 0.4 });
+    const matFood = new THREE.MeshStandardMaterial({ color: 0xb8863c, roughness: 0.9 });
+    const matCup = new THREE.MeshStandardMaterial({ color: 0x2f5f9a, roughness: 0.5 });
+    const matTube = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff6e6, emissiveIntensity: 1.4, roughness: 0.4 });
+    const matPillar = new THREE.MeshStandardMaterial({ color: 0xd8d2c0, roughness: 0.95 });
+    const matRoof = new THREE.MeshStandardMaterial({ color: 0x8e5a48, roughness: 0.85 });
+    const matGrass = new THREE.MeshStandardMaterial(grassTex ? { map: grassTex.map, roughnessMap: grassTex.rough, color: 0x9fb37a, roughness: 1 } : { color: 0x7d9a5c, roughness: 1 });
+    const matBlock = new THREE.MeshStandardMaterial({ color: 0xd9d1bc, roughness: 0.95 });
+    const matTarmac = new THREE.MeshStandardMaterial({ map: tarmacTex, roughness: 0.95 });
+    const matMenu = new THREE.MeshStandardMaterial({ map: menuTex, roughness: 0.9 });
+    const matSign = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.85 });
+    const matWaste = new THREE.MeshStandardMaterial({ map: wasteTex, roughness: 0.85 });
+    const matGlass = new THREE.MeshStandardMaterial({ color: 0xcfe6ee, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.1 });
+    const matWhite = new THREE.MeshStandardMaterial({ color: 0xe8e8e2, roughness: 0.85 });
+    const matProxy = new THREE.MeshStandardMaterial({ color: 0x3b4238, roughness: 0.9 });
+
+    const world = new THREE.Group();
+    scene.add(world);
+
+    /* ---------------------------------------------------------- the shell */
+    const walls = [], solids = [], wallFans = [];
+    const box = (w, h, d, x, y, z, mat, parent = world) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); m.castShadow = !LOW; m.receiveShadow = true;
+      parent.add(m); return m;
+    };
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(H.x * 2, H.z * 2), matFloor);
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(H.x * 2, H.z * 2), matCeil);
+    ceil.rotation.x = Math.PI / 2; ceil.position.y = H.h; world.add(ceil);
+    // two solid END walls (−x behind the servery, +x behind the encik) with a painted dado
+    walls.push(box(H.wall, H.h, H.z * 2, -H.x - H.wall / 2, H.h / 2, 0, matWall));
+    walls.push(box(H.wall, H.h, H.z * 2, H.x + H.wall / 2, H.h / 2, 0, matWall));
+    box(0.02, 1.1, H.z * 2, H.x - 0.01, 0.55, 0, matDado);
+    box(0.02, 1.1, H.z * 2, -H.x + 0.01, 0.55, 0, matDado);
+    /* v10.1: BOTH LONG SIDES ARE OPEN (Chad: "The side walls should mostly be
+       open"). A Tekong cookhouse is a roof on pillars: a low parapet you can
+       lean on, a pillar every three metres, a beam, and the roof reaching
+       out over a walkway. The parapets are the blockers, so the bounds and
+       walktest do not move. */
+    for (const side of [-1, 1]) {
+      const z = side * (H.z + 0.125);
+      const parapet = box(H.x * 2, 1.05, 0.25, 0, 0.525, z, matPillar);
+      walls.push(parapet);
+      box(H.x * 2 + 0.1, 0.06, 0.34, 0, 1.08, z, matWhite);                  // a capping
+      for (let x = -H.x; x <= H.x + 0.01; x += 3.0) solids.push(box(0.36, H.h, 0.36, x, H.h / 2, z, matPillar));
+      box(H.x * 2 + 0.4, 0.5, 0.4, 0, H.h - 0.25, z, matPillar);            // the beam
+      // the roof's overhang and its fascia, over the walkway outside
+      const ov = box(H.x * 2 + 1.2, 0.18, 2.4, 0, H.h + 0.12, side * (H.z + 1.3), matRoof);
+      ov.rotation.x = side * 0.06;
+      box(H.x * 2 + 1.2, 0.34, 0.06, 0, H.h - 0.02, side * (H.z + 2.5), matWhite);
+      // v10.1: a wall fan on every second pillar, blowing along the hall
+      for (const x of [-6, 0, 6]) {
+        const f = new THREE.Group(); f.position.set(x, 2.55, side * (H.z - 0.25)); f.rotation.y = side > 0 ? Math.PI : 0; world.add(f);
+        box(0.08, 0.08, 0.22, 0, 0, 0.1, matFrame, f);
+        const cage = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 6, 24), matFrame); cage.position.z = 0.22; f.add(cage);
+        const blades = new THREE.Group(); blades.position.z = 0.19; f.add(blades);
+        for (let i = 0; i < 3; i++) { const b = box(0.06, 0.2, 0.01, 0, 0.11, 0, matWhite, blades); const w = new THREE.Group(); w.rotation.z = i * Math.PI * 2 / 3; w.add(b); blades.add(w); }
+        blades.userData.moves = true;
+        wallFans.push(blades);
+      }
+    }
+    const roofTop = box(H.x * 2 + 1.2, 0.2, H.z * 2 + 0.4, 0, H.h + 0.2, 0, matRoof);
+    roofTop.receiveShadow = false;
+
+    /* fluorescent fittings: three rows of four, on the ceiling */
+    const tubes = [], tubeLights = [];
+    const TUBE_I = LOW ? 8 : 5;                         // v10.1: daylight floods the hall from both sides; the tubes are fill
+    for (const z of [-4.2, 0, 4.2]) for (const x of [-6.5, -2.2, 2.2, 6.5]) {
+      box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
+      const t = box(1.2, 0.03, 0.06, x, H.h - 0.11, z, matTube);
+      tubes.push(t);
+      if (Math.abs(x) < 3 && z === 0) {                  // two lights, not twelve: the sky does the rest
+        const L = new THREE.PointLight(0xfff3e0, TUBE_I, 9, 1.6);
+        L.position.set(x, H.h - 0.3, z); world.add(L); tubeLights.push(L);
+      }
+    }
+
+    /* ------------------------------------------------------- the servery
+       v10.1: Chad's BUFFET WARMERS take the counter — "Replace the food with
+       this food models at the food serve station" — five steel warmers with
+       their lids up, a dish in each (the food is a photograph on a plane
+       inside the tray, which is what a bain-marie looks like from above),
+       and two stacks of plates at the end. MEASURED off the file
+       (dbg-food.mjs): it spans 5.83 m along its own x, 1.06 m across, and
+       stands with its base at y 1.737 — modelled on a counter that is not in
+       the file — so it is turned a quarter to run along the counter's z,
+       and dropped by 1.737 − COUNTER.h so its feet land on the steel. The
+       primitive wells stay hidden underneath as the proxy in case the bytes
+       never come. */
+    const counter = box(COUNTER.d, COUNTER.h, COUNTER.z1 - COUNTER.z0, COUNTER.x, COUNTER.h / 2, 0, matSteel);
+    solids.push(counter);
+    box(COUNTER.d + 0.1, 0.04, COUNTER.z1 - COUNTER.z0 + 0.1, COUNTER.x, COUNTER.h + 0.02, 0, matSteel);
+    const wells = [];
+    for (let z = COUNTER.z0 + 0.6; z < COUNTER.z1 - 0.3; z += 0.75) {
+      wells.push(box(0.5, 0.02, 0.6, COUNTER.x, COUNTER.h + 0.05, z, matFrame));
+      wells.push(box(0.42, 0.06, 0.52, COUNTER.x, COUNTER.h + 0.08, z, [matFood, matPlate, matCup][Math.floor(hash(z * 10, 3) * 3)]));
+    }
+    const FOOD_BASE = 1.737, FOOD_CX = -1.19;            // the model's own floor and the x-centre of its span (−4.10…1.72)
+    let foodModel = null;
+    assetBytes('foodwarmer').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+      if (!alive) return;
+      rescueTextures(gltf, BUF);
+      const m = gltf.scene;
+      m.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = true; } });
+      m.rotation.y = Math.PI / 2;                       // its length (x) along the counter (z); its +x end lands at −z
+      m.position.set(COUNTER.x, COUNTER.h + 0.04 - FOOD_BASE, FOOD_CX);
+      world.add(m); foodModel = m;
+      for (const w of wells) w.visible = false;
+      redoShadows();
+    })).catch(() => {});
+    // the sneeze guard and its posts
+    box(0.02, 0.45, COUNTER.z1 - COUNTER.z0, COUNTER.x + 0.3, COUNTER.h + 0.62, 0, matGlass);
+    for (const z of [COUNTER.z0, 0, COUNTER.z1]) box(0.03, 0.62, 0.03, COUNTER.x + 0.3, COUNTER.h + 0.45, z, matFrame);
+    // the kitchen wall behind: a hatch and the menu board, a sink, a shelf of pots
+    box(3.2, 1.6, 0.06, -H.x + 0.04, 1.75, -1.0, matFrame);
+    box(3.0, 1.4, 0.02, -H.x + 0.08, 1.75, -1.0, new THREE.MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.9 }));
+    const menu = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.2), matMenu);
+    menu.position.set(-H.x + 0.02, 2.2, 2.4); menu.rotation.y = Math.PI / 2; world.add(menu);
+    const waste = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), matWaste);
+    waste.position.set(-H.x + 0.02, 1.35, 2.4); waste.rotation.y = Math.PI / 2; world.add(waste);
+    box(1.2, 0.9, 0.6, -H.x + 0.32, 0.45, -3.2, matSteel);                    // the sink unit
+    box(1.1, 0.06, 0.5, -H.x + 0.32, 0.93, -3.2, matFrame);
+    box(0.03, 0.3, 0.03, -H.x + 0.32, 1.1, -3.2, matSteel);                  // its tap
+    box(0.02, 1.6, 0.02, -H.x + 0.06, 1.7, -4.4, matFrame);                  // stacked pots on a shelf
+    box(0.5, 0.04, 2.0, -H.x + 0.3, 2.4, -3.6, matFrame);
+    for (let i = 0; i < 4; i++) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.22, 12), matSteel); pot.position.set(-H.x + 0.3, 2.53, -4.4 + i * 0.45); world.add(pot); }
+    // a stack of trays, a water dispenser, a bin
+    box(0.5, 0.35, 0.36, -6.6, 0.175 + COUNTER.h, -4.6, matTray);
+    solids.push(box(0.45, 1.5, 0.45, -8.4, 0.75, 6.0, matSteel));
+    solids.push(box(0.5, 0.8, 0.5, 8.4, 0.4, 6.2, matFrame));
+    /* v10.1: THE QUEUE RAIL in front of the servery — steel posts and a rail
+       the section files along — and a TRAY-RETURN RACK by the +x end with
+       its sign, which is what every cookhouse has and this one did not */
+    const RAIL_X = COUNTER.x + 1.35;
+    for (const z of [-4.0, -2.0, 0, 2.0, 4.0]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.95, 8), matSteel); p.position.set(RAIL_X, 0.475, z); world.add(p); solids.push(p);
+      const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 0.03, 10), matSteel); ft.position.set(RAIL_X, 0.015, z); world.add(ft);
+    }
+    box(0.03, 0.03, 8.0, RAIL_X, 0.95, 0, matSteel);
+    box(0.03, 0.03, 8.0, RAIL_X, 0.55, 0, matSteel);
+    /* v10.8 (Chad): "the return tray shelf doesnt look like a shelf, make it look
+       like a shelf with layers. And have 2 return stations to fill up the empty
+       space." The v10.1 rack was a solid box with four slabs drawn INSIDE it, so
+       from the hall it read as a cabinet. Each station is open steel shelving
+       now — four posts, five shelves you can see between, a lip on every
+       shelf's front, trays stacked on the middle levels — and the BLOCKER is an
+       invisible box of the same footprint (`blockers()` boxes an invisible mesh
+       exactly as a visible one, v9.0). The second station stands down the same
+       wall at z −2.2, clear of the notice board (z 0.6) and the encik's corner. */
+    const matShelfPost = new THREE.MeshStandardMaterial({ color: 0x8f9396, roughness: 0.45, metalness: 0.6 });
+    function mkReturn(z) {
+      const RX = 8.4, W = 0.6, D = 1.6;
+      const blk = box(W, 1.8, D, RX, 0.9, z, matFrame); blk.visible = false; solids.push(blk);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.04, 1.78, 0.04, RX + sx * (W / 2 - 0.02), 0.89, z + sz * (D / 2 - 0.02), matShelfPost);
+      const LEVELS = [0.22, 0.6, 0.98, 1.36, 1.74];
+      LEVELS.forEach((y, li) => {
+        box(W, 0.025, D, RX, y, z, matSteel);                                 // the shelf
+        box(0.02, 0.05, D, RX - W / 2 + 0.01, y + 0.03, z, matShelfPost);    // its lip, hall side
+        if (li === 0 || li === 4) return;
+        // trays on the working levels: two stacks of two or three, a loose one
+        const n = 2 + (li % 2);
+        for (let k = 0; k < n; k++) {
+          const tz = z - D / 2 + 0.28 + k * 0.5 + (hash(li * 3 + k, 17) - 0.5) * 0.06;
+          const stack = 1 + Math.floor(hash(li + k * 5, 19) * 3);
+          for (let t = 0; t < stack; t++) box(0.42, 0.02, 0.30, RX - 0.03, y + 0.025 + t * 0.022, tz, matTray);
+        }
+      });
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.35), matSign);
+      sg.position.set(H.x - 0.02, 2.1, z); sg.rotation.y = -Math.PI / 2; world.add(sg);
+    }
+    mkReturn(4.0);
+    mkReturn(-2.2);
+    // a notice board and the hall clock on the encik's wall, condiments on the tables
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.95), new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9 }));
+    board.position.set(H.x - 0.02, 1.6, 0.6); board.rotation.y = -Math.PI / 2; world.add(board);
+    const hallClock = makeClock(THREE, cnv); madeTex.push(hallClock.tex); hallClock.set('07:10');
+    const hallClockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshStandardMaterial({ map: hallClock.tex, transparent: true, roughness: 0.85 }));
+    hallClockFace.position.set(H.x - 0.02, 3.0, -2.2); hallClockFace.rotation.y = -Math.PI / 2; world.add(hallClockFace);
+
+    /* v10.1: CHAD'S CAFE STAFF behind the counter — "Add this cafe staff
+       behind the food serve station as a staff". It is a scan (no rig, no
+       clips: a person standing, 1.9 m from sole to crown, centred on the
+       origin), so it stands as a scan does — feet on the floor behind the
+       warmers, turned to face the hall — where the serving is done from.
+       Two of them, one at each end of the servery, so the line has someone
+       to be served by wherever it stops. A capsule proxy stands there until
+       the bytes land. */
+    const STAFF_AT = [{ x: COUNTER.x - 0.75, z: -1.9 }, { x: COUNTER.x - 0.75, z: 1.7 }];
+    const staff = { ready: false, group: new THREE.Group(), models: [] };
+    world.add(staff.group);
+    const staffProxies = STAFF_AT.map(p => { const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 1.2, 4, 8), matProxy); c.position.set(p.x, 0.9, p.z); c.visible = false; staff.group.add(c); return c; });   // (v21.16: never drawn — a capsule was a block of a person; until the model lands, and for good if it never does, the place stands empty)
+    assetBytes('cafestaff').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+      if (!alive) return;
+      rescueTextures(gltf, BUF);
+      const src = gltf.scene;
+      src.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = true; } });
+      src.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(src);
+      const h = bb.max.y - bb.min.y;
+      const s = 1.72 / (h || 1.9);                      // a Singaporean cook, not a 1.9 m portrait
+      STAFF_AT.forEach((p, i) => {
+        const m = i === 0 ? src : src.clone(true);
+        m.scale.setScalar(s);
+        m.position.set(p.x, -bb.min.y * s, p.z);
+        m.rotation.y = Math.PI / 2 + (i ? -0.25 : 0.2); // the scan faces its own +z; a quarter turn puts that on +x, into the hall
+        staff.group.add(m); staff.models.push(m);
+        staffProxies[i].visible = false;
+      });
+      staff.ready = true; redoShadows();
+    }, (err) => { console.warn('cafestaff failed', err); staff.ready = true; }))
+      .catch(err => { console.warn('cafestaff failed', err); staff.ready = true; });
+
+    /* ---------------------------------------------------------- the tables
+       Chad's photograph: pink laminate tops on a steel frame with the benches
+       attached. Four rows along x; the section's is ROW_Z[OURS]. */
+    const tables = [];
+    const trays = [];
+    function mkTray(x, z, ry, dressed) {
+      const g = new THREE.Group();
+      g.position.set(x, TBL.top + 0.01, z); g.rotation.y = ry;
+      box(0.42, 0.02, 0.30, 0, 0.01, 0, matTray, g);
+      if (dressed) {
+        const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.02, 14), matPlate);
+        pl.position.set(-0.08, 0.03, 0.02); g.add(pl);
+        const fd = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), matFood);
+        fd.scale.set(1, 0.5, 1); fd.position.set(-0.08, 0.05, 0.02); g.add(fd);
+        const cp = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.09, 10), matCup);
+        cp.position.set(0.13, 0.06, -0.06); g.add(cp);
+        const sp = box(0.12, 0.006, 0.02, 0.10, 0.025, 0.08, matSteel, g);
+        sp.rotation.y = 0.3;
+      }
+      world.add(g); trays.push(g); return g;
+    }
+    ROW_Z.forEach((z, ri) => {
+      const cx = (TBL.x0 + TBL.x1) / 2, len = TBL.x1 - TBL.x0;
+      const top = box(len, 0.04, TBL.w, cx, TBL.top - 0.02, z, matPink);
+      const frame = new THREE.Group(); world.add(frame);
+      for (const x of [TBL.x0 + 0.35, cx, TBL.x1 - 0.35]) {
+        box(0.05, TBL.top - 0.04, 0.05, x, (TBL.top - 0.04) / 2, z - 0.25, matFrame, frame);
+        box(0.05, TBL.top - 0.04, 0.05, x, (TBL.top - 0.04) / 2, z + 0.25, matFrame, frame);
+        box(0.05, 0.05, TBL.bench * 2 + 0.2, x, 0.12, z, matFrame, frame);        // the foot rail the benches hang off
+        for (const s of [-1, 1]) box(0.05, TBL.seat - 0.12, 0.05, x, (TBL.seat + 0.12) / 2, z + s * TBL.bench, matFrame, frame);
+      }
+      for (const s of [-1, 1]) box(len, 0.04, TBL.benchW, cx, TBL.seat, z + s * TBL.bench, matBench);
+      tables.push({ top, z });
+      // v10.1: condiments in the middle of every table — a chilli bottle, a soy bottle, a tissue box
+      box(0.07, 0.18, 0.07, cx - 0.1, TBL.top + 0.09, z, new THREE.MeshStandardMaterial({ color: 0xc0341c, roughness: 0.5 }));
+      box(0.06, 0.2, 0.06, cx + 0.02, TBL.top + 0.10, z + 0.05, new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.4 }));
+      box(0.16, 0.09, 0.1, cx + 0.16, TBL.top + 0.045, z - 0.06, matWhite);
+      // trays: every seat at ours, a scatter elsewhere
+      for (const s of [-1, 1]) for (const x of [-1.6, 0.6, 2.8]) {
+        const ours = ri === OURS || (ri === 1 && x === 0.6);   // v10.8: the two extra diners' seats at the next table get real trays too
+        if (ours || hash(ri * 7 + x, 11) < 0.45) mkTray(x + (ours ? 0 : (hash(x, ri) - 0.5) * 0.3), z - s * 0.22, s > 0 ? Math.PI : 0, ours || hash(x, ri + 5) < 0.6);
+      }
+    });
+
+    /* -------------------------------------------------- the seated section
+       Six on `Sit_and_Doze_Off` (the take with no fold — v8.0's law), three
+       a side, hips on the bench. One parse, six clones. A man who is asked
+       SITS UP: his take crosses to `Chair_Sit_Idle_M` parked inside its
+       upright window for the length of his line, then back to dozing. */
+    const SEAT_X = [-1.6, 0.6, 2.8];
+    const OURS_Z = ROW_Z[OURS];
+    const SEATS = [];                                   // { x, z, ry, id }
+    for (const [i, x] of SEAT_X.entries()) SEATS.push({ x, z: OURS_Z - TBL.bench, ry: 0, i });            // facing +z, into the table
+    for (const [i, x] of SEAT_X.entries()) SEATS.push({ x, z: OURS_Z + TBL.bench, ry: Math.PI, i: i + 3 });
+    /* v10.8 (Chad): "add 2 more bunkmates seated on another table at the
+       cookhouse, with their food as well, same configuration as the rest.
+       Since we are supposed to have 9 people in total including the player."
+       Two at the next table toward the servery (row 1, z −1.55), facing each
+       other across it — the same dozing take, the same trays, dealt by the
+       same loop. Six at ours + these two + him = nine. */
+    SEATS.push({ x: 0.6, z: ROW_Z[1] - TBL.bench, ry: 0, i: 6 });
+    SEATS.push({ x: 0.6, z: ROW_Z[1] + TBL.bench, ry: Math.PI, i: 7 });
+    /* v10.1: which seat is whose. The buddy keeps seat 0 but the "3am" line
+       is a FOURTH recruit's now (r2hear, David), at seat 1 beside him; the
+       old ids ride in saved phase strings and are simply ignored. */
+    const WHO = { recruit4: 1, recruit3: 2, bunkmate: 4 };
+    const DOZE = 'Sit_and_Doze_Off';   // v13.0: the sit-up take is gone — see sitUp()
+    const CULL_SPHERE = {
+      admintee:  { x: 0.067, y: 0.870, z: 0.011, r: 1.376 },
+      encik2:    { x: 0.015, y: 0.832, z: -0.037, r: 1.253 },
+      fbosling:  { x: 0.056, y: 0.833, z: 0.121, r: 1.439 },   // v10.8: the flagpole ghost (e2c1's table; v11.2: the nine-take file)
+      sleepanim: { x: 0.582, y: 85.062, z: 19.032, r: 130.851 },
+    };
+    function wideBounds(root, key) {
+      const d = CULL_SPHERE[key];
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        o.frustumCulled = true;
+        if (!d || !o.isSkinnedMesh) return;
+        const sp = new THREE.Sphere(new THREE.Vector3(d.x, d.y, d.z), d.r * 1.25);
+        o.boundingSphere = sp.clone();
+        if (o.geometry) o.geometry.boundingSphere = sp.clone();
+      });
+    }
+    const seated = { rigs: [], ready: false, group: new THREE.Group() };
+    world.add(seated.group);
+    const proxies = SEATS.map(sp => {
+      const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.7, 4, 8), matProxy);
+      p.position.set(sp.x, 0.75, sp.z); p.castShadow = false; p.visible = false; seated.group.add(p); return p;   // (v21.16: never drawn — a capsule was a block of a person; until the model lands, and for good if it never does, the place stands empty)
+    });
+    assetBytes('admintee').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+      if (!alive) return;
+      rescueTextures(gltf, BUF);
+      gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = false; } });
+      wideBounds(gltf.scene, 'admintee');
+      gltf.scene.updateMatrixWorld(true);
+      const v = new THREE.Vector3(); let lo = Infinity, hi = -Infinity, crown = false;
+      gltf.scene.traverse(o => { if (!o.isBone) return; o.getWorldPosition(v); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y); if (/HeadTop_End/.test(o.name)) crown = true; });
+      const s = 1.70 / (((hi - lo) / (crown ? 1 : 0.935)) || 1.7);
+      const dozeClip = gltf.animations.find(a => a.name === DOZE) || gltf.animations[0];
+      SEATS.forEach((sp, i) => {
+        const g = new THREE.Group();
+        g.position.set(sp.x, 0, sp.z); g.rotation.y = sp.ry; g.scale.setScalar(s);
+        const m = cloneSkinned(gltf.scene);
+        wideBounds(m, 'admintee');
+        g.add(m); seated.group.add(g);
+        const mixer = new THREE.AnimationMixer(m);
+        const doze = mixer.clipAction(dozeClip);
+        let hd = null; m.traverse(o => { if (o.isBone && !hd && HEAD_RE.test(o.name)) hd = o; });
+        doze.play(); doze.time = dozeClip.duration * hash(i, 4);
+        mixer.update(0.0001);
+        /* hips on the bench: a seated take's legs fold under, so the man is
+           grounded by his HIPS to the seat, not by his feet to the floor */
+        m.updateMatrixWorld(true);
+        let hip = null; m.traverse(o => { if (o.isBone && !hip && /Hips/.test(o.name)) hip = o; });
+        if (hip) { hip.getWorldPosition(v); m.position.y += (TBL.seat + 0.10 - (v.y - g.position.y)) / s; }
+        proxies[i].visible = false;
+        seated.rigs.push({ g, m, mixer, doze, up: false, rate: 0.85 + hash(i, 9) * 0.3,
+                           head: hd, group: g,
+                           look: { want: 0, w: 0, x: 0, y: 0, saved: new THREE.Quaternion(), hasSaved: false } });
+        doze.setEffectiveTimeScale(seated.rigs[i].rate);
+      });
+      seated.ready = true;
+      redoShadows();
+      try { dressHim(gltf, s); } catch (e) { console.warn('the sleeping admin tee failed', e); }   // v14.9 (a throw in a loader callback is silent — v12.2)
+    }, (err) => { console.warn('admintee failed', err); seated.ready = true; }))
+      .catch(err => { console.warn('admintee failed', err); seated.ready = true; });
+    /* v13.0 (Chad: "when player talks to each bunkmate, their body position
+       twitches and causes their legs to cut into the bench"). He is right and
+       the cause is one clip change, measured on the shipped asset:
+
+         Sit_and_Doze_Off    hips 0.641-0.647   lowest vertex 0.071 @ z 0.23
+         Chair_Sit_Idle_M    hips 0.708-0.719   lowest vertex 0.100 @ z 0.02
+
+       So the cut LIFTED THE WHOLE MAN 7.0 cm — that is the twitch — and pulled
+       his feet 21 cm back under him into the bench he is sitting at. And a
+       third defect neither of us had seen: Chair_Sit_Idle_M's head sits 0.52 m
+       over its hips only in its first and last sixth and COLLAPSES to 0.26 in
+       between (v8.0 measured this and called the take "not an idle"), so at
+       rate 0.55 a line longer than ~2.9 s had him folding his head to his
+       knees mid-sentence.
+
+       Three defects, one cause, so the cure is to stop changing the clip. The
+       doze take holds the hips rock-steady and the feet out where no bench is;
+       a man who is asked ANSWERS WITH HIS HEAD — he turns it to the player for
+       the length of his line, which is chapter 3's kneeling man (v11.4) — and
+       stirs, because `rate` now nudges the doze rather than starting a second
+       take. The API, the call sites and every timeline are unchanged. */
+    function sitUp(i, secs, rate) {
+      const r = seated.rigs[i];
+      if (!r) return;
+      r.look.want = 1;
+      r.doze.setEffectiveTimeScale(r.rate * (1 + (rate || 0.55) * 0.5));
+      r.up = true;
+      if (secs > 0) after(secs, () => { if (r.up) sitDown(i); });
+    }
+    function sitDown(i) {
+      const r = seated.rigs[i];
+      if (!r) return;
+      r.look.want = 0;
+      r.doze.setEffectiveTimeScale(r.rate);
+      r.up = false;
+    }
+    function allSitDown() { seated.rigs.forEach((r, i) => { if (r.up) sitDown(i); }); }
+    /* v13.0: the answer, as a head turn. Ported from chapter 3's kneeling man
+       (v11.4) with v11.5's law: a mixer only writes a bone when the value
+       CHANGES, so last frame's offset has to be undone before the mixer runs
+       or the additive turn stacks and the head spins. */
+    const _lookP = new THREE.Vector3(), _lookH = new THREE.Vector3();
+    function headUndo(r) { if (r.look.hasSaved && r.head) r.head.quaternion.copy(r.look.saved); }
+    function headLook(r, dt) {
+      const head = r.head; if (!head) return;
+      r.look.saved.copy(head.quaternion); r.look.hasSaved = true;
+      camera.getWorldPosition(_lookP); head.getWorldPosition(_lookH);
+      const dx = _lookP.x - _lookH.x, dz = _lookP.z - _lookH.z, flat = Math.hypot(dx, dz);
+      let dy = Math.atan2(dx, dz) - r.group.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      const YAW = 0.85, PIT = 0.36, EYE_UP = 0.11, DOWN_BIAS = 0.08;
+      const w = r.look.w;
+      const wy = Math.abs(dy) > YAW + 0.9 ? 0 : Math.max(-YAW, Math.min(YAW, dy));
+      const wx = flat < 0.05 ? 0 : Math.max(-PIT, Math.min(PIT, Math.atan2(_lookP.y - (_lookH.y + EYE_UP), flat) - DOWN_BIAS));
+      const k = Math.min(1, dt * 3.5);
+      r.look.y += (wy * w - r.look.y) * k; r.look.x += (wx * w - r.look.x) * k;
+      head.rotation.y += r.look.y;
+      head.rotation.x += (-r.look.x - head.rotation.x) * 0.88 * w;
+    }
+    function seatLooks(dt) {
+      for (const r of seated.rigs) {
+        r.look.w += (r.look.want - r.look.w) * Math.min(1, dt * 2.4);
+        if (r.look.w > 0.002 || Math.abs(r.look.y) > 0.002 || Math.abs(r.look.x) > 0.002) headLook(r, dt);
+        else r.look.hasSaved = false;
+      }
+    }
+

@@ -1,0 +1,134 @@
+{
+ "e5c3": [
+  {
+   "what": "prop gone: Buffer 1068 the third floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 132 the third floor<e5c3: 9 -> 8",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 510 the third floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 2016 the third floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 804 the fifth floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 132 the fifth floor<e5c3: 9 -> 8",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 510 the fifth floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 2016 the fifth floor<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 264 the street and the lobby<e5c3: 3 -> 2",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: the lobby's still pieces are one made thing for each paint, and what was added is in it now: the hooks, rings and keys the eight room tags hang from. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 690 the street and the lobby<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: the lobby's still pieces are one made thing for each paint, and what was added is in it now: the hooks, rings and keys the eight room tags hang from. No space that was filled is empty (the guard's own cubes)"
+  },
+  {
+   "what": "prop gone: Buffer 432 the street and the lobby<e5c3: 1 -> 0",
+   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: the lobby's still pieces are one made thing for each paint, and what was added is in it now: the hooks, rings and keys the eight room tags hang from. No space that was filled is empty (the guard's own cubes)"
+  }
+ ],
+ "ch4": [
+  {
+   "what": "space empty now: 0.4 x 0.9 x 0.3 m round 1.7, 0.65, 4.75, painted #b0a693",
+   "his": "R242 of docs/V33.0-E5C5-PLAN.md (\"add more things or new things or improve, enhance, refine, upgrade\") and v26.2 (\"The environment has many things that clip into each other that can be seen in your screenshots, im amazed you were not able to pick up on that\"): the parapet outside the front door went on through the flat's own wall and stood half a metre into the corridor inside, a brown box between two doors; it ends at the wall now and is whole outside. Judged with the rest of the chapter by a reader who did not know which was new"
+  }
+ ],
+ "ch5": [
+  {
+   "what": "space empty now: 0.4 x 0.9 x 0.3 m round 1.7, 0.65, 4.75, painted #b0a693",
+   "his": "R242 of docs/V33.0-E5C5-PLAN.md (\"add more things or new things or improve, enhance, refine, upgrade\") and v26.2 (\"The environment has many things that clip into each other that can be seen in your screenshots, im amazed you were not able to pick up on that\"): the parapet outside the front door went on through the flat's own wall and stood half a metre into the corridor inside, a brown box between two doors; it ends at the wall now and is whole outside. Judged with the rest of the chapter by a reader who did not know which was new"
+  },
+  {
+   "what": "space empty now: 0.1 x 0.8 x 0.3 m round 0.65, 1.3, -0.55, painted #6a5c4a",
+   "his": "R242 and R17 of docs/V29.0-E5C1-PLAN.md (\"And too many character models clipping into things\"): nothing is gone: the tang-ki stands 17 cm further from the table he stood in, and the stand-in nobody ever sees (tangProxy, made invisible at v21.16) with him"
+  },
+  {
+   "what": "space empty now: 0.1 x 0.2 x 0.2 m round 2.45, 1.6, 1.4, painted #ffe7c2",
+   "his": "R242: nothing is gone: one of the twenty-six motes that drift in the light, each a centimetre wide and set down by chance; as many are there"
+  }
+ ],
+ "e2c5": [
+  {
+   "what": "space empty now: 0.5 x 1.9 x 0.5 m round*",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"
+  },
+  {
+   "what": "prop gone: Plane 4 -: 50 -> 40",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): the same five birds: their ten strips of wing made again in a wing's shape, a body and a tail between them: fifteen shapes in the place of ten (the strips beat about their own face and stood on the lens as bent black sticks)"
+  }
+ ],
+ "e5c4": [
+  {
+   "what": "shots gone from opening: 2 -> 1",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
+  },
+  {
+   "what": "shots gone from turn: 4 -> 3",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As the film begins he looks round from the eight behind him to Ryan on the path, half a circle in two tenths of a second (2,940 degrees a second in one picture), which this list took for a cut at 0.2 s; it takes 2.2 seconds now. The first picture and the one of Ryan alone (2.6 s) are the same, laid beside each other, build 235 and build 238"
+  },
+  {
+   "what": "shots gone from ending C: 13 -> 12",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: his look up into the tree and back down to Ryan was thrown up in a quarter of a second and down in another, and this list took both for cuts (24.9 and 26.0 s). He looks up in 1.2 seconds now, a movement, and tears his eyes away as before, a cut (26.1 s). Ryan before it, the crown (25.5 s) and Ryan after it (26.4 s) are the same pictures, laid beside each other, build 235 and build 238"
+  },
+  {
+   "what": "prop gone: Buffer 576 the road<e5c4: 2 -> 0",
+   "his": "R242 (\"add more things or new things or improve\"): nothing is gone: the two brown banks of earth on the verge (x 9.8 to 14.4, z -19.2 to -3.6 and x 5.0 to 11.8, z 10.9 to 26.6) stand where they stood, point for point. This list names a thing after a file whose part has as many points; the chapter now says the word `seat` (its two who sit), which is also the name of chapter 3's chair, one part of which has 576 points too, so it now calls the two banks `file seat 576`, and counts them there as added. No file more is fetched (build.py reads the chapter's own `assets` list)"
+  }
+ ],
+ "e4c4": [
+  {
+   "what": "shots gone from trance: 2 -> 1",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: his eyes were thrown round to her son in a tenth of a second, which this list took for one; they turn there now"
+  },
+  {
+   "what": "shots gone from ending B: 6 -> 5",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: his eyes were thrown from the floor to the thing on her back in a tenth of a second, which this list took for one; they turn there now"
+  },
+  {
+   "what": "space empty now: 1.2 x 0.8 x 1.1 m round 4.3, 0.6, 4.95, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 1.3 x 0.7 x 1.3 m round 4.85, 0.55, 8.55, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 0.2 x 0.6 x 0.4 m round 4.3, 0.5, 8.8, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 0.3 x 0.1 x 0.4 m round 4.85, 0.95, 6.6, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 0.3 x 0.3 x 0.2 m round 4.85, 0.35, 7, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 0.2 x 0.3 x 0.2 m round 5.6, 0.45, 9.3, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  },
+  {
+   "what": "space empty now: 0.2 x 0.3 x 0.1 m round 4.8, 0.35, 6.65, painted #ffffff",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  }
+ ]
+}

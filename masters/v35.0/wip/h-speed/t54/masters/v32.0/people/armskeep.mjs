@@ -1,0 +1,20 @@
+/* armskeep.mjs · THE ARMS HANG AS THEY HUNG (25 Dec 2026, v35.0, after tools/carriage.mjs has stood a body up). An arm hangs by its own weight, whatever the chest does: brought upright with the chest it
+   was carried 9 to 16 degrees behind the body, elbows back, as a recruit stands. Moment by moment each upper arm is given the turn in the world it had in the take as it came: the swing, the gesture, the
+   forearm and the hand are the take's own; only the shoulder it hangs from has moved. (Not for a take that holds its hands at the body, Hands_Pockets: there the arms belong to the trunk.)
+     node masters/v32.0/people/armskeep.mjs <the file as it came> <the file stood up> <out> <Take,Take,...> */
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'; import * as THREE from 'three'; import fs from 'node:fs';
+await MeshoptDecoder.ready; await MeshoptEncoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+const [,, WAS, NOW, OUT, LIST] = process.argv; if (!LIST) { console.error('node armskeep.mjs <as it came> <stood up> <out> <Take,...>'); process.exit(1); }
+const read = async (f) => { const doc = await io.read(f), nodes = doc.getRoot().listNodes(), par = new Map(); for (const n of nodes) for (const c of n.listChildren()) par.set(c, n);
+  const take = (nm) => { const a = doc.getRoot().listAnimations().find(x => x.getName() === nm); if (!a) { console.error('armskeep: no take ' + nm + ' in ' + f); process.exit(1); } const C = new Map(); for (const c of a.listChannels()) if (c.getTargetPath() === 'rotation') C.set(c.getTargetNode(), c.getSampler()); return C; };
+  return { doc, bone: (s) => { const b = nodes.find(n => new RegExp('^(mixamorig:?)?' + s + '$', 'i').test(n.getName())); if (!b) { console.error('armskeep: no bone ' + s + ' in ' + f); process.exit(1); } return b; }, par, take }; };
+const own = (C, n, t) => { const s = C.get(n); if (!s) return new THREE.Quaternion(...n.getRotation()); const T = s.getInput().getArray(), O = s.getOutput(); let i = 0; while (i < T.length - 2 && T[i + 1] <= t) i++; const j = Math.min(T.length - 1, i + 1), k = j === i || t <= T[0] ? 0 : Math.min(1, Math.max(0, (t - T[i]) / Math.max(1e-6, T[j] - T[i]))); return new THREE.Quaternion(...O.getElement(i, [])).normalize().slerp(new THREE.Quaternion(...O.getElement(j, [])).normalize(), k); };
+const world = (F, C, n, t) => { let q = new THREE.Quaternion(); for (let r = n; r; r = F.par.get(r)) q = own(C, r, t).multiply(q); return q; };       // (turns alone: no bone of these rigs is scaled unevenly)
+const A = await read(WAS), B = await read(NOW); let most = 0;
+for (const nm of LIST.split(',')) { const Ca = A.take(nm), Cb = B.take(nm), L = [];
+  for (const s of ['LeftArm', 'RightArm']) { const a = A.bone(s), b = B.bone(s), S = Cb.get(b); if (!S) { console.error('armskeep: ' + nm + ' turns no ' + s); process.exit(1); }
+    const T = Array.from(S.getInput().getArray()), Q = T.map(t => world(B, Cb, B.par.get(b), t).invert().multiply(world(A, Ca, a, t)).normalize()); for (let i = 1; i < Q.length; i++) if (Q[i].dot(Q[i - 1]) < 0) Q[i].set(-Q[i].x, -Q[i].y, -Q[i].z, -Q[i].w);
+    T.forEach((t, i) => { most = Math.max(most, own(Cb, b, t).angleTo(Q[i]) * 57.29578); }); L.push([S, Q]); }
+  for (const [S, Q] of L) { const O = S.getOutput(), v = new Float32Array(Q.length * 4); Q.forEach((q, i) => v.set(q.toArray(), i * 4)); S.setOutput(B.doc.createAccessor().setType('VEC4').setArray(v).setBuffer(O.getBuffer() || B.doc.getRoot().listBuffers()[0])); } }
+for (const a of B.doc.getRoot().listAccessors()) if (!a.listParents().some(p => p.propertyType !== 'Root')) a.dispose();
+fs.writeFileSync(OUT, await io.writeBinary(B.doc)); console.log('armskeep: ' + OUT.split('/').pop() + ' · ' + LIST + ' · the arms turned back by ' + most.toFixed(1) + ' degrees at the most');

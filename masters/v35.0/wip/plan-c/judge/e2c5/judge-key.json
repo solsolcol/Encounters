@@ -1,0 +1,32 @@
+{
+ "1": {
+  "still": "endC-phone-024.0.jpg",
+  "new": "X",
+  "changed": 0.34
+ },
+ "2": {
+  "still": "endC-desk-002.0.jpg",
+  "new": "Y",
+  "changed": 0.24
+ },
+ "3": {
+  "still": "endC-desk-024.0.jpg",
+  "new": "X",
+  "changed": 0.12
+ },
+ "4": {
+  "still": "endC-desk-006.0.jpg",
+  "new": "X",
+  "changed": 0.4
+ },
+ "5": {
+  "still": "endC-phone-020.0.jpg",
+  "new": "X",
+  "changed": 0.3
+ },
+ "6": {
+  "still": "endC-phone-028.0.jpg",
+  "new": "X",
+  "changed": 0.33
+ }
+}

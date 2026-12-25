@@ -1,0 +1,2 @@
+/* near5.js : e4c5: which solids stand in a square of the floor in a film's picture. TRY = film second x0 x1 z0 z1 */
+const [F, AT, X0, X1, Z0, Z1] = String(window.__TRY).split(' '), out = []; await PLAY(F, (t) => { if (out.length) return 0; for (const b of navBoxes()) if (b[0] < +X1 && b[1] > +X0 && b[2] < +Z1 && b[3] > +Z0) out.push(b.map(v => typeof v === 'number' ? v.toFixed(2) : v).join(' ')); return 0; }, +AT, +AT + 0.1); return out.join('\n');

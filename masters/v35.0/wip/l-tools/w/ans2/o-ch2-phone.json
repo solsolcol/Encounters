@@ -1,0 +1,348 @@
+{
+ "chapter": "ch2",
+ "frame": "phone",
+ "asset": "ch2.5949e2e9f0.js",
+ "sha1": "d5834cd76c4c00239a9eb6cb6b2786441593aa7c",
+ "at": "2026-12-25T02:10:25.144Z",
+ "films": {
+  "intro": {
+   "secs": 32.6,
+   "frames": 886,
+   "cuts": [],
+   "read": {
+    "her": 158
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 2.83,
+     "t1": 6.23,
+     "n": 18,
+     "worst": 3.57,
+     "note": "seconds without a breath",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 16.9,
+     "t1": 24.9,
+     "n": 41,
+     "worst": 8,
+     "note": "seconds without a breath",
+     "seen": 41,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 27.4,
+     "t1": 32.2,
+     "n": 25,
+     "worst": 4.93,
+     "note": "seconds without a breath",
+     "seen": 25,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 7,
+   "frames": 206,
+   "cuts": [],
+   "read": {
+    "her": 105
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.03,
+     "t1": 4.03,
+     "n": 1,
+     "worst": 0.97,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.03,
+     "t1": 4.03,
+     "n": 1,
+     "worst": 34.38,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 5.23,
+     "t1": 5.23,
+     "n": 1,
+     "worst": 0.97,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 5.23,
+     "t1": 5.23,
+     "n": 1,
+     "worst": 34.38,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 1.23,
+     "t1": 1.23,
+     "n": 1,
+     "worst": 0.56,
+     "note": "m/s over the ground and no step in it",
+     "seen": 1,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 23.5,
+   "frames": 705,
+   "cuts": [],
+   "read": {
+    "mother": 336
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "door",
+     "who": "mother",
+     "t0": 7.93,
+     "t1": 8.23,
+     "n": 4,
+     "worst": 49,
+     "note": "door the bedroom door",
+     "seen": 4,
+     "take": "idle"
+    },
+    {
+     "state": "NEW",
+     "kind": "door",
+     "who": "mother",
+     "t0": 18.03,
+     "t1": 18.03,
+     "n": 1,
+     "worst": 21,
+     "note": "door the bedroom door",
+     "seen": 1,
+     "take": "walkstop"
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 0.93,
+     "n": 26,
+     "worst": 30.04,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 26,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 19.47,
+     "t1": 20.8,
+     "n": 41,
+     "worst": 13.08,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 41,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 0.9,
+     "t1": 19.3,
+     "n": 93,
+     "worst": 18.5,
+     "note": "seconds without a breath",
+     "seen": 93,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 20.8,
+     "t1": 23.4,
+     "n": 14,
+     "worst": 2.7,
+     "note": "seconds without a breath",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 1.23,
+     "t1": 1.23,
+     "n": 1,
+     "worst": 0.57,
+     "note": "m/s over the ground and no step in it",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "mother",
+     "t0": 18.17,
+     "t1": 18.2,
+     "n": 2,
+     "worst": 73.63,
+     "note": "handL",
+     "seen": 2,
+     "take": "walkstop"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "mother",
+     "t0": 18.17,
+     "t1": 18.2,
+     "n": 2,
+     "worst": 87.06,
+     "note": "footR",
+     "seen": 2,
+     "take": "walkstop"
+    }
+   ]
+  },
+  "endC": {
+   "secs": 11.8,
+   "frames": 350,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 0.93,
+     "n": 26,
+     "worst": 30,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 26,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 1.43,
+     "t1": 1.43,
+     "n": 1,
+     "worst": 0.65,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 3.63,
+     "t1": 3.63,
+     "n": 1,
+     "worst": 0.39,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 5.23,
+     "t1": 5.23,
+     "n": 1,
+     "worst": 0.92,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 6,
+     "t1": 11.6,
+     "n": 29,
+     "worst": 5.67,
+     "note": "seconds without a breath",
+     "seen": 29,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 1.23,
+     "t1": 1.23,
+     "n": 1,
+     "worst": 0.57,
+     "note": "m/s over the ground and no step in it",
+     "seen": 1,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 13,
+   "frames": 385,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1.4,
+     "t1": 12.8,
+     "n": 58,
+     "worst": 11.43,
+     "note": "seconds without a breath",
+     "seen": 58,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 24,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

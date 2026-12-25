@@ -1,0 +1,82 @@
+[
+ {
+  "film": "turn",
+  "kind": "buzz",
+  "who": "darren",
+  "note": "head",
+  "t0": 26.4,
+  "t1": 42.3,
+  "worst": 22,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "turn",
+  "kind": "buzz",
+  "who": "darren",
+  "note": "hips",
+  "t0": 26.4,
+  "t1": 42.3,
+  "worst": 22,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "turn",
+  "kind": "buzz",
+  "who": "darren",
+  "note": "handL",
+  "t0": 26.4,
+  "t1": 42.3,
+  "worst": 22,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "turn",
+  "kind": "buzz",
+  "who": "darren",
+  "note": "handR",
+  "t0": 26.4,
+  "t1": 42.3,
+  "worst": 22,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "turn",
+  "kind": "snap",
+  "who": "darren",
+  "note": "head",
+  "t0": 26.6,
+  "t1": 42.2,
+  "worst": 31,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "turn",
+  "kind": "snap",
+  "who": "darren",
+  "note": "hips",
+  "t0": 26.6,
+  "t1": 42.2,
+  "worst": 31,
+  "why": "Chad, 5 Dec 2026 (R34 of docs/V30.0-E5C2-PLAN.md): \"When darren starts to flip his eyes, his body should have some shaking\": from the moment his eyes roll up to the film's end he shakes, by the chapter's own hand"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its way, m/s changed in a frame",
+  "t0": 32.9,
+  "t1": 36.4,
+  "worst": 0.7,
+  "why": "Chad (R116 of docs/V30.0-E5C2-PLAN.md): \"when player runs back to the shop, it should have a more natural camera shake and bob that looks like running\": his eyes as he runs"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 32.9,
+  "t1": 36.3,
+  "worst": 40,
+  "why": "Chad (R116 of docs/V30.0-E5C2-PLAN.md): \"when player runs back to the shop, it should have a more natural camera shake and bob that looks like running\": his eyes as he runs"
+ }
+]

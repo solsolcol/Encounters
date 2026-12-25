@@ -1,0 +1,29 @@
+diff --git a/src/main.js b/src/main.js
+index f7856e1..eb078e8 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -17001,9 +17001,14 @@ packLoad(CH_KEY);                            // and the booting chapter's own
+    pack already here or on its way answers from packLoaded at once (no fetch), so this costs nothing when nothing failed */
+ setInterval(() => { if (document.visibilityState === 'visible') { packLoad(); packLoad(CH_KEY); } }, 5000);
+ 
++/* (24 Dec 2026) A SOUND ASKED FOR AND IN NO PACK IS SAID, once a name: every footstep and every breath of the finale, 28 sounds, were in none on the live site for hours, and every asking of them was answered with silence. Only once the
++   shared pack and the playing chapter's own are both here: until then a sound is late, not missing */
++const sndGone = new Set();
++function sndMissing(name) { if (!sndGone.has(name) && packNames[''] && packNames[CH_KEY]) { sndGone.add(name); console.warn('[sound] asked for and in no pack: ' + name); } return null; }
+ function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
+   if (packBufs[name]) return packBufs[name];
+-  if (!packJson || !packJson[name] || packPending[name]) return null;
++  if (packJson && !packJson[name]) return sndMissing(name);
++  if (!packJson || packPending[name]) return null;
+   packSetup();
+   if (!actx) return null;
+   /* v14.16: the pending mark is a TOKEN, so a decode that lands after its
+@@ -26280,7 +26285,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
+                     many things still meet after giving (0 unless the page is too small for all of it) */
+                  hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, over: hudFit.over || {}, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]).concat(Object.keys(hudFit.shortAt).map((id) => id + ':short')), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
+-                 sndHas: (n) => !!packBufs[n], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
++                 sndHas: (n) => !!packBufs[n], sndGone: () => [...sndGone], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
+                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
+                  skelLab,                                  // v15.2: the merge, proven
+                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture

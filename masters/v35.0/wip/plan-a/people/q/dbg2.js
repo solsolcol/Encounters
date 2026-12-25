@@ -1,0 +1,1 @@
+globalThis.__gon = []; const T = []; await PLAY('endC', (t, W) => { T.push(t.toFixed(2) + ' ' + (globalThis.__gon.filter(x => x.startsWith('medium')).slice(-1)[0] || '-')); globalThis.__gon.length = 0; }, 1.13, 1.92); return T.join('\n');

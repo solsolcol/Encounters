@@ -1,0 +1,5 @@
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], v = new THREE.Vector3(); const [X, T] = FM_('open'); let hd = null; cast.marcus.group.traverse(o => { if (o.isBone && !hd && /head$/i.test(o.name)) hd = o; });
+let hp = null; phoStand.group.traverse(o => { if (o.isBone && !hp && /head$/i.test(o.name)) hp = o; });
+R.push('land ' + T.land.toFixed(2) + ' mk2 ' + T.mk2.toFixed(2) + ' gr1 ' + T.gr1.toFixed(2) + ' eye ' + OPEN1.land.eye.map(x => x.toFixed ? x.toFixed(2) : x));
+for (let t = T.land + 0.05; t < T.gr1 + 0.2; t += 0.3) { X.frame(t); camera.updateMatrixWorld(true); cast.marcus.group.updateWorldMatrix(true, true); v.setFromMatrixPosition(hd.matrixWorld); const w = v.clone(); v.project(camera); const a = v.x, b = v.y; let q = ''; if (hp) { v.setFromMatrixPosition(hp.matrixWorld).project(camera); q = ' pho ' + v.x.toFixed(2); } R.push(t.toFixed(2) + ' head x ' + a.toFixed(2) + ' y ' + b.toFixed(2) + ' at ' + w.x.toFixed(2) + ',' + w.y.toFixed(2) + ',' + w.z.toFixed(2) + q); }
+return R.join('\n');

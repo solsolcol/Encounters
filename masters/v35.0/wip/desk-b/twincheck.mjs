@@ -1,0 +1,6 @@
+// is the search the same text in the seven older chapters as the finale's was before its table? (mendTwins, twinsFast, and what stands round them)
+import fs from 'node:fs'; import { parse } from '/home/user/Encounters/node_modules/acorn/dist/acorn.mjs'; import { createHash } from 'node:crypto';
+const R='/home/user/Encounters/src/chapters/', K=['e4/e4c1','e4/e4c2','e4/e4c3','e4/e4c4','e4/e4c5','e5/e5c1','e5/e5c2','e5/e5c3','e5/e5c4','e5/e5c5'];
+const h=(s)=>createHash('sha1').update(s.replace(/\s+/g,' ')).digest('hex').slice(0,8);
+for(const k of K){ const t=fs.readFileSync(R+k+'.js','utf8'), T=parse(t,{ecmaVersion:'latest'}), out={}; const go=(n)=>{ if(!n||typeof n!=='object')return; if(Array.isArray(n))return n.forEach(go); if(n.type==='FunctionDeclaration'&&n.id&&['mendTwins','twinsFast','skelOf','splitJoints'].includes(n.id.name)) out[n.id.name]=t.slice(n.start,n.end); for(const q in n) if(q!=='type') go(n[q]); }; go(T);
+  const calls=[...t.matchAll(/mendTwins\(([^)]*)\)/g)].map(m=>m[1]); console.log(k, Object.entries(out).map(([n,s])=>n+' '+h(s)+' '+s.length).join(' | '), '| called with:', calls.join(' ; '), '| twinMends', (t.match(/twinMends/g)||[]).length, '| twinHash', (t.match(/twinHash/g)||[]).length, '| glued', /SkinnedMesh\(sm\.geometry/.test(t)); }

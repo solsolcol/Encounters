@@ -1,0 +1,1414 @@
+diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
+--- a/masters/v32.0/parts/c_cast.js
++++ b/masters/v32.0/parts/c_cast.js
+@@ -28,12 +28,75 @@
+     /* ---------------------------------------------------------------- THE CAST */
+     const cast = {};
+     /* (the roles, who wears each until its body lands, and what is declared: a_roles.js, read before build()) */
++    /* TAKES THAT DO NOT CLOSE (v35.0, the motion check). THE STAND of Uncle Benny, Desmond and Mei Ling (`Hands_Pockets`) ends with the left hand 69 to 73 mm, the left foot 31 mm and the hips
++       21 mm from where it begins: every eight seconds, in every film and all through play, the three of them jumped (266 of this chapter's 756 known faults). Its last 1.6 s are eased onto its
++       first moment, as a person comes to rest; its length, and all of it before that, as it was. Every other take they stand, sit or listen in closes to a millimetre (measured in all nine files).
++       THE WALK AND THE RUN of the seven bodies made here hold their first frame twice: once a cycle a walking body stood still for a thirtieth of a second and was thrown on (its hips 16 mm out of
++       their way, where Ravi's and Mala's, made another day, go 8). The held frame is cut out; the ground a cycle covers is the same (c_play.js GAIT54) */
++    const LOOPS54 = { Hands_Pockets: [0, 239 / 30, 1.6], Walking: [1 / 30, 32 / 30, 0], Running: [1 / 30, 20 / 30, 0] };
++    /* A TAKE WITH ITS HIPS ELSEWHERE, THE FEET WHERE THEY WERE (v35.0). takeAgain reads a take key by key as its file lands, moves the hips at each key by what `move` says, lets each leg reach down
++       again to the ankle just where the take has it (the knee bent the way it bends, the foot's own turn kept), and writes the same take with those seven joints changed: everything above the hips,
++       every hand and look, is Meshy's own, and every film, blend and phase plays it as before. `calm`: the turns of the pelvis, the spine and the head read over their neighbours round a take that
++       closes, so many thirtieths of a second wide. Worked out once a body, some ten milliseconds */
++    function takeAgain(P, name, move, calm) {
++      const A0 = P.acts && P.acts[name]; if (!A0 || !P.hips) { console.warn(P.key + ' has no take ' + name + ' to lay again'); return null; }
++      const S = ['Left', 'Right'].map(q => ({ up: slipperBone(P, q + 'UpLeg'), leg: slipperBone(P, q + 'Leg'), foot: slipperBone(P, q + 'Foot'), R: [] }));
++      if (S.some(s => !s.up || !s.leg || !s.foot)) { console.warn(P.key + ': its legs are not all there: ' + name + ' left as it is'); return null; }
++      const clip = A0.getClip(), d = clip.duration, N = Math.round(d * 30), V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), H = [], was = Object.keys(P.acts).map(k => [P.acts[k], P.acts[k].getEffectiveWeight(), P.acts[k].time]);
++      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
++      for (let i = 0; i <= N; i++) { A0.time = Math.min(d - 1e-4, d * i / N); P.mixer.update(0); P.group.updateWorldMatrix(true, true);
++        H.push({ p: P.hips.getWorldPosition(V()), q: P.hips.getWorldQuaternion(Q()) });
++        for (const s of S) { const r = { U: s.up.getWorldPosition(V()), K: s.leg.getWorldPosition(V()), A: s.foot.getWorldPosition(V()), qU: s.up.getWorldQuaternion(Q()), qL: s.leg.getWorldQuaternion(Q()), qF: s.foot.getWorldQuaternion(Q()) };
++          r.a = r.U.distanceTo(r.K); r.b = r.K.distanceTo(r.A); s.R.push(r); } }
++      const G = move(H, S, N), back = (B) => { for (const [a, w, t] of was) { const b = a === A0 && B ? B : a; b.setEffectiveWeight(w); b.time = t; } P.mixer.update(0); };       // (G: how far the hips go at each key, in the room)
++      if (!G || !G.every(g => Number.isFinite(g.x + g.y + g.z))) { console.warn(P.key + ': ' + name + ' cannot be laid again: left as it is'); back(); return null; }
++      const par = P.hips.parent, parQ = par.getWorldQuaternion(Q()).invert(), TRUNK = /^(mixamorig:?)?(Spine\d*|[Nn]eck|Head)\.quaternion$/;
++      /* (n turns read over their neighbours: each brought to the middle one's side first) */
++      const even = (at) => { const R = []; for (let i = 0; i <= N; i++) { const o = at(i % N), s = [0, 0, 0, 0]; for (let k = -6; k <= 6; k++) { const g = Math.exp(-k * k / (2 * calm * calm)), p = at((((i + k) % N) + N) % N), m = p[0] * o[0] + p[1] * o[1] + p[2] * o[2] + p[3] * o[3] < 0 ? -g : g; for (let c = 0; c < 4; c++) s[c] += m * p[c]; } R.push(Q().fromArray(s).normalize()); } return R; };
++      const hq = calm ? even(i => H[i].q.toArray()) : H.map(h => h.q), hl = [];
++      const T = new Map([].concat(...S.map(s => [s.up, s.leg, s.foot])).map(b => [b, []])), hp = [], v = V(), ax = V(), K = V(), U = V(), A = V(), q = Q();
++      const put4 = (b, x) => { const L = T.get(b), n = L.length, m = n && L[n - 4] * x.x + L[n - 3] * x.y + L[n - 2] * x.z + L[n - 1] * x.w < 0 ? -1 : 1; L.push(m * x.x, m * x.y, m * x.z, m * x.w); };
++      H.forEach((h, i) => { par.worldToLocal(v.copy(h.p).add(G[i])); hp.push(v.x, v.y, v.z); const dq = calm ? hq[i].clone().multiply(h.q.clone().invert()) : null; if (calm) { q.copy(parQ).multiply(hq[i]); const n = hl.length, m = n && hl[n - 4] * q.x + hl[n - 3] * q.y + hl[n - 2] * q.z + hl[n - 1] * q.w < 0 ? -1 : 1; hl.push(m * q.x, m * q.y, m * q.z, m * q.w); }
++        for (const s of S) { const r = s.R[i]; U.copy(r.U); if (dq) U.sub(h.p).applyQuaternion(dq).add(h.p); U.add(G[i]); A.copy(r.A); let c = U.distanceTo(A); const most = (r.a + r.b) * 0.9985; if (c > most) { A.lerp(U, 1 - most / c); c = most; }       // (a leg at its full length brings its foot along)
++          ax.copy(A).sub(U).divideScalar(c); const along = (r.a * r.a + c * c - r.b * r.b) / (2 * c), out = Math.sqrt(Math.max(0, r.a * r.a - along * along));
++          K.copy(r.K).sub(U); K.addScaledVector(ax, -K.dot(ax)).normalize().multiplyScalar(out).addScaledVector(ax, along).add(U);
++          const qU = Q().setFromUnitVectors(r.K.clone().sub(r.U).normalize(), K.clone().sub(U).normalize()).multiply(r.qU), qL = Q().setFromUnitVectors(r.A.clone().sub(r.K).normalize(), A.clone().sub(K).normalize()).multiply(r.qL);
++          put4(s.up, q.copy(hq[i]).invert().multiply(qU)); put4(s.leg, q.copy(qU).invert().multiply(qL)); put4(s.foot, q.copy(qL).invert().multiply(r.qF)); } });
++      const times = Float32Array.from(H, (_, i) => d * i / N), mine = new Map([[P.hips.name + '.position', hp]]); for (const [b, L] of T) mine.set(b.name + '.quaternion', L); if (calm) mine.set(P.hips.name + '.quaternion', hl);
++      let laid = 0; const tracks = clip.tracks.map(t => { const m = mine.get(t.name); if (!m) { if (!calm || !TRUNK.test(t.name)) return t; const it = t.createInterpolant(new Float32Array(4)), K4 = []; for (let i = 0; i < N; i++) K4.push(Array.from(it.evaluate(d * i / N))); return new t.constructor(t.name, times, Float32Array.from([].concat(...even(i => K4[i]).map(x => x.toArray())))); }
++        laid++; return new t.constructor(t.name, times, Float32Array.from(m)); });
++      if (laid !== mine.size) { console.warn(P.key + ': ' + name + ' has ' + laid + ' of the ' + mine.size + ' joints to lay again: left as it is'); back(); return null; }
++      A0.stop(); P.mixer.uncacheAction(clip); const B = P.mixer.clipAction(new THREE.AnimationClip(name, d, tracks)); B.enabled = true; B.play(); P.acts[name] = B; back(B); return G;
++    }
++    /* A STAND STOOD UP (the motion check's `stoop`: Jason, in every film, on knees bent by 25 to 44 degrees, his trunk 16 degrees further forward than anybody who stands at ease: Meshy's
++       Long_Breathe_and_Look_Around is a runner getting his breath back). No other take of the game looks about as it does, so it stays his, his looks, his breath and his arms with it. The hips are
++       lifted and brought over the feet: the knee at its straightest `lo` degrees, `keep` of the take's own give left in it; his trunk turned back by the machinery's own way (o.upright) */
++    const EASY54 = { jason: { lo: 7, keep: 0.4, fwd: 0.038, trunk: -11, neck: 6, nod: 5 } };
++    function standEasy(P, name, E) {
++      const DEG = Math.PI / 180, F = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(new THREE.Quaternion())); F.y = 0; F.normalize().multiplyScalar(E.fwd || 0);
++      takeAgain(P, name, (H, S, N) => {
++        const bendOf = (r) => { const c = r.U.distanceTo(r.A); return Math.PI - Math.acos(Math.max(-1, Math.min(1, (r.a * r.a + r.b * r.b - c * c) / (2 * r.a * r.b)))); };
++        const liftTo = (r, w) => { const x = r.U.x + F.x - r.A.x, z = r.U.z + F.z - r.A.z; return Math.sqrt(Math.max(0, r.a * r.a + r.b * r.b + 2 * r.a * r.b * Math.cos(w) - x * x - z * z)) - (r.U.y - r.A.y); };       // (what leaves the leg bent by w)
++        const least = H.map((_, i) => Math.min(bendOf(S[0].R[i]), bendOf(S[1].R[i]))), low = Math.min(...least), top = H.map((_, i) => Math.min(liftTo(S[0].R[i], 3 * DEG), liftTo(S[1].R[i], 3 * DEG)));
++        const raw = H.map((_, i) => { const w = E.lo * DEG + E.keep * (least[i] - low); return Math.min(top[i], liftTo(S[0].R[i], w), liftTo(S[1].R[i], w)); });
++        /* (read over a fifth of a second either side, round the take's end: which leg is the straighter changes from one moment to the next) */
++        return raw.map((_, i) => { let s = 0, n = 0; for (let k = -6; k <= 6; k++) { const g = 1 + Math.cos(Math.PI * k / 7); s += g * raw[(((i + k) % N) + N) % N]; n += g; } return new THREE.Vector3(F.x, Math.min(s / n, top[i]), F.z); }); });
++    }
+     function castOne(name) {
+       const R = ROLES[name].use, sk = {}; if (R.full) sk[0] = R.full; if (R.mid) sk[2] = R.mid;
+       const o = { y: 0, take: R.rest, talk: R.talk || null, skins: sk, blobW: 0.75, blobD: 0.55, pace: true };
+       if (R.meshy) { o.hdBones = ['Spine', 'neck', 'Head']; if (R.talk) o.headDamp = { [R.talk]: [0.5] }; }
++      if (R.meshy) o.loops = LOOPS54;
++      const E = EASY54[name]; if (E && E.trunk) o.upright = { [R.rest]: { trunk: E.trunk, head: E.neck || 0, nod: E.nod || 0, arms: 1 } };
+       const P = mkPerson(R.key, 0, 0, 0, o);
+       P.name54 = name; P.takes54 = R;
++      if (E) P.then.push(() => standEasy(P, R.rest, E));
++      P.then.push(() => { if (P.blob) P.blob.renderOrder = 3; });                 // (v35.0: their shade is laid over the road's painted light, always: in one turn with it, it came and went under them as they walked)
++      /* THE RUN WITHOUT ITS JERK (R86, 16 Dec 2026, Chad: "when they run they look clumsy and not like real running"; v35.0, the motion check): at every footfall Meshy's Running throws the pelvis 33 mm
++         back in a thirtieth of a second and forward again, the head with it: 39 mm out of its way where a runner's goes some 16 to 20. Its place is read over its neighbours round the stride (along
++         the ground over a tenth of a second, up and down over half of that: the bounce stays), the feet left where they come down; the spine, which made up for the jerk, evened with it */
++      P.then.push(() => takeAgain(P, 'Running', (H, S, N) => { const at = (i, c, w) => { let s = 0, n = 0; for (let k = -6; k <= 6; k++) { const g = Math.exp(-k * k / (2 * w * w)); s += g * H[(((i + k) % N) + N) % N].p[c]; n += g; } return s / n; };
++        return H.map((h, i) => new THREE.Vector3(at(i, 'x', 2.6) - h.p.x, at(i, 'y', 1.1) - h.p.y, at(i, 'z', 2.6) - h.p.z)); }, 1.3));
+       P.ht = null;                                                 // (R45 to R55 of episode 5 chapter 1: no code pass on a hand made here)
+       /* (R7 of the last chapter: in PLAY a person can be seen from anywhere, so one speaks there without the talking take's
+          gesture, which presses an elbow or a hand into its own body on some of these rigs; the films show the gesture only
+@@ -44,6 +107,13 @@
+     }
+     const NINE = ['ryan', 'jason', 'lily', 'desmond', 'benny', 'rose', 'meiling', 'ravi', 'mala'];
+     for (const n of NINE) cast[n] = castOne(n);
++    /* v35.0 (R238 to R242): THE NINE OF THE ROAD STAND, WALK AND SIT AS THE FINALE'S PEOPLE DO, in the films alone: what is laid is laid over the takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their walks, starts, stops and turns are gathered here already, so those are let be (`OWN`): what is laid is feet that
++       stay where they come down, the head before the body, breath and weight on a leg. A line a person: `leg` how far their weight goes over it, `slow` how slowly they answer. At the turn Ryan is let be: that picture frightens because nothing in it moves; and up in the tree, too */
++    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520 }; ctx.lib.people(THREE, { most: 9, who: {
++      ryan: { ...OWN, P: () => cast.ryan, not: ['play', 'turn'], seat: true, seed: 11, leg: 0.6, nods: 0.5, carried: () => cast.ryan.group.position.y > 0.4 },
++      lily: { ...OWN, P: () => cast.lily, seat: true, seed: 23, leg: 0.75, slow: 1.15 }, jason: { ...OWN, P: () => cast.jason, seed: 41, leg: 0.6 }, desmond: { ...OWN, P: () => cast.desmond, seed: 43, leg: 0.5 },
++      benny: { ...OWN, P: () => cast.benny, seed: 47, leg: 0.5, slow: 1.3 }, rose: { ...OWN, P: () => cast.rose, seed: 53, leg: 0.7, slow: 1.3 }, meiling: { ...OWN, P: () => cast.meiling, seed: 59, leg: 0.75 },
++      ravi: { ...OWN, P: () => cast.ravi, seed: 61, leg: 0.5 }, mala: { ...OWN, P: () => cast.mala, seed: 67, leg: 0.75 } } }); }
+ 
+     /* ---------------------------------------------------------------- SLIPPERS FOR THE TWO WHO CAME BAREFOOT (15 Dec 2026: Ravi
+        and Mala wear episode 4 chapter 4's bodies, made barefoot at home; on a night road a bare foot is what his R56 refused
+diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
+--- a/masters/v32.0/parts/c_play.js
++++ b/masters/v32.0/parts/c_play.js
+@@ -233,8 +233,10 @@
+        the ground a second (pace), a cycle's length, the left heel's strike, the take's length. Pure walk to GAIT.v0, pure run from
+        GAIT.v1, eased between (at his 2.55 m/s, a little under half the run: a cadence of two and a half steps a second)) */
+     const GAIT = { v0: 1.4, v1: 4.0, up: 0.3, down: 0.4 };
+-    const GW = (pace) => ({ pace, cyc: 1.0667, str: 0.2333, dur: 1.0667 }), GR = (pace) => ({ pace, cyc: 0.6667, str: 0.1667, dur: 0.6667 });
+     const GW2 = (pace) => ({ pace, cyc: 1.0333, str: 0.2, dur: 1.0333 }), GR2 = (pace) => ({ pace, cyc: 0.6333, str: 0.1333, dur: 0.6333 });
++    /* (v35.0: GW and GR are the seven bodies whose walk and run held their first frame twice (c_cast.js LOOPS54): the paces below were read with that frame in them, a cycle of 32 and 20 frames.
++       It is 31 and 19 now, over the same ground, so a second of it covers that much more) */
++    const GW = (pace) => GW2(pace * 32 / 31), GR = (pace) => GR2(pace * 20 / 19);
+     const GAIT54 = { ryan: { w: GW(1.1974), r: GR(4.3428) }, jason: { w: GW(1.1197), r: GR(4.1573) }, benny: { w: GW(1.0597), r: GR(4.065) },
+                      rose: { w: GW(0.9864), r: GR(3.784) }, meiling: { w: GW(1.0343), r: GR(3.9892) }, lily: { w: GW(0.9494), r: GR(3.3499) },
+                      desmond: { w: GW(1.1883), r: GR(4.4678) }, ravi: { w: GW2(1.2413), r: GR2(4.4945) }, mala: { w: GW2(1.131), r: GR2(3.5673) } };
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -13,7 +13,14 @@
+        Their direction (the long takes, the torch up the stair, the walk out at a walker's pace, the water) is M7's */
+ //@@COPY 9353-9512 :: const F1 = { s: null, lit: '', vis: false, shot: '', beds: null, film: '', once: new Set(), hands: false, press: false };
+ 
+-    const keyAt = (t, name, eye, at, o = {}) => Object.assign({ t, name, eye, at, fp: 62, fd: 52, cut: false }, o);
++    /* (v35.0, the motion check's 40 faults of the lens. Between two keys the track carries the POINT looked at in a straight line (f1Track): where the two lie on either side of his eye that point goes
++       past his face, and the picture was thrown round in a frame or two: 293 degrees a second in one frame as his eyes go from Ryan to the road, 2,940 in the turn's first pictures. A key marked `turn`
++       is reached by its ANGLES instead (the track's own way with a key that names its yaw), so the turn before it and the one after it are even from end to end. And a turn has the time a head
++       needs: at least a second for 45 degrees, two for half a circle) */
++    const keyAt = (t, name, eye, at, o = {}) => { const K = Object.assign({ t, name, eye, at, fp: 62, fd: 52, cut: false }, o);
++      if (K.turn) { const yp = () => { const p = f1v(K.eye), q = f1v(K.at), dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2]; return [Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))]; };
++        Object.defineProperties(K, { yaw: { get: () => yp()[0], enumerable: true }, pitch: { get: () => yp()[1], enumerable: true } }); }
++      return K; };
+     const P3 = (s, d, y) => { const [x, z] = roadPos(s, d); return [x, y, z]; };
+     /* the people by a film's clock: each where the shot puts them, in their rest take at the film's moment */
+     function standF(P, x, z, ry, t, tk) {
+@@ -251,8 +258,9 @@
+       /* his eyes to whoever speaks, a third of a second into their line; back to the ring's middle for his own */
+       for (const n of SAID.open) { if (T[n] == null) continue; const w = WHO_KEY[LINES[n][0]];
+         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'ring'), eye, w ? headOf(RING.at[w]) : mid, { fp: 64, fd: 54 })); }
+-      keys.push(keyAt(T.turn, 'ring', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
+-      keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58 }));
++      /* (at T.turn his eyes went to Ryan for a third of a second and back to Auntie Lily, whose line it is: a twitch. They go to her, and with Ryan's own line to him; then round to the road) */
++      if (!keys.some(K => K.t > T.turn && K.t < T.turn + 0.6)) keys.push(keyAt(T.turn, 'ring', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
++      keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
+       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
+       keys.sort((a, b) => a.t - b.t);
+       return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
+@@ -277,9 +285,9 @@
+       const grp = P3(RS.stair - 4.6, 1.0, 1.4), A = stationAt(STATION.fence.at);
+       const keys = [
+         keyAt(0, 'stair', eye, foot, { cut: true, fp: 62, fd: 52 }),
+-        keyAt(T.top, 'stair', eye, top, { fp: 56, fd: 46 }),
++        keyAt(T.top, 'stair', eye, top, { fp: 56, fd: 46, turn: true }),
+         keyAt(T.wall, 'wall', eye, wall, { fp: 56, fd: 46 }),
+-        keyAt(T.group, 'group', eye, grp, { fp: 64, fd: 54 })
++        keyAt(T.group, 'group', eye, grp, { fp: 64, fd: 54, turn: true })
+       ];
+       for (const n of SAID.fence) { if (T[n] == null || T[n] < T.group || (T.back != null && T[n] >= T.back)) continue; const w = WHO_KEY[LINES[n][0]];
+         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'group'), eye, w ? headOf(FENCE.at[w]) : grp, { fp: 62, fd: 52 })); }
+@@ -291,13 +299,13 @@
+       if (T.back != null && PA) {
+         const L6 = T.zv54f6 != null ? T.zv54f6 : T.vision + 1.2;
+         keys.push(keyAt(T.back, 'group', eye, grp, { fp: 62, fd: 52 }));
+-        keys.push(keyAt(T.back + 2.4, 'the buildings', eye, PA.mid, { fp: 60, fd: 52 }));
++        keys.push(keyAt(T.back + 2.4, 'the buildings', eye, PA.mid, { fp: 60, fd: 52, turn: true }));
+         keys.push(keyAt(T.vision + 0.6, 'the buildings', eye, PA.mid, { fp: 58, fd: 50 }));
+         keys.push(keyAt(L6 + 2.0, 'the foot', eye, PA.base, { fp: 58, fd: 50 }));
+         keys.push(keyAt(L6 + 3.9, 'the roof', eye, PA.roof, { fp: 54, fd: 47 }));
+         keys.push(keyAt(T.home, 'all of it', eye, PA.all, { fp: 64, fd: PA.fdAll }));
+       }
+-      keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72 }));
++      keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, turn: true }));
+       keys.sort((a, b) => a.t - b.t);
+       return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
+     }
+@@ -347,10 +355,12 @@
+     }
+     function picTurn(T) {
+       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+-      const ahead = P3(STATION.turn.line.s - 3, 0.2, 1.3);
++      /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
++      const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
+       const keys = [
+-        keyAt(0, 'ahead', eye, ahead, { cut: true, fp: 66, fd: 56 }),
+-        keyAt(T.look, 'ryan', eye, rface, { fp: 56, fd: 46 }),
++        /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
++        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
++        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
+         keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
+         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
+            plumb line so his face is seen and not the top of his head) */
+@@ -382,16 +392,19 @@
+     /* (its own name: the world's WK is the tree's two model keys, b_world.js; a WK here shadowed it inside build() and the
+        road could not place the tree: 'Cannot access WK before initialization', build 63 to 66) */
+     const WLK = {};
+-    const WLKP = { s0: RS.ryan - 1.0, d0: -0.15, s1: RS.lampA - 0.6, d1: 0.25, turn: 0.08, fill: 10, led: 28, ledV: 0.45, pay: 2.2, payMax: 16, go: 4.3 };
+-    function wkReset() { Object.assign(WLK, { pos: 0, up: 0, pull: 0, held: false, pressed: false, dist: 0, rDist: 0, rMove: 0, wall: 0, t0: 0, led: 0, paid: 0, owe: 0,
+-                                             upSaid: false, laughed: false, hairOff: 0, done: false, ft: 0, T: null }); }
++    /* (v35.0: `turn` was 0.08 of the ten seconds: half a circle from Ryan to the road in 0.8 s, and the walk begun at its full pace on the frame after. Two seconds and a fifth now, the walk picked up over
++       more than half a second and then at a metre a second. `at` is where the bodies are in the share held (`pos`): a quarter of a second behind it, so a hold let go or taken up again stops and starts nobody in one frame) */
++    const WLKP = { s0: RS.ryan - 1.0, d0: -0.15, s1: RS.lampA - 0.6, d1: 0.25, turn: 0.22, start: 0.06, lag: 0.13, soft: 0.1, eyes: 0.22, fill: 10, led: 28, ledV: 0.45, pay: 2.2, payMax: 16, go: 4.3 };
++    function wkReset() { Object.assign(WLK, { pos: 0, at: 0, eMove: 0, over: null, up: 0, pull: 0, held: false, pressed: false, dist: 0, rDist: 0, rMove: 0, wall: 0, t0: 0, led: 0, paid: 0, owe: 0,
++                                             upSaid: false, laughed: false, hairOff: 0, done: false, ft: 0, T: null, soft: {}, eyeUp: 0, eyePull: 0 }); }
+     wkReset();
+     /* the share of the hold that is walking (its first share is the turn), and where he and Ryan are on the footway */
+-    const wkU = () => c01((WLK.pos - WLKP.turn) / (1 - WLKP.turn));
++    const wkU = () => { const x = Math.max(0, WLK.at - WLKP.turn), a = WLKP.start; return c01((x < a ? x * x / (2 * a) : x - a / 2) / (1 - WLKP.turn - a / 2)); };
+     const wkS = () => WLKP.s0 + (WLKP.s1 - WLKP.s0) * wkU();
+-    function wkBob(dist, k) { const ph = dist / 0.65 * Math.PI; return [Math.sin(ph * 0.5) * 0.012 * k, Math.abs(Math.sin(ph)) * 0.026 * k - 0.013 * k]; }
++    /* (v35.0: up and down once a step, evenly. It was |sin|, which turns round in one frame at every footfall like a ball on a floor: 0.36 m a second changed in a thirtieth of a second, a jolt a step) */
++    function wkBob(dist, k) { const ph = dist / 0.65 * Math.PI; return [Math.sin(ph * 0.5) * 0.012 * k, -Math.cos(ph * 2) * 0.013 * k]; }
+     function wkEye() {
+-      const u = wkU(), s = wkS(), d = lp(WLKP.d0, WLKP.d1, smo(u)), [x, z] = roadPos(s, d), [bx, by] = wkBob(WLK.dist, WLK.rMove);
++      const u = wkU(), s = wkS(), d = lp(WLKP.d0, WLKP.d1, smo(u)), [x, z] = roadPos(s, d), [bx, by] = wkBob(WLK.dist, WLK.eMove);
+       const h = faceOut(s) + Math.PI / 2;
+       return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
+     }
+@@ -400,13 +413,13 @@
+       /* the two looks as horizontal angle and pitch (never a point between them: they face opposite ways) */
+       const fx = R.x - E[0], fy = 1.45 - E[1], fz = R.z - E[2], wx = px - E[0], wy = 0.15 - E[1], wz = pz - E[2];
+       const hF = Math.atan2(fx, fz), pF = Math.atan2(fy, Math.hypot(fx, fz)), hW = Math.atan2(wx, wz), pW = Math.atan2(wy, Math.hypot(wx, wz));
+-      const tk = smo(c01(WLK.pos / WLKP.turn));
++      const tk = smo(c01(WLK.at / WLKP.turn));
+       /* (he turns away from the tree on his own left side, always the same way round) */
+       let dH = angTo(hF, hW); if (dH < 0) dH += 2 * Math.PI; dH -= 2 * Math.PI * (dH > Math.PI * 1.02 ? 1 : 0);
+       let h = hF + dH * tk, p = lp(pF, pW, tk);
+       /* up: his eyes to the road ahead; pulled: round over his shoulder toward the tree, as far as a neck turns */
+       const [tx, tz] = roadPos(RS.tree, RS.treeD), hT = Math.atan2(tx - E[0], tz - E[2]);
+-      h += angTo(h, hT) * 0.42 * WLK.pull; p = lp(p, 0.05, WLK.up);
++      h += angTo(h, hT) * 0.42 * WLK.eyePull; p = lp(p, 0.05, WLK.eyeUp);
+       const cp = Math.cos(p);
+       return [E[0] + Math.sin(h) * cp * 3, E[1] + Math.sin(p) * 3, E[2] + Math.cos(h) * cp * 3];
+     }
+@@ -419,7 +432,12 @@
+       const run = Math.abs(A.s - s), [bx, by] = wkBob(run, P.v), h = faceIn(s) + Math.PI / 2;
+       return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
+     }
+-    const goAt = () => { const R = TURNAT.ryan; return [R.x, 1.45, R.z]; };
++    const goAt = () => { const R = TURNAT.ryan; return [R.x, 1.55 - 0.1 * smo(goP().u), R.z]; };       // (from the height his eyes were on already: v35.0)
++    /* LET GO AND TAKEN AGAIN (v35.0). His eyes, his step and Ryan's each went for where they were wanted at full speed from the first frame: 121 to 180 degrees a second in one frame, each time a player let go
++       of the hold or took it again. They set off and arrive as a head and a body do: three small lags one behind another, of `lag` seconds each; and when the hold is over, what is left of them runs out by
++       itself, `x` lags later (a pure function of the film's clock again) */
++    function wkSoft(k, to, dt, lag) { const a = WLK.soft[k] || (WLK.soft[k] = [0, 0, 0]), q = 1 - Math.exp(-dt / lag); a[0] += (to - a[0]) * q; a[1] += (a[0] - a[1]) * q; a[2] += (a[1] - a[2]) * q; return a[2]; }
++    const wkLeft = (a, x) => (a[2] + a[1] * x + a[0] * x * x / 2) * Math.exp(-x);
+     /* THE HOLD'S FRAME (the event calls it every frame it runs: wall time) */
+     function wkHold(k, held) {
+       const now = performance.now() / 1000, dt = WLK.wall ? Math.min(0.1, now - WLK.wall) : 0; WLK.wall = now; if (!WLK.t0) WLK.t0 = now;
+@@ -428,9 +446,11 @@
+       const was = WLK.pos, L = WLKP.s0 - WLKP.s1;
+       WLK.pos = Math.max(WLK.pos, k);
+       if (WLK.led > 0 && !held) WLK.pos = Math.min(1, WLK.pos + dt * WLKP.ledV / L);
+-      const moved = WLK.pos - was;
+-      WLK.dist += moved * L; WLK.rDist += moved * L * 1.12;
+-      WLK.rMove += ((moved > 1e-5 ? 1 : 0) - WLK.rMove) * Math.min(1, dt / 0.25);
++      /* (each one's own steps by the ground each really covers) */
++      const s1 = wkS(), r1 = wkRyanAt(); WLK.at = wkSoft('at', WLK.pos, dt, WLKP.lag); const s2 = wkS(), r2 = wkRyanAt(), go = Math.abs(s2 - s1), rGo = Math.hypot(r2[0] - r1[0], r2[1] - r1[1]);
++      WLK.dist += go; WLK.rDist += rGo;
++      /* (a walk is worn as much as they go: whole from 0.6 m a second) */
++      const e1 = Math.max(dt, 1e-3) * 0.6; WLK.eMove = wkSoft('e', smo(c01(go / e1)), dt, WLKP.soft); WLK.rMove = wkSoft('r', smo(c01(rGo / e1)), dt, WLKP.soft);
+       WLK.held = held;
+       WLK.hairOff = smo(c01((WLK.pos - 0.02) / 0.22));
+       if (was < 0.03 && WLK.pos >= 0.03) sfx54('u54hair', 0.8, 0.2);
+@@ -438,6 +458,7 @@
+       const upTo = (held || WLK.led > 0 || !WLK.pressed) ? 0 : 1;
+       WLK.up += (upTo - WLK.up) * Math.min(1, dt / 0.3);
+       WLK.pull = upTo ? Math.min(1, WLK.pull + dt / 2.6) : Math.max(0, WLK.pull - dt / 0.6);
++      WLK.eyeUp = wkSoft('up', upTo, dt, WLKP.eyes); WLK.eyePull = wkSoft('pull', WLK.pull, dt, WLKP.eyes);
+       if (WLK.up > 0.5 && !WLK.upSaid) { WLK.upSaid = true; sfx54('u54eyesup', 0.9); }
+       if (WLK.up < 0.2 && WLK.upSaid) { WLK.upSaid = false; if (held) sfx54('u54eyesdn', 0.8); }
+       if (WLK.pull > 0.55 && !WLK.laughed) { WLK.laughed = true; sfx54('u54plaugh', 0.95, -0.55); }
+@@ -447,6 +468,10 @@
+       /* led all the way: the walk is done without the event's own bar, so the film is let go of here (after this frame) */
+       if (WLK.pos >= 1 && !WLK.done) { WLK.done = true; if (k < 1) Promise.resolve().then(() => { if (kit && kit.abortEvent) kit.abortEvent(); }); }
+     }
++    /* where Ryan is on the walk: from under the tree to his side, then along with him (road metres) */
++    function wkRyanAt() { const e = smo(c01((WLK.at - 0.02) / 0.25)); return [lp(RS.ryan, wkS() + 0.3, e), lp(STATION.turn.ryan.d, -0.95, e)]; }
++    /* after the hold: the last of its way run out as the film goes on, `u` seconds after it */
++    function wkAfter(u) { const O = WLK.over; if (!O) return; WLK.at = 1 - wkLeft(O.at, u / WLKP.lag); WLK.rMove = wkLeft(O.r, u / WLKP.soft); WLK.eMove = wkLeft(O.e, u / WLKP.soft); WLK.eyeUp = wkLeft(O.up, u / WLKP.eyes); WLK.eyePull = wkLeft(O.pull, u / WLKP.eyes); }
+     /* RYAN THROUGH THE ENDING'S FIRST SCENE: facing the tree, turning to him on "Look at me", then at his side on the walk */
+     function wkRyan(t, T) {
+       const P = cast.ryan, R = TURNAT.ryan; if (!P) return;
+@@ -454,23 +479,22 @@
+         const tk = T.zv54A2 != null ? smo(c01((t - T.zv54A2 - 0.6) / 1.0)) : 0, ry = R.ry + angTo(R.ry, faceOut(RS.ryan)) * tk;
+         standF(P, R.x, R.z, ry, t); return;
+       }
+-      const e = smo(c01((WLK.pos - 0.02) / 0.16)), sZ = wkS(), s = lp(RS.ryan, sZ + 0.3, e), d = lp(STATION.turn.ryan.d, -0.95, e), [x, z] = roadPos(s, d);
++      const [s, d] = wkRyanAt(), [x, z] = roadPos(s, d);
+       const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+       P.hidden = false; put(P, x, z, faceOut(s), 0); if (P.ready) P.group.visible = true;
+-      if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WLK.rDist / pace, true, rest, 1 - WLK.rMove, t % 4);
++      if (P.acts && tk && P.acts[tk] && P.acts[rest]) pose(P, tk, WLK.rDist / pace, true, rest, 1 - WLK.rMove, t % P.acts[rest].getClip().duration);
+       else standF(P, x, z, faceOut(s), t);
+     }
+     /* (R81/R86, 16 Dec 2026) A PERSON'S GAIT BY A FILM'S CLOCK, a pure function of it (v6.4): `dist` metres covered by t; its own
+-       walk (run false) or its own run (run true: the run that came with its rig) at the phase that distance gives, each from its
+-       left heel's strike (c_play.js GAIT54); its rest under it while it sets off (`mv`, 0 standing to 1 moving). A body with no
+-       run of its own stands as it was */
+-    function gaitF(P, n, x, z, ry, dist, mv, run, restT, off = 0) {
++       walk, with as much of its own run let into it as the speed `v` it goes at needs (v35.0: legsAt; Auntie Lily walked at 1.3 m/s on a walk made for 0.98, its steps played a third too fast), at the phase that distance
++       gives, each from its left heel's strike (c_play.js GAIT54); its rest under it while it sets off (`mv`, 0 standing to 1 moving). A body with no run of its own stands as it was */
++    function gaitF(P, n, x, z, ry, dist, mv, v, restT, off = 0) {
+       if (!P) return;
+       const G = gaitOf(n, P); P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+       if (!G) { standF(P, x, z, ry, restT); return; }
+-      const g = run ? G.r : G.w, ph = (dist / (g.pace * g.cyc) + off) % 1, tg = (g.str + ph * g.cyc) % g.dur, nm = run ? 'Running' : 'Walking';
+-      const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk];
+-      if (mv >= 0.999 || !R) pose(P, nm, tg, true); else pose(P, nm, tg, true, rk, 1 - mv, restT % R.getClip().duration);
++      const [b, ground] = legsAt(G, v), ph = (dist / ground + off) % 1, tw = (G.w.str + ph * G.w.cyc) % G.w.dur, tr = (G.r.str + ph * G.r.cyc) % G.r.dur;
++      const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk], still = mv < 0.999 && !!R;
++      pose(P, 'Walking', tw, true, b > 0.001 ? 'Running' : null, b * mv, tr, still ? rk : null, 1 - mv, still ? restT % R.getClip().duration : 0);
+     }
+     /* how far one goes by tau seconds after setting off at v, picking up over A seconds and, where `L` is given, easing to a stop
+        at L over D seconds (pure; its end the time it arrives) */
+@@ -483,19 +507,98 @@
+       if (tau < Tc) return Math.max(0, L - v * (Tc - tau) * (Tc - tau) / (2 * D));
+       return L;
+     }
++    /* ================================================================ A WAY GONE ON FOOT, WORKED OUT ONCE (v35.0, the motion check: of the 756 known faults of this chapter's films the most were made where somebody sets off,
++       comes round or stops: a turn of half a circle in four tenths of a second (449 to 672 degrees a second), a walk eased over a fixed time whatever its length, the standing take's clock jumping as
++       the walk begins and ends). journey(n, o) walks one of the nine through what `acts` asks, sixty steps a second, once, and keeps it; journeyF poses them at the film's moment t from what was kept,
++       so it is a pure function of the clock as everything of a film is (v6.4): a seek, a skip and a slow phone land on one picture.
++         o: { at: [x, z], ry, from, to, off (the standing take's own clock ahead of the film's), beat (where in the step they set off), side (1 or -1: which way round a half turn goes), quick (degrees a second at the most), acts: [{ t, go: [points on from there], v, up, down, then, flee }, { t, stop: seconds }, { t, face: a turn, or [x, z] }] }
++       A BODY COMES ROUND BEFORE IT GOES (whoever has more than 50 degrees to turn turns first, and is still finishing it on the first step), at 165 degrees a second at the most, gathering and spending the
++       turn; the legs step while it does. IT GOES by the way's own length at v, picking up over `up` and slowing over `down` (goneBy), through rounded corners (bRound). THE LEGS go as fast as the ground
++       asks: the walk alone up to a tenth over its own beat, the run let into it by as much as a faster pace needs (legsAt), shorter steps for a slower one, so a foot that is down stays down. The
++       standing take under it all keeps one clock from the first frame to the last.
++       A FRIGHT HAS A LAW OF ITS OWN (`flee` on a `go`). A judge who was not told which game was which wrote of people coming round at 165 degrees a second after a scream: "like a calm drill ... people told to go home".
++       Startled, somebody is round in half a second (440 degrees a second at the most, gathered in a seventh of one), and the first step is part of the turn: they go from 55 degrees into it, on a runner's legs and with
++       a runner's arms from that step on, and keep more of the run in them than their pace alone would ask */
++    const JH = 60, JD = Math.PI / 180, JC = 8;
++    /* [the run's share in the legs at v metres a second, the ground one cycle of them covers] */
++    function legsAt(G, v) {
++      const sw = G.w.pace * G.w.cyc, sr = G.r.pace * G.r.cyc, cw = 1.1 / G.w.cyc, cr = 1 / G.r.cyc, f = (b) => ((1 - b) * sw + b * sr) * ((1 - b) * cw + b * cr);
++      if (v <= f(0)) return [0, sw]; if (v >= f(1)) return [1, sr];
++      let a = 0, c = 1; for (let i = 0; i < 16; i++) { const m = (a + c) / 2; if (f(m) < v) a = m; else c = m; }
++      return [a, (1 - a) * sw + a * sr];
++    }
++    /* (a way asked for again in the very same words is the one worked out before: filmsKept, below, asks for every ending's under the curtain) */
++    const WAYS54 = new Map();
++    function journey(n, o) { const key = n + JSON.stringify(o); let J = WAYS54.get(key); if (!J) WAYS54.set(key, J = walkedOut(n, o)); return Object.assign({}, J); }
++    function walkedOut(n, o) {
++      const G = GAIT54[n], N = Math.max(2, Math.ceil((o.to - o.from) * JH) + 1), A = new Float32Array(N * JC), acts = o.acts.slice().sort((p, q) => p.t - q.t), own = G.w.pace;
++      let x = o.at[0], z = o.at[1], ry = o.ry, w = 0, ph = o.beat || 0, mv = 0, mw = 0, v = 0, s = 0, way = null, stop = null, face = null, k = 0, arrive = null, still = null;
++      const near = (a, b, most) => a + Math.max(-most, Math.min(most, b - a));
++      for (let i = 0; i < N; i++) { const t = o.from + i / JH;
++        while (k < acts.length && t >= acts[k].t - 1e-6) { const a = acts[k++];
++          if (a.go) { const path = bRound([[x, z]].concat(a.go)); way = { path, L: path.L[path.L.length - 1], v: a.v, up: a.up || 0.7, down: a.down || 0.9, then: a.then, t0: null, flee: a.flee ? 0.35 : 0, t1: t }; way.v = Math.min(way.v, 1.98 * way.L / (way.up + way.down));   // (a short way is gone slowly: it has no room to get up to its pace)
++            stop = null; face = null; s = 0; }
++          if (a.stop != null) stop = { t: t - 1 / JH, v, s, D: a.stop };                 // (from the moment before: they are already slowing at this one)
++          if (a.face != null) face = a.face; }
++        let to = null; const s0 = s;
++        if (way) { const h0 = bHead(way, 0.1);
++          if (way.t0 == null) { to = h0; if (Math.abs(angTo(ry, h0)) < (way.flee ? 125 : 50) * JD) way.t0 = t; }
++          if (way.t0 != null) { const u = stop ? Math.min(stop.D, t - stop.t) : 0;
++            s = stop ? Math.min(way.L, stop.s + stop.v * u - stop.v * u * u / (2 * stop.D)) : goneBy(t - way.t0, way.v, way.up, way.L, way.down);
++            [x, z] = bPt(way, s); if (!(stop && t > stop.t + stop.D * 0.6)) to = bHead(way, s);
++            if (!stop && s > way.L - 0.12) { if (way.then != null) { face = way.then; to = null; } if (arrive == null && s > way.L - 0.01) arrive = t; } } }
++        v = i ? (s - s0) * JH : 0; if (v < 0) v = 0;                 // (a new way begins at nought)
++        if (to == null && face != null) to = Array.isArray(face) ? Math.atan2(face[0] - x, face[1] - z) : face;
++        const fl = way && way.flee ? 1 - smo(c01((t - way.t1 - 0.85) / 0.35)) : 0, most = lp(o.quick || (v > 2 ? 200 : 165), 440, fl) * JD; let e = to == null ? 0 : angTo(ry, to); if (o.side && Math.abs(e) > 2.4 && e * o.side < 0) e += o.side * 2 * Math.PI;
++        w = near(w, Math.max(-most, Math.min(most, e / lp(0.2, 0.14, fl))), lp(v > 2 ? 16 : 12, 50, fl && fl * smo(c01((t - way.t1 + 0.02) / 0.12))) / JH); ry += w / JH;
++        const round = v > 0.25 ? 0 : Math.min(1, Math.abs(w) / (95 * JD)), short = Math.max(0.55, Math.min(1, v / (0.88 * own))), [b0, g0] = legsAt(G, v), more = way ? Math.max(fl, way.flee * c01((v - 1) / 1.5)) : 0, b = lp(b0, 1, more), ground = lp(g0, G.r.pace * G.r.cyc, more);
++        { const m = lp(v > 0.25 ? short : Math.max(0.5 * round, v / 0.25 * 0.55), 0.85, fl) - mv; mw = near(mw, Math.max(-3.4, Math.min(lp(3.4, 3, fl), m / 0.1)), lp(40, 26, fl) / JH); mv = Math.max(0, Math.min(1, mv + mw / JH)); }        // (the share itself gathers and spends its pace: a corner in it is a jolt of the head)
++        ph += Math.max(v / (ground * short), round * 0.95 * (1 - Math.min(1, v / 0.25)), 1.35 * fl) / JH;
++        if (arrive != null && still == null && mv < 0.004) still = t;
++        A.set([x, z, ry, ph, mv, b, v, s], i * JC); }
++      return { n, from: o.from, off: o.off || 0, N, A, arrive, still };       // (arrive: at the way's end; still: come round there and standing)
++    }
++    /* where they are at the film's moment t: [x, z, ry, the cycle, how much of the legs, the run's share, metres a second, metres along the way they are on] */
++    function journeyAt(J, t) { const u = Math.max(0, Math.min(J.N - 1.001, (t - J.from) * JH)), i = Math.floor(u), f = u - i, A = J.A, R = []; for (let c = 0; c < JC; c++) R.push(A[i * JC + c] + (A[i * JC + JC + c] - A[i * JC + c]) * f); return R; }
++    function journeyF(P, J, t) {
++      if (!P || !J) return; const [x, z, ry, ph, mv, b] = journeyAt(J, t), G = gaitOf(J.n, P), rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts && P.acts[rk];
++      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true; if (!R) return;
++      if (!G || mv < 0.002) { pose(P, rk, t + J.off, true); return; }
++      const c = ph - Math.floor(ph), d = R.getClip().duration, run = b * mv > 0.001, still = mv < 0.998;
++      pose(P, 'Walking', (G.w.str + c * G.w.cyc) % G.w.dur, true, run ? 'Running' : null, b * mv, (G.r.str + c * G.r.cyc) % G.r.dur, still ? rk : null, 1 - mv, (t + J.off) % d);
++    }
++    /* the road's own line from s0 to s1 (road metres), at d0 and over to d1 in its first `over` metres: points for a way */
++    const roadWay = (s0, s1, d0, d1 = d0, over = 4) => { const L = [], n = Math.max(2, Math.ceil(Math.abs(s1 - s0) / 1.5)); for (let i = 1; i <= n; i++) { const s = lp(s0, s1, i / n); L.push(roadPos(s, lp(d0, d1, smo(c01(Math.abs(s - s0) / over))))); } return L; };
++    /* SEVERAL PEOPLE'S WAYS, NOBODY THROUGH ANYBODY: `L`, their journeys in the order they go: each held back by a tenth of a second at a time until that one keeps `least` metres (middle to
++       middle) from everybody, walking or standing, until t1 */
++    function waysApart(L, least, t1, who) {
++      const out = {};
++      for (const J0 of L) { let best = null;
++        for (let k = 0; k <= 45; k++) { const J = Object.assign({}, J0, { from: J0.from + k / 10 }); let worst = 9;
++          for (let t = J.from; t < t1; t += 0.05) { const a = journeyAt(J, t);
++            for (const o of L) { if (o.n === J.n) continue; const g = out[o.n] ? journeyAt(out[o.n], t) : o.A; worst = Math.min(worst, Math.hypot(a[0] - g[0], a[1] - g[1])); } }   // (who has not gone yet stands where their way begins)
++          if (!best || worst > best.worst + 1e-3) best = { J, worst }; if (worst >= least) break; }
++        if (best.worst < least) console.warn('e5c4 ' + who + ': ' + J0.n + ' comes within ' + best.worst.toFixed(2) + ' m of another');
++        out[J0.n] = best.J; }
++      return out;
++    }
+     /* (R85, 16 Dec 2026, Chad: "There's also one where the player tells everyone just walk back, and the devotees suddenly all
+        disappear abruptly in one shot". In ending A's last shot of the road the eight stood a few metres ahead of his eyes; the walk
+        out's first shot, from 1.4 m further on and looking the same way, had them hidden: read as one shot, they vanished. Now they do
+        what he told them: at "Walk first." they turn and walk back toward the village two by two, ahead of him through both shots,
+        their own walk at its own beat, the front of the line off first so nobody closes on the one ahead, until the village's cut
+        (v24.12: a change in the world is made on a cut, or where no shot sees it)) */
+-    function lineWalkF(order, s0, dir, t, t0, v) {
+-      const nr = Math.ceil(order.length / 2) - 1;
+-      order.forEach((n, i) => { const P = cast[n]; if (!P) return;
+-        const row = Math.floor(i / 2), tau = t - t0 - (nr - row) * 0.18 - (i % 2) * 0.07, dist = goneBy(tau, v, 0.8);
+-        const q0 = lineSpot(i, order.length, s0, dir), q = lineSpot(i, order.length, s0 - dist, dir), [x, z] = roadPos(q.s, q.d);
+-        const ryW = faceOut(q.s), ry = q0.ry + angTo(q0.ry, ryW) * smo(c01(tau / 0.6));
+-        gaitF(P, n, x, z, ry, dist, smo(c01(tau / 0.5)), false, t + i * 0.37, i * 0.29); });
++    /* (v35.0, the motion check, 8 spins and 71 snaps: at "Walk first." the eight turned round in 0.4 s on one spot, all of them at 449 degrees a second, and walked off at one pace on takes played up to 1.42 times
++       their beat. Their ways are journeys: from the words themselves each comes round in a second and more, those two by two toward each other, the ones nearest the village first, and goes at a walk of
++       their own, the front a little quicker, so nobody closes on anybody) */
++    const LWAYS = new WeakMap(), LATE54 = { desmond: 0.1, jason: 0, ravi: 0.12, benny: 0.05, mala: 0, meiling: 0.14, rose: 0.02, lily: 0.1 };
++    function lineWays(order, s0, dir, T, t0) {
++      if (LWAYS.has(T)) return LWAYS.get(T);
++      const nr = Math.ceil(order.length / 2) - 1, J = {};
++      order.forEach((n, i) => { const row = Math.floor(i / 2), q = lineSpot(i, order.length, s0, dir), v = 1.36 + 0.03 * row;
++        J[n] = journey(n, { at: roadPos(q.s, q.d), ry: q.ry, from: t0 - 0.05, to: T.village + 0.1, off: i * 0.37, beat: 0.15 + i * 0.29, side: i % 2 ? 1 : -1,
++          acts: [{ t: t0 + (nr - row) * 0.14 + (LATE54[n] || 0), go: roadWay(q.s, q.s - v * (T.village - t0) - 2, q.d), v, up: 0.7 }] }); });
++      LWAYS.set(T, J); return J;
+     }
+     function picEndA(T) {
+       wkReset(); WLK.T = T;
+@@ -513,7 +616,7 @@
+         /* the hold (the film waits here): the eye and its aim are the walk's own */
+         keyAt(T.hold, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+         keyAt(T.hold + 0.02, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+-        keyAt(T.ds54A1 + 0.35, 'desmond', endEye, spot(dI), { fp: 60, fd: 50 }),
++        keyAt(T.ds54A1 + 0.75, 'desmond', endEye, spot(dI), { fp: 60, fd: 50, turn: true }),
+         keyAt(T.js54A1 + 0.3, 'jason', endEye, spot(jI), { fp: 58, fd: 48 }),
+         keyAt(T.zv54A3 + 0.2, 'the road', endEye, ahead, { fp: 64, fd: 54 }),
+         keyAt(T.walk - 0.01, 'the road', endEye, ahead, { fp: 64, fd: 54 })
+@@ -521,11 +624,11 @@
+       const rest = picEnd('A', T, true);
+       for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
+-      const tGo = T.zv54A3 + 0.6, TL = STATION.turn.line;
++      const tGo = T.zv54A3 + 0.35, TL = STATION.turn.line, LW = lineWays(others, TL.s, TL.dir, T, tGo);
+       return stubFilm('endA', keys, rest.looks, (t) => {
+-        WLK.ft = t;
+-        if (t < T.walk) { if (t >= tGo) lineWalkF(others, TL.s, TL.dir, t, tGo, 1.35); else lineF(others, TL.s, TL.dir, t); wkRyan(t, T); }
+-        else if (t < T.village) { lineWalkF(others, TL.s, TL.dir, t, tGo, 1.35); hideF(cast.ryan); morningOff(); }
++        WLK.ft = t; if (t > T.hold + 0.01) wkAfter(t - T.hold);
++        if (t < T.walk) { if (t >= tGo) { for (const n of others) journeyF(cast[n], LW[n], t); } else lineF(others, TL.s, TL.dir, t); wkRyan(t, T); }
++        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); hideF(cast.ryan); morningOff(); }
+         else rest.onFrame(t);
+       }, (t) => {
+         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
+@@ -540,24 +643,8 @@
+                at: () => { const s = wkS() - 1.6, [x, z] = roadPos(s, lp(WLKP.d0, WLKP.d1, smo(wkU()))); return { x, y: 0.35, z }; },
+                onHold: wkHold };
+     }
+-    function walkADone() { WLK.pos = 1; WLK.up = 0; WLK.pull = 0; WLK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
++    function walkADone() { const S = (k) => (WLK.soft[k] || [0, 0, 0]).slice(), far = WLK.at < 0.9; WLK.pos = 1; if (far) WLK.at = 1; WLK.over = { at: far ? [0, 0, 0] : S('at').map(a => 1 - a), r: S('r'), e: S('e'), up: S('up'), pull: S('pull') }; WLK.up = 0; WLK.pull = 0; WLK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
+ 
+-    /* A PERSON WALKED BY A FILM'S CLOCK from `a` to `b` (world [x, z]) between t0 and t1, eased at both ends, the walk take's
+-       time read from the ground covered (P.pace), turned to `ryEnd` over 0.6 s once there; before t0 standing at a facing
+-       `ry0` (or the way it will walk) */
+-    function walkF(P, a, b, t0, t1, t, ryEnd, ry0) {
+-      if (!P) return;
+-      const k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), x = lp(a[0], b[0], k), z = lp(a[1], b[1], k), L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+-      const hd = Math.atan2(b[0] - a[0], b[1] - a[1]), mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
+-      let ry = hd;
+-      if (t <= t0 && ry0 != null) ry = ry0;
+-      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
+-      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
+-      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+-      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+-      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, (L * k) / pace, true, rest, 1 - mv, t % 4);
+-      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+-    }
+     /* ================================================================ ENDING B (15 Dec 2026, the tracker's CP7.6; the plan's
+        11 B): "Everybody stop. Stay where you are." He goes back fast, round Ryan, and stands between him and the tree, close,
+        his eyes on Ryan's upturned face (the tree behind HIM: nothing of it in the frame). The chant comes back, louder; the lens
+@@ -566,7 +653,7 @@
+        past Ryan: they stand round the two of them, under its edge, watching. One face tips up. Then another. Their questions,
+        one after another, each looked at; the ring with its faces up; then his eyes go to the ground: "Don't look up." */
+     const BST = (() => { const R = TURNAT.ryan, f = [Math.sin(R.ry), Math.cos(R.ry)], p2 = [R.x + f[0] * 0.95, R.z + f[1] * 0.95];
+-      const p0 = roadPos(STATION.turn.at.s, STATION.turn.at.d), p1 = roadPos(RS.ryan - 1.0, 0.85), c = [2 * p1[0] - (p0[0] + p2[0]) / 2, 2 * p1[1] - (p0[1] + p2[1]) / 2];
++      const p0 = roadPos(STATION.turn.at.s, STATION.turn.at.d), p1 = roadPos(RS.ryan - 1.0, 1.1), c = [2 * p1[0] - (p0[0] + p2[0]) / 2, 2 * p1[1] - (p0[1] + p2[1]) / 2];
+       const C = [(R.x + p2[0]) / 2, (R.z + p2[1]) / 2], A = roadPos(STATION.turn.at.s, STATION.turn.at.d), v = [A[0] - C[0], A[1] - C[1]], vl = Math.hypot(v[0], v[1]) || 1;
+       const others = LINE.back.filter(n => n !== 'ryan'), ring = {};
+       /* the ring: round the two of them on the village side and both sides (never between them and the tree) */
+@@ -624,9 +711,9 @@
+       return L; })();
+     function bArcK(f) { const n = BLEN.length - 1, want = c01(f) * BLEN[n]; let i = 1; while (i < n && BLEN[i] < want) i++;
+       const a = BLEN[i - 1], b = BLEN[i]; return (i - 1 + (b > a ? (want - a) / (b - a) : 0)) / n; }
+-    function bGoP(T) { return walkProf(WLK.ft, T.zv54B1 + 0.6, T.go + 4.6); }
++    function bGoP(T) { return walkProf(WLK.ft, T.zv54B1 + 0.6, T.go + 4.6, 0.55, 1.4); }
+     function bGoEye(T) { const P = bGoP(T), k = bArcK(P.u), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
+-      const [bx, by] = wkBob(P.u * BLEN[BLEN.length - 1], P.v); return [x + bx * 0.6, EYE + by, z + bx * 0.8]; }
++      const [bx, by] = wkBob(P.u * BLEN[BLEN.length - 1], P.v), near = Math.max(0.35, c01(Math.hypot(x - TURNAT.ryan.x, z - TURNAT.ryan.z) / 2.6)); return [x + bx * 0.6 * near, EYE + by * near, z + bx * 0.8 * near]; }       // (an arm's length from a face a step's rise is a nod of the lens: less of it as he comes close)
+     /* ================================================================ THE EIGHT COME TO THE RING (R113, 17 Dec 2026: "they walk
+        too fast in an awkward and jerky manner, and some of them clip into each other or into the bus stop"). Measured on build 119:
+        each of the eight was eased from its place in the line to the ring by one smooth curve over a fixed time, 9 to 18 m in 6 to
+@@ -700,10 +787,12 @@
+       else if (tau < Tc - 0.3) ry = w.ry0 + angTo(w.ry0, hd) * smo(c01(tau / tIn));
+       else ry = hd + angTo(hd, w.ryEnd) * smo(c01((tau - Tc + 0.3) / tOut));
+       const mv = tau <= 0 || tau >= Tc ? 0 : Math.min(smo(c01(tau / 0.5)), smo(c01((Tc - tau) / 0.6)));
+-      gaitF(P, n, x, z, ry, d, mv, false, t, w.i * 0.29);
++      gaitF(P, n, x, z, ry, d, mv, w.v, t + w.i * 0.37, w.i * 0.29);
+     }
+     const ryanFace = () => { const P = cast.ryan; if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_fvB); return [_fvB.x, _fvB.y + 0.04, _fvB.z]; } const R = TURNAT.ryan; return [R.x, 1.55, R.z]; };
+     const _fvB = new THREE.Vector3(), _fvC = new THREE.Vector3();
++    /* (his eyes go from the place they were on to Ryan's own face over a second, not in the fiftieth of one between two keys: v35.0) */
++    const ontoFace = (from, t0, secs = 1.2) => () => lp3(from, ryanFace(), smo(c01((FT54 - t0) / secs)));
+     const crownPt = () => [CROWN[0].x, CROWN[0].y, CROWN[0].z];
+     function picEndB(T) {
+       WLK.ft = 0;
+@@ -716,19 +805,20 @@
+       const keys = [
+         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+         keyAt(T.zv54B1 + 0.6, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+-        keyAt(T.zv54B1 + 0.62, 'round him', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
++        keyAt(T.zv54B1 + 0.62, 'round him', () => bGoEye(T), ontoFace(rface, T.zv54B1 + 0.6), { fp: 56, fd: 46 }),
+         keyAt(T.go + 4.6, 'his face', () => bGoEye(T), ryanFace, { fp: 56, fd: 46 }),
+         keyAt(T.chant, 'his face', stand, ryanFace, { fp: 54, fd: 45 }),
+         keyAt(T.blow, 'his face', stand, ryanFace, { fp: 44, fd: 36 }),
+         keyAt(T.ry54B1 + 0.4, 'his face', stand, ryanFace, { fp: 46, fd: 38 }),
+-        keyAt(T.ring - 0.01, 'his face', stand, ryanFace, { fp: 50, fd: 42 }),
+-        keyAt(T.ring + 0.7, 'past him', stand, head('rose'), { fp: 60, fd: 50 }),
++        /* (past him to who stands there: a third of a circle, a second and two thirds: it was done in 0.7) */
++        keyAt(T.ring - 0.7, 'his face', stand, ryanFace, { fp: 50, fd: 42 }),
++        keyAt(T.ring + 0.95, 'past him', stand, head('rose'), { fp: 60, fd: 50, turn: true }),
+         /* (build 72's picture of Rose's line: at 58 degrees Mei Ling, nearer, filled the frame's right half and a bin lid its
+            lower left, and the line was hers to look at. Each speaker held in a lens of her own, the others at its edges) */
+         keyAt(T.rs54B1 + 0.3, 'rose', stand, head('rose'), { fp: 40, fd: 34 }),
+         keyAt(T.ml54B1 + 0.3, 'meiling', stand, head('meiling'), { fp: 40, fd: 34 }),
+         keyAt(T.js54B1 + 0.3, 'jason', stand, head('jason'), { fp: 40, fd: 34 }),
+-        keyAt(T.zv54B3 + 0.4, 'the ring', stand, [BST.C[0] + (BST.p0[0] - BST.C[0]) * 0.18, 1.7, BST.C[1] + (BST.p0[1] - BST.C[1]) * 0.18], { fp: 68, fd: 58 }),
++        keyAt(T.zv54B3 + 0.4, 'the ring', stand, [BST.C[0] + (BST.p0[0] - BST.C[0]) * 0.18, 1.7, BST.C[1] + (BST.p0[1] - BST.C[1]) * 0.18], { fp: 68, fd: 58, turn: true }),
+         keyAt(T.zv54B4, 'eyes down', stand, lowAt, { fp: 66, fd: 56 }),
+         keyAt(T.walk - 0.01, 'eyes down', stand, lowAt, { fp: 66, fd: 56 })
+       ];
+@@ -768,25 +858,30 @@
+       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z], side = [CST.side[0], EYE, CST.side[1]];
+       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
+       /* (M9: he comes forward to the same place in front of the line wherever the line puts him (c_cast.js LINE)) */
+-      const jA = spot('jason'), jB = roadPos(STATION.turn.line.s + 3.2, jA.d * 0.5), lily = spot('lily');
++      const jA = spot('jason'), dsm = spot('desmond'), jB = roadPos(STATION.turn.line.s + 3.2, jA.d * 0.5), lily = spot('lily');
+       /* (build 112: up to him from the film's first moment, arriving as he asks "What do you see?", at a walker's own pace: one
+          smooth curve over 4.0 s had run through 3.2 m/s) */
+       const goEyeC = () => { const P = walkProf(WLK.ft, 0.02, T.go + 4.8), k = P.u, [x0, z0] = [A.x, A.z], x = lp(x0, side[0], k), z = lp(z0, side[2], k), [bx, by] = wkBob(k * 8.4, P.v); return [x + bx, EYE + by, z]; };
+       const lowAt = () => { const [x, z] = roadPos(RS.ryan - 2.4, 0.1); return [side[0] + (x - side[0]) * 0.35, 0, side[2] + (z - side[2]) * 0.35]; };   // (his eyes to the ground a pace ahead: picEndB's lowAt)
+       const keys = [
+         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+-        keyAt(0.02, 'up to him', goEyeC, ryanFace, { fp: 56, fd: 46 }),
++        keyAt(0.02, 'up to him', goEyeC, ontoFace(rface, 0.02), { fp: 56, fd: 46 }),
+         keyAt(T.go + 4.8, 'his face', goEyeC, ryanFace, { fp: 52, fd: 44 }),
+         keyAt(T.ry54C1 + 0.4, 'his face', side, ryanFace, { fp: 48, fd: 40 }),
++        /* (from his "There." round to the others, who stand and look up where he looks: thrown there in a third of a second it was, two seconds now as a head goes) */
++        keyAt(T.ry54C1 + 2.35, 'the others', side, [(jA.x + dsm.x) / 2, 1.5, (jA.z + dsm.z) / 2], { fp: 58, fd: 48, turn: true }),
+         keyAt(T.js54C1 + 0.2, 'jason', side, () => { const P = cast.jason; if (P && P.ready && P.head) { P.head.getWorldPosition(_fvC); return [_fvC.x, _fvC.y, _fvC.z]; } return [jB[0], 1.6, jB[1]]; }, { fp: 58, fd: 48 }),
+         keyAt(T.ly54C1 + 0.15, 'lily', side, [lily.x, 1.5, lily.z], { fp: 58, fd: 48 }),
+-        keyAt(T.zv54C2 + 0.2, 'his face', side, ryanFace, { fp: 50, fd: 42 }),
++        /* (on them while she says it, and round to Ryan on "Sitting how?") */
++        keyAt(T.zv54C2 - 0.85, 'lily', side, [lily.x, 1.5, lily.z], { fp: 56, fd: 46 }),
++        keyAt(T.zv54C2 + 1.0, 'his face', side, ryanFace, { fp: 50, fd: 42, turn: true }),
+         keyAt(T.ry54C2 + 0.5, 'his face', side, ryanFace, { fp: 44, fd: 37 }),
+-        keyAt(T.up, 'his face', side, ryanFace, { fp: 44, fd: 37 }),
+-        /* his eyes rise: the lowest limb, a fern, the dark between two limbs (0.6 s up, a breath held, pulled down) */
+-        keyAt(T.up + 0.6, 'the branches', side, CST.limb, { fp: 50, fd: 42 }),
+-        keyAt(T.up + 0.95, 'the branches', side, CST.fern, { fp: 48, fd: 40 }),
+-        keyAt(T.up + 1.3, 'his face', side, ryanFace, { fp: 46, fd: 38 }),
++        keyAt(T.up - 0.15, 'his face', side, ryanFace, { fp: 44, fd: 37 }),
++        /* his eyes rise: the lowest limb, a fern, the dark between two limbs (v35.0: 1.2 s up, as eyes go that do not want to; a breath held; then he tears them away: a cut, on the heavy fall, to Ryan's
++           face. Up in 0.6 s and down in 0.35 the picture was only thrown, and nobody could have said what was up there) */
++        keyAt(T.up + 1.05, 'the branches', side, CST.limb, { fp: 50, fd: 42, turn: true }),
++        keyAt(T.up + 1.34, 'the branches', side, CST.fern, { fp: 48, fd: 40 }),
++        keyAt(T.up + 1.35, 'his face', side, ryanFace, { cut: true, fp: 46, fd: 38 }),
+         keyAt(T.ry54C3 + 0.6, 'his face', side, ryanFace, { fp: 42, fd: 35 }),
+         keyAt(T.zv54C3 + 0.3, 'eyes down', side, lowAt, { fp: 62, fd: 52 }),
+         keyAt(T.walk - 0.01, 'eyes down', side, lowAt, { fp: 62, fd: 52 })
+@@ -795,6 +890,7 @@
+       for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
+       const tipAt = { jason: T.js54C1 - 0.2, meiling: T.ry54C2 + 0.4, rose: T.ry54C2 + 0.9, benny: T.ry54C2 + 1.4, desmond: T.up - 0.2, lily: T.up + 0.3, ravi: T.ry54C2 + 1.9, mala: T.up + 0.1 };
++      const jaI = others.indexOf('jason'), jJ = journey('jason', { at: [jA.x, jA.z], ry: jA.ry, from: T.js54C1 - 0.7, to: T.walk + 0.1, off: jaI * 0.41, beat: 0.15, acts: [{ t: T.js54C1 - 0.6, go: [jB], v: 1.2, up: 0.6, down: 0.8 }] });
+       return stubFilm('endC', keys, rest.looks, (t) => {
+         WLK.ft = t;
+         if (t >= T.walk) { rest.onFrame(t); return; }
+@@ -805,7 +901,7 @@
+           if (tip > 0 && P.head) { P.head.rotateZ(0.62 * tip); P.head.updateMatrixWorld(true); } }
+         /* the line where it stood; Jason comes forward, looking up; the faces tip up one by one */
+         others.forEach((n) => { const q = spot(n);
+-          if (n === 'jason') walkF(cast.jason, [q.x, q.z], jB, T.js54C1 - 0.4, T.js54C1 + 2.4, t, q.ry, q.ry);
++          if (n === 'jason') journeyF(cast.jason, jJ, t);
+           else standF(cast[n], q.x, q.z, q.ry, t + others.indexOf(n) * 0.41);
+           if (cast[n] && cast[n].ready && t > tipAt[n]) lookNow(cast[n], crownPt(), smo(c01((t - tipAt[n]) / 0.9)), 0.95, 0); });
+       }, (t) => {
+@@ -879,7 +975,7 @@
+       if (mesh.geometry === DBM.long) { const s = Math.min(2.8, Math.max(0.6, Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) / 9)), w = Math.min(s, 1.4); mesh.scale.set(w, s, w); }
+     }
+     function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; for (const P of DBM.pool) P.visible = false; if (DBM.puddle) DBM.puddle.visible = false; }
+-    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); S.scale.set(1.15, 1, 2.05); S.material.opacity = op; }
++    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); if (DBM.print) S.scale.set(DBM.print.M, 1, DBM.print.M); else S.scale.set(1.15, 1, 2.05); S.material.opacity = op; }
+     /* A FALL SET DOWN ON THE GROUND MOMENT BY MOMENT (R86's pictures, 16 Dec 2026: Uncle Benny, down after his fall, lay a hand's width
+        above the footway. The machinery sets a take down by one height for the whole of it (groundTakes: its lowest contact over all its
+        moments), and a fall's lowest is somewhere on its way down, so lying still he hung over where that was. Read as a rise from a seat
+@@ -894,12 +990,61 @@
+       for (let i = 0; i < N; i++) { const t = Math.min(d - 1e-3, d * i / (N - 1)); A.time = t; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
+         I.copy(P.group.matrixWorld).invert(); let m = Infinity;
+         for (const q of skins) { const pos = q.geometry.attributes.position; M.multiplyMatrices(I, q.matrixWorld);
+-          for (let j = 0; j < pos.count; j += 40) { q.getVertexPosition(j, v); v.applyMatrix4(M); if (v.y < m) m = v.y; } }
++          for (let j = 0, by = Math.max(40, Math.floor(pos.count / 2400)); j < pos.count; j += by) { q.getVertexPosition(j, v); v.applyMatrix4(M); if (v.y < m) m = v.y; } }
+         ts.push(t); off.push(m - GROUND_SOLE); ks.push(0); }
+       if (off.every(Number.isFinite)) (P.rise = P.rise || {})[name] = { ts, off, k: ks };
+     }
++    /* HE LIES ON IT (v35.0). Set down by his lowest point, that is all of him that touched: the soles of his slippers. Meshy's falling_down has bare feet under it: his seat stayed 6 cm and the hands and
++       forearms he props himself on 14 to 17 cm over the footway, held so in a close shot for ten seconds, over his own shadow. From the moment he is down (t0 to t1 of the take) his hips come down
++       until his seat is on the ground, the legs reaching to their own feet again (takeAgain), and his back gives at the waist, both ways it has to, until his arms are on it, his back never through
++       it. Every arm, hand and look is the take's own. Once a body, as the film is made */
++    function laidDown(P, name, t0, t1) {
++      const waist = P && P.hips && P.hips.children.find(b => /Spine/.test(b.name)); if (!P || !P.ready || !P.acts || !P.acts[name] || !waist || P.laid54) return; P.laid54 = name; const stood = P.model.position.clone();
++      /* (some seven hundred points of his skin, the body a close shot draws: his feet and legs, his seat, his back, each arm) */
++      let o = null; P.model.traverse(q => { if (q.isSkinnedMesh && (!o || q.geometry.attributes.position.count > o.geometry.attributes.position.count)) o = q; }); if (!o) return;
++      const v = new THREE.Vector3(), V = () => new THREE.Vector3(), PART = [['foot', /(Foot|ToeBase|Leg)$/, 160], ['seat', /Hips$|UpLeg$/, 160], ['trunk', /Spine\d*$/, 110], ['armL', /Left(Fore)?(Arm|Hand)$/, 130], ['armR', /Right(Fore)?(Arm|Hand)$/, 130]];
++      const LIST = (() => { const g = o.geometry.attributes, n = g.position.count, step = Math.max(1, Math.floor(n / 16000)), B = o.skeleton.bones.map(b => (PART.slice().reverse().find(x => x[1].test(b.name)) || [null])[0]), L = {}, out = [];
++        for (let j = 0; j < n; j += step) { let b = 0, m = -1; for (let k = 0; k < 4; k++) { const w = g.skinWeight.getComponent(j, k); if (w > m) { m = w; b = g.skinIndex.getComponent(j, k); } } if (B[b]) (L[B[b]] = L[B[b]] || []).push(j); }
++        for (const [p, , most] of PART) { const l = L[p] || [], by = Math.max(1, l.length / most); for (let i = 0; i < l.length; i += by) out.push([l[Math.floor(i)], p]); } return out; })();
++      const read = (A, t, skin) => { A.time = t; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true); const g = P.group.getWorldPosition(V()).y, R = { all: Infinity, seat: Infinity, trunk: [], armL: [], armR: [], c: waist.getWorldPosition(V()), q: P.hips.getWorldQuaternion(new THREE.Quaternion()) };
++        if (skin) for (const [j, key] of LIST) { o.getVertexPosition(j, v); v.applyMatrix4(o.matrixWorld); v.y -= g; if (v.y < R.all) R.all = v.y; if (key === 'seat') { if (v.y < R.seat) R.seat = v.y; } else if (key !== 'foot' && v.y < 0.45) R[key].push(v.clone()); } R.c.y -= g; return R; };
++      const A0 = P.acts[name], d = A0.getClip().duration, N = Math.round(d * 30), at = (i) => Math.min(d - 1e-3, d * i / N), k = (i) => smo(c01((d * i / N - t0) / (t1 - t0))), I0 = Math.floor(t0 * 30), on = (i) => i >= I0 && ((i - I0) % 2 === 0 || i === N), was = Object.keys(P.acts).map(n => [n, P.acts[n].getEffectiveWeight(), P.acts[n].time]);
++      const soft = (L) => L.map((_, i) => { let s = 0, n = 0; for (let m = -3; m <= 3; m++) { const g = Math.exp(-m * m / 3), x = L[Math.max(0, Math.min(L.length - 1, i + m))]; s += g * x; n += g; } return s / n; });
++      const only = () => { for (const n in P.acts) P.acts[n].setEffectiveWeight(n === name ? 1 : 0); };
++      /* (read at every second key; the ones between, from their neighbours) */
++      const fill = (L) => L.map((x, i) => x != null ? x : (L[i - 1] + (L[i + 1] != null ? L[i + 1] : L[i - 1])) / 2);
++      only(); const low = []; for (let i = 0; i <= N; i++) { if (i >= I0 && !on(i)) { low.push(null); continue; } const R = i < I0 ? null : read(A0, at(i), true); low.push(R ? Math.max(0, R.seat - R.all - 0.004) * k(i) : 0); }
++      const drop = soft(fill(low)); takeAgain(P, name, (H) => H.map((_, i) => new THREE.Vector3(0, -drop[i], 0)));
++      only(); const A = P.acts[name], clip = A.getClip(), T = clip.tracks.findIndex(t => t.name === waist.name + '.quaternion'), rx = [], rz = [], Q = [];
++      /* (the turn about the waist that brings each arm's lowest point to the ground, both arms at once; the points turned and read again, as another of them may be the lowest then) */
++      const w = new THREE.Quaternion(), turn = (x, z) => { const a = Math.hypot(x, z); return w.setFromAxisAngle(a > 1e-6 ? v.set(x / a, 0, z / a) : v.set(1, 0, 0), a); }, lowOf = (L, c, x, z) => { turn(x, z); let m = null; for (const p of L) { v.copy(p).sub(c).applyQuaternion(w); if (!m || v.y < m.y) m = v.clone(); } return m; };
++      for (let i = 0; i <= N; i++) { const R = read(A, at(i), on(i)); Q.push(R.q, waist.quaternion.clone()); if (i >= I0 && !on(i)) { rx.push(null); rz.push(null); continue; } let x = 0, z = 0; const g = R.all - R.c.y;
++        if (i >= I0 && R.armL.length && R.armR.length) { for (let n = 0; n < 5; n++) { const a = lowOf(R.armL, R.c, x, z), b = lowOf(R.armR, R.c, x, z), dA = g + 0.004 - a.y, dB = g + 0.004 - b.y, D = a.x * b.z - a.z * b.x; if (Math.abs(D) < 0.03) break;
++            x += (dA * b.x - dB * a.x) / D; z += (dA * b.z - dB * a.z) / D; const most = Math.hypot(x, z); if (most > 0.4) { x *= 0.4 / most; z *= 0.4 / most; } }
++          for (let n = 0; n < 12 && R.trunk.length && lowOf(R.trunk, R.c, x, z).y < g - 0.008; n++) { x *= 0.9; z *= 0.9; } x *= k(i); z *= k(i); }       // (his back stops at the ground)
++        rx.push(x); rz.push(z); }
++      if (T >= 0) { const X = soft(fill(rx)), Z = soft(fill(rz)), q = new THREE.Quaternion(), out = []; for (let i = 0; i <= N; i++) { turn(X[i], Z[i]); q.copy(Q[2 * i]).invert().multiply(w).multiply(Q[2 * i]).multiply(Q[2 * i + 1]); const n = out.length, m = n && out[n - 4] * q.x + out[n - 3] * q.y + out[n - 2] * q.z + out[n - 1] * q.w < 0 ? -1 : 1; out.push(m * q.x, m * q.y, m * q.z, m * q.w); }
++        const tr = clip.tracks.slice(); tr[T] = new tr[T].constructor(tr[T].name, Float32Array.from({ length: N + 1 }, (_, i) => d * i / N), Float32Array.from(out)); A.stop(); P.mixer.uncacheAction(clip); const B = P.mixer.clipAction(new THREE.AnimationClip(name, d, tr)); B.enabled = true; B.play(); P.acts[name] = B; }
++      fallCurve(P, name); shadeOwn(P, o, P.acts[name], d, only); for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0); P.model.position.copy(stood);
++    }
++    /* HE LIES IN HIS OWN SHADOW (v35.0). A judge of the pictures, who was not told which game was which, wrote of both: "he hangs in the air, belly clear of the ground, a dark blob under him". By measure his hips and
++       back lie on the footway to a centimetre and a half: it was the blob, a round one, a hand nearer the lens than he is. The ground under him is darkened by himself as he lies there: black where he touches it, softer
++       and fainter as a part of him leaves it. Made once, with the fall */
++    function shadeOwn(P, o, A, d, only) {
++      const S = DBM.shadow; if (!S || !A) return; only(); A.time = d - 1e-3; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
++      const W = 128, M = 2.6, v = new THREE.Vector3(), c = P.group.getWorldPosition(new THREE.Vector3()), q = P.group.getWorldQuaternion(new THREE.Quaternion()).invert(), n = o.geometry.attributes.position.count, by = Math.max(1, Math.floor(n / 4000)), L = [], D = new Float32Array(W * W); let low = Infinity;
++      for (let j = 0; j < n; j += by) { o.getVertexPosition(j, v); v.applyMatrix4(o.matrixWorld).sub(c).applyQuaternion(q); L.push([v.x, v.y, v.z]); if (v.y < low) low = v.y; }
++      let cx = 0, cz = 0, m = 0; for (const p of L) if (p[1] - low < 0.4) { cx += p[0]; cz += p[2]; m++; } if (!m) return; cx /= m; cz /= m;       // (the middle of him: he lies a metre from where his run left him)
++      /* (each point of the ground as dark as the nearest part of him makes it, by how high that is and how far to the side: not by how many of his points lie there, which are ten times closer in a hand than in a back) */
++      const cell = M / W, k = Math.ceil(0.3 / cell), TAB = Float32Array.from({ length: 311 }, (_, i) => 0.92 * Math.exp(-i / 30) + 0.3 * Math.exp(-i / 110)), OX = [], OY = [], OD = [];      // (its darkness by the way off, every 2 mm; the cells within 30 cm of a point and how far each is, in the same 2 mm)
++      for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const e = Math.hypot(i, j) * cell; if (e < 0.3) { OX.push(i); OY.push(j); OD.push(e * 500); } }
++      for (const [x, y, z] of L) { const h = (y - low) * 500; if (h > 200) continue; const i0 = Math.round((0.5 + (x - cx) / M) * W - 0.5), j0 = Math.round((0.5 - (z - cz) / M) * W - 0.5);
++        for (let q = 0; q < OX.length; q++) { const e = h + OD[q], i = i0 + OX[q], j = j0 + OY[q]; if (e < 310 && i >= 0 && j >= 0 && i < W && j < W) { const a = TAB[e | 0], c = j * W + i; if (a > D[c]) D[c] = a; } } }
++      const px = new Uint8Array(W * W * 4); for (let i = 0; i < W * W; i++) px[i * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, D[i] - 0.05) / 0.95));
++      const tx = new THREE.DataTexture(px, W, W); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; owned.push(tx); S.material.map = tx; S.material.needsUpdate = true; DBM.print = { M, x: cx, z: cz };
++    }
+     function picEndD(T) {
+-      WLK.ft = 0; beamsMake();
++      WLK.ft = 0; beamsMake(); laidDown(cast.benny, 'Fall_Down', 1.0, 1.5);
+       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
+       const grp = (() => { const [x, z] = roadPos(STATION.turn.line.s - 1.2, 0.1); return [x, 1.45, z]; })(), grpUp = [grp[0], 2.9, grp[2]];
+@@ -907,10 +1052,12 @@
+       const treeAt = (y) => [CROWN[0].x, y, CROWN[0].z];
+       /* (build 112: after them as he shouts "Don't run! Walk!", at a brisk walk, 1.75 m a second, eased to a stop 3.4 m short of
+          Uncle Benny: it had sped to 2.6 m/s, dropped to 1.6 in one frame at 2.5 s, and stopped dead where it was clamped) */
+-      const runL = () => Math.max(0.01, STATION.turn.at.s - (benAt.s + 3.4)), runP = (t) => walkProf(t, T.zv54D2, T.zv54D2 + runL() / 1.75 + 0.65);
++      /* (v35.0: Uncle Benny goes down 1.8 m sooner, having turned before he ran: at 1.75 m a second the lens stood over him a second early, and an upright phone, which holds only the two of them there, never saw
++         Desmond and Ravi walk back to him (R88): 1.55 m a second brings it there when it came) */
++      const runL = () => Math.max(0.01, STATION.turn.at.s - (benAt.s + 3.4)), runP = (t) => walkProf(t, T.zv54D2, T.zv54D2 + runL() / 1.55 + 0.65);
+       const runS = (t) => STATION.turn.at.s - runL() * runP(t).u;
+       const runEye = () => { const s = runS(WLK.ft), [x, z] = roadPos(s, 0.15), u = Math.max(0, WLK.ft - T.zv54D2), [bx, by] = wkBob((STATION.turn.at.s - s) * 1.15, runP(WLK.ft).v), h = faceOut(s) + Math.PI / 2;
+-        const sh = 0.012 * Math.sin(WLK.ft * 23) * c01(1 - u / 6); return [x + Math.sin(h) * (bx * 1.6 + sh), EYE + by * 1.5, z + Math.cos(h) * (bx * 1.6 + sh)]; };
++        const sh = 0.006 * Math.sin(WLK.ft * 17) * c01(1 - u / 6); return [x + Math.sin(h) * (bx * 1.6 + sh), EYE + by * 1.3, z + Math.cos(h) * (bx * 1.6 + sh)]; };
+       /* (as he comes up to where Uncle Benny is down, his eyes go to him and to Jason beside him: R86's pictures) */
+       const runAt = () => { const s0 = runS(WLK.ft), k = smo(c01((benAt.s + 7.4 - s0) / 4)), [x, z] = roadPos(lp(s0 - 9, benAt.s + 0.1, k), lp(0.3, (benAt.d + jasAt.d) / 2, k)); return [x, lp(1.2, 0.45, k), z]; };
+       const keys = [
+@@ -922,7 +1069,7 @@
+         keyAt(T.zv54D1 + 0.35, 'the tree', eye0, treeAt(6.4), { cut: true, fp: 64, fd: 54 }),
+         keyAt(T.beams, 'the tree', eye0, treeAt(7.0), { fp: 62, fd: 52 }),
+         keyAt(T.beams + 1.6, 'the tree lit', eye0, treeAt(9.0), { fp: 54, fd: 46 }),
+-        keyAt(T.js54D1 + 0.25, 'the crown', eye0, treeAt(10.0), { fp: 42, fd: 36 }),
++        keyAt(T.js54D1 + 1.2, 'the crown', eye0, treeAt(10.0), { fp: 42, fd: 36 }),                    // (closer on the crown over a second: it was done in a quarter of one)
+         keyAt(T.bn54D1 + 0.25, 'the crown', eye0, treeAt(10.6), { fp: 34, fd: 29 }),
+         keyAt(T.ry54D1, 'ryan', eye0, rface, { cut: true, fp: 52, fd: 44 }),
+         keyAt(T.ry54D2 + 0.2, 'ryan', eye0, rface, { fp: 46, fd: 38 }),
+@@ -936,7 +1083,7 @@
+       const rest = picEnd('D', T, true);
+       for (const K of rest.keys) if (K.t >= T.village) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
+-      const tRun = T.rs54D1 + 0.35, tFall = T.js54D2 - 0.9;
++      const tRun = T.rs54D1 + 0.18, tFall = T.js54D2 - 0.9;
+       /* (R86's pictures, 16 Dec 2026: Uncle Benny vanished on the frame he went down, in plain sight ahead of the lens, and Jason turned
+          back to call to the empty road. Where he goes down is worked out once: where his run has him at tFall, in his lane; where he comes
+          to rest is his fall's own travel read from its keys (out-p54benny-fall.glb: at its end the hips 0.70 m behind him and 0.49 m to his
+@@ -949,88 +1096,83 @@
+          not all at once"): each one sees it a moment of their own after (`r`: Jason, a step behind him, at once; Auntie Rose, out in
+          front, last), slows to a stop where they are over `D` and turns to him. ("Have some try to walk back to benny": Ravi, Mei Ling
+          and Desmond walk back and stand round him, AROUND54) */
+-      const RUN54 = { desmond: { v: 3.15, j: 0.12, A: 0.7, r: 0.55, D: 0.9 }, jason: { v: 3.3, j: 0.05, A: 0.55 }, ravi: { v: 3.45, j: 0.2, A: 0.6, r: 0.35, D: 0.8 },
+-                      benny: { v: 3.4, j: 0, A: 0.65 }, mala: { v: 3.5, j: 0.26, A: 0.6, r: 0.7, D: 0.9 }, meiling: { v: 3.55, j: 0.1, A: 0.5, r: 0.6, D: 0.85 },
+-                      rose: { v: 3.85, j: 0, A: 0.45, r: 0.95, D: 1.0 }, lily: { v: 3.75, j: 0.18, A: 0.55, r: 0.85, D: 0.95 } };
+-      const RUN0 = { v: 3.5, j: 0, A: 0.6, r: 0.6, D: 0.9 }, runOf = (n) => RUN54[n] || RUN0;
+-      const nrB = Math.ceil(others.length / 2) - 1, startOf = (n) => { const i = others.indexOf(n); return tRun + 0.15 * (nrB - Math.floor(i / 2)) + (i % 2) * 0.07 + runOf(n).j; };
+-      const iB = others.indexOf('benny'), qB = iB >= 0 ? spot('benny') : null, t0B = startOf('benny');
+-      const sB = qB ? qB.s - goneBy(tFall - t0B, runOf('benny').v, runOf('benny').A) : RS.lampA - 22, dB = !qB ? 0.5 : qB.d < -0.01 ? qB.d - 0.15 : qB.d > 0.01 ? qB.d + 0.25 : 0;
++      /* (v35.0: each `A` a quarter of a second longer: a body gets up to a run over most of a second; at 0.45 Auntie Rose's hips were thrown forward as from a sling. Desmond's `r` a little later: he is past Uncle
++         Benny again before he stops, and walks back to him, as he did) */
++      /* (`j`: how long after the scream begins each one's body goes, a fifth of a second behind their head: she who screams first, those beside her with her, and the two who heard it with their faces to us, Mala and Ravi,
++         a moment later, while we still see them hear it. Uncle Benny runs as a man of his years and his weight does, and Jason behind him no faster) */
++      const RUN54 = { desmond: { v: 3.05, j: 0.9, A: 0.6, r: 0.95, D: 0.95 }, jason: { v: 2.95, j: 0.78, A: 0.55 }, ravi: { v: 3.35, j: 0.84, A: 0.6, r: 0.35, D: 0.95 },
++                      benny: { v: 3.0, j: 0.56, A: 0.6 }, mala: { v: 3.3, j: 0.74, A: 0.6, r: 0.5, D: 1.0 }, meiling: { v: 3.45, j: 0.5, A: 0.55, r: 0.6, D: 1.05 },
++                      rose: { v: 3.85, j: 0.32, A: 0.55, r: 0.95, D: 1.25 }, lily: { v: 3.75, j: 0.44, A: 0.55, r: 0.85, D: 1.05 } };
++      const RUN0 = { v: 3.5, j: 0.6, A: 0.6, r: 0.6, D: 0.9 }, runOf = (n) => RUN54[n] || RUN0, startOf = (n) => T.rs54D1 + runOf(n).j;
++      /* (v35.0, the motion check, 167 faults in this film's ten seconds of running: everybody spun round in 0.4 s (672 degrees a second, Auntie Rose 2,707), ran on a run played at three quarters of its
++         beat or snapped from one pose into the next, and stopped, turned and set off again each with a jolt. Every way here is a journey now (c_yfilm.js, "A WAY GONE ON FOOT"): the half turn at the
++         scream takes half a second, a fright's own law, the first step in it; the legs run as fast as the ground asks; and Uncle Benny, going down, slides on a little as a running man does, his legs still
++         running into the fall) */
++      const laneOf = (q) => q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, RJ = {}, SLIDE = 0.75;
++      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: tRun - 0.1, to: T.village + 0.1, off: i * 0.41, beat: 0.1 + (i % 3) * 0.3, side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts });       // (not everybody round by the middle of the footway: two by the outside)
++      const iB = others.indexOf('benny'), qB = spot('benny');
++      RJ.benny = runWay('benny', iB, qB, [{ t: startOf('benny'), go: roadWay(qB.s, qB.s - 45, qB.d, laneOf(qB)), v: runOf('benny').v, up: runOf('benny').A, flee: true }, { t: tFall, stop: SLIDE }]);
++      const sB = qB.s - journeyAt(RJ.benny, T.village)[7], dB = laneOf(qB);
+       /* (Jason kneels at his chest, a full step to his side: the first pictures had his feet among Uncle Benny's) */
+       const benAt = { s: sB + 0.70, d: dB - 0.49 }, jasAt = { s: benAt.s + 0.45, d: Math.min(1.15, benAt.d + 1.05) }, chestAt = { s: benAt.s + 0.45, d: benAt.d };
+       /* (the three who walk back stand where the lens, stopped behind them, sees them all: Ravi and Desmond on his side away from Jason,
+          Mala beyond his head; each 1.0 m or more from him, from Jason and from each other; `w` when each sets off after turning. Not Mei
+          Ling: her face smiles as it was made, and the shot held on him stood her smiling over a fallen man, the first pictures of R88) */
+-      const AROUND54 = { ravi: { s: benAt.s - 0.3, d: -0.75, w: 0.25 }, desmond: { s: benAt.s + 0.8, d: -0.85, w: 0.5 }, mala: { s: benAt.s - 1.5, d: -0.45, w: 0.1 } };
+-      /* (a runner's distance and how much run is still in his legs: from t0 at v, picking up over A, until tR, then slowing to a stop over
+-         D, never past Lcap; a turn from ry0 to face Uncle Benny's chest over `dur` from tTurn; where his chest is, to look at) */
+-      const stopRun = (t, t0, v, A, tR, D, Lcap) => { if (t <= t0) return { dist: 0, mv: 0 };
+-        let dist, mv; if (t < tR) { dist = goneBy(t - t0, v, A); mv = 1; }
+-        else { const vR = tR - t0 < A ? v * (tR - t0) / A : v, u = Math.min(D, t - tR); dist = goneBy(tR - t0, v, A) + vR * u - vR * u * u / (2 * D); mv = 1 - smo(c01((t - tR) / D)); }
+-        return { dist: Lcap != null ? Math.min(Lcap, dist) : dist, mv }; };
++      const AROUND54 = { ravi: { s: benAt.s - 0.3, d: -0.75, w: 0.85 }, desmond: { s: benAt.s + 0.8, d: -0.85, w: 0.15 }, mala: { s: benAt.s - 1.5, d: -0.45, w: 0.1 } };
+       const benXZ = roadPos(chestAt.s, chestAt.d), benLook = () => [benXZ[0], 0.45, benXZ[1]];
+-      const turnTo = (ry0, x, z, t, tTurn, dur) => { const ryB = Math.atan2(benXZ[0] - x, benXZ[1] - z); return ry0 + angTo(ry0, ryB) * smo(c01((t - tTurn) / dur)); };
+-      const FALL_END = 2.29, KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, jArr = (L, v, A) => Math.max(A + 0.8, (L - v * A / 2 - v * 0.4) / v + A + 0.8);
+-      return stubFilm('endD', keys, rest.looks, (t) => {
+-        WLK.ft = t;
++      const FALL_END = 2.29, KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, seesAt = {};
++      /* the eight: where they stood; their faces up with the beams; then they RUN (R86, 16 Dec 2026, Chad: "when they run they look
++         clumsy and not like real running, and some clip into each other too": each walked a straight line on its walking take played
++         up to three times over, across the others' lines). Each runs its own run, a real run for every one of them, in its own column
++         of the line as it stood two by two, the front of each column off first so nobody closes on the one ahead, the two columns
++         drawing apart; Uncle Benny goes down ahead, out of the light; Jason stops short of him and turns back. R88 (16 Dec 2026,
++         Chad: "when uncle benny falls, everyone else should stop and turn to look at uncle benny 's direction, no matter where they
++         are, but not all at once, stagger them slightly ... Have some try to walk back to benny too ... When they start running back,
++         there should also be some slight stagger and some variations in the speed of the run"): each sets off a little apart from
++         the one beside him (RUN54 `j`) at his own speed (3.15 to 3.85 m a second), and each sees him go down at his own moment
++         (`r`, 0.35 to 0.95 s after), slows to a stop where he is (`D`), turns to him and looks at him; three walk back to him */
++      others.forEach((n, i) => { if (n === 'benny') return; const q = spot(n), RU = runOf(n), t0 = startOf(n), lane = laneOf(q);
++        if (n === 'jason') { RJ[n] = runWay(n, i, q, [{ t: t0, go: roadWay(q.s, Math.min(q.s - 1, jasAt.s + 2.5), q.d, lane).concat([roadPos(jasAt.s, jasAt.d)]), v: RU.v, up: RU.A, down: 1.0, then: benXZ, flee: true }]); return; }
++        const tR = tFall + RU.r, tT = tR + 0.6 * RU.D, W = AROUND54[n]; seesAt[n] = tT;
++        const run = [{ t: t0, go: roadWay(q.s, q.s - 45, q.d, lane), v: RU.v, up: RU.A, flee: true }, { t: tR, stop: RU.D }, { t: tT, face: benXZ }]; RJ[n] = runWay(n, i, q, run);
++        /* (who has stopped beside him already has nowhere to walk back to) */
++        if (W) { const [x, z] = journeyAt(RJ[n], T.village), at = roadPos(W.s, W.d); if (Math.hypot(at[0] - x, at[1] - z) > 0.7) RJ[n] = runWay(n, i, q, run.slice(0, 2).concat([{ t: tT, face: at }, { t: tT + 0.6 + W.w, go: [at], v: 1.45, up: 0.6, down: 0.9, then: benXZ }])); } });
++      /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do (his own run, on the footway's left, past his eyes on their left: R86); and he too stops where he is
++         when Uncle Benny goes down, half a second after, and turns to him (R88) */
++      const tRy = tRun;                 // (the lens left him for Auntie Rose half a second before: he comes round out of its sight, and is past it as Uncle Benny goes down)
++      { const tR = tFall + 0.5, sR = STATION.turn.ryan.s; seesAt.ryan = tR + 0.54;
++        RJ.ryan = journey('ryan', { at: [R.x, R.z], ry: R.ry, from: tRun - 0.4, to: T.village + 0.1, off: 0, beat: 0.1, quick: 222,
++          acts: [{ t: tRy, go: roadWay(sR, benAt.s - 2.6, STATION.turn.ryan.d, -1.15, 6), v: 3.9, up: 0.6 }, { t: tR, stop: 0.9 }, { t: seesAt.ryan, face: benXZ }] }); }
++      const ways = others.concat(['ryan']), BACK54 = { desmond: [0.85, 1], ravi: [1.95, -1] };       // (when after the cut to the road, and over which shoulder)
++      /* (v35.0: the road's light came at Uncle Benny's fall, in the middle of the shot: the whole picture grew lighter in one frame, as if a haze were switched off. It comes with the cut to the road, where the eye is on the road already) */
++      /* (falling_down was made on a man standing: his foot goes from under him and he sits back. Out of a run his feet stop and he does not: he is thrown forward over them first, his hands out before him) */
++      const pitchF = (u) => 0.25 * smo(c01(u / 0.32)) * (1 - smo(c01((u - 0.4) / 0.42))), bG = cast.benny && cast.benny.group; if (bG) bG.rotation.order = 'YXZ';
++      return stubFilm('endD', keys, rest.looks.map(q => q[1] === 'ROAD' ? [T.zv54D2, q[1]] : q), (t) => {
++        WLK.ft = t; if (bG) bG.rotation.x = t < T.village ? pitchF(t - tFall) : 0;
+         if (t >= T.village) { rest.onFrame(t); beamsOff(); fallShadow(null, 0, 0); return; }
+         if (t <= tFall) fallShadow(null, 0, 0);
+-        /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do (his own run, on the
+-           footway's left, past his eyes on their left: R86) */
+-        { const P = cast.ryan, G = gaitOf('ryan', P), t0 = tRun + 0.6, sR = STATION.turn.ryan.s, sE = benAt.s - 2.6;
+-          if (t < t0 || !G) { if (t < t0 || !P) { standF(P, R.x, R.z, R.ry, t); if (P && P.ready) lookNow(P, crownPt(), 1, 0.95, 0); }
+-                              else walkF(P, [R.x, R.z], roadPos(sE, -0.5), t0, t0 + 7.2, t, faceOut(sE), R.ry); }
+-          /* (R88: he too stops where he is when Uncle Benny goes down, half a second after, and turns to him) */
+-          else { const v = 0.9 * G.r.pace, tR = tFall + 0.5, Dr = 0.9, d = lp(STATION.turn.ryan.d, -1.15, smo(c01((t - t0) / 1.4)));
+-            const st = stopRun(t, t0, v, 0.6, tR, Dr, sR - sE), s = sR - st.dist, [x, z] = roadPos(s, d);
+-            const ry0 = R.ry + angTo(R.ry, faceOut(s)) * smo(c01((t - t0) / 0.4)), ry = turnTo(ry0, x, z, t, tR + 0.6 * Dr, 0.7);
+-            gaitF(P, 'ryan', x, z, ry, st.dist, smo(c01((t - t0) / 0.35)) * st.mv, true, t, 0); if (P && P.ready && t > tR + 0.6 * Dr) lookNow(P, benLook(), smo(c01((t - tR - 0.6 * Dr - 0.2) / 0.6)), 0.95, 0); } }
+-        /* the eight: where they stood; their faces up with the beams; then they RUN (R86, 16 Dec 2026, Chad: "when they run they look
+-           clumsy and not like real running, and some clip into each other too": each walked a straight line on its walking take played
+-           up to three times over, across the others' lines). Each runs its own run, a real run for every one of them, in its own column
+-           of the line as it stood two by two, the front of each column off first so nobody closes on the one ahead, the two columns
+-           drawing apart; Uncle Benny goes down ahead, out of the light; Jason stops short of him and turns back. R88 (16 Dec 2026,
+-           Chad: "when uncle benny falls, everyone else should stop and turn to look at uncle benny 's direction, no matter where they
+-           are, but not all at once, stagger them slightly ... Have some try to walk back to benny too ... When they start running back,
+-           there should also be some slight stagger and some variations in the speed of the run"): each sets off a little apart from
+-           the one beside him (RUN54 `j`) at his own speed (3.15 to 3.85 m a second), and each sees him go down at his own moment
+-           (`r`, 0.35 to 0.95 s after), slows to a stop where he is (`D`), turns to him and looks at him; three walk back to him */
+-        others.forEach((n, i) => { const q = spot(n), P = cast[n], t0 = startOf(n);
+-          if (t < t0) { standF(P, q.x, q.z, q.ry, t + i * 0.41); if (P && P.ready && t > T.beams + 0.2 * i) lookNow(P, crownPt(), smo(c01((t - T.beams - 0.2 * i) / 0.7)), 0.95, 0); return; }
++        ways.forEach((n, i) => { const P = cast[n], J = RJ[n], t0 = n === 'ryan' ? tRy : startOf(n); if (!P) return;
+           /* (Uncle Benny goes down where his run has him: Meshy's own fall on his own rig (falling_down, library 366), out of his run in a
+-             fifth of a second, then still on the ground where it leaves him; never taken out of the picture) */
+-          if (n === 'benny' && t > tFall && P && P.acts && P.acts.Fall_Down) { const [x, z] = roadPos(sB, dB); P.hidden = false; put(P, x, z, faceOut(sB), 0); if (P.ready) { P.group.visible = true; fallCurve(P, 'Fall_Down'); }
+-            pose(P, 'Fall_Down', Math.min(FALL_END, t - tFall), false, 'Running', 1 - smo(c01((t - tFall) / 0.2)), 0.1);
+-            fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), t < T.village ? 0.8 * smo(c01((t - tFall - 0.6) / 0.4)) : 0); return; }
+-          if (n === 'benny' && t > tFall) { hideF(P); return; }
++             third of a second, then still on the ground where it leaves him; never taken out of the picture) */
++          if (n === 'benny' && t > tFall && P.acts && P.acts.Fall_Down) { const [x, z, ry, ph, mv, b] = journeyAt(J, t), G = GAIT54.benny, c = ph - Math.floor(ph), k = 1 - smo(c01((t - tFall) / 0.4));
++            P.hidden = false; put(P, x, z, ry, 0); if (P.ready) { P.group.visible = true; fallCurve(P, 'Fall_Down'); }
++            pose(P, 'Fall_Down', Math.min(FALL_END, t - tFall), false, k > 0.001 ? 'Running' : null, k * b, (G.r.str + c * G.r.cyc) % G.r.dur, k > 0.001 ? 'Walking' : null, k * (1 - b), (G.w.str + c * G.w.cyc) % G.w.dur);
++            const O = DBM.print; if (O) fallShadow([x + O.x * Math.cos(ry) + O.z * Math.sin(ry), z - O.x * Math.sin(ry) + O.z * Math.cos(ry)], ry, 0.94 * smo(c01((t - tFall - 0.75) / 0.5))); else fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), 0.8 * smo(c01((t - tFall - 0.6) / 0.4))); return; }
+           /* (Jason, a row behind him in his column, runs to him, comes to a stop at his side and turns to him, and as he calls to him goes
+              down on one knee beside him: Meshy's own kneel on his own rig (Kneel_on_One_Knee_and_Stand, library 365), its rising played
+              back from its standing to its knee over 1.25 s, then held; his hands as the take holds them, touching nobody) */
+-          if (n === 'jason' && P && P.acts && P.acts.Kneel_Stand) { const RJ = runOf('jason'), L = Math.max(0.5, q.s - jasAt.s), tau = t - t0, dist = goneBy(tau, RJ.v, RJ.A, L), there = dist >= L - 1e-3;
+-            const tArr = t0 + jArr(L, RJ.v, RJ.A), lane = q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, s = q.s - dist;
+-            const d = lp(lp(q.d, lane, smo(c01(tau / 1.4))), jasAt.d, smo(c01((dist - L + 2.5) / 2.5))), [x, z] = roadPos(s, d);
+-            if (!there) { gaitF(P, n, x, z, q.ry + angTo(q.ry, faceOut(s)) * smo(c01(tau / 0.4)), dist, smo(c01(tau / 0.35)) * (1 - smo(c01((dist - L + 0.6) / 0.6))), true, t + i * 0.41, (i % 3) * 0.17); return; }
+-            const [bx, bz] = roadPos(chestAt.s, chestAt.d), ryTo = Math.atan2(bx - x, bz - z), ry = faceOut(s) + angTo(faceOut(s), ryTo) * smo(c01((t - tArr) / 0.45));
+-            const tK = Math.max(tArr + 0.4, T.js54D2 + 0.35), tk = t < tK ? KNEEL_UP : Math.max(KNEEL_DOWN, KNEEL_UP - (t - tK) * (KNEEL_UP - KNEEL_DOWN) / 1.25);
+-            const rk = (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts[rk]; P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+-            if (R && t - tArr < 0.35) pose(P, 'Kneel_Stand', tk, false, rk, 1 - smo(c01((t - tArr) / 0.35)), t % R.getClip().duration); else pose(P, 'Kneel_Stand', tk, false);
+-            return; }
+-          const G = gaitOf(n, P), RU = runOf(n), sEnd = n === 'benny' ? RS.lampA - 60 : n === 'jason' ? Math.min(q.s - 2, sB + 1.2) : RS.lampA - 30 - (i % 3) * 3;
+-          if (!G) { walkF(P, [q.x, q.z], roadPos(sEnd, q.d), t0, t0 + 9.5, t, faceOut(sEnd), q.ry); return; }
+-          const lane = q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, d = lp(q.d, lane, smo(c01((t - t0) / 1.4)));
+-          /* (Uncle Benny before he goes down, and Jason were his kneel missing: their run as it was, at their own speed) */
+-          if (!RU.r) { const tau = t - t0, L = q.s - sEnd, dist = goneBy(tau, RU.v, RU.A, L), s = q.s - dist, [x, z] = roadPos(s, d), there = dist >= L - 1e-3;
+-            const ryEnd = n === 'jason' ? faceIn(sEnd) : faceOut(sEnd), ry = there ? faceOut(s) + angTo(faceOut(s), ryEnd) * smo(c01((tau - (L / RU.v + 0.7)) / 0.6)) : q.ry + angTo(q.ry, faceOut(s)) * smo(c01(tau / 0.4));
+-            gaitF(P, n, x, z, ry, dist, smo(c01(tau / 0.35)) * (1 - smo(c01((dist - L + 0.6) / 0.6))), true, t + i * 0.41, (i % 3) * 0.17); return; }
+-          /* (R88: the rest: their run until they see him go down, a stop where they are, a turn to him, their eyes on him; Ravi, Mei Ling
+-             and Desmond then walk back to him at a walk and stand round him) */
+-          const tR = tFall + RU.r, Lc = q.s - sEnd, st = stopRun(t, t0, RU.v, RU.A, tR, RU.D, Lc), s = q.s - st.dist, [x, z] = roadPos(s, d), tTurn = tR + 0.6 * RU.D;
+-          const ry0 = q.ry + angTo(q.ry, faceOut(s)) * smo(c01((t - t0) / 0.4)), W = AROUND54[n], tW = W ? tR + RU.D + 0.35 + W.w : Infinity;
+-          if (W && t >= tW) { const sS = q.s - stopRun(tR + RU.D + 1e-3, t0, RU.v, RU.A, tR, RU.D, Lc).dist, a = roadPos(sS, lane), b = roadPos(W.s, W.d), L2 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+-            const ryA = turnTo(faceOut(sS), a[0], a[1], tW, tTurn, 0.65), ryB = Math.atan2(benXZ[0] - b[0], benXZ[1] - b[1]);
+-            walkF(P, a, b, tW, tW + Math.max(1.2, L2 / 1.25), t, ryB, ryA); if (P && P.ready) lookNow(P, benLook(), 1, 0.95, 0); return; }
+-          gaitF(P, n, x, z, turnTo(ry0, x, z, t, tTurn, 0.65), st.dist, smo(c01((t - t0) / 0.35)) * st.mv, true, t + i * 0.41, (i % 3) * 0.17);
+-          if (P && P.ready && t > tTurn) lookNow(P, benLook(), smo(c01((t - tTurn - 0.2) / 0.6)), 0.95, 0); });
++          const tS = n === 'jason' && P.acts && P.acts.Kneel_Stand && J.still != null ? J.still : Infinity;
++          if (t > tS) { const [x, z, ry] = journeyAt(J, t), tK = Math.max(tS + 0.35, T.js54D2 + 0.35), x0 = c01((t - tK) / 1.25), tk = KNEEL_UP - (KNEEL_UP - KNEEL_DOWN) * x0, k = smo(c01((t - tS) / 0.5)), rk = P.takes54.rest, Rk = P.acts[rk];
++            P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
++            if (Rk && k < 0.999) pose(P, 'Kneel_Stand', tk, false, rk, 1 - k, (t + J.off) % Rk.getClip().duration); else pose(P, 'Kneel_Stand', tk, false); return; }
++          journeyF(P, J, t); if (!P.ready) return;
++          /* (their faces up, Ryan's from the first, theirs with the beams, and down again as they go; then to Uncle Benny as they come round to him) */
++          const up = (n === 'ryan' ? 1 : smo(c01((t - T.beams - 0.2 * i) / 0.7))) * (1 - (n === 'ryan' ? smo(c01((t - t0 + 0.1) / 0.4)) : smo(c01((t - t0 + 0.3) / 0.2)))), to = seesAt[n] != null ? smo(c01((t - seesAt[n] - 0.2) / 0.8)) : 0;
++          if (up > 0.002) { lookNow(P, crownPt(), up, 0.95, 0); return; }
++          if (to > 0.002) { lookNow(P, benLook(), to, 0.95, 0); return; }
++          /* (the head goes first, where the body will face a fifth of a second later; and two of them look back over a shoulder as they run) */
++          const h1 = n === 'ryan' ? 0 : smo(c01((t - t0 + 0.24) / 0.12)) * (1 - smo(c01((t - t0 - 0.5) / 0.3))), BK = BACK54[n], b1 = BK ? smo(c01((t - T.zv54D2 - BK[0]) / 0.3)) * (1 - smo(c01((t - T.zv54D2 - BK[0] - 0.65) / 0.4))) : 0;
++          if (h1 > 0.002 || b1 > 0.002) { const p = P.group.position, y = b1 > 0.002 ? P.group.rotation.y + BK[1] * 2 : journeyAt(J, t + 0.2)[2]; lookNow(P, [p.x + Math.sin(y) * 4, 1.5, p.z + Math.cos(y) * 4], Math.max(h1, b1), 0.95, 0); } });
+       }, (t) => {
+         /* the beams: up from their hands toward the tree, swinging as they look; the dropped phone's beam spinning on the road */
+         if (t < T.beams || t >= T.village) { beamsOff(); }
+@@ -1051,7 +1193,7 @@
+             lensAt(9, [px, 0.06, pz], op * 0.2); }
+         }
+         hairFilm(t < T.walk, c01((t - (T.ry54D2 + 0.4)) / 0.8), t);
+-      }, () => { hairFilm(false); morningOff(); beamsOff(); fallShadow(null, 0, 0); });
++      }, () => { hairFilm(false); morningOff(); beamsOff(); fallShadow(null, 0, 0); if (bG) bG.rotation.x = 0; });
+     }
+     function picEnd(k, T, parts) {
+       if (k === 'A' && !parts) return picEndA(T);
+@@ -1063,7 +1205,7 @@
+       const keys = [keyAt(0, 'ryan', eye, rface, { cut: true, fp: 56, fd: 46 })];
+       if (T.walk != null) { keys.push(keyAt(T.walk - 0.01, 'ryan', eye, rface, { fp: 56, fd: 46 }));
+         /* the walk out: his eyes along the footway toward the village, at a walker's pace (1.4 m a second), a cut at each end */
+-        const s0 = RS.lampA - 2, v = 1.4, s1 = Math.max(RS.spawn + 10, s0 - v * (T.village - T.walk));
++        const s0 = RS.lampA - (k === 'A' ? 0.9 : 2), v = 1.4, s1 = Math.max(RS.spawn + 10, s0 - v * (T.village - T.walk));
+         /* (build 112: by walkProf, his look kept 12 m ahead of his feet: one smooth curve had peaked at 2.1 m/s over 3.3 s) */
+         const wo = roadWalk(s0, s1, 0.1, 0.1, T.walk, T.village - 0.01), woAt = () => P3(wo.s() - 12, 0.2, 1.2);
+         keys.push(keyAt(T.walk, 'walk out', wo, woAt, { cut: true, fp: 66, fd: 56 }));
+@@ -1071,6 +1213,7 @@
+       if (T.village != null) { keys.push(keyAt(T.village, 'village', vEye, vAt, { cut: true, fp: 64, fd: 54 }));
+         keys.push(keyAt(T.morning - 0.01, 'village', vEye, vAt, { fp: 62, fd: 52 })); }
+       for (const K of morningKeys(k, T)) keys.push(K);
++      morningWays(k, T);                 // (their ways worked out as the film is made, never on one of its frames)
+       keys.push(keyAt(T.end, 'last', keys[keys.length - 1].eye, keys[keys.length - 1].at, { fp: keys[keys.length - 1].fp, fd: keys[keys.length - 1].fd }));
+       keys.sort((a, b) => a.t - b.t);
+       const looks = [[0, 'TREE']]; if (T.walk != null) looks.push([T.walk, 'ROAD']); if (T.village != null) looks.push([T.village, 'VILLAGE']); looks.push([T.morning, 'MORNING']);
+@@ -1087,6 +1230,12 @@
+       return stubFilm('end' + k, keys, looks, onFrame, (t) => hairFilm(t < W0, c01((t - (W0 - 1.2)) / 1.0), t), () => { hairFilm(false); morningOff(); });
+     }
+ 
++    /* THE ENDINGS' WORK DONE UNDER THE CURTAIN (v35.0; R157 of episode 5 chapter 5, Chad, 23 Dec 2026: "make sure these additional props and objects are preloaded and do not cause sudden stutter, pauses or
++       performance drops"). An ending's film is made at the press on its answer, before its black is on the screen: the ways of nine people, Uncle Benny's fall laid on the ground and his shade were 0.4 s of
++       it here, a second and a half on a phone, with the question standing still on the page. They are asked for once as the chapter's curtain is about to lift; the press finds them kept */
++    let kept54 = false;
++    function filmsKept() { if (!kept54) { kept54 = true; for (const k of ['A', 'B', 'C', 'D']) try { picEnd(k, END54[k]); } catch (err) { console.warn('e5c4: ending ' + k + ' is made at its press', err); } wkReset(); } return true; }
++
+     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
+     const FILMSAPI = {
+       films: { open: picOpen, fence: picFence, turn: picTurn },
+diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
+--- a/masters/v32.0/parts/c_ymorning.js
++++ b/masters/v32.0/parts/c_ymorning.js
+@@ -77,10 +77,12 @@
+          behind everything of the flat. Unseen until its picture lands (v4.7) */
+       const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
+         const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
+-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+-        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+-        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
++        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head: the wall it is on is turned that way by 14 degrees, and its two ends go into the haze) */
++        const TO = 14 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
++        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N - TO, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
++          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
++        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(ends, 4)); geo.setIndex(idx);
++        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
+         if (!have('w54view')) waiting.add('w54view');
+         else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
+@@ -128,13 +130,21 @@
+          Ryan at its right a half step behind her, both whole in it, the others behind them in the corridor) */
+       /* (build 78's D: Mei Ling's smile, her model's own face, between Lily's head and Ryan's the morning after the night that
+          went wrong: the ones behind stand behind the two who matter, Mei Ling behind Ryan, Rose behind Lily, Benny at the frame) */
+-      door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.05, -3.5, 0.2], meiling: [HX - 3.6, -3.95, 0.1], benny: [HX - 3.4, -3.8, -0.2] },
++      /* (v35.0, the motion check: Uncle Benny and Mei Ling stood 0.25 m from each other for D's whole first shot, one body in the other, and Lily and Ryan 0.40: now nobody stands nearer than 0.49
++         to anybody. Uncle Benny still at the frame, his face clear of it; Mei Ling seen between Lily and Ryan, not hidden behind him) */
++      door:   { lily: [HX - 3.93, -2.9, 0.05], ryan: [HX - 3.62, -3.3, -0.08], rose: [HX - 4.07, -3.5, 0.2], meiling: [HX - 3.79, -4.06, 0.05], benny: [HX - 3.37, -3.78, -0.2] },
+       /* (build 102's D, photographed on a phone: Mei Ling's way to her place ran 6 cm from Auntie Rose standing in hers, as it
+          had since the straight lines: the two places swapped, so the last in stops short of the one before her) */
+-      inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.1, -0.9, 1.2], meiling: [HX - 4.05, -1.4, 0.9], benny: [HX - 2.6, -1.6, 0.2] },
+-      /* (and Uncle Benny's, from the doorway's middle to his place past Ryan, ran 12 cm from Ryan standing in his: round behind
+-         him now, along the wall, 0.33 m from his middle) */
+-      via:    { benny: [[HX - 3.3, -2.36], [HX - 2.62, -2.18]] },
++      /* (v35.0: Uncle Benny, the last one in, stops just inside the door behind them all. Past Ryan there is no room for a man: his way there went along the wall, his shoulder in it and 0.32 m from
++         Ryan's middle, to a place with his legs against the sofa) */
++      inside: { lily: [HX - 3.5, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.15, -0.9, 1.2], meiling: [HX - 4.02, -1.42, 0.9], benny: [HX - 3.8, -2.1, 0.25] },
++      /* THE WAYS BETWEEN (v35.0): in by `via`, out by `out0`, the middle of the opening (DOORIN) and `out1`; each through the middle of the opening, clear of its jambs and of the open door's leaf (it stands into the room along x HX-4.2 to z -1.7), round whoever
++         already stands in their place; the last point of each is the place itself */
++      via:    { lily: [[HX - 3.8, -2.7], [HX - 3.74, -2.2]], ryan: [[HX - 3.73, -3.0], [HX - 3.8, -2.66], [HX - 3.78, -2.34], [HX - 3.46, -2.16]], rose: [[HX - 3.86, -2.88], [HX - 3.84, -2.38], [HX - 3.95, -1.72]],
++                meiling: [[HX - 3.9, -3.5], [HX - 3.8, -2.78], [HX - 3.84, -2.25], [HX - 3.93, -1.8]], benny: [[HX - 3.62, -3.12], [HX - 3.8, -2.72]] },
++      /* (where they stand as the lens comes back to the door, long after: room round each to turn and go) */
++      leave:  { lily: [HX - 3.72, -1.78, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.1, -1.0, 1.2] },
++      out0:   { lily: [], ryan: [[HX - 3.46, -2.14]], rose: [[HX - 3.86, -1.62]] }, out1: { lily: [[HX - 3.8, -2.8], [HX - 3.55, -3.25]], ryan: [[HX - 3.8, -2.84], [HX - 3.6, -3.28]], rose: [[HX - 3.8, -2.88]] },
+       /* where each goes as they leave: along the corridor to the right of his door, out of the doorway's sight from the room's
+          corner (the shot that watches them go looks left through the opening). Each went 0.6 m back from where it had stood
+          at the door, and in B Auntie Rose, last out, walked through Auntie Lily standing there (8 cm), as she had since the
+@@ -158,7 +168,10 @@
+       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
+       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
+          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
+-      const doorClose = [HX - 3.8, EYE, -0.55];
++      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
++      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
++      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three) */
++      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : [HX - 3.2, 1.35, -1.6]);
+       keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
+       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
+       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
+@@ -167,7 +180,12 @@
+       if (k === 'B') { talk('ly54B1', 'lily'); talk('rs54B3', 'rose'); }
+       if (k === 'C') { talk('ly54C2', 'lily'); }
+       if (k === 'D') { talk('zv54D5', 'ryan'); }
+-      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, [HX - 3.2, 1.35, -1.6], { fp: 56, fd: 46 }));
++      /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
++         picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
++      const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }));
++      if (inAt != null && inAt + 5.0 < T.altar - 1) keys.push(keyAt(inAt + 5.0, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and is there as Ryan is, where the shot is longer)
++      if (camera.aspect < 1 && (k === 'A' || k === 'D') && T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4 < T.altar - 1) keys.push(keyAt(T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));      // (on a phone the lens is there as they are)
++      keys.push(keyAt(T.altar - 0.01, 'door', inEye, inTwo, { fp: 60, fd: 46 }));
+       /* the altar: the bowl, the candle, the Buddha; a slow push in */
+       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
+       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
+@@ -228,39 +246,27 @@
+     /* THROUGH THE DOORWAY (R65, 16 Dec 2026: "At the ending cutscene, back at the house, ryan clips through the wall when
+        entering the house". Each walked a straight line from the corridor to his place in the room, and Ryan's (and Uncle
+        Benny's, and Auntie Rose's) went through the wall beside the door, the opening x HX-4.2..-3.4. Now each comes to the
+-       opening's front, inside its jambs (x HX-3.9..-3.7, z -2.95), through its middle (HX-3.8, -2.25), then to his place;
+-       one after another, the nearest the door first, 0.8 s apart, at a walk (0.9 m/s on average); and out the same way) */
+-    const DOORIN = [HX - 3.8, -2.25], doorOut = (x, z) => [Math.max(HX - 3.9, Math.min(HX - 3.7, x)), Math.max(z, -2.95)];
+-    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, ...(MORNAT.via[n] || []), [b[0], b[1]]]; };
+-    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = MORNAT.out[n] || [q[0], q[1] - 0.6]; return [[a[0], a[1]], ...(MORNAT.via[n] || []).slice().reverse(), DOORIN, doorOut(e[0], -3), e]; };
+-    const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
+-    /* the order they go in: the nearest the opening first, so nobody walks through another still standing */
+-    const doorOrder = (names) => names.slice().sort((x, y) => pathLen(pathIn(x).slice(0, 2)) - pathLen(pathIn(y).slice(0, 2)));
+-    /* A PERSON WALKED BY A FILM'S CLOCK ALONG A PATH OF POINTS: eased at both ends over its whole length, heading the way it
+-       goes through a 0.3 m chord (a corner is a turn, never a snap), the take's time read from the ground covered (walkF's
+-       way), turned to `ryEnd` once there, standing at `ry0` before */
+-    function walkPathF(P, pts, t0, t1, t, ryEnd, ry0) {
+-      if (!P) return;
+-      const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+-      const L = cum[cum.length - 1], k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), d = L * k;
+-      const at = (dd) => { dd = Math.max(0, Math.min(L, dd)); let i = 1; while (i < pts.length - 1 && cum[i] < dd) i++;
+-        const u = (dd - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [lp(pts[i - 1][0], pts[i][0], u), lp(pts[i - 1][1], pts[i][1], u)]; };
+-      const [x, z] = at(d), c0 = Math.max(0, Math.min(L - 0.3, d - 0.15)), q0 = at(c0), q1 = at(c0 + 0.3), hd = Math.atan2(q1[0] - q0[0], q1[1] - q0[1]);
+-      const mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
+-      let ry = hd;
+-      if (t <= t0 && ry0 != null) ry = ry0;
+-      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
+-      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
+-      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
+-      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+-      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, d / pace, true, rest, 1 - mv, t % 4);
+-      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+-    }
+-    const DOOR_GAP = 0.8, DOOR_V = 0.9;
++       opening's front, inside its jambs, through its middle, then to his place; one after another, the nearest the door first, at
++       a walk; and out the same way) */
++    /* (v35.0, the motion check, 176 faults of the four mornings: each of them turned round half a circle in 0.4 to 0.6 s (up to 706 degrees a second), jumped by up to 15 cm where the standing take's
++       clock was changed as the walk began and as it ended, and went by each other at 0.32 to 0.38 m. The ways are journeys now (c_yfilm.js): the body comes round before it goes, the legs go as the
++       ground asks, and each waits for the one before to be through the door (DOOR_NEXT) and has room (0.45 m at the least, middle to middle, whoever stands or walks). As they leave, the lens finds them standing, and one after another they turn and go) */
++    const DOORIN = [HX - 3.8, -2.25], DOOR_V = 0.95, DOOR_ROOM = 0.45, DOOR_NEXT = 1.05, DOOR_FIRST = ['lily', 'ryan', 'rose', 'meiling', 'benny'], MWAYS = new WeakMap();
++    function morningWays(k, T) {
++      if (MWAYS.has(T)) return MWAYS.get(T);
++      const atDoor = END_AT_DOOR[k], names = DOOR_FIRST.filter(n => atDoor.includes(n)), comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]], later = T.later != null ? T.later : T.black;
++      /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
++      const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
++      const go = (n, j, a, way, b, turn, t0) => journey(n, { at: [a[0], a[1]], ry: a[2], from: t0, to: t0 + 11, off: atDoor.indexOf(n) * 0.4, beat: 0.15 + 0.5 * (j % 2),
++        acts: [{ t: t0, go: way.concat([[b[0], b[1]]]), v: Math.min(DOOR_V, 0.92 * GAIT54[n].w.pace), up: 0.6, down: 0.8, then: turn }] });
++      const W = { in: waysApart(names.map((n, j) => go(n, j, MORNAT.door[n], MORNAT.via[n], MORNAT.inside[n], MORNAT.inside[n][2], tIn + DOOR_NEXT * j)), DOOR_ROOM, tIn + 14, 'ending ' + k + ', coming in'),
++        out: k === 'D' ? null : waysApart(names.map((n, j) => go(n, j, MORNAT.leave[n], MORNAT.out0[n].concat([DOORIN], MORNAT.out1[n]), MORNAT.out[n], Math.PI / 2, later + 0.25 + 0.7 * j)), DOOR_ROOM, later + 12, 'ending ' + k + ', going') };
++      MWAYS.set(T, W); return W;
++    }
+     function morningFrame(k, T, t) {
+       morningTorch(true);
+       /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
+-      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony - 0.05;
++      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony;       // (until the cut itself: a twentieth of a second before it, it was gone from the altar for the shot's last picture)
+       MRN.flame.visible = true; MRN.flame.position.set(MRN.FLAME[0] + 0.0012 * Math.sin(t * 23.0), MRN.FLAME[1], MRN.FLAME[2]);
+       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
+       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
+@@ -272,18 +278,12 @@
+       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = -95 * DEG * doorOpen;
+       if (things.hisDoorSolid) things.hisDoorSolid.position.y = doorOpen ? -5 : 1.05;
+       if (things.balconySlide) things.balconySlide.position.x = t >= T.balcony - 0.2 ? -0.72 : 0;
+-      /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
+-      const comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]];
+-      const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
+-      const order = doorOrder(atDoor);
+-      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return; const j = order.indexOf(n);
++      const W = morningWays(k, T);
++      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return;
+         if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
+         if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
+-        if (t >= later && k !== 'D') { /* (later: they go out of the door, the first in the first out) */ const a = MORNAT.inside[n], po = pathOut(n), t0 = later + 0.6 + DOOR_GAP * j;
+-          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI / 2, a[2]); return; }
+-        const a = MORNAT.door[n], b = MORNAT.inside[n], pi = pathIn(n), t0 = tIn + DOOR_GAP * j;
+-        if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4);
+-        else walkPathF(P, pi, t0, t0 + Math.max(1.6, pathLen(pi) / DOOR_V), t, b[2], a[2]); });
++        /* (later: they go out of the door, the first in the first out) */
++        journeyF(P, t >= later && W.out ? W.out[n] : W.in[n], t); });
+       morningPour(k, T, t);
+     }
+     /* his crown: where the head bone is and the way its own up points (the doze take bows him), 0.17 m along it */
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -97,7 +97,7 @@
+       world, noteTex, blockers: blockers(),
+       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
+          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
+-      ready: () => worldReady(),
++      ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+@@ -123,6 +123,13 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, VOICED },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam: the close pictures laid over the opening, z_tail.js LIFE54) whom such a picture is of; and as each is drawn, everybody's body is chosen by ITS lens (v26.5: the full one near it) */
++      filmHead: (n) => (cast[n] ? cast[n].group : null),
++      filmCut: (() => { const v = new THREE.Vector3(), out = [], seen = new Set(); return (n, how) => { if (how === 'on') seen.clear(); if (how !== 'draw') return; lodTick();
++        /* (through so long a lens everybody within six metres reads as near: only whoever stands in that picture is given a full body, and keeps it while it lasts; the others keep the one they have) */
++        const th = Math.tan((camera.fov || 72) * Math.PI / 360), tw = th * camera.aspect; out.length = 0;
++        for (const P of people) { if (!P.ready || P.driver || P.force != null || !P.group.visible || seen.has(P)) continue; const g = P.group.position, d = -v.set(g.x, g.y + 1.2, g.z).applyMatrix4(camera.matrixWorldInverse).z; if (d > 0.3 && Math.abs(v.x) < d * tw + 0.35) { seen.add(P); continue; } P.force = Math.max(1, P.lvNow); out.push(P); }
++        peopleLevels(); for (const P of out) P.force = null; }; })(),
+       hotspots: worldHotspots(hotspots),
+       updateNotes, updatePile, updateFire, updateSlow,
+       snap, restore, reset, dispose
+diff --git a/masters/v32.0/parts/y_endings.js b/masters/v32.0/parts/y_endings.js
+--- a/masters/v32.0/parts/y_endings.js
++++ b/masters/v32.0/parts/y_endings.js
+@@ -64,8 +64,8 @@
+       /* (D's: its tone as Ryan says it is no longer sitting; the group's cry with her scream; the panic's sting; Uncle Benny
+          going down on the road ahead) */
+       if (k === 'D') { api.sfx(T.ry54D2 + 0.3, 'u54far', 0.8); api.sfx(T.rs54D1 + 0.1, 'u54cry', 0.9); api.sfx(T.rs54D1 + 0.3, 'u54msting', 0.8); api.sfx(T.js54D2 - 0.9, 'u54pocland', 0.7); }
+-      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.6); api.sfx(T.up + 1.0, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
+-        api.step(T.up + 1.0, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });
++      if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.6); api.sfx(T.up + 1.35, 'u54seen', 0.8); api.sfx(T.ry54C3, 'u54cold', 0.6);
++        api.step(T.up + 1.35, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });       // (v35.0: with the cut that tears his eyes away, c_yfilm.js picEndC)
+         api.step(T.walk, () => { const K = api.kit; if (K && K.press) K.press(0, { secs: 1.2 }); }); }
+       if (k === 'B') { api.sfx(T.chant, 'u54mchantup', 0.85); api.sfx(T.blow, 'u54blow', 0.95); api.sfx(T.blow + 0.35, 'u54hair', 0.8); api.sfx(T.ring + 0.7, 'u54cold', 0.55); }
+       for (const n of END_LINES[k]) { if (T[n] == null) { console.warn('e5c4: ending ' + k + ' has no time for ' + n); continue; } capAt(api, T[n], n); }
+diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
+--- a/masters/v32.0/parts/z_tail.js
++++ b/masters/v32.0/parts/z_tail.js
+@@ -89,10 +89,33 @@
+     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C4.md 2): the engine's
++     hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
++     frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
++     The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
++  const LIFE54 = (() => {
++    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
++    return {
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++        [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
++        [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 19] }], // "No. No, no. After that hotel?"
++        [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
++        [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
++      ] },
++      fence: N(1.1),
++      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
++      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
++      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]] }),
++      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]] }),
++      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c4 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
++    filmLife: LIFE54,
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -2956,9 +2956,9 @@
+    copied or drawn: every chapter that does not declare it, bit for bit as before (the fixture: gradeAbsent). In a film's
+    letterbox only the band is graded (the scissor stands); the title screen and the cards cover the world and are never
+    graded. A browser whose drawing buffer cannot be copied turns it off for the session (one getError on the first copy). */
+-const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split', 'foot'];
++const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split', 'foot', 'skin'];
+ const GRADE_VEC = ['shadow', 'high'];
+-const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
++const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, skin: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+ /* v33.0 · THE HUNDRED-AND-SEVENTH SEAM, a stage's `preroll()`: A FILM'S SHOTS DRAWN ONCE UNDER THE CURTAIN (R109 of episode 5 chapter 5, 22 Dec 2026: "There are still so many
+    problems with the opening cutscene, and the pause and stutter is still there", on his Samsung phone, at one moment of the opening, the fourth time he had said it; before it R40,
+    R66 and R77, each answered by something measured here and mended: programs made on screen, a body's skin read by the processor in the middle of a shot). What was left no count
+@@ -3094,12 +3094,12 @@
+   for (const k of GRADE_VEC) g[k] = o && Array.isArray(o[k]) && o[k].length === 3 ? o[k].map(v => Math.max(0, Math.min(2, +v || 0))) : base[k].slice();
+   g.black = Math.max(0, Math.min(0.5, g.black)); g.contrast = Math.max(0, Math.min(1, g.contrast)); g.sat = Math.max(0, Math.min(2, g.sat));
+   g.glow = Math.max(0, Math.min(3, g.glow)); g.knee = Math.max(0, Math.min(0.98, g.knee)); g.grain = Math.max(0, Math.min(0.3, g.grain));
+-  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split)); g.foot = Math.max(0, Math.min(4, g.foot));
++  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split)); g.foot = Math.max(0, Math.min(4, g.foot)); g.skin = Math.max(0, Math.min(1, g.skin));
+   return g;
+ }
+ const GRADE_FRAG = `
+ uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
+-uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
++uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
+ uniform vec3 shadowC; uniform vec3 highC;
+ uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
+ varying vec2 vUv;
+@@ -3169,6 +3169,7 @@
+       col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
+     }
+   }
++  vec3 own = col;
+   if (glow > 0.0) {
+     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
+     /* (24 Dec 2026, the finale's pictures: red blotches on a cream shirt under a warm lamp) each colour passes the knee by itself, so a place that only just reaches it passed
+@@ -3185,6 +3186,10 @@
+   col *= mix(shadowC, highC, smoothstep(0.0, 0.85, lum));
+   lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+   col = mix(vec3(lum), col, sat);
++  /* v35.0 (R240, a judge of an older chapter's films, 25 Dec 2026: "her skin is a shade too orange", "his face a shade darker and redder than it should be"): A FACE KEEPS ITS OWN COLOUR UNDER A FILM'S LOOK. The look bends each colour by itself, and skin, red first and blue last, comes out of it redder and stronger (a tan face: a degree and a
++     twentieth of its strength). Where a point has skin's colour, its own three colours stay in the measure they stood in, so its hue and its strength are to the last bit what the game drew, and only its light follows the look, half the way. "skin" 0 (every look that does not name it: the finale's own): not a word of this is run */
++  if (skin > 0.0) { float hi = own.r, lo = own.b, ch = hi - lo, tn = (own.g - lo) / max(ch, 1e-4), st = ch / max(hi, 1e-4), is = step(lo, own.g) * step(own.g, hi) * smoothstep(0.0, 0.08, tn) * (1.0 - smoothstep(0.55, 0.72, tn)) * smoothstep(0.06, 0.18, st) * (1.0 - smoothstep(0.72, 0.86, st));
++    float l0 = dot(own, vec3(0.2126, 0.7152, 0.0722)), l1 = 0.5 * (l0 + dot(col, vec3(0.2126, 0.7152, 0.0722))); col = mix(col, own * min(l1 / max(l0, 1e-4), 1.0 / max(hi, 1e-4)), skin * is); }
+   col *= 1.0 - vig * smoothstep(0.12, 1.0, r2);
+   col += (gh(floor(p), seed) - 0.5) * grain * (1.0 - 0.6 * lum);
+   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+@@ -3224,7 +3229,7 @@
+   const mat = new THREE.ShaderMaterial({
+     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
+                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
+-                vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
++                vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
+                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
+                 depthTex: { value: null }, cocTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
+                 cNear: { value: 0.08 }, cFar: { value: 160 } },
+@@ -3493,7 +3498,7 @@
+     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
+     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
+     U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.glow.value = G.glow; U.knee.value = G.knee;
+-    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot;
++    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot; U.skin.value = G.skin || 0;
+     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
+     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
+     U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);
+diff --git a/src/films/looks.mjs b/src/films/looks.mjs
+--- a/src/films/looks.mjs
++++ b/src/films/looks.mjs
+@@ -1,7 +1,8 @@
+ /* looks.mjs · A FILM'S LOOKS, BY NAME: the numbers the finale's places were judged into (masters/v33.0/parts/a_head.js GRADES; 21 to 24 Dec 2026, three ways, by blind judges), for the engine's own film look (render.grade, the ninety-fourth seam: what each number does is written there).
+-   An older chapter was lit without a look, so a film of it takes one BY PART: { name: 'night', k: 0.6 } is six tenths of the way from its own picture to that look; any number named beside them stands as given. Asked for by a film's `look` (over.mjs) */
+-export const NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+-const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0, shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
++   An older chapter was lit without a look, so a film of it takes one BY PART: { name: 'night', k: 0.6 } is six tenths of the way from its own picture to that look; any number named beside them stands as given. Asked for by a film's `look` (over.mjs).
++   `skin` 1 in every one of them: A FACE KEEPS ITS OWN COLOUR (its hue and its strength to the last bit; its light goes half the way), whatever the look does to the room: the people of these chapters were painted and lit without a look, and a blind judge called them orange and red under one (25 Dec 2026). The finale's faces were made under theirs, and it declares none */
++export const NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, skin: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
++const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0, skin: 1, shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
+ export const LOOKS = {
+   /* nothing changed: what a film asks for that wants the soft focus alone */
+   plain: Object.assign({}, NONE),
+@@ -27,6 +28,6 @@
+ export function lookFrom(d) {
+   if (!d) return null; if (typeof d === 'string') d = { name: d };
+   const L = LOOKS[d.name] || (d.name ? null : NONE), k = d.k == null ? 1 : Math.max(0, Math.min(1.5, +d.k || 0)), o = {}; if (!L) { console.warn('filmLife: no look is called ' + d.name); return null; }
+-  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : n === 'knee' ? b : a + (b - a) * k; }
++  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : n === 'knee' || n === 'skin' ? b : a + (b - a) * k; }
+   return o;
+ }
+diff --git a/src/films/heads.mjs b/src/films/heads.mjs
+--- a/src/films/heads.mjs
++++ b/src/films/heads.mjs
+@@ -17,7 +17,9 @@
+     M.multiplyMatrices(H.bone.matrixWorld, H.inv); H.scale = w.copy(H.u).applyMatrix4(M).sub(v.set(0, 0, 0).applyMatrix4(M)).length() || 1;
+   }
+   /* everybody with a head in the scene now. A body in several pieces, or drawn from several skins by its distance, is one person: whichever was measured first speaks for it */
+-  function list() { const by = new Map(); scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) return; let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
++  let things = [], soon = null;      // (and on the same way through, whatever is no part of anybody and could be held in a hand: `nearest`; a wall or a floor is never asked again; `soon`: when each is worth asking again)
++  const big = (o) => { const B = o.geometry.boundingSphere; return !!B && up(o) && B.radius * o.matrixWorld.getMaxScaleOnAxis() > 0.6; };
++  function list() { const by = new Map(); things = []; soon = null; scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
+     const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
+   const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => up(p.mesh));
+   /* where somebody's eyes are now (between them), and which way the face looks */
+@@ -29,7 +31,10 @@
+   }
+   /* which way the body stands under it (radians, as a group's own turn): half its head's, half its chest's */
+   function heading(H) { eyes(H, (H._o = H._o || {})); let x = H._o.f.x, z = H._o.f.z; if (H.chest) { H.chest.bone.updateWorldMatrix(true, false); M.multiplyMatrices(H.chest.bone.matrixWorld, H.chest.inv); w.copy(H.f).applyMatrix4(M).sub(v.set(0, 0, 0).applyMatrix4(M)).normalize(); x += w.x; z += w.z; } return Math.atan2(x, z); }
++  /* how far off (metres) the nearest small thing is that somebody holds up before the lens m: nearer than a metre, no longer than an arm, a twelfth of the picture across or more, its middle in the picture; null: none */
++  function nearest(m, th, tw, t, afresh) { let z0 = null; if (!soon || afresh) soon = new Float64Array(things.length); for (let i = 0; i < things.length; i++) { if (t < soon[i]) continue; const o = things[i], g = o.geometry; if (!g.boundingSphere) { if (g.attributes.position.count > 5000 || !up(o)) continue; g.computeBoundingSphere(); } const B = g.boundingSphere, e = o.matrixWorld.elements, c = B.center, dx = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - m[12], dy = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13] - m[13], dz = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - m[14], d2 = dx * dx + dy * dy + dz * dz; if (d2 > 1) { soon[i] = t + Math.min(0.5, (Math.sqrt(d2) - 1) / 6); continue; }      // (nothing comes nearer by more than six metres in a second; but a thing taken out of nowhere, a telephone just shown, is seen within half a second)
++    const z = -(dx * m[8] + dy * m[9] + dz * m[10]); if (z < 0.06 || (z0 !== null && z >= z0) || Math.abs(dx * m[0] + dy * m[1] + dz * m[2]) > z * tw || Math.abs(dx * m[4] + dy * m[5] + dz * m[6]) > z * th * 0.9) continue; const r = B.radius * o.matrixWorld.getMaxScaleOnAxis(); if (r < 0.35 && r > 0.08 * z * Math.min(th, tw) && up(o)) z0 = z; } return z0; }
+   /* under the curtain: everybody measured, so that no film measures anybody on screen */
+   function warm() { const L = list(), o = {}; for (const H of L) eyes(H, o); return L.length; }
+-  return { list, seen, eyes, heading, warm };
++  return { list, seen, eyes, heading, warm, nearest };
+ }
+diff --git a/src/films/over.mjs b/src/films/over.mjs
+--- a/src/films/over.mjs
++++ b/src/films/over.mjs
+@@ -11,11 +11,12 @@
+      focus    true: soft behind whoever is nearest the picture's middle, where they are near (hand.mjs FOCUS); or a list from when to on what: [[0, 'face'], [12.5, 0.8], [15, null], [18, [x, y, z]], [21, 'darren'], [24, { on: [x, y, z], k: 1, blur: 1.4 }]] (metres before the lens; a place; a name the
+               stage's filmHead(name) knows; null sharp; `k` how strong it is however far that is, for what stands near and soft in front of it)
+      keep     true, or [[from, to], ...]: whoever it looks at is turned back into the picture before their face leaves its side (a phone's frame), by KEEPMOST degrees at the most, or by as many as a number here
+-     place    true, how many degrees it may turn at the most (6), or [[from, to, most], ...]: the lens is turned, never moved, so that the eyes of whoever it looks at stand about where the finale puts them (hand.mjs placeFace: a third of the way down the picture, a little off its middle with room on the side they look to), and no further than that asks: a shot whose eyes stand there already is left as it was made (BAND: within a tenth of a phone's width, a quarter of a desktop's, four hundredths of the height). There at once after a cut,
+-              else it is let be until they are well out of their place, and then corrected at three hundredths of the picture's height a second, which nobody feels, or inside a turn the film is making itself, which hides it; only for a face that is nine hundredths of the picture's height or more and is turned to be seen (not bowed, not from behind); never so far that somebody else's face goes out of the picture, or a head under the film's bars
++     place    true, how many degrees it may turn at the most (6), or [[from, to, most], ...]: a face that TODAY'S PICTURE CUTS, or has under one of the film's bars, or nearer than a tenth of the picture's height to an edge, is brought that far in and no further: across for a side, up or down for a bar, by the turn alone, never by a step.
++              Whoever stands whole in the picture is left where the film has them, and so is the picture (a blind judge, 24 Dec 2026: placed as the finale places its faces, a shot whose people were whole already gave away the lamp, the tree crowns and the sky for nothing). There at once after a cut, else it is let be until they are well past it, and then
++              corrected at three hundredths of the picture's height a second, which nobody feels, or inside a turn the film is making itself, which hides it; only for a face that is eight hundredths of the picture's height or more and is turned to be seen (not bowed, not from behind); never so far that somebody else's face goes out of the picture, or a head under the bars
+      cut      [[from, to, { on: 'ryan', size: 0.3, side: 'left' }], ...]: A CLOSE PICTURE ADDED OVER THE FILM'S OWN SHOT. For those seconds the picture is taken by a lens of its own, that far from the eyes of whoever is named (a name the stage's filmHead knows, or [x, y, z]: whose eyes are nearest that place; nobody named: whom the film looks at) and as long as makes the face so large (brow to chin, a share of the picture's height; or
+-              [a phone's, a desktop's]); the film runs on underneath, not a word, a turn or a second of it touched. `side`: which side of the person it stands on, 'left' or 'right' of them, or degrees round from straight before them; nothing said: the side the film's own lens is on. `far` how many metres off (1.3), `up` over their eyes. Where a wall
+-              or somebody stands between, it goes round until it sees them; where nothing sees them the film's own picture stays. If the person goes, or the film goes on to another place, it is over
++              [a phone's, a desktop's]); the film runs on underneath, not a word, a turn or a second of it touched. `side`: which side of the person it stands on, 'left' or 'right' of them, or degrees round from straight before them ([a phone's, a desktop's]); nothing said: the side the film's own lens is on. `far` how many metres off (1.3), `up` over their eyes. `at`: which side of the picture they stand on, 'left' or 'right' (nothing said: the side that leaves the room before their face as it begins), and there they stay,
++              wherever they look afterwards. Where a wall or somebody stands between, or anybody else would be cut by the picture's edge, it goes round to the next of its places; where nothing sees them the film's own picture stays. What light he carries stays in his hand: a torch is never brought near with the lens. If the person goes, or the film goes on to another place, it is over
+               there and then. The stage is told, if it has a filmCut(name, how): 'soon' (0.8 s before), 'on', 'draw' (as each of its pictures is about to be drawn, the engine's camera standing where it is taken from: whoever chooses a body's level of detail by the lens chooses again), 'off'
+      look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
+      still    [[from, to], ...]: held perfectly still (a letter being read, a photograph looked at)
+@@ -27,7 +28,7 @@
+ import { LOOKS, lookFrom } from './looks.mjs';
+ import { headsOf } from './heads.mjs';
+ 
+-const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.09, 0.05], PACE = 0.03, PAN = 0.35, BAND = [0.2, 0.5, 0.08], BARS = 0.78, CUTFAR = 1.3, CUTSIDES = [1, 0.6, 1.5, -1, -0.6, 0.2, -1.5];
++const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
+ /* what is declared for one film: its own over '*'; null: nothing */
+ export function declOf(L, name) {
+   if (!IS(L) || !name) return null; const own = Object.prototype.hasOwnProperty.call(L, name) ? L[name] : undefined; if (own === 0 || own === false || own === null) return null;
+@@ -36,7 +37,7 @@
+ 
+ export function filmLife(THREE, K) {
+   const { scene, camera } = K, M0 = new THREE.Matrix4(), I0 = new THREE.Matrix4(), Mr = new THREE.Matrix4(), Mq = new THREE.Matrix4(), Mz = new THREE.Matrix4(), ax = new THREE.Vector3(), V = new THREE.Vector3(), HD = headsOf(THREE, scene), PJ = new THREE.Matrix4(), PI = new THREE.Matrix4();
+-  const FRESH = () => ({ name: '', D: null, steps: null, laid: false, t: 0, n: 0, wall: 0, b: null, H: null, flo: 0, stand: 0, kh: 0, kb: 0, kf: 0, ev: 1, heads: [], headsAt: -9, who: null, rival: null, rivalT: 0, d: null, dp: 2, dq: 2, d0: 1, d1: 1, rackT: -9, pull: 0, keep: 0, whip: false, v: 0, hx: 0, hz: 1, ph: 0, vy: 0, nods: 0, soft: softStart(5), pf: placeStart(), pl: [0, 0, 0, 0], shot: null, miss: null, told: null, lens: null, all: [], out: [0, 0, 0, 0, 0, 0], foc: null });
++  const FRESH = () => ({ name: '', D: null, steps: null, laid: false, t: 0, n: 0, wall: 0, b: null, H: null, flo: 0, stand: 0, kh: 0, kb: 0, kf: 0, ev: 1, heads: [], headsAt: -9, who: null, rival: null, rivalT: 0, d: null, da: 2, nz: null, nzAt: -9, nk: 1, dp: 2, dq: 2, d0: 1, d1: 1, rackT: -9, pull: 0, keep: 0, whip: false, v: 0, hx: 0, hz: 1, ph: 0, vy: 0, nods: 0, soft: softStart(5), pf: placeStart(), pl: [0, 0, 0, 0], shot: null, miss: null, told: null, lens: null, all: [], out: [0, 0, 0, 0, 0, 0], foc: null });
+   let S = FRESH(); const N = { lays: 0, cuts: [], films: 0 };
+ 
+   function begin(name, D) { if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); S.name = name; S.D = D; S.steps = D ? [[-1e9, D]].concat((Array.isArray(D.at) ? D.at : []).map(([t, o]) => [t, Object.assign({}, D, typeof o === 'number' ? { hand: o } : o || {})])) : null; if (D) N.films++; }
+@@ -45,6 +46,7 @@
+   const within = (W, t, e) => { let k = 0; for (const [a, b] of Array.isArray(W) ? W : []) k = Math.max(k, smo(c01((t - a + e) / e)) * smo(c01((b + e - t) / e))); return k; };
+ 
+   /* everybody whose head has a bone, looked for once at each cut */
++  /* (and on the same way through, every small thing: HD.nearest) */
+   function headsRead(t) { S.headsAt = t; S.heads = HD.list(); }
+   /* where a point stands in the lens's picture: [across, up (its edges -1 and 1), metres before it] */
+   function put(p, m, th, tw) { const dx = p.x - m[12], dy = p.y - m[13], dz = p.z - m[14], z = -(dx * m[8] + dy * m[9] + dz * m[10]); return z > 0.3 ? [(dx * m[0] + dy * m[1] + dz * m[2]) / (z * tw), (dx * m[4] + dy * m[5] + dz * m[6]) / (z * th), z] : null; }
+@@ -60,12 +62,13 @@
+     if (best.H !== S.who && bs < ms - 0.18) { if (S.rival !== best.H) { S.rival = best.H; S.rivalT = 0; } else S.rivalT += dt; if (S.rivalT > 0.33) { S.who = best.H; S.rival = null; return best; } } else S.rival = null;
+     return mine;
+   }
+-  /* how far to turn, and to tip, so that those eyes stand where they should (radians): [turn, tip], no further than `most`, and no further than leaves everybody else's face in the picture and their head under neither bar */
+-  function placeOf(p, t, th, tw, m, most) { const right = [m[0], m[1], m[2]];
+-    const e = p.H._e, g = HD.heading(p.H), f = Math.max(-1, Math.min(1, Math.sin(g) * right[0] + Math.cos(g) * right[2])), toLens = e.f.x * m[8] + e.f.y * m[9] + e.f.z * m[10], w = smo(c01((p.size - 0.085) / 0.03)) * smo(c01((e.f.y + 0.62) / 0.2)) * smo(c01((toLens + 0.35) / 0.25)); if (w <= 0) return [0, 0];
+-    const alone = !S.all.some(a => a !== p && Math.abs(a.q[0]) < 0.95 && a.size > 0.55 * p.size), G = placeFace(S.pf, { id: S.n + '|' + p.H.bone.id, t, sx: p.q[0] * tw, sy: p.q[1] * th, z: p.q[2] / p.H.tall, gx: f, one: alone, stand: false, th, asp: camera.aspect, narrow: camera.aspect < 1, lift: 1 }); if (!G) return [0, 0];
+-    const ba = Math.atan(BAND[camera.aspect < 1 ? 0 : 1] * tw), bb = Math.atan(BAND[2] * th), past = (v, e) => Math.sign(v) * Math.max(0, Math.abs(v) - e);
+-    let a = past(G.turn, ba) * w, b = past(G.tip, bb) * w, d = Math.hypot(a, b); if (d > 1e-6) { const k = most * Math.tanh(d / most) / d; a *= k; b *= k; }
++  /* how far to turn, and to tip, so that a face the picture cuts (or has under a bar, or within a tenth of the height of an edge) stands that tenth inside it (radians): [turn, tip]; nothing where it stands so already; no further than `most`, and no further than leaves everybody else's face in the picture and their head under neither bar */
++  function placeOf(th, tw, m, most) { let p = null, a = 0, b = 0, best = 0; const in1 = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
++    for (const o of S.all) { if (o.size < 0.07) continue; const e = o.H._e, toLens = e.f.x * m[8] + e.f.y * m[9] + e.f.z * m[10], w = smo(c01((o.size - 0.07) / 0.025)) * smo(c01((e.f.y + 0.62) / 0.2)) * smo(c01((toLens + 0.35) / 0.25)), T = o.H.tall / o.q[2]; if (w <= 0 || Math.abs(o.q[0]) - FACEBOX[0] * T / tw > 0.96 || Math.abs(o.q[1]) > 1) continue;      // (bowed, from behind; or nothing of that face is in the picture at all)
++      const half = tw - FACEBOX[0] * T, ex = Math.max(0, half - Math.min(NEAR * th, 0.35 * half)), mv = Math.min(NEAR * th, Math.max(0, 0.3 * (BARS * th - 0.08 * T))), sx = o.q[0] * tw, sy = o.q[1] * th, u = Math.atan(sx) - Math.atan(in1(sx, -ex, ex)), v = Math.atan(sy) - Math.atan(in1(sy, mv - BARS * th + FACEBOX[2] * T, BARS * th - mv - FACEBOX[1] * T));      // (a face that fills the picture is only asked to be whole: a third of the room it leaves, not a tenth of the height, or every sway of it would be answered)
++      if (Math.hypot(u, v) < 1e-6) continue;
++      const k = w * o.size * (o.H === S.placed ? 1.3 : 1); if (k > best) { best = k; p = o; a = u * w; b = v * w; } }      // (of two that are cut, the nearer; and the one it was, until the other is clearly nearer)
++    S.placed = p && p.H; if (!p) return [0, 0]; { const d = Math.hypot(a, b), k = most * Math.tanh(d / most) / Math.max(1e-9, d); a *= k; b *= k; }
+     for (const o of S.all) { if (o === p || Math.abs(o.q[0]) > 1 || Math.abs(o.q[1]) > 1 || o.size < 0.03) continue; const z = o.q[2], x = Math.atan(o.q[0] * tw), L = Math.max(Math.abs(x), Math.atan(0.92 * tw) - 0.085 * o.H.tall / z), up = Math.atan(o.q[1] * th + 0.13 * o.H.tall / z), dn = Math.atan(o.q[1] * th - 0.13 * o.H.tall / z), bar = Math.atan(BARS * 0.98 * th);
+       a = Math.max(x - L, Math.min(x + L, a)); b = Math.max(Math.min(0, up - bar), Math.min(Math.max(0, dn + bar), b)); }
+     return [a, b];
+@@ -74,14 +77,32 @@
+   /* A CLOSE PICTURE OVER THE FILM'S OWN: where its lens stands, worked out as it begins, from where that person stands and which way they are turned then. null: nothing sees them */
+   function shotOf(C, m, t) {
+     let H = null; if (C.on != null) { const g = Array.isArray(C.on) ? C.on : K.head ? K.head(C.on) : null; if (!g) return null; H = g.isObject3D ? S.heads.find(h => HD.seen(h) && under(h.bone, g)) : S.heads.filter(h => HD.seen(h)).map(h => [h, HD.eyes(h, h._e || (h._e = {})).p]).map(([h, q]) => [h, Math.hypot(q.x - g[0], q.y - g[1], q.z - g[2])]).filter(q => q[1] < 0.8).sort((a, b) => a[1] - b[1]).map(q => q[0])[0]; } else { const th = Math.tan(camera.fov * Math.PI / 360), a = subject(m, th, th * camera.aspect, 0, true); H = a && a.H; }
+-    if (!H) return null; const e = HD.eyes(H, {}), E = e.p.clone(), y = HD.heading(H), far = (C.far || CUTFAR) * H.tall, side = C.side === 'left' ? 28 : C.side === 'right' ? -28 : typeof C.side === 'number' ? C.side : null;
++    if (!H) return null; const e = HD.eyes(H, {}), E = e.p.clone(), y = HD.heading(H), far = (C.far || CUTFAR) * H.tall, cs = Array.isArray(C.side) ? C.side[camera.aspect < 1 ? 0 : 1] : C.side, side = cs === 'left' ? 28 : cs === 'right' ? -28 : typeof cs === 'number' ? cs : null;
+     let film = turnTo(y, Math.atan2(m[12] - E.x, m[14] - E.z)) * 180 / Math.PI; const a0 = side != null ? side : (film < 0 ? -1 : 1) * Math.max(12, Math.min(40, Math.abs(film)));
+     const clear = (x, yy, z) => { const L = Math.hypot(x - E.x, yy - E.y, z - E.z), n = Math.max(2, Math.ceil(L / 0.08)); for (let i = 0; i <= n; i++) { const k = i / n, d = k * L; if (d < 0.22) continue; V.set(E.x + (x - E.x) * k, E.y + (yy - E.y) * k, E.z + (z - E.z) * k); if (K.solid && K.solid(V)) return false; }
+       for (const h of S.heads) { if (h === H || !HD.seen(h)) continue; const o = HD.eyes(h, h._e || (h._e = {})).p, k = c01(((o.x - E.x) * (x - E.x) + (o.z - E.z) * (z - E.z)) / (L * L)), dx = E.x + (x - E.x) * k - o.x, dz = E.z + (z - E.z) * k - o.z; if (Math.hypot(dx, dz) < (k > 0.85 ? 0.42 : 0.24) && E.y + (yy - E.y) * k < o.y + 0.25) return false; } return true; };
+-    for (const q of [1, 0.78]) for (const k of CUTSIDES) { const a = y + a0 * k * Math.PI / 180, x = E.x + Math.sin(a) * far * q, z = E.z + Math.cos(a) * far * q, yy = E.y - 0.02 + (C.up || 0); if (!clear(x, yy, z)) continue;
+-      return { C, H, x, y: yy, z, E, yaw: Math.atan2(x - E.x, z - E.z), pitch: Math.atan2(E.y - yy, Math.hypot(x - E.x, z - E.z)), pf: placeStart(), t0: t, how: [q, k, a0] }; }
+-    return null;
+-  }
++    /* the picture as it will be from there: which way its lens looks, how wide, and which side of it they stand on */
++    const asp = camera.aspect, nar = asp < 1, seenFrom = (x, yy, z) => { const X = { C, H, x, y: yy, z, E, yaw: Math.atan2(x - E.x, z - E.z), pitch: Math.atan2(E.y - yy, Math.hypot(x - E.x, z - E.z)), pf: placeStart(), t0: t }, h2 = Math.tan(cutFov(X) * Math.PI / 360), L = Math.hypot(x - E.x, yy - E.y, z - E.z);
++      const G = placeFace(placeStart(), { id: 'at', t, sx: 0, sy: 0, z: L / H.tall, gx: e.f.x * Math.cos(X.yaw) - e.f.z * Math.sin(X.yaw), one: true, stand: false, th: h2, asp, narrow: nar, lift: 1 }); X.sd = X.at = C.at === 'left' || C.at === 'right' ? (C.at === 'left' ? -1 : 1) * (nar ? 0.28 : 0.24) : G ? Math.tan(-G.turn) / (h2 * asp) : 0; X.up0 = G ? -G.tip : 0; X.look = [X.yaw + Math.atan(X.sd * h2 * asp), X.pitch + (G ? G.tip * G.w : 0), h2]; return X; };
++    /* how much of anybody else the picture's left and right edges cut (shares of its half width, all of them together): a shoulder with no head on it at the side of a face is what an eye goes to first */
++    const cutOthers = (X) => { const [a, p, h2] = X.look, w2 = h2 * asp, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p); let bad = 0;
++      for (const h of S.heads) { if (h === H || !HD.seen(h)) continue; const o = HD.eyes(h, h._e || (h._e = {})).p; let most = 0;
++        for (const [d, r] of BODY) { const dx = o.x - X.x, dy = o.y + d * h.tall - X.y, dz = o.z - X.z, zc = -(dx * sa * cp - dy * sp + dz * ca * cp); if (zc < 0.3 || zc > 9) continue; const yc = (dx * sa * sp + dy * cp + dz * ca * sp) / (zc * h2), xc = (dx * ca - dz * sa) / (zc * w2), q = r * h.tall / (zc * w2); if (Math.abs(yc) > BARS + 0.1 * h.tall / (zc * h2)) continue;
++          const lo = xc - q, hi = xc + q; if (lo < -1 && hi > -1) most = Math.max(most, Math.min(hi, 1) + 1); if (hi > 1 && lo < 1) most = Math.max(most, 1 - Math.max(lo, -1)); }
++        /* (and a head half behind theirs reads as one person with two) */
++        const T = (v, r) => { const dx = v.x - X.x, dy = v.y + 0.03 - X.y, dz = v.z - X.z, zc = -(dx * sa * cp - dy * sp + dz * ca * cp); return zc > 0.3 ? [(dx * ca - dz * sa) / (zc * h2), (dx * sa * sp + dy * cp + dz * ca * sp) / (zc * h2), r / (zc * h2), zc] : null; }, u = T(E, 0.13 * H.tall), v = T(o, 0.12 * h.tall);
++        /* (nor a face in the picture with the top of its head over the bar) */
++        if (v && v[3] < 9 && Math.abs(v[0]) < asp && Math.abs(v[1]) < BARS) { const top = v[1] + 0.17 * h.tall / (v[3] * h2); if (top > BARS) most = Math.max(most, 0.6 * (top - BARS) / (0.3 * h.tall / (v[3] * h2))); }
++        if (u && v && v[3] > u[3] && v[3] < 9) { const d = Math.hypot(v[0] - u[0], v[1] - u[1]); if (d < u[2] + v[2]) most = Math.max(most, 0.25 * Math.min(1, (u[2] + v[2] - d) / v[2])); }
++        bad += most; } return bad; };
++    const tried = []; let best = null; for (const q of [1, 0.78]) for (const k of CUTSIDES) { if (Math.abs(a0 * k) > 62) continue; const a = y + a0 * k * Math.PI / 180, x = E.x + Math.sin(a) * far * q, z = E.z + Math.cos(a) * far * q, yy = E.y - 0.02 + (C.up || 0); if (!clear(x, yy, z)) continue;
++      const X = seenFrom(x, yy, z), bad = cutOthers(X); X.how = [q, k, +a0.toFixed(1), +bad.toFixed(3)]; X.tried = tried; tried.push([q, k, X.how[3]]); if (bad < 0.02) return X; if (!best || bad < best.how[3]) best = X; }
++    return best;
++  }
++  /* how wide the added picture's lens is: as wide as makes the face so large */
++  const cutFov = (X) => { const nar = camera.aspect < 1, sz = Array.isArray(X.C.size) ? X.C.size[nar ? 0 : 1] : X.C.size || 0.3; return Math.max(8, Math.min(75, 2 * Math.atan(PLACE.FACE * X.H.tall / (2 * BARS * sz * Math.hypot(X.x - X.E.x, X.y - X.E.y, X.z - X.E.z))) * 180 / Math.PI)); };
++  /* WHAT LIGHT HE CARRIES (a torch is hung on the engine's lens) stays where the film has it, whatever is laid on the lens: an added picture stands a metre from a face, and with the torch in it that face was burnt as by a flash (the same judge) */
++  const lights = []; function lightsStay() { lights.length = 0; for (const l of camera.children) if (l.isLight) for (const o of l.target && l.target.parent === camera ? [l, l.target] : [l]) { if (o.matrixAutoUpdate) o.updateMatrix(); o.matrixWorld.multiplyMatrices(M0, o.matrix); lights.push([o, o.matrixWorldAutoUpdate]); o.matrixWorldAutoUpdate = false; } }
+   const tell = (C, how) => { if (K.cue && (S.told === null || S.told[0] !== C || S.told[1] !== how)) { S.told = [C, how]; K.cue(C.on, how); } };
+ 
+   /* laid on the lens as this frame's picture is about to be drawn. c: { t, dur (its end), event (a minigame is open), now (the wall's clock, seconds) } */
+@@ -93,7 +114,6 @@
+     /* A CUT: the lens is further than it could have gone by itself since the last picture. (A pan too quick for this is taken for one, which nobody can see: the whole picture is moving) */
+     let cut = first || dt < -1e-3, own = 0; const step = Math.max(0, dt);      // (own: how far the film itself turns its lens in this picture)
+     if (!cut) { const da = Math.acos(Math.max(-1, Math.min(1, b.bx * w.bx + b.by * w.by + b.bz * w.bz))) * 180 / Math.PI, dp = Math.hypot(b.x - w.x, b.y - w.y, b.z - w.z); const g = Math.min(0.12, step); own = da * Math.PI / 180; cut = dp > 0.12 + 9 * g || da > 4 + 200 * g || Math.abs(b.fov - w.fov) > 2 + 60 * g;      // (after a stall it is given no more than an eighth of a second's way)
+-     
+       if (!cut && dt > 1e-4) { const go = Math.max(dp / dt / 0.05, da / dt / 1.2); S.stand += (1 - smo(c01(go)) - S.stand) * (1 - Math.exp(-dt / 0.35)); } }
+     /* (one jump after another is not a row of cuts: it is one quick turn of the lens, and the same hand holds it through) */
+     if (S.shot && on && on[2] === S.shot.C) { const e = HD.seen(S.shot.H) ? HD.eyes(S.shot.H, S.shot.e || (S.shot.e = {})).p : null; if (!e || e.distanceTo(S.shot.E) > 2.2) { tell(on[2], 'off'); S.shot = null; S.miss = on[2]; cut = true; S.whip = false; } }
+@@ -111,12 +131,18 @@
+     const X = S.shot, wants = O.focus || O.keep || O.place || S.kf > 0; let p = null; if (!X) S.all = [];
+     if (wants && !X) { if ((cut && S.headsAt !== t) || (!S.heads.length && t - S.headsAt > 1)) headsRead(t); p = subject(m, th, tw, step, whole); }
+     if (p) { const z = Math.max(0.25, p.q[2]); S.d = S.d == null || whole ? z : S.d + (z - S.d) * (1 - Math.exp(-step / 0.15)); } else if (whole) S.d = null;
++    /* A THING HELD UP BEFORE THE LENS (a telephone to be read, a card, a cup; nearer than a metre) is what the hand turns round then, and the nearer it is the less it drifts: six centimetres aside, which nobody sees in a room, carry a telephone at arm's length half out of a phone's picture. Asked at a cut and eight times a second */
++    if (X) S.nz = null; else if (S.kf > 0 || S.kh > 0) { if (whole || t < S.nzAt || t - S.nzAt > 0.12) { const back = whole || t < S.nzAt; S.nzAt = t; S.nz = HD.nearest(m, th, tw, t, back); } } S.nk = ease(S.nk, S.nz == null ? 1 : Math.max(0.15, Math.min(1, S.nz)), 0.4);
+ 
+     const R = { x: b.x, y: b.y, z: b.z, yaw: Math.atan2(b.bx, b.bz), pitch: Math.asin(Math.max(-1, Math.min(1, -b.by))), roll: 0 }, y0 = R.yaw, p0 = R.pitch; let fov = camera.fov;
+     /* THE ADDED PICTURE: from its own lens, those eyes where they should stand in it; a nod is followed late and in part, as the finale follows one */
+-    if (X) { const e = HD.eyes(X.H, X.e || (X.e = {})), nar = camera.aspect < 1, sz = Array.isArray(X.C.size) ? X.C.size[nar ? 0 : 1] : X.C.size || 0.3; R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch;
+-      fov = Math.max(8, Math.min(75, 2 * Math.atan(PLACE.FACE * X.H.tall / (2 * BARS * sz * Math.hypot(X.x - X.E.x, X.y - X.E.y, X.z - X.E.z))) * 180 / Math.PI)); const h2 = Math.tan(fov * Math.PI / 360), cy = Math.cos(X.yaw), sy = Math.sin(X.yaw), cp = Math.cos(X.pitch), sp = Math.sin(X.pitch), dx = e.p.x - X.x, dy = e.p.y - X.y, dz = e.p.z - X.z, z = Math.max(0.2, -(dx * sy * cp - dy * sp + dz * cy * cp)), x = dx * cy - dz * sy, up = dx * sy * sp + dy * cp + dz * cy * sp;
+-      const G = placeFace(X.pf, { id: 'cut' + S.n, t, sx: x / z, sy: up / z, z: z / X.H.tall, gx: e.f.x * cy - e.f.z * sy, one: true, stand: false, th: h2, asp: camera.aspect, narrow: nar, lift: 1, side: X.C.room }); if (G) { R.yaw -= G.turn * G.w; R.pitch += G.tip * G.w; } S.d = z; S.stand = 1; }
++    if (X) { const e = HD.eyes(X.H, X.e || (X.e = {})), nar = camera.aspect < 1; R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch;
++      fov = cutFov(X); const h2 = Math.tan(fov * Math.PI / 360), cy = Math.cos(X.yaw), sy = Math.sin(X.yaw), cp = Math.cos(X.pitch), sp = Math.sin(X.pitch), dx = e.p.x - X.x, dy = e.p.y - X.y, dz = e.p.z - X.z, z = Math.max(0.2, -(dx * sy * cp - dy * sp + dz * cy * cp)), x = dx * cy - dz * sy, up = dx * sy * sp + dy * cp + dz * cy * sp;
++      /* (he keeps his side of the picture, as far over as leaves his head whole however he turns; and a head that has gone further than a hand's breadth from there is followed, as a hand follows it, a third of a second late: a quick look is his own, and nobody wanders about in his own picture) */
++      const w2 = h2 * camera.aspect, gx = e.f.x * cy - e.f.z * sy, k1 = (T) => 1 - Math.exp(-step / T); X.g = X.eye ? X.g + (gx - X.g) * k1(0.35) : gx;
++      const g = Math.min(1, Math.abs(X.g)), u = X.H.tall / (z * w2), size = PLACE.FACE * u * camera.aspect / (2 * BARS), back = (X.g * X.sd < 0 ? 0.085 * g + Math.hypot(0.115 * g, 0.09 * Math.sqrt(1 - g * g)) : 0.1) * u, room = 0.9 - back + smo(c01((size - 0.36) / 0.08)) * (Math.max(0, 0.78 - 0.032 * u) - 0.9 + back), want = Math.sign(X.sd) * Math.min(Math.abs(X.sd), Math.max(-0.2, room)); X.at = X.eye ? X.at + (want - X.at) * k1(0.4) : want;
++      const G = placeFace(X.pf, { id: 'cut' + S.n, t, sx: x / z, sy: up / z, z: z / X.H.tall, gx, one: true, stand: false, th: h2, asp: camera.aspect, narrow: nar, lift: 1, side: X.at }); if (G) {
++        const most = (v, l) => v - l * Math.tanh(v / l), ex = Math.atan(x / z) - G.turn, ey = Math.atan(up / z) - G.tip, far = [most(ex - Math.atan(X.at * w2), Math.atan((nar ? 0.13 : 0.09) * w2)), most(ey - X.up0, Math.atan(0.09 * h2))], f = X.f || (X.f = [...far, ...far]), k = k1(0.13); for (const i of [0, 1]) { f[i] += (far[i] - f[i]) * k; f[i + 2] += (f[i] - f[i + 2]) * k; } R.yaw -= G.turn + f[2]; R.pitch += G.tip + f[3]; X.eye = [Math.tan(ex - f[2]) / w2, Math.tan(ey - f[3]) / h2]; } S.d = z; S.stand = 1; }
+     /* carried, not slid */
+     if (O.soft && !X) { const e = softStep(S.soft, w ? [b.x - w.x, b.y - w.y, b.z - w.z, turnTo(Math.atan2(w.bx, w.bz), y0), p0 - Math.asin(Math.max(-1, Math.min(1, -w.by)))] : [0, 0, 0, 0, 0], step, whole, SOFT.W / Math.max(0.2, typeof O.soft === 'number' ? O.soft : 1), [[0, 3, SOFT.EVEN[0]], [3, 5, SOFT.EVEN[1]]]);
+       const k = edge * smo(S.ev) * (1 - within(O.still, t, 0.5)) * (Array.isArray(O.soft) ? within(O.soft, t, 0.2) : 1), d = Math.hypot(e[0], e[1], e[2]), g = Math.hypot(e[3], e[4]), a = d > 1e-9 ? k * SOFT.PLACE * Math.tanh(d / SOFT.PLACE) / d : 0, q = g > 1e-9 ? k * SOFT.TURN * Math.tanh(g / SOFT.TURN) / g : 0;
+@@ -124,20 +150,21 @@
+     if (S.ks > 0 && !X) { const k = S.ks * stepK(S.v) * (1 - smo(c01((S.nods - 0.02) / 0.05))) * quiet * edge, l = Math.hypot(S.hx, S.hz) || 1; if (k > 1e-4) stepLay(R, S.ph, k, S.hx / l, S.hz / l); }
+     /* whose eyes stand where they should: turned there at once after a cut, else in about a second, and held where it is while the film says to be still */
+     if (!X) { const W = Array.isArray(O.place) ? O.place : null, held = within(O.still, t, 0.01) > 0.5; let q = [0, 0];
+-      if (O.place && p && (cut || !held)) { let most = W ? 0 : typeof O.place === 'number' ? O.place : PLACEMOST, k = W ? 0 : 1; for (const [a, z, n] of W || []) { const v = within([[a, z]], t, 0.4); if (v > k) { k = v; most = n || PLACEMOST; } } if (k > 0) q = placeOf(p, t, th, tw, m, most * Math.PI / 180).map(v => v * k); }
+-      const L = S.pl, far = Math.max(Math.abs(q[0] - L[2]) / (HOLD[0] * 2 * tw), Math.abs(q[1] - L[3]) / (HOLD[1] * 2 * th)); if (cut) { L[0] = L[2] = q[0]; L[1] = L[3] = q[1]; S.go = false; } else if (!held) { if (far > 1) S.go = true; else if (far < 0.25) S.go = false;
++      if (O.place && S.all.length && (cut || !held)) { let most = W ? 0 : typeof O.place === 'number' ? O.place : PLACEMOST, k = W ? 0 : 1; for (const [a, z, n] of W || []) { const v = within([[a, z]], t, 0.4); if (v > k) { k = v; most = n || PLACEMOST; } } if (k > 0) q = placeOf(th, tw, m, most * Math.PI / 180).map(v => v * k); }
++      const L = S.pl, far = Math.max(Math.abs(q[0] - L[2]) / (HOLD[0] * 2 * tw), Math.abs(q[1] - L[3]) / (HOLD[1] * 2 * th)); if (cut) { L[0] = L[2] = q[0]; L[1] = L[3] = q[1]; S.go = false; } else if (!held) { if (own > QUICK * step) { q = [L[2], L[3]]; S.go = false; }      // (faces passing in a quick turn of the film's ask for nothing; where the turn slows down onto somebody, it is brought in under the end of it)
++        else if (!q[0] && !q[1]) S.go = Math.abs(L[2]) + Math.abs(L[3]) > 1e-4; else if (far > 1) S.go = true; else if (far < 0.25) S.go = false;      // (nobody cut any more: back to the film's own aim)
+         const d = Math.hypot(q[0] - L[2], q[1] - L[3]), v = S.go && d > 1e-6 ? Math.min(1, (PACE * 2 * th * step + PAN * own) / d) : 0, k = 1 - Math.exp(-step / 0.4); for (const n of [0, 1]) { L[n + 2] += (q[n] - L[n + 2]) * v; L[n] += (L[n + 2] - L[n]) * k; } } const k = smo(S.ev) * edge; R.yaw -= L[0] * k; R.pitch += L[1] * k; }
+     /* a face turned back into the picture, before the hand is laid, so a sway never lets it out */
+     { let g = 0; if (p && O.keep) { const most = (typeof O.keep === 'number' ? O.keep : KEEPMOST) * Math.PI / 180, x = Math.tan(Math.atan(p.q[0] * tw) - S.pl[0]) / tw; g = most * Math.tanh(keepTurn(x, p.q[2], tw) / most) * (Array.isArray(O.keep) ? within(O.keep, t, 0.4) : 1); } S.keep = cut ? g : S.keep + (g - S.keep) * (1 - Math.exp(-step / 0.2)); R.yaw -= S.keep * smo(S.ev) * edge; }
+     const kh = handK(t, S.kh * (X && X.C.hand != null ? X.C.hand : 1), 0, c.dur, O.blows) * quiet;
+     /* (how far off what it holds is: taken slowly, so that nothing slips aside when it looks at somebody else) */
+-    { const d = S.d != null ? S.d : S.dp || 2; if (cut) S.dp = S.dq = d; else { const k = 1 - Math.exp(-step / 0.5); S.dq += (d - S.dq) * k; S.dp += (S.dq - S.dp) * k; } }
++    { if (S.d != null) S.da = S.d; else if (cut) S.da = 2; const d = Math.min(S.nz != null && S.d == null ? 9 : S.da, S.nz != null ? S.nz : 9); if (cut) S.dp = S.dq = d; else { const k = 1 - Math.exp(-step / 0.5); S.dq += (d - S.dq) * k; S.dp += (S.dq - S.dp) * k; } }
+     if (S.kf > 0 && !cut) S.flo += step * S.stand * S.kf * quiet * HAND.FLOAT * Math.min(3, S.dp);
+     if (kh > 1e-4 || S.flo > 0) {
+       const d = S.dp, cy = Math.cos(R.pitch), at = [R.x - Math.sin(R.yaw) * cy * d, R.y + Math.sin(R.pitch) * d, R.z - Math.cos(R.yaw) * cy * d];
+       if (kh > 1e-4) handLay(R, S.H, t, fov, kh, at, null);
+       /* (it never goes further than a hand's breadth: a shot that stands long comes to rest) */
+-      if (S.flo > 0) { const s = S.H.side * FLOATMOST * Math.tanh(S.flo / FLOATMOST) * edge, a0 = Math.atan2(R.x - at[0], R.z - at[2]), q0 = Math.atan2(at[1] - R.y, Math.hypot(at[0] - R.x, at[2] - R.z)); R.x += Math.cos(R.yaw) * s; R.z -= Math.sin(R.yaw) * s;
++      if (S.flo > 0) { const s = S.H.side * FLOATMOST * S.nk * Math.tanh(S.flo / FLOATMOST) * edge, a0 = Math.atan2(R.x - at[0], R.z - at[2]), q0 = Math.atan2(at[1] - R.y, Math.hypot(at[0] - R.x, at[2] - R.z)); R.x += Math.cos(R.yaw) * s; R.z -= Math.sin(R.yaw) * s;
+         R.yaw += turnTo(a0, Math.atan2(R.x - at[0], R.z - at[2])); R.pitch += Math.atan2(at[1] - R.y, Math.hypot(at[0] - R.x, at[2] - R.z)) - q0; }
+     }
+     const kb = S.kb * quiet * edge * (X ? 0.6 : 1); if (kb > 1e-4) breathLay(R, t, kb);
+@@ -150,7 +177,7 @@
+       let z = null; if (at === 'face') z = p || X ? S.d : null; else if (typeof at === 'number') z = at; else if (at != null) { const g = Array.isArray(at) ? at : K.head && K.head(at), h = g && g.isObject3D ? S.heads.find(q => HD.seen(q) && under(q.bone, g)) : null, q = g && put(h ? HD.eyes(h, h._e || (h._e = {})).p : spot(g), m, th, tw); z = q ? q[2] : null; }
+       const who = X ? X : at === 'face' ? S.who : JSON.stringify(at); if (z != null) { if (whole || S.foc == null) { S.d0 = S.d1 = z; S.rackT = -9; } else if (who !== S.foc) { S.d0 = S.d1; S.rackT = t; } S.foc = who; }
+       const to = z != null ? 1 : 0; S.pull = whole ? to : S.pull + Math.max(-step / 0.5, Math.min(step / 0.5, to - S.pull)); if (z != null) S.d1 = rackDist(S.d0, z, t - S.rackT); if (S.pull <= 0) S.foc = null;
+-      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: own && own.blur != null ? own.blur : O.blur, range: own && own.range, k: own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur } : null);
++      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: own && own.blur != null ? own.blur : O.blur, range: own && own.range, k: own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: true } : null);
+     } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
+ 
+     /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */
+@@ -159,10 +186,10 @@
+     if (X) Mr.makeRotationY(R.yaw).multiply(Mq.makeRotationX(R.pitch)).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z);
+     else { Mr.makeRotationAxis(ax.set(Math.cos(y0), 0, -Math.sin(y0)), dp).premultiply(Mq.makeRotationY(dy)); Mq.copy(camera.matrixWorld).setPosition(0, 0, 0); Mr.multiply(Mq).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z); }
+     if (fov !== camera.fov) { S.lens = camera.fov; PJ.copy(camera.projectionMatrix); PI.copy(camera.projectionMatrixInverse); camera.fov = fov; camera.updateProjectionMatrix(); }
+-    camera.matrixWorldAutoUpdate = false; camera.matrixWorld.copy(Mr); camera.matrixWorldInverse.copy(Mr).invert(); S.laid = true; N.lays++; if (X && K.cue) K.cue(X.C.on, 'draw'); return true;
++    camera.matrixWorldAutoUpdate = false; camera.matrixWorld.copy(Mr); camera.matrixWorldInverse.copy(Mr).invert(); lightsStay(); S.laid = true; N.lays++; if (X && K.cue) K.cue(X.C.on, 'draw'); return true;
+   }
+   /* taken off: the lens to the last bit as the film had it */
+-  function off() { if (!S.laid) return; camera.matrixWorldAutoUpdate = true; camera.matrixWorld.copy(M0); camera.matrixWorldInverse.copy(I0); if (S.lens != null) { camera.fov = S.lens; camera.projectionMatrix.copy(PJ); camera.projectionMatrixInverse.copy(PI); S.lens = null; } S.laid = false; }
++  function off() { if (!S.laid) return; for (const [o, a] of lights) o.matrixWorldAutoUpdate = a; lights.length = 0; camera.matrixWorldAutoUpdate = true; camera.matrixWorld.copy(M0); camera.matrixWorldInverse.copy(I0); if (S.lens != null) { camera.fov = S.lens; camera.projectionMatrix.copy(PJ); camera.projectionMatrixInverse.copy(PI); S.lens = null; } S.laid = false; }
+   /* a film's look, the same object each time it is asked for (the engine reads a new one as a new look) */
+   const looks = new Map();
+   function lookOf(L, name, t = 0) { const D = declOf(L, name); if (!D) return null; let O = D; for (const [a, o] of Array.isArray(D.at) ? D.at : []) if (t >= a && IS(o)) O = Object.assign({}, D, o); if (!(O.look || O.focus)) return null; const src = O.look || 'plain', key = typeof src === 'string' ? src : JSON.stringify(src); let o = looks.get(key); if (o === undefined) { o = lookFrom(src); looks.set(key, o); } return o; }
+@@ -170,6 +197,6 @@
+   /* (under the curtain) does any film ask whom it looks at: then everybody is read there */
+   const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
+   return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
+-    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: S.shot.C.on || null } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid }) };
++    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: S.shot.C.on || null, sd: +S.shot.sd.toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
+ }
+ export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };

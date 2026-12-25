@@ -1,0 +1,5 @@
+const core=require('/home/user/Encounters/node_modules/@gltf-transform/core');const {ALL_EXTENSIONS}=require('/home/user/Encounters/node_modules/@gltf-transform/extensions');
+let md; try { md=require('/home/user/Encounters/node_modules/meshoptimizer').MeshoptDecoder; } catch(e) {}
+(async()=>{ if (md) await md.ready; const io=new core.NodeIO().registerExtensions(ALL_EXTENSIONS); if (md) io.registerDependencies({'meshopt.decoder':md});
+for (const f of ['p55cherylh','p55zavh','p55clerk']) { const d=await io.read('/home/user/Encounters/assets/'+f+'.glb'); console.log('==',f);
+ for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) { const T=p.listTargets(), M=p.getMaterial(); console.log(m.getName().slice(0,24),'|',M&&M.getName(),'| points',p.getAttribute('POSITION').getCount(),'| attrs',p.listSemantics().join(' '),'| targets',T.length,T[0]?T[0].listSemantics().join('+'):'','| normal map',!!(M&&M.getNormalTexture()),'rough map',!!(M&&M.getMetallicRoughnessTexture()),'rough',M&&M.getRoughnessFactor()); } } })().catch(e=>console.log('ERR',e.message));

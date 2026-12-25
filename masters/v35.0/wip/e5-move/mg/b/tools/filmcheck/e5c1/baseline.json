@@ -1,0 +1,11 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-25T04:12:12.655Z",
+ "sha1": "8ae77bf9cb34dad036a42d7731928744ee998a28",
+ "faults": [
+
+ ],
+ "other": [
+  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+ ]
+}

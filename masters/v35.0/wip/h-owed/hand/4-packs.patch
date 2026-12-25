@@ -1,0 +1,53 @@
+diff --git a/build.py b/build.py
+index cb83d01..87ab7b9 100644
+--- a/build.py
++++ b/build.py
+@@ -244,7 +244,8 @@ def write_pack(stem, names, folder, ext, text=False):
+ def write_pack_bin(stem, names, folder, ext):
+     out = d / 'assets' / f'{stem}.bin'; key = 'pack|' + stem      # (written again only when one of its sounds has changed, come or gone)
+     now = hashlib.sha1(json.dumps([[n] + print_of(folder / f'{n}{ext}') for n in names]).encode()).hexdigest()
+-    if KEPT.get(key) == now and out.exists(): return out.stat().st_size
++    PACKED.append((out, names, folder, ext))
++    if out.exists() and KEPT.get(key) == [now, print_of(out)]: return out.stat().st_size      # (kept: the very file that was written with these sounds, by its own size, moment and number; never the memory alone, which a copy of the project had written for a pack of ITS own: below)
+     blobs, index, off = [], {}, 0
+     for n in names:
+         b = (folder / f'{n}{ext}').read_bytes()
+@@ -254,10 +255,20 @@ def write_pack_bin(stem, names, folder, ext):
+     idx = json.dumps(index, separators=(',', ':')).encode()
+     # a file of its own, put in the old one's place: written INTO the old one, it changed every kept build that shares the disk with it by a hard link (ENC_DISTLINK), under the old name
+     new = out.with_suffix('.new'); new.write_bytes(b'MZP1' + len(idx).to_bytes(4, 'little') + idx + b''.join(blobs)); os.replace(new, out)
+-    KEPT[key] = now
++    KEPT[key] = [now, print_of(out)]
+     return out.stat().st_size
+ 
+ 
++# WHAT A PACK HOLDS IS READ BACK FROM THE PACK ITSELF, and one that does not hold what it should stops the build. (24 Dec 2026: the finale's 28 newest sounds, every footstep and every breath between the lines, were in no pack on the live site from
++# build 186 on, with every check green: a copy of the project made with hard links shared this build's memory of what it had packed, but not the packs)
++PACKED = []
++def packs_hold():
++    for out, names, folder, ext in PACKED:
++        with open(out, 'rb') as f: h = f.read(8); ix = json.loads(f.read(int.from_bytes(h[4:8], 'little'))) if h[:4] == b'MZP1' else {}
++        bad = sorted(set(names) ^ set(ix)) + [n for n in names if n in ix and ix[n][1] != (folder / f'{n}{ext}').stat().st_size]
++        assert not bad, f'{out.name} does not hold what it should ({len(bad)}): {", ".join(bad[:40])}'
++
++
+ # the embedded single-file build keeps ONE pack of every mp3: it is the
+ # offline fallback, it has no download to save, and mp3 is the encoding every
+ # browser can decode.
+@@ -277,6 +288,7 @@ for _k in sorted(PACK_OF):
+     _m = write_pack(f'audiopack_{_k}', PACK_OF[_k], audio_dir, '.mp3') // 1024
+     _o = write_pack(f'opuspack_{_k}', PACK_OF[_k], opus_dir, '.ogg') // 1024
+     print(f'    {_k}: {len(PACK_OF[_k])} sounds ({_m} KB mp3 / {_o} KB opus)')
++packs_hold()
+ 
+ # every heavy file the game can ask for: key -> (source file, wanted, preload)
+ # `preload` means "start it before the engine has even parsed" — true for the
+@@ -1697,7 +1709,7 @@ if _udecls:
+ (dist / '_headers').write_text(
+     '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+ 
+-KEPT_AT.parent.mkdir(parents=True, exist_ok=True); KEPT_AT.write_text(json.dumps(KEPT))
++KEPT_AT.parent.mkdir(parents=True, exist_ok=True); _kept = KEPT_AT.with_suffix('.new'); _kept.write_text(json.dumps(KEPT)); os.replace(_kept, KEPT_AT)      # (a file of its own: written INTO the old one it changed the memory of every copy of the project that shares it by a hard link)
+ 
+ zip_path = d / f'masterz-encounters-v{VERSION}.zip'
+ zip_path.unlink(missing_ok=True)

@@ -1,0 +1,35 @@
+--- a/src/chapters/ch1.js
++++ b/src/chapters/ch1.js
+@@ -1882,6 +1882,14 @@
+     c.endFade = 1;
+   }
+ 
++/* (v35.0) His own hand comes down, out of the picture, as he stops walking. It is the hand that swings in play: a scene that gave it nothing to do left it standing in the lens, one
++   still thing, to the end, over whoever was speaking. (Its place is given back unseen; the engine gives its switch back when the scene is over.) */
++function handDown(api, t0, t1) {
++  const { tr, step, smoothK, armR } = api, y = armR.position.y;
++  tr(t0, t1, k => { armR.position.y = y - 0.42 * k; }, smoothK);
++  step(t1, () => { armR.visible = false; });
++  tr(t1 + 0.05, t1 + 0.1, k => { armR.position.y = y - 0.42 * (1 - k); });
++}
+ function scKick(c, s, api) {                         /* B — the burner goes over */
+   const { tr, step, sfx, fade, camTo, yawTo, pitchTo, bob, ghostGlide,
+           ghostFacePlayer, faceFrom, rawK, stage, camera, ghost, ghostLight,
+@@ -1891,7 +1899,7 @@
+ 
+     camTo(0, 0.8, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, P);
+     yawTo(0, 0.8, s.yawRot, faceDrum);
+-    pitchTo(0, 0.8, s.pitchX, -0.14);
++    pitchTo(0, 0.8, s.pitchX, -0.14); handDown(api, 0.1, 0.8);
+     // she may already be stood right here from normal play — the scene owns
+     // her now, and she is not part of this shot until the drum has gone over
+     step(0, () => { ghostOpacity(0); });
+@@ -1970,7 +1978,7 @@
+ 
+     camTo(0, 0.9, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, P);
+     yawTo(0, 0.9, s.yawRot, faceShrine);
+-    pitchTo(0, 0.9, s.pitchX, -0.16);
++    pitchTo(0, 0.9, s.pitchX, -0.16); handDown(api, 0.1, 0.9);
+ 
+     // one long beat on the offerings: seen, considered, left alone
+     camTo(1.0, 2.4, P, { x: P.x, y: 1.62, z: P.z - 0.35 });

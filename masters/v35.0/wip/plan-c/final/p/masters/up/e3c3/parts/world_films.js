@@ -1,0 +1,533 @@
+    /* ================================================== THE FILM'S POCKET
+       Context only (Chad: "The opening film should not already have him
+       trancing. It should only set the stage and context for what is about to
+       happen."). One set out past the far plane from both worlds, under its
+       own painted sky: Golden Mile Complex across Beach Road in the morning.
+       (v21.2, Chad: "it is buddha day, meaning uposatha day, not actual vesak
+       day. There is no need to start the intro cutscene at the chinese
+       buddhist temple. Start at the outside of the mall complex instead" —
+       the temple gate at dawn, its bunting, lanterns and people in white, is
+       gone, and the film opens on the mall.) The corridor and the shop's door
+       are World A's own. Drawn only while the film runs. */
+    const FM = { x: 300, z: 240 };
+    /* the pocket's light, swapped in by the film's first step (a whole preset: kit.daylight lays it over the
+       chapter's own noon). Nothing out here casts a shadow, so the key is free to come from the painted sun */
+    const FILM_MORN = {
+      stops: [[0.00, '#2a5aac'], [0.50, '#5a8ed0'], [1.00, '#d6e4ee']],
+      bg: 0xd6e4ee, fog: [0xd2dee8, 0.005],
+      hemi: [0xeaf2ff, 0x5a5048, 1.0], key: [0xfff0d8, 1.15, -6, 10, 9], fill: [0xc8dcff, 0.38],
+      stars: 0, moon: 0, sun: 0, clouds: 0,
+      vmHemi: [0xeaf2ff, 0x5a5048, 0.95], vmKey: [0xfff0d8, 0.8] };
+    const filmG = new THREE.Group(); filmG.visible = false; world.add(filmG);
+    const fBasic = (o) => { const m = new THREE.MeshBasicMaterial(o); owned.push({ dispose: () => m.dispose() }); return m; };
+    const fStd = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.85, ...o }); owned.push({ dispose: () => m.dispose() }); return m; };
+    const matWhiteF = fStd({ color: 0xece6da, roughness: 0.9 }), matGreenF = fStd({ color: 0x2c6a4a, roughness: 0.45 });
+    const matIronF = fStd({ color: 0x1e2a24, roughness: 0.6, metalness: 0.3 }), matConcF = fStd({ color: 0xb4aea2, roughness: 0.92 });
+
+
+    /* ---- GOLDEN MILE COMPLEX across Beach Road, in the morning (v21.2: Chad names the mall, and the film opens
+       here, outside it). The real building — 1973, Design Partnership — is a sixteen-storey slab on a three-storey
+       podium of shops, Singapore's "Little Thailand", where the coaches leave for Hat Yai; its long face STEPS BACK
+       a floor at a time, every floor a terrace open to the sky, so that from its end the whole slab leans like a
+       typewriter's keys, two solid end walls holding it up. Weathered cream concrete, dark glass behind the
+       terraces, planters and air-conditioners on them, the name over the podium, Thai signs under it. Every floor
+       of the tower is the same piece, so each part is ONE instanced mesh — a draw a part, not a draw a floor. */
+    const MALLX = new THREE.Group(); MALLX.position.set(FM.x, 0, FM.z); filmG.add(MALLX);
+    /* v21.19 · the bus he comes in on: the day bus, his row (the right-hand side, its −z, a row behind the middle door)
+       kept empty of the passengers the builder seats. He rides INSIDE it, so its glass is drawn from both sides (from
+       within, a one-sided pane is no pane at all — the first photographs read as standing in the road) */
+    const mallBusG = makeBus(MALLX, true, s => Math.abs(s.x - 0.64) < 0.4 && s.z < 0);
+    { const gm = mallBusG.userData.glass; if (gm) { gm.side = THREE.DoubleSide; gm.needsUpdate = true; } }
+    /* where it is at the film's time t: westbound in the kerb lane at 9 m/s, braking at 1.6 m/s² to stand at the stop
+       with its front door at the pole (x 13: the door 5.2 m ahead of its middle) at 7.0, its doors open; at 10.0 it
+       pulls away at 1.4 m/s² to 11 m/s. A function of t — a seek and a skip find it where it was */
+    const RIDE = { at: 13.0, z: 15.68, v0: 9.0, a: 1.6, stop: 7.0, go: 10.0, ag: 1.4, vmax: 11.0 };
+    /* the zebra's HOLD: from when he comes to its kerb to when he is across; a waiting car's middle stands `line`
+       from the zebra's middle (its stripes reach 1.7 m, then a 1.5 m gap, then half a car), the next `gap` behind.
+       (v21.20: across = the cut that puts him on the far kerb, 18.2, and the cars go a beat after it, as the lens
+       starts to rise — 25.6 when he walked all of it. Every car that waits has stopped before it goes: the last to
+       stop, second in its lane's queue, stops at 18.74; a car that would stop after 18.9 drives on) */
+    const ZEB = { line: 5.35, gap: 6.25, h0: 12.0, h1: 18.9 }, CAR_A = 3.0;
+    function carX(c, t) {
+      if (c.wait === null) return c.x0 + c.dir * c.v * t;
+      const db = c.v * c.v / (2 * CAR_A), tb = c.v / CAR_A;
+      const t1 = (c.wait - c.dir * db - c.x0) / (c.dir * c.v);          // its braking begins
+      if (t < t1) return c.x0 + c.dir * c.v * t;
+      if (t < t1 + tb) { const u = t - t1; return c.wait - c.dir * db + c.dir * (c.v * u - 0.5 * CAR_A * u * u); }
+      if (t < c.go) return c.wait;
+      const u = t - c.go; return c.wait + c.dir * (u < tb ? 0.5 * CAR_A * u * u : 0.5 * CAR_A * tb * tb + c.v * (u - tb));
+    }
+    function busRideX(t) {
+      const R = RIDE, db = R.v0 * R.v0 / (2 * R.a), tb = R.stop - R.v0 / R.a;
+      if (t < tb) return R.at + db + R.v0 * (tb - t);
+      if (t < R.stop) return R.at + 0.5 * R.a * (R.stop - t) ** 2;
+      if (t < R.go) return R.at;
+      const u = t - R.go, tv = R.vmax / R.ag;
+      return R.at - (u < tv ? 0.5 * R.ag * u * u : 0.5 * R.ag * tv * tv + R.vmax * (u - tv));
+    }
+    /* (v21.3, Chad: "just show the bottom 2 rows of shopfronts will do, instead of the current 3 rows. Then move the
+       golden mile complex signboard lower after removing the third row" — the podium is two rows of shops, 8.9 m
+       where it was 13.2, and the sign, the slab and its roof all stand on it, so they come down with it) */
+    const GM = { x0: -64, x1: 30, pod: 8.9, fh: 3.4, floors: 13, step: 1.45, z0: -3.0, depth: 15 };
+    GM.len = GM.x1 - GM.x0; GM.cx = (GM.x0 + GM.x1) / 2;
+    const gmZ = (i) => GM.z0 - i * GM.step;            // floor i's front edge, where its terrace's parapet stands
+    { const sky = new THREE.Mesh(new THREE.SphereGeometry(118, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2 + 0.22), fBasic({ map: tex(makeMorningSky(THREE, cnv)), side: THREE.BackSide, depthWrite: false, fog: false }));
+      sky.position.set(0, -6, 0); sky.renderOrder = -1; MALLX.add(sky);
+      /* v21.15 · BEACH ROAD (CP6, N7 — Chad: "the exterior of golden mile complex, the surrounding areas and road and
+         the hdb behind are too sparse and have too much empty spaces, they need to be much more detailed and properly
+         built with more effort"). Photographed first, on both screens: the road was one plane of the NIGHT street's
+         asphalt — black under a morning sun, and on a phone the biggest thing in the frame — with a centre line and a
+         zebra laid ALONG the road instead of across it; west of the mall the road and both pavements stopped at x −80
+         in the sky's lower half. The road runs to the haze both ways now, in a sunlit asphalt, on paved pavements (the
+         far one wide enough for the bus stop and its people); everything ON it is the block below the coach */
+      const BR = { x0: -215, x1: 95 }; BR.len = BR.x1 - BR.x0; BR.cx = (BR.x0 + BR.x1) / 2;
+      const asT = tex(makeDayAsphalt(THREE, cnv)); asT.wrapS = asT.wrapT = THREE.RepeatWrapping; asT.repeat.set(BR.len / 9, 12 / 9);
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(BR.len, 12), fStd({ map: asT, roughness: 0.94 })); road.rotation.x = -Math.PI / 2; road.position.set(BR.cx, 0, 11); MALLX.add(road);
+      { const pvT = tex(makePavers(THREE, cnv));
+        const pvM = (w) => { const t = pvT.clone(); t.needsUpdate = true; madeTex.push(t); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(BR.len / 2.4, w / 2.4); return fStd({ map: t, roughness: 0.9 }); };
+        const pv = new THREE.Mesh(new THREE.PlaneGeometry(BR.len, 5), pvM(5)); pv.rotation.x = -Math.PI / 2; pv.position.set(BR.cx, 0.012, 2.5); MALLX.add(pv);
+        const pv2 = new THREE.Mesh(new THREE.PlaneGeometry(BR.len, 8), pvM(8)); pv2.rotation.x = -Math.PI / 2; pv2.position.set(BR.cx, 0.012, 21); MALLX.add(pv2);
+        /* and the ground the buildings stand on, past the pavements both ways — it was the sky's lower half */
+        const gr = new THREE.Mesh(new THREE.PlaneGeometry(440, 320), fStd({ color: 0x8c877c, roughness: 0.95 })); gr.rotation.x = -Math.PI / 2; gr.position.set(-40, -0.03, -60); MALLX.add(gr); }
+      for (const z of [5.0, 17.0]) box(BR.len, 0.14, 0.2, BR.cx, 0.07, z, matConcF, MALLX, false);
+      /* THE PODIUM: three floors of shops, a row of Thai signs a floor, the covered way along the front; its roof a
+         terrace the tower stands back from */
+      const podM = fStd({ color: 0xc9bfa8, roughness: 0.93 });                // the cream concrete, weathered
+      /* (v21.19: the walk over the zebra ends at the podium's ground floor, and the seven bays it and the crane's first
+         seconds see are SHOPS now — the corridor's own builder, shopRow: a recess behind its glass front, its lightbox,
+         what it sells, two at lunch in the kitchen. They keep the painted front's own pitch (ten shops a tile of its
+         texture), so the painted shops carry on either side from a shop's edge; the podium's mass stands 2.5 m back
+         behind the built ones, with a pier between each pair. The walk ended on a flat painting of a shop: on a phone,
+         nose to it, the whole picture) */
+      const PB = { w: (GM.len - 1.4) / (GM.len / 46) / 10, n: 7 }; PB.x1 = PB.w * PB.n / 2; PB.x0 = -PB.x1;
+      box(GM.len, GM.pod - 3.6, 30, GM.cx, 3.6 + (GM.pod - 3.6) / 2, -15.05, podM, MALLX, false);              // over the shops
+      box(PB.x0 - GM.x0, 3.6, 30, (GM.x0 + PB.x0) / 2, 1.8, -15.05, podM, MALLX, false);                         // the ground floor, west
+      box(GM.x1 - PB.x1, 3.6, 30, (PB.x1 + GM.x1) / 2, 1.8, -15.05, podM, MALLX, false);                         // and east
+      box(PB.x1 - PB.x0, 3.6, 27.5, 0, 1.8, -2.55 - 13.75, podM, MALLX, false);                                  // behind the built shops
+      shopRow(MALLX, ['tickets', 'money', 'food', 'grocery', 'travel', 'snack', 'massage']
+        .map((kind, i) => ({ x: PB.x0 + PB.w * (i + 0.5), z: 0, ry: 0, kind, seed: 2190 + i })), { fascia: 0xcfc5ae });
+      for (let i = 0; i <= PB.n; i++) box(PB.w - 3.88, 3.6, 0.5, PB.x0 + PB.w * i, 1.8, -0.2, podM, MALLX, false);   // the piers
+      seatDiners();
+      /* (v21.15: the podium's east end, 30 m of blank wall in the opening's first frames, has its shops too, and a
+         coach company's painted sign over them) */
+      [[0, 4.6], [4.6, 4.3]].forEach(([y0, h], i) => {
+        const t = tex(makeMallFront(THREE, cnv, 2 + i)); t.wrapS = THREE.RepeatWrapping; t.repeat.set(28 / 46, 1);
+        plane(28, h - 0.3, fBasic({ map: t }), GM.x1 + 0.02, y0 + (h - 0.3) / 2, -15.05, Math.PI / 2, MALLX);
+        box(0.5, 0.3, 28.6, GM.x1 + 0.2, y0 + h - 0.15, -15.05, matWhiteF, MALLX, false);
+      });
+      [[0, 4.6], [4.6, 4.3]].forEach(([y0, h], i) => {
+        const a0 = GM.cx - (GM.len - 1.4) / 2, b1 = GM.cx + (GM.len - 1.4) / 2;
+        for (const [a, b] of (i ? [[a0, b1]] : [[a0, PB.x0], [PB.x1, b1]])) {      // (the ground floor's either side of the built shops)
+          const t = tex(makeMallFront(THREE, cnv, i)); t.wrapS = THREE.RepeatWrapping; t.repeat.set((b - a) / (PB.w * 10), 1);   // a shop every 4.5 m
+          if (!i && b === PB.x0) t.offset.x = Math.ceil(t.repeat.x * 10 - 1e-6) / 10 - t.repeat.x;   // (its east end on a shop's edge)
+          plane(b - a, h - 0.3, fBasic({ map: t }), (a + b) / 2, y0 + (h - 0.3) / 2, 0.01, 0, MALLX);
+        }
+        box(GM.len, 0.3, 0.5, GM.cx, y0 + h - 0.15, 0.2, matWhiteF, MALLX, false);
+      });
+      box(GM.len, 1.1, 0.4, GM.cx, GM.pod + 0.55, -0.2, podM, MALLX, false);  // the podium roof's parapet
+      /* the name over the podium, on a dark board standing on its roof's edge: in English, and in Chinese (黄金大厦)
+         under it. Two lines, 18 m, so the whole of it is in a phone's frame at the end of the shot — a phone sees a
+         third of a desktop's width, and the first board (one line, 32 m) ran off both sides of it */
+      box(18.6, 4.7, 0.3, 14, GM.pod + 1.1 + 2.35, -0.12, fStd({ color: 0x3a2b20, roughness: 0.7 }), MALLX, false);
+      plane(18, 4.4, fBasic({ map: tex(makeGMCName(THREE, cnv)), transparent: true }), 14, GM.pod + 1.1 + 2.35, 0.05, 0, MALLX);
+      // the covered way along the front: a canopy on columns
+      box(GM.len, 0.18, 3.2, GM.cx, 3.7, 1.7, matWhiteF, MALLX, false);
+      /* (v21.19: its underside, a ceiling with a fluorescent tube every 2.75 m — from the street it was the canopy's
+         unlit bottom face, a dark brown band over the top third of the walk's last frames on a phone) */
+      { const sof = new THREE.Mesh(new THREE.PlaneGeometry(GM.len, 3.2), fStd({ color: 0xd8d2c4, emissive: 0x5c584e, roughness: 0.9 }));
+        sof.rotation.x = Math.PI / 2; sof.position.set(GM.cx, 3.605, 1.7); MALLX.add(sof);
+        const tubeG = new THREE.PlaneGeometry(1.2, 0.07); owned.push({ dispose: () => tubeG.dispose() });
+        const n = Math.floor((GM.len - 2) / 2.75), tubes = new THREE.InstancedMesh(tubeG, fBasic({ color: 0xf4f7f8 }), n), m4 = new THREE.Matrix4();
+        for (let k = 0; k < n; k++) { m4.makeRotationX(Math.PI / 2).setPosition(GM.x0 + 1.4 + k * 2.75, 3.6, 1.9); tubes.setMatrixAt(k, m4); }
+        tubes.computeBoundingSphere(); MALLX.add(tubes); }
+      for (let x = GM.x0 + 0.75; x < GM.x1; x += 5.5) box(0.4, 3.7, 0.4, x, 1.85, 3.1, matWhiteF, MALLX, false);   // (v21.19: a span centred on the zebra's line — a column stood on it, in the walk's last frames)
+
+      /* THE STEPPED SLAB: thirteen floors over the podium, each 1.45 m back from the one below — so each floor's
+         front strip is a terrace open to the sky, behind a parapet, with the floor's glass set back behind it — 15 m
+         deep throughout, so the whole slab leans back as it climbs, and an end wall at each end that shows it */
+      const N = GM.floors, M = new THREE.Matrix4();
+      const inst = (geo, mat, n, at) => {
+        const I = new THREE.InstancedMesh(geo, mat, n); owned.push({ dispose: () => geo.dispose() });
+        for (let k = 0; k < n; k++) { const p = at(k); M.makeTranslation(p[0], p[1], p[2]); I.setMatrixAt(k, M); }
+        I.castShadow = false; I.receiveShadow = false; I.computeBoundingSphere(); MALLX.add(I); return I;
+      };
+      const coreD = GM.depth - GM.step;
+      // each floor's mass behind its glass, and the terrace slab in front of it
+      inst(new THREE.BoxGeometry(GM.len - 1.4, GM.fh, coreD), podM, N, k => [GM.cx, GM.pod + k * GM.fh + GM.fh / 2, gmZ(k) - GM.step - coreD / 2]);
+      inst(new THREE.BoxGeometry(GM.len - 1.4, 0.36, GM.step + 0.02), podM, N, k => [GM.cx, GM.pod + k * GM.fh + 0.18, gmZ(k) - GM.step / 2]);
+      // the terrace's parapet, a cream band — the line the eye reads the steps by
+      const parT = tex(makeGMCParapet(THREE, cnv)); parT.wrapS = THREE.RepeatWrapping; parT.repeat.set((GM.len - 1.4) / 8, 1);
+      const parM = fStd({ map: parT, roughness: 0.9 });
+      inst(new THREE.BoxGeometry(GM.len - 1.4, 1.05, 0.2), parM, N, k => [GM.cx, GM.pod + k * GM.fh + 0.36 + 0.52, gmZ(k) - 0.1]);
+      // the glass behind each terrace: two faces of windows and doors, alternate floors, so no two floors above each other match
+      for (const v of [0, 1]) {
+        const gt = tex(makeGMCGlass(THREE, cnv, v)); gt.wrapS = THREE.RepeatWrapping; gt.repeat.set((GM.len - 1.4) / 23, 1);
+        const n = Math.ceil((N - v) / 2);
+        inst(new THREE.PlaneGeometry(GM.len - 1.4, GM.fh - 0.36), fStd({ map: gt, roughness: 0.55 }), n,
+             k => { const f = v + 2 * k; return [GM.cx, GM.pod + f * GM.fh + 0.36 + (GM.fh - 0.36) / 2, gmZ(f) - GM.step + 0.01]; });
+      }
+      // the two end walls, a floor at a time — their stepped front edge is the building's profile
+      /* (v21.15: the end walls were one flat cream — on a phone, the biggest surface in the film's first frames; now
+         each floor's piece wears weathered concrete, its slab's drip line and the rain's streaks under it) */
+      const endM = fStd({ map: tex(makeGMCEndWall(THREE, cnv)), color: 0xd8ccb2, roughness: 0.95 });
+      inst(new THREE.BoxGeometry(0.7, GM.fh, GM.depth + 0.3), endM, N * 2,
+           k => { const f = k % N, x = k < N ? GM.x1 - 0.35 : GM.x0 + 0.35; return [x, GM.pod + f * GM.fh + GM.fh / 2, gmZ(f) + 0.3 - (GM.depth + 0.3) / 2]; });
+      // the roof: a parapet round the top floor, the lift and water-tank houses set back on it
+      box(GM.len, 1.0, 0.25, GM.cx, GM.pod + N * GM.fh + 0.5, gmZ(N - 1) - GM.step - 0.12, parM, MALLX, false);
+      for (const x of [-46, -14, 14]) box(7, 3.2, 6, x, GM.pod + N * GM.fh + 1.6, gmZ(N - 1) - GM.step - 7, endM, MALLX, false);
+      /* on the terraces: planters along the parapets with their plants grown up over the top and trailing down the
+         face, as the real building's are; an air-conditioner and a pot here and there (dealt from a fixed seed, so a
+         seek and a skip find the same terraces). The first pass sat the bushes behind the parapets, under their top:
+         from the street not one of them was seen */
+      { const R = rng(71), pl = [], bush = [], trail = [], ac = [], pot = [];
+        for (let f = 0; f < N; f++) for (let x = GM.x0 + 2.5; x < GM.x1 - 2; x += 3.1) {
+          const z = gmZ(f), y = GM.pod + f * GM.fh + 0.36, r = R();
+          if (r < 0.5) {
+            const px = x + R() * 0.6;
+            pl.push([px, y + 0.3, z - 0.45]);
+            for (let b = 0; b < 2 + ((R() * 2) | 0); b++) bush.push([px - 0.55 + R() * 1.1, y + 1.02 + R() * 0.3, z - 0.42 + R() * 0.12, 0.85 + R() * 0.5,
+                                                                     1.3 + R() * 0.6, 0.65 + R() * 0.3, 0.9 + R() * 0.3, R() * Math.PI, (R() * 3) | 0]);
+            if (R() < 0.4) trail.push([px - 0.3 + R() * 0.6, y + 0.72 - R() * 0.25, z + 0.03, 0.6 + R() * 0.7]);
+          }
+          else if (r < 0.66) ac.push([x + R() * 0.8, y + 0.3, z - GM.step + 0.32]);
+          else if (r < 0.76) pot.push([x + R() * 0.8, y + 0.34, z - 0.62]);
+        }
+        const Q = new THREE.Quaternion(), S3 = new THREE.Vector3(), V3 = new THREE.Vector3(), EU = new THREE.Euler();
+        /* as inst(), each with its own size (the 4th number) — and, for the bushes, a stretch along the parapet, a
+           squash, a turn and one of three greens, so a terrace of them reads as foliage spilling over, not as a row of
+           green dice (the first photograph of them on a phone) */
+        const GREENS = [new THREE.Color(0x4a7838), new THREE.Color(0x5e8a3e), new THREE.Color(0x3c6a34)];
+        const instS = (geo, mat, arr) => {
+          const I = new THREE.InstancedMesh(geo, mat, arr.length); owned.push({ dispose: () => geo.dispose() });
+          arr.forEach((p, k) => {
+            if (p.length > 4) { S3.set(p[3] * p[4], p[3] * p[5], p[3] * p[6]); Q.setFromEuler(EU.set(0, p[7], 0)); I.setColorAt(k, GREENS[p[8]]); }
+            else { S3.setScalar(p[3]); Q.identity(); }
+            M.compose(V3.set(p[0], p[1], p[2]), Q, S3); I.setMatrixAt(k, M);
+          });
+          I.castShadow = false; I.receiveShadow = false; I.computeBoundingSphere(); MALLX.add(I); return I;
+        };
+        inst(new THREE.BoxGeometry(1.5, 0.6, 0.5), fStd({ color: 0x7a6a58, roughness: 0.9 }), pl.length, k => pl[k]);
+        instS(new THREE.IcosahedronGeometry(0.4, 1), fStd({ color: 0xffffff, roughness: 0.85 }), bush);
+        // the trailing ones, down the parapet's face from its top
+        { const tg = new THREE.BoxGeometry(1.0, 0.7, 0.06); tg.translate(0, -0.35, 0);
+          instS(tg, fStd({ color: 0x3e6a30, roughness: 0.9 }), trail.map(t => [t[0], t[1] + 0.35, t[2], t[3]])); }
+        inst(new THREE.BoxGeometry(0.85, 0.6, 0.34), fStd({ color: 0xd9d6cf, roughness: 0.6 }), ac.length, k => ac[k]);
+        inst(new THREE.IcosahedronGeometry(0.3, 0), fStd({ color: 0x5d8a44, roughness: 0.85, flatShading: true }), pot.length, k => pot[k]);
+      }
+
+      // its neighbours: a plain office slab to the left and the estate's blocks behind, so it does not stand on its own
+      { const nt = tex(makeTowerFace(THREE, cnv)); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(3, 5);
+        box(30, 70, 22, -92, 35, -20, fStd({ map: nt, color: 0xc8c4bc, roughness: 0.85 }), MALLX, false); }
+      /* (the estate's hdb blocks: built with Beach Road below, at six places, merged — v21.15) */
+
+      // a tour coach in the bay at the kerb (the coaches to Hat Yai leave from here); the rain trees along the kerbs, kept out of his way
+      const coachA = makeCoach(MALLX, -18, 6.4);
+      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2 })), { seed: 33, tint: 0x8a9a7a, lowKeep: 0.7 }));
+      /* ================= v21.15 · BEACH ROAD, FURNISHED (CP6, N7). What a road in front of Golden Mile has on it.
+         THE MARKINGS: two lanes each way, dashed between them; a planted median with its edge lines; single yellow
+         along the mall's kerb and double yellow along the far one; the coach bay's box; the zebra laid ACROSS the
+         road (it lay along it), its zigzags on every lane edge of both approaches and amber beacons on black-and-white
+         poles at both kerbs and on the refuge; arrows in the lanes. THE FURNITURE: guard rails along both kerbs, open
+         at the zebra, the coach bay and the bus stop; drains and manholes; keep-left signs on the median's noses;
+         twin-armed lamps down the median; the bus stop behind him, built. THE TRAFFIC: a second coach in the bay, cars
+         both ways on the film's clock (`mallLife`), motorcycles at a lot. THE PEOPLE: two walking, a woman on her
+         suitcase by the coaches, an auntie on the bus stop's bench. Static pieces merged per material
+         (busMergeByMaterial), repeated ones instanced: the whole street is a few dozen draws. */
+      {
+        const L1 = 6.43, L2 = 9.28, L3 = 13.03, L4 = 15.68, MED0 = 10.7, MED1 = 11.7, MEDZ = 11.2, ZX = 1.7;
+        /* (none between x 15 and 33: from where the shot ends, the line to the mall's name crosses the median at x ≈ 24,
+           and a pole there stood through the sign on a phone — photographed) */
+        const LAMPS_MED = [-187, -155, -123, -91, -59, -27, 38, 70];
+        const R = rng(1515);
+        const white = fBasic({ color: 0xeeeee6 }), yellow = fBasic({ color: 0xe6c02a });
+        const flat = (w, d, mat, x, z, y, parent) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); parent.add(m); return m; };
+        const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V4 = new THREE.Vector3(), S4 = new THREE.Vector3(), E4 = new THREE.Euler();
+        const instAt = (geo, mat, list, parent = MALLX) => {          // each [x, y, z, ry, sx, sy, sz]
+          const I = new THREE.InstancedMesh(geo, mat, list.length); owned.push({ dispose: () => geo.dispose() });
+          list.forEach((p, k) => { Q4.setFromEuler(E4.set(0, p[3] || 0, 0)); S4.set(p[4] || 1, p[5] || 1, p[6] || 1); M4.compose(V4.set(p[0], p[1], p[2]), Q4, S4); I.setMatrixAt(k, M4); });
+          I.castShadow = false; I.receiveShadow = false; I.computeBoundingSphere(); parent.add(I); return I;
+        };
+        const merged = (g) => { busMergeByMaterial(THREE, g); g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); return g; };
+
+        // ---- the markings
+        { const mk = new THREE.Group(); MALLX.add(mk);
+          for (const z of [7.85, 14.35]) for (let x = BR.x0 + 3; x < BR.x1 - 3; x += 6) { if (Math.abs(x) < 15.5) continue; flat(2.6, 0.12, white, x, z, 0.014, mk); }
+          for (const z of [MED0 - 0.14, MED1 + 0.14]) flat(BR.len, 0.1, white, BR.cx, z, 0.014, mk);
+          flat(-44 - BR.x0, 0.1, yellow, (BR.x0 - 44) / 2, 5.17, 0.015, mk);              // single yellow, not along the coach bay
+          flat(BR.x1 + 5, 0.1, yellow, (BR.x1 - 5) / 2, 5.17, 0.015, mk);
+          for (const z of [16.83, 16.69]) flat(BR.len, 0.1, yellow, BR.cx, z, 0.015, mk);   // double yellow
+          flat(39, 0.14, white, -24.5, 7.72, 0.015, mk); for (const x of [-44, -5]) flat(0.14, 2.7, white, x, 6.37, 0.015, mk);   // the coach bay
+          for (const z of [5.55, 6.55, 7.55, 8.55, 9.55, 12.25, 13.25, 14.25, 15.25, 16.25]) flat(ZX * 2, 0.5, white, 0, z, 0.016, mk);   // the zebra
+          { const zt = tex(makeZigzag(THREE, cnv)); zt.wrapS = THREE.RepeatWrapping; zt.repeat.set(12, 1);
+            const zm = fBasic({ map: zt, transparent: true, depthWrite: false });
+            for (const z of [5.34, 7.85, MED0 - 0.16, MED1 + 0.16, 14.35, 16.52]) for (const sx of [-1, 1]) flat(12, 0.26, zm, sx * (ZX + 6.6), z, 0.017, mk); }
+          { const am = fBasic({ map: tex(makeRoadArrow(THREE, cnv)), transparent: true, depthWrite: false });
+            for (const [x, z, dir] of [[-26, L2, 1], [-62, L2, 1], [-62, L1, 1], [26, L3, -1], [26, L4, -1], [62, L3, -1], [62, L4, -1]]) {
+              const a = flat(4.2, 0.9, am, x, z, 0.017, mk); if (dir < 0) a.rotation.z = Math.PI; } }
+          merged(mk); }
+
+        // ---- the median: kerbed, planted, broken at the zebra for a refuge; keep-left signs on its noses
+        { const med = new THREE.Group(); MALLX.add(med);
+          const medM = fStd({ color: 0xd4cfc2, roughness: 0.9 }), soilM = fStd({ color: 0x4c4434, roughness: 1 });
+          for (const [a, b] of [[BR.x0, -ZX - 0.5], [ZX + 0.5, BR.x1]]) {
+            box(b - a, 0.16, MED1 - MED0, (a + b) / 2, 0.08, MEDZ, medM, med, false);
+            flat(b - a - 0.2, MED1 - MED0 - 0.24, soilM, (a + b) / 2, MEDZ, 0.163, med);
+          }
+          const kl = fStd({ map: tex(makeKeepLeft(THREE, cnv)), roughness: 0.6 }), back = fStd({ color: 0x5a5e62, roughness: 0.6 }), pole = fStd({ color: 0x8a8e92, roughness: 0.5, metalness: 0.4 });
+          for (const sx of [-1, 1]) {
+            const x = sx * (ZX + 0.75);
+            cyl(0.035, 0.035, 1.1, x, 0.71, MEDZ, pole, 8, med);
+            const s = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), kl); s.position.set(x, 1.2, MEDZ); s.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2; med.add(s);
+            const sb = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), back); sb.position.set(x - sx * 0.012, 1.2, MEDZ); sb.rotation.y = sx > 0 ? -Math.PI / 2 : Math.PI / 2; med.add(sb);
+          }
+          merged(med);
+          const sh = [];
+          for (let x = BR.x0 + 2; x < BR.x1 - 1; x += 0.9 + R() * 0.5) {
+            if (Math.abs(x) < ZX + 1.6) continue;
+            if (LAMPS_MED.some(lx => Math.abs(x - lx) < 0.75)) continue;
+            const s = 0.55 + R() * 0.4;
+            sh.push([x, 0.17 + s * 0.26, MEDZ + (R() - 0.5) * 0.24, R() * Math.PI, s * 1.35, s * 0.8, s * 0.95]);
+          }
+          const I = instAt(new THREE.IcosahedronGeometry(0.42, 1), fStd({ color: 0xffffff, roughness: 0.85 }), sh);
+          const GR = [0x4a7838, 0x5e8a3e, 0x3c6a34, 0x6a8e44].map(c => new THREE.Color(c));
+          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; }
+
+        // ---- the zebra's beacons: amber globes on black-and-white poles, both kerbs and the refuge
+        { const g = new THREE.Group(); MALLX.add(g);
+          const poleM = fStd({ map: tex(makeBeaconPole(THREE, cnv)), roughness: 0.6 }), globeM = fBasic({ color: 0xffb02a });
+          for (const [x, z, y0] of [[-ZX - 0.45, 4.6, 0], [ZX + 0.45, 4.6, 0], [-ZX - 0.45, 17.4, 0], [ZX + 0.45, 17.4, 0], [-ZX - 1.15, MEDZ, 0.16], [ZX + 1.15, MEDZ, 0.16]]) {
+            cyl(0.05, 0.055, 2.7, x, y0 + 1.35, z, poleM, 10, g);
+            const gl = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), globeM); gl.position.set(x, y0 + 2.86, z); g.add(gl);
+          }
+          merged(g); }
+
+        // ---- guard rails along both kerbs (open at the zebra, the coach bay, the motorcycle lot and the bus stop)
+        { const railM = fStd({ color: 0xa9adb0, roughness: 0.45, metalness: 0.5 }), g = new THREE.Group(); MALLX.add(g);
+          const posts = [];
+          const run = (a, b, z) => {
+            for (let x = a; x <= b + 0.01; x += 2.0) posts.push([x, 0.5, z]);
+            box(b - a, 0.05, 0.05, (a + b) / 2, 0.98, z, railM, g, false); box(b - a, 0.04, 0.04, (a + b) / 2, 0.55, z, railM, g, false);
+          };
+          for (const [a, b] of [[BR.x0 + 2, -46], [-3.4, -ZX - 0.75], [ZX + 0.75, 15.5], [29, BR.x1 - 2]]) run(a, b, 4.78);
+          for (const [a, b] of [[BR.x0 + 2, -ZX - 0.75], [ZX + 0.75, 7.0], [17.0, BR.x1 - 2]]) run(a, b, 17.22);
+          merged(g);
+          instAt(new THREE.BoxGeometry(0.06, 1.0, 0.06), railM, posts); }
+
+        // ---- drains along both kerbs, manholes in the lanes
+        { const gr = [];
+          for (let x = BR.x0 + 5; x < BR.x1 - 2; x += 11) { if (Math.abs(x) < 3) continue; gr.push([x, 0.016, 5.21]); gr.push([x + 4, 0.016, 16.79]); }
+          instAt(new THREE.PlaneGeometry(0.95, 0.32).rotateX(-Math.PI / 2), fStd({ map: tex(makeGrate(THREE, cnv)), roughness: 0.7, metalness: 0.3 }), gr);
+          instAt(new THREE.CircleGeometry(0.34, 20).rotateX(-Math.PI / 2), fStd({ map: tex(makeManhole(THREE, cnv)), roughness: 0.6, metalness: 0.3 }),
+                 [[-48, 0.016, L2 + 0.4], [-12, 0.016, L1 + 0.6], [9, 0.016, L3 - 0.3], [40, 0.016, L4 + 0.2], [-90, 0.016, L3], [72, 0.016, L2 - 0.4], [-130, 0.016, L4]]); }
+
+        // ---- twin-armed lamps down the median (grey poles, a head at the end of each arm, over the lanes)
+        { const g = new THREE.Group(); MALLX.add(g);
+          const poleM = fStd({ color: 0x8c9196, roughness: 0.45, metalness: 0.45 }), headM = fStd({ color: 0x5a5f64, roughness: 0.4, metalness: 0.5 }), lensM = fBasic({ color: 0xf2efe2 });
+          for (const x of LAMPS_MED) {
+            cyl(0.17, 0.2, 0.5, x, 0.41, MEDZ, poleM, 12, g);
+            cyl(0.09, 0.15, 9.2, x, 0.66 + 4.6, MEDZ, poleM, 12, g);
+            for (const s of [-1, 1]) {
+              const cv = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, 9.2, MEDZ), new THREE.Vector3(x, 9.95, MEDZ + s * 0.8), new THREE.Vector3(x, 9.78, MEDZ + s * 2.3));
+              g.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 10, 0.055, 6, false), poleM));
+              const h = box(0.36, 0.13, 0.8, x, 9.74, MEDZ + s * 2.6, headM, g, false); h.rotation.x = s * 0.06;
+              const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.66), lensM); ln.rotation.x = Math.PI / 2; ln.position.set(x, 9.668, MEDZ + s * 2.6); g.add(ln);
+            }
+          }
+          merged(g); }
+
+        // ---- the bus stop behind him (x 7.4 … 16.6 on the far pavement): a roof on posts, a glass back, a bench, a
+        //      lit poster at one end and the stop's own board on a pole at the other — it faces the road
+        const STOP = { x: 12, back: 20.6 };
+        { const g = new THREE.Group(); MALLX.add(g);
+          const roofM = fStd({ color: 0x3c4a50, roughness: 0.5, metalness: 0.3 }), postM = fStd({ color: 0x6c757c, roughness: 0.4, metalness: 0.5 });
+          const benchM = fStd({ color: 0x9aa3a8, roughness: 0.35, metalness: 0.6 }), bz = STOP.back;
+          box(7.6, 0.14, 2.6, STOP.x, 2.85, bz - 1.0, roofM, g, false);
+          box(7.6, 0.34, 0.08, STOP.x, 2.71, bz - 2.27, roofM, g, false);                    // the fascia, over the kerb side
+          for (const x of [8.6, 12, 15.4]) box(0.12, 2.8, 0.12, x, 1.4, bz, postM, g, false);
+          box(3.6, 0.07, 0.42, 11.2, 0.395, bz - 0.36, benchM, g, false);                    // the bench (its top 0.43 m up)
+          for (const x of [9.6, 12.8]) box(0.08, 0.36, 0.36, x, 0.18, bz - 0.36, postM, g, false);
+          box(1.4, 2.0, 0.22, 15.9, 1.15, bz - 0.5, postM, g, false);                        // the poster's case
+          const ad = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.8), fBasic({ map: tex(makeStopPoster(THREE, cnv)) })); ad.position.set(15.9, 1.15, bz - 0.62); ad.rotation.y = Math.PI; g.add(ad);
+          cyl(0.05, 0.05, 2.9, 7.4, 1.45, bz - 1.9, postM, 8, g);
+          const sb = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.0), fStd({ map: tex(makeStopBoard(THREE, cnv)), roughness: 0.5 })); sb.position.set(7.4, 2.25, bz - 1.86); sb.rotation.y = Math.PI; g.add(sb);
+          merged(g);
+          const gl = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 1.9), fStd({ color: 0xa8c4cc, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.32, depthWrite: false }));
+          gl.position.set(STOP.x, 1.25, bz + 0.02); gl.rotation.y = Math.PI; gl.renderOrder = 2; MALLX.add(gl); }
+
+        // ---- the podium's street front, closer (6.5): banners hung from the canopy's edge in every other bay — the
+        //      coaches north, the money changers, the Thai food, the amulets
+        { const g = new THREE.Group(); MALLX.add(g);
+          const BAN = [['#c8241a', '#fff2c0', 'HAT YAI', 'หาดใหญ่ · 08:00  21:00'], ['#1e4a8a', '#ffffff', 'BANGKOK', 'กรุงเทพฯ · DAILY'],
+                       ['#f2c12e', '#2a1a10', 'THAI FOOD', 'อาหารไทย'], ['#2a7a3a', '#fff6d8', 'MONEY CHANGER', 'แลกเงิน'],
+                       ['#7a1a1a', '#ffd870', 'AMULETS', 'พระเครื่อง'], ['#d8641a', '#fff6e0', 'COACH TICKETS', 'ตั๋วรถทัวร์']];
+          const mats = BAN.map(b => fBasic({ map: tex(makeCanopyBanner(THREE, cnv, b)) }));
+          let i = 0;
+          /* (v21.19: mid-span — the columns moved) */
+          for (let x = GM.x0 + 3.5; x < GM.x1 - 2; x += 11) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.62), mats[i++ % mats.length]); m.position.set(x, 3.2, 3.33); g.add(m); }
+          merged(g); }
+
+        // ---- the coach bay's second coach (a clone of the first: the same geometry and materials, no second set of
+        //      canvases) — a phone never sees this far west, so it goes there only
+        if (!LOW) { const c2 = coachA.clone(); c2.position.x = -34.5; MALLX.add(c2); seatPeople(c2, false, 1); }   // (v21.16: a clone carries the seats, not the people seated after it)
+
+        // ---- motorcycles at a lot by the near kerb, east of the zebra's zigzags (each built once, merged, cloned)
+        { const blk = fStd({ color: 0x18191b, roughness: 0.6 }), chr = fStd({ color: 0xb8bcc0, roughness: 0.3, metalness: 0.8 }), seat = fStd({ color: 0x201e1d, roughness: 0.8 });
+          const moto = (col) => {
+            const g = new THREE.Group(), body = fStd({ color: col, roughness: 0.35, metalness: 0.2 });
+            for (const x of [-0.64, 0.64]) {
+              const t = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.075, 8, 20), blk); t.position.set(x, 0.345, 0); g.add(t);
+              const h = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.08, 14), chr); h.rotation.x = Math.PI / 2; h.position.set(x, 0.345, 0); g.add(h);
+            }
+            box(0.95, 0.24, 0.26, -0.02, 0.6, 0, body, g, false);                            // the body
+            box(0.56, 0.1, 0.27, -0.2, 0.77, 0, seat, g, false);                             // the seat
+            box(0.22, 0.42, 0.3, 0.42, 0.78, 0, body, g, false);                             // the front shield
+            box(0.05, 0.05, 0.62, 0.5, 1.02, 0, chr, g, false);                              // the handlebar
+            const fk = box(0.05, 0.62, 0.05, 0.6, 0.62, 0, chr, g, false); fk.rotation.z = -0.38;   // the fork
+            box(0.12, 0.1, 0.16, 0.56, 0.98, 0, chr, g, false);                              // the headlamp
+            const ex = cyl(0.04, 0.05, 0.6, -0.45, 0.33, -0.16, chr, 8, g); ex.rotation.z = Math.PI / 2 - 0.12;   // the exhaust
+            box(0.36, 0.06, 0.2, 0.64, 0.66, 0, body, g, false);                              // the front mudguard
+            merged(g);
+            return g;
+          };
+          const cols = [0xb8261c, 0x1e3a6a, 0x2a2c30, 0xd8d8d2, 0x3a6a3a];
+          for (let i = 0; i < 5; i++) { const m = moto(cols[i]); m.position.set(17.8 + i * 2.0, 0, 5.85); m.rotation.y = -1.25; MALLX.add(m); } }
+
+        // ---- the traffic: cars both ways (the chapter's `cars`, as on the lorong), placed by the film's clock
+        parseOnce('cars').then(gl => {
+          if (!alive) return;
+          gl.scene.updateMatrixWorld(true);
+          const bodies = []; gl.scene.traverse(o => { if (o.isMesh) bodies.push(o); });
+          const geos = bodies.map(src => {
+            const geo = src.geometry.clone(); geo.applyMatrix4(src.matrixWorld); geo.computeBoundingBox();
+            let bb = geo.boundingBox;
+            if (bb.max.z - bb.min.z > bb.max.x - bb.min.x) { geo.rotateY(Math.PI / 2); geo.computeBoundingBox(); bb = geo.boundingBox; }
+            const s = 4.3 / (bb.max.x - bb.min.x);
+            geo.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); geo.scale(s, s, s);
+            geo.computeBoundingSphere(); owned.push({ dispose: () => geo.dispose() });
+            return { geo, mat: src.material };
+          });
+          /* v21.19 · [lane z, direction (+1 east), x at t 0, speed]: the near lane (L2) runs east, the far two west. The
+             film is now the bus in, off at the stop and over the zebra: a car that comes to the zebra while he is at it
+             or on it (ZEB.h0 – h1) WAITS — brakes to the line, or to a car's length and a gap behind the one ahead in
+             its lane — and pulls away when he is across, a car further back a beat later (carX). None passes his window
+             while the bus stands (the far lane's first is behind it then), and none is ON the zebra when he is */
+          const CARS_F = [[L2, 1, -60, 11], [L2, 1, -140, 10.5], [L2, 1, -170, 10.5], [L2, 1, -260, 11], [L2, 1, -380, 11],
+                          [L3, -1, 120, 10.5], [L3, -1, 160, 10.5], [L3, -1, 190, 10.5], [L3, -1, 330, 11],
+                          [L4, -1, 215, 11], [L4, -1, 400, 11]];
+          const queued = new Map();
+          CARS_F.map(([z, dir, x0, v]) => ({ z, dir, x0, v, tl: (-dir * ZEB.line - x0) / (dir * v) }))
+            .sort((a, b) => a.tl - b.tl)
+            .forEach(c => {
+              c.wait = null; c.go = 0;
+              if (c.tl >= ZEB.h0 - 0.5 && c.tl <= ZEB.h1) {
+                const k = queued.get(c.z) || 0; queued.set(c.z, k + 1);
+                c.wait = -c.dir * ZEB.line - c.dir * k * ZEB.gap; c.go = ZEB.h1 + 0.7 * k;
+              }
+              const k = mallCars.length % geos.length, car = new THREE.Mesh(geos[k].geo, geos[k].mat);
+              /* (the pack's cars face their LOCAL −x once laid along x — photographed: at 0 a car on the +x lane drove
+                 backwards past its own arrow — so a car going east turns a half turn and one going west keeps 0) */
+              car.rotation.y = c.dir > 0 ? Math.PI : 0; car.position.set(c.x0, 0.0, c.z); car.visible = false; car.castShadow = false; car.receiveShadow = false;
+              MALLX.add(car); mallCars.push({ car, x0: c.x0, dir: c.dir, v: c.v, wait: c.wait, go: c.go, lo: BR.x0 + 4, hi: BR.x1 - 4 });
+            });
+        }).catch(e => { if (ctx.loadFail) ctx.loadFail('cars', e); else console.warn('e3c3: the film\'s cars did not load', e); });
+
+        // ---- the people: two walking (on the film's clock), a woman on her suitcase by the coaches, an auntie at the stop
+        const noCast = (r) => r.model.traverse(o => { if (o.isMesh) o.castShadow = false; });
+        /* (their take runs at the rate their glide asks of it — the stride the take is drawn with — so no foot skates) */
+        mallWalkers.push({ r: mkRig('botak', { parent: MALLX, x: 1.5, z: 4.15, ry: Math.PI / 2, height: 1.72, idle: 'Walking', rate: 1.25 / (WALK_NAT * 1.72), then: noCast }), x0: 1.5, z: 4.15, v: 1.25 });
+        mallWalkers.push({ r: mkRig('staffman', { parent: MALLX, x: 21, z: 21.4, ry: -Math.PI / 2, height: 1.73, idle: 'Walking', rate: 1.3 / (WALK_NAT * 1.73), then: noCast }), x0: 21, z: 21.4, v: -1.3 });
+        const SEATS_F = [{ key: 'sitwoman', x: -26.0, z: 4.0, ry: 0, o: { height: 1.2, idle: WIFE_SIT }, seat: 'case' },
+                         { key: 'sitclap', x: 11.0, z: STOP.back - 0.36, ry: Math.PI, o: { height: 1.22, idle: SIT_W, at: 0.0, sizeAt: 0.15 }, seat: 'bench' }];
+        for (const S of SEATS_F) {
+          mallSitters.push(mkRig(S.key, { parent: MALLX, x: S.x, z: S.z, ry: S.ry, ...S.o,
+            then: (r) => {
+              noCast(r);
+              if (!r.hips) return;
+              r.hips.getWorldPosition(_v); MALLX.worldToLocal(_v);
+              r.group.position.x += S.x - _v.x; r.group.position.z += S.z - _v.z;
+              /* the seat under his hips: the bench is built (0.43 m, so he settles); a suitcase is built to his height, as
+                 mkRig's stool is (its top 0.1 m under the hips), with a second standing beside it */
+              if (S.seat === 'bench') { r.group.position.y += 0.43 - (_v.y - 0.1); return; }
+              const top = Math.max(0.3, _v.y - 0.1), cm = fStd({ color: 0x8a1c2a, roughness: 0.4 }), hm = fStd({ color: 0x1c1c1e, roughness: 0.5 });
+              const cs = new THREE.Group(); cs.position.set(S.x, 0, S.z); MALLX.add(cs);
+              box(0.62, top, 0.34, 0, top / 2, -0.02, cm, cs, false); box(0.3, 0.035, 0.05, 0, top + 0.017, -0.02, hm, cs, false);
+              box(0.42, 0.62, 0.24, 0.62, 0.31, 0.1, fStd({ color: 0x2a4a7a, roughness: 0.45 }), cs, false);   // a second, standing
+              cyl(0.012, 0.012, 0.36, 0.62, 0.8, 0.1, hm, 6, cs);
+              for (const o of cs.children) o.castShadow = false;
+            } }));
+        }
+
+        // ---- THE NEIGHBOURS. West of the mall, along its side of the road: a podium under the office slab that
+        //      stood alone, a 1980s block, a row of shophouses, a far slab in the haze. Across the road (the left of
+        //      the frame on a wide screen): a hotel slab, shophouses, a block of flats, an office. East (the right of the
+        //      frame as the film opens): Golden Mile Tower on its podium, a car park, the estate.
+        { const bld = new THREE.Group(); MALLX.add(bld);
+          const face = (t, rx, ry) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+          const fB = (w, h, d, x, y, z, map, rx, ry, col = 0xffffff) => box(w, h, d, x, y, z, fStd({ map: face(tex(map), rx, ry), color: col, roughness: 0.85 }), bld, false);
+          const plain = fStd({ color: 0xb4ab98, roughness: 0.92 }), roofM = fStd({ color: 0x8e887c, roughness: 0.95 });
+          /* a podium's street face: its rows of shops and a band over each (a box textured all round put one shop's
+             sign 24 m long down its side — photographed) */
+          /* (a row's signs run (3i + 4·floor) mod 10, so floors five apart are the SAME row — Golden Mile Tower's two
+             rows were 0 and 5 and read as one row twice; a row may also start half a strip along, `sh`) */
+          const podF = (w, x, z, rows) => rows.forEach(([y0, h, fl, sh = 0]) => {
+            const t = tex(makeMallFront(THREE, cnv, fl)); t.wrapS = THREE.RepeatWrapping; t.repeat.set(w / 46, 1); t.offset.x = sh;
+            plane(w - 0.6, h - 0.3, fBasic({ map: t }), x, y0 + (h - 0.3) / 2, z + 0.02, 0, bld);
+            box(w, 0.3, 0.5, x, y0 + h - 0.15, z + 0.2, matWhiteF, bld, false);
+          });
+          // west, the mall's side
+          box(30, 9, 8, -92, 4.5, -5, plain, bld, false); podF(30, -92, -1, [[0, 4.6, 1], [4.6, 4.3, 4]]);   // the slab's podium
+          box(30.4, 0.6, 8.4, -92, 9.3, -5, plain, bld, false);
+          fB(22, 21, 18, -125, 10.5, -10, makeBlockFace(THREE, cnv, 0), 2, 3);
+          box(22.4, 0.8, 18.4, -125, 21.4, -10, roofM, bld, false);
+          fB(28, 11, 12, -154, 5.5, -7, makeShophouseRow(THREE, cnv, 0), 5, 1);
+          fB(26, 46, 20, -188, 23, -16, makeOfficeBands(THREE, cnv, 1), 2, 6, 0xd8d4cc);
+          // across the road, west of him
+          if (!LOW) {
+            fB(30, 34, 16, -46, 17, 36, makeBlockFace(THREE, cnv, 1), 3, 5);
+            fB(24, 11, 12, -76, 5.5, 31, makeShophouseRow(THREE, cnv, 1), 4, 1);
+            fB(34, 40, 14, -112, 20, 37, makeBlockFace(THREE, cnv, 2), 3, 6);
+            fB(28, 54, 22, -150, 27, 42, makeOfficeBands(THREE, cnv, 0), 2, 7);
+            fB(24, 14, 12, -20, 7, 32, makeShophouseRow(THREE, cnv, 2), 4, 1);
+          }
+          // east: Golden Mile Tower (a 1970s office slab on its podium, its name over the podium), the car park
+          box(26, 10, 24, 52, 5, -13, plain, bld, false); podF(26, 52, -1, [[0, 4.6, 4], [4.6, 4.6, 4, 0.5]]);   // (floor 4's order: the mall's own rows are 0 and 1, its end 2 and 3)
+          box(26.4, 0.6, 24.4, 52, 10.3, -13, plain, bld, false);
+          fB(22, 62, 16, 52, 10.6 + 31, -16, makeOfficeBands(THREE, cnv, 0), 2, 8, 0xe2dccf);
+          box(22.6, 2.2, 16.6, 52, 10.6 + 63.1, -16, plain, bld, false);
+          plane(14, 2.4, fBasic({ map: tex(makeNameBoard(THREE, cnv, 'GOLDEN MILE TOWER')) }), 52, 11.85, -1.2, 0, bld);   // on its roof's edge, as the mall's is
+          fB(30, 15, 22, 88, 7.5, -16, makeCarPark(THREE, cnv), 3, 5);
+          box(30.4, 1.0, 22.4, 88, 15.5, -16, plain, bld, false);
+          merged(bld); }
+
+        // ---- the estate behind, east of the mall: the hdb block at more places (all merged into one draw a material),
+        //      lawns at their feet, trees between
+        parseOnce('hdb').then(gl => {
+          if (!alive) return;
+          const est = new THREE.Group(); MALLX.add(est);
+          for (const [x, z, ry] of [[66, -52, -0.35], [-30, -70, 0.12], [96, -48, -0.1], [80, -82, 0.25], [112, -76, -0.42], [40, -96, 0.05]]) {
+            const b = gl.scene.clone(true); b.scale.setScalar(0.001); b.rotation.y = ry;
+            b.updateMatrixWorld(true);
+            const bb = new THREE.Box3().setFromObject(b);
+            b.position.set(x - (bb.min.x + bb.max.x) / 2, -bb.min.y, z - (bb.min.z + bb.max.z) / 2);
+            est.add(b);
+          }
+          merged(est);
+        }).catch(err => { console.warn('hdb failed to load', err); ctx.loadFail && ctx.loadFail('hdb', err); });
+        { const lawn = fStd({ color: 0x5e7e3e, roughness: 1 });
+          for (const [x, z, w, d] of [[78, -64, 70, 56], [-30, -70, 40, 30], [40, -96, 40, 26]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lawn); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.006, z); MALLX.add(m); }
+          /* v21.16: the gap between the mall and the Tower (x 30–39) looked straight down to the estate over bare grey
+             ground, at the right of every wide frame the film holds — a garden now: a paved way along the mall's end
+             shops, a lawn, a planter kerb on the pavement's edge, and trees down it (the stand below) */
+          for (const [x, z, w, d] of [[35.6, -13, 6.6, 24], [36.6, -37, 12.8, 24]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lawn); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.008, z); MALLX.add(m); }
+          const way = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 48), fStd({ color: 0xb4ab9a, roughness: 0.92 })); way.rotation.x = -Math.PI / 2; way.position.set(31.3, 0.01, -24.5); MALLX.add(way);
+          box(6.4, 0.42, 0.3, 35.6, 0.21, -0.3, fStd({ color: 0xc9c2b2, roughness: 0.9 }), MALLX, false); }
+        if (plantTrees) treeStands.push(plantTrees(MALLX, [[70, -30], [84, -34], [104, -36], [60, -70], [92, -66], [106, -92], [52, -84], [124, -60],
+                                                           [-104, 3.6], [-138, 3.8], [-170, 3.6], [-60, 19.6], [-92, 20.2], [-126, 19.8], [-162, 20.4]]
+          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6 })), { seed: 151, tint: 0x8a9a7a, lowKeep: 0.6 }));
+        /* v21.16: the garden's trees, their own stand — SMALL (4.4–5.6 m: a crown runs to its own height across, and the
+           gap is 9 m between two walls), down its middle; none on a phone, whose frame never reaches the gap */
+        if (plantTrees) treeStands.push(plantTrees(MALLX, [[34.6, -5.0], [36.2, -11.5], [34.8, -18], [36.4, -31], [35.0, -38], [36.2, -45]]
+          .map(([x, z], i) => ({ x, y: 0, z, h: 4.4 + (i % 3) * 0.6 })), { seed: 152, tint: 0x8a9a7a, lowKeep: 0 }));
+      }
+    }
+

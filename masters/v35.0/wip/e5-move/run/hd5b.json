@@ -1,0 +1,325 @@
+{
+ "chapter": "e4c5",
+ "asset": "e4c5.75b1a044f8.js",
+ "sha1": "a986e08d30a2172325b30b1f4df8023e647335bb",
+ "at": "2026-12-25T06:48:00.173Z",
+ "films": {
+  "endA": {
+   "secs": 54.3,
+   "frames": 1624,
+   "cuts": [
+    6.367,
+    17.967,
+    20.833,
+    24.4,
+    29.033,
+    48.733
+   ],
+   "read": {
+    "phoS": 1256,
+    "col": 784
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 11.33,
+     "t1": 17.93,
+     "n": 34,
+     "worst": 6.6,
+     "note": "seconds without a breath",
+     "seen": 34,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 24.4,
+     "t1": 29,
+     "n": 24,
+     "worst": 4.6,
+     "note": "seconds without a breath",
+     "seen": 24,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 43.83,
+     "t1": 48.63,
+     "n": 25,
+     "worst": 4.87,
+     "note": "seconds without a breath",
+     "seen": 25,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 7.93,
+     "t1": 8.3,
+     "n": 9,
+     "worst": 167.75,
+     "note": "handR",
+     "seen": 9,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 8.83,
+     "t1": 8.83,
+     "n": 1,
+     "worst": 46.89,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 9.77,
+     "t1": 10.5,
+     "n": 11,
+     "worst": 293.25,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 11.03,
+     "t1": 11.03,
+     "n": 1,
+     "worst": 46.89,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 11.97,
+     "t1": 12.7,
+     "n": 11,
+     "worst": 293.72,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 13.23,
+     "t1": 13.23,
+     "n": 1,
+     "worst": 46.89,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 14.17,
+     "t1": 14.9,
+     "n": 11,
+     "worst": 293.25,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 15.43,
+     "t1": 15.43,
+     "n": 1,
+     "worst": 46.89,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 16.37,
+     "t1": 17.1,
+     "n": 11,
+     "worst": 293.37,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 17.63,
+     "t1": 17.63,
+     "n": 1,
+     "worst": 46.89,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 34.87,
+     "t1": 34.87,
+     "n": 1,
+     "worst": 9.72,
+     "note": "degrees its head goes round in one picture",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    }
+   ]
+  },
+  "endB": {
+   "secs": 57.8,
+   "frames": 1728,
+   "cuts": [
+    17.033,
+    28.633,
+    31.5,
+    35.067,
+    39.933,
+    52.233
+   ],
+   "read": {
+    "phoS": 1365,
+    "col": 650
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 14.47,
+     "t1": 15.03,
+     "n": 12,
+     "worst": 20.46,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 22.03,
+     "t1": 28.43,
+     "n": 33,
+     "worst": 6.57,
+     "note": "seconds without a breath",
+     "seen": 33,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 35.07,
+     "t1": 39.87,
+     "n": 25,
+     "worst": 4.83,
+     "note": "seconds without a breath",
+     "seen": 25,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 18.6,
+     "t1": 18.97,
+     "n": 10,
+     "worst": 168.07,
+     "note": "handR",
+     "seen": 10,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 20.43,
+     "t1": 21.17,
+     "n": 12,
+     "worst": 291.58,
+     "note": "handR",
+     "seen": 12,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 22.63,
+     "t1": 23.37,
+     "n": 11,
+     "worst": 291.83,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 24.83,
+     "t1": 25.57,
+     "n": 11,
+     "worst": 291.8,
+     "note": "handR",
+     "seen": 11,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 27.03,
+     "t1": 27.77,
+     "n": 12,
+     "worst": 291.58,
+     "note": "handR",
+     "seen": 12,
+     "take": "Sit_Cheer_with_Left_Hand"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoS",
+     "t0": 40.07,
+     "t1": 40.07,
+     "n": 1,
+     "worst": 10.05,
+     "note": "degrees its head goes round in one picture",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    }
+   ]
+  }
+ },
+ "new": 2,
+ "known": 21,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

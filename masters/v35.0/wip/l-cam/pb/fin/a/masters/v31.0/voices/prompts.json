@@ -1,0 +1,809 @@
+{
+ "zv53o1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] By then I had been cultivating for ten years.",
+  "say": "By then I had been cultivating for ten years."
+ },
+ "zv53o2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel.",
+  "say": "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel."
+ },
+ "zv53o3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Everyone got their rooms and settled in.",
+  "say": "Everyone got their rooms and settled in."
+ },
+ "ds53k1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+  "say": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53k1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Okay. Okay, let's go and see.",
+  "say": "Okay. Okay, let's go and see."
+ },
+ "zv53u1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[concerned] When did it start?",
+  "say": "When did it start?"
+ },
+ "ds53u1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[nervous] The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+  "say": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53u2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[nervous] I didn't even take my bag. I just came to find you.",
+  "say": "I didn't even take my bag. I just came to find you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53f1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[scared] You open, brother. I don't want to go in already.",
+  "say": "You open, brother. I don't want to go in already.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53d1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It did not welcome me. It was chasing me away.",
+  "say": "It did not welcome me. It was chasing me away."
+ },
+ "zv53d2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] I was not choosing the words; they simply came out.",
+  "say": "I was not choosing the words; they simply came out."
+ },
+ "ds53d1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Brother...!",
+  "say": "Brother...!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53b1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[panicked] Brother, it's coming! It's on two!",
+  "say": "Brother, it's coming! It's on two!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53b2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[panicked] Three... four...",
+  "say": "Three... four...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53b3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[panicked] Come, come! It's here!",
+  "say": "Come, come! It's here!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ds53b4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[terrified] Namo tassa bhagavato arahato sammasambuddhassa.",
+  "say": "Namo tassa bhagavato arahato sammasambuddhassa.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53l1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[exhausted] The moment the doors closed, the pressure was gone.",
+  "say": "The moment the doors closed, the pressure was gone."
+ },
+ "ds53l1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[shaken] Brother... what was that?",
+  "say": "Brother... what was that?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53l2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[exhausted] I don't know. But whatever it is, it doesn't want us there.",
+  "say": "I don't know. But whatever it is, it doesn't want us there."
+ },
+ "zv53A1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[polite] Sorry, miss. Room five oh eight. Can we change his room?",
+  "say": "Sorry, miss. Room five oh eight. Can we change his room?"
+ },
+ "pm53A1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[calm] Two one four. Second floor.",
+  "say": "Two one four. Second floor."
+ },
+ "pm53A2": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[kind] Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you.",
+  "say": "Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you."
+ },
+ "ds53A1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother, you're not going back up there, right?",
+  "say": "Brother, you're not going back up there, right?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53A2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] No. No need.",
+  "say": "No. No need."
+ },
+ "ds53A2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Thank you, brother. Really.",
+  "say": "Thank you, brother. Really.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53A3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Go and sleep. Van is at six thirty.",
+  "say": "Go and sleep. Van is at six thirty."
+ },
+ "ds53A3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[amused] No toothbrush also can.",
+  "say": "No toothbrush also can.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53A4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.",
+  "say": "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it."
+ },
+ "ds53A4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[curious] Brother. Last night. The chanting. That was you?",
+  "say": "Brother. Last night. The chanting. That was you?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53A5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[thoughtful] Not really.",
+  "say": "Not really."
+ },
+ "ds53A5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[curious] Then who?",
+  "say": "Then who?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53A6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Some things stay between me and my teacher.",
+  "say": "Some things stay between me and my teacher."
+ },
+ "ly53B1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+  "say": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+  "why": "R29: said again in an auntie’s voice (Lee, measured the lowest and warmest of six: median pitch 225 Hz to Ann’s 267), eleven_v4 at 0.8/0.9",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "qiUC265vkpjDOnXxNlew",
+    "pADQse1CgqX3O17Haxb1"
+   ]
+  }
+ },
+ "vn53B1": {
+  "who": "vn",
+  "voice": "0d0btqUpg5UTLMysAubm",
+  "model": "eleven_v3",
+  "prompt": "[worried] My amulet I leave in Singapore leh. How?",
+  "say": "My amulet I leave in Singapore leh. How?"
+ },
+ "ly53B2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[scared] Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+  "say": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+  "why": "R29, as ly53B1",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "v3HhnWyHALptAQORDLGW",
+    "7WZPNyt81DaMnkULO1yY"
+   ]
+  }
+ },
+ "pm53B1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[kind] I make Milo for the aunties.",
+  "say": "I make Milo for the aunties."
+ },
+ "zv53B1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Iti pi so bhagava araham samma-sambuddho, vijja-carana-sampanno sugato lokavidu, anuttaro purisa-damma-sarathi sattha deva-manussanam buddho bhagava ti.",
+  "say": "Iti pi so bhagava araham samma-sambuddho, vijja-carana-sampanno sugato lokavidu, anuttaro purisa-damma-sarathi sattha deva-manussanam buddho bhagava ti."
+ },
+ "ly53B3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[tired] Next time you tell us earlier, okay? Then everybody bring.",
+  "say": "Next time you tell us earlier, okay? Then everybody bring.",
+  "why": "R29, as ly53B1",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "was": {
+   "voice": "49thvZzg7OrL0LETLF6L",
+   "model": "eleven_v3",
+   "sessions": [
+    "D4skGmd2rc3TNuVEJDoI",
+    "dtGMto4aFMDmPPBw3h3R"
+   ]
+  }
+ },
+ "zv53B2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Protection is not about going looking for encounters; it is about being ready for one you never intended to have.",
+  "say": "Protection is not about going looking for encounters; it is about being ready for one you never intended to have."
+ },
+ "ds53C1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother, you're going back?",
+  "say": "Brother, you're going back?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53C1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Wait for me here.",
+  "say": "Wait for me here."
+ },
+ "zv53C2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Whoever is in here. We didn't come to disturb you. If you need something, tell me.",
+  "say": "Whoever is in here. We didn't come to disturb you. If you need something, tell me."
+ },
+ "pm53C1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[concerned] Your room also want to change?",
+  "say": "Your room also want to change?"
+ },
+ "zv53C3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[nervous] No. I'm okay.",
+  "say": "No. I'm okay.",
+  "why": "R55: said again, nervous (\"lacks the emotion\"); the old takes kept in raw/retired"
+ },
+ "zv53C4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Some presences may be hostile. You cannot assume every presence can be reasoned with.",
+  "say": "Some presences may be hostile. You cannot assume every presence can be reasoned with."
+ },
+ "ds53D1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[pleading] Brother, please, don't...",
+  "say": "Brother, please, don't...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53D1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[confident] Wait here. I'll be quick.",
+  "say": "Wait here. I'll be quick."
+ },
+ "ds53D2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[hesitant] So... it's gone already?",
+  "say": "So... it's gone already?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "zv53D2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] It's quiet.",
+  "say": "It's quiet."
+ },
+ "ds53D3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[sheepish] Brother... can I still change room?",
+  "say": "Brother... can I still change room?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "why": "R15: re-said on eleven_v4 at stability 0.8, similarity 0.9 (eleven_v3 re-rolled his voice line by line; the v3 takes kept in raw/v3)"
+ },
+ "ly53D1": {
+  "who": "ly",
+  "voice": "49thvZzg7OrL0LETLF6L",
+  "model": "eleven_v3",
+  "prompt": "[hopeful] Brother, after the trip can you come my office? Got one room, nobody dare to go in.",
+  "say": "Brother, after the trip can you come my office? Got one room, nobody dare to go in."
+ },
+ "zv53D3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] Cultivation is not about proving how powerful you are.",
+  "say": "Cultivation is not about proving how powerful you are."
+ },
+ "zv53A": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] We changed rooms. That was the right answer.",
+  "say": "We changed rooms. That was the right answer."
+ },
+ "zv53B": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I should have told them before we left.",
+  "say": "I should have told them before we left."
+ },
+ "zv53C": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It was never going to listen.",
+  "say": "It was never going to listen."
+ },
+ "zv53D": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I went back up to see if I could.",
+  "say": "I went back up to see if I could."
+ },
+ "zv53r1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] Finally back in my room, time to take a shower and turn in early tonight..",
+  "say": "Finally back in my room, time to take a shower and turn in early tonight..",
+  "why": "R20 (11 Dec 2026): his own words, the first letter capitalised; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53e1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] For the first time, I'm not able to make out fully what it is.",
+  "say": "For the first time, I'm not able to make out fully what it is.",
+  "why": "R24 (11 Dec 2026): his words, \"something like 'for the first time, i'm not able to make out fully what it is'\", used as he wrote them (the first letter and the I'm capitalised); eleven_v3 as all his lines"
+ },
+ "ly53B4": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "prompt": "[grateful] Thank you, brother.",
+  "say": "Thank you, brother.",
+  "why": "R29: her thanks after his whisper and the gold breath",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53B1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Thanks ah, brother. Feel better already.",
+  "say": "Thanks ah, brother. Feel better already.",
+  "why": "R29: his thanks after the whisper and the gold breath",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53D4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[alarmed] Brother? What happened up there? You’re shaking.",
+  "say": "Brother? What happened up there? You’re shaking.",
+  "why": "R36: ending D made again as a bad ending: the lobby after he is thrown down",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ds53D5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "prompt": "[worried] Brother, you sure you can go today? You look very pale.",
+  "say": "Brother, you sure you can go today? You look very pale.",
+  "why": "R36: the morning",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv53D4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] It threw me out. Straight into the wall.",
+  "say": "It threw me out. Straight into the wall.",
+  "why": "R36: the lobby"
+ },
+ "pm53D1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "prompt": "[gentle] Five oh eight I lock already. Your friend, I give two one four.",
+  "say": "Five oh eight I lock already. Your friend, I give two one four.",
+  "why": "R36: the lobby"
+ },
+ "zv53g1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Ugh!",
+  "say": "Ugh!",
+  "why": "R41 (12 Dec 2026): \"Same for every hit the player gets, but maybe more like an ughh sound\": his grunt as a hit lands (one of three, taken in turn); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Ughh...",
+  "say": "Ughh...",
+  "why": "R41: his grunt as a hit lands (the second of three); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Agh!",
+  "say": "Agh!",
+  "why": "R41: his grunt as a hit lands (the third of three); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] Uhhh...",
+  "say": "Uhhh...",
+  "why": "R41: \"When the player faints, as he faints there should maybe be a groaning voice from the player\": his groan at the fourth hit, as he goes down; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53g5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in agony] Aaaghh... nnnghh...",
+  "say": "Aaaghh... nnnghh...",
+  "why": "R52: \"the groan is so unemotional, add some pain into it\": said again, takes a and b on eleven_v4, c and d on eleven_v3 ([in pain] Aaagh... ngh...); the old takes kept in raw/retired"
+ },
+ "zv53h1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] This entity has very strong vengeance in it..",
+  "say": "This entity has very strong vengeance in it..",
+  "why": "R42 (12 Dec 2026): his words, \"Something like 'this entity has very strong vengeance in it.. '\", used as he wrote them (the first letter capitalised, his two dots kept as in zv53r1): after the first hit; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53h2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[shaken] So much anger in it. I can feel it.",
+  "say": "So much anger in it. I can feel it.",
+  "why": "R42: after the second hit (mine, in his plain voice; the case file's lesson: \"anger, resentment, confusion or attachment\"); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53h3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[pained] One more like that and I'll pass out.",
+  "say": "One more like that and I'll pass out.",
+  "why": "R42: after the third hit; true, the fourth is the faint; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[determined] Chant. Blow. Retreat.",
+  "say": "Chant. Blow. Retreat.",
+  "why": "R43 (12 Dec 2026): \"player should say some voicelines throughout the minigame as he backs away\": the case file's own three words, the first time BLOW is ready; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] It keeps coming after us.",
+  "say": "It keeps coming after us.",
+  "why": "R43: the case file's \"it kept coming after us\", as it comes again after his first blow; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't turn your back on it. Keep backing away.",
+  "say": "Don't turn your back on it. Keep backing away.",
+  "why": "R43: a quarter of the way to the lift (true: BLOW works only facing it); eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Don't just stand here. Move.",
+  "say": "Don't just stand here. Move.",
+  "why": "R43: once, when he stands still while it comes; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tense] Almost there. Don't stop.",
+  "say": "Almost there. Don't stop.",
+  "why": "R43: near the lift; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53b6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Keep pressing, Desmond!",
+  "say": "Keep pressing, Desmond!",
+  "why": "R43: at the lift, its doors not open yet, Desmond pressing the button; eleven_v3 as all his lines, so he stays one voice"
+ },
+ "zv53D9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[angry] Where are you!",
+  "say": "Where are you!",
+  "why": "R54, his words: \"player shouting 'where are you! ' before he gets pushed\": said as he wrote it, its first letter a capital"
+ },
+ "zv53D5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] I'm okay. Let's go.",
+  "say": "I'm okay. Let's go.",
+  "why": "R52: Desmond's question no longer hangs; the ending goes on to say what he learnt"
+ },
+ "zv53D6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] There was no reason to challenge whatever was in there.",
+  "say": "There was no reason to challenge whatever was in there.",
+  "why": "R52: \"Say something more? Like how the player learnt a lesson today?\": the case file's own sentence"
+ },
+ "zv53D7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+  "say": "It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+  "why": "R52: the case file's own sentence, its dashes said as commas"
+ },
+ "zv53D8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] Last night, I learnt that the hard way.",
+  "say": "Last night, I learnt that the hard way.",
+  "why": "R52: \"how the player learnt a lesson today\""
+ },
+ "zv53C5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[scared] Okay... okay. I'm going.",
+  "say": "Okay... okay. I'm going.",
+  "why": "R55: \"Option c cutscene also lacks the emotion\": he gives way, and it strikes all the same"
+ },
+ "zv53C6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] The way a person died can leave behind anger, resentment, confusion or attachment.",
+  "say": "The way a person died can leave behind anger, resentment, confusion or attachment.",
+  "why": "R55 with R52: the ending says what he understood"
+ },
+ "zv53C7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I should have just walked away.",
+  "say": "I should have just walked away.",
+  "why": "R55: what he learnt"
+ },
+ "zv53g6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in agony] Aaargh!",
+  "say": "Aaargh!",
+  "why": "R52: \"the groan is so unemotional, add some pain into it\": eleven_v4, which plays a tag as a performance"
+ },
+ "zv53g7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Agh!",
+  "say": "Agh!",
+  "why": "R55: \"his groan lacks pain\": eleven_v4"
+ },
+ "zv53g8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v4",
+  "prompt": "[in pain] Ohh... ugh...",
+  "say": "Ohh... ugh...",
+  "why": "R55: eleven_v4"
+ }
+}

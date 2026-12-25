@@ -1,0 +1,50 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -14466,7 +14466,7 @@
+      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
+      Chapter 4's haunting is never seen, so this is the whole haunting. */
+   /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
+-  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
++  worldSfx: (name, vol, rate, pan, offset) => { const s = snd(name, vol, rate, pan, offset); if (!s && sndLate.has(name)) sndLate.get(name).world = true; return worldSfxKeep(s); },
+   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
+      people on their lines holds a line whose sample has not decoded yet (the
+      v8.0 law) — and a muted game plays nothing, so every line was held, then
+@@ -17025,9 +17025,27 @@
+   /* a view into a binary pack is COPIED (decodeAudioData detaches what it is
+      given — v14.16's law), a base64 string decoded, as before */
+   actx.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer)
+-    .then(buf => { if (packPending[name] === tok) packBufs[name] = buf; })
++    .then(buf => { if (packPending[name] === tok) { packBufs[name] = buf; sndLateLand(name); } })
+     .catch(() => { if (packPending[name] === tok) delete packPending[name]; });
+   return null;
++}
++/* v34.0 · A ONE-SHOT ASKED FOR BEFORE IT IS UNPACKED IS HEARD A MOMENT LATE, NOT NEVER (24 Dec 2026, found by the exam in
++   every older chapter it has played: his groans at the first two blows in episode 5 chapter 3, the first train at Aljunied,
++   the first sounds of the yard at the Wai Kru: each was first unpacked at the moment it was asked for, so the first of its
++   kind in every sitting was silence, unless a list had named it). A short sound (three seconds at the most: a longer one is
++   held by whoever began it) that nobody asks for again while it is being unpacked, and that lands within a third of a
++   second with the game in the same state and the same film, is played then, just as it was asked for. One asked again, as a
++   line is held and asked for on every frame, stays its asker's: two frames are let pass after it lands, for him to come */
++const SND_LATE = 350, sndLate = new Map();
++function sndLateAsk(name, a) { const q = sndLate.get(name), now = performance.now(); if (q && now - q.at < SND_LATE) q.n++; else sndLate.set(name, { a, n: 1, at: now, st: state, film: cine, world: false }); }
++function sndLateLand(name) {
++  const q = sndLate.get(name); if (!q) return;
++  requestAnimationFrame(() => requestAnimationFrame(() => {
++    if (sndLate.get(name) !== q) return;            // (asked again since, and played, or asked anew)
++    sndLate.delete(name);
++    if (q.n > 1 || state !== q.st || cine !== q.film || performance.now() - q.at > SND_LATE || !packBufs[name] || packBufs[name].duration > 3) return;
++    const s = snd(name, ...q.a); if (q.world) worldSfxKeep(s);
++  }));
+ }
+ /* v14.16: a warm list is never a reason to decode ANOTHER chapter's own
+    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
+@@ -17090,7 +17108,8 @@
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+-  if (!buf || !actx || actx.state !== 'running') return null;
++  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running') sndLateAsk(name, [vol, rate, pan, offset]); return null; }
++  if (sndLate.size) sndLate.delete(name);
+   const s = actx.createBufferSource();
+   s.buffer = buf;
+   s.playbackRate.value = rate;

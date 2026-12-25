@@ -1,0 +1,27 @@
+--- /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/m7/e4c5.live.js	2026-12-25 06:58:13.036207808 +0000
++++ /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/final/e4c5.js	2026-12-25 06:46:12.827891694 +0000
+@@ -347,7 +347,6 @@
+   const DATA = {
+     id: 5,
+     episode: 4,
+-    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title until Chad names one: v23.3) */
+     title: 'The House With Nine Prai',
+     cardLabel: 'Chapter 5',
+@@ -17724,7 +17723,7 @@
+         /* (each look carried from one thing to the next over 0.6 s, never handed in a frame; the collector's one take PLAYS
+            through his lines, fmSpeak: mixed with itself it sagged toward its bind pose at each line's start and end, R25) */
+         whenReady(cast.phoS, (P) => { const s0 = STATION.table.pho; put(P, s0.x, s0.z, s0.ry, CUSHION_TOP); fmRest(P, 'pho', t); pose(P, 'Sit_to_Stand_Transition_M', fmPing(t, 0.02, 0.3, 6));
+-          const him = () => fmHead(cast.col, [STATION.table.collector.x, 0.95, STATION.table.collector.z]); fmGaze(P, t, [[0, him], [T.case + 0.15, [R.cx, 0.4, R.cz - 0.1]], [T.co5t1, him]], 0.7, 0.7, 0.03, 0.6); });      // (v35.0: in the film's first picture his eyes are on the man who has come to him; they go down to the case with the lens on the other's face)
++          const him = () => fmHead(cast.col, [STATION.table.collector.x, 0.95, STATION.table.collector.z]); const g = 1 - smo(c01((t - T.case - 0.15) / 0.6)); fmGaze(P, t, [[0, him], [T.case + 0.15, [R.cx, 0.4, R.cz - 0.1]], [T.co5t1, him]], 0.7 + 0.3 * g, 0.7 + 0.15 * g, 0.03, 0.6); });      // (v35.0: in the film's first picture his eyes are on the man who has come to him; they go down to the case with the lens on the other's face)
+         whenReady(cast.col, (P) => { const s0 = STATION.table.collector; put(P, s0.x, s0.z, s0.ry, CUSHION_TOP);
+           fmSpeak(P, 'col', t, [[T.co5t1, SECS.co5t1, 'Sitting_Answering_Questions'], [T.co5t2, SECS.co5t2, 'Sitting_Answering_Questions']]);
+           fmGaze(P, t, [[0, [R.cx - 0.1, 0.35, R.cz - 0.1]], [T.co5t1, () => fmHead(cast.phoS, [0, 0.95, 240.78])], [T.co5t2 + 3.0, 'lens']], 0.8, 0.7, 0.03, 0.6); });
+@@ -18229,7 +18228,6 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
+       get phase() { return phase; },
+       setPhase, applyPhase, onVision,
+-      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { FLOOR, SPOT },
+       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),

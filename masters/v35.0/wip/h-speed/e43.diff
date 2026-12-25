@@ -1,0 +1,87 @@
+--- src/main.js
++++ src/main.js
+@@ -1348,7 +1348,7 @@
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { onePicture: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { onePicture: true, poseSeen: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -2042,7 +2042,9 @@
+    frames and the loading warm-up restore everything. */
+ const sphereCull = new Set();
+ const _scV = new THREE.Vector3();
+-function cullBySphere(root, cx, cy, cz, radius) {
++/* v34.0 (24 Dec 2026, H-SPEED) `seen`: called for this root on every drawing it stands in the picture of, after everything that moves has moved and before anything is drawn (cullSpheres: the lens is the one the drawing will be made from). Who poses a body there instead of in his own tick poses it only while
++   somebody can see it, and never a drawing late: `kit`'s own first user is episode 4 chapter 3's crowd, two dozen mixers for people behind the lens (`?opt=poseSeen:0` asks for every root, seen or not) */
++function cullBySphere(root, cx, cy, cz, radius, seen) {
+   /* v26.8: a root registered AGAIN while it is culled (a chapter adding a body's level later) has its meshes' own masks
+      given back first: read while culled, the cull's 0 was taken as theirs, and they were never drawn again (episode 4
+      chapter 3's man in trance: his near body dark from the festival film's first frame, measured layers.mask 0 under
+@@ -2051,7 +2053,7 @@
+   const meshes = [];
+   root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) meshes.push(o); });
+   if (!meshes.length || !(radius > 0)) return;
+-  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false,
++  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false, seen: typeof seen === 'function' ? seen : null,
+                          casts: meshes.some(m => m.castShadow) };
+   sphereCull.add(root);
+ }
+@@ -2072,6 +2074,7 @@
+       const r = u.r * root.matrixWorld.getMaxScaleOnAxis();
+       for (const pl of frustum.planes) if (pl.distanceToPoint(_scV) < -r) { inside = false; break; }
+     }
++    if (u.seen !== null && (inside || !OPT.poseSeen)) u.seen();
+     if (inside) { if (u.out) sphereCullShow(root); }
+     else if (!u.out) {
+       u.meshes.forEach((m, i) => { u.masks[i] = m.layers.mask; m.layers.mask = 0; });   // remember whatever it had
+--- src/chapters/e4/e4c3.js
++++ src/chapters/e4/e4c3.js
+@@ -3554,6 +3554,15 @@
+         P.clock += wdt * P.rate; windowTime(P);
+         if (P.span) spanTick(P, wdt);
+         if (P.rise) personSettle(P);
++        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
++           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
++        if (P.lazy) { P.owed += wdt; continue; }
++        poseNow(P, wdt);
++      }
++    }
++    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
++    /* a body laid for this moment, `wdt` seconds after it was last */
++    function poseNow(P, wdt) {
+         armsBack(P);
+         P.mixer.update(wdt * P.rate);
+         if (P.hd) headDampLay(P);
+@@ -3563,7 +3572,6 @@
+         if (P.restLegs) seatLegsLay(P);
+         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
+         if (!P.htLate) handsTrue(P);
+-      }
+     }
+     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
+        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
+@@ -4546,7 +4554,7 @@
+       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
+         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
+       M0.lvNow = -1;
+-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
++      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
+     }
+ 
+     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing
+@@ -5039,9 +5047,9 @@
+     function buildCrowd() {
+       planCrowd();
+       for (const key of DEVOTEES) crowdDrivers[key] = {
+-        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
+-        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
+-        S: mkDriver(key, { take: 'Idle_3', centre: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
++        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
++        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
++        S: mkDriver(key, { take: 'Idle_3', centre: true, lazy: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
+       for (const s of crowdSeats) { const D = crowdDrivers[DEVOTEES[s.body]][s.kind === 'stand' ? 'S' : s.half], p = s.at.arrive;
+         s.member = mkMember(D, p.x, p.z, p.ry, { s: s.s, mirror: s.mirror, parent: dayOne, blobW: s.kind === 'stand' ? 0.8 : 0.95, blobD: s.kind === 'stand' ? 0.7 : 1.0 });
+         /* a person is a thing he walks round: a column from the ground (collide() samples at a metre). (v26.2 debug: 0.3 m

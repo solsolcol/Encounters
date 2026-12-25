@@ -1,0 +1,30 @@
+{
+ "chapter": "e5c5",
+ "asset": "e5c5.83177eee0c.js",
+ "sha1": "ca3ee8dcfeee2a512a91efbaac548f7d80dc322c",
+ "at": "2026-12-25T05:33:20.683Z",
+ "films": {
+  "knock": {
+   "secs": 32.4,
+   "frames": 971,
+   "read": {},
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 20.77,
+     "t1": 20.77,
+     "n": 1,
+     "worst": 8.5,
+     "note": "degrees: the eyes there and back"
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 1,
+ "dnf": 0,
+ "errors": 0
+}

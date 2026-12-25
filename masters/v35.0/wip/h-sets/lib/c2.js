@@ -1,0 +1,1 @@
+const t = SETK.markSheet(); const [c, x] = SETK.pic(512, 512); x.fillStyle = '#e4e0d4'; x.fillRect(0, 0, 512, 512); x.drawImage(t.image, 0, 0); return [['marks on cream', { image: c }], ['cloth', SETK.wall({ base: '#cfc8ba', m: 0.5, px: 256, tone: 0.01, grain: 0.05, relief: 0.03 }), 2]];

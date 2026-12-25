@@ -1,0 +1,26 @@
+diff --git a/tools/hud/phonetest.mjs b/tools/hud/phonetest.mjs
+index 7733ddb..e5b6490 100644
+--- a/tools/hud/phonetest.mjs
++++ b/tools/hud/phonetest.mjs
+@@ -163,14 +163,16 @@ for (const name of WANT) {
+       }
+       await enter(p, 'fightParty');
+       await run(p, `K.captions([{ at: 0, end: 600000, text: 'I could see. I could hear. I was not the one standing.', sub: 'Master Zavier' }]);`);
+-      /* (the subtitle's fit is read several times a second and glides: wait until its box has stood still) */
++      /* (the subtitle's fit is read several times a second and glides: wait until its box has stood still, by the clock AND over fifteen drawn pictures: where one picture takes more than a second, drawn in software, a glide half way stood "still"
++         for 1.2 s, and the honest phone itself was read 8 px off its place, 24 Dec 2026) */
++      await p.evaluate(() => { if (window.__ptF === undefined) { window.__ptF = 0; const f = () => { window.__ptF++; requestAnimationFrame(f); }; f(); } });
+       await p.waitForFunction(() => {
+         const e = document.getElementById('caption'); if (!e) return false;
+         const q = e.getBoundingClientRect(), k = [q.left, q.top, q.width, q.height].map(v => Math.round(v)).join(',');
+-        const S = (window.__ptStill = window.__ptStill || { k: '', t: 0 });
+-        if (S.k !== k) { S.k = k; S.t = performance.now(); return false; }
+-        return q.width > 0 && performance.now() - S.t > 1200;
+-      }, null, { timeout: 60000, polling: 100 });
++        const S = (window.__ptStill = window.__ptStill || { k: '', t: 0, f: 0 });
++        if (S.k !== k) { S.k = k; S.t = performance.now(); S.f = window.__ptF; return false; }
++        return q.width > 0 && performance.now() - S.t > 1200 && window.__ptF - S.f >= 15;
++      }, null, { timeout: 180000, polling: 100 });
+       const r = await p.evaluate(() => {
+         const bx = (sel) => { const e = document.querySelector(sel); if (!e) return null; const q = e.getBoundingClientRect(); return q.width ? [Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height)] : null; };
+         const mq = (q) => matchMedia(q).matches ? 1 : 0;

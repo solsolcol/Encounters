@@ -1,0 +1,13 @@
+diff --git a/src/main.js b/src/main.js
+index 02c9424..7df6b37 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -17152,7 +17152,7 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+-  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running') sndLateAsk(name, [vol, rate, pan, offset]); return null; }
++  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running' && (cine || !isVoice(name))) sndLateAsk(name, [vol, rate, pan, offset]); return null; }      // (a line in play is not one of them: every chapter asks for its line again after 0.2 s by its own clock, sayLine, and with a late one begun meanwhile it was said twice: H-OWED heard it on a real clock)
+   if (sndLate.size) { const q = sndLate.get(name); sndLate.delete(name); if (q && q.src && performance.now() - q.begun < 160) return q.src; }   // (one that asks again by the clock, every tenth of a second, is handed the one that has just begun: never a second. Asked later than that it is another blow, another step, and sounds)
+   const s = actx.createBufferSource();
+   s.buffer = buf;

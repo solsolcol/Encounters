@@ -1,0 +1,137 @@
+{
+ "chapter": "ch4",
+ "asset": "ch4.c1a56ce1f7.js",
+ "sha1": "d7629d431fc749e4627690e009751c58c817f5f3",
+ "at": "2026-12-25T01:47:48.532Z",
+ "films": {
+  "intro": {
+   "secs": 32,
+   "frames": 823,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 19.2,
+     "t1": 20.6,
+     "n": 8,
+     "worst": 0.53,
+     "note": "m/s over the ground and no step in it",
+     "seen": 8,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 46.5,
+   "frames": 1334,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 9.23,
+     "t1": 9.43,
+     "n": 2,
+     "worst": 0.54,
+     "note": "m/s over the ground and no step in it",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 37.5,
+   "frames": 984,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 29.53,
+     "t1": 29.53,
+     "n": 1,
+     "worst": 0.32,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 30.63,
+     "t1": 30.63,
+     "n": 1,
+     "worst": 0.33,
+     "note": "its way, m/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 43,
+   "frames": 1277,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 17.27,
+     "t1": 17.33,
+     "n": 3,
+     "worst": 10.23,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 18.37,
+     "t1": 18.4,
+     "n": 2,
+     "worst": 9.76,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 51.2,
+   "frames": 1532,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 43.33,
+     "t1": 44.63,
+     "n": 40,
+     "worst": 25.02,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 40,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 7,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

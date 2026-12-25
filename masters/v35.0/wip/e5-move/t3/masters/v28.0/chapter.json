@@ -1,0 +1,34 @@
+{
+ "key": "e4c5",
+ "out": "src/chapters/e4/e4c5.js",
+ "old": "masters/v28.0/assemble.py",
+ "script": {
+  "file": "script/lines.json",
+  "by": "masters/v28.0/assemble.py",
+  "from": "masters/v28.0/script/lines.json",
+  "tables": [
+   "SECS",
+   "LINES",
+   "SAID",
+   "WHO"
+  ],
+  "key_re": "^[a-z]+5[A-Za-z0-9]+$",
+  "same_as": "^[a-z]+4",
+  "own_pace": false,
+  "notes": {
+   "secs": [
+    "     the line's words / %s a second, and is REPLACED by the take's measured length when the line is voiced (the queue",
+    "     books its window by it and every film's times are built from it, so a measured take moves what follows it: v5.15).",
+    "     The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the chapter names it in",
+    "     quotes (v21.1). */"
+   ],
+   "lines": [
+    "  /* every line's words: key: [who, where in the chapter, the words exactly as said]. The fight's are those of its",
+    "     specification (docs/V28.0-FIGHT.md 10). */"
+   ],
+   "who": [
+    "  /* who speaks, as a caption names them (c_story.js: a line whose take has not landed is shown, not lost) */"
+   ]
+  }
+ }
+}

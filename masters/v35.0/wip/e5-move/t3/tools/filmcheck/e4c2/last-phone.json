@@ -1,0 +1,1194 @@
+{
+ "chapter": "e4c2",
+ "frame": "phone",
+ "asset": "e4c2.70bc47e5b9.js",
+ "sha1": "44a5d319a1dcdedf77ddfad53cb3355530fa409b",
+ "at": "2026-12-25T05:46:20.140Z",
+ "films": {
+  "intro": {
+   "secs": 34.6,
+   "frames": 1001,
+   "cuts": [
+    8.567,
+    22.4,
+    28.967
+   ],
+   "read": {
+    "goldman": 224,
+    "mallA": 116,
+    "woman": 415
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 13.43,
+     "t1": 13.43,
+     "n": 1,
+     "worst": 9.13,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 14.33,
+     "t1": 14.33,
+     "n": 1,
+     "worst": 9.14,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 18.2,
+     "t1": 18.27,
+     "n": 3,
+     "worst": 14.94,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "woman",
+     "t0": 18.2,
+     "t1": 18.23,
+     "n": 2,
+     "worst": 57.41,
+     "note": "head",
+     "seen": 2,
+     "take": "Idle_7_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "woman",
+     "t0": 18.2,
+     "t1": 18.23,
+     "n": 2,
+     "worst": 136.48,
+     "note": "handL",
+     "seen": 2,
+     "take": "Idle_7_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "woman",
+     "t0": 18.2,
+     "t1": 18.23,
+     "n": 2,
+     "worst": 154.62,
+     "note": "handR",
+     "seen": 2,
+     "take": "Idle_7_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "woman",
+     "t0": 18.2,
+     "t1": 18.23,
+     "n": 2,
+     "worst": 158.61,
+     "note": "footL",
+     "seen": 2,
+     "take": "Idle_7_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "woman",
+     "t0": 18.23,
+     "t1": 18.23,
+     "n": 1,
+     "worst": 119.08,
+     "note": "footR",
+     "seen": 1,
+     "take": "Idle_7_lower"
+    },
+    {
+     "state": "known",
+     "kind": "spin",
+     "who": "woman",
+     "t0": 17.83,
+     "t1": 18.2,
+     "n": 12,
+     "worst": 1108.59,
+     "note": "",
+     "seen": 12,
+     "take": "Idle_7_lower"
+    }
+   ]
+  },
+  "call": {
+   "secs": 42.9,
+   "frames": 1284,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 29.9,
+     "t1": 31.07,
+     "n": 25,
+     "worst": 69.98,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 25,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 39.53,
+     "t1": 39.57,
+     "n": 2,
+     "worst": 28.18,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 6.6,
+     "t1": 8.8,
+     "n": 12,
+     "worst": 2.23,
+     "note": "seconds without a breath",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 31.23,
+     "t1": 34.23,
+     "n": 16,
+     "worst": 3.03,
+     "note": "seconds without a breath",
+     "seen": 16,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 36.97,
+     "t1": 39.37,
+     "n": 13,
+     "worst": 2.53,
+     "note": "seconds without a breath",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 40.73,
+     "t1": 42.73,
+     "n": 11,
+     "worst": 2.07,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "visit": {
+   "secs": 26.9,
+   "frames": 788,
+   "cuts": [
+    21.533,
+    23.633,
+    23.667
+   ],
+   "read": {
+    "lersi": 767,
+    "pong": 463
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 12.5,
+     "t1": 12.53,
+     "n": 2,
+     "worst": 15.41,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 13.37,
+     "t1": 15.37,
+     "n": 11,
+     "worst": 2.17,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 15.57,
+     "t1": 15.57,
+     "n": 1,
+     "worst": 56.98,
+     "note": "handL",
+     "seen": 1,
+     "take": "Sitting_Answering_Questions_nohead_upper"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 15.57,
+     "t1": 15.57,
+     "n": 1,
+     "worst": 47.87,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sitting_Answering_Questions_nohead_upper"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "pong",
+     "t0": 5.4,
+     "t1": 5.4,
+     "n": 1,
+     "worst": 63.42,
+     "note": "handR",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "pong",
+     "t0": 12.5,
+     "t1": 12.5,
+     "n": 1,
+     "worst": 60.36,
+     "note": "handR",
+     "seen": 1,
+     "take": "Idle_4_lower"
+    }
+   ]
+  },
+  "exam": {
+   "secs": 53.7,
+   "frames": 1608,
+   "cuts": [
+    33.867,
+    40.7,
+    42.433
+   ],
+   "read": {
+    "lersi": 1400
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.63,
+     "t1": 0.63,
+     "n": 1,
+     "worst": 18.24,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 9.7,
+     "t1": 10.07,
+     "n": 5,
+     "worst": 12.2,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 16.43,
+     "t1": 16.43,
+     "n": 1,
+     "worst": 17.53,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 26.73,
+     "t1": 26.73,
+     "n": 1,
+     "worst": 16.55,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.93,
+     "t1": 33.93,
+     "n": 1,
+     "worst": 12.25,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 42.5,
+     "t1": 42.5,
+     "n": 1,
+     "worst": 38.09,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 49.57,
+     "t1": 49.57,
+     "n": 1,
+     "worst": 17.93,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 0.6,
+     "t1": 0.6,
+     "n": 1,
+     "worst": 26.32,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 1.17,
+     "t1": 1.17,
+     "n": 1,
+     "worst": 24.76,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 16.4,
+     "t1": 16.4,
+     "n": 1,
+     "worst": 28.1,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 20.33,
+     "t1": 20.33,
+     "n": 1,
+     "worst": 23.21,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 26.7,
+     "t1": 26.7,
+     "n": 1,
+     "worst": 26.46,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 28.67,
+     "t1": 28.67,
+     "n": 1,
+     "worst": 20.28,
+     "note": "head",
+     "seen": 0,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 47.47,
+     "t1": 47.47,
+     "n": 1,
+     "worst": 21.09,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 49.53,
+     "t1": 49.53,
+     "n": 1,
+     "worst": 27.51,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 52.5,
+     "t1": 52.5,
+     "n": 1,
+     "worst": 20.7,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 0.6,
+     "t1": 0.6,
+     "n": 1,
+     "worst": 47.8,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 16.4,
+     "t1": 16.4,
+     "n": 1,
+     "worst": 59.12,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 26.7,
+     "t1": 26.7,
+     "n": 1,
+     "worst": 46.02,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 49.53,
+     "t1": 49.53,
+     "n": 1,
+     "worst": 52.15,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    }
+   ]
+  },
+  "clear": {
+   "secs": 39.3,
+   "frames": 1163,
+   "cuts": [],
+   "read": {
+    "lersi": 1163
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 31.27,
+     "t1": 31.27,
+     "n": 1,
+     "worst": 16.88,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 0.03,
+     "t1": 5.63,
+     "n": 29,
+     "worst": 5.7,
+     "note": "seconds without a breath",
+     "seen": 29,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 0.8,
+     "t1": 0.8,
+     "n": 1,
+     "worst": 27.65,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 4.27,
+     "t1": 4.27,
+     "n": 1,
+     "worst": 24.6,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 31.23,
+     "t1": 31.23,
+     "n": 1,
+     "worst": 25.64,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 38.13,
+     "t1": 38.13,
+     "n": 1,
+     "worst": 20.99,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 30.03,
+     "t1": 30.07,
+     "n": 2,
+     "worst": 167.34,
+     "note": "handL",
+     "seen": 2,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 0.8,
+     "t1": 0.8,
+     "n": 1,
+     "worst": 50.8,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 30.03,
+     "t1": 30.07,
+     "n": 2,
+     "worst": 170.15,
+     "note": "handR",
+     "seen": 2,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    }
+   ]
+  },
+  "endA": {
+   "secs": 83.4,
+   "frames": 2487,
+   "cuts": [
+    14,
+    24.7,
+    31.667,
+    47.2,
+    57.933
+   ],
+   "read": {},
+   "faults": [
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 4.3,
+     "t1": 12.23,
+     "n": 41,
+     "worst": 4.93,
+     "note": "seconds without a breath",
+     "seen": 41,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 14,
+     "t1": 21.2,
+     "n": 37,
+     "worst": 7.33,
+     "note": "seconds without a breath",
+     "seen": 37,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 24.7,
+     "t1": 31.5,
+     "n": 35,
+     "worst": 6.93,
+     "note": "seconds without a breath",
+     "seen": 35,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 33.2,
+     "t1": 50.6,
+     "n": 89,
+     "worst": 11,
+     "note": "seconds without a breath",
+     "seen": 89,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 52,
+     "t1": 70.13,
+     "n": 92,
+     "worst": 12.33,
+     "note": "seconds without a breath",
+     "seen": 92,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 101.8,
+   "frames": 3046,
+   "cuts": [
+    30.5,
+    32.8,
+    37.633,
+    39.8,
+    41.5,
+    65.6,
+    76.3
+   ],
+   "read": {
+    "lersi": 1305,
+    "pong": 212
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 12.57,
+     "t1": 12.57,
+     "n": 1,
+     "worst": 20.76,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.83,
+     "t1": 25.83,
+     "n": 1,
+     "worst": 9.3,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 52.37,
+     "t1": 69,
+     "n": 85,
+     "worst": 11.03,
+     "note": "seconds without a breath",
+     "seen": 85,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 70.4,
+     "t1": 88.5,
+     "n": 92,
+     "worst": 12.33,
+     "note": "seconds without a breath",
+     "seen": 92,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 12.53,
+     "t1": 12.53,
+     "n": 1,
+     "worst": 29.2,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 25.43,
+     "t1": 25.8,
+     "n": 2,
+     "worst": 23.21,
+     "note": "head",
+     "seen": 2,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 37.27,
+     "t1": 37.27,
+     "n": 1,
+     "worst": 23.67,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 42,
+     "t1": 42,
+     "n": 1,
+     "worst": 55.76,
+     "note": "handL",
+     "seen": 1,
+     "take": "Walking"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 12.53,
+     "t1": 12.53,
+     "n": 1,
+     "worst": 61.41,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "spin",
+     "who": "pong",
+     "t0": 41.9,
+     "t1": 42.17,
+     "n": 9,
+     "worst": 292.99,
+     "note": "",
+     "seen": 0,
+     "take": "Idle_4_lower"
+    }
+   ]
+  },
+  "endC": {
+   "secs": 98.4,
+   "frames": 2945,
+   "cuts": [
+    17.867,
+    19.033,
+    29,
+    37,
+    62.2,
+    72.933
+   ],
+   "read": {
+    "lersi": 1030,
+    "pong": 112
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 9.57,
+     "t1": 9.57,
+     "n": 1,
+     "worst": 17.54,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 12.03,
+     "t1": 12.03,
+     "n": 1,
+     "worst": 9.31,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 21.33,
+     "t1": 21.33,
+     "n": 1,
+     "worst": 16.36,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 34,
+     "t1": 40,
+     "n": 31,
+     "worst": 3,
+     "note": "seconds without a breath",
+     "seen": 31,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 51.17,
+     "t1": 65.6,
+     "n": 74,
+     "worst": 11,
+     "note": "seconds without a breath",
+     "seen": 74,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 67,
+     "t1": 85.13,
+     "n": 92,
+     "worst": 12.33,
+     "note": "seconds without a breath",
+     "seen": 92,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 9.53,
+     "t1": 9.53,
+     "n": 1,
+     "worst": 26.48,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 11.63,
+     "t1": 12,
+     "n": 2,
+     "worst": 27.87,
+     "note": "head",
+     "seen": 2,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 17.7,
+     "t1": 17.7,
+     "n": 1,
+     "worst": 23.15,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 21.3,
+     "t1": 21.3,
+     "n": 1,
+     "worst": 26.28,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 27.03,
+     "t1": 27.03,
+     "n": 1,
+     "worst": 22.32,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "lersi",
+     "t0": 12,
+     "t1": 12,
+     "n": 1,
+     "worst": 49.05,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_Cross_Legged_on_Floor_lower"
+    },
+    {
+     "state": "known",
+     "kind": "spin",
+     "who": "pong",
+     "t0": 29.43,
+     "t1": 29.7,
+     "n": 9,
+     "worst": 291.25,
+     "note": "",
+     "seen": 0,
+     "take": "Idle_4_lower"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 83.6,
+   "frames": 2496,
+   "cuts": [
+    5.767,
+    8.033,
+    17.233,
+    18.933,
+    47.4,
+    58.133
+   ],
+   "read": {
+    "lersi": 369,
+    "pong": 198,
+    "goldman": 292,
+    "mallA": 90,
+    "mallB": 75,
+    "woman": 519
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 23.17,
+     "t1": 23.17,
+     "n": 1,
+     "worst": 9.58,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 30.43,
+     "t1": 30.43,
+     "n": 1,
+     "worst": 12.11,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 23.53,
+     "t1": 29.93,
+     "n": 33,
+     "worst": 6.43,
+     "note": "seconds without a breath",
+     "seen": 33,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 36.37,
+     "t1": 50.8,
+     "n": 74,
+     "worst": 11,
+     "note": "seconds without a breath",
+     "seen": 74,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 52.2,
+     "t1": 70.33,
+     "n": 92,
+     "worst": 12.33,
+     "note": "seconds without a breath",
+     "seen": 92,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 11.63,
+     "t1": 14.43,
+     "n": 15,
+     "worst": 0.8,
+     "note": "m/s over the ground and no step in it",
+     "seen": 15,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "pong",
+     "t0": 5.97,
+     "t1": 5.97,
+     "n": 1,
+     "worst": 57.11,
+     "note": "handR",
+     "seen": 1,
+     "take": "Idle_4_lower"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "pong",
+     "t0": 10.47,
+     "t1": 10.47,
+     "n": 1,
+     "worst": 58.56,
+     "note": "handR",
+     "seen": 1,
+     "take": "Idle_4_lower"
+    },
+    {
+     "state": "known",
+     "kind": "spin",
+     "who": "pong",
+     "t0": 8.43,
+     "t1": 8.73,
+     "n": 10,
+     "worst": 295.29,
+     "note": "",
+     "seen": 0,
+     "take": "Idle_4_lower"
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 87,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

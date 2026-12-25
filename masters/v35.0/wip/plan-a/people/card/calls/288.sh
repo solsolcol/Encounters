@@ -1,0 +1,6 @@
+cd /root/enc; ls tools/armsee.mjs tools/carriage.mjs tools/standsee.mjs tools/armgap.mjs 2>/dev/null; cat > /root/pla/run/bones.mjs <<'E'
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import draco from 'draco3dgltf';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }); await MeshoptDecoder.ready;
+for (const f of process.argv.slice(2)) { const d = await io.read(f), r = d.getRoot(); const sk = r.listSkins()[0], J = sk.listJoints().map(j => j.getName()); console.log(f.split('/').pop(), J.length, 'joints;', J.filter(n => /hand|thumb|index|pinky|finger/i.test(n)).join(' ').slice(0, 300), '| takes', r.listAnimations().map(a => a.getName()).join(', ').slice(0, 300)); }
+E
+cp /root/pla/run/bones.mjs ./.bones.tmp.mjs && timeout 50 node ./.bones.tmp.mjs assets/encik2.glb assets/fbosling.glb assets/admintee.glb assets/amma.glb assets/pho.glb assets/ton.glb assets/desmond.glb 2>&1 | cut -c1-700; rm -f ./.bones.tmp.mjs; tail -n 1 /root/pla/out/tpd.log | cut -c1-40

@@ -1,0 +1,1 @@
+cd /root/pla/run; . ../env.sh; sed -i 's/    if len(cr)<3: return (way\/dur,0,0,0,0)/    if len(cr)<2: return (way\/dur,0,0,0,0)/' walks.py; sleep 45; ls ../out/wk-n14-*.txt 2>/dev/null | wc -l; timeout 30 python3 walks.py was n14 2>&1 | grep -v "nothing read" | cut -c1-250 | tail -n 40; ls ../out/tp-n14*.json 2>/dev/null | wc -l

@@ -1,0 +1,45 @@
+{
+ "about": "session ids of runs started at the generator and not yet fetched (a restart loses them from the session otherwise); a batch is taken out once fetchp has its takes",
+ "batches": {
+  "v4try": [
+   "EcpfG5PWFtVMeE8xF9FH",
+   "sKyz9Qwne3MnkrqOVMqj",
+   "Kd8W0e52fatrvysSKtGt",
+   "D8jz5k1Ll6kzYZe8XTpR",
+   "LGyXcvW8mAs70ONhfBna",
+   "wVWuuKEP2ACoNM4SaKHB"
+  ],
+  "r101": [
+   "EvFfrgWB6GeAyVx2Inq2",
+   "CKDAx4gafaH0Atwcp3a0",
+   "hgnjXDqvx06lhKwCAj6X",
+   "v8hFwj7idxD93Q6fMoeq",
+   "vHJU8uLuhhFBLot3LFHV",
+   "hvAS3FjYVpk6CWACCwq5",
+   "2mYamfMICm7CXGCmlc6a",
+   "UvtwqkLQbxvNs1Udk6lT",
+   "fx0pa0R9cSb91vNE8kId",
+   "oJyLa8CrZ1WYOqjRCGYz",
+   "hw33FMzIi7fGa3OSJzdh",
+   "OLeAfLLVxfW13cq0GKYy",
+   "bVn2ssppRtI54ZFNfPHx",
+   "f2w4eYFgBF1iEH4TNIYc",
+   "LNv6Jt8ER2YUJpjh3kYg",
+   "BwmNI8paHO8Q80aJFe9d",
+   "rRi9Q8cIVITrWD9xA3pW",
+   "OzusaGz30lTpmKcfUlHP"
+  ],
+  "r103": [
+   "1iVheeTDFMtBcNUNLvok",
+   "xnsXviA54LGaZ9vAQtUz",
+   "LmpsxtaxuhzR2rB0RGkw",
+   "HHlLZdNHA9D1pNKWbPVF",
+   "GumnbXyul4fSh4KdPUdg",
+   "xNLLO4FON44CnIYUScMg",
+   "JupkIVlLnjldY5tln45P",
+   "lb3GM4drHCL6LyiwBWw0",
+   "iFxW00UV8rQnfKVKunGk"
+  ]
+ },
+ "state": ""
+}

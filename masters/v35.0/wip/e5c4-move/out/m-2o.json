@@ -1,0 +1,43 @@
+{
+ "chapter": "e5c4",
+ "asset": "e5c4.beb26ae9f3.js",
+ "sha1": "6383ebe71b66335638c4fc856a4848330ac2abfe",
+ "at": "2026-12-24T23:15:17.946Z",
+ "films": {
+  "open": {
+   "secs": 86.7,
+   "frames": 2602,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 78,
+     "t1": 78.03,
+     "n": 2,
+     "worst": 13.57,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 81.1,
+     "t1": 81.67,
+     "n": 18,
+     "worst": 292.82,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 18,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 2,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

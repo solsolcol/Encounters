@@ -1,0 +1,6 @@
+{"old": "/root/e5-move/pb", "new": "/root/e5-move/new3", "seed": 5, "pairs": [
+["lift 1", "e5c3", "lift", "phone", "strip", 0.3, 1.0, 6, 2], ["lift 1", "e5c3", "lift", "desk", "strip", 0.3, 1.0, 4, 3],
+["lift number", "e5c3", "lift", "phone", "still", 15.0, 1, 1, 1], ["lift number", "e5c3", "lift", "desk", "still", 15.0, 1, 1, 1],
+["lift face", "e5c3", "lift", "phone", "still", 6.5, 1, 1, 1], ["lift face", "e5c3", "lift", "desk", "still", 6.5, 1, 1, 1],
+["lift lobby", "e5c3", "lift", "phone", "still", 18.6, 1, 1, 1], ["lift lobby", "e5c3", "lift", "desk", "still", 18.6, 1, 1, 1]
+]}

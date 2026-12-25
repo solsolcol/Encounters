@@ -1,0 +1,115 @@
+{
+ "chapter": "ch1",
+ "asset": "ch1.748269daa3.js",
+ "sha1": "7b5fe627e21263b413b1bf87dc6f2559d45110e1",
+ "at": "2026-12-25T06:32:46.409Z",
+ "films": {
+  "endD": {
+   "secs": 8.6,
+   "frames": 257,
+   "cuts": [],
+   "read": {
+    "her": 191
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 0.93,
+     "n": 14,
+     "worst": 0.48,
+     "note": "its way, m/s changed in a frame",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 0.9,
+     "t1": 3.3,
+     "n": 13,
+     "worst": 2.5,
+     "note": "seconds without a breath",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 4.3,
+     "t1": 7.7,
+     "n": 18,
+     "worst": 3.5,
+     "note": "seconds without a breath",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 1.23,
+     "t1": 1.63,
+     "n": 3,
+     "worst": 1.76,
+     "note": "m/s over the ground and no step in it",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 1.03,
+     "t1": 1.03,
+     "n": 1,
+     "worst": 2.11,
+     "note": "m/s, faster than he walks",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "her",
+     "t0": 0.13,
+     "t1": 0.93,
+     "n": 17,
+     "worst": 55.07,
+     "note": "head",
+     "seen": 17,
+     "take": "mixamo.com"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "her",
+     "t0": 0.13,
+     "t1": 0.93,
+     "n": 19,
+     "worst": 55.03,
+     "note": "hips",
+     "seen": 19,
+     "take": "mixamo.com"
+    }
+   ]
+  }
+ },
+ "looked": {
+  "doors": 0,
+  "walls": 0,
+  "seats": 0,
+  "car": 0,
+  "faces": 0,
+  "stoop": 0
+ },
+ "new": 0,
+ "known": 7,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

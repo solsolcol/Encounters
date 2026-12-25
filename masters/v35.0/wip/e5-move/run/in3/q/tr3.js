@@ -1,0 +1,4 @@
+const R = [], D = 180 / Math.PI, d = new THREE.Vector3(), e = new THREE.Vector3(); const Q = { endD: [[22.2, 25.6, 0.1], [31.2, 33.4, 0.0667]] };
+for (const n in Q) { const [X, T] = FM_(n); R.push(n + ' T: lit ' + T.lit + ' zv53D2 ' + T.zv53D2 + ' tv ' + T.tv + ' whisp ' + T.whisp + ' strike ' + T.strike + ' thrown ' + T.thrown + ' still ' + T.still); const tr = (t) => { X.frame(t); camera.updateMatrixWorld(true); camera.getWorldDirection(d); return [Math.atan2(-d.x, -d.z) * D, Math.asin(d.y) * D]; };
+  for (const [a, b, st] of Q[n]) { let q = tr(a), acc = 0, line = []; const y0 = q[0]; for (let t = a; t <= b + 1e-6; t += st) { const p = tr(t); let dy = p[0] - q[0]; while (dy > 180) dy -= 360; while (dy < -180) dy += 360; acc += dy; line.push(t.toFixed(2) + ': ' + (y0 + acc).toFixed(1) + '/' + p[1].toFixed(1)); q = p; } R.push(' ' + line.join('  ')); } }
+return R.join('\n');

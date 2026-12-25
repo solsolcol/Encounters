@@ -1,0 +1,73 @@
+diff --git a/src/people/index.mjs b/src/people/index.mjs
+index 89a9741..72deec0 100644
+--- a/src/people/index.mjs
++++ b/src/people/index.mjs
+@@ -75,7 +75,7 @@ export function peopleLib(THREE, ENG) {
+   /* ---- a walk's take, by a clock of its own: it goes round as fast as the ground asks; from a stand it begins where a step begins (the one foot passing the other: the pose nearest to standing, and the foot that goes first is the one the turn opens, or the one left behind); and it stays on the body as long as the body still goes, when a chapter has already let it go */
+   const isDown = (g, i, ph) => { const [a, b] = g.down[i]; return a < b ? ph >= a && ph < b : ph >= a || ph < b; };
+   function paced(X, d, cut) {
+-    X.con = null; if (X.o.pace === false || !X.leg) return; let n = null, ww = 0; for (const k in X.w) if (kindOf(k) === 'walk' && X.w[k] > ww) { ww = X.w[k]; n = k; }
++    X.con = null; if (X.o.pace === false || !X.leg) return; let n = null, ww = 0; for (const k in X.w) { const kd = X.w[k] > 0 ? kindOf(k) : null; if (kd === 'walk' && X.w[k] > ww) { ww = X.w[k]; n = k; } else if (kd === 'stand' && X.w[k] > 0.6) X.stood = k; }
+     const S = X.pc || (X.pc = { n: null, ph: 0, rate: 1, own: 0 }); if (cut) S.own = 0; if ((!n || ww < 0.04) && !(S.n && S.own > 0.02 && !cut)) { S.n = null; S.own = 0; S.fits = true; S.err = 0; S.fn = null; return; } if (!n || ww < 0.04) { n = S.n; ww = X.w[n] || 0; }
+     const C = clipOf(THREE, X, n), g = gaitOf(THREE, X, n), pc = (X.o.paces && X.o.paces[n]) || (g && g.pace), act = X.acts[n]; if (!C || !pc || !act) return; const D = C.len, t = act.time, v = X.speed, back = act.timeScale < 0 ? -1 : 1;
+     /* (a chapter that already turns its walk by the ground it covers keeps its own clock: only what the walk's feet are doing is read off it) */
+@@ -84,10 +84,10 @@ export function peopleLib(THREE, ENG) {
+     else { const want = Math.max(0.55, Math.min(1.7, Math.max(v / pc, Math.abs((X.trn && X.trn.w) || 0) / 2.7))) * (1 + 0.5 * ((X.feet && X.feet.hurry) || 0));      // (coming round on the spot takes steps too; and a leg about to run out brings the other down sooner)
+       S.rate += (want - S.rate) * (1 - Math.exp(-d / 0.09)); S.ph = (((S.ph + back * S.rate * d) % D) + D) % D; }
+     const asks = smo(c01(v / (0.55 * pc))); S.own = Math.max(ww, Math.min(asks, S.own)); if (g.down && (S.own > 0.3 || (S.up && v > 0.05 && ww > 0.02))) { X.con = [isDown(g, 0, S.ph / D), isDown(g, 1, S.ph / D)]; S.mid = g.mid; S.long = c01(Math.max(v, (X.soft && X.soft.v) || 0) / pc / Math.max(0.3, S.rate)); } const more = ww < 0.999 ? Math.max(0, (S.own - ww) / (1 - ww)) : 0; 
+-    /* (arms swing as far as the steps are long: for somebody turning on the spot or barely going, a walk's take is most of the way in the middle of its swing) */
+-    const calm = 0.75 * (X.feet && X.feet.sh != null ? X.feet.sh : X.con ? 1 - S.long : 0);
+-    X.did = true; for (const q of C.Q) { C.turn(q, S.ph, _r); if (calm > 1e-3) { if (q.leg === undefined) q.leg = X.leg.some(l => q.b === l.up || q.b === l.fore || q.b === l.foot || q.b === l.toe); if (!q.leg) _r.slerp(C.still(q, _w), calm); } if (ww > 1e-3) { _q.fromArray(q.at.evaluate(t)); _q.invert().premultiply(_r); if (_q.w < 0) _q.set(-_q.x, -_q.y, -_q.z, -_q.w); q.b.quaternion.premultiply(_s.identity().slerp(_q, ww)); } if (more > 1e-3) q.b.quaternion.slerp(_r, more); }
+-    if (C.H) { const { x, y, z } = C.hipsAt(S.ph, _e), b = C.H.evaluate(t), h = X.hips.position; h.x += (x - b[0]) * ww; h.y += (y - b[1]) * ww; h.z += (z - b[2]) * ww; if (more > 1e-3) { h.x += (x - h.x) * more; h.y += (y - h.y) * more; h.z += (z - h.z) * more; } }
++    /* (arms swing as far as the steps are long: for somebody turning on the spot or barely going, a walk's take is most of the way in the middle of its swing, and the trunk over it as they stood before they set off: a walk's own is thrown forward over its stride, and over feet that go nowhere that is a crouch) */
++    const calm = 0.8 * (X.feet && X.feet.sh != null ? X.feet.sh : X.con ? 1 - S.long : 0), st = calm > 1e-3 && X.stood && X.acts[X.stood] ? clipOf(THREE, X, X.stood) : null;
++    X.did = true; for (const q of C.Q) { C.turn(q, S.ph, _r); if (calm > 1e-3) { if (q.leg === undefined) q.leg = X.leg.some(l => q.b === l.up || q.b === l.fore || q.b === l.foot || q.b === l.toe); if (!q.leg) { if (q.trunk === undefined) q.trunk = q.b === X.hips || X.spine.includes(q.b); const o = q.trunk && st && (st.by || (st.by = new Map(st.Q.map(u => [u.b, u])))).get(q.b); _r.slerp(o ? st.still(o, _w) : C.still(q, _w), calm); } } if (ww > 1e-3) { _q.fromArray(q.at.evaluate(t)); _q.invert().premultiply(_r); if (_q.w < 0) _q.set(-_q.x, -_q.y, -_q.z, -_q.w); q.b.quaternion.premultiply(_s.identity().slerp(_q, ww)); } if (more > 1e-3) q.b.quaternion.slerp(_r, more); }
++    if (C.H) { let { x, y, z } = C.hipsAt(S.ph, _e); const b = C.H.evaluate(t), h = X.hips.position, m = st && st.hipsMid(); if (m) { x += (m.x - x) * calm; y += (m.y - y) * calm; z += (m.z - z) * calm; } h.x += (x - b[0]) * ww; h.y += (y - b[1]) * ww; h.z += (z - b[2]) * ww; if (more > 1e-3) { h.x += (x - h.x) * more; h.y += (y - h.y) * more; h.z += (z - h.z) * more; } }
+   }
+   /* the spine, the neck and the head, one under the other from the hips up, with whatever stands between two of them */
+   function lineOf(X) { const neck = X.head.parent, L = [...X.spine]; if (neck && neck.isBone && !X.spine.includes(neck)) L.push(neck); L.push(X.head); let at = X.hips; const out = []; for (const b of L) { const mid = []; let p = b.parent; while (p && p !== at) { mid.unshift(p); p = p.parent; } if (!p) return null; out.push({ b, mid }); at = b; } return out; }
+@@ -125,7 +125,7 @@ export function peopleLib(THREE, ENG) {
+   function begin(S) {
+     const K = S.K; let slot = 0; for (const n in K.who || {}) { S.X[n] = person(S, n, K.who[n]); S.X[n].slot = slot++; }
+     const who = {}; let any = false; for (const n in S.X) { const o = S.X[n].o; if (o.seed == null) continue; any = true; who[n] = { ...o, P: () => { const X = S.X[n]; return X.lit && X.air > 0 && X.full ? X.face || (X.face = faceOf(X)) : null; } }; }
+-    if (any) { if (ENG.stand) S.stand = ENG.stand(THREE, { camera: ENG.camera, said: K.said, feels: K.feels, who, how: (Q) => { const X = Q.X, h = X.how, k = smo(X.calm); return { stand: h.stand * k, sit: h.sit, walk: h.walk }; } }); else console.warn('ctx.lib.people: no src/faces/stand.mjs in this build: nobody breathes or answers'); }
++    if (any) { if (ENG.stand) S.stand = ENG.stand(THREE, { camera: ENG.camera, said: K.said, feels: K.feels, who, how: (Q) => { const X = Q.X, h = X.how, k = smo(X.calm); return { stand: h.stand * k, sit: h.sit, walk: h.walk }; } }); /* (no stand.mjs in a build: nobody breathes or answers, the rest is as it is; `report().breath` says so) */ }
+     sets.push(S); return { drop: () => { API.off(); sets = sets.filter(x => x !== S); }, report: () => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, API.told(X)])), of: (n) => S.X[n] };
+   }
+   const API = {
+@@ -154,7 +154,7 @@ export function peopleLib(THREE, ENG) {
+     covered() { const now = performance.now() / 1000; lens = null; lastF = null; for (const S of sets) { let who = ''; try { for (const n in S.X) { who = n; S.X[n].seen = false; FEET.forget(S.X[n]); find(S.X[n], now); } } catch (e) { fail(S, who, e); } } },
+     clear() { API.off(); sets = []; LIST.length = 0; lens = null; lastAt = lastF = null; },
+     told: (X) => X.group ? { cur: X.cur, k: X.k, inView: X.far > 0, fits: X.pc ? [X.pc.fits, X.pc.err] : null, how: { ...X.how }, speed: X.speed, soft: X.soft ? [X.soft.on, X.soft.ex, X.soft.ez] : null, phi: X.pc ? X.pc.ph : 0, rate: X.pc ? X.pc.rate : 0, own: X.pc ? X.pc.own : 0, late: X.trn ? X.trn.e : 0, ease: X.eb ? [X.eb.u, X.eb.yu, X.eb.pu] : null, feet: X.feet ? X.feet.f.map(f => [f.down, f.own, +f.u.toFixed(2)]) : null, hip: X.feet ? X.feet.hip : 0, low: X.low, gait: X.gait, lap: X.lap, seen: X.seen, share: ENG.camera ? shareOf(X, ENG.camera) : 0 } : null,
+-    report: () => ({ sets: sets.length, laid, frames, ms, seg, who: Object.assign({}, ...sets.map(S => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, API.told(X)])))) })
++    report: () => ({ sets: sets.length, breath: !!ENG.stand, laid, frames, ms, seg, who: Object.assign({}, ...sets.map(S => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, API.told(X)])))) })
+   };
+   /* (stand.mjs is handed one plain person: the few things it reads) */
+   function faceOf(X) { const P = X.P, Q = { X, group: X.group, head: X.head, get cur() { return X.cur; }, get acts() { return X.acts; }, get w() { return X.w; }, get hidden() { return X.hidden; } }; if (P.headRest) Q.headRest = P.headRest; return Q; }
+diff --git a/src/people/feet.mjs b/src/people/feet.mjs
+index 5bfa2f3..1b249ff 100644
+--- a/src/people/feet.mjs
++++ b/src/people/feet.mjs
+@@ -75,8 +75,8 @@ export function feetKit(THREE, L) {
+     F.hurry = 0; for (const i of T2) { const l = X.leg[i], f = F.f[i], w = W[i]; if (!moved && w.off < EPS) continue; at(l.up, h); at(l.fore, k); at(l.foot, a); const len = (h.distanceTo(k) + k.distanceTo(a)) * UP, far = (p1) => { heel(w, p1); return Math.hypot(w.x - h.x, w.y - h.y, w.z - h.z) - len; }; heel(w, 0);
+       if (f.down && K > 0.5) { let want = 0; if (far(0) > 0) { let lo = 0, hi = HEEL; if (far(HEEL) > 0) want = HEEL; else { for (let j = 0; j < 7; j++) { const c = (lo + hi) / 2; if (far(c) > 0) lo = c; else hi = c; } want = hi; } } f.heel += (want - f.heel) * (1 - Math.exp(-d / (want > f.heel ? 0.05 : 0.12)));
+         heel(w, f.heel); const dy = h.y - w.y, r = Math.hypot(w.x - h.x, w.z - h.z), most = Math.sqrt(Math.max(1e-4, len * len - dy * dy)); if (X.con && !F.f[1 - i].down && (w.x - h.x) * vx + (w.z - h.z) * vz < 0) F.hurry = c01((r / most - 0.78) / 0.22); if (r > most) { const kx = (h.x - w.x) * (1 - most / r), kz = (h.z - w.z) * (1 - most / r); f.x += kx; f.z += kz; w.x += kx; w.z += kz; } }
+-      else { f.heel *= Math.exp(-d / 0.08); if (f.heel > 1e-3) heel(w, f.heel); }
+-      legTo(l, t.set(w.x, w.y, w.z), sy, cy); q.copy(w.q).premultiply(y.setFromAxisAngle(Y, w.dy)); if (w.p > 1e-3) q.premultiply(y.setFromAxisAngle(g.set(Math.cos(w.yw), 0, -Math.sin(w.yw)), w.p)); ankle(l, w.yw); setTurn(l.foot, q); }
++      else { f.heel *= Math.exp(-d / 0.08); let p1 = f.heel; if (sh > 0 && !f.own) { const up = Math.atan2(w.oy, -(w.ox * Math.sin(w.yw) + w.oz * Math.cos(w.yw))) - Math.atan2(Math.max(0.02, low.a - low.t), 0.13); if (up > 0) p1 -= Math.min(up, 2) * 0.8 * sh * K; } if (Math.abs(p1) > 1e-3) heel(w, p1); }      // (a small step is taken with the foot nearly level: the heel thrown up behind is a stride's)
++      legTo(l, t.set(w.x, w.y, w.z), sy, cy); q.copy(w.q).premultiply(y.setFromAxisAngle(Y, w.dy)); if (Math.abs(w.p) > 1e-3) q.premultiply(y.setFromAxisAngle(g.set(Math.cos(w.yw), 0, -Math.sin(w.yw)), w.p)); ankle(l, w.yw); setTurn(l.foot, q); }
+     return true;
+   }, forget(X) { if (X.feet) { X.feet.seen = false; X.feet.hurry = 0; } X.stepping = 0; } };
+ }
+diff --git a/src/people/gait.mjs b/src/people/gait.mjs
+index 87d4bdd..caab9a7 100644
+--- a/src/people/gait.mjs
++++ b/src/people/gait.mjs
+@@ -14,6 +14,7 @@ export function clipOf(THREE, X, name) {
+     if (R) { const z = new THREE.Quaternion(), l = R.t1 - R.t0, z1 = new THREE.Quaternion(); R.len = l + R.gap;
+       /* (a joint in the middle of its swing: what a walk holds it at) */
+       R.still = (q, out) => { if (!q.mean) { const s = [0, 0, 0, 0]; for (let k = 0; k < 16; k++) { R.turn(q, R.len * k / 16, z1); const g = s[0] * z1.x + s[1] * z1.y + s[2] * z1.z + s[3] * z1.w < 0 ? -1 : 1; s[0] += g * z1.x; s[1] += g * z1.y; s[2] += g * z1.z; s[3] += g * z1.w; } const l1 = Math.hypot(...s) || 1; q.mean = s.map(v => v / l1); } return out.fromArray(q.mean); };
++      R.hipsMid = () => { if (!R.mid && R.H) { const m = { x: 0, y: 0, z: 0 }, v = new THREE.Vector3(); for (let k = 0; k < 16; k++) { R.hipsAt(R.len * k / 16, v); m.x += v.x / 16; m.y += v.y / 16; m.z += v.z / 16; } R.mid = m; } return R.mid; };
+       R.turn = (q, s, out) => { if (s <= l) return out.fromArray(q.at.evaluate(R.t0 + Math.max(0, s))); out.fromArray(q.at.evaluate(R.t1)); return out.slerp(z.fromArray(q.at.evaluate(R.t0)), (s - l) / R.gap); }; R.hipsAt = (s, out) => { if (s <= l) return out.fromArray(R.H.evaluate(R.t0 + Math.max(0, s))); out.fromArray(R.H.evaluate(R.t1)); const v = R.H.evaluate(R.t0), k = (s - l) / R.gap; out.x += (v[0] - out.x) * k; out.y += (v[1] - out.y) * k; out.z += (v[2] - out.z) * k; return out; }; } }
+   M.set(name, [c, R]); return R;
+ }

@@ -1,0 +1,18 @@
+{
+ "chapter": "e5c5",
+ "asset": "e5c5.e1007538e8.js",
+ "sha1": "435712283d43b53f9e1550becf180fafef1aaa06",
+ "at": "2026-12-24T23:04:15.313Z",
+ "films": {
+  "open": {
+   "secs": 113.6,
+   "frames": 3408,
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

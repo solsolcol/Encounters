@@ -1,0 +1,32 @@
+{
+ "key": "e3c1",
+ "out": "src/chapters/e3/e3c1.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "world.js",
+  "world_temple.js",
+  "world_yard.js",
+  "cast.js",
+  "play.js",
+  "world_films.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = { z1arrive: 3.08, z1wai: ",
+  "world.js": "  function build(ctx) {",
+  "world_temple.js": "    /* ------------------------------------------------------------ THE TEMPLE",
+  "world_yard.js": "    /* =========================================== THE WALKWAY AND THE KUTI",
+  "cast.js": "    /* ------------------------------------------------------------- the cast",
+  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
+  "world_films.js": "    /* ============================================================ THE FILM SETS",
+  "world_paint.js": "  /* ============================================================= textures",
+  "films.js": "  /* ============================================================== THE FILM",
+  "endings.js": "  /* ============================================================ THE ENDINGS",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c1 = Object.assign(DATA, {"
+ }
+}

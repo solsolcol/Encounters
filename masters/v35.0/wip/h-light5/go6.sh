@@ -1,0 +1,3 @@
+#!/bin/bash
+# go6.sh <list> <way> [sets..] : the engine with the light laid, over the tip's tree (lob/); one page a screen draws every moment under every set; measured, sent home
+cd /root/h-light; j=$1; w=$2; shift 2; S=${@:-s1 s2 s3}; BASE=/root/h-light/lob bash mkeng.sh > mkeng.log 2>&1; bash see.sh $j e5c4 /root/h-light/$j.json /root/h-light/e5c4.lab.js; /root/mp/bin/python cols.py $j $j was $S > /dev/null; /root/mp/bin/python face.py $j was $S > see/$j/pr/face.txt; grep -h "ASK\|^[a-z]* face\|ERR\|PAGEERROR\|CONSOLE" see/$j/ph.log > see/$j/pr/ask.txt; bash home.sh $w see/$j pr; touch see/$j/sent

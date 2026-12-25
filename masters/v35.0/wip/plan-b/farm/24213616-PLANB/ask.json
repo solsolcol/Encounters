@@ -1,0 +1,1 @@
+{"id": "24213616-PLANB", "by": "PLAN-B", "commit": "8bce89e7be07b5a4d11643079c84e0fd8aa94607", "jobs": [{"name": "frames e5c5", "run": "node farm-with/frames.mjs e5c5 390x844 1280x720", "mins": 40, "want": "build browser"}], "patch": "24213616-PLANB.patch", "tip": "f956c74df1001ef857aefdd7381ca628c943b656", "t": 1798148183.6117382}

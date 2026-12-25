@@ -1,0 +1,296 @@
+{
+ "chapter": "e2c4",
+ "frame": "phone",
+ "asset": "e2c4.8c5230cdfa.js",
+ "sha1": "9242d5afa74fc4c236fe6de8e6270c6e671d929f",
+ "at": "2026-12-25T02:11:06.391Z",
+ "films": {
+  "intro": {
+   "secs": 35.2,
+   "frames": 1004,
+   "cuts": [],
+   "read": {
+    "fbosling": 61,
+    "fbosling 2": 139
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 24.23,
+     "t1": 24.23,
+     "n": 1,
+     "worst": 37.86,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 3.57,
+     "t1": 7.77,
+     "n": 22,
+     "worst": 0.63,
+     "note": "m/s over the ground and no step in it",
+     "seen": 22,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 21.6,
+   "frames": 642,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 9.4,
+     "t1": 12.4,
+     "n": 16,
+     "worst": 3.03,
+     "note": "seconds without a breath",
+     "seen": 16,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 15.97,
+     "t1": 21.37,
+     "n": 28,
+     "worst": 5.43,
+     "note": "seconds without a breath",
+     "seen": 28,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 17.9,
+   "frames": 525,
+   "cuts": [],
+   "read": {
+    "fbosling 2": 15
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 0.63,
+     "n": 17,
+     "worst": 0.63,
+     "note": "its way, m/s changed in a frame",
+     "seen": 17,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 1.43,
+     "t1": 2.07,
+     "n": 20,
+     "worst": 0.94,
+     "note": "its way, m/s changed in a frame",
+     "seen": 20,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 1.03,
+     "t1": 2.43,
+     "n": 8,
+     "worst": 9.24,
+     "note": "m/s, faster than he walks",
+     "seen": 8,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 5.63,
+     "t1": 5.83,
+     "n": 2,
+     "worst": 1.91,
+     "note": "m/s, faster than he walks",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 18.4,
+   "frames": 549,
+   "cuts": [
+    0.1,
+    0.133,
+    0.167,
+    0.2,
+    0.233,
+    0.267,
+    0.3,
+    0.333,
+    0.367,
+    0.4,
+    0.433,
+    0.467,
+    0.5,
+    0.533
+   ],
+   "read": {
+    "fbosling": 6
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.6,
+     "t1": 0.63,
+     "n": 2,
+     "worst": 6.09,
+     "note": "its way, m/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 10.23,
+     "t1": 11.43,
+     "n": 37,
+     "worst": 29.35,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 37,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 13.43,
+     "t1": 13.47,
+     "n": 2,
+     "worst": 69.11,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 2.27,
+     "t1": 10.07,
+     "n": 40,
+     "worst": 7.93,
+     "note": "seconds without a breath",
+     "seen": 40,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 11.4,
+     "t1": 13.4,
+     "n": 11,
+     "worst": 2,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 13,
+   "frames": 381,
+   "cuts": [
+    0.633
+   ],
+   "read": {
+    "fbosling": 7
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.7,
+     "t1": 2,
+     "n": 40,
+     "worst": 71.55,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 40,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 1.23,
+     "t1": 7.5,
+     "n": 31,
+     "worst": 4.29,
+     "note": "its way, m/s changed in a frame",
+     "seen": 31,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 7.03,
+     "t1": 8.53,
+     "n": 38,
+     "worst": 127.58,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 38,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 8.37,
+     "t1": 8.77,
+     "n": 4,
+     "worst": 1.54,
+     "note": "its way, m/s changed in a frame",
+     "seen": 4,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 10.2,
+     "t1": 12.6,
+     "n": 13,
+     "worst": 2.5,
+     "note": "seconds without a breath",
+     "seen": 13,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 18,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

@@ -1,0 +1,37 @@
+{
+ "01-phone.jpg": {
+  "moment": "call:11.0-17.4",
+  "new": "X",
+  "what": "\"I found my wallet in the fridge.\": new: he looks at it"
+ },
+ "02-desktop.jpg": {
+  "moment": "call:11.0-17.4",
+  "new": "Y",
+  "what": "the same on a desktop"
+ },
+ "03-desktop.jpg": {
+  "moment": "exam:0.8-14.1",
+  "new": "Y",
+  "what": "the same on a desktop"
+ },
+ "04-phone.jpg": {
+  "moment": "exam:0.8-14.1",
+  "new": "X",
+  "what": "the wrist: new: the lens comes down, nearer, off the middle, his altar over him"
+ },
+ "05-phone.jpg": {
+  "moment": "exam:45.0-53.4",
+  "new": "Y",
+  "what": "\"I said on you.\": new: nearest"
+ },
+ "06-desktop.jpg": {
+  "moment": "exam:45.0-53.4",
+  "new": "Y",
+  "what": "the same on a desktop"
+ },
+ "07-phone.jpg": {
+  "moment": "intro:4.0-20.8",
+  "new": "Y",
+  "what": "the opening: what is sharp: new: never what matters to him, she for a moment"
+ }
+}

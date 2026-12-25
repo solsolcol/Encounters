@@ -1,0 +1,1 @@
+{"verdict": "RED: exit 1", "secs": 642, "all": 679, "commit": "2be78a8a", "last": "e4c3: NOT THE SAME (9 pictures)\n3c3\n< 182bae86df0be06805f432e0c851fec90ef97e16  ./e4c3-desk/opening-000.05.png\n---\n> bf9bcdae610dc95970681682a1360e1da322dbef  ./e4c3-desk/opening-000.05.png", "machine": ""}

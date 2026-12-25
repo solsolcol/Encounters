@@ -1,0 +1,6 @@
+#!/bin/sh
+# make.sh · my copy of the check made again from the newest tip by the three recipes, and the patch cut: ex/exact.diff
+D=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-tools/ex; R=/home/user/Encounters; cd $D; rm -rf x; mkdir -p x/a/tools/filmcheck/films x/b
+cd $R; for f in $(git ls-files tools/filmcheck | grep -v "/last\|/pass\|^tools/filmcheck/last\|^tools/filmcheck/pass"); do mkdir -p $D/x/a/$(dirname $f); git show HEAD:$f > $D/x/a/$f; done; cd $D/x; cp -r a/. b/; T=b/tools/filmcheck
+python3 -I $D/edit1.py $T/play.js && python3 -I $D/edit2.py $T/ && python3 -I $D/edit3.py $T/play.js && python3 -I $D/edit3b.py $T/play.js || exit 1; [ -f $D/edit4.py ] && { python3 -I $D/edit4.py $T/ || exit 1; }; [ -d $D/lists ] && cp -r $D/lists/. $T/
+node --check $T/filmcheck.mjs && git diff --no-index a b | sed 's#^diff --git a/a/#diff --git a/#; s#^diff --git a/b/#diff --git a/#; s# b/b/# b/#; s#^--- a/a/#--- a/#; s#^+++ b/b/#+++ b/#' > $D/exact.diff; cd $R; git apply --check $D/exact.diff && echo "lies on $(git log -1 --format=%h): $(grep -c '^+++ ' $D/exact.diff) files, $(wc -c < $D/exact.diff) bytes"; cp $D/x/b/tools/filmcheck/*.js $D/x/b/tools/filmcheck/*.mjs $D/tree/tools/filmcheck/; cp $D/x/b/tools/filmcheck/films/* $D/tree/tools/filmcheck/films/

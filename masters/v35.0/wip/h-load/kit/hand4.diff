@@ -1,0 +1,1044 @@
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -79,6 +79,9 @@
+ | `kit.rails({ pose, onFrame, onTap, hold })` / `kit.railsMarks` / `kit.railsSlow` / `kit.railsState` | v32.0 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md: "this on rails shooter"; "The game must be on rails and always moving forward ... the camera guides the entire sequence"; the 89th seam): THE RAILS, a mode of play as the tag mode is one, in which THE CHAPTER CARRIES HIS EYES: `pose(t, dt)` asked every live frame for `{ x, y, z, yaw, pitch, roll, fov }` (his own walk and look dead); `onFrame(t, dt)` the chapter's step on THE MODE'S CLOCK (wall time only while live: still under a menu, a window, a minigame, a film, a faint, a hidden tab; `kit.railsSlow(k, { secs })` slows it); `onTap(r)` a finger come DOWN on the picture or a click told at once as a ray from the lens through that point (`origin`, `dir`, `nx`, `ny`, `by`, `held`), whichever finger made it while another holds, never a stick, a look, a lock, a hotspot, the torch or the eye; `hold: { label, key, onChange }` a button of the mode's own at the screen's foot (#railsHold; Space unless named), let go for him the moment the mode is not live; `kit.railsMarks(list)` rings on one canvas over the picture (#railsFx) at a place in the world (followed; `rm` metres there) or a share of the screen; `kit.rails(null)` leaves him where the rails put him with the roll and the lens given back, `{ back: true }` exactly as he was. Refused outside play and a film and in the tag mode; kitReset leaves it; a film never inherits its roll or lens (railsCamZero). Its save is the chapter's (`kit.losePoint`). Registry: `#railsHold` in `roots` and `fixed`, `#railsFx` in `world`. fixturetest railsAbsent, railsOn, railsWalkDead, railsTapRay, railsHoldKey, railsTapUnderHold, railsHoldUp, railsHoldPress, railsHoldRelease, railsMarks, railsSlow, railsUnderMenu, railsLeft (green 14 Dec 2026). e5c4's way back | — (first person, as always) |
+ | `render.far` | v32.0 (R68 of docs/V32.0-E5C4-PLAN.md: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?"; the ninetieth seam): HOW FAR THE LENS DRAWS. The camera's far plane is 160 m (v8.9: a set fits inside it); a chapter whose world is longer (e5c4's road, 305 m end to end) declares `render: { far }` and the lens draws that far, so a long band of trees or a building past 160 m is never cut by a far plane moving with him. Applied as the camera is made and on every change of chapter (main.js `farFor`, `applyRender`); a pocket world past it must still be hidden by the chapter (e5c4's worldTick shows one place at a time). e5c4 declares 400; fixturetest farSeam (absent 160, declared 400, the fixture's own 160) | — (160, as always) |
+ | `render.noLight` | v34.0 (24 Dec 2026; the wait before the finale's opening measured part by part): A CHAPTER WHOSE PLAY IS DRAWN WITH EVERY LIGHT HIDDEN SAYS SO. How many lights are drawn is part of every lit thing's program; the finale's rooms are drawn with none (its light is laid in their paint), its films with theirs. Declared (`render: { noLight: true }`), the programs its play needs are asked for ahead of time in that state as well as the settled one (main.js `aheadStep`), and the list of light states learnt or shipped (`lightMemRead`) passes the state of none over: it used to make the whole scene again in it, 4.3 s of a fast machine's 18.9 before the first picture | — (the settled lights alone are asked for ahead; the list is what it always was) |
++| `stage.more` | v34.0 (24 Dec 2026; the title does the curtain's work): A STAGE THAT HAS MORE TO DO BEFORE IT IS READY. `ready()` answers no and `more` stands true: work of the stage's own on what has landed (the finale's bodies dressed, their faces' paint worked out) is done a slice a call, and it is asked again as soon as the page has drawn, on the title and under a curtain alike, and is never taken for a world that will not come (the six quiet seconds) | — (asked every fifth of a second, as ever) |
++| `stage.warmPasses(r, scene, cam)` | v34.0: THE STAGE'S OWN WARM, HANDED OVER A PASS AT A TIME. A stage whose things draw pictures of their own as they are drawn (the finale's mirrors, whose pictures need programs of their own in every light) gives an iterator that draws one pass a step; on the title the engine runs it with the page given back between two steps, before the one whole draw in which the stage's own hook would otherwise do all of it in one breath and now finds it done. Under a curtain it is not called: the whole draw is quicker there | — (nothing is run) |
++| a stage's `preroll(info)`: `info.from`, `info.of` | v34.0: the opening's shots are drawn on the title now, while it is read, and may be cut short there by START: the iterator is closed that instant (its `finally` puts the world back) and opened again under the curtain with `from`, how many steps are drawn already; a stage that does not read it draws them again. It may write `info.of`, how many steps there are, for the loading line | — (`from` 0; the line reckons by itself) |
+ | event kind `pick` | v33.0 (the ninety-first seam; e5c5's night, Chad's tap R6 "Until Dawn horror drama"): THE CHOICE: two answers low in the middle (`options`), a ring of time between them emptying over `secs`; a tap or a click on one takes it, A ← 1 the left and D → 2 the right (Space, E and Enter take nothing); time takes the `quiet` one, drawn dashed from the start; the chosen card held `hold` s, then `{ pick, timed }`; in a film through `eventWait`; picture `pick`; #evPick. docs/V33.0-E5C5-SEAMS.md; fixturetest pickDemo, pickAbsent, pickTap, pickKey, pickTimesOut, pickGoneAfter, pickInFilm | — |
+ | the hold kind's `ring` | v33.0 (e5c5's DON'T MOVE): `ring: true` draws a ring round the resting finger (#evStill), tightening and reddening as it drifts toward the limit (`drift` px, `lookTol` under the lock), a dot where the finger is; the hold's rules decide it; absent, exactly as before; fixturetest stillAbsent, stillShown, stillHeld, stillFlinch, stillGoneAfter | — |
+ | the timed kind's `ring` | v33.0 (e5c5's quick moments): `ring: true` hides the timed kind's panel and button and stands a mark at `at` (a world point followed, or a share of the screen) with a ring closing on it over the window and the chapter's `word` under it (#evQuick, picture `quick`); the timed rules decide it and a press ANYWHERE counts (the mark says where the thing is, never where to tap); absent, exactly as before; fixturetest quickDemo, ringAbsent, ringShown, ringInTime, ringMissed, ringGoneAfter | — (the button) |
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -5828,6 +5828,30 @@
+   await pctx.close().catch(() => {});
+ }
+ await p.evaluate((parts) => { window.__tag = parts; }, tagParts).catch(() => {});
++/* v34.0 (24 Dec 2026) · THE TITLE DOES THE CURTAIN'S WORK (main.js titleWork, warmWorld) — left standing, the title makes the whole world ready behind itself, the stage's coming shots too: still the title, still covered, the drum back where it rests, and START
++   finds nothing left to do (one warm, looked over once). Pressed in the middle of the stage's shots, they are put away that instant and gone on with under the curtain: he stands at the chapter's own spawn, the drum at rest, every one of them closed. And with
++   `?opt=titleWarm:0` nothing is begun on the title at all */
++{
++  const q = await b.newPage({ viewport: { width: 900, height: 600 } }); q.on('pageerror', e => errs.push('pageerror (title): ' + e.message)); q.setDefaultNavigationTimeout(180000); q.setDefaultTimeout(180000);
++  const open = async (opt = '') => { await q.goto(PAGE + sep + 'ch=chtest' + opt, { waitUntil: 'load' }); await q.waitForFunction(() => !!window.__enc); };
++  const rest = () => q.evaluate(() => { const S = window.__enc.stage; return Math.abs(S.drum.position.y - S.drumRestY) < 1e-9 && S.preCount.back === S.preCount.runs; });
++  const started = async () => { await q.click('#startBtn'); await q.waitForFunction(() => window.__enc.getState() === 'play'); };
++  try {
++    await open(); await q.waitForFunction(() => window.__enc.warm().done);
++    K.titleWarms = await rest() && await q.evaluate(() => { const E = window.__enc, w = E.warm(); return E.getState() === 'title' && !document.getElementById('title').classList.contains('hide') && E.worldCovered() && w.runs === 1 && w.run === null && E.preroll().n === 3 && !E.preroll().on; });
++    await started(); K.startFindsItDone = await rest() && await q.evaluate(() => { const w = window.__enc.warm(); return w.runs === 1 && w.held >= 1; });
++    /* (a stage that has more to do is asked again at once, five times here, and not taken for ready; one that hands over its own warm has every pass of it run, once) */
++    await open(); await q.evaluate(() => { const S = window.__enc.stage, r0 = S.ready, N = window.__more = { n: 0, p: 0, t: [] }; S.ready = () => { N.t.push(performance.now()); if (N.n < 5) { N.n++; S.more = true; return false; } S.more = false; return r0(); }; S.warmPasses = function* () { N.p++; yield; N.p++; yield; N.p++; }; });
++    await q.waitForFunction(() => window.__enc.warm().done);
++    K.stageMore = await q.evaluate(() => { const N = window.__more; return N.n === 5 && N.t[5] - N.t[0] < 5 * 200; }); K.warmPasses = await q.evaluate(() => window.__more.p === 3);
++    await open(); await q.evaluate(() => new Promise(r => { const E = window.__enc, t0 = performance.now(), look = () => { if (E.preroll().on || performance.now() - t0 > 170000) { document.getElementById('startBtn').click(); r(); } else setTimeout(look, 0); }; look(); }));
++    await q.waitForFunction(() => window.__enc.getState() === 'play');
++    K.startCutsItShort = await rest() && await q.evaluate(() => { const E = window.__enc, c = E.chapter, y = E.yaw.position; return !E.preroll().on && E.preroll().n >= 3 && Math.abs(y.x - c.spawn.x) < 0.5 && Math.abs(y.z - c.spawn.z) < 0.5; });
++    await open('&opt=titleWarm:0'); await q.waitForTimeout(2500); K.titleWarmAbsent = await q.evaluate(() => window.__enc.warm().runs === 0 && window.__enc.preroll().runs === 0);
++    await started(); K.titleWarmAbsentPlays = await rest();
++  } catch (e) { console.log('title threw', e && e.message); K.titleRan = false; }
++  await q.close().catch(() => {});
++}
+ out.kit = K;
+ 
+ console.log(JSON.stringify(out, null, 1));
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1813,6 +1813,7 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
++    let mirrorPasses = function* () { /* made with the mirrors' warm, below */ };
+     const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+@@ -2057,14 +2058,15 @@
+          warmLightStates keeps it), so no pass reached it: build 143's play began with twelve programs made on screen
+          (e5c5stall.mjs, 1.2 s on the lab's software renderer; dbgmir: the mirrors' and the room's, on the screen and in a
+          mirror's picture, with no light) */
+-      const mwAll = (r, sc, cam, bare) => {
+-        const hid = [], cull = [], shown = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
++      const mwAll = (r, sc, cam, bare, only = null, onto = 3) => {      // (v34.0: `only`, a Set: some things of the scene and no others; `onto`: 1 the target, 2 the screen, 3 both)
++        const hid = [], cull = [], shown = [], mask = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
+         /* (build 147) every hidden thing shown HERE for this drawing, not left to the engine's warm: what that pass shows, the
+            world's own tick may have hidden again before this hook ran (a place the lens is not in); drawn by hand in the
+            live page this way (dbgbare), the wet road gained the very no-light picture program play went on to make */
+         sc.traverse(o => { if (o.isLight) { if (bare && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; } }
+           else { if (!o.visible) { shown.push(o); o.visible = true; }
+-            if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } } });
++            if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; }
++            if (only && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !only.has(o) && o.layers.mask) { mask.push(o, o.layers.mask); o.layers.mask = 0; } } });
+         const prevAuto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;   // (as a mirror's own drawing: no shadow pass inside it)
+         /* (build 146) and with the world's own tick held off (worldBR, below: before every drawing of the scene it shows only
+            the place the lens stands in): run inside the warm's drawing, from a lens in his room, it hid the street and the
+@@ -2075,11 +2077,11 @@
+         const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
+         MIR.busy = true;
+         try {
+-          r.setRenderTarget(mwT); r.render(sc, cam);
+-          if (bare) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
++          if (onto & 1) { r.setRenderTarget(mwT); r.render(sc, cam); }
++          if (bare && (onto & 2)) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
+         } finally {
+           r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto; sc.onBeforeRender = sBR;
+-          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true; for (const o of shown) o.visible = false;
++          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true; for (const o of shown) o.visible = false; for (let i = 0; i < mask.length; i += 2) mask[i].layers.mask = mask[i + 1];
+           const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
+         }
+       };
+@@ -2088,14 +2090,25 @@
+          bodies still being read, so build 144's warm returned at once in every pass and play's set was never made (dbgwet:
+          the wet road's and a body's programs only ever with the film's two lights and the sky's). What is in the scene is
+          compiled in every pass; the mirrors' own pictures as before, once the world is ready */
+-      q.onBeforeRender = (r, sc, cam) => {
+-        if (MIR.busy) return;
++      const mwSig = (sc) => {
+         const n = [0, 0, 0, 0]; sc.traverseVisible(o => { if (o.isLight && !o.isAmbientLight) n[o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : 3]++; });
+         const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n'), rdy = worldReady() ? 'r' : 'w';
++        return [sig, rdy]; };
++      const mwMirror = (r, sc, M0) => { const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {}; try { M0.warm(r, sc); } finally { sc.onBeforeRender = sBR; } };
++      /* (v34.0, 24 Dec 2026) THE SAME PASSES HANDED OVER ONE AT A TIME, for the title, which has a button to answer while they are made (main.js warmWorld, the stage's `warmPasses`): forty things of the scene a step, then a mirror a step. What is done here the hook below finds done */
++      mirrorPasses = function* (r, sc, cam) {
++        const [sig, rdy] = mwSig(sc), L = []; sc.updateMatrixWorld(); sc.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) L.push(o); });
++        for (const [key, bare, onto] of [[sig + rdy, false, 1], ['bare' + rdy, true, 1], ['bare' + rdy, true, 2]]) { if (mwSeen.has(key)) continue;
++          for (let i = 0; i < L.length; i += 40) { mwAll(r, sc, cam, bare, new Set(L.slice(i, i + 40)), onto); yield; } if (!bare || onto === 2) mwSeen.add(key); }
++        if (rdy === 'r' && !mwSeen.has('M' + sig)) { for (const M0 of MIR.list) { mwMirror(r, sc, M0); yield; } mwSeen.add('M' + sig); MIR.warmed = true; }
++        q.userData.warmed = [...mwSeen].join(' ');
++      };
++      q.onBeforeRender = (r, sc, cam) => {
++        if (MIR.busy) return;
++        const [sig, rdy] = mwSig(sc);
+         if (!mwSeen.has(sig + rdy)) { mwSeen.add(sig + rdy); mwAll(r, sc, cam, false); }
+         if (!mwSeen.has('bare' + rdy)) { mwSeen.add('bare' + rdy); mwAll(r, sc, cam, true); }
+-        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
+-          try { for (const M0 of MIR.list) M0.warm(r, sc); } finally { sc.onBeforeRender = sBR; } }
++        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; for (const M0 of MIR.list) mwMirror(r, sc, M0); }
+         q.userData.warmed = [...mwSeen].join(' ');            // (a probe's read: which sets were warmed, the world ready or not)
+       };
+     }
+@@ -4438,7 +4451,7 @@
+     function worldHotspots(list) { return list; }
+     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
+     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
+-    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
++    const WORLD = { things, mirrorPasses: (r, sc, cam) => mirrorPasses(r, sc, cam), look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
+                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
+                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
+--- a/masters/v33.0/parts/c_cast.js
++++ b/masters/v33.0/parts/c_cast.js
+@@ -266,11 +266,14 @@
+     let flSide = 1, flLast = 0; const flWas = new THREE.Vector3(0, -99, 0);
+     /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
+     function filmLightSet(o) { flShot = o || null; }
+-    function filmLightHook(P) {
+-      if (!PLSKY.ready) return;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
++    /* (v34.0: `until`, a moment on the page's clock: past it, once a paint has been dressed, the rest is left for the next call; answers whether all of him is dressed. A face's paint is the dearest thing done here: half a second of a slow phone's time) */
++    function filmLightHook(P, until = Infinity) {
++      let left = false, did = 0;
++      if (!PLSKY.ready) return true;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
+       P.group.traverse(o => { if (!o.isMesh || !o.material) return; const mm = Array.isArray(o.material) ? o.material : [o.material]; if (mm.some(m => m.isMeshStandardMaterial)) plSky(P.key, o);      // (the shade is the PIECE's, not the paint's: two pieces that share one paint, his shoes on his light body and on his full one, each need their own; before the loop, which leaves a paint already hooked: his white shoes were black from build 179 to 181)
+       for (const m of mm) {
+         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
++        if (left || (did && performance.now() > until)) { left = true; continue; } did++;
+         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+         const pu = P.plU || (P.plU = plU()), cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); plHook(sh, pu, !(mouth || lid || lids), lids && /sk/.test(D.key)); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+@@ -280,6 +283,7 @@
+            the gap shows the inside of her own head, dark) */
+         m.side = THREE.DoubleSide;
+         m.userData.flHook = true; m.needsUpdate = true; rlPatch(m); } });      // (R69: and the hotel's real light, b_world.js)
++      return !left;
+     }
+     /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
+        the lens from the main person in sight, its key from beside the lens and above */
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2504,8 +2504,9 @@
+          street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js
+          filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
+       feetWarm,
+-      lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+-        for (const P of people) if (P.ready && P.group) { filmLightHook(P); if (P.plU) plFloor(P, P.plU, false, 0, true); } },
++      /* (v34.0: `until`: past that moment on the page's clock the rest of them wait for the next call; answers whether all are dressed) */
++      lampWarm: (until = Infinity) => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
++        for (const P of people) if (P.ready && P.group) { if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return true; },
+       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
+       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
+       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
+--- a/masters/v33.0/parts/d_play.js
++++ b/masters/v33.0/parts/d_play.js
+@@ -107,7 +107,9 @@
+          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+          makes them; with the lamp at nothing it draws her exactly as before) */
+-      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm) FILMSAPI.lampWarm(); } return r; },   // (R157: and the lighter levels laid, before anything is warmed)
++      ready: () => { const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm && !FILMSAPI.lampWarm(performance.now() + 40)) { if (S) S.more = true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
++      more: false, warmPasses: (r, sc, cam) => WORLD.mirrorPasses(r, sc, cam),
++        // (R157: and the lighter levels laid, before anything is warmed)
+       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
+          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
+@@ -118,7 +120,6 @@
+          world back, and the film then stages everything from its first frame as it always did */
+       preroll: function* (info) {
+         if (!info || !info.intro || PRE55.done || !worldReady() || !FILMSAPI || !FILMSAPI.films) return;
+-        PRE55.done = true;
+         const X = FILMSAPI.films.open(OP55), cuts = ((F1.keysOf || {}).open || []).filter(k => k.cut).map(k => k.t).sort((a, b) => a - b);
+         const lens = [yaw.position.clone(), yaw.rotation.y, pitch.rotation.x, camera.fov, camera.rotation.z];
+         try {
+@@ -126,10 +127,13 @@
+           /* FIRST EVERY CUT'S FIRST PICTURE, whole, and everything that shot has staged into one pixel (the engine's `'all'`): a cut is where a pause shows, so these come before
+              anything else and are the ones a slow phone's time limit keeps. THEN each shot on its way, every second and a half, into one pixel: what a moving shot meets later (a
+              car into the wet road's reflection 2.7 s into the first shot; a light switched on 4.7 s in) has then been drawn once in its own staging */
+-          const span = (i) => [cuts[i], i + 1 < cuts.length ? cuts[i + 1] : OP55.end];
+-          for (let i = 0; i < cuts.length; i++) { X.frame(span(i)[0] + 0.04); PRE55.n++; yield; yield 'all'; }
+-          for (let i = 0; i < cuts.length; i++) { const [t0, t1] = span(i);
+-            for (let t = t0 + 1.5; t < t1 - 0.05; t += 1.5) { X.frame(t); PRE55.n++; yield 'all'; } }
++          const span = (i) => [cuts[i], i + 1 < cuts.length ? cuts[i + 1] : OP55.end], steps = [];
++          for (let i = 0; i < cuts.length; i++) { const t = span(i)[0] + 0.04; steps.push([t], [t, 'all']); }
++          for (let i = 0; i < cuts.length; i++) { const [t0, t1] = span(i); for (let t = t0 + 1.5; t < t1 - 0.05; t += 1.5) steps.push([t, 'all']); }
++          /* (v34.0: they are drawn on the title now, while it is read; cut short there because he pressed START, they go on under the curtain from the step they stood at) */
++          info.of = steps.length; let at = null;
++          for (let j = info.from | 0; j < steps.length; j++) { const [t, all] = steps[j]; if (t !== at) { X.frame(t); at = t; PRE55.n++; } yield all; }
++          PRE55.done = true;
+         } finally {
+           try { X.end(); } catch (err) { console.warn('preroll: the opening could not be put back', err); }
+           if (kit && kit.focus) kit.focus(null, { secs: 0 }); if (kit && kit.grade) kit.grade(null, { secs: 0 }); if (kit && kit.bars) kit.bars(0);
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -5101,6 +5101,7 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
++    let mirrorPasses = function* () { /* made with the mirrors' warm, below */ };
+     const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+@@ -5345,14 +5346,15 @@
+          warmLightStates keeps it), so no pass reached it: build 143's play began with twelve programs made on screen
+          (e5c5stall.mjs, 1.2 s on the lab's software renderer; dbgmir: the mirrors' and the room's, on the screen and in a
+          mirror's picture, with no light) */
+-      const mwAll = (r, sc, cam, bare) => {
+-        const hid = [], cull = [], shown = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
++      const mwAll = (r, sc, cam, bare, only = null, onto = 3) => {      // (v34.0: `only`, a Set: some things of the scene and no others; `onto`: 1 the target, 2 the screen, 3 both)
++        const hid = [], cull = [], shown = [], mask = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
+         /* (build 147) every hidden thing shown HERE for this drawing, not left to the engine's warm: what that pass shows, the
+            world's own tick may have hidden again before this hook ran (a place the lens is not in); drawn by hand in the
+            live page this way (dbgbare), the wet road gained the very no-light picture program play went on to make */
+         sc.traverse(o => { if (o.isLight) { if (bare && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; } }
+           else { if (!o.visible) { shown.push(o); o.visible = true; }
+-            if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } } });
++            if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; }
++            if (only && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !only.has(o) && o.layers.mask) { mask.push(o, o.layers.mask); o.layers.mask = 0; } } });
+         const prevAuto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;   // (as a mirror's own drawing: no shadow pass inside it)
+         /* (build 146) and with the world's own tick held off (worldBR, below: before every drawing of the scene it shows only
+            the place the lens stands in): run inside the warm's drawing, from a lens in his room, it hid the street and the
+@@ -5363,11 +5365,11 @@
+         const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
+         MIR.busy = true;
+         try {
+-          r.setRenderTarget(mwT); r.render(sc, cam);
+-          if (bare) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
++          if (onto & 1) { r.setRenderTarget(mwT); r.render(sc, cam); }
++          if (bare && (onto & 2)) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
+         } finally {
+           r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto; sc.onBeforeRender = sBR;
+-          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true; for (const o of shown) o.visible = false;
++          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true; for (const o of shown) o.visible = false; for (let i = 0; i < mask.length; i += 2) mask[i].layers.mask = mask[i + 1];
+           const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
+         }
+       };
+@@ -5376,14 +5378,25 @@
+          bodies still being read, so build 144's warm returned at once in every pass and play's set was never made (dbgwet:
+          the wet road's and a body's programs only ever with the film's two lights and the sky's). What is in the scene is
+          compiled in every pass; the mirrors' own pictures as before, once the world is ready */
+-      q.onBeforeRender = (r, sc, cam) => {
+-        if (MIR.busy) return;
++      const mwSig = (sc) => {
+         const n = [0, 0, 0, 0]; sc.traverseVisible(o => { if (o.isLight && !o.isAmbientLight) n[o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : 3]++; });
+         const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n'), rdy = worldReady() ? 'r' : 'w';
++        return [sig, rdy]; };
++      const mwMirror = (r, sc, M0) => { const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {}; try { M0.warm(r, sc); } finally { sc.onBeforeRender = sBR; } };
++      /* (v34.0, 24 Dec 2026) THE SAME PASSES HANDED OVER ONE AT A TIME, for the title, which has a button to answer while they are made (main.js warmWorld, the stage's `warmPasses`): forty things of the scene a step, then a mirror a step. What is done here the hook below finds done */
++      mirrorPasses = function* (r, sc, cam) {
++        const [sig, rdy] = mwSig(sc), L = []; sc.updateMatrixWorld(); sc.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) L.push(o); });
++        for (const [key, bare, onto] of [[sig + rdy, false, 1], ['bare' + rdy, true, 1], ['bare' + rdy, true, 2]]) { if (mwSeen.has(key)) continue;
++          for (let i = 0; i < L.length; i += 40) { mwAll(r, sc, cam, bare, new Set(L.slice(i, i + 40)), onto); yield; } if (!bare || onto === 2) mwSeen.add(key); }
++        if (rdy === 'r' && !mwSeen.has('M' + sig)) { for (const M0 of MIR.list) { mwMirror(r, sc, M0); yield; } mwSeen.add('M' + sig); MIR.warmed = true; }
++        q.userData.warmed = [...mwSeen].join(' ');
++      };
++      q.onBeforeRender = (r, sc, cam) => {
++        if (MIR.busy) return;
++        const [sig, rdy] = mwSig(sc);
+         if (!mwSeen.has(sig + rdy)) { mwSeen.add(sig + rdy); mwAll(r, sc, cam, false); }
+         if (!mwSeen.has('bare' + rdy)) { mwSeen.add('bare' + rdy); mwAll(r, sc, cam, true); }
+-        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
+-          try { for (const M0 of MIR.list) M0.warm(r, sc); } finally { sc.onBeforeRender = sBR; } }
++        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; for (const M0 of MIR.list) mwMirror(r, sc, M0); }
+         q.userData.warmed = [...mwSeen].join(' ');            // (a probe's read: which sets were warmed, the world ready or not)
+       };
+     }
+@@ -7726,7 +7739,7 @@
+     function worldHotspots(list) { return list; }
+     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
+     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
+-    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
++    const WORLD = { things, mirrorPasses: (r, sc, cam) => mirrorPasses(r, sc, cam), look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
+                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
+                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
+@@ -10957,11 +10970,14 @@
+     let flSide = 1, flLast = 0; const flWas = new THREE.Vector3(0, -99, 0);
+     /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
+     function filmLightSet(o) { flShot = o || null; }
+-    function filmLightHook(P) {
+-      if (!PLSKY.ready) return;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
++    /* (v34.0: `until`, a moment on the page's clock: past it, once a paint has been dressed, the rest is left for the next call; answers whether all of him is dressed. A face's paint is the dearest thing done here: half a second of a slow phone's time) */
++    function filmLightHook(P, until = Infinity) {
++      let left = false, did = 0;
++      if (!PLSKY.ready) return true;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
+       P.group.traverse(o => { if (!o.isMesh || !o.material) return; const mm = Array.isArray(o.material) ? o.material : [o.material]; if (mm.some(m => m.isMeshStandardMaterial)) plSky(P.key, o);      // (the shade is the PIECE's, not the paint's: two pieces that share one paint, his shoes on his light body and on his full one, each need their own; before the loop, which leaves a paint already hooked: his white shoes were black from build 179 to 181)
+       for (const m of mm) {
+         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
++        if (left || (did && performance.now() > until)) { left = true; continue; } did++;
+         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+         const pu = P.plU || (P.plU = plU()), cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); plHook(sh, pu, !(mouth || lid || lids), lids && /sk/.test(D.key)); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+@@ -10971,6 +10987,7 @@
+            the gap shows the inside of her own head, dark) */
+         m.side = THREE.DoubleSide;
+         m.userData.flHook = true; m.needsUpdate = true; rlPatch(m); } });      // (R69: and the hotel's real light, b_world.js)
++      return !left;
+     }
+     /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
+        the lens from the main person in sight, its key from beside the lens and above */
+@@ -14440,8 +14457,9 @@
+          street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js
+          filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
+       feetWarm,
+-      lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+-        for (const P of people) if (P.ready && P.group) { filmLightHook(P); if (P.plU) plFloor(P, P.plU, false, 0, true); } },
++      /* (v34.0: `until`: past that moment on the page's clock the rest of them wait for the next call; answers whether all are dressed) */
++      lampWarm: (until = Infinity) => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
++        for (const P of people) if (P.ready && P.group) { if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return true; },
+       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
+       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
+       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
+@@ -14996,7 +15014,9 @@
+          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+          makes them; with the lamp at nothing it draws her exactly as before) */
+-      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm) FILMSAPI.lampWarm(); } return r; },   // (R157: and the lighter levels laid, before anything is warmed)
++      ready: () => { const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm && !FILMSAPI.lampWarm(performance.now() + 40)) { if (S) S.more = true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
++      more: false, warmPasses: (r, sc, cam) => WORLD.mirrorPasses(r, sc, cam),
++        // (R157: and the lighter levels laid, before anything is warmed)
+       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
+          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
+@@ -15007,7 +15027,6 @@
+          world back, and the film then stages everything from its first frame as it always did */
+       preroll: function* (info) {
+         if (!info || !info.intro || PRE55.done || !worldReady() || !FILMSAPI || !FILMSAPI.films) return;
+-        PRE55.done = true;
+         const X = FILMSAPI.films.open(OP55), cuts = ((F1.keysOf || {}).open || []).filter(k => k.cut).map(k => k.t).sort((a, b) => a - b);
+         const lens = [yaw.position.clone(), yaw.rotation.y, pitch.rotation.x, camera.fov, camera.rotation.z];
+         try {
+@@ -15015,10 +15034,13 @@
+           /* FIRST EVERY CUT'S FIRST PICTURE, whole, and everything that shot has staged into one pixel (the engine's `'all'`): a cut is where a pause shows, so these come before
+              anything else and are the ones a slow phone's time limit keeps. THEN each shot on its way, every second and a half, into one pixel: what a moving shot meets later (a
+              car into the wet road's reflection 2.7 s into the first shot; a light switched on 4.7 s in) has then been drawn once in its own staging */
+-          const span = (i) => [cuts[i], i + 1 < cuts.length ? cuts[i + 1] : OP55.end];
+-          for (let i = 0; i < cuts.length; i++) { X.frame(span(i)[0] + 0.04); PRE55.n++; yield; yield 'all'; }
+-          for (let i = 0; i < cuts.length; i++) { const [t0, t1] = span(i);
+-            for (let t = t0 + 1.5; t < t1 - 0.05; t += 1.5) { X.frame(t); PRE55.n++; yield 'all'; } }
++          const span = (i) => [cuts[i], i + 1 < cuts.length ? cuts[i + 1] : OP55.end], steps = [];
++          for (let i = 0; i < cuts.length; i++) { const t = span(i)[0] + 0.04; steps.push([t], [t, 'all']); }
++          for (let i = 0; i < cuts.length; i++) { const [t0, t1] = span(i); for (let t = t0 + 1.5; t < t1 - 0.05; t += 1.5) steps.push([t, 'all']); }
++          /* (v34.0: they are drawn on the title now, while it is read; cut short there because he pressed START, they go on under the curtain from the step they stood at) */
++          info.of = steps.length; let at = null;
++          for (let j = info.from | 0; j < steps.length; j++) { const [t, all] = steps[j]; if (t !== at) { X.frame(t); at = t; PRE55.n++; } yield all; }
++          PRE55.done = true;
+         } finally {
+           try { X.end(); } catch (err) { console.warn('preroll: the opening could not be put back', err); }
+           if (kit && kit.focus) kit.focus(null, { secs: 0 }); if (kit && kit.grade) kit.grade(null, { secs: 0 }); if (kit && kit.bars) kit.bars(0);
+--- a/src/main.js
++++ b/src/main.js
+@@ -1379,7 +1379,7 @@
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, titleWarm: true, zavLater: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1784,7 +1784,7 @@
+   const at = CANV.freeAt = performance.now();
+   setTimeout(() => { if (CANV.freeAt === at && !CANV.lost && document.visibilityState === 'visible') CANV.keep = null; }, 4000);
+ });
+-canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; ctxGuard(); }, false);
++canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; ctxGuard(); warmDrop(); }, false);
+ /* (R122) A GRAPHICS CONTEXT THAT DOES NOT COME BACK. A browser that has lost its graphics process too often may never give
+    the page its context back: the game would stand black for good. Shown, and still without its graphics CTX_GIVEUP ms
+    later, it saves where it is (in play; anywhere else the last save stands) and loads the page again, whose Continue
+@@ -2934,7 +2934,7 @@
+    where nobody sees it and the loading word is up. The iterator's own `finally` puts the world back; the engine closes it whatever happens, waits after each shot until the
+    graphics process has really drawn it (prerollSettle), and stops at PREROLL_CAP (the shots not reached are drawn when the film reaches them, as before). Absent, or with `?opt=preroll:0`, nothing: the curtain warms as it always
+    did. Proven by fixturetest (prerollAbsent, prerollOn, prerollPutBack) */
+-const pre = { on: false, n: 0, all: 0, same: 0, ms: 0, capped: false, runs: 0, intro: false };
++const pre = { on: false, n: 0, all: 0, same: 0, ms: 0, capped: false, runs: 0, intro: false, it: null, cut: false, stage: null, wait: 0, of: 0 };
+ /* (a probe on a box with no graphics chip, where one shot takes eight seconds, may lengthen the limit from the address, `?prerollCap=900000`, to draw every shot and read what is
+    then left to be drawn for the first time in the film: tools/probes/glstate.mjs) */
+ const PREROLL_CAP = (m => (m ? Math.max(1000, +m[1]) : 12000))(/[?&]prerollCap=(\d+)/.exec(location.search));
+@@ -3024,29 +3024,38 @@
+   }
+   return true;
+ }
+-async function prerollRun() {
+-  pre.n = 0; pre.all = 0; pre.same = 0; pre.ms = 0; pre.capped = false; prSeen.clear();
+-  if (!OPT.preroll || !stage || typeof stage.preroll !== 'function') return;
+-  let it = null; try { it = stage.preroll({ intro: pre.intro }); } catch (err) { console.warn('preroll', err); return; }
+-  if (!it || typeof it.next !== 'function') return;
+-  const t0 = performance.now(); let tB = t0;      // (tB: the last time the page was given back: left out one after another, the steps would hold it)
+-  pre.on = true; pre.runs++;
+-  try {
+-    for (;;) {
+-      let r = null; try { r = it.next(); } catch (err) { console.warn('preroll', err); break; }
+-      if (!r || r.done) break;
+-      let drawn = true; try { drawn = prerollDraw(r.value === 'all'); } catch (err) { console.warn('preroll: a shot could not be drawn', err); }
+-      pre.n++; if (r.value === 'all') { pre.all++; if (!drawn) pre.same++; }
+-      if (drawn) { await prerollSettle(); tB = performance.now(); }
+-      else if (performance.now() - tB > 50) { await new Promise(res => setTimeout(res, 0)); tB = performance.now(); }
+-      if (performance.now() - t0 > PREROLL_CAP) { pre.capped = true; break; }
++/* (v34.0: `R`, whose run this is, warmWorld's. On the title nobody waits: every shot is drawn, a rest between two of them, and no limit; under a curtain the limit is of the time he has waited. Cut short because he pressed START, or picked another chapter
++   (prerollHold: the world put back that instant, before anything else is laid on it), it goes on under the curtain from the shot it stood at: the stage is told how many are drawn (`from`), and may write how many there are (`of`) for the loading line) */
++function prerollHold() { const it = pre.it; if (!it) return; pre.it = null; pre.cut = true; try { it.return(); } catch (err) { console.warn('preroll', err); } pre.on = false; }
++async function prerollRun(R = null) {
++  if (!pre.cut || pre.stage !== stage) { pre.n = 0; pre.all = 0; pre.same = 0; pre.ms = 0; pre.wait = 0; pre.of = 0; pre.capped = false; pre.cut = false; prSeen.clear(); }
++  const mine = pre.stage = stage; if (!OPT.preroll || !stage || typeof stage.preroll !== 'function') return;
++  do {
++    const info = { intro: pre.intro, from: pre.cut ? pre.n : 0, of: 0 }; pre.cut = false;
++    let it = null; try { it = mine.preroll(info); } catch (err) { console.warn('preroll', err); return; }
++    if (!it || typeof it.next !== 'function') return;
++    let tB = performance.now(), tS = tB;      // (tB: the last time the page was given back: left out one after another, the steps would hold it)
++    pre.it = it; pre.on = true; pre.runs++;
++    try {
++      for (;;) {
++        let r = null; try { r = it.next(); } catch (err) { console.warn('preroll', err); break; }
++        if (!r || r.done) break; pre.of = info.of | 0;
++        let drawn = true; try { drawn = prerollDraw(r.value === 'all'); } catch (err) { console.warn('preroll: a shot could not be drawn', err); }
++        pre.n++; if (r.value === 'all') { pre.all++; if (!drawn) pre.same++; }
++        if (drawn) { await prerollSettle(); tB = performance.now(); }
++        else if (performance.now() - tB > 50) { await new Promise(res => setTimeout(res, 0)); tB = performance.now(); }
++        if (R && !R.hurry) { warmAt(R, 0.5 + 0.5 * prerollK()); await warmRest(R, true); }
++        const now = performance.now(); pre.ms += now - tS; if (!R || R.hurry) pre.wait += now - tS; tS = now; if (R) warmAt(R, 0.5 + 0.5 * prerollK());
++        if (pre.it !== it) break;                       // (held, while the page had its turn: its world is back already)
++        if (pre.wait > PREROLL_CAP) { pre.capped = true; break; }
++      }
++    } finally {
++      if (pre.it === it) { pre.it = null; try { if (typeof it.return === 'function') it.return(); } catch (err) { console.warn('preroll', err); } pre.on = false; }
+     }
+-  } finally {
+-    prSeen.clear();
+-    try { if (typeof it.return === 'function') it.return(); } catch (err) { console.warn('preroll', err); }
+-    pre.on = false; pre.ms = performance.now() - t0;
+-  }
++  } while (pre.cut && stage === mine && !(R && R.dead));
++  if (!pre.cut) prSeen.clear();
+ }
++const prerollK = () => pre.capped ? 1 : Math.max(Math.min(1, pre.wait / PREROLL_CAP), pre.of > 0 ? Math.min(1, pre.n / pre.of) : 1 - Math.exp(-pre.n / 24));
+ const grade = { src: null, decl: null, cur: null, from: null, to: null, t: 1, secs: 1, last: 0, tex: null, mesh: null, scene: null,
+                 cam: null, w: 0, h: 0, ok: true, check: false, err: 0, drawn: 0, copied: 0, calls: 0, seed: 0 };
+ const _grv = new THREE.Vector2(), _grs = new THREE.Vector2();
+@@ -3266,7 +3275,7 @@
+    left out: a sprite, points, a line, a thing that draws itself, anything see-through), with everything else that is hidden
+    shown and every light kept as it stands, into a target of its own: the shot that first asks for the focus has nothing
+    left to make. Only for a chapter with a film look (the focus rides it); every other chapter never comes here. */
+-function focusWarm() {
++function focusWarm(only = null) {      // (v34.0: `only`, a Set, as warmGeometry's)
+   if (!gradeDeclOf(CH)) return;
+   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+   const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
+@@ -3277,7 +3286,7 @@
+     const hidden = hiddenAbove || !o.visible;
+     if (o.isLight) { if (hidden && o.visible) { flips.push(o); o.visible = false; } }
+     else if (o.isMesh || o.isSprite || o.isPoints || o.isLine) {
+-      const want = !left(o);
++      const want = !left(o) && (!only || only.has(o));
+       if (o.visible !== want) { flips.push(o); o.visible = want; }
+       if (want && o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
+     } else if (!o.visible) { flips.push(o); o.visible = true; }
+@@ -17127,6 +17136,7 @@
+   if (!packJson || !packJson[name] || packPending[name]) return null;
+   packSetup();
+   if (!actx) return null;
++  { const q = sndPre.buf[name]; if (q) { delete sndPre.buf[name]; if (q.sampleRate === actx.sampleRate) return (packBufs[name] = q); } }      // (v34.0: unpacked on the title, sndAhead)
+   /* v14.16: the pending mark is a TOKEN, so a decode that lands after its
+      chapter was left (releaseChapterSounds) is dropped rather than kept */
+   const tok = packPending[name] = {};
+@@ -17142,6 +17152,25 @@
+    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
+    and without this each entry would re-decode what releaseChapterSounds let go */
+ function packWarm(names) { for (const n of names) if (warmable(n)) sndBuf(n); }
++/* v34.0 · THE OPENING FILM'S SOUNDS UNPACKED ON THE TITLE (24 Dec 2026, the wait measured: up to four seconds of it were these, asked for only at the press of START). One after another, off the page, only what the film cues (introSamples). A chapter that asked
++   for sounds as it was built has the game's own sound context already, silent until the press. Any other has none before one, as no browser lets a context begin without it; one that plays nothing may unpack at any time, and is asked at 48,000 a second, the
++   files' own rate and nearly every phone's. Where the device's sound turns out to run at another, what it unpacked is let go and unpacked again after the press, as it always was: what is heard is the same sound, sample for sample */
++const sndPre = { oc: null, buf: Object.create(null), want: null, n: 0 };
++function sndAhead() {
++  if (sndPre.want || !HOSTED) return;
++  const W = sndPre.want = introSamples(), mine = stage, keep = sndPre.buf;
++  const go = () => {
++    while (state === 'title' && stage === mine && sndPre.want === W && W.length) {
++      const n = W.shift(), src = packJson && packJson[n]; if (!src || packBufs[n] || packPending[n] || keep[n] || !warmable(n)) continue;
++      if (actx) { sndBuf(n); sndPre.n++; setTimeout(go, 25); return; }
++      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return;
++      try { if (!sndPre.oc) sndPre.oc = new OAC(2, 1, 48000); } catch { return; }
++      sndPre.oc.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer).then(b => { keep[n] = b; sndPre.n++; }, () => {}).then(() => setTimeout(go, 0));
++      return;
++    }
++  };
++  Promise.all([packLoad(), packLoad(CH_KEY)]).then(go, go);
++}
+ /* what a warm list may decode here — and so what a film may WAIT for: a
+    name the warm skips will never decode, so waiting on it only spends the
+    whole cap (v15: whenDecoded asks this too) */
+@@ -23191,6 +23220,7 @@
+      trees the sweep left detached go the same way. */
+   sphereCullAll(true); sphereCull.clear();
+   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
++  warmDrop();                        // v34.0: and the title's work on it
+   stage.dispose();
+   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
+   stage = ch.build(CHCTX);
+@@ -23778,6 +23808,11 @@
+   for (const k of chapterFiles(key)) if (!prefetchQ.includes(k)) prefetchQ.push(k);
+   prefetchPump();
+ }
++/* (what this chapter's card will ask for, down before anything of the next chapter's: the bytes alone, into the browser's own store) */
++function prefetchFirst(items) {
++  if (!HOSTED) return; const L = [zav.model && zav.key === zavKey() ? null : zavKey()]; for (const id of items) { const d = ITEM_DEFS[id]; if (d && !iv.state[id]) L.push(d.model, d.art); }
++  prefetchQ.unshift(...L.filter(k => k && ASSET_MAP[k] && !_assetSeen.has(k) && !prefetched.has(k) && !prefetchQ.includes(k))); prefetchPump();
++}
+ function prefetchPump() {
+   if (prefetchBusy || !prefetchQ.length) return;
+   /* never while the world is being put together: the curtain's own loads
+@@ -23827,7 +23862,7 @@
+    forced-visible group is held dark), so the programs drawn are the ones
+    play will use; the frozen shadow maps are not redrawn with the hidden
+    things in them; and every flag is put back in a finally. */
+-function warmGeometry(r, root, cam, tiny = false, shadows = false) {
++function warmGeometry(r, root, cam, tiny = false, shadows = false, only = null) {      // (v34.0: `only`, a Set: nothing else is drawn, by its layers, as the engine's own culling does it)
+   sphereCullAll(true);                 // v15: everything the sphere culling took off the camera goes back for the warm frame
+   const flips = [], culled = [], lods = [];
+   const walk = (o, hiddenAbove) => {
+@@ -23838,9 +23873,10 @@
+     if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
+     for (const c of o.children) walk(c, hidden);
+   };
+-  const sm = r.shadowMap, smAuto = sm.autoUpdate, smNeed = sm.needsUpdate, clr = r.autoClear;
++  const sm = r.shadowMap, smAuto = sm.autoUpdate, smNeed = sm.needsUpdate, clr = r.autoClear, masks = [];
+   try {
+     walk(root, false);
++    if (only) root.traverse(o => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && !only.has(o) && o.layers.mask) { masks.push(o, o.layers.mask); o.layers.mask = 0; } });
+     /* v15: with `shadows`, the shadow maps are drawn in the same pass. A
+        material that samples a shadow map drawn before its light's map exists
+        gets three's 1×1 stand-in bound — and that stand-in is never uploaded,
+@@ -23859,6 +23895,7 @@
+   } catch { /* a warm frame that fails costs a hitch later, never the chapter */ }
+   finally {
+     if (tiny) r.setScissorTest(false);
++    for (let i = 0; i < masks.length; i += 2) masks[i].layers.mask = masks[i + 1];
+     for (const o of flips) o.visible = !o.visible;
+     for (const o of culled) o.frustumCulled = true;
+     for (const [o, a] of lods) o.autoUpdate = a;
+@@ -23974,7 +24011,8 @@
+   }
+   return lightCounts().join(',') === T.join(',');
+ }
+-function warmLightStates() {
++async function warmLightStates(R) {
++  R.sigs.add(lightSig());
+   if (!OPT.lightWarm) return;
+   /* every state is compiled on top of the SETTLED one — the set darkLights
+      arrives at twenty frames into play, with every light at zero dropped —
+@@ -23983,8 +24021,8 @@
+      ones already compiled is skipped: the programs are the same programs. */
+   const lights = [];
+   scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.isHemisphereLight) lights.push(o); });
+-  const sig = () => lightCounts().join(',') + (ghostMats.length && ghostMats[0].transparent ? 't' : 'o');
+-  const done = new Set([sig()]);             // the state the main compile just covered
++  const sig = lightSig;
++  const done = R.sigs;                       // the state the main compile just covered (v34.0: and every one after it, kept with the warm: warmHolds)
+   const states = ['settled'];
+   /* v15: a chapter's own lights too, found rather than declared. A FILM SET
+      is a hidden group with its lights inside it (episode 2 chapter 1's ferry,
+@@ -24047,7 +24085,8 @@
+   if (OPT.lightMem) for (const m of lightMemRead()) states.push({ mem: m });
+   const allLights = [];
+   if (OPT.lightMem) scene.traverse(o => { if (o.isLight && !o.isAmbientLight) allLights.push(o); });
+-  for (const st of states) {
++  /* (one state laid over the world, `f` done in it, and everything taken back before the page has its turn: answers nothing where the state cannot be reached) */
++  const inState = (st, f) => {
+     const undo = [], added = [];
+     const set = (o, k, v) => { if (o[k] !== v) { undo.push([o, k, o[k]]); o[k] = v; } };
+     const extra = (L) => { scene.add(L); added.push(L); };
+@@ -24064,9 +24103,23 @@
+         for (const m of ghostMats) set(m, 'transparent', st === 'ghost');
+       } else if (st === 'torch') set(torchLight, 'visible', true);
+       else if (st === 'flash') set(weaponFlash, 'visible', true);
+-      else if (st.mem && !lightMemApply(st.mem, allLights, set, extra)) continue;
+-      const k = sig();
+-      if (done.has(k)) continue;              // (the finally still restores)
++      else if (st.mem && !lightMemApply(st.mem, allLights, set, extra)) return;
++      f(sig());
++    } finally {
++      for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
++      for (const L of added) { scene.remove(L); L.dispose?.(); }
++      for (const m of ghostMats) m.needsUpdate = true;   // re-picks the variant for her real transparency
++    }
++  };
++  let nth = 0;
++  for (const st of states) {
++    nth++; if (!R.hurry) {                    // (v34.0: on the title, by the piece; what draws a picture of its own drawn after them)
++      let k = null; inState(st, q => { k = q; }); if (k === null || done.has(k)) continue;
++      const k0 = 0.4 + 0.07 * (nth - 1) / states.length, whole = await warmPieces(R, (f) => inState(st, f), k0, k0 + 0.07 / states.length); if (R.dead) return;
++      if (whole) { done.add(k); const H = warmHooks(); if (H.length) inState(st, () => { warmGeometry(renderer, scene, camera, true, true, new Set(H)); }); await warmRest(R); if (R.dead) return; continue; }
++    }
++    inState(st, (k) => {
++      if (done.has(k)) return;
+       done.add(k);
+       renderer.compile(scene, camera);
+       /* and DRAWN once, into one pixel under the cover: a driver may build a
+@@ -24074,13 +24127,12 @@
+          Metal does), so a compile alone can leave part of the stall in play */
+       warmGeometry(renderer, scene, camera, true, true);   // with shadows: a light turned on may have no map yet
+       focusWarm();                            // v33.0 (R40): the soft focus's programs in this light state too
+-    } finally {
+-      for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
+-      for (const L of added) { scene.remove(L); L.dispose?.(); }
+-      for (const m of ghostMats) m.needsUpdate = true;   // re-picks the variant for her real transparency
+-    }
++    });
++    await warmRest(R); if (R.dead) return;
+   }
+ }
++/* (the light a frame is drawn in, as the programs know it: how many lights of each kind, and whether she is see-through) */
++function lightSig() { return lightCounts().join(',') + (ghostMats.length && ghostMats[0].transparent ? 't' : 'o'); }
+ /* v34.0 · THE PROGRAMS ASKED FOR AHEAD, OF STAND-INS (24 Dec 2026; the wait between Start and the finale's first picture measured part by part: 18.9 s on a fast machine, 51 at a mid phone's speed). The page asks for a program and the GRAPHICS
+    PROCESS makes it, beside the page. It stood idle all the while the files were landing; then, everything landed, the curtain asked for every program at once and stood waiting for them one after another (6.7 s of those 18.9). So each is asked for as soon
+    as what it is for is there: from the title on, and again as each file lands, a few milliseconds at a time.
+@@ -24128,11 +24180,95 @@
+   clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
+   if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; }
+   const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); }
+-  const more = aheadStep(state === 'title' ? 12 : 30); ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 24 : 8) : 250);
++  const more = aheadStep(state === 'title' ? 20 : 30); ahead.timer = setTimeout(aheadRun, more ? 8 : 250);
+ }
+ /* (the world stands ready, its bodies dressed: all that is left is asked for at once, and the pictures are sent up while it is made) */
+-function aheadAll() { if (!OPT.askAhead || ahead.warm === stage || ahead.stage !== stage || ahead.bodies) return; ahead.bodies = true; aheadLook(); aheadStep(1e9); }
+-async function warmWorld(items) {
++function aheadAll(ms = 1e9) { if (!OPT.askAhead || ahead.warm === stage || ahead.stage !== stage) return false; if (!ahead.bodies) { ahead.bodies = true; aheadLook(); } if (ms > 0) aheadStep(ms); return ahead.i < ahead.list.length; }
++/* v34.0 · THE TITLE DOES THE CURTAIN'S WORK (24 Dec 2026; the wait between START and the finale's first picture measured part by part). All of it, every picture sent to the graphics chip, every program made, every thing drawn once, every shot of the opening film,
++   was begun when START was pressed, however long the title had stood there with nothing to do. It is begun on the title now, once everything that stands there has landed and is dressed: the very same steps, in the same order, a few milliseconds at a time with
++   the page given back between them, and none at all for a moment after a finger or a mouse has touched the page, so the title still answers. What the curtain draws in one breath is drawn here forty things at a time first. START takes the work up where it
++   stands and does what is left at full speed; if nothing is left, the world is only looked over (warmHolds), two frames are drawn under the cover as ever, and the film begins. The same looking over spares the card after a film its second warm where nothing
++   is new. One warm at a time: `warm.run` is the one under way (`hurry`: somebody waits), `warm.done` what the last whole one made ready. Picking another chapter lets it go at once (warmDrop). `?opt=titleWarm:0` leaves it all to the curtain */
++const warm = { run: null, done: null, timer: 0, calm: 0, asked: null, touch: 0, runs: 0, held: 0 };
++const _wch = typeof MessageChannel === 'function' ? new MessageChannel() : null, _wq = []; if (_wch) _wch.port1.onmessage = () => { const f = _wq.shift(); if (f) f(); };
++const pageTurn = (f) => { if (_wch) { _wq.push(f); _wch.port2.postMessage(0); } else setTimeout(f, 0); };
++/* (gives the page back once a slice is spent; `now`: whatever is spent) */
++function warmRest(R, now = false) {
++  if (!now && performance.now() - R.t < (R.hurry ? 90 : 28)) return null;
++  return new Promise(res => { const go = () => { if (R.hurry || R.dead) { R.t = performance.now(); return res(); }
++    if (document.hidden || performance.now() - warm.touch < 350) return setTimeout(go, 120); R.t = performance.now(); res(); };
++    if (R.hurry) pageTurn(go); else setTimeout(go, 8); });
++}
++const warmAt = (R, k) => { if (k > R.k) R.k = k; };
++const warmDrawn = (o) => (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !!o.material;
++function warmLookOf(o) { let h = 11; const a = o.material; if (Array.isArray(a)) { for (const m of a) if (m) h = Math.imul(h, 31) + prerollLook(o, m) | 0; } else h = prerollLook(o, a); return h; }
++const warmKey = (items) => items.join(',') + '|' + lightMemRead().join(' ');
++/* is all that stands now what the last whole warm made ready: the same world, the light one it was warmed in, and not a thing in it that is new or looks otherwise (a file that has landed since and stands nowhere in it is nothing to warm) */
++function warmHolds(items) {
++  const D = warm.done; if (!OPT.titleWarm || !D || D.stage !== stage || D.key !== warmKey(items) || !D.sigs.has(lightSig()) || (pre.intro && !D.film)) return false;      // (`film`: its shots drawn too; one made for a Continue has not drawn them)
++  let n = 0; for (const root of [scene, vmScene]) root.traverse(o => { if (warmDrawn(o) && D.seen.get(o) !== warmLookOf(o)) n++; });
++  D.fresh = n; return n === 0;
++}
++function warmBegin(items, hurry) {
++  const W = warm.run; if (W && !W.dead && W.stage === stage) { if (hurry) W.hurry = true; return W.promise; }
++  const R = warm.run = { stage, hurry, dead: false, seq: loadSeq, key: warmKey(items), t: performance.now(), k: 0, sigs: new Set(), promise: null }; warm.runs++;
++  R.promise = warmWorld(items, R).catch(err => { console.warn('warm', err); return !R.dead; }).then(ok => { if (warm.run === R) warm.run = null; if (ok === false || R.dead) return false;
++    const seen = new WeakMap(); for (const root of [scene, vmScene]) root.traverse(o => { if (warmDrawn(o)) seen.set(o, warmLookOf(o)); });
++    warm.done = { stage, seq: R.seq, key: R.key, sigs: R.sigs, film: !!R.film, seen, fresh: 0 }; return true; });
++  return R.promise;
++}
++/* (another world is coming: the one under way lets go, with nothing left as it had staged it) */
++function warmDrop() { prerollHold(); if (warm.run) { warm.run.dead = true; warm.run = null; } warm.done = null; warm.calm = 0; sndPre.buf = Object.create(null); sndPre.want = null; }
++/* (the equipment panel's figure and the items, each in its own renderer; a model already made ready is passed over) */
++const ivWarmed = new WeakSet();
++async function warmExtras(items, R = null) {
++  try { zavWarm(); } catch {}
++  for (const id of items) {
++    const M = iv.models[id]; if (iv.state[id] !== 'ready' || !M || ivWarmed.has(M)) continue; ivWarmed.add(M);
++    try { const tex = new Set(); M.traverse(o => { for (const m of o.material ? [].concat(o.material) : []) for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); } }); for (const t of tex) { try { iv.r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } } ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
++    if (R) { await warmRest(R); if (R.dead) return; }
++  }
++}
++/* two frames drawn under the cover: the first draw of everything (shadow maps, the render lists) happens here and not in the first visible frame */
++function warmFrames() { forceDraw = 3; return Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), new Promise(r => setTimeout(r, 3000))]); }      // (v15: forced: drawn although covered, that is what they are for)
++/* does START on the title as it stands lead to the opening film: resumeRun's own rule */
++function titleFilm() { if (typeof CH.intro !== 'function') return false; const s = loadCheckpoint(); return !s || (s.ch === CH_KEY && !(s.at && ['x', 'y', 'z'].every(k => Number.isFinite(s.at[k])))); }
++for (const t of ['pointerdown', 'touchmove', 'wheel', 'keydown']) addEventListener(t, () => { warm.touch = performance.now(); }, { capture: true, passive: true });
++function titleWork() {
++  clearTimeout(warm.timer); warm.timer = 0;
++  if (!OPT.titleWarm || state !== 'title' || !stage || warm.run || stageDirty) return;      // (a world that has been played is warm)
++  const again = (ms) => { warm.timer = setTimeout(titleWork, ms); };
++  if (document.hidden) return again(1000);
++  if (loadPending > 0) { warm.calm = 0; return again(200); }
++  const items = curtainItems();
++  if (titleFilm()) sndAhead();
++  if (warm.asked !== stage) { warm.asked = stage; try { zavInit(); zavLoad(); } catch {} for (const id of items) { try { ivModel(id); itemArtGet(id); } catch {} } return again(150); }      // (what the curtain asks for besides the world's own, once that has landed)
++  if (zav.loading || !items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none') || !(handsReady && ghostReady && stageReady())) { warm.calm = 0; return again(stageMore() ? 8 : 200); }
++  if (aheadAll(0)) return again(60);                    // (the programs, the bodies' too, asked for a few at a time: aheadRun)
++  if (++warm.calm < 2) return again(180);
++  if (warmHolds(items)) return;
++  const film = titleFilm(); if (film) pre.intro = true; try { shadowCasterSync(); } catch {}
++  const mine = warmBegin(items, false); mine.then(ok => { if (state === 'title') pre.intro = false; if (!ok) return titleWork(); try { picsFree(); } catch {} if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } if (state === 'title') { assetsRelease(); again(1000); } });
++}
++/* (what has a drawing of its own to do as it is drawn: always in a draw of the whole world, never in a piece of it) */
++const warmHooks = () => { const L = []; scene.traverse(o => { if (warmDrawn(o) && hasOwn(o, 'onBeforeRender')) L.push(o); }); return L; };
++/* the world made ready by the piece, in the light it stands in or in one of the states play will reach (`within`, which lays the state, does one thing in it and takes it back): forty things' programs, all of them waited for, then forty things drawn once, and once
++   more for the soft focus. Answers whether all of it was done here; START pressed on the way, the rest is left to the whole draws, which are the quicker when nobody has to be answered */
++async function warmPieces(R, within, k0, k1) {
++  const L = [], step = 40, at = (u) => warmAt(R, k0 + (k1 - k0) * u); scene.traverse(o => { if (warmDrawn(o) && !hasOwn(o, 'onBeforeRender')) L.push(o); });
++  const tgt = vis.decl ? new THREE.WebGLRenderTarget(1, 1) : null, run = within || ((f) => { f(); return true; });
++  try {
++    for (let i = 0; i < L.length; i += step) { const some = L.slice(i, i + step), bag = { traverse(f) { for (const o of some) f(o); }, traverseVisible() {} };
++      for (const t of tgt ? [null, tgt] : [null]) { const prev = renderer.getRenderTarget(); run(() => { renderer.setRenderTarget(t); try { renderer.compile(bag, camera, scene); } catch {} finally { renderer.setRenderTarget(prev); } }); }
++      at(0.3 * i / L.length); await warmRest(R); if (R.dead || R.hurry) return false; }
++    for (let q = 0; q < 300 && !renderer.info.programs.every(P => P.isReady()); q++) { await warmRest(R, true); if (R.dead || R.hurry) return false; }
++    for (let i = 0; i < L.length; i += step) { const some = new Set(L.slice(i, i + step)); run(() => { warmGeometry(renderer, scene, camera, OPT.warmTiny, true, some); }); at(0.3 + 0.5 * i / L.length); await warmRest(R); if (R.dead || R.hurry) return false; }
++    if (gradeDeclOf(CH)) for (let i = 0; i < L.length; i += step) { const some = new Set(L.slice(i, i + step)); run(() => { try { focusWarm(some); } catch {} }); at(0.8 + 0.2 * i / L.length); await warmRest(R); if (R.dead || R.hurry) return false; }
++    return true;
++  } finally { if (tgt) tgt.dispose(); }
++}
++/* (whoever asks for a warm with nobody's run to join, a scene's change or a graphics context given back: at full speed) */
++async function warmWorld(items, R = { stage, hurry: true, dead: false, t: performance.now(), k: 0, sigs: new Set() }) {
+   const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+   const up = (r, root) => {
+     const tex = new Set();
+@@ -24148,16 +24284,21 @@
+      temple-floor shot faded in). Built now, hidden, it is warmed with the
+      rest of the viewmodel under the cover; nothing about it is drawn. */
+   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
+-  try { up(renderer, scene); up(renderer, vmScene); } catch {}
++  /* the pictures, one at a time; and, on the title, what the draws below do in one breath a little at a time first: forty things' programs, then forty things drawn once. Left out: a thing that draws a picture of its own as it is drawn (a mirror) */
++  { const tex = new Set(); for (const root of [scene, vmScene]) root.traverse(o => { for (const m of o.material ? [].concat(o.material) : []) for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); } });
++    let i = 0; for (const t of tex) { try { renderer.initTexture(t); } catch { /* one bad texture must not stop the rest */ } warmAt(R, 0.2 * ++i / tex.size); await warmRest(R); if (R.dead) return false; } }
++  const sliced = !R.hurry && await warmPieces(R, null, 0.2, 0.36); if (R.dead) return false;
+   /* v14.16: compileAsync only where the driver can compile in the
+      background (KHR_parallel_shader_compile); without it three blocks on
+      each program anyway and says so on the console, so the plain compile
+      does the same work without the warning */
+   try {
+     const par = renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
+-    if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000);
++    if (sliced) renderer.compile(vmScene, vmCam);      // (v34.0: the world's are made, by the piece)
++    else if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000);
+     else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); }
+   } catch {}
++  warmAt(R, 0.26); await warmRest(R); if (R.dead) return false;
+   /* v27.0 (R51, Chad, 18 Nov 2026: "in the intro cutscene, when the camera pans across the hdb towards the corridor and
+      door of the flat, there is a huge long stutter that happens"). A chapter that declares a SPIRIT VISION draws its world,
+      while the vision is open, held by a film or its wave is moving, into the vision's own targets (src/vision.js): linear
+@@ -24175,12 +24316,14 @@
+     let pend = null;
+     renderer.setRenderTarget(tgt);
+     try {
+-      if (par) pend = Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]);
++      if (sliced) renderer.compile(vmScene, vmCam);
++      else if (par) pend = Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]);
+       else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); }
+     } finally { renderer.setRenderTarget(prev); }
+     if (pend) await cap(pend, 15000);
+     tgt.dispose();
+   } catch {}
++  warmAt(R, 0.32); await warmRest(R); if (R.dead) return false;
+   /* v27.0 build 27 (R51, measured again on build 26: nothing of the opening's pan is compiled now; three programs and six
+      textures were still made on the frame its flicker first drew through the vision, 31.5 s in). The vision's own passes
+      are made ready too: its targets and its compositor (vision.js warm), and every spirit's program in the pass that draws
+@@ -24206,29 +24349,34 @@
+      visits: the light counts are part of every program's name, the unlit one's too. A chapter with no film look
+      (`render.grade`, which the focus rides) never comes here: every chapter but episode 5 chapter 5 is unchanged by
+      construction */
+-  try { focusWarm(); } catch {}
++  warmAt(R, 0.34); await warmRest(R); if (R.dead) return false;
++  try { if (!sliced) focusWarm(); } catch {}
+   try { smearWarm(); } catch {}                 // (and the films' motion blur, for the same chapters)
+-  try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
++  warmAt(R, 0.4); await warmRest(R); if (R.dead) return false;
++  try { await warmLightStates(R); } catch {}    // v15: the light counts play will reach, compiled now
++  if (R.dead) return false;
+   /* v14.16: the geometry of what is hidden, too — v15: into ONE pixel. The
+      warm draw exists to upload buffers and build pipelines, which a draw does
+      whatever it covers; shading the whole canvas under the cover, with
+      everything forced visible, was work nobody saw (the frames drawn under
+      the cover after it still draw the full frame) */
+-  warmGeometry(renderer, scene, camera, OPT.warmTiny, true);
++  /* (v34.0: a stage whose things draw pictures of their own, the finale's mirrors, has a warm of its own for them that it can hand over a pass at a time, `warmPasses`: run here before the draw that would run all of it inside itself) */
++  if (sliced && typeof stage.warmPasses === 'function') { const it = stage.warmPasses(renderer, scene, camera); try { for (;;) { const q = it.next(); if (q.done) break; await warmRest(R); if (R.dead) return false; } } catch (err) { console.warn('warmPasses', err); } }
++  { const H = sliced ? warmHooks() : null; if (!H || H.length) warmGeometry(renderer, scene, camera, OPT.warmTiny, true, H && new Set(H)); }      // (after the pieces, only what draws a picture of its own is left)
+   warmGeometry(renderer, vmScene, vmCam, OPT.warmTiny);
+   redoShadows();                             // v15: and true again on the covered frames below
+-  try { zavWarm(); } catch {}
+-  for (const id of items) {
+-    if (iv.state[id] !== 'ready') continue;
+-    try { up(iv.r, iv.models[id]); ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
+-  }
++  warmAt(R, 0.47); await warmRest(R); if (R.dead) return false;
++  await warmExtras(items, R); if (R.dead) return false;
++  warmAt(R, 0.5);
+   /* v33.0 (seam 107): a stage's coming shots, each drawn once as its film will draw it — a no-op unless the stage has a preroll() */
+-  try { await prerollRun(); } catch (err) { console.warn('preroll', err); }
+-  // two frames drawn under the cover: the first draw of everything (shadow
+-  // maps, the render lists) happens here and not in the first visible frame
+-  forceDraw = 3;                             // v15: drawn although covered — that is what they are for
+-  await cap(new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), 3000);
++  try { await prerollRun(R); } catch (err) { console.warn('preroll', err); }
++  if (R.dead) return false; R.film = pre.intro;
++  warmAt(R, 1); if (R.hurry) await warmFrames();
++  return true;
+ }
++/* v34.0 · A STAGE THAT IS NOT READY YET MAY SAY IT HAS MORE TO DO (`stage.more`, a seam): work of its own on what has landed (the finale's bodies dressed, their faces' paint worked out: seconds of a slow phone's time) done a slice a call instead of all in the first one. It is asked
++   again as soon as the page has drawn, and is not taken for a world that will never be ready meanwhile. A stage without it is asked as it always was */
++const stageReady = () => { const r = !!stage.ready(); return r; }, stageMore = () => stage.more === true;
+ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) {
+   const t0 = performance.now();
+   /* v14.16: the word goes where the player can see it — on the chapter card
+@@ -24244,9 +24392,15 @@
+   const other = cardUp ? $('worldLoad') : $('chapLoad');
+   other?.classList.add('hide');
+   if (silent) $('chapLoad')?.classList.add('hide');
++  if (silent && OPT.zavLater) revealAt = 0;             // (the card after a film covers the world again: what lands under it lands in time)
+   const items = curtainItems();
+-  try { zavInit(); zavLoad(); } catch {}
+-  for (const id of items) { try { ivModel(id); itemArtGet(id); } catch {} }   // the model and the painted icon
++  /* v34.0 (24 Dec 2026, the wait measured): NOT BEFORE A FILM: the figure in the equipment panel, with a renderer of its own and a studio lit for it, and the models of what he carries are seen by nobody until he plays. They are asked for behind the chapter's card, which
++     stands between the film and play and waits as this curtain does (their files come down meanwhile: prefetchFirst). Anything already asked for, by the title, is waited for: nothing of it may land in the film */
++  const film = pre.intro && OPT.zavLater;
++  if (!film) {
++    try { zavInit(); zavLoad(); } catch {}
++    for (const id of items) { try { ivModel(id); itemArtGet(id); } catch {} }   // the model and the painted icon
++  }
+   const seen = new Set(loadLog.filter(r => !r.t1));    // what this wait counts, for the percentage
+   let calm = 0, warming = false, warmedAt = -1, quietSince = -1;
+   /* v14.16: and its SOUNDS. Since the dialogue left the shared pack (build.py,
+@@ -24256,6 +24410,7 @@
+      failure too (packLoad forgets a failed fetch and says so by resolving),
+      so this can only wait for bytes that are actually coming. */
+   let packsIn = false;
++  if (warm.run) warm.run.hurry = true;                  // (v34.0: the title's work, under way: somebody waits for it now)
+   aheadRun();                                           // (what the title had no time to ask for, and a chapter just built)
+   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
+   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
+@@ -24266,13 +24421,14 @@
+     if (!revealAt) revealAt = performance.now();         // the world is uncovered from here (THE LOAD TRACKER)
+     assetsRelease();                                    // v14.16: the world is built; its files are dead weight
+     then();
++    if (film) prefetchFirst(items);
+     setTimeout(() => prefetchAhead(nextChapterKey()), 8000);   // and the next chapter starts arriving (DOWNLOAD AHEAD)
+   };
+   const gate = () => {
+     const now = performance.now();
+     if (now - t0 > capMs) return lift();
+     for (const r of loadLog) if (r.t0 >= t0 || !r.t1) seen.add(r);
+-    const extras = packsIn && !zav.loading && items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none');
++    const extras = packsIn && !zav.loading && items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none' || (film && !iv.state[id]));
+     /* v14.16: SETTLED is nothing in flight; the world is READY when the
+        chapter, the hands and the ghost say so. A key model whose download
+        FAILED is settled and never ready — it used to hold the curtain the
+@@ -24281,15 +24437,19 @@
+        cap took it. */
+     const settled = loadPending === 0 && extras;
+     if (settled) { if (quietSince < 0) quietSince = now; } else quietSince = -1;
+-    const world = stage.ready() && handsReady && ghostReady;
++    const world = stageReady() && handsReady && ghostReady, more = !world && stageMore(); if (more) quietSince = now;
+     if (world && settled) aheadAll();
+     const quiet = settled && (world || now - quietSince > 6000);
+     calm = quiet ? calm + 1 : 0;
++    if (calm === 1 && (warm.run || (warm.done && warm.done.stage === stage && warm.done.seq === loadSeq))) calm = 2;      // (v34.0: the title has seen it calm already)
+     if (calm >= 2 && !warming) {
+       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
+       warming = true;
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
++      const held = !warm.run && warmHolds(items), stale = !!warm.run && warm.run.seq !== loadSeq, seq = loadSeq; if (held) warm.held++;      // (stale: one begun on the title before the last file landed is no answer for that file)
++      (held ? warmExtras(items).then(warmFrames) : warmBegin(items, true)).then((ok) => { if (ok === false || stale) { warming = false; calm = 1; setTimeout(gate, 30); return; }
++        try { picsFree(); } catch {} if (held && loadPending === 0 && loadSeq === seq) return lift();
++        warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+     }
+     /* v15.3 (Chad: "The loading text should always appear and be present
+@@ -24303,7 +24463,7 @@
+         : T('chapter.loading', 'Loading…');
+       load.classList.remove('hide');
+     }
+-    setTimeout(gate, 180);
++    if (more) pageTurn(gate); else setTimeout(gate, 180);
+   };
+   gate();
+ }
+@@ -24383,13 +24543,14 @@
+    to be moved BEFORE the fade out, or the player watches themselves being
+    teleported.                                                            */
+ function bootStood() { try { localStorage.removeItem(BOOT_KEY); } catch { /* storage blocked: nothing was written either */ } }
+-if (BOOT_SAVED) { let calm = 0; const look = () => { calm = document.hidden || loadPending > 0 || !stage.ready() ? 0 : calm + 1; if (calm >= 3) bootStood(); else setTimeout(look, 1000); }; setTimeout(look, 2000); }
++if (BOOT_SAVED) { let calm = 0; const look = () => { calm = document.hidden || loadPending > 0 || warm.run || (OPT.titleWarm && !warm.done) || !stageReady() ? 0 : calm + 1; if (calm >= 3) bootStood(); else setTimeout(look, 1000); }; setTimeout(look, 2000); }
+ function enterWorld(place, opts = {}) {
+   if (BOOT_SAVED) bootStood();
+   /* v12.2: every way into a chapter starts on the chapter's own lens with
+      no aim held and no recoil owed. `weaponUp` itself is DERIVED on the
+      frame (weaponFrame), so there is nothing to sync here — only state to
+      give back. */
++  prerollHold(); if (warm.run) warm.run.hurry = true;      // v34.0: the title's shots put away before anything of the run is laid, and what is left of its work at full speed from here
+   weaponAdsOff(); weaponRecoilReset(); camLens(CAM_FOV);
+   revealAt = 0;                    // v14.15: covered until the curtain lifts (THE LOAD TRACKER)
+   // the title's backdrop stops when the title does — a hidden video still
+@@ -24413,6 +24574,7 @@
+      it the prologue — takes the path it always took, which is the test that
+      this changed nothing.                                                */
+   const intro = opts.intro && typeof CH.intro === 'function' ? CH.intro : null;
++  pre.intro = !!intro;             // (v34.0: the title may have taken it for the other)
+ 
+   const card = () => playChapterCard(() => {
+     ui.hud.classList.remove('hide');
+@@ -24524,6 +24686,7 @@
+    already what a build leaves, and resetting it took away what build() had
+    set up (the fixture's objective and phase; fixturetest caught it). */
+ function freshStage() {
++  prerollHold();
+   kitReset();
+   stage.reset();
+   noteProp.visible = false;
+@@ -25550,6 +25713,7 @@
+   }
+ }
+ function restart() {
++  prerollHold();                   // v34.0: picked at the title while its shots were being drawn
+   // every screen that could be up, down
+   for (const el of [ui.complete, ui.over, ui.result, ui.decide,
+                     ui.prompt, ui.interact, ui.chapter, hint, ui.episode]) {
+@@ -26688,6 +26852,7 @@
+                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
+                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
+                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
++                 warm: () => ({ run: warm.run ? { k: +warm.run.k.toFixed(3), hurry: warm.run.hurry } : null, done: !!warm.done && warm.done.stage === stage, fresh: warm.done ? warm.done.fresh : -1, runs: warm.runs, held: warm.held, sounds: sndPre.n }),
+                  ahead: () => ({ asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
+                  preroll: () => ({ n: pre.n, all: pre.all, same: pre.same, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
+                  bootSaved: () => ({ ch: BOOT_SAVED, open: (() => { try { return localStorage.getItem(BOOT_KEY); } catch { return null; } })() }), decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
+@@ -26864,6 +27029,7 @@
+                                 pixelRatio: renderer.getPixelRatio() }) };
+ tick();
+ setTimeout(aheadRun, 80);      // v34.0: and the title is up
++setTimeout(titleWork, 600);
+ 
+ addEventListener('resize', () => {
+   camera.aspect = innerWidth / innerHeight;
+--- a/tools/probes/e5c5stall.mjs
++++ b/tools/probes/e5c5stall.mjs
+@@ -7,6 +7,7 @@
+    uploads: a slow box draws every frame slowly, so the frame's TIME here says little and WHAT IT DID says what a phone
+    pays. Written to OUT/frames.jsonl as it comes; OUT/summary.txt the heaviest frames, the film's moment of each.
+      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [PHONE=1] [CH=e5c5] [CAP=900] OUT=<dir> node tools/probes/e5c5stall.mjs
++     WAIT=done: the title left standing until its own work is done (main.js titleWork), then Start; FROM=e5c4: that chapter played first and this one come into from it, as a player does (24 Dec 2026)
+    (22 Dec 2026, R109: "the pause and stutter is still there", on his phone, where no run here showed one) AS A PHONE MEETS IT:
+    SLOW=<n> runs the page's own code n times slower (the browser's own processor throttle: a phone's is 3 to 6 times slower than
+    this box), NET=<kbit/s down>,<ms> gives it a phone's network. A slower page changes WHEN things land against when the
+@@ -14,7 +15,7 @@
+    lists every frame of the film that sent a picture or a shape to the graphics card (over 0.25 MB), whatever its size */
+ import { chromium } from 'playwright';
+ import fs from 'node:fs';
+-import { LAUNCH, PAGE } from '../../testlib.mjs';
++import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+ import { swapAssets } from './swap.mjs'; import { newAssets } from './newassets.mjs'; import { routeChapter } from './chroute.mjs';   // (R157, 23 Dec 2026: CHFILE=<an assembled chapter> NEW="<key>=<file>;..." SWAP=... serve what is not built yet over the snapshot; DPR=<pixels a point>, for a run that only counts)
+ const PHONE = !!process.env.PHONE, OUT = process.env.OUT || '/tmp/e5c5stall', CH = process.env.CH || 'e5c5', CAP = +(process.env.CAP || 900);
+ const SLOW = +(process.env.SLOW || 0), NET = (process.env.NET || '').split(',').map(Number).filter(Number.isFinite);
+@@ -57,10 +58,15 @@
+   if (SLOW > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW });
+   if (NET.length) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: NET[0] * 125, uploadThroughput: NET[0] * 125 / 4, latency: NET[1] || 80 }); }
+   log('as a phone: the page ' + (SLOW > 1 ? SLOW + ' times slower' : 'at full speed') + (NET.length ? ', ' + NET[0] + ' kbit/s down, ' + (NET[1] || 80) + ' ms' : '')); }
+-await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 900000 });
++const FROM = process.env.FROM || '';
++if (FROM) await p.addInitScript(() => { try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); } catch (e) { /* none */ } });
++await p.goto(PAGE + (FROM ? '' : '?ch=' + CH), { waitUntil: 'load', timeout: 900000 });
+ await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
++if (FROM) { if (!await p.evaluate((c) => window.__enc.startChapter(c), FROM)) throw new Error('startChapter refused ' + FROM); await p.waitForFunction(() => ['cine', 'play', 'chapter'].includes(window.__enc.getState()), null, { timeout: 900000, polling: 300 }); await toPlay(p, 900000);
++  await p.waitForFunction((c) => { const E = window.__enc; return E.chapterKey() === c && E.getState() === 'play' && (!E.stage.ready || E.stage.ready()); }, FROM, { timeout: 900000, polling: 300 }); await p.waitForTimeout(3000); log('playing ' + FROM); }
++if (process.env.WAIT === 'done') { await p.waitForFunction(() => window.__enc.warm && window.__enc.warm().done && !window.__enc.loads().pending, null, { timeout: 900000, polling: 500 }); await p.waitForTimeout(2000); log('the title has done its work'); }
+ /* the program cache's names, read each frame: a new name is a program made that frame (three's own key: the material's kind) */
+-await p.evaluate(() => {
++await p.evaluate(([from, next]) => {
+   const E = window.__enc, W = window.__stall;
+   if (E.setMuted) E.setMuted(true);
+   let last = performance.now(), seen = new Set((E.renderer.info.programs || []).map(q => q.name + '#' + q.id));
+@@ -98,8 +104,8 @@
+     W.cur = W.fresh(); last = now;
+     if (W.on) requestAnimationFrame(f); };
+   requestAnimationFrame(f);
+-  document.getElementById('startBtn').click();
+-});
++  if (from) E.startChapter(next); else document.getElementById('startBtn').click();
++}, [FROM, CH]);
+ log('start pressed');
+ const fd = fs.openSync(OUT + '/frames.jsonl', 'w'); let n = 0, sawCine = false, done = false;
+ const until = Date.now() + CAP * 1000;
+@@ -119,7 +125,8 @@
+ for (const q of heavy.slice(0, 40)) lines.push(`  ${q.st} t=${q.ct} at ${(q.at / 1000).toFixed(1)}s ms=${q.ms} progs ${q.progs}/${q.link} ${(q.linkMs + q.compileMs).toFixed(0)}ms tex ${q.tex} ${(q.texBytes / 1e6).toFixed(1)}MB ${q.texMs.toFixed(0)}ms buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(1)}MB ${q.bufMs.toFixed(0)}ms ${q.names.join(' | ').slice(0, 700)}` + (q.st === 'cine' && q.asked.length ? `\n      asked: ${[...new Set(q.asked)].join(' ').slice(0, 400)}` : ''));
+ const AF = await p.evaluate(() => { const E = window.__enc; let end = null; try { end = { ready: E.ready ? E.ready() : null, mem: Object.assign({}, E.renderer.info.memory), progs: (E.renderer.info.programs || []).length }; } catch (e) {} return { film: window.__stall.atFilm || null, end }; });
+ lines.push('AS THE FILM BEGAN: ' + JSON.stringify(AF.film)); lines.push('AT THE END: ' + JSON.stringify(AF.end));
+-{ const up = F.filter(q => q.st === 'cine' && (q.texBytes > 2.5e5 || q.bufBytes > 2.5e5 || q.progs || q.link));
++{ const sent = F.filter(q => q.st === 'cine' && (q.texBytes > 2.5e5 || q.bufBytes > 2.5e5 || q.progs || q.link)), up = sent.filter(q => q.ct >= 0), card = sent.filter(q => !(q.ct >= 0));      // (24 Dec 2026: the film's clock is gone under the chapter's card after it, black over everything, where the equipment's figure is now made ready)
++  lines.push(`under the card after the film: ${card.length} frames sent something`);
+   lines.push(`EVERY FRAME OF THE FILM THAT SENT SOMETHING TO THE GRAPHICS CARD (${up.length}):`);
+   for (const q of up.slice(0, 120)) lines.push(`  t=${q.ct} ms=${q.ms} tex ${q.tex} ${(q.texBytes / 1e6).toFixed(2)}MB buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(2)}MB progs ${q.progs}/${q.link} ${(q.names || []).slice(0, 2).join(' | ').slice(0, 160)}`); }
+ { const C = F.filter(q => q.st === 'cine' && Number.isFinite(q.js)), js = C.map(q => q.js).sort((a, b) => a - b), med = js[js.length >> 1] || 0;
+--- a/tools/probes/startwait.mjs
++++ b/tools/probes/startwait.mjs
+@@ -0,0 +1,36 @@
++/* startwait.mjs · HOW LONG A PLAYER WAITS FOR A CHAPTER'S FIRST PICTURE, and what the page does meanwhile (24 Dec 2026, the wait before the finale's opening film: 51 s at a mid phone's speed). A phone's page, the page's own code slowed SLOW times;
++   the chapter entered as a player enters it, three ways:
++     START      the title left standing WAIT milliseconds (or until its own work is done: WAIT=done), then START
++     CONTINUE   SAVE=<phase and receipts, as the chapter writes them: "hers:P,1">: a save of the game's own making stands in the phone's memory before the page opens, then START (which says CONTINUE)
++     ON FROM    FROM=<the chapter before>: that one started and played first (its film skipped), then this one, by the engine's own change of chapter
++   and what is read: when the page was up, the press to the first picture (the film's, or play's where there is none), the longest stretches in which the page could answer nothing (on the title, and after the press), the opening's shots drawn
++   before it, the programs and pictures on the card, every page error; SHOTS=1 photographs the title (or the wait) as it goes. One line of words, and OUT/wait.json.
++     ENC_DIST=<a build> [CH=e5c5] [SLOW=4] [WAIT=done] [SAVE=<phase>] [FROM=e5c4] [OPT=<engine switches>] [SHOTS=1] [BASE=<a file to keep the game's own save in>] OUT=<dir> node tools/probes/startwait.mjs */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
++const E = process.env, OUT = E.OUT || '/tmp/startwait', SLOW = +(E.SLOW || 1), WAIT = E.WAIT || '0', CH = E.CH || 'e5c5', OPT = E.OPT || '', SAVE = E.SAVE, FROM = E.FROM || '', KEY = 'mz.encounters.checkpoint'; fs.mkdirSync(OUT, { recursive: true });
++const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', ...a), LIMIT = +(E.LIMIT || 600); setTimeout(() => { log('DID NOT FINISH in ' + LIMIT + ' s'); process.exit(2); }, LIMIT * 1000).unref();
++const b = await chromium.launch(LAUNCH), size = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }; let errs = 0, base = null;
++if (SAVE !== undefined) { const f = E.BASE || OUT + '/base.json'; if (!fs.existsSync(f)) { const c = await b.newContext(size), q = await c.newPage(); await q.goto(PAGE, { waitUntil: 'commit', timeout: 300000 }); await q.waitForFunction(() => !!window.__enc, null, { timeout: 300000 });
++    await q.evaluate(() => document.getElementById('startBtn').click()); await toPlay(q, 600000); await q.evaluate(() => window.__enc.saveCheckpoint()); fs.writeFileSync(f, await q.evaluate((k) => localStorage.getItem(k) || '', KEY)); await c.close(); }
++  base = JSON.parse(fs.readFileSync(f, 'utf8')); base.ch = CH; if (SAVE) base.phase = SAVE; else delete base.phase; }
++const ctx = await b.newContext(size), p = await ctx.newPage();
++p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 300)); }); p.on('console', m => { if (m.type() === 'error' || /preroll|warm|programs ahead/.test(m.text())) { errs++; log('CONSOLE', m.text().slice(0, 300)); } });
++await p.addInitScript(([k, sv]) => { window.__lt = []; try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lt.push([+e.startTime.toFixed(0), +e.duration.toFixed(0)]); }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* none on this browser */ }
++  try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); if (sv && !sessionStorage.getItem('sw')) { sessionStorage.setItem('sw', '1'); localStorage.setItem(k, sv); } } catch (e) { /* none */ } }, [KEY, base ? JSON.stringify(base) : '']);
++const cdp = await ctx.newCDPSession(p), slow = (r) => cdp.send('Emulation.setCPUThrottlingRate', { rate: r }); if (SLOW > 1 && !FROM) await slow(SLOW);
++const q = [!base && !FROM ? 'ch=' + CH : '', OPT ? 'opt=' + OPT : ''].filter(Boolean).join('&');
++await p.goto(PAGE + (q ? '?' + q : ''), { waitUntil: 'commit', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 300000, polling: 30 }); const up = await p.evaluate(() => performance.now()); log('the page is up at', (up / 1000).toFixed(2));
++let shot = 0; const look = async () => { if (E.SHOTS) await p.screenshot({ path: `${OUT}/${String(shot++).padStart(3, '0')}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); };
++if (FROM) { if (!await p.evaluate((c) => window.__enc.startChapter(c), FROM)) throw new Error('startChapter refused ' + FROM); await p.waitForFunction(() => ['cine', 'play', 'chapter'].includes(window.__enc.getState()), null, { timeout: 600000, polling: 200 }); await toPlay(p, 600000);
++  await p.waitForFunction((c) => { const X = window.__enc; return X.chapterKey() === c && X.getState() === 'play' && (!X.stage.ready || X.stage.ready()); }, FROM, { timeout: 600000, polling: 200 }); await p.waitForTimeout(3000); if (SLOW > 1) await slow(SLOW); log('playing', FROM); }
++else if (WAIT === 'done') { for (let last = '', since = Date.now(); ;) { const w = await p.evaluate(() => { const X = window.__enc; return { d: X.warm ? X.warm().done : true, s: JSON.stringify([X.warm && X.warm(), X.loads().pending, X.renderer.info.programs.length]) }; }); if (w.s !== last) { last = w.s; since = Date.now(); } await look();
++    if (w.d === true && Date.now() - since > 2500) break; if (Date.now() - since > 60000) { log('the title does nothing more', w.s.slice(0, 200)); break; } await p.waitForTimeout(400); } log('THE TITLE HAS DONE ITS WORK', ((await p.evaluate(() => performance.now()) - up) / 1000 - 2.5).toFixed(1), 's after it was up'); }
++else if (+WAIT) await p.waitForTimeout(+WAIT);
++const before = await p.evaluate(([f, c]) => { const X = window.__enc; if (X.setMuted) X.setMuted(true); const r = { warm: X.warm ? X.warm() : null, stood: X.chapterKey(), programs: X.renderer.info.programs.length, at: performance.now(), says: (document.getElementById('startBtn').textContent || '').trim() };
++  window.__pressed = performance.now(); if (f) window.__enc.startChapter(c); else document.getElementById('startBtn').click(); return r; }, [FROM, CH]);
++const there = (c) => { const X = window.__enc, s = X.getState(); return X.chapterKey() === c && (s === 'cine' && X.cine && X.cine.t && X.cine.t() > 0.02 || s === 'play' || s === 'decide' || !!(X.kit && X.kit.eventActive && X.kit.eventActive() && s !== 'title')); };
++if (E.SHOTS) { const t = setInterval(look, 700); await p.waitForFunction(there, CH, { timeout: 600000, polling: 20 }); clearInterval(t); } else await p.waitForFunction(there, CH, { timeout: 600000, polling: 20 });
++const r = await p.evaluate(() => { const X = window.__enc; return { at: performance.now(), pressed: window.__pressed, state: X.getState(), lt: window.__lt, warm: X.warm ? X.warm() : null, preroll: X.preroll ? X.preroll() : null, programs: X.renderer.info.programs.length, textures: X.renderer.info.memory.textures, shapes: X.renderer.info.memory.geometries }; });
++const long = (a, z) => r.lt.filter(t => t[0] >= a && t[0] < z).map(t => t[1]).sort((x, y) => y - x).slice(0, 5).join(' ');
++log(`${FROM ? 'ON FROM ' + FROM : base ? 'CONTINUE at ' + (SAVE || 'the start') : 'START'} · ${CH} · 1/${SLOW}${WAIT !== '0' ? ' · the title stood ' + WAIT : ''}: ${r.state === 'cine' ? 'the film' : 'play'} ${((r.at - r.pressed) / 1000).toFixed(2)} s after the press (the title stood in ${before.stood}, "${before.says}", up at ${(up / 1000).toFixed(1)}) · longest stretches: title ${long(up, before.at) || 'none'}, after ${long(before.at, r.at) || 'none'} ms · shots drawn ${r.preroll ? r.preroll.n : 0} · programs ${before.programs} then ${r.programs} · pictures ${r.textures} · errors ${errs}`);
++await p.waitForTimeout(+(E.AFTER || 1500)); await look(); fs.writeFileSync(OUT + '/wait.json', JSON.stringify({ up, before, r, errs })); await b.close(); process.exit(0);

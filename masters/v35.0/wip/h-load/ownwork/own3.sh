@@ -1,0 +1,5 @@
+#!/bin/bash
+# own3.sh <chapter> <"waits in ms"> <rounds> : START pressed so long after the title came up, before (old: the same commit with title.diff alone) and after (new: with the title's work), taking turns, order changing, on one quiet machine
+export NODE_OPTIONS=; cp -r dist /tmp/new; git apply -R farm-with/work.diff || exit 3; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/plain.txt 2>&1 || { tail -5 /tmp/plain.txt; exit 4; }; cp -r dist /tmp/old; git apply farm-with/work.diff; ls /tmp/new/assets/game.*.js /tmp/old/assets/game.*.js
+n=0; one() { local b=$1; shift; n=$((n + 1)); env "$@" ENC_DIST=/tmp/$b OUT=/tmp/o-$n BASE=/tmp/base.json LIMIT=900 AFTER=100 node farm-with/startwait2.mjs 2>&1 | grep "after the press\|DONE ITS\|PAGEERR\|CONSOLE\|DID NOT\|rror" | sed "s/^/$b /" | cut -c1-560; }
+one old CH=$1 WAIT=0 > /dev/null; for r in $(seq 1 $3); do for w in $2; do if [ $((r % 2)) = 1 ]; then one old CH=$1 WAIT=$w; one new CH=$1 WAIT=$w; else one new CH=$1 WAIT=$w; one old CH=$1 WAIT=$w; fi; done; done

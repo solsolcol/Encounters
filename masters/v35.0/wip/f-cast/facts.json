@@ -1,0 +1,533 @@
+{
+ "zavier": {
+  "look": "ball, lids, lashes, mouth made; hair modelled",
+  "rest": "calm",
+  "rule": "His picks, one by one (R122 to R169); play stays his eyes (v24.56, R73).",
+  "recipe": "has his face (faces.sh, not the recipe)",
+  "needs": "the new shapes on the same face; e4c5's fight still draws his older body with no face",
+  "wave": 0,
+  "why": "the player: 258 s of his talking face in the finale's films"
+ },
+ "cheryl": {
+  "look": "ball, lids, lashes, mouth made; hair modelled",
+  "rest": "calm",
+  "rule": "Her own recipe (faces.sh); strictly platonic looks (R37).",
+  "recipe": "has her face (faces.sh, not the recipe)",
+  "needs": "the new shapes on the same face",
+  "wave": 0,
+  "why": ""
+ },
+ "clerk": {
+  "look": "ball, lids, lashes, mouth made; hair modelled",
+  "rest": "calm",
+  "rule": "Made by the recipe (clerk.sh).",
+  "recipe": "has his face",
+  "needs": "the new shapes on the same face",
+  "wave": 0,
+  "why": ""
+ },
+ "pho": {
+  "look": "painted eyes, closed lips, cropped grey hair painted on; a skin-coloured flake lies over his left iris",
+  "rest": "calm, chin lifted",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. His look D, \"unlit, except for the robe\"; \"never put lit against it again\" (v24.52).",
+  "recipe": "stops at his bones' names, and would read his robe: his file has three pieces and the tool reads the first. Through a cleaned copy it measures (iris 11.7 mm), one eye misread at the flake",
+  "needs": "an as-delivered mode; the face's own piece chosen; shapes that show WITHOUT light: his face is drawn as its own paint, so a crease made by shape alone will not be seen (outline, lids, lips and jaw will)",
+  "wave": 1,
+  "why": "404 s of talking face in films in five chapters, more than anyone, and 517 s beside the player"
+ },
+ "lersichin": {
+  "look": "painted eyes, closed lips, a tall topknot of beads, a red mark on the brow, stubble",
+  "rest": "calm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. His light is white only (v25.5).",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "an as-delivered mode; the red mark must ride with a raised brow (it is in the sheet: it will)",
+  "wave": 3,
+  "why": ""
+ },
+ "pong": {
+  "look": "painted eyes, closed lips, short hair with loose locks",
+  "rest": "a slight smile",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "an as-delivered mode",
+  "wave": 3,
+  "why": ""
+ },
+ "darren": {
+  "look": "painted eyes, closed lips, short hair, light moustache",
+  "rest": "tired, blank: it suits being taken over",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "nothing special; Spirit Vision's glow must take the shapes with it (R56's black smoke is on him)",
+  "wave": 1,
+  "why": "239 s readable, 223 s of it large, up to 1,057 px: the largest face in the game after the finale's two"
+ },
+ "ryan": {
+  "look": "painted eyes, closed lips, a fringe over the forehead",
+  "rest": "blank",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "nothing special; his fear is the chapter's story",
+  "wave": 1,
+  "why": "130 s readable, mostly SILENT: dread, fever, being held"
+ },
+ "desmond": {
+  "look": "painted eyes behind thick glasses FUSED to the face (frames painted dark), closed lips, stubble, forehead lines",
+  "rest": "worried: brows already drawn up",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. His glasses are Chad's pick, \"Paint the frames dark\" (R69), eyes and brows left untouched then.",
+  "recipe": "runs, but reads the frame as a fold of skin 22 mm in front of the lid: its numbers for him are wrong",
+  "needs": "the frame's points kept out of the face (held still as brows and cheeks move), the lids set behind it",
+  "wave": 1,
+  "why": ""
+ },
+ "lily": {
+  "look": "painted eyes, closed lips, curly grey hair, modelled curls over the forehead",
+  "rest": "firm, a little worried",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "nothing special",
+  "wave": 1,
+  "why": ""
+ },
+ "jason": {
+  "look": "painted eyes narrowed by a smile (4 mm open), closed lips",
+  "rest": "A BROAD SMILE",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "runs, but cannot read his eyes (4.0 mm high: a smile's eyes)",
+  "needs": "a neutral made first: the smile taken out as the first shape; then the rest",
+  "wave": 2,
+  "why": "his smile in frightened scenes is on the open list (e5c4 item 9); shapes cure it at no credits, remaking costs about 60"
+ },
+ "rose": {
+  "look": "painted eyes, closed lips, curly dark hair",
+  "rest": "a small smile",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands (it would raise her eyes 2.3 mm, its cap)",
+  "needs": "the smile taken out as the first shape",
+  "wave": 2,
+  "why": ""
+ },
+ "owner": {
+  "look": "painted eyes, closed lips, side-parted hair, grey sides",
+  "rest": "stern",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "an as-delivered mode; specks of stray paint near the eyes and lips will stretch",
+  "wave": 3,
+  "why": ""
+ },
+ "medium": {
+  "look": "a tall jewelled hat to the brows, painted eyes BROKEN in the paint (black and pink squares over them), closed lips",
+  "rest": "blank",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; his eyes cannot be read and the iris reads 9.5 mm (the tool takes him for a small man)",
+  "needs": "his eyes painted again: his word, or his own large scan from his Drive",
+  "wave": 3,
+  "why": ""
+ },
+ "firstmaster": {
+  "look": "painted eyes, a moustache over the upper lip, a goatee, a topknot; soft paint with square flecks",
+  "rest": "stern",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. (his cloth was made black at Chad's ask, v24.0: his word has opened this file once).",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "the moustache and beard ride on the lips and the jaw; an as-delivered mode",
+  "wave": 3,
+  "why": ""
+ },
+ "ajarn": {
+  "look": "painted eyes with heavy dark lids, closed lips, thin moustache, stubble",
+  "rest": "a slight smile",
+  "rule": "PINNED: \"Make sure ajahn krukai's model in ep3 is unaffected and untouched\" (v23.5); chaptertest fails on any change to the file, its key or e3c1's use of it. His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; it cannot read the dark-lidded eyes",
+  "needs": "a face file of his own, asked for only by Season 2's 6.1; episode 3 stays as it is unless he says so",
+  "wave": 3,
+  "why": "Season 2's first chapter turns on his face"
+ },
+ "encik2": {
+  "look": "a beret, a full moustache, painted eyes, closed lips",
+  "rest": "stern",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names and at a missing bone (\"headfront\")",
+  "needs": "small on screen: a jaw and a blink are enough; the moustache rides on the lip",
+  "wave": 3,
+  "why": ""
+ },
+ "monk": {
+  "look": "painted eyes, closed lips, shaved head; a few orange specks",
+  "rest": "calm, grave",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "an as-delivered mode",
+  "wave": 3,
+  "why": ""
+ },
+ "panoi": {
+  "look": "painted eyes with broken squares at the lids, closed lips, a low bun",
+  "rest": "calm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; one eye cannot be read (squares of stray paint)",
+  "needs": "a small repair of the paint at one eye: his word",
+  "wave": 3,
+  "why": ""
+ },
+ "benny": {
+  "look": "painted eyes narrowed by a smile (4 to 5.6 mm open), closed lips, thin grey hair",
+  "rest": "a warm closed smile",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "runs, but cannot read his eyes (a smile's eyes)",
+  "needs": "the smile taken out as the first shape",
+  "wave": 2,
+  "why": "one of the four who smile through the frightened scenes (e5c4 item 13)"
+ },
+ "meiling": {
+  "look": "painted eyes, closed lips, dark hair tied back",
+  "rest": "a closed smile",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "the smile taken out as the first shape",
+  "wave": 2,
+  "why": "one of the four who smile through the frightened scenes"
+ },
+ "grace": {
+  "look": "painted eyes with small egg-shaped irises, closed lips, thin loose locks of hair in front of the ears",
+  "rest": "tired, blank",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands (she was one of the two it was proved on)",
+  "needs": "the loose locks kept still; her irises looked at",
+  "wave": 2,
+  "why": ""
+ },
+ "marcus": {
+  "look": "painted eyes, lips a little parted in the paint, forehead lines",
+  "rest": "puzzled, brows a little up",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "the painted gap between his lips closed first",
+  "wave": 2,
+  "why": ""
+ },
+ "pim": {
+  "look": "painted eyes, closed lips, long loose locks",
+  "rest": "a small smile",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "the loose locks kept still",
+  "wave": 2,
+  "why": "every second of her talk is with her face in the picture"
+ },
+ "collector": {
+  "look": "painted eyes (the glint in one is painted oddly), closed lips, full side-parted hair",
+  "rest": "worn, a little worried",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "nothing special; the painted glint covered by the new eye",
+  "wave": 2,
+  "why": ""
+ },
+ "stall": {
+  "look": "painted eyes with square flecks on both lids, closed lips with a fleck over the upper one, loose hair",
+  "rest": "tired, calm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "the flecks over her lids and lip: his word to mend them, else they fold as she blinks",
+  "wave": 3,
+  "why": "seen once, 15 s, at 487 px"
+ },
+ "yinkeeper": {
+  "look": "painted eyes, closed lips, white hair drawn back",
+  "rest": "calm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "an as-delivered mode",
+  "wave": 3,
+  "why": ""
+ },
+ "mother": {
+  "look": "her hair a piece of its own, painted eyes, closed lips; 951 triangles in her face",
+  "rest": "calm",
+  "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "stops: her file stands her in another pose and size than the tools expect, so they look at her back",
+  "needs": "a stand-up copy for the tools; her face made finer",
+  "wave": 4,
+  "why": ""
+ },
+ "young": {
+  "look": "painted; 1,024 px sheet",
+  "rest": "blank",
+  "rule": "Chad's own, and the player himself in episode 1. Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "stops: no bone at the top of the head",
+  "needs": "nothing: he is the player, his face is in the picture 4 s in all",
+  "wave": "no",
+  "why": "the player's own voice; his face is hardly ever seen"
+ },
+ "staffman": {
+  "look": "the only one with separate eyeballs, teeth and lashes (10 pieces, 512 px sheets)",
+  "rest": "blank",
+  "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do).",
+  "recipe": "stops: ten pieces, and the tool looks for a painted face",
+  "needs": "a small mapping of his own pieces: his eyes can turn and his teeth are there already",
+  "wave": 4,
+  "why": ""
+ },
+ "tangki": {
+  "look": "a drawn, stylised figure: 410 triangles, a 512 px sheet",
+  "rest": "a painted stare",
+  "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "stops: no face the tool can find",
+  "needs": "a painted set of faces (three or four sheets) is the only honest way",
+  "wave": 4,
+  "why": "85 s readable, up to 985 px: worth asking him what he wants of this one"
+ },
+ "towkay": {
+  "look": "painted eyes, one broken by grey squares, a brown stain at the mouth's corner, closed lips, side-parted hair",
+  "rest": "calm, firm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "his names suit it (a plain rig), but the measuring stops: an eye's paint is broken",
+  "needs": "his eye and mouth corner painted again: his word (he is also a STAND-IN for the Chinatown towkay until Chad's model, docs/E3-MODELS.md)",
+  "wave": "no",
+  "why": "a stand-in: a face made for him is thrown away when his own model comes"
+ },
+ "koh": {
+  "look": "painted eyes with heavy bags, LIPS PARTED with a painted tooth, cropped grey hair",
+  "rest": "worn, mouth a little open",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "runs, but reads the wrong height (iris 13.3 mm) and cannot read his eyes; and the recipe's mouth needs closed lips",
+  "needs": "his lips closed first (shape and paint), his height set right",
+  "wave": 2,
+  "why": ""
+ },
+ "jun": {
+  "look": "painted eyes, closed lips, crew cut",
+  "rest": "calm",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands (it would raise his eyes 2.6 mm, its cap)",
+  "needs": "nothing special",
+  "wave": 2,
+  "why": ""
+ },
+ "admintee": {
+  "look": "painted eyes, closed lips, crew cut with a fringe",
+  "rest": "blank",
+  "rule": "Chad's own; \"I dont want the admin green tshirt guy, he is overused\" (v24.37): never cast again.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "nothing worth doing",
+  "wave": "no",
+  "why": "never nearer than 149 px in a film"
+ },
+ "fbo": {
+  "look": "a helmet and chin strap round the whole face, painted eyes, closed lips",
+  "rest": "blank",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "nothing worth doing",
+  "wave": "no",
+  "why": "88 px at the largest in films"
+ },
+ "botak": {
+  "look": "painted, crew cut",
+  "rest": "blank",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "",
+  "wave": "no",
+  "why": "seen small"
+ },
+ "customer": {
+  "look": "painted",
+  "rest": "blank",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "",
+  "wave": "no",
+  "why": "seen from behind and lying under the needle, never large"
+ },
+ "ton": {
+  "look": "painted eyes narrowed by a smile (3.3 mm open), closed lips; his face on a sheet of its own",
+  "rest": "a warm smile",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "stops: his face is in the file's second piece and the tool reads the first (as Pho's and the Wai Kru people's: 11 files of people); through a cleaned copy it runs but cannot read his eyes (a smile's eyes)",
+  "needs": "the face's own piece chosen; the smile taken out as the first shape",
+  "wave": 2,
+  "why": ""
+ },
+ "bench": {
+  "look": "painted eyes, closed lips, grey bun",
+  "rest": "calm",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "nothing special",
+  "wave": "no",
+  "why": "7 s of talk, hardly ever near"
+ },
+ "mala": {
+  "look": "painted eyes, closed lips, a dark mark on the brow, gold earrings",
+  "rest": "calm, tired",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands (it would raise her eyes 2.2 mm, its cap)",
+  "needs": "nothing special",
+  "wave": 2,
+  "why": "83 s readable, 53 s of it large; frightened, then weeping"
+ },
+ "amma": {
+  "look": "sunken eyes, one clouded, closed lips, white hair, a red mark on the brow",
+  "rest": "ill, far away",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "runs, but cannot read her eyes (sunken, clouded)",
+  "needs": "her eyes set by hand once",
+  "wave": 2,
+  "why": "96 s readable and nearly silent: a woman held by a spirit, then freed. Her face IS that chapter"
+ },
+ "ravi": {
+  "look": "painted eyes, closed lips under a thick moustache, grey side-parted hair",
+  "rest": "WORRIED: brows drawn up in the middle (the tracker's list of \"smiling faces\" names him: drawn straight on, he is not smiling)",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "takes it as it stands",
+  "needs": "the moustache rides on the lip",
+  "wave": 2,
+  "why": ""
+ },
+ "appa": {
+  "look": "painted, 1,024 px sheet, light body only",
+  "rest": "grave",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "the clerk's way (its paint made finer first)",
+  "needs": "",
+  "wave": "no",
+  "why": "a spirit seen far off: 158 px at the most, silent"
+ },
+ "granny": {
+  "look": "painted eyes on a coarse 1,024 px sheet, its seams showing across the face",
+  "rest": "calm",
+  "rule": "Chad's own; never cast again (v25.5). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "takes it as it stands, but the sheet is too coarse for a near face",
+  "needs": "episode 1: his word, and a finer sheet",
+  "wave": 4,
+  "why": ""
+ },
+ "scold": {
+  "look": "painted, 1,024 px sheet",
+  "rest": "stern",
+  "rule": "Chad's own. Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "takes it as it stands in its bones' names",
+  "needs": "",
+  "wave": "no",
+  "why": "3 s of talk"
+ },
+ "sitters": {
+  "look": "small painted faces, 512 px sheets, one of them seven pieces",
+  "rest": "various",
+  "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+  "recipe": "mixed rigs and sheets too coarse",
+  "needs": "",
+  "wave": "no",
+  "why": "an audience"
+ },
+ "congregation": {
+  "look": "painted eyes, closed lips",
+  "rest": "calm",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "takes it as it stands in its bones' names",
+  "needs": "",
+  "wave": "no",
+  "why": "a few seconds"
+ },
+ "ghostsoldier": {
+  "look": "painted",
+  "rest": "blank",
+  "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+  "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+  "needs": "",
+  "wave": "no",
+  "why": "one line"
+ },
+ "driver": {
+  "look": "painted, 1,024 px sheet, light body",
+  "rest": "calm",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "the clerk's way",
+  "needs": "",
+  "wave": "no",
+  "why": "seen from the back seat; one line"
+ },
+ "hermits": {
+  "look": "beards, matted hair, headbands; painted eyes",
+  "rest": "grave",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "the face's own piece first",
+  "needs": "a blink",
+  "wave": "no",
+  "why": "silent, seldom near"
+ },
+ "masters": {
+  "look": "one with glasses, one heavy; painted eyes",
+  "rest": "grave",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "the face's own piece first",
+  "needs": "a blink",
+  "wave": "no",
+  "why": "silent, seldom near"
+ },
+ "devotees": {
+  "look": "eight bodies, two dancers, two children, two monks; painted eyes",
+  "rest": "calm",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "five of them need their face's own piece",
+  "needs": "a blink on the near ones at most",
+  "wave": "no",
+  "why": "a crowd: 226 px at the most, silent"
+ },
+ "ghost": {
+  "look": "46 pieces, painted eyes; hair of its own",
+  "rest": "staring",
+  "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). The base game's own feel: \"how she behaves ... is the bar\" (v6.17).",
+  "recipe": "stops: many pieces",
+  "needs": "a jaw that drops in the two shots she comes to the lens: his word",
+  "wave": 4,
+  "why": "746 px at 0.39 m, for 4 s"
+ },
+ "praiwoman": {
+  "look": "bloodshot staring eyes, black hair either side, LIPS PARTED on painted teeth, veined skin",
+  "rest": "a grimace",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. A ghost of the game's own: a scare is allowed there (R24 of e5c4).",
+  "recipe": "runs, but her eyes read 12 x 31 mm and her lips are not closed: the wrong recipe for her",
+  "needs": "three shapes of her own: the jaw dropping under the painted teeth, the eyes wider, the cheeks sinking",
+  "wave": 2,
+  "why": "she strikes at 0.5 m: a face a third of the screen tall, for a second at a time"
+ },
+ "redlady": {
+  "look": "pale wide eyes with small irises, dark red closed lips, black hair either side",
+  "rest": "a cold stare",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. A ghost of the game's own.",
+  "recipe": "takes it as it stands",
+  "needs": "three shapes of her own: a slow smile, the jaw, the eyes wider",
+  "wave": 2,
+  "why": "she strikes at 0.5 m"
+ },
+ "soldier": {
+  "look": "no head",
+  "rest": "",
+  "rule": "",
+  "recipe": "no face",
+  "needs": "",
+  "wave": "no",
+  "why": "headless"
+ },
+ "prai": {
+  "look": "painted, 1.2k to 5.4k triangles in the head; one covers its face",
+  "rest": "grim",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "light bodies only",
+  "needs": "a jaw at most",
+  "wave": "no",
+  "why": "7 s readable"
+ },
+ "oppress": {
+  "look": "painted; light bodies, dark and see-through",
+  "rest": "grim",
+  "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+  "recipe": "light bodies only",
+  "needs": "",
+  "wave": "no",
+  "why": "8 s, mostly hair and shadow"
+ }
+}

@@ -3,19 +3,20 @@ import json,os
 W=os.path.dirname(os.path.abspath(__file__))+'/'
 SK='points of the body inside the solid at x -0.2, z 3.8'; WL='points of the body inside the solid at x -0.9, z 4.0'
 IN="Measured on 25 Dec 2026 inside the closed shape of what is drawn: "
+ST='points of the body inside the solid at x 0.3, z 3.0'
+OLD="nobody is in anything here: the check keeps what was drawn in a box from the first time it asks (tools/filmcheck/play.js, trisIn), and the stool with the bowl, which stood there as the ending began, has gone to its own place since (A: 1.4 s, C: 2 s, D: 5.4 s). "+IN+"nothing of him in the stool"
+TORN="torn from her back: it was so before at 6.1 s in one single picture, three times as hard and more (hands 899 and 1031, head 706, hips 84): it takes a second now"
 R=[
- ('endC','skin','ravi',SK,6.67,6.73,67,"her son comes to his mother's side and goes down by the wheel to take her hand, his front knee past its rim as a man's is who kneels at a chair. "+IN+"5 points 8 mm in at this moment, 58 points 4 cm in as the knee is down, under her sari's fall; looked at full size on a phone (7.0, 7.6 s): nothing of it is seen. He kneels 4 cm further out than he did (85 points then)"),
- ('endD','skin','ravi',SK,5.77,5.83,39,"the same way down to his mother's side as in ending C: his front knee past the rim of her wheel. "+IN+"nobody but his mother in the chair at this moment"),
+ # (ending C's three rows of mala's skin at her mother's chair are NOT here: she stands in the wall there and is to be moved first: HANDOVER.md, "what is left", 1)
  ('endC','skin','ravi',SK,23.77,23.87,4,"he stands a hand's breadth clear of the wheel he knelt at, and as he shifts his weight his trouser leg comes within 3 cm of it, not into it"),
  ('endD','skin','ravi',SK,21.97,22.07,4,"he stands a hand's breadth clear of the wheel he knelt at, and as he shifts his weight his trouser leg comes within 3 cm of it, not into it"),
- ('endC','skin','mala',SK,7.5,7.57,10,"her daughter goes past the arm of her mother's chair to kneel at her other side, between the chair and the wall, 42 cm. "+IN+"11 points, 2.4 cm: her sleeve"),
- ('endC','skin','mala',SK,19.87,26.27,27,"stood up again where she knelt, between her mother's chair and the wall, her hip at the arm of the chair. "+IN+"3 to 12 points, 1.4 to 1.9 cm; it was so before (24 points)"),
- ('endC','skin','mala',SK,28.67,38.57,23,"stood where she knelt, between her mother's chair and the wall, her hip at the arm of the chair. "+IN+"6 points, 1.4 cm; it was so before (22 points)"),
- ('endA','skin','mala',SK,17.17,17.37,5,"her daughter stands a hand's breadth from her mother and from the chair, her kurta within 3 cm of its arm, not in it: 2 cm nearer than before, off the end of the altar's shelf she stood in"),
- ('endA','skin','mala',SK,28.57,34.27,3,"her daughter stands a hand's breadth from her mother and from the chair, her kurta within 3 cm of its arm, not in it: 2 cm nearer than before, off the end of the altar's shelf she stood in"),
- ('endB','skin','phoB',SK,6.17,6.23,10,"his teacher's arm comes back to her head from the push, past the handle of her chair he stands behind: one picture"),
+ ('endB','skin','phoB',SK,6.17,6.33,10,"his teacher's arm comes back to her head from the push, past the handle of her chair he stands behind: two pictures"),
  ('endB','skin','mala',WL,13.33,14.03,30,"she opens her hand as she speaks (Meshy's own take), her sleeve within 3 cm of the corner of the wall she stands beside. "+IN+"nothing of her in it at 13.7 s"),
- ('endA','stoop','ravi','degrees of a bent knee, standing',19.77,20.47,53,"he comes to a stand before his mother: his last step is a long one round the corner of the chair, and his weight goes onto the bent leg and up off it in seven tenths of a second. Looked at full size at 19.9 and 20.4 s: he is seen from behind, from the waist up"),
+ ('endA','stoop','ravi','degrees of a bent knee, standing',19.77,20.5,53,"he comes to a stand before his mother: his last step is a long one round the corner of the chair, and his weight goes onto the bent leg and up off it in seven tenths of a second. Looked at full size at 19.9 and 20.4 s: he is seen from behind, from the waist up"),
+ ('endA','skin','phoB',ST,23.17,30.17,32,OLD),('endC','skin','phoB',ST,29.27,29.37,12,OLD),('endD','skin','phoB',ST,27.47,27.57,12,OLD),
+ ('endB','snap','p4oppress 1','footL',1.07,2.5,338,"the thing on her back is struck by the blessed water and flung off her: Meshy's own cry, its foot kicked out; it was so before at 0.67 to 2.5 s (303), two tenths sooner"),
+ ('endA','snap','p4oppress 1','head',5.4,6.43,117,TORN),('endA','snap','p4oppress 1','hips',5.4,6.43,27,TORN),('endA','snap','p4oppress 1','handL',5.4,6.43,140,TORN),('endA','snap','p4oppress 1','handR',5.4,6.43,293,TORN),
+ ('endD','snap','p4oppress 1','hips',7.47,8.5,22,"torn from her back: it was so before at 7.63 to 8.5 s, seven times as hard (140)"),
 ]
 rows=[dict(film=f,kind=k,who=w,note=n,t0=a,t1=b,worst=x,why=y) for f,k,w,n,a,b,x,y in R]
 open(W+'new/tools/filmcheck/e4c4/allow.json','w',encoding='utf-8').write('[\n'+',\n'.join('    '+json.dumps(r,ensure_ascii=False) for r in rows)+'\n]\n'); print(len(rows),'rows')

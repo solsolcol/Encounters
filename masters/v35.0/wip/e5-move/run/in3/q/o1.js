@@ -1,0 +1,11 @@
+const R = [], f = (v) => +v.toFixed(3), B = new THREE.Box3();
+const near = (x, z, r, what) => { for (const s of solids) { s.updateWorldMatrix(true, false); B.setFromObject(s); if (B.isEmpty() || B.min.y > 1.8 || B.max.y < 0.05) continue; if (x > B.min.x - r && x < B.max.x + r && z > B.min.z - r && z < B.max.z + r) R.push([what, s.name || '', 'x', f(B.min.x), f(B.max.x), 'y', f(B.min.y), f(B.max.y), 'z', f(B.min.z), f(B.max.z)].join(' ')); } };
+near(-3.6, -1.95, 0.45, 'Pho on the landing (-3.6,-1.95)'); near(-3.28, -2.3, 0.45, 'Marcus at her door (-3.28,-2.3)'); near(-2.0, -0.4, 0.05, 'the chair or so'); near(0.5, -0.3, 0.02, 'the sofa');
+/* the body's own reach, over the time it stands there: each point of its skin against that place */
+const v = new THREE.Vector3(), ext = (P, lo, hi) => { const E = { x0: 9e9, x1: -9e9, z0: 9e9, z1: -9e9 }; P.group.updateMatrixWorld(true); P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const n = o.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 2500)); for (let i = 0; i < n; i += st) { o.getVertexPosition(i, v); v.applyMatrix4(o.matrixWorld); if (v.y < lo || v.y > hi) continue; E.x0 = Math.min(E.x0, v.x); E.x1 = Math.max(E.x1, v.x); E.z0 = Math.min(E.z0, v.z); E.z1 = Math.max(E.z1, v.z); } }); return E; };
+const [X, T] = FM_('open'); const say = (w, t, P) => { X.frame(t); const e = ext(P, 0.05, 2.2); const g = P.group.position; R.push(w + ' at ' + t + ': at ' + f(g.x) + ' ' + f(g.z) + ' ry ' + f(P.group.rotation.y) + '; skin x ' + f(e.x0) + ' to ' + f(e.x1) + ', z ' + f(e.z0) + ' to ' + f(e.z1)); };
+for (const t of [34, 36, 38, 41]) say('Pho', t, phoStand); for (const t of [34, 35.5, 36, 36.2, 36.4, 37]) say('Marcus', t, cast.marcus);
+/* who is in the picture, inside: any of a body's bones in the frame */
+const inPic = (P) => { if (!P || !P.group.visible) return '-'; camera.updateMatrixWorld(true); let n = 0, m = 0; for (const k in P.bone) { P.bone[k].getWorldPosition(v); v.project(camera); m++; if (Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1) n++; } return n + '/' + m; };
+const row = []; for (let t = 42.2; t < 61; t += (t < 46 ? 0.2 : 0.8)) { X.frame(t); row.push(t.toFixed(1) + ' M ' + inPic(cast.marcus) + ' G ' + inPic(cast.grace) + ' P ' + inPic(cast.pho)); } R.push(row.join(' | '));
+R.push('aspect ' + camera.aspect); return R.join('\n');

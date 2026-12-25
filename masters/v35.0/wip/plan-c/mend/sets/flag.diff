@@ -1,0 +1,210 @@
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -1219,31 +1219,8 @@
+        v8.6's freezeStatic has nothing to say about it. */
+     const sqLampMats = [], sqPools = [], sqFlags = [];
+     {
+-      const SG_RED = '#ee2536';
+       const flagTex = (fn) => { const t = paint(256, fn, null); filmTex.push(t); return t; };
+-      const sgFlag = flagTex((ctx, S) => {
+-        const W = S, H = S * 2 / 3, y0 = (S - H) / 2;          // 3:2 inside a square canvas
+-        ctx.fillStyle = '#0b0b0b'; ctx.fillRect(0, 0, S, S);
+-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, y0, W, H);
+-        ctx.fillStyle = SG_RED;   ctx.fillRect(0, y0, W, H / 2);
+-        const cy = y0 + H / 4, k = W / 384;
+-        ctx.fillStyle = '#ffffff';                              // the crescent: a disc...
+-        ctx.beginPath(); ctx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); ctx.fill();
+-        ctx.fillStyle = SG_RED;                                 // ...with a disc taken out of it
+-        ctx.beginPath(); ctx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); ctx.fill();
+-        ctx.fillStyle = '#ffffff';                              // five stars in a ring, one at the top
+-        for (let i = 0; i < 5; i++) {
+-          const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+-          const sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
+-          ctx.beginPath();
+-          for (let j = 0; j < 10; j++) {
+-            const r = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5;
+-            const px = sx + Math.cos(t) * r, py = sy + Math.sin(t) * r;
+-            j ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+-          }
+-          ctx.closePath(); ctx.fill();
+-        }
+-      });
++      const sgFlag = paint(512, sgFlagPaint, null); sgFlag.anisotropy = 4; filmTex.push(sgFlag);
+       /* Lighter than a real unit flag would be, on purpose: against an
+          unlit block at dusk a navy field is a black rectangle. Measured by
+          render — the first pass's #1d2f5c and #4a5a2e were both invisible. */
+@@ -1971,14 +1948,7 @@
+     fbox(jettyRoot, 5.2, 1.1, 0.08, matTerm, -7.6, 2.0, 29.46);
+     fmesh(jettyRoot, new THREE.PlaneGeometry(5.0, 0.9), nbm({ map: termTex }), -7.6, 2.0, 29.4, 0, Math.PI, 0);
+     /* two flags at the terminal's front — the Singapore flag, drawn */
+-    const flagJ = paint(256, (ctx, S) => {
+-      ctx.fillStyle = '#EE2536'; ctx.fillRect(0, 0, S, S / 2);
+-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, S / 2, S, S / 2);
+-      ctx.beginPath(); ctx.arc(S * 0.22, S * 0.25, S * 0.15, 0, 7); ctx.fill();
+-      ctx.fillStyle = '#EE2536'; ctx.beginPath(); ctx.arc(S * 0.27, S * 0.25, S * 0.13, 0, 7); ctx.fill();
+-      ctx.fillStyle = '#ffffff';
+-      for (const [dx, dy] of [[0.30, 0.15], [0.24, 0.22], [0.36, 0.22], [0.27, 0.32], [0.33, 0.32]]) { ctx.beginPath(); ctx.arc(S * dx, S * dy, S * 0.018, 0, 7); ctx.fill(); }
+-    });
++    const flagJ = paint(512, sgFlagPaint, null); flagJ.anisotropy = 4;
+     filmTex.push(flagJ);
+     for (const x of [-7, 7]) {
+       fmesh(jettyRoot, new THREE.CylinderGeometry(0.04, 0.06, 7.5, 8), matRail, x, 3.75, 28.6);
+@@ -5065,6 +5035,20 @@
+      hands and a thin red second hand. `set` keeps taking 'HH:MM', so every
+      call site (build, lights-out, 03:00, the restore) is untouched; the
+      string is parsed into hand angles instead of printed. */
++  /* (v35.0) SINGAPORE'S FLAG, AS THE OFFICIAL DRAWING HAS IT, and nothing round it: two to three, red over white in equal halves, the crescent (a white disc and the red one that cuts it) and
++     five upright stars in a regular ring by the pole. In the drawing's own units, 54 by 36, over the WHOLE of a square picture, which the cloth, two to three, draws out again: there is no margin,
++     so no edge of another colour at any distance. (It had a black sixth above and below, and the crescent and stars were not the drawing's.) */
++  function sgFlagPaint(x, S) {
++    const RED = '#ee2536', disc = (cx, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, 9, r, 0, Math.PI * 2); x.fill(); };
++    x.save(); x.scale(S / 54, S / 36); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 54, 36); x.fillStyle = RED; x.fillRect(0, 0, 54, 18);
++    disc(11.405, 6.625, '#ffffff'); disc(15.03, 7.25, RED); x.fillStyle = '#ffffff';
++    for (let i = 0; i < 5; i++) {
++      const a = i * Math.PI * 2 / 5, sx = 15.03 + Math.sin(a) * 3.8, sy = 9 - Math.cos(a) * 3.8; x.beginPath();
++      for (let j = 0; j < 10; j++) { const r = j % 2 ? 0.659 : 1.725, t = j * Math.PI / 5; x.lineTo(sx + Math.sin(t) * r, sy - Math.cos(t) * r); }
++      x.closePath(); x.fill();
++    }
++    x.restore();
++  }
+   function makeClock(THREE, cnv) {
+     const w = 256;
+     const [c, ctx] = cnv(w);
+--- a/src/chapters/e2/e2c2.js
++++ b/src/chapters/e2/e2c2.js
+@@ -786,24 +786,8 @@
+        every flag waving by its own vertices. */
+     const sqFlags = [], sqLampMats = [], sqPools = [];
+     {
+-      const SG_RED = '#ee2536';
+       const flagTex = (fn) => { const t = paint(256, fn, null); madeTex.push(t); return t; };
+-      const sgFlag = flagTex((cx, S) => {
+-        const W = S, Hh = S * 2 / 3, y0 = (S - Hh) / 2;
+-        cx.fillStyle = '#0b0b0b'; cx.fillRect(0, 0, S, S);
+-        cx.fillStyle = '#ffffff'; cx.fillRect(0, y0, W, Hh);
+-        cx.fillStyle = SG_RED;   cx.fillRect(0, y0, W, Hh / 2);
+-        const cy = y0 + Hh / 4, k = W / 384;
+-        cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); cx.fill();
+-        cx.fillStyle = SG_RED;    cx.beginPath(); cx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); cx.fill();
+-        cx.fillStyle = '#ffffff';
+-        for (let i = 0; i < 5; i++) {
+-          const a = -Math.PI / 2 + i * Math.PI * 2 / 5, sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
+-          cx.beginPath();
+-          for (let j = 0; j < 10; j++) { const r = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5; const px = sx + Math.cos(t) * r, py = sy + Math.sin(t) * r; j ? cx.lineTo(px, py) : cx.moveTo(px, py); }
+-          cx.closePath(); cx.fill();
+-        }
+-      });
++      const sgFlag = paint(512, sgFlagPaint, null); sgFlag.anisotropy = 4; madeTex.push(sgFlag);
+       const unitFlag = (field) => flagTex((cx, S) => {
+         const Hh = S * 2 / 3, y0 = (S - Hh) / 2;
+         cx.fillStyle = '#0b0b0b'; cx.fillRect(0, 0, S, S);
+@@ -1632,6 +1616,20 @@
+   }
+ 
+   /* ---------------------------------------------------------- textures ---- */
++  /* (v35.0) SINGAPORE'S FLAG, AS THE OFFICIAL DRAWING HAS IT, and nothing round it: two to three, red over white in equal halves, the crescent (a white disc and the red one that cuts it) and
++     five upright stars in a regular ring by the pole. In the drawing's own units, 54 by 36, over the WHOLE of a square picture, which the cloth, two to three, draws out again: there is no margin,
++     so no edge of another colour at any distance. (It had a black sixth above and below, and the crescent and stars were not the drawing's.) */
++  function sgFlagPaint(x, S) {
++    const RED = '#ee2536', disc = (cx, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, 9, r, 0, Math.PI * 2); x.fill(); };
++    x.save(); x.scale(S / 54, S / 36); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 54, 36); x.fillStyle = RED; x.fillRect(0, 0, 54, 18);
++    disc(11.405, 6.625, '#ffffff'); disc(15.03, 7.25, RED); x.fillStyle = '#ffffff';
++    for (let i = 0; i < 5; i++) {
++      const a = i * Math.PI * 2 / 5, sx = 15.03 + Math.sin(a) * 3.8, sy = 9 - Math.cos(a) * 3.8; x.beginPath();
++      for (let j = 0; j < 10; j++) { const r = j % 2 ? 0.659 : 1.725, t = j * Math.PI / 5; x.lineTo(sx + Math.sin(t) * r, sy - Math.cos(t) * r); }
++      x.closePath(); x.fill();
++    }
++    x.restore();
++  }
+   function makeTerrazzo(THREE, cnv) {
+     const s = 512, [c, ctx] = cnv(s);
+     ctx.fillStyle = '#b9b3a4'; ctx.fillRect(0, 0, s, s);
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -1462,32 +1462,23 @@
+   }
+   /* the Singapore flag, exactly as e2c1 draws it (v9.3): 2:3, #EE2536 over
+      white, the crescent and its ring of five stars in the hoist half */
++  /* (v35.0) SINGAPORE'S FLAG, AS THE OFFICIAL DRAWING HAS IT, and nothing round it: two to three, red over white in equal halves, the crescent (a white disc and the red one that cuts it) and
++     five upright stars in a regular ring by the pole. In the drawing's own units, 54 by 36, over the WHOLE of a square picture, which the cloth, two to three, draws out again: there is no margin,
++     so no edge of another colour at any distance. (It had a black sixth above and below, and the crescent and stars were not the drawing's.) */
++  function sgFlagPaint(x, S) {
++    const RED = '#ee2536', disc = (cx, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, 9, r, 0, Math.PI * 2); x.fill(); };
++    x.save(); x.scale(S / 54, S / 36); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 54, 36); x.fillStyle = RED; x.fillRect(0, 0, 54, 18);
++    disc(11.405, 6.625, '#ffffff'); disc(15.03, 7.25, RED); x.fillStyle = '#ffffff';
++    for (let i = 0; i < 5; i++) {
++      const a = i * Math.PI * 2 / 5, sx = 15.03 + Math.sin(a) * 3.8, sy = 9 - Math.cos(a) * 3.8; x.beginPath();
++      for (let j = 0; j < 10; j++) { const r = j % 2 ? 0.659 : 1.725, t = j * Math.PI / 5; x.lineTo(sx + Math.sin(t) * r, sy - Math.cos(t) * r); }
++      x.closePath(); x.fill();
++    }
++    x.restore();
++  }
+   function makeSgFlag(THREE, cnv) {
+-    const S = 256, [c, ctx] = cnv(S), SG_RED = '#ee2536';
+-    const W = S, H = S * 2 / 3, y0 = (S - H) / 2;
+-    ctx.fillStyle = '#0b0b0b'; ctx.fillRect(0, 0, S, S);
+-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, y0, W, H);
+-    ctx.fillStyle = SG_RED;   ctx.fillRect(0, y0, W, H / 2);
+-    const cy = y0 + H / 4, k = W / 384;
+-    ctx.fillStyle = '#ffffff';
+-    ctx.beginPath(); ctx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); ctx.fill();
+-    ctx.fillStyle = SG_RED;
+-    ctx.beginPath(); ctx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); ctx.fill();
+-    ctx.fillStyle = '#ffffff';
+-    for (let i = 0; i < 5; i++) {
+-      const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+-      const sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
+-      ctx.beginPath();
+-      for (let j = 0; j < 10; j++) {
+-        const r = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5;
+-        const px = sx + Math.cos(t) * r, py = sy + Math.sin(t) * r;
+-        j ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+-      }
+-      ctx.closePath(); ctx.fill();
+-    }
+-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+-    // the plane is 3:2 and the flag sits in the middle two thirds of the square
+-    t.repeat.set(1, 2 / 3); t.offset.set(0, 1 / 6);
++    const S = 512, [c, ctx] = cnv(S); sgFlagPaint(ctx, S);
++    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+     return t;
+   }
+ 
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -5638,20 +5638,22 @@
+     }
+     return done(THREE, c, false);
+   }
++  /* (v35.0) SINGAPORE'S FLAG, AS THE OFFICIAL DRAWING HAS IT, and nothing round it: two to three, red over white in equal halves, the crescent (a white disc and the red one that cuts it) and
++     five upright stars in a regular ring by the pole. In the drawing's own units, 54 by 36, over the WHOLE of a square picture, which the cloth, two to three, draws out again: there is no margin,
++     so no edge of another colour at any distance. (It had a black sixth above and below, and the crescent and stars were not the drawing's.) */
++  function sgFlagPaint(x, S) {
++    const RED = '#ee2536', disc = (cx, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, 9, r, 0, Math.PI * 2); x.fill(); };
++    x.save(); x.scale(S / 54, S / 36); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 54, 36); x.fillStyle = RED; x.fillRect(0, 0, 54, 18);
++    disc(11.405, 6.625, '#ffffff'); disc(15.03, 7.25, RED); x.fillStyle = '#ffffff';
++    for (let i = 0; i < 5; i++) {
++      const a = i * Math.PI * 2 / 5, sx = 15.03 + Math.sin(a) * 3.8, sy = 9 - Math.cos(a) * 3.8; x.beginPath();
++      for (let j = 0; j < 10; j++) { const r = j % 2 ? 0.659 : 1.725, t = j * Math.PI / 5; x.lineTo(sx + Math.sin(t) * r, sy - Math.cos(t) * r); }
++      x.closePath(); x.fill();
++    }
++    x.restore();
++  }
+   function makeSgFlag(THREE, cnv) {
+-    const S = 256, [c, ctx] = cnv(S), SG = '#ee2536';
+-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, S, S);
+-    ctx.fillStyle = SG; ctx.fillRect(0, 0, S, S / 2);
+-    const cy = S / 4, k = S / 384;
+-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); ctx.fill();
+-    ctx.fillStyle = SG; ctx.beginPath(); ctx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); ctx.fill();
+-    ctx.fillStyle = '#ffffff';
+-    for (let i = 0; i < 5; i++) {
+-      const a = -Math.PI / 2 + i * Math.PI * 2 / 5, sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
+-      ctx.beginPath();
+-      for (let j = 0; j < 10; j++) { const rr = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5; const px = sx + Math.cos(t) * rr, py = sy + Math.sin(t) * rr; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+-      ctx.closePath(); ctx.fill();
+-    }
++    const S = 512, [c, ctx] = cnv(S); sgFlagPaint(ctx, S);
+     return done(THREE, c, false);
+   }
+   function makeCarpet(THREE, cnv) {

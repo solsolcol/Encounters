@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 7, "all": 38, "commit": "e087e82b", "last": " ok    2s  chapter every chapter's data is complete and in bounds\n\n1/1 passed in 2s\nnamescan: 31 JS files, shell.html and build.py read; 12 found, 0 not yet read and kept", "machine": ""}

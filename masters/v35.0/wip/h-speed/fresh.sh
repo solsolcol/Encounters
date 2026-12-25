@@ -1,0 +1,4 @@
+#!/bin/bash
+# fresh.sh : all three sets laid on the newest commit, in treeD, assembled, and the whole as one patch (D.diff)
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-speed; cd /home/user/Encounters; R=${1:-$(git rev-parse HEAD)}; bash $S/tryon.sh $R > $S/fresh.log 2>&1 || { tail -5 $S/fresh.log; exit 3; }; rm -rf $S/treeD $S/treeC $S/baseC; cp -r $S/tip2 $S/baseC; cp -r $S/tip2 $S/treeD; python3 -I $S/setC/lay.py $S/treeD > $S/fresh.log 2>&1 || { tail -5 $S/fresh.log; exit 4; }
+ENC_PARTS=$S/treeD/masters/v33.0/parts python3 -I masters/v33.0/assemble.py --out $S/treeD/e5c5.js > $S/fresh.log 2>&1 || { tail -5 $S/fresh.log; exit 5; }; mkdir -p $S/treeD/src/chapters/e5; cp $S/treeD/e5c5.js $S/treeD/src/chapters/e5/e5c5.js; node --check $S/treeD/e5c5.js && echo "on $(git log -1 --format='%h %s' $R | cut -c1-80): chapter $(sha1sum $S/treeD/e5c5.js | cut -c1-12)"; bash $S/mkpatch.sh $S/treeD $R $S/D.diff

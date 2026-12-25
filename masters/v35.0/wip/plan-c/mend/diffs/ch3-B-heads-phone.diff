@@ -1,0 +1,11 @@
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -3423,7 +3423,7 @@
+        put back at the altar, off-frame, as if he never moved. Because he
+        never moved. Ask anyone in the tent. */
+     camTo(11.5, 14.2, { x: 0.42, y: 1.06, z: -3.90 },
+-                      { x: 2.30, y: 1.48, z: -2.20 }, smoothK);
++                      { x: 2.30, y: 1.48 + 0.19 * Math.min(1, Math.max(0, (1 - camera.aspect) / 0.35)), z: -2.20 }, smoothK);      // (v35.0: on an upright phone from over the sitter's head, which filled its corner)
+     yawTo(11.5, 14.2, 0, -0.95, smoothK);
+     pitchTo(11.5, 14.2, 0.46, -0.02, smoothK);
+     step(12.4, () => {

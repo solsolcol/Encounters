@@ -1,0 +1,3 @@
+#!/bin/bash
+# go5.sh <job letter group> <way> : engine built again, the four trials side by side, measured, sent home
+cd /root/h-light; j=$1; w=$2; [ -z "$3" ] && bash mkeng.sh > mkeng.log 2>&1; for k in a b c d; do [ -f $j$k.json ] || continue; (bash see.sh $j$k e5c4 /root/h-light/$j$k.json /root/h-light/e5c4.lab.js; /root/mp/bin/python cols.py $j$k $j$k was s1 s2 s3 > /dev/null; /root/mp/bin/python face.py $j$k was s1 s2 s3 > see/$j$k/face.txt) & done; wait; rm -rf see/$j; mkdir -p see/$j/pr; cp see/$j?/pr/*.jpg see/$j/pr/; cat see/$j?/face.txt > see/$j/pr/face.txt; grep -h "ASK\|^[a-z]* face\|ERR\|PAGEERROR\|CONSOLE" see/$j?/ph.log > see/$j/pr/ask.txt; bash home.sh $w see/$j pr; touch see/$j/done

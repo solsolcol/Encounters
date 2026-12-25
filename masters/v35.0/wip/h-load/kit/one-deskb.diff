@@ -1,0 +1,1027 @@
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index 9fd5644..d18de16 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1813,7 +1813,24 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
+-    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
++    /* (v34.0, H-SPEED) a picture drawn in the middle of the screen's own: every place in the world was worked out as that drawing began, so none is worked out again (the whole scene was gone through once more for every mirror in the picture) */
++    const placedDraw = (r, sc, cam) => { const mu = sc.matrixWorldAutoUpdate; sc.matrixWorldAutoUpdate = false; try { r.render(sc, cam); } finally { sc.matrixWorldAutoUpdate = mu; } };
++    /* (v34.0, 24 Dec 2026, H-SPEED) ONLY THE PART OF A MIRROR'S PICTURE THAT ITS GLASS SHOWS IS DRAWN. Its picture is the whole screen's, and the glass on the wall a quarter of it, the wet road the lower half: the rest was drawn, lit and never looked at, the dearest thing in those shots. `tm` takes a
++       point of the glass to its place in its own picture, 0 to 1 across and up; `C` its corners, four by four; `mx`, `my` how far aside its shader reads at the most. Back: that part, inside a film's bars where there are any; 0 where none of the glass is on the screen; null, all of it, where nothing can be
++       said. The lens and every pixel inside that part are the same to the bit: the rest is shut off, and what stands wholly outside it is not sent (tools/patchthree.mjs, camera.encSeen) */
++    const _sA = new THREE.Vector4(), _sB = new THREE.Vector4(), _sC = new THREE.Vector4(), _sZ = new THREE.Vector2();
++    function seenPart(r, tm, C, mx, my) {
++      let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const E = 0.02, put = (x, y, w) => { x /= w; y /= w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
++      for (let q = 0; q + 3 < C.length; q += 4) for (let i = 0; i < 4; i++) { const a = C[q + i], b = C[q + (i + 1) % 4]; _sA.set(a.x, a.y, a.z, 1).applyMatrix4(tm); _sB.set(b.x, b.y, b.z, 1).applyMatrix4(tm);
++        if (_sA.w > E) put(_sA.x, _sA.y, _sA.w); if (_sA.w > E !== _sB.w > E) { const k = (E - _sA.w) / (_sB.w - _sA.w); put(_sA.x + (_sB.x - _sA.x) * k, _sA.y + (_sB.y - _sA.y) * k, E); } }      // (cut off a little before the lens, where it runs past it)
++      if (!(x1 >= x0) || !Number.isFinite(x0 + x1 + y0 + y1)) return null;
++      if (r.getScissorTest()) { r.getScissor(_sC); r.getSize(_sZ); const h = _sZ.y || 1; if (_sC.w > h * 0.3) { y0 = Math.max(y0, _sC.y / h); y1 = Math.min(y1, (_sC.y + _sC.w) / h); } }      // (a film's bars: nothing under them is shown, and a mirror turns a picture side for side, never up for down)
++      if (x1 <= 0 || x0 >= 1 || y1 <= y0 || y1 <= 0 || y0 >= 1) return 0;
++      return { x0: Math.max(0, x0 - mx), y0: Math.max(0, y0 - my), x1: Math.min(1, x1 + mx), y1: Math.min(1, y1 + my) };
++    }
++    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
++    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+@@ -1889,7 +1906,7 @@
+       const K = 0.62;
+       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+-            clip = new THREE.Vector4(), q = new THREE.Vector4();
++            clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
+       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+@@ -2012,14 +2029,19 @@
+         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
+         clip.multiplyScalar(2.0 / clip.dot(q));
+         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        /* (v34.0) the part of it the glass shows; the shader's own reach aside: the ripple's 0.012, a crack's 0.03, what presses out of it 0.03 */
++        const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
++        if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
+         MIR.busy = true; glass.visible = false;
+         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+-        if (renderer.autoClear === false) renderer.clear();
++        if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
++        cam.encSeen = S;
+         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+-        renderer.render(sc, cam);
+-        filmLightAim(camera);
++        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
++        filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
+@@ -2034,7 +2056,7 @@
+         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
+         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
+         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
+-        draw(renderer, sc, wc); } });
++        MIR.whole = true; try { draw(renderer, sc, wc); } finally { MIR.whole = false; } } });
+       return mat;
+     }
+     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
+@@ -3727,7 +3749,7 @@
+        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
+     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
+     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
+-      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
++      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), corners = [[-200, 0], [200, 0], [200, 1], [-200, 1]].map(([x, k]) => new THREE.Vector3(LOB.x + x, GY_ROAD + 0.009, ST.road[k]));      // (v34.0: its four corners in the world)
+       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
+         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
+@@ -3742,8 +3764,9 @@
+         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+       m.onBeforeRender = draw; }
+     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+     function wetTick(E) {
+@@ -4276,7 +4299,9 @@
+        upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
+     const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
+     let NIGHTLIT = null, dayW = false;
+-    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
++    /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
++       room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
++    function nightLit() { const inS = new Set(), out = new Set(), read = (o) => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); }; gL.traverse(read); if (gLs.parent !== gL) gLs.traverse(read);
+       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
+       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
+     function dayOut(on) {
+diff --git a/masters/v33.0/parts/b_worldx_life.js b/masters/v33.0/parts/b_worldx_life.js
+index e122e79..fb97167 100644
+--- a/masters/v33.0/parts/b_worldx_life.js
++++ b/masters/v33.0/parts/b_worldx_life.js
+@@ -51,6 +51,7 @@
+     }
+     function lifeW2(who) { return { deva: 0.45, devb: 0.475, devc: 0.46, devd: 0.42, deve: 0.42, devf: 0.48, devg: 0.485 }[who] || 0.46; }
+     /* the far body worn on the near one's bones: the same bones by name, each body's own bind */
++    const hangOn = function (...o) { if (o.some(q => q && !q.isBone)) { let r = this; while (r.parent && r.parent.isBone) r = r.parent; r.visible = true; } return THREE.Object3D.prototype.add.apply(this, o); };      // (a bone's own `add`, attach goes through it too)
+     function lifeFar(m, src) {
+       const bones = {}; m.traverse(q => { if (q.isBone) bones[q.name] = q; }); let near = null; m.traverse(q => { if (q.isSkinnedMesh && !near) near = q; });
+       const out = []; src.updateMatrixWorld(true); src.traverse(q => { if (!q.isSkinnedMesh) return; const bs = q.skeleton.bones.map(b => bones[b.name]); if (bs.some(b => !b)) return;
+@@ -77,7 +78,8 @@
+         if (!alive) return;
+         const m = cloneSkinned(body.scene), dress = (q, key) => { if (q.material.map) sheetOf(key, q.material.map); q.material = pplDress(q.material, R.who, R.s, R.t, R.shoe); q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; };
+         m.traverse(q => { if (q.isSkinnedMesh) { dress(q, mid); X.near.push(q); } if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) X.hips = q; });
+-        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
++        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); m.traverse(q => { if (q.isBone && !q.parent.isBone) { let hung = false; q.traverse(c => { if (!c.isBone && (c.isMesh || c.isLight || c.isSprite || c.isPoints || c.isLine)) hung = true; }); if (!hung) { q.visible = false; q.traverse(c => { if (c.isBone) c.add = hangOn; }); } } });      // (v34.0: bones draw nothing, and the drawing went through all of them looking for something to draw: 66 a person, every pass. A hidden bone hides whatever hangs on it, and nothing does today; whatever is hung there later shows them again by itself: hangOn)
++        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+         const clip = clips.find(c => c.name === R.take);
+         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 873e745..c8b2616 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -5101,7 +5101,24 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
+-    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
++    /* (v34.0, H-SPEED) a picture drawn in the middle of the screen's own: every place in the world was worked out as that drawing began, so none is worked out again (the whole scene was gone through once more for every mirror in the picture) */
++    const placedDraw = (r, sc, cam) => { const mu = sc.matrixWorldAutoUpdate; sc.matrixWorldAutoUpdate = false; try { r.render(sc, cam); } finally { sc.matrixWorldAutoUpdate = mu; } };
++    /* (v34.0, 24 Dec 2026, H-SPEED) ONLY THE PART OF A MIRROR'S PICTURE THAT ITS GLASS SHOWS IS DRAWN. Its picture is the whole screen's, and the glass on the wall a quarter of it, the wet road the lower half: the rest was drawn, lit and never looked at, the dearest thing in those shots. `tm` takes a
++       point of the glass to its place in its own picture, 0 to 1 across and up; `C` its corners, four by four; `mx`, `my` how far aside its shader reads at the most. Back: that part, inside a film's bars where there are any; 0 where none of the glass is on the screen; null, all of it, where nothing can be
++       said. The lens and every pixel inside that part are the same to the bit: the rest is shut off, and what stands wholly outside it is not sent (tools/patchthree.mjs, camera.encSeen) */
++    const _sA = new THREE.Vector4(), _sB = new THREE.Vector4(), _sC = new THREE.Vector4(), _sZ = new THREE.Vector2();
++    function seenPart(r, tm, C, mx, my) {
++      let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const E = 0.02, put = (x, y, w) => { x /= w; y /= w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
++      for (let q = 0; q + 3 < C.length; q += 4) for (let i = 0; i < 4; i++) { const a = C[q + i], b = C[q + (i + 1) % 4]; _sA.set(a.x, a.y, a.z, 1).applyMatrix4(tm); _sB.set(b.x, b.y, b.z, 1).applyMatrix4(tm);
++        if (_sA.w > E) put(_sA.x, _sA.y, _sA.w); if (_sA.w > E !== _sB.w > E) { const k = (E - _sA.w) / (_sB.w - _sA.w); put(_sA.x + (_sB.x - _sA.x) * k, _sA.y + (_sB.y - _sA.y) * k, E); } }      // (cut off a little before the lens, where it runs past it)
++      if (!(x1 >= x0) || !Number.isFinite(x0 + x1 + y0 + y1)) return null;
++      if (r.getScissorTest()) { r.getScissor(_sC); r.getSize(_sZ); const h = _sZ.y || 1; if (_sC.w > h * 0.3) { y0 = Math.max(y0, _sC.y / h); y1 = Math.min(y1, (_sC.y + _sC.w) / h); } }      // (a film's bars: nothing under them is shown, and a mirror turns a picture side for side, never up for down)
++      if (x1 <= 0 || x0 >= 1 || y1 <= y0 || y1 <= 0 || y0 >= 1) return 0;
++      return { x0: Math.max(0, x0 - mx), y0: Math.max(0, y0 - my), x1: Math.min(1, x1 + mx), y1: Math.min(1, y1 + my) };
++    }
++    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
++    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+@@ -5177,7 +5194,7 @@
+       const K = 0.62;
+       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+-            clip = new THREE.Vector4(), q = new THREE.Vector4();
++            clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
+       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+@@ -5300,14 +5317,19 @@
+         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
+         clip.multiplyScalar(2.0 / clip.dot(q));
+         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        /* (v34.0) the part of it the glass shows; the shader's own reach aside: the ripple's 0.012, a crack's 0.03, what presses out of it 0.03 */
++        const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
++        if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
+         MIR.busy = true; glass.visible = false;
+         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+-        if (renderer.autoClear === false) renderer.clear();
++        if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
++        cam.encSeen = S;
+         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+-        renderer.render(sc, cam);
+-        filmLightAim(camera);
++        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
++        filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
+@@ -5322,7 +5344,7 @@
+         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
+         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
+         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
+-        draw(renderer, sc, wc); } });
++        MIR.whole = true; try { draw(renderer, sc, wc); } finally { MIR.whole = false; } } });
+       return mat;
+     }
+     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
+@@ -7015,7 +7037,7 @@
+        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
+     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
+     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
+-      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
++      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), corners = [[-200, 0], [200, 0], [200, 1], [-200, 1]].map(([x, k]) => new THREE.Vector3(LOB.x + x, GY_ROAD + 0.009, ST.road[k]));      // (v34.0: its four corners in the world)
+       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
+         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
+@@ -7030,8 +7052,9 @@
+         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+       m.onBeforeRender = draw; }
+     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+     function wetTick(E) {
+@@ -7564,7 +7587,9 @@
+        upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
+     const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
+     let NIGHTLIT = null, dayW = false;
+-    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
++    /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
++       room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
++    function nightLit() { const inS = new Set(), out = new Set(), read = (o) => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); }; gL.traverse(read); if (gLs.parent !== gL) gLs.traverse(read);
+       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
+       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
+     function dayOut(on) {
+@@ -8474,6 +8499,7 @@
+     }
+     function lifeW2(who) { return { deva: 0.45, devb: 0.475, devc: 0.46, devd: 0.42, deve: 0.42, devf: 0.48, devg: 0.485 }[who] || 0.46; }
+     /* the far body worn on the near one's bones: the same bones by name, each body's own bind */
++    const hangOn = function (...o) { if (o.some(q => q && !q.isBone)) { let r = this; while (r.parent && r.parent.isBone) r = r.parent; r.visible = true; } return THREE.Object3D.prototype.add.apply(this, o); };      // (a bone's own `add`, attach goes through it too)
+     function lifeFar(m, src) {
+       const bones = {}; m.traverse(q => { if (q.isBone) bones[q.name] = q; }); let near = null; m.traverse(q => { if (q.isSkinnedMesh && !near) near = q; });
+       const out = []; src.updateMatrixWorld(true); src.traverse(q => { if (!q.isSkinnedMesh) return; const bs = q.skeleton.bones.map(b => bones[b.name]); if (bs.some(b => !b)) return;
+@@ -8500,7 +8526,8 @@
+         if (!alive) return;
+         const m = cloneSkinned(body.scene), dress = (q, key) => { if (q.material.map) sheetOf(key, q.material.map); q.material = pplDress(q.material, R.who, R.s, R.t, R.shoe); q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; };
+         m.traverse(q => { if (q.isSkinnedMesh) { dress(q, mid); X.near.push(q); } if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) X.hips = q; });
+-        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
++        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); m.traverse(q => { if (q.isBone && !q.parent.isBone) { let hung = false; q.traverse(c => { if (!c.isBone && (c.isMesh || c.isLight || c.isSprite || c.isPoints || c.isLine)) hung = true; }); if (!hung) { q.visible = false; q.traverse(c => { if (c.isBone) c.add = hangOn; }); } } });      // (v34.0: bones draw nothing, and the drawing went through all of them looking for something to draw: 66 a person, every pass. A hidden bone hides whatever hangs on it, and nothing does today; whatever is hung there later shows them again by itself: hangOn)
++        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+         const clip = clips.find(c => c.name === R.take);
+         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };
+diff --git a/src/main.js b/src/main.js
+index f7856e1..8641ca8 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1340,7 +1340,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1717,6 +1717,7 @@ canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; ctxGuard()
+    lands where that save is. Asked again each time the page is shown; a context given back in time ends it */
+ const CTX_GIVEUP = 12000;
+ let ctxGuardT = 0;
++let treeTurn = 0;                          // v34.0: how many times anything has been hung on anything or taken down (below, with the matrices): the soft focus's list asks it
+ function ctxGuard() {
+   if (ctxGuardT || !OPT.ctxRestore) return;
+   ctxGuardT = setTimeout(function check() {
+@@ -1805,6 +1806,8 @@ canvas.addEventListener('webglcontextrestored', () => {
+     t[7] = s.x; t[8] = s.y; t[9] = s.z;
+     this.__mzPa = this.parent;
+   };
++  /* v34.0 (24 Dec 2026, H-SPEED): how many times anything has been hung on something or taken down, anywhere: who keeps a list of the scene's things asks this number, and goes through the whole scene (4,700 things in the finale) only when it has changed */
++  for (const k of ['add', 'remove', 'attach']) { const f = O[k]; O[k] = function () { treeTurn++; return f.apply(this, arguments); }; }
+   const stale = (o, pa) => pa !== null && pa.__mzW !== o.__mzPW;
+   const compute = (o, pa) => {
+     if (o.matrixWorldAutoUpdate === true) {
+@@ -3078,7 +3081,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' ||
+    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
+    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
+ const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
+-                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
++                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
+ const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
+ function kitFocus(o, opts = {}) {
+   gradeSync();
+@@ -3113,7 +3116,7 @@ function focusDepthPass() {
+      read as a depth that stands nowhere) */
+   if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); focus.w = w; focus.h = h; }
+   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+-  let n = 0; scene.traverse(() => { n++; });
++  let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
+   if (!focus.hide || focus.hideN !== n) {
+     focus.hide = []; focus.hideN = n;
+     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
+@@ -3129,15 +3132,16 @@ function focusDepthPass() {
+   if (lod) { try { stage.depthLod(true); focus.lod++; } catch (err) { console.warn('depthLod', err); } }
+   const was = [];
+   for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
+-  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
+-  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
++  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
++  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
++  const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
+   try {
+     renderer.setScissorTest(false);
+     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+     renderer.render(scene, camera);
+   } finally {
+-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
+-    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
++    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
++    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
+     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+     if (lod) { try { stage.depthLod(false); } catch (err) { console.warn('depthLod', err); } }
+   }
+@@ -17001,9 +17005,14 @@ packLoad(CH_KEY);                            // and the booting chapter's own
+    pack already here or on its way answers from packLoaded at once (no fetch), so this costs nothing when nothing failed */
+ setInterval(() => { if (document.visibilityState === 'visible') { packLoad(); packLoad(CH_KEY); } }, 5000);
+ 
++/* (24 Dec 2026) A SOUND ASKED FOR AND IN NO PACK IS SAID, once a name: every footstep and every breath of the finale, 28 sounds, were in none on the live site for hours, and every asking of them was answered with silence. Only once the
++   shared pack and the playing chapter's own are both here: until then a sound is late, not missing. (Chapter 1's opening line is a file of its own, in no pack by design: asked for here only while that file is on its way. And a page whose shared pack came EMPTY has been made deaf on purpose, the motion check's: nothing is missing there) */
++const sndGone = new Set();
++function sndMissing(name) { if (!sndGone.has(name) && packNames[''] && packNames[''].length && packNames[CH_KEY] && !(HOSTED ? ASSET_MAP[name] : EMBED[name])) { sndGone.add(name); console.warn('[sound] asked for and in no pack: ' + name); } return null; }
+ function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
+   if (packBufs[name]) return packBufs[name];
+-  if (!packJson || !packJson[name] || packPending[name]) return null;
++  if (packJson && !packJson[name]) return sndMissing(name);
++  if (!packJson || packPending[name]) return null;
+   packSetup();
+   if (!actx) return null;
+   /* v14.16: the pending mark is a TOKEN, so a decode that lands after its
+@@ -25837,6 +25846,8 @@ function tick(now = 0) {
+   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
+   const band = !visGo && letterbox && document.body.classList.contains('cine');
+   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
++  /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
++  if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
+   try {
+   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
+   if (visGo) {
+@@ -25884,7 +25895,7 @@ function tick(now = 0) {
+   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
+   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
+-  } finally { if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
++  } finally { camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+ }
+ /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
+    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
+@@ -25897,6 +25908,7 @@ function tick(now = 0) {
+    the bars start to leave only after the scissor is gone (letterboxOff runs
+    before `cine` is removed). */
+ let letterbox = null, letterboxTimer = 0;
++const bandSeen = { x0: 0, y0: 0, x1: 1, y1: 1 }, focusSeen = { x0: 0, y0: 0, x1: 1, y1: 1 };      // v34.0: the part of the picture between a film's bars, and that part as the soft focus reads it
+ function letterboxArm(tries = 20) {
+   clearTimeout(letterboxTimer); letterbox = null; letterboxTimer = 0;
+   if (!OPT.letterbox) return;
+@@ -26280,7 +26292,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
+                     many things still meet after giving (0 unless the page is too small for all of it) */
+                  hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, over: hudFit.over || {}, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]).concat(Object.keys(hudFit.shortAt).map((id) => id + ':short')), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
+-                 sndHas: (n) => !!packBufs[n], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
++                 sndHas: (n) => !!packBufs[n], sndGone: () => [...sndGone], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
+                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
+                  skelLab,                                  // v15.2: the merge, proven
+                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
+diff --git a/tools/patchthree.mjs b/tools/patchthree.mjs
+index 4b4bf4f..0a8a300 100644
+--- a/tools/patchthree.mjs
++++ b/tools/patchthree.mjs
+@@ -14,8 +14,16 @@
+    before, bit for bit; a material with its own envMap (episode 3's statues and trays) is not touched by this line at
+    all and keeps its absolute value.
+ 
++   v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · TWO THINGS THREE DOES AGAIN EVERY FRAME, DONE ONCE. Neither changes a number that is drawn: the same pictures to the pixel (tools/gpu/hsame.mjs).
++   THE ARRAYS. A single number, a vector or a matrix is sent to a program only when it is not what that program was last sent (three keeps a copy, `cache`); a LIST of them (a light volume's boxes, a body's six directions of light, a face's weights) was sent
++     whole every time its material came round: 600 lists a frame in the finale's rooms, 1,580 with a mirror in the picture. Now a list is held against its own copy too.
++   THE PROGRAM ASKED FOR AGAIN. A mirror's picture is drawn in the middle of the screen's own, by other lights' lists and without the screen's tone, so every material in both goes from one of its two programs to the other and back each frame, and each time
++     three worked all hundred and fifty of its parameters out again, wrote them into one long text (our own keys carry whole functions' text) and looked the program up by it: 308 times a frame before a mirror, 2 ms of its 9.4 on a strong machine.
++     Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
++     the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
++
+    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
+-   and it STOPS THE BUILD if three's line is not there — an upgrade that moves it must have the patch redone, never
++   and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
+    dropped in silence (proven at v24.29 on a copy with the line changed).
+      node tools/patchthree.mjs [three.module.js]   (default: the one esbuild bundles, beside require.resolve('three')) */
+ import { createRequire } from 'node:module';
+@@ -23,20 +31,221 @@ import path from 'node:path';
+ import fs from 'node:fs';
+ 
+ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta.url).resolve('three')), 'three.module.js');
+-const ORIG = '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n';
+-const MARK = '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n';
+-const PATCHED = MARK + '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n';
+-const src = fs.readFileSync(file, 'utf8');
+-const count = (s, t) => s.split(t).length - 1;
+-if (count(src, PATCHED) === 1 && count(src, ORIG) === 0) {
+-  console.log('patchthree: already patched —', path.basename(file));
+-} else if (count(src, ORIG) === 1 && count(src, MARK) === 0) {
+-  /* the line must sit in the branch it is meant for: the scene's environment standing in for a missing envMap */
+-  const at = src.indexOf(ORIG), before = src.slice(Math.max(0, at - 400), at);
+-  if (!/material\.envMap === null && scene\.environment !== null \) \{\s*$/.test(before))
+-    throw new Error('patchthree: the line is no longer under "material.envMap === null && scene.environment !== null" in ' + file + ' — redo the patch for this three');
+-  fs.writeFileSync(file, src.replace(ORIG, PATCHED));
+-  console.log('patchthree: patched —', path.basename(file), '(a material\'s envMapIntensity multiplies the scene\'s environmentIntensity)');
+-} else {
+-  throw new Error(`patchthree: three's envMapIntensity line not found exactly once in ${file} (original ${count(src, ORIG)}, patched ${count(src, PATCHED)}) — three changed; redo the patch, never drop it`);
++const T = '\t';
++/* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
++const PATCHES = [
++  { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
++    orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
++    ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',
++    before: /material\.envMap === null && scene\.environment !== null \) \{\s*$/ },
++  { what: 'a list of numbers is sent only when it is not what the program was last sent',
++    orig: 'function setValueV1fArray( gl, v ) {\n\n\tgl.uniform1fv( this.addr, v );\n',
++    ours: `/* encounters v34.0 (tools/patchthree.mjs): is this list, number for number, what this program was last sent at this address? If not, it is kept as what it is sent now */
++function listKept( uniform, data ) {
++
++	const n = data.length, kept = uniform.kept;
++
++	if ( kept === undefined || kept.length !== n ) {
++
++		uniform.kept = Float64Array.from( data );
++		return false;
++
++	}
++
++	let i = 0;
++	while ( i < n && kept[ i ] === data[ i ] ) i ++;
++	if ( i === n ) return true;
++	for ( ; i < n; i ++ ) kept[ i ] = data[ i ];
++	return false;
++
++}
++
++/* the same asked of a list of vectors or colours as they stand, before anything is copied out of them (what is sent is kept in single precision, so that is what each is held against) */
++function vectorsKept( uniform, v, size ) {
++
++	const k = uniform.kept, n = uniform.size, f = v[ 0 ];
++	if ( k === undefined || k.length !== n * size || v.length < n || typeof f !== 'object' || f === null ) return false;
++
++	if ( size === 3 && f.isVector3 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 3 && f.isColor === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.r ) || k[ o + 1 ] !== Math.fround( e.g ) || k[ o + 2 ] !== Math.fround( e.b ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 4 && f.isVector4 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 4 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) || k[ o + 3 ] !== Math.fround( e.w ) ) return false; }
++		return true;
++
++	}
++
++	return false;
++
++}
++
++function setValueV1fArray( gl, v ) {
++
++	if ( listKept( this, v ) ) return;
++	gl.uniform1fv( this.addr, v );
++` },
++  ...[[2, 'V2f', 'gl.uniform2fv( this.addr, data )'], [3, 'V3f', 'gl.uniform3fv( this.addr, data )'], [4, 'V4f', 'gl.uniform4fv( this.addr, data )'], [4, 'M2', 'gl.uniformMatrix2fv( this.addr, false, data )'], [9, 'M3', 'gl.uniformMatrix3fv( this.addr, false, data )'], [16, 'M4', 'gl.uniformMatrix4fv( this.addr, false, data )']].map(([n, k, call]) => ({
++    what: `and so ${k} lists`, orig: `function setValue${k}Array( gl, v ) {\n\n\tconst data = flatten( v, this.size, ${n} );\n\n\t${call};\n`, ours: `function setValue${k}Array( gl, v ) {\n\n${k === 'V3f' || k === 'V4f' ? `\tif ( vectorsKept( this, v, ${n} ) ) return;\n` : ''}\tconst data = flatten( v, this.size, ${n} );\n\n\tif ( listKept( this, data ) ) return;\n\t${call};\n` })),
++  { what: 'a material keeps the last programs it was answered with, beside everything the answers were made from',
++    orig: '\t\tfunction getProgram( material, scene, object ) {\n',
++    ours: `		/* encounters v34.0 (tools/patchthree.mjs): THE PROGRAM ASKED FOR AGAIN. What an answer of getProgram is made from: the counts of this drawing's lights and shadows... */
++		function lightsKey( ls ) {
++
++			if ( ls.encKeyOf !== ls.version ) {
++
++				ls.encKeyOf = ls.version;
++				ls.encKey = ls.directional.length + ',' + ls.point.length + ',' + ls.spot.length + ',' + ls.spotLightMap.length + ',' + ls.rectArea.length + ',' + ls.hemi.length + ',' + ls.directionalShadowMap.length + ',' + ls.pointShadowMap.length + ',' + ls.spotShadowMap.length + ',' + ls.numSpotLightShadowsWithMaps + ',' + ls.numLightProbes;
++
++			}
++
++			return ls.encKey;
++
++		}
++
++		/* ...and everything else, each as it stood when the answer was given (a physical or raw material goes three's own way, and so does anything batched or clipped) */
++		function answerFits( a, material, scene, object, key, shadows, grids ) {
++
++			const g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget;
++			return a.version === material.version && a.key === key && a.shadows === shadows && a.grids === grids && a.xr === ( target !== null && target.isXRRenderTarget === true ) && a.screen === ( target === null )
++				&& a.space === _this.outputColorSpace && a.tone === _this.toneMapping && a.sm === _this.shadowMap.enabled && a.smt === _this.shadowMap.type && a.reversed === state.buffers.depth.getReversed()
++				&& a.fog === scene.fog && a.environment === scene.environment && a.envMap === material.envMap
++				&& a.instanced === ( object.isInstancedMesh === true ) && a.instanceColor === ( object.isInstancedMesh === true && object.instanceColor !== null ) && a.instanceMorph === ( object.isInstancedMesh === true && object.morphTexture !== null )
++				&& a.skinned === ( object.isSkinnedMesh === true ) && a.points === ( object.isPoints === true ) && a.uv === ( at.uv !== undefined ) && a.normal === ( at.normal !== undefined ) && a.position === ( at.position !== undefined )
++				&& a.tangent === ( at.tangent !== undefined ) && a.alphas === ( at.color !== undefined && at.color.itemSize === 4 )
++				&& a.mp === ( mo.position !== undefined ) && a.mn === ( mo.normal !== undefined ) && a.mc === ( mo.color !== undefined ) && a.mt === ( list !== undefined ? list.length : 0 )
++				&& a.side === material.side && a.transparent === material.transparent && a.blending === material.blending && a.a2c === material.alphaToCoverage && a.alphaTest === ( material.alphaTest > 0 ) && a.alphaHash === material.alphaHash
++				&& a.toneMapped === material.toneMapped && a.foggy === material.fog && a.vertexColors === material.vertexColors && a.flat === material.flatShading && a.wire === material.wireframe && a.dither === material.dithering && a.premultiplied === material.premultipliedAlpha
++				&& a.map === material.map && a.alphaMap === material.alphaMap && a.normalMap === material.normalMap && a.bumpMap === material.bumpMap && a.emissiveMap === material.emissiveMap && a.roughnessMap === material.roughnessMap && a.metalnessMap === material.metalnessMap
++				&& a.aoMap === material.aoMap && a.lightMap === material.lightMap && a.displacementMap === material.displacementMap && a.specularMap === material.specularMap && a.gradientMap === material.gradientMap && a.matcap === material.matcap
++				&& a.vs === material.vertexShader && a.fs === material.fragmentShader && a.defines === material.defines && a.keyOf === material.customProgramCacheKey && a.hook === material.onBeforeCompile;
++
++		}
++
++		function answerKept( material, materialProperties, scene, object, program, parameters ) {
++
++			if ( material.isMeshPhysicalMaterial === true || material.isRawShaderMaterial === true || material.isNodeMaterial === true || object.isBatchedMesh === true || clipping.numPlanes !== 0 || object.geometry === undefined ) return;
++
++			const lights = currentRenderState.state.lights.state, g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget, keep = materialProperties.encAnswers || ( materialProperties.encAnswers = [] );
++			/* (a material whose version goes up at every drawing, three's own two-sided see-through ones, is never answered from here: after two dozen such it is left alone) */
++			if ( keep.length > 0 && keep[ 0 ].version !== material.version ) { keep.length = 0; materialProperties.encTurned = ( materialProperties.encTurned || 0 ) + 1; }
++			if ( materialProperties.encTurned > 24 ) return;
++			if ( keep.length > 23 || ( keep.length > 0 && keep[ 0 ].uniforms !== materialProperties.uniforms ) ) keep.length = 0;
++			const p = {};
++			for ( const k of ANSWER_COMMON ) p[ k ] = parameters[ k ];
++			keep.push( { version: material.version, key: lightsKey( lights ), shadows: currentRenderState.state.shadowsArray.length, grids: currentRenderState.state.lightProbeGridArray.length, xr: target !== null && target.isXRRenderTarget === true, screen: target === null,
++				space: _this.outputColorSpace, tone: _this.toneMapping, sm: _this.shadowMap.enabled, smt: _this.shadowMap.type, reversed: state.buffers.depth.getReversed(), fog: scene.fog, environment: scene.environment, envMap: material.envMap,
++				instanced: object.isInstancedMesh === true, instanceColor: object.isInstancedMesh === true && object.instanceColor !== null, instanceMorph: object.isInstancedMesh === true && object.morphTexture !== null,
++				skinned: object.isSkinnedMesh === true, points: object.isPoints === true, uv: at.uv !== undefined, normal: at.normal !== undefined, position: at.position !== undefined, tangent: at.tangent !== undefined, alphas: at.color !== undefined && at.color.itemSize === 4,
++				mp: mo.position !== undefined, mn: mo.normal !== undefined, mc: mo.color !== undefined, mt: list !== undefined ? list.length : 0,
++				side: material.side, transparent: material.transparent, blending: material.blending, a2c: material.alphaToCoverage, alphaTest: material.alphaTest > 0, alphaHash: material.alphaHash,
++				toneMapped: material.toneMapped, foggy: material.fog, vertexColors: material.vertexColors, flat: material.flatShading, wire: material.wireframe, dither: material.dithering, premultiplied: material.premultipliedAlpha,
++				map: material.map, alphaMap: material.alphaMap, normalMap: material.normalMap, bumpMap: material.bumpMap, emissiveMap: material.emissiveMap, roughnessMap: material.roughnessMap, metalnessMap: material.metalnessMap,
++				aoMap: material.aoMap, lightMap: material.lightMap, displacementMap: material.displacementMap, specularMap: material.specularMap, gradientMap: material.gradientMap, matcap: material.matcap,
++				vs: material.vertexShader, fs: material.fragmentShader, defines: material.defines, keyOf: material.customProgramCacheKey, hook: material.onBeforeCompile, sky: materialProperties.envMap, program: program, parameters: p, uniforms: materialProperties.uniforms, uniformsList: null } );
++
++		}
++
++		/* the answer given before to the very same question: its program, wired to this drawing's own lights as getProgram wires it; null where there is none */
++		function answerAgain( material, materialProperties, scene, object ) {
++
++			const keep = materialProperties.encAnswers;
++			if ( keep === undefined || clipping.numPlanes !== 0 || object.isBatchedMesh === true ) return null;
++
++			const rs = currentRenderState.state, lights = rs.lights, key = lightsKey( lights.state ), shadows = rs.shadowsArray.length, grids = rs.lightProbeGridArray.length;
++			const environment = ( material.isMeshStandardMaterial || material.isMeshLambertMaterial || material.isMeshPhongMaterial ) ? scene.environment : null;
++			const usePMREM = material.isMeshStandardMaterial || ( material.isMeshLambertMaterial && ! material.envMap ) || ( material.isMeshPhongMaterial && ! material.envMap );
++			const sky = environments.get( material.envMap || environment, usePMREM );
++			let a = null;
++			for ( let i = 0; i < keep.length; i ++ ) if ( keep[ i ].uniforms === materialProperties.uniforms && keep[ i ].sky === sky && answerFits( keep[ i ], material, scene, object, key, shadows, grids ) ) { a = keep[ i ]; break; }
++			if ( a === null ) return null;
++
++			materialProperties.environment = environment;
++			materialProperties.fog = scene.fog;
++			materialProperties.envMap = sky;
++			materialProperties.envMapRotation = ( materialProperties.environment !== null && material.envMap === null ) ? scene.environmentRotation : material.envMapRotation;
++
++			const uniforms = materialProperties.uniforms;
++			if ( ! material.isShaderMaterial || material.clipping === true ) uniforms.clippingPlanes = clipping.uniform;
++			updateCommonMaterialProperties( material, a.parameters );
++			materialProperties.needsLights = materialNeedsLights( material );
++			materialProperties.lightsStateVersion = lights.state.version;
++			if ( materialProperties.needsLights ) wireLights( uniforms, lights.state );
++			materialProperties.lightProbeGrid = grids > 0;
++			materialProperties.currentProgram = a.program;
++			if ( a.uniformsList === null ) a.uniformsList = WebGLUniforms.seqWithValue( a.program.getUniforms().seq, uniforms );
++			materialProperties.uniformsList = a.uniformsList;
++
++			return a.program;
++
++		}
++
++		/* a see-through thing with two sides is drawn twice, its back and then its front, and three calls it a new material each time (its version goes up, so its program is worked out from nothing, twice a drawing, for ever). Once it has answers kept, its program is only
++		   asked for again, by the side it now shows: the colour space it was drawn for is forgotten, which is one of three's own reasons to ask */
++		function sideTurned( material ) {
++
++			const p = properties.get( material );
++			if ( p.encAnswers !== undefined && p.__version === material.version ) p.outputColorSpace = ''; else material.needsUpdate = true;
++
++		}
++
++		function wireLights( uniforms, ls ) {
++
++			uniforms.ambientLightColor.value = ls.ambient;
++			uniforms.lightProbe.value = ls.probe;
++			uniforms.directionalLights.value = ls.directional;
++			uniforms.directionalLightShadows.value = ls.directionalShadow;
++			uniforms.spotLights.value = ls.spot;
++			uniforms.spotLightShadows.value = ls.spotShadow;
++			uniforms.rectAreaLights.value = ls.rectArea;
++			uniforms.ltc_1.value = ls.rectAreaLTC1;
++			uniforms.ltc_2.value = ls.rectAreaLTC2;
++			uniforms.pointLights.value = ls.point;
++			uniforms.pointLightShadows.value = ls.pointShadow;
++			uniforms.hemisphereLights.value = ls.hemi;
++			uniforms.directionalShadowMatrix.value = ls.directionalShadowMatrix;
++			uniforms.spotLightMatrix.value = ls.spotLightMatrix;
++			uniforms.spotLightMap.value = ls.spotLightMap;
++			uniforms.pointShadowMatrix.value = ls.pointShadowMatrix;
++
++		}
++
++		function getProgram( material, scene, object ) {
++` },
++  { what: 'the answer kept as it is given',
++    orig: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\treturn program;\n',
++    ours: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\tanswerKept( material, materialProperties, scene, object, program, parameters );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\treturn program;\n' },
++  { what: 'and asked before three works it out again',
++    orig: '\t\t\t\tprogram = getProgram( material, scene, object );\n\n\t\t\t\t// notify the node builder',
++    ours: '\t\t\t\tprogram = answerAgain( material, materialProperties, scene, object ) || getProgram( material, scene, object );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\t\t// notify the node builder' },
++  { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
++    orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
++    ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'a two-sided see-through thing turned over is not a new material',
++    orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
++    ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },
++  { what: 'what three copies of an answer onto its material',
++    orig: 'class WebGLRenderer {\n',
++    ours: '/* encounters v34.0 (tools/patchthree.mjs): the parameters updateCommonMaterialProperties copies onto a material: all of an answer that is kept */\nconst ANSWER_COMMON = [ \'outputColorSpace\', \'batching\', \'batchingColor\', \'instancing\', \'instancingColor\', \'instancingMorph\', \'skinning\', \'morphTargets\', \'morphNormals\', \'morphColors\', \'morphTargetsCount\', \'numClippingPlanes\', \'numClipIntersection\', \'vertexAlphas\', \'vertexTangents\', \'toneMapping\' ];\n\n/* encounters v34.0: a drawing of which only a part will be looked at (a mirror\'s picture behind its glass, a film between its bars) says which: `camera.encSeen` { x0, y0, x1, y1 }, 0 to 1 across and up. The picture\'s own numbers are not touched; only what is looked for in it is that part */\nconst _encSeen = new Matrix4();\nfunction seenPartOf( s, m ) {\n\n\tconst hx = Math.max( 1e-4, s.x1 - s.x0 ), hy = Math.max( 1e-4, s.y1 - s.y0 );\n\treturn _encSeen.set( 1 / hx, 0, 0, ( 1 - s.x0 - s.x1 ) / hx, 0, 1 / hy, 0, ( 1 - s.y0 - s.y1 ) / hy, 0, 0, 1, 0, 0, 0, 0, 1 ).multiply( m );\n\n}\n\nclass WebGLRenderer {\n' },
++];
++let src = fs.readFileSync(file, 'utf8'); const count = (s, t) => s.split(t).length - 1, did = [], had = [];
++for (const P of PATCHES) {
++  const o = count(src, P.orig), u = count(src, P.ours);
++  if (u === 1 && o === (P.ours.includes(P.orig) ? count(P.ours, P.orig) : 0)) { had.push(P.what); continue; }
++  if (o !== 1 || u !== 0) throw new Error(`patchthree: "${P.what}": three's own lines not found exactly once in ${file} (theirs ${o}, ours ${u}) — three changed; redo the patch, never drop it`);
++  if (P.before) { const at = src.indexOf(P.orig); if (!P.before.test(src.slice(Math.max(0, at - 400), at))) throw new Error('patchthree: "' + P.what + '": the line no longer stands where it stood in ' + file + ' — redo the patch for this three'); }
++  src = src.replace(P.orig, () => P.ours); did.push(P.what);
+ }
++if (did.length) { const tmp = file + '.enc'; fs.writeFileSync(tmp, src); fs.renameSync(tmp, file); }      // (a new file laid over the old one, never written into it: a kept copy of the project may share its bytes)
++console.log(did.length ? 'patchthree: patched — ' + path.basename(file) + ': ' + did.length + ' places (' + did.join('; ') + ')' : 'patchthree: already patched — ' + path.basename(file));
+diff --git a/docs/OPEN-ITEMS.md b/docs/OPEN-ITEMS.md
+index de9c5c0..8958cf4 100644
+--- a/docs/OPEN-ITEMS.md
++++ b/docs/OPEN-ITEMS.md
+@@ -349,6 +349,10 @@ CLOSED 14 Nov 2026: items 6 to 8 below were put to him together (docs/V26.12-WHA
+       sets his bai sri on the second altar (his note of 17 Nov fixed: she no longer passes through it), the black tablet
+       on its stand, where his photograph 4 has it, stands between his eye and her and hides her head: moved only on his
+       word.
++    - ad. (24 Dec 2026) MASTER Z'S OWN WORD ON TRANCE IS WRITTEN IN THE GAME AND SHOWN NOWHERE: a short note for the player, that at a
++      Wai Kru some people tremble, raise their arms or dance when a master blesses them, ending on "Do not imitate these states, do
++      not provoke them, and do not chase them out of curiosity." Nothing in the chapter opens it. Cost: one place that shows it, or
++      the note taken off the sheet; no credits, one build.
+ 
+ ### C14 · Samsung Internet's forced dark recolours the game's HTML and dims its pictures (17 Nov 2026; the pictures fixed at v26.18 build 21)
+ 
+diff --git a/docs/WORKFLOW.md b/docs/WORKFLOW.md
+index fa2d1af..319ebff 100644
+--- a/docs/WORKFLOW.md
++++ b/docs/WORKFLOW.md
+@@ -59,6 +59,10 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
+ 
+ **THE NARROW PLACE IS WHOEVER MERGES: PUT MORE HANDS THERE** (24 Dec 2026, Chad's R236: "Parallelize the work further, how else to be even more efficient"). With fourteen agents at work a finished piece waited 25 to 30 minutes for the main session to read, lay, check, film and judge it; from the push to live it took 2.5. So two MERGING DESKS stand between the agents and the main session, forks of it, each with a tree of its own: **desk A takes what is seen** (reads every line, lays it on the tip, runs the checks on the farm, films before and after, looks, has it judged blind, throws out what loses), **desk B takes what must not be seen** (speed, loading, tools: reads it as somebody who wants it to be wrong, proves the pictures the same, measures the gain). Every agent hands to a desk, never to the main session. A desk hands over one parcel at a time: one diff on the tip, twelve lines (what, the judge's count, the checks, the removed lines, what is not checked). The main session reads the diff and pushes. **What stays with the main session: Chad's own asks, first and at once, outside every queue** (his taxi seat, R235: 15 minutes from his picture to live), his answers, the records, and the last reading of every line that goes in.
+ 
++**The law of both desks** (measured by desk B, 19:30 to 21:20 of that evening): (1) NOTHING IS HANDED OVER THAT IS NOT LAID ON THE NEWEST VERSION, ITS CHECK GREEN, ITS PAIRS MADE AND JUDGED: then the main session's part is a read and a push. (2) A DESK WAKES ITS JUDGE ITSELF, the minute the pairs lie (SendMessage to a judge: the folder and nothing else, never what is new or what changed; "send your answer to <the desk> by SendMessage, one line a pair, then the four lists"); a judge who has seen a scene twice is changed for another. (3) A SUITE ON GITHUB TAKES EIGHT OF THE TWENTY MACHINES AT THE MOST, what overflows goes to the second rented machine: a piece's four-job check never waits behind one.
++The numbers: from the push to live 2 to 2.5 minutes (builds 192 to 200); from ready to live 3 minutes at best, 9 to 14 as a rule, 18 to 27 where a piece waited to be read or had to be made again on a newer version. The longest wait of the evening was for a judge (the lids: ready 19:51, judged 21:21), because nobody starts one until somebody asks.
++The rented machine was no bottleneck (middle wait 80 s, a job under two minutes); GitHub's twenty machines became one at 20:55: a check of 2.5 minutes answered after 15 to 20, behind five whole suites asked within forty minutes.
++
+ ## 4. The rented machine
+ 
+ **One only, the cheapest:** Higgsfield's L40S, 71 credits an hour, billed by the second. *"Rent the cheapest gpu"* (R203); *"Is it necessary to rent a second one? I didnt say that"* (R216). Its cost goes in docs/V34.0-GPU-LOG.md and in the report.
+@@ -113,7 +117,7 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
+ 
+ ## 6. From an agent's folder to the live site
+ 
+-**THE CONVEYOR (R228): a push is a build.** `tools/gpu/watch.sh` runs on the rented machine (up.sh starts it): a push that brings a new `BUILD` number in build.py is built, checked, sent home to the next free address, then filmed (tools/gpu/films.txt) and the films sent to the address after it. `tools/conveyor.py <fresh deploy address> <the addresses' links in order>` runs at home under the Monitor tool and puts each build live as it lands (LIVE, REFUSED, FILMS: one line each). So steps 6 and 7 below are one act: raise BUILD, commit, push. Its price: two addresses a build (`slots.py`), and a fresh deploy address every 27 minutes. (Ten addresses fill the asker's record with 40,000 words' worth: a small helper asks for them, `slots.py --record` reads its record.) After its films the machine lays the moments of tools/gpu/pairs.txt beside the same moments of the build before, in an order drawn by lot, and sends them with the films (`SHIPDIR/pairs-<build>`, the key beside it): a blind judge can begin the minute a build is live. Every file whose name does not carry its hash (index.html, _headers, hud.html) goes home with every build: a build once stayed behind for the one that had not. A build that takes something away on purpose says so in its commit, a line `Gone, meant: a, b`. The working tree may go on to the next build at once: the gate reads the build's own commit.
++**THE CONVEYOR (R228): a push is a build.** `tools/gpu/watch.sh` runs on the rented machine (up.sh starts it): a push that brings a new `BUILD` number in build.py is built, checked and sent home to the next free address; its films (tools/gpu/films.txt) are job 02 of the queue from then on (tools/gpu/films.sh), on a copy of that build, sent to the address after it, and the watcher looks up again at once: the next push is begun while they are made (until 24 Dec 2026, 21:34, it waited up to six minutes behind them). They give way: no next film is taken while a newer build is being made, and once a newer one is live those not begun are let be. The pairs are laid against the last build that was filmed whole. `tools/conveyor.py <fresh deploy address> <the addresses' links in order>` runs at home under the Monitor tool and puts each build live as it lands (LIVE, REFUSED, FILMS: one line each). So steps 6 and 7 below are one act: raise BUILD, commit, push. Its price: two addresses a build (`slots.py`), and a fresh deploy address every 27 minutes. (Ten addresses fill the asker's record with 40,000 words' worth: a small helper asks for them, `slots.py --record` reads its record.) After its films the machine lays the moments of tools/gpu/pairs.txt beside the same moments of the build before, in an order drawn by lot, and sends them with the films (`SHIPDIR/pairs-<build>`, the key beside it): a blind judge can begin the minute a build is live. Every file whose name does not carry its hash (index.html, _headers, hud.html) goes home with every build: a build once stayed behind for the one that had not. A build that takes something away on purpose says so in its commit, a line `Gone, meant: a, b`. The working tree may go on to the next build at once: the gate reads the build's own commit.
+ 
+ **Try it before you number it.** The motion check answers for the graphics itself, so a shader that does not compile, or a picture gone wrong, passes it. A change to what is DRAWN is pushed without a new BUILD number (watch.sh leaves it alone) and tried on the card: `bash tools/gpu/try.sh <commit> "node tools/gpu/edge.mjs"` builds it in a folder of its own and runs the question there.
+ 
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 7dfeb27..e432258 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -4603,7 +4603,7 @@ K.tagStillHidden = await tagCheckSrc('hiddenTab', `
+   delete document.hidden;
+   await frames(1);
+   const dt = E.tag().t - t0;
+-  return { atMostATenth: dt <= 0.1 + 1e-9, back: E.tag().live };`);
++  return { atMostATenth: dt <= 0.2 + 1e-9, back: E.tag().live };`);      // (one capped frame after the tab is back, or two where a picture is slow to come: 24 Dec 2026, H-OWED. What it is there for stands: the second and a half hidden are not counted)
+ 
+ /* A FILM INSIDE IT: under the film no boom at all (the film places the lens by the rig alone); after it the mode is as it
+    was: on, the lens behind the played one again, the hands not drawn, the save still the one it opened on, the bodies where
+diff --git a/hudtest.mjs b/hudtest.mjs
+index 9b3a487..027fe82 100644
+--- a/hudtest.mjs
++++ b/hudtest.mjs
+@@ -50,16 +50,19 @@ const KNOWN = [
+ ];
+ const known = (f) => KNOWN.some(([k, a, b]) => f.kind === k && [f.a, f.b || ''].some(n => n.includes(a)) && (!b || [f.a, f.b || ''].some(n => n.includes(b))));
+ const checks = {};
++/* HUD_ONLY=planted,bars runs some of its eight checks alone (24 Dec 2026: on GitHub's machines each has one of its own, tools/farm/farm.py: one after another they took more than three quarters of an hour there). Unset: all of them, as ever */
++const PARTS = ['planted', 'rewrite', 'states', 'motion', 'phone', 'bars', 'windows', 'realpage'], ONLY = (process.env.HUD_ONLY || '').split(',').filter(Boolean), part = (k) => !ONLY.length || ONLY.includes(k);
++{ const no = ONLY.filter(k => !PARTS.includes(k)); if (no.length) { console.log(`HUD_ONLY: no such check: ${no.join(', ')} (${PARTS.join(', ')})`); process.exit(2); } }
+ 
+-{ const r = run('planted', ['tools/hud/hudplant.mjs']);
++if (part('planted')) { const r = run('planted', ['tools/hud/hudplant.mjs']);
+   checks.plantedFaultsAllCaught = r.code === 0;
+   console.log(`planted faults (${r.secs} s): ${r.last}`); }
+ 
+-{ const r = run('samedecl', ['tools/hud/samedecl.mjs']);
++if (part('rewrite')) { const r = run('samedecl', ['tools/hud/samedecl.mjs']);
+   checks.rewrittenLengthsSame = r.code === 0;
+   console.log(`the rewrite (${r.secs} s): ${r.last}`); }
+ 
+-{ const bad = [];
++if (part('states')) { const bad = [];
+   for (const [ctx, sizes] of [['phone', '384x650,390x844,740x340'], ['desk', '1280x720']]) {
+     const o = path.join(OUT, 'sweep-' + ctx);
+     const r = run('sweep ' + ctx, ['tools/hud/hudsweep.mjs'], { OUT: o, CTX: ctx, STATES: 'hud,film,filmPhone,filmTitle,ev_nightMap_brief', SIZES: sizes });
+@@ -78,27 +81,27 @@ const checks = {};
+   checks.everyStateClean = bad.length === 0;
+   if (bad.length) console.log('  ' + bad.slice(0, 20).join('\n  ') + (bad.length > 20 ? `\n  ... and ${bad.length - 20} more` : '')); }
+ 
+-{ const o = path.join(OUT, 'motion');
++if (part('motion')) { const o = path.join(OUT, 'motion');
+   const r = run('motion', ['tools/hud/hudmotion.mjs'], { OUT: o, CTX: 'phone', ONLY: 'st', SIZES: '390x844,740x340' });
+   checks.nothingMovesAfterItIsDrawn = r.code === 0;
+   console.log(`nothing moves after it is drawn (${r.secs} s): ${r.last}`); }
+ 
+-{ const r = run('phone', ['tools/hud/phonetest.mjs'], { OUT: '', SIZES: '384x832' });
++if (part('phone')) { const r = run('phone', ['tools/hud/phonetest.mjs'], { OUT: '', SIZES: '384x832' });
+   checks.aPhoneIsAPhoneWhateverItSays = r.code === 0;
+   console.log(`a phone is a phone whatever it says (${r.secs} s): ${r.last}`);
+   if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /FAIL/.test(l)).slice(0, 12).join('\n  ')); }
+ 
+-{ const r = run('bars', ['tools/hud/barscheck.mjs'], { OUT: '' });
++if (part('bars')) { const r = run('bars', ['tools/hud/barscheck.mjs'], { OUT: '' });
+   checks.theBarsOnOneLine = r.code === 0;
+   console.log(`the compact bars on one line (${r.secs} s): ${r.last}`);
+   if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /FAIL/.test(l)).slice(0, 12).join('\n  ')); }
+ 
+-{ const r = run('windows planted', ['tools/hud/winplant.mjs']);
++if (part('windows')) { const r = run('windows planted', ['tools/hud/winplant.mjs']);
+   checks.windowsPlantedFaultsAllCaught = r.code === 0;
+   console.log(`planted faults in the windows (${r.secs} s): ${r.last}`);
+   if (r.code !== 0) console.log('  ' + r.out.split('\n').filter(l => /MISSED:/.test(l)).slice(0, 12).join('\n  ')); }
+ 
+-{ const bad = []; let n = 0;
++if (part('realpage')) { const bad = []; let n = 0;
+   for (const [bars, size] of [['104', '384x650'], ['81', '390x664'], ['56', '740x304']]) {
+     const o = path.join(OUT, 'bars-' + bars);
+     const r = run('bars ' + bars, ['tools/hud/winsweep.mjs'], { OUT: o, CTX: 'phone', BARS: bars, SIZES: size, ONLY: 'menu,inv,invZoom,unlock,decide', VARS: '2' });
+diff --git a/leaktest.mjs b/leaktest.mjs
+index f72e697..86ee796 100644
+--- a/leaktest.mjs
++++ b/leaktest.mjs
+@@ -165,7 +165,11 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
+     if (again.geometries === first.geometries && again.textures === first.textures) break;
+     first = again;
+   }
+-  for (let i = 0; i < CYCLES; i++) { await e.rebuildStage(); await drawn(); }
++  /* (24 Dec 2026, DESK B) AND ONCE MORE HALF WAY. The race above still came through twice in one evening, on GitHub's machines (build 197) and on the rented card (198), both times with the same numbers: 23 things at the first count,
++     46 at the last, "2.88 a cycle". Whatever arrives late arrives ONCE; a leak grows in EVERY cycle. So the eight cycles are counted in two halves, each end settled as the first is, and it is a leak only where both halves grow */
++  const settled = async () => { await landed(); let c = count(); for (let tries = 0; tries < 10; tries++) { await drawn(); const again = count(); if (again.geometries === c.geometries && again.textures === c.textures) break; c = again; } return c; };
++  const HALF = CYCLES >> 1; let mid = null;
++  for (let i = 0; i < CYCLES; i++) { if (i === HALF) mid = await settled(); await e.rebuildStage(); await drawn(); }
+   /* and the FINAL count is settled exactly as the baseline is, for exactly
+      the same reason. The steady state of this world is fifteen geometries
+      above what two frames after a rebuild have uploaded, so whichever end
+@@ -193,8 +197,10 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
+   log.warmCycles = WARM;
+   // per-cycle growth after the first build; a real leak shows up as a
+   // constant positive slope
+-  log.geoPerCycle = +((after.geometries - first.geometries) / CYCLES).toFixed(2);
+-  log.texPerCycle = +((after.textures - first.textures) / CYCLES).toFixed(2);
++  const grown = (k) => [(mid[k] - first[k]) / HALF, (after[k] - mid[k]) / (CYCLES - HALF)].map(v => +v.toFixed(2));
++  log.mid = mid; log.geoHalves = grown('geometries'); log.texHalves = grown('textures');
++  log.geoPerCycle = Math.min(...log.geoHalves);
++  log.texPerCycle = Math.min(...log.texHalves);
+   log.geoFlat = log.geoPerCycle <= 0.5;
+   log.texFlat = log.texPerCycle <= 0.5;
+ 
+diff --git a/tools/askscan.mjs b/tools/askscan.mjs
+new file mode 100644
+index 0000000..5d007a1
+--- /dev/null
++++ b/tools/askscan.mjs
+@@ -0,0 +1,64 @@
++/* askscan.mjs · WHAT IS ASKED FOR AND NOT THERE, AND SAYS NOTHING (24 Dec 2026, after 28 sounds of the finale played nothing for a day with every check green). Read from the source alone, no browser, a few seconds:
++     node   a part of a model asked for by its name (getObjectByName, .name === '..', a name test) that no model of the chapter carries and no code names
++     take   a take asked of one body by its name that this body's own file has not, though another body's has
++     id     an element asked for by its id that the page has not and no code makes
++     cls    a class put on an element that no rule and no question reads
++     word   a word of the interface asked for (T('..'), data-t) that src/strings.js has not
++     read   a word a chapter gives the engine (its data, its stage, a kit verb's options) that nobody reads
++     snd    a sound's name that no file carries, where its family has files
++   Every lead is read by a person once: what is understood stands in KNOWN below with its reason, anything else is printed and the exit code is 1.
++   node tools/askscan.mjs [kind ...] [--ch e5c5] [--all]      (--all prints the known ones too; ASK_ROOT=<a copy of the project> reads that copy) */
++import fs from 'node:fs'; import path from 'node:path'; import * as acorn from 'acorn'; import * as walk from 'acorn-walk';
++const ROOT = process.env.ASK_ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), A = process.argv.slice(2), ONLY = A.includes('--ch') ? A[A.indexOf('--ch') + 1] : null, KIND = new Set(A.filter((a, i) => !a.startsWith('--') && A[i - 1] !== '--ch')), want = (k) => !KIND.size || KIND.has(k);
++const parse = (t, m) => acorn.parse(t, { ecmaVersion: 'latest', sourceType: m ? 'module' : 'script', locations: true, allowReturnOutsideFunction: true });
++const list = (d, re) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? list(d + '/' + e.name, re) : re.test(e.name) ? [d + '/' + e.name] : []);
++const CH = Object.fromEntries(list('src/chapters', /\.js$/).map(f => [path.basename(f, '.js'), f])), ENG = list('src', /\.m?js$/).filter(f => !/^src\/(chapters\/|strings\.js|voicelines\.js)/.test(f)), SHELL = rd('shell.html'), BUILD = rd('build.py');
++const SRC = {}, AST = {}; for (const f of [...ENG, ...Object.values(CH), 'src/strings.js']) { SRC[f] = rd(f); try { AST[f] = parse(SRC[f], true); } catch (e) { AST[f] = parse(SRC[f], false); } }
++const str = (n) => n && n.type === 'Literal' && typeof n.value === 'string' ? n.value : n && n.type === 'TemplateLiteral' && !n.expressions.length ? n.quasis[0].value.cooked : null, pname = (n) => n.computed ? str(n.property) : n.property && n.property.name, out = {}, put = (k, ch, line, t) => { (out[k] = out[k] || []).push([ch, line, t]); };
++/* the models: each asset's own names */
++const ASSET = {}; for (const m of BUILD.matchAll(/^\s*'([a-z0-9_]+)'\s*:\s*\(\s*'([^']+)'/gmi)) ASSET[m[1]] = m[2];
++const san = (s) => (s || '').replace(/\s/g, '_').replace(/[\[\].:\/]/g, ''), glb = {}; function names(key) { if (glb[key]) return glb[key]; const r = { node: new Set(), mat: new Set(), take: new Set() }; const f = ASSET[key]; if (f && /\.glb$/.test(f) && fs.existsSync(path.join(ROOT, f))) { const fd = fs.openSync(path.join(ROOT, f), 'r'), h = Buffer.alloc(20); fs.readSync(fd, h, 0, 20, 0); const n = h.readUInt32LE(12), b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, 20); fs.closeSync(fd); const J = JSON.parse(b.toString('utf8'));
++  for (const x of J.nodes || []) { r.node.add(x.name || ''); r.node.add(san(x.name)); } for (const x of J.meshes || []) { r.node.add(x.name || ''); r.node.add(san(x.name)); } for (const x of J.materials || []) r.mat.add(x.name || ''); for (const x of J.animations || []) r.take.add(x.name || ''); } return glb[key] = r; }
++const chAssets = {}; for (const [k, f] of Object.entries(CH)) { const S = new Set(); walk.simple(AST[f], { Literal(n) { if (typeof n.value === 'string' && ASSET[n.value]) S.add(n.value); } }); chAssets[k] = S; } const engAssets = new Set(); for (const f of ENG) walk.simple(AST[f], { Literal(n) { if (typeof n.value === 'string' && ASSET[n.value]) engAssets.add(n.value); } });
++/* what the code itself names, and what it reads */
++const given = {}, reads = {}; for (const f in AST) { const g = given[f] = new Set(), r = reads[f] = new Set(); walk.simple(AST[f], {
++  AssignmentExpression(n) { if (n.left.type === 'MemberExpression' && pname(n.left) === 'name') { const s = str(n.right); if (s !== null) g.add(s); else walk.simple(n.right, { Literal(q) { if (typeof q.value === 'string') g.add(q.value); }, TemplateElement(q) { if (q.value.cooked) g.add(q.value.cooked + '*'); } }); } }, Property(n) { if (!n.computed && (n.key.name || n.key.value) === 'name') { const s = str(n.value); if (s !== null) g.add(s); } },
++  MemberExpression(n) { const s = pname(n); if (s) r.add(s); }, ObjectPattern(n) { for (const p of n.properties) if (p.key) r.add(p.key.name || String(p.key.value)); }, Literal(n) { if (typeof n.value === 'string') r.add(n.value); } }); }
++const engReads = new Set(ENG.flatMap(f => [...reads[f]])), engGiven = new Set(ENG.flatMap(f => [...given[f]]));
++const FILES = Object.entries(CH).filter(([k]) => !ONLY || k === ONLY);
++if (want('node')) for (const [k, f] of [...FILES, ...(ONLY ? [] : [['engine', 'src/main.js']])]) { const N = new Set(), T = new Set(); for (const a of new Set([...(chAssets[k] || []), ...engAssets, ...(k === 'engine' ? Object.keys(ASSET) : [])])) { const x = names(a); for (const n of x.node) N.add(n); for (const n of x.mat) N.add(n); for (const n of x.take) T.add(n); }
++  const G = new Set([...given[f], ...engGiven]), stars = [...G].filter(g => g.endsWith('*') && g.length > 2).map(g => g.slice(0, -1)), all = [...N, ...G, ...T], has = (s) => N.has(s) || G.has(s) || T.has(s) || stars.some(g => s.startsWith(g)), hasRe = (re) => all.some(x => re.test(x));
++  walk.simple(AST[f], { CallExpression(n) { const c = n.callee, w = c.type === 'MemberExpression' ? pname(c) : c.name; if (w === 'getObjectByName') { const s = str(n.arguments[0]); if (s !== null && !has(s)) put('node', k, n.loc.start.line, `getObjectByName('${s}')`); }
++      if (w === 'test' && c.object && c.object.regex && !/position|quaternion|scale/.test(c.object.regex.pattern) && n.arguments[0] && n.arguments[0].type === 'MemberExpression' && pname(n.arguments[0]) === 'name') { let re; try { re = new RegExp(c.object.regex.pattern, c.object.regex.flags.replace('g', '')); } catch (e) { return; } if (!hasRe(re)) put('node', k, n.loc.start.line, `/${c.object.regex.pattern}/ asked of a name`); }
++      if (w === 'startsWith' && c.object.type === 'MemberExpression' && pname(c.object) === 'name') { const s = str(n.arguments[0]); if (s && !all.some(x => x.startsWith(s))) put('node', k, n.loc.start.line, `a name that starts with '${s}'`); } },
++    BinaryExpression(n) { if (!/^[!=]==?$/.test(n.operator)) return; for (const [a, b] of [[n.left, n.right], [n.right, n.left]]) if (a.type === 'MemberExpression' && pname(a) === 'name') { const s = str(b); if (s && !has(s)) put('node', k, n.loc.start.line, `a name ${n.operator} '${s}'`); } } }); }
++const ids = new Set([...SHELL.matchAll(/\bid="([^"$]+)"/g)].map(m => m[1])); for (const f in SRC) for (const m of SRC[f].matchAll(/\bid=\\?["']([\w-]+)|\.id\s*=\s*['"`]([\w-]+)/g)) ids.add(m[1] || m[2]);
++if (want('id')) for (const f in AST) { const k = path.basename(f).replace(/\.m?js$/, ''); if (ONLY && k !== ONLY) continue; walk.simple(AST[f], { CallExpression(n) { const c = n.callee, w = c.type === 'MemberExpression' ? pname(c) : c.name, s = str(n.arguments[0]); if (s === null) return; if ((w === '$' && /main\.js$/.test(f)) || w === 'getElementById') { if (!ids.has(s)) put('id', k, n.loc.start.line, `#${s}`); } else if (/^querySelector(All)?$|^closest$|^matches$/.test(w)) for (const m of s.matchAll(/#([\w-]+)/g)) if (!ids.has(m[1])) put('id', k, n.loc.start.line, `${s}`); } }); }
++if (want('cls')) { const CSS = [...SHELL.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'), asked = new Set([...CSS.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map(m => m[1])); for (const f in SRC) { for (const m of SRC[f].matchAll(/['"`]([^'"`\n]*\.[a-zA-Z][^'"`\n]*)['"`]/g)) for (const q of m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) asked.add(q[1]); for (const m of SRC[f].matchAll(/classList\.contains\(\s*['"`]([\w-]+)/g)) asked.add(m[1]); }
++  const seen = new Set(); for (const f in AST) { const k = path.basename(f).replace(/\.m?js$/, ''); if (ONLY && k !== ONLY) continue; walk.simple(AST[f], { CallExpression(n) { const c = n.callee; if (c.type !== 'MemberExpression' || c.object.type !== 'MemberExpression' || pname(c.object) !== 'classList' || !/^(add|toggle)$/.test(pname(c))) return; for (const a of pname(c) === 'toggle' ? n.arguments.slice(0, 1) : n.arguments) { const s = str(a); if (s && !asked.has(s) && !seen.has(k + s)) { seen.add(k + s); put('cls', k, n.loc.start.line, `.${s}`); } } } }); } }
++if (want('word')) { const full = new Set(), W = new Set(); walk.simple(AST['src/strings.js'], { Property(n) { W.add(String(n.key.name || n.key.value)); }, Literal(n) { if (typeof n.value === 'string') W.add(n.value); } }); const go = (o, pre) => { for (const p of o.properties) { if (!p.key) continue; const q = pre + String(p.key.name || p.key.value); full.add(q); if (p.value && p.value.type === 'ObjectExpression') go(p.value, q + '.'); } }; walk.simple(AST['src/strings.js'], { ObjectExpression(n) { go(n, ''); } });
++  const ok = (s) => full.has(s) || W.has(s); for (const m of SHELL.matchAll(/data-t(?:-[a-z]+)?="([^"]+)"/g)) if (!ok(m[1])) put('word', 'shell', SHELL.slice(0, m.index).split('\n').length, m[1]); for (const f of ENG) walk.simple(AST[f], { CallExpression(n) { if (n.callee.name === 'T') { const s = str(n.arguments[0]); if (s && !ok(s)) put('word', path.basename(f), n.loc.start.line, s); } } }); }
++if (want('read')) for (const [k, f] of FILES) { const bits = []; for (const q of [f]) walk.simple(AST[q], { TemplateLiteral(n) { for (let i = 0; i < n.quasis.length - 1; i++) bits.push([n.quasis[i].value.cooked || '', n.quasis[i + 1].value.cooked || '']); }, BinaryExpression(n) { if (n.operator !== '+') return; const l = str(n.left), r = str(n.right); if (l) bits.push([l, '']); if (r) bits.push(['', r]); } }); const built = (nm) => bits.some(([a, b]) => (a.length + b.length >= 2) && a.length + b.length < nm.length && nm.startsWith(a) && nm.endsWith(b) && /^\w*$/.test(a + b)); const mine = reads[f], seen = new Set(), look = (o, where, deep) => { for (const p of o.properties) { if (p.type !== 'Property' || p.computed) continue; const nm = String(p.key.name || p.key.value); if (!engReads.has(nm) && !mine.has(nm) && !built(nm) && !/^(reuse|reuseInEpisode|placeholders)$/.test(nm) && !/^[A-Z]$|^\d/.test(nm)) { const q = where + ' ' + nm; if (!seen.has(q)) { seen.add(q); put('read', k, p.loc.start.line, `${where} { ${nm}: ${SRC[f].slice(p.value.start, Math.min(p.value.end, p.value.start + 50)).replace(/\s+/g, ' ')} }`); } } if (deep && p.value && p.value.type === 'ObjectExpression') look(p.value, where + '.' + nm, deep - 1); } };
++  walk.simple(AST[f], { CallExpression(n) { const c = n.callee; if (c.type !== 'MemberExpression') return; const o = c.object, own = o.name || (o.type === 'MemberExpression' && pname(o)); if (!/^(kit|K|ctx|api|c|A)$/.test(own || '')) return; for (const a of n.arguments) if (a.type === 'ObjectExpression') look(a, `${own}.${pname(c)}`, 2); }, ReturnStatement(n) { if (n.argument && n.argument.type === 'ObjectExpression' && n.argument.properties.some(p => p.key && /^(blockers|snap|restore|hotspots)$/.test(p.key.name || ''))) look(n.argument, 'stage', 1); }, VariableDeclarator(n) { if (n.id.name === 'DATA' && n.init && n.init.type === 'ObjectExpression') look(n.init, 'DATA', 3); } }); }
++if (want('snd')) { const S = new Set(fs.readdirSync(path.join(ROOT, 'assets/audio')).map(f => f.replace(/\.mp3$/, ''))), fam = {}, head = (s) => (/^[a-z]{1,2}\d+/.exec(s) || [''])[0]; for (const s of S) if (head(s)) fam[head(s)] = (fam[head(s)] || 0) + 1;
++  const KIND_ = new Set(); walk.simple(AST['src/main.js'], { VariableDeclarator(n) { if (/^STING_(SAMPLE|SYNTH)$/.test(n.id.name || '') && n.init) walk.simple(n.init, { Property(p) { KIND_.add(String(p.key.name || p.key.value)); }, Literal(q) { if (typeof q.value === 'string') KIND_.add(q.value); } }); } });
++  for (const [k, f] of [...FILES, ...(ONLY ? [] : [['engine', 'src/main.js']])]) { const seen = new Set(); walk.simple(AST[f], { Literal(n) { const s = n.value; if (typeof s !== 'string' || !/^[a-z]\w{3,}$/.test(s) || S.has(s) || KIND_.has(s) || ASSET[s] || seen.has(s)) return; if ((fam[head(s)] || 0) >= 5) { seen.add(s); put('snd', k, n.loc.start.line, s); } } }); } }
++/* take: the innermost call that names a take and one body: has that body's own file the take? */
++if (want('take')) { const ALLT = new Set(); for (const k of Object.keys(ASSET)) for (const t of names(k).take) ALLT.add(t); const code = {};      // (a take the code makes and names itself)
++  for (const [k, f] of FILES) { const M = {}, add = (n, a) => { if (n && a && names(a).take.size > 1) (M[n] = M[n] || new Set()).add(a); };
++    walk.full(AST[f], (n) => { if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression' && n.left.object.name === 'cast' && n.right.type === 'CallExpression') { const a = str(n.right.arguments[0]); if (a) add(pname(n.left), a); }
++      if (n.type === 'CallExpression' && n.arguments.length > 1 && str(n.arguments[0]) && str(n.arguments[1]) && /^[a-z]\w*$/.test(str(n.arguments[0]))) add(str(n.arguments[0]), str(n.arguments[1]));
++      if (n.type === 'Property' && !n.computed) { const nm = String(n.key.name || n.key.value), v = str(n.value); if (v) add(nm, v); else if (n.value.type === 'ObjectExpression') for (const q of n.value.properties) if (q.key && /^(key|model|body|asset)$/.test(q.key.name || '')) add(nm, str(q.value)); } });
++    delete M.key; delete M.model; delete M.body; const made = new Set(); walk.full(AST[f], (n) => { if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression' && /^(clips|acts|takes)$/.test(pname(n.left.object) || '') && str(n.left.property)) made.add(str(n.left.property)); });
++    const seen = new Set(), lack = (w, T, n) => { if (M[w] && !made.has(T) && ![...M[w]].some(a => names(a).take.has(T)) && !seen.has(w + T)) { seen.add(w + T); put('take', k, n.loc.start.line, `${w} (${[...M[w]].join(', ')}) asked for '${T}'`); } };
++    walk.full(AST[f], (n) => { if (n.type !== 'Property' || n.computed || n.value.type !== 'ObjectExpression') return; const w = String(n.key.name || n.key.value); if (!M[w]) return; const mix = new Set(); for (const q of n.value.properties) if (q.key && q.key.name === 'mix') walk.full(q.value, (x) => { if (x.type === 'ArrayExpression' && x.elements.length > 2 && str(x.elements[0]) && str(x.elements[1])) mix.add(str(x.elements[0])); });      // (a take made of two others here has a name of its own)
++      for (const q of n.value.properties) if (q.key && /^(rest|walk|run|talk|sit|seat|listen|look|back|take|stand|idle|loops|calm|turn)$/.test(q.key.name || '')) walk.full(q.value, (x) => { const T = str(x) || (x.type === 'Property' && !x.computed ? String(x.key.name || x.key.value) : null); if (T && ALLT.has(T) && !mix.has(T)) lack(w, T, x); }); });
++    walk.fullAncestor(AST[f], (n, st, anc) => { const T = str(n); if (!T || !ALLT.has(T) || made.has(T)) return; for (let i = anc.length - 2; i >= 0; i--) { const c = anc[i]; if (/Function/.test(c.type)) break; if (c.type !== 'CallExpression') continue; const who = new Set(); const look = (x) => { if (!x || typeof x !== 'object' || /Function/.test(x.type || '')) return; if (x.type === 'MemberExpression' && x.object.name === 'cast' && !x.computed) who.add(x.property.name); const s = str(x); if (s && M[s]) who.add(s); for (const y in x) if (y !== 'loc' && x[y] && typeof x[y] === 'object') Array.isArray(x[y]) ? x[y].forEach(look) : look(x[y]); }; c.arguments.forEach(look); look(c.callee); if (!who.size) continue; if (who.size > 1) return; const w = [...who][0]; if (!M[w]) return;
++        lack(w, T, n); return; } }); } }
++/* read and understood, 24 Dec 2026 */
++const KNOWN = [['node', /'(repainted|detail)'/, "a sheet's own name, given by the prep of episode 4's people; asked of whichever body it is"], ['node', /_far|_near/, 'the two levels of a prepared model: the instancing code is shared, the models of a chapter may have none'],
++  ['node', /beads|Skirt|Drape|both sides|face and hands/, "Grandmaster Pho's own file; the people's machinery is copied into chapters he is not in"], ['node', /'(lw2|yai2|z3masters|q4h3|jug|lighter)'/, "the name of a line or of a thing in the hand, not of a model's part"],
++  ['take', /asked for '(lamp|walk)'/, 'the name of a shot, or of a place in the story, that is also a take somewhere'], ['cls', /\.(touchNet|hasWeapon|railsHeld)$/, 'a flag on the page for the probes'],
++  ['snd', /^(zv5\d|ck55|u51m8dawn|zv53h)$/, 'the beginning of names the code builds (each of those has its file)'], ['snd', /^(e\dc\d\w*|e3(night|ungreen|temple2_)|w4t_)$/, 'a chapter\'s own name, or a picture made in code'], ['snd', /^u54mback$/, 'never made, by choice (docs/V32.0-E5C4-BUILD.md, 10)'],
++  ['read', / (loadGo|noShoes|objHands|hotStill|hotLook|hotAmulet|hotPanel|rgKeep|rgBack): /, 'a word left in the sheet when its button or its order went'], ['read', / noteTrance: /, "episode 4 chapter 3's paragraph on trance, written and shown nowhere: listed for Chad"], ['read', /reuseInEpisode|\{ m(Thuad|Tim|Toh|Mun|Phiboon)[A-Z]/, 'notes for the record; the five masters\' cards, read by a name the code builds']];
++let n = 0, known = 0; for (const k in out) { const L = out[k].filter(([c, l, t]) => { const q = KNOWN.find(([a, re]) => a === k && re.test(t)); if (q) known++; return !q || A.includes('--all'); }); if (!L.length) continue; console.log(`== ${k}: ${L.length}`); for (const [c, l, t] of L) { console.log(`  ${c}:${l}  ${t}`); n++; } } console.log(`${n} asked for and not there; ${known} known`); process.exit(n && !A.includes('--all') ? 1 : 0);
+diff --git a/tools/conveyor.py b/tools/conveyor.py
+index 4b4e6fb..2177b77 100644
+--- a/tools/conveyor.py
++++ b/tools/conveyor.py
+@@ -1,22 +1,46 @@
+ #!/usr/bin/env python3
+ """conveyor.py · FROM A PUSH TO THE LIVE SITE WITH NO STEP OF MINE BETWEEN (R228, 24 Dec 2026: "how else can it be improved further for even better efficiency and speed?").
+     SHIPDIR=<a scratch folder> python3 -I tools/conveyor.py <a fresh Netlify proxy address> <the file of links> (tools/gpu/slots.py --links <file> adds to it, also while this runs; a link taken is written into <file>.done)
++GITHUB'S MACHINES BUILD EVERY SUCH PUSH TOO (tools/farm/build.sh, 24 Dec 2026): the same parcel, kept there as a file named conveyor-<build>-<commit>. Whichever is here first goes live, the other is let be; so a build goes live with the rented card switched off as well (then without
++films: they need the card), and an empty file of links is enough.
+ The rented machine's watch.sh builds and checks every push that brings a new BUILD number and sends it to the next of those addresses, the films to the one after. Whatever arrives here is taken at once: a build goes to tools/ship.py (which refuses one that did not
+ pass, runs the merge gate, sends it, compares every served file and writes the records), films are laid in SHIPDIR/films-<build>. It says one line a thing that happened, so it is run under Monitor: LIVE, REFUSED, FILMS. The proxy address is good for thirty minutes and
+ is only ever an argument; at twenty-seven it stops by itself and says so: start it again with a fresh one and the same file."""
+-import os, re, subprocess, sys, tarfile, threading, time, urllib.request
++import io, json, os, re, subprocess, sys, tarfile, threading, time, urllib.request, zipfile
+ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PROXY, LINKS = sys.argv[1], sys.argv[2]; rd = lambda p: [l.strip() for l in open(p)] if os.path.exists(p) else []; left = lambda: [u for u in rd(LINKS) if u and u not in rd(LINKS + '.done')]; D = os.environ.get('SHIPDIR', '/tmp'); T0 = time.time(); tell = lambda *a: print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True); lock = threading.Lock()
+ def there(u):
+     try: return urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=8).status == 200
+     except Exception: return False
+-def take(u):
+-    f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f)
++live_now = lambda: int(json.load(open(R + '/tools/live.json')).get('build') or 0)
++def number(f):      # (the build a parcel says it is: its commit's own number)
++    t = tarfile.open(f); c = t.extractfile(next(n for n in t.getnames() if n.endswith('commit.txt'))).read().decode().strip(); return int(re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1])
++def farm():      # (GitHub's own copy of the build)
++    seen, api = set(), 'repos/solsolcol/encounters/actions/artifacts'
++    while time.time() - T0 < 27 * 60:
++        try: A = json.loads(subprocess.run(['gh', 'api', api + '?per_page=15'], capture_output=True, timeout=30).stdout)['artifacts']
++        except Exception: A = []
++        for a in A:
++            m = re.match(r'conveyor-(\d+)-[0-9a-f]{8}$', a['name'])
++            if not m or a['id'] in seen or a.get('expired') or int(m[1]) <= live_now(): continue
++            seen.add(a['id'])
++            try:
++                z = zipfile.ZipFile(io.BytesIO(subprocess.run(['gh', 'api', f'{api}/{a["id"]}/zip'], capture_output=True, timeout=300).stdout)); f = os.path.join(D, f'conv-github-{a["id"]}.tar')
++                if 'res.tar' not in z.namelist(): tell('GITHUB: build', m[1], 'made no parcel:', z.read('machine.txt').decode(errors='replace').strip().split('\n')[-1][:160] if 'machine.txt' in z.namelist() else ''); continue
++                open(f, 'wb').write(z.read('res.tar')); w = threading.Thread(target=take, args=(None, f)); w.start(); W.append(w)
++            except Exception as e: tell('GITHUB: build', m[1], 'could not be fetched:', str(e)[:120])
++        time.sleep(6)
++def take(u, f=None):
++    whose = 'GitHub' if f else 'the card'
++    if not f: f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f)
+     try: names = tarfile.open(f).getnames()
+     except tarfile.ReadError: os.remove(f); return      # (a picture somebody sent home by one of these addresses)
+     if any(n.endswith('over.tgz') for n in names) or any(n.endswith('build.txt') for n in names):
+         with lock:
++            try: n = number(f)
++            except Exception: n = 0
++            if n and n <= live_now(): os.remove(f); return      # (the other one was here first)
+             r = subprocess.run([sys.executable, '-I', R + '/tools/ship.py', 'file://' + f, PROXY], capture_output=True, text=True, env=dict(os.environ, SHIPDIR=D)); o = (r.stdout + r.stderr).strip().split('\n')
+-            live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] if live else 'REFUSED (%d): ' % r.returncode + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900])
++            live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] + ' · made by ' + whose if live else f'REFUSED ({r.returncode}), build {n} by {whose}: ' + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900])
+     elif any(n.endswith('commit.txt') for n in names):      # (anything else is a job's own tar, sent home by one of these addresses: neither a build nor its films)
+         c = tarfile.open(f).extractfile(next(n for n in names if n.endswith('commit.txt'))).read().decode().strip(); n = re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1]; o = os.path.join(D, 'films-' + n); os.makedirs(o, exist_ok=True)
+         with tarfile.open(f) as t:
+@@ -26,9 +50,9 @@ def take(u):
+                 elif m.isfile() and m.name.endswith('pairs.key.json'): m.name = 'pairs-' + n + '.key.json'; t.extract(m, D, filter='data')
+         tell('FILMS of build', n, 'in', o, '(%d)' % len([x for x in os.listdir(o) if x.endswith('.mp4')]), '· pairs for a judge:', len(os.listdir(os.path.join(D, 'pairs-' + n))) if os.path.isdir(os.path.join(D, 'pairs-' + n)) else 0)
+     os.remove(f)
+-W = []; busy = lambda: any(w.is_alive() for w in W)
++W = []; threading.Thread(target=farm, daemon=True).start(); busy = lambda: any(w.is_alive() for w in W)
+ while time.time() - T0 < 27 * 60:
+-    for u in left()[:3]:      # (they are filled in their order; a build and its films may land together)
++    for u in left()[:8]:      # (they are filled nearly in their order: a build's films are made beside the next builds, so up to three addresses may stand empty before the one that is filled next)
+         if there(u): open(LINKS + '.done', 'a').write(u + '\n'); w = threading.Thread(target=take, args=(u,)); w.start(); W.append(w)
+     time.sleep(2)
+ for w in W: w.join()
+diff --git a/tools/farm/build.sh b/tools/farm/build.sh
+index d37c558..2d7ca4d 100644
+--- a/tools/farm/build.sh
++++ b/tools/farm/build.sh
+@@ -8,6 +8,6 @@ rm -rf "$HOME/.enc-kept"; cp -r node_modules/.cache "$HOME/.enc-kept" 2> /dev/nu
+ # (what the live build has not: every file whose name is not in its list, and always those whose name carries no hash of their own, as all.sh)
+ cd dist && find . -type f | sed 's#^\./##' | sort > "$T/new.txt"; xargs -a "$T/new.txt" sha1sum > "$R/sha1.txt"; grep -v -x -F -f "$L" "$T/new.txt" > "$T/over.txt"; for f in $(grep -v -E '\.[0-9a-f]{10}\.' "$T/new.txt"); do grep -qx "$f" "$T/over.txt" || echo "$f" >> "$T/over.txt"; done
+ tar cf - -T "$T/over.txt" | gzip -1 > "$R/over.tgz"; cd "$W"; say "$(wc -l < "$T/over.txt") files changed, $(du -m "$R/over.tgz" | cut -f1) MB"
+-export ENC_DIST=$W/dist; (timeout 90 node tools/face/lates.mjs > "$R/lates.txt" 2>&1; echo "LATES_EXIT $?" >> "$R/lates.txt") & L=$!
+-PAGES=${PAGES:-4} QUICK=1 timeout 400 node tools/filmcheck/filmcheck.mjs > "$R/filmcheck.txt" 2>&1; x=$?; echo "CHECK_EXIT $x" >> "$R/filmcheck.txt"; cp tools/filmcheck/pass.json tools/filmcheck/last.json "$R/" 2> /dev/null; wait $L
+-say "faces on the lines: $(tail -n 2 "$R/lates.txt" | tr '\n' ' ')"; say "check: $(tail -n 2 "$R/filmcheck.txt" | head -1)"; grep -E " NEW " "$R/filmcheck.txt" | head -40; grep -q "LATES_EXIT 0" "$R/lates.txt" || x=1; pack; exit $x
++export ENC_DIST=$W/dist; (timeout 90 node tools/face/lates.mjs > "$R/lates.txt" 2>&1; echo "LATES_EXIT $?" >> "$R/lates.txt") & L=$!; (timeout 90 node tools/askscan.mjs > "$R/askscan.txt" 2>&1; echo "ASKSCAN_EXIT $?" >> "$R/askscan.txt") & K=$!
++PAGES=${PAGES:-4} QUICK=1 timeout 400 node tools/filmcheck/filmcheck.mjs > "$R/filmcheck.txt" 2>&1; x=$?; echo "CHECK_EXIT $x" >> "$R/filmcheck.txt"; cp tools/filmcheck/pass.json tools/filmcheck/last.json "$R/" 2> /dev/null; wait $L $K
++say "faces on the lines: $(tail -n 2 "$R/lates.txt" | tr '\n' ' ')"; say "check: $(tail -n 2 "$R/filmcheck.txt" | head -1)"; grep -E " NEW " "$R/filmcheck.txt" | head -40; say "asked for and not there: $(tail -n 2 "$R/askscan.txt" | tr '\n' ' ')"; grep -q "LATES_EXIT 0" "$R/lates.txt" || x=1; grep -q "ASKSCAN_EXIT 0" "$R/askscan.txt" || x=1; pack; exit $x
+diff --git a/tools/farm/farm.py b/tools/farm/farm.py
+index eee4a20..939758b 100644
+--- a/tools/farm/farm.py
++++ b/tools/farm/farm.py
+@@ -256,7 +256,7 @@ if __name__ == '__main__':
+         r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: taken back: ' + ', '.join(rest)[:100], 'tools/farm/dropped.txt'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160])
+     elif do == 'whose': print(json.dumps(whose(rest)))
+     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
+-    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
++    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+     elif do == 'harness':
+         J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+     elif do == 'wait': sys.exit(wait(rest[0]))
+diff --git a/tools/gpu/all.sh b/tools/gpu/all.sh
+index 8aa62cd..bee4707 100644
+--- a/tools/gpu/all.sh
++++ b/tools/gpu/all.sh
+@@ -2,18 +2,17 @@
+ # all.sh <PUT url for the results> [<PUT url for the films>] [film ranges ...] : A WHOLE BUILD ON THE RENTED CARD'S MACHINE (R214, 24 Dec 2026: "Everything runs on the gpu, it is charged by hour, maximize it"): the branch as it is pushed, built, its motion check on twelve pages (the machine runs about 18 cores, whatever it says),
+ # its films by the card, side by side; home comes one file: what the build changes over the live one, every file's sha1, the check's words and pass, the films. Run after up.sh. The deploy stays at home (its address is a secret).
+ # (Every file whose name does not carry its own hash goes home every time: index.html, _headers, hud.html. Build 188 changed the stylesheet, hud.html with it, and was refused at home for the one file that had stayed behind.)
+-# WITH A SECOND ADDRESS THE BUILD GOES HOME THE SECOND IT HAS PASSED (R228): the check runs alone (half a minute), what the site needs is sent, and only then are the films made and sent after it: no picture holds a deploy.
++# WITH A SECOND ADDRESS THE BUILD GOES HOME THE SECOND IT HAS PASSED (R228): the check runs alone (half a minute), what the site needs is sent, and its films are laid in the queue as a job of their own (films.sh), sent after it: no picture holds a deploy, nor the next build.
+ cd /root; export PATH=/workspace/node/bin:$PATH; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; UP="$1"; shift; FILMS=""; case "$1" in http*) FILMS="$1"; shift;; esac; put() { curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file "$1" "$2"; }; touch /root/release.on; trap "rm -f /root/release.on" EXIT
+ until grep -q BOX_READY /workspace/box.log; do sleep 1; done; [ -d /root/enc/.git ] || cp -r /workspace/enc /root/enc; cd /root/enc; git checkout -q -- .; git sparse-checkout add src assets tools > /dev/null; { BR=$(git rev-parse --abbrev-ref HEAD); git fetch -q origin "+refs/heads/$BR:refs/remotes/origin/$BR" && git reset -q --hard "refs/remotes/origin/$BR"; } || { say "THE PROJECT DID NOT UPDATE"; exit 1; }; say "project $(git log --oneline -1 | cut -c1-80)"; C0=$(git log -1 --format=%h)
+ [ -d node_modules/esbuild ] && [ -d node_modules/three ] && [ -f /root/npm.ok ] || { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts > /root/npm.log 2>&1 && touch /root/npm.ok; say "packages $(tail -n 1 /root/npm.log | cut -c1-80)"; }
+ rm -rf /root/res; mkdir -p /root/res/films; echo "$C0" > /root/res/commit.txt; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /root/res/build.txt 2>&1; echo BUILD_EXIT $? >> /root/res/build.txt; say "built: $(tail -n 1 /root/res/build.txt)"; grep -q "BUILD_EXIT 0" /root/res/build.txt || { tail -n 12 /root/res/build.txt; [ -n "$FILMS" ] && { tar cf /root/res.tar -C /root res; put /root/res.tar "$UP"; tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; }; exit 1; }      # (a build that would not build says why at home, tools/ship.py, and leaves no address waiting: the conveyor looks at the first three still empty)
+ rm -rf /root/dist; mv dist /root/dist; cd /root/dist; find . -type f | sed 's#^\./##' | sort > /root/new.txt; xargs -a /root/new.txt sha1sum > /root/res/sha1.txt; cp /root/enc/tools/gpu/list.txt /workspace/list.txt; grep -v -x -F -f /workspace/list.txt /root/new.txt > /root/over.txt; for f in $(grep -v -E '\.[0-9a-f]{10}\.' /root/new.txt); do grep -qx "$f" /root/over.txt || echo $f >> /root/over.txt; done; tar czf /root/res/over.tgz -T /root/over.txt; say "$(wc -l < /root/over.txt) files changed, $(du -m /root/res/over.tgz | cut -f1) MB"; cd /root/enc
+ source /root/enc/tools/gpu/env.sh; export ENC_DIST=/root/dist OUTW=624
+-check() { (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; }
++check() { (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; (cd /root/enc && timeout 90 node tools/askscan.mjs > /root/res/askscan.txt 2>&1; echo ASKSCAN_EXIT $? >> /root/res/askscan.txt) & local K=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L $K; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "asked for and not there: $(tail -n 2 /root/res/askscan.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; }
+ films() { [ $# -gt 0 ] || return 0; printf '%s\n' "$@" | tr ',' '\n' > /root/res/films.todo; local P="" i; for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs /root/res/films @/root/res/films.todo > /root/res/rec-$i.txt 2>&1 & P="$P $!"; done; wait $P; say filmed; }      # (six pages, each taking the next film off one list)
+ if [ -n "$FILMS" ]; then check; tar cf /root/res.tar -C /root --exclude=res/films res; put /root/res.tar "$UP"; say "the build is on its way home"; rm -f /root/release.on
+   # (24 Dec 2026: A REFUSED BUILD IS NOT FILMED. 196 was refused by one picture of one door, and its mended 197 waited four minutes behind 196's films, which nobody would ever look at; and the films kept for the next comparison stay those of the last build that is live)
+   grep -q "NOT PASSED" /root/res/filmcheck.txt && { tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; say "refused by its check: not filmed, the next may begin"; exit 1; }
+-  films "$@"; N=$(sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p' build.py); rm -rf /root/res/pairs* /root/res/changed*; [ -d /root/films-prev ] && [ -x /root/mp/bin/python ] && { /root/mp/bin/python -I tools/gpu/changed.py /root/films-prev /root/res/films /root/res/changed > /root/res/changed.txt 2>&1; say "against the build before: $(tail -n 1 /root/res/changed.txt)"; M=$(cat /root/res/changed/moments.txt 2>/dev/null); grep -q 'not on one clock' /root/res/changed.txt && M="$M $(grep -v '^#' tools/gpu/pairs.txt)"; [ -n "$M" ] && /root/mp/bin/python -I tools/gpu/pairs.py /root/res/pairs "$N" /root/films-prev /root/res/films $M > /root/res/pairs.txt 2>&1; }; say "pairs with the build before: $(ls /root/res/pairs 2>/dev/null | wc -l)"
+-  tar cf /root/films.tar -C /root --exclude='*.rgb' res/films res/commit.txt $(cd /root && ls -d res/rec-*.txt res/pairs* res/changed* 2>/dev/null); put /root/films.tar "$FILMS"; rm -rf /root/films-prev; cp -al /root/res/films /root/films-prev
++  bash tools/gpu/films.sh lay "$(sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p' build.py)" "$FILMS" "$@"
+ else check & films "$@"; wait; tar cf /root/res.tar -C /root res; put /root/res.tar "$UP"; fi; say ALL_DONE
+diff --git a/tools/gpu/films.sh b/tools/gpu/films.sh
+new file mode 100644
+index 0000000..465f098
+--- /dev/null
++++ b/tools/gpu/films.sh
+@@ -0,0 +1,19 @@
++#!/bin/bash
++# films.sh · THE FILMS OF A BUILD ARE A JOB OF THEIR OWN (24 Dec 2026, MAIN's ask: build 202 was pushed at 21:32:32 and begun at 21:34:05, because the watcher was still filming 201). all.sh builds a push, checks it and sends it home; its films are then laid in the queue as job 02, on a copy of that very build and of
++# the tools it was pushed with, and the watcher looks up again at once: the next push is begun while they are made.
++#   films.sh lay <build> <PUT url for the films> <film[=from-to]> ...     (all.sh, the second a build has passed and is on its way home)
++#   films.sh make <build>                                                 (the queue)
++# A NEWER BUILD GOES FIRST: while one is being built and checked (/root/release.on) no page of these takes its next film; and once a newer one is live (/root/live.txt: the watcher reads tools/live.json with every push) the films not begun are let be: nobody would look at them. What was made of them goes home all the same,
++# so its address never waits.  THE PAIRS ARE LAID AGAINST THE LAST BUILD THAT WAS FILMED WHOLE (/root/films-prev, its number in /root/films-prev.of): a build half filmed is laid against nothing and never becomes the one the next is laid against.
++F=/root/film; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; N=$2; D=$F/$N; put() { curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file "$1" "$2"; }
++case "$1" in
++lay) U=$3; shift 3; mkdir -p $F /root/jobs; for d in $(ls $F | grep -E '^[0-9]+$' | sort -n | head -n -2); do rm -rf "$F/$d"; done      # (the last two stay: a job may still be at work on them)
++  rm -rf "$D"; mkdir -p "$D/res/films" "$D/enc"; cp -al /root/dist "$D/dist"; cp -r /root/enc/tools /root/enc/testlib.mjs /root/enc/package.json "$D/enc/"; ln -s /root/enc/node_modules "$D/enc/node_modules"; cp /root/res/commit.txt "$D/res/"; printf '%s\n' "$@" | tr ',' '\n' | grep . > "$D/res/films.todo"; wc -l < "$D/res/films.todo" > "$D/want"
++  (umask 077; echo "$U" > "$D/up"); printf '#!/bin/bash\nexec bash %s/enc/tools/gpu/films.sh make %s\n' "$D" "$N" > "/root/jobs/.02-films-$N.sh"; mv "/root/jobs/.02-films-$N.sh" "/root/jobs/02-films-$N.sh"; say "its $(cat "$D/want") films are in the queue";;
++make) cd "$D/enc" || exit 1; source tools/gpu/env.sh; export ENC_DIST=$D/dist OUTW=624 FILMS_OF=$N; P=""; for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs "$D/res/films" "@$D/res/films.todo" > "$D/res/rec-$i.txt" 2>&1 & P="$P $!"; done; wait $P; M=$(ls "$D"/res/films/*.json 2>/dev/null | wc -l); W=$(cat "$D/want"); PY=/root/mp/bin/python; cd "$D/res"
++  if [ "$M" -ge "$W" ]; then say "filmed whole: $M"; if [ -d /root/films-prev ] && [ -x $PY ]; then $PY -I "$D/enc/tools/gpu/changed.py" /root/films-prev "$D/res/films" "$D/res/changed" > changed.txt 2>&1; say "against build $(cat /root/films-prev.of 2>/dev/null || echo before): $(tail -n 1 changed.txt)"; MO=$(cat changed/moments.txt 2>/dev/null); grep -q 'not on one clock' changed.txt && MO="$MO $(grep -v '^#' "$D/enc/tools/gpu/pairs.txt")"
++      [ -n "$MO" ] && $PY -I "$D/enc/tools/gpu/pairs.py" "$D/res/pairs" "$N" /root/films-prev "$D/res/films" $MO > pairs.txt 2>&1; fi; say "pairs with it: $(ls pairs 2>/dev/null | wc -l)"
++  else echo "$M of $W films: $(grep -h 'let be\|FAILED' rec-*.txt | sort -u | head -3 | tr '\n' ' ')" > films.txt; say "NOT WHOLE: $(cat films.txt)"; fi
++  tar cf "$D/films.tar" -C "$D" --exclude='*.rgb' res/films res/commit.txt $(cd "$D" && ls -d res/films.txt res/rec-*.txt res/pairs* res/changed* 2>/dev/null); put "$D/films.tar" "$(cat "$D/up")"; rm -f "$D/films.tar"
++  if [ "$M" -ge "$W" ] && [ "$N" -gt "$(cat /root/films-prev.of 2>/dev/null || echo 0)" ]; then rm -rf /root/films-prev.new; cp -al "$D/res/films" /root/films-prev.new; rm -rf /root/films-prev; mv /root/films-prev.new /root/films-prev; echo "$N" > /root/films-prev.of; say "the next build is laid against $N"; fi; rm -rf "$D/dist"; say FILMS_DONE;;
++esac
+diff --git a/tools/gpu/rec.mjs b/tools/gpu/rec.mjs
+index d93ce46..5948377 100644
+--- a/tools/gpu/rec.mjs
++++ b/tools/gpu/rec.mjs
+@@ -23,7 +23,9 @@ const FILMS = `({ at: (x, z, r) => { yaw.position.set(x, EYE, z); yaw.rotation.y
+   if (k === 'mirrorB' || k === 'mirrorBx') { T = mirrorClockB(k === 'mirrorB' ? S0 : LX); return [FM.mirrorB(T, k !== 'mirrorB'), T]; } if (k === 'close') return [FM.close(CL55), CL55]; if (k === 'bridge') return [FM.bridge(BR55), BR55]; const L = /x$/.test(k) ? LX : /p$/.test(k) ? LP : S0; T = endClock(k[3], L); return [FILMSAPI.end(k[3], T, L), T]; } })`;
+ const run = (a) => new Promise((ok, no) => { const c = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] }); c.on('close', x => x ? no(new Error('ffmpeg ' + x)) : ok()); }), PRESS = [], PARTS = fs.mkdtempSync(path.join(fs.existsSync('/dev/shm') ? '/dev/shm' : OUT, 'enc-parts-')); let SEQ = 0; process.on('exit', () => fs.rmSync(PARTS, { recursive: true, force: true }));
+ const big = (d) => { let o = []; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) o = o.concat(big(f)); else if (/File System/.test(d) && fs.statSync(f).size > 1048576) o.push(f); } } catch { /* a folder just gone */ } return o; };      // (the page's private files that hold pictures)
+-const NEXT = !/^@/.test(WANT[0] || '') ? () => WANT.shift() : () => { const L = WANT[0].slice(1), K = L + '.lock'; for (;;) { try { fs.mkdirSync(K); break; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); } } try { const l = fs.readFileSync(L, 'utf8').split(/\s+/).filter(Boolean); if (!/^#/.test(l[0] || '')) l.unshift('#0'); NTH = +l.shift().slice(1); const w = l.shift(); fs.writeFileSync(L, ['#' + (NTH + 1), ...l].join('\n') + '\n'); return w; } finally { fs.rmdirSync(K); } };      // (taken off the list under a lock)
++/* (24 Dec 2026) A BUILD'S OWN FILMS GIVE WAY (tools/gpu/films.sh: FILMS_OF=<its number>): while a newer build is made and checked no next film is taken; once a newer one is live, the films not begun are let be */
++const OF = +(process.env.FILMS_OF || 0), LETBE = () => { if (!OF) return false; const making = () => { try { return Date.now() - fs.statSync('/root/release.on').mtimeMs < 8 * 60000; } catch { return false; } }; while (making()) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000); let v = 0; try { v = +fs.readFileSync('/root/live.txt', 'utf8'); } catch { /* none said yet */ } if (v > OF) log('build', v, 'is live: the films of', OF, 'not begun are let be'); return v > OF; };
++const NEXT = !/^@/.test(WANT[0] || '') ? () => WANT.shift() : () => { if (LETBE()) return undefined; const L = WANT[0].slice(1), K = L + '.lock'; for (;;) { try { fs.mkdirSync(K); break; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); } } try { const l = fs.readFileSync(L, 'utf8').split(/\s+/).filter(Boolean); if (!/^#/.test(l[0] || '')) l.unshift('#0'); NTH = +l.shift().slice(1); const w = l.shift(); fs.writeFileSync(L, ['#' + (NTH + 1), ...l].join('\n') + '\n'); return w; } finally { fs.rmdirSync(K); } };      // (taken off the list under a lock)
+ /* THE SAME BUILD FILMED TWICE IS THE SAME FILM (R228, 24 Dec 2026: a before-and-after pair must show only what a build changed). Whatever in a film's picture runs on the wall's time (a room's light, the city's lamps) looked a quarter brighter in one recording than in the next (mirrorB, 8 to 11.4 s): a film
+    now begins at ten minutes by the wall, the next of its list five minutes later (never back: the game's own stamps only go forward); its .json says which. CLOCK=<ms> another; CLOCK=0 the wall's own, as before. And the light on the people, eased over half a second, was still coming from the film drawn
+    before it on that page: two seconds before a film's first picture are drawn unseen (at its very beginning its first instant is held so long), the light sent to its place at once and the blur of a fall kept off until what it holds of the last film is thrown away (`set`). And a page that has drawn other films keeps what they left (a door, a lamp, the pose a body goes on from): the world and the story are put back first, everybody stands where play has them as that film begins, and a piece from a film's middle is stepped to its place from the film's own beginning. Beside each film every picture is kept small, never compressed (<film>.rgb): what changed.py reads */
+diff --git a/tools/gpu/watch.sh b/tools/gpu/watch.sh
+index b0e57b1..9b8f15e 100644
+--- a/tools/gpu/watch.sh
++++ b/tools/gpu/watch.sh
+@@ -1,11 +1,11 @@
+ #!/bin/bash
+ # watch.sh [branch] : A PUSH IS A BUILD (R228, 24 Dec 2026: "how else can it be improved further for even better efficiency and speed?"). One of these runs on the rented machine beside the queue (up.sh starts it): every 3 seconds it asks where the branch stands; a push that
+-# brings a NEW BUILD NUMBER (build.py's BUILD) is built, checked, sent home to the next free address in /root/u (r2, r3 ...: laid by tools/gpu/slots.py), then filmed (tools/gpu/films.txt), and the films sent to the address after it. tools/conveyor.py waits at home and puts it live.
++# brings a NEW BUILD NUMBER (build.py's BUILD) is built, checked and sent home to the next free address in /root/u (r2, r3 ...: laid by tools/gpu/slots.py); its films (tools/gpu/films.txt) are a job of the queue from then on (tools/gpu/films.sh), sent to the address after it, and this looks up again at once. tools/conveyor.py waits at home and puts it live.
+ # A build its check refused is made again at the next push, with the same number. Its words: /root/watch.log; a build's own: /root/done/build-<N>.log
+ B=${1:-claude/vigilant-maxwell-frsy11}; RAW=https://raw.githubusercontent.com/solsolcol/encounters; LAST=""; [ -f /root/watch.pid ] && [ "$(cat /root/watch.pid)" != $$ ] && kill -0 "$(cat /root/watch.pid)" 2>/dev/null && exit 0; echo $$ > /root/watch.pid; touch /root/built.txt; say() { echo "$(date -u +%H:%M:%S) $*" >> /root/watch.log; }
+ slot() { local u=$(ls /root/u/r* 2>/dev/null | sort -V | head -1); [ -n "$u" ] && cat "$u" && mv "$u" /root/u/used-$(basename "$u"); }
+ while true; do sleep 3; H=$(git ls-remote https://github.com/solsolcol/encounters "refs/heads/$B" 2>/dev/null | cut -f1); [ -z "$H" ] || [ "$H" = "$LAST" ] && continue
+-  N=$(curl -sSf "$RAW/$H/build.py" 2>/dev/null | sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p'); [ -z "$N" ] && continue; LAST=$H; grep -qx "$N" /root/built.txt && continue
++  N=$(curl -sSf "$RAW/$H/build.py" 2>/dev/null | sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p'); [ -z "$N" ] && continue; LAST=$H; V=$(curl -sSf "$RAW/$H/tools/live.json" 2>/dev/null | sed -n 's/.*"build": *"\([0-9]*\)".*/\1/p'); [ -n "$V" ] && echo "$V" > /root/live.txt; grep -qx "$N" /root/built.txt && continue
+   while [ "$(ls /root/u/r* 2>/dev/null | wc -l)" -lt 2 ]; do say "build $N waits: fewer than two addresses left (tools/gpu/slots.py)"; sleep 10; done
+   U1=$(slot); U2=$(slot); say "build $N ($H) begins"; mapfile -t F < <(curl -sSf "$RAW/$H/tools/gpu/films.txt" | grep -v '^#' | grep .)
+   rm -f /root/res/filmcheck.txt /root/res/build.txt      # (the last build's answers: build 201 was said to have passed on 200's, and had never begun: 24 Dec 2026)
+diff --git a/tools/ship.py b/tools/ship.py
+index 4566a02..2b103bc 100644
+--- a/tools/ship.py
++++ b/tools/ship.py
+@@ -19,6 +19,8 @@ fc = open(Q + '/filmcheck.txt').read()
+ if 'PASSED:' not in fc.split('\n')[-2] + fc.split('\n')[-3] or not os.path.exists(Q + '/pass.json') or 'NOT PASSED' in fc: w = [l if ' NEW ' in l else 'NEW ' + l.strip() for l in fc.split('\n') if re.search(r' NEW |PASSED|PAGEERROR|NO SUCH TAKE|DID NOT FINISH', l)]; lost = [l for l in w if re.search(r'NEW +words ', l)]; say('NOT SENT: ' + ('a mend looks for words that are not there (tools/filmcheck/words.mjs)' if lost and len(lost) == len(w) - 1 else 'the motion check did not pass')); print('\n'.join(w)); sys.exit(2)
+ L = open(Q + '/lates.txt').read() if os.path.exists(Q + '/lates.txt') else ''
+ if L and 'LATES_EXIT 0' not in L: say('NOT SENT: a face goes against its own line (tools/face/lates.mjs)'); print('\n'.join('NEW ' + l for l in L.split('\n') if l and not l.startswith('ok'))); sys.exit(2)      # (every feeling, blink, look and lip of every spoken line, held to the line's own clock)
++K = open(Q + '/askscan.txt').read() if os.path.exists(Q + '/askscan.txt') else ''
++if K and 'ASKSCAN_EXIT 0' not in K: say('NOT SENT: something is asked for that is not there (tools/askscan.mjs; what is understood goes into its KNOWN list with its reason)'); print('\n'.join('NEW ' + l for l in K.split('\n') if l.startswith('  '))); sys.exit(2)      # (28 sounds of the finale played nothing on the live site for a day with every check green)
+ REF = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD'; WORDS = opt('say') or re.sub(r'^v[\d.]+: *(build \d+: *)?', '', run('git', '-C', R, 'log', '-1', '--format=%s', REF).stdout.strip())      # (no --say: the commit's own first line)
+ GONE = opt('gone') or ','.join(x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', run('git', '-C', R, 'log', '-1', '--format=%B', REF).stdout) for x in l.split(','))      # (what a build takes away on purpose is named in its commit: a line "Gone, meant: a, b")
+ N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)

@@ -1,0 +1,14 @@
+#!/bin/bash
+# checks.sh <url of over.tgz> <PUT url for the results> [film ranges ...] : EVERY CHECK OF A BUILD ON THE RENTED CARD'S MACHINE, in one hand-over (R211, 24 Dec 2026: "Are you running all the checks on the gpu?").
+# The live build is there already (box.sh); over.tgz is what the new one changes. The motion check on four pages at once, then the films by the card, then the faces measured; everything sent home as one file.
+cd /workspace; export PATH=/workspace/node/bin:$PATH; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }
+until grep -q BOX_READY /workspace/box.log; do sleep 1; done; say box ready; rm -rf /root/res; mkdir -p /root/res/films /root/res/npz
+# (the live build fetched afresh, twenty-four files at a time: 10 seconds; copied from /workspace, which is a network's disk, it took a minute and a half)
+[ -d /root/site ] || { mkdir -p /root/site; xargs -P 24 -I{} sh -c 'mkdir -p "/root/site/$(dirname "{}")"; curl -sSf --retry 3 -o "/root/site/{}" "https://masterz-encounters-game.netlify.app/{}"' < /workspace/list.txt; }
+[ -d /root/enc ] || cp -r enc /root/enc; cd /root/enc; git checkout -q -- .; git sparse-checkout add tools/face/look; git pull -q || { echo "THE PROJECT DID NOT UPDATE"; exit 1; }; say the live build is here
+until curl -sSf -o /root/over.tgz "$1" 2>/dev/null; do sleep 2; done; tar xzf /root/over.tgz -C /root/site && ls /root/site/assets | grep -c . ; K=$(tar tzf /root/over.tgz | grep '^assets/e5c5\.' | sed 's#assets/##'); [ -n "$K" ] && find /root/site/assets -name 'e5c5.*.js' ! -name "$K" -delete; say the build is laid: $(ls /root/site/assets/e5c5.*.js)
+export CHROMIUM_PATH=$(cat /workspace/chrome.path) ENC_DIST=/root/site; UP="$2"; shift 2
+(PAGES=4 QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; echo "check $(tail -n 2 /root/res/filmcheck.txt | head -1)") &
+CK=$!; [ -x /root/mp/bin/python ] || (python3 -m venv /root/mp && /root/mp/bin/pip -q install mediapipe opencv-python-headless scipy numpy pillow; mkdir -p /home/user/mpmodels; curl -sSf -o /home/user/mpmodels/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) > /root/mp.log 2>&1 &
+source /root/enc/tools/gpu/env.sh; export OUTW=624; if [ $# -gt 0 ]; then n=0; for r in "$@"; do echo "$r"; done | xargs -P 2 -L 1 sh -c 'node tools/gpu/rec.mjs /root/res/films $(echo "$0" | tr "," " ") > /root/res/rec-$$.txt 2>&1'; fi; say filmed
+wait; say checked; tar cf /root/res.tar -C /root res; say "results $(du -m /root/res.tar | cut -f1) MB"; curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " %{http_code}" --upload-file /root/res.tar "$UP"; echo; say CHECKS_DONE

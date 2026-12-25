@@ -1,0 +1,43 @@
+--- a/src/chapters/ch2.js
++++ b/src/chapters/ch2.js
+@@ -189,6 +189,9 @@
+     const floorTex = makeTerrazzo(cnv);
+     const matFloor = new THREE.MeshStandardMaterial({
+       map: floorTex, roughness: 0.62, metalness: 0.02 });
++    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
++       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
++    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
+ 
+     const matWood = new THREE.MeshStandardMaterial({ color: 0x53381f, roughness: 0.72, metalness: 0.03 });
+     const matWoodDark = new THREE.MeshStandardMaterial({ color: 0x2e1f13, roughness: 0.8, metalness: 0.03 });
+@@ -206,7 +209,7 @@
+     scene.add(world);
+ 
+     /* ---------------------------------------------------------- the shell */
+-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(R.x * 2, R.z * 2), matFloor);
++    const floor = new THREE.Mesh(laid(R.x * 2, R.z * 2), matFloor);
+     floor.rotation.x = -Math.PI / 2;
+     floor.receiveShadow = true;
+     world.add(floor);
+@@ -640,7 +643,7 @@
+     const hz1 = HALL.z1;                        // the inner face of its far wall
+     const hallW = HALL.x1 - HALL.x0, hallMidX = (HALL.x0 + HALL.x1) / 2;
+ 
+-    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(hallW, HALL.d + 0.1), matFloor);
++    const hallFloor = new THREE.Mesh(laid(hallW, HALL.d + 0.1), matFloor);
+     hallFloor.rotation.x = -Math.PI / 2;
+     hallFloor.position.set(hallMidX, 0.004, (hz0 + hz1) / 2);
+     hallFloor.receiveShadow = true;
+@@ -1604,10 +1607,10 @@
+ 
+   // Terrazzo: the speckled floor every flat of this age has.
+   function makeTerrazzo(cnv) {
+-    const s = 256, [c, ctx] = cnv(s);
++    const s = 512, [c, ctx] = cnv(s);
+     ctx.fillStyle = '#6f7178'; ctx.fillRect(0, 0, s, s);
+     const chips = ['#9aa0a6', '#c9c4bb', '#4e5157', '#b8ada0', '#7d8a94'];
+-    for (let i = 0; i < 900; i++) {
++    for (let i = 0; i < 3600; i++) {
+       ctx.fillStyle = chips[(Math.random() * chips.length) | 0];
+       ctx.globalAlpha = 0.5 + Math.random() * 0.5;
+       const r = 1 + Math.random() * 3.4;

@@ -1,0 +1,48 @@
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -639,12 +639,16 @@
+     const birds = [];
+     {
+       const bm = new THREE.MeshBasicMaterial({ color: 0x2a2a2a, side: THREE.DoubleSide });
+-      const wing = new THREE.PlaneGeometry(0.34, 0.12); wing.translate(0.17, 0, 0);
++      /* (v35.0) a wing lies flat, broad at the shoulder, swept back to a point, and beats UP AND DOWN: the plain strip was turned flat on the mesh and beaten about its
++         own face, so the two swung fore and aft like scissors and stood on the lens as bent black sticks. A slim body and a tail between them. */
++      const flat = (pts) => { const v = []; for (let i = 1; i < pts.length - 1; i++) for (const q of [pts[0], pts[i], pts[i + 1]]) v.push(q[0], q[2] || 0, q[1]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return g; };
++      const wing = flat([[0.02, 0.07], [0.02, -0.07], [0.17, -0.06], [0.30, -0.10], [0.40, -0.17], [0.31, -0.01], [0.17, 0.075]]);
++      const trunk = flat([[0, 0.21], [-0.022, 0.15], [-0.035, 0.05], [-0.030, -0.06], [-0.045, -0.24], [0.045, -0.24], [0.030, -0.06], [0.035, 0.05], [0.022, 0.15]]);
+       for (let i = 0; i < 5; i++) {
+         const g = new THREE.Group();
+         const l = new THREE.Mesh(wing, bm), r = new THREE.Mesh(wing, bm);
+-        l.rotation.x = r.rotation.x = -Math.PI / 2; r.scale.x = -1;
+-        g.add(l, r); world.add(g);
++        r.scale.x = -1;
++        g.add(l, r, new THREE.Mesh(trunk, bm)); world.add(g);
+         birds.push({ g, l, r, cx: -6 + hash(i, 61) * 18, cz: -4 + hash(i, 67) * 10,
+                      rad: 9 + hash(i, 71) * 9, y: 16 + hash(i, 73) * 10,
+                      sp: (0.16 + hash(i, 79) * 0.1) * (i % 2 ? 1 : -1), ph: hash(i, 83) * 6.3 });
+@@ -855,6 +859,17 @@
+         r.acts.Walking.setEffectiveTimeScale(WALK.spd / 1.39);
+       }
+     }
++    /* (v35.0) A SHADOW GOES WITH THE MAN WHO CASTS IT. The shadow maps are drawn on demand (v15.0, when nothing that casts one moved), and nobody asked for them as these men walk: on a desktop the encik strolled off
++       and his stood where he had been, 2.7 m behind him in every ending, and the two who pace the apron left theirs 5.5 m behind in the opening. Whenever one who stands has moved, comes or goes, they are drawn again;
++       for the two who pace, only while a film has them in its picture. A phone draws no shadow map and never comes here. */
++    const SHADES = [encik, storeman, corporal, extras[0], ...pushers, ...walkers.map(w => w.rig)].filter(Boolean).map(r => ({ r, pace: walkers.some(w => w.rig === r), x: 99, z: 99 })), _shV = new THREE.Vector3();
++    function shadesGo(film) {
++      for (const a of SHADES) {
++        const g = a.r.group, x = g.visible ? g.position.x : 99, z = g.visible ? g.position.z : 99; if (Math.abs(x - a.x) + Math.abs(z - a.z) < 0.02) continue;
++        if (a.pace) { if (!film || !g.visible) continue; g.getWorldPosition(_shV).project(camera); if (_shV.z > 1 || Math.abs(_shV.x) > 1.15 || Math.abs(_shV.y) > 2) continue; }
++        a.x = x; a.z = z; redoShadows();
++      }
++    }
+     function walkReset() {
+       for (const w of walkers) {
+         w.x = 1.2; w.dir = 1; w.t = 0;
+@@ -1214,6 +1229,7 @@
+       const wdt = lastMix ? Math.min(0.5, nowW - lastMix) : 0;
+       lastMix = nowW;
+       walkTick(dt);                                   // the same dt the walkers' mixers were given
++      if (!LOW) shadesGo(getState() === 'cine');
+       updateWorldLife(t);
+       mixBeds(wdt);
+       /* a card or a scene arriving mid-turn must not leave him stepping on

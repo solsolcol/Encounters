@@ -1,0 +1,33 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-25T06:41:50.496Z",
+ "sha1": "1c9b9ce5ee575e18633aed3cd5ee109f50caf650",
+ "who": {"fbosling":[-10.911,-151.241],"fbosling 10":[0.472,7.596],"fbosling 11":[3.115,1.494],"fbosling 12":[3.828,4.949],"fbosling 13":[7.893,-110.181],"fbosling 14":[7.933,-112.918],"fbosling 15":[8.564,-109.597],"fbosling 16":[8.603,-112.334],"fbosling 17":[9.273,-111.75],"fbosling 18":[9.943,-111.165],"fbosling 2":[-9.655,-151.753],"fbosling 3":[-9.408,-153.162],"fbosling 4":[-8.199,-153.811],"fbosling 5":[-7.894,-155.185],"fbosling 6":[-6.256,-154.128],"fbosling 7":[-3.646,4.897],"fbosling 8":[-2.745,1.002],"fbosling 9":[0.009,-29.893],"her":[7.003,10.402]},
+ "faults": [
+  {"film":"endB","kind":"lens","who":"the camera","t0":3.47,"t1":3.53,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+  {"film":"endB","kind":"lens","who":"the camera","t0":4.13,"t1":4.2,"n":3,"worst":11.49,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+  {"film":"endB","kind":"still","who":"his own eyes","t0":4.2,"t1":11.4,"n":37,"worst":7.3,"note":"seconds without a breath","seen":37,"take":""},
+  {"film":"endA","kind":"lens","who":"the camera","t0":0.3,"t1":1.37,"n":33,"worst":34.78,"note":"its look, degrees/s changed in a frame","seen":33,"take":""},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":1.37,"t1":11.57,"n":52,"worst":10.33,"note":"seconds without a breath","seen":52,"take":""},
+  {"film":"endA","kind":"snap","who":"fbosling 9","t0":0.67,"t1":1.9,"n":12,"worst":70.77,"note":"head","seen":9,"take":"Running"},
+  {"film":"endA","kind":"snap","who":"fbosling 9","t0":0.67,"t1":1.7,"n":8,"worst":33.84,"note":"hips","seen":5,"take":"Running"},
+  {"film":"endA","kind":"pace","who":"fbosling 9","t0":1.6,"t1":2.23,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
+  {"film":"endD","kind":"lens","who":"the camera","t0":5.67,"t1":7,"n":41,"worst":21.34,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":0.8,"t1":5.6,"n":25,"worst":4.8,"note":"seconds without a breath","seen":25,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":7,"t1":12,"n":26,"worst":5,"note":"seconds without a breath","seen":26,"take":""},
+  {"film":"endD","kind":"snap","who":"fbosling 9","t0":6,"t1":7.27,"n":13,"worst":70.77,"note":"head","seen":7,"take":"Running"},
+  {"film":"endD","kind":"snap","who":"fbosling 9","t0":6.03,"t1":7.07,"n":8,"worst":33.84,"note":"hips","seen":4,"take":"Running"},
+  {"film":"endD","kind":"pace","who":"fbosling 9","t0":6.93,"t1":7.57,"n":20,"worst":3.29,"note":"m/s, faster than their own walk","seen":20,"take":"Running"},
+  {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":1.2,"n":34,"worst":14.7,"note":"its look, degrees/s changed in a frame","seen":34,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":1.2,"t1":15,"n":70,"worst":13.8,"note":"seconds without a breath","seen":70,"take":""},
+  {"film":"endC","kind":"slide","who":"his own eyes","t0":18.23,"t1":18.63,"n":3,"worst":0.76,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+  {"film":"endC","kind":"snap","who":"fbosling 8","t0":18.9,"t1":18.93,"n":2,"worst":41.45,"note":"head","seen":2,"take":"Talk_with_Left_Hand_Raised"},
+  {"film":"endC","kind":"snap","who":"fbosling 8","t0":18.9,"t1":18.93,"n":2,"worst":24.3,"note":"hips","seen":2,"take":"Talk_with_Left_Hand_Raised"},
+  {"film":"endC","kind":"snap","who":"fbosling 8","t0":5,"t1":5,"n":1,"worst":51.91,"note":"handL","seen":1,"take":"Talk_with_Left_Hand_Raised"},
+  {"film":"endC","kind":"snap","who":"fbosling 8","t0":18.9,"t1":18.93,"n":2,"worst":177.33,"note":"handL","seen":2,"take":"Talk_with_Left_Hand_Raised"},
+  {"film":"endC","kind":"snap","who":"fbosling 8","t0":18.9,"t1":18.9,"n":1,"worst":11.1,"note":"degrees its head goes round in one picture","seen":1,"take":"Talk_with_Left_Hand_Raised"},
+  {"film":"intro","kind":"still","who":"his own eyes","t0":46.39,"t1":48.39,"n":11,"worst":2.1,"note":"seconds without a breath","seen":11,"take":""},
+  {"film":"intro","kind":"slide","who":"his own eyes","t0":38.32,"t1":41.52,"n":17,"worst":2.08,"note":"m/s over the ground and no step in it","seen":17,"take":""},
+  {"film":"intro","kind":"pace","who":"his own eyes","t0":38.52,"t1":41.12,"n":14,"worst":2.08,"note":"m/s, faster than he walks","seen":14,"take":""}
+ ]
+}

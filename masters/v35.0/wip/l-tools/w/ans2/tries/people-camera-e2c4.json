@@ -1,0 +1,250 @@
+{
+ "chapter": "e2c4",
+ "asset": "e2c4.8c5230cdfa.js",
+ "sha1": "9242d5afa74fc4c236fe6de8e6270c6e671d929f",
+ "at": "2026-12-25T01:53:43.597Z",
+ "films": {
+  "intro": {
+   "secs": 35.2,
+   "frames": 1002,
+   "cuts": [],
+   "read": {
+    "fbosling": 270,
+    "fbosling 2": 254
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 24.24,
+     "t1": 24.24,
+     "n": 1,
+     "worst": 20.49,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 3.57,
+     "t1": 3.97,
+     "n": 3,
+     "worst": 0.55,
+     "note": "m/s over the ground and no step in it",
+     "seen": 3,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 21.6,
+   "frames": 642,
+   "cuts": [],
+   "read": {
+    "fbosling 2": 253
+   },
+   "faults": []
+  },
+  "endB": {
+   "secs": 17.9,
+   "frames": 525,
+   "cuts": [],
+   "read": {
+    "fbosling": 102,
+    "fbosling 2": 127
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 0.67,
+     "n": 18,
+     "worst": 0.62,
+     "note": "its way, m/s changed in a frame",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 1.43,
+     "t1": 2.07,
+     "n": 20,
+     "worst": 1.09,
+     "note": "its way, m/s changed in a frame",
+     "seen": 20,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 2.03,
+     "t1": 2.03,
+     "n": 1,
+     "worst": 10.02,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 1.03,
+     "t1": 2.43,
+     "n": 8,
+     "worst": 9.28,
+     "note": "m/s, faster than he walks",
+     "seen": 8,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 5.63,
+     "t1": 5.83,
+     "n": 2,
+     "worst": 1.91,
+     "note": "m/s, faster than he walks",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 18.4,
+   "frames": 549,
+   "cuts": [
+    0.1,
+    0.133,
+    0.167,
+    0.2,
+    0.233,
+    0.267,
+    0.3,
+    0.333,
+    0.367,
+    0.4,
+    0.433,
+    0.467,
+    0.5,
+    0.533
+   ],
+   "read": {
+    "fbosling": 18
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.6,
+     "t1": 0.67,
+     "n": 3,
+     "worst": 4.52,
+     "note": "its way, m/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 10.23,
+     "t1": 11.43,
+     "n": 37,
+     "worst": 29.65,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 37,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 13.43,
+     "t1": 13.47,
+     "n": 2,
+     "worst": 35.17,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 13,
+   "frames": 381,
+   "cuts": [
+    0.633
+   ],
+   "read": {
+    "fbosling": 20,
+    "fbosling 2": 18
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.7,
+     "t1": 2,
+     "n": 40,
+     "worst": 39.84,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 40,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 1.23,
+     "t1": 7.5,
+     "n": 39,
+     "worst": 0.81,
+     "note": "its way, m/s changed in a frame",
+     "seen": 39,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 7.03,
+     "t1": 8.53,
+     "n": 39,
+     "worst": 105.66,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 39,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 8.37,
+     "t1": 8.73,
+     "n": 5,
+     "worst": 1.11,
+     "note": "its way, m/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 14,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

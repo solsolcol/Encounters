@@ -1,0 +1,58 @@
+{
+ "pair01": {
+  "screen": "phone",
+  "ending": "C",
+  "at": 155.0,
+  "A": "was",
+  "B": "new",
+  "control": false
+ },
+ "pair02": {
+  "screen": "desktop",
+  "ending": "C",
+  "at": 155.0,
+  "A": "new",
+  "B": "was",
+  "control": false
+ },
+ "pair03": {
+  "screen": "desktop",
+  "ending": "C",
+  "at": 150.0,
+  "A": "new",
+  "B": "new",
+  "control": true
+ },
+ "pair04": {
+  "screen": "phone",
+  "ending": "C",
+  "at": 147.5,
+  "A": "new",
+  "B": "was",
+  "control": false
+ },
+ "pair05": {
+  "screen": "phone",
+  "ending": "C",
+  "at": 150.0,
+  "A": "new",
+  "B": "was",
+  "control": false
+ },
+ "pair06": {
+  "screen": "desktop",
+  "ending": "C",
+  "at": 147.5,
+  "A": "was",
+  "B": "new",
+  "control": false
+ },
+ "pair07": {
+  "screen": "desktop",
+  "ending": "C",
+  "at": 152.5,
+  "A": "new",
+  "B": "was",
+  "control": false
+ }
+}

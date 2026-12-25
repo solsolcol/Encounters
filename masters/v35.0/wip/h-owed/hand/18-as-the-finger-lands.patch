@@ -1,0 +1,46 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -18364,14 +18364,14 @@
+   if (e.target.closest?.('.ivZoom, .ivPane')) return;
+   const el = e.target.closest?.('.slot'); if (!el) return;
+   const kind = el.dataset.kind, key = el.dataset.key;
+-  ptr = { kind, key, x: e.clientX, y: e.clientY, moved: false, hadHeld: !!inv.held, el, finger: e.pointerType !== 'mouse' };
++  ptr = { kind, key, x: e.clientX, y: e.clientY, moved: false, hadHeld: !!inv.held, box: e.pointerType === 'mouse' ? null : invScroller(el) };
+   invRun++;                                        // (rows still running on from the last push stop under the finger)
+   if (!inv.held && slotGet(kind, key)) invInfoPaint(slotGet(kind, key));
+   inv.sel = { kind, key };
+   /* held still a quarter of a second where the rows scroll, the thing is in his hand, wherever the finger goes next */
+   const p = ptr;
+-  if (p.finger && !inv.held && slotGet(kind, key)) setTimeout(() => {
+-    if (ptr !== p || p.moved || p.pan || inv.held || !inv.open || !invScroller(p.el)) return;
++  if (p.box && !inv.held && slotGet(kind, key)) setTimeout(() => {
++    if (ptr !== p || p.moved || p.pan || inv.held || !inv.open) return;
+     p.hold = true; invLift(kind, key); invPointerMove({ clientX: p.lx ?? p.x, clientY: p.ly ?? p.y });
+   }, 250);
+ }
+@@ -18380,7 +18380,9 @@
+    air, lifted, until the next tap. So a box that holds a thing keeps its finger (shell.html, touch-action), and where the
+    rows really have more than they show it is told here which was meant, by the finger's first 12 px: more up or down than
+    sideways, the rows go with it and nothing is lifted; anything else, or a press held still a quarter of a second, lifts
+-   the thing. Where there is nothing to scroll every drag lifts, as it always meant to */
++   the thing. Where there is nothing to scroll every drag lifts, as it always meant to. ASKED AS THE FINGER LANDS: on a
++   short page (384 x 650) the first press opens the thing's words, and only that hides the rows: a drag that begins in a bag
++   whose rows are all in sight is a drag, straight up onto the figure too */
+ function invScroller(el) { for (let b = el && el.parentElement; b && b !== invEl(); b = b.parentElement) if (b.scrollHeight > b.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(b).overflowY)) return b; return null; }
+ let invRun = 0;
+ function invRunOn(q) {                             // let go in the middle of a push, the rows run on a little
+@@ -18392,10 +18394,10 @@
+   if (ptr) {
+     ptr.lx = e.clientX; ptr.ly = e.clientY; const q = ptr.pan, now = performance.now();
+     if (q) { q.box.scrollTop = q.top + q.y - e.clientY; if (now > q.at) { q.v = 0.5 * q.v + 0.5 * (q.ly - e.clientY) / (now - q.at); q.at = now; q.ly = e.clientY; } return; }
+-    if (ptr.finger && !ptr.moved && !ptr.hold && slotGet(ptr.kind, ptr.key)) {
+-      const box = ptr.box === undefined ? (ptr.box = invScroller(ptr.el)) : ptr.box, dx = Math.abs(e.clientX - ptr.x), dy = Math.abs(e.clientY - ptr.y);
+-      if (box && Math.hypot(dx, dy) < 12) return;  // not told yet which it is
+-      if (box && dy > dx) { ptr.pan = { box, top: box.scrollTop, y: e.clientY, ly: e.clientY, at: now, v: 0 }; return; }
++    if (ptr.box && !ptr.moved && !ptr.hold && slotGet(ptr.kind, ptr.key)) {
++      const box = ptr.box, dx = Math.abs(e.clientX - ptr.x), dy = Math.abs(e.clientY - ptr.y);
++      if (Math.hypot(dx, dy) < 12) return;         // not told yet which it is
++      if (dy > dx) { ptr.pan = { box, top: box.scrollTop, y: e.clientY, ly: e.clientY, at: now, v: 0 }; return; }
+     }
+   }
+   if (inv.held) {                      // the ghost follows finger or cursor

@@ -1,0 +1,458 @@
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -210,7 +210,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -427,7 +427,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+--- a/src/lightseeds.json
++++ b/src/lightseeds.json
+@@ -63,11 +63,9 @@
+   "2,6,0,0,1,0,0,0"
+  ],
+  "e5c5": [
+-  "2,0,0,0,1,0,0,0",
+-  "0,0,0,0,0,0,0,0"
++  "2,0,0,0,1,0,0,0"
+  ],
+  "e5c5:low": [
+-  "2,0,0,0,1,0,0,0",
+-  "0,0,0,0,0,0,0,0"
++  "2,0,0,0,1,0,0,0"
+  ]
+ }
+\ No newline at end of file
+--- a/src/main.js
++++ b/src/main.js
+@@ -55,8 +55,33 @@
+     }, () => { meshoptWorkers = 'failed'; try { MeshoptDecoder.useWorkers(0); } catch {} });
+   } catch { meshoptWorkers = 'failed'; }
+ }
++/* v34.0 · A MODEL'S FILE READ WHERE IT LIES (24 Dec 2026, the wait before the finale's opening measured: 67 MB of models copied over again and again on the page's own time, 4 of its 51 seconds at a mid phone's speed). three cuts a file's whole body out as a
++   copy, cuts each picture out of that copy, hands it to the browser as a Blob (another copy), fetches the Blob back and has it unpacked. On the hosted build:
++     - the body is the file itself: its table of contents is read here and every place in it moved by where the body begins, so three reads the very same bytes with nothing copied;
++     - a picture's bytes go straight to a worker, which unpacks them and hands the picture back whole: the same decoder, the same options, the same pixels, off the page. Only where the page's own check of the browser's pictures (THE PICTURES A BROWSER DIMS,
++       below) found nothing to mend and the worker's answer to the same check was as true; anywhere else, and where a worker fails, each goes the way it always went.
++   The single-file build reads its files as it always did. `?opt=glbWhole:0`, `?opt=picOff:0` */
++const GLBW = new WeakMap();      // a file's table of contents, moved: the file
++function glbWhole(data) {
++  if (!HOSTED || !OPT.glbWhole || !(data instanceof ArrayBuffer) || data.byteLength < 28) return null;
++  const dv = new DataView(data); if (dv.getUint32(0, true) !== 0x46546C67 || dv.getUint32(4, true) !== 2 || dv.getUint32(8, true) > data.byteLength) return null;
++  const end = dv.getUint32(8, true); let at = 12, json = null, bin = -1;
++  while (at + 8 <= end) { const n = dv.getUint32(at, true), t = dv.getUint32(at + 4, true); if (at + 8 + n > end) return null; if (t === 0x4E4F534A && !json) json = JSON.parse(new TextDecoder().decode(new Uint8Array(data, at + 8, n))); else if (t === 0x004E4942 && bin < 0) bin = at + 8; at += 8 + n; }
++  if (!json || bin < 0 || !json.buffers || !json.buffers[0] || json.buffers[0].uri !== undefined) return null;
++  for (const v of json.bufferViews || []) { if (v.buffer === 0) v.byteOffset = (v.byteOffset || 0) + bin; for (const k in v.extensions || {}) { const e = v.extensions[k]; if (e && e.buffer === 0) e.byteOffset = (e.byteOffset || 0) + bin; } }
++  GLBW.set(json, data); return json;
++}
++const glbWholePlugin = (parser) => ({ name: 'MZ_whole', _markDefs() {
++  const json = parser.json, data = GLBW.get(json); if (!data) return; parser.extensions.KHR_binary_glTF = { name: 'KHR_binary_glTF', body: data };
++  if (!OPT.picOff) return; const own = parser.loadImageSource;
++  parser.loadImageSource = function (i, loader) {
++    const d = json.images[i], v = d && d.bufferView !== undefined ? json.bufferViews[d.bufferView] : null;
++    if (!v || v.buffer !== 0 || v.extensions || this.sourceCache[i] !== undefined || !loader || loader.isImageBitmapLoader !== true) return own.call(this, i, loader);
++    const p = picOff(data, v.byteOffset, v.byteLength, d.mimeType, Object.assign({}, loader.options, { colorSpaceConversion: 'none' })).then(b => { const t = new THREE.Texture(b); t.needsUpdate = true; if (d.extras && typeof d.extras === 'object') Object.assign(t.userData, d.extras); t.userData.mimeType = d.mimeType; return t; });
++    p.catch(e => console.error("THREE.GLTFLoader: Couldn't load texture", String(e && e.message || e))); return this.sourceCache[i] = p; };
++} });
+ class GLTFLoaderMO extends GLTFLoader {
+-  constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); }
++  constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
+   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world
+      is not shown while one is in flight, and a probe can read what landed
+      when. The chapter's own onLoad runs first — it is what puts the model in
+@@ -87,7 +112,7 @@
+       } finally { r.cbMs = Math.round(performance.now() - c0); loadEnd(r); }
+     };
+     try {
+-      return super.parse(data, path, g => { try { picsParsed(g); } catch {} done(onLoad, g); }, e => done(onError, e, true));
++      return super.parse(glbWhole(data) || data, path, g => { try { picsParsed(g); } catch {} done(onLoad, g); }, e => done(onError, e, true));
+     } catch (e) {
+       /* v14.16: three's parse can throw SYNCHRONOUSLY (a GLB whose JSON
+          chunk does not parse is not inside its try) and then calls neither
+@@ -246,10 +271,7 @@
+ /* v14.15: tested once the page has settled — at module time the main thread
+    is busy starting the game and the answer cannot be read in time — and the
+    single-file build keeps the main-thread decode */
+-if (HOSTED) {
+-  const t = () => meshoptWorkerTest();
+-  if (window.requestIdleCallback) requestIdleCallback(t, { timeout: 5000 }); else setTimeout(t, 1500);
+-}
++if (HOSTED) meshoptWorkerTest();      // (24 Dec 2026: at once. It waited for the page to be idle, and the first files, a second's work at a mid phone's speed, were unpacked by the page itself meanwhile; asked now, the workers start while the page builds, and their answer is the first thing it reads after)
+ const EMBED = {
+   hands: '__HANDS_B64__', ghost: '__GHOST_B64__', hdb: '__HDB_B64__',
+   logo: '__LOGO_B64__', music: '__MUSIC_B64__', voice: '__VOICE_B64__',
+@@ -767,6 +789,7 @@
+      cutting them out of the file only when a loader does not expose them. */
+   const parser = gltf && gltf.parser;
+   let json = parser && parser.json, bin = null;
++  if (json && !json.materials) return;      // (24 Dec 2026: a file of plain numbers, no material in it: it went on to the copy below, whole, to find no picture there)
+   if (json && json.materials && parser.associations) {
+     let need = false;
+     for (const [obj, assoc] of parser.associations) {
+@@ -1340,7 +1363,7 @@
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1451,22 +1474,23 @@
+     return o;
+   });
+ }
+-const PICW_SRC = 'self.onmessage=function(e){var d=e.data;createImageBitmap.apply(self,d.a).then(function(b){' +
+-  'if(!d.dim){self.postMessage({i:d.i,b:b},[b]);return;}' +   // (?picsim=dimall: his phone's 0.7 here too)
++const PICW_SRC = 'self.onmessage=function(e){var d=e.data;if(d.u)d.a[0]=new Blob([d.u],{type:d.t});createImageBitmap.apply(self,d.a).then(function(b){' +
++  'if(!d.dim){self.postMessage({i:d.i,b:b,k:d.k?d.a[0]:null},[b]);return;}' +   // (?picsim=dimall: his phone's 0.7 here too)
+   'var c=new OffscreenCanvas(b.width,b.height),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(b,0,0);b.close();' +
+   'var im=g.getImageData(0,0,c.width,c.height),a=im.data;for(var i=0;i<a.length;i+=4){a[i]=Math.round(a[i]*.7);a[i+1]=Math.round(a[i+1]*.7);a[i+2]=Math.round(a[i+2]*.7);}' +
+   'return createImageBitmap(im,{premultiplyAlpha:"none",colorSpaceConversion:"none"}).then(function(x){self.postMessage({i:d.i,b:x},[x]);});' +
+   '}).catch(function(x){self.postMessage({i:d.i,e:String(x&&x.message||x)});});};';
+-function picrWorkerDecode(args) {
++function picrWorkerDecode(args, raw = null) {      // (raw: { u: a picture's bytes, handed over whole, t: its kind, k: hand the Blob made of them back too })
+   return new Promise((res, rej) => {
+     if (!PICR.worker) {
+       PICR.url = URL.createObjectURL(new Blob([PICW_SRC], { type: 'text/javascript' }));
+       const w = PICR.worker = new Worker(PICR.url);
+       const free = () => { if (PICR.url) { URL.revokeObjectURL(PICR.url); PICR.url = ''; } };
+-      w.onmessage = (e) => { free(); const d = e.data, p = PICR.wait.get(d.i); if (!p) return; PICR.wait.delete(d.i); if (d.b) p.res(d.b); else p.rej(new Error(d.e || 'decode failed')); };
++      w.onmessage = (e) => { free(); const d = e.data, p = PICR.wait.get(d.i); if (!p) return; PICR.wait.delete(d.i); if (d.b) p.res(p.raw ? d : d.b); else p.rej(new Error(d.e || 'decode failed')); };
+       w.onerror = (e) => { free(); if (e && e.preventDefault) e.preventDefault(); for (const p of PICR.wait.values()) p.rej(new Error('the worker failed')); PICR.wait.clear(); };
+     }
+-    const i = ++PICR.seq; PICR.wait.set(i, { res, rej });
++    const i = ++PICR.seq; PICR.wait.set(i, { res, rej, raw: !!raw });
++    if (raw) PICR.worker.postMessage({ i, a: args, u: raw.u, t: raw.t, k: raw.k, dim: false }, [raw.u]); else
+     PICR.worker.postMessage({ i, a: args, dim: PICR.sim === 'dimall' });
+   });
+ }
+@@ -1490,7 +1514,9 @@
+       const { png, truth } = picrPng(), blob = new Blob([png], { type: 'image/png' }), OP = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+       const read = async (p) => { const b = await p; try { return picrRead(picrGL(), b); } finally { try { b.close(); } catch {} } };
+       const px0 = await read(picrNative(blob, OP)), m0 = PICR.m.native = picrMeasure(px0, truth);
+-      if (m0.max <= 8 && m0.mean <= 1.5) return;   // (as written, give or take a privacy browser's noise: the path it always took)
++      if (m0.max <= 8 && m0.mean <= 1.5) {   // (as written, give or take a privacy browser's noise: the path it always took)
++        if (HOSTED && OPT.picOff && OPT.glbWhole && !PICR.sim) try { const m1 = PICR.m.off = picrMeasure(await read(picrIn(picrWorkerDecode([blob, OP]), 4000)), truth); PICR.off = m1.max <= m0.max && m1.mean <= m0.mean; } catch (e) { PICR.m.off = String(e && e.message || e); }      // (v34.0: and a worker's as true: a model's pictures are unpacked there, glbWhole above)
++        return; }
+       try {
+         const m1 = PICR.m.worker = picrMeasure(await read(picrIn(picrWorkerDecode([blob, OP]), 4000)), truth);
+         if (m1.max <= 1 && m1.mean <= 0.5) { PICR.route = 'worker'; return; }
+@@ -1504,7 +1530,7 @@
+     } catch (e) { PICR.route = 'native'; PICR.lut = null; PICR.why = String(e && e.message || e); }
+     finally {
+       if (PICR.gl && PICR.route !== 'readback' && !PICR.sim) { try { const x = PICR.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch {} PICR.gl = null; }
+-      if (PICR.route !== 'worker' && PICR.worker) { try { PICR.worker.terminate(); } catch {} PICR.worker = null; }
++      if (PICR.route !== 'worker' && !PICR.off && PICR.worker) { try { PICR.worker.terminate(); } catch {} PICR.worker = null; }
+       if (PICR.route !== 'native') console.info('pictures: the browser dims what it decodes; taking the ' + PICR.route + ' way round', JSON.stringify(PICR.m));
+     }
+   })());
+@@ -1563,6 +1589,13 @@
+     if (!t || !t.isTexture || t.isRenderTargetTexture || !(t.image instanceof ImageBitmap) || !PICS.rec.has(t.image)) continue;
+     let S = PICS.parsed.get(t.source); if (!S) PICS.parsed.set(t.source, S = new Set()); S.add(t); } });
+ }
++/* (a model's picture from its place in the file: by the worker where that was proved, else, and where the worker fails, as a Blob the way every one went) */
++function picOff(data, at, n, type, opts) {
++  const page = () => window.createImageBitmap(new Blob([new Uint8Array(data, at, n)], { type }), opts);
++  if (!OPT.picRoute) return page();
++  return picrCheck().then(() => { if (!PICR.off) return page(); const keep = picsChapter(), u = data.slice(at, at + n);
++    return picrWorkerDecode([null, opts], { u, t: type, k: keep }).then(d => { if (keep && d.k) { try { PICS.rec.set(d.b, { blob: d.k, opts: Object.assign({}, opts) }); } catch {} } return d.b; }, () => page()); });
++}
+ function picsBump(t) { t.version++; t.source.needsUpdate = true; }
+ function picsGuard(src, texs) {
+   if (!PICS.guarded.has(src)) {
+@@ -1612,6 +1645,31 @@
+    later keeps its picture). Made AFTER, it joins it and is guarded like the rest, and the world is not drawn until the
+    picture is decoded again, so the chip is never asked for a copy of it from a closed picture: no chapter does this,
+    and the console says so if one ever does. Anything else: three's own copy, untouched) */
++/* v34.0 · THE SPHERE ROUND A SKINNED BODY, THE SAME NUMBER FOR NUMBER (24 Dec 2026, the wait before the finale's opening measured part by part). three.js sorts what it draws by each thing's sphere, and works a skinned
++   body's out the first time it is drawn, point by point, multiplying each bone's place by its rest again for every point it holds: 2.3 s of the wait at a mid phone's speed, over the finale's bodies of a hundred thousand
++   points and more. Here each bone's product is made once. Every sum is three's own, in its own order, so the sphere is the same to the last bit and nothing is sorted otherwise (tools/probes/skinsphere.mjs holds the two
++   against each other over every body of a chapter). What is not laid out as every file of ours is (a number three reads by a rule of its own, a body without a skeleton) goes three's own way */
++const skinSphere3 = THREE.SkinnedMesh.prototype.computeBoundingSphere;
++const skinRow = (a, w) => { if (!a || a.itemSize < w) return null; const D = a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a.array, st = D ? D.stride : a.itemSize, at = D ? a.offset : 0;
++  if (a.isFloat16BufferAttribute || !A) return null; if (!a.normalized || A instanceof Float32Array) return { A, st, at, m: 0 }; const m = A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : 0; return m ? { A, st, at, m } : null; };
++THREE.SkinnedMesh.prototype.computeBoundingSphere = function () {
++  const g = this.geometry, pa = g && g.attributes.position, P = skinRow(pa, 3), I = g && skinRow(g.attributes.skinIndex, 4), W = g && skinRow(g.attributes.skinWeight, 4), sk = this.skeleton;
++  if (!P || !I || !W || I.m || !sk || !sk.bones || sk.bones.length !== sk.boneInverses.length || this.applyBoneTransform !== THREE.SkinnedMesh.prototype.applyBoneTransform || this.getVertexPosition !== THREE.SkinnedMesh.prototype.getVertexPosition) return skinSphere3.call(this);
++  const mo = g.morphAttributes.position, inf = this.morphTargetInfluences, rel = g.morphTargetsRelative, on = []; if (mo && inf) for (let i = 0; i < mo.length; i++) if (inf[i] !== 0) { const r = skinRow(mo[i], 3); if (!r) return skinSphere3.call(this); on.push([r, inf[i]]); }
++  const nb = sk.bones.length, M = new Float64Array(nb * 16), T = new THREE.Matrix4(); for (let b = 0; b < nb; b++) { if (!sk.bones[b]) return skinSphere3.call(this); T.multiplyMatrices(sk.bones[b].matrixWorld, sk.boneInverses[b]); M.set(T.elements, b * 16); }
++  const B = Float64Array.from(this.bindMatrix.elements), V = Float64Array.from(this.bindMatrixInverse.elements), PA = P.A, IA = I.A, WA = W.A, n = pa.count, pm = P.m, wm = W.m, rd = (A, e, m) => { const v = A[e]; if (!m) return v; const q = v / m; return q < -1 ? -1 : q; };
++  let cx = 0, cy = 0, cz = 0, R = -1;
++  for (let i = 0, p = P.at, q = I.at, w = W.at; i < n; i++, p += P.st, q += I.st, w += W.st) {
++    let x = PA[p], y = PA[p + 1], z = PA[p + 2]; if (pm) { x /= pm; y /= pm; z /= pm; if (x < -1) x = -1; if (y < -1) y = -1; if (z < -1) z = -1; }
++    if (on.length) { let u = 0, v = 0, t = 0; for (const [r, k] of on) { const e = r.at + i * r.st, a = rd(r.A, e, r.m), b = rd(r.A, e + 1, r.m), c = rd(r.A, e + 2, r.m); if (rel) { u += a * k; v += b * k; t += c * k; } else { u += (a - x) * k; v += (b - y) * k; t += (c - z) * k; } } x += u; y += v; z += t; }
++    const bx = B[0] * x + B[4] * y + B[8] * z + B[12] * 1, by = B[1] * x + B[5] * y + B[9] * z + B[13] * 1, bz = B[2] * x + B[6] * y + B[10] * z + B[14] * 1, bw = B[3] * x + B[7] * y + B[11] * z + B[15] * 1; let tx = 0, ty = 0, tz = 0;
++    for (let j = 0; j < 4; j++) { let k = WA[w + j]; if (k === 0) continue; if (wm) { k /= wm; if (k < -1) k = -1; } const e = IA[q + j] * 16; tx += (M[e] * bx + M[e + 4] * by + M[e + 8] * bz + M[e + 12] * bw) * k; ty += (M[e + 1] * bx + M[e + 5] * by + M[e + 9] * bz + M[e + 13] * bw) * k; tz += (M[e + 2] * bx + M[e + 6] * by + M[e + 10] * bz + M[e + 14] * bw) * k; }
++    const d = 1 / (V[3] * tx + V[7] * ty + V[11] * tz + V[15]), X = (V[0] * tx + V[4] * ty + V[8] * tz + V[12]) * d, Y = (V[1] * tx + V[5] * ty + V[9] * tz + V[13]) * d, Z = (V[2] * tx + V[6] * ty + V[10] * tz + V[14]) * d;
++    if (R < 0) { cx = X; cy = Y; cz = Z; R = 0; continue; }
++    const dx = X - cx, dy = Y - cy, dz = Z - cz, l2 = dx * dx + dy * dy + dz * dz; if (l2 > R * R) { const l = Math.sqrt(l2), h = (l - R) * 0.5, f = h / l; cx += dx * f; cy += dy * f; cz += dz * f; R += h; }
++  }
++  if (this.boundingSphere === null) this.boundingSphere = new THREE.Sphere(); this.boundingSphere.center.set(cx, cy, cz); this.boundingSphere.radius = R;
++};
+ const picsCopyOf = THREE.Texture.prototype.copy;
+ THREE.Texture.prototype.copy = function (from) {
+   const r = picsCopyOf.call(this, from);
+@@ -14673,14 +14731,18 @@
+   // upload and a fresh shader to compile for every material. Doing that at the
+   // moment she fades in is exactly the stutter you would notice. Force it all
+   // now, while the title card is still up, then put her away.
+-  ghost.visible = true;
+-  for (const m of ghostMats) {
+-    for (const slot of ['map', 'emissiveMap', 'normalMap']) {
+-      if (m[slot]) renderer.initTexture(m[slot]);
++  /* (24 Dec 2026, the wait before the finale's opening measured: this compiles the WHOLE scene, everything in it in the light of a frame with her in, and in the twenty-two chapters she never comes to not one of those programs is ever
++     drawn with: 49 of them in episode 5 chapter 5, made while its curtain is down. There she is warmed with the rest under the curtain, as everything hidden is, and nothing is made for her light) */
++  if (sheMayCome()) {
++    ghost.visible = true;
++    for (const m of ghostMats) {
++      for (const slot of ['map', 'emissiveMap', 'normalMap']) {
++        if (m[slot]) renderer.initTexture(m[slot]);
++      }
+     }
++    renderer.compile(scene, camera);
++    ghost.visible = false;
+   }
+-  renderer.compile(scene, camera);
+-  ghost.visible = false;
+ 
+   ghostReady = true;
+ }, (err) => console.warn('ghost failed to load', err)))
+@@ -23770,6 +23832,8 @@
+    A new device pays once, and only where the rules below did not already
+    cover it. */
+ const LIGHTMEM_KEY = 'mz.encounters.lightsets';
++/* does she ever stand in this chapter: she haunts it, or one of its films or scenes shows her */
++function sheMayCome() { return CH.ghost !== null || (OPT.lightSets && chText().includes('ghostOpacity(')); }
+ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow, pointShadow, spotShadow] drawn now
+   const n = [0, 0, 0, 0, 0, 0, 0, 0];
+   scene.traverseVisible(o => {
+@@ -23782,6 +23846,10 @@
+   return n;
+ }
+ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
++/* (24 Dec 2026, the wait before the finale's opening measured: 4.3 s of its 18.9 went on ONE state, no light of any kind. The finale's play is drawn with every light hidden, and says so (`render: { noLight: true }`); its rooms' own programs are
++   made by the mirrors' pass under the same curtain, and asked for by name ahead of it (THE PROGRAMS ASKED FOR AHEAD, below). This list made the WHOLE scene over again in that state besides, everything a film alone shows with it, 36 programs nothing is ever
++   drawn with. So a chapter that says it has its state of none from there: its seeds have it no longer, and a device neither remembers it nor asks for one an older visit left. Every other chapter's list is what it always was) */
++const NO_LIGHT = '0,0,0,0,0,0,0,0', noLightPlay = () => !!(CH.render && CH.render.noLight);
+ /* ... and the counts every film and scene of every chapter reaches, recorded
+    ONCE by tools/probes/seedlights.mjs (desktop and phone) and shipped in
+    src/lightseeds.json, so even a first viewing on a new device is warmed.
+@@ -23790,11 +23858,12 @@
+ function lightMemRead() {
+   const out = [];
+   if (OPT.lightSeeds) { const l = LIGHT_SEEDS[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
+-  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
++  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
+   catch { /* storage blocked: the seeds alone */ }
+   return [...new Set(out)];
+ }
+ function lightMemAdd(sigStr) {
++  if (sigStr === NO_LIGHT && noLightPlay()) return;
+   try {
+     const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}');
+     const list = Array.isArray(all[lightMemKey()]) ? all[lightMemKey()] : [];
+@@ -23915,7 +23984,7 @@
+   }
+   /* her, where she haunts — and where a FILM or a scene shows her in a
+      chapter she cannot haunt (chapter 3's opening: her, out on the tarmac) */
+-  if (CH.ghost !== null || (OPT.lightSets && chText().includes('ghostOpacity('))) states.push('ghost', 'ghostSolid');
++  if (sheMayCome()) states.push('ghost', 'ghostSolid');
+   if (torchDecl && torchLight) states.push('torch');
+   if (weaponDecl && weaponFlash) states.push('flash');
+   if (OPT.lightMem) for (const m of lightMemRead()) states.push({ mem: m });
+@@ -23955,6 +24024,57 @@
+     }
+   }
+ }
++/* v34.0 · THE PROGRAMS ASKED FOR AHEAD, OF STAND-INS (24 Dec 2026; the wait between Start and the finale's first picture measured part by part: 18.9 s on a fast machine, 51 at a mid phone's speed). The page asks for a program and the GRAPHICS
++   PROCESS makes it, beside the page. It stood idle all the while the files were landing; then, everything landed, the curtain asked for every program at once and stood waiting for them one after another (6.7 s of those 18.9). So each is asked for as soon
++   as what it is for is there: from the title on, and again as each file lands, a few milliseconds at a time.
++   NOTHING OF A MATERIAL ITSELF IS TOUCHED. three is handed a stand-in of it: an object that reads everything from the material and keeps for itself whatever three writes. three finds a program by its whole name, so when the material's own turn comes, under
++   the curtain as ever, everything in its place and its hooks run then as they always were, the program is there already. One asked for too early (its picture not landed yet) has another name, serves nobody, and is let go with the stand-ins once the world
++   is warm. A body with bones is left until the chapter says its world is ready: its paint is hooked then. The lights are as warmLightStates settles them; a chapter whose play hides every one of them says so (`render: { noLight: true }`), and is asked for
++   that too. Only on the title and under a curtain, never while a film or play is on screen. `?opt=askAhead:0` asks for nothing; held by tools/probes/progtext.mjs (the same programs, letter for letter) */
++const ahead = { stage: null, made: new Map(), list: [], i: 0, rt: null, timer: 0, landed: -1, bodies: false, warm: null, asked: 0, ms: 0, wasted: 0 };
++function aheadSig(o, m) {
++  const g = o.geometry, a = (g && g.attributes) || {}, q = (g && g.morphAttributes) || {}, mo = q.position || q.normal || q.color;
++  let s = m.version + (o.isSkinnedMesh ? 's' : o.isInstancedMesh ? (o.instanceColor ? 'I' : 'i') : o.isPoints ? 'p' : o.isLine ? 'l' : o.isSprite ? 'S' : 'm') + (o.receiveShadow ? 'r' : '');
++  for (const k in a) s += ' ' + k + (k === 'color' ? a[k].itemSize : ''); return mo ? s + '|' + mo.length + (q.normal ? 'n' : '') + (q.color ? 'c' : '') : s;
++}
++function aheadLook() {
++  const add = (root, vm) => root.traverse(o => {
++    if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material || (o.isSkinnedMesh && !vm && !ahead.bodies)) return;
++    for (const m of Array.isArray(o.material) ? o.material : [o.material]) { if (!m) continue;
++      const k = aheadSig(o, m); let S = ahead.made.get(m); if (!S) ahead.made.set(m, S = new Map()); if (S.has(k)) continue;
++      const st = Object.create(m), po = Object.create(o); Object.defineProperty(st, '_listeners', { value: {}, writable: true, configurable: true }); Object.defineProperty(po, 'material', { value: st, writable: true, configurable: true });
++      S.set(k, st); ahead.list.push([po, vm]); } });
++  add(scene, false); if (handsReady) add(vmScene, true);
++}
++function aheadStep(ms) {
++  const L = ahead.list, t0 = performance.now(); if (ahead.i >= L.length) return false;
++  const lights = [], off = [], prev = renderer.getRenderTarget(), none = !!(CH.render && CH.render.noLight), n0 = renderer.info.programs.length; if (vis.decl && !ahead.rt) ahead.rt = new THREE.WebGLRenderTarget(1, 1);
++  const hide = (all) => { for (const o of lights) if (o.visible && (all || (!o.isHemisphereLight && o.intensity <= 0.0005))) { off.push(o); o.visible = false; } }, show = () => { for (const o of off) o.visible = true; off.length = 0; };
++  try {
++    shadowCasterSync(); scene.traverse(o => { if (o.isLight && !o.isAmbientLight) lights.push(o); });
++    while (ahead.i < L.length && performance.now() - t0 < ms) {
++      const vm = L[ahead.i][1], some = []; while (ahead.i < L.length && some.length < 6 && L[ahead.i][1] === vm) some.push(L[ahead.i++][0]);
++      const bag = { traverse(f) { for (const o of some) f(o); }, traverseVisible() {} };      // (three takes what is new from the first and the lights from the second)
++      for (let k = 0; k < (none && !vm ? 2 : 1); k++) { if (!vm) hide(k === 1);
++        for (const t of vis.decl ? [null, ahead.rt] : [null]) { renderer.setRenderTarget(t); try { renderer.compile(bag, vm ? vmCam : camera, vm ? vmScene : scene); } catch (err) { console.warn('programs ahead', err); } }
++        show(); }
++    }
++  } finally { show(); renderer.setRenderTarget(prev); ahead.asked += renderer.info.programs.length - n0; ahead.ms += performance.now() - t0; }
++  return true;
++}
++/* (the stand-ins let go: a program only they were holding goes with them) */
++function aheadDrop() {
++  const n0 = renderer.info.programs.length; for (const S of ahead.made.values()) for (const st of S.values()) st.dispatchEvent({ type: 'dispose' });
++  ahead.wasted = n0 - renderer.info.programs.length; ahead.made.clear(); ahead.list.length = 0; ahead.i = 0; ahead.landed = -1; ahead.bodies = false; if (ahead.rt) { ahead.rt.dispose(); ahead.rt = null; }
++}
++function aheadRun() {
++  clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
++  if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; }
++  const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); }
++  const more = aheadStep(state === 'title' ? 12 : 30); ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 24 : 8) : 250);
++}
++/* (the world stands ready, its bodies dressed: all that is left is asked for at once, and the pictures are sent up while it is made) */
++function aheadAll() { if (!OPT.askAhead || ahead.warm === stage || ahead.stage !== stage || ahead.bodies) return; ahead.bodies = true; aheadLook(); aheadStep(1e9); }
+ async function warmWorld(items) {
+   const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+   const up = (r, root) => {
+@@ -24079,6 +24199,7 @@
+      failure too (packLoad forgets a failed fetch and says so by resolving),
+      so this can only wait for bytes that are actually coming. */
+   let packsIn = false;
++  aheadRun();                                           // (what the title had no time to ask for, and a chapter just built)
+   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
+   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
+   const lift = () => {
+@@ -24104,13 +24225,14 @@
+     const settled = loadPending === 0 && extras;
+     if (settled) { if (quietSince < 0) quietSince = now; } else quietSince = -1;
+     const world = stage.ready() && handsReady && ghostReady;
++    if (world && settled) aheadAll();
+     const quiet = settled && (world || now - quietSince > 6000);
+     calm = quiet ? calm + 1 : 0;
+     if (calm >= 2 && !warming) {
+       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
+       warming = true;
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; setTimeout(gate, 30); });
++      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+     }
+     /* v15.3 (Chad: "The loading text should always appear and be present
+@@ -24290,7 +24412,9 @@
+   packWait.then(() => {
+     warmIntroSet();
+     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
+-    whenDecoded(introSamples(), () => whenWorldReady(() => {
++    /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
++       stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
++    whenWorldReady(() => {
+       pre.intro = false;
+       /* v14.16: and again once the world is ready. The pack wait above gives
+          up at 12 s, and a chapter's LINES live in its own pack now (the bus
+@@ -24306,7 +24430,7 @@
+         playCineFn(intro, card, 1);
+         cine.film = true;          // v6.4: a skip by gesture may re-lock the mouse (skipFilmOrScene)
+       });
+-    }, WORLD_CAP, true));
++    }, WORLD_CAP, true);
+   });
+ }
+ /* v15.3: the loading word over the black a film waits on — plain until the
+@@ -26504,6 +26628,7 @@
+                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
+                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
+                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
++                 ahead: () => ({ asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
+                  preroll: () => ({ n: pre.n, all: pre.all, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
+                  decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
+                  lightMem: () => lightMemRead(),
+@@ -26678,6 +26803,7 @@
+                                 halfRateDrift: SLOW_EVERY_OTHER,
+                                 pixelRatio: renderer.getPixelRatio() }) };
+ tick();
++setTimeout(aheadRun, 80);      // v34.0: and the title is up
+ 
+ addEventListener('resize', () => {
+   camera.aspect = innerWidth / innerHeight;
+--- a/tools/probes/progcensus.mjs
++++ b/tools/probes/progcensus.mjs
+@@ -0,0 +1,25 @@
++/* v34.0 · progcensus.mjs · WHICH OF WHAT IS MADE UNDER THE CURTAIN IS EVER DRAWN, AND BY WHICH FILM FIRST (24 Dec 2026): every drawing program and every picture on the card, and the films and rooms that use it. Each film stepped by its own clock and really drawn.
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<dir> node tools/probes/progcensus.mjs [film ...] */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs';
++const OUT = process.env.OUT, DIST = process.env.ENC_DIST || 'dist', DT = +(process.env.DT || 0.5), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
++const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => /^e5c5\.[0-9a-f]+\.js$/.test(f)); let src = openDoor(fs.readFileSync(path.join(DIST, 'assets', asset), 'utf8')); const rec = fs.readFileSync('tools/gpu/rec.mjs', 'utf8'), FILMS = /const FILMS = `([\s\S]*?)`;/.exec(rec)[1];
++const X0 = /src\.replace\(([\s\S]{0,400}?)X00/.exec(rec); const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: +(process.env.DPR || 1), isMobile: true, hasTouch: true })).newPage(); let errs = 0;
++p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
++await p.addInitScript(() => { const G = window.__cs = { lab: 'boot', prog: new Map(), tex: new Map(), size: new Map(), cur: null, unit: 0, bound: new Map(), draws: 0 }, P = WebGL2RenderingContext.prototype, ids = new WeakMap(); let n = 1; const id = G.id = o => { if (!o) return 0; let i = ids.get(o); if (!i) { i = n++; ids.set(o, i); } return i; };
++  const pre = (nm, f) => { const o = P[nm]; if (o) P[nm] = function (...a) { f(a, this); return o.apply(this, a); }; }; const mark = (M, k) => { let s = M.get(k); if (!s) M.set(k, s = {}); s[G.lab] = (s[G.lab] || 0) + 1; };
++  pre('useProgram', a => { G.cur = id(a[0]); }); pre('activeTexture', a => { G.unit = a[0]; }); pre('bindTexture', a => { const i = id(a[1]); G.bound.set(G.unit + ':' + a[0], i); if (i) mark(G.tex, i); }); const cur = t => G.bound.get(G.unit + ':' + t) || 0;
++  pre('texStorage2D', a => { const i = cur(a[0]); if (i) G.size.set(i, [a[3], a[4], a[1], a[2]]); }); pre('texStorage3D', a => { const i = cur(a[0]); if (i) G.size.set(i, [a[3], a[4] * a[5], a[1], a[2]]); }); pre('texImage2D', a => { const i = cur(a[0]); if (i && a[1] === 0 && a.length >= 9) G.size.set(i, [a[3], a[4], 1, a[2]]); });
++  for (const nm of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) pre(nm, () => { G.draws++; if (G.cur) mark(G.prog, G.cur); }); const gx = P.getExtension; P.getExtension = function (n) { const e = gx.call(this, n); if (e && n === 'WEBGL_multi_draw' && !e.__cs) { e.__cs = 1; for (const k of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL']) { const o = e[k]; if (o) e[k] = function (...a) { G.draws++; if (G.cur) mark(G.prog, G.cur); return o.apply(this, a); }; } } return e; }; });
++/* the opening's own film object, held by a name (as the recorder does) */
++if (!src.includes('window.X00')) { const a = "const X = FILMSAPI.films.open(OP55)"; const k = src.split('FILMSAPI.films.open(').length; log('opens', k); }
++await p.route(/\/assets\/e5c5\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src })); await p.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));
++await p.goto(PAGE + '?ch=e5c5' + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
++await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__cs.lab = 'curtain'; document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 300000, polling: 50 }); log('the film begins');
++const ev = js => p.evaluate(js => window.__labEval(js), js), snap = () => p.evaluate(() => { const E = window.__enc, G = window.__cs; return (E.renderer.info.programs || []).map(q => G.id(q.program)); }); const at0 = await snap();
++await ev(`window.X00 = F1.curFilm; 1`); const WANT = process.argv.slice(2).length ? process.argv.slice(2) : ['open', 'knock', 'knockH', 'knockB', 'knockBP', 'glimpse1', 'glimpse2', 'glimpse3', 'mirror', 'mirrorHeld', 'mirrorB', 'mirrorBx', 'endA', 'endAp', 'endB', 'endC', 'endCp', 'endD', 'endDp', 'bridge', 'close'], when = {};
++for (const k of WANT) { try { const n0 = (await snap()).length; await p.evaluate(k => { window.__cs.lab = k; }, k);
++  const END = +await ev(`(() => { const Z = window.RECX; if (Z && Z.end) { try { Z.end(); } catch (e) { /* its own end */ } } const K = ${FILMS}, [X, T] = K.of(${JSON.stringify(k)}); window.RECX = X; window.RECT = 0; try { filmLightSet(null); if (typeof cabPeople === 'function') cabPeople(null); if (${JSON.stringify(k)} !== 'open' && WORLD.cabAt) WORLD.cabAt(null); } catch (e) { /* none */ } if (X.begin) X.begin(F1.api, F1.s); const C = window.X00; C.frame = () => window.RECX.frame(window.RECT); C.begin = null; F1.keysX = 1; flLast = 0; return T.end != null ? T.end : T.stop; })()`);
++  let i = 0; for (let t = 0; t < END; t += DT) { await p.evaluate(([t, i]) => new Promise(r => { window.RECT = t; window.__enc.cine.seek(43 + (i & 1) * 0.0005); requestAnimationFrame(() => requestAnimationFrame(r)); }), [t, i++]); } const n1 = (await snap()).length; when[k] = [END, i, n1 - n0]; log(k, END.toFixed(1), 's', i, 'pictures; programs made in it', n1 - n0); } catch (e) { log(k, 'FAILED', String(e).slice(0, 200)); } }
++const R = await p.evaluate(() => { const E = window.__enc, G = window.__cs, pr = E.renderer.properties, nm = new Map(); const see = root => root.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) { for (const k in m) { const t = m[k]; if (t && t.isTexture) { const w = pr.get(t).__webglTexture; if (w) nm.set(G.id(w), [k, t.name || '', m.name || m.type, (function () { let q = o, s = []; while (q && s.length < 3) { if (q.name) s.push(q.name); q = q.parent; } return s.join('<'); })()]); } } } }); see(E.scene); see(E.vmScene);
++  return { progs: (E.renderer.info.programs || []).map(q => ({ id: G.id(q.program), name: q.name, type: q.type, key: q.cacheKey, used: G.prog.get(G.id(q.program)) || {} })), tex: [...G.size].map(([i, s]) => ({ id: i, size: s, name: nm.get(i) || null, used: G.tex.get(i) || {} })), par: !!E.renderer.extensions.has('KHR_parallel_shader_compile') }; });
++fs.writeFileSync(OUT + '/census.json', JSON.stringify({ at0, when, ...R })); log('programs', R.progs.length, 'at the film', at0.length, 'pictures on the card', R.tex.length, 'parallel compile', R.par, 'errors', errs); await b.close(); process.exit(0);
+--- a/tools/probes/progcmp.py
++++ b/tools/probes/progcmp.py
+@@ -0,0 +1,7 @@
++# progcmp.py A.json B.json : two builds' drawing programs (progtext.mjs) held against each other by three's whole name for each, and the text each was made of (24 Dec 2026)
++import json,sys
++A=json.load(open(sys.argv[1])); B=json.load(open(sys.argv[2])); a={q[0]:q for q in A}; b={q[0]:q for q in B}
++print('A',len(A),'(%d names)'%len(a),'B',len(B),'(%d names)'%len(b),'in both',len(set(a)&set(b)),'only in A',len(set(a)-set(b)),'only in B',len(set(b)-set(a)))
++d=[k for k in set(a)&set(b) if a[k][1]!=b[k][1]]; print('THE SAME NAME, ANOTHER TEXT:',len(d)); [print('  ',a[k][2],a[k][4][-90:]) for k in d[:20]]
++for n,x,y in (('only in A',a,b),('only in B',b,a)): [print('  ',n,x[k][2],'used',x[k][3],x[k][4][-110:]) for k in list(set(x)-set(y))[:12]]
++sys.exit(1 if d else 0)
+--- a/tools/probes/progtext.mjs
++++ b/tools/probes/progtext.mjs
+@@ -0,0 +1,10 @@
++/* v34.0 · progtext.mjs · THE SAME PROGRAMS, LETTER FOR LETTER (24 Dec 2026): every drawing program the page holds as the opening film begins, by three's whole name for it, with the text it was made of, written down; two builds are then held against each other (tools/probes/progcmp.py A.json B.json: "the same name, another text" must be 0).
++   Programs asked for ahead of time run their materials' hooks before everything has landed: a hook that writes another text under the same name would hand the picture a wrong program without a word
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<file.json> [CH=e5c5] [PLAY=1: read once play has begun] node tools/probes/progtext.mjs */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); }); p.on('console', m => { if (m.type() === 'error' || /programs ahead/.test(m.text())) { errs++; console.log('CONSOLE', m.text().slice(0, 300)); } });
++await p.addInitScript(() => { const P = WebGL2RenderingContext.prototype, T = window.__pt = { src: new WeakMap(), of: new WeakMap() }, w = (n, f) => { const o = P[n]; P[n] = function (...a) { f(a); return o.apply(this, a); }; }; w('shaderSource', a => T.src.set(a[0], a[1])); w('attachShader', a => { let L = T.of.get(a[0]); if (!L) T.of.set(a[0], L = []); L.push(T.src.get(a[1])); }); });
++const t0 = Date.now(); await p.goto(PAGE + '?ch=' + CH + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.waitForTimeout(+(process.env.WAIT || 0)); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 }); if (process.env.PLAY) await toPlay(p, 400000);
++const r = await p.evaluate(async () => { const E = window.__enc, h = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16); const o = []; for (const q of E.renderer.info.programs) { const L = window.__pt.of.get(q.program) || []; o.push([await h(q.cacheKey), await h(L.join('\n//--\n')), q.type + '/' + q.name, q.usedTimes, q.cacheKey.slice(-160)]); } return { o, ahead: E.ahead ? E.ahead() : null, pre: E.preroll(), loads: E.loads ? E.loads().log?.length : 0 }; });
++fs.writeFileSync(process.env.OUT, JSON.stringify(r.o)); console.log('programs', r.o.length, 'ahead', JSON.stringify(r.ahead), 'preroll', JSON.stringify(r.pre), 'errors', errs, 'in', ((Date.now() - t0) / 1000).toFixed(1), 's'); await b.close(); process.exit(errs ? 1 : 0);
+--- a/tools/probes/skinsphere.mjs
++++ b/tools/probes/skinsphere.mjs
+@@ -0,0 +1,9 @@
++/* v34.0 · skinsphere.mjs · THE SPHERE ROUND EVERY SKINNED BODY OF A CHAPTER, THE ENGINE'S QUICK WAY AGAINST THREE'S OWN (24 Dec 2026): each body as it stands posed as the opening begins, its sphere made by the engine (main.js computeBoundingSphere) and again point by point as three
++   makes it (getVertexPosition, expandByPoint): the same four numbers to the last bit, or it fails. The sphere's middle decides in what order three draws what can be seen through
++     source tools/gpu/env.sh; ENC_DIST=<a build> [CH=e5c5] node tools/probes/skinsphere.mjs */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
++await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 });
++const r = await p.evaluate(() => { const E = window.__enc, out = []; let tq = 0, ts = 0; E.scene.updateMatrixWorld(true); E.scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) return; const was = o.boundingSphere; o.boundingSphere = null; let t = performance.now(); o.computeBoundingSphere(); tq += performance.now() - t; const Q = o.boundingSphere, S = new Q.constructor(), v = new Q.center.constructor(); t = performance.now(); S.makeEmpty(); const n = o.geometry.attributes.position.count; for (let i = 0; i < n; i++) { o.getVertexPosition(i, v); S.expandByPoint(v); } ts += performance.now() - t; o.boundingSphere = was;
++  out.push([o.name || o.type, n, Object.is(Q.center.x, S.center.x) && Object.is(Q.center.y, S.center.y) && Object.is(Q.center.z, S.center.z) && Object.is(Q.radius, S.radius), Q.radius, S.radius]); }); return { out, tq, ts }; });
++const bad = r.out.filter(q => !q[2]); console.log(CH + ':', r.out.length, 'skinned pieces,', r.out.reduce((a, q) => a + q[1], 0), 'points;', bad.length, 'DIFFERENT', JSON.stringify(bad.slice(0, 5)), '; three', r.ts.toFixed(0), 'ms, the engine', r.tq.toFixed(0), 'ms; page errors', errs); await b.close(); process.exit(bad.length || errs || !r.out.length ? 1 : 0);

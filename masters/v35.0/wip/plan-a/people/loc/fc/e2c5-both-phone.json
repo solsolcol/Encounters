@@ -1,0 +1,460 @@
+{
+ "chapter": "e2c5",
+ "frame": "phone",
+ "asset": "e2c5.dff0c44bac.js",
+ "sha1": "f07aa7aa83543bc41611a74ebd4c1b7fc8c4e92f",
+ "at": "2026-12-25T06:22:04.308Z",
+ "films": {
+  "intro": {
+   "secs": 33.2,
+   "frames": 944,
+   "cuts": [
+    8.6,
+    13,
+    19.4
+   ],
+   "read": {
+    "encik2": 620,
+    "admintee": 25,
+    "admintee 2": 132,
+    "botak": 300,
+    "admintee 3": 237
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "wall",
+     "who": "admintee",
+     "t0": 0.7,
+     "t1": 32.1,
+     "n": 315,
+     "worst": 7.05,
+     "note": "cm into the solid at x -3.6, z 7.9",
+     "seen": 9,
+     "take": "Idle_9"
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 28.57,
+     "t1": 31.97,
+     "n": 18,
+     "worst": 3.57,
+     "note": "seconds without a breath",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 9.9,
+     "t1": 12.9,
+     "n": 16,
+     "worst": 0.59,
+     "note": "m/s over the ground and no step in it",
+     "seen": 16,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 62.2,
+   "frames": 1847,
+   "cuts": [],
+   "read": {
+    "encik2": 1484,
+    "admintee 3": 12
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "wall",
+     "who": "admintee",
+     "t0": 0.03,
+     "t1": 61.53,
+     "n": 616,
+     "worst": 7.05,
+     "note": "cm into the solid at x -3.6, z 7.9",
+     "seen": 0,
+     "take": "Idle_9"
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 3,
+     "n": 11,
+     "worst": 2.1,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 12.4,
+     "t1": 27,
+     "n": 74,
+     "worst": 14.73,
+     "note": "seconds without a breath",
+     "seen": 74,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 37.47,
+     "t1": 44.47,
+     "n": 36,
+     "worst": 7.07,
+     "note": "seconds without a breath",
+     "seen": 36,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 52.97,
+     "t1": 61.57,
+     "n": 44,
+     "worst": 8.6,
+     "note": "seconds without a breath",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 4.23,
+     "t1": 12.43,
+     "n": 42,
+     "worst": 2.54,
+     "note": "m/s over the ground and no step in it",
+     "seen": 42,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 6.03,
+     "t1": 10.43,
+     "n": 23,
+     "worst": 2.54,
+     "note": "m/s, faster than he walks",
+     "seen": 23,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 52.43,
+     "t1": 52.43,
+     "n": 1,
+     "worst": 39.31,
+     "note": "head",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 52.43,
+     "t1": 52.43,
+     "n": 1,
+     "worst": 38.42,
+     "note": "hips",
+     "seen": 0,
+     "take": "Walking"
+    }
+   ]
+  },
+  "endB": {
+   "secs": 49.9,
+   "frames": 1478,
+   "cuts": [],
+   "read": {
+    "encik2": 1115,
+    "admintee 3": 12
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "wall",
+     "who": "admintee",
+     "t0": 0.03,
+     "t1": 49.23,
+     "n": 493,
+     "worst": 7.05,
+     "note": "cm into the solid at x -3.6, z 7.9",
+     "seen": 0,
+     "take": "Idle_9"
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 18,
+     "t1": 25.8,
+     "n": 40,
+     "worst": 7.87,
+     "note": "seconds without a breath",
+     "seen": 40,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 40.67,
+     "t1": 49.27,
+     "n": 44,
+     "worst": 8.6,
+     "note": "seconds without a breath",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 4.83,
+     "t1": 17.23,
+     "n": 63,
+     "worst": 1.57,
+     "note": "m/s over the ground and no step in it",
+     "seen": 63,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 40.13,
+     "t1": 40.13,
+     "n": 1,
+     "worst": 39.31,
+     "note": "head",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 40.13,
+     "t1": 40.13,
+     "n": 1,
+     "worst": 38.42,
+     "note": "hips",
+     "seen": 0,
+     "take": "Walking"
+    }
+   ]
+  },
+  "endC": {
+   "secs": 30.5,
+   "frames": 896,
+   "cuts": [],
+   "read": {
+    "encik2": 535,
+    "admintee 3": 12
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "wall",
+     "who": "admintee",
+     "t0": 0.03,
+     "t1": 29.83,
+     "n": 299,
+     "worst": 7.05,
+     "note": "cm into the solid at x -3.6, z 7.9",
+     "seen": 0,
+     "take": "Idle_9"
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 21.27,
+     "t1": 29.87,
+     "n": 44,
+     "worst": 8.6,
+     "note": "seconds without a breath",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 3.83,
+     "t1": 12.43,
+     "n": 44,
+     "worst": 2.38,
+     "note": "m/s over the ground and no step in it",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 5.83,
+     "t1": 10.03,
+     "n": 22,
+     "worst": 2.38,
+     "note": "m/s, faster than he walks",
+     "seen": 22,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 20.73,
+     "t1": 20.73,
+     "n": 1,
+     "worst": 39.31,
+     "note": "head",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 20.73,
+     "t1": 20.73,
+     "n": 1,
+     "worst": 38.42,
+     "note": "hips",
+     "seen": 0,
+     "take": "Walking"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 45.2,
+   "frames": 1337,
+   "cuts": [],
+   "read": {
+    "encik2": 973,
+    "admintee 3": 12
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "wall",
+     "who": "admintee",
+     "t0": 0.03,
+     "t1": 44.53,
+     "n": 446,
+     "worst": 7.05,
+     "note": "cm into the solid at x -3.6, z 7.9",
+     "seen": 0,
+     "take": "Idle_9"
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 3,
+     "n": 11,
+     "worst": 2.1,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 14.2,
+     "t1": 19,
+     "n": 25,
+     "worst": 4.9,
+     "note": "seconds without a breath",
+     "seen": 25,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 35.97,
+     "t1": 44.57,
+     "n": 44,
+     "worst": 8.6,
+     "note": "seconds without a breath",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 4.43,
+     "t1": 14.03,
+     "n": 49,
+     "worst": 2.13,
+     "note": "m/s over the ground and no step in it",
+     "seen": 49,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 7.43,
+     "t1": 10.83,
+     "n": 18,
+     "worst": 2.13,
+     "note": "m/s, faster than he walks",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 35.43,
+     "t1": 35.43,
+     "n": 1,
+     "worst": 39.31,
+     "note": "head",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "encik2",
+     "t0": 35.43,
+     "t1": 35.43,
+     "n": 1,
+     "worst": 38.42,
+     "note": "hips",
+     "seen": 0,
+     "take": "Walking"
+    }
+   ]
+  }
+ },
+ "new": 32,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

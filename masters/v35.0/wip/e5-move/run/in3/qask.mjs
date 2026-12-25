@@ -1,0 +1,15 @@
+/* qask.mjs <question.js> ... : a chapter opened as the motion check opens it with QUICK=1 (no graphics, 7 s), each question run INSIDE its closure, its answer printed.
+   CH, CHFILE, ENC_DIST, FRAME=phone as the check's; window.T_ holds the check's film table (T_.films) and window.FM_(k) [film, clock] begun. */
+import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { feed } from './feed.mjs';
+const CH = process.env.CH, DIST = process.env.ENC_DIST, HERE = path.dirname(new URL(import.meta.url).pathname), PHONE = process.env.FRAME === 'phone';
+const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), hooked = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
+const F = await feed(DIST, asset, hooked, CH), STUB = fs.readFileSync(path.join(HERE, 'glstub.js'), 'utf8'), TABLE = fs.readFileSync(path.join(HERE, 'films', CH + '.js'), 'utf8');
+const b = await chromium.launch({ executablePath: LAUNCH.executablePath, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] });
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage();
+p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 300))); p.on('console', m => { if (process.env.SAY && /^(warning|error|log)$/.test(m.type())) console.log('SAYS', m.text().slice(0, 300)); });
+await ctx.addInitScript(STUB); await p.goto(F.url + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit', timeout: 120000 }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: 60 });
+await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 60 });
+await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); }); await new Promise(r => setTimeout(r, 400));
+await p.evaluate((t) => window.__labEval('window.T_ = (' + t.trim().replace(/;\s*$/, '') + ')({ NAME: "", everyone: (a) => a, door: (x) => x }); window.FM_ = (k) => { const [X, T] = T_.films[k](); if (X.begin) X.begin((T_.api ? T_.api() : F1.api), F1.s); return [X, T]; }; 1'), TABLE);
+for (const f of process.argv.slice(2)) { const q = fs.readFileSync(f, 'utf8'), r = await p.evaluate(js => { try { return Promise.resolve(window.__labEval(js)).then(v => typeof v === 'string' ? v : JSON.stringify(v)).catch(e => 'ERROR ' + (e && e.stack || e)); } catch (e) { return 'ERROR ' + (e && e.stack || e); } }, '(() => { ' + q + ' })()'); console.log(r); }
+await b.close(); F.close(); process.exit(0);

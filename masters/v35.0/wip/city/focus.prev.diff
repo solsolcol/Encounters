@@ -1,0 +1,194 @@
+diff -ru a/fixturetest.mjs b/fixturetest.mjs
+--- a/fixturetest.mjs	2026-12-25 02:06:11.000000000 +0000
++++ b/fixturetest.mjs	2026-12-25 02:06:43.550022560 +0000
+@@ -653,7 +653,7 @@
+    moved, its direction worked out from its own triangles */
+ /* FACES-PROOF */
+ { const facesProof = await p.evaluate(async () => {
+-    const E = window.__enc, F = E.stage.faces, T = E.stage.three, R = { absent: {}, clock: {}, drawn: {}, light: {} };
++    const E = window.__enc, F = E.stage.faces, T = E.stage.three, R = { absent: {}, clock: {}, drawn: {}, light: {} }; window.__fxKit = { F, T };      // (kept for the film's focus, far below, where the world is another chapter's: focusFace)
+     R.absent.given = !!F && ['face', 'ready', 'person', 'load', 'fxLay', 'fxHook', 'fxSet', 'hdOf'].every(k => typeof F[k] === 'function');
+     R.absent.asked = !performance.getEntriesByType('resource').some(r => /\/(p\w+faces|faces-)[^/]*\.json/.test(r.name));
+     /* the clock */
+@@ -5202,6 +5202,19 @@
+   R.depthLodOn = !!dl && !dl.err && dl.a.n >= 2 && dl.a.on === dl.a.n && dl.a.off === dl.a.on;
+   R.depthLodAbsent = !!dl && !dl.err && dl.b.drawn > dl.a.drawn && dl.b.n === dl.a.n && dl.b.on === dl.a.on && dl.b.off === dl.a.off;
+   if (!(R.depthLodOn && R.depthLodAbsent)) console.log('depthLod', JSON.stringify(dl));
++  /* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110) STANDS IN THE FOCUS'S DEPTH WHERE THE PICTURE HAS IT: a small card before the lens, six metres under its sight at rest, that a shape of its own list lifts into the middle of the picture; the depth's own drawing is read there. Lifted, it stands
++     at its metre and a half; let down, what is behind it does; its own paint is given back each time, and no such face is counted once it is gone. (Without the mend it reads what is behind, lifted or not: every talking mouth stood shut in the depth, and the city showed sharp between the lips) */
++  const fd = await p.evaluate(async () => { const E = window.__enc, { F, T } = window.__fxKit, r = E.renderer, R0 = r.render, cam = E.camera, sc = E.scene, frs = (n) => window.__clk.frames(n); let got = null;
++    const g = new T.PlaneGeometry(0.5, 0.5, 2, 2); g.morphAttributes = { position: [new T.BufferAttribute(Float32Array.from({ length: 27 }, (_, i) => i % 3 === 1 ? 6 : 0), 3)] }; g.morphTargetsRelative = true;
++    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xffffff })); m.updateMorphTargets(); m.morphTargetDictionary = { lift: 0 }; const X = F.fxLay(T, m, { still: 1e-5, blink: ['none', 'none2'] }), own = m.material;
++    own.onBeforeCompile = (sh) => F.fxHook(sh, X, { lids: false }); own.customProgramCacheKey = () => 'focus-face'; m.morphTargetInfluences = undefined; m.frustumCulled = false;
++    m.quaternion.copy(cam.getWorldQuaternion(new T.Quaternion())); m.position.set(0, -6, -1.5).applyQuaternion(m.quaternion).add(cam.getWorldPosition(new T.Vector3())); sc.add(m);
++    r.render = function (s) { const t = this.getRenderTarget(), ov = s.overrideMaterial, x = R0.apply(this, arguments); if (t && ov && ov.isMeshDepthMaterial) { got = new Uint8Array(4); this.readRenderTargetPixels(t, t.width >> 1, t.height >> 1, 1, 1, got); } return x; };
++    const z = () => got ? cam.near * cam.far / (cam.far - (got[0] + got[1] / 256 + got[2] / 65536) / 256 * (cam.far - cam.near)) : null;
++    try { F.fxSet(X, [1]); await frs(3); const on = z(), faces = E.focus().faces, back = m.material === own; F.fxSet(X, [0]); await frs(3); const off = z(); sc.remove(m); await frs(3); return { on, off, faces, back, left: E.focus().faces }; }
++    finally { r.render = R0; sc.remove(m); g.dispose(); own.dispose(); X.dispose(); } }).catch((e) => ({ err: String((e && e.message) || e).slice(0, 400) }));
++  R.focusFace = !fd.err && Math.abs(fd.on - 1.5) < 0.03 && (fd.off > 2 || fd.off < 0) && fd.faces === 1 && fd.back === true && fd.left === 0;
++  if (!R.focusFace) console.log('focusFace', JSON.stringify(fd));
+   /* (R109) THE LOOK'S PASS WITHOUT THE WRITE-OUT AND THE LOAD (main.js gradePass, `gradeLean`): the same picture with the switch on, off and on again, counted byte by byte;
+      the two pictures taken with it on are what one moment's pictures differ by on their own (nothing, where the film stands still), and the one taken with it off may differ
+      from the first by no more */
+diff -ru a/src/faces/index.mjs b/src/faces/index.mjs
+--- a/src/faces/index.mjs	2026-12-25 02:06:11.000000000 +0000
++++ b/src/faces/index.mjs	2026-12-25 02:06:43.520487858 +0000
+@@ -13,7 +13,7 @@
+    A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
+ import { NAMES, M, I, BED, LIFE, PLAYED, TURNED, BODIED, person, ready, face, headAt, eleven } from './mix.mjs';
+ import { open } from './track.mjs';
+-import { fxLay, fxHook, fxSet } from './skin.mjs';
++import { fxLay, fxHook, fxSet, fxDepth } from './skin.mjs';
+ import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+ import { castOf } from './cast.mjs';
+ const NG = [...NAMES, 'lipGap'];
+@@ -21,4 +21,4 @@
+ export function book(J) { const TR = new Map(), L = J.lines || {}, life = J.life ? Object.fromEntries(Object.entries(J.life).map(([k, a]) => [k, a.map(s => open(s, LIFE, true))])) : null; return { life, gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, feels: (who) => (J.feelOf && J.feelOf[who] ? { ...J.feel, ...J.feelOf[who] } : J.feel || {}), line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
+   act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.c ? open(a.c, BODIED, true) : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
+   track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) { T.gap = J.gap || 25; if (q.b) T.bed = open(q.b, BED); } TR.set(k, T); } return TR.get(k); } }; }
+-export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
++export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
+diff -ru a/src/faces/skin.mjs b/src/faces/skin.mjs
+--- a/src/faces/skin.mjs	2026-12-25 02:06:11.000000000 +0000
++++ b/src/faces/skin.mjs	2026-12-25 02:06:43.520218848 +0000
+@@ -8,6 +8,7 @@
+      const X = fxLay(THREE, mesh, { still: 4e-5 })     the mesh's list made and laid (its shapes gone from three.js's hands); X.names, X.at(name)
+      fxHook(sh, X, { lids })                           from the material's onBeforeCompile, AFTER every other hook of it (lids: the face's own lid share, c_cast.js lidW, decides how far each point of the blink has come)
+      fxSet(X, w)                                       the strengths, 0..1, in X.names' order, every frame
++     fxDepth(THREE, mesh)                              a material that asks only how far off the face is, with the same movements in it (the film's soft focus: main.js focusDepthPass)
+    Two of Apple's own faults are kept clear of: no gl_VertexID in a texture read (WebKit bug 244152), no whole number taken from a whole-number vector (283576). */
+ export const FXV = 40, FXWIDE = 1024;
+ const q = (v, s, b) => { const m = (1 << (b - 1)) - 1, x = Math.round(v / s * m); return (x > m ? m : x < -m ? -m : x) & (b === 32 ? -1 : (1 << b) - 1); };
+@@ -73,6 +74,35 @@
+   rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * uLdS * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(objectNormal, vec3(0.0, 0.0, length(objectNormal)), 0.7 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
+   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
+ }
++/* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
++   point is, and that material knew nothing of the list: every face stood in it at rest. With the jaw down, the shut mouth's chin and lip stood 3 millimetres outside the ones in the picture, and what lay between the two outlines, the city behind him, was taken for his face and left sharp. So a
++   face goes into that drawing by a material of its own that has its movements. IT IS ASKED FOR THE OUTLINE ALONE, AT HALF THE PICTURE'S SIZE, so it reads a shorter list, made once from the face's own: only what moves a point by more than `over` (four tenths of a millimetre: half such a pixel at arm's
++   length), nothing of the blink, which moves no outline, and nothing of the light; one whole number an entry (8, 8 and 8 bits of the way, the shape's number). With the whole list the pass cost two and a half times what it had. One program for every face; `allowOverride` false is three.js's own word for
++   "not by the one material laid over all" */
++export function fxDepth(THREE, mesh, over = 4e-4) {
++  const X = mesh.userData.fx, L = X.L, g = mesh.geometry; if (X.far) { if (!g.attributes.aFf) g.setAttribute('aFf', X.far.userData.off); return X.far; }
++  const off = new Uint32Array(L.n), keep = new Uint32Array(L.tot), o2 = over * over; let c = 0;
++  for (let i = 0; i < L.n; i++) { const c0 = c; for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const a = L.data[e * 2] | 0, k = L.data[e * 2 + 1] >>> 24, q = L.sc[k * 2]; if (k === X.blink[0] || k === X.blink[1]) continue; const x = (a << 21) >> 21, y = (a << 10) >> 21, w = (a >> 22) * (1023 / 511);
++      if ((x * x + y * y + w * w) * q * q < o2) continue; const b = (v) => Math.max(-127, Math.min(127, Math.round(v / 8))) & 255; keep[c++] = (b(x) | (b(y) << 8) | (b(w) << 16) | (k << 24)) >>> 0; } off[i] = ((c0 << 8) | (c - c0)) >>> 0; }
++  const H = Math.max(1, Math.ceil(c / FXWIDE)), data = new Uint32Array(FXWIDE * H); data.set(keep.subarray(0, c)); const t = new THREE.DataTexture(data, FXWIDE, H, THREE.RedIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'R32UI'; t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 4; t.needsUpdate = true;
++  const m = X.far = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.allowOverride = false; m.customProgramCacheKey = () => 'fxDepth'; m.userData = { off: new THREE.BufferAttribute(off, 1), entries: c }; g.setAttribute('aFf', m.userData.off);
++  m.onBeforeCompile = (sh) => { sh.uniforms.uFfT = { value: t }; sh.uniforms.uFxW = X.U.w; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxDepth: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
++    rep('#include <common>', `
++attribute uint aFf;
++uniform highp usampler2D uFfT;
++uniform vec4 uFxW[${FXV}];
++vec3 fxAt() {
++  vec3 q = vec3(0.0); int e = int(aFf >> 8u), n = int(aFf & 255u);
++  for (int i = 0; i < n; i++) {
++    int at = e + i; uint d = texelFetch(uFfT, ivec2(at & ${FXWIDE - 1}, at >> 10), 0).r;
++    int a = int(d), s = int(d >> 24u); vec4 w4 = uFxW[s >> 1];
++    q += vec3(float((a << 24) >> 24), float((a << 16) >> 24), float((a << 8) >> 24)) * (8.0 * ((s & 1) == 0 ? w4.x : w4.z));
++  }
++  return q;
++}`); rep('#include <morphtarget_vertex>', 'transformed += fxAt();'); };
++  X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
++  return m;
++}
+ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
+   const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const n = g.attributes.position.count;
+   const turn = (mesh.userData && mesh.userData.turn) || {}, area = !!(B && g.attributes._g0), L = fxList(A.map(a => raw(a)), B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, n, still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
+diff -ru a/src/main.js b/src/main.js
+--- a/src/main.js	2026-12-25 02:06:11.000000000 +0000
++++ b/src/main.js	2026-12-25 02:06:43.546022560 +0000
+@@ -3222,7 +3222,7 @@
+    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
+    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
+ const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
+-                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
++                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0, skins: [] };
+ const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
+ function kitFocus(o, opts = {}) {
+   gradeSync();
+@@ -3240,7 +3240,14 @@
+ /* (24 Dec 2026, evening, the opening measured as a phone meets it: since a film lets the focus go between two shots and asks for it again at the next, its small picture was thrown away and made again eight times in the opening, 1.3 MB at a time, in the very
+    frame a new shot begins. It is kept now until the chapter's look goes (gradeSync), or the page changes its size) */
+ function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1; }
+-function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; }
++function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; focus.skins = []; }
++/* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110, src/faces/skin.mjs) STANDS IN THE DEPTH WHERE THE PICTURE HAS IT: the one plain material laid over this drawing knows nothing of the list and drew every talking face with its mouth shut, and the city showed sharp in a strip along
++   the chin and between the lips. Such a face is given its own depth material (fxDepth) while the pass draws, and its paint again after it. No such face in the world: nothing is swapped or made. `focusSkins(true)` returns what `focusSkins(false, that)` puts back. Proven by fixturetest (focusFace) */
++function focusSkins(on, was) {
++  if (!on) { focus.skins.forEach((o, i) => { o.material = was[i]; }); return null; }
++  return focus.skins.map(o => { const m = o.material; o.material = FACES.fxDepth(THREE, o); return m; });
++}
++const focusFace = (o) => o.isMesh && !!o.userData.fx && !!o.userData.fx.U && !Array.isArray(o.material);
+ function focusTick() {
+   if (!focus.on) return;
+   const now = performance.now(), dt = focus.last ? Math.min(0.25, (now - focus.last) / 1000) : 0; focus.last = now;
+@@ -3259,10 +3266,10 @@
+   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+   let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
+   if (!focus.hide || focus.hideN !== n) {
+-    focus.hide = []; focus.hideN = n;
++    focus.hide = []; focus.skins = []; focus.hideN = n;
+     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
+       const ms = Array.isArray(o.material) ? o.material : [o.material];
+-      if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); });
++      if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); else if (focusFace(o)) focus.skins.push(o); });
+   }
+   /* v33.0 · THE HUNDRED-AND-EIGHTH SEAM, a stage's `depthLod(on)` (R109, 22 Dec 2026). This pass draws the whole world a second time, and with it every body at the detail the
+      picture draws it: two people close to the lens are 587,000 triangles drawn twice a frame, for a depth read at half size and used only to say how soft a pixel is. A stage
+@@ -3276,11 +3283,14 @@
+   const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
+   scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
+   const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
++  let paint = null;
+   try {
++    paint = focusSkins(true);
+     renderer.setScissorTest(false);
+     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+     renderer.render(scene, camera);
+   } finally {
++    if (paint) focusSkins(false, paint);
+     renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
+     scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
+     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+@@ -3301,12 +3311,12 @@
+   const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
+     return o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ||
+       ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending)); };
+-  const flips = [], culled = [], lods = [];
++  const flips = [], culled = [], lods = [], faces = []; let paint = null;
+   const walk = (o, hiddenAbove) => {
+     const hidden = hiddenAbove || !o.visible;
+     if (o.isLight) { if (hidden && o.visible) { flips.push(o); o.visible = false; } }
+     else if (o.isMesh || o.isSprite || o.isPoints || o.isLine) {
+-      const want = !left(o);
++      const want = !left(o); if (want && focusFace(o)) faces.push(o);
+       if (o.visible !== want) { flips.push(o); o.visible = want; }
+       if (want && o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
+     } else if (!o.visible) { flips.push(o); o.visible = true; }
+@@ -3318,14 +3328,14 @@
+   const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+   sphereCullAll(true);
+   try {
+-    walk(scene, false);
++    walk(scene, false); focus.skins = faces; focus.hide = null; paint = focusSkins(true);      // (a talking face's own depth, made here too)
+     scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
+     renderer.setScissorTest(false); renderer.setRenderTarget(tgt);
+     renderer.render(scene, camera);
+     focus.warmed = (focus.warmed || 0) + 1;
+   } catch { /* a warm that fails costs a hitch later, never the chapter */ }
+   finally {
+-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); renderer.setClearColor(cc, ca);
++    if (paint) focusSkins(false, paint); renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); renderer.setClearColor(cc, ca);
+     scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
+     for (const o of flips) o.visible = !o.visible;
+     for (const o of culled) o.frustumCulled = true;
+@@ -26637,7 +26647,7 @@
+                  },
+                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
+                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
+-                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur }),   // v33.0 (seam 95)
++                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
+                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
+                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
+                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),

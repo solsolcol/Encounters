@@ -1,0 +1,1 @@
+{"verdict": "RED: exit 1", "secs": 531, "all": 555, "commit": "56ab9bd0", "last": "e5c5 FAILED page.waitForFunction: Timeout 420000ms exceeded.", "machine": ""}

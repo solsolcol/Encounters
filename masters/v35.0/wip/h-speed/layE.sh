@@ -1,0 +1,3 @@
+#!/bin/bash
+# layE.sh : set E composed from its mends, laid on a copy of the newest commit, assembled, written as one patch
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-speed; cd /home/user/Encounters; python3 -I $S/compose.py $S/setE mend22b.py mend23.py mend27.py mend30.py mend31.py mend32.py mend33.py mend34.py; T=$S/te; rm -rf "${T:?}"; mkdir -p $T; git archive HEAD build.py src docs/SEAMS.md fixturetest.mjs tools/net tools/filmcheck tools/assemble.py tools/chapterparts.py masters/v26.0/parts masters/v26.0/assemble.py masters/v26.0/pinned masters/v26.0/chapter.json | tar x -C $T; python3 -I $S/setE/lay.py $T 2>&1 | grep -v "^laid"; node --check $T/src/main.js 2>&1 | head -2; bash $S/makeE.sh

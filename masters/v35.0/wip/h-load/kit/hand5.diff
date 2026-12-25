@@ -1,0 +1,77 @@
+--- a/shell.html
++++ b/shell.html
+@@ -3450,6 +3450,14 @@
+   transition:opacity .45s var(--ease);pointer-events:auto}
+ #swapCover.on{opacity:1}
+ #swapLoad{position:absolute;left:0;right:0;bottom:max(12vh,calc(env(safe-area-inset-bottom) + 64px));text-align:center;opacity:.6}
++/* v34.0 (24 Dec 2026): THE LINE UNDER THE LOADING WORD, wherever it stands. It fills as the work is done (--k, main.js whenWorldReady), and a small light runs along it all the while: its place and its strength alone are animated, so the browser moves it by itself
++   and it goes on through the moments the page is too busy to draw anything */
++#worldLoad::before,#swapLoad::before,#chapLoad::before{content:"";position:absolute;left:50%;top:calc(100% + 11px);width:132px;height:2px;margin-left:-66px;border-radius:1px;
++  background:linear-gradient(90deg,currentColor 0,currentColor calc(var(--k,0)*100%),rgba(190,198,212,.22) calc(var(--k,0)*100%),rgba(190,198,212,.22) 100%)}
++#worldLoad::after,#swapLoad::after,#chapLoad::after{content:"";position:absolute;left:50%;top:calc(100% + 10px);width:44px;height:4px;margin-left:-22px;border-radius:2px;
++  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,240,214,.95),rgba(255,240,214,0));animation:loadGlint 1.7s cubic-bezier(.45,.05,.55,.95) infinite}
++#chapLoad{position:relative}
++@keyframes loadGlint{0%{transform:translateX(-62px);opacity:0}22%{opacity:1}78%{opacity:1}100%{transform:translateX(62px);opacity:0}}
+ .cineBar{position:fixed;left:0;right:0;height:calc(11vh + var(--barX, 0px));background:#000;z-index:4;
+   transition:transform .55s var(--ease);pointer-events:none}
+ #barTop{top:0;transform:translateY(-101%)}
+--- a/src/main.js
++++ b/src/main.js
+@@ -24424,6 +24424,16 @@
+     if (film) prefetchFirst(items);
+     setTimeout(() => prefetchAhead(nextChapterKey()), 8000);   // and the next chapter starts arriving (DOWNLOAD AHEAD)
+   };
++  /* v34.0 · THE LINE UNDER THE LOADING WORD MOVES (24 Dec 2026: the number counted files alone, so it stood at 99 % for as long as everything after the last of them took: half the wait, on a slow phone). It counts all of it now: the files that land, six tenths of
++     the way, and then the warm's own steps (warm.run.k); never backwards. The light that runs along the line is moved by the browser itself, beside the page, so it goes on where the page is too busy to draw (shell.html loadGlint) */
++  let kMost = 0;
++  const show = () => {
++    if (!load) return;
++    const done = [...seen].filter(r => r.t1).length, W = warm.run, f = seen.size ? 0.6 : 0;
++    kMost = Math.max(kMost, (f ? f * done / seen.size : 0) + (0.99 - f) * (W ? W.k : 0));
++    load.textContent = seen.size || W ? `${T('chapter.loading', 'Loading…')} ${Math.min(99, Math.round(100 * kMost))}%` : T('chapter.loading', 'Loading…');
++    load.style.setProperty('--k', kMost.toFixed(3)); load.classList.remove('hide');
++  };
+   const gate = () => {
+     const now = performance.now();
+     if (now - t0 > capMs) return lift();
+@@ -24447,7 +24457,8 @@
+       warming = true;
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+       const held = !warm.run && warmHolds(items), stale = !!warm.run && warm.run.seq !== loadSeq, seq = loadSeq; if (held) warm.held++;      // (stale: one begun on the title before the last file landed is no answer for that file)
+-      (held ? warmExtras(items).then(warmFrames) : warmBegin(items, true)).then((ok) => { if (ok === false || stale) { warming = false; calm = 1; setTimeout(gate, 30); return; }
++      const tick = load ? setInterval(show, 120) : 0; show();
++      (held ? warmExtras(items).then(warmFrames) : warmBegin(items, true)).then((ok) => { clearInterval(tick); if (ok === false || stale) { warming = false; calm = 1; setTimeout(gate, 30); return; }
+         try { picsFree(); } catch {} if (held && loadPending === 0 && loadSeq === seq) return lift();
+         warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+@@ -24456,17 +24467,13 @@
+        whenever the player waits"): from the FIRST moment of the wait, not
+        half a second in — and with no percentage until there is something
+        counted, where an empty count used to read as 99 % */
+-    if (load) {
+-      const done = [...seen].filter(r => r.t1).length;
+-      load.textContent = seen.size
+-        ? `${T('chapter.loading', 'Loading…')} ${Math.min(99, Math.round(100 * done / seen.size))}%`
+-        : T('chapter.loading', 'Loading…');
+-      load.classList.remove('hide');
+-    }
++    show();
+     if (more) pageTurn(gate); else setTimeout(gate, 180);
+   };
+-  gate();
++  /* (v34.0: the word on the screen first, then the work: the first look at the world may dress every body in it, seconds of a slow phone's time in one breath, and the word used to be drawn only after it) */
++  if (load) { show(); painted().then(gate); } else gate();
+ }
++const painted = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 80); });
+ 
+ /* v33.0 · THE HUNDRED-AND-THIRD SEAM, a chapter's `cardOver: true`: THE CARD OVER THE PICTURE (R67 of episode 5 chapter 5,
+    21 Dec 2026: "The camera does not flow seamless into the title chapter"). After a chapter's opening film the card came up
+@@ -24631,7 +24638,7 @@
+      models, then the film — each capped, so nothing can hold the black
+      forever. */
+   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
+-  packWait.then(() => {
++  packWait.then(painted).then(() => {      // (v34.0: the word drawn before anything heavy)
+     warmIntroSet();
+     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
+     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world

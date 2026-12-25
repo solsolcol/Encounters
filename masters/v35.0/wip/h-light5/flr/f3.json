@@ -1,0 +1,2 @@
+{"items":[{"what":"D","t":[176.5,184],"sets":[["new",""]]},{"what":"C","t":[147.5,150,150.0333,150.0667,150.1,152.5,155],"sets":[["new",""]]}],
+"time":[["the floor's square","MN.g.mesh.visible=true","MN.g.mesh.visible=false","(()=>{const E=window.__enc,g=E.renderer.getContext(),px=new Uint8Array(4);for(let i=0;i<120;i++){E.renderer.render(E.scene,E.camera);}g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return 1;})()"]]}

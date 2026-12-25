@@ -1,0 +1,3 @@
+(() => { const G = FILMSAPI.end('D', END54.D), T = END54.D; G.begin(F1.api || {}, F1.s); const L = ['TURN rs54D1 ' + T.rs54D1.toFixed(2) + ' zv54D2 ' + T.zv54D2.toFixed(2) + ' js54D2 ' + T.js54D2.toFixed(2)]; const N = ['rose','lily','meiling','mala','benny','ravi','jason','desmond','ryan'].filter(n => cast[n]);
+  let y0 = {}; for (let t = T.rs54D1 - 0.1; t < T.zv54D2 + 1.6; t += 0.1) { G.frame(t); L.push(t.toFixed(2) + ' ' + N.map(n => { const g = cast[n].group; let y = g.rotation.y; if (!(n in y0)) y0[n] = y; let d = (y - y0[n]) * 57.3; d = ((d + 540) % 360) - 180; const w = cast[n].__p || g.position; const o = n + ':' + Math.round(Math.abs(d)); return o + '/' + g.position.z.toFixed(1); }).join(' ')); }
+  G.end(); return L.join('\n'); })()

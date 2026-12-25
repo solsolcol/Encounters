@@ -1,0 +1,1593 @@
+diff --git b/masters/up/README.md b/masters/up/README.md
+new file mode 100644
+index 0000000..e8f55d4
+--- /dev/null
++++ b/masters/up/README.md
+@@ -0,0 +1,13 @@
++# masters/up · the sixteen chapters written by hand in one file, and how each is cut into parts
++
++One folder a chapter (ch1 to ch5, e2c1 to e2c5, e3c1 to e3c5, e4c1): `chapter.json` says where it is cut, by the words each part begins with (never by a line's number). The parts themselves are made the day the chapter's work begins, not before: until
++then `src/chapters/...` is still the file one edits.
++
++- `python3 -I tools/chapterparts.py show e2c5` : the parts it would be cut into.
++- `python3 -I tools/chapterparts.py split e2c5` : cuts it into `masters/up/e2c5/parts/*.js` and proves them the file to the byte. FROM THEN ON THE PARTS ARE CHANGED, and `python3 -I tools/assemble.py --chapter e2c5` makes `src/chapters/e2/e2c5.js`, which is
++  never edited by hand again. Commit the parts with the message naming the split; nothing else in that commit.
++- A new part: a file in `parts/` and its name in `order`, where it belongs. A part not in `order` stops the assembly.
++- Who owns what: every part that begins with the lane's name (docs/V35.0-STANDARD.md 3.2): head, look, sounds, world, light, people, cast, faces, films, endings, play, tail. `world_paint*` are the drawn surfaces.
++- `python3 -I tools/chapterparts.py --prove` : all twenty-five chapters, to the byte. `python3 -I tools/assemble.py --same` : is every chapter that has parts still what its parts make? (e5c2's are ahead of it since 24 Dec 2026: Darren's moving face, set aside.)
++
++The nine that were always made of parts are told in `masters/v25.0` to `v33.0/chapter.json`, which reads its constants from that folder's old `assemble.py` until `python3 -I tools/assemble.py --own <key>` takes them over (the day that chapter's work begins).
+diff --git b/masters/up/ch1/chapter.json b/masters/up/ch1/chapter.json
+new file mode 100644
+index 0000000..25882a6
+--- /dev/null
++++ b/masters/up/ch1/chapter.json
+@@ -0,0 +1,42 @@
++{
++ "key": "ch1",
++ "out": "src/chapters/ch1.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "world.js",
++  "light.js",
++  "world_offering.js",
++  "play_pile.js",
++  "world_trees.js",
++  "world_prologue.js",
++  "play.js",
++  "endings.js",
++  "films.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "world.js": [
++   "  /* ====================================================================== */",
++   "  /* THE WORLD                                                              */"
++  ],
++  "light.js": "  /* ---------------------------------------------------------- street lamps */",
++  "world_offering.js": "  /* --------------- the offering: the object of the encounter --------------- */",
++  "play_pile.js": "  /* ------------------------------------------- the pile: an interactable ---",
++  "world_trees.js": "  /* ---------------------------------------- parked: cased amulet (.glb) ----",
++  "world_prologue.js": [
++   "    /* ================================================================== */",
++   "    /* THE PROLOGUE SET (v6.4) — chapter 1's opening film lives here.       */"
++  ],
++  "play.js": "    /* ------------------------------------------------------ the frame ---",
++  "endings.js": [
++   "  /* ====================================================================== */",
++   "  /* THE SCENES                                                             */"
++  ],
++  "films.js": [
++   "  /* ====================================================================== */",
++   "  /* THE PROLOGUE (v6.4) — the opening film                                  */"
++  ],
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch1 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/ch2/chapter.json b/masters/up/ch2/chapter.json
+new file mode 100644
+index 0000000..16b6330
+--- /dev/null
++++ b/masters/up/ch2/chapter.json
+@@ -0,0 +1,44 @@
++{
++ "key": "ch2",
++ "out": "src/chapters/ch2.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "world.js",
++  "light.js",
++  "world_bed.js",
++  "people.js",
++  "world_altar.js",
++  "play.js",
++  "world_models.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "world.js": [
++   "  /* ====================================================================== */",
++   "  /* THE WORLD                                                              */"
++  ],
++  "light.js": "    /* ------------------------------------------------------------ lighting */",
++  "world_bed.js": "    /* ---------------------------------------------------------- the bed */",
++  "people.js": "    /* ---------------------------------------------------------- the mother --",
++  "world_altar.js": "    /* ----------------------------------------------------- the altar shelf */",
++  "play.js": [
++   "    /* ================================================================== */",
++   "    /* THE THING YOU CAN ACT ON                                           */"
++  ],
++  "world_models.js": [
++   "    /* ================================================================== */",
++   "    /* v5.17 · THE BEDROOM MODELS                                          */"
++  ],
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ----",
++  "films.js": [
++   "  /* ====================================================================== */",
++   "  /* THE SCENES                                                             */"
++  ],
++  "endings.js": "  /* ------------------------------------------------- A · LOOK BEHIND THE BED",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch2 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/ch3/chapter.json b/masters/up/ch3/chapter.json
+new file mode 100644
+index 0000000..f81d452
+--- /dev/null
++++ b/masters/up/ch3/chapter.json
+@@ -0,0 +1,51 @@
++{
++ "key": "ch3",
++ "out": "src/chapters/ch3.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "world.js",
++  "world_tent.js",
++  "people.js",
++  "cast.js",
++  "world_weather.js",
++  "play.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "world.js": [
++   "  /* ====================================================================== */",
++   "  /* THE WORLD                                                              */"
++  ],
++  "world_tent.js": [
++   "    /* ================================================================== */",
++   "    /* THE TENTAGE                                                        */"
++  ],
++  "people.js": [
++   "    /* ================================================================== */",
++   "    /* PEOPLE                                                             */"
++  ],
++  "cast.js": [
++   "    /* ================================================================== */",
++   "    /* v4.7 · THE BOUGHT MODELS                                            */"
++  ],
++  "world_weather.js": [
++   "    /* ================================================================== */",
++   "    /* WEATHER — smoke, embers, and the haze this tent is full of          */"
++  ],
++  "play.js": [
++   "    /* ================================================================== */",
++   "    /* THE THING YOU CAN ACT ON                                           */"
++  ],
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ----",
++  "films.js": [
++   "  /* ====================================================================== */",
++   "  /* THE SCENES — appended below                                            */"
++  ],
++  "endings.js": "  /* ------------------------------------------------- A · OBSERVE QUIETLY --",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch3 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/ch4/chapter.json b/masters/up/ch4/chapter.json
+new file mode 100644
+index 0000000..8f2e2a1
+--- /dev/null
++++ b/masters/up/ch4/chapter.json
+@@ -0,0 +1,37 @@
++{
++ "key": "ch4",
++ "out": "src/chapters/ch4.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "world.js",
++  "light.js",
++  "world_things.js",
++  "world_memory.js",
++  "play.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "world.js": [
++   "  /* ====================================================================== */",
++   "  /* THE WORLD                                                              */"
++  ],
++  "light.js": "    /* ------------------------------------------------------------ lighting */",
++  "world_things.js": "    /* ------------------------------------------------------ dining set --- */",
++  "world_memory.js": [
++   "    /* ================================================================== */",
++   "    /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */"
++  ],
++  "play.js": "    /* ------------------------------------------------------- dust and motes */",
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
++  "films.js": [
++   "  /* ====================================================================== */",
++   "  /* THE SCENES                                                             */"
++  ],
++  "endings.js": "  /* ----------------------------------------------- A · CONNECT THE LOCATIONS",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch4 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/ch5/chapter.json b/masters/up/ch5/chapter.json
+new file mode 100644
+index 0000000..0f77e2d
+--- /dev/null
++++ b/masters/up/ch5/chapter.json
+@@ -0,0 +1,37 @@
++{
++ "key": "ch5",
++ "out": "src/chapters/ch5.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "world.js",
++  "light.js",
++  "world_things.js",
++  "cast.js",
++  "play.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "world.js": [
++   "  /* ====================================================================== */",
++   "  /* THE WORLD                                                              */"
++  ],
++  "light.js": "    /* ------------------------------------------------------------ lighting */",
++  "world_things.js": "    /* ------------------------------------------------------ dining set --- */",
++  "cast.js": [
++   "    /* ================================================================== */",
++   "    /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */"
++  ],
++  "play.js": "    /* ------------------------------------------------------- dust and motes */",
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
++  "films.js": [
++   "  /* ====================================================================== */",
++   "  /* THE SCENES                                                             */"
++  ],
++  "endings.js": "  /* ------------------------------------------- A · SEEK EXPERIENCED GUIDANCE",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch5 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e2c1/chapter.json b/masters/up/e2c1/chapter.json
+new file mode 100644
+index 0000000..381c5a6
+--- /dev/null
++++ b/masters/up/e2c1/chapter.json
+@@ -0,0 +1,36 @@
++{
++ "key": "e2c1",
++ "out": "src/chapters/e2/e2c1.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "world_beds.js",
++  "light.js",
++  "world_camp.js",
++  "world_films.js",
++  "cast.js",
++  "play.js",
++  "play_frame.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { n1shower: 4.05, n1board",
++  "world.js": "  function build(ctx) {",
++  "world_beds.js": "    /* ------------------------------------------- THE REAL BUNK BED (v9.0)",
++  "light.js": "    /* ---------------------------------------------------- fans and tubes */",
++  "world_camp.js": "    /* ---------------------------------------------- the board, the clock */",
++  "world_films.js": "    /* ------------------------------------ the film's three sets (v7.9) ---",
++  "cast.js": "    /* ------------------------------------------------------- the extras ---",
++  "play.js": "    /* ------------------------------------------------------------ the pile",
++  "play_frame.js": "    /* --------------------------------------------------------- hotspots */",
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
++  "films.js": "  /* ------------------------------------------------------------ THE FILM",
++  "endings.js": "  /* ---------------------------------------------------------- the scenes",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c1 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e2c2/chapter.json b/masters/up/e2c2/chapter.json
+new file mode 100644
+index 0000000..04e314f
+--- /dev/null
++++ b/masters/up/e2c2/chapter.json
+@@ -0,0 +1,34 @@
++{
++ "key": "e2c2",
++ "out": "src/chapters/e2/e2c2.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "cast.js",
++  "world_outside.js",
++  "world_night.js",
++  "cast_sleepers.js",
++  "sounds_mix.js",
++  "play.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { r2hear: 5.25, k2three: 4.64, r2siao: 3.2, n2known: 3.0, e2hurry: 2.93 };",
++  "world.js": "  function build(ctx) {",
++  "cast.js": "    /* ----------------------------------------------------------- the encik */",
++  "world_outside.js": "    /* ------------------------------------------------- OUTSIDE (v10.1) ---",
++  "world_night.js": "    /* ------------------------------------------------ THE NIGHT POCKET",
++  "cast_sleepers.js": "    /* ------------------------------------------------ THE SLEEPERS (v10.1)",
++  "sounds_mix.js": "    /* --------------------------------------------------------- the mix ---",
++  "play.js": "    /* ----------------------------------------------------------- the pile",
++  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
++  "films.js": "  /* ------------------------------------------------------------ THE FILM",
++  "endings.js": "  /* ---------------------------------------------------------- the scenes",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c2 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e2c3/chapter.json b/masters/up/e2c3/chapter.json
+new file mode 100644
+index 0000000..71be179
+--- /dev/null
++++ b/masters/up/e2c3/chapter.json
+@@ -0,0 +1,26 @@
++{
++ "key": "e2c3",
++ "out": "src/chapters/e2/e2c3.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "cast.js",
++  "world_road.js",
++  "play.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { n3spot1: 3.16, n3spot2:",
++  "world.js": "  function build(ctx) {",
++  "cast.js": "    /* ------------------------------------------------------------ the cast",
++  "world_road.js": "    /* ---------------------------------------------- THE ROAD POCKET (film)",
++  "play.js": "    /* ---------------------------------------------------------- the pile",
++  "films.js": "  /* ------------------------------------------------------------ THE FILM",
++  "endings.js": "  /* ---------------------------------------------------------- the scenes",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c3 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e2c4/chapter.json b/masters/up/e2c4/chapter.json
+new file mode 100644
+index 0000000..7a7680d
+--- /dev/null
++++ b/masters/up/e2c4/chapter.json
+@@ -0,0 +1,34 @@
++{
++ "key": "e2c4",
++ "out": "src/chapters/e2/e2c4.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "light.js",
++  "world.js",
++  "light_lamps.js",
++  "cast.js",
++  "world_tonner.js",
++  "play.js",
++  "play_confusion.js",
++  "play_frame.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = {",
++  "light.js": "  const FLARE = {",
++  "world.js": "  function build(ctx) {",
++  "light_lamps.js": "    /* --------------------------------------------------------- the lights */",
++  "cast.js": "    /* ------------------------------------------------------------ the cast */",
++  "world_tonner.js": "    /* ------------------------------------------------ the tonner, parked",
++  "play.js": "    /* ------------------------------------------------------------- the day",
++  "play_confusion.js": "    /* ------------------------------------------------- THE CONFUSION",
++  "play_frame.js": "    /* ------------------------------------------------------------ hotspots",
++  "films.js": "  /* ------------------------------------------------------------ THE FILM",
++  "endings.js": "  /* ---------------------------------------------------------- the scenes",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c4 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e2c5/chapter.json b/masters/up/e2c5/chapter.json
+new file mode 100644
+index 0000000..51f812a
+--- /dev/null
++++ b/masters/up/e2c5/chapter.json
+@@ -0,0 +1,26 @@
++{
++ "key": "e2c5",
++ "out": "src/chapters/e2/e2c5.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "cast.js",
++  "play.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { n5hi: 3.16, e5hi: 1.80, n5ord: 3.40, e5ord: 3.32, e5turn: 4.83,",
++  "world.js": "  function build(ctx) {",
++  "cast.js": "    /* ------------------------------------------------------------- the cast */",
++  "play.js": "    /* ----------------------------------------------------------- the pile",
++  "world_paint.js": "  /* ------------------------------------------------------------- textures */",
++  "films.js": "  /* ------------------------------------------------------------- the film",
++  "endings.js": "  /* ------------------------------------------------------------ the scenes",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c5 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e3c1/chapter.json b/masters/up/e3c1/chapter.json
+new file mode 100644
+index 0000000..aadd320
+--- /dev/null
++++ b/masters/up/e3c1/chapter.json
+@@ -0,0 +1,32 @@
++{
++ "key": "e3c1",
++ "out": "src/chapters/e3/e3c1.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "world_temple.js",
++  "world_yard.js",
++  "cast.js",
++  "play.js",
++  "world_films.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { z1arrive: 3.08, z1wai: ",
++  "world.js": "  function build(ctx) {",
++  "world_temple.js": "    /* ------------------------------------------------------------ THE TEMPLE",
++  "world_yard.js": "    /* =========================================== THE WALKWAY AND THE KUTI",
++  "cast.js": "    /* ------------------------------------------------------------- the cast",
++  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
++  "world_films.js": "    /* ============================================================ THE FILM SETS",
++  "world_paint.js": "  /* ============================================================= textures",
++  "films.js": "  /* ============================================================== THE FILM",
++  "endings.js": "  /* ============================================================ THE ENDINGS",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c1 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e3c2/chapter.json b/masters/up/e3c2/chapter.json
+new file mode 100644
+index 0000000..9bfd08b
+--- /dev/null
++++ b/masters/up/e3c2/chapter.json
+@@ -0,0 +1,30 @@
++{
++ "key": "e3c2",
++ "out": "src/chapters/e3/e3c2.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "world_buddha.js",
++  "cast.js",
++  "play.js",
++  "world_films.js",
++  "world_paint.js",
++  "films.js",
++  "endings.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = { z2arrive: 2.27, z2join:",
++  "world.js": "  function build(ctx) {",
++  "world_buddha.js": "    /* ----------------------------------------------------------- THE BUDDHA",
++  "cast.js": "    /* ------------------------------------------------------------- the cast",
++  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
++  "world_films.js": "    /* ============================================================ THE FILM SETS",
++  "world_paint.js": "  /* ============================================================= textures",
++  "films.js": "  /* ============================================================== THE FILM",
++  "endings.js": "  /* ============================================================ THE ENDINGS",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c2 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e3c3/chapter.json b/masters/up/e3c3/chapter.json
+new file mode 100644
+index 0000000..d2ec432
+--- /dev/null
++++ b/masters/up/e3c3/chapter.json
+@@ -0,0 +1,50 @@
++{
++ "key": "e3c3",
++ "out": "src/chapters/e3/e3c3.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "world_shop.js",
++  "people.js",
++  "world_shrine.js",
++  "light.js",
++  "cast_shrine.js",
++  "world_roar.js",
++  "world_ends.js",
++  "world_films.js",
++  "play.js",
++  "play_shrine.js",
++  "play_frame.js",
++  "films.js",
++  "endings.js",
++  "world_paint.js",
++  "world_paint_shrine.js",
++  "world_paint_road.js",
++  "world_buses.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = {",
++  "world.js": "  function build(ctx) {",
++  "world_shop.js": "    /* ============================================== WORLD A · THE SHOP",
++  "people.js": "    /* ============================================== THE PEOPLE",
++  "world_shrine.js": "    /* ======================================================== WORLD B · THE SHRINE",
++  "light.js": "    /* ---- the light fittings: two tubes, a fan, the coils turning under the",
++  "cast_shrine.js": "    /* ---- WORLD B's PEOPLE: the medium in his chair; the assistant at his",
++  "world_roar.js": "    /* ---- THE ROAR's own things: Chad's Hanuman as the medium sees him (gold",
++  "world_ends.js": "    /* ---- THE ENDINGS' own things (the scenes direct them through stage.film):",
++  "world_films.js": "    /* ================================================== THE FILM'S POCKET",
++  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
++  "play_shrine.js": "    /* ================================================ PLAY B · THE SHRINE",
++  "play_frame.js": "    /* ------------------------------------------------------------- hotspots",
++  "films.js": "  /* ============================================================ THE FILM",
++  "endings.js": "  /* ============================================================ THE ENDINGS",
++  "world_paint.js": "  /* ================================================== THE DRAWN SURFACES",
++  "world_paint_shrine.js": "  /* ---------------------------------------------- WORLD B's drawn surfaces */",
++  "world_paint_road.js": "  /* ---------------------------------------------------------------- v21.15 · B",
++  "world_buses.js": "  /* ---------------------------------------------------------------- v21.14 · T",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c3 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e3c4/chapter.json b/masters/up/e3c4/chapter.json
+new file mode 100644
+index 0000000..bc04bc5
+--- /dev/null
++++ b/masters/up/e3c4/chapter.json
+@@ -0,0 +1,71 @@
++{
++ "key": "e3c4",
++ "out": "src/chapters/e3/e3c4.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "sounds.js",
++  "world.js",
++  "world_yin.js",
++  "people.js",
++  "world_yin_alive.js",
++  "world_temple.js",
++  "world_shop.js",
++  "play_shop_alive.js",
++  "world_tray.js",
++  "light.js",
++  "play.js",
++  "play_yin.js",
++  "play_hanuman.js",
++  "play_tray.js",
++  "play_frame.js",
++  "films_merit.js",
++  "endings.js",
++  "films_open.js",
++  "play_life.js",
++  "world_paint.js",
++  "world_paint_temple.js",
++  "world_paint_shop.js",
++  "films.js",
++  "world_paint_street.js",
++  "world_paint_tray.js",
++  "world_paint_ends.js",
++  "endings_scenes.js",
++  "films_intro.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "sounds.js": "  const SECS = {",
++  "world.js": "  function build(ctx) {",
++  "world_yin.js": "    /* ============================================== WORLD Y · THE YIN SHOP (CP4)",
++  "people.js": "    /* ---------------------------------------------------------- the ",
++  "world_yin_alive.js": "    /* ---------------------------------------------------------- WORLD Y, alive",
++  "world_temple.js": "    /* ============================================== THE TE",
++  "world_shop.js": "    /* ============================================== WORLD H · CHAPTE",
++  "play_shop_alive.js": "    /* ============================================== WORLD H, ALIVE (",
++  "world_tray.js": "    /* ============================================== WORLD T · THE TR",
++  "light.js": "    /* ------------------------------------------------------------ light",
++  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
++  "play_yin.js": "    /* ============================================== THE YIN EXPERIENCE (CP5)",
++  "play_hanuman.js": "    /* ============================================== THE HANUMAN SHOP (CP7, §4.3)",
++  "play_tray.js": "    /* ============================================== THE TR",
++  "play_frame.js": "    /* ------------------------------------------------------- between worlds",
++  "films_merit.js": "    /* ------------------------------------------------------------------ THE ME",
++  "endings.js": "    /* ============================================== THE EN",
++  "films_open.js": "    /* =====================================================",
++  "play_life.js": "    /* ---------------------------------------------------------- lifecycle */",
++  "world_paint.js": "  /* ============================================================ WORLD Y's SURFACES",
++  "world_paint_temple.js": "  /* ============================================================ THE TEMPLE AT ",
++  "world_paint_shop.js": "  /* ============================================================ WORLD H's SURFACES (CP7)",
++  "films.js": "  /* ============================================================ THE FILMS FROM PLAY",
++  "world_paint_street.js": "  /* ---------------------------------------------------------------- WORLD T · THE CHINAT",
++  "world_paint_tray.js": "  /* ---------------------------------------------------------------- WORLD T · THE TRAY S",
++  "world_paint_ends.js": [
++   "  /* ============================================================ THE ENDINGS",
++   "     CP9 builds them (docs/V22.0-E3C4-PLAN.md §4.6). */"
++  ],
++  "endings_scenes.js": "  /* ============================================================ THE ENDINGS (C",
++  "films_intro.js": "  function introFilm(c, s, api) {",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c4 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e3c5/chapter.json b/masters/up/e3c5/chapter.json
+new file mode 100644
+index 0000000..29b456f
+--- /dev/null
++++ b/masters/up/e3c5/chapter.json
+@@ -0,0 +1,56 @@
++{
++ "key": "e3c5",
++ "out": "src/chapters/e3/e3c5.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "look.js",
++  "head_words.js",
++  "sounds.js",
++  "films_times.js",
++  "world.js",
++  "world_room.js",
++  "world_shop.js",
++  "play_offerings.js",
++  "play_question.js",
++  "cast.js",
++  "world_temple.js",
++  "films_counter.js",
++  "cast_three.js",
++  "play.js",
++  "endings.js",
++  "play_frame.js",
++  "world_paint.js",
++  "world_paint_ends.js",
++  "world_paint_temple.js",
++  "world_paint_shop.js",
++  "films.js",
++  "endings_scenes.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "look.js": "  /* ---------------------------------------------------- the light presets",
++  "head_words.js": "  const DATA = {",
++  "sounds.js": "  const SECS = {",
++  "films_times.js": "  const RFT = { rise: 0, come: 1.2, cont",
++  "world.js": "  function build(ctx) {",
++  "world_room.js": "    /* ================================================ WORLD R · HIS ROOM (CP4)",
++  "world_shop.js": "    /* ============================================== WORLD S · THE OW",
++  "play_offerings.js": "    /* ======================================================== PLAY I · THE OFF",
++  "play_question.js": "    /* ======================================================== PLAY II · THE QU",
++  "cast.js": "    /* ---------------------------------------------------------- the owner (CP5)",
++  "world_temple.js": "    /* ============================================== WORLD M · THE TEMPLE (CP5)",
++  "films_counter.js": "    /* ======================================================== THE CO",
++  "cast_three.js": "    /* ------------------------------------------------ THE THREE (CP1's scans)",
++  "play.js": "    /* ------------------------------------------------------ the chapter clock */",
++  "endings.js": "    /* ====================================================== THE FOUR",
++  "play_frame.js": "    /* ---------------------------------------------------------- per frame */",
++  "world_paint.js": "  /* ====================================================== THE ROOM'S",
++  "world_paint_ends.js": "  /* ====================================================== THE ENDING",
++  "world_paint_temple.js": "  /* ======================================================== WORLD M's SURFACES (CP5)",
++  "world_paint_shop.js": "  /* ====================================================== WORLD S's DRAWN SURFACES (CP5)",
++  "films.js": "  /* ============================================================== THE FILMS",
++  "endings_scenes.js": "  /* ============================================================ THE ",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c5 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/up/e4c1/chapter.json b/masters/up/e4c1/chapter.json
+new file mode 100644
+index 0000000..c546b97
+--- /dev/null
++++ b/masters/up/e4c1/chapter.json
+@@ -0,0 +1,58 @@
++{
++ "key": "e4c1",
++ "out": "src/chapters/e4/e4c1.js",
++ "join": "bytes",
++ "order": [
++  "head.js",
++  "look.js",
++  "films_times.js",
++  "head_words.js",
++  "sounds.js",
++  "world.js",
++  "world_sky.js",
++  "world_room.js",
++  "world_compound.js",
++  "world_films.js",
++  "cast.js",
++  "world_alive.js",
++  "play.js",
++  "play_frame.js",
++  "sounds_beds.js",
++  "play_resume.js",
++  "films.js",
++  "endings.js",
++  "play_life.js",
++  "world_paint.js",
++  "world_paint_compound.js",
++  "world_paint_films.js",
++  "films_scenes.js",
++  "endings_scenes.js",
++  "tail.js"
++ ],
++ "cuts": {
++  "look.js": "  /* ---------------------------------------------------- the light presets (§10.2)",
++  "films_times.js": "  /* ====================================================== THE FILMS'",
++  "head_words.js": "  const DATA = {",
++  "sounds.js": "  const SECS = {",
++  "world.js": "  function build(ctx) {",
++  "world_sky.js": "    /* ============================================== THE SKY DOME (CP1, §3.3)",
++  "world_room.js": "    /* ============================================== WORLD R · THE RE",
++  "world_compound.js": "    /* ============================================== WORLD C · THE COMPOUND (CP5, §4.1)",
++  "world_films.js": "    /* ============================================== THE FI",
++  "cast.js": "    /* ============================================== THE CAST (CP7, §3.5)",
++  "world_alive.js": "    /* ------------------------------------------------- the compound,",
++  "play.js": "    /* ------------------------------------------------- the chapter clock */",
++  "play_frame.js": "    /* ------------------------------------------------------------- the frame */",
++  "sounds_beds.js": "    /* ---- THE BEDS (CP11, §9.3): each ",
++  "play_resume.js": "    /* ------------------------------------------------------------ a resume (§10.1) */",
++  "films.js": "    /* ====================================================== THE FILM",
++  "endings.js": "    /* ================================================================= THE END",
++  "play_life.js": "    /* ---------------------------------------------------------- lifecycle */",
++  "world_paint.js": "  /* ====================================================== THE ROOM'S",
++  "world_paint_compound.js": "  /* ====================================================== THE COMPOU",
++  "world_paint_films.js": "  /* ====================================================== THE FILM S",
++  "films_scenes.js": "  /* ====================================================== THE FILMS ",
++  "endings_scenes.js": "  function endingScene(c, api, k, cues) {",
++  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c1 = Object.assign(DATA, {"
++ }
++}
+diff --git b/masters/v25.0/chapter.json b/masters/v25.0/chapter.json
+new file mode 100644
+index 0000000..fbd8152
+--- /dev/null
++++ b/masters/v25.0/chapter.json
+@@ -0,0 +1,5 @@
++{
++ "key": "e4c2",
++ "out": "src/chapters/e4/e4c2.js",
++ "old": "masters/v25.0/assemble.py"
++}
+diff --git b/masters/v26.0/chapter.json b/masters/v26.0/chapter.json
+new file mode 100644
+index 0000000..bf7b6e4
+--- /dev/null
++++ b/masters/v26.0/chapter.json
+@@ -0,0 +1,5 @@
++{
++ "key": "e4c3",
++ "out": "src/chapters/e4/e4c3.js",
++ "old": "masters/v26.0/assemble.py"
++}
+diff --git b/masters/v27.0/chapter.json b/masters/v27.0/chapter.json
+new file mode 100644
+index 0000000..4d319f8
+--- /dev/null
++++ b/masters/v27.0/chapter.json
+@@ -0,0 +1,5 @@
++{
++ "key": "e4c4",
++ "out": "src/chapters/e4/e4c4.js",
++ "old": "masters/v27.0/assemble.py"
++}
+diff --git b/masters/v28.0/chapter.json b/masters/v28.0/chapter.json
+new file mode 100644
+index 0000000..3a7deb0
+--- /dev/null
++++ b/masters/v28.0/chapter.json
+@@ -0,0 +1,34 @@
++{
++ "key": "e4c5",
++ "out": "src/chapters/e4/e4c5.js",
++ "old": "masters/v28.0/assemble.py",
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v28.0/assemble.py",
++  "from": "masters/v28.0/script/lines.json",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "WHO"
++  ],
++  "key_re": "^[a-z]+5[A-Za-z0-9]+$",
++  "same_as": "^[a-z]+4",
++  "own_pace": false,
++  "notes": {
++   "secs": [
++    "     the line's words / %s a second, and is REPLACED by the take's measured length when the line is voiced (the queue",
++    "     books its window by it and every film's times are built from it, so a measured take moves what follows it: v5.15).",
++    "     The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the chapter names it in",
++    "     quotes (v21.1). */"
++   ],
++   "lines": [
++    "  /* every line's words: key: [who, where in the chapter, the words exactly as said]. The fight's are those of its",
++    "     specification (docs/V28.0-FIGHT.md 10). */"
++   ],
++   "who": [
++    "  /* who speaks, as a caption names them (c_story.js: a line whose take has not landed is shown, not lost) */"
++   ]
++  }
++ }
++}
+diff --git b/masters/v29.0/chapter.json b/masters/v29.0/chapter.json
+new file mode 100644
+index 0000000..f0cc33e
+--- /dev/null
++++ b/masters/v29.0/chapter.json
+@@ -0,0 +1,18 @@
++{
++ "key": "e5c1",
++ "out": "src/chapters/e5/e5c1.js",
++ "old": "masters/v29.0/assemble.py",
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v29.0/assemble.py",
++  "from": "masters/v29.0/script/lines.json",
++  "num": "51",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "CHANTS",
++   "WHO"
++  ]
++ }
++}
+diff --git b/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+new file mode 100644
+index 0000000..f231ebf
+--- /dev/null
++++ b/masters/v30.0/chapter.json
+@@ -0,0 +1,18 @@
++{
++ "key": "e5c2",
++ "out": "src/chapters/e5/e5c2.js",
++ "old": "masters/v30.0/assemble.py",
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v30.0/assemble.py",
++  "from": "masters/v30.0/script/lines.json",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "CHANTS",
++   "VOICED",
++   "WHO"
++  ]
++ }
++}
+diff --git b/masters/v31.0/chapter.json b/masters/v31.0/chapter.json
+new file mode 100644
+index 0000000..a744fed
+--- /dev/null
++++ b/masters/v31.0/chapter.json
+@@ -0,0 +1,18 @@
++{
++ "key": "e5c3",
++ "out": "src/chapters/e5/e5c3.js",
++ "old": "masters/v31.0/assemble.py",
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v31.0/assemble.py",
++  "from": "masters/v31.0/script/lines.json",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "CHANTS",
++   "VOICED",
++   "WHO"
++  ]
++ }
++}
+diff --git b/masters/v32.0/chapter.json b/masters/v32.0/chapter.json
+new file mode 100644
+index 0000000..067de2c
+--- /dev/null
++++ b/masters/v32.0/chapter.json
+@@ -0,0 +1,23 @@
++{
++ "key": "e5c4",
++ "out": "src/chapters/e5/e5c4.js",
++ "old": "masters/v32.0/assemble.py",
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v32.0/assemble.py",
++  "from": "masters/v32.0/script/lines.json",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "POOLS",
++   "CHANTS",
++   "VOICED",
++   "WHO"
++  ],
++  "pools": {
++   "game": "*",
++   "tree": "*"
++  }
++ }
++}
+diff --git b/masters/v33.0/chapter.json b/masters/v33.0/chapter.json
+new file mode 100644
+index 0000000..8be5210
+--- /dev/null
++++ b/masters/v33.0/chapter.json
+@@ -0,0 +1,31 @@
++{
++ "key": "e5c5",
++ "out": "src/chapters/e5/e5c5.js",
++ "old": "masters/v33.0/assemble.py",
++ "swallow": true,
++ "script": {
++  "file": "script/lines.json",
++  "by": "masters/v33.0/assemble.py",
++  "from": "masters/v33.0/script/lines.json",
++  "tables": [
++   "SECS",
++   "LINES",
++   "SAID",
++   "POOLS",
++   "CHANTS",
++   "VOICED",
++   "WHO"
++  ],
++  "pools": {
++   "thevada": "tv"
++  },
++  "breathers": [
++   "cheryl",
++   "zavier"
++  ],
++  "films": [
++   "glimpse"
++  ],
++  "air": "AIR55"
++ }
++}
+diff --git b/tools/assemble.py b/tools/assemble.py
+new file mode 100644
+index 0000000..7e5cfc8
+--- /dev/null
++++ b/tools/assemble.py
+@@ -0,0 +1,478 @@
++#!/usr/bin/env python3
++"""tools/assemble.py · ONE ASSEMBLER FOR EVERY CHAPTER (v35.0, 24 Dec 2026, R238 to R242; docs/V35.0-STANDARD.md 2.3, move M11)
++
++    python3 -I tools/assemble.py --chapter e5c4                 its parts into src/chapters/e5/e5c4.js
++                                 [--check]                      assembled and tested, not written
++                                 [--out FILE]                   written somewhere else: a scratch copy to try
++                                 [--parts DIR]                  from a private copy of the parts (ENC_PARTS does the same: several at work at once)
++                                 [--without NAME.js] ...        leaving a part out
++    python3 -I tools/assemble.py --same [key ...]               is every chapter what its parts make? (no key: all that have parts; nothing written; 1 when one is not)
++    git status --porcelain | cut -c4- | python3 -I tools/assemble.py --touched       every chapter whose folder (parts, script, chapter.json, pinned, its old assembler) holds one of the paths, assembled and written
++                                                                (what a machine does after a patch of parts: the farm, the rented card)
++    python3 -I tools/assemble.py --own e5c4                     its old assembler's constants written into its chapter.json, each edit with its reason; from then on that file is
++                                                                the one place they are changed, and masters/v32.0/assemble.py is a record
++
++WHERE A CHAPTER IS TOLD: a `chapter.json` beside its parts: masters/<version>/chapter.json for the nine that were always made of parts (e4c2 to e5c5), masters/up/<key>/chapter.json for the
++sixteen that were written by hand in one file and are cut into parts by tools/chapterparts.py the day their work begins. What it may say:
++
++    key, out        the chapter, and the file it makes
++    old             masters/v32.0/assemble.py: the constants (edits, copies, places, sounds) are READ from there each time, so nothing stands in two places. `--own` ends that
++    parts           the folder of parts, beside this file ("parts" when absent); joined in name order, or in `order` when that is given (then a file not in it stops the assembly)
++    join            "lines": each part's own last newline is taken off and one put back (v26.0 on); "kept": kept, so a blank line stands between two parts (v25.0);
++                    "bytes": one after another exactly as they lie (a chapter cut by chapterparts.py)
++    copy            { "COPY": [file, sha1, say] }: where a marker of that name copies from, pinned; `say` true: the marker says how its first line begins
++    edits           [{ why, old, new }]: each `old` stands exactly once in the assembled text
++    script          the words: { file, by, from, tables, at, key_re, num, ... } (read_script and lines_block below)
++    own_fx, reused_sounds, signed, assets_named, scans, swallow     the tests an assembled chapter must pass before it is written
++
++MARKERS, each a whole line of a part:
++    //@@COPY a-b :: <how line a begins>     lines a to b of the pinned file (COPY3, COPY4 ... another pinned file)
++    //@@LINES                               the SECS, LINES, SAID, CHANTS, POOLS, VOICED and WHO tables, from the script
++    //@@CUE place                           that place's voiced lines (and its breaths) as literal cues, in a film's own source (v10.2: the engine warms what a film's source names)
++    //@@AIR                                 the breaths' table
++
++IT REFUSES TO WRITE when a pinned file has changed, a range is bad or does not begin as its marker says, an edit does not stand exactly once, the script is not sound, a card line and its choice's
++`say` differ, a sound of another chapter is named, a copied line calls a helper with other inputs, an asset is named that build.py does not have, or node and the build's own scans refuse the file.
++PROVED (24 Dec 2026): all twenty-five chapters to the byte: tools/chapterparts.py --prove
++"""
++import ast, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, tokenize
++
++ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
++ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
++POOL_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')      # a game line's pool: the state of the game that draws it
++
++
++def die(msg):
++    sys.exit('assemble: ' + msg)
++
++
++def sha(b):
++    return hashlib.sha1(b if isinstance(b, bytes) else b.encode('utf-8')).hexdigest()
++
++
++def rel(p):
++    return os.path.relpath(p, ROOT)
++
++
++# ---------------------------------------------------------------- where a chapter is told
++
++def configs():
++    """every chapter.json there is: { key: its path }"""
++    out, base = {}, os.path.join(ROOT, 'masters')
++    for d in sorted(os.listdir(base)):
++        f = os.path.join(base, d, 'chapter.json')
++        if os.path.isfile(f): out.setdefault(json.load(open(f, encoding='utf-8'))['key'], f)
++    up = os.path.join(base, 'up')
++    for d in sorted(os.listdir(up)) if os.path.isdir(up) else []:
++        f = os.path.join(up, d, 'chapter.json')
++        if os.path.isfile(f):
++            k = json.load(open(f, encoding='utf-8'))['key']
++            if k in out: die('%s is told twice: %s and %s' % (k, rel(out[k]), rel(f)))
++            out[k] = f
++    return out
++
++
++def old_module(path):
++    spec = importlib.util.spec_from_file_location('old_assembler', os.path.join(ROOT, path)); m = importlib.util.module_from_spec(spec)
++    keep = sys.dont_write_bytecode; sys.dont_write_bytecode = True
++    try: spec.loader.exec_module(m)
++    finally: sys.dont_write_bytecode = keep
++    return m
++
++
++def from_old(C):
++    """an old assembler's constants, as this one names them"""
++    m = old_module(C['old']); D = {'edits': [{'old': a, 'new': b} for a, b in m.EDITS]}
++    if hasattr(m, 'SRC1'): D.update(copy={'COPY': [rel(m.SRC1), m.E4C1_SHA1, False]}, order=list(m.PARTS), join='kept')
++    elif hasattr(m, 'SRC2'): D.update(copy={'COPY': [rel(m.SRC2), getattr(m, 'E4C2_SHA1', None) or m.E4C3_SHA1, True]}, join='lines')
++    else:
++        D.update(copy={k: [v[0], v[1], True] for k, v in m.COPY_FROM.items()}, join='lines', own_fx=m.OWN_FX, at=m.AT, scans=list(getattr(m, 'SCANS', [])), node=True)
++        if hasattr(m, 'KEY_RE'): D['key_re'] = m.KEY_RE.pattern
++        if hasattr(m, 'NUM'): D['num'] = m.NUM
++        if hasattr(m, 'REUSED_SOUNDS'): D['reused_sounds'] = sorted(m.REUSED_SOUNDS)
++        if hasattr(m, 'signatures'): D['signed'] = dict(m.SIGNED)
++        if hasattr(m, 'assets_used'): D['assets_named'] = True
++        if hasattr(m, 'BREATHS'): D['breaths'] = rel(m.BREATHS)
++    return D
++
++
++def config(key):
++    where = configs()
++    if key not in where: die('no chapter.json tells of %r (there are: %s)' % (key, ', '.join(sorted(where))))
++    f = where[key]; C = json.load(open(f, encoding='utf-8')); C['here'] = os.path.dirname(f); C['told'] = f
++    if C.get('old'):
++        D = from_old(C); S = C.get('script')
++        for k, v in D.items():
++            if k in ('at', 'key_re', 'num', 'breaths') and S is not None: S.setdefault(k, v)
++            else: C.setdefault(k, v)
++    C.setdefault('join', 'lines'); C.setdefault('edits', []); C.setdefault('copy', {})
++    return C
++
++
++# ---------------------------------------------------------------- the words
++
++def words_of(text):
++    return len(text.split())
++
++
++def read_script(S):
++    F = json.load(open(S['path'], encoding='utf-8')); pace, speakers, rows = float(F['pace']), F['speakers'], F['lines']
++    key_re, at, seen, pools = re.compile(S['key_re']) if S.get('key_re') else re.compile(r'^[a-z]+%s[A-Za-z0-9]+$' % S.get('num', r'\d+')), S['at'], {}, S.get('pools') or {}
++    for r in rows:
++        k = r.get('key', '')
++        if not key_re.match(k): die('lines.json: a key that is not this chapter\'s shape: %r' % k)
++        if S.get('num') and not k.startswith(r.get('who', '?') + S['num']): die('lines.json: %s is not keyed by its speaker %r' % (k, r.get('who')))
++        if k in seen: die('lines.json: the key %s is there twice' % k)
++        seen[k] = r
++        if r.get('who') not in speakers: die('lines.json: %s names an unknown speaker %r' % (k, r.get('who')))
++        if r.get('at') not in at: die('lines.json: %s is at %r, which is not a place of this chapter (%s)' % (k, r.get('at'), ', '.join(at)))
++        t = r.get('text', '')
++        if not isinstance(t, str) or not t.strip() or '???' in t: die('lines.json: %s has no words' % k)
++        if not str(r.get('where', '')).strip(): die('lines.json: %s does not say where it plays' % k)
++        for said in (t, r.get('say', '')):
++            if ABBREV.search(said): die('lines.json: %s abbreviates a title (%r): a voice says it in full (v21.8)' % (k, ABBREV.search(said).group(0)))
++            if re.search(r'anumodan', said, re.I): die('lines.json: %s says anumodana: only a monk says it (v24.25)' % k)
++        if re.search(r'\bPho\b', t) and 'Puu' not in r.get('say', ''): die('lines.json: %s says his name: give the voice "Puu" in `say` (it is written Pho and said Puu)' % k)
++        for f in ('secs', 'pace'):
++            if f in r and not (isinstance(r[f], (int, float)) and r[f] > 0): die('lines.json: %s has a %s that is not one' % (k, f))
++        if 'draft' in r: die('lines.json: %s carries a draft mark' % k)
++        # (a line of a game names the pool, the state of the game, that draws it; `pools`: { place: '*' any name, or the one name it may give })
++        if r.get('at') in pools:
++            if pools[r['at']] == '*' and not POOL_RE.match(str(r.get('pool', ''))): die('lines.json: %s is a line of the game with no pool (the state that draws it)' % k)
++            if pools[r['at']] != '*' and 'pool' in r and r['pool'] != pools[r['at']]: die('lines.json: %s is in a pool not its own' % k)
++        elif 'pool' in r: die('lines.json: %s has a pool but is not a line of a game' % k)
++        if r.get('chant'):
++            C = r.get('captions')
++            # (each [the Pali as chanted, its meaning], and a third value where voices/chantcaps.py has timed it on its breaths)
++            if not (isinstance(C, list) and C and all(isinstance(c, list) and len(c) in (2, 3) and all(isinstance(x, str) and x.strip() for x in c[:2]) and (len(c) == 2 or isinstance(c[2], (int, float))) for c in C)):
++                die('lines.json: the chant %s has no captions ([the Pali as chanted, its meaning], each a caption: v21.31)' % k)
++            if not str(r.get('source', '')).strip(): die('lines.json: the chant %s does not say where its words are from' % k)
++        elif 'captions' in r: die('lines.json: %s has captions but is not a chant' % k)
++    for r in rows:
++        s = r.get('same')
++        if s and s not in seen and not (S.get('same_as') and re.match(S['same_as'], s)): die('lines.json: %s is the same as %r, which is no line' % (r['key'], s))
++    return pace, speakers, rows
++
++
++# the notes over the tables, as the generated files carry them (a chapter whose file says them otherwise gives its own in script.notes)
++NOTES = {
++    'secs': ["     the line's words / %s a second (a chant's at its own pace), and is REPLACED by the take's measured length when the",
++             "     line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves",
++             "     what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the",
++             "     chapter names it in quotes (v21.1). */"],
++    'lines': ["  /* every line's words: key: [who, where in the chapter, the words exactly as said] */"],
++    'who': ["  /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */"],
++}
++
++
++def lines_block(S, pace, speakers, rows):
++    """the SECS, LINES, SAID, CHANTS, POOLS, VOICED and WHO tables, as the lines of the chapter file (`tables`: which of them)"""
++    T, N, q = S.get('tables') or ['SECS', 'LINES', 'SAID', 'CHANTS', 'VOICED', 'WHO'], dict(NOTES, **(S.get('notes') or {})), lambda s: "'" + s + "'"
++    own_pace = S.get('own_pace', True)      # (a row's own `pace`, a chant's: v29.0 on)
++    secs = lambda r: (round(float(r['secs']), 2) if 'secs' in r else round(words_of(r['text']) / float(r.get('pace', pace) if own_pace else pace), 2))
++    measured, out = sum(1 for r in rows if 'secs' in r), []
++    out.append('  /* LINES BEGIN: written by %s from %s (edit that file and' % (S['by'], S['from']))
++    out.append('     assemble again: never this block). EVERY LINE THE CHAPTER SPEAKS: its length, its speaker, its place, its words. */')
++    out.append("  /* every line's length. PROVISIONAL unless its row in lines.json carries a measured `secs`: a provisional length is")
++    out.extend(x % ('%g' % pace) if '%s' in x else x for x in N['secs'])
++    out.append('  const SECS = {      // %d of %d MEASURED from their takes; the other %d PROVISIONAL (words / %s s)' % (measured, len(rows), len(rows) - measured, '%g' % pace))
++    for who in speakers:
++        mine = [r for r in rows if r['who'] == who]
++        if not mine: continue
++        out.append('    /* %s */' % speakers[who]['name']); line = '   '
++        for r in mine:
++            item = ' %s: %s,' % (q(r['key']), ('%.2f' % secs(r)).rstrip('0').rstrip('.'))
++            if len(line) + len(item) > 116: out.append(line); line = '   '
++            line += item
++        out.append(line)
++    out[-1] = out[-1].rstrip(','); out.append('  };')
++    out.extend(N['lines']); out.append('  const LINES = {')
++    for i, r in enumerate(rows): out.append('    %s: [%s, %s, %s]%s' % (q(r['key']), q(r['who']), q(r['at']), json.dumps(r['text'], ensure_ascii=False), '' if i == len(rows) - 1 else ','))
++    out.append('  };')
++    out.append("  /* which lines each place says, in the script's order (a film's builder reads its lines from here) */"); out.append('  const SAID = {')
++    used = [a for a in S['at'] if any(r['at'] == a for r in rows)]
++    for i, a in enumerate(used): out.append('    %s: [%s]%s' % (a, ', '.join(q(r['key']) for r in rows if r['at'] == a), '' if i == len(used) - 1 else ','))
++    out.append('  };')
++    if 'POOLS' in T:
++        out.append("  /* THE GAME'S POOLS (the plan's 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in")
++        out.append("     the script's order (c_zvoice.js draws one, never the same twice inside its pool's length) */"); out.append('  const POOLS = {'); pools = []
++        for r in rows:
++            if 'pool' in r and r['pool'] not in pools: pools.append(r['pool'])
++        for i, pl in enumerate(pools): out.append('    %s: [%s]%s' % (pl, ', '.join(q(r['key']) for r in rows if r.get('pool') == pl), '' if i == len(pools) - 1 else ','))
++        out.append('  };')
++    if 'CHANTS' in T:
++        out.append("  /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.")
++        out.append("     Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */"); out.append('  const CHANTS = {')
++        ch = [r for r in rows if r.get('chant')]
++        for i, r in enumerate(ch):
++            out.append('    %s: [' % q(r['key']))
++            # (a third value, where present, is the second in the take where that line of the chant begins, measured on its breaths; without it the lines share the take by their length)
++            for j, c in enumerate(r['captions']): out.append('      [%s, %s%s]%s' % (json.dumps(c[0], ensure_ascii=False), json.dumps(c[1], ensure_ascii=False), (', %g' % c[2]) if len(c) > 2 else '', '' if j == len(r['captions']) - 1 else ','))
++            out.append('    ]%s' % ('' if i == len(ch) - 1 else ','))
++        out.append('  };')
++    if 'VOICED' in T:
++        out.append('  /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,')
++        out.append('     and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */')
++        out.append('  const VOICED = new Set([%s]);' % ', '.join(q(r['key']) for r in rows if 'secs' in r))
++    out.extend(N['who'])
++    out.append('  const WHO = { %s };' % ', '.join('%s: %s' % (w, json.dumps(speakers[w]['name'].split(',')[0].split(' (')[0], ensure_ascii=False)) for w in speakers))
++    out.append('  /* LINES END */')
++    return out
++
++
++def read_breaths(C, S, rows):
++    """(v34.0, R198) their breaths: every row a place of a film, a sound of this chapter's own that is made, and an anchor said by name. `script.breaths` its file; the lengths, sound/breath/MADE.json"""
++    P = json.load(open(os.path.join(ROOT, S['breaths']), encoding='utf-8'))['places']; M = json.load(open(os.path.join(C['here'], 'sound', 'breath', 'MADE.json'), encoding='utf-8')); keys = {r['key'] for r in rows}
++    for b in P:
++        if b['film'] not in S['at'] and b['film'] not in (S.get('films') or []): die('breaths.json: no such film: %s' % b['film'])
++        if b['who'] not in S['breathers'] or b['how'] not in ('catch', 'out', 'in', 'nose', 'pant', 'noseout'): die('breaths.json: %s' % b)
++        if b['snd'] not in M: die('breaths.json: %s is not made (sound/breath/make.py)' % b['snd'])
++        if b.get('end') and b['at'] not in keys: die('breaths.json: %s has no end: it is no line' % b['at'])
++        b['len'] = M[b['snd']]['secs']
++    return P
++
++
++def breath_cues(P, film):
++    """(a film's breaths as LITERAL cues, as its lines are: the engine warms what a film's own source names)"""
++    return ["        if (T.%s != null) sfx(T.%s%s %s %s, '%s', %s);" % (b['at'], b['at'], ' + SECS.%s' % b['at'] if b.get('end') else '', '-' if b['dt'] < 0 else '+', ('%.2f' % abs(b['dt'])).rstrip('0').rstrip('.'), b['snd'], b['vol']) for b in P if b['film'] == film]
++
++
++def air_block(S, P):
++    """(the same rows for their lips and for the loops' rests: [who, mark, from its line's end, seconds after it, how long, how])"""
++    out, films = ["    /* THEIR BREATHS (R198: %s, written here by assemble.py): film: [who, the mark, 1 from its line's end, seconds after it, how long, what the lips do] */" % S['breaths'], '    const %s = {' % S.get('air', 'AIR')], []
++    for b in P:
++        if b['film'] not in films: films.append(b['film'])
++    for f in films: out.append('      %s: [%s],' % (re.sub(r'^end', '', f), ', '.join("['%s', '%s', %d, %g, %g, '%s']" % (b['who'], b['at'], 1 if b.get('end') else 0, b['dt'], b['len'], b['how']) for b in P if b['film'] == f)))
++    return out + ['    };']
++
++
++# ---------------------------------------------------------------- the tests of the assembled text
++
++def signatures(C, text, copied):
++    """(15 Dec 2026, e5c4 CP5.5) A COPIED LINE CALLS A HELPER BY ITS NAME: where the file it came from and this chapter both define that name with OTHER INPUTS, the copy calls this chapter's with the other's arguments and
++    nothing static can see it. Each such name stops the assembly, unless its calls were turned round by an edit and it is named in `signed` with that reason"""
++    def defs(t):
++        D = {}
++        for m in re.finditer(r'function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)', t): D.setdefault(m.group(1), set()).add(m.group(2).strip())
++        for m in re.finditer(r'(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\(([^)]*)\)\s*=>', t): D.setdefault(m.group(1), set()).add(m.group(2).strip())
++        return D
++    mine, bad, of = defs(text), [], {}
++    for name, lines, a, b in copied:
++        seg = '\n'.join(lines[a - 1:b])
++        for e in C['edits']:
++            if e['old'] in seg: seg = seg.replace(e['old'], e['new'])
++        theirs = of.get(name) or of.setdefault(name, defs('\n'.join(lines)))
++        for n in sorted(set(m.group(1) for m in re.finditer(r'(?<![\w$.])([A-Za-z_$][\w$]*)\s*\(', seg))):
++            # (a name both define with NO list of inputs in common: a small local helper of either shares one with the other's, and a one-letter name is never a chapter's own helper)
++            if len(n) > 1 and n in theirs and n in mine and not (theirs[n] & mine[n]) and n not in C['signed']:
++                bad.append("%s (lines %d-%d of %s): its %s, this chapter's %s" % (n, a, b, name, sorted(theirs[n]), sorted(mine[n])))
++    if bad: die('copied lines call a helper this chapter defines with other inputs (copy it under a name of its own and point the calls at it, or turn the calls round by an edit and name it in `signed`):\n  ' + '\n  '.join(sorted(set(bad))))
++
++
++def assets_used(text):
++    """(15 Dec 2026: the chapter only WAITS for a key the build lacks, have() is false and nothing is said, so two builds went without a picture and no check saw it.) Every key the chapter names in a call that loads a model or
++    a picture must be a row of build.py's asset table and a key the chapter declares"""
++    rows = set(re.findall(r"^\s{4}'([a-z0-9_]+)':\s*\('assets/", open(os.path.join(ROOT, 'build.py'), encoding='utf-8').read(), re.M)); used = set()
++    for rx in (r"\bplace\('[^']*',\s*'([a-z][a-z0-9_]*)'", r"\bstand\('([a-z][a-z0-9_]*)'", r"\bloadImageTexture\('([a-z][a-z0-9_]*)'", r"\bvillagePic\('([a-z][a-z0-9_]*)'", r"\bhave\('([a-z][a-z0-9_]*)'\)"): used |= set(re.findall(rx, text))
++    missing = sorted(k for k in used if k not in rows)
++    if missing: die("the chapter loads keys build.py has no row for (put them in keys.py's table, people/keys.json or props/keys.json, and run keys.py --write): " + ', '.join(missing))
++    m = re.search(r"\n    assets: \[(.*?)\n    \],", text, re.S); declared = set(re.findall(r"'([a-z][a-z0-9_]*)'", m.group(1))) if m else set()
++    for name in ('WORLD_REUSE', 'WORLD_STANDINS', 'WORLD_REUSE_OLD'):
++        i = text.find('const %s = {' % name)
++        if i >= 0: declared |= set(re.findall(r"^\s+([a-z][a-z0-9_]*):", text[i:text.find('\n  };', i)], re.M))
++    undeclared = sorted(k for k in used if k not in declared)
++    if undeclared: die("the chapter loads keys it never declares, so they are never drawn (add each to its assets, or to WORLD_REUSE with its reason): " + ', '.join(undeclared))
++
++
++def sounds_own(C, S, text, rows):
++    """a quoted name that is some OTHER chapter's sound: build.py would count this chapter as asking for it, and the sound would leave its own chapter's pack for the shared one (v27.0)"""
++    audio, phone = os.path.join(ROOT, 'assets', 'audio'), os.path.join(C['here'], 'voices', 'phone.json')
++    own = {r['key'] for r in rows} | {r['phone'] for r in rows if r.get('phone')} | set(C.get('reused_sounds') or [])
++    if os.path.isfile(phone): own |= {k + 'tel' for k in json.load(open(phone, encoding='utf-8'))}      # (a line's phone copy: its key + 'tel')
++    if not os.path.isdir(audio): return
++    theirs = sorted(s[:-4] for s in os.listdir(audio) if s.endswith('.mp3') and s[:-4] not in own and not s.startswith(C['own_fx']) and ("'%s'" % s[:-4]) in text)
++    if theirs: die('the chapter names, in quotes, sounds that are not its own (rename, or declare the reuse and take them off this list): ' + ', '.join(theirs))
++
++
++def node_check(C, text, parts):
++    """node --check and the build's own static scans, on the assembled text, before it is written"""
++    d = tempfile.mkdtemp(prefix=C['key'] + '-'); tmp = os.path.join(d, C['key'] + '.js')
++    try:
++        with open(tmp, 'wb') as f: f.write(text.encode('utf-8'))
++        run = lambda cmd: subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
++        try: r = run(['node', '--check', tmp])
++        except FileNotFoundError: die('node is not on the path: the assembled file cannot be checked, so it is not written')
++        if r.returncode != 0: die('the assembled file fails node --check, and is not written:\n' + (r.stderr or r.stdout).replace(tmp, C['key'] + '.js'))
++        for scan in C.get('scans') or []:
++            r = run(['node', os.path.join(ROOT, scan), tmp])
++            if r.returncode != 0: die('the assembled file fails %s, and is not written:\n%s' % (scan, ((r.stdout or '') + (r.stderr or '')).replace(tmp, C['key'] + '.js')[-4000:]))
++        # (R159) no code swallowed by a comment laid in the middle of its line: caught here, the moment it is written, and again by the build
++        r = run(['node', os.path.join(ROOT, 'tools/swallowscan.mjs')] + parts) if C.get('swallow') else None
++        if r is not None and r.returncode: die('code swallowed by a comment:\n' + r.stdout)
++    finally:
++        try: os.unlink(tmp)
++        except OSError: pass
++        os.rmdir(d)
++
++
++# ---------------------------------------------------------------- the assembly
++
++def part_names(C, folder, skip=()):
++    if not os.path.isdir(folder): die('%s has no parts yet: %s%s' % (C['key'], rel(folder), ' (cut them: python3 -I tools/chapterparts.py split %s)' % C['key'] if C.get('cuts') else ''))
++    there = sorted(f for f in os.listdir(folder) if f.endswith('.js'))
++    if C.get('order'):
++        gone, more = [f for f in C['order'] if f not in there], [f for f in there if f not in C['order']]
++        if gone or more: die('%s: `order` and the folder of parts differ: %s' % (rel(C['told']), '; '.join(([('not there: ' + ', '.join(gone))] if gone else []) + ([('not in the order: ' + ', '.join(more))] if more else []))))
++        there = list(C['order'])
++    return [f for f in there if f not in skip]
++
++
++def assemble(C, folder=None, skip=()):
++    folder = folder or os.environ.get('ENC_PARTS') or os.path.join(C['here'], C.get('parts', 'parts')); S, rows, pace, speakers, srcs = C.get('script'), [], 0, {}, {}
++    if S is not None: S['path'] = os.path.join(C['here'], S.get('file', 'script/lines.json')); pace, speakers, rows = read_script(S)
++    air = read_breaths(C, S, rows) if S and S.get('breaths') else None
++
++    def source(kind):
++        if kind not in srcs:
++            if kind not in C['copy']: die('//@@%s is used but `copy` names no file for it' % kind)
++            name, pin, says = (list(C['copy'][kind]) + [True])[:3]
++            text = open(os.path.join(ROOT, name), encoding='utf-8').read(); got = sha(text)
++            if pin is None: die('//@@%s is used but %s is not pinned: pin its sha1 (%s) first' % (kind, name, got))
++            if got != pin: die('%s has changed (sha1 %s, pinned %s): check every //@@%s range against it, then re-pin' % (name, got, pin, kind))
++            srcs[kind] = (name, text.split('\n'), says)
++        return srcs[kind]
++
++    parts, copied, lined, aired, out = part_names(C, folder, skip), [], 0, 0, []
++    raw = C['join'] == 'bytes'
++    for name in parts:
++        body = open(os.path.join(folder, name), 'rb').read().decode('utf-8'); mark = []
++        if raw and not re.search(r'(?m)^//@@', body): out.append(body); continue
++        for ln in body.split('\n'):
++            if ln == '//@@LINES': mark.extend(lines_block(S, pace, speakers, rows)); lined += 1; continue
++            if ln == '//@@AIR': mark.extend(air_block(S, air)); aired += 1; continue
++            c = re.match(r'^//@@CUE (\w+)$', ln)
++            if c:
++                # (15 Dec 2026: a film's voiced lines as LITERAL cues in the film's own source, at each line's own start: the engine warms what a film cues by reading the film's source; v10.2)
++                if c.group(1) not in S['at'] and c.group(1) not in (S.get('films') or []): die('%s: //@@CUE names no place: %s' % (name, c.group(1)))
++                mark.extend("        if (T.%s != null) sfx(T.%s, '%s', 1);" % (r['key'], r['key'], r['key']) for r in rows if r['at'] == c.group(1) and 'secs' in r)
++                mark.extend(breath_cues(air, c.group(1)) if air else []); continue
++            m = re.match(r'^//@@(COPY\d*) (\d+)-(\d+)(?: :: (.+))?\s*$', ln.strip() if C['join'] == 'kept' else ln)      # (v25.0's markers may stand indented)
++            if not m:
++                if ln.startswith('//@@'): die('%s: a marker that is not understood: %s' % (name, ln))
++                mark.append(ln); continue
++            kind, a, b, head = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4); src, lines, says = source(kind)
++            if not (1 <= a <= b <= len(lines)): die('%s: bad range %d-%d' % (name, a, b))
++            if says and not head: die('%s: the marker does not say how line %d of %s begins' % (name, a, src))
++            if head and not lines[a - 1].lstrip().startswith(head): die('%s: line %d of %s begins %r, not %r' % (name, a, src, lines[a - 1].lstrip()[:60], head))
++            mark.extend(lines[a - 1:b]); copied.append((src, lines, a, b))
++        if raw: out.append('\n'.join(mark)); continue
++        out.extend(mark)
++        if C['join'] == 'lines' and out and out[-1] == '': out.pop()            # a part's own last newline
++    if S and lined != 1: die('the //@@LINES marker must stand exactly once in the parts (found %d)' % lined)
++    if air is not None and aired != 1: die('the //@@AIR marker must stand exactly once in the parts (found %d)' % aired)
++    text = ''.join(out) if raw else '\n'.join(out)
++    if C['join'] == 'lines' or (C['join'] == 'kept' and not text.endswith('\n')): text += '\n'
++    for e in C['edits']:
++        n = text.count(e['old'])
++        if n != 1: die('an edit matches %d times, not once: %r' % (n, e['old'][:80]))
++        text = text.replace(e['old'], e['new'])
++    if C.get('signed') is not None: signatures(C, text, copied)
++    if C.get('assets_named'): assets_used(text)
++    # the card lines and the choices' own `say` are one sentence in two places (the sheet edits the chapter's; the voice says the script's): held together here
++    for r in rows:
++        if r['at'] != 'card': continue
++        want = "say: '%s'" % r['text'].replace("'", '’')
++        if text.count(want) != 1: die("the card line %s and its choice's `say` differ: the chapter must carry %s" % (r['key'], want))
++    if S and C.get('own_fx'): sounds_own(C, S, text, rows)
++    return text, [os.path.join(folder, p) for p in parts], rows
++
++
++def summary(C, text, parts, rows):
++    by = {}
++    for r in rows: by[r['who']] = by.get(r['who'], 0) + 1
++    say = '%d parts, %d lines of code' % (len(parts), text.count('\n'))
++    if rows: say += ', %d spoken lines (%s; %d measured, %d chants)' % (len(rows), ', '.join('%s %d' % kv for kv in by.items()), sum(1 for r in rows if 'secs' in r), sum(1 for r in rows if r.get('chant')))
++    return say + ', sha1 ' + sha(text)[:12]
++
++
++# ---------------------------------------------------------------- an old assembler's constants, taken over
++
++def reasons(path):
++    """the comments that stand over each edit of an old assembler's EDITS, in the edits' order: its reason"""
++    src = open(path, encoding='utf-8').read(); tree = ast.parse(src); node = next(n.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'EDITS')
++    com = [(t.start[0], t.string.lstrip('#').strip()) for t in tokenize.generate_tokens(io.StringIO(src).readline) if t.type == tokenize.COMMENT]; out, prev = [], node.lineno
++    for e in node.elts:
++        out.append(' '.join(s for n, s in com if prev <= n <= e.lineno and s)); prev = e.end_lineno + 1
++    return out
++
++
++def own(key):
++    f = configs().get(key) or die('no chapter.json tells of %r' % key); J = json.load(open(f, encoding='utf-8'))
++    if not J.get('old'): die('%s is its own already' % rel(f))
++    before = assemble(config(key))[0]; D = from_old(J); why = reasons(os.path.join(ROOT, J['old']))
++    if len(why) != len(D['edits']): die('the reasons (%d) and the edits (%d) of %s do not pair' % (len(why), len(D['edits']), J['old']))
++    D['edits'] = [dict(([('why', w)] if w else []) + [('old', e['old']), ('new', e['new'])]) for w, e in zip(why, D['edits'])]; was = J.pop('old'); J['record'] = was; S = J.get('script')
++    for k, v in D.items():
++        if k in ('at', 'key_re', 'num', 'breaths') and S is not None: S.setdefault(k, v)
++        else: J.setdefault(k, v)
++    tmp = f + '.tmp'; open(tmp, 'w', encoding='utf-8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n'); keep = open(f, 'rb').read(); os.replace(tmp, f)
++    if assemble(config(key))[0] != before:
++        open(tmp, 'wb').write(keep); os.replace(tmp, f); die('taken over, %s came out another file: put back as it was' % key)
++    print('%s holds its own constants now (%d edits, %d with their reason); %s is a record: never run again' % (rel(f), len(D['edits']), sum(1 for w in why if w), was))
++
++
++def same(keys):
++    bad = 0; where = configs()
++    for k in keys or sorted(where):
++        C = config(k); folder = os.path.join(C['here'], C.get('parts', 'parts'))
++        if not os.path.isdir(folder):
++            if keys: die('%s has no parts yet' % k)
++            continue
++        text = assemble(C)[0].encode('utf-8'); there = open(os.path.join(ROOT, C['out']), 'rb').read(); ok = text == there; bad += not ok
++        print('%-6s %s  %s%s' % (k, 'the same, to the byte' if ok else 'IS NOT WHAT ITS PARTS MAKE', C['out'], '' if ok else ' (its parts: sha1 %s; the file: %s)' % (sha(text)[:12], sha(there)[:12])))
++    return 1 if bad else 0
++
++
++def touched(paths):
++    """the chapters whose folder holds one of these paths, in the chapters' order"""
++    out = []
++    for k, f in sorted(configs().items()):
++        home = rel(os.path.dirname(f)) + '/'
++        if any(p.startswith(home) and re.match(r'(parts|script|pinned|sound/breath)/|chapter\.json$|assemble\.py$', p[len(home):]) for p in paths) and os.path.isdir(os.path.join(os.path.dirname(f), json.load(open(f, encoding='utf-8')).get('parts', 'parts'))): out.append(k)
++    return out
++
++
++def write(C, folder=None, skip=(), out=None, check=False):
++    text, parts, rows = assemble(C, folder, skip)
++    if C.get('node', C['join'] == 'bytes') or C.get('scans'): node_check(C, text, parts)
++    say = summary(C, text, parts, rows)
++    if check: print('ok: ' + say + ' (not written)'); return
++    out = os.path.abspath(out) if out else os.path.join(ROOT, C['out']); os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.tmp'
++    with open(tmp, 'wb') as f: f.write(text.encode('utf-8'))
++    os.replace(tmp, out); print('wrote %s: %s' % (rel(out) if out.startswith(ROOT + os.sep) else out, say))      # (written beside and laid over: a kept copy of the project may share the old one's bytes)
++
++
++def main():
++    args = sys.argv[1:]
++
++    def take(flag, many=False):
++        got = []
++        while flag in args:
++            i = args.index(flag)
++            if i + 1 >= len(args): die('%s says nothing' % flag)
++            got.append(args[i + 1]); del args[i:i + 2]
++            if not many: break
++        return got if many else (got[0] if got else None)
++    if '--own' in args: own(take('--own')); return
++    if '--same' in args: args.remove('--same'); sys.exit(same(args))
++    if args == ['--touched']:
++        for k in touched([l.strip().strip('"') for l in sys.stdin.read().split('\n') if l.strip()]): write(config(k))
++        return
++    key, out, folder, skip = take('--chapter'), take('--out'), take('--parts'), take('--without', True); check = '--check' in args
++    if check: args.remove('--check')
++    if not key or args: die('say which chapter: --chapter <key> (and %r is not understood)' % args if args else 'say which chapter: --chapter <key>')
++    write(config(key), folder and os.path.abspath(folder), skip, out, check)
++
++
++if __name__ == '__main__':
++    main()
+diff --git b/tools/chapterparts.py b/tools/chapterparts.py
+new file mode 100644
+index 0000000..f447ae4
+--- /dev/null
++++ b/tools/chapterparts.py
+@@ -0,0 +1,113 @@
++#!/usr/bin/env python3
++"""tools/chapterparts.py · A CHAPTER WRITTEN BY HAND IN ONE FILE, CUT INTO PARTS SO THAT EVERY LANE HAS FILES OF ITS OWN (v35.0, 24 Dec 2026; docs/V35.0-STANDARD.md 2.3 and 3.2, move M11)
++
++    python3 -I tools/chapterparts.py split e2c5 [--to DIR]      cuts src/chapters/e2/e2c5.js into masters/up/e2c5/parts/*.js, and proves that joined again they are that file to the byte (tools/assemble.py --chapter e2c5).
++                                                                From then on the parts are where the chapter is changed, and src/chapters/e2/e2c5.js is made: never edited by hand again
++    python3 -I tools/chapterparts.py show e2c5                  the parts it would be cut into: each with its lines and the words it begins with
++    python3 -I tools/chapterparts.py --prove [key ...]          every chapter to the byte: the sixteen cut and joined in a folder thrown away, the nine made of parts assembled the new way and held against their own old
++                                                                assembler and against the file in src/chapters
++
++WHERE THE CUTS ARE TOLD: masters/up/<key>/chapter.json: `order`, the parts one after another, and `cuts`, for each but the first the WORDS IT BEGINS WITH: a text (a heading's line, a function's, two lines where one is not enough) that
++stands in the file exactly once, at the beginning of a line. Never a line's number: a chapter that has been changed since is cut in the same places, and one whose heading is gone or stands twice stops with an error that names it.
++THE NAMES are the lanes' (the standard's 3.2): head (what the chapter declares, its words), look, sounds, world, light, people, cast, films, endings, play, tail (the registration); a second piece of one lane further down the file is <lane>_<what it is>.
++`world_paint` is the drawn surfaces. A lane owns every part that begins with its name.
++"""
++import hashlib, json, os, shutil, subprocess, sys, tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++import assemble as A
++
++LANES = ('head', 'look', 'sounds', 'world', 'light', 'people', 'cast', 'faces', 'films', 'endings', 'play', 'tail')
++
++
++def told(key):
++    where = A.configs()
++    if key not in where: A.die('no chapter.json tells of %r' % key)
++    C = A.config(key)
++    if not C.get('cuts'): A.die('%s is made of parts already (%s): there is nothing to cut' % (key, A.rel(where[key])))
++    return C
++
++
++def places(C, text):
++    """[part, where it begins]: each cut's words found exactly once, at the beginning of a line, in the parts' own order"""
++    order, cuts, out, last = C['order'], C['cuts'], [], -1
++    if order[0] in cuts: A.die('%s: the first part begins where the file does' % C['key'])
++    if set(order[1:]) != set(cuts): A.die('%s: `order` and `cuts` differ: %s' % (C['key'], ', '.join(sorted(set(order[1:]) ^ set(cuts)))))
++    for i, name in enumerate(order):
++        if name.split('.')[0].split('_')[0] not in LANES: A.die('%s: %s is named after no lane (%s)' % (C['key'], name, ', '.join(LANES)))
++        if i == 0: out.append((name, 0)); last = 0; continue
++        w = cuts[name]; w = w if isinstance(w, str) else '\n'.join(w); at, n = -1, 0; p = text.find(w)
++        while p >= 0:
++            if p == 0 or text[p - 1] == '\n': n += 1; at = p if at < 0 else at
++            p = text.find(w, p + 1)
++        if n != 1: A.die('%s: %s begins with words that stand %d times in %s, not once: %r' % (C['key'], name, n, C['out'], w[:120]))
++        if at <= last: A.die('%s: %s begins before the part that stands over it in `order`' % (C['key'], name))
++        out.append((name, at)); last = at
++    return out
++
++
++def cut(C, folder):
++    src = open(os.path.join(A.ROOT, C['out']), 'rb').read(); text = src.decode('utf-8'); P = places(C, text); os.makedirs(folder, exist_ok=True); took = []
++    for (name, a), b in zip(P, [p[1] for p in P[1:]] + [len(text)]):
++        body = text[a:b].encode('utf-8'); took.append((name, text.count('\n', 0, a) + 1, text.count('\n', a, b)))
++        with open(os.path.join(folder, name), 'wb') as f: f.write(body)
++    made = A.assemble(C, folder)[0].encode('utf-8')
++    if made != src: A.die('%s: joined again the parts are not the file (%s against %s): nothing may be built on them' % (C['key'], A.sha(made)[:12], A.sha(src)[:12]))
++    return took, src
++
++
++def split(key, to=None):
++    C = told(key); folder = os.path.abspath(to) if to else os.path.join(C['here'], C.get('parts', 'parts'))
++    if os.path.isdir(folder) and any(f.endswith('.js') for f in os.listdir(folder)): A.die('%s has its parts already: a second cut would write over what was changed in them (%s)' % (key, A.rel(folder)))
++    took, src = cut(C, folder)
++    for name, a, n in took: print('  %-24s %6d lines, from line %d' % (name, n, a))
++    print('%s: %d parts in %s; joined again they are %s to the byte (sha1 %s). From now on the parts are changed, and python3 -I tools/assemble.py --chapter %s makes the file' % (key, len(took), A.rel(folder) if folder.startswith(A.ROOT) else folder, C['out'], A.sha(src)[:12], key))
++
++
++def prove(keys):
++    bad = 0; where = A.configs()
++    for key in keys or sorted(where, key=lambda k: (not k.startswith('ch'), k)):
++        J = json.load(open(where[key], encoding='utf-8')); src = os.path.join(A.ROOT, J['out'])
++        if J.get('cuts') and not os.path.isdir(os.path.join(os.path.dirname(where[key]), J.get('parts', 'parts'))):
++            d = tempfile.mkdtemp(prefix='parts-' + key)
++            try: took, b = cut(A.config(key), d); print('%-5s cut into %2d parts and joined: the same, to the byte (sha1 %s, %d lines)' % (key, len(took), A.sha(b)[:12], b.count(b'\n')))
++            except SystemExit as e: bad += 1; print('%-5s %s' % (key, e))
++            finally: shutil.rmtree(d, ignore_errors=True)
++            continue
++        text = A.assemble(A.config(key))[0].encode('utf-8'); say = []; ok = True
++        if J.get('old'):
++            tmp = tempfile.mkdtemp(prefix='old-' + key); f = os.path.join(tmp, key + '.js')
++            try:
++                m = A.old_module(J['old'])      # (its own assembling, called as it calls itself; v25.0 to v27.0 write only to their OUT, so that is pointed elsewhere)
++                if hasattr(m, 'assemble'): t = m.assemble(set())[0].encode('utf-8')
++                else:
++                    m.OUT = f; argv, sys.argv = sys.argv, ['old']
++                    try:
++                        with open(os.devnull, 'w') as null:
++                            keep, sys.stdout = sys.stdout, null
++                            try: m.main()
++                            finally: sys.stdout = keep
++                    finally: sys.argv = argv
++                    t = open(f, 'rb').read()
++            finally: shutil.rmtree(tmp, ignore_errors=True)
++            ok = t == text; say.append('its own old assembler makes the same, to the byte' if ok else 'ITS OLD ASSEMBLER MAKES ANOTHER FILE (%s)' % A.sha(t)[:12])
++        there = open(src, 'rb').read(); say.append('and so is %s' % J['out'] if there == text else '%s stands at %s: its parts are ahead of it' % (J['out'], A.sha(there)[:12])); bad += not ok
++        print('%-5s %2d parts, sha1 %s: %s' % (key, len(A.part_names(A.config(key), os.path.join(os.path.dirname(where[key]), J.get('parts', 'parts')))), A.sha(text)[:12], '; '.join(say)))
++    print('%d chapters, %s' % (len(keys or where), '%d NOT PROVED' % bad if bad else 'all proved')); return 1 if bad else 0
++
++
++def show(key):
++    C = told(key); text = open(os.path.join(A.ROOT, C['out']), 'rb').read().decode('utf-8'); P = places(C, text)
++    for (name, a), b in zip(P, [p[1] for p in P[1:]] + [len(text)]): print('  %-24s %6d lines   %s' % (name, text.count('\n', a, b), text[a:a + 130].split('\n')[0].strip()[:110]))
++
++
++def main():
++    args = sys.argv[1:]
++    if args and args[0] == '--prove': sys.exit(prove(args[1:]))
++    if len(args) == 2 and args[0] == 'show': return show(args[1])
++    if len(args) in (2, 4) and args[0] == 'split' and (len(args) == 2 or args[2] == '--to'): return split(args[1], args[3] if len(args) == 4 else None)
++    A.die('chapterparts.py split <key> [--to DIR] | show <key> | --prove [key ...]')
++
++
++if __name__ == '__main__':
++    main()

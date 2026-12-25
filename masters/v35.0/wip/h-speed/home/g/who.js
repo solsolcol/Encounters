@@ -1,0 +1,8 @@
+/* who.js · in what order are the people and the glasses drawn, and by whose light */
+(() => { const L = [], un = [], E = window.__enc, n0 = MIR.n, f2 = (v) => v ? [v.x, v.y, v.z].map(q => q.toFixed(2)).join(',') : '-', who = (o) => { for (const P of people) { let q = o; for (; q; q = q.parent) if (q === P.group) return P; } return null; };
+  const hook = (o, say) => { const f = o.onBeforeRender; o.onBeforeRender = function (...a) { L.push(say()); return f.apply(this, a); }; un.push(() => { o.onBeforeRender = f; }); };
+  scene.traverse(o => { if (o.isSkinnedMesh) { const P = who(o); if (!P || !P.plU || !P.group.visible || !o.visible) return; const m = [].concat(o.material)[0]; hook(o, () => `${MIR.busy ? '   in the glass: ' : ''}${P.key} #${m.id} l0 ${f2(P.plU.l0.value)} l1 ${f2(P.plU.l1.value)} d0 ${f2(P.plU.d0.value)} eye ${f2(_flC)}`); }
+    else if (/asks for/.test(o.name)) hook(o, () => `ASKER of #${[].concat(o.parent.material)[0].id} n${MIR.n - n0} ${MIR.busy ? 'busy' : ''}`);
+    else if (o.isMesh && /MIR\.busy/.test(String(o.onBeforeRender))) hook(o, () => `GLASS #${[].concat(o.material)[0].id} at ${f2(new THREE.Vector3().setFromMatrixPosition(o.matrixWorld))} n${MIR.n - n0}`); });
+  window.__run(window.__step(1000 / 60)); for (const f of un) f(); const out = []; for (const l of L) if (!out.length || out[out.length - 1][0] !== l) out.push([l, 1]); else out[out.length - 1][1]++;
+  return '\n' + out.slice(0, 40).map(q => '      ' + q[0] + ' ×' + q[1]).join('\n') + '\n      camera ' + f2(new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld)) + ' pictures drawn in glasses ' + (MIR.n - n0); })()

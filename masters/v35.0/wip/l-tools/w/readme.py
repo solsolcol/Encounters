@@ -1,0 +1,4 @@
+p='/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-tools/tree/tools/filmcheck/films/README.md'; import os
+if os.path.islink(p): os.remove(p); open(p,'w').write(open('/home/user/Encounters/tools/filmcheck/films/README.md',encoding='utf-8').read())
+s=open(p,encoding='utf-8').read(); a="take under three minutes in the lean browser (`LEAN=<lightpanda>`), five pages a chapter, three chapters side by side."; assert s.count(a)==1
+s=s.replace(a,"take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), the clock set to one hour, chances and every take begun from one place as the film's page is ready: the same run twice says the same faults to the last digit."); open(p,'w',encoding='utf-8').write(s); print('films/README ok')

@@ -1,0 +1,15 @@
+// the seated master's hands in each of his takes, through the lens a man on the stool has: node planc/kru.mjs <out prefix> <chapter file> [regexp of the lap's joints]
+import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE } from '../testlib.mjs';
+const [, , O, F, J] = process.argv, sleep = (ms) => new Promise(r => setTimeout(r, ms)), b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.setDefaultTimeout(150000);
+p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 200)));
+if (F && F !== '-') await p.route(/\/assets\/e3c1\.[0-9a-f]+\.js$/, r => { let s = fs.readFileSync(F, 'utf8'); if (J) s = s.replace('(UpLeg|Leg|Hips)(_\\d+)?$/.test(nm)', J + '(_\\d+)?$/.test(nm)'); r.fulfill({ status: 200, contentType: 'text/javascript', body: s }); });
+await p.goto(PAGE + '?ch=e3c1', { waitUntil: 'commit' }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { polling: 200 });
+await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.cine.active() || window.__enc.getState() === 'play', null, { polling: 200 }); await sleep(1500);
+await p.evaluate(() => { if (window.__enc.cine.active()) window.__enc.cine.skip(); }); await p.waitForFunction(() => window.__enc.getState() === 'play', null, { polling: 200 }); await sleep(1500);
+await p.evaluate(() => window.__enc.stage.applyPhase('decide')); await sleep(5000);
+for (const [n, take] of [['rest', 'Chair_Sit_Idle_M'], ['work', 'Sitting_Answering_Questions'], ['bless', 'Sit_Thumbs_Up_Right']]) for (const k of [0.05, 0.25, 0.45, 0.65, 0.85]) {
+  const u = await p.evaluate(([take, k]) => new Promise(res => { const E = window.__enc, r = E.stage.ajarn; r.play(take, 0.0001, 0); r.acts[take].time = r.acts[take].getClip().duration * k; let c = 0; const f = () => { r.play(take, 0.0001, 0); if (++c < 4) return requestAnimationFrame(f);
+      const cam = E.camera.clone(); let root = r.group; while (root.parent) root = root.parent; const V = r.group.position.clone(); r.head.getWorldPosition(V); const at = V.clone(); r.group.getWorldDirection(V); cam.parent = null; cam.fov = 52; cam.aspect = 1; cam.near = 0.05; cam.position.copy(at).addScaledVector(V, 1.35); cam.position.y -= 0.02; at.y -= 0.42; cam.lookAt(at); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      const R = E.renderer; R.setScissorTest(false); const was = R.getPixelRatio(); R.setPixelRatio(1); R.setSize(700, 700, false); R.render(root, cam); const u = R.domElement.toDataURL('image/jpeg', 0.88); R.setPixelRatio(was); R.setSize(390, 844, false); res(u); }; requestAnimationFrame(f); }), [take, k]);
+  fs.writeFileSync(`${O}-${n}-${Math.round(k * 100)}.jpg`, Buffer.from(u.split(',')[1], 'base64')); console.log(n, k); }
+await b.close(); process.exit(0);

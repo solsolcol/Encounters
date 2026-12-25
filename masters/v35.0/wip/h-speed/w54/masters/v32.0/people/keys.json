@@ -1,0 +1,140 @@
+[
+ {
+  "group": "people",
+  "key": "p54ryan",
+  "file": "p54ryan.glb",
+  "note": "Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands); Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes"
+ },
+ {
+  "group": "people",
+  "key": "p54jason",
+  "file": "p54jason.glb",
+  "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Kneel_Stand (16 Dec 2026, R86's pictures: in ending D he called to Uncle Benny facing the empty road): Meshy's own Kneel_on_One_Knee_and_Stand (library 365) on his own rig, 3 credits: its rising played back to the knee, then held"
+ },
+ {
+  "group": "people",
+  "key": "p54benny",
+  "file": "p54benny.glb",
+  "note": "Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Fall_Down (16 Dec 2026, R86's pictures: in ending D he had vanished on the frame he fell): Meshy's own falling_down (library 366) on his own rig, 3 credits, played as it comes and held where it leaves him on the ground"
+ },
+ {
+  "group": "people",
+  "key": "p54rose",
+  "file": "p54rose.glb",
+  "note": "Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes"
+ },
+ {
+  "group": "people",
+  "key": "p54meiling",
+  "file": "p54meiling.glb",
+  "note": "Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gpontianak",
+  "file": "p54gpontianak.glb",
+  "note": "the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gredlady",
+  "file": "p54gredlady.glb",
+  "note": "the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gsoldier",
+  "file": "p54gsoldier.glb",
+  "note": "the headless soldier (NEW): Meshy's model at 30,000 on its own rig, HIS HEAD TAKEN OFF HERE by his skin (tools/behead.mjs); a plain 1940s field uniform, no mark of any army; Walking, Running, Shot_and_Fall_Backward, Hit_Reaction, and two written ones, March and Grab"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+  "key": "p54gsoldierfar",
+  "file": "p54gsoldierfar.glb",
+  "note": "the same soldier from Meshy's remesh at 12,000 (9,498 with the head off), for a file of them at a distance; the same takes"
+ },
+ {
+  "group": "people",
+  "key": "p54lily",
+  "file": "p54lily.glb",
+  "note": "Auntie Lily of episode 5 chapter 3 (p53lily, her NEAR body and takes, unchanged there) with one take more for this chapter: Relax_Stand, a relaxed stand made by Meshy's text-to-motion (relaxstand, 10 credits once) and laid on her own rig by Meshy (3 credits): build 79's opening had her and the nine standing with their arms held out like mannequins. Her full body stays p53lilyh; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86): the run that came free with a NEW rig of the same model (its own expired at Meshy), moved onto these bones in world space by tools/rigmove.mjs and measured against Meshy's own on the body (tools/probes/rigmovecheck.mjs)"
+ },
+ {
+  "group": "people",
+  "key": "p54desmond",
+  "file": "p54desmond.glb",
+  "note": "Desmond of episode 5 chapter 3 (p53desmond, unchanged there) with the same Relax_Stand on his own rig (3 credits); his full body stays p53desmondh; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86): the run that came free with a NEW rig of the same model (its own expired at Meshy), moved onto these bones in world space by tools/rigmove.mjs and measured against Meshy's own on the body (tools/probes/rigmovecheck.mjs)"
+ },
+ {
+  "group": "people",
+  "key": "p54ravi",
+  "file": "p54ravi.glb",
+  "note": "Ravi of episode 4 chapter 4 (p4ravi, his NEAR body and takes, unchanged there) with one take more for this chapter: Running (16 Dec 2026, R81 and R86), the run that came free with a new rig of his own model (his rig of 17 Nov expired at Meshy; his original fetched from claude/model-sources, sha256 checked), moved onto his bones in world space by tools/rigmove.mjs; his full and middle bodies stay p4ravih and p4ravim, bound to these bones by name"
+ },
+ {
+  "group": "people",
+  "key": "p54mala",
+  "file": "p54mala.glb",
+  "note": "Mala of episode 4 chapter 4 (p4mala, unchanged there) with the same: Running, moved onto her bones from a new rig of her own model by tools/rigmove.mjs; her full and middle bodies stay p4malah and p4malam"
+ },
+ {
+  "group": "people",
+  "key": "p54ryanhf",
+  "file": "p54ryanhf.glb",
+  "note": "Ryan's FULL body with a face that moves (v35.0, 24 Dec 2026): p54ryanh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ryan); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p54jasonhf",
+  "file": "p54jasonhf.glb",
+  "note": "Jason's FULL body with a face that moves (v35.0, 24 Dec 2026): p54jasonh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh jason); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p53lilyhf",
+  "file": "p53lilyhf.glb",
+  "note": "Auntie Lily (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53lilyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh lily); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p53desmondhf",
+  "file": "p53desmondhf.glb",
+  "note": "Desmond (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53desmondh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh desmond); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p54bennyhf",
+  "file": "p54bennyhf.glb",
+  "note": "Uncle Benny's FULL body with a face that moves (v35.0, 24 Dec 2026): p54bennyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh benny); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p54rosehf",
+  "file": "p54rosehf.glb",
+  "note": "Auntie Rose's FULL body with a face that moves (v35.0, 24 Dec 2026): p54roseh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh rose); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p54meilinghf",
+  "file": "p54meilinghf.glb",
+  "note": "Mei Ling's FULL body with a face that moves (v35.0, 24 Dec 2026): p54meilingh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh meiling); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p4ravihf",
+  "file": "p4ravihf.glb",
+  "note": "Ravi (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4ravih.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ravi); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p4malahf",
+  "file": "p4malahf.glb",
+  "note": "Mala (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4malah.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh mala); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+ },
+ {
+  "group": "people",
+  "key": "p54faces",
+  "file": "faces-e5c4.json",
+  "note": "every line's face: the lips from its own words, what each speaker feels; masters/v34.0/faces/chapter.sh e5c4 (notes/e5c4.txt)"
+ }
+]

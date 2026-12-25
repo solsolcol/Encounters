@@ -1,0 +1,212 @@
+diff --git a/docs/V35.0-MOTION-FIRST.md b/docs/V35.0-MOTION-FIRST.md
+index c7b00bf..a4f23ed 100644
+--- a/docs/V35.0-MOTION-FIRST.md
++++ b/docs/V35.0-MOTION-FIRST.md
+@@ -70,4 +70,4 @@ the finale's two (Zavier 1.000 and 6 degrees, Cheryl 1.002 and 9): `tools/stance
+ 
+ ## The finale, read on a phone's frame for the first time
+ 
+-Nothing new on a desktop's (26 films, 16 meant). On a phone's, one place in two films: the lens of `mirror` and `mirrorHeld` steps at 14.3 to 14.4 s (15 degrees a second changed in a frame) and at 15.5 to 15.6 s (22.5); a desktop's lens stands still there. Not put on any known list: it is to be mended.
++Nothing new on a desktop's (26 films, 16 meant). On a phone's, one place in two films: the lens of `mirror` and `mirrorHeld` steps at 14.3 to 14.4 s (15 degrees a second changed in a frame) and at 15.5 to 15.6 s (22.5); a desktop's lens stands still there. They are the four lines of the finale's known list on a phone (`tools/filmcheck/baseline-phone.json`), to be mended and taken off it: every build is read on both frames from now on, and anything new on a phone stops it (tools/filmcheck/gate.py).
+diff --git a/tools/farm/build.sh b/tools/farm/build.sh
+index 2d7ca4d..7053adf 100644
+--- a/tools/farm/build.sh
++++ b/tools/farm/build.sh
+@@ -10,4 +10,5 @@ cd dist && find . -type f | sed 's#^\./##' | sort > "$T/new.txt"; xargs -a "$T/n
+ tar cf - -T "$T/over.txt" | gzip -1 > "$R/over.tgz"; cd "$W"; say "$(wc -l < "$T/over.txt") files changed, $(du -m "$R/over.tgz" | cut -f1) MB"
+ export ENC_DIST=$W/dist; (timeout 90 node tools/face/lates.mjs > "$R/lates.txt" 2>&1; echo "LATES_EXIT $?" >> "$R/lates.txt") & L=$!; (timeout 90 node tools/askscan.mjs > "$R/askscan.txt" 2>&1; echo "ASKSCAN_EXIT $?" >> "$R/askscan.txt") & K=$!
+ PAGES=${PAGES:-4} QUICK=1 timeout 400 node tools/filmcheck/filmcheck.mjs > "$R/filmcheck.txt" 2>&1; x=$?; echo "CHECK_EXIT $x" >> "$R/filmcheck.txt"; cp tools/filmcheck/pass.json tools/filmcheck/last.json "$R/" 2> /dev/null; wait $L $K
++bash tools/filmcheck/gate.sh "$T/over.txt" "$R" > "$R/gate.txt" 2>&1 || x=1; say "check, the phone's frame and every older chapter this build changes: $(tr '\n' ' ' < "$R/gate.txt")"; grep -h " NEW " "$R"/filmcheck-*.txt | head -40      # (v35.0: one run after another here, four cores)
+ say "faces on the lines: $(tail -n 2 "$R/lates.txt" | tr '\n' ' ')"; say "check: $(tail -n 2 "$R/filmcheck.txt" | head -1)"; grep -E " NEW " "$R/filmcheck.txt" | head -40; say "asked for and not there: $(tail -n 2 "$R/askscan.txt" | tr '\n' ' ')"; grep -q "LATES_EXIT 0" "$R/lates.txt" || x=1; grep -q "ASKSCAN_EXIT 0" "$R/askscan.txt" || x=1; pack; exit $x
+diff --git a/tools/filmcheck/README.md b/tools/filmcheck/README.md
+index e08fbcd..ae66d4a 100644
+--- a/tools/filmcheck/README.md
++++ b/tools/filmcheck/README.md
+@@ -47,7 +47,8 @@ Three lists decide what a finding is (each chapter's own):
+   "deploy now", never for hurry).
+ 
+ `page.js` is the measuring half and nobody's: the chapter's table is laid into it by `chapter.mjs` (`pagefn.py` for the Python tools) and the whole is evaluated inside the chapter's own closure, which `tools/lab/door.mjs` opens. `tools/lab/fcheck.py <lab>` runs the same code in an open lab while a film is being worked on.
+-THE DEPLOY READS THE FINALE'S pass.json ALONE (tools/netlifydeploy.py, tools/ship.py). A build that touches another chapter is held to that chapter's lists by whoever runs it with `CH=<key>`.
++THE DEPLOY'S GATE (`gate.py`, asked by tools/netlifydeploy.py and tools/ship.py; `gate.sh` runs what it asks for on the rented machine and on GitHub's): a build goes out when THE FINALE has passed on both frames, a desktop's and a phone's, and EVERY OLDER CHAPTER WHOSE OWN BUILT FILE IT CHANGES has passed on both as well, each held to its own known lists,
++each pass made on that very build. Which chapters a build changes is read from the files' names (tools/gpu/list.txt has the live build's). A chapter without a table cannot pass: a build that changes one says so in a line of its commit, `Unstepped: e3c4 (why)`, and is let through, aloud. By hand: `python3 -I tools/filmcheck/gate.py <a build> --ref=<its commit>`.
+ 
+ What it found the first day (22 Dec 2026, build 154 live): the first glimpse's running camera left the lens up to 1.3 m above its mount for the rest of the sitting (live since
+ build 121); a twitch as the fall's ring closed; his body through room 1203's open door; the two bodies in one another for the mirror film's first half second; twenty small pops
+diff --git b/tools/filmcheck/baseline-phone.json b/tools/filmcheck/baseline-phone.json
+new file mode 100644
+index 0000000..dc20910
+--- /dev/null
++++ b/tools/filmcheck/baseline-phone.json
+@@ -0,0 +1,11 @@
++{
++ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
++ "at": "2026-12-24T22:40:35.772Z",
++ "sha1": "bf18c3c762564d241be97009494b7fc5dd13cb0e",
++ "faults": [
++  {"film":"mirror","kind":"lens","who":"the camera","t0":14.3,"t1":14.4,"n":3,"worst":15.2,"note":"its look, degrees/s changed in a frame"},
++  {"film":"mirror","kind":"lens","who":"the camera","t0":15.53,"t1":15.63,"n":3,"worst":22.52,"note":"its look, degrees/s changed in a frame"},
++  {"film":"mirrorHeld","kind":"lens","who":"the camera","t0":14.3,"t1":14.4,"n":3,"worst":15.2,"note":"its look, degrees/s changed in a frame"},
++  {"film":"mirrorHeld","kind":"lens","who":"the camera","t0":15.53,"t1":15.63,"n":3,"worst":22.52,"note":"its look, degrees/s changed in a frame"}
++ ]
++}
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+index 00ae84b..7b735c4 100644
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -70,7 +70,7 @@ const one = async (f, p) => {
+   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes; for (const [k, n, bad, h, h0, kn, k1, on] of d.stance || []) { const s = stances[k] || (stances[k] = { n: 0, bad: 0, h: [], h0: 9, k: [], k1: 0, o: [], films: [] }); s.o.push([on, n]); s.n += n; s.bad += bad; s.h.push([h, n]); s.h0 = Math.min(s.h0, h0); s.k.push([kn, n]); s.k1 = Math.max(s.k1, k1); if (bad) s.films.push(f + ' ' + bad.toFixed(1)); }
+   done[f] = { secs: d.secs, frames: d.frames, faults: rows, ...(PLANT ? { planted: !!d.planted } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
+-  for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? f.padEnd(9) : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
++  for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? (f.length < 9 ? f.padEnd(9) : f + ' ') : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
+ };
+ await Promise.all(Array.from({ length: PAGES }, async (_, i) => { const p = await open1(_, i); P.push(p); await list(p); while (order.length) await one(order.shift(), p); })); for (const f of films) out.films[f] = done[f];
+ /* (24 Dec 2026, HUNT-GONE's find: Zavier's white shoes were drawn black from build 179 to 181) EVERY PIECE OF EVERY BODY HAS A SHADE OF ITS OWN: a piece whose paint reads one and has none, or has one number for the whole of it (a body made again and its shade not: masters/v34.0/light/make.sh), is drawn as if shut from the light */
+diff --git b/tools/filmcheck/gate.py b/tools/filmcheck/gate.py
+new file mode 100644
+index 0000000..67c48a3
+--- /dev/null
++++ b/tools/filmcheck/gate.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python3
++"""tools/filmcheck/gate.py · WHOSE FILMS MUST HAVE BEEN STEPPED BEFORE A BUILD GOES OUT, AND DID THEY PASS? (v35.0, 24 Dec 2026, MAIN's ask: the older chapters go live one after another from now on.) Asked by tools/netlifydeploy.py and tools/ship.py; by hand:
++    python3 -I tools/filmcheck/gate.py <a build> [--ref=<its commit>]        exit 3 and the reason where something is missing
++THE RULE. The finale, always; and every other chapter whose own built file is another than the live site's (tools/gpu/list.txt has the live build's names, and every name carries its file's hash). Each on TWO frames, a desktop's and an upright phone's: pass.json and pass-phone.json (the finale's in this folder, another chapter's in <key>/), written by filmcheck.mjs
++when it passed on THIS build: the sha1 of the chapter's own file, and one of every name beside it, so that a pass of yesterday's engine is none. What a chapter's known list holds is not new and stops nothing; it may only shrink.
++A CHAPTER THAT HAS NO TABLE YET (films/<key>.js) CANNOT PASS. A build that changes one all the same says so in a line of its commit, `Unstepped: e3c4, e2c1 (why)`; it is let through and said aloud. Read in every commit since the live build's (tools/live.json)."""
++import glob, hashlib, json, os, re, subprocess, sys
++HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); KEY = r'ch[1-5]|e\d+c\d+'; FINALE = 'e5c5'
++
++def chapters(dist): return {m[1]: f for f in os.listdir(os.path.join(dist, 'assets')) for m in [re.fullmatch('(' + KEY + r')\.[0-9a-f]{10}\.js', f)] if m}
++def changed(dist, live=None):      # the chapters, the finale aside, whose file the live build has not
++    had = {os.path.basename(l.strip()) for l in open(live or os.path.join(ROOT, 'tools/gpu/list.txt'), encoding='utf-8')}; return sorted(k for k, f in chapters(dist).items() if k != FINALE and f not in had)
++def unstepped(ref='HEAD'):         # let through by a word of their commit
++    try: since = json.load(open(os.path.join(ROOT, 'tools/live.json')))['ref']
++    except Exception: since = ''
++    say = lambda *a: subprocess.run(['git', '-C', ROOT, 'log', '--format=%B', *a], capture_output=True, text=True); r = say(f'{since}..{ref}') if since else None; t = r.stdout if r and r.returncode == 0 else say('-n', '1', ref or 'HEAD').stdout
++    return {k for l in re.findall(r'(?mi)^unstepped: *(.+)$', t) for k in re.findall(r'\b(?:' + KEY + r')\b', l)}
++
++def judge(dist, ref='HEAD', live=None, lists=HERE):
++    """-> (what stops it, what is said)"""
++    C = chapters(dist); bad, said = [], []; names = hashlib.sha1('\n'.join(sorted(os.listdir(os.path.join(dist, 'assets')))).encode()).hexdigest(); free = unstepped(ref)
++    if FINALE not in C: return ['no ' + FINALE + ' chapter in ' + dist], said
++    for k in [FINALE] + changed(dist, live):
++        h = hashlib.sha1(open(os.path.join(dist, 'assets', C[k]), 'rb').read()).hexdigest()
++        for frame, f in (("a desktop's frame", 'pass.json'), ("a phone's frame", 'pass-phone.json')):
++            try: P = json.load(open(os.path.join(lists, '' if k == FINALE else k, f)))
++            except Exception: P = {}
++            if P.get('sha1') == h and P.get('build') == names: said.append('%s on %s: passed for %s at %s (%s films, %s known, %s meant)' % (k, frame, h[:12], P.get('at'), P.get('films'), P.get('known'), P.get('meant'))); continue
++            if k in free: said.append('%s on %s: NOT STEPPED, let through by its commit (Unstepped: %s)' % (k, frame, k)); continue
++            how = 'CH=%s %sQUICK=1 ENC_DIST=%s sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs' % (k, 'FRAME=phone ' if 'phone' in f else '', dist)
++            if k != FINALE and not os.path.exists(os.path.join(HERE, 'films', k + '.js')): bad.append('%s (%s) is changed and has no table for the motion check: write tools/filmcheck/films/%s.js (README.md there), or say why not in the commit: Unstepped: %s (why)' % (k, C[k], k, k)); break
++            bad.append('the films of %s (%s, %s) have not passed the motion check on %s%s: run  %s' % (k, C[k], h[:12], frame, ' (the pass is for another build of it: the engine or a file beside it differs)' if P.get('sha1') == h else '', how))
++    return bad, said
++
++if __name__ == '__main__':
++    A = [a for a in sys.argv[1:] if not a.startswith('--')]; B, S = judge(A[0], next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ref=')), 'HEAD')); print('\n'.join(S + ['MISSING: ' + b for b in B])); sys.exit(3 if B else 0)
+diff --git b/tools/filmcheck/gate.sh b/tools/filmcheck/gate.sh
+new file mode 100644
+index 0000000..572bda3
+--- /dev/null
++++ b/tools/filmcheck/gate.sh
+@@ -0,0 +1,10 @@
++#!/bin/bash
++# gate.sh <the files a build changes, a path a line> <the folder of its answers> · THE MOTION CHECK OF WHAT ELSE A BUILD TOUCHES (v35.0, 24 Dec 2026, the older chapters' turn: R240, "be very careful not to break anything, and be sure the framings are perfect on mobile and desktop"), beside the finale's own run on a desktop's
++# frame, which tools/gpu/all.sh and tools/farm/build.sh make themselves: THE FINALE ON AN UPRIGHT PHONE'S FRAME, always (its `mirror` lens stepped there from build 194 to 205 where a desktop's stood still); and EVERY OTHER CHAPTER WHOSE OWN BUILT FILE IS NEW (assets/<key>.<hash>.js among those files), on both frames.
++#   ENC_DIST=<the build> [PAGES=4 pages a run] [AT=1 runs at once] bash tools/filmcheck/gate.sh /root/over.txt /root/res
++# Leaves <folder>/filmcheck-<key>[-phone].txt (each run's words) and passes/ (pass-phone.json of the finale, <key>/pass.json and <key>/pass-phone.json of the others). Exit 1 where one did not pass. gate.py says at home whether a build has all it must have (tools/ship.py, tools/netlifydeploy.py).
++cd "$(dirname "$0")/../.." || exit 1; O=$1; R=$2; H=tools/filmcheck; mkdir -p "$R/passes"; BAD=$(mktemp); trap 'rm -f "$BAD"' EXIT
++one() { local K=$1 F=$2 N=$1${2:+-$2} T=pass${2:+-$2}.json L=$H/$1 P=$R/passes/$1; [ "$K" = e5c5 ] && L=$H P=$R/passes; rm -f "$L/$T"; CH=$K FRAME=$F QUICK=1 PAGES=${PAGES:-4} timeout ${LIMIT:-400} node $H/filmcheck.mjs > "$R/filmcheck-$N.txt" 2>&1; echo "CHECK_EXIT $?" >> "$R/filmcheck-$N.txt"
++  if [ -f "$L/$T" ]; then mkdir -p "$P"; cp "$L/$T" "$P/"; else echo "$N" >> "$BAD"; fi; echo "$N: $(grep -E 'PASSED|refused|no table|DID NOT|rror' "$R/filmcheck-$N.txt" | tail -n 1 | cut -c1-200)"; }
++Q=("e5c5 phone"); for K in $(sed -nE 's#^(\./)?assets/(ch[1-5]|e[0-9]+c[0-9]+)\.[0-9a-f]{10}\.js$#\2#p' "$O" | sort -u | grep -vx e5c5); do Q+=("$K" "$K phone"); done
++for q in "${Q[@]}"; do while [ "$(jobs -rp | wc -l)" -ge "${AT:-1}" ]; do sleep 0.3; done; one $q & done; wait; [ ! -s "$BAD" ]
+diff --git a/tools/gpu/all.sh b/tools/gpu/all.sh
+index 46aabb6..22cd26f 100644
+--- a/tools/gpu/all.sh
++++ b/tools/gpu/all.sh
+@@ -3,16 +3,17 @@
+ # its films by the card, side by side; home comes one file: what the build changes over the live one, every file's sha1, the check's words and pass, the films. Run after up.sh. The deploy stays at home (its address is a secret).
+ # (Every file whose name does not carry its own hash goes home every time: index.html, _headers, hud.html. Build 188 changed the stylesheet, hud.html with it, and was refused at home for the one file that had stayed behind.)
+ # WITH A SECOND ADDRESS THE BUILD GOES HOME THE SECOND IT HAS PASSED (R228): the check runs alone (half a minute), what the site needs is sent, and its films are laid in the queue as a job of their own (films.sh), sent after it: no picture holds a deploy, nor the next build.
+-cd /root; export PATH=/workspace/node/bin:$PATH; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; UP="$1"; shift; FILMS=""; case "$1" in http*) FILMS="$1"; shift;; esac; put() { curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file "$1" "$2"; }; touch /root/release.on; trap "rm -f /root/release.on" EXIT
++cd /root; export PATH=/workspace/node/bin:$PATH; T0=$(date +%s); [ -f "$0" ] && cp "$0" /root/all.run.sh; HOW=("$@"); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; UP="$1"; shift; FILMS=""; case "$1" in http*) FILMS="$1"; shift;; esac; put() { curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file "$1" "$2"; }; touch /root/release.on; trap "rm -f /root/release.on" EXIT
+ until grep -q BOX_READY /workspace/box.log; do sleep 1; done; [ -d /root/enc/.git ] || cp -r /workspace/enc /root/enc; cd /root/enc; git checkout -q -- .; git sparse-checkout add src assets tools docs/inventory > /dev/null; { BR=$(git rev-parse --abbrev-ref HEAD); git fetch -q origin "+refs/heads/$BR:refs/remotes/origin/$BR" && git reset -q --hard "refs/remotes/origin/$BR"; } || { say "THE PROJECT DID NOT UPDATE"; exit 1; }; say "project $(git log --oneline -1 | cut -c1-80)"; C0=$(git log -1 --format=%h)
++[ -n "$ALL_AGAIN" ] || [ ! -f /root/all.run.sh ] || cmp -s /root/all.run.sh tools/gpu/all.sh || { say "this script is newer in the push: begun again by it"; exec env ALL_AGAIN=1 bash tools/gpu/all.sh "${HOW[@]}"; }      # (v35.0: a build is made and checked by the tools it was pushed with, never by those of the build before it)
+ [ -d node_modules/esbuild ] && [ -d node_modules/three ] && [ -f /root/npm.ok ] || { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts > /root/npm.log 2>&1 && touch /root/npm.ok; say "packages $(tail -n 1 /root/npm.log | cut -c1-80)"; }
+ rm -rf /root/res; mkdir -p /root/res/films; echo "$C0" > /root/res/commit.txt; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /root/res/build.txt 2>&1; echo BUILD_EXIT $? >> /root/res/build.txt; say "built: $(tail -n 1 /root/res/build.txt)"; grep -q "BUILD_EXIT 0" /root/res/build.txt || { tail -n 12 /root/res/build.txt; [ -n "$FILMS" ] && { tar cf /root/res.tar -C /root res; put /root/res.tar "$UP"; tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; }; exit 1; }      # (a build that would not build says why at home, tools/ship.py, and leaves no address waiting: the conveyor looks at the first three still empty)
+ rm -rf /root/dist; mv dist /root/dist; cd /root/dist; find . -type f | sed 's#^\./##' | sort > /root/new.txt; xargs -a /root/new.txt sha1sum > /root/res/sha1.txt; cp /root/enc/tools/gpu/list.txt /workspace/list.txt; grep -v -x -F -f /workspace/list.txt /root/new.txt > /root/over.txt; for f in $(grep -v -E '\.[0-9a-f]{10}\.' /root/new.txt); do grep -qx "$f" /root/over.txt || echo $f >> /root/over.txt; done; tar czf /root/res/over.tgz -T /root/over.txt; say "$(wc -l < /root/over.txt) files changed, $(du -m /root/res/over.tgz | cut -f1) MB"; cd /root/enc
+ source /root/enc/tools/gpu/env.sh; export ENC_DIST=/root/dist OUTW=624
+-check() { (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; (cd /root/enc && timeout 90 node tools/askscan.mjs > /root/res/askscan.txt 2>&1; echo ASKSCAN_EXIT $? >> /root/res/askscan.txt) & local K=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L $K; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "asked for and not there: $(tail -n 2 /root/res/askscan.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; }
++check() { (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; (cd /root/enc && timeout 90 node tools/askscan.mjs > /root/res/askscan.txt 2>&1; echo ASKSCAN_EXIT $? >> /root/res/askscan.txt) & local K=$!; AT=9 PAGES=${PAGES2:-5} bash tools/filmcheck/gate.sh /root/over.txt /root/res > /root/res/gate.txt 2>&1 & local G=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L $K $G; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "asked for and not there: $(tail -n 2 /root/res/askscan.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; say "check, the phone's frame and every older chapter this build changes: $(tr "\n" " " < /root/res/gate.txt)"; }      # (gate.sh: v35.0)
+ films() { [ $# -gt 0 ] || return 0; printf '%s\n' "$@" | tr ',' '\n' > /root/res/films.todo; local P="" i; for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs /root/res/films @/root/res/films.todo > /root/res/rec-$i.txt 2>&1 & P="$P $!"; done; wait $P; say filmed; }      # (six pages, each taking the next film off one list)
+ if [ -n "$FILMS" ]; then check; tar cf /root/res.tar -C /root --exclude=res/films res; put /root/res.tar "$UP"; say "the build is on its way home"; rm -f /root/release.on
+   # (24 Dec 2026: A REFUSED BUILD IS NOT FILMED. 196 was refused by one picture of one door, and its mended 197 waited four minutes behind 196's films, which nobody would ever look at; and the films kept for the next comparison stay those of the last build that is live)
+-  grep -q "NOT PASSED" /root/res/filmcheck.txt && { tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; say "refused by its check: not filmed, the next may begin"; exit 1; }
++  grep -q "NOT PASSED" /root/res/filmcheck*.txt && { tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; say "refused by its check: not filmed, the next may begin"; exit 1; }
+   bash tools/gpu/films.sh lay "$(sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p' build.py)" "$FILMS" "$@"
+ else check & films "$@"; wait; tar cf /root/res.tar -C /root res; put /root/res.tar "$UP"; fi; say ALL_DONE
+diff --git a/tools/gpu/watch.sh b/tools/gpu/watch.sh
+index 9b8f15e..9267c75 100644
+--- a/tools/gpu/watch.sh
++++ b/tools/gpu/watch.sh
+@@ -8,6 +8,6 @@ while true; do sleep 3; H=$(git ls-remote https://github.com/solsolcol/encounter
+   N=$(curl -sSf "$RAW/$H/build.py" 2>/dev/null | sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p'); [ -z "$N" ] && continue; LAST=$H; V=$(curl -sSf "$RAW/$H/tools/live.json" 2>/dev/null | sed -n 's/.*"build": *"\([0-9]*\)".*/\1/p'); [ -n "$V" ] && echo "$V" > /root/live.txt; grep -qx "$N" /root/built.txt && continue
+   while [ "$(ls /root/u/r* 2>/dev/null | wc -l)" -lt 2 ]; do say "build $N waits: fewer than two addresses left (tools/gpu/slots.py)"; sleep 10; done
+   U1=$(slot); U2=$(slot); say "build $N ($H) begins"; mapfile -t F < <(curl -sSf "$RAW/$H/tools/gpu/films.txt" | grep -v '^#' | grep .)
+-  rm -f /root/res/filmcheck.txt /root/res/build.txt      # (the last build's answers: build 201 was said to have passed on 200's, and had never begun: 24 Dec 2026)
++  rm -f /root/res/filmcheck*.txt /root/res/build.txt      # (the last build's answers: build 201 was said to have passed on 200's, and had never begun: 24 Dec 2026)
+   bash /root/enc/tools/gpu/all.sh "$U1" "$U2" "${F[@]}" > /root/done/build-$N.log 2>&1
+-  if grep -q PASSED /root/res/filmcheck.txt 2>/dev/null && ! grep -q "NOT PASSED" /root/res/filmcheck.txt && grep -q "BUILD_EXIT 0" /root/res/build.txt && grep -q "on its way home" /root/done/build-$N.log; then echo "$N" >> /root/built.txt; say "build $N passed and is home"; else say "build $N REFUSED OR NEVER MADE ($(tail -n 1 /root/done/build-$N.log | cut -c1-120)): made again at the next push"; fi; done
++  if grep -q PASSED /root/res/filmcheck.txt 2>/dev/null && ! grep -q "NOT PASSED" /root/res/filmcheck*.txt && grep -q "BUILD_EXIT 0" /root/res/build.txt && grep -q "on its way home" /root/done/build-$N.log; then echo "$N" >> /root/built.txt; say "build $N passed and is home"; else say "build $N REFUSED OR NEVER MADE ($(tail -n 1 /root/done/build-$N.log | cut -c1-120)): made again at the next push"; fi; done
+diff --git a/tools/netlifydeploy.py b/tools/netlifydeploy.py
+index 45b5555..0ac9f2d 100644
+--- a/tools/netlifydeploy.py
++++ b/tools/netlifydeploy.py
+@@ -40,19 +40,10 @@ def sha1(p):
+ # (R112 of docs/V33.0-E5C5-PLAN.md, 22 Dec 2026: "why cant you fucking make it a sop to check for these sort of jerking problems?") THE STANDING MOTION CHECK COMES FIRST: a build
+ # whose films have not been stepped frame by frame and passed (tools/filmcheck/filmcheck.mjs: its pass.json carries the built chapter's own sha1) is not sent. `--no-filmcheck`
+ # sends it anyway and says so: for his own "deploy now", never for my hurry.
++# SINCE V35.0 THE PHONE'S FRAME AS WELL, AND EVERY OLDER CHAPTER THIS BUILD CHANGES, on both frames: which, and by what they pass, is tools/filmcheck/gate.py's to say (ship.py asks it too).
+ def _filmcheck():
+-    import glob
+-    here = os.path.dirname(os.path.abspath(__file__)); pj = os.path.join(here, 'filmcheck', 'pass.json')
+-    try: P = json.load(open(pj))
+-    except Exception: P = None
+-    ch = (P or {}).get('chapter', 'e5c5'); got = glob.glob(os.path.join(DIST, 'assets', ch + '.*.js'))
+-    got = [g for g in got if len(os.path.basename(g).split('.')) == 3]
+-    if not got: return 'no ' + ch + ' chapter in ' + DIST
+-    h = hashlib.sha1(open(got[0], 'rb').read()).hexdigest()
+-    names = hashlib.sha1('\n'.join(sorted(os.listdir(os.path.join(DIST, 'assets')))).encode()).hexdigest()      # (every name carries its file's own hash: one engine, one body, one word changed is another build; H-REVIEW's catch, 24 Dec 2026: two builds with one chapter and two engines shared a pass)
+-    if P and P.get('build') != names: return 'the pass is for another build of this chapter (the engine or a file of it differs): step the films of this one'
+-    if not P or P.get('sha1') != h: return 'the films of this build (%s, %s) have not passed the motion check: run  ENC_DIST=%s sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs' % (os.path.basename(got[0]), h[:12], DIST)
+-    print('motion check: passed for %s at %s (%s films, %s known, %s meant)' % (h[:12], P.get('at'), P.get('films'), P.get('known'), P.get('meant')), flush=True); return None
++    sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filmcheck')); import gate      # (every name in assets/ carries its file's own hash: one engine, one body, one word changed is another build; H-REVIEW's catch, 24 Dec 2026: two builds with one chapter and two engines shared a pass)
++    bad, said = gate.judge(DIST, next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ref=')), 'HEAD')); print('\n'.join('motion check: ' + l for l in said), flush=True); return '; '.join(bad) or None
+ _fc = _filmcheck()
+ if _fc and '--no-filmcheck' in sys.argv: print('MOTION CHECK SKIPPED BY --no-filmcheck: ' + _fc, flush=True)
+ elif _fc: print('NOT SENT: ' + _fc, flush=True); sys.exit(3)
+diff --git a/tools/ship.py b/tools/ship.py
+index 2b103bc..9235f64 100644
+--- a/tools/ship.py
++++ b/tools/ship.py
+@@ -23,6 +23,11 @@ K = open(Q + '/askscan.txt').read() if os.path.exists(Q + '/askscan.txt') else '
+ if K and 'ASKSCAN_EXIT 0' not in K: say('NOT SENT: something is asked for that is not there (tools/askscan.mjs; what is understood goes into its KNOWN list with its reason)'); print('\n'.join('NEW ' + l for l in K.split('\n') if l.startswith('  '))); sys.exit(2)      # (28 sounds of the finale played nothing on the live site for a day with every check green)
+ REF = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD'; WORDS = opt('say') or re.sub(r'^v[\d.]+: *(build \d+: *)?', '', run('git', '-C', R, 'log', '-1', '--format=%s', REF).stdout.strip())      # (no --say: the commit's own first line)
+ GONE = opt('gone') or ','.join(x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', run('git', '-C', R, 'log', '-1', '--format=%B', REF).stdout) for x in l.split(','))      # (what a build takes away on purpose is named in its commit: a line "Gone, meant: a, b")
++sys.dont_write_bytecode = True; sys.path.insert(0, R + '/tools/filmcheck'); import gate; FREE = gate.unstepped(REF)      # (chapters its commit lets through with no motion check: `Unstepped: e3c4 (why)`)
++for g in sorted(glob.glob(Q + '/filmcheck-*.txt')):      # (the finale on a phone's frame, and every older chapter this build changes on both: tools/filmcheck/gate.sh)
++    k, t = os.path.basename(g)[10:-4], open(g).read()
++    if ('PASSED:' in t and 'NOT PASSED' not in t) or k.split('-')[0] in FREE: continue
++    w = [l if ' NEW ' in l else 'NEW ' + l.strip() for l in t.split('\n') if re.search(r' NEW |PASSED|PAGEERROR|NO SUCH TAKE|DID NOT FINISH|no table|rror', l)]; say('NOT SENT: the motion check did not pass on ' + k); print('\n'.join(w[:60])); sys.exit(2)
+ N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)
+ J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
+ subprocess.run(['cp', '-al', live, snap], check=True); subprocess.run(['tar', 'xzf', Q + '/over.tgz', '-C', snap, '--unlink-first'], check=True); want = dict(reversed(l.split(None, 1)) for l in open(Q + '/sha1.txt').read().strip().split('\n')); bad = 0
+@@ -32,7 +37,7 @@ for r, _, fs in os.walk(snap):
+         if k not in want: os.remove(p); continue
+         bad += hashlib.sha1(open(p, 'rb').read()).hexdigest() != want.pop(k)
+ if bad or want: say('NOT SENT: the build laid here is not the one the machine made:', bad, 'differ,', len(want), 'missing', list(want)[:5]); sys.exit(3)
+-say('laid and proved:', snap); shutil.copy(Q + '/pass.json', R + '/tools/filmcheck/pass.json'); ref = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else ''
++say('laid and proved:', snap); shutil.copy(Q + '/pass.json', R + '/tools/filmcheck/pass.json'); [(os.makedirs(os.path.dirname(d), exist_ok=True), shutil.copy(g, d)) for g in glob.glob(Q + '/passes/**/*.json', recursive=True) for d in [R + '/tools/filmcheck/' + os.path.relpath(g, Q + '/passes')]]; ref = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else ''
+ d = run(sys.executable, '-I', R + '/tools/netlifydeploy.py', snap, PROXY, SITE, *(['--ref=' + ref] if ref else []), *(['--gone=' + GONE] if GONE else [])); print('\n'.join(l for l in (d.stdout + d.stderr).split('\n') if re.search(r'NOT SENT|STOP|GATE|VERIFY|FAILED|error|DONE|Traceback|Error', l)), flush=True)
+ if d.returncode: say('DEPLOY FAILED', d.returncode); print(d.stdout[-1500:], d.stderr[-1500:]); sys.exit(4)
+ J = json.load(open(R + '/tools/live.json')); J['snap'] = snap; J['build'] = N; json.dump(J, open(R + '/tools/live.json', 'w'), indent=1); ch = json.load(open(Q + '/pass.json'))['sha1'][:12]; day = time.strftime('%d %b %Y, %H:%M UTC', time.gmtime())

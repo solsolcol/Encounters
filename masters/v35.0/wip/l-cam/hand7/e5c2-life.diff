@@ -1,0 +1,187 @@
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+index f312ed6..0bc8339 100644
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -4,8 +4,8 @@
+  "old": "masters/v30.0/assemble.py",
+  "ahead": {
+   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "296b2e09c2a99bdf2e38d6e17ee28fbc5c63389f",
+-  "made": "9bdc7660de527878612f7c45a25051380492ce36"
++  "file": "e11951db6e3329ebb9a4889093dd42170aea1014",
++  "made": "80406b67c7bb376d54d6877a1c8c4b664c80f0d4"
+  },
+  "script": {
+   "file": "script/lines.json",
+diff --git a/masters/v30.0/parts/c_yfilm.js b/masters/v30.0/parts/c_yfilm.js
+index 29950b8..65d54e4 100644
+--- a/masters/v30.0/parts/c_yfilm.js
++++ b/masters/v30.0/parts/c_yfilm.js
+@@ -212,9 +212,9 @@
+         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
+         { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+         /* back on him: the taking-over, the lens closing on his face; it speaks through him */
+-        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
+-        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z], fp: 34, fd: 27 },
+-        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
++        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z + 0.03], fp: 46, fd: 36, cut: true },      // (v35.0: from here to the end of what it says his head stands in the very middle: 3 cm of the aim)
++        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z + 0.027], fp: 34, fd: 27 },
++        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z + 0.03], fp: 30, fd: 24 },
+         /* his own eyes: where KEEP HIM SAFE begins (STATION.safe), looking at Darren on the bench */
+         { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+         { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
+@@ -568,14 +568,14 @@
+         { t: T.phoA, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: pa, fp: 52, fd: 43, cut: true },
+         { t: T.phiB, name: 'thai3b', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42 },
+         /* IT again, through him: closer */
+-        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+-        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0], H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
++        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
++        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0] + 0.028, H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
+         /* Pho */
+         { t: T.phoB, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42, cut: true },
+         { t: T.phiC, name: 'thai4b', eye: [ph[0] + 0.02, ph[1] - 0.012, ph[2] - 0.19], at: pa, fp: 50, fd: 41 },
+         /* IT, quieter now; the gold over him */
+-        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+-        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0], H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
++        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
++        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0] + 0.028, H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
+         /* Pho: "Ruunga. Ruunga, nureh." */
+         { t: T.phoC, name: 'thai5', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: pa, fp: 50, fd: 41, cut: true },
+         { t: T.lift, name: 'thai5b', eye: [ph[0] + 0.01, ph[1] - 0.012, ph[2] - 0.23], at: pa, fp: 49, fd: 40 },
+diff --git a/masters/v30.0/parts/d_play.js b/masters/v30.0/parts/d_play.js
+index ca11c0b..d84815d 100644
+--- a/masters/v30.0/parts/d_play.js
++++ b/masters/v30.0/parts/d_play.js
+@@ -119,6 +119,8 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, VOICED },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE52) whom or what the films' focus goes to by name: one of the cast; his phone as it is held up; the cup, the amulet and Darren's phone on the table; the bin in the lane */
++      filmHead: (n) => (cast[n] ? cast[n].group : n === 'phone' ? (phone2().visible ? phone2() : null) : n === 'cup' ? FILMPLACE.cups.at : n === 'amulet' ? [TABLE.x + 0.06, 0.78, TABLE.z + 0.04] : n === 'speaker' ? [TABLE.x + 0.1, 0.77, TABLE.z - 0.12] : n === 'bin' ? [0.35, GY_LANE + 1.1, LANE.z1 - 0.5] : null),
+       /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
+       hand: HAND52,
+       hotspots: worldHotspots(hotspots),
+diff --git a/masters/v30.0/parts/z_tail.js b/masters/v30.0/parts/z_tail.js
+index 91060f1..86e86ea 100644
+--- a/masters/v30.0/parts/z_tail.js
++++ b/masters/v30.0/parts/z_tail.js
+@@ -218,10 +218,36 @@
+     c.keepFade = true; c.endFade = 1;
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C2.md 2): the engine's
++     hundred-and-eleventh seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot, turn, line and second is as it was.
++     THE ONE RULE OF THIS CHAPTER'S LENS: while Darren is himself somebody's hand is on it and it breathes; from the moment IT has him there is no hand, no drift, nothing: he is dead centre and the picture stands. Nobody is told why the room went wrong. When he comes back the hand comes back with him.
++     Grandmaster Pho in his room is what his own phone sees, standing on his table: no hand, no look laid on him, no soft focus.
++     Where a phone is held up in the picture, the focus is on whichever of the two the words are about: on the call ringing out, then on Darren; and in the teaching it goes from Pho's face on the screen to Darren once, slowly, at "What does it want?", and stays with him */
++  const LIFE52 = (() => {
++    const O = OP52, T = TN52, C = CL52, H = TC52, A = END52.A, B = END52.B, X = END52.C, Y = END52.D;
++    const it = { hand: 0, float: 0, place: 0, focus: true }, pho = { hand: 0, float: 0, place: 0, focus: null, look: null }, thing = (on, hand = 0.35) => ({ hand, place: 0, focus: on ? [[0, on]] : null });
++    const cafe = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'film' }), him = { on: 'darren', k: 0.8 };
++    return {
++      intro: Object.assign(cafe(0.6), { look: { name: 'street', k: 0.4 }, at: [[O.in, { hand: 0.3, float: 0, place: 0, focus: null, look: 'film' }]] }),
++      turn: Object.assign(cafe(0.8), { at: [[T.reach, { hand: 0.6 }], [T.cup, thing('cup', 0.4)], [T.turn, it], [T.eyes, { hand: 0.9, float: 0, place: 0, focus: null }]] }),
++      call: Object.assign(cafe(0.4), { at: [[C.zv52c1 + 1, thing(null, 0.25)], [C.zv52c1 + 3.6, { focus: [[0, 'face'], [C.zv52c2 + 1.3, 'phone']] }], [C.thai, pho], [C.turn, Object.assign({}, it, { focus: [[0, him]] })],
++        [C.phoA, pho], [C.phiB, it], [C.phoB, pho], [C.phiC, it], [C.phoC, pho], [C.lift, it], [C.dr52c1 - 0.3, {}]] }),
++      teach: Object.assign(cafe(0.6), { focus: [[0, 'phone'], [H.ph52t1, 'face'], [H.zv52t2, 'phone'], [H.zv52t3 + 0.45, 0.6], [H.zv52t3 + 0.8, 0.85], [H.zv52t3 + 1.15, 1.25], [H.zv52t3 + 1.5, him]],
++        at: [[H.ph52t1 - 0.2, pho], [H.ph52t2 + 3.6, {}], [H.ph52t5 - 0.2, pho], [H.zv52t3, {}], [H.ph52t6 - 0.2, pho], [H.zv52t4, {}]] }),
++      endA: Object.assign(cafe(0.6), { at: [[A.wrap, thing('amulet')], [A.shelf, thing(null)], [A.msg, { hand: 0.5, focus: [[0, 'phone'], [A.ph52ea1 + 1.2, 'face']] }], [A.dr52ea1, { hand: 0.45 }], [A.sleep, { hand: 0.35 }], [A.window, { hand: 0.3, place: 0, focus: null }]] }),
++      endB: Object.assign(cafe(0.8), { at: [[B.dial, thing('speaker', 0.5)], [B.pho, { hand: 0.7, focus: [[0, 'phone'], [B.zv52eb1 - 0.4, 'face']] }], [B.back, {}], [B.after, { hand: 0.4 }]] }),
++      endC: { hand: 1.2, float: 1, focus: true, place: 9, look: { name: 'night', k: 0.5 }, at: [[X.drop - 0.75, thing('bin', 1)], [X.press, {}], [X.fetch, thing('bin', 1)], [X.call, { hand: 1, focus: [[0, 'phone'], [X.zv52ec4 - 0.3, 'face']] }],
++        [X.shelf, Object.assign(thing(null), { look: 'film' })], [X.bench, cafe(0.6)], [X.sleep, cafe(0.35)]] },
++      endD: Object.assign(cafe(0.7), { at: [[0, thing('amulet', 0.5)], [Y.hit + 0.8, {}], [Y.hang, thing(null)], [Y.leave, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.run, { hand: 0, float: 0, place: 0, focus: null, look: { name: 'street', k: 0.4 } }],      // (the run has his own steps in it already: R116)
++        [Y.glass, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.inside, it], [Y.free + 0.9, { hand: 0.5 }]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c2 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { turn: filmTurn, call: filmCall, teach: filmTeach },
++    filmLife: LIFE52,
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+index 548d6be..c433b69 100644
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -9674,9 +9674,9 @@
+         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
+         { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
+         /* back on him: the taking-over, the lens closing on his face; it speaks through him */
+-        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
+-        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z], fp: 34, fd: 27 },
+-        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
++        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z + 0.03], fp: 46, fd: 36, cut: true },      // (v35.0: from here to the end of what it says his head stands in the very middle: 3 cm of the aim)
++        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z + 0.027], fp: 34, fd: 27 },
++        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z + 0.03], fp: 30, fd: 24 },
+         /* his own eyes: where KEEP HIM SAFE begins (STATION.safe), looking at Darren on the bench */
+         { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
+         { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
+@@ -10029,14 +10029,14 @@
+         { t: T.phoA, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: pa, fp: 52, fd: 43, cut: true },
+         { t: T.phiB, name: 'thai3b', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42 },
+         /* IT again, through him: closer */
+-        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+-        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0], H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
++        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
++        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0] + 0.028, H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
+         /* Pho */
+         { t: T.phoB, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42, cut: true },
+         { t: T.phiC, name: 'thai4b', eye: [ph[0] + 0.02, ph[1] - 0.012, ph[2] - 0.19], at: pa, fp: 50, fd: 41 },
+         /* IT, quieter now; the gold over him */
+-        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+-        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0], H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
++        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
++        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0] + 0.028, H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
+         /* Pho: "Ruunga. Ruunga, nureh." */
+         { t: T.phoC, name: 'thai5', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: pa, fp: 50, fd: 41, cut: true },
+         { t: T.lift, name: 'thai5b', eye: [ph[0] + 0.01, ph[1] - 0.012, ph[2] - 0.23], at: pa, fp: 49, fd: 40 },
+@@ -10659,6 +10659,8 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, VOICED },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE52) whom or what the films' focus goes to by name: one of the cast; his phone as it is held up; the cup, the amulet and Darren's phone on the table; the bin in the lane */
++      filmHead: (n) => (cast[n] ? cast[n].group : n === 'phone' ? (phone2().visible ? phone2() : null) : n === 'cup' ? FILMPLACE.cups.at : n === 'amulet' ? [TABLE.x + 0.06, 0.78, TABLE.z + 0.04] : n === 'speaker' ? [TABLE.x + 0.1, 0.77, TABLE.z - 0.12] : n === 'bin' ? [0.35, GY_LANE + 1.1, LANE.z1 - 0.5] : null),
+       /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
+       hand: HAND52,
+       hotspots: worldHotspots(hotspots),
+@@ -11108,10 +11110,36 @@
+     c.keepFade = true; c.endFade = 1;
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C2.md 2): the engine's
++     hundred-and-eleventh seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot, turn, line and second is as it was.
++     THE ONE RULE OF THIS CHAPTER'S LENS: while Darren is himself somebody's hand is on it and it breathes; from the moment IT has him there is no hand, no drift, nothing: he is dead centre and the picture stands. Nobody is told why the room went wrong. When he comes back the hand comes back with him.
++     Grandmaster Pho in his room is what his own phone sees, standing on his table: no hand, no look laid on him, no soft focus.
++     Where a phone is held up in the picture, the focus is on whichever of the two the words are about: on the call ringing out, then on Darren; and in the teaching it goes from Pho's face on the screen to Darren once, slowly, at "What does it want?", and stays with him */
++  const LIFE52 = (() => {
++    const O = OP52, T = TN52, C = CL52, H = TC52, A = END52.A, B = END52.B, X = END52.C, Y = END52.D;
++    const it = { hand: 0, float: 0, place: 0, focus: true }, pho = { hand: 0, float: 0, place: 0, focus: null, look: null }, thing = (on, hand = 0.35) => ({ hand, place: 0, focus: on ? [[0, on]] : null });
++    const cafe = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'film' }), him = { on: 'darren', k: 0.8 };
++    return {
++      intro: Object.assign(cafe(0.6), { look: { name: 'street', k: 0.4 }, at: [[O.in, { hand: 0.3, float: 0, place: 0, focus: null, look: 'film' }]] }),
++      turn: Object.assign(cafe(0.8), { at: [[T.reach, { hand: 0.6 }], [T.cup, thing('cup', 0.4)], [T.turn, it], [T.eyes, { hand: 0.9, float: 0, place: 0, focus: null }]] }),
++      call: Object.assign(cafe(0.4), { at: [[C.zv52c1 + 1, thing(null, 0.25)], [C.zv52c1 + 3.6, { focus: [[0, 'face'], [C.zv52c2 + 1.3, 'phone']] }], [C.thai, pho], [C.turn, Object.assign({}, it, { focus: [[0, him]] })],
++        [C.phoA, pho], [C.phiB, it], [C.phoB, pho], [C.phiC, it], [C.phoC, pho], [C.lift, it], [C.dr52c1 - 0.3, {}]] }),
++      teach: Object.assign(cafe(0.6), { focus: [[0, 'phone'], [H.ph52t1, 'face'], [H.zv52t2, 'phone'], [H.zv52t3 + 0.45, 0.6], [H.zv52t3 + 0.8, 0.85], [H.zv52t3 + 1.15, 1.25], [H.zv52t3 + 1.5, him]],
++        at: [[H.ph52t1 - 0.2, pho], [H.ph52t2 + 3.6, {}], [H.ph52t5 - 0.2, pho], [H.zv52t3, {}], [H.ph52t6 - 0.2, pho], [H.zv52t4, {}]] }),
++      endA: Object.assign(cafe(0.6), { at: [[A.wrap, thing('amulet')], [A.shelf, thing(null)], [A.msg, { hand: 0.5, focus: [[0, 'phone'], [A.ph52ea1 + 1.2, 'face']] }], [A.dr52ea1, { hand: 0.45 }], [A.sleep, { hand: 0.35 }], [A.window, { hand: 0.3, place: 0, focus: null }]] }),
++      endB: Object.assign(cafe(0.8), { at: [[B.dial, thing('speaker', 0.5)], [B.pho, { hand: 0.7, focus: [[0, 'phone'], [B.zv52eb1 - 0.4, 'face']] }], [B.back, {}], [B.after, { hand: 0.4 }]] }),
++      endC: { hand: 1.2, float: 1, focus: true, place: 9, look: { name: 'night', k: 0.5 }, at: [[X.drop - 0.75, thing('bin', 1)], [X.press, {}], [X.fetch, thing('bin', 1)], [X.call, { hand: 1, focus: [[0, 'phone'], [X.zv52ec4 - 0.3, 'face']] }],
++        [X.shelf, Object.assign(thing(null), { look: 'film' })], [X.bench, cafe(0.6)], [X.sleep, cafe(0.35)]] },
++      endD: Object.assign(cafe(0.7), { at: [[0, thing('amulet', 0.5)], [Y.hit + 0.8, {}], [Y.hang, thing(null)], [Y.leave, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.run, { hand: 0, float: 0, place: 0, focus: null, look: { name: 'street', k: 0.4 } }],      // (the run has his own steps in it already: R116)
++        [Y.glass, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.inside, it], [Y.free + 0.9, { hand: 0.5 }]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c2 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { turn: filmTurn, call: filmCall, teach: filmTeach },
++    filmLife: LIFE52,
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();

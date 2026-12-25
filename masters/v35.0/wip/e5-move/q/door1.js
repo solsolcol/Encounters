@@ -1,0 +1,6 @@
+/* the front door's leaf and what stands round Marcus at her door: boxes of every drawn mesh within 0.6 m of his hand, in the world */
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], B = new THREE.Box3(), v = new THREE.Vector3(); const [X, T] = FM_('open'); X.frame(36.2); scene.updateMatrixWorld(true);
+const seen = new Set(); scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) return; let q = o; while (q) { if (!q.visible) return; q = q.parent; } B.setFromObject(o); if (B.isEmpty()) return;
+  if (B.min.x < -2.6 && B.max.x > -3.1 && B.min.z < -2.2 && B.max.z > -2.8 && B.min.y < 1.3 && B.max.y > 0.6 && (B.max.x - B.min.x) < 1.2) { let n = o.name; q = o; while (q && !n) { q = q.parent; n = q && q.name; } R.push((n || '?') + ' x ' + B.min.x.toFixed(3) + '..' + B.max.x.toFixed(3) + ' y ' + B.min.y.toFixed(2) + '..' + B.max.y.toFixed(2) + ' z ' + B.min.z.toFixed(2) + '..' + B.max.z.toFixed(2)); } });
+for (const s of (typeof solids !== 'undefined' ? solids : [])) { const c = s.box || s, mn = c.min || {}, mx = c.max || {}; if (mn.x < -2.6 && mx.x > -3.1 && mn.z < -2.2 && mx.z > -2.8) R.push('solid ' + JSON.stringify(c).slice(0, 200)); }
+return R.join('\n');

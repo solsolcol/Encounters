@@ -115,6 +115,19 @@ index 6fabe11..dc9bc72 100644
      scenes: [scCall, scWait, scPill, scSeek]
    });
  })();
+diff --git a/src/films/heads.mjs b/src/films/heads.mjs
+index 053ed7b..11d4709 100644
+--- a/src/films/heads.mjs
++++ b/src/films/heads.mjs
+@@ -21,7 +21,7 @@ export function headsOf(THREE, scene) {
+   const big = (o) => { const B = o.geometry.boundingSphere; return !!B && up(o) && B.radius * o.matrixWorld.getMaxScaleOnAxis() > 0.6; };
+   function list() { const by = new Map(); things = []; soon = null; scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
+     const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
+-  const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => up(p.mesh));
++  const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => p.mesh.bindMode !== 'detached' && up(p.mesh));      // (a skin drawn away from its bones is a picture of somebody, in a mirror or a window: nobody stands there)
+   /* where somebody's eyes are now (between them), and which way the face looks */
+   function eyes(H, out) {
+     const F = out.f || (out.f = new THREE.Vector3()), p = out.p || (out.p = new THREE.Vector3());
 diff --git a/src/films/over.mjs b/src/films/over.mjs
 index 871e4b1..5e39db4 100644
 --- a/src/films/over.mjs

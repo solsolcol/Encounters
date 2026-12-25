@@ -1,0 +1,99 @@
+{
+ "phases": {
+  "safe": [
+   {
+    "who": "cast:darren",
+    "at": [
+     1.98,
+     -1.45
+    ],
+    "takes": [
+     "Taken2"
+    ],
+    "flags": {
+     "L.wrist.unmeasured": [
+      "t0:0",
+      "t1:0",
+      "t2:0",
+      "t3:0",
+      "t4:0",
+      "t5:0"
+     ],
+     "R.wrist.unmeasured": [
+      "t0:0",
+      "t1:0",
+      "t2:0",
+      "t3:0",
+      "t4:0",
+      "t5:0"
+     ]
+    },
+    "j": {
+     "L": {
+      "clavicle": -32.4,
+      "clavicleBind": 1.5,
+      "armRise": 25.7,
+      "elbow": 28.7,
+      "elbowFwd": -0.07,
+      "handFwd": -0.04,
+      "shoulderBack": 17.1,
+      "handOut": 0.266,
+      "wristUnmeasured": "no finger bones and no end bone",
+      "elbowRoll": 18.8,
+      "knee": 92,
+      "kneeFwd": 0.237
+     },
+     "R": {
+      "clavicle": -31.8,
+      "clavicleBind": -1.5,
+      "armRise": 18.1,
+      "elbow": 23.3,
+      "elbowFwd": -0.049,
+      "handFwd": -0.005,
+      "shoulderBack": 11.1,
+      "handOut": 0.255,
+      "wristUnmeasured": "no finger bones and no end bone",
+      "elbowRoll": -17.8,
+      "knee": 91,
+      "kneeFwd": 0.231
+     }
+    },
+    "names": [
+     "Hips",
+     "Spine02",
+     "Spine01",
+     "Spine",
+     "neck",
+     "Head",
+     "head_end",
+     "headfront",
+     "LeftShoulder",
+     "LeftArm",
+     "LeftForeArm",
+     "LeftHand",
+     "RightShoulder",
+     "RightArm",
+     "RightForeArm",
+     "RightHand",
+     "LeftUpLeg",
+     "LeftLeg",
+     "LeftFoot",
+     "LeftToeBase",
+     "RightUpLeg",
+     "RightLeg",
+     "RightFoot",
+     "RightToeBase"
+    ]
+   }
+  ]
+ },
+ "warns": [
+  "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+  "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+  "The resource http://127.0.0.1:46000/assets/young.007350e638.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:46000/assets/hdb.5963c90f35.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:46000/assets/young.007350e638.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+  "The resource http://127.0.0.1:46000/assets/hdb.5963c90f35.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+ ],
+ "errs": []
+}

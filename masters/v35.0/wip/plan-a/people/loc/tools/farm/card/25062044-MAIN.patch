@@ -1,0 +1,102 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index c45c837f..d0f3156d 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -756,8 +756,8 @@
+              at 60, for the rest of the sitting, play and every later film alike; live since build 121. A film's own offset is laid after this, each frame, from nothing) */
+           camera.position.set(0, 0, 0);
+           noHands();
+-          let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
+-          f1Look(typeof lk === 'function' ? lk(t) : lk);
++          let lk = looks[0][1], ls = 0; for (const [t0, n, w] of looks) if (t >= t0) { lk = n; ls = w && t < t0 + w ? w : 0; }      // (a look's third number: the seconds it comes over, for one laid where the picture is not cut)
++          if (F1.litS && !ls) F1.lit = ''; F1.litS = ls; f1Look(typeof lk === 'function' ? lk(t) : lk, ls);      // (its seconds over, it is whole, by the film's own clock)
+           for (const P of people) { blendBack(P); P.carried = false; }
+           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
+           if (onFrame) onFrame(t);
+@@ -1434,9 +1434,11 @@
+           /* (the drive lies 15 cm under the lobby's floor) */
+           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
+           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
+-          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
++          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0 - 0.5) / 0.75)) : t < hi0 ? 0 : 1;
+           const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
+-          if (C && C.group.visible && wk > (t < T.in ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, t < T.in ? QO : null);
++          /* (25 Dec 2026, the second hunt: as she set off from the lift the case jumped 66 cm in one picture, from where it stood at her left to its place behind the hand that pulls it, and that place was still in the car's walls) out of the car it stands until she has gone her arm's length, then swings round behind her: no leap, and in no wall */
++          const QS = t < T.in ? QO : t >= T.ride && t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : null;
++          if (C && C.group.visible && wk > (QS ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, QS);
+           else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
+           else WORLD.caseRoll(null);
+           packOn(Z, Z && Z.group.visible);
+@@ -1531,7 +1533,11 @@
+       const LKH = [[-9, 'zv'], [T.ch55k1 + 2.05, 'door6'], [T.ch55k1 + 3.35, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
+       const LKZ = [[-9, 'ch'], [T.ch55k1 + 2.5, 'door6'], [T.ch55k1 + 3.35, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
+       FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
+-      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
++      /* (25 Dec 2026, the second hunt) THE CORRIDOR'S LIGHT COMES IN WITH THE DOOR, and is whole at her first sight, where it was. There was a cut there once; since the film is one take (21 Dec) its look was laid in one picture in the middle of it: the two rooms' main lights on, which the room's own look has
++         off, and what falls out of their open doors three times as much; the wall beside her, she and her face all a fifth brighter at once */
++      const RM55 = ['r914Light', 'r916Light'], OPN = 1.25; let lit = false;
++      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - OPN, 'HALL', OPN]], (t) => {
++        { const on = t < T.her + 0.25; if (on || lit) for (const n of RM55) WORLD.light(n, on ? smo(c01((t - T.her + OPN) / OPN)) : null); lit = on; }
+         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
+         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
+         bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
+@@ -1542,7 +1548,7 @@
+         if (out) { standF(Z, KNK.z.x, KNK.z.z, KNK.ry, t + 1.7, null); if (Z) Z.force = 0;
+           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
+         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
+-      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
++      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+     }
+     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
+        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 5082fc4a..fb7cea08 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -13233,8 +13233,8 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
+              at 60, for the rest of the sitting, play and every later film alike; live since build 121. A film's own offset is laid after this, each frame, from nothing) */
+           camera.position.set(0, 0, 0);
+           noHands();
+-          let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
+-          f1Look(typeof lk === 'function' ? lk(t) : lk);
++          let lk = looks[0][1], ls = 0; for (const [t0, n, w] of looks) if (t >= t0) { lk = n; ls = w && t < t0 + w ? w : 0; }      // (a look's third number: the seconds it comes over, for one laid where the picture is not cut)
++          if (F1.litS && !ls) F1.lit = ''; F1.litS = ls; f1Look(typeof lk === 'function' ? lk(t) : lk, ls);      // (its seconds over, it is whole, by the film's own clock)
+           for (const P of people) { blendBack(P); P.carried = false; }
+           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
+           if (onFrame) onFrame(t);
+@@ -13911,9 +13911,11 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
+           /* (the drive lies 15 cm under the lobby's floor) */
+           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
+           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
+-          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
++          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0 - 0.5) / 0.75)) : t < hi0 ? 0 : 1;
+           const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
+-          if (C && C.group.visible && wk > (t < T.in ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, t < T.in ? QO : null);
++          /* (25 Dec 2026, the second hunt: as she set off from the lift the case jumped 66 cm in one picture, from where it stood at her left to its place behind the hand that pulls it, and that place was still in the car's walls) out of the car it stands until she has gone her arm's length, then swings round behind her: no leap, and in no wall */
++          const QS = t < T.in ? QO : t >= T.ride && t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : null;
++          if (C && C.group.visible && wk > (QS ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, QS);
+           else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
+           else WORLD.caseRoll(null);
+           packOn(Z, Z && Z.group.visible);
+@@ -14008,7 +14010,11 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
+       const LKH = [[-9, 'zv'], [T.ch55k1 + 2.05, 'door6'], [T.ch55k1 + 3.35, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
+       const LKZ = [[-9, 'ch'], [T.ch55k1 + 2.5, 'door6'], [T.ch55k1 + 3.35, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
+       FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
+-      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
++      /* (25 Dec 2026, the second hunt) THE CORRIDOR'S LIGHT COMES IN WITH THE DOOR, and is whole at her first sight, where it was. There was a cut there once; since the film is one take (21 Dec) its look was laid in one picture in the middle of it: the two rooms' main lights on, which the room's own look has
++         off, and what falls out of their open doors three times as much; the wall beside her, she and her face all a fifth brighter at once */
++      const RM55 = ['r914Light', 'r916Light'], OPN = 1.25; let lit = false;
++      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - OPN, 'HALL', OPN]], (t) => {
++        { const on = t < T.her + 0.25; if (on || lit) for (const n of RM55) WORLD.light(n, on ? smo(c01((t - T.her + OPN) / OPN)) : null); lit = on; }
+         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
+         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
+         bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
+@@ -14019,7 +14025,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
+         if (out) { standF(Z, KNK.z.x, KNK.z.z, KNK.ry, t + 1.7, null); if (Z) Z.force = 0;
+           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
+         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
+-      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
++      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+     }
+     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
+        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the

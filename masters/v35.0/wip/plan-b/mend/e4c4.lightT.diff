@@ -1,0 +1,46 @@
+5497a5498
+>     const FAMC = { lamp: [2.6, 1.72, 1.02], edge: [0.10, 0.125, 0.17] };      // (the altar's lamps on her family, and the corridor's tubes along their edge: famLit, below)
+5581a5583,5611
+>     /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
+>        whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
+>        the altar's, taken where they burn (`at`), weaker with every step from them, on the side of a face that is turned to them, the other side left as dark as it was; and a thin cold edge from the corridor's white tubes through the front grille behind them. Only in the dark look (`k`, come and gone as the
+>        room's own light comes and goes), and never in what Spirit Vision has turned (`uFamR`, its wave from his eyes): the negative is his, to the pixel. No light is added to the scene (v15.1): it is laid in the three people's own programs */
+>     const FAM = { k: 0, to: 0, secs: 1.6, on: { value: new THREE.Vector4(-0.10, 1.85, 5.00, 0) }, r: { value: 0 }, lamp: { value: new THREE.Color(FAMC.lamp[0], FAMC.lamp[1], FAMC.lamp[2]) }, edge: { value: new THREE.Color(FAMC.edge[0], FAMC.edge[1], FAMC.edge[2]) } };
+>     window.__FAM = FAM;
+>     function famLook(name, secs) { FAM.to = name === 'DARK' ? 1 : 0; FAM.secs = secs || 1.6; if (!secs) FAM.k = FAM.to; }
+>     function famTick(wdt) {
+>       const d = FAM.to - FAM.k; if (d) FAM.k += Math.sign(d) * Math.min(Math.abs(d), wdt / FAM.secs);
+>       const v = kit && kit.vision ? kit.vision() : null; FAM.on.value.w = FAM.k; FAM.r.value = v ? v.r : 0;
+>     }
+>     const FAMDONE = new Set();
+>     function famLit(mt) {
+>       if (!mt || FAMDONE.has(mt)) return; FAMDONE.add(mt); const was = mt.onBeforeCompile;
+>       mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+>         sh.uniforms.uFam = FAM.on; sh.uniforms.uFamR = FAM.r; sh.uniforms.uFamL = FAM.lamp; sh.uniforms.uFamE = FAM.edge;
+>         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+>         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform vec3 uFamE;')
+>           .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
+>             + '  if (fo > 0.001) { vec3 fv = uFam.xyz - vFamW, fn = inverseTransformDirection(normal, viewMatrix); float fd = length(fv); fv /= fd; float nl = dot(fn, fv);\n'
+>             + '    directLight.direction = normalize((viewMatrix * vec4(fv, 0.0)).xyz); directLight.color = uFamL * (fo / (1.0 + 0.25 * fd * fd)); directLight.visible = true;\n'
+>             + '    RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);\n'
+>             + '    vec3 fw = vec3(0.26, 0.15, 0.10); reflectedLight.directDiffuse += directLight.color * max(saturate((nl + fw) / (1.0 + fw)) - saturate(nl), vec3(0.0)) * BRDF_Lambert(material.diffuseColor);\n'      // (skin lets a little of a lamp round the edge of its shade, redder there)
+>             + '    float fe = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0) * smoothstep(0.0, 0.7, dot(fn, normalize(vec3(1.0, 2.3, -0.5) - vFamW)));\n'
+>             + '    reflectedLight.directSpecular += uFamE * fe * fo; } }'); };
+>       mt.customProgramCacheKey = () => 'famLit'; mt.needsUpdate = true;
+>     }
+>     /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
+>     for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
+5928c5958
+<       phoLook.level.value = name === 'DARK' ? 0.55 : 1;
+---
+>       phoLook.level.value = name === 'DARK' ? 0.55 : 1; famLook(name, secs);
+6300a6331
+>       famTick(wdt);
+6319c6350
+<       phoLook.level.value = 0.55;
+---
+>       phoLook.level.value = 0.55; famLook('DARK', now ? 0 : 1.6);
+7537c7568
+<       stockLod();                                  // (the levels of detail for THIS frame's lens, never the last one's: v24.22)
+---
+>       stockLod(); peopleLevels();                  // (the levels of detail for THIS frame's lens, never the last one's: v24.22; THE PEOPLE'S TOO since v35.0: until then every film drew Amma, Mala and Ravi from their lighter bodies, however near the lens came (0.67 m), their full ones loaded and hidden, against Chad's v26.5: docs/OPEN-ITEMS.md G)

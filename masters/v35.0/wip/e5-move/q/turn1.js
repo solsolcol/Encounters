@@ -1,0 +1,6 @@
+/* his turn to the street door: which way he faces, his left hand's furthest skin from the hips along his facing, and its height; the door; every tenth */
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], v = new THREE.Vector3(), D = 180 / Math.PI; const [X, T] = FM_('open'); const P = cast.marcus; X.frame(T.turn);
+const bn = (re) => { let b = null; P.group.traverse(o => { if (o.isBone && !b && re.test(o.name)) b = o; }); return b; }, H = { L: bn(/lefthand$/i), R: bn(/righthand$/i), h: bn(/hips/i), hd: bn(/head$/i) }; const at = (b) => { b.updateWorldMatrix(true, false); return v.setFromMatrixPosition(b.matrixWorld).clone(); };
+for (let t = T.turn - 0.9; t <= T.stair + 0.02; t += 0.1) { X.frame(t); camera.updateMatrixWorld(true); const h = at(H.h), L = at(H.L), Q = at(H.R), q = at(H.hd), ry = P.group.rotation.y, f = [Math.sin(ry), Math.cos(ry)]; const fw = (p) => ((p.x - h.x) * f[0] + (p.z - h.z) * f[1]).toFixed(2) + ' h' + (p.y - GY).toFixed(2); const n = q.clone().project(camera);
+  R.push(t.toFixed(2) + ' ry ' + (ry * D).toFixed(0) + ' L fwd ' + fw(L) + ' R fwd ' + fw(Q) + ' hips h' + (h.y - GY).toFixed(3) + ' head ' + (q.y - GY).toFixed(3) + ' in the picture ' + n.x.toFixed(2) + ',' + n.y.toFixed(2)); }
+return R.join('\n');

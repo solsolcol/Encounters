@@ -1,0 +1,17 @@
+28c28,29
+< const P = await open({ ch: key }), E = globalThis.__enc; if (!E) { console.error('the game did not open: ' + P.errs.slice(0, 2).join(' | ')); process.exit(2); }
+---
+> const P = await open({ ch: key, ...(process.env.NET_FRAME === 'desk' ? { W: 1280, H: 720, DPR: 1 } : {}) }), E = globalThis.__enc; if (!E) { console.error('the game did not open: ' + P.errs.slice(0, 2).join(' | ')); process.exit(2); }
+> const INPIC = process.env.NET_SEEN ? (await import('./seen.mjs')).counter(E) : null;      // (seen.mjs: how long each head and each thing stands inside the picture)
+101c102
+<     if (i % 5 === 0) { const Q = E.pack().loops; for (const k in Q) { const w = Math.round(Q[k] * 50) * 2; if ((last.loop[k] ?? 0) !== w) { last.loop[k] = w; S.loop.push([i, id(k), w]); } } } words(i); if (endOfSec) close(sec); };
+---
+>     if (i % 5 === 0) { const Q = E.pack().loops; for (const k in Q) { const w = Math.round(Q[k] * 50) * 2; if ((last.loop[k] ?? 0) !== w) { last.loop[k] = w; S.loop.push([i, id(k), w]); } } } words(i); if (endOfSec) close(sec); if (INPIC) INPIC.at(tOf ?? i / 10, L, (o) => (skOf(o.skeleton).G.get('head') || [])[0], shown.keys(), (o) => shown.get(o)); };
+132c133
+< const keep = (l, S, how) => { const T = S.stand, x = (k, n) => n > 1 ? k + '|x' + n : k; delete S.stand; if (!out.base) { stand.base = T; out.base = [...T].map(([k, n]) => x(k, n)).sort(); } else { const B = stand.base; S.more = []; S.less = []; for (const [k, n] of T) if ((B.get(k) || 0) < n) S.more.push(x(k, n - (B.get(k) || 0))); for (const [k, n] of B) if ((T.get(k) || 0) < n) S.less.push(x(k, n - (T.get(k) || 0))); S.more.sort(); S.less = S.less.map(k => out.base.indexOf(k) >= 0 ? out.base.indexOf(k) : k); } S.how = how; out.segs[l] = pack(S); out.order.push(l);
+---
+> const keep = (l, S, how) => { if (INPIC) INPIC.end(l); const T = S.stand, x = (k, n) => n > 1 ? k + '|x' + n : k; delete S.stand; if (!out.base) { stand.base = T; out.base = [...T].map(([k, n]) => x(k, n)).sort(); } else { const B = stand.base; S.more = []; S.less = []; for (const [k, n] of T) if ((B.get(k) || 0) < n) S.more.push(x(k, n - (B.get(k) || 0))); for (const [k, n] of B) if ((T.get(k) || 0) < n) S.less.push(x(k, n - (T.get(k) || 0))); S.more.sort(); S.less = S.less.map(k => out.base.indexOf(k) >= 0 ? out.base.indexOf(k) : k); } S.how = how; out.segs[l] = pack(S); out.order.push(l);
+155c156
+< out.errs.push(...[...new Set(P.errs.filter(e => !/getBoundingClientRect is not a function/.test(e)).map(e => e.slice(0, 200)))].slice(0, 12)); out.ids = IDS; out.assets = [...ASKED].sort(); const f = opt('out') || `${key}.json.gz`, buf = zlib.gzipSync(Buffer.from(JSON.stringify(out)), { level: 9 }); fs.writeFileSync(f + '.new', buf); fs.renameSync(f + '.new', f);
+---
+> out.errs.push(...[...new Set(P.errs.filter(e => !/getBoundingClientRect is not a function/.test(e)).map(e => e.slice(0, 200)))].slice(0, 12)); if (INPIC) INPIC.write(process.env.NET_SEEN); out.ids = IDS; out.assets = [...ASKED].sort(); const f = opt('out') || `${key}.json.gz`, buf = zlib.gzipSync(Buffer.from(JSON.stringify(out)), { level: 9 }); fs.writeFileSync(f + '.new', buf); fs.renameSync(f + '.new', f);

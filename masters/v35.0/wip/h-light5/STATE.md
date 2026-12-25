@@ -39,3 +39,6 @@ hair trial hr1: sets k1..k5 = window.__HB of p55zav by night; from the front k2 
 08:24 card 2 (59cdb0b7) answers 'container stopped' in the middle of trial th1: its /root is lost (th1's pictures, e5c4's whole set ff). lay_third.py + o5.json are at home (flr/, o5.json).
 08:36 trial o5 asked of GitHub instead (3 desk pages, farmth5.log; pictures: farm.py files <ask>)
 08:52 H-FARM: card 2 gone for good; use the farm without --on. My folder of 06:19 comes back with a new machine.
+09:02 NEW second machine: session <id> (my folder of 06:19 there; built 246 = /root/farm/base/dist). GitHub's software page ran out of memory with 3+ films in one page.
+09:08 on fe51861a: third.sh u09 runs (th5a/b/c desk pages over build 246 = /root/farm/base) -> get4.sh u09 th1. Ways left there: u10 u11 u12.
+08:15 WOUND DOWN (R260): HANDOVER.md whole; out/third.diff and out/e5c4-light.diff over e2726816.

@@ -1,0 +1,15 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -595,7 +595,11 @@
+       const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.05, 10), matCream);
+       cup.position.set(cx, TABLE.top + 0.048, 0.16);
+       table.add(cup);
+-    }
++      cup.visible = false;                         // (v35.0: the peg that stood for it stays, not drawn; the cup is mkTeacup's, below)
++      const tea = mkTeacup(THREE, 0); tea.position.set(cx, TABLE.top + 0.0225, 0.16); tea.rotation.y = cx * 8; table.add(tea);
++    }
++    pot.visible = false;                           // (v35.0: and the ball; the pot is mkTeapot's)
++    { const made = mkTeapot(THREE); made.position.set(-0.3, TABLE.top + 0.0225, 0.1); made.rotation.y = 0.6; table.add(made); }
+ 
+     function diningChair(x, z, ry) {
+       const g = new THREE.Group();

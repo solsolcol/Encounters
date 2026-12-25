@@ -1,0 +1,13 @@
+{
+ "about": "v34.0 (25 Dec 2026): a line whose words were changed by cutting its own take, never said again: its voice, its read and the performer under it stay. chain.py takes `frames` thirtieths of a second out of the raw take at `at` (its own seconds, read off the sound: where the breath is quiet on both sides), the two silences laid over one another for 12 ms; masters/v34.0/faces/cutlines.py cuts the words' moments, the lips (at `lips`) and the performances by the same; registry.py writes `says`. The raw take, its prompt (prompts.json) and data/ keep the line whole.",
+ "ch55b7": {
+  "take": "d",
+  "at": 3.215,
+  "frames": 28,
+  "lips": 3.13,
+  "words": [9, 13],
+  "gone": ["pulling", "your", "arm", "and"],
+  "says": "Your eyes were open the whole time. I was calling your name, and you didn't even blink.",
+  "why": "she never touches him in any picture of ending B (DESK A's last look; R37 and R76). From the silence before the p of \"pulling\" to the one before the k of \"calling\": -48 and -52 dB under the line's peak on its two sides, no step larger than the silence's own (-57 dB), her pitch 329 Hz before it and 324 after, a stop of 85 ms before \"calling\"; heard back word for word"
+ }
+}

@@ -1,0 +1,163 @@
+[
+ {
+  "chapter": "e5c4",
+  "seg": "opening|film fence|film turn|ending A|ending B|ending C|ending D",
+  "kind": "look",
+  "why": "the hand of somebody behind the lens (filmLife, z_tail.js LIFE54; Chad's R244): the film look and the soft focus that belong to it, on the picture alone. The film's own lens, every body, word, sound and second stand as they were"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "Buffer 205297 < e5c4",
+  "sign": "new",
+  "from": 20.8,
+  "to": 81.1,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "char1 33276 < Armature",
+  "sign": "new",
+  "from": 20.8,
+  "to": 81.1,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "Buffer 196096 < e5c4",
+  "sign": "new",
+  "from": 41.6,
+  "to": 46.1,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "char1 30823 < Armature",
+  "sign": "new",
+  "from": 41.6,
+  "to": 46.1,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "Buffer 221816 < e5c4",
+  "sign": "new",
+  "from": 52.3,
+  "to": 57.3,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "opening",
+  "kind": "seen",
+  "who": "char1 37790 < Armature",
+  "sign": "new",
+  "from": 52.3,
+  "to": 57.3,
+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the view from his balcony 98 < his flat, the next morning",
+  "sign": "changed",
+  "why": "the town outside his window: the picture is on a curved wall that ended in the middle of the sky, a straight edge beside Ryan's head, in every shot on his balcony; the wall is turned 14 degrees along the way they look and its two ends go into the haze (the same picture, the same size)"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending A",
+  "kind": "lens",
+  "from": 73.0,
+  "to": 97.2,
+  "most": 175,
+  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending B",
+  "kind": "lens",
+  "from": 48.6,
+  "to": 67.0,
+  "most": 175,
+  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "lens",
+  "from": 48.4,
+  "to": 59.6,
+  "most": 175,
+  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "char1 31522 < Armature",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "Buffer 197180 < e5c4",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "char1 31233 < Armature",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "Buffer 200575 < e5c4",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "char1 31361 < Armature",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "ending D",
+  "kind": "seen",
+  "who": "Buffer 194297 < e5c4",
+  "sign": "new",
+  "from": 50.6,
+  "to": 56.2,
+  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+ }
+]

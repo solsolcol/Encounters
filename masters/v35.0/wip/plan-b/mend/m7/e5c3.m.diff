@@ -1,0 +1,37 @@
+--- /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/m7/e5c3.live.js	2026-12-25 06:58:12.791342995 +0000
++++ /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-b/mend/final/e5c3.js	2026-12-25 05:51:45.726783662 +0000
+@@ -268,7 +268,6 @@
+   const DATA = {
+     id: 3,
+     episode: 5,
+-    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Room That Didn’t Want Us There',
+     cardLabel: 'Chapter 3',
+@@ -6883,10 +6882,6 @@
+       const q = new THREE.SkinnedMesh(g, m); q.name = 'the name on her badge'; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.renderOrder = 1; near.parent.add(q); q.bind(near.skeleton, near.bindMatrix);
+     });
+     cast.lily = castOne('lily', 'p53lily', null);
+-    /* v35.0 (R238 to R242): THE THREE STAND AS PEOPLE STAND, in the films alone: what is laid is laid over their takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their standing takes rock from foot to foot without stopping, the head 12 cm to and fro (two judges of this chapter, of both versions alike: "everybody rocks, by up to a third of the
+-       picture, while the lens stays put"): a fifth of that is left, and now and then a change of leg. Their walks, starts, stops and turns are gathered here already, so those are let be */
+-    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520, rock: true }; ctx.lib.people(THREE, { who: {
+-      desmond: { ...OWN, P: () => cast.desmond, seed: 41, leg: 0.5 }, pim: { ...OWN, P: () => cast.pim, seed: 37, leg: 0.6 }, lily: { ...OWN, P: () => cast.lily, seed: 61, leg: 0.6, slow: 1.2 } } }); }
+     /* (v35.0, R240 to R242) THE FOLDS UNDER THEIR ARMS ARE CLOTH. As an arm moves in, the web of cloth at the armpit folds over and its inner side shows: drawn as an inner side is, lit from behind, it stood as a dark (on Desmond a pale) scrap with hard edges, a hole in the blouse. There, and only there (within 9 to 13 cm of the two
+        places, measured in each body's file over every take they stand and sit in), the inner side takes its light as the cloth beside it does, the face it turns mirrored toward the lens, so the light runs on over the fold. Sleeves' and collars' insides stay as dark as they were */
+     function foldLit(mt, a, b) {
+@@ -7786,7 +7781,6 @@
+       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
+       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
+       backStop();
+-      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
+       film('lift', () => { liftBegin(); });
+       return true;
+     }
+@@ -9650,7 +9644,6 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
+-      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,

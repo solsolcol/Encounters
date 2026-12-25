@@ -1,0 +1,895 @@
+--- a/masters/v27.0/parts/c_ufilm.js
++++ b/masters/v27.0/parts/c_ufilm.js
+@@ -18,6 +18,11 @@
+       yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(dy, Math.hypot(dx, dz));
+       camera.rotation.z = roll;
+       stockLod();                                  // (the levels of detail for THIS frame's lens, never the last one's: v24.22)
++      /* THE PEOPLE'S LEVELS TOO (v35.0): until then every film drew Amma, Mala and Ravi from their lighter bodies, however near the lens came (0.67 m), their full ones loaded and hidden, against Chad's v26.5 ("30k triangles up close should never have been allowed"). Where Spirit Vision's wave has reached them they are the lighter ones as they were:
++         the negative is drawn from a body's own folds, and the full one's break it into patches */
++      { const v = kit && kit.vision ? kit.vision() : null, r = v ? v.r : 0, keep = []; camera.getWorldPosition(_ffv);
++        for (const P of [cast.amma, cast.mala, cast.ravi]) if (P) { keep.push([P, P.force]); if (r > 0.01 && r > Math.hypot(P.group.position.x - _ffv.x, P.group.position.z - _ffv.z) - 0.35) P.force = 1; }
++        peopleLevels(); for (const [P, f] of keep) P.force = f; }
+     }
+     function headOf(P, fb) { if (P && P.ready && P.head && P.group.visible) { P.head.getWorldPosition(_ffv); return [_ffv.x, _ffv.y, _ffv.z]; } return fb; }
+     function shot(eye, at, fPhone, fDesk, roll = 0) { fLens(isNarrow() ? fPhone : fDesk); camAt(eye, at, roll); }
+--- a/masters/v27.0/parts/c_scast.js
++++ b/masters/v27.0/parts/c_scast.js
+@@ -303,6 +303,7 @@
+        its reason there): his face, hands and beads laid back at their own colour after the tone mapping, the robe lit.
+        `level` is the hour's: under the tube he is lit as the room is (1); by the lamp alone the laid colour is dimmed */
+     const phoLook = { k: { value: 1 }, level: { value: 1 }, lift: { value: 0.55 } };
++    const KINC = { lamp: [2.6, 1.72, 1.02], fill: 0.14, low: [0.25, 1.12] };      // (the altar's lamps on her family, and how much of a lamp the walls give back to the side turned from it: famLit, below)
+     /* R43 (Chad, 18 Nov 2026: "There are also some skin colour bits on the back of his robe that can be easily seen during
+        gameplay"): his body sheet holds small islands of skin colour lying inside the white of the robe, and look D draws
+        whatever its test calls skin unlit, so each one stood out of the lit robe as an orange speck (in his file's own lit
+@@ -387,6 +388,34 @@
+       cast.phoB.home = { x: AT.phoB.x, z: AT.phoB.z, ry: phoBRy };
+     }
+     buildCast();
++    /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
++       whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
++       the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
++       room's own light comes and goes), and never in what Spirit Vision has turned (`uFamR`, its wave from his eyes): the negative is his, to the pixel. No light is added to the scene (v15.1): it is laid in the three people's own programs */
++    const KINL = { k: 0, to: 0, secs: 1.6, on: { value: new THREE.Vector4(-0.10, 1.85, 5.00, 0) }, r: { value: 0 }, lamp: { value: new THREE.Color(KINC.lamp[0], KINC.lamp[1], KINC.lamp[2]) }, fill: { value: KINC.fill }, low: { value: new THREE.Vector2(KINC.low[0], KINC.low[1]) } };
++    function famLook(name, secs) { KINL.to = name === 'DARK' ? 1 : 0; KINL.secs = secs || 1.6; if (!secs) KINL.k = KINL.to; }
++    function famTick(wdt) {
++      const d = KINL.to - KINL.k; if (d) KINL.k += Math.sign(d) * Math.min(Math.abs(d), wdt / KINL.secs);
++      const v = kit && kit.vision ? kit.vision() : null; KINL.on.value.w = KINL.k; KINL.r.value = v ? v.r : 0;
++    }
++    const KINDONE = new Set();
++    function famLit(mt) {
++      if (!mt || KINDONE.has(mt)) return; KINDONE.add(mt); const was = mt.onBeforeCompile;
++      mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
++        sh.uniforms.uFam = KINL.on; sh.uniforms.uFamR = KINL.r; sh.uniforms.uFamL = KINL.lamp; sh.uniforms.uFamF = KINL.fill; sh.uniforms.uFamY = KINL.low;
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform float uFamF;\nuniform vec2 uFamY;')
++          .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
++            + '  if (fo > 0.001) { vec3 fv = uFam.xyz - vFamW, fn = inverseTransformDirection(normal, viewMatrix); float fd = length(fv); fv /= fd; float nl = dot(fn, fv);\n'
++            + '    directLight.direction = normalize((viewMatrix * vec4(fv, 0.0)).xyz); directLight.color = uFamL * (fo * (0.12 + 0.88 * smoothstep(uFamY.x, uFamY.y, vFamW.y)) / (1.0 + 0.25 * fd * fd)); directLight.visible = true;\n'
++            + '    vec3 fs = reflectedLight.directSpecular; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);\n'
++            + '    reflectedLight.directSpecular = fs + min(reflectedLight.directSpecular - fs, vec3(0.09));\n'      // (a lamp's shine on carved hair, never a white speck on one thread of it)
++            + '    vec3 fw = vec3(0.26, 0.15, 0.10); reflectedLight.directDiffuse += directLight.color * (max(saturate((nl + fw) / (1.0 + fw)) - saturate(nl), vec3(0.0)) + uFamF * (0.75 + 0.25 * fn.y)) * BRDF_Lambert(material.diffuseColor);\n'      // (skin lets a little of a lamp round the edge of its shade, redder there)
++            + '  } }'); };
++      mt.customProgramCacheKey = () => 'famLit'; mt.needsUpdate = true;
++    }
++    /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
++    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
+     /* WHERE A TAKE CARRIES A BODY: its hips over the floor from the take's first moment to `t`, in the person's own
+        group's metres (its hips' track read through the fixed frame the armature stands in). Measured 18 Nov: her rise
+        ends 0.35 m before the chair's middle and her steps carry her 0.29 m a second; Ravi's rush runs 2.94 m */
+--- a/masters/v27.0/parts/c_story.js
++++ b/masters/v27.0/parts/c_story.js
+@@ -116,7 +116,7 @@
+     let lookName = 'FLAT';
+     function lookAt0(name, secs = 0) {
+       lookName = name; if (kit) kit.daylight(PRESETS[name] || FLAT, secs);
+-      phoLook.level.value = name === 'DARK' ? 0.55 : 1;
++      phoLook.level.value = name === 'DARK' ? 0.55 : 1; famLook(name, secs);
+       tubeLevel(name === 'DARK' ? 0 : 1);
+       if (name !== 'DARK') { play.fanTo = 1; }
+     }
+@@ -489,6 +489,7 @@
+     let lampK = 0, lampTo = 0;
+     function lampLit(now) { lampTo = 1; if (now) lampK = 1; }
+     function lampTick(wdt, t) {
++      famTick(wdt);
+       lampK += (lampTo - lampK) * Math.min(1, wdt * 1.2);
+       for (let i = 0; i < flames.length; i++) { const f = flames[i]; f.visible = lampK > 0.02; if (!f.visible) continue;
+         const fl = 0.85 + 0.15 * Math.sin(t * 13 + i * 2) + 0.08 * Math.sin(t * 31 + i);
+@@ -507,7 +508,7 @@
+     function roomDark(now) {
+       lookName = 'DARK'; if (kit) kit.daylight(DARK, now ? 0 : 1.6); tubeLevel(0);
+       play.fanTo = 0; if (now) play.fanK = 0;
+-      phoLook.level.value = 0.55;
++      phoLook.level.value = 0.55; famLook('DARK', now ? 0 : 1.6);
+     }
+     /* THE HOLY WATER: the small silver bowl by his teacher's large one; taken, it is his (ITEM UNLOCKED, rare) */
+     const bowlOnFloor = stand('w4waterbowl', SMALLBOWL_AT.x, 0, SMALLBOWL_AT.z, 0.4, { lift: 3 });
+--- a/masters/v31.0/parts/c_yfilm.js
++++ b/masters/v31.0/parts/c_yfilm.js
+@@ -231,28 +231,82 @@
+        z_tail.js's): the doors close; the roar cut dead; his line; Desmond's question and his answer; the numbers counting
+        down 4, 3, 2, 1, G; the doors open on the lobby (the same car, a world away: cut while they are shut); Pim at her
+        counter looking up */
++    /* A FACE STOOD WHERE A FILM STANDS IT (v35.0; docs/research/V34.0-LENS.md): the aim that puts `eyes` (a place in the world) `u` of the half-width across and `v` of the half-height up, for the lens a shot has on a phone and on a desktop ([phone, desktop] each) */
++    const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++      return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++    /* THE CAR'S SHUT DOORS GIVE BACK WHO STANDS BEFORE THEM (v35.0, R240 to R242). The ride down was 13.6 s of a bare steel door while Desmond, beside him, was heard and never seen. The doors are brushed steel, and brushed steel is a poor mirror: what stands before it is there, drawn
++       out sideways across the grain, a shape with no face. So once they have shut, Desmond stands in them, faint, as he talks (Master Zavier does not: he is never seen, v24.56). A true reflection: the car drawn once more from behind the doors' own plane into a small picture (three's own
++       mirror's way: its Reflector; the café's phone does the same), read through a soft sideways blur; drawn only while this film shows the doors, given back with the chapter */
++    const STEEL = { z: FL5.z + COR.zl + COR.wall / 2 + 0.019, k: 0, busy: false, mesh: null, cam: null, rt: null };
++    const _stE = new THREE.Vector3(), _stF = new THREE.Vector3(), _stU = new THREE.Vector3(), _stC = new THREE.Vector4(), _stQ = new THREE.Vector4(), _stN = new THREE.Plane(), _stB = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
++    { const rt = STEEL.rt = new THREE.WebGLRenderTarget(384, 384, { type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); rt.texture.colorSpace = THREE.LinearSRGBColorSpace; madeTex.push(rt);
++      STEEL.cam = new THREE.PerspectiveCamera(60, 1, 0.05, 14);
++      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: true, uniforms: { tR: { value: rt.texture }, uM: { value: new THREE.Matrix4() }, uK: { value: 0 }, uS: { value: 0.03 }, uX: { value: FL5.x } },
++        vertexShader: 'uniform mat4 uM; varying vec4 vR; varying vec2 vP;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vR = uM * w; vP = w.xy; gl_Position = projectionMatrix * viewMatrix * w; }',
++        fragmentShader: ['uniform sampler2D tR; uniform float uK, uS, uX; varying vec4 vR; varying vec2 vP;',
++          'void main() {',
++          '  vec2 u = vR.xy / vR.w; vec3 c = vec3(0.0); float n = 0.0;',
++          '  for (int i = -7; i <= 7; i++) { float a = float(i) / 7.0, g = exp(-2.4 * a * a); c += g * textureLod(tR, u + vec2(a * uS, 0.0), 1.7).rgb; n += g; }',
++          '  c /= n;',
++          '#ifdef TONE_MAPPING',
++          '  c = toneMapping(c);',
++          '#endif',
++          '  float x = abs(vP.x - uX), s = fract(sin(floor(vP.x * 620.0) * 12.9898) * 43758.5453);',
++          '  gl_FragColor = vec4(c * (0.90 + 0.20 * s), uK * smoothstep(0.448, 0.430, x) * smoothstep(0.002, 0.010, x) * smoothstep(0.05, 0.5, vP.y));',
++          '  #include <colorspace_fragment>',
++          '}'].join('\n') });
++      mats.push(m); const q = STEEL.mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.08), m); q.position.set(FL5.x, 1.045, STEEL.z); q.frustumCulled = false; q.visible = false; q.renderOrder = 2; world.add(q);
++      q.onBeforeRender = (r, sc, cam) => {
++        if (!(STEEL.k > 0) || STEEL.busy || cam === STEEL.cam || !cam.isPerspectiveCamera) return;
++        cam.getWorldPosition(_stE); if (_stE.z <= STEEL.z + 0.05) return; STEEL.busy = true;
++        const V = STEEL.cam, prevT = r.getRenderTarget(), ar = r.info.autoReset, su = r.shadowMap.autoUpdate, sn = r.shadowMap.needsUpdate, mwa = sc.matrixWorldAutoUpdate, two = 2 * STEEL.z, D = cast.desmond && cast.desmond.group && cast.desmond.group.userData.__sc;
++        cam.getWorldDirection(_stF); _stU.set(0, 1, 0).transformDirection(cam.matrixWorld);
++        V.position.set(_stE.x, _stE.y, two - _stE.z); V.up.set(_stU.x, _stU.y, -_stU.z); V.lookAt(_stE.x + _stF.x, _stE.y + _stF.y, two - _stE.z - _stF.z); V.projectionMatrix.copy(cam.projectionMatrix); V.updateMatrixWorld(true);
++        m.uniforms.uM.value.copy(_stB).multiply(V.projectionMatrix).multiply(V.matrixWorldInverse); m.uniforms.uK.value = STEEL.k; m.uniforms.uS.value = 0.055 / (3.9 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect);
++        /* (nothing behind the doors is in it: the near plane laid along the doors, as three's Reflector lays it) */
++        _stN.normal.set(0, 0, 1); _stN.constant = -(STEEL.z + 0.03); _stN.applyMatrix4(V.matrixWorldInverse); _stC.set(_stN.normal.x, _stN.normal.y, _stN.normal.z, _stN.constant);
++        const e = V.projectionMatrix.elements; _stQ.set((Math.sign(_stC.x) + e[8]) / e[0], (Math.sign(_stC.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); _stC.multiplyScalar(2 / _stC.dot(_stQ)); e[2] = _stC.x; e[6] = _stC.y; e[10] = _stC.z + 1; e[14] = _stC.w;
++        try {
++          if (D && D.out && D.meshes && D.masks) D.meshes.forEach((w, i) => { w.layers.mask = D.masks[i]; });      // (he stands beside the lens, out of its picture, where the engine draws nobody: he is in this one)
++          q.visible = false; r.info.autoReset = false; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false; sc.matrixWorldAutoUpdate = false;
++          r.setRenderTarget(STEEL.rt); r.clear(); r.render(sc, V);
++        } catch (x) { console.warn('e5c3: the car\'s doors', x); }
++        finally { r.setRenderTarget(prevT); q.visible = true; r.info.autoReset = ar; r.shadowMap.autoUpdate = su; r.shadowMap.needsUpdate = sn; sc.matrixWorldAutoUpdate = mwa; if (D && D.out && D.meshes) D.meshes.forEach((w) => { w.layers.mask = 0; }); STEEL.busy = false; }
++      }; }
++    function steelAt(k) { STEEL.k = k; if (STEEL.mesh) STEEL.mesh.visible = k > 0.002; }
++
+     function picLift(T) {
++      /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
++         has turned back to the doors and the number falls, floor by floor, over the two of them) */
++      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
++      const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
+       const keys = [
+         /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
+            head in half at its edge; then the ride down on his face, aimed at his head where his rest take holds it (0.06 m
+            off his mark, 1.51 high): aimed at his mark, a phone's frame cut it at the edge: build 9's measure of heads) */
+         key0(0, 'car5', { eye: FP.car5.eye, at: [FP.car5.at[0] - 0.35, FP.car5.at[1], FP.car5.at[2]] }, { fp: 66, fd: 56 }),
+-        keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] - 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
+-        keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
+-        keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { fp: 64, fd: 50, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
++        keyAt(1.2, 'car5', [FP.car5.eye[0] + 0.01, FP.car5.eye[1], FP.car5.eye[2] + 0.01], [FP.car5.at[0] - 0.34, 1.51, FP.car5.at[2]], { fp: 66, fd: 56 }),
++        keyAt(FACE - 0.01, 'car5', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2] + 0.03], [FL5.x - 0.117, 1.818, DZ - 0.03], { fp: 65, fd: 55, atP: [FL5.x + 0.047, 1.79, DZ - 0.01] }),
++        /* (R17: from the chest up, no hand) */
++        keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [46, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 46, fd: 36 }),
++        keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [44, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 44, fd: 34 }),
++        /* (from behind his shoulder: the number counting down over the doors, his shape in them; a phone's narrow frame holds the number and the shape) */
++        keyAt(T.down, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
++        keyAt(T.lobby - 0.01, 'carDown', [EC[0] + 0.03, EC[1], EC[2] - 0.05], [FL5.x + 0.19, 1.80, DZ + 0.392], { fp: 65, fd: 55, atP: [FL5.x - 0.03, 1.77, DZ + 0.304] }),
+         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
+         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
+       ];
+       return stubFilm('lift', keys, [[0, 'HALL'], [T.lobby, 'LOBBY']], (t) => {
+-        if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.42, FL5.z + CAR.z0 + 0.65, Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
++        if (t >= FACE && t < T.down) { talkF(cast.desmond, DB.x, DB.z, RB, t, T, ['ds53l1'], { talk: null }); hideF(cast.pim); WORLD.liftDoors(5, 0); }
++        else if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.42, FL5.z + CAR.z0 + 0.65, Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
+         else { standF(cast.desmond, STATION.lift.desmond.x, STATION.lift.desmond.z, STATION.lift.desmond.ry, t);
+                standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t);
+                WORLD.liftDoors('L', smo(c01((t - T.lobby - 0.6) / 1.2))); }
+-        hideF(cast.lily);
++        hideF(cast.lily); steelAt(t < T.lobby ? 0.46 * smo(c01((t - 1.15) / 0.9)) : 0);
+         const u = c01((t - T.down) / Math.max(0.5, T.lobby - T.down));
+         WORLD.liftNum(t < T.down ? '5' : u < 0.2 ? '4' : u < 0.4 ? '3' : u < 0.6 ? '2' : u < 0.8 ? '1' : 'G', t < T.lobby ? -1 : 0);
+         WORLD.tubesAll(5, 1); WORLD.fanAt(t); WORLD.clock('11:58');
+-      });
++      }, null, () => steelAt(0));
+     }
+ 
+     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 8; their clocks
+--- a/masters/v31.0/parts/c_yfilm.js
++++ b/masters/v31.0/parts/c_yfilm.js
+@@ -803,7 +803,8 @@
+         keyAt(T.lobby, 'pim', ZA, headAt('pim', PIM.x, PIM.z, -0.02, 0.15, faceTo(PIM.x, PIM.z, ZA[0], ZA[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIM.x, PIM.z, 0, 0.16, faceTo(PIM.x, PIM.z, ZA[0], ZA[2]))] }),
+         /* his thoughts (R55): looking back at the lift he came down in, a slow push toward its shut doors */
+         keyAt(T.after, 'liftL', LIFTEYE, LIFTAT, { cut: true, fp: 56, fd: 48, flow: true }),
+-        keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], LIFTAT, { fp: 52, fd: 44, flow: true })
++        /* (v35.0: his eyes go up with the number as it climbs: level to the end, a desktop's top bar cut the 5 the whole ending goes to, a phone's its top: Chad's R10 of the car's own, "the floor number display is clipped") */
++        keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], [LIFTAT[0] + 0.12, 1.86, LIFTAT[2]], { fp: 52, fd: 44, flow: true })
+       ];
+       /* (his walk out of the car and down the corridor, slower; the careful steps in; R55) */
+       const WALK = [[T.out + 0.3, T.near + 1.25, 0.85, 1.9], [T.near + 2.15, T.door + 0.15, 0.7, 1.8], [L + 0.05, L + 2.8, 0.32, 1.2]];   // (R59: the steps' own 1.9 a second)
+--- a/masters/v31.0/parts/c_yfilm.js
++++ b/masters/v31.0/parts/c_yfilm.js
+@@ -647,7 +647,9 @@
+         keyAt(T.dawn - 0.6, 'itiDes', [DSs[0] - 0.15, DSs[1], DSs[2] - 0.04], DSsAt, { fp: 28, fd: 22, hold: [DSh] }),
+         /* (R64, the desktop pass: from DAWN itself the entrance's pot plant stood straight behind Auntie Lily's head, its
+            leaves sprouting from her hair, on a desktop and a phone alike: the lens 0.35 m along, the plant beside her) */
+-        keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], headAt('lily', LYd.x, LYd.z, -0.02), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
++        /* (v35.0: a desktop's wide frame took in Desmond beside her without his head: it holds the two of them now, both whole; a phone's holds her alone, as it was) */
++        keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], [X + 1.222, 1.339, Z + 4.337], { cut: true, fp: 36, fd: 36, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15), headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]))],
++          atP: headAt('lily', LYd.x, LYd.z, -0.02), holdP: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
+         keyAt(T.zv53B2, 'street', DAWN, [X - 6.0, 1.7, Z + 8.5], { cut: true, fp: 60, fd: 50 }),
+         keyAt(T.end, 'street', [DAWN[0] - 0.3, DAWN[1], DAWN[2] + 0.1], [X - 6.0, 1.8, Z + 8.5], { fp: 58, fd: 48 })
+       ];
+--- a/masters/v30.0/assemble.py
++++ b/masters/v30.0/assemble.py
+@@ -90,14 +90,6 @@
+     # one under his neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
+     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
+      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+-    # (v34.0, 24 Dec 2026: Darren's face on the expression engine, c_zface.js; the finale's own three edits of the same copied machinery) a fuller body's pieces keep their movements' names and what
+-    # the file says of the head; a face large enough to be read is always the full body's (R167); and which cut a film stands in, so that eyes are there already after one
+-    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+-     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
+-    ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
+-     "showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }"),
+-    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);",
+-     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
+ ]
+ 
+ AT = ['open', 'close', 'turn', 'safe', 'tug', 'call', 'teach', 'sit', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (build 13: close, turn and ask, the new beats' places)
+--- a/masters/v30.0/parts/c_cast.js
++++ b/masters/v30.0/parts/c_cast.js
+@@ -145,26 +145,20 @@
+     /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
+        eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
+        his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
+-       given back at once (the original sheets are kept, never disposed) */
+-    const EYES = { tex: {}, orig: new Map(), want: false, asked: false, pend: 0 };
+-    /* (24 Dec 2026: both sheets were asked for the moment the film first needed them, in the middle of the shot his eyes roll up in: two 2,048 pictures fetched, unpacked and sent to the graphics chip on screen, the whites late.
+-       They come in under the curtain now, as soon as both his bodies have landed, and lie on his materials as `whites`, where the engine's warm-up finds every picture; drawn with the same filters as the sheet they stand in for) */
+-    function eyesLoad() {
+-      const P = cast.darren; if (EYES.asked || !P || !P.ready || !P.lv[0] || !P.lv[1]) return; EYES.asked = true;
+-      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) { if (!have(key)) continue; EYES.pend++;
+-        loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; const skin = P.lv[lv].flatMap(q => [].concat(q.material)).filter(m => m && m.name !== 'lid' && m.name !== 'mouth'), was = skin[0] && skin[0].map;
+-          tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; if (was) { tx.minFilter = was.minFilter; tx.magFilter = was.magFilter; tx.anisotropy = was.anisotropy; tx.generateMipmaps = was.generateMipmaps; } tx.needsUpdate = true;
+-          madeTex.push(tx); EYES.tex[key] = tx; for (const m of skin) m.whites = tx; if (EYES.want) darrenEyes(true); }).catch((e) => { console.warn(key + ' failed to load', e); }).finally(() => { EYES.pend--; }); }
+-    }
++       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
++    const EYES = { tex: {}, orig: new Map(), want: false };
+     function darrenEyes(on) {
+       EYES.want = !!on;
+       const P = cast.darren; if (!P || !P.ready) return;
+       for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
+         const skins = P.lv[lv]; if (!skins || !skins.length) continue;
++        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
++          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
++            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
+         const tx = EYES.tex[key];
+-        for (const q of skins) for (const m of [].concat(q.material)) { if (!m || m.name === 'lid' || m.name === 'mouth') continue;      // (his lashes and the inside of his mouth have paint of their own)
++        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
+           if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
+-          const want = on && tx ? tx : EYES.orig.get(m);
++          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
+           if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
+       }
+     }
+@@ -176,7 +170,7 @@
+        (fxTick), as the full body is added only when a film first comes close to him (the copied people's fullOn) */
+     function frontFaces(P) {
+       if (!P || !P.ready || !P.lv) return;
+-      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.name !== 'lid' && m.name !== 'mouth' && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
++      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
+     }
+ 
+     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
+@@ -341,12 +335,10 @@
+       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
+       /* (R57: the smoke round his head in play; a film draws its own, or none) */
+       if (st !== 'cine') smokeTick(wdt);
+-      faceJoin(); peopleTick(wdt, st !== 'cine'); faceTick(wdt, st);
++      peopleTick(wdt, st !== 'cine');
+       if (st !== 'cine') { peopleLevels(); lodTick(); }
+     }
+     function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
+-    /* (v34.0, 24 Dec 2026) the expression engine, and this chapter's lines for it: fetched under the curtain like a model; lost for good after three tries, his face keeps its moods, looks and blinks and only its lips are still */
+-    const FACE = ctx.faces; let FB52 = FACE.book({}), faceIn = false; FACE.load('p52faces').then(b => { FB52 = b; faceIn = true; }, () => { faceIn = true; });
+     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
+-       (episode 4 chapter 4's R51; v14.15); and his face's own pieces laid on his full body as it lands, so that its programs are made there too */
+-    function worldReady() { faceJoin(); eyesLoad(); return faceIn && parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)); }
++       (episode 4 chapter 4's R51; v14.15) */
++    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -91,7 +91,7 @@
+        beat chained on a line never stops */
+     function sayLine(name, vol = 1, onStart, pan) {
+       if (dayClock.t < speak.until) return false;
+-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); FC52.say(name); if (silent) showLine(name); if (onStart) onStart(); };
++      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
+       if (!VOICED.has(name)) { start(true); return true; }
+       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
+       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
+@@ -134,7 +134,7 @@
+       queueFn(() => {
+         const s = PHI_SECS[name] || 3.0;
+         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
+-        FC52.say(name); speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
++        speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+         phi52.until = wallClock.t + s;
+       });
+     }
+@@ -627,7 +627,7 @@
+       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
+       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
+       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
+-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); FC52.say('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
++        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
+     }
+     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
+@@ -674,7 +674,7 @@
+       tugHurt(1, 'miss');
+       /* (now and then it shouts at him in its own language: "Let go!") */
+       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
+-        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan()); FC52.say('u52phi3');
++        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
+           phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
+       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
+       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
+@@ -924,7 +924,7 @@
+       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
+     }
+     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
+-    function sfx52(name, vol, pan = 0) { FC52.say(name); if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
++    function sfx52(name, vol, pan = 0) { if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
+     function soundReset() {
+       for (const k of BED_NAMES) BEDS.mix[k] = 0;
+--- a/masters/v30.0/parts/c_yfilm.js
++++ b/masters/v30.0/parts/c_yfilm.js
+@@ -168,8 +168,7 @@
+       /* (R48's debug, R34: a shiver the eye can see, as play's) */
+       const a = 0.0045 * smo(c01(tk / 0.8));
+       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
+-      /* (v34.0: his eyes GO up, under lids coming down; the whites are laid behind his shut lids, and his lids open on them, half way and trembling: c_zface.js) */
+-      darrenEyes(tk > TAKEN_EYES); faceTaken(smo(c01((tk - TAKEN_EYES + 1.1) / 1.0)), tk < TAKEN_EYES + 1 ? lidsShut(tk, TAKEN_EYES - 0.06, TAKEN_EYES + 0.12, 0.16, 0.55) : 0);
++      darrenEyes(tk > TAKEN_EYES);
+     }
+     const picTurn = {
+       begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
+@@ -493,8 +492,7 @@
+         f1Look(thai ? 'THAI' : 'CAFE');
+         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
+         const P = cast.darren;
+-        /* (v34.0: he comes back as a sleeper does: his lids shut, his own eyes come down behind them, and they open slowly on the room) */
+-        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift + 0.95); faceTaken(1 - smo(c01((t - T.lift - 0.75) / 0.35)), lidsShut(t, T.lift + 0.75, T.lift + 1.25, 0.45, 0.9)); }
++        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift); }
+         /* Grandmaster Pho in his room: his lines, his whispers (a little of his talking take), his rest between */
+         f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.phoA, PHI_SECS.u52pho1, 'Sitting_Answering_Questions', 0.22],
+                                         [T.phoB, PHI_SECS.u52pho2, 'Sitting_Answering_Questions', 0.22], [T.phoC, PHI_SECS.u52pho3, 'Sitting_Answering_Questions', 0.22],
+@@ -651,6 +649,12 @@
+     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 8; their clocks END52,
+        y_endings.js). Each a whole story (v21.30), every person posed by the clock, every thing where the story has put it */
+     const TABLE_EYE = [HIS_CHAIR.x - 0.02, 1.18, HIS_CHAIR.z];                    // his eyes in his chair, across the table
++    /* A FACE STOOD WHERE A FILM STANDS IT (v35.0, R240; docs/research/V34.0-LENS.md, 306 pictures of Until Dawn's: the eyes a third of the way down, off the middle, room on the other side). The aim that puts `eyes` (a place in the room) `u` of the half-width across and `v` of the half-height up, for the
++       lens the shot has on a phone and on a desktop ([phone, desktop] each), whatever the page's shape. The good ending's shots across this table were aimed at his phone and the table's edge: a desktop's top bar cut Darren's head off for up to fourteen seconds, a phone's took his eyes. Nothing else of
++       them is changed: the same place in his chair, the same lens, the same phone held up at the frame's foot */
++    const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++      return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++    const DEYES = [DARREN_SIT.x + 0.02, 1.265, DARREN_SIT.z + 0.065];               // Darren's eyes as he sits and listens (read from his head, second by second, through both endings: it moves 1 cm)
+     const DHEAD = [DARREN_SIT.x - 0.06, 1.18, DARREN_SIT.z - 0.04];                // Darren's head where he sits (R28's checks: 4 cm toward where his talk leans it, -z, the middle of its travel, and 5 cm up, 1.13 before, his crown clear of a desktop's top bar: HOLDHEAD)
+     /* (R28: his talk on ONE clock through each stretch of his speaking, so a new line inside it never jumps the take back:
+        each line's window from its start - 0.15 s to its end + 0.5 s, the blend's own, and windows that overlap one stretch;
+@@ -685,7 +689,7 @@
+     const TALK_REST_WIN = [DTALK_FROM, 0.25, 7.0];
+     function darrenSits(t, lines = [], asleep = 0) {
+       const P = cast.darren; if (!P || !P.ready) return;
+-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false); if (asleep > 0.5) P.faceDoze = true;
++      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false);
+       const rT = winT(REST_WIN, t), tab = !!P.acts.TalkRest, restN = tab ? 'TalkRest' : DARREN_REST, restT = tab ? winT(TALK_REST_WIN, t) : rT;
+       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
+       let W = 0;
+@@ -701,7 +705,7 @@
+     /* Darren lying on the floor (his lying take as play lays him), his head toward `ry`'s quarter: a turn from play's */
+     function darrenLies(t, x, z, turn = 0, eyes = true) {
+       const P = cast.darren; if (!P || !P.ready) return;
+-      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes); faceTaken(eyes ? 1 : 0);
++      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes);
+     }
+     /* the café as the decision left it: the table in place with the glass and the amulet, Darren at the bench */
+     function endBase(look) { if (WORLD.tableAt) WORLD.tableAt(0); WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none'); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.backDoor) WORLD.backDoor(0); auraOf(0, 0); }
+@@ -720,17 +724,17 @@
+         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
+         { t: T.msg, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
+         /* his message, his phone before him at the table; Pho's voice note */
+-        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
++        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [49, 41], [-0.10, -0.15], [0.26, 0.26]), fp: 49, fd: 41 },
+         /* Pho's voice note playing; Darren listening across the table */
+         /* (his eyes lift from the phone to Darren, the phone lowered out of the frame as they do: build 9's film measure found
+            the cut here moved a desktop's lens 16 cm and 8 degrees with Darren where he was, a jolt) */
+-        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
+-        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
++        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], DEYES, [46, 38], [-0.08, -0.13], [0.25, 0.26]), fp: 46, fd: 38 },
++        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], DEYES, [43, 34], [-0.06, -0.12], [0.24, 0.25]), fp: 43, fd: 34 },
+         /* Darren: "Three years I just pretended it wasn't there." ... his own: "Don't be sorry. Go and sleep." */
+         { t: T.dr52ea1, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 35, cut: true },   // (R28's checks: fp 38 and 35 before, fd 32 and 30; HOLDHEAD)
+         { t: T.zv52ea1, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 33 },
+-        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
++        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [0.08, 0.14], [0.25, 0.26]), fp: 50, fd: 42, cut: true },
+         /* asleep on the bench */
+         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+         { t: T.window, name: 'sleep2', eye: [0.5, 1.5, -0.65], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 44, fd: 37 },
+@@ -782,8 +786,8 @@
+         { t: T.dial, name: 'speaker', eye: [TABLE.x - 0.35, 1.08, TABLE.z + 0.12], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 36, fd: 30, cut: true },
+         { t: T.pho, name: 'speaker2', eye: [TABLE.x - 0.33, 1.06, TABLE.z + 0.1], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 34, fd: 28 },
+         /* his own phone: Pho */
+-        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.95, TABLE.z], fp: 48, fd: 40 },
++        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [48, 39], [-0.09, -0.14], [0.26, 0.26]), fp: 48, fd: 39 },
+         /* Darren calls the maker back */
+         { t: T.back, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 36, cut: true },   // (R28's checks: fp 40 and 37 before, fd 33 and 31; HOLDHEAD)
+         { t: T.after, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 34 },
+@@ -1016,7 +1020,7 @@
+           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
+           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
+           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
+-          else { darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free + 0.45); faceTaken(1 - smo(c01((t - T.free - 0.25) / 0.35)), lidsShut(t, T.free + 0.25, T.free + 0.75, 0.45, 0.9)); }   // (R58: his eyes his own at T.free, with no whisper now; v34.0: behind his shut lids, as in the call)
++          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free);   // (R58: his eyes his own at T.free, with no whisper now)
+           /* the cold at the stop */
+           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
+           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
+diff --git a/masters/v30.0/parts/c_zface.js b/masters/v30.0/parts/c_zface.js
+deleted file mode 100644
+--- a/masters/v30.0/parts/c_zface.js
++++ /dev/null
+@@ -1,35 +0,0 @@
+-    /* ================================================================ DARREN'S FACE, PLAYED BY THE EXPRESSION ENGINE (R170 of episode 5 chapter 5, 23 Dec 2026: "i want you to greatly improve the level of sophistication and
+-       refinement and reactivity and expressiveness of all the facial animations ... How do you ensure this can be applied across the entire game across all chapters and episodes?"; docs/V34.0-FACES-PLAN.md, wave 1). Everything a
+-       face does is the engine's (src/faces/cast.mjs): his lips from his own voice, his brows and lids and cheeks from his lines' notes (masters/v34.0/faces/notes/e5c2.txt) and a real person's under them, how he listens, his eyes that
+-       rest and go once. What is said here is this chapter's own: who he is, what each scene is to him, the things he looks at, and what speaks through him while the Phi has him: his own mouth on every phrase of it, and on the murmur
+-       that never stops (u52pee); his eyes gone up under lids that hang and tremble. The changes of his eyes' sheet (his whites: darrenEyes) are made behind his shut lids, never in view */
+-    const FC52 = FACE.cast(THREE, { camera, lookSave: (P) => lookSave(P), book: () => FB52, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg }), startle: { darren: 0.9 },
+-      who: { darren: { P: () => cast.darren, self: FACE.person({ seed: 13, lead: 'right', shows: 0.9, blink: 3.2, head: 0.8 }), re: /^(dr52|u52(phi|grn|grl|moan|retch))/, murmur: 'u52pee', play: true } },
+-      times: { open: () => OP52, turn: () => TN52, call: () => CL52, teach: () => TC52 },
+-      moods: { open: { darren: ['tired', 0.5] }, turn: { darren: [['uneasy', 0.4], ['turn', 0.2, 'taken', 0.55]] }, call: { darren: [['taken', 0.5], ['phoC', 0, 'taken', 0.25, 2.5], ['lift', 0.6, 'tired', 0.75, 1.4]] }, teach: { darren: ['tired', 0.75] },
+-        A: { darren: ['tired', 0.6] }, B: { darren: ['uneasy', 0.45] }, C: { darren: [['uneasy', 0.5], ['press', 0.5, 'sick', 0.6], ['bench', -0.2, 'tired', 0.85]] }, D: { darren: [['uneasy', 0.45], ['glass', -1, 'taken', 0.5], ['free', 0.6, 'tired', 0.8, 1.4]] },
+-        play: () => MOODP52[phase === 'close' ? 'close' : phase === 'safe' || phase === 'tug' ? 'taken' : 'after'] },
+-      says: { turn: [['turn', 0.2, 'u52grn1'], ['phi', 0, 'u52phi1']], call: [['phiA', 0, 'u52phi1'], ['phiB', 0, 'u52phi2'], ['phiC', 0, 'u52phi6']], C: [['press', 0.25, 'u52retch']] },
+-      place: (what) => { const f = PLACE52[what]; return f ? f() : null; }, glint: () => GLINT52[F1.film ? F1.lit : 'CAFE'] || 1, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: for the checks, tools/lab/door.mjs)
+-    const MOODP52 = { close: ['tired', 0.45], taken: ['taken', 0.5], after: ['tired', 0.8] }, GLINT52 = { STREET: 0.8, LANE: 0.7 };
+-    /* where the things his notes name stand (none named: his friend, who is the lens) */
+-    const _pcV = new THREE.Vector3(), whereIs = (o, dy = 0) => { if (!o) return null; o.getWorldPosition(_pcV); return [_pcV.x, _pcV.y + dy, _pcV.z]; };
+-    const PLACE52 = {
+-      'his cup': () => whereIs(things.cupDarren, 0.05), 'the cups': () => [SPOT.coffee.x, SPOT.coffee.y, SPOT.coffee.z], 'the glass': () => whereIs(things.glassT, 0.05), 'the amulet': () => whereIs(things.amulet, 0.02),
+-      'the table': () => [TABLE.x + 0.12, TABLE.top, TABLE.z - 0.1], 'the counter': () => [-1.2, COUNTER.top, -4.6], 'the café': () => [-0.6, 1.1, -3.0], 'the shelf': () => [SHELF.x + 0.05, 1.83, -4.8],
+-      'the phone': () => [TABLE.x + 0.1, 0.77, TABLE.z - 0.12], 'the bin': () => whereIs(things.binLid, 0) || [0.35, 0.9, LANE.z1 - 0.5], 'the ground': () => { const g = cast.darren.group.position; return [g.x - 0.2, g.y, g.z - 0.5]; },
+-      'his hands': () => { const P = cast.darren, b = P.bone && (P.bone.LeftHand || P.bone.RightHand); return whereIs(b, 0.02); }, 'the ceiling': () => { const g = cast.darren.group.position; return [g.x + 0.2, 3.1, g.z + 0.5]; }
+-    };
+-    const faceFull = FC52.full;
+-    /* THE PHI HAS HIM: `k` how far it has him (his eyes going up), `shut` his lids closed over the change of his eyes. Said every frame by whatever poses him */
+-    function faceTaken(k, shut = 0) { const P = cast.darren; if (P) { P.faceTaken = k; P.faceShut = shut; } }
+-    /* closed from a to b of a clock, coming down over `d` before and up over `u` after */
+-    const lidsShut = (t, a, b, d = 0.14, u = 0.4) => t < a ? smo(c01((t - a + d) / d)) : t < b ? 1 : 1 - smo(c01((t - b) / u));
+-    /* in play it has him from the turn until Grandmaster Pho has sent it off, every change of it in a black: eased only so that nothing can be seen to jump */
+-    const FTK = { k: 0 };
+-    function faceTick(wdt, st) {
+-      FC52.clock(wdt); if (st === 'cine') return; const w = Math.min(0.1, wdt || 0); FTK.k += ((EYES.want ? 1 : 0) - FTK.k) * (1 - Math.exp(-w / 0.25)); if (Math.abs(FTK.k - (EYES.want ? 1 : 0)) < 0.004) FTK.k = EYES.want ? 1 : 0;
+-      faceTaken(FTK.k); FC52.play(wdt);
+-    }
+-    function faceJoin() { FC52.join(cast.darren, (t) => madeTex.push(t)); }
+-    FC52.wrap(FILMSAPI.films, ['open', 'turn', 'call', 'teach'], FILMSAPI);      /* FILMS-DOOR */
+--- a/masters/v29.0/parts/c_yfilm.js
++++ b/masters/v29.0/parts/c_yfilm.js
+@@ -1455,6 +1455,20 @@
+        and hold it before him, the water catching the candlelight; the wax: three drops, the ripples, the chant begins; into
+        the breaking's brief, the lens looking down into the bowl in his hands */
+     const KEEP1 = { mkStand: { x: 0.12, z: -1.12, ry: 0.12 } };   // behind the sofa at her right shoulder (27 Nov, limbclip: at z -1.02 his left hand went 25 cm into the sofa's back as he talked)
++    /* THE PACKET CAN BE SEEN (v35.0, R240). In the one shot that shows it, from over the plate, the candle's light lay twice on a white cloth already as bright as a cloth can be drawn: a third of a phone's picture was plain white, the plate had no rim and the thing the chapter turns on no edge. For that shot
++       alone, from its cut to the next, the lens is stopped down as a camera's is before a flame: the cloth, the plate, the candles and the packet take less of the room's light (each its own paint, taken down and given back), and the flame's own halo is held; the candle's warmth is then what is seen on
++       them. No light is touched, nothing else in the room, no other shot */
++    const KDIM = { cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75 };
++    let kdimL = null, kdimOn = false;
++    function keepDim1(on) {
++      if (on === kdimOn) return; kdimOn = on;
++      if (on) { kdimL = []; const got = new Set(), take = (g, k) => { if (g) g.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m && m.color && !m.isShaderMaterial && !got.has(m)) { got.add(m); kdimL.push([m.color, m.color.clone(), k]); } }); };
++        take(things.keepsake, KDIM.packet); take(things.plate, KDIM.plate); take(things.candle1, KDIM.candle); take(things.candle2, KDIM.candle); take(clothG, KDIM.cloth);
++        for (const n of ['candle1', 'candle2']) for (const [w, k] of [['Glow', KDIM.glow], ['Pool', KDIM.pool]]) { const p = pools.find(q => q === things[n + w] || q.q === things[n + w] || (things[n + w] && q.q === things[n + w].q)); if (p) kdimL.push([p, p.o0, k]); }
++        for (const [a, b, k] of kdimL) if (a.isColor) a.copy(b).multiplyScalar(k); else a.o0 = b * k; }
++      else if (kdimL) { for (const [a, b] of kdimL) if (a.isColor) a.copy(b); else a.o0 = b; kdimL = null; }
++      WORLD.candleLit('candle1', F1.film === 'keepsake' ? true : null);        // (the halo and the pool laid again at their strength of now)
++    }
+     FILMS1.keepsake = {
+       begin(api, s) { F1.s = s; F1.lit = ''; F1.film = 'keepsake'; F1.api = api; F1.hands = false;
+         if (api && api.handsRoot) api.handsRoot.visible = false;
+@@ -1463,7 +1477,7 @@
+         const T = KS51, api = F1.api; F1.t = t;
+         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
+         f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
+-        WORLD.cloth(1); WORLD.candleLit('candle1', true);
++        WORLD.cloth(1); WORLD.candleLit('candle1', true); keepDim1(t >= T.place - 0.1 && t < T.turn);
+         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
+         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
+            with them (kit.hold, the left hand under it; the engine's `bowl` pose); its water catching the candle */
+@@ -1472,7 +1486,7 @@
+         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
+         f1Levels();
+       },
+-      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
++      end() { keepDim1(false); f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
+         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; waxMat1.opacity = 0; f1LeanBack(cast.pho); f1LeanBack(cast.grace); f1LeanBack(cast.marcus); F1.api = null; }
+     };
+     function keepPho1(t, T) {
+--- a/masters/v28.0/parts/b_world.js
++++ b/masters/v28.0/parts/b_world.js
+@@ -858,6 +858,32 @@
+     buildRoom();
+     buildGlass();
+     flush(world);
++    /* DAY COMES IN AT THE WINDOW HE ALREADY HAS (v35.0, R240). The receiving room was one even white, wall, ceiling and floor: in all four endings a man in a box with nothing in it. It is the same room; what a room does with one window's light is laid on it, painted (v9.4: no light added): every wall a little darker with each step
++       from the window and into its corners, under the ceiling and at the floor, darker under the shelf, the table and the two cushions; and on the wall across from the window, where the collector sits, what the shophouses' panes throw back of the afternoon: the window's own two panes, leaning, soft at their
++       edges, before his face and not behind it. Drawn before everything else that is seen through (renderOrder), so no smoke and no glass is dimmed by it */
++    {
++      const R = ROOM, K = 0.004, r = rng(35040), W2 = (R.z0 + R.z1) / 2, at = [R.x1, 1.55, 240.0], ex = (d, s) => Math.exp(-Math.max(0, d) / s), g2 = (d, s) => Math.exp(-(d / s) * (d / s)), box2 = (x, a, b, s) => 1 / (1 + Math.exp(-(x - a) / s)) - 1 / (1 + Math.exp(-(x - b) / s));
++      /* (`f` gives how dark at a place of the wall, 0 to 1; laid as a picture of a shade's own colour, its last step broken up by chance so that no band is seen on a white wall) */
++      const lay = (w, h, col, f, a, b, c, d, add) => { const [cv, x] = canvas(w, h), I = x.createImageData(w, h), D = I.data;
++        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const n = (j * w + i) * 4, k = f((i + 0.5) / w, 1 - (j + 0.5) / h); D[n] = col[0]; D[n + 1] = col[1]; D[n + 2] = col[2]; D[n + 3] = Math.max(0, Math.min(255, k * 255 + r() - 0.5)); }
++        x.putImageData(I, 0, 0); const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, cv, false)), transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }); mats.push(m);
++        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); owned.push(g);
++        const q = new THREE.Mesh(g, m); q.renderOrder = add ? -2 : -3; q.name = 'the receiving room\'s light'; world.add(q); return q; };
++      const SH = [46, 42, 48], L = R.z1 - R.z0, X = R.x1 - R.x0, H = R.ceil, up = (y) => 0.17 * ex(H - y, 0.34) + 0.13 * ex(y, 0.26);
++      /* the wall across from the window (west), the two beside it (north behind his teacher, south with the door), the window's own */
++      lay(256, 144, SH, (u, v) => { const z = R.z0 + u * L, y = v * H; return 0.13 + 0.20 * ex(z - R.z0, 0.5) + 0.20 * ex(R.z1 - z, 0.5) + up(y) + 0.10 * (1 - g2(z - at[2], 1.7)); }, [R.x0 + K, 0, R.z0], [R.x0 + K, 0, R.z1], [R.x0 + K, H, R.z1], [R.x0 + K, H, R.z0]);
++      const side = (x, y) => 0.10 + 0.24 * (R.x1 - x) / X + 0.12 * ex(x - R.x0, 0.5) + 0.10 * ex(R.x1 - x, 0.35) + up(y);
++      lay(256, 144, SH, (u, v) => { const x = R.x1 - u * X, y = v * H, dx = Math.abs(x - R.cx) - 0.46; return side(x, y) + 0.24 * (dx < 0 ? 1 : ex(dx, 0.07)) * (y < 1.56 ? ex(1.56 - y, 0.16) : 0); }, [R.x1, 0, R.z1 - K], [R.x0, 0, R.z1 - K], [R.x0, H, R.z1 - K], [R.x1, H, R.z1 - K]);
++      lay(256, 144, SH, (u, v) => side(R.x0 + u * X, v * H), [R.x0, 0, R.z0 + K], [R.x1, 0, R.z0 + K], [R.x1, H, R.z0 + K], [R.x0, H, R.z0 + K]);
++      lay(256, 144, SH, (u, v) => { const z = R.z1 - u * L, y = v * H; return z > 238.94 && z < 241.06 && y > 0.86 && y < 2.18 ? 0 : 0.26 + 0.14 * ex(z - R.z0, 0.5) + 0.14 * ex(R.z1 - z, 0.5) + up(y); }, [R.x1 - K, 0, R.z1], [R.x1 - K, 0, R.z0], [R.x1 - K, H, R.z0], [R.x1 - K, H, R.z1]);
++      /* the ceiling and the floor */
++      lay(160, 200, SH, (u, v) => { const x = R.x0 + u * X, z = R.z0 + v * L; return 0.07 + 0.17 * (R.x1 - x) / X + 0.12 * (ex(x - R.x0, 0.4) + ex(R.x1 - x, 0.3) + ex(z - R.z0, 0.4) + ex(R.z1 - z, 0.4)); }, [R.x0, H - K, R.z0], [R.x1, H - K, R.z0], [R.x1, H - K, R.z1], [R.x0, H - K, R.z1]);
++      const under = (x, z, cx, cz, hx, hz, s) => box2(x, cx - hx, cx + hx, s) * box2(z, cz - hz, cz + hz, s);
++      lay(256, 320, SH, (u, v) => { const x = R.x0 + u * X, z = R.z1 - v * L; return Math.min(0.72, 0.05 + 0.12 * (R.x1 - x) / X + 0.13 * (ex(x - R.x0, 0.3) + ex(R.x1 - x, 0.3) + ex(z - R.z0, 0.3) + ex(R.z1 - z, 0.3)) + 0.42 * under(x, z, R.cx - 0.05, R.cz, 0.62, 0.36, 0.05)
++        + 0.36 * (under(x, z, R.cx - 0.03, R.cz + 0.78, 0.30, 0.30, 0.05) + under(x, z, R.cx - 1.27, R.cz - 0.05, 0.31, 0.30, 0.05) + under(x, z, R.cx - 0.03, R.cz - 0.80, 0.30, 0.30, 0.05))); }, [R.x0, 0.002, R.z1], [R.x1, 0.002, R.z1], [R.x1, 0.002, R.z0], [R.x0, 0.002, R.z0]);
++      /* what the panes across the street throw back: two leaning panes on the wall before him (his face in profile stands at 240.45 on it as the student sees him) */
++      lay(256, 160, [255, 232, 196], (u, v) => { const y = 0.55 + v * 1.7, z = 239.9 + u * 2.0 - 0.30 * (y - 1.2), s = 0.022, p = box2(z, 240.42, 240.96, s) + box2(z, 241.03, 241.50, s * 1.3); return 0.34 * p * box2(y, 0.84, 1.86, s * 1.2) * (1 - 0.35 * v); }, [R.x0 + K * 1.6, 0.55, 239.9], [R.x0 + K * 1.6, 0.55, 241.9], [R.x0 + K * 1.6, 2.25, 241.9], [R.x0 + K * 1.6, 2.25, 239.9], true);
++    }
+ 
+     /* ================================================================ THE THINGS (masters/v28.0/props/RECORD.md: each one
+        made once, prepared in metres on its base's middle, its front along +z; every number is a place). With the mends
+--- a/masters/v28.0/parts/c_cast.js
++++ b/masters/v28.0/parts/c_cast.js
+@@ -480,6 +480,12 @@
+         shoulders: { Sitting_Answering_Questions: 0.5, Idle_3: 1 },              // (the sit's shrug let down half: let down whole, his collar stood off his neck in the close shot: collector-00015)
+         headDamp: { Sitting_Answering_Questions: [0.3, 'Sitting_Answering_Questions'] } });
+       cast.col.home = { x: S0.x, z: S0.z, ry: S0.ry }; }
++    /* (v35.0) the window's light falls on him from where the window is: the sky and the sun of the day's look lit him the same on every side, as if there were no room. The side of him that is turned from it takes six tenths of the day's light, eased round him; his file untouched, no light added */
++    if (have('p5collector')) parseOnce('p5collector').then(({ scene: sc }) => { if (!alive) return; const got = new Set(); sc.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) { if (!m || got.has(m) || !m.isMeshStandardMaterial) continue; got.add(m); const was = m.onBeforeCompile;
++      m.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vColW;').replace('#include <project_vertex>', '#include <project_vertex>\nvColW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vColW;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ vec3 cw = normalize(vec3(' + ROOM.x1.toFixed(2) + ', 1.70, 240.0) - vColW), cn = inverseTransformDirection(normal, viewMatrix);\n  float cs = mix(0.60, 1.06, smoothstep(-0.55, 0.80, dot(cn, cw))); reflectedLight.directDiffuse *= cs; reflectedLight.indirectDiffuse *= cs; }'); };
++      m.customProgramCacheKey = () => 'colLit'; m.needsUpdate = true; } }); }).catch(() => {});
+ 
+     /* (each phase's places for them are the play's: c_play.js castPhase, from the world's STATION; a film that hands to a
+        phase leaves them there: c_yfilm.js endPhase5) */
+--- a/masters/v28.0/parts/c_yfilm.js
++++ b/masters/v28.0/parts/c_yfilm.js
+@@ -1152,7 +1152,21 @@
+         if (clash) continue;
+         const key = keys[Math.floor(n * keys.length / 17)], g = place(key, x, CLOTHY5(x), z, Math.PI, { name: 'piece' + n }); list.push({ g, x, z }); n++;
+       }
+-      return { list, set(on) { for (const p of list) p.g.visible = on; for (const k of ['w5wuathanu', 'w5rakyom', 'w5hunphayon']) if (things[k]) things[k].visible = on; } };
++      /* (v35.0: twenty-one things stood on a white cloth and threw nothing on it. Each its own small shade, soft, dark where it stands and longer away from the window, following its piece when a film moves it; one draw for all of them, gone with them. The padded case's is its own, always there with it) */
++      const KEYS3 = ['w5wuathanu', 'w5rakyom', 'w5hunphayon'], SH = (() => {
++        const pic2 = (w, h, f) => { const [c, x] = canvas(w, h), I = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const n = (j * w + i) * 4; I.data[n] = 34; I.data[n + 1] = 30; I.data[n + 2] = 36; I.data[n + 3] = Math.max(0, Math.min(255, 255 * f((i + 0.5) / w, (j + 0.5) / h))); } x.putImageData(I, 0, 0); return tex(done(THREE, c, false)); };
++        const mk = (map) => { const m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); mats.push(m); return m; };
++        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
++        /* (the piece stands at two thirds of the picture's width: a dark round where it touches, a tail toward the far side from the window, wider and fainter) */
++        const one = mk(pic2(128, 64, (u, v) => { const x = (u - 0.66) * 3.0, y = (v - 0.5) * 1.5, r2 = (x * x + y * y) / 0.05, b = Math.max(0, -x), w = 0.17 + 0.16 * b, e = Math.min(1, Math.min(u, 1 - u, v, 1 - v) * 9); return e * (0.62 * Math.exp(-r2) + 0.34 * Math.exp(-(y * y) / (w * w)) * Math.exp(-b * 1.35) * (x < 0.05 ? 1 : Math.exp(-(x - 0.05) * 14))); }));
++        const many = new THREE.InstancedMesh(g, one, 20); many.frustumCulled = false; many.renderOrder = -1; many.name = 'the pieces\' shade'; many.visible = false; world.add(many);
++        const big = new THREE.Mesh(g, mk(pic2(96, 80, (u, v) => { const x = Math.abs(u - 0.5) * 2, y = Math.abs(v - 0.5) * 2, k = (t) => 1 / (1 + Math.exp((t - 0.72) / 0.075)); return 0.60 * k(x) * k(y); }))); big.renderOrder = -1; big.name = 'the case\'s shade'; world.add(big);
++        const _m = new THREE.Matrix4(), all = () => list.map(p => p.g).concat(KEYS3.map(k => things[k]).filter(Boolean));
++        return { frame(on) { many.visible = on; if (on) { const A = all(); many.count = Math.min(20, A.length); A.slice(0, 20).forEach((q, i) => { _m.makeScale(0.105, 1, 0.052); _m.setPosition(q.position.x - 0.0168, CLOTHY5(q.position.x) + 0.0012, q.position.z); if (!q.visible) _m.makeScale(0, 0, 0); many.setMatrixAt(i, _m); }); many.instanceMatrix.needsUpdate = true; }
++            const pc = things.padcase; if (pc) { big.position.set(pc.position.x - 0.012, CLOTHY5(pc.position.x) + 0.0008, pc.position.z); big.rotation.y = pc.rotation.y; big.scale.set(0.47, 1, 0.39); } } };
++      })();
++      SH.frame(false);
++      return { list, shade: SH, set(on) { for (const p of list) p.g.visible = on; for (const k of ['w5wuathanu', 'w5rakyom', 'w5hunphayon']) if (things[k]) things[k].visible = on; SH.frame(on); } };
+     })();
+ 
+     const FILMS5 = {};
+@@ -2927,6 +2941,28 @@
+     const btHead5 = (zz) => { const P = cast.zav, hb = P && P.ready && P.group.visible ? boneOf(P, 'Head') : null;
+       if (!hb) return [zz.x, 1.6, zz.z];
+       hb.getWorldPosition(BTHEAD5); return [BTHEAD5.x, BTHEAD5.y + 0.1, BTHEAD5.z]; };
++    /* WHERE A LENS LOOKS SO THAT A PAIR OF EYES STANDS WHERE THE PICTURE WANTS THEM (v35.0): `u` across and `v` up, in halves of the picture (the film's bars leave 0.78 of its height, so a third down is 0.26; a hand's breadth lower on a wide page, where a near head would meet the bar), worked out for this page's own shape; as a key of fmTrack's. The eyes are a place the film has set, never a living head (v25.5) */
++    function eyesKey5(t, name, eye, eyes, fp, fd, up, ud, o) {
++      const nar = isNarrow(), th = Math.tan((nar ? fp : fd) * Math.PI / 360), u = nar ? up : ud, v = o && o.v != null ? o.v : nar ? 0.26 : 0.21, dx = eyes[0] - eye[0], dy = eyes[1] - eye[1], dz = eyes[2] - eye[2];
++      return Object.assign({ t, name, eye, yaw: Math.atan2(-dx, -dz) + Math.atan(u * th * camera.aspect), pitch: Math.atan2(dy, Math.hypot(dx, dz)) - Math.atan(v * th), fp, fd }, o);
++    }
++    /* WHAT IS SAID TO MR KOH, ON THE FACES IT BELONGS TO (v35.0, R240). For twenty-five seconds this film stood behind Grandmaster Pho: the kindest thing he says in the house, "Mend what you can with the people you quarrelled with", was said by the back of a head, to a man half hidden by it. That long shot over his
++       shoulder stays and carries on beneath; over it, in the seconds the lines have: Pho as he says "Both can be true", from beside Mr Koh; Mr Koh as the word reaches him, from beside Pho, his eyes going slowly to the floor; Pho again for the doctor and the electrician. Both lenses stand on the side of the two men
++       that the long shot is on, so each looks the way he looked in it. And at the lift, "Your nose is open ... An open door is not a skill" is the nearest picture of the chapter, the estate's night behind him, off the middle; the shot before it begins as it did, the three of them and the floor's number over the doors, and comes in to where a face belongs as he speaks */
++    const BTEYES = { pho: [-9.49, 1.60, -4.45], koh: [-10.54, 1.55, -4.75], lift: [0.35, 1.60, -0.07], low: [-10.52, 1.50, -4.74] };
++    function bagFaces5(t, T, A) {
++      const B = BTEYES, e1 = T.ph5b1 + SECS.ph5b1, e3 = T.ph5b3 + SECS.ph5b3;
++      if (t >= T.ph5b1 - 0.1 && t < e1 + 0.32) { const a = [-10.43, 1.53, -4.27];
++        return [eyesKey5(T.ph5b1 - 0.1, 'both', a, B.pho, 50, 40, 0.10, 0.18), eyesKey5(e1 + 0.32, 'both', [a[0] + 0.02, a[1], a[2] - 0.003], B.pho, 49, 39, 0.10, 0.18)]; }
++      if (t >= T.ph5b2 + 1.2 && t < T.ph5b3 - 0.1) { const a = [-9.75, 1.53, -4.14];
++        return [eyesKey5(T.ph5b2 + 1.2, 'mend', a, B.koh, 50, 41, -0.06, -0.18), eyesKey5(T.ph5b3 - 0.1, 'mend', [a[0] - 0.05, a[1] - 0.02, a[2] - 0.037], B.low, 49, 39, 0.0, -0.18)]; }
++      if (t >= T.ph5b3 - 0.1 && t < T.lift) { const a = [-10.41, 1.53, -4.26];
++        return [eyesKey5(T.ph5b3 - 0.1, 'doctor', a, B.pho, 49, 40, 0.10, 0.18), eyesKey5(e3 + 0.4, 'doctor', [a[0] + 0.07, a[1], a[2] - 0.014], B.pho, 47, 39, 0.10, 0.18)]; }
++      if (t >= T.lift && t < T.ph5b5 - 0.15) return [{ t: T.lift, name: 'lift', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 50, fd: 44, cut: true }, eyesKey5(T.ph5b4 + SECS.ph5b4, 'lift', [A.liftEye[0] + 0.03, A.liftEye[1] - 0.02, A.liftEye[2] + 0.14], B.lift, 45, 40, 0.12, -0.12)];
++      if (t >= T.ph5b5 - 0.15 && t < T.doors) { const a = [-0.33, 1.54, -0.92];
++        return [eyesKey5(T.ph5b5 - 0.15, 'door', a, B.lift, 44, 36, 0.13, 0.22), eyesKey5(T.ph5b5 + SECS.ph5b5 + 0.2, 'door', [a[0] + 0.07, a[1], a[2] + 0.085], B.lift, 42, 34, 0.13, 0.22)]; }
++      return null;
++    }
+     FILMS5.bagtied = {
+       begin(api, s) {
+         FM5.once = new Set(); FM5.lit = ''; FM5.s = s; FM5.api = api;
+@@ -3025,7 +3061,9 @@
+           else { fmShow(P, true); put(P, A.kohWin[0], A.kohWin[1], faceTo(A.kohWin[0], A.kohWin[1], A.phoKoh[0], A.phoKoh[1]));
+             fmTalk(P, 'koh', t, T.ko5b1, SECS.ko5b1, 'Talk_with_Hands_Open');
+             const bow = smo(c01((t - T.wai) / 0.6)) * (1 - smo(c01((t - T.wai - 1.4) / 0.8)));
+-            lookNow(P, lp3(fmHead(cast.pho, [A.phoKoh[0], 1.6, A.phoKoh[1]]), [A.phoKoh[0], 0.6, A.phoKoh[1]], bow), 0.85, 0.85); }   // (the bow carried by its own ease, never handed in a frame)
++            /* (v35.0: "the people you quarrelled with": his eyes go to the floor, slowly, and stay there until the doctor and the electrician) */
++            const low = 0.78 * smo(c01((t - T.ph5b2 - 2.4) / 1.7)) * (1 - smo(c01((t - T.ph5b3 - 1.4) / 1.3)));
++            lookNow(P, lp3(fmHead(cast.pho, [A.phoKoh[0], 1.6, A.phoKoh[1]]), [A.phoKoh[0], 0.6, A.phoKoh[1]], Math.max(bow, low)), 0.85, 0.85); }   // (the bow carried by its own ease, never handed in a frame)
+         });
+         whenReady(cast.jun, (P) => {
+           if (!inEyes) { const s0 = STATION.fight.jun; put(P, s0.x, s0.z, s0.ry); fmRest(P, 'jun', t); }
+@@ -3047,6 +3085,7 @@
+            marks clear of the railing and of each other; the doors open to the routes while they stand open) */
+         /* THE LENS: from the boom, forward and down into his head (the violet), then his own eyes */
+         const B0 = boomAt({ x: pz.x, z: pz.z }, PULL5), ZH = [zz.x, 1.66, zz.z];   // (R46: begun on the end's pulled-back lens)
++        const FACES = bagFaces5(t, T, A); if (FACES) fmTrack(t, FACES); else
+         fmTrack(t, [
+           { t: 0, name: 'fightcam', eye: B0.eye, yaw: B0.heading, pitch: B0.pitch, fp: B0.fov, fd: B0.fov },
+           { t: T.violet + 0.3, name: 'into', eye: [ZH[0], ZH[1] + 0.35, ZH[2] - 0.9], at: [ZH[0], 1.4, ZH[2] + 2.5], fp: 60, fd: 54 },
+@@ -3151,6 +3190,9 @@
+        height */
+     const colHead5 = () => { const P = cast.col, S0 = STATION.table.collector, g = P && P.ready && P.group.visible ? P.group.position : null,
+       r = g ? P.group.rotation.y : S0.ry, x = g ? g.x : S0.x, z = g ? g.z : S0.z; return [x + Math.sin(r) * 0.22, 0.98, z + Math.cos(r) * 0.22]; };
++    /* THE TWO FACES AT THE TABLE, WHERE A FACE BELONGS (v35.0, R240: eyesKey5): a third down the picture and off its middle, on the side that leaves room before his eyes. His teacher's eyes stood below the middle of a phone, his head under the empty shelf and a bare wall over both */
++    const SEATEYES = { col: [-1.02, 1.03, 239.97], pho: [0.0, 0.94, 240.71] };
++    const seatFace5 = (t, name, me, who, fp, fd, o) => eyesKey5(t, name, me, SEATEYES[who], fp, fd, who === 'col' ? 0.02 : -0.10, who === 'col' ? 0.14 : -0.18, o);      // (the collector sways a hand's breadth to either side as he talks, a third of a phone's picture: on a phone he is held near its middle, so his head is whole at both ends of it)
+     FILMS5.collector = {
+       begin(api, s) {
+         FM5.once = new Set(); FM5.lit = ''; FM5.s = s; FM5.api = api;
+@@ -3179,14 +3221,17 @@
+         whenReady(cast.jun, (P) => { const s0 = STATION.table.jun; put(P, s0.x, s0.z, s0.ry); fmRest(P, 'jun', t); lookNow(P, [R.cx, 0.4, R.cz], 0.5, 0.7); });
+         const COL = colHead5;
+         fmTrack(t, [
+-          { t: 0, name: 'room', eye: [R.x1 - 0.35, 1.5, R.z0 + 0.45], at: [R.cx - 0.2, 0.55, R.cz + 0.4], fp: 62, fd: 54 },
+-          { t: T.case, name: 'room', eye: [R.x1 - 0.4, 1.45, R.z0 + 0.5], at: [R.cx - 0.3, 0.5, R.cz + 0.2], fp: 58, fd: 50 },
+-          { t: T.case + 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: COL, fp: 50, fd: 44, cut: true },
+-          { t: T.laid - 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: () => lp3(COL(), [R.cx - 0.36, 0.4, R.cz - 0.05], 0.5), fp: 48, fd: 42 },
++          /* (v35.0: from the doorway. From the corner by the window the lens stood 28 cm from Jun's own place, inside his neck, and the room's one picture was the dark of it. From the door the whole of it is there: the window's light, his teacher behind the table, the man at its end, Jun to one side out of the picture) */
++          { t: 0, name: 'room', eye: [-1.32, 1.52, R.z0 + 0.22], at: () => [-0.42, isNarrow() ? 0.58 : 0.76, R.cz + 0.45], fp: 66, fd: 50 },
++          { t: T.case, name: 'room', eye: [-1.27, 1.48, R.z0 + 0.42], at: () => [-0.46, isNarrow() ? 0.56 : 0.74, R.cz + 0.42], fp: 64, fd: 48 },
++          /* (v35.0: his face where a face belongs, and then the look goes down to the case, all the way: it stopped half way, his eyes cut off by the picture's edge while he talked) */
++          seatFace5(T.case + 0.05, 'case', [me[0] - 0.25, me[1], me[2] + 0.05], 'col', 46, 38, { cut: true }),
++          seatFace5(T.laid - 1.15, 'case', [me[0] - 0.25, me[1], me[2] + 0.05], 'col', 45, 37),
++          { t: T.laid - 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: () => isNarrow() ? [R.cx - 0.40, 0.42, R.cz - 0.10] : [R.cx - 0.42, 0.44, R.cz - 0.06], fp: 50, fd: 42 },
+           { t: T.laid, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx, 0.35, R.cz - 0.12], fp: 40, fd: 34, cut: true },
+           { t: T.co5t1 + SECS.co5t1, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx - 0.1, 0.36, R.cz - 0.15], fp: 44, fd: 38 },
+-          { t: T.co5t2 + 0.6, name: 'col', eye: me, at: COL, fp: 54, fd: 46 },
+-          { t: T.co5t2 + SECS.co5t2 - 0.35, name: 'col', eye: me, at: COL, fp: 50, fd: 44 },   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
++          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48, 40),
++          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.05, me[1], me[2] + 0.03], 'col', 45, 38),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
+           /* (it ends on his seat's own view and KEEPS it (z_tail.js: keep.view), where the table's play seats him (c_story.js
+              seatHim): the view it began in was the court's, where the bag tied film left the rig) */
+           { t: T.end, name: 'table', eye: me, yaw: STATION.table.at.ry, pitch: SIT5.pitch, fp: PLAYFOV5, fd: PLAYFOV5 }   // (the seat's own look, PLAY's SIT5: no turn as play takes over)
+@@ -3246,6 +3291,7 @@
+            the three (R33) */
+         const X = ENDS5[k];
+         if (X.things) X.things(t, E, me);
++        PIECES5.shade.frame(!gathered);
+         /* the presences (the play's own, c_play.js pres): crying out and coming away as the water reaches them, each
+            lifting off its piece and leaving the table's light */
+         const P5 = presOf5();
+@@ -3321,6 +3367,8 @@
+           { t: c0 + CL.end, name: 'last', eye: [RITE_AT.bag[0] + 0.72, 0.98, RITE_AT.bag[1] - 0.66], at: [RITE_AT.bag[0] - 0.09, 0.44, RITE_AT.bag[1] + 0.06], fp: 42, fd: 35 }
+         ]);
+         keys.sort((a, b) => a.t - b.t);
++        /* (v35.0: wherever the seat's own eye rests on one of the two faces, the face stands where it belongs: seatFace5) */
++        for (const q of keys) if (q.eye === me && (q.at === COL || q.at === PHO)) { const F = seatFace5(q.t, q.name, me, q.at === COL ? 'col' : 'pho', q.fp, q.fd); q.yaw = F.yaw; q.pitch = F.pitch; }
+         fmTrack(t, keys);
+         /* the case: on the cloth until it is pushed across (each ending's own), open and empty in the last picture */
+         if (tc >= 0) caseAt5(RITE_AT.bag[0] - 0.36, RITE_AT.bag[1] - 0.04, 0.3);
+@@ -3387,7 +3435,7 @@
+          the case's lid himself and pushes it across. After the rite, at the door: "If I ever buy another..." "Ask it those
+          two questions first."; when he has gone his teacher's word; his own thought */
+       B: { shots: (me, COL, PHO, E) => [
+-             { t: 0, name: 'row1', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.42, 0.36, 239.7], fp: 40, fd: 34 },
++             { t: 0, name: 'row1', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: () => [isNarrow() ? -0.20 : -0.34, 0.36, 239.74], fp: 42, fd: 34 },
+              { t: E.co5B2 + 0.2, name: 'row2', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.06, 0.36, 239.78], fp: 40, fd: 34 },   // (the pieces east of the case: PIECES5)
+              { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
+              { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+--- a/masters/v26.0/parts/c_zfx.js
++++ b/masters/v26.0/parts/c_zfx.js
+@@ -336,6 +336,42 @@
+     /* (MYGRIP: each finger's two nearer joints bent so far round the bowl's curve, the end joint 0.7 of it: c_cast.js
+        curlFingers. MYARMS_SHOW: how far his hands must be on their way to the bowl before they are drawn) */
+     const MYGRIP = 0.45, MYARMS_SHOW = 0.15;
++    /* THE PALM'S OWN SKIN (v35.0, R240). The engine's hand is one flat colour, made to be seen from its back; seen from its palm, close, it was a glove. What a palm has is laid on this copy of it alone, in the hand's own measures (its bones as the file binds them, so it stays on the skin however the hand is
++       turned): the three lines and the folds at each finger's joints and the wrist, soft, dying away at their ends; the blood under the two mounds and the finger ends; a palm a little lighter and warmer than the back. Nothing of the file is touched, and no other chapter's hand */
++    function palmSkin(P, a, sm) {
++      const O = { line: 1, tone: [1.10, 1.015, 0.985] };
++      const hi = sm.skeleton.bones.indexOf(a.hand), inv = sm.skeleton.boneInverses[hi].clone().multiply(sm.bindMatrix), V = (b) => { const i = sm.skeleton.bones.indexOf(b); return new THREE.Vector3().setFromMatrixPosition(sm.skeleton.boneInverses[i].clone().invert()).applyMatrix4(sm.skeleton.boneInverses[hi]); };
++      const B = (n) => P.bone['RightHand' + n], mid = V(B('Middle1')), k = 0.111 / mid.length(), ac = new THREE.Vector3().crossVectors(a.fL, a.nL).normalize();
++      const M = new THREE.Matrix4().makeBasis(ac, a.nL.clone().normalize(), a.fL.clone().normalize()).transpose().multiply(inv); M.premultiply(new THREE.Matrix4().makeScale(k, k, k));
++      const J = (n) => { const v = V(B(n)); return [v.dot(ac) * k * 1000, v.dot(a.fL) * k * 1000]; };
++      /* 130 mm across (the thumb's side to the right), 240 mm along; four dots a millimetre */
++      const S = 4, X0 = -62, W = 130, Hh = 240, Z0 = -14, [c, x] = cnv(Hh * S), px = (u) => (u - X0) * S, pz = (v) => (Hh - (v - Z0)) * S;
++      c.width = W * S; x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
++      let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
++      /* the blood under it: the pads and the two mounds a little redder, the hollow paler */
++      const blot = (u, v, q, col, al) => { const g = x.createRadialGradient(px(u), pz(v), 0, px(u), pz(v), q * S); g.addColorStop(0, col.replace('A', al)); g.addColorStop(1, col.replace('A', 0)); x.fillStyle = g; x.fillRect(px(u) - q * S, pz(v) - q * S, 2 * q * S, 2 * q * S); };
++      blot(24, 38, 26, 'rgba(236,158,138,A)', 0.18); blot(-32, 40, 24, 'rgba(236,158,138,A)', 0.14); for (const n of ['Index', 'Middle', 'Ring', 'Pinky']) { const p1 = J(n + '1'), p3 = J(n + '3'); blot(p1[0], p1[1] - 2, 12, 'rgba(238,156,138,A)', 0.16); blot(p3[0] + (p3[0] - p1[0]) * 0.22, p3[1] + (p3[1] - p1[1]) * 0.22, 12, 'rgba(240,152,134,A)', 0.22); }
++      { const t2 = J('Thumb2'), t3 = J('Thumb3'); blot(t3[0] + (t3[0] - t2[0]) * 0.6, t3[1] + (t3[1] - t2[1]) * 0.6, 13, 'rgba(240,152,134,A)', 0.22); }
++      for (let i = 0; i < 420; i++) blot(X0 + r() * W, Z0 + r() * Hh, 2 + r() * 5, r() < 0.5 ? 'rgba(206,128,106,A)' : 'rgba(255,246,226,A)', 0.05 + r() * 0.05);
++      /* the lines: a soft fold and, in it, the thin dark of the crease, dying away at both ends. Each laid as a few shapes one in another, wide and faint to narrow and dark (a canvas blurs nothing in Safari) */
++      const curve = (Q, w, d) => { const pt = []; for (let i = 0; i + 3 < Q.length; i += 3) for (let k = i ? 1 : 0; k <= 14; k++) { const u = k / 14, v = 1 - u, c0 = v * v * v, c1 = 3 * v * v * u, c2 = 3 * v * u * u, c3 = u * u * u; pt.push([px(c0 * Q[i][0] + c1 * Q[i + 1][0] + c2 * Q[i + 2][0] + c3 * Q[i + 3][0]), pz(c0 * Q[i][1] + c1 * Q[i + 1][1] + c2 * Q[i + 2][1] + c3 * Q[i + 3][1])]); }
++        const n = pt.length - 1; for (const [lw, al] of [[6.4, 0.035], [4.6, 0.045], [3.2, 0.06], [2.2, 0.08], [1.4, 0.10], [0.85, 0.13], [0.5, 0.12]]) { const L = [], R2 = []; for (let i = 0; i <= n; i++) { const p = pt[Math.max(0, i - 1)], q = pt[Math.min(n, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, u = i / n, t = Math.pow(Math.min(1, u / 0.22, (1 - u) / 0.26), 0.7) * lw * w * S * 0.5; L.push([pt[i][0] - dy / l * t, pt[i][1] + dx / l * t]); R2.push([pt[i][0] + dy / l * t, pt[i][1] - dx / l * t]); }
++          x.fillStyle = 'rgba(122,58,40,' + (al * d * O.line).toFixed(3) + ')'; x.beginPath(); L.concat(R2.reverse()).forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fill(); } };
++      curve([[37, 84], [20, 84], [5, 66], [3, 46], [2, 32], [6, 20], [12, 10]], 1.5, 1);                      // (life: round the thumb's mound)
++      curve([[36, 87], [18, 86], [-8, 76], [-33, 54]], 1.3, 0.9);   // (head)
++      curve([[-49, 76], [-30, 80], [-8, 88], [4, 97], [9, 101], [11, 105], [12, 109]], 1.4, 0.95);   // (heart)
++      curve([[-4, 22], [-7, 40], [-8, 56], [-6, 72]], 0.7, 0.45); curve([[-40, 28], [-34, 33], [-28, 36], [-22, 37]], 0.6, 0.35);
++      const across = (p, q, half, w, d, off = 0) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, cx = p[0] + ux * off, cz = p[1] + uz * off; curve([[cx - uz * half, cz + ux * half], [cx - uz * half * 0.4 - ux * 0.8, cz + ux * half * 0.4 - uz * 0.8], [cx + uz * half * 0.4 - ux * 0.8, cz - ux * half * 0.4 - uz * 0.8], [cx + uz * half, cz - ux * half]], w, d); };
++      for (const n of ['Index', 'Middle', 'Ring', 'Pinky']) { const p1 = J(n + '1'), p2 = J(n + '2'), p3 = J(n + '3'), h = n === 'Pinky' ? 6.5 : 8; across(p1, p2, h, 1.0, 0.6, 17); across(p2, p3, h, 1.1, 0.62, -1.2); across(p2, p3, h, 0.8, 0.42, 1.4); across(p3, [p3[0] * 2 - p2[0], p3[1] * 2 - p2[1]], h - 0.8, 1.0, 0.55); }
++      { const t2 = J('Thumb2'), t3 = J('Thumb3'); across(t2, t3, 9, 1.0, 0.52); across(t3, [t3[0] * 2 - t2[0], t3[1] * 2 - t2[1]], 9, 1.0, 0.6); }
++      curve([[-30, 2], [-12, 6], [10, 6], [28, 2]], 1.0, 0.6); curve([[-28, -4], [-12, -1], [10, -1], [26, -4]], 0.8, 0.45);
++      const T = tex(done(THREE, c, false)); T.anisotropy = 8;
++      const U = { uPalmM: { value: M }, uPalmT: { value: T }, uPalmC: { value: new THREE.Vector3(...O.tone) }, uPalmB: { value: new THREE.Vector4(X0 / 1000, Z0 / 1000, W / 1000, Hh / 1000) } };
++      for (const m of [].concat(sm.material)) { const was = m.onBeforeCompile; m.onBeforeCompile = function (sh, rr) { if (was) was.call(this, sh, rr); Object.assign(sh.uniforms, U);
++          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uPalmM;\nvarying vec3 vPalm;\nvarying float vPalmN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPalm = (uPalmM * vec4(position, 1.0)).xyz; vPalmN = normalize(mat3(uPalmM) * normal).y;');
++          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uPalmT;\nuniform vec3 uPalmC;\nuniform vec4 uPalmB;\nvarying vec3 vPalm;\nvarying float vPalmN;').replace('#include <color_fragment>', '#include <color_fragment>\n{ vec2 pq = (vPalm.xz - uPalmB.xy) / uPalmB.zw; float pk = smoothstep(-0.05, 0.45, vPalmN) * step(0.0, pq.x) * step(pq.x, 1.0) * step(0.0, pq.y) * step(pq.y, 1.0) * smoothstep(-0.010, 0.012, vPalm.z);\n  diffuseColor.rgb *= mix(vec3(1.0), texture2D(uPalmT, pq).rgb * uPalmC, pk); }'); };
++        m.customProgramCacheKey = () => 'palmSkin'; m.needsUpdate = true; }
++    }
+     function myArmsMake(api) {
+       if (MYARMS.made) return MYARMS.P; MYARMS.made = true;
+       const src = api && api.rightHand && api.rightHand(); if (!src) { console.warn('his arms: the hands model is not here'); return null; }
+@@ -379,7 +415,9 @@
+       const hm = new THREE.SpriteMaterial({ map: tex(makeGlow(THREE, cnv)), color: 0xfff7ea, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }); mats.push(hm);
+       for (let i = 0; i < 2; i++) { const sp = new THREE.Sprite(hm); sp.renderOrder = 998; sp.visible = false; world.add(sp); MYARMS.halos.push(sp); }
+       MYARMS.left = bone.upper_armL || null;                                  // (v26.12: shrunk away again while his right hand is open alone: myOpenHand)
+-      MYARMS.G = G; MYARMS.P = P; return P;
++      MYARMS.G = G; MYARMS.P = P;
++      { const As = armsOf(P); if (As && As.R) for (const sm of skins) if (sm.skeleton.bones.indexOf(As.R.hand) >= 0) palmSkin(P, As.R, sm); }
++      return P;
+     }
+     /* HIS GRIP, as his photograph 7 holds a bai sri up before the eyes: each palm on the bowl's lower body under its swell,
+        a little to his side of its middle (GRIP.round, in radians round from the side toward him), turned in to it; the
+@@ -454,14 +492,30 @@
+     const _ohP = new THREE.Vector3(), _ohQ = new THREE.Quaternion(), _ohF = new THREE.Vector3(), _ohN = new THREE.Vector3(), _ohA = new THREE.Vector3(),
+           _ohY = new THREE.Vector3(), _ohS = new THREE.Vector3(), _ohM = new THREE.Matrix4();
+     /* (where the palm is held, for his eyes too: they look at where it is held, never chase it as it comes up) */
+-    function openHandAt(eye, ya) {
++    function openHandAt(eye, ya, o = OPENHAND) {
+       const fx = -Math.sin(ya), fz = -Math.cos(ya), rx = Math.cos(ya), rz = -Math.sin(ya);
+-      return [eye[0] + fx * OPENHAND.fwd + rx * OPENHAND.right, eye[1] - OPENHAND.down, eye[2] + fz * OPENHAND.fwd + rz * OPENHAND.right];
++      return [eye[0] + fx * o.fwd + rx * o.right, eye[1] - o.down, eye[2] + fz * o.fwd + rz * o.right];
++    }
++    /* A HAND THAT LIES OPEN (v35.0, R240; his R20: straight, together, the thumb alongside). It was the engine's prayer hand curled: the first two fingers in a V, the last two seen end on as stumps, the thumb standing off. Laid now from the hand as the engine closes it, each finger by its own numbers, worked out on
++       this rig's own joints: turned in the palm's plane until the four lie side by side (radians toward the middle finger), each joint opened to a slight cup (the middle joints stood 45 degrees up out of the palm, they stand 20 to 30), the thumb brought in beside the first finger; and the fingers a
++       third thicker, which the model draws half as wide as a man's (this copy's own bones, put back as they were for the bowl's grip). Taken off by armsBack as every laid pose is */
++    const OPENFIN = [['Index', 0.18, [0.02, 0.02, 0]], ['Middle', 0, [-0.02, -0.24, -0.05]], ['Ring', -0.08, [0.05, -0.26, -0.05]], ['Pinky', -0.24, [0.10, -0.26, -0.05]]], OPENTH = [0.66, 0, 0.05], OPENWIDE = 1.3;
++    function openWide(P, w) { for (const F of OPENFIN) { const b = P.bone['RightHand' + F[0] + '1']; if (b) b.scale.set(w, 1, w); } MYARMS.wide = w !== 1; }
++    function openFingers(P) {
++      const As = armsOf(P), a = As && As.R; if (!a) return; if (MYARMS.wide) openWide(P, 1);
++      curlFingers(P, 'R', 0); if (!a.fing || !a.fing.length) return;                       // (every joint's own turn kept, for armsBack; none of them moved)
++      if (!a.openTh) a.openTh = [1, 2, 3].map(i => ({ b: P.bone['RightHandThumb' + i], q: new THREE.Quaternion(), i })).filter(F => F.b);
++      for (const F of a.openTh) F.q.copy(F.b.quaternion); a.fingRest = a.openTh;
++      a.hand.updateWorldMatrix(true, true); a.hand.getWorldQuaternion(_hq); _hf.copy(a.fL).applyQuaternion(_hq).normalize(); _hn.copy(a.nL).applyQuaternion(_hq).normalize(); _ha.crossVectors(_hf, _hn).normalize();
++      const turn = (b, ax, an) => { if (!b || !an) return; _hq.setFromAxisAngle(ax, an); b.parent.getWorldQuaternion(_hq2); b.quaternion.premultiply(_hq2).premultiply(_hq).premultiply(_hq2.invert()); };
++      for (const [nm, add, cu] of OPENFIN) { turn(P.bone['RightHand' + nm + '1'], _hn, add); for (let i = 1; i <= 3; i++) turn(P.bone['RightHand' + nm + i], _ha, cu[i - 1]); }
++      for (const F of a.openTh) turn(F.b, _hn, OPENTH[F.i - 1]);
++      openWide(P, OPENWIDE);
+     }
+     /* `myOpenHand(api, eye, ya, k)`: k 0 below the frame's foot (nothing drawn: his arms are then myArmsAt's), 1 held open
+        before him. Called after myArmsAt in the same frame, which has hidden his arms by then once the bowl is given */
+-    function myOpenHand(api, eye, ya, k) {
+-      if (!eye || !(k > 0.001)) { if (MYARMS.petal) MYARMS.petal.visible = false; return; }
++    function myOpenHand(api, eye, ya, k, o = OPENHAND) {
++      if (!eye || !(k > 0.001)) { if (MYARMS.petal) MYARMS.petal.visible = false; if (MYARMS.wide && MYARMS.P) openWide(MYARMS.P, 1); return; }
+       const P = myArmsMake(api); if (!P) return;
+       armsBack(P);
+       if (MYARMS.left) MYARMS.left.scale.setScalar(1e-4);
+@@ -469,14 +523,15 @@
+       const G = MYARMS.G, fx = -Math.sin(ya), fz = -Math.cos(ya), lx = -Math.cos(ya), lz = Math.sin(ya);
+       G.position.set(eye[0] - fx * SHOULD.back, eye[1] - SHOULD.drop, eye[2] - fz * SHOULD.back); G.rotation.set(0, ya + Math.PI, 0); G.visible = true; G.updateMatrixWorld(true);
+       /* (from under the frame, below his chest and to his right, as myArmsAt brings his hands up, eased to where it is held) */
+-      const ke = smo(c01(k)), at = openHandAt(eye, ya), lo = [eye[0] + fx * 0.3 - lx * 0.17, eye[1] - 0.62, eye[2] + fz * 0.3 - lz * 0.17];
++      const ke = smo(c01(k)), at = openHandAt(eye, ya, o), lo = [eye[0] + fx * 0.3 - lx * 0.17, eye[1] - 0.62, eye[2] + fz * 0.3 - lz * 0.17];
+       const pt = [lp(lo[0], at[0], ke), lp(lo[1], at[1], ke), lp(lo[2], at[2], ke)];
+       const f = [fx + lx * OPENHAND.fIn, OPENHAND.fUp, fz + lz * OPENHAND.fIn], n = [-fx * OPENHAND.nBack + lx * OPENHAND.nIn, 1, -fz * OPENHAND.nBack + lz * OPENHAND.nIn];
+       handTo(P, 'R', pt, f, n, 1, { out: OPENHAND.out, down: OPENHAND.edown, aft: OPENHAND.aft });
+       /* (the fingers curled from the engine's prayer pose, which holds them side by side: the joint scan reads them 2 to 7
+          degrees apart on the palm. The gaps a picture shows between them are the hand model's own thin fingers, spaced at its
+          knuckles: measured, not a spread) */
+-      curlFingers(P, 'R', OPENHAND.curl);
++      openFingers(P);
++      if (o.bare) { if (MYARMS.petal) MYARMS.petal.visible = false; return; }
+       /* THE PETAL: one of the handful's own (the same picture, the same marigold, the same shading: a copy of the handfuls'
+          drawing, so no new program is built on screen), lying on the middle of his palm, from the hand as it is drawn */
+       if (!MYARMS.petal) { const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), petalAirMat, 1); im.frustumCulled = false; im.count = 1;
+--- a/masters/v26.0/parts/y_stage.js
++++ b/masters/v26.0/parts/y_stage.js
+@@ -983,10 +983,12 @@
+        in the middle of a phone's picture and cut the banner's face in two (photographed, v26.18); from here the post is
+        twelve degrees west of the banner's middle, at the frame's side, and the look to his teacher is straight ahead) */
+     const D_SIT = [2.55, HF + KNEEL.y, HIN.zN + 12.3];
++    const STILLHAND = { fwd: 0.31, down: 0.21, right: 0.035, bare: true };      // (where his open hand is held for him to look at, higher than the last picture's: the chant's words stand under it)
+     FILMS.D = {
+       begin(api) { if (api.handsRoot) api.handsRoot.visible = false; FL.wai = false; FL.bai = false; endStage(); },
+       frame(t, api) {
+         const T = ENDT.D, Ph = cast.phoH;
++        if (t < 0.7) myArmsAt(api, EK, 0, null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
+         shutVisionAt(t - T.shut);                                                  // (v26.12: his opening closed, seen: SHUTV)
+         if (t >= T.close) { closeFrame(t - T.close, 'D', api); return; }
+         auntRest(t);
+@@ -1010,11 +1012,13 @@
+              go down to it: and it does not move. (Two other ways were photographed and refused: at its walking place the
+              hand lay at the frame's foot under the chant's words; the engine's `reach` pose lifted clear of them was a
+              limp hand hanging from a bent wrist, seen from the side it was never made to be seen from) */
+-          handStill(kH);
++          /* (v35.0, R240: that hand was a claw at the frame's foot, its wrist bent, seen from the one side it was never made to be seen from. He looks at his hand as a man does who wants to see whether it is his: open before him, palm up, as it lies in the last picture of the chapter with a petal on it; and it does
++             not move) */
++          { const yS = yawMix(yN + drift, yP, kP); myArmsAt(api, D_SIT, yS, null, 0, 0, t, false); myOpenHand(api, D_SIT, yS, kH, STILLHAND); }
+           if (ts >= 0.3 && !FL.once.has('chant')) { FL.once.add('chant');
+             if (kit && kit.captions) kit.captions([1, 2, 3].map((n) => ({ at: CHANT.far[n - 1][0], end: CHANT.far[n - 1][1], text: W['cap' + n], sub: W['cap' + n + 'Sub'] }))); }
+         } else {
+-          if (FL.shot !== 'd4') { FL.shot = 'd4'; handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
++          if (FL.shot !== 'd4') { FL.shot = 'd4'; myOpenHand(api, D_SIT, 0, 0); myArmsAt(api, D_SIT, 0, null, 0, 0, t, false); handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
+           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D4']); lookNow(Ph, 'lens', 1, 0.5, 0);
+           const [fP, fD] = lensAt(t, [[T.back, 46, 34], [T.q3D4 + SECS['q3D4'], 34, 25], [T.ph3D4 + SECS['ph3D4'], 27, 20], [T.close, 31, 23]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);
+--- a/masters/v26.0/parts/y_stage.js
++++ b/masters/v26.0/parts/y_stage.js
+@@ -692,6 +692,7 @@
+        his hands are seen on its sides under the ring of marigolds; held at his chest, looked down on, the marigolds hid
+        both hands: photographed, v26.10's third build) */
+     const HOLD = { d: 0.48, y: 0.12, mid: 0.24 };
++    const LEANC = { by: 0.17, off: 0.08 };      // (how far he leans to see past the flowers, metres; how far his teacher's face then stands to the other side, radians)
+     function closeFrame(tc, k, api) {
+       const T = CLOSE, Ph = cast.phoH, Au = cast.aunt;
+       if (FL.shot !== 'close') { FL.shot = 'close'; closeStage(k); }
+@@ -699,6 +700,9 @@
+       const kf = smo(sgk(tc, T.take + 1.3, T.take + 3.3)), eye = lp3(EK, EKN, kf);
+       eye[1] += 0.016 * Math.abs(Math.sin(kf * Math.PI * 3));
+       const F = phoFace(), yF = aimOf(eye, F)[0], fx = -Math.sin(yF), fz = -Math.cos(yF);
++      /* HIS TEACHER'S FACE BESIDE THE FLOWERS, NEVER BEHIND THEM (v35.0, R240). From the moment he holds the bai sri out until he draws it in again, twenty seconds in every ending, its joss sticks and its candle stood across the old man's chin and mouth while he said "It is not the flowers you give a
++         teacher. It is your trust." He leans a hand's breadth to one side to see him, as anybody would: the lens alone (his arms, the bowl and his teacher's hands on it are where they were), eased over a second and a half and back, and the face a little to the side the flowers are not on */
++      const kL = bump(tc, T.take + 2.0, T.glow - 0.2, 1.6, 1.5), eL = [eye[0] - fz * LEANC.by * kL, eye[1], eye[2] + fx * LEANC.by * kL];
+       /* THE LENS */
+       /* (what this stretch must hold is TALL, not wide: his face over his two hands on the bowl, from 1.3 m. So a desktop is
+          given nearly a phone's lens: at 50 it cut his brow at the top and his hands at the foot: photographed. And at 33
+@@ -784,7 +788,7 @@
+          and large, his model's ragged robe at the waist and the band round his wrist (photographed on a phone and a
+          desktop, at 1.8 s and at 1.3 s): the cut shows neither. The hand has come up below the frame before it) */
+       const kPalm = tc >= T.palm + 1.0 ? 1 : 0, [yPm, pPm] = aimOf(eye, openHandAt(eye, yF));
+-      eyes(eye, yawMix(ya, yPm, kPalm), lp(pi, pPm, kPalm), fP, fD);
++      eyes(eL, yawMix(ya, yPm, kPalm) + (kL > 0 ? kL * (angTo(yF, aimOf(eL, F)[0]) + LEANC.off) : 0), lp(pi, pPm, kPalm), fP, fD);
+     }
+ 
+     FILMS.A = {
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -2428,6 +2428,26 @@
+             /* (v24.28) its own maps now: filtered at a slant as the yard's cars are (v24.26) */
+             carSharp(o); });
+           pk.add(m); yard.pickupModel = m;
++          /* THE SKY IN THE GLASS ROOF (v35.0, R240). Chad's truck has a roof of dark glass from the sun visors to the back seats; its file gives it as a black shell with a thin clear pane 3 cm under it, so in every shot of Pong at the wheel (the opening, endings A, B and C) nearly half of a phone's picture was a pure
++             black hole over a golden evening. His file is not touched: a pane of our own is laid 4 mm under that clear one, on its own curve (read off the file, point by point), and shows what such a glass shows from inside: the yard's own sky where the eye looks through it, the same photograph and the
++             same tint as the dome's, taken down as tinted glass takes it, a little of the cab's light on it where it is seen aslant, and the black band baked round its edge, breaking into dots. Shown from inside alone (cabSync); no light is added */
++          { const nx = 12, nz = 14, x0 = -0.565, x1 = 0.565, z0 = -0.375, z1 = 0.885, g = new THREE.PlaneGeometry(1, 1, nx, nz), p = g.attributes.position;
++            for (let i = 0; i <= nz; i++) for (let j = 0; j <= nx; j++) { const x = x0 + (x1 - x0) * j / nx, z = z0 + (z1 - z0) * i / nz; p.setXYZ(i * (nx + 1) + j, x, Math.max(1.830, 1.8445 - 0.0173 * z - 0.030 * Math.abs(x)) - 0.004, z); }
++            const rm = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, toneMapped: false, uniforms: { tS: { value: null }, uT: { value: domeLive.tint }, uR: { value: new THREE.Vector4(x0, x1, z0, z1) } },
++              vertexShader: 'varying vec3 vP; varying vec3 vD;\nvoid main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vD = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; }',
++              fragmentShader: ['uniform sampler2D tS; uniform vec3 uT; uniform vec4 uR; varying vec3 vP; varying vec3 vD;',
++                'void main() {',
++                '  vec3 d = normalize(vD); float th = acos(clamp(d.y, -1.0, 1.0)) / ' + DOME_THETA.toFixed(6) + ';',
++                '  vec3 sky = textureLod(tS, vec2(fract(atan(d.z, -d.x) / 6.2831853 + 1.0), clamp(th, 0.0, 1.0)), 1.0).rgb * uT;',
++                '  float f = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);',
++                '  vec3 c = sky * vec3(0.40, 0.44, 0.47) * (1.0 - 0.55 * f) + vec3(0.040, 0.037, 0.034) * f;',
++                '  vec2 q = min(vP.xz - uR.xz, uR.yw - vP.xz) - vec2(0.045, 0.035); float e = min(q.x, q.y);',      // (metres in from the black band's edge)
++                '  vec2 h = fract(vP.xz * 90.0) - 0.5; float dot_ = smoothstep(0.0, 0.10, length(h) - 0.42 * clamp(1.0 - (e - 0.012) / 0.045, 0.0, 1.0));',
++                '  c *= smoothstep(0.004, 0.014, e) * mix(1.0, 0.25 + 0.75 * dot_, step(e, 0.057));',
++                '  gl_FragColor = vec4(c + vec3(0.0035), 1.0);',
++                '  #include <colorspace_fragment>',
++                '}'].join('\n') });
++            mats.push(rm); const rp = yard.roofPane = new THREE.Mesh(g, rm); rp.visible = false; rp.castShadow = rp.receiveShadow = false; rp.onBeforeRender = () => { rm.uniforms.tS.value = domeLive.mat && domeLive.mat.map; }; m.add(rp); }
+           /* the story's two things in the model's cab: the garland under ITS mirror (measured off the file: the mirror's
+              middle at x 0.06, y 1.66, z −0.61, angled to the driver), the rain on ITS windscreen (the glass from y 1.25 at
+              z −1.38 to y 1.78 at z −0.55: 57° back, its middle 1 cm inside the glass) */
+@@ -4433,7 +4453,7 @@
+       /* (v24.18) the model is the pickup outside AND in: from inside its own tinted glass clears (the rain glass is the
+          windscreen) and the drawn cab never shows; the drawn body and cab stand in only without the model */
+       if (M) { M.visible = true; for (const o of pk.children) if (o !== M && o !== cab.root && !o.userData.rider) o.visible = false;
+-        for (const g of yard.pickupGlass || []) g.visible = !on;
++        for (const g of yard.pickupGlass || []) g.visible = !on; if (yard.roofPane) yard.roofPane.visible = on && !!(domeLive.mat && domeLive.mat.map);
+         for (const o of cab.drawn || []) o.visible = false; }
+       else { for (const g of gl) g.visible = !on; for (const o of cab.drawn || []) o.visible = true; }
+     }

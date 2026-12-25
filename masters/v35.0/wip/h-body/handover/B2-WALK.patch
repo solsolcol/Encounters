@@ -1,0 +1,72 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 87b40974..a5c8491d 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -954,10 +954,10 @@
+        of its way to the next print it has done at each moment of a stride, read once from the body itself), lifted as the pose lifts it and a little more where the steps are small; the leg is laid to it (armTo) and the foot keeps the way it pointed.
+        All of it a function of the film's clock. Taken off before anything poses them again (feetBack) */
+     const _ftA = new THREE.Vector3(), _ftB = new THREE.Vector3(), _ftQ = new THREE.Quaternion(), _ftP = new THREE.Quaternion(), _ftY = new THREE.Quaternion(), _ftU = new THREE.Vector3(0, 1, 0), _ftE = new THREE.Vector3();
+-    function feetBack(P) { weightBack(P); const F = P && P.ft; if (!F || !F.on) return; for (const r of F.R) { r.up.quaternion.copy(r.sUp); r.fore.quaternion.copy(r.sFore); r.foot.quaternion.copy(r.sFoot); } F.on = false; }
++    function feetBack(P) { const F = P && P.ft; if (F && F.hu) { F.hips.position.copy(F.hs); F.hu = false; } weightBack(P); if (!F || !F.on) return; for (const r of F.R) { r.up.quaternion.copy(r.sUp); r.fore.quaternion.copy(r.sFore); r.foot.quaternion.copy(r.sFoot); } F.on = false; }
+     function feetOf(P, take, rest, G) {
+-      const F = P.ft || (P.ft = { on: false, T: {}, S: {}, R: ['Left', 'Right'].map(s => { const b = (n) => slBone(P, s + n), up = b('UpLeg'), fore = b('Leg'), foot = b('Foot'); return up && fore && foot ? { up, fore, foot, sUp: new THREE.Quaternion(), sFore: new THREE.Quaternion(), sFoot: new THREE.Quaternion(), tip: (b('ToeBase') || foot.children[0] || { position: _ftU }).position.clone().normalize() } : null; }) }); if (F.R.some(r => !r)) return null;
+-      const read = () => { P.group.updateWorldMatrix(true, true); return F.R.map(r => { r.foot.getWorldPosition(_ftA); P.group.worldToLocal(_ftA); return [_ftA.x, _ftA.y, _ftA.z]; }); };
++      const F = P.ft || (P.ft = { on: false, hu: false, hips: slBone(P, 'Hips'), hs: new THREE.Vector3(), T: {}, S: {}, R: ['Left', 'Right'].map(s => { const b = (n) => slBone(P, s + n), up = b('UpLeg'), fore = b('Leg'), foot = b('Foot'); return up && fore && foot ? { up, fore, foot, sUp: new THREE.Quaternion(), sFore: new THREE.Quaternion(), sFoot: new THREE.Quaternion(), wq: new THREE.Quaternion(), hip: new THREE.Vector3(), own: new THREE.Vector3(), to: new THREE.Vector3(), tilt: 0, toe: b('ToeBase') || foot.children[0] || null, tip: (b('ToeBase') || foot.children[0] || { position: _ftU }).position.clone().normalize() } : null; }) }); if (F.R.some(r => !r) || !F.hips) return null;
++      const read = () => { P.group.updateWorldMatrix(true, true); return F.R.map(r => { r.foot.getWorldPosition(_ftA); P.group.worldToLocal(_ftA); let d = 0.13; if (r.toe) { r.toe.getWorldPosition(_ftB); P.group.worldToLocal(_ftB); d = Math.max(0.08, Math.hypot(_ftB.x - _ftA.x, _ftB.z - _ftA.z)); } return [_ftA.x, _ftA.y, _ftA.z, d]; }); };
+       if (!F.S[rest]) { pose(P, rest, 0, true); F.S[rest] = read(); }
+       if (!F.T[take]) { const M = 24, X = []; for (let k = 0; k <= M; k++) { pose(P, take, G[0] + 2 * G[1] * k / M, true); X.push(read()); } const st = X[0][0][1] <= X[0][1][1] ? 0 : 1, pc = paceOf(P, take) * 2 * G[1];      // (`st`: the foot that stands as the other swings by it)
+         /* (each foot from the middle of its own time on the ground: the standing one from here, the other from half a stride on) */
+@@ -975,20 +975,38 @@
+       r.foot.getWorldPosition(_ftA); r.fore.getWorldPosition(_ftB); _ftB.subVectors(_ftA, _ftB).normalize(); _ftA.copy(r.tip).applyQuaternion(_ftQ); _ftE.set(-Math.cos(yw), 0, Math.sin(yw));      // down the shin, along the foot, across it
+       const along = _ftB.dot(_ftA) - _ftB.dot(_ftE) * _ftA.dot(_ftE), x = Math.atan2(_ftB.cross(_ftA).dot(_ftE), along), soft = 0.56, room = 0.28; if (x < soft) { _ftY.setFromAxisAngle(_ftE, (soft - x - room * Math.tanh((soft - x) / room)) * hold); _ftQ.premultiply(_ftY); }
+     }
++    /* A FOOT PASSES THE OTHER ON ITS OWN SIDE (25 Dec 2026, a blind judge of the endings, as he turns from the glass and walks: "the front shin swings across the other foot, so his legs cross"). A foot went from print to print in a straight line, and where the body had come round over the one that stands,
++       that line ran through the other leg: 33 passings of the night, up to 19 cm on the wrong side. As the two are level the one in the air goes round, as near as the take's own feet pass each other and never nearer than that or 7.5 cm, whichever is less */
++    function passWide(X, ry, hold) {
++      const a = X[0].r, b = X[1].r, c = Math.cos(ry), s = Math.sin(ry), dx = a.to.x - b.to.x, dz = a.to.z - b.to.z, along = Math.abs(dx * s + dz * c), own = (a.own.x - b.own.x) * c - (a.own.z - b.own.z) * s, n = (Math.max(0.045, Math.min(0.075, own)) - (dx * c - dz * s)) / 0.014, d = 0.014 * (n > 30 ? n : Math.log(1 + Math.exp(n))) * (1 - smo(c01((along - 0.10) / 0.16))) * hold;
++      if (d > 1e-4) X.forEach(({ r, q }, i) => { const k = smo(c01(8 * q * (1 - q))) * (i ? -d : d); r.to.x += c * k; r.to.z -= s * k; });
++    }
++    /* THE LEG THAT STANDS IS AS LONG AS A STANDING LEG (the same judge: "both knees bent, leaning back, as if about to sit or held up by the collar"). In the middle of a stride the hips ride lower than a standing body's and the foot behind is up on its toes, because the feet are half a metre apart; in the
++       first and the last step of a walk they are still, or already, under the body, and the legs folded to fit: both knees at 43 to 59 degrees for a fifth of a second, at the beginning and the end of nearly every walk of the night. So, as far as the feet are somewhere else than the take would have them, the
++       heel of the one on the floor goes down (its ball where it was) and the hips are carried as high as a leg bent by 14 degrees carries them over the foot that bears them, going from the one to the other as the weight does; never so far that a foot would leave its print. Nothing in the middle of a walk */
++    function legLong(P, F, X, S, hold) {
++      const y0 = P.group.position.y; let up = 0, g = 0, most = 1; X.forEach(({ r, q }, i) => { const [A, C] = r.L, len = (f) => Math.sqrt(A * A + C * C + 2 * A * C * Math.cos(f)), dh = (r.hip.x - r.to.x) ** 2 + (r.hip.z - r.to.z) ** 2, on = 1 - smo(c01(q * (1 - q) * 11)), far = smo(c01(Math.hypot(r.to.x - r.own.x, r.to.z - r.own.z) / 0.07)) * hold, flat = y0 + S[i][1], reach = (l) => Math.sqrt(Math.max(0, l * l - dh)) - r.hip.y;
++        const a = on * far * Math.min(Math.max(0, r.to.y - flat), Math.max(0, r.to.y + reach(Math.max(r.hip.distanceTo(r.own), len(0.244))))); r.to.y -= a; r.tilt = a > 1e-4 ? Math.asin(Math.min(0.6, a / S[i][3])) : 0;
++        const b = (1 - 4 * q * (1 - q)) ** 2 + 0.02; up += b * far * Math.max(0, flat + reach(len(0.244))); g += b; most = Math.min(most, r.to.y + reach(len(0.07)) + (1 - on) * 0.5); });
++      up = Math.max(0, Math.min(0.055 * Math.tanh(up / g / 0.055), most)); if (!(up > 2e-4)) return;
++      F.hs.copy(F.hips.position); F.hu = true; F.hips.parent.getWorldQuaternion(_wtP); F.hips.parent.getWorldScale(_wtS); F.hips.position.add(_wtA.set(0, up, 0).applyQuaternion(_wtP.invert()).divide(_wtS)); P.group.updateWorldMatrix(true, true);
++    }
+     function feetLay(P, W, t, rest) {
+       const G = W.G, F = P.ft, T = F.T[W.take], S = F.S[rest], N = W.N, kap = (u) => (W.step(u).ph - G[0]) / G[1] + W.n0, K = kap(t), hold = smo(c01((t - W.tb) / 0.2)) * Math.max(smo(c01((W.te - t) / 0.2)), smo(c01(W.step(t).w / 0.12))); if (!(hold > 0) || !(N > 0)) return;      // (the last step of a turn: held to its print until the walk has gone out of the pose; let go a fifth of a second before the end, the foot went on with the stride, 6 cm past where it stands, and was pulled back: 25 Dec 2026)
+       const when = (k) => { if (k <= 0) return W.tb; if (k >= N) return W.te; let a = W.tb, b = W.te; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (kap(m) < k) a = m; else b = m; } return (a + b) / 2; };
+       const print = (i, k) => { const u = when(k), B = W.at(u), w = k <= 0 || k >= N ? 0 : c01(W.step(u).w), x = lp(S[i][0], T.off[i][0], w), z = lp(S[i][2], T.off[i][1], w), c = Math.cos(B.ry), s = Math.sin(B.ry); return [B.x + x * c + z * s, B.z - x * s + z * c, B.ry]; };
+       const Q = (i, s) => { const q = T.q[i], x = c01(s) * (q.length - 1), j = Math.min(q.length - 2, Math.floor(x)); return q[j] + (q[j + 1] - q[j]) * (x - j); };
+       P.group.updateWorldMatrix(true, true); const B = W.at(t), w = W.step(t).w;
+-      for (const i of [0, 1]) { const r = F.R[i], par = (W.n0 + (i === T.st ? 0 : 1)) % 2, a = Math.floor((K - par) / 2) * 2 + par, b = a + 2, first = a < 0, last = b > N; let q = Q(i, (K - a) / 2);
+-        /* (the first step goes from where the foot stands, the last comes in beside the other: each half as long as a whole one, begun and ended softly; the first and the last foot leave only when the other has the weight: a quarter of a second after the body begins to go) */
+-        if (first && last) q = smo(c01(K / N)); else if (first) q = smo(c01((K - 0.2) / 0.55)); else if (last) q = smo(c01(((K - a) / Math.max(0.3, N - a) - 0.4) / 0.58)); q = c01(q);
++      const X = [0, 1].map(i => { const r = F.R[i], par = (W.n0 + (i === T.st ? 0 : 1)) % 2, a = Math.floor((K - par) / 2) * 2 + par, b = a + 2, first = a < 0, last = b > N; let q = Q(i, (K - a) / 2);
++        /* (the first step goes from where the foot stands, the last comes in beside the other: each half as long as a whole one, begun and ended softly; the first and the last foot leave only when the other has the weight: a quarter of a second after the body begins to go; and the first is down before the other leaves the floor: 25 Dec 2026, both were in the air for a fourteenth of a second) */
++        if (first && last) q = smo(c01(K / N)); else if (first) q = smo(c01((K - 0.17) / 0.46)); else if (last) q = smo(c01(((K - a) / Math.max(0.3, N - a) - 0.4) / 0.58)); q = c01(q);
+         const p0 = print(i, first ? 0 : a), p1 = print(i, last ? N : b), far = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), go = lp(q, smo(q), 1 - w), yw = p0[2] + angTo(p0[2], p1[2]) * go;      // (`go`: where the steps are small, a turn, a start, a stop, a foot is off the floor before it travels)
+-        r.sUp.copy(r.up.quaternion); r.sFore.copy(r.fore.quaternion); r.sFoot.copy(r.foot.quaternion); r.foot.getWorldPosition(_ftA); r.foot.getWorldQuaternion(_ftQ);
+-        _ftB.set(lp(_ftA.x, lp(p0[0], p1[0], go), hold), _ftA.y + (0.03 + 0.03 * Math.min(1, far / 0.3)) * 4 * q * (1 - q) * Math.max(1 - w, first || last ? 0.8 : 0) * Math.min(1, far / 0.06), lp(_ftA.z, lp(p0[1], p1[1], go), hold));
++        r.sUp.copy(r.up.quaternion); r.sFore.copy(r.fore.quaternion); r.sFoot.copy(r.foot.quaternion); r.up.getWorldPosition(r.hip); r.foot.getWorldPosition(r.own); r.foot.getWorldQuaternion(r.wq); if (!r.L) { r.fore.getWorldPosition(_ftA); r.L = [r.hip.distanceTo(_ftA), _ftA.distanceTo(r.own)]; }
++        r.to.set(lp(r.own.x, lp(p0[0], p1[0], go), hold), r.own.y + (0.03 + 0.03 * Math.min(1, far / 0.3)) * 4 * q * (1 - q) * Math.max(1 - w, first || last ? 0.8 : 0) * Math.min(1, far / 0.06), lp(r.own.z, lp(p0[1], p1[1], go), hold)); return { r, q, yw }; });
++      passWide(X, B.ry, hold); legLong(P, F, X, S, hold);
++      for (const { r, yw } of X) { _ftB.copy(r.to); _ftQ.copy(r.wq);
+         r.fore.getWorldPosition(_ftA); _ftA.x += Math.sin(B.ry) * 0.6; _ftA.z += Math.cos(B.ry) * 0.6; armTo({ up: r.up, fore: r.fore, hand: r.foot }, _ftB, _ftA);
+-        _ftY.setFromAxisAngle(_ftU, angTo(B.ry, yw) * hold); _ftQ.premultiply(_ftY); ankleHeld(r, yw, hold); r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_ftQ)); r.foot.updateWorldMatrix(false, true); }
++        _ftY.setFromAxisAngle(_ftU, angTo(B.ry, yw) * hold); _ftQ.premultiply(_ftY); if (r.tilt) { _ftE.set(-Math.cos(yw), 0, Math.sin(yw)); _ftQ.premultiply(_ftY.setFromAxisAngle(_ftE, r.tilt)); } ankleHeld(r, yw, hold); r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_ftQ)); r.foot.updateWorldMatrix(false, true); }
+       F.on = true;
+     }
+     /* EVERY FOOTFALL HEARD AS IT IS SEEN (R207, 24 Dec 2026). Her steps were one recording of a hurried walk, 171 steps a minute, laid under walks of 98 to 149, twice a walk or not at all: the feet heard went nearly twice as fast as the feet seen, and
+@@ -1009,7 +1027,7 @@
+     function walkHeard(P, W, t) {
+       const G = W.G, T = P.ft && P.ft.T[W.take]; if (!T || !(W.N > 0)) return; const s = W.step(t), K = (s.ph - G[0]) / G[1] + W.n0, p = heardAt(P, W.tb * 100 + W.N, t, K); if (p === null) return;
+       for (const i of [0, 1]) for (let b = (W.n0 + (i === T.st ? 0 : 1)) % 2; b < W.N + 2; b += 2) { const a = b - 2, first = a < 0, last = b > W.N; if (b <= 0 || (last && a >= W.N)) continue;
+-        const k = first && last ? 0.9 * W.N : first ? 0.695 : last ? a + 0.92 * (W.N - a) : a + 2 * (T.land[i] > 0 ? T.land[i] : 0.74); if (k > p && k <= K) STEPV.due.push([P, k, W.turn || k < W.n0 || k > W.nw ? 0.55 : (0.65 + 0.35 * c01(s.w)) * (/Hurry|Flee/.test(W.take) ? 1.2 : 1)]); }
++        const k = first && last ? 0.9 * W.N : first ? 0.584 : last ? a + 0.92 * (W.N - a) : a + 2 * (T.land[i] > 0 ? T.land[i] : 0.74); if (k > p && k <= K) STEPV.due.push([P, k, W.turn || k < W.n0 || k > W.nw ? 0.55 : (0.65 + 0.35 * c01(s.w)) * (/Hurry|Flee/.test(W.take) ? 1.2 : 1)]); }
+     }
+     /* sounded when the picture is whole (a film's frame, last of all): from where the lens has come to rest, and only for someone who is still in the scene (a film may pose a body and then take it away, behind a shut door) */
+     function stepsSound() { for (const [P, k, share] of STEPV.due.splice(0)) if (P.group.visible && !P.hidden) footFall(P, k, share); }

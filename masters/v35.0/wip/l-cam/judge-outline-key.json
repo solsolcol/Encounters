@@ -1,0 +1,22 @@
+{
+ "01": {
+  "moment": "49b-5p-C",
+  "new": "Y"
+ },
+ "02": {
+  "moment": "41-5p-B",
+  "new": "X"
+ },
+ "03": {
+  "moment": "42-5p-knock",
+  "new": "Y"
+ },
+ "04": {
+  "moment": "44-5d-B",
+  "new": "X"
+ },
+ "05": {
+  "moment": "40-5p-open",
+  "new": "Y"
+ }
+}

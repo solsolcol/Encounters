@@ -1,0 +1,446 @@
+{
+ "chapter": "e5c4",
+ "frame": "phone",
+ "asset": "e5c4.eabb9a6252.js",
+ "sha1": "d14c86829ab34cbc7a4bee438ec911f905992d67",
+ "at": "2026-12-25T07:26:59.258Z",
+ "films": {
+  "open": {
+   "secs": 86.7,
+   "frames": 2602,
+   "read": {
+    "ryan": 1748,
+    "jason": 1848,
+    "lily": 1247,
+    "desmond": 578,
+    "benny": 328,
+    "rose": 855,
+    "meiling": 1327,
+    "ravi": 212
+   },
+   "faults": []
+  },
+  "fence": {
+   "secs": 65.9,
+   "frames": 1977,
+   "read": {
+    "ryan": 1299,
+    "jason": 1034,
+    "lily": 1110,
+    "desmond": 824,
+    "benny": 529,
+    "rose": 938,
+    "meiling": 1016,
+    "ravi": 921,
+    "mala": 283
+   },
+   "faults": []
+  },
+  "turn": {
+   "secs": 17.1,
+   "frames": 513,
+   "read": {
+    "ryan": 459,
+    "jason": 12,
+    "lily": 13,
+    "desmond": 19,
+    "benny": 12,
+    "rose": 16,
+    "meiling": 12,
+    "ravi": 18,
+    "mala": 17
+   },
+   "faults": []
+  },
+  "endA": {
+   "secs": 142.4,
+   "frames": 4272,
+   "read": {
+    "ryan": 2416,
+    "jason": 1097,
+    "lily": 1917,
+    "desmond": 1021,
+    "benny": 1109,
+    "rose": 1152,
+    "meiling": 1115,
+    "ravi": 1132,
+    "mala": 1152
+   },
+   "faults": []
+  },
+  "endB": {
+   "secs": 108.6,
+   "frames": 3259,
+   "read": {
+    "ryan": 2550,
+    "jason": 352,
+    "lily": 1244,
+    "desmond": 298,
+    "benny": 356,
+    "rose": 915,
+    "meiling": 344,
+    "ravi": 424,
+    "mala": 297
+   },
+   "faults": []
+  },
+  "endC": {
+   "secs": 120.8,
+   "frames": 3625,
+   "read": {
+    "ryan": 2184,
+    "jason": 744,
+    "lily": 1155,
+    "desmond": 747,
+    "benny": 743,
+    "rose": 747,
+    "meiling": 743,
+    "ravi": 747,
+    "mala": 747
+   },
+   "faults": []
+  },
+  "endD": {
+   "secs": 96.3,
+   "frames": 2888,
+   "read": {
+    "ryan": 1566,
+    "jason": 769,
+    "lily": 1138,
+    "desmond": 562,
+    "benny": 916,
+    "rose": 954,
+    "meiling": 907,
+    "ravi": 618,
+    "mala": 816
+   },
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "jason",
+     "t0": 20.73,
+     "t1": 20.73,
+     "n": 1,
+     "worst": 55.79,
+     "note": "handL",
+     "seen": 0,
+     "take": "Long_Breathe_and_Look_Around"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "jason",
+     "t0": 20.67,
+     "t1": 20.77,
+     "n": 2,
+     "worst": 82.17,
+     "note": "footL",
+     "seen": 0,
+     "take": "Long_Breathe_and_Look_Around"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "lily",
+     "t0": 20.43,
+     "t1": 20.47,
+     "n": 2,
+     "worst": 68.15,
+     "note": "handR",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "lily",
+     "t0": 20.4,
+     "t1": 20.4,
+     "n": 1,
+     "worst": 83.21,
+     "note": "footL",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "desmond",
+     "t0": 20.9,
+     "t1": 20.93,
+     "n": 2,
+     "worst": 54.6,
+     "note": "handL",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "benny",
+     "t0": 25,
+     "t1": 25.07,
+     "n": 3,
+     "worst": 28.79,
+     "note": "head",
+     "seen": 3,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "benny",
+     "t0": 25.53,
+     "t1": 25.83,
+     "n": 6,
+     "worst": 24.61,
+     "note": "head",
+     "seen": 6,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "benny",
+     "t0": 25,
+     "t1": 25.83,
+     "n": 10,
+     "worst": 30.49,
+     "note": "hips",
+     "seen": 10,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "benny",
+     "t0": 25.77,
+     "t1": 25.77,
+     "n": 1,
+     "worst": 93.41,
+     "note": "handL",
+     "seen": 1,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "benny",
+     "t0": 25.47,
+     "t1": 25.77,
+     "n": 3,
+     "worst": 78.32,
+     "note": "handR",
+     "seen": 3,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "rose",
+     "t0": 20.23,
+     "t1": 20.33,
+     "n": 4,
+     "worst": 66.6,
+     "note": "handL",
+     "seen": 4,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "rose",
+     "t0": 20.23,
+     "t1": 20.27,
+     "n": 2,
+     "worst": 51.83,
+     "note": "handR",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "meiling",
+     "t0": 20.57,
+     "t1": 20.6,
+     "n": 2,
+     "worst": 16.43,
+     "note": "head",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "meiling",
+     "t0": 20.53,
+     "t1": 20.57,
+     "n": 2,
+     "worst": 66.77,
+     "note": "handL",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "meiling",
+     "t0": 20.5,
+     "t1": 20.5,
+     "n": 1,
+     "worst": 81.01,
+     "note": "footR",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "mala",
+     "t0": 20.7,
+     "t1": 20.7,
+     "n": 1,
+     "worst": 93.24,
+     "note": "footL",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "jason",
+     "t0": 20.63,
+     "t1": 21.07,
+     "n": 12,
+     "worst": 371.3,
+     "note": "",
+     "seen": 0,
+     "take": "Long_Breathe_and_Look_Around"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "lily",
+     "t0": 20.3,
+     "t1": 20.73,
+     "n": 12,
+     "worst": 372.31,
+     "note": "",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "desmond",
+     "t0": 20.77,
+     "t1": 21.2,
+     "n": 12,
+     "worst": 367.37,
+     "note": "",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "benny",
+     "t0": 20.43,
+     "t1": 20.87,
+     "n": 12,
+     "worst": 409.6,
+     "note": "",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "rose",
+     "t0": 20.2,
+     "t1": 20.63,
+     "n": 12,
+     "worst": 409.6,
+     "note": "",
+     "seen": 12,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "meiling",
+     "t0": 20.37,
+     "t1": 20.8,
+     "n": 12,
+     "worst": 367.37,
+     "note": "",
+     "seen": 0,
+     "take": "Hands_Pockets"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "ravi",
+     "t0": 20.7,
+     "t1": 21.13,
+     "n": 12,
+     "worst": 371.6,
+     "note": "",
+     "seen": 12,
+     "take": "Idle_3"
+    },
+    {
+     "state": "meant",
+     "kind": "spin",
+     "who": "mala",
+     "t0": 20.6,
+     "t1": 21.03,
+     "n": 12,
+     "worst": 371.58,
+     "note": "",
+     "seen": 12,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endAhold": {
+   "secs": 10,
+   "frames": 300,
+   "read": {
+    "ryan": 31,
+    "jason": 235,
+    "lily": 236,
+    "desmond": 237,
+    "benny": 235,
+    "rose": 237,
+    "meiling": 235,
+    "ravi": 237,
+    "mala": 237
+   },
+   "faults": []
+  },
+  "endAtap": {
+   "secs": 21,
+   "frames": 630,
+   "read": {
+    "ryan": 43,
+    "jason": 419,
+    "lily": 423,
+    "desmond": 447,
+    "benny": 406,
+    "rose": 447,
+    "meiling": 408,
+    "ravi": 447,
+    "mala": 447
+   },
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 24,
+ "dnf": 0,
+ "errors": 0
+}

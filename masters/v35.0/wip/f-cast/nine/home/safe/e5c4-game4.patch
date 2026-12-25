@@ -1,0 +1,466 @@
+diff --git a/build.py b/build.py
+index 4bf80ada..d6c3240f 100644
+--- a/build.py
++++ b/build.py
+@@ -1106,18 +1106,22 @@ ASSETS = {
+     # e5c4 (people): people
+     'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands); Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes
+     'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Kneel_Stand (16 Dec 2026, R86's pictures: in ending D he called to Uncle Benny facing the empty road): Meshy's own Kneel_on_One_Knee_and_Stand (library 365) on his own rig, 3 credits: its rising played back to the knee, then held
+-    'p54ryanh':     ('assets/p54ryanh.glb', True, False),     # Ryan's FULL body (the generator's own model on his rig, every triangle, 300,000): drawn within 2.2 m and in close shots (v26.5), bound at run time to the near body's bones; no takes of its own
+-    'p54jasonh':    ('assets/p54jasonh.glb', True, False),     # Jason's FULL body, the same way (300,000)
+     'p54benny':     ('assets/p54benny.glb', True, False),     # Uncle Benny, in his sixties, maroon polo, khaki shorts, rubber slippers (NEW, CP3.5, his R56: the stand-in walked barefoot): his NEAR body, Meshy's remesh at 40,000 on his own 24-joint rig, his takes Meshy's own; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Fall_Down (16 Dec 2026, R86's pictures: in ending D he had vanished on the frame he fell): Meshy's own falling_down (library 366) on his own rig, 3 credits, played as it comes and held where it leaves him on the ground
+     'p54rose':      ('assets/p54rose.glb', True, False),     # Auntie Rose, in her sixties, short dark curls, pink flowered blouse, black trousers, slip-on sandals (NEW, CP3.5, his R56: the stand-in was a young office woman): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes
+     'p54meiling':   ('assets/p54meiling.glb', True, False),     # Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes
+-    'p54bennyh':    ('assets/p54bennyh.glb', True, False),     # Uncle Benny's FULL body (300,000), drawn within 2.2 m and in close shots (v26.5)
+-    'p54roseh':     ('assets/p54roseh.glb', True, False),     # Auntie Rose's FULL body (300,000), the same way
+-    'p54meilingh':  ('assets/p54meilingh.glb', True, False),     # Mei Ling's FULL body (300,000), the same way
+     'p54lily':      ('assets/p54lily.glb', True, False),     # Auntie Lily of episode 5 chapter 3 (p53lily, her NEAR body and takes, unchanged there) with one take more for this chapter: Relax_Stand, a relaxed stand made by Meshy's text-to-motion (relaxstand, 10 credits once) and laid on her own rig by Meshy (3 credits): build 79's opening had her and the nine standing with their arms held out like mannequins. Her full body stays p53lilyh; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86): the run that came free with a NEW rig of the same model (its own expired at Meshy), moved onto these bones in world space by tools/rigmove.mjs and measured against Meshy's own on the body (tools/probes/rigmovecheck.mjs)
+     'p54desmond':   ('assets/p54desmond.glb', True, False),     # Desmond of episode 5 chapter 3 (p53desmond, unchanged there) with the same Relax_Stand on his own rig (3 credits); his full body stays p53desmondh; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86): the run that came free with a NEW rig of the same model (its own expired at Meshy), moved onto these bones in world space by tools/rigmove.mjs and measured against Meshy's own on the body (tools/probes/rigmovecheck.mjs)
+     'p54ravi':      ('assets/p54ravi.glb', True, False),     # Ravi of episode 4 chapter 4 (p4ravi, his NEAR body and takes, unchanged there) with one take more for this chapter: Running (16 Dec 2026, R81 and R86), the run that came free with a new rig of his own model (his rig of 17 Nov expired at Meshy; his original fetched from claude/model-sources, sha256 checked), moved onto his bones in world space by tools/rigmove.mjs; his full and middle bodies stay p4ravih and p4ravim, bound to these bones by name
+     'p54mala':      ('assets/p54mala.glb', True, False),     # Mala of episode 4 chapter 4 (p4mala, unchanged there) with the same: Running, moved onto her bones from a new rig of her own model by tools/rigmove.mjs; her full and middle bodies stay p4malah and p4malam
++    'p54ryanhf':    ('assets/p54ryanhf.glb', True, False),     # Ryan's FULL body with a face that moves (v35.0, 24 Dec 2026): p54ryanh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ryan); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p54jasonhf':   ('assets/p54jasonhf.glb', True, False),     # Jason's FULL body with a face that moves (v35.0, 24 Dec 2026): p54jasonh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh jason); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p53lilyhf':    ('assets/p53lilyhf.glb', True, False),     # Auntie Lily (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53lilyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh lily); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p53desmondhf': ('assets/p53desmondhf.glb', True, False),     # Desmond (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53desmondh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh desmond); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p54bennyhf':   ('assets/p54bennyhf.glb', True, False),     # Uncle Benny's FULL body with a face that moves (v35.0, 24 Dec 2026): p54bennyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh benny); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p54rosehf':    ('assets/p54rosehf.glb', True, False),     # Auntie Rose's FULL body with a face that moves (v35.0, 24 Dec 2026): p54roseh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh rose); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p54meilinghf': ('assets/p54meilinghf.glb', True, False),     # Mei Ling's FULL body with a face that moves (v35.0, 24 Dec 2026): p54meilingh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh meiling); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p4ravihf':     ('assets/p4ravihf.glb', True, False),     # Ravi (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4ravih.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ravi); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
++    'p4malahf':     ('assets/p4malahf.glb', True, False),     # Mala (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4malah.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh mala); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)
+     # e5c4 (people): the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)
+     'p54gpontianak':('assets/p54gpontianak.glb', True, False),     # the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw
+     'p54gredlady':  ('assets/p54gredlady.glb', True, False),     # the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp
+@@ -1427,11 +1431,12 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
+            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
+            # <<< e5c3 keys <<<
+            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
+-           'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh',
+-           'p54roseh', 'p54meilingh', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala', 'p54gpontianak', 'p54gredlady',
+-           'p54gsoldier', 'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd',
+-           'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong',
+-           'w54sky', 'w54tree', 'w54treefar', 'w54bush',
++           'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
++           'p54ryanhf', 'p54jasonhf', 'p53lilyhf', 'p53desmondhf', 'p54bennyhf', 'p54rosehf', 'p54meilinghf',
++           'p4ravihf', 'p4malahf', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar',
++           'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname',
++           'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar',
++           'w54bush',
+            # <<< e5c4 keys <<<
+            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
+            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 0967ef42..6e6f3aa9 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -1 +1,96 @@
+-{}
++{
++ "e5c4": [
++  {
++   "what": "file gone: p4malah (p4malah.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4malahhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p4ravih (p4ravih.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p53desmondh (p53desmondh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p53lilyh (p53lilyh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p54bennyh (p54bennyh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54bennyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p54jasonh (p54jasonh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54jasonhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p54meilingh (p54meilingh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54meilinghhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p54roseh (p54roseh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54rosehhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "file gone: p54ryanh (p54ryanh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54ryanhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "table shorter: CAST_REUSE: gone: p4malah, p4ravih",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone from the code: \"Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)\"",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone from the code: \"Desmond's full body, drawn within 2.2 m and in close shots (v26.5)\"",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.2: \"p54ryanh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54ryanhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.36: \"p53desmondh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.37: \"p53lilyh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.39: \"p4ravih\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.3: \"p54jasonh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54jasonhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.41: \"p4malah\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4malahhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.7: \"p54bennyh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54bennyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.8: \"p54roseh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54rosehhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: assets.9: \"p54meilingh\"*",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54meilinghhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: reuseInEpisode.p53desmondh: \"Desmond's full body, drawn within 2.2 m and in close shots (v26.5)\"",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  },
++  {
++   "what": "word gone: reuseInEpisode.p53lilyh: \"Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)\"",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
++  }
++ ]
++}
+diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
+index 398889df..f6d325db 100644
+--- a/masters/v32.0/assemble.py
++++ b/masters/v32.0/assemble.py
+@@ -68,6 +68,10 @@ COPY_FROM = {
+ 
+ # (old, new): each `old` must occur exactly once in the assembled text
+ EDITS = [
++    # (v35.0, R238) a fuller body's pieces are bound afresh to the lighter one's bones: their movements keep their names, and what the file says of the head (its lips' measures, whether its teeth are real) goes with
++    # them, as in the finale (masters/v33.0/assemble.py); a body with no movements of its own is bound exactly as before
++    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
++     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
+     # (the people machinery copied from chapter 1) a body drawn without mipmaps: this chapter's own (p54...), chapter 3's (p53: Desmond and Auntie Lily), chapter 1's,
+     # and its stand-ins' as their own chapters drew them (p5 of episode 4 chapter 5, p4 of chapter 4)
+     ("const NOMIP = /^p(51|5|4)/;", "const NOMIP = /^p(54|53|51|5|4)/;"),
+diff --git a/masters/v32.0/keys.py b/masters/v32.0/keys.py
+index 84a6a211..9f6d3b02 100644
+--- a/masters/v32.0/keys.py
++++ b/masters/v32.0/keys.py
+@@ -25,7 +25,7 @@ import json, os, re, sys
+ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ G = []   # (group comment, [(key, file, note)])
+-KEY_SHAPE = re.compile(r'^(p54|w54|u54|fx54)[a-z0-9_]*$')   # p54 a person, w54 a thing, fx54 an effect's pictures (the tracker's 3)
++KEY_SHAPE = re.compile(r'^((p54|w54|u54|fx54)[a-z0-9_]*|p5?[34][a-z]+hf)$')   # p54 a person, w54 a thing, fx54 an effect's pictures (the tracker's 3)
+ 
+ 
+ def group(title, rows): G.append((title, rows))
+diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
+index 94be639e..d96d6941 100644
+--- a/masters/v32.0/parts/a_head.js
++++ b/masters/v32.0/parts/a_head.js
+@@ -187,16 +187,15 @@
+ 
+     assets: [
+       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
+-      'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh', 'p54roseh',
+-      'p54meilingh', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
+-      'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
+-      'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
+-      'w54treefar', 'w54bush',
++      'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
++      'p54ryanhf', 'p54jasonhf', 'p53lilyhf', 'p53desmondhf', 'p54bennyhf', 'p54rosehf', 'p54meilinghf', 'p4ravihf',
++      'p4malahf', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar', 'w54rainfar', 'w54angfar',
++      'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view',
++      'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree', 'w54treefar', 'w54bush',
+       /* <<< this chapter's own keys <<< */
+       /* Desmond and Auntie Lily: the last chapter's two people, the same two here (declared in `reuseInEpisode`): their
+          full bodies as they are; their near bodies this chapter's own copies with one take more (p54desmond, p54lily:
+          people/keys.json, written between the markers above) */
+-      'p53desmondh', 'p53lilyh',
+       /* Ryan's torch, fallen at his feet under the tree (declared in `reuse`) */
+       'flashlight'
+     ],
+@@ -207,9 +206,9 @@
+        add theirs (WORLD_REUSE, CAST_REUSE) */
+     reuseInEpisode: {
+       p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\" (his near body here is p54desmond: that body with a relaxed stand laid on his own rig)",
+-      p53desmondh: "Desmond's full body, drawn within 2.2 m and in close shots (v26.5)",
++      p53desmondhf: "Desmond's full body with a face that moves (v35.0), drawn near and in close shots",
+       p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew (her near body here is p54lily: that body with a relaxed stand laid on her own rig)",
+-      p53lilyh: "Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)" },
++      p53lilyhf: "Auntie Lily's full body with a face that moves (v35.0), drawn near and in close shots" },
+     /* WHAT WEARS A ROLE UNTIL ITS OWN MODEL LANDS (c_cast.js and b_world.js add theirs: a reminder, each one a stand-in
+        that goes the day its model is in the build) */
+     placeholders: {},
+diff --git a/masters/v32.0/parts/a_roles.js b/masters/v32.0/parts/a_roles.js
+index df947d38..9bdee7ae 100644
+--- a/masters/v32.0/parts/a_roles.js
++++ b/masters/v32.0/parts/a_roles.js
+@@ -7,6 +7,8 @@
+      stand and his talk, presses both forearms up to 10 cm into his loose shirt (3 cm more than his arms stand in it at
+      rest), so he listens in his stand; Ryan's four standing takes stay within 2 cm of his rest. His sitting take sinks
+      the hands 11 to 12 cm into the thighs, as it did on every body of the last chapter: the stool is framed above them) */
++  /* (v35.0, 24 Dec 2026) EACH ONE'S FULL BODY IS THE SAME BODY WITH A FACE THAT MOVES: `<key>hf`, made from the file it takes the place of (masters/v32.0/people/heads.sh; R200: at rest the same person, not a point of
++     the paint changed). Who wears it when: c_zzface.js */
+   const ROLES = {
+     /* (Ryan's sit: Meshy's own Sit_and_Doze_Off on his rig, 15 Dec 2026: Chair_Sit_Idle_M held a hand up at his belly on the
+        stool, build 73's picture; a feverish man on a stool dozes) */
+@@ -22,30 +24,30 @@
+        with their arms down (Ryan in his Idle_4, Auntie Lily and Auntie Rose in Idle_3, as Ravi and Mala always have), and
+        Jason looks about him in his own Long_Breathe_and_Look_Around (the take he listens in, its arms within 2 cm of his own: people/RECORD.md). Each
+        one's arms in its take read again against its own body before this went live (tools/probes/e5c3arms.mjs RUN=lab)) */
+-    ryan:    { key: 'p54ryan', full: 'p54ryanh', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
++    ryan:    { key: 'p54ryan', full: 'p54ryanhf', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
+                standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
+                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
+-    jason:   { key: 'p54jason', full: 'p54jasonh', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
++    jason:   { key: 'p54jason', full: 'p54jasonhf', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
+                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
+                           why: "wears JASON until his own body lands (p54jason, CP3.3): Marcus of episode 5 chapter 1" } },
+-    lily:    { key: 'p54lily', full: 'p53lilyh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+-    desmond: { key: 'p54desmond', full: 'p53desmondh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
++    lily:    { key: 'p54lily', full: 'p53lilyhf', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
++    desmond: { key: 'p54desmond', full: 'p53desmondhf', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+     /* (15 Dec 2026, CP3.5, his R56: the three made new, each Meshy's model once with Meshy's own takes on its own rig; their
+        stand-ins (Mr Koh, Grace, Jun of other chapters) gone the day they landed. Each stand picked from four by how far the
+        arms hang from the body, people/RECORD.md §8) */
+-    benny:   { key: 'p54benny', full: 'p54bennyh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
+-    rose:    { key: 'p54rose', full: 'p54roseh', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+-    meiling: { key: 'p54meiling', full: 'p54meilingh', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
++    benny:   { key: 'p54benny', full: 'p54bennyhf', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true },
++    rose:    { key: 'p54rose', full: 'p54rosehf', rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
++    meiling: { key: 'p54meiling', full: 'p54meilinghf', rest: 'Hands_Pockets', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', meshy: true },
+     /* (R81/R86, 16 Dec 2026: Ravi's and Mala's NEAR bodies are this chapter's own copies of theirs, p54ravi and p54mala, each the
+        same file with one take more, Running (the light jog behind him, the run in ending D: tools/rigmove.mjs), so episode 4
+        chapter 4's files are not touched; their full and middle bodies are episode 4's, bound to these bones by name) */
+-    ravi:    { key: 'p54ravi', full: 'p4ravih', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
+-    mala:    { key: 'p54mala', full: 'p4malah', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
++    ravi:    { key: 'p54ravi', full: 'p4ravihf', mid: 'p4ravim', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x1e2533 },
++    mala:    { key: 'p54mala', full: 'p4malahf', mid: 'p4malam', rest: 'Idle_3', walk: 'Walking', talk: 'Stand_and_Chat', slippers: 0x4a2f24 }
+   };
+   /* what the cast takes from episodes 4 and 5, declared (v17.4), each with where the player has met it (v25.5) */
+   const CAST_REUSE = {
+-    p4ravih: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines. His full body, within 2.2 m (v26.5); his near body is this chapter's copy of his (p54ravi, his run added)", p4ravim: "Ravi's lighter body, far down the road",
+-    p4malah: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother. Her full body, within 2.2 m (v26.5); her near body is this chapter's copy of hers (p54mala, her run added)", p4malam: "Mala's lighter body, far down the road"
++    p4ravihf: "Ravi of episode 4 chapter 4 (met there as Amma's son, and nowhere else by name), on this outing as himself: the family of his first case walk with the group, at the back of the line, with no lines. His full body, within 2.2 m (v26.5); his near body is this chapter's copy of his (p54ravi, his run added)", p4ravim: "Ravi's lighter body, far down the road",
++    p4malahf: "Mala of episode 4 chapter 4 (met there as Amma's daughter, and nowhere else by name), on this outing as herself, beside her brother. Her full body, within 2.2 m (v26.5); her near body is this chapter's copy of hers (p54mala, her run added)", p4malam: "Mala's lighter body, far down the road"
+   };
+   const CAST_STANDINS = {};
+   const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
+diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
+index 242e78b6..5c675da5 100644
+--- a/masters/v32.0/parts/c_cast.js
++++ b/masters/v32.0/parts/c_cast.js
+@@ -141,7 +141,7 @@
+       for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
+            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
+-        { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
++        { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }
+         const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
+         if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); continue; }
+         let k = 0;
+@@ -211,8 +211,9 @@
+       if (place && st.at) { const A = stationAt(st.at); yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.05; }
+     }
+     function worldFrame(wdt, st) {
+-      peopleTick(wdt, st !== 'cine');
+-      if (st !== 'cine') { peopleLevels(); lodTick(); }
++      faceBefore(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zzface.js)
++      if (st !== 'cine') { faceFour(); peopleLevels(); faceMid(); lodTick(); }
++      facePlay54(wdt, st);
+     }
+     function worldReset() { worldAt = null; worldRest(); worldPhase('in', false); }
+     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
+diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
+index b53459b2..a99fd9d9 100644
+--- a/masters/v32.0/parts/c_play.js
++++ b/masters/v32.0/parts/c_play.js
+@@ -69,7 +69,7 @@
+     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
+     const SPEAKER = { ry: () => cast.ryan, js: () => cast.jason, ly: () => cast.lily, ds: () => cast.desmond, bn: () => cast.benny, rs: () => cast.rose, ml: () => cast.meiling };
+     function speakerStarts(name) {
+-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
++      faceSay54(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+       const P = f(); if (!P || !P.ready || P.hidden) return;
+       if (P.talkTake && !walkerOf(P) && !P.stillTalk) talk(P, SECS[name] || 2.5);
+       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
+diff --git a/masters/v32.0/people/keys.json b/masters/v32.0/people/keys.json
+index a2c76c1b..b2cda23e 100644
+--- a/masters/v32.0/people/keys.json
++++ b/masters/v32.0/people/keys.json
+@@ -11,18 +11,6 @@
+   "file": "p54jason.glb",
+   "note": "Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Kneel_Stand (16 Dec 2026, R86's pictures: in ending D he called to Uncle Benny facing the empty road): Meshy's own Kneel_on_One_Knee_and_Stand (library 365) on his own rig, 3 credits: its rising played back to the knee, then held"
+  },
+- {
+-  "group": "people",
+-  "key": "p54ryanh",
+-  "file": "p54ryanh.glb",
+-  "note": "Ryan's FULL body (the generator's own model on his rig, every triangle, 300,000): drawn within 2.2 m and in close shots (v26.5), bound at run time to the near body's bones; no takes of its own"
+- },
+- {
+-  "group": "people",
+-  "key": "p54jasonh",
+-  "file": "p54jasonh.glb",
+-  "note": "Jason's FULL body, the same way (300,000)"
+- },
+  {
+   "group": "people",
+   "key": "p54benny",
+@@ -41,24 +29,6 @@
+   "file": "p54meiling.glb",
+   "note": "Mei Ling, in her thirties, hair tied back, olive T-shirt, jeans, white trainers (NEW, CP3.5): her NEAR body, the same way; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes"
+  },
+- {
+-  "group": "people",
+-  "key": "p54bennyh",
+-  "file": "p54bennyh.glb",
+-  "note": "Uncle Benny's FULL body (300,000), drawn within 2.2 m and in close shots (v26.5)"
+- },
+- {
+-  "group": "people",
+-  "key": "p54roseh",
+-  "file": "p54roseh.glb",
+-  "note": "Auntie Rose's FULL body (300,000), the same way"
+- },
+- {
+-  "group": "people",
+-  "key": "p54meilingh",
+-  "file": "p54meilingh.glb",
+-  "note": "Mei Ling's FULL body (300,000), the same way"
+- },
+  {
+   "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)",
+   "key": "p54gpontianak",
+@@ -106,5 +76,59 @@
+   "key": "p54mala",
+   "file": "p54mala.glb",
+   "note": "Mala of episode 4 chapter 4 (p4mala, unchanged there) with the same: Running, moved onto her bones from a new rig of her own model by tools/rigmove.mjs; her full and middle bodies stay p4malah and p4malam"
++ },
++ {
++  "group": "people",
++  "key": "p54ryanhf",
++  "file": "p54ryanhf.glb",
++  "note": "Ryan's FULL body with a face that moves (v35.0, 24 Dec 2026): p54ryanh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ryan); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p54jasonhf",
++  "file": "p54jasonhf.glb",
++  "note": "Jason's FULL body with a face that moves (v35.0, 24 Dec 2026): p54jasonh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh jason); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p53lilyhf",
++  "file": "p53lilyhf.glb",
++  "note": "Auntie Lily (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53lilyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh lily); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p53desmondhf",
++  "file": "p53desmondhf.glb",
++  "note": "Desmond (also of episode 5 chapter 3)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p53desmondh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh desmond); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p54bennyhf",
++  "file": "p54bennyhf.glb",
++  "note": "Uncle Benny's FULL body with a face that moves (v35.0, 24 Dec 2026): p54bennyh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh benny); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p54rosehf",
++  "file": "p54rosehf.glb",
++  "note": "Auntie Rose's FULL body with a face that moves (v35.0, 24 Dec 2026): p54roseh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh rose); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p54meilinghf",
++  "file": "p54meilinghf.glb",
++  "note": "Mei Ling's FULL body with a face that moves (v35.0, 24 Dec 2026): p54meilingh.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh meiling); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p4ravihf",
++  "file": "p4ravihf.glb",
++  "note": "Ravi (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4ravih.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ravi); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
++ },
++ {
++  "group": "people",
++  "key": "p4malahf",
++  "file": "p4malahf.glb",
++  "note": "Mala (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4malah.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh mala); bound at run time to the near body's bones; drawn near, at most four at once (c_zzface.js)"
+  }
+ ]
+diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
+index e8b77cca..8aca63e1 100644
+--- a/src/faces/cast.mjs
++++ b/src/faces/cast.mjs
+@@ -14,6 +14,7 @@
+        times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
+        skin: { of: { cheryl: S, .. }, sheet: (key) => texture | null, lights: [[direction, colour], ..] },   whose skin has its lines, its colour, its sheen (surface.mjs): each one's numbers as skinsheet.py prints them with the sheet's own key, `sheen`, `lines`; the
+                                                      chapter's own painted lights on a face, as its shader names them. None: every face's shader is what it was, letter for letter
++       mouth: { mm: (P, mesh) => millimetres in one unit of the head's file, lights, matte },   the light in a mouth comes in at the lips (surface.mjs skMouthHook) for a chapter that gives nobody a skin. None, and no skin: a mouth's inside is lit as the face is
+        glint: () => 0..1,                            how much light there is to stand in an eye, where the places lay none of their own on faces: join and light then
+      })
+      FC.dress(P, mesh, material)   the skin, the lashes or the mouth of a face made by the game's own recipe: { lids, lid, mouth, before(sh), after(sh), key }: what the material's onBeforeCompile lays, before and after the chapter's own light
+@@ -85,9 +86,9 @@ export function castOf(THREE, K) {
+     if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
+     /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
+     if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
+-    const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
++    const mq = mouth && (K.skin || K.mouth) ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mS = wm ? (K.skin && K.skin.of[wm]) || (K.mouth ? { mm: [K.mouth.mm(P, o)], at: [1, 0] } : null) : null, mL = (K.skin ? K.skin.lights : K.mouth && K.mouth.lights) || [], mo = mS ? P.skinMo || (P.skinMo = skMouthU(THREE, o, mS)) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs; and so has everybody of a chapter that gives none and says `mouth`)
+     const part = !lid && !mouth, face = part && !!fx;      // (the skin, the face's own piece and the rest of the body: no dark dots at the edges of its paint: skin.mjs edgeHook)
+-    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
++    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? K.skin ? 'mo' : 'mc' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, K.skin ? { lights: mL } : { lights: mL, matte: !!K.mouth.matte }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
+   }
+   /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
+   function join(P, made) {
+diff --git a/src/faces/surface.mjs b/src/faces/surface.mjs
+index a111c83a..822d46cf 100644
+--- a/src/faces/surface.mjs
++++ b/src/faces/surface.mjs
+@@ -101,7 +101,8 @@ export function skMouthU(THREE, mesh, S) {
+   for (let i = 0; i < n; i++) if (tooth(i)) z = Math.max(z, p.getZ(i)); for (let i = 0; i < n; i++) if (tooth(i) && p.getZ(i) > z - 5 / mm) { x += p.getX(i); k++; }
+   return { value: new THREE.Vector4(x / k, z, mm, 1) };
+ }
+-export function skMouthHook(sh, U, { lights = [] } = {}) {
++/* (`matte`: a chapter lit from every side, where the wet shine of the linings behind the teeth read as grey curtains: only what is pale keeps its shine, the teeth and a little of the tongue) */
++export function skMouthHook(sh, U, { lights = [], matte = false } = {}) {
+   const put = (s, a, b) => { if (!s.includes(a)) throw new Error('skMouthHook: no ' + a); return s.replace(a, b); }; sh.uniforms.uMoP = U;
+   sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;'), '#include <begin_vertex>', `#include <begin_vertex>
+ { float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
+@@ -113,7 +114,7 @@ export function skMouthHook(sh, U, { lights = [] } = {}) {
+ }`);
+   sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;\nfloat skWin(vec3 l) { float z = dot(l, normalize(vMoF)); return z < 0.03 ? 0.0 : 1.0 - smoothstep(13.0, 25.0, abs(vMoP.x + dot(l, normalize(vMoX)) / z * vMoP.y)); }'), '#include <emissivemap_fragment>', `float skMoL = vMoV;
+ ${lights.length ? `{ float wS = 0.0, wN = 0.0001, cL; ${lights.map(([d, c]) => `cL = dot(${c}, vec3(0.30, 0.55, 0.15)); wN += cL; wS += cL * skWin(${d});`).join(' ')} skMoL *= 0.08 + 0.92 * wS / wN; }
+-totalEmissiveRadiance += (diffuseColor.rgb * vec3(1.0, 0.80, 0.74) + vec3(0.085, 0.017, 0.013)) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= skMoL;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= skMoL; reflectedLight.indirectSpecular *= skMoL;');
++totalEmissiveRadiance += (diffuseColor.rgb * vec3(1.0, 0.80, 0.74) + vec3(0.085, 0.017, 0.013)) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= skMoL;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\n' + (matte ? 'skMoL *= smoothstep(0.05, 0.24, dot(vColor.rgb, vec3(0.3333))); ' : '') + 'reflectedLight.directSpecular *= skMoL; reflectedLight.indirectSpecular *= skMoL;');
+ }
+ export function skMouthSet(U, H) { let g = 0; for (let j = 1; j < 4; j++) { g += H.gap0[j]; for (let i = 0; i < H.n; i++) if (H.w[i]) g += H.w[i] * H.gap[i * 5 + j]; } U.value.w = 1 + Math.max(0, g / 6); }      // (half the mean of the three middle places' own openings)
+ /* THE COLOUR OF A MOMENT: every mood and every feeling a line lays (`tint`: [flush, pallor, red, wet], feelings.json), each coming over its own seconds and leaving slower: blood takes 2 to 6 s to rise in a face and longer to go, tears

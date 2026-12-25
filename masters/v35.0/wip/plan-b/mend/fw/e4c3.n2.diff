@@ -1,0 +1,182 @@
+--- e4c3.js
++++ e4c3.js
+@@ -5880,6 +5880,43 @@
+     /* (MYGRIP: each finger's two nearer joints bent so far round the bowl's curve, the end joint 0.7 of it: c_cast.js
+        curlFingers. MYARMS_SHOW: how far his hands must be on their way to the bowl before they are drawn) */
+     const MYGRIP = 0.45, MYARMS_SHOW = 0.15;
++    /* THE PALM'S OWN SKIN (v35.0, R240). The engine's hand is one flat colour, made to be seen from its back; seen from its palm, close, it was a glove. What a palm has is laid on this copy of it alone, in the hand's own measures (its bones as the file binds them, so it stays on the skin however the hand is
++       turned): the three lines and the folds at each finger's joints and the wrist, soft, dying away at their ends; the blood under the two mounds and the finger ends; a palm a little lighter and warmer than the back. Nothing of the file is touched, and no other chapter's hand */
++    function palmSkin(P, a, sm) {
++      const O = { line: 0.5, tone: [1.10, 1.015, 0.985] };
++      const hi = sm.skeleton.bones.indexOf(a.hand), inv = sm.skeleton.boneInverses[hi].clone().multiply(sm.bindMatrix), V = (b) => { const i = sm.skeleton.bones.indexOf(b); return new THREE.Vector3().setFromMatrixPosition(sm.skeleton.boneInverses[i].clone().invert()).applyMatrix4(sm.skeleton.boneInverses[hi]); };
++      const B = (n) => P.bone['RightHand' + n], mid = V(B('Middle1')), k = 0.111 / mid.length(), ac = new THREE.Vector3().crossVectors(a.fL, a.nL).normalize();
++      const M = new THREE.Matrix4().makeBasis(ac, a.nL.clone().normalize(), a.fL.clone().normalize()).transpose().multiply(inv); M.premultiply(new THREE.Matrix4().makeScale(k, k, k));
++      const J = (n) => { const v = V(B(n)); return [v.dot(ac) * k * 1000, v.dot(a.fL) * k * 1000]; };
++      /* 130 mm across (the thumb's side to the right), 240 mm along; four dots a millimetre */
++      const S = 4, X0 = -62, W = 130, Hh = 240, Z0 = -14, [c, x] = cnv(Hh * S), px = (u) => (u - X0) * S, pz = (v) => (Hh - (v - Z0)) * S;
++      c.width = W * S; x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
++      let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
++      /* the blood under it: the pads and the two mounds a little redder, the hollow paler */
++      const blot = (u, v, q, col, al) => { const g = x.createRadialGradient(px(u), pz(v), 0, px(u), pz(v), q * S); g.addColorStop(0, col.replace('A', al)); g.addColorStop(1, col.replace('A', 0)); x.fillStyle = g; x.fillRect(px(u) - q * S, pz(v) - q * S, 2 * q * S, 2 * q * S); };
++      blot(24, 38, 26, 'rgba(236,158,138,A)', 0.18); blot(-32, 40, 24, 'rgba(236,158,138,A)', 0.14); for (const n of ['Index', 'Middle', 'Ring', 'Pinky']) { const p1 = J(n + '1'), p3 = J(n + '3'); blot(p1[0], p1[1] - 2, 12, 'rgba(238,156,138,A)', 0.16); blot(p3[0] + (p3[0] - p1[0]) * 0.22, p3[1] + (p3[1] - p1[1]) * 0.22, 12, 'rgba(240,152,134,A)', 0.22); }
++      { const t2 = J('Thumb2'), t3 = J('Thumb3'); blot(t3[0] + (t3[0] - t2[0]) * 0.6, t3[1] + (t3[1] - t2[1]) * 0.6, 13, 'rgba(240,152,134,A)', 0.22); }
++      for (let i = 0; i < 420; i++) blot(X0 + r() * W, Z0 + r() * Hh, 2 + r() * 5, r() < 0.5 ? 'rgba(206,128,106,A)' : 'rgba(255,246,226,A)', 0.05 + r() * 0.05);
++      /* the lines: a soft fold and, in it, the thin dark of the crease, dying away at both ends. Each laid as a few shapes one in another, wide and faint to narrow and dark (a canvas blurs nothing in Safari) */
++      const curve = (Q, w, d) => { const pt = []; for (let i = 0; i + 3 < Q.length; i += 3) for (let k = i ? 1 : 0; k <= 14; k++) { const u = k / 14, v = 1 - u, c0 = v * v * v, c1 = 3 * v * v * u, c2 = 3 * v * u * u, c3 = u * u * u; pt.push([px(c0 * Q[i][0] + c1 * Q[i + 1][0] + c2 * Q[i + 2][0] + c3 * Q[i + 3][0]), pz(c0 * Q[i][1] + c1 * Q[i + 1][1] + c2 * Q[i + 2][1] + c3 * Q[i + 3][1])]); }
++        const n = pt.length - 1; for (const [lw, al] of [[6.4, 0.035], [4.6, 0.045], [3.2, 0.06], [2.2, 0.08], [1.4, 0.10], [0.85, 0.13], [0.5, 0.12]]) { const L = [], R2 = []; for (let i = 0; i <= n; i++) { const p = pt[Math.max(0, i - 1)], q = pt[Math.min(n, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, u = i / n, t = Math.pow(Math.min(1, u / 0.22, (1 - u) / 0.26), 0.7) * lw * w * S * 0.5; L.push([pt[i][0] - dy / l * t, pt[i][1] + dx / l * t]); R2.push([pt[i][0] + dy / l * t, pt[i][1] - dx / l * t]); }
++          x.fillStyle = 'rgba(122,58,40,' + (al * d * O.line).toFixed(3) + ')'; x.beginPath(); L.concat(R2.reverse()).forEach((q, i) => (i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); x.fill(); } };
++      curve([[37, 84], [20, 84], [5, 66], [3, 46], [2, 32], [6, 20], [12, 10]], 1.5, 1);                      // (life: round the thumb's mound)
++      curve([[36, 87], [18, 86], [-8, 76], [-33, 54]], 1.3, 0.9);   // (head)
++      curve([[-49, 76], [-30, 80], [-8, 88], [4, 97], [9, 101], [11, 105], [12, 109]], 1.4, 0.95);   // (heart)
++      curve([[-4, 22], [-7, 40], [-8, 56], [-6, 72]], 0.7, 0.45); curve([[-40, 28], [-34, 33], [-28, 36], [-22, 37]], 0.6, 0.35);
++      const across = (p, q, half, w, d, off = 0) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, cx = p[0] + ux * off, cz = p[1] + uz * off; curve([[cx - uz * half, cz + ux * half], [cx - uz * half * 0.4 - ux * 0.8, cz + ux * half * 0.4 - uz * 0.8], [cx + uz * half * 0.4 - ux * 0.8, cz - ux * half * 0.4 - uz * 0.8], [cx + uz * half, cz - ux * half]], w, d); };
++      for (const n of ['Index', 'Middle', 'Ring', 'Pinky']) { const p1 = J(n + '1'), p2 = J(n + '2'), p3 = J(n + '3'), h = n === 'Pinky' ? 6.5 : 8; across(p1, p2, h, 1.0, 0.6, 17); across(p2, p3, h, 1.1, 0.62, -1.2); across(p2, p3, h, 0.8, 0.42, 1.4); across(p3, [p3[0] * 2 - p2[0], p3[1] * 2 - p2[1]], h - 0.8, 1.0, 0.55); }
++      { const t2 = J('Thumb2'), t3 = J('Thumb3'); across(t2, t3, 9, 1.0, 0.52); across(t3, [t3[0] * 2 - t2[0], t3[1] * 2 - t2[1]], 9, 1.0, 0.6); }
++      curve([[-30, 2], [-12, 6], [10, 6], [28, 2]], 1.0, 0.6); curve([[-28, -4], [-12, -1], [10, -1], [26, -4]], 0.8, 0.45);
++      const T = tex(done(THREE, c, false)); T.anisotropy = 8;
++      const U = { uPalmM: { value: M }, uPalmT: { value: T }, uPalmC: { value: new THREE.Vector3(...O.tone) }, uPalmB: { value: new THREE.Vector4(X0 / 1000, Z0 / 1000, W / 1000, Hh / 1000) } };
++      for (const m of [].concat(sm.material)) { const was = m.onBeforeCompile; m.onBeforeCompile = function (sh, rr) { if (was) was.call(this, sh, rr); Object.assign(sh.uniforms, U);
++          const put = (s, at, add) => { if (!s.includes(at)) console.warn('e4c3: the palm\'s skin has no place in this shader', at); return s.replace(at, add); };
++          sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform mat4 uPalmM;\nvarying vec3 vPalm;\nvarying float vPalmN;'), '#include <begin_vertex>', '#include <begin_vertex>\nvPalm = (uPalmM * vec4(position, 1.0)).xyz; vPalmN = normalize(mat3(uPalmM) * normal).y;');
++          sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nuniform sampler2D uPalmT;\nuniform vec3 uPalmC;\nuniform vec4 uPalmB;\nvarying vec3 vPalm;\nvarying float vPalmN;'), '#include <color_fragment>', '#include <color_fragment>\n{ vec2 pq = (vPalm.xz - uPalmB.xy) / uPalmB.zw; float pk = smoothstep(-0.05, 0.45, vPalmN) * step(0.0, pq.x) * step(pq.x, 1.0) * step(0.0, pq.y) * step(pq.y, 1.0) * smoothstep(-0.010, 0.012, vPalm.z);\n  diffuseColor.rgb *= mix(vec3(1.0), texture2D(uPalmT, pq).rgb * uPalmC, pk); }'); };
++        m.customProgramCacheKey = () => 'palmSkin'; m.palmT = T; m.needsUpdate = true; }
++    }
+     function myArmsMake(api) {
+       if (MYARMS.made) return MYARMS.P; MYARMS.made = true;
+       const src = api && api.rightHand && api.rightHand(); if (!src) { console.warn('his arms: the hands model is not here'); return null; }
+@@ -5923,7 +5960,9 @@
+       const hm = new THREE.SpriteMaterial({ map: tex(makeGlow(THREE, cnv)), color: 0xfff7ea, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }); mats.push(hm);
+       for (let i = 0; i < 2; i++) { const sp = new THREE.Sprite(hm); sp.renderOrder = 998; sp.visible = false; world.add(sp); MYARMS.halos.push(sp); }
+       MYARMS.left = bone.upper_armL || null;                                  // (v26.12: shrunk away again while his right hand is open alone: myOpenHand)
+-      MYARMS.G = G; MYARMS.P = P; return P;
++      MYARMS.G = G; MYARMS.P = P;
++      { const As = armsOf(P); if (As && As.R) for (const sm of skins) if (sm.skeleton.bones.indexOf(As.R.hand) >= 0) palmSkin(P, As.R, sm); }
++      return P;
+     }
+     /* HIS GRIP, as his photograph 7 holds a bai sri up before the eyes: each palm on the bowl's lower body under its swell,
+        a little to his side of its middle (GRIP.round, in radians round from the side toward him), turned in to it; the
+@@ -5998,14 +6037,30 @@
+     const _ohP = new THREE.Vector3(), _ohQ = new THREE.Quaternion(), _ohF = new THREE.Vector3(), _ohN = new THREE.Vector3(), _ohA = new THREE.Vector3(),
+           _ohY = new THREE.Vector3(), _ohS = new THREE.Vector3(), _ohM = new THREE.Matrix4();
+     /* (where the palm is held, for his eyes too: they look at where it is held, never chase it as it comes up) */
+-    function openHandAt(eye, ya) {
++    function openHandAt(eye, ya, o = OPENHAND) {
+       const fx = -Math.sin(ya), fz = -Math.cos(ya), rx = Math.cos(ya), rz = -Math.sin(ya);
+-      return [eye[0] + fx * OPENHAND.fwd + rx * OPENHAND.right, eye[1] - OPENHAND.down, eye[2] + fz * OPENHAND.fwd + rz * OPENHAND.right];
++      return [eye[0] + fx * o.fwd + rx * o.right, eye[1] - o.down, eye[2] + fz * o.fwd + rz * o.right];
++    }
++    /* A HAND THAT LIES OPEN (v35.0, R240; his R20: straight, together, the thumb alongside). It was the engine's prayer hand curled: the first two fingers in a V, the last two seen end on as stumps, the thumb standing off. Laid now from the hand as the engine closes it, each finger by its own numbers, worked out on
++       this rig's own joints: turned in the palm's plane until the four lie side by side (radians toward the middle finger), each joint opened to a slight cup (the middle joints stood 45 degrees up out of the palm, they stand 20 to 30), the thumb brought in beside the first finger; and the fingers a
++       third thicker, which the model draws half as wide as a man's (this copy's own bones, put back as they were for the bowl's grip). Taken off by armsBack as every laid pose is */
++    const OPENFIN = [['Index', 0.18, [0.02, 0.02, 0]], ['Middle', 0, [-0.02, -0.24, -0.05]], ['Ring', -0.08, [0.05, -0.26, -0.05]], ['Pinky', -0.24, [0.10, -0.26, -0.05]]], OPENTH = [0.66, 0, 0.05], OPENWIDE = 1.3;
++    function openWide(P, w) { for (const F of OPENFIN) { const b = P.bone['RightHand' + F[0] + '1']; if (b) b.scale.set(w, 1, w); } MYARMS.wide = w !== 1; }
++    function openFingers(P) {
++      const As = armsOf(P), a = As && As.R; if (!a) return; if (MYARMS.wide) openWide(P, 1);
++      curlFingers(P, 'R', 0); if (!a.fing || !a.fing.length) return;                       // (every joint's own turn kept, for armsBack; none of them moved)
++      if (!a.openTh) a.openTh = [1, 2, 3].map(i => ({ b: P.bone['RightHandThumb' + i], q: new THREE.Quaternion(), i })).filter(F => F.b);
++      for (const F of a.openTh) F.q.copy(F.b.quaternion); a.fingRest = a.openTh;
++      a.hand.updateWorldMatrix(true, true); a.hand.getWorldQuaternion(_hq); _hf.copy(a.fL).applyQuaternion(_hq).normalize(); _hn.copy(a.nL).applyQuaternion(_hq).normalize(); _ha.crossVectors(_hf, _hn).normalize();
++      const turn = (b, ax, an) => { if (!b || !an) return; _hq.setFromAxisAngle(ax, an); b.parent.getWorldQuaternion(_hq2); b.quaternion.premultiply(_hq2).premultiply(_hq).premultiply(_hq2.invert()); };
++      for (const [nm, add, cu] of OPENFIN) { turn(P.bone['RightHand' + nm + '1'], _hn, add); for (let i = 1; i <= 3; i++) turn(P.bone['RightHand' + nm + i], _ha, cu[i - 1]); }
++      for (const F of a.openTh) turn(F.b, _hn, OPENTH[F.i - 1]);
++      openWide(P, OPENWIDE);
+     }
+     /* `myOpenHand(api, eye, ya, k)`: k 0 below the frame's foot (nothing drawn: his arms are then myArmsAt's), 1 held open
+        before him. Called after myArmsAt in the same frame, which has hidden his arms by then once the bowl is given */
+-    function myOpenHand(api, eye, ya, k) {
+-      if (!eye || !(k > 0.001)) { if (MYARMS.petal) MYARMS.petal.visible = false; return; }
++    function myOpenHand(api, eye, ya, k, o = OPENHAND) {
++      if (!eye || !(k > 0.001)) { if (MYARMS.petal) MYARMS.petal.visible = false; if (MYARMS.wide && MYARMS.P) openWide(MYARMS.P, 1); return; }
+       const P = myArmsMake(api); if (!P) return;
+       armsBack(P);
+       if (MYARMS.left) MYARMS.left.scale.setScalar(1e-4);
+@@ -6013,18 +6068,21 @@
+       const G = MYARMS.G, fx = -Math.sin(ya), fz = -Math.cos(ya), lx = -Math.cos(ya), lz = Math.sin(ya);
+       G.position.set(eye[0] - fx * SHOULD.back, eye[1] - SHOULD.drop, eye[2] - fz * SHOULD.back); G.rotation.set(0, ya + Math.PI, 0); G.visible = true; G.updateMatrixWorld(true);
+       /* (from under the frame, below his chest and to his right, as myArmsAt brings his hands up, eased to where it is held) */
+-      const ke = smo(c01(k)), at = openHandAt(eye, ya), lo = [eye[0] + fx * 0.3 - lx * 0.17, eye[1] - 0.62, eye[2] + fz * 0.3 - lz * 0.17];
++      const ke = smo(c01(k)), at = openHandAt(eye, ya, o), lo = [eye[0] + fx * 0.3 - lx * 0.17, eye[1] - 0.62, eye[2] + fz * 0.3 - lz * 0.17];
+       const pt = [lp(lo[0], at[0], ke), lp(lo[1], at[1], ke), lp(lo[2], at[2], ke)];
+       const f = [fx + lx * OPENHAND.fIn, OPENHAND.fUp, fz + lz * OPENHAND.fIn], n = [-fx * OPENHAND.nBack + lx * OPENHAND.nIn, 1, -fz * OPENHAND.nBack + lz * OPENHAND.nIn];
+       handTo(P, 'R', pt, f, n, 1, { out: OPENHAND.out, down: OPENHAND.edown, aft: OPENHAND.aft });
+       /* (the fingers curled from the engine's prayer pose, which holds them side by side: the joint scan reads them 2 to 7
+          degrees apart on the palm. The gaps a picture shows between them are the hand model's own thin fingers, spaced at its
+          knuckles: measured, not a spread) */
+-      curlFingers(P, 'R', OPENHAND.curl);
++      openFingers(P);
++      if (o.bare) { if (MYARMS.petal) MYARMS.petal.visible = false; return; }
+       /* THE PETAL: one of the handful's own (the same picture, the same marigold, the same shading: a copy of the handfuls'
+          drawing, so no new program is built on screen), lying on the middle of his palm, from the hand as it is drawn */
+       if (!MYARMS.petal) { const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), petalAirMat, 1); im.frustumCulled = false; im.count = 1;
+-        im.setColorAt(0, new THREE.Color().setHSL(0.12, 0.98, 0.53, THREE.SRGBColorSpace)); im.instanceColor.needsUpdate = true; world.add(im); MYARMS.petal = im; }
++        im.setColorAt(0, new THREE.Color().setHSL(0.12, 0.98, 0.53, THREE.SRGBColorSpace)); im.instanceColor.needsUpdate = true; world.add(im); MYARMS.petal = im;
++        /* (v35.0: AND IT LIES ON HIS PALM: with nothing under it it hung there. The soft shade every person of this chapter stands on, cut to a petal's size) */
++        const sm = blobMat.clone(); sm.opacity = 0.62; sm.polygonOffsetUnits = -36000; mats.push(sm); const sh = MYARMS.shade = new THREE.Mesh(blobGeo, sm); sh.frustumCulled = false; sh.renderOrder = 2; sh.matrixAutoUpdate = false; im.add(sh); }      // (the petal's own child: shown, hidden and taken away with it; laid 3 mm toward the eye, or the mound of the thumb cut it along an edge)
+       const a = armsOf(P) && armsOf(P).R; if (!a) { MYARMS.petal.visible = false; return; }
+       a.hand.updateWorldMatrix(true, false); a.hand.getWorldPosition(_ohP); a.hand.getWorldQuaternion(_ohQ);
+       _ohF.copy(a.fL).applyQuaternion(_ohQ).normalize(); _ohN.copy(a.nL).applyQuaternion(_ohQ).normalize();
+@@ -6032,6 +6090,8 @@
+       _ohA.copy(_ohF).applyAxisAngle(_ohN, OPENHAND.turn); _ohY.crossVectors(_ohN, _ohA).normalize(); _ohA.crossVectors(_ohY, _ohN).normalize();
+       _ohM.makeBasis(_ohA, _ohY, _ohN).scale(_ohS.set(OPENHAND.petal, OPENHAND.petal, 1)).setPosition(_ohP);
+       MYARMS.petal.setMatrixAt(0, _ohM); MYARMS.petal.instanceMatrix.needsUpdate = true; MYARMS.petal.visible = true;
++      { const sh = MYARMS.shade, s = OPENHAND.petal; _ohP.addScaledVector(_ohN, -0.95 * OPENHAND.lift); _ohP.x += (-lx - fx) * 0.0021; _ohP.z += (-lz - fz) * 0.0021;
++        sh.matrix.makeBasis(_ohA, _ohN, _ohY.negate()).scale(_ohS.set(s * 1.12, 1, s * 0.86)).setPosition(_ohP); sh.matrixWorldNeedsUpdate = true; }
+     }
+     /* (his arms are a copy of the engine's own hand: its shape and its pictures are the engine's, drawn in every
+        chapter's play, and never this chapter's to dispose. dispose() takes them out of the world before it disposes
+@@ -8420,6 +8480,7 @@
+        his hands are seen on its sides under the ring of marigolds; held at his chest, looked down on, the marigolds hid
+        both hands: photographed, v26.10's third build) */
+     const HOLD = { d: 0.48, y: 0.12, mid: 0.24 };
++    const LEANC = { by: 0.17, off: 0.08 };      // (how far he leans to see past the flowers, metres; how far his teacher's face then stands to the other side, radians)
+     function closeFrame(tc, k, api) {
+       const T = CLOSE, Ph = cast.phoH, Au = cast.aunt;
+       if (FL.shot !== 'close') { FL.shot = 'close'; closeStage(k); }
+@@ -8427,6 +8488,9 @@
+       const kf = smo(sgk(tc, T.take + 1.3, T.take + 3.3)), eye = lp3(EK, EKN, kf);
+       eye[1] += 0.016 * Math.abs(Math.sin(kf * Math.PI * 3));
+       const F = phoFace(), yF = aimOf(eye, F)[0], fx = -Math.sin(yF), fz = -Math.cos(yF);
++      /* HIS TEACHER'S FACE BESIDE THE FLOWERS, NEVER BEHIND THEM (v35.0, R240). From the moment he holds the bai sri out until he draws it in again, twenty seconds in every ending, its joss sticks and its candle stood across the old man's chin and mouth while he said "It is not the flowers you give a
++         teacher. It is your trust." He leans a hand's breadth to one side to see him, as anybody would: the lens alone (his arms, the bowl and his teacher's hands on it are where they were), eased over a second and a half and back, and the face a little to the side the flowers are not on */
++      const kL = bump(tc, T.take + 2.0, T.glow - 0.2, 1.6, 1.5), eL = [eye[0] - fz * LEANC.by * kL, eye[1], eye[2] + fx * LEANC.by * kL];
+       /* THE LENS */
+       /* (what this stretch must hold is TALL, not wide: his face over his two hands on the bowl, from 1.3 m. So a desktop is
+          given nearly a phone's lens: at 50 it cut his brow at the top and his hands at the foot: photographed. And at 33
+@@ -8512,7 +8576,7 @@
+          and large, his model's ragged robe at the waist and the band round his wrist (photographed on a phone and a
+          desktop, at 1.8 s and at 1.3 s): the cut shows neither. The hand has come up below the frame before it) */
+       const kPalm = tc >= T.palm + 1.0 ? 1 : 0, [yPm, pPm] = aimOf(eye, openHandAt(eye, yF));
+-      eyes(eye, yawMix(ya, yPm, kPalm), lp(pi, pPm, kPalm), fP, fD);
++      eyes(eL, yawMix(ya, yPm, kPalm) + (kL > 0 ? kL * (angTo(yF, aimOf(eL, F)[0]) + LEANC.off) : 0), lp(pi, pPm, kPalm), fP, fD);
+     }
+ 
+     FILMS.A = {
+@@ -8711,10 +8775,12 @@
+        in the middle of a phone's picture and cut the banner's face in two (photographed, v26.18); from here the post is
+        twelve degrees west of the banner's middle, at the frame's side, and the look to his teacher is straight ahead) */
+     const D_SIT = [2.55, HF + KNEEL.y, HIN.zN + 12.3];
++    const STILLHAND = { fwd: 0.31, down: 0.21, right: 0.035, bare: true };      // (where his open hand is held for him to look at, higher than the last picture's: the chant's words stand under it)
+     FILMS.D = {
+       begin(api) { if (api.handsRoot) api.handsRoot.visible = false; FL.wai = false; FL.bai = false; endStage(); },
+       frame(t, api) {
+         const T = ENDT.D, Ph = cast.phoH;
++        if (t < 0.7) myArmsAt(api, EK, 0, t < 0.6 ? [EK[0], EK[1] - 0.6, EK[2]] : null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
+         shutVisionAt(t - T.shut);                                                  // (v26.12: his opening closed, seen: SHUTV)
+         if (t >= T.close) { closeFrame(t - T.close, 'D', api); return; }
+         auntRest(t);
+@@ -8738,11 +8804,13 @@
+              go down to it: and it does not move. (Two other ways were photographed and refused: at its walking place the
+              hand lay at the frame's foot under the chant's words; the engine's `reach` pose lifted clear of them was a
+              limp hand hanging from a bent wrist, seen from the side it was never made to be seen from) */
+-          handStill(kH);
++          /* (v35.0, R240: that hand was a claw at the frame's foot, its wrist bent, seen from the one side it was never made to be seen from. He looks at his hand as a man does who wants to see whether it is his: open before him, palm up, as it lies in the last picture of the chapter with a petal on it; and it does
++             not move) */
++          { const yS = yawMix(yN + drift, yP, kP); myArmsAt(api, D_SIT, yS, null, 0, 0, t, false); myOpenHand(api, D_SIT, yS, kH, STILLHAND); }
+           if (ts >= 0.3 && !FL.once.has('chant')) { FL.once.add('chant');
+             if (kit && kit.captions) kit.captions([1, 2, 3].map((n) => ({ at: CHANT.far[n - 1][0], end: CHANT.far[n - 1][1], text: W['cap' + n], sub: W['cap' + n + 'Sub'] }))); }
+         } else {
+-          if (FL.shot !== 'd4') { FL.shot = 'd4'; handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
++          if (FL.shot !== 'd4') { FL.shot = 'd4'; myOpenHand(api, D_SIT, 0, 0); myArmsAt(api, D_SIT, 0, null, 0, 0, t, false); handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
+           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D4']); lookNow(Ph, 'lens', 1, 0.5, 0);
+           const [fP, fD] = lensAt(t, [[T.back, 46, 34], [T.q3D4 + SECS['q3D4'], 34, 25], [T.ph3D4 + SECS['ph3D4'], 27, 20], [T.close, 31, 23]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);

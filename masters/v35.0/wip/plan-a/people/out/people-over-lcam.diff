@@ -1,0 +1,678 @@
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -87,6 +87,7 @@
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints); `kit.focus({ at, range, blur })` a lens focused by distance, films only (95); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
+ | `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
+ | `filmLife` (and a stage's `filmHead(name)`, `filmCut(name, how)`) | v35.0 (R244: "a camera guy feel and natural camera shake"; the hundred-and-eleventh seam): THE FINALE'S CAMERA FOR A FILM WRITTEN WITHOUT IT. `filmLife: { '*': {...}, intro, endA to endD, <a key of films>, closing, play }`; for each film any of: `hand` (an operator's hand; a number alone is this), `breath`, `float`, `walk` (his steps under a shot that is his eyes on foot), `soft` (a lens that sets off or stops between two frames carried, not slid), `focus` (on whoever is near the middle, or a list of what from when), `keep`, `place` (the eyes of whoever it looks at brought to about where the finale puts them: turned only, no further than that asks, and never seen to move), `cut` ([[from, to, { on, size, side }]]: a close picture added over the film's own shot, the film running on under it; `on` a name the stage's filmHead knows, or the place [x, y, z] of somebody's eyes), `look` (the ninety-fourth seam's look by name and part, for this film alone; never over Spirit Vision), `still`, `blows`, `at` (other numbers from a moment on). Every word and number: the head of `src/films/over.mjs`; the arithmetic is the finale's own (`hand.mjs`), the looks by name `looks.mjs`, everybody's eyes read off their own bodies `heads.mjs`. Laid on the lens after the frame is worked out, only while its picture is drawn, and taken off to the last bit: no film, save, mark, tap or minigame ever sees it. It finds the cuts itself; it lets go while a minigame is open. fixturetest lifeAbsent, lifeLaid, lifeAdded, lifeLook; tools/lens/walk.mjs (a chapter's every film in Node, the lens as drawn), eyes.py, jolts.py, sway.py | — (nothing laid, looked for or drawn: the same to the last bit) |
++| `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 170 degrees a second at the most; `pace` a walk's take goes round as fast as the ground asks, begins on a step and stays on as long as the body goes; `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. 0.06 to 0.1 ms a person a frame of a desktop's processor; nobody small in the picture costs anything. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
+ | a briefing's `demo: 'bowl'` / `demo: 'circle'` | v29.0: two more pictures (v18.2's rule), named by a chapter for kinds keeping their own: `bowl` for the steady kind (a brass bowl of water from above, the candle's light drifting out of the ring at its middle, the ring going red, a fingertip drawing it back; e5c1's KEEP THE WATER STILL), `circle` for the hands-on kind's circling step (a man sitting cross-legged from above, a fingertip circling him once, a white thread laid behind it, a spark where its ends meet; its CLOSE THE CIRCLE); shell.html #evDemo.bowl, #evDemo.circle; the fixture's `stage.eventDemos`; fixturetest bowlDemo, circleDemo | — (`steady`, `twist`) |
+ | event kind `seesaw` / its `good` | v29.0: THE SEESAW (R67, the eighty-second seam): a plank tipping on a pivot, a tap on a half of the screen pushing that side down, a flip without warning; scored on the share of the time near level, lost resting on the ground. R110 (Chad, 2 Dec 2026: "react to each good move with a soft sound and a glow"): `good: { sound, vol, rate }` answers a GOOD tap (on the high side of a plank not yet level) with the chapter's sound, a little higher the nearer level, and a gold burst at the tapped end (`good`, `goodL`/`goodR`, `gp0`/`gp1` taking turns); absent, every tap clicks as before and no class is set (fixturetest seesawGood, seesawGoodAbsent). e5c1's breaking | — (a click) |
+ | event kind `tug` | v30.0: THE TUG OF WAR (the eighty-third seam; e5c2's PULL IT OUT, plan §6, approved 4 Dec 2026): a line of light from his grip at the screen's foot to the point the chapter gives (`at`: a world point projected every frame, or a screen one), a knot on it that is how far out the thing has come, his STRENGTH on a bar under it; a hold (a finger anywhere, one finger's; the mouse; E or Space) draws the knot out, slower near `cap`, never past it (it cannot be won); every `gap0`..`gap1` s (seeded) the line darkens and trembles for `warn` s and three drawn frames at least, then YANKS (the knot taken back `yankBack`): held through, `yankCost` of strength torn and `cost` of `costStat` paid through evCut; let go in time, answered at once with a soft sound and a gold burst at the grip (`good`, as the seesaw's), `gain` if named; strength drains while held (`drain`; `rest` gives some back let go, 0 by default) and its end ('spent') always comes, `secs` of wall time ending it otherwise ('time'); a press inside `guard` of START is none; `onLevel(tm, ts, held, state, info)` every frame, `onWarn`, `onYank`, `onGood`, `onIdle`; answers `{ score: kept, kept, strength, pulls, yanks, letGo, heldThrough, furthest, paid, secs, ended }`; its briefing low, no panel while it runs (its words at the grip); its own picture (`tug`); docs/V30.0-E5C2-SEAMS.md; fixturetest tugAbsent, tugDemo, tugBriefLow, tugGuard, tugCap, tugLine, tugHeldThrough, tugPaidThroughEvCut, tugGood, tugSpent, tugNeverLocks, tugKey, tugFollows, tugAborted. e5c2 | — |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -703,6 +703,36 @@
+     } finally { E.renderer.render = raw; if (!had) delete C.filmLife; }
+     return R; }).catch(e => ({ threw: String(e && e.message || e) }));
+   const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.lifeAbsent = good(lifeProof.absent); K.lifeLaid = good(lifeProof.laid); K.lifeAdded = good(lifeProof.added); if (!(K.lifeAbsent && K.lifeLaid && K.lifeAdded)) console.log('life proof parts:', JSON.stringify(lifeProof)); }
++/* v35.0 · THE FINALE'S BODIES FOR ANYBODY (the hundred-and-twelfth seam, `ctx.lib.people`; R238 to R242) — a body of twenty bones with a stand and a walk of a metre a second, slid along at three quarters of that by a film of the check's own, stepped a fifteenth of a second at a time. Nobody named: nothing is ever laid. Named: after every frame each of its
++   joints, its group and its hips are what the film made them, to the last bit; the foot it stands on as drawn stays where it came down, where the film has it slide; a jump of pose is gone into, but never across a cut; somebody a chapter says is carried is let be; behind a card nothing is laid; when it is let go nothing is left; and one whose takes throw as they are read, or whose arm comes out as no number, is given back and let go for good, said once, the film going on over it as it was made */
++{ const peopleProof = await p.evaluate(async () => {
++    const E = window.__enc, C = window.__CHAPTERS__.chtest, T = E.stage.three, lib = E.stage.lib, R = { absent: {}, laid: {} }, raw = E.renderer.render, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), until = async (f, ms = 60000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await frames(1); return !!f(); };
++    const none = E.people(); R.absent.handed = !!lib && typeof lib.people === 'function'; R.absent.nothing = none.sets === 0 && none.frames === 0 && none.laid === false && Object.keys(none.who).length === 0;
++    /* the body: bones by the names Meshy gives them, a skin of two points a bone; its walk is worked out from where the feet go */
++    const B = {}, bone = (n, up, x, y, z) => { const b = new T.Bone(); b.name = n; b.position.set(x, y, z); if (up) B[up].add(b); B[n] = b; return b; }; bone('Hips', null, 0, 0.96, 0); bone('Spine02', 'Hips', 0, 0.12, 0); bone('Spine01', 'Spine02', 0, 0.12, 0); bone('Spine', 'Spine01', 0, 0.12, 0); bone('neck', 'Spine', 0, 0.14, 0); bone('Head', 'neck', 0, 0.09, 0.01);
++    for (const [s, k] of [['Left', 1], ['Right', -1]]) { bone(s + 'Shoulder', 'Spine', 0.05 * k, 0.1, 0); bone(s + 'Arm', s + 'Shoulder', 0.12 * k, 0, 0); bone(s + 'ForeArm', s + 'Arm', 0.02 * k, -0.26, 0); bone(s + 'Hand', s + 'ForeArm', 0, -0.24, 0); bone(s + 'UpLeg', 'Hips', 0.09 * k, -0.04, 0); bone(s + 'Leg', s + 'UpLeg', 0, -0.42, 0); bone(s + 'Foot', s + 'Leg', 0, -0.42, 0); bone(s + 'ToeBase', s + 'Foot', 0, -0.06, 0.13); }
++    const L = Object.values(B), g = new T.BoxGeometry(0.2, 1.6, 0.15, 1, L.length - 1, 1), n = g.attributes.position.count, si = [], sw = []; for (let i = 0; i < n; i++) { si.push(i % L.length, 0, 0, 0); sw.push(1, 0, 0, 0); } g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4));
++    const mat = new T.MeshBasicMaterial({ color: 0x8899aa }), body = new T.SkinnedMesh(g, mat), model = new T.Group(), who = new T.Group(); body.frustumCulled = false; body.add(B.Hips); model.add(body); who.add(model); who.updateMatrixWorld(true); body.bind(new T.Skeleton(L)); const mixer = new T.AnimationMixer(model), Q = new T.Quaternion(), X = new T.Vector3(1, 0, 0), KEY = 24, tm = [], tr = {};
++    for (let i = 0; i <= KEY; i++) { tm.push(i / KEY); for (const [s, off] of [['Left', 0], ['Right', 0.5]]) { const u = (i / KEY + off) % 1, z = u < 0.6 ? 0.3 - u : -0.3 + 0.6 * (u - 0.6) / 0.4, y = u < 0.6 ? 0 : 0.09 * Math.sin(Math.PI * (u - 0.6) / 0.4), hy = 0.84 * 0.97 - y, d = Math.min(0.839, Math.hypot(z, hy)), a = Math.acos(d / 0.84), up = -Math.atan2(z, hy) - a; for (const [b, v] of [['UpLeg', up], ['Leg', 2 * a], ['Foot', -up - 2 * a]]) (tr[s + b] = tr[s + b] || []).push(...Q.setFromAxisAngle(X, v).toArray()); } }
++    const hips = (y) => new T.VectorKeyframeTrack('Hips.position', [0, 1], [0, y, 0, 0, y, 0]), walk = new T.AnimationClip('Walking', 1, [hips(0.945), ...Object.entries(tr).map(([b, v]) => new T.QuaternionKeyframeTrack(b + '.quaternion', tm, v))]), stand = new T.AnimationClip('Idle_1', 1, [hips(0.96), ...Object.keys(tr).map(b => new T.QuaternionKeyframeTrack(b + '.quaternion', [0, 1], [0, 0, 0, 1, 0, 0, 0, 1]))]), bow = new T.AnimationClip('Bow_1', 1, [new T.QuaternionKeyframeTrack('Spine02.quaternion', [0, 1], [...Q.setFromAxisAngle(X, 0.9).toArray(), ...Q.toArray()])]);
++    const acts = { Walking: mixer.clipAction(walk), Idle_1: mixer.clipAction(stand), Bow_1: mixer.clipAction(bow) }, P = { group: who, model, mixer, acts, head: B.Head, hips: B.Hips, cur: 'Idle_1' }; for (const k in acts) { acts[k].play(); acts[k].setEffectiveWeight(0); }
++    const at = new T.Vector3(), feet = () => ['Left', 'Right'].map(s => { B[s + 'ToeBase'].getWorldPosition(at); return [at.x, at.y, at.z]; }), all = () => { const o = []; for (const b of [who, model, ...L]) { o.push(...b.position.toArray(), ...b.quaternion.toArray(), b.rotation.x, b.rotation.y, b.rotation.z); } return o; }, same = (a, b) => !!a && !!b && a.length === b.length && a.every((v, i) => v === b[i]); let drawn = null, made = null, bent = 0, pics = 0;
++    E.renderer.render = function (s, c) { if (s === E.scene && c === E.camera && !this.getRenderTarget()) { pics++; drawn = feet(); B.Spine02.getWorldQuaternion(Q); bent = 2 * Math.acos(Math.min(1, Math.abs(Q.w))); } return raw.apply(this, arguments); };
++    const had = C.films.peopleProof; C.films.peopleProof = (c, s, api) => { const { camTo, yawTo, pitchTo, step } = api, A = { x: 2.6, y: 1.4, z: 0.4 }, D = { x: 2.4, y: 1.2, z: -0.6 }; camTo(0, 0.02, A, A); yawTo(0, 0.02, 1.5, 1.5); pitchTo(0, 0.02, -0.12, -0.12); camTo(4.5, 4.51, D, D); yawTo(4.5, 4.51, 1.9, 1.9);
++      c.tracks.push({ t0: 0, t1: 6, ease: k => k, fn: (k, t) => { const w = t >= 0.5 && t < 2.5; who.position.set(-0.4, 0, -1.2 + 0.75 * Math.max(0, Math.min(2, t - 0.5))); acts.Walking.setEffectiveWeight(w ? 1 : 0); acts.Idle_1.setEffectiveWeight(w ? 0 : 1); acts.Bow_1.setEffectiveWeight(t >= 3.5 && t < 4.5 ? 1 : 0); P.cur = w ? 'Walking' : t >= 3.5 && t < 4.5 ? 'Bow_1' : 'Idle_1'; for (const n in acts) acts[n].time = t % 1; mixer.update(0); made = all(); } }); step(6.2, () => {}); };
++    E.scene.add(who);
++    const run = async (o, T1 = 5) => { const H = o ? lib.people(T, { who: { walker: { P: () => P, ...o } } }) : null; await until(() => E.getState() === 'play'); await frames(2); if (!E.kit.film('peopleProof')) return null; await until(() => E.getState() === 'cine'); const S = []; for (let i = 0; i * 0.0667 < T1; i++) { const n0 = pics; E.cine.seek(i * 0.0667); await until(() => pics > n0); S.push({ t: i * 0.0667, drawn, bent, exact: same(all(), made), who: E.people().who.walker }); } E.cine.skip(); await until(() => E.getState() === 'play'); await frames(2); const left = E.people(); if (H) H.drop(); return { S, left }; };
++    /* how far the foot it stands on (of the two that are low, the one that goes least) goes while it walks */
++    const slid = (S) => { let a = 0; for (let i = 1; i < S.length; i++) { if (S[i].t < 0.6 || S[i].t > 2.45) continue; const d = [0, 1].filter(k => S[i].drawn[k][1] < 0.055 && S[i - 1].drawn[k][1] < 0.055).map(k => Math.hypot(S[i].drawn[k][0] - S[i - 1].drawn[k][0], S[i].drawn[k][2] - S[i - 1].drawn[k][2])); if (d.length) a += Math.min(...d); } return a; };
++    try { const a = await run(null), b = await run({}), c = await run({ carried: () => true }), d = await run({ in: ['another'] }); const f0 = E.people().frames;
++      R.absent.asDrawn = !!a && a.S.every(x => x.exact) && f0 > 0 && a.left.frames === 0; R.absent.notItsFilm = !!d && d.S.every((x, i) => x.exact && same(x.drawn.flat(), a.S[i].drawn.flat()));
++      R.laid._slid = [slid(a.S), slid(b.S), slid(c.S)].map(v => +v.toFixed(3)); R.laid.footHeld = slid(a.S) > 0.2 && slid(b.S) < 0.05; R.laid.carriedLetBe = slid(c.S) > 0.2; R.laid.takenOff = b.S.every(x => x.exact) && c.S.every(x => x.exact) && b.left.laid === false;
++      const bow1 = b.S.findIndex(x => x.t >= 3.5), un = b.S.findIndex(x => x.t >= 4.5); R.laid._bent = [a.S[bow1].bent, b.S[bow1].bent, b.S[bow1 + 8].bent, a.S[un].bent, b.S[un].bent].map(v => +v.toFixed(2)); R.laid.eased = a.S[bow1].bent > 0.8 && b.S[bow1].bent < 0.3 && b.S[bow1 + 8].bent > 0.8; R.laid.neverAcrossACut = Math.abs(b.S[un].bent - a.S[un].bent) < 0.02;
++      const said = [], err0 = console.error; console.error = (...m) => said.push(m.join(' ')); try { const f1 = E.people().frames, bad = { ...P, acts: { get Idle_1() { throw new Error('planted'); } } }, x = await run({ P: () => bad }, 1), y = await run({ open: { back: Infinity, up: 0 } }, 1); R.laid._said = said.slice(0, 3).map(m => m.slice(0, 160)); R.laid.neverStops = said.length === 2 && /walker/.test(said[0]) && /planted/.test(said[0]) && /no number/.test(said[1]) && !!x && !!y && [...x.S, ...y.S].every((q, i, A) => q.exact && q.drawn.flat().every(Number.isFinite)) && E.people().sets === 0 && E.people().frames - f1 < 6 && E.getState() === 'play'; } finally { console.error = err0; }
++      const n = E.people(); await frames(3); R.laid.letGo = n.sets === 0 && E.people().frames === n.frames;
++    } finally { E.renderer.render = raw; E.scene.remove(who); g.dispose(); mat.dispose(); if (had) C.films.peopleProof = had; else delete C.films.peopleProof; if (E.cine.active()) E.cine.skip(); await until(() => E.getState() === 'play'); }
++    return R; }).catch(e => ({ threw: String(e && e.message || e) }));
++  const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.peopleAbsent = good(peopleProof.absent); K.peopleLaid = good(peopleProof.laid); if (!(K.peopleAbsent && K.peopleLaid)) console.log('people proof parts:', JSON.stringify(peopleProof)); }
+ K.farSeam = await p.evaluate(() => {
+   const E = window.__enc, f = E.farFor, fx = window.__CHAPTERS__.chtest;
+   return typeof f === 'function' && !!(fx && fx.render && fx.render.far == null) && f(fx) === 160 && f(null) === 160 && f({}) === 160
+diff --git a/src/chapters/chtest.js b/src/chapters/chtest.js
+--- a/src/chapters/chtest.js
++++ b/src/chapters/chtest.js
+@@ -692,6 +692,8 @@
+       fightHome: F_HOME, pillar,
+       /* v34.0: the expression engine as a chapter is handed it (the hundred-and-tenth seam), for fixturetest's own proof; nothing here plays by it */
+       faces: ctx.faces, three: ctx.THREE,
++      /* v35.0: the finale's bodies for anybody (the hundred-and-twelfth seam), for fixturetest's own proof; nobody here is named */
++      lib: ctx.lib,
+       /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
+          drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
+          step as CLOSE THE CIRCLE ('circle') */
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -6,6 +6,7 @@
+ import LIGHT_SEEDS from './lightseeds.json';
+ import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
+ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
++import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
+ import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
+ import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+ /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
+@@ -14478,7 +14479,13 @@
+   if (s) { liveWorldSfx.add(s); s.addEventListener('ended', () => liveWorldSfx.delete(s)); }
+   return s;
+ }
++/* v35.0 · THE HUNDRED-AND-TWELFTH SEAM, `ctx.lib.people` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality ... body movements"; "be very careful not to break anything"; "you can add more things ... but not delete or remove anything"): THE FINALE'S BODIES FOR
++   A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
++   LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
++const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
++const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
+ const CHCTX = {
++  lib: { people: (T, K) => PEOPLE.people(T, K) },      // v35.0 (seam 112)
+   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
+   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
+   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
+@@ -14559,7 +14566,7 @@
+ if (typeof CH.build !== 'function') {
+   throw new Error('chapter ' + CH_KEY + ' registered no build() — see chapters/ch1.js');
+ }
+-let stage = CH.build(CHCTX);         // reassigned by rebuildStage(), below
++let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+ let titleVideo = null;               // the title screen's backdrop, if it loads
+ 
+ /* The chapter's note ART, as opposed to the note drawn in code. A chapter
+@@ -23119,7 +23126,7 @@
+   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
+   stage.dispose();
+   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
+-  stage = ch.build(CHCTX);
++  stage = (PEOPLE.clear(), ch.build(CHCTX));
+   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
+   stage.world.add(ghost);            // she is the engine's, but rides the world
+   BLOCKERS = stage.blockers;
+@@ -25577,6 +25584,7 @@
+   stallMark();                             // v33.0 (R109): a film's long frames, kept for ?diag
+   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
+ 
++  if (PEOPLE.laid) PEOPLE.off();           // (seam 112: only after a picture that broke while it was drawn)
+   clock.update();
+   const dt = Math.min(clock.getDelta(), 0.05);
+   const t = clock.getElapsed();
+@@ -25869,6 +25877,7 @@
+   if (PICS.hold || PICS.waits > 0 || worldCovered()) {   // (v26.11: the freed pictures being decoded again after a reset, or for a copy of one)
+     scene.updateMatrixWorld();
+     vmScene.updateMatrixWorld();
++    if (PEOPLE.any) PEOPLE.covered();
+     smear.at = -1;                         // v22.0: a smear never lays a frame from before a cover over one after it
+     stallLog.ownMs = performance.now() - stallLog.t0;
+     return;
+@@ -25881,6 +25890,7 @@
+   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
+      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
+      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
++  if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
+   visionFrame();
+   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
+   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
+@@ -25936,6 +25946,7 @@
+   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
+   } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
++  if (PEOPLE.laid) PEOPLE.off();
+ }
+ /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
+    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
+@@ -26318,6 +26329,7 @@
+   return out;
+ }
+ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
++  people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
+                     proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
+diff --git a/src/people/adopt.mjs b/src/people/adopt.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/adopt.mjs
+@@ -0,0 +1,30 @@
++/* adopt.mjs · SOMEBODY ELSE'S BODY, READ (24 Dec 2026, R238 to R242). The game's people were made four ways: episode 1's groups with a mixer beside them, episode 2's rigs (mkRig), episode 3's people (the early mkPerson: `idle` and `talk`), and everybody since episode 4 chapter 3 (the late mkPerson: `acts`, `w`, `bone`). This finds in any of
++   them the same few things, once: their bones by the names every one of our rigs has (Meshy's own, Mixamo's with whatever a converter hung on them), the head, the hips, what hangs between the hips and the group (each take stands a little elsewhere), their takes and how much of each is playing, and their two legs. Nothing of theirs is written to */
++const SIT = /sit|seat|kneel|squat|crouch|wai\b|pray|prostrat|seiza/i, WALK = /walk|run\b|running|jog|stride|flee|hurr|march/i, DOWN = /fall|lying|lies|sleep|faint|collaps|float|hang|push_?up/i;
++export const kindOf = (n) => DOWN.test(n) ? 'down' : SIT.test(n) ? 'sit' : WALK.test(n) ? 'walk' : 'stand';
++/* a bone's plain name: 'mixamorigLeftUpLeg_056', 'mixamorig9:LeftUpLeg', 'LeftUpLeg' are one */
++export const plain = (n) => String(n).replace(/^mixamorig\d*[:_]?/i, '').replace(/_\d+$/, '').toLowerCase();
++export function adopt(THREE, X, P) {
++  const group = P.isObject3D ? P : P.group; if (!group || P.ready === false) return false; let main = null; const bones = [], by = new Map();
++  group.traverse(o => { if (o.isSkinnedMesh && o.skeleton && (!main || o.skeleton.bones.length > main.skeleton.bones.length)) main = o; }); if (!main) return false;
++  for (const b of main.skeleton.bones) if (b && b.isBone && !bones.includes(b)) { bones.push(b); const n = plain(b.name); if (!by.has(n)) by.set(n, b); }
++  const b = (n) => by.get(n.toLowerCase()) || null, hips = b('Hips') || b('Pelvis'), head = P.head && P.head.isBone ? P.head : b('Head'); if (!hips || !head) return false;
++  const over = []; for (let o = hips.parent; o && o !== group; o = o.parent) over.unshift(o);      // (from the group down to the hips: what a take may shift a body by)
++  const spine = []; for (let q = head.parent && head.parent.parent; q && q !== hips; q = q.parent) if (q.isBone) spine.unshift(q);
++  const leg = ['Left', 'Right'].map((s, i) => { const up = b(s + 'UpLeg'), fore = b(s + 'Leg'), foot = b(s + 'Foot'), toe = b(s + 'ToeBase'); return up && fore && foot ? { i, up, fore, foot, toe, tip: (toe || foot.children[0] || { position: new THREE.Vector3(0, 1, 0) }).position.clone().normalize() } : null; });
++  const arm = ['Left', 'Right'].map((s, i) => { const col = b(s + 'Shoulder'), up = b(s + 'Arm'), fore = b(s + 'ForeArm'), hand = b(s + 'Hand'); return up && fore && hand ? { i, sg: i ? -1 : 1, col, up, fore, hand, thigh: b(s + 'UpLeg'), knee: b(s + 'Leg') } : null; });
++  const mixer = P.mixer && typeof P.mixer.update === 'function' ? P.mixer : null;
++  const L = leg.every(Boolean) ? leg : null, A = arm.every(Boolean) ? arm : null; Object.assign(X, { P, group, bones, head, hips, over, spine: spine.slice(-3), leg: L, arm: A, ends: [hips, head, ...(L || []).map(l => l.foot), ...(A || []).map(q => q.hand)], main, mixer, b,
++    /* the finale's own words, for what was lifted from it */
++    bone: Object.fromEntries(bones.map((q, i) => [i + ':' + q.name, q])), eb: null });
++  return true;
++}
++/* their takes as they stand this moment: X.acts by name, X.w how much of each (0 to 1), X.cur the one that is most of them, X.how = { stand, sit, walk, down } */
++export function takesOf(X) {
++  const P = X.P, how = X.how || (X.how = { stand: 0, sit: 0, walk: 0, down: 0 }); how.stand = how.sit = how.walk = how.down = 0;
++  let A = P.acts && Object.keys(P.acts).length ? P.acts : null; if (!A) { A = X.acts2 || (X.acts2 = {}); const L = (X.mixer && X.mixer._actions) || []; if (X.nActs !== L.length) { X.nActs = L.length; for (const k in A) delete A[k]; for (const a of L) A[a.getClip().name] = a; } }
++  X.acts = A; const W = X.w || (X.w = {}); let all = 0, best = 0, cur = null;
++  for (const k in A) { const a = A[k], w = a && a.enabled && (!X.mixer || !X.mixer._isActiveAction || X.mixer._isActiveAction(a)) ? a.getEffectiveWeight() : 0; W[k] = w; if (w > 0) { all += w; how[kindOf(k)] += w; if (w > best) { best = w; cur = k; } } }
++  for (const k in W) if (!(k in A)) delete W[k];
++  if (all > 1e-3) { for (const k in how) how[k] /= all; for (const k in W) W[k] /= all; } else how.stand = 1; X.cur = cur; return how;
++}
+diff --git a/src/people/feet.mjs b/src/people/feet.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/feet.mjs
+@@ -0,0 +1,60 @@
++/* feet.mjs · FEET THAT STAND WHERE THEY ARE PUT DOWN, UNDER ANY TAKE AND ANY PATH (24 Dec 2026). The finale plans a walk's footprints ahead, because its films know the way before it is walked (c_yfilm.js walkOf, feetLay). An older chapter moves a body by its own tracks and plays a take over it, and the two seldom agree: the feet
++   skate as it walks, turn under it like a turntable's as it comes round, and slide as one take gives way to another. So here a foot that is down is HELD, by the ball of the foot, where it came down, and the leg is laid to it (the finale's armTo and ankleHeld); it goes on when the take lifts it, and what is left between it and the take is let
++   go while it is in the air. Where a body turns or shifts over feet that no take lifts, the foot that is further out takes a step: off the floor, over, down, one foot at a time, the weight going over the other. If a leg would have to be longer than it is its heel comes up, as a heel does behind a walker, the ball staying where it is; then the hips give a little; more than that and the foot goes. A cut, or a body just come into
++   the picture, sets both feet down where the take has them */
++const D2R = Math.PI / 180, UP = 0.985, FAR = 0.115, TURN = 32 * D2R, TWIST = 48 * D2R, STEP = 0.36, AIR = 0.32, HEEL = 42 * D2R, DROP = 0.045, REST = 0.22;
++export function feetKit(THREE, L) {
++  const { armTo, ankleHeld, angTo, smo, c01 } = L, V = () => new THREE.Vector3(), a = V(), t = V(), k = V(), h = V(), g = V(), q = new THREE.Quaternion(), p = new THREE.Quaternion(), y = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), s3 = V();
++  const fresh = () => ({ down: false, dx: 0, dz: 0, dy: 0, u: 1, T: AIR, own: false, x: 0, z: 0, ry: 0, lx: 0, lz: 0, sp: 0, still: 0, since: 9, hop: 0, heel: 0 });
++  /* where the ankle and the ball of a foot are */
++  const read = (l, o) => { l.foot.getWorldPosition(a); (l.toe || l.foot).getWorldPosition(t); if (!l.toe) { l.foot.getWorldQuaternion(q); t.copy(l.tip).applyQuaternion(q).multiplyScalar(0.12).add(a); } o.ax = a.x; o.ay = a.y; o.az = a.z; o.tx = t.x; o.ty = t.y; o.tz = t.z; };
++  /* which way it points over the floor: read while it is flat, off the line ACROSS it, and kept, as an angle to the body, while it is not (at toe-off a foot points straight down, in the swing after it backwards and rolled over: there the way from its ankle to its toe says nothing). And how a foot sits on its own shin as it stands flat (a heeled shoe's points steeply down): how far it may point is measured from there */
++  const way = (l, o, f, ry, flat, d) => { const fx = o.tx - o.ax, fz = o.tz - o.az, seen = Math.atan2(fx, fz); let w = null; if (flat) { l.foot.getWorldQuaternion(q); l.fore.getWorldPosition(k); k.set(o.ax - k.x, o.ay - k.y, o.az - k.z).normalize(); g.copy(l.tip).applyQuaternion(q); l.soft = Math.min(l.soft == null ? 0.56 : l.soft, Math.max(-0.2, k.angleTo(g) - 0.45)); if (!l.side && Math.cos(seen - ry) > 0.4) l.side = new THREE.Vector3(fz, 0, -fx).normalize().applyQuaternion(p.copy(q).invert()); if (l.side) { g.copy(l.side).applyQuaternion(q); w = angTo(ry, Math.atan2(-g.z, g.x)); } } const g0 = angTo(ry, seen); if (w == null || Math.abs(w) > 1.4) w = f.out == null && Math.abs(g0) < 1.2 ? g0 : null; if (f.out == null) f.out = w || 0; else if (w != null) f.out = d > 0 ? f.out + angTo(f.out, w) * (1 - Math.exp(-d / 0.05)) : w; o.yw = ry + f.out; };
++  return { lay(X, d, cut, heard) {
++    if (!X.leg) return; const F = X.feet || (X.feet = { f: [fresh(), fresh()], n: [{}, {}], hip: 0, side: 0 }), G = X.group, how = X.how, stands = how.stand + how.walk, ry = X.facing(), gx = G.matrixWorld.elements[12], gz = G.matrixWorld.elements[14], cy = Math.cos(ry), sy = Math.sin(ry), own = (m) => [(m.tx - gx) * cy - (m.tz - gz) * sy, (m.tx - gx) * sy + (m.tz - gz) * cy]; X.hips.updateWorldMatrix(true, true);
++    const fl = X.floor(), low = X.low, n = F.n; for (const i of [0, 1]) read(X.leg[i], n[i]);
++    /* (how high an ankle and a ball stand when the foot is flat: the lowest they have lately been. A cast that sets each take on the floor by itself shifts the whole of a body from take to take, so no number read once holds) */
++    { const t0 = Math.min(n[0].ty, n[1].ty) - fl, a0 = Math.min(n[0].ay, n[1].ay) - fl; if (cut || !F.seen) { low.t = t0; low.a = a0; } else { low.t = Math.min(t0, low.t + 0.03 * d); low.a = Math.min(a0, low.a + 0.03 * d); }
++      for (const i of [0, 1]) { const m = n[i], f = F.f[i]; if (cut) f.out = null; way(X.leg[i], m, f, ry, m.ay - fl < low.a + 0.015 && m.ty - fl < low.t + 0.02, cut || !F.seen ? 0 : d); } }
++    if (cut || !F.seen || stands < 0.5) { F.seen = stands >= 0.5; for (const i of [0, 1]) { const out = F.f[i].out, f = Object.assign(F.f[i], fresh()), m = n[i]; f.out = out; f.x = m.tx; f.z = m.tz; f.ry = m.yw; [f.lx, f.lz] = own(m); f.down = m.ty - fl < low.t + 0.03; } F.hip = F.side = F.turn = 0; F.gx = gx; F.gz = gz; F.ry = ry; F.om = 0; if (!F.seen) return; }
++    const v = X.speed || 0, walks = v > 0.12, e = d > 1e-4 ? 1 / d : 0, vx = (gx - F.gx) * e, vz = (gz - F.gz) * e; F.om += (angTo(F.ry, ry) * e - F.om) * Math.min(1, d / 0.06); F.gx = gx; F.gz = gz; F.ry = ry; const turns = Math.abs(F.om) > 25 * D2R;
++    /* is each foot down in the take: by the walk's own clock where it is known (index.mjs paced); else low; and in a walk, where a foot in the air is nearly as low, not going over the floor as one in the air goes (the body's way and the foot's way under it, without the body's own turning, which carries a standing foot round too) */
++    for (const i of [0, 1]) { const f = F.f[i], m = n[i], [lx, lz] = own(m), ux = (lx - f.lx) * e, uz = (lz - f.lz) * e, sp = Math.hypot(vx + ux * cy + uz * sy, vz - ux * sy + uz * cy), slow = Math.hypot(ux, uz); f.lx = lx; f.lz = lz; f.sp += (sp - f.sp) * Math.min(1, d / 0.05); f.still = slow < 0.12 ? f.still + d : 0; const hi = Math.min(m.ty - fl - low.t, m.ay - fl - low.a); f.low = X.con ? X.con[i] : hi < 0.035 && (!walks || f.sp < 0.45 * v + 0.35); f.since += d; }
++    /* (a step is as long as the way they go: on the spot a foot comes down under the hips, whatever the take's stride is) */
++    { const hx = X.hips.matrixWorld.elements[12] - gx, hz = X.hips.matrixWorld.elements[14] - gz, hl = hx * sy + hz * cy, sh = X.con ? 1 - X.pc.long : 0; for (const i of [0, 1]) { const m = n[i]; m.cut = sh > 0 ? (hl + X.pc.mid - own(m)[1]) * sh : 0; } }
++    /* (and somebody still coming round sets a foot down where they are going to face, not where they face as it comes down: over the way they walk, or the way the chapter has them turned to) */
++    { const to = v > 0.1 && X.goes != null && Math.abs(angTo(X.aim, X.goes)) < 2 && X.how.walk > 0.02 ? X.goes : X.aim, w = Math.max(-1.3, Math.min(1.3, angTo(ry, to))); F.turn = (F.turn || 0) + (w - (F.turn || 0)) * (1 - Math.exp(-d / 0.07)); if (Math.abs(F.turn) < 1e-3) F.turn = 0; }
++    const free = (f, m) => { const w = F.turn * smo(c01(f.u * 1.15)), c = Math.cos(w), s = Math.sin(w), x = m.tx - gx + sy * m.cut, z = m.tz - gz + cy * m.cut; m.sx = gx + x * c + z * s - m.tx; m.sz = gz - x * s + z * c - m.tz; m.sy = w; };
++    for (const i of [0, 1]) free(F.f[i], n[i]);
++    /* 1. a foot in the air: what is left between it and the take let go; down again when the take has it down and it has finished */
++    for (const i of [0, 1]) { const f = F.f[i], m = n[i]; if (f.down) continue; f.u = Math.min(1, f.u + d / f.T); free(f, m); if (f.low && f.u >= (f.own ? 1 : 0.55)) { const w = 1 - smo(f.u); f.down = true; f.x = m.tx + m.sx + f.dx * w; f.z = m.tz + m.sz + f.dz * w; f.ry = m.yw + m.sy + f.dy * w; f.hop = 0; if (heard && f.since > 0.22) heard(X, i, f.own ? 0.5 : 0.65 + 0.35 * c01(v / 1.2), [f.x, fl, f.z]); f.since = 0; f.own = false; f.heel = 0; } }
++    /* 2. a foot on the floor: held; let go when the take lifts it */
++    const go = (f, m, T, own) => { f.down = false; f.own = own; f.u = 0; f.T = T; free(f, m); f.dx = f.x - m.tx - m.sx; f.dz = f.z - m.tz - m.sz; f.dy = angTo(m.yw, f.ry); f.since = 0; f.hop = own && !X.con ? 0.016 + 0.03 * Math.min(1, Math.hypot(f.dx, f.dz) / 0.3) : 0; };
++    /* (turned further over it than a leg goes, a standing foot comes round on its ball) */
++    for (const i of [0, 1]) { const f = F.f[i], w = angTo(n[i].yw, f.ry); if (f.down && Math.abs(w) > TWIST) f.ry -= Math.sign(w) * (Math.abs(w) - TWIST); }
++    for (const i of [0, 1]) { const f = F.f[i]; if (f.down && !f.low && (F.f[1 - i].down || X.runs())) go(f, n[i], AIR, false); }      // (walking, one foot is always on the floor)
++    F.went = walks ? 0 : (F.went || 0) + d;
++    /* 3. a step of its own, for the foot that is further from where the body wants it: never both, never on the heels of the other's; and only where the body has come to rest there (a gesture that sways a foot out and back is stood through), or is turning, or has gone too far to stand */
++    if (!X.con && (!walks || Math.min(F.f[0].since, F.f[1].since) > 0.5)) { let w = -1, m0 = 1; for (const i of [0, 1]) { const f = F.f[i], m = n[i], o = F.f[1 - i]; if (!f.down || !o.down || o.since < 0.10) continue; const e = Math.max(Math.hypot(f.x - m.tx, f.z - m.tz) / FAR, Math.abs(angTo(m.yw, f.ry)) / TURN); if (e > m0 && (turns || e > 2.2 || F.went < 0.6 || (f.still > REST && o.still > REST))) { m0 = e; w = i; } } if (w >= 0) go(F.f[w], n[w], Math.max(0.2, STEP - 0.05 * Math.abs(F.om)), true); }
++    /* the weight over the leg that stays while the other steps of its own accord */
++    { let side = 0; for (const i of [0, 1]) { const f = F.f[i]; if (!f.down && f.own) side = (i ? 1 : -1) * Math.sin(Math.PI * c01(f.u)); } F.side += (side - F.side) * (1 - Math.exp(-d / 0.07)); }
++    X.stepping = Math.abs(F.side);
++    /* where each is wanted now: the ball's place, the way it points */
++    const W = [0, 1].map(i => { const f = F.f[i], m = n[i], w = f.down ? 1 : 1 - smo(f.u), dx = f.down ? f.x - m.tx : f.dx * w + m.sx, dz = f.down ? f.z - m.tz : f.dz * w + m.sz, dy = f.down ? angTo(m.yw, f.ry) : f.dy * w + m.sy, up = f.down ? 0 : f.hop * 4 * f.u * (1 - f.u), c = Math.cos(dy), s = Math.sin(dy), ox = m.ax - m.tx, oz = m.az - m.tz; return { bx: m.tx + dx, by: m.ty + up, bz: m.tz + dz, ox: ox * c + oz * s, oy: m.ay - m.ty, oz: -ox * s + oz * c, yw: m.yw + dy, dy, off: Math.hypot(dx, dz) + Math.abs(dy) * 0.12 + up, p: 0, x: 0, y: 0, z: 0 }; });
++    /* (the ankle over that ball, the heel so far up) */
++    const heel = (w, p) => { const cx = Math.cos(w.yw), cz = -Math.sin(w.yw), c = Math.cos(p), s = Math.sin(p), t = (w.ox * cx + w.oz * cz) * (1 - c); w.p = p; w.x = w.bx + w.ox * c - w.oy * cz * s + cx * t; w.y = w.by + w.oy * c + (w.oz * cx - w.ox * cz) * -s; w.z = w.bz + w.oz * c + w.oy * cx * s + cz * t; };
++    for (const i of [0, 1]) { const f = F.f[i], w = W[i], l = X.leg[i]; heel(w, 0); let want = 0; if (f.down) { l.up.getWorldPosition(h); l.fore.getWorldPosition(k); l.foot.getWorldPosition(a); const len = (h.distanceTo(k) + k.distanceTo(a)) * UP, far = (p) => { heel(w, p); return Math.hypot(w.x - h.x, w.y - h.y, w.z - h.z) - len; }; if (far(0) > 0) { let lo = 0, hi = HEEL; if (far(HEEL) > 0) want = HEEL; else { for (let j = 0; j < 7; j++) { const c = (lo + hi) / 2; if (far(c) > 0) lo = c; else hi = c; } want = hi; } } f.heel += (want - f.heel) * (1 - Math.exp(-d / (want > f.heel ? 0.03 : 0.09))); heel(w, f.heel); } else heel(w, f.heel * (1 - smo(c01(f.u * 1.6)))); if (w.p > 1e-3) w.off += w.p * 0.1; }
++    /* (the only foot on the floor, and further off than the leg goes: it comes along on the floor, it never hangs in the air) */
++    for (const i of [0, 1]) { const f = F.f[i], l = X.leg[i], w = W[i]; if (!f.down || F.f[1 - i].down) continue; l.up.getWorldPosition(h); l.fore.getWorldPosition(k); l.foot.getWorldPosition(a); const len = (h.distanceTo(k) + k.distanceTo(a)) * UP, dy = h.y - DROP - w.y, r = Math.hypot(w.x - h.x, w.z - h.z), most = Math.sqrt(Math.max(1e-4, len * len - dy * dy)); if (r > most) { if (X.runs()) { go(f, n[i], AIR, false); continue; } const kx = (h.x - w.x) * (1 - most / r), kz = (h.z - w.z) * (1 - most / r); f.x += kx; f.z += kz; w.x += kx; w.z += kz; w.bx += kx; w.bz += kz; } }
++    /* the hips: aside over the leg that stands, and down by what the longer reach asks */
++    const sx = F.side * 0.026, cx = cy, sn = sy; let need = 0, most1 = -1;
++    for (const i of [0, 1]) { const l = X.leg[i]; l.up.getWorldPosition(h); l.fore.getWorldPosition(k); l.foot.getWorldPosition(a); const len = (h.distanceTo(k) + k.distanceTo(a)) * UP, x = W[i].x - h.x - sx * cx, z = W[i].z - h.z + sx * sn, r2 = x * x + z * z, dy = h.y - W[i].y; if (W[i].off < 0.002 && !(F.hip > 1e-4)) continue; const was = h.distanceTo(a), most = Math.max(len, Math.min(was, len / UP * 0.9995)); if (r2 + dy * dy > most * most) { const v1 = r2 < most * most ? dy - Math.sqrt(most * most - r2) : 9; if (v1 > need) { need = v1; most1 = i; } } }
++    if (need > DROP) { const f = F.f[most1], o = F.f[1 - most1]; if (f.down && W[most1].off > 0.05 && o.down) go(f, n[most1], X.con ? AIR : STEP, !X.runs()); need = DROP; }
++    F.hip += (Math.max(need, F.hip * 0.2) - F.hip) * (1 - Math.exp(-d / (need > F.hip ? 0.03 : 0.16))); if (F.hip < 1e-4) F.hip = 0;
++    const drop = F.hip + 0.006 * Math.abs(F.side);
++    if (drop > 1e-4 || Math.abs(sx) > 1e-4) { const par = X.hips.parent; par.getWorldQuaternion(p); par.getWorldScale(s3); X.hips.position.add(g.set(sx * cx, -drop, -sx * sn).applyQuaternion(p.invert()).divide(s3)); X.hips.updateWorldMatrix(true, true); }
++    /* the legs laid to them, each foot turned as it stands */
++    for (const i of [0, 1]) { const l = X.leg[i], w = W[i]; if (w.off < 5e-4 && drop < 1e-4 && Math.abs(sx) < 1e-4) continue; l.foot.getWorldQuaternion(q); l.fore.getWorldPosition(k); k.x += sn * 0.6; k.z += cx * 0.6; armTo({ up: l.up, fore: l.fore, hand: l.foot }, h.set(w.x, w.y, w.z), k);
++      q.premultiply(y.setFromAxisAngle(Y, w.dy)); if (w.p > 1e-3) q.premultiply(y.setFromAxisAngle(g.set(Math.cos(w.yw), 0, -Math.sin(w.yw)), w.p)); L._ft.copy(q); ankleHeld({ foot: l.foot, fore: l.fore, tip: l.tip, soft: l.soft }, w.yw, 1); l.foot.parent.getWorldQuaternion(p); l.foot.quaternion.copy(p.invert().multiply(L._ft)); l.foot.updateWorldMatrix(false, true); }
++  }, forget(X) { if (X.feet) X.feet.seen = false; X.stepping = 0; } };
++}
+diff --git a/src/people/gait.mjs b/src/people/gait.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/gait.mjs
+@@ -0,0 +1,36 @@
++/* gait.mjs · WHAT A WALK IS, READ OFF THE BODY THAT WEARS IT, ONCE (24 Dec 2026). A take is stepped through on their own legs: how fast the ground goes back under the foot that is down (the pace at which nothing slides), how high the ankle and the toe stand when a foot is flat, the moments the feet pass one another and which of them is the one going by (`go`: the left's, the right's), and each foot's time on the floor (`down`: from, to, in parts of the round), and how far before the hips the balls of the feet are on the whole (`mid`). The finale's own table
++   (PACE55, GAIT55) was found by hand for two people; every other body reads its own. Called between the save and the giving back of a frame (index.mjs), so whatever it turns is turned back */
++const N = 48;
++const MAIN = /(hips|spine|neck|head|shoulder|arm|hand|leg|foot)/i;
++/* A TAKE'S OWN ROUND, read off its keys: from its first to its last, without the pictures that stand twice at the joint (thirty-four of the game's bodies walk and run by takes whose first two or three keys are one pose, or whose last two are: played round, every stride stops dead for a thirtieth or a fifteenth of a second and the hips are thrown on after it; E5C4-MOVE's
++   find, 24 Dec 2026), and closed by as much time as is missing where its last key does not come back to its first. `len` is the round in seconds, `turn(q, s, out)` and `hipsAt(s, out)` the pose at s of it */
++export function clipOf(THREE, X, name) {
++  const M = X.clips || (X.clips = new Map()); if (M.has(name)) return M.get(name); const act = X.acts[name], c = act && act.getClip(); let R = null;
++  if (c) { const model = X.over[0] || X.group; R = { t0: Infinity, t1: 0, gap: 0, Q: [], H: null, name }; let keys = null; for (const t of c.tracks) { const p = THREE.PropertyBinding.parseTrackName(t.name), o = X.bones.find(b => b.name === p.nodeName) || THREE.PropertyBinding.findNode(model, p.nodeName); if (!o) continue; if (p.propertyName === 'quaternion' && t.times.length > 2) { R.t0 = Math.min(R.t0, t.times[0]); R.t1 = Math.max(R.t1, t.times[t.times.length - 1]); if (!keys || t.times.length > keys.length) keys = t.times; }
++      if (p.propertyName === 'quaternion') R.Q.push({ b: o, at: t.createInterpolant() }); else if (p.propertyName === 'position' && o === X.hips) R.H = t.createInterpolant(); }
++    if (!R.Q.length) R = null; else if (!(R.t1 > R.t0 + 0.2) || !keys) { R.t0 = 0; R.t1 = c.duration; }
++    else { const a = new THREE.Quaternion(), b = new THREE.Quaternion(), L = R.Q.filter(q => MAIN.test(q.b.name)), far = (u, v) => { let z = 0; for (const q of L) { a.fromArray(q.at.evaluate(u)); b.fromArray(q.at.evaluate(v)); z += a.angleTo(b); } return z / (L.length || 1); }, n = keys.length, S = []; for (let k = 1; k <= 9; k++) { const i = Math.min(n - 2, Math.floor(n * k / 10)); S.push(far(keys[i], keys[i + 1])); } const step = S.sort((x, y) => x - y)[4], one = (keys[n - 1] - keys[0]) / (n - 1);
++      if (step > 1e-4 && n > 8) { let i = 0, j = n - 1; while (i < 3 && far(keys[i], keys[i + 1]) < step * 0.1) i++; while (n - 1 - j < 3 && far(keys[j], keys[j - 1]) < step * 0.1) j--; R.t0 = keys[i]; R.t1 = keys[j]; const open = far(R.t1, R.t0); if (open > step * 0.4) R.gap = one * Math.min(2, open / step); } }
++    if (R) { const z = new THREE.Quaternion(), l = R.t1 - R.t0; R.len = l + R.gap; R.turn = (q, s, out) => { if (s <= l) return out.fromArray(q.at.evaluate(R.t0 + Math.max(0, s))); out.fromArray(q.at.evaluate(R.t1)); return out.slerp(z.fromArray(q.at.evaluate(R.t0)), (s - l) / R.gap); }; R.hipsAt = (s, out) => { if (s <= l) return out.fromArray(R.H.evaluate(R.t0 + Math.max(0, s))); out.fromArray(R.H.evaluate(R.t1)); const v = R.H.evaluate(R.t0), k = (s - l) / R.gap; out.x += (v[0] - out.x) * k; out.y += (v[1] - out.y) * k; out.z += (v[2] - out.z) * k; return out; }; } }
++  M.set(name, R); return R;
++}
++/* is a take, by its own keys, quicker than the easing's rule for a leap (a run, a fall, a blow)? Its own speed is no leap: the finale names two such takes, here each is read, at twenty-four moments of it */
++export function quick(THREE, X, name) {
++  const C = clipOf(THREE, X, name); if (!C) return false; if (C.quick !== undefined) return C.quick; const L = C.Q.filter(q => MAIN.test(q.b.name)), a = new THREE.Quaternion(), b = new THREE.Quaternion(), F = 1 / 30; let most = 0, mean = 0;
++  if (L.length && C.t1 - C.t0 > F * 2) for (let k = 0; k < 24; k++) { const t = C.t0 + (C.t1 - C.t0 - F) * k / 23; let sum = 0; for (const q of L) { a.fromArray(q.at.evaluate(t)); b.fromArray(q.at.evaluate(t + F)); const w = a.angleTo(b); sum += w; if (w > most) most = w; } mean = Math.max(mean, sum / L.length); }
++  return (C.quick = most > 0.40 || mean > 0.095);
++}
++export function gaitOf(THREE, X, name) {
++  const C = clipOf(THREE, X, name); if (!C || !X.leg) return null; if (C.gait !== undefined) return C.gait; C.gait = null; const G = X.group, v = new THREE.Vector3(), R = [], legs = new Set([X.hips, ...X.leg.flatMap(l => [l.up, l.fore, l.foot, l.toe])]), Q = C.Q.filter(q => legs.has(q.b)), keep = Q.map(q => q.b.quaternion.clone()), hp = X.hips.position.clone();
++  const DD = C.len; for (let k = 0; k <= N; k++) { const t = DD * k / N * 0.99999; for (const q of Q) C.turn(q, t, q.b.quaternion); if (C.H) C.hipsAt(t, X.hips.position); X.hips.updateWorldMatrix(true, true);
++    R.push(X.leg.map(l => { const f = l.foot.getWorldPosition(v).clone(), o = (l.toe || l.foot).getWorldPosition(v).clone(); return [G.worldToLocal(f), G.worldToLocal(o)]; }).concat(G.worldToLocal(X.hips.getWorldPosition(v)).z)); }
++  Q.forEach((q, i) => q.b.quaternion.copy(keep[i])); X.hips.position.copy(hp); X.hips.updateWorldMatrix(true, true);
++  const k = G.matrixWorld.getMaxScaleOnAxis() || 1, F2 = R.flatMap(r => [r[0], r[1]]), lowA = Math.min(...F2.map(f => f[0].y)) * k, lowT = Math.min(...F2.map(f => f[1].y)) * k, dt = DD / N, S = [], P = [], go = [[], []];
++  for (let i = 1; i <= N; i++) { const a = R[i - 1][0][0].z - R[i - 1][1][0].z, c = R[i][0][0].z - R[i][1][0].z; if (a * c < 0) { const at = DD * (i - 1 + a / (a - c)) / N; P.push(at); go[c > 0 ? 0 : 1].push(at); } }
++  /* (each foot is down from its furthest forward, under the hips' own way, come down to the floor, until its ball leaves the floor, or it is as far back as it goes: true of any walk, whatever its heights are, and of a run, where both are off it between) */
++  const down = [0, 1].map(s => { let f = 0, b = 0; for (let i = 1; i < N; i++) { if (R[i][s][0].z - R[i][2] > R[f][s][0].z - R[f][2]) f = i; if (R[i][s][1].z - R[i][2] < R[b][s][1].z - R[b][2]) b = i; } let lo = Infinity, la = Infinity; const S0 = (b - f + N) % N; for (let j = 0; j <= S0; j++) { lo = Math.min(lo, R[(f + j) % N][s][1].y); la = Math.min(la, R[(f + j) % N][s][0].y); } let on = 0; while (on < S0 * 0.5 && Math.min(R[(f + on) % N][s][1].y - lo, R[(f + on) % N][s][0].y - la) * k > 0.03) on++; for (let j = Math.floor(S0 * 0.5); j <= S0; j++) if ((R[(f + j) % N][s][1].y - lo) * k > 0.022) { b = (f + j) % N; break; } return [((f + on) % N) / N, b / N]; });
++  /* (the ground's speed under a foot that is down, in the middle of its time there; a take that travels carries its hips over the ground, and its own travel is no sliding) */
++  for (const s of [0, 1]) { const f = Math.round(down[s][0] * N), T = ((Math.round(down[s][1] * N) - f) % N + N) % N; for (let j = Math.ceil(T * 0.2); j < Math.max(Math.ceil(T * 0.2) + 1, T * 0.8); j++) S.push((R[(f + j) % N][s][1].z - R[(f + j + 1) % N][s][1].z) * k / dt); }
++  S.sort((a, c) => a - c); const pace = S.length > 2 ? S[Math.floor(S.length / 2)] : 0;
++  const half = P.length >= 2 ? DD / P.length : DD / 2; return (C.gait = { pace: pace > 0.15 ? pace : 0, lowA, lowT, pass: P[0] || 0, half, steps: P.length, go, down, mid: R.reduce((s, r) => s + r[0][1].z + r[1][1].z - 2 * r[2], 0) / (2 * R.length) * k });
++}
+diff --git a/src/people/index.mjs b/src/people/index.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/index.mjs
+@@ -0,0 +1,131 @@
++/* index.mjs · THE PEOPLE'S LIBRARY: WHAT THE FINALE'S BODIES DO, LAID OVER ANYBODY (24 Dec 2026; Chad's R238: "improve every single chapter with this chapter 's same level of quality"; R240: "you need to be very careful not to break anything"; R241, R242: nothing of an older chapter is removed). A chapter names the two or three
++   people a film is about, once, in its build():
++     ctx.lib.people(THREE, { who: { ryan: { P: () => cast.ryan, ... }, encik: { P: () => encik, ... } }, said, feels, steps, heard });
++   and that is all it does. THE ENGINE lays what is asked for just before the picture is drawn and takes it off right after it, to the last bit: every take, path, look, film, game and save of the chapter goes on exactly as it did and never reads a laid body. A chapter that names nobody runs nothing of this.
++   AND IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, and the chapter plays on as it always did.
++   WHAT IS LAID, in this order, each by its own word (a word left out has the value in brackets):
++     ease  [true]    a pose, a turn or a place that jumps further than a body moves in that time is gone into, never snapped to (the finale's own rule, lifted.mjs easePeople; a run or a fall is as quick as its own keys are, `fast`: a pattern of names, if they are not to be read). Never across a cut
++     soft  [true]    a walk that sets off or stops at full speed in one frame gathers and spends its speed in half a second. A path that eases by itself is not touched
++     turns [170]     degrees a second a body comes round at the most; what is left of a faster turn is made as the walk begins
++     pace  [true]    a walk's take goes round as fast as the ground asks of it, by the pace read off the body itself (gait.mjs)
++     lead  [true]    the head goes first, the chest after it, the hips last, as somebody comes round; the trunk leans into a start and back from a stop
++     feet  [true]    a foot that is down stays where it came down; who turns or shifts takes steps (feet.mjs); each footfall told to the chapter (`steps`, `heard`)
++     seat  [none]    true, or { hands }: seated hands on their own thighs (seat.mjs)
++     open  [none]    { back, up }: the shoulders carried so many degrees back and up, the arms hanging as they did
++     off   [0]       degrees both arms stand further from the sides
++     seed, leg, level, nods, breath, carry, slow: breath, weight on a leg, a listener who answers: src/faces/stand.mjs (H-BODY's), asked for by giving a `seed`
++     in, not         the films it is for ('intro', a film's own key, 'endA' to 'endD', 'play'), or the ones it is not for; absent: all. `carried: () => true` while a car or a lift moves them
++   SOMEBODY FAR OFF (a head under a ninetieth of the picture's height: a body a twelfth of it) gets nothing and costs nothing, let go of in a third of a second as they go. Of everybody named the four largest in the picture (`most`) are laid and no more. Two or three people a picture is about, never a crowd */
++import { liftedOf } from './lifted.mjs'; import { adopt, takesOf, kindOf, plain } from './adopt.mjs'; import { clipOf, gaitOf, quick } from './gait.mjs'; import { feetKit } from './feet.mjs'; import { seatKit } from './seat.mjs'; import { stepsKit } from './steps.mjs';
++const D2R = Math.PI / 180, LEAST = 0.011;
++export function peopleLib(THREE, ENG) {
++  let sets = [], laid = false, lastAt = null, lastF = null, seg = 0, lens = null, frames = 0, ms = 0; const LIST = [], _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), _s = new THREE.Quaternion(), _w = new THREE.Quaternion(), _e = new THREE.Vector3(), I = new THREE.Quaternion();
++  const L = liftedOf(THREE, { people: LIST });
++  const { c01, smo } = L, FEET = feetKit(THREE, L), SEAT = seatKit(THREE, L), STEPS = stepsKit(THREE, ENG);
++  const told = (X, i, share, at) => { const K = X.set.K, s = { who: X.name, P: X.P, side: i ? 'right' : 'left', share, at, speed: X.speed || 0, take: X.cur }; if (K.heard) K.heard(s); if (K.steps) STEPS.fall(X, s, K.steps); };
++  /* ---- what a body was, kept and given back to the last bit: turns and places written straight into their fields, so nothing that listens for a change hears one. (A bone whose angles are worked out only when asked for, the late cast's lazyRot, is left to work them out again from the same turn) */
++  const lazy = (e) => { const d = Object.getOwnPropertyDescriptor(e, '_x'); return !!(d && d.get); };
++  function keeper(X) { const O = [...X.bones.map(o => ({ o, p: o === X.hips })), ...X.over.map(o => ({ o, p: true })), { o: X.group, p: true }]; for (const k of O) { k.lazy = lazy(k.o.rotation); k.v = new Float64Array(10); } return O; }
++  function save(X) { for (const { o, p, v, lazy } of X.keep || (X.keep = keeper(X))) { const q = o.quaternion, e = o.rotation; v[0] = q._x; v[1] = q._y; v[2] = q._z; v[3] = q._w; if (!lazy) { v[4] = e._x; v[5] = e._y; v[6] = e._z; } if (p) { v[7] = o.position.x; v[8] = o.position.y; v[9] = o.position.z; } } X.saved = true; }
++  function give(X) { if (!X.saved) return; X.saved = false; for (const { o, p, v, lazy } of X.keep) { const q = o.quaternion, e = o.rotation; q._x = v[0]; q._y = v[1]; q._z = v[2]; q._w = v[3]; if (lazy) q._onChangeCallback(); else { e._x = v[4]; e._y = v[5]; e._z = v[6]; } if (p) { o.position.x = v[7]; o.position.y = v[8]; o.position.z = v[9]; } } X.group.updateMatrixWorld(true); }
++  /* (so much of what is laid, and the rest as the chapter has it: somebody going off into the distance is let go of, not dropped) */
++  function less(X, k) { for (const { o, p, v } of X.keep) { _q.set(v[0], v[1], v[2], v[3]); o.quaternion.copy(_q.slerp(o.quaternion, k)); if (p) { o.position.x = v[7] + (o.position.x - v[7]) * k; o.position.y = v[8] + (o.position.y - v[8]) * k; o.position.z = v[9] + (o.position.z - v[9]) * k; } } }
++  const near0 = (P) => { for (let o = P; o; o = o.parent) if (!o.visible) return false; return true; };
++  /* ---- one person, asked for */
++  function person(set, name, o) {
++    const X = { set, name, o, src: typeof o.P === 'function' ? o.P : () => o.P, P: null, tried: 0, seen: false, speed: 0, stepping: 0, low: { a: 0.08, t: 0.02 }, sway: o.sway, gait: null };
++    X.floor = () => typeof o.floor === 'function' ? o.floor(X.P) : o.floor != null ? o.floor : X.group.getWorldPosition(_p).y;
++    X.facing = () => { const e = X.group.matrixWorld.elements; return Math.atan2(e[8], e[10]); };
++    X.runs = () => !!X.cur && /run|jog|flee/i.test(X.cur); X.fast = { test: (n) => o.fast ? o.fast.test(n) : quick(THREE, X, n) };
++    Object.defineProperties(X, { ready: { get: () => !!X.group }, carried: { get: () => !!(o.carried && o.carried()) }, hidden: { get: () => !!(X.P && X.P.hidden) } }); return X;
++  }
++  /* (their bodies come when they come: looked for as the curtain stands and after it, a few times a second, no more; everything that takes time is read here: a walk's gait, a seat's places) */
++  function find(X, now) { const P = X.src(); if (!P) return false; if (X.P === P && X.group) return true; if (now - X.tried < 0.25) return false; X.tried = now; if (!adopt(THREE, X, P)) return false; X.keep = null; X.feet = null; takesOf(X); save(X); try { X.group.updateWorldMatrix(true, true); read(X); if (X.o.seat) SEAT.learn(X); } finally { give(X); } return true; }
++  /* how low their ankles and toes are when a foot is flat: over the walk they have, else as they stand */
++  function read(X) { let a = Infinity, t = Infinity; const G = {}; if (!X.leg) return; for (const n in X.acts) if (kindOf(n) === 'walk') { const g = gaitOf(THREE, X, n); if (g) { a = Math.min(a, g.lowA); t = Math.min(t, g.lowT); const c = clipOf(THREE, X, n); G[n] = [g.pass, g.half, +g.pace.toFixed(3), +c.t0.toFixed(4), +c.t1.toFixed(4), +c.gap.toFixed(4)]; } }
++    if (!(a < Infinity) || !(a > 0.02 && a < 0.2)) { a = Infinity; t = Infinity; const f = X.floor(); for (const l of X.leg) { a = Math.min(a, l.foot.getWorldPosition(_p).y - f); t = Math.min(t, (l.toe || l.foot).getWorldPosition(_p).y - f); } } X.low = { a, t }; X.flat = a; X.gait = Object.assign(G, X.o.gait || {}); for (const n in X.acts) quick(THREE, X, n); }
++  /* ---- the place a body has while it sets off and while it stops (soft): its own speed kept, never a jump of it */
++  function softly(X, d, cut) {
++    const G = X.group.position, S = X.soft || (X.soft = { x: 0, z: 0, ux: 0, uz: 0, ex: 0, ez: 0, on: false, v: 0, was: null }), x = G.x, z = G.z;
++    if (cut || !S.was || d < 1e-4) { if (d >= 1e-4 || cut || !S.was) { S.was = [x, z]; S.on = false; S.ex = S.ez = 0; S.v = 0; S.ux = S.uz = S.rx = S.rz = S.v2 = 0; S.n = 0; X.speed = 0; } else { G.x = x - S.ex; G.z = z - S.ez; } return; }
++    const rx = (x - S.was[0]) / d, rz = (z - S.was[1]) / d, rv = Math.hypot(rx, rz); X.goes = rv > 0.2 && rv < 6 ? Math.atan2(rx, rz) : null; const jump = rv * d > 0.05 + 2.6 * d; S.was = [x, z]; if (jump || X.carried) { S.on = false; S.ex = S.ez = 0; S.v = S.v2 = 0; S.ux = S.uz = S.rx = S.rz = 0; X.speed = 0; return; }
++    const walking = X.how.walk > 0.02 || X.o.soft === 2; S.n++;
++    if (!S.on && X.o.soft !== false && walking && S.n > 1 && S.v2 < 0.1 && rv > 0.4) { S.on = true; S.ux = S.rx; S.uz = S.rz; S.ex = S.ez = 0; }      // (from nothing to a walk in a frame, or in the piece of one it began in: no path that eases itself does that)
++    if (S.on) { const T = S.T = rv > 0.08 ? Math.min(0.24, 0.3 / rv) : S.T || 0.24;      // (a runner is off sooner than a walker: never more than 30 cm behind the place a chapter has them at)
++      if (rv > 0.08) { const k = 1 - Math.exp(-d / T); S.ux += (rx - S.ux) * k; S.uz += (rz - S.uz) * k; S.ex += (rx - S.ux) * d; S.ez += (rz - S.uz) * d; const e = Math.hypot(S.ex, S.ez); if (e > 0.4) { S.ex *= 0.4 / e; S.ez *= 0.4 / e; } } else { const k = 1 - Math.exp(-d / T); S.ux = S.ex * k / d; S.uz = S.ez * k / d; S.ex -= S.ex * k; S.ez -= S.ez * k; if (Math.hypot(S.ex, S.ez) < 0.0015) { S.on = false; S.ex = S.ez = 0; } }
++      G.x = x - S.ex; G.z = z - S.ez; X.speed = Math.hypot(S.ux, S.uz); } else { X.speed = rv; } S.v2 = S.v; S.v = rv; S.rx = rx; S.rz = rz;
++  }
++  /* ---- a body that comes round no faster than people do: past `most` it is still coming round as the walk begins, as anybody is */
++  function turned(X, d, cut) {
++    const G = X.group.rotation, S = X.trn || (X.trn = { e: 0, w: 0, was: null }), y = G.y, most = (X.o.turns || 170) * D2R; X.aim = y; if (cut || S.was == null || X.carried) { S.was = y; S.e = S.w = 0; return; } if (d < 1e-4) { G.y = y - S.e; return; }
++    const r = L.angDiff(S.was, y); S.was = y; X.aim = y; if (Math.abs(r) > (4 + 900 * d) * D2R) { S.e = S.w = 0; return; }      // (a jump is the easing's to mend, not this)
++    if (Math.abs(r) / d > most * 0.8 || Math.abs(S.e) > 1e-3) { S.e += r; const want = Math.max(-most, Math.min(most, S.e / 0.13)); S.w += (want - S.w) * (1 - Math.exp(-d / 0.05)); let g = S.w * d; if (Math.abs(g) > Math.abs(S.e)) g = S.e; S.e -= g; if (Math.abs(S.e) < 2e-3 && Math.abs(r) / d < 0.2) { S.e = S.w = 0; } G.y = y - S.e; } else S.w = r / d;
++  }
++  /* ---- a walk's take, by a clock of its own: it goes round as fast as the ground asks; from a stand it begins where a step begins (the one foot passing the other: the pose nearest to standing, and the foot that goes first is the one the turn opens, or the one left behind); and it stays on the body as long as the body still goes, when a chapter has already let it go */
++  const isDown = (g, i, ph) => { const [a, b] = g.down[i]; return a < b ? ph >= a && ph < b : ph >= a || ph < b; };
++  function paced(X, d, cut) {
++    X.con = null; if (X.o.pace === false || !X.leg) return; let n = null, ww = 0; for (const k in X.w) if (kindOf(k) === 'walk' && X.w[k] > ww) { ww = X.w[k]; n = k; }
++    const S = X.pc || (X.pc = { n: null, ph: 0, rate: 1, own: 0 }); if (cut) S.own = 0; if ((!n || ww < 0.04) && !(S.n && S.own > 0.02 && !cut)) { S.n = null; S.own = 0; return; } if (!n || ww < 0.04) { n = S.n; ww = X.w[n] || 0; }
++    const C = clipOf(THREE, X, n), g = gaitOf(THREE, X, n), pc = (X.o.paces && X.o.paces[n]) || (g && g.pace), act = X.acts[n]; if (!C || !pc || !act) return; const D = C.len, t = act.time, v = X.speed, back = act.timeScale < 0 ? -1 : 1;
++    if (S.own > 0.95) S.up = false; if (cut || S.n !== n) { S.up = true; const from = S.n; S.n = n; S.rate = 1; S.ph = Math.max(0, Math.min(D - 1e-3, t - C.t0)); if (!cut && !from && X.how.walk < 0.5 && back > 0) { const F = X.feet; let first = 1; if (F) { const w = (X.trn && X.trn.w) || 0; if (Math.abs(w) > 0.5) first = w > 0 ? 0 : 1; else { const ry = X.facing(), on = (f) => f.x * Math.sin(ry) + f.z * Math.cos(ry); first = on(F.f[0]) < on(F.f[1]) - 0.01 ? 0 : 1; } } const at = g.go && g.go[first] && g.go[first][0]; if (at != null) S.ph = Math.max(0, at - 0.04 * D); } }
++    else { const want = Math.max(0.55, Math.min(1.7, Math.max(v / pc, Math.abs((X.trn && X.trn.w) || 0) / 2.7)));      // (coming round on the spot takes steps too)
++      S.rate += (want - S.rate) * (1 - Math.exp(-d / 0.09)); S.ph = (((S.ph + back * S.rate * d) % D) + D) % D; }
++    const asks = smo(c01(v / (0.55 * pc))); S.own = Math.max(ww, Math.min(asks, S.own)); if (g.down && (S.own > 0.3 || (S.up && v > 0.05 && ww > 0.02))) { X.con = [isDown(g, 0, S.ph / D), isDown(g, 1, S.ph / D)]; S.mid = g.mid; S.long = c01(Math.max(v, (X.soft && X.soft.v) || 0) / pc / Math.max(0.3, S.rate)); } const more = ww < 0.999 ? Math.max(0, (S.own - ww) / (1 - ww)) : 0; 
++    for (const q of C.Q) { C.turn(q, S.ph, _r); if (ww > 1e-3) { _q.fromArray(q.at.evaluate(t)); _q.invert().premultiply(_r); if (_q.w < 0) _q.set(-_q.x, -_q.y, -_q.z, -_q.w); q.b.quaternion.premultiply(_s.identity().slerp(_q, ww)); } if (more > 1e-3) q.b.quaternion.slerp(_r, more); }
++    if (C.H) { const { x, y, z } = C.hipsAt(S.ph, _e), b = C.H.evaluate(t), h = X.hips.position; h.x += (x - b[0]) * ww; h.y += (y - b[1]) * ww; h.z += (z - b[2]) * ww; if (more > 1e-3) { h.x += (x - h.x) * more; h.y += (y - h.y) * more; h.z += (z - h.z) * more; } }
++  }
++  /* ---- how a body comes round and sets off: what the hips have yet to turn the chest has part of already and the head the whole of (it looks where the chapter has it look, within a neck's reach); the trunk leans the way the body is being pushed */
++  function lead(X, d, cut) {
++    if (X.o.lead === false || !X.spine.length) return; const S = X.ld || (X.ld = { v: 0, a: 0, k: 0 }), e = X.trn ? X.trn.e : 0; if (cut) { S.v = X.speed; S.a = S.k = 0; } else if (d > 1e-4) { const a = (X.speed - S.v) / d; S.v = X.speed; S.a += (a - S.a) * (1 - Math.exp(-d / 0.12)); const want = X.how.walk > 0.02 || Math.abs(S.k) > 1e-3 ? Math.max(-4, Math.min(5, S.a * 1.4)) * D2R : 0; S.k += (want - S.k) * (1 - Math.exp(-d / 0.14)); }
++    const n = X.spine.length, chest = Math.max(-0.38, Math.min(0.38, e * 0.42)), all = Math.max(-1.05, Math.min(1.05, e)), lean = S.k; if (Math.abs(e) < 0.01 && Math.abs(lean) < 0.002) return;
++    X.hips.updateWorldMatrix(true, true); const ry = X.facing(), side = [Math.cos(ry), 0, -Math.sin(ry)]; const by = (b, yaw, tip) => { _q.setFromAxisAngle(_e.set(0, 1, 0), yaw); if (tip) _q.multiply(_r.setFromAxisAngle(_e.set(side[0], 0, side[2]), tip)); turn(b, _q); b.updateWorldMatrix(false, true); };
++    X.spine.forEach((b, i) => by(b, chest / n, i ? 0 : lean)); const neck = X.head.parent, rest = all - chest; if (neck && neck.isBone && !X.spine.includes(neck)) by(neck, rest * 0.45, 0); by(X.head, neck && neck.isBone && !X.spine.includes(neck) ? rest * 0.55 : rest, -lean * 0.7);
++  }
++  /* ---- shoulders carried back and up, arms a little off the sides, both turned about the body's own axes, the arm hanging as it hung */
++  function shoulders(X) {
++    const o = X.o.open, off = X.o.off || 0; if ((!o && !off) || !X.arm) return; const ry = X.facing(); X.hips.updateWorldMatrix(true, true);
++    for (const A of X.arm) { A.up.getWorldQuaternion(_w); if (o && A.col) { const s = A.sg; _q.setFromAxisAngle(_e.set(0, 1, 0), s * (o.back || 0) * D2R).multiply(_r.setFromAxisAngle(_e.set(Math.sin(ry), 0, Math.cos(ry)), s * (o.up || 0) * D2R)); turn(A.col, _q); A.col.updateWorldMatrix(false, true); }
++      if (off) _w.premultiply(_r.setFromAxisAngle(_e.set(Math.sin(ry), 0, Math.cos(ry)), A.sg * off * D2R)); A.up.parent.getWorldQuaternion(_q); A.up.quaternion.copy(_q.invert().multiply(_w)); A.up.updateWorldMatrix(false, true); }
++  }
++  function turn(b, q) { b.parent.getWorldQuaternion(_s); b.getWorldQuaternion(I); I.premultiply(q); b.quaternion.copy(_s.invert().multiply(I)); }
++  const asked = (X, id) => (!X.o.in || X.o.in.includes(id)) && !(X.o.not && X.o.not.includes(id));
++  function shareOf(X, cam) { X.head.getWorldPosition(_p); const e = cam.matrixWorld.elements; return 0.23 / Math.max(0.05, 2 * Math.hypot(e[12] - _p.x, e[13] - _p.y, e[14] - _p.z) * Math.tan((cam.fov || 60) * D2R / 2)); }
++  /* a cut: the lens somewhere else in one frame, or looking elsewhere (a film's; in play only a body carried off to another place) */
++  function cutOf(F, cam) { cam.updateWorldMatrix(true, false); const e = cam.matrixWorld.elements, q = [e[12], e[13], e[14], -e[8], -e[9], -e[10], cam.fov]; let c = !lens || F.film !== lens.film; if (!c) { const a = lens.q, d = Math.hypot(q[0] - a[0], q[1] - a[1], q[2] - a[2]), w = Math.acos(Math.max(-1, Math.min(1, q[3] * a[3] + q[4] * a[4] + q[5] * a[5]))) / D2R; c = F.film ? d > 0.25 + 5 * F.d || w > 9 + 260 * F.d || Math.abs(q[6] - a[6]) > 6 : d > 1.2 + 8 * F.d; } else if (lens && F.film !== lens.film) { const a = lens.q; c = Math.hypot(q[0] - a[0], q[1] - a[1], q[2] - a[2]) > 0.3 || q[3] * a[3] + q[4] * a[4] + q[5] * a[5] < 0.98; } lens = { q, film: F.film }; return c; }
++  /* somebody it went wrong with: their whole set given back and let go for good, said once */
++  function fail(S, name, e) { sets = sets.filter(x => x !== S); try { if (S.stand) S.stand.off(); } catch { /* given back below all the same */ } for (const n in S.X) { try { give(S.X[n]); } catch { /* as it stands */ } } console.error(`ctx.lib.people: ${name || 'somebody'} let go for good, the chapter goes on as it was made: ${e && e.message || e}`); }
++  const whole = (X) => { let s = 0; for (const b of X.ends) { const e = b.matrixWorld.elements; s += e[12] + e[13] + e[14]; } if (!(s > -Infinity && s < Infinity)) throw new Error('a joint that is no number'); };
++  function begin(S) {
++    const K = S.K; for (const n in K.who || {}) S.X[n] = person(S, n, K.who[n]);
++    const who = {}; let any = false; for (const n in S.X) { const o = S.X[n].o; if (o.seed == null) continue; any = true; who[n] = { ...o, P: () => { const X = S.X[n]; return X.lit ? X.face || (X.face = faceOf(X)) : null; } }; }
++    if (any) { if (ENG.stand) S.stand = ENG.stand(THREE, { camera: ENG.camera, said: K.said, feels: K.feels, who, how: (Q) => { const X = Q.X, h = X.how, k = X.stepping > 0.02 || X.speed > 0.12 ? 0 : 1; return { stand: h.stand * k, sit: h.sit, walk: h.walk }; } }); else console.warn('ctx.lib.people: no src/faces/stand.mjs in this build: nobody breathes or answers'); }
++    sets.push(S); return { drop: () => { API.off(); sets = sets.filter(x => x !== S); }, report: () => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, API.told(X)])), of: (n) => S.X[n] };
++  }
++  const API = {
++    /* what a chapter calls (ctx.lib.people) */
++    people(T, K) { const S = { K: K || {}, X: {}, stand: null }; try { return begin(S); } catch (e) { fail(S, '', e); return { drop() {}, report: () => ({}), of: () => null }; } },
++    get any() { return sets.length > 0; }, get laid() { return laid; },
++    /* just before the drawing. F: { id, t, film (true while one plays) }. In a film the time that has gone by is the film's own (a slowed moment slows the bodies with it, a check that steps a film frame by frame gets the same bodies every time); where its clock stands still, waiting for a tap, somebody it has stopped in the middle of a step stands still with it and the rest live on by the wall's, as everybody does in play */
++    lay(F) {
++      if (laid) API.off(); const t0 = performance.now(), now = t0 / 1000; const wall = lastAt == null ? 1 / 60 : Math.max(0, Math.min(1, now - lastAt)), went = F.film && lastF && lastF.id === F.id ? F.t - lastF.t : null; F.d = went > 1e-6 ? went : went === null ? wall : Math.min(wall, 0.1); F.waits = went !== null && Math.abs(went) <= 1e-6; lastAt = now; lastF = F; const cam = ENG.camera, cut = cutOf(F, cam) || F.d > 0.45 || went < -1e-6; if (cut) seg++; laid = true; frames++;
++      for (const S of sets) { let who = ''; try {
++          const L4 = []; for (const n in S.X) { const X = S.X[n]; X.far = 0; if (X.P && X.group && !X.hidden && asked(X, F.id) && near0(X.group)) { X.group.updateWorldMatrix(true, true); X.far = shareOf(X, cam); L4.push(X.far); } } const least = L4.length > (S.K.most || 4) ? L4.sort((a, b) => b - a)[(S.K.most || 4) - 1] : 0;
++          for (const n in S.X) { who = n; const X = S.X[n]; X.lit = false; if (!find(X, now) || !asked(X, F.id) || X.hidden || !near0(X.group)) { X.seen = false; FEET.forget(X); continue; }
++            X.group.updateWorldMatrix(true, true); const far = shareOf(X, cam), c = cut || !X.seen, d = F.waits && X.soft && X.soft.v > 0.12 && X.soft.was && Math.abs(X.group.position.x - X.soft.was[0]) + Math.abs(X.group.position.z - X.soft.was[1]) < 1e-7 ? 0 : F.d, near = far > (X.k > 0 ? LEAST : LEAST * 1.2) && far >= least * (X.k > 0 ? 0.9 : 1); X.k = c ? +near : Math.max(0, Math.min(1, (X.k || 0) + (near ? d : -d) / 0.35)); if (!(X.k > 0)) { X.seen = false; FEET.forget(X); continue; } takesOf(X); save(X); X.lit = true; if (!X.seen && X.eb) X.eb.seen = false; X.seen = true;
++            softly(X, d, c); turned(X, d, c); paced(X, d, c); if (X.o.ease !== false) { LIST.length = 0; LIST.push(X); L.easePeople(d, false, null, c); } lead(X, d, c); SEAT.lay(X); shoulders(X); X.group.updateWorldMatrix(true, true); if (X.carried) FEET.forget(X); else if (X.o.feet !== false) FEET.lay(X, d, c, told); if (X.k < 1) less(X, smo(X.k)); X.group.updateMatrixWorld(true); whole(X); }
++          who = ''; if (S.stand) { S.stand.on(F.id, F.t, seg); for (const n in S.X) if (S.X[n].lit) { who = n; whole(S.X[n]); } }
++        } catch (e) { fail(S, who, e); } }
++      ms += (performance.now() - t0 - ms) * 0.02;
++    },
++    /* right after it */
++    off() { if (!laid) return; laid = false; for (const S of sets) { let who = ''; try { if (S.stand) S.stand.off(); for (const n in S.X) { who = n; give(S.X[n]); } } catch (e) { fail(S, who, e); } } },
++    /* a frame nothing is drawn in: the bodies are looked for, and what comes after it begins as after a cut */
++    covered() { const now = performance.now() / 1000; lens = null; lastF = null; for (const S of sets) { let who = ''; try { for (const n in S.X) { who = n; S.X[n].seen = false; FEET.forget(S.X[n]); find(S.X[n], now); } } catch (e) { fail(S, who, e); } } },
++    clear() { API.off(); sets = []; LIST.length = 0; lens = null; lastAt = lastF = null; },
++    told: (X) => X.group ? { cur: X.cur, how: { ...X.how }, speed: X.speed, soft: X.soft ? [X.soft.on, X.soft.ex, X.soft.ez] : null, phi: X.pc ? X.pc.ph : 0, rate: X.pc ? X.pc.rate : 0, own: X.pc ? X.pc.own : 0, late: X.trn ? X.trn.e : 0, ease: X.eb ? [X.eb.u, X.eb.yu, X.eb.pu] : null, feet: X.feet ? X.feet.f.map(f => [f.down, f.own, +f.u.toFixed(2)]) : null, hip: X.feet ? X.feet.hip : 0, low: X.low, gait: X.gait, lap: X.lap, seen: X.seen, share: ENG.camera ? shareOf(X, ENG.camera) : 0 } : null,
++    report: () => ({ sets: sets.length, laid, frames, ms, seg, who: Object.assign({}, ...sets.map(S => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, API.told(X)])))) })
++  };
++  /* (stand.mjs is handed one plain person: the few things it reads) */
++  function faceOf(X) { const P = X.P, Q = { X, group: X.group, head: X.head, get cur() { return X.cur; }, get acts() { return X.acts; }, get w() { return X.w; }, get hidden() { return X.hidden; } }; if (P.headRest) Q.headRest = P.headRest; return Q; }
++  return API;
++}
+diff --git a/src/people/lifted.mjs b/src/people/lifted.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/lifted.mjs
+@@ -0,0 +1,119 @@
++/* lifted.mjs · GENERATED by tools/people/lift.mjs out of episode 5 chapter 5 (31 names; 509f67016bfa). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
++export function liftedOf(THREE, H) {
++  const { people } = H;
++  const c01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
++  const smo = (k) => k * k * (3 - 2 * k);
++  const lp = (a, b, k) => a + (b - a) * k;
++  const angTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
++  const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
++  const _ia = new THREE.Vector3();
++  const _ib = new THREE.Vector3();
++  const _ic = new THREE.Vector3();
++  const _it = new THREE.Vector3();
++  const _ie = new THREE.Vector3();
++  const _ipo = new THREE.Vector3();
++  const _iu = new THREE.Vector3();
++  const _iv = new THREE.Vector3();
++  const _iqa = new THREE.Quaternion();
++  const _iqb = new THREE.Quaternion();
++  const _iqp = new THREE.Quaternion();
++  function armTo(a, target, pole) {
++    a.up.updateWorldMatrix(true, true);
++    a.up.getWorldPosition(_ia); a.fore.getWorldPosition(_ib); a.hand.getWorldPosition(_ic);
++    const la = _ia.distanceTo(_ib), lb = _ib.distanceTo(_ic);
++    _it.copy(target).sub(_ia); let d = _it.length(); if (d < 1e-5 || la < 1e-5 || lb < 1e-5) return;
++    _it.divideScalar(d); d = THREE.MathUtils.clamp(d, Math.abs(la - lb) + 1e-3, la + lb - 1e-3);
++    _ipo.copy(pole).sub(_ia); _ipo.addScaledVector(_it, -_ipo.dot(_it)); if (_ipo.lengthSq() < 1e-10) return; _ipo.normalize();
++    const ca = THREE.MathUtils.clamp((la * la + d * d - lb * lb) / (2 * la * d), -1, 1), sa = Math.sqrt(1 - ca * ca);
++    _ie.copy(_ia).addScaledVector(_it, la * ca).addScaledVector(_ipo, la * sa);
++    _iu.copy(_ib).sub(_ia).normalize(); _iv.copy(_ie).sub(_ia).normalize();
++    _iqa.setFromUnitVectors(_iu, _iv); a.up.getWorldQuaternion(_iqb); _iqa.multiply(_iqb);
++    a.up.parent.getWorldQuaternion(_iqp); a.up.quaternion.copy(_iqa.premultiply(_iqp.invert()));
++    a.up.updateWorldMatrix(false, true);
++    a.fore.getWorldPosition(_ib); a.hand.getWorldPosition(_ic);
++    _iu.copy(_ic).sub(_ib).normalize(); _iv.copy(target).sub(_ib).normalize();
++    _iqa.setFromUnitVectors(_iu, _iv); a.fore.getWorldQuaternion(_iqb); _iqa.multiply(_iqb);
++    a.fore.parent.getWorldQuaternion(_iqp); a.fore.quaternion.copy(_iqa.premultiply(_iqp.invert()));
++    a.fore.updateWorldMatrix(false, true);
++  }
++  const EB = { q: new THREE.Quaternion(), q2: new THREE.Quaternion(), v: new THREE.Vector3(), off: false, log: null };
++  const EB_MAIN = /(hips|spine|neck|head|shoulder|arm|hand|leg|foot)/i;
++  const RADS = Math.PI / 180;
++  function blendOf(P) {
++    if (P.eb) return P.eb;
++    const B = Object.values(P.bone || {}).filter(b => b && b.isBone), Q = () => B.map(() => new THREE.Quaternion());
++    return P.eb = { B, main: B.map(b => EB_MAIN.test(b.name)), hips: B.find(b => /hips$/i.test(b.name)) || null, S: Q(), D: Q(), O: Q(), hS: new THREE.Vector3(), hD: new THREE.Vector3(), hO: new THREE.Vector3(),
++      gS: new THREE.Vector3(), gD: new THREE.Vector3(), gO: new THREE.Vector3(), yS: 0, yD: 0, yO: 0, u: 1, T: 0.5, yu: 1, yT: 0.6, pu: 1, pT: 0.6, seen: false, on: false, t: null, film: null,
++      /* (22 Dec 2026, tools/filmcheck) THE MODEL'S OWN ROOT, which each take stands a little elsewhere (the cast grounds and centres every take on it: 3 cm between her rest and her
++         talking take, 5 between his): part of the pose like any bone, eased with it */
++      root: (() => { const h = B.find(b => /hips$/i.test(b.name)), r = h && h.parent && h.parent.parent; return r && r !== P.group ? r : null; })(), rS: new THREE.Vector3(), rD: new THREE.Vector3(), rO: new THREE.Vector3() };
++  }
++  const FASTTAKE = /^(Step_Back|Shot_and_Slow_Fall_Backward)$/;
++  function easePeople(dt, film, t, cut = false) {
++    for (const P of people) {
++      if (!P.ready || !P.group) continue; const E = blendOf(P); if (!E.B.length) continue;
++      if (!P.group.visible || EB.off) { E.seen = false; continue; }
++      const G = P.group, step = film ? (E.film && E.t != null ? t - E.t : 1 / 60) : dt, seek = film && E.film && (step < -1e-3 || step > 0.35), d = Math.max(0, Math.min(0.35, step));
++      E.t = film ? t : null; E.film = film;
++      const y = G.rotation.y;
++      if (!E.seen || seek || cut) { E.seen = true; E.u = E.yu = E.pu = 1; E.gVok = false; E.cur = P.cur; }
++      else {
++        /* (22 Dec 2026, tools/filmcheck: her startled step back from the glass throws an arm faster than the rule below lets a joint turn in a thirtieth of a second, was read as a
++           leap, and was held still for a frame and then eased for half a second: a hitch in the middle of the step, on any phone drawing 30 frames a second) A VIOLENT TAKE'S OWN
++           SPEED IS NO LEAP: while the same such take plays on, only its hips and its root are watched; a change of take is watched as ever */
++        const sameTake = E.cur === P.cur; E.cur = P.cur; const fast = sameTake && (P.fast || FASTTAKE).test(P.cur || '');
++        let sum = 0, mx = 0, n = 0;
++        for (let i = 0; i < E.B.length; i++) if (E.main[i] && !fast) { const a = 2 * Math.acos(Math.min(1, Math.abs(E.S[i].dot(E.B[i].quaternion)))); sum += a; n++; if (a > mx) mx = a; }
++        /* (R108, 22 Dec 2026: "cheryl is gliding with her suitcase and nit actually walking") THE HIPS IN METRES: her rig's own unit is the centimetre, and read as metres every frame of her walk was a leap of the hips,
++           the pose held where it was drawn last, for the whole of every walk of hers: her legs still, her body sliding */
++        if (E.hk == null) E.hk = E.hips && E.hips.parent ? E.hips.parent.getWorldScale(EB.v).x : 1;
++        const hj = E.hips ? E.hS.distanceTo(E.hips.position) * E.hk : 0;
++        /* (22 Dec 2026, tools/filmcheck: at every change between her rest and her talking take her whole body went 3 cm aside in one frame, his 5: two takes that stand a little
++           apart are no leap by any of the measures above. It was THE MODEL'S ROOT that moved, which every take stands a little elsewhere: eased with the pose (E.root). A rule
++           on the hips' own speed, tried first, held her still for a frame in the middle of her step back and again as the fall's ring closed, where the film's clock changes
++           pace under a body that does not: taken out the same day by the check's own reading) */
++        if ((n || fast) && ((n && (sum / n > (3 + 110 * d) * RADS || mx > (14 + 520 * d) * RADS)) || hj > 0.03 + 1.2 * d || (E.root && !sameTake && E.rS.distanceTo(E.root.position) > 0.006))) {   // (the root is watched only as the take changes: within a take that travels, her step back, it moves of itself, and was read as a jump)
++          if (E.root) E.rO.copy(E.rD).sub(E.root.position);
++          let m2 = 0; for (let i = 0; i < E.B.length; i++) { E.O[i].copy(E.B[i].quaternion).invert().premultiply(E.D[i]); if (E.O[i].w < 0) E.O[i].set(-E.O[i].x, -E.O[i].y, -E.O[i].z, -E.O[i].w); if (E.main[i]) m2 = Math.max(m2, 2 * Math.acos(Math.min(1, E.O[i].w))); }
++          if (E.hips) E.hO.copy(E.hD).sub(E.hips.position); E.u = 0; E.T = Math.max(0.5, Math.min(0.95, 0.4 + m2 / (200 * RADS)));
++          if (EB.log) EB.log.push([P.key, 'pose', film ? +t.toFixed(2) : 'play', +(sum / n / RADS).toFixed(1), +(mx / RADS).toFixed(0)]);
++        }
++        /* (R107, 22 Dec 2026: "Zavier , and the driver are both vibrating like crazy inside the taxi when they are about to reach the hotel") SOMEONE CARRIED moves as what carries them moves: the taxi past a man's own
++           pace read as a body leaping, held back a frame at a time and let go, a metre to and fro. Their pose is eased, their place and turn are the seat's */
++        if (P.carried) { E.yu = E.pu = 1; } else {
++        const dy = angDiff(E.yS, y);
++        if (Math.abs(dy) > (4 + 250 * d) * RADS) { E.yO = angDiff(y, E.yD); E.yu = 0; E.yT = Math.max(0.5, Math.abs(E.yO) / (115 * RADS)); if (EB.log) EB.log.push([P.key, 'turn', film ? +t.toFixed(2) : 'play', Math.round(dy / RADS)]); }
++        const gp = E.gS.distanceTo(G.position);
++        /* (22 Dec 2026, tools/filmcheck: he was put 10 cm aside in one frame as a walk gave way to a stand, under the 14 cm a runner covers in a frame) THE PLACE'S OWN SPEED: where it changes in one
++           frame by more than a body's can (1.6 m/s in a frame is 5 g), the place is eased like any other jump */
++        if (d > 1e-4) EB.v.copy(G.position).sub(E.gS).multiplyScalar(1 / d); else EB.v.set(0, 0, 0);
++        const dgv = E.gVok && d > 1e-4 ? EB.v.distanceTo(E.gV) : 0; (E.gV || (E.gV = new THREE.Vector3())).copy(EB.v); E.gVok = d > 1e-4;
++        if (gp > 0.05 + 2.6 * d || (dgv > 1.6 && gp > 0.03)) { E.gVok = false; EB.v.copy(E.gD).sub(G.position); if (EB.v.length() < 0.8) { E.gO.copy(EB.v); E.pu = 0; E.pT = Math.max(0.6, EB.v.length() / 0.7); } else { E.u = E.yu = E.pu = 1; }
++          if (EB.log) EB.log.push([P.key, 'place', film ? +t.toFixed(2) : 'play', +gp.toFixed(2)]); } }
++      }
++      /* what the pose is, kept; then what is left of the differences laid on it */
++      for (let i = 0; i < E.B.length; i++) E.S[i].copy(E.B[i].quaternion);
++      if (E.hips) E.hS.copy(E.hips.position); if (E.root) E.rS.copy(E.root.position); E.gS.copy(G.position); E.yS = y;
++      E.u = Math.min(1, E.u + d / E.T); E.yu = Math.min(1, E.yu + d / E.yT); E.pu = Math.min(1, E.pu + d / E.pT);
++      const k = 1 - smo(E.u), ky = 1 - smo(E.yu), kp = 1 - smo(E.pu);
++      if (k > 1e-4) { for (let i = 0; i < E.B.length; i++) { EB.q.identity().slerp(E.O[i], k); E.B[i].quaternion.premultiply(EB.q); } if (E.hips) E.hips.position.addScaledVector(E.hO, k); if (E.root) E.root.position.addScaledVector(E.rO, k); E.on = true; }
++      if (ky > 1e-4) { G.rotation.y = y + E.yO * ky; E.on = true; }
++      if (kp > 1e-4) { G.position.addScaledVector(E.gO, kp); E.on = true; }
++      for (let i = 0; i < E.B.length; i++) E.D[i].copy(E.B[i].quaternion);
++      if (E.hips) E.hD.copy(E.hips.position); if (E.root) E.rD.copy(E.root.position); E.gD.copy(G.position); E.yD = G.rotation.y;
++      if (E.on) G.updateMatrixWorld(true);
++    }
++  }
++  const _ftA = new THREE.Vector3();
++  const _ftB = new THREE.Vector3();
++  const _ftQ = new THREE.Quaternion();
++  const _ftP = new THREE.Quaternion();
++  const _ftY = new THREE.Quaternion();
++  const _ftU = new THREE.Vector3(0, 1, 0);
++  const _ftE = new THREE.Vector3();
++  function ankleHeld(r, yw, hold) {
++    r.foot.getWorldPosition(_ftA); r.fore.getWorldPosition(_ftB); _ftB.subVectors(_ftA, _ftB).normalize(); _ftA.copy(r.tip).applyQuaternion(_ftQ); _ftE.set(-Math.cos(yw), 0, Math.sin(yw));      // down the shin, along the foot, across it
++    const along = _ftB.dot(_ftA) - _ftB.dot(_ftE) * _ftA.dot(_ftE), x = Math.atan2(_ftB.cross(_ftA).dot(_ftE), along), soft = r.soft == null ? 0.56 : r.soft, room = 0.28; if (x < soft) { _ftY.setFromAxisAngle(_ftE, (soft - x - room * Math.tanh((soft - x) / room)) * hold); _ftQ.premultiply(_ftY); }
++  }
++  return { c01, smo, lp, angTo, angDiff, armTo, EB, EB_MAIN, RADS, blendOf, FASTTAKE, easePeople, ankleHeld, _ft: _ftQ };
++}
+diff --git a/src/people/seat.mjs b/src/people/seat.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/seat.mjs
+@@ -0,0 +1,34 @@
++/* seat.mjs · SEATED HANDS THAT LIE ON THEIR OWN THIGHS (24 Dec 2026). A seated take of a library laid on another body leaves its hands in the air over the legs, or in them. The finale mended that twice: by a lift read off the posed skin, which took a shirt's hem for a leg and held two people's arms up like dolls', and then by places
++   for the hands found by hand. Here the LEG is measured and never the cloth: a thigh is as round as its under side says it is (no hem hangs there), so the top of it is known under any shirt, and each hand is brought to 3 mm over it, up or down, at most 13 cm (a library's sit, laid on bodies of ours, had hands 11 and 12 cm deep), as it lies along its own take. Read once, under the curtain, at a moment of the take every 0.6 s (six of them to sixteen).
++     seat: true                                                            every seated take they have
++     seat: { hands: { Left: { at: [x, y, z], pole: [x, y, z] }, Right: { ... } } }     or places of their own: the wrist's, in the thigh's own frame, and where the elbow points, from their own feet (tools/shoulders.mjs finds them)
++   A hand further than 9 cm from the leg is doing something else and is left alone */
++import { clipOf } from './gait.mjs';
++const CLEAR = 0.003, MOST = 0.13, FAR = 0.09;
++export function seatKit(THREE, L) {
++  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), u = new THREE.Vector3(), t = new THREE.Vector3(), e = new THREE.Vector3(), q = new THREE.Quaternion(), p = new THREE.Quaternion(), { armTo, smo, c01 } = L;
++  /* which points of the skin are whose: a hand's and the half of a forearm next to it; a thigh's */
++  function points(X) { const m = X.main, g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = g.attributes.position.count, B = m.skeleton.bones, of = new Map(); X.arm.forEach((A, i) => { for (const h of [A.hand, ...B.filter(o => { for (let k = o.parent; k; k = k.parent) if (k === A.hand) return true; return false; })]) of.set(h, i * 3); of.set(A.fore, i * 3 + 1); of.set(A.thigh, i * 3 + 2); });
++    const W = [[], [], [], [], [], []]; for (let i = 0; i < n; i++) { let k = 0, w = -1; for (let j = 0; j < 4; j++) { const x = sw.getComponent(i, j); if (x > w) { w = x; k = si.getComponent(i, j); } } const o = of.get(B[k]); if (o !== undefined) W[o].push(i); } return W.map((V, o) => { const most = o % 3 === 2 ? 1800 : 260, s = Math.max(1, Math.floor(V.length / most)); return V.filter((_, i) => i % s === 0); }); }
++  function learn(X) {
++    if (!X.arm || !X.main || !X.main.isSkinnedMesh || X.arm.some(A => !A.thigh || !A.knee)) return; const o = X.o.seat; if (o.hands && typeof o.hands === 'object') return; X.lap = {}; let V = null;
++    for (const name in X.acts) { if (!/sit|seat/i.test(name)) continue; const C = clipOf(THREE, X, name); if (!C) continue; V = V || points(X); const keep = C.Q.map(k => k.b.quaternion.clone()), hp = X.hips.position.clone(), N = Math.max(6, Math.min(16, Math.round((C.t1 - C.t0) / 0.6))), R = { N, up: [[], []] };
++      for (let k = 0; k < N; k++) { const at = C.t0 + (C.t1 - C.t0) * k / N; for (const x of C.Q) x.b.quaternion.fromArray(x.at.evaluate(at)); if (C.H) X.hips.position.fromArray(C.H.evaluate(at)); X.group.updateMatrixWorld(true);
++        X.arm.forEach((A, i) => { A.thigh.getWorldPosition(a); A.knee.getWorldPosition(b); u.subVectors(b, a); const len = u.length() || 1; u.divideScalar(len); c.set(0, 1, 0).addScaledVector(u, -u.y).normalize();
++          e.crossVectors(c, u); const put = (id) => { X.main.getVertexPosition(id, t); t.applyMatrix4(X.main.matrixWorld).sub(a); const s = t.dot(u) / len; t.addScaledVector(u, -s * len); return [s, t.length(), t.dot(c), t.dot(e)]; };
++          /* the leg's own thickness, a tenth of it at a time, off its under side and its sides; and its top as it is, place by place, but nowhere more than a quarter over that (more is a hem lying on it) */
++          const mid = (Z) => Z.sort((x, y) => x - y)[Math.floor(Z.length / 2)], bins = Array.from({ length: 11 }, () => []), MAP = new Map(), cell = (s, x) => Math.round(s / 0.06) * 100 + Math.round(x / 0.02); for (const id of V[i * 3 + 2]) { const [s, r, h, x] = put(id), j = Math.round(s * 10); if (j < 0 || j > 10) continue; if (h < 0.25 * r) bins[j].push(r); if (h > 0) { const n = cell(s, x); MAP.set(n, Math.max(MAP.get(n) || 0, h)); } }
++          const r0 = mid(bins.flatMap(Z => Z.length > 3 ? [mid(Z)] : [])) || 0.075, round = (s) => { const Z = bins[Math.max(3, Math.min(9, Math.round(s * 10)))]; return Math.max(0.045, Math.min(0.12, Z.length > 3 ? mid(Z) : r0)); };
++          const over = (s, x) => { const R0 = round(s); let h = MAP.get(cell(s, x)); if (h == null) h = Math.sqrt(Math.max(0, R0 * R0 - x * x)); return Math.min(h, R0 * 1.25); };
++          let least = -9; for (const z of [0, 1]) for (const id of V[i * 3 + z]) { const [s, , h, x] = put(id), R0 = round(s); if (s < 0.25 || s > 1.08 || Math.abs(x) > R0 * 0.95 || h < -1.3 * R0) continue; least = Math.max(least, over(s, x) - h); }      // (how far up the lowest of its points over the leg has to go to be on it)
++          R.up[i][k] = least < -FAR ? 0 : Math.min(MOST, CLEAR + least); }); }
++      C.Q.forEach((x, i) => x.b.quaternion.copy(keep[i])); X.hips.position.copy(hp); X.group.updateMatrixWorld(true); X.lap[name] = R; }
++  }
++  function lay(X) {
++    const o = X.o.seat; if (!o || !X.arm || !(X.how.sit > 0.01)) return; const w = smo(c01(X.how.sit * 1.2 - 0.2)); if (!(w > 0)) return; X.hips.updateWorldMatrix(true, true);
++    if (o.hands && typeof o.hands === 'object') { X.arm.forEach((A, i) => { const h = o.hands[i ? 'Right' : 'Left']; if (!h) return; A.hand.getWorldPosition(a); t.fromArray(h.at); A.thigh.localToWorld(t); a.lerp(t, w); armTo({ up: A.up, fore: A.fore, hand: A.hand }, a, X.group.localToWorld(e.fromArray(h.pole))); }); return; }
++    const R = X.lap && X.lap[X.cur]; if (!R) return; const N = R.N, act = X.acts[X.cur], C = clipOf(THREE, X, X.cur), f = (((act.time - C.t0) / (C.t1 - C.t0)) % 1 + 1) % 1 * N, k = Math.floor(f) % N, z = f - Math.floor(f);
++    X.arm.forEach((A, i) => { const up = (R.up[i][k] + (R.up[i][(k + 1) % N] - R.up[i][k]) * z) * w; if (Math.abs(up) < 5e-4) return; A.thigh.getWorldPosition(a); A.knee.getWorldPosition(b); u.subVectors(b, a).normalize(); c.set(0, 1, 0).addScaledVector(u, -u.y).normalize(); A.hand.getWorldQuaternion(q); A.hand.getWorldPosition(t).addScaledVector(c, up); A.fore.getWorldPosition(e).addScaledVector(c, up * 0.5); armTo({ up: A.up, fore: A.fore, hand: A.hand }, t, e); A.fore.getWorldQuaternion(p); A.hand.quaternion.copy(p.invert().multiply(q)); A.hand.updateWorldMatrix(false, true); });
++  }
++  return { learn, lay };
++}
+diff --git a/src/people/steps.mjs b/src/people/steps.mjs
+new file mode 100644
+--- /dev/null
++++ b/src/people/steps.mjs
+@@ -0,0 +1,15 @@
++/* steps.mjs · EVERY FOOTFALL HEARD AS IT IS SEEN, FOR ANYBODY (24 Dec 2026; the finale's rule of R207, c_yfilm.js footFall). feet.mjs says when a foot comes down; this plays one step of the chapter's own sounds there: never the same twice running and in no order, a little uneven, softer where somebody only sets a foot right,
++   as loud as the picture has them near and on their side of it. One at a time: a step begun ends the one before it, and of two at the same instant the nearer is heard. A chapter gives:
++     steps: { sounds: { road: ['a step', 'another'], tile: [...] }, on: (s) => 'road', vol: 0.4 or { road: 0.4 }, pitch: 1 or { ryan: 0.86 }, play: false }
++   `on` is handed { who, side, share, at: [x, y, z], speed, take } and names the floor (null: not heard); `play`: true to be heard in play as well as in films. No sound is made here and none is shared: a chapter's steps are its own files */
++export function stepsKit(THREE, ENG) {
++  const V = { s: null, at: -1e9, vol: 0, who: null, n: 0, i: {} }, v = new THREE.Vector3(), c01 = (x) => Math.max(0, Math.min(1, x));
++  return { fall(X, s, o) {
++    if (!ENG.snd || (!ENG.film() && !o.play)) return; const floor = o.on ? o.on(s) : Object.keys(o.sounds)[0], set = floor && o.sounds[floor]; if (!set || !set.length) return;
++    const cam = ENG.camera, E = cam.matrixWorld.elements, f = Math.tan(cam.fov * Math.PI / 360), size = 1.7 / (2 * f * Math.max(0.5, Math.hypot(E[12] - s.at[0], E[13] - s.at[1] - 0.9, E[14] - s.at[2]))), odd = (m) => { const q = Math.sin((V.n + 1) * m + s.at[0] * 7.13) * 43758.5453; return q - Math.floor(q); };
++    const of = (q, k, d) => q == null ? d : typeof q === 'number' ? q : q[k] == null ? d : q[k], vol = of(o.vol, floor, 0.4) * Math.max(0.22, Math.pow(c01(size / 0.85), 0.45)) * s.share * (0.8 + 0.3 * odd(12.9898)), now = performance.now(); if (now - V.at < 70 && V.who !== s.who && V.vol >= vol) return;
++    v.set(s.at[0], s.at[1] + 0.5, s.at[2]).applyMatrix4(cam.matrixWorldInverse); const pan = Math.max(-1, Math.min(1, v.x / (f * cam.aspect * Math.max(0.5, Math.abs(v.z))))) * 0.4;
++    if (V.s && V.s.__g && now - V.at < 360) V.s.__g.gain.setTargetAtTime(0, V.s.context.currentTime, 0.012);
++    const was = V.i[floor] || 0, i = set.length < 2 ? 0 : (was + 1 + Math.floor(odd(39.4251) * (set.length - 1))) % set.length; V.i[floor] = i; V.s = ENG.snd(set[i], vol, of(o.pitch, s.who, 1) * (0.96 + 0.08 * odd(78.233)), pan); V.n++; V.at = now; V.vol = vol; V.who = s.who;
++  } };
++}
+diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -183,12 +183,15 @@
+       const say = (at) => s.k > 40 ? fault('stoop', w, at, s.k, 'degrees of a bent knee, standing') : fault('stoop', w, at, (1 - s.h) * 100, 'per cent under their own height, standing'); if (!s.on) { s.on = true; for (let u = s.t0; u < t - 0.01; u += 0.4) say(u); } say(t); } }
+   const IPM = new THREE.Matrix4(), IPV = V(), inPicture = (w) => { camera.updateMatrixWorld(true); IPM.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.4); return [B[w].head, B[w].hips, B[w].footL].some(b => { if (!b) return false; b.getWorldPosition(IPV).applyMatrix4(IPM); const z = -IPV.z; return z > 0.06 && Math.abs(IPV.y) < z * tn && Math.abs(IPV.x) < z * tn * as; }); };
+   /* ---- the film, step by step */
+-  let seg = null, i = 0; const LK = [], SEG = C.seg || (() => F1.seg);      // (`seg`: which shot stands now: another one is a cut)
++  let seg = null, i = 0; const LK = [], LAY = window.__enc && window.__enc.peopleLay, SEG = C.seg || (() => F1.seg);      // (`LAY`: what a chapter has asked of ctx.lib.people is read as the picture has it, and taken off before the film goes on: seam 112)
++           // (`seg`: which shot stands now: another one is a cut)
+   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
+-    X.frame(t); const sg = SEG(), cut = seg != null && sg !== seg; seg = sg; const cab = RIDING(); if (cab) { cab.updateMatrixWorld(true); inv.copy(cab.matrixWorld).invert(); }
++    X.frame(t); if (LAY) LAY({ film: true, id: { open: 'intro', opening: 'intro', endAhold: 'endA' }[NAME] || NAME, t });
++    const sg = SEG(), cut = seg != null && sg !== seg; seg = sg; const cab = RIDING(); if (cab) { cab.updateMatrixWorld(true); inv.copy(cab.matrixWorld).invert(); }
+     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
+     for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
+     R.push(r); if (C.seen) sightAt(t); facesAt(t); stoopAt(t, r, R[R.length - 2]); if (i % 3 === 0) { skinFresh(); doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
++    if (LAY) window.__enc.peopleOff();
+   }
+   /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
+      ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in
+diff --git a/tools/people/lift.mjs b/tools/people/lift.mjs
+new file mode 100644
+--- /dev/null
++++ b/tools/people/lift.mjs
+@@ -0,0 +1,46 @@
++/* tools/people/lift.mjs · THE FINALE'S BODIES, LIFTED FOR EVERY OTHER CHAPTER (24 Dec 2026, R238 to R242). How a change of pose, turn or place is eased and never snapped to, how a leg or an arm is laid to a place with its joints as joints bend, was worked out in episode 5 chapter 5 and is right there; it is not rewritten to call a
++   library. This takes the very functions out of that chapter as it is built (src/chapters/e5/e5c5.js), by their names, puts in what a stranger's body must say for itself where the finale's two people were named, and writes src/people/lifted.mjs. RUN IT AGAIN ON THE FINALE'S LAST BUILD: a function that is no longer there, or a line
++   that no longer reads as it did, stops it and is named.
++     node tools/people/lift.mjs            writes src/people/lifted.mjs                     node tools/people/lift.mjs --check      says whether it is what the finale would give today, and writes nothing (exit 1 if not) */
++import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import * as acorn from 'acorn';
++const ROOT = process.env.ENC_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FROM = process.env.LIFT_FROM || path.join(ROOT, 'src/chapters/e5/e5c5.js'), OUT = process.env.LIFT_OUT || path.join(ROOT, 'src/people/lifted.mjs'), src = fs.readFileSync(FROM, 'utf8');
++/* the names, in the order they are written; a name in [] is a thing kept by a function under it (its scratch vectors) */
++const TAKE = ['c01', 'smo', 'lp', 'angTo', 'angDiff',
++  '_ia', '_ib', '_ic', '_it', '_ie', '_ipo', '_iu', '_iv', '_iqa', '_iqb', '_iqp', 'armTo',
++  'EB', 'EB_MAIN', 'RADS', 'blendOf', 'FASTTAKE', 'easePeople',
++  '_ftA', '_ftB', '_ftQ', '_ftP', '_ftY', '_ftU', '_ftE', 'ankleHeld'];
++/* what was said of the two of them by name, asked of anybody: [function, what stands there, what is put]. Each must be there exactly once */
++const PUT = [
++  ['easePeople', 'FASTTAKE.test(P.cur || \'\')', '(P.fast || FASTTAKE).test(P.cur || \'\')'],
++  ['ankleHeld', 'soft = 0.56', 'soft = r.soft == null ? 0.56 : r.soft'] ];
++/* names these functions ask of whoever holds them (src/people/index.mjs gives them) */
++const ASKED = ['people'];
++const die = (m) => { console.error('lift: ' + m); process.exit(1); }, T = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }), HAVE = new Map();
++/* every declaration by its name and the block it stands in: the ones wanted all stand straight in the chapter's build() */
++(function walk(n, block) { if (!n || typeof n.type !== 'string') return; const B = n.type === 'BlockStatement' || n.type === 'Program' ? n : block, add = (name, a, b, kind) => { if (!HAVE.has(name)) HAVE.set(name, []); HAVE.get(name).push({ block: B, a, b, kind }); };
++  if (n.type === 'FunctionDeclaration' && n.id && TAKE.includes(n.id.name)) add(n.id.name, n.start, n.end, 'function');
++  if (n.type === 'VariableDeclaration') for (const d of n.declarations) if (d.id.type === 'Identifier' && TAKE.includes(d.id.name)) add(d.id.name, d.start, d.end, n.kind);
++  for (const k in n) { const v = n[k]; if (k === 'type' || k === 'start' || k === 'end') continue; if (Array.isArray(v)) v.forEach(c => walk(c, B)); else if (v && typeof v === 'object' && typeof v.type === 'string') walk(v, B); } })(T, null);
++const home = (HAVE.get('easePeople') || [])[0]; if (!home) die('no easePeople in ' + FROM); const body = [], done = new Set();
++for (const name of TAKE) { const L = (HAVE.get(name) || []).filter(d => d.block === home.block); if (L.length !== 1) die(`${name}: ${L.length} of that name stand in the chapter's build()`); let s = src.slice(L[0].a, L[0].b);
++  for (const p of PUT) { if (p[0] !== name) continue; const n = s.split(p[1]).length - 1; if (n !== 1) die(`${name} no longer reads "${p[1].slice(0, 90)}" (${n} times)`); s = s.split(p[1]).join(p[2]); done.add(p); }
++  body.push(L[0].kind === 'function' ? '  ' + s : `  const ${s};`); }
++if (done.size !== PUT.length) die('a change names a function that is not taken');
++const text = body.join('\n').replace(/^ {4}/gm, '  '), sha = crypto.createHash('sha1').update(text).digest('hex').slice(0, 12);
++const whole = `/* lifted.mjs · GENERATED by tools/people/lift.mjs out of episode 5 chapter 5 (${TAKE.length} names; ${sha}). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
++export function liftedOf(THREE, H) {
++  const { ${ASKED.join(', ')} } = H;
++${text}
++  return { ${TAKE.filter(n => !n.startsWith('_')).join(', ')}, _ft: _ftQ };
++}
++`;
++try { acorn.parse(whole, { ecmaVersion: 'latest', sourceType: 'module' }); } catch (e) { die('what was lifted does not read as code: ' + e.message); }
++/* nothing in it may ask for a name nobody gives */
++{ const known = new Set([...TAKE, ...ASKED, 'THREE', 'H', 'Math', 'Object', 'Array', 'Number', 'Set', 'Map', 'Infinity', 'undefined', 'performance', 'console', 'RegExp', 'Float64Array']), M = acorn.parse(whole, { ecmaVersion: 'latest', sourceType: 'module' }), free = new Set();
++  const names = (p, S) => { if (!p) return; if (p.type === 'Identifier') S.add(p.name); else if (p.type === 'ObjectPattern') p.properties.forEach(q => names(q.value || q.argument, S)); else if (p.type === 'ArrayPattern') p.elements.forEach(q => names(q, S)); else if (p.type === 'AssignmentPattern') names(p.left, S); else if (p.type === 'RestElement') names(p.argument, S); };
++  (function go(n, up) { if (!n || typeof n.type !== 'string') return; let S = up; if (/Function/.test(n.type) || n.type === 'BlockStatement' || n.type === 'Program' || /^For/.test(n.type)) { S = new Set(up); if (n.params) n.params.forEach(p => names(p, S)); if (n.id) S.add(n.id.name); (function decl(m, top) { if (!m || typeof m.type !== 'string') return; if (m.type === 'VariableDeclaration') m.declarations.forEach(d => names(d.id, S)); if (m.type === 'FunctionDeclaration' && m.id) S.add(m.id.name); if (/Function/.test(m.type) && !top) return; for (const k in m) { const v = m[k]; if (Array.isArray(v)) v.forEach(c => c && typeof c.type === 'string' && decl(c, false)); else if (v && typeof v === 'object' && typeof v.type === 'string') decl(v, false); } })(n, true); }
++    if (n.type === 'Identifier' && !S.has(n.name) && !known.has(n.name)) free.add(n.name);
++    for (const k in n) { if (k === 'type' || (n.type === 'MemberExpression' && k === 'property' && !n.computed) || (n.type === 'Property' && k === 'key' && !n.computed) || (/^(Break|Continue|Labeled)/.test(n.type) && k === 'label')) continue; const v = n[k]; if (Array.isArray(v)) v.forEach(c => c && typeof c.type === 'string' && go(c, S)); else if (v && typeof v === 'object' && typeof v.type === 'string') go(v, S); } })(M, new Set());
++  if (free.size) die('names nobody gives: ' + [...free].join(', ')); }
++if (process.argv.includes('--check')) { const is = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') === whole; console.log(is ? `lift: src/people/lifted.mjs is what the finale gives today (${sha})` : 'lift: the finale has changed since: node tools/people/lift.mjs, then the bodies looked at again'); process.exit(is ? 0 : 1); }
++fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT + '.new', whole); fs.renameSync(OUT + '.new', OUT); console.log(`lift: ${TAKE.length} names out of ${path.basename(FROM)}, ${done.size} changes, ${(whole.length / 1024).toFixed(1)} KB, ${sha}`);

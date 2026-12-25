@@ -1,0 +1,180 @@
+diff --git a/masters/up/e4c1/parts/endings.js b/masters/up/e4c1/parts/endings.js
+index 1a295e07..3b705820 100644
+--- a/masters/up/e4c1/parts/endings.js
++++ b/masters/up/e4c1/parts/endings.js
+@@ -1,5 +1,8 @@
+     /* ================================================================= THE ENDINGS (§4.7) and THE CODA (§4.8) */
+     const ROOM_EYE = () => [RX + CMAT.x, RMC.EYE.y, CMAT.z];
++    /* (v35.0, docs/V35.0-E4C1.md 2: "IT IS PERFECTLY STILL, AND IT IS NEARER THAN IT WAS") the lens has no hand in this room, ever; but each time his eyes leave the master and come back (`backs`: when), the master is a hand's breadth and a half nearer than he was, and while he is looked at he comes a centimetre a second, which nobody sees happen. Only the pictures of HIM: Pong is where he always is.
++       `from`: how near the film has already come of itself */
++    const NEARER = (t, backs, from = 0) => { const e = ROOM_EYE(); let n = 0, t0 = 0; for (const b of backs) if (t >= b) { n++; t0 = b; } return n ? [e[0], e[1] - 0.012 * n, e[2] - Math.min(0.72, from + 0.14 * n + 0.011 * (t - t0))] : e; };
+     const MASTER_HEAD = () => headOf(cast.master, [RX + MASTER.x, 1.22, MASTER.z]);
+     const PONG_HEAD = () => headOf(cast.pongR, [RX - 0.95, 0.88, -0.2]);
+     const DOOR_STEP = [RDOOR.x, 0.5 + 1.62, RDOOR.z - 0.45];
+@@ -115,11 +118,11 @@
+           /* (v24.24, L6-1: eased back out of the pao's push-in over its first 1.2 s — undone in one frame, it jumped 22 %) */
+           const b = smo(sgk(t, T.bless, T.bless + 1.2));
+           fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 56 : 48, b));
+-          camAt(lp3([RX + 0.02, 1.0, -0.22], eye, b), onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(lp3([RX + 0.02, 1.0, -0.22], NEARER(t, [T.bless + 12.0]), b), onPong ? PONG_HEAD() : MASTER_HEAD());
+           gaze(cast.pongR, onPong);
+         } else if (t < T.book) {
+           fLens(lp(isNarrow() ? 56 : 48, isNarrow() ? 60 : 54, smo(sgk(t, T.look, T.look + 1.2))));   // (v24.24, L6-1: eased, under "Go well")
+-          lookRound(t, T.look, eye);
++          lookRound(t, T.look, NEARER(t, [T.bless + 12.0]));
+         } else {
+           bookShot(t, T.book, T.out, [RX + 0.04, 0.012, -0.34, 0], W.endAline || "I don't know what I saw.");
+         }
+@@ -237,7 +240,7 @@
+         } else {                                                                           // who taught him? "...Nobody." Come back. "Maybe another time."
+           const onPong = (t > T.who + 2.3 && t < T.who + 5.2) || (t > T.come + 3.8 && t < T.come + 10.0);   // (v24.24, L6-3: on Pong's first word — the master's words stood over his face)
+           fLens(isNarrow() ? 52 : 44);
+-          camAt(eye, onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(onPong ? eye : NEARER(t, [T.who, T.who + 5.2, T.come + 10.0], 0.2), onPong ? PONG_HEAD() : MASTER_HEAD());      // (v35.0: the long look before it had come 30 cm of itself, and he was back where he sat at the start)
+         }
+         return;
+       }
+@@ -432,11 +435,11 @@
+           const onPong = t < T.ask + 7.2;
+           if (cast.pongR) { if (onPong) gaze(cast.pongR, true); else { cast.pongR.neck = null; cast.pongR.lookAt = cast.master.head || null; } }
+           fLens(isNarrow() ? 56 : 48);
+-          camAt(eye, onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(onPong ? eye : NEARER(t, [T.ask + 7.2]), onPong ? PONG_HEAD() : MASTER_HEAD());
+         } else {                                                                           // the master, unoffended, returns the wai
+           if (cast.pongR) cast.pongR.lookAt = null;
+           fLens(lp(isNarrow() ? 56 : 48, isNarrow() ? 52 : 44, smo(sgk(t, T.nod, T.nod + 1.2))));   // (v24.24, L6-1: eased — it jumped 9 % before "Of course")
+-          camAt(eye, MASTER_HEAD());
++          camAt(NEARER(t, [T.ask + 7.2]), MASTER_HEAD());
+           cast.master.bow = t > T.nod + 2.8 && t < T.out - 0.4 ? 0.45 : 0;
+         }
+         return;
+diff --git a/masters/up/e4c1/parts/play_life.js b/masters/up/e4c1/parts/play_life.js
+index 11d612b0..18bd24fe 100644
+--- a/masters/up/e4c1/parts/play_life.js
++++ b/masters/up/e4c1/parts/play_life.js
+@@ -115,6 +115,8 @@
+       get phase() { return phase; },
+       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
+       look, presets: PRESETS, dome: domeLive, worldOf, room: roomCtl, rmc: RMC, roomState: room, yard, cmp: CMP, doorView,
++      /* (v35.0, the hundred-and-eleventh seam, tail.js LIFE41) who a film's lens is asked about by name */
++      filmHead: (n) => { const P = cast[n]; return P && P.ready ? P.group : null; },
+       shop: shopCtl, shopState: shop, cab: cabCtl, cabState: cab, taxi, films,
+       cast, her: herCtl, herState: her, shadow, mends: twinMends,
+       person: { talk: personTalk, do: personDo, rest: personRest, walk: personWalk, put: personPut, sit: personSit, ready: whenReady },
+diff --git a/masters/up/e4c1/parts/tail.js b/masters/up/e4c1/parts/tail.js
+index 1688fa77..db435df2 100644
+--- a/masters/up/e4c1/parts/tail.js
++++ b/masters/up/e4c1/parts/tail.js
+@@ -1,7 +1,23 @@
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS, AND THE ROOM THAT HAS NONE (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C1.md 2): the engine's hundred-and-eleventh seam
++     (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. IN THE MASTER'S ROOM THE LENS IS PERFECTLY STILL, and the storm is watched as he built it: there the stillness is the fear. On the road and in the yard the hand comes back, warm and easy, and one notices one has been holding one's breath.
++     Ending C alone has a frightened hand, from the moment he is certain. In the taxi home, at "sorry, uncle. Give me a second.", the sharpness goes for the first time, and does not come back: the next chapter's fog begins here. NO COLOUR ANYWHERE ('plain') */
++  const LIFE41 = (() => {
++    const O = OPEN, A = END.A, B = END.B, C = END.C, Q = END.D, road = { hand: 1, place: 6, float: 1 }, yard = { hand: 0.5, place: 4, float: 0.6 }, none = { hand: 0, place: 0, float: 0, breath: 0 };
++    const end = (T, at) => ({ hand: 0, look: 'plain', focus: [[0, null], [T.coda + 6.1, { on: 0.55, k: 0.9, blur: 1.9 }]], at: [[0, none]].concat(at, [[T.coda, { hand: 0.3, place: 0, float: 0 }]]) });
++    return {
++      intro: { hand: 0.4, at: [[O.o5, road], [O.stop, yard]] },
++      endA: end(A, [[A.out, yard], [A.cab, road]]),
++      endB: end(B, [[B.door, yard], [B.cab, road]]),
++      endC: end(C, [[C.said, { hand: 1.6, place: 5, float: 1 }], [C.car, { hand: 1.2, place: 6, float: 1 }], [C.road, road]]),
++      endD: end(Q, [[Q.out, yard], [Q.shelter, { hand: 0.4, place: 3, float: 0.5 }]])
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c1 = Object.assign(DATA, {
+     build,
+     scenes: [scStill, scQuestion, scCertain, scEnough],
+     intro: introFilm,
+-    films: { storm: stormFilm }                  // (v24.12: the storm, watched — kit.film from play)
++    films: { storm: stormFilm },                 // (v24.12: the storm, watched — kit.film from play)
++    filmLife: LIFE41
+   });
+ })();
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+index b685ec7d..078e10e9 100644
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -7403,6 +7403,9 @@
+ 
+     /* ================================================================= THE ENDINGS (§4.7) and THE CODA (§4.8) */
+     const ROOM_EYE = () => [RX + CMAT.x, RMC.EYE.y, CMAT.z];
++    /* (v35.0, docs/V35.0-E4C1.md 2: "IT IS PERFECTLY STILL, AND IT IS NEARER THAN IT WAS") the lens has no hand in this room, ever; but each time his eyes leave the master and come back (`backs`: when), the master is a hand's breadth and a half nearer than he was, and while he is looked at he comes a centimetre a second, which nobody sees happen. Only the pictures of HIM: Pong is where he always is.
++       `from`: how near the film has already come of itself */
++    const NEARER = (t, backs, from = 0) => { const e = ROOM_EYE(); let n = 0, t0 = 0; for (const b of backs) if (t >= b) { n++; t0 = b; } return n ? [e[0], e[1] - 0.012 * n, e[2] - Math.min(0.72, from + 0.14 * n + 0.011 * (t - t0))] : e; };
+     const MASTER_HEAD = () => headOf(cast.master, [RX + MASTER.x, 1.22, MASTER.z]);
+     const PONG_HEAD = () => headOf(cast.pongR, [RX - 0.95, 0.88, -0.2]);
+     const DOOR_STEP = [RDOOR.x, 0.5 + 1.62, RDOOR.z - 0.45];
+@@ -7518,11 +7521,11 @@
+           /* (v24.24, L6-1: eased back out of the pao's push-in over its first 1.2 s — undone in one frame, it jumped 22 %) */
+           const b = smo(sgk(t, T.bless, T.bless + 1.2));
+           fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 56 : 48, b));
+-          camAt(lp3([RX + 0.02, 1.0, -0.22], eye, b), onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(lp3([RX + 0.02, 1.0, -0.22], NEARER(t, [T.bless + 12.0]), b), onPong ? PONG_HEAD() : MASTER_HEAD());
+           gaze(cast.pongR, onPong);
+         } else if (t < T.book) {
+           fLens(lp(isNarrow() ? 56 : 48, isNarrow() ? 60 : 54, smo(sgk(t, T.look, T.look + 1.2))));   // (v24.24, L6-1: eased, under "Go well")
+-          lookRound(t, T.look, eye);
++          lookRound(t, T.look, NEARER(t, [T.bless + 12.0]));
+         } else {
+           bookShot(t, T.book, T.out, [RX + 0.04, 0.012, -0.34, 0], W.endAline || "I don't know what I saw.");
+         }
+@@ -7640,7 +7643,7 @@
+         } else {                                                                           // who taught him? "...Nobody." Come back. "Maybe another time."
+           const onPong = (t > T.who + 2.3 && t < T.who + 5.2) || (t > T.come + 3.8 && t < T.come + 10.0);   // (v24.24, L6-3: on Pong's first word — the master's words stood over his face)
+           fLens(isNarrow() ? 52 : 44);
+-          camAt(eye, onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(onPong ? eye : NEARER(t, [T.who, T.who + 5.2, T.come + 10.0], 0.2), onPong ? PONG_HEAD() : MASTER_HEAD());      // (v35.0: the long look before it had come 30 cm of itself, and he was back where he sat at the start)
+         }
+         return;
+       }
+@@ -7835,11 +7838,11 @@
+           const onPong = t < T.ask + 7.2;
+           if (cast.pongR) { if (onPong) gaze(cast.pongR, true); else { cast.pongR.neck = null; cast.pongR.lookAt = cast.master.head || null; } }
+           fLens(isNarrow() ? 56 : 48);
+-          camAt(eye, onPong ? PONG_HEAD() : MASTER_HEAD());
++          camAt(onPong ? eye : NEARER(t, [T.ask + 7.2]), onPong ? PONG_HEAD() : MASTER_HEAD());
+         } else {                                                                           // the master, unoffended, returns the wai
+           if (cast.pongR) cast.pongR.lookAt = null;
+           fLens(lp(isNarrow() ? 56 : 48, isNarrow() ? 52 : 44, smo(sgk(t, T.nod, T.nod + 1.2))));   // (v24.24, L6-1: eased — it jumped 9 % before "Of course")
+-          camAt(eye, MASTER_HEAD());
++          camAt(NEARER(t, [T.ask + 7.2]), MASTER_HEAD());
+           cast.master.bow = t > T.nod + 2.8 && t < T.out - 0.4 ? 0.45 : 0;
+         }
+         return;
+@@ -8180,6 +8183,8 @@
+       get phase() { return phase; },
+       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
+       look, presets: PRESETS, dome: domeLive, worldOf, room: roomCtl, rmc: RMC, roomState: room, yard, cmp: CMP, doorView,
++      /* (v35.0, the hundred-and-eleventh seam, tail.js LIFE41) who a film's lens is asked about by name */
++      filmHead: (n) => { const P = cast[n]; return P && P.ready ? P.group : null; },
+       shop: shopCtl, shopState: shop, cab: cabCtl, cabState: cab, taxi, films,
+       cast, her: herCtl, herState: her, shadow, mends: twinMends,
+       person: { talk: personTalk, do: personDo, rest: personRest, walk: personWalk, put: personPut, sit: personSit, ready: whenReady },
+@@ -10181,10 +10186,26 @@
+     });
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS, AND THE ROOM THAT HAS NONE (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C1.md 2): the engine's hundred-and-eleventh seam
++     (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. IN THE MASTER'S ROOM THE LENS IS PERFECTLY STILL, and the storm is watched as he built it: there the stillness is the fear. On the road and in the yard the hand comes back, warm and easy, and one notices one has been holding one's breath.
++     Ending C alone has a frightened hand, from the moment he is certain. In the taxi home, at "sorry, uncle. Give me a second.", the sharpness goes for the first time, and does not come back: the next chapter's fog begins here. NO COLOUR ANYWHERE ('plain') */
++  const LIFE41 = (() => {
++    const O = OPEN, A = END.A, B = END.B, C = END.C, Q = END.D, road = { hand: 1, place: 6, float: 1 }, yard = { hand: 0.5, place: 4, float: 0.6 }, none = { hand: 0, place: 0, float: 0, breath: 0 };
++    const end = (T, at) => ({ hand: 0, look: 'plain', focus: [[0, null], [T.coda + 6.1, { on: 0.55, k: 0.9, blur: 1.9 }]], at: [[0, none]].concat(at, [[T.coda, { hand: 0.3, place: 0, float: 0 }]]) });
++    return {
++      intro: { hand: 0.4, at: [[O.o5, road], [O.stop, yard]] },
++      endA: end(A, [[A.out, yard], [A.cab, road]]),
++      endB: end(B, [[B.door, yard], [B.cab, road]]),
++      endC: end(C, [[C.said, { hand: 1.6, place: 5, float: 1 }], [C.car, { hand: 1.2, place: 6, float: 1 }], [C.road, road]]),
++      endD: end(Q, [[Q.out, yard], [Q.shelter, { hand: 0.4, place: 3, float: 0.5 }]])
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c1 = Object.assign(DATA, {
+     build,
+     scenes: [scStill, scQuestion, scCertain, scEnough],
+     intro: introFilm,
+-    films: { storm: stormFilm }                  // (v24.12: the storm, watched — kit.film from play)
++    films: { storm: stormFilm },                 // (v24.12: the storm, watched — kit.film from play)
++    filmLife: LIFE41
+   });
+ })();

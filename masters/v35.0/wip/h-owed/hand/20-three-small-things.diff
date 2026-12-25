@@ -1,0 +1,147 @@
+diff --git a/shell.html b/shell.html
+--- a/shell.html
++++ b/shell.html
+@@ -3650,8 +3650,8 @@
+ /* (R34 and R35, 21 Dec 2026: "Why is the decision window transparent in background?"; his tap "Solid dark behind words": her
+    striped shirt showed through the question and the DECISION label was nearly invisible. The window is solid dark behind every
+    word now, her face on the picture above it; a soft shadow above its top edge, which lays nothing out, lets the dark meet the
+-   picture with no hard line) */
+-#decide.scene .panel{background:rgba(6,7,10,.96);box-shadow:0 -44px 44px -10px rgba(6,7,10,.82);
++   picture with no hard line. 25 Dec 2026: whole, .96 until then: her hands and legs still showed faintly under B, C and D) */
++#decide.scene .panel{background:rgb(6,7,10);box-shadow:0 -44px 44px -10px rgba(6,7,10,.82);
+   border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #decide.scene #qtext{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.62rem;line-height:1.26;
+   text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 2px rgba(0,0,0,.9)}
+diff --git a/masters/v33.0/parts/c_play.js b/masters/v33.0/parts/c_play.js
+--- a/masters/v33.0/parts/c_play.js
++++ b/masters/v33.0/parts/c_play.js
+@@ -123,7 +123,7 @@
+       if (!kit || play.busy) return;
+       let o = null, wp = null;
+       if (phase === 'room') {
+-        if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
++        if (!play.found.has('b')) { o = W.objBag; room.bagAt = bagStage(); wp = room.bagAt === 1 ? BAGWAY : SPOT.rack; }
+         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
+         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
+         /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
+@@ -229,7 +229,15 @@
+        1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
+        `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
+     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
++    /* (25 Dec 2026) THE BAG'S MARK LEADS HIM ROUND THE WARDROBE. His door opens straight at the wardrobe's end, and the rack stands behind it: a mark on the rack pointed him, through the wardrobe, into the nook beside the door, and who
++       followed it stood there. Until he is past the wardrobe the mark stands where his entry opens into the room, half a metre clear of its front; then on the rack, in sight by then */
++    const BAGWAY = { x: ROOMS.r914.X(2.3), y: 1.3, z: ROOMS.r914.Z(2.92) }, bagStage = () => (Math.abs(myX() - ROOMS.r914.X(0)) < (room.bagAt === 2 ? 1.2 : 1.55) ? 1 : 2);
++    function bagTick() {
++      if (phase !== 'room' || !room.bagAt || play.busy || play.found.has('b') || !kit) return;
++      const k = bagStage(); if (k !== room.bagAt) { room.bagAt = k; kit.waypoint(k === 1 ? BAGWAY : SPOT.rack); }
++    }
+     function roomBegin(found) {
++      room.bagAt = 0;
+       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
+       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
+       if (found.includes('l')) WORLD.light('r914Light', 0);
+@@ -619,8 +627,9 @@
+        offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
+     const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
+     const hotspots = [
+-      { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
+-        enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
++      /* (25 Dec 2026: 2.2 m until then, which reached him at his own door with the wardrobe between: one press and the bag was down, a thud, nothing seen. Now past the wardrobe, the rack in sight) */
++      { id: 'rack', pos: SPOT.rack, radius: 1.6, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
++        enabled: () => phase === 'room' && !play.busy && !play.found.has('b') && bagStage() === 2, onInteract() { return putBag(); } },      // (and no mark of it through the wardrobe before that)
+       { id: 'curtains', pos: SPOT.curtains, radius: 2.4, prompt: W.hotCurtains, markY: 0, hits: markHit(() => SPOT.curtains),
+         enabled: () => phase === 'room' && !play.busy && play.found.has('b') && !play.found.has('c'), onInteract() { return closeCurtains(); } },
+       { id: 'switch', pos: SPOT.switch, radius: 2.0, prompt: W.hotLight, markY: 0, hits: markHit(() => SPOT.switch),
+@@ -683,7 +692,7 @@
+     }
+     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
+        play, after the line queue; the effects' every frame whatever the state) */
+-    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
++    function storyTick(wdt) { strainTick(wdt); bagTick(); bangTick(); shakeTick(); ambTick(); herTick(); }
+     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
+       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
+ 
+diff --git a/masters/v33.0/parts/c_cast.js b/masters/v33.0/parts/c_cast.js
+--- a/masters/v33.0/parts/c_cast.js
++++ b/masters/v33.0/parts/c_cast.js
+@@ -137,7 +137,14 @@
+       const st = STATION[p] || STATION.room; worldAt = p;
+       standAt(cast.cheryl, st.cheryl || null);
+       standAt(cast.clerk, st.clerk || null);
+-      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
++      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry + (p === 'hers' ? lookShe(st) : 0); pitch.rotation.x = -0.05; }
++    }
++    /* (25 Dec 2026) HIS FIRST LOOK IN HER ROOM HAS HER IN IT, after the knock's film and after a Continue alike. A phone held upright sees 18 degrees to each side of straight ahead and she stands 26
++       to his right: its first picture was a dark wardrobe and an empty room. The look is turned toward her by what this page lacks, until she stands no further out than a little over half way to its
++       edge; a page wide enough for her as it is (a desktop's, a phone on its side) is not turned at all */
++    function lookShe(st) {
++      const a = Math.atan2(-(st.cheryl.x - st.at.x), -(st.cheryl.z - st.at.z)) - st.at.ry, d = Math.atan2(Math.sin(a), Math.cos(a)), reach = Math.atan(0.56 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
++      return Math.sign(d) * Math.max(0, Math.abs(d) - reach);
+     }
+     /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
+        interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -10920,7 +10920,14 @@
+       const st = STATION[p] || STATION.room; worldAt = p;
+       standAt(cast.cheryl, st.cheryl || null);
+       standAt(cast.clerk, st.clerk || null);
+-      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
++      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry + (p === 'hers' ? lookShe(st) : 0); pitch.rotation.x = -0.05; }
++    }
++    /* (25 Dec 2026) HIS FIRST LOOK IN HER ROOM HAS HER IN IT, after the knock's film and after a Continue alike. A phone held upright sees 18 degrees to each side of straight ahead and she stands 26
++       to his right: its first picture was a dark wardrobe and an empty room. The look is turned toward her by what this page lacks, until she stands no further out than a little over half way to its
++       edge; a page wide enough for her as it is (a desktop's, a phone on its side) is not turned at all */
++    function lookShe(st) {
++      const a = Math.atan2(-(st.cheryl.x - st.at.x), -(st.cheryl.z - st.at.z)) - st.at.ry, d = Math.atan2(Math.sin(a), Math.cos(a)), reach = Math.atan(0.56 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
++      return Math.sign(d) * Math.max(0, Math.abs(d) - reach);
+     }
+     /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
+        interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her
+@@ -11264,7 +11271,7 @@
+       if (!kit || play.busy) return;
+       let o = null, wp = null;
+       if (phase === 'room') {
+-        if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
++        if (!play.found.has('b')) { o = W.objBag; room.bagAt = bagStage(); wp = room.bagAt === 1 ? BAGWAY : SPOT.rack; }
+         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
+         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
+         /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
+@@ -11370,7 +11377,15 @@
+        1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
+        `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
+     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
++    /* (25 Dec 2026) THE BAG'S MARK LEADS HIM ROUND THE WARDROBE. His door opens straight at the wardrobe's end, and the rack stands behind it: a mark on the rack pointed him, through the wardrobe, into the nook beside the door, and who
++       followed it stood there. Until he is past the wardrobe the mark stands where his entry opens into the room, half a metre clear of its front; then on the rack, in sight by then */
++    const BAGWAY = { x: ROOMS.r914.X(2.3), y: 1.3, z: ROOMS.r914.Z(2.92) }, bagStage = () => (Math.abs(myX() - ROOMS.r914.X(0)) < (room.bagAt === 2 ? 1.2 : 1.55) ? 1 : 2);
++    function bagTick() {
++      if (phase !== 'room' || !room.bagAt || play.busy || play.found.has('b') || !kit) return;
++      const k = bagStage(); if (k !== room.bagAt) { room.bagAt = k; kit.waypoint(k === 1 ? BAGWAY : SPOT.rack); }
++    }
+     function roomBegin(found) {
++      room.bagAt = 0;
+       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
+       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
+       if (found.includes('l')) WORLD.light('r914Light', 0);
+@@ -11760,8 +11775,9 @@
+        offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
+     const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
+     const hotspots = [
+-      { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
+-        enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
++      /* (25 Dec 2026: 2.2 m until then, which reached him at his own door with the wardrobe between: one press and the bag was down, a thud, nothing seen. Now past the wardrobe, the rack in sight) */
++      { id: 'rack', pos: SPOT.rack, radius: 1.6, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
++        enabled: () => phase === 'room' && !play.busy && !play.found.has('b') && bagStage() === 2, onInteract() { return putBag(); } },      // (and no mark of it through the wardrobe before that)
+       { id: 'curtains', pos: SPOT.curtains, radius: 2.4, prompt: W.hotCurtains, markY: 0, hits: markHit(() => SPOT.curtains),
+         enabled: () => phase === 'room' && !play.busy && play.found.has('b') && !play.found.has('c'), onInteract() { return closeCurtains(); } },
+       { id: 'switch', pos: SPOT.switch, radius: 2.0, prompt: W.hotLight, markY: 0, hits: markHit(() => SPOT.switch),
+@@ -11824,7 +11840,7 @@
+     }
+     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
+        play, after the line queue; the effects' every frame whatever the state) */
+-    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
++    function storyTick(wdt) { strainTick(wdt); bagTick(); bangTick(); shakeTick(); ambTick(); herTick(); }
+     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
+       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
+ 

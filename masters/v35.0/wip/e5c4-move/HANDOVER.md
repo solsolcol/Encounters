@@ -1,0 +1,39 @@
+# HANDOVER: E5C4-MOVE, how the people move in e5c4 and e4c4 (written 25 Dec 2026, 08:10 UTC, at Chad's R260; for somebody who knows nothing of it)
+
+## What this lane is for
+Chad, R238 to R244: every older chapter is lifted to the finale's level; nothing is removed, only bettered; perfect on a phone and a desktop. This lane does ONE thing in a chapter: how its people MOVE (nobody snaps from pose to pose or place to place, slides, stands in a thing or a wall; his eyes turn as a head turns). Words, light, faces and the camera's own art are other lanes. You make ONE patch over the newest tip and hand it to the main session, which alone commits, builds and deploys.
+**e5c4 is DONE and live** (build 238; its last small patch, `final/e5c4-move.13.diff`, was handed over). Nothing of it is owed. **e4c4 (The Woman Who Rose From Her Wheelchair) is nearly whole: all below is about it.**
+
+## Where it is: `final/e4c4-move.22.diff` (its sum beside it)
+One patch over the tip 0b037a20: e4c4's parts, `masters/v27.0/assemble.py`, the meant rows of the three checks. NOT live, NOT judged. What it does (each step's text and reason: `e4c4/w/s1.py` to `s16.py`, first line of each):
+people's library over Ravi and Mala (feet, head, turns; not its pace, soft or ease: `pace: false, soft: false, ease: false`, they stalled a picture inside the chapter's own blends) · shoulders by shares, no flip · takes give way in a third of a second · the two lost green spirits stay on their own spots (they slid 2 m) · Ravi walks round the corner of the chair in ending A · his eyes ease at both ends, by angle · Mala begins facing her mother · faces go from one thing to another · ending B's water 0.2 s later · Grandmaster Pho's bow without its tremble (it went in half degrees) · Ravi stands clear of the wheel in C and D · the trance: Ravi is seen running to her (0.25 s sooner) · the spirit's claws at their own pace · his teacher's stool with the two bowls stands, ending by ending, where nobody's skin comes over it (Ravi stood in it), and its silver bowl stays in the pictures it was in.
+
+## Checked (cut 22, chapter sha1 8502111457ae)
+- Motion check, desktop and phone: 17 and 16 new against today's list, 0 left with 14 meant rows and the three of Mala in ending C (below); the known list 437 rows today, about 239 with it.
+- Merge gate: nothing lost. Inventory with its stage run: 9 lines, all explained in the patch (2 whips that were counted as cuts, 7 spaces of the two spirits). chaptertest, namescan: green (cut 20).
+- True contacts (points inside the drawn shapes): nobody in the stool any more; Ravi's knee 26 to 44 mm under the wheelchair's arm, as before.
+- The net: its meant rows (`tools/net/allow/e4c4-2.json`, 35) are made from cut 20's words by `e4c4/w/netrows.py` and HAVE NOT BEEN RUN AGAIN.
+
+## What is left, in order
+1. **MALA STANDS IN THE WALL in ending C, 19.9 to 38.6 s, seen** (today's live chapter too: found last, by reading the known list). `masters/v27.0/parts/c_ufilm.js`, `C(t, E)`: `KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 }` = (-0.63, 4.05). The wall's end is x -0.92 to -0.80, z 3.60 to 4.31; the chair begins at x -0.45: 35 cm. Kneeling she fits; standing, her arm and hip are up to 14 cm in the wall. Mend: as she gets up (about 19.5 s) she goes half a step on, past the wall's end (z 4.50 or more, x about -0.62), or stands there from the start. Then look at C 5 to 39 s on both screens (her mother's face must stay free of hers: PLAN-B's mend).
+2. Lay the patch, assemble, look at the sum:
+   `git apply --3way <this folder>/final/e4c4-move.22.diff`
+   `python3 -I tools/assemble.py --chapter e4c4 --parts masters/v27.0/parts --out src/chapters/e4/e4c4.js && sha1sum src/chapters/e4/e4c4.js` (8502111457ae when the tip's e4c4.js was 811f4e4ddb64)
+3. Motion check (90 s, plain Node, any machine with a build in `dist`), both must say 0 new but for Mala's rows if she is not mended yet:
+   `OUT=/tmp/d.json LIST=1 CH=e4c4 PLAIN=1 CHFILE=src/chapters/e4/e4c4.js ENC_DIST=dist node tools/filmcheck/filmcheck.mjs` and the same with `FRAME=phone`; then each once more with `--rebase` at the end: they write `tools/filmcheck/e4c4/baseline.json` and `baseline-phone.json`, the shorter lists, which belong in the patch (the ones in `e4c4/w/out/lists20` are of cut 20: do not use them).
+4. The net: `e4c4/w/m2/net.sh` shows how (a build of links with the chapter laid in); `python3 -I <this folder>/e4c4/w/netrows.py <its words> tools/net/allow/e4c4-2.json`, read every row, run it again: it must say "the same". In `tools/net/allow/e4c4-1.json` the row "ending A, body, p4mala, 6 to 36" allows nothing any more: take it out.
+5. Films and the blind judge (a rented machine; scripts in `e4c4/w/m2/`, README there): `film.sh` for `b0` (the live chapter) and the new cut: intro phone, trance phone and desk, endA to endD phone and desk; `strips.sh`; read every strip full size yourself first (of the last cut I had not yet read 06, 09, 11, 12, 14, 15; 01 to 05, 07, 08, 10, 13 were good on cuts 17 and 20). Then a folder with pairNNX.jpg and pairNNY.jpg, old and new shuffled, the key outside it, and `judge-e5c4-11/ASK.txt` as the brief with this chapter's story in it (a flat in the evening; a mother in a wheelchair with a thing on her back that only his Spirit Vision shows, red; her son Ravi, her daughter Mala, his teacher in white; the grey pictures are his Spirit Vision). What loses, or is the same at a cost, comes out.
+6. The patch over the newest tip (`e4c4/w/cut.py <cut> <file>` makes it from the steps; or `git diff --binary`), `python3 tools/mergegate.py`, and ten lines to the main session: what a player sees, the checks, `Chapters: e4c4 (...)`, `Films: e4c4`, no "Gone, meant" (the gate names nothing), and last, always, STILL ON THE LIST AND SEEN, WORST FIRST.
+
+## Still on the list and seen, worst first (cut 22, desktop; pictures it is seen in)
+Mala in the wall, ending C 19.9 to 38.6 s, 188 pictures, to 14 cm (1 above) · Amma's feet in her own chair's box as she stands before it, all four endings, about 200 to 340 (meant: she has just risen from it) · the thing on her back thrashing: D 275, B 449 (its hands tremble 1.1 to 3.0 s), C 159, A 149, trance 86 (Meshy's own cry; a ghost) · his eyes held without a breath for up to 16 s in all endings, 157 to 215 a film, and two walks without a step in the opening (16.5, 26.4 s): the camera's lane · his quick turns, B 2.8 s and trance 12.7 s (about 600 degrees a second each second: a man attacked) · Ravi's run to her, trance 14.3 s, 2.2 m/s, and his head at 14.5 s in 4 pictures · Pho's lunge and thrown hand, B 3.9 to 5.9 s (his own take).
+
+## Tried, and not worth doing again
+The people's library with pace, soft or ease on (feet stall for a picture) · Ravi kneeling 4 cm further out (his face goes from a phone's picture; it stands at 0.45 again) · a slower turn to Ravi in the trance (the room was empty while he ran) · the stool at (0.66, 2.72) (its bowl glowed through Ravi in Spirit Vision) or left at the wall through ending C (the bowl was gone from pictures that had it) · two films in one question to the lab (one a question).
+
+## For the main session
+- The shoulders that flip between two takes (only the greater take counted) stand in e4c5 and e5c1 to e5c5 too: `s2.py` is the mend.
+- `tools/filmcheck/play.js`, `trisIn`: what is drawn in a box is kept from the first time it is asked, so a prop moved later in a film still "stands" there (three meant rows here are only that).
+
+## Files that are no text
+`e4c4/pic/**` and `judge-*/`: strips of pictures, made again by film.sh and strips.sh; `glb*`, `build`, `base`, `tree*`, `node`, `in*` here: working copies for e5c4, which is live: not needed. Films: none kept. My notes, step by step: `e4c4/STATE.now.md` (newest), `e4c4/STATE.md`, `STATE.md` (e5c4).

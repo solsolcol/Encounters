@@ -1,0 +1,14 @@
+import sys
+p=sys.argv[1]+'/src/light/index.mjs'; s=open(p,encoding='utf-8').read()
+def put(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+put("  beam: 1,          // how much of a torch's round light (the scene's own spot lights) is drawn on them point by point, as on the ground, from four metres on; within two metres of the torch it lights them whole, as a lamp does (a hard round spot on a chest near the lens, and a face burnt white)\n",
+    "  beam: 1,          // IN PLAY, how much of a torch's round light (the scene's own spot lights) is drawn on them point by point, as on the ground, from four metres on. In a film, and within two metres of the torch, it lights them whole, as a lamp in the hand that holds it: with a side to it (point by point it is a flash: every face flat, the near one burnt white, a hard round spot on a chest)\n")
+put("  function falls(l, x, y, z, o) {\n", "  const coneAt = (l, x, y, z) => { const dx = l.at[0] - x, dy = l.at[1] - y, dz = l.at[2] - z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-4; return sm(l.cos[0], l.cos[1], -(dx * l.dir[0] + dy * l.dir[1] + dz * l.dir[2]) / d); };\n  function falls(l, x, y, z, o) {\n")
+put("let beam = 0; for (const l of B.near) { const q = l.dir ? R.beam * sm(1.8, 4, Math.hypot(l.at[0] - _hp.x, l.at[1] - _hp.y, l.at[2] - _hp.z)) : 0; beam = Math.max(beam, q); if (q < 0.999) one(l, s * (1 - q), l.c, false); }",
+    "let beam = 0; for (const l of B.near) { if (!l.dir) { one(l, s, l.c, false); continue; } const away = sm(1.8, 4, Math.hypot(l.at[0] - _hp.x, l.at[1] - _hp.y, l.at[2] - _hp.z)), q = R.beam * S.play * away; beam = Math.max(beam, q); if (q > 0.999) continue; if (away >= 1) { one(l, s * (1 - q), l.c, false); continue; }\n"
+    "        /* (close by, a torch on somebody's back lights their head as well, though the head stands outside its round: the most of it anywhere on them) */\n"
+    "        const dir = l.dir, k = coneAt(l, hx, hy, hz) * away + Math.max(coneAt(l, hx, hy, hz), coneAt(l, (hx + _hp.x) / 2, (hy + _hp.y) / 2, (hz + _hp.z) / 2), coneAt(l, _hp.x, _hp.y, _hp.z)) * (1 - away); l.dir = null; try { one(l, s * (1 - q) * k, l.c, false); } finally { l.dir = dir; } }")
+put("      lay(F, B, cam) { const id = F.id, LS = lampsOf(id);", "      lay(F, B, cam) { const id = F.id, LS = lampsOf(id); { const to = F.film ? 0 : 1, n0 = performance.now(), dt = S.playAt ? Math.min(0.1, (n0 - S.playAt) / 1000) / 0.6 : 9; const E = cam.matrixWorld.elements, q = S.eye || (S.eye = [E[12], E[13], E[14]]), cut = Math.hypot(E[12] - q[0], E[13] - q[1], E[14] - q[2]) > 0.6; q[0] = E[12]; q[1] = E[13]; q[2] = E[14]; S.play = S.play === undefined || cut ? to : S.play + Math.max(-dt, Math.min(dt, to - S.play)); S.playAt = n0; }")
+open(p,'w',encoding='utf-8').write(s)

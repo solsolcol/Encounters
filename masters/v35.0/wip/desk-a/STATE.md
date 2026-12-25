@@ -175,3 +175,6 @@
 - 13:45 a NEW second machine stands (session fe51861a..., being laid out); GitHub crowded; two film asks of mine (25074612/25074618) of the same second may clash: read with care
 - 14:10 e4c2's camera SEVEN OF SEVEN (judge-42), on MAIN's shelf; two small mends asked: phone wrist frame a hand higher; desktop last picture 8 cm lower; and its page's section 5 rows to give. New machine fe51861a: kit laid (/root/da: go.sh, m43.py, send.sh takes r2xx)
 - 14:20 e4c3's camera SIX OF NINE (judge-43): OUT: the half step back (both), the lift on a phone; then its checks and onto the shelf; its page's rows and what the shot before Tomorrow we begin is meant to show
+- 14:50 e4c2's two small mends made and seen (phone: chin whole, no pink lump; desktop: both hands have arms): out/E4C2-CAM.diff 9d9c857885b6; its checks asked again, 25075423 dropped. e4c1: judge-41 folder whole (6 pairs, brief, key); its inventory red is that machine's missing jsdom, not a loss
+- 15:10 out/PAGES1.diff (3910cc079fc5): the rows of e4c2's and e4c3's section 5, whose each is, what the shot before Tomorrow we begin is for. Designing e3c5's camera (mine35.py): A sinks and ends under the desk; C's joined hands night after night; red swings; the rack on the card
+- 08:10 UTC WOUND DOWN (R260): HANDOVER.md, final/

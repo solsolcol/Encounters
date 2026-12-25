@@ -1,0 +1,11 @@
+cd /root/pla; . env.sh; date -u +%H:%M:%S; for f in shoot/fin/*.log; do echo "$f $(stat -c %s $f) $(tail -n 1 $f | cut -c1-60)"; done; python3 - <<'E'
+import json,glob,os,re
+# the wearing copies: e2c5's encik and e3c5's owner with `rock`; e5c3's three with it, their ways as the chapter has them
+J=json.load(open('/root/pla/run/e5c3.rock.json')); a,b=J[0]
+line="\n    if (ctx.lib) ctx.lib.people(THREE, { who: { desmond: { P: () => cast.desmond, not: ['play'], rock: true }, pim: { P: () => cast.pim, not: ['play'], rock: true }, lily: { P: () => cast.lily, not: ['play'], rock: true } } });"
+f=glob.glob('/root/pla/distw/assets/e5c3.*.js')[0]; s=open(glob.glob('/root/pla/distq/assets/e5c3.*.js')[0],encoding='utf-8').read(); assert s.count(a)==1; s=s.replace(a,a+line); open(f+'.new','w',encoding='utf-8').write(s); os.replace(f+'.new',f); print('e5c3 worn')
+json.dump([[a,a+line.replace("ctx.lib.people(","{ const LIB = ctx.lib.people(",1)+" window.__X = { desmond: () => LIB.of('desmond'), pim: () => LIB.of('pim'), lily: () => LIB.of('lily') }; }"]],open('/root/pla/run/e5c3.w.json','w'))
+for c,old,new in (('e2c5',"encik: { P: () => encik, not: ['play'] }","encik: { P: () => encik, not: ['play'], rock: true }"),('e3c5',"owner: { P: () => cntLive.owner, not: ['play'] }","owner: { P: () => cntLive.owner, not: ['play'], rock: true }")):
+    f=glob.glob('/root/pla/distw/assets/%s.*.js'%c)[0]; s=open(f,encoding='utf-8').read(); print(c,s.count(old)); s=s.replace(old,new); open(f+'.new','w',encoding='utf-8').write(s); os.replace(f+'.new',f)
+E
+cp --remove-destination out/game.js $(ls distw/assets/game.*.js); cp tree/src/people/*.mjs /workspace/pla-people/; cd run; DECL=e5c3.w.json ../bg.sh l53 "timeout 500 node lab.mjs e5c3 ../out/n53.json"; for i in $(seq 1 14); do grep -q DONE-BG ../out/l53.log 2>/dev/null && break; sleep 2; done; tail -n 2 ../out/l53.log | cut -c1-100; timeout 30 python3 sway.py ../out/n53.json | sed 's/ of the picture//g; s/crosses/x/g; s/a minute//g' | cut -c1-190 | head -30; timeout 15 python3 jolt.py ../out/n53.json > ../out/j53.txt; grep "laid" ../out/j53.txt | grep -v "head 0 (.*hips 0 (.*foot0 0 (.*foot1 0 (" | cut -c1-150 | head

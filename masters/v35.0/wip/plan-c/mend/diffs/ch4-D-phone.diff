@@ -1,0 +1,66 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -2019,6 +2019,24 @@
+      Ma answers on the second ring. The scene is her voice in a quiet room,
+      and the promise that carries chapter 5: tomorrow, the tang-ki comes to
+      the house. He hangs up and the flat is 10 percent warmer.            */
++  /* (v35.0) the receiver between its cradle and where he holds it, `k` of the way, in the hands' own scene (its lens 52 degrees where the world's is wider: the same place in the picture,
++     so nothing jumps as it leaves the cradle or lies down on it). It comes straight at the lens and turns on the way: it never stands over the telephone. */
++  function receiverTaken(api, ear) {
++    const { THREE, camera, stage } = api, H = stage.handset, held = ear ? api.handsRoot : api.armR, wide = Math.tan(camera.fov * Math.PI / 360) / Math.tan(Math.PI * 26 / 180);
++    const up = new THREE.Vector3(0.35, 0.80, 0.48).normalize(), face = new THREE.Vector3(-0.45, 0.1, 0.9); face.addScaledVector(up, -face.dot(up)).normalize().negate();
++    const atEar = new THREE.Vector3(0.062, -0.082, -0.33).addScaledVector(up, 0.082), qEar = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(face.clone().cross(up), face, up));
++    const inHand = new THREE.Vector3(0.02, -0.03, -0.12), qHand = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.85, 0, 0.85)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
++    const p0 = new THREE.Vector3(), q0 = new THREE.Quaternion(), p1 = new THREE.Vector3(), q1 = new THREE.Quaternion(), qc = new THREE.Quaternion();
++    return (k) => {
++      if (H.parent !== held) return;             // (on its cradle: a track that is over is still run every frame)
++      camera.updateWorldMatrix(true, false); stage.phone.updateWorldMatrix(true, false); held.updateWorldMatrix(true, false);
++      p0.copy(stage.HANDSET_HOME.pos); stage.phone.localToWorld(p0); camera.worldToLocal(p0); p0.z *= wide;
++      stage.phone.getWorldQuaternion(q0); q0.premultiply(camera.getWorldQuaternion(qc).invert()); held.getWorldQuaternion(qc);
++      if (ear) { p1.copy(atEar); q1.copy(qEar); } else { held.localToWorld(p1.copy(inHand)); q1.copy(qc).multiply(qHand); }
++      H.position.lerpVectors(p0, p1, k); H.quaternion.slerpQuaternions(q0, q1, k * k * (3 - 2 * k));
++      held.worldToLocal(H.position); H.quaternion.premultiply(qc.invert());      // (his hands' own sway taken off it: it leaves the cradle where the cradle is)
++    };
++  }
+   function scCall(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             duck, stage, ghostOpacity, handsRoot, armR, setHandCurl, rightHand } = api;
+@@ -2047,8 +2065,13 @@
+        layoutHands() puts the arm back; stage.restore() re-seats the
+        receiver on the cradle whatever happens. */
+     const ARM0 = { p: null, e: null };
++    /* (v35.0) ON AN UPRIGHT PHONE THE RECEIVER RESTS AT HIS EAR, INSIDE THE PICTURE. That picture is a hand and a half wide: his hand goes up past its edge, as it always did, and took the
++       receiver with it: the call was a telephone with no receiver, and one fingertip. The hand goes on as it did, wholly out of the picture; the receiver stays at the edge, where one held
++       to the ear is seen from. AND ON EVERY PAGE IT IS TAKEN: off its cradle and to where he holds it in one movement, `take`; it was in his hand from one frame to the next. */
++    const ear = api.camera.aspect < 0.8, take = receiverTaken(api, ear);
+     step(3.7, () => {
+       ARM0.p = armR.position.clone(); ARM0.e = armR.rotation.clone();
++      if (ear) { handsRoot.add(stage.handset); return; }
+       armR.add(stage.handset);
+       /* the receiver's long axis is its local z (22.6 cm, measured). v5.30
+          laid it diagonally along the fingers (1.57, 0, 0.30); v6.1 stands it
+@@ -2060,6 +2083,7 @@
+       stage.handset.position.set(0.02, -0.03, -0.12);
+       stage.handset.rotation.set(0.85, 0.0, 0.85);
+     });
++    tr(3.7, 4.3, k => take(k), smoothK);
+     // the fingers close round it (the walking curl is a relaxed fist)
+     tr(3.7, 4.3, k => { if (rightHand()) setHandCurl(rightHand(), 0.85 * k); }, smoothK);
+     /* the hand at the lower right of frame, lifted toward the ear — a
+@@ -2071,6 +2095,7 @@
+       armR.position.set(ARM0.p.x + (ARM_UP.x - ARM0.p.x) * k, ARM0.p.y + (ARM_UP.y - ARM0.p.y) * k, ARM0.p.z + (ARM_UP.z - ARM0.p.z) * k);
+       armR.rotation.set(ARM0.e.x + (ARM_UP.rx - ARM0.e.x) * k, ARM0.e.y + (ARM_UP.ry - ARM0.e.y) * k, ARM0.e.z + (ARM_UP.rz - ARM0.e.z) * k);
+     }, smoothK);
++    if (ear) tr(3.75, 4.9, k => { armR.position.x += 0.34 * k; }, smoothK);      // (v35.0) with the receiver to the edge and past it, all of it (laid on the lift above, which sets the place anew every frame)
+     pitchTo(3.7, 4.6, -0.62, -0.40, smoothK);     // lifts a shade as the handset does
+     sfx(4.3, 'dialtone', 0.5);
+     sfx(5.6, 'dialbeep', 0.8);
+@@ -2110,6 +2135,8 @@
+       armR.position.set(ARM_UP.x + (ARM0.p.x - ARM_UP.x) * k, ARM_UP.y + (ARM0.p.y - ARM_UP.y) * k, ARM_UP.z + (ARM0.p.z - ARM_UP.z) * k);
+       armR.rotation.set(ARM_UP.rx + (ARM0.e.x - ARM_UP.rx) * k, ARM_UP.ry + (ARM0.e.y - ARM_UP.ry) * k, ARM_UP.rz + (ARM0.e.z - ARM_UP.rz) * k);
+     }, smoothK);
++    if (ear) tr(43.3, 44.75, k => { const q = Math.max(0, (k * 1.45 - 0.3) / 1.15); armR.position.x += 0.34 * (1 - q * q * (3 - 2 * q)); }, rawK);      // (v35.0) the hand comes in with it from the edge it went out by
++    tr(44.3, 44.8, k => take(1 - k), smoothK);      // and the receiver goes down the same way, as the telephone comes before him
+     sfx(44.7, 'phonedown', 0.85);
+     tr(44.2, 44.8, k => { if (rightHand()) setHandCurl(rightHand(), 0.85 * (1 - k)); }, smoothK);
+     step(44.8, () => {

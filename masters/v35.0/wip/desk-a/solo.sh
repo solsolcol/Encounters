@@ -1,0 +1,6 @@
+#!/bin/sh
+# solo.sh <folder> <patch ...> : the newest pushed version with only these patches on it, whole and testable, in <folder> (hard links to my tree, each changed file a file of its own)
+cd "$(dirname "$0")"; D=$PWD; R=/home/user/Encounters; H=$(cat base.txt); O=$1; shift; rm -rf $O; cp -al tree $O
+for f in $(for g in masters/v33.0/parts/b_world.js masters/v33.0/parts/c_cast.js masters/v33.0/parts/c_yfilm.js masters/v33.0/parts/c_zface.js masters/v33.0/parts/z_tail.js src/faces/cast.mjs src/faces/lids.mjs src/faces/mix.mjs src/faces/skin.mjs tools/face/lidatlas.py tools/lens/README.md src/chapters/e5/e5c5.js build.py; do echo $g; done; for p in "$@"; do sed -n 's#^+++ b/##p' $p; done | sort -u); do mkdir -p $O/$(dirname $f); if git -C $R cat-file -e $H:$f 2>/dev/null; then git -C $R show $H:$f > $O/$f.t && mv $O/$f.t $O/$f; else rm -f $O/$f; fi; done; rm -f $O/tools/lens/side.js
+for p in "$@"; do case $p in /*) q=$p;; *) q=$D/$p;; esac; (cd $O && patch -p1 -s --no-backup-if-mismatch < $q) || { echo "DOES NOT LIE: $p"; exit 1; }; done
+cd $O; python3 -I masters/v33.0/assemble.py 2>&1 | tail -n 1 | cut -c1-80; node --check src/chapters/e5/e5c5.js && echo ok; sha1sum src/chapters/e5/e5c5.js | cut -c1-12; node chaptertest.mjs 2>&1 | tail -n 1 | cut -c1-120; node tools/namescan.mjs 2>&1 | tail -n 1 | cut -c1-120

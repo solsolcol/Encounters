@@ -1,0 +1,33 @@
+--- a/src/chapters/ch2.js
++++ b/src/chapters/ch2.js
+@@ -1781,6 +1781,14 @@
+      The worst answer, and the bravest, which is the teaching. He takes the
+      edge of the mattress and puts his face over the slot, and the slot has
+      been waiting for exactly that.                                        */
++  /* (v35.0) His own hand comes down, out of the picture, as he stops walking. It is the hand that swings in play: a scene that gave it nothing to do left it standing in the lens, one
++     still thing, to the end, over whoever was speaking. (Its place is given back unseen; the engine gives its switch back when the scene is over.) */
++  function handDown(api, t0, t1) {
++    const { tr, step, smoothK, armR } = api, y = armR.position.y;
++    tr(t0, t1, k => { armR.position.y = y - 0.42 * k; }, smoothK);
++    step(t1, () => { armR.visible = false; });
++    tr(t1 + 0.05, t1 + 0.1, k => { armR.position.y = y - 0.42 * (1 - k); });
++  }
+   function scLook(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             stage, camera, ghost, ghostOpacity, ghostLight,
+@@ -1852,6 +1860,7 @@
+     const IN = { x: 1.10, z: 1.94 };
+     const BACKOUT = { x: 1.42, z: 3.04 };        // clear of the closing leaf
+     const mumAt = (x, z) => { mum.position.x = x; mum.position.z = z; };
++    handDown(api, 0.1, 0.9);
+ 
+     camTo(0, 0.9, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, P);
+     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
+@@ -2002,6 +2011,7 @@
+     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
+     pitchTo(0, 0.9, s.pitchX, -0.06);
+     step(0, () => { ghostOpacity(0); });
++    handDown(api, 0.1, 0.9);
+ 
+     sfx(0.9, 'breath', 0.55);
+ 

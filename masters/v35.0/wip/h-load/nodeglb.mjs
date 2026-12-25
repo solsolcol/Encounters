@@ -1,0 +1,7 @@
+/* a model file parsed by three itself in node, without its pictures */
+import * as THREE from '/home/user/Encounters/node_modules/three/build/three.module.js'; import { GLTFLoader } from '/home/user/Encounters/node_modules/three/examples/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from '/home/user/Encounters/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js'; import fs from 'node:fs';
+globalThis.self = globalThis; if (!globalThis.ProgressEvent) globalThis.ProgressEvent = class {};
+export { THREE };
+export async function load(f) { const b = fs.readFileSync(f), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), dv = new DataView(ab); let at = 12, json, bin; while (at < ab.byteLength) { const n = dv.getUint32(at, true), t = dv.getUint32(at + 4, true); if (t === 0x4E4F534A) json = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, at + 8, n))); else bin = ab.slice(at + 8, at + 8 + n); at += 8 + n; }
+  delete json.images; delete json.textures; for (const m of json.materials || []) { for (const k of ['normalTexture', 'occlusionTexture', 'emissiveTexture', 'extensions']) delete m[k]; if (m.pbrMetallicRoughness) { delete m.pbrMetallicRoughness.baseColorTexture; delete m.pbrMetallicRoughness.metallicRoughnessTexture; } }
+  const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.register(p => ({ name: 'X', _markDefs() { p.extensions.KHR_binary_glTF = { body: bin }; } })); await MeshoptDecoder.ready; return new Promise((res, rej) => l.parse(json, '', res, rej)); }

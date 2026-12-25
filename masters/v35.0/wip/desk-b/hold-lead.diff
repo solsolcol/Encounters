@@ -1,0 +1,32 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 1f9a36b..2e14ce9 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -740,7 +740,10 @@
+       let lastT = null; landCuts(name, keys);
+       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
+       return {
+-        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
++        /* (24 Dec 2026, DESK B, found by the recorder: `rOff`, how far ahead of the film's clock somebody stands in his rest (standF, turnF), was whatever the film BEFORE had left on him, and a walk made before a film's first stand settled into that moment of his rest:
++           ending A's second road was not the same film first in a sitting and after another. He stands 1.7 s ahead of her in every film but the opening, where his first stand, at the desk, is at the film's own moment; so every film begins with that, and his first walk ends in the
++           very moment he then stands in) */
++        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; for (const P of people) P.rOff = P === cast.zavier && name !== 'open' ? 1.7 : 0; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
+         frame(t) {
+           /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
+              hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 1efc859..033b906 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -12736,7 +12736,10 @@
+       let lastT = null; landCuts(name, keys);
+       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
+       return {
+-        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
++        /* (24 Dec 2026, DESK B, found by the recorder: `rOff`, how far ahead of the film's clock somebody stands in his rest (standF, turnF), was whatever the film BEFORE had left on him, and a walk made before a film's first stand settled into that moment of his rest:
++           ending A's second road was not the same film first in a sitting and after another. He stands 1.7 s ahead of her in every film but the opening, where his first stand, at the desk, is at the film's own moment; so every film begins with that, and his first walk ends in the
++           very moment he then stands in) */
++        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; for (const P of people) P.rOff = P === cast.zavier && name !== 'open' ? 1.7 : 0; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
+         frame(t) {
+           /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
+              hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */

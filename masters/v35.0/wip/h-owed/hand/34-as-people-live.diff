@@ -34,12 +34,12 @@ diff --git a/src/main.js b/src/main.js
  }
 +/* v35.0 (25 Dec 2026, H-OWED): THE SOUND TAKEN BY SOMETHING ELSE WITH THE PAGE STILL IN SIGHT (an alarm, a call's banner, the phone's voice helper, earphones pulled out: an iPhone stops a page's sound, and may leave it stopped when the
 +   other has done, until the screen is touched: a film, where nobody touches, went on to its end in silence). Once it has run, and for as long as the page is seen and the sound does not run, it is asked for again each second: refused while the
-+   other has it, granted after. Nothing is asked before the first touch that starts it, nor while he has the sound off, nor of a hidden page, whose sound waits with its picture (below). A film goes on meanwhile, so the line that was cut off does not run on over the next one: it is let go
-+   as the sound comes back. Proven by fixturetest (soundComesBack, soundLeftOff, soundNotAsked) */
++   other has it, granted after. Nothing is asked before the first touch that starts it, nor while he has the sound off, nor of a hidden page, whose sound waits with its picture (below). The film and the talk go on meanwhile, so the line that was cut off does not run on over the next one: it is
++   let go as the sound comes back. Proven by fixturetest (soundComesBack, soundLeftOff, soundNotAsked) */
 +let soundRan = false, soundAskT = 0, soundLostAt = 0;
 +function soundAsk() {
 +  if (!actx) return;
-+  if (actx.state === 'running') { const gone = soundLostAt ? performance.now() - soundLostAt : 0; soundRan = true; soundLostAt = 0; if (gone > 600 && cine) stopLiveVoices(); return; }
++  if (actx.state === 'running') { const gone = soundLostAt ? performance.now() - soundLostAt : 0; soundRan = true; soundLostAt = 0; if (gone > 600) stopLiveVoices(); return; }
 +  if (!soundRan || muted || document.hidden || actx.state === 'closed') return;
 +  if (!soundLostAt) soundLostAt = performance.now();
 +  if (!soundAskT) soundAskT = setTimeout(() => { soundAskT = 0; if (!document.hidden) { resumeAudio(); soundAsk(); } }, 1000);

@@ -1,0 +1,203 @@
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -18,6 +18,7 @@
+ import { join } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { DIR } from './testlib.mjs';
++import { homes, tag } from './tools/chapters.mjs';
+ 
+ const errs = [];
+ const bad = (ch, msg) => errs.push(`${ch}: ${msg}`);
+@@ -889,5 +890,18 @@
+   }
+   console.log(`no chapter has the six round buttons and a weapon (row 48): ${!errs.some(e => /row 48/.test(e))} (${sets} with a weapon and the eye)`); }
+ 
++/* v34.0 (24 Dec 2026, the wait before the finale's opening): THE TABLE OF SEAMS IS THE VERY FILES' THAT SHIP, of every chapter that has one. The finale does not search its people's skins for the twins of a seam at every loading: what the search found is written once a file (its parts/a_twins.js, tools/twins.mjs).
++   A body made again without the table is searched as it always was, right and slow, and nothing says so: Cheryl's two files and Zavier's new bag were, from build 199 on, a second and more of every phone's loading. The assembling makes a row again by itself; this says when a file was changed and
++   nothing was put together after it: every body with bones that a chapter loads has its row, every row is whole, and each was made from the file that ships */
++for (const H of Object.values(homes())) { const P = join(DIR, H.parts || H.dir, 'a_twins.js'), again = `python3 -I tools/assemble.py --chapter ${H.key} makes it by itself: commit the part and the chapter with the body`;
++  if (existsSync(P)) {
++    const TW = 'TWINS' + tag(H.key), t = readFileSync(P, 'utf8'), T = new Function(t.slice(t.indexOf(`const ${TW} = {`)) + `\nreturn ${TW};`)(), of = Object.fromEntries(((/THE FILES IT WAS MADE FROM[^:\n]*: ([^\n]*?) \*\//.exec(t) || [])[1] || '').split(', ').map(x => x.split(' ')));
++    const file = (k) => join(DIR, 'assets', k + '.glb'), bones = (f) => { const b = readFileSync(f); return b.toString('utf8', 20, 20 + b.readUInt32LE(12)).includes('"skins":['); }, list = (/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(readFileSync(join(DIR, H.out), 'utf8')) || [])[1] || '', was = errs.length; let n = 0;
++    for (const m of list.matchAll(/'([a-z0-9_]+)'/g)) if (existsSync(file(m[1])) && bones(file(m[1])) && !T[m[1]]) errs.push(`twins: assets/${m[1]}.glb has bones and no row in ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`);
++    for (const k in T) { n++; if (!Object.values(T[k]).every(r => Number.isInteger(r[0]) && Array.isArray(r[1]) && r[1].length === 6 && r[1].every(Number.isFinite) && r.length % 2 === 0 && r.slice(2).every(x => Number.isInteger(x) && x >= 0))) errs.push(`twins: ${k}'s row in ${H.key}'s a_twins.js is not a row (a print, its box of six, then points two by two): node tools/twins.mjs ${H.key} --write --all, then ${again}`);
++      if (existsSync(file(k)) && createHash('sha1').update(readFileSync(file(k))).digest('hex').slice(0, 12) !== of[k]) errs.push(`twins: assets/${k}.glb was made again after ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`); }
++    console.log(`${H.key}'s table of seams is its bodies' own: ${errs.length === was} (${n} bodies)`);
++  } }
++
+ console.log('errors:', errs.length ? errs : 'none');
+ if (errs.length) process.exit(1);
+--- a/masters/v33.0/assemble.py
++++ b/masters/v33.0/assemble.py
+@@ -459,6 +459,20 @@
+         os.rmdir(d)
+ 
+ 
++def seams(text, mine):
++    """THE TABLE OF SEAMS WRITES ITSELF (24 Dec 2026). a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again; a body made again needs its row made again, and from build 199 to 207 nobody remembered.
++    So it is done here, before anything is written: tools/twins.mjs holds each file's sha1 against the one its row was made from (a tenth of a second where nothing has changed) and makes the rows of those that differ, with the chapter's own search taken from this very text:
++    in the text, and, when the chapter is put together in its own place, in the part as well (commit both). tools/assemble.py does the same for any chapter with such a table"""
++    if 'THE FILES IT WAS MADE FROM' not in text: return text
++    with tempfile.TemporaryDirectory(prefix=KEY + '-') as d:
++        tmp = os.path.join(d, KEY + '.js'); open(tmp, 'w', encoding='utf-8').write(text)
++        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), KEY, '--write', '--from', tmp, tmp] + ([os.path.join(PARTS_DIR, 'a_twins.js')] if mine else []), capture_output=True, text=True, cwd=ROOT)
++        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
++        new = open(tmp, encoding='utf-8').read()
++    if new != text: print(r.stdout.strip() + (', in the part too' if mine else ' (in the text alone)'))
++    return new
++
++
+ def main():
+     args = sys.argv[1:]
+     skip = set()
+@@ -468,6 +482,7 @@
+     if '--out' in args:
+         i = args.index('--out'); out = os.path.abspath(args[i + 1]); del args[i:i + 2]
+     text, parts, rows = assemble(skip)
++    text = seams(text, out == OUT and '--check' not in args)
+     node_check(text)
+     # (R159, 23 Dec 2026) no code swallowed by a comment laid in the middle of its line: caught here, the moment it is written, and again by the build
+     r = subprocess.run(['node', os.path.join(ROOT, 'tools/swallowscan.mjs')] + [os.path.join(PARTS_DIR, p) for p in parts], capture_output=True, text=True)
+--- a/masters/v33.0/parts/a_twins.js
++++ b/masters/v33.0/parts/a_twins.js
+@@ -3,7 +3,8 @@
+        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+-       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
++       MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 98e9a23b1202, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -19,10 +20,11 @@
+       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+-      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
+-      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
++      p55cheryl: { 0: [2872826705, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
++      p55cherylh: { 0: [3835726446, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
+       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
+       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+-      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
++      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
++      w55worn: { 0: [3739852668, [-0.7694021423993652, -1, -0.988891262550737, 0.7694021423993652, 1, 0.988891262550737]], 1: [1576176497, [-0.8652302621539963, -1, -0.34061708426160464, 0.8652302621539963, 1, 0.34061708426160464]] }
+     };
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -616,7 +616,8 @@
+        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+-       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
++       MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 98e9a23b1202, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -632,12 +633,13 @@
+       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+-      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
+-      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
++      p55cheryl: { 0: [2872826705, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
++      p55cherylh: { 0: [3835726446, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
+       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
+       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+-      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
++      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
++      w55worn: { 0: [3739852668, [-0.7694021423993652, -1, -0.988891262550737, 0.7694021423993652, 1, 0.988891262550737]], 1: [1576176497, [-0.8652302621539963, -1, -0.34061708426160464, 0.8652302621539963, 1, 0.34061708426160464]] }
+     };
+   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
+      before build(): the numbers the chapter's data and every other part take from the places. Units metres, y up; a
+--- a/tools/assemble.py
++++ b/tools/assemble.py
+@@ -547,8 +547,22 @@
+                         ' and '.join((['%d lines put in (the first: %s)' % (len(put), put[0].strip()[:100])] if put else []) + (['%d taken out (the first: %s)' % (len(gone), gone[0].strip()[:100])] if gone else [])), C['key']))
+ 
+ 
++def seams(C, text, part):
++    """A CHAPTER'S TABLE OF SEAMS WRITES ITSELF (24 Dec 2026): its a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again at every loading; a body made again needs its row made again. Before anything is written tools/twins.mjs
++    holds each file's sha1 against the one its row was made from, and makes the rows of those that differ with the chapter's own search: in the text, and in the part where the chapter is put together in its own place (commit both)"""
++    if 'THE FILES IT WAS MADE FROM' not in text: return text
++    with tempfile.TemporaryDirectory(prefix=C['key'] + '-') as d:
++        tmp = os.path.join(d, C['key'] + '.js'); open(tmp, 'w', encoding='utf-8').write(text)
++        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), C['key'], '--write', '--from', tmp, tmp] + ([part] if part else []), capture_output=True, text=True, cwd=ROOT)
++        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
++        new = open(tmp, encoding='utf-8').read()
++    if new != text: print(r.stdout.strip() + (', in the part too' if part else ' (in the text alone)'))
++    return new
++
++
+ def write(C, folder=None, skip=(), out=None, check=False, over=False):
+-    text, parts, rows = assemble(C, folder, skip)
++    text, parts, rows = assemble(C, folder, skip); mine = [p for p in parts if os.path.basename(p) == 'a_twins.js'] if out is None and not check else []
++    text = seams(C, text, mine[0] if mine else None)
+     if C.get('node', C['join'] == 'bytes') or C.get('scans'): node_check(C, text, parts)
+     say = summary(C, text, parts, rows)
+     if check: print('ok: ' + say + ' (not written)'); return
+--- a/tools/twins.mjs
++++ b/tools/twins.mjs
+@@ -1,14 +1,44 @@
+-/* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time.
+-     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs [e5c4]            opens the chapter (the finale unless named) with nothing drawn and says which rows of its table (its own parts/a_twins.js) are not there or not true any more; exit 3 if any
+-     ... node tools/twins.mjs [e5c4] --write                                                  writes the table again: assemble and build after it
+-   A chapter takes it up by the finale's two pieces: `const TWINS<its number> = {}` in a part a_twins.js, and mendTwins with twinFound (src/, or masters/v33.0/parts, b_world.js) in the place of its own
+-   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs'; import { home, isKey, ROOT, tag } from './chapters.mjs';
+-const HERE = path.dirname(fileURLToPath(import.meta.url)), CH = process.argv.slice(2).find(isKey) || 'e5c5', H = home(CH), PART = path.join(ROOT, H.parts || H.dir, 'a_twins.js'), TW = 'TWINS' + tag(CH), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
+-if (!fs.existsSync(PART) || !fs.readFileSync(PART, 'utf8').includes('const ' + TW + ' = {')) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, PART) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
+-const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(HERE, 'filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
+-await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 }); await p.waitForTimeout(3000);
+-const { found, table } = JSON.parse(await p.evaluate((js) => window.__labEval(js), 'JSON.stringify({ found: twinFound, table: ' + TW + ' })')); await b.close(); const names = Object.keys(found); if (!names.length) { console.log('the table holds every body: nothing is searched at a loading'); process.exit(0); }
+-console.log('searched at this loading (no row, or a file made again since):', names.map(k => k + ' (' + Object.values(found[k]).map(r => (r.length - 1) / 2).reduce((x, y) => x + y, 0) + ' points mended)').join(', ')); if (!process.argv.includes('--write')) process.exit(3);
+-for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const ' + TW + ' = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': [' + table[k][m].join(', ') + ']').join(', ') + ' }').join(',\n');
+-fs.writeFileSync(PART, t.slice(0, i) + 'const ' + TW + ' = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);
++/* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time. What it found stands in a table, in the chapter's own parts/a_twins.js.
++     node tools/twins.mjs [e5c4]                         (any chapter with such a table; the finale unless named) is it the files' that ship? A row is made from one file, whose sha1 stands in the line above the table; exit 3 if any is not, 2 where the chapter has no table
++     node tools/twins.mjs [e5c4] --write [<file> ...]    the rows that are not made again, in the part (or in every file named, the assembled chapter's text too). THE ASSEMBLING RUNS THIS BY ITSELF whenever a body's file has changed (tools/assemble.py, masters/v33.0/assemble.py): nobody has to remember it
++         --from <file>     the chapter whose search it is (else its own file under src/chapters)     --all     every row made again, whatever its file's sha1     --json     the rows as they were found
++     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs [e5c4] --page [--json]      asks a browser instead: what did the chapter have to search for at its loading? Nothing, where the table is right. (The proof that this and the game say the same.) Exit 3 if anything
++   A chapter takes it up by the finale's two pieces: a part a_twins.js with `const TWINS<its number> = {}` and the line THE FILES IT WAS MADE FROM above it, and mendTwins with twinPrint, twinsFast and twinFound (masters/v33.0/parts/b_world.js) in the place of its own; the assembling writes its rows
++   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body.
++   NO SECOND SEARCH IS WRITTEN HERE (24 Dec 2026; it wanted a build and a browser until then, and from build 199 to 207 three bodies were made again and one was new, and every phone searched them without a word): a file is read by three's own loader, as the game reads it, and the
++   functions run over it are the chapter's and the engine's own, taken from their sources by their text. (And --write had joined a row's box into the row itself, a table the game would have read as no box and points to mend that were never there; none ever shipped) */
++import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { home, isKey, ROOT, tag } from './chapters.mjs';
++const A = process.argv.slice(2), has = (f) => A.includes(f), after = (f) => has(f) ? A[A.indexOf(f) + 1] : null, CH = A.find((a, i) => isKey(a) && A[i - 1] !== '--from') || 'e5c5', H = home(CH), PART = path.join(ROOT, H.parts || H.dir, 'a_twins.js'), TW = 'TWINS' + tag(CH);
++const from = after('--from') || path.join(ROOT, H.out), files = A.filter((a, i) => !a.startsWith('--') && !isKey(a) && A[i - 1] !== '--from'), HEAD = 'const ' + TW + ' = {', LINE = /(THE FILES IT WAS MADE FROM[^:\n]*: )([^\n]*?)( \*\/)/;
++const tableOf = (t) => { const i = t.indexOf(HEAD), j = t.indexOf('\n    };', i); if (i < 0 || j < 0) throw new Error('no table of twins in it'); return { i, j: j + 7, table: new Function(t.slice(i, j + 7) + '\nreturn ' + TW + ';')() }; };
++const glb = (k) => path.join(ROOT, 'assets', k + '.glb'), sha = (k) => createHash('sha1').update(fs.readFileSync(glb(k))).digest('hex').slice(0, 12), bones = (k) => { const f = fs.openSync(glb(k), 'r'), h = Buffer.alloc(20); fs.readSync(f, h, 0, 20, 0); const b = Buffer.alloc(h.readUInt32LE(12)); fs.readSync(f, b, 0, b.length, 20); fs.closeSync(f); return b.includes('"skins":['); };
++const say = (T) => Object.keys(T).sort().map(k => '      ' + k + ': { ' + Object.keys(T[k]).map(Number).sort((x, y) => x - y).map(m => m + ': ' + JSON.stringify(T[k][m]).replace(/,/g, ', ')).join(', ') + ' }').join(',\n');
++
++if (has('--page')) {
++  const { chromium } = await import('playwright'), { PAGE, LAUNCH } = await import('../testlib.mjs'), { openDoor } = await import('./lab/door.mjs'), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
++  const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(ROOT, 'tools/filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
++  await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000 });
++  const found = JSON.parse(await p.evaluate(() => window.__labEval('JSON.stringify(twinFound)'))); await b.close(); if (has('--json')) console.log(JSON.stringify(found)); const n = Object.keys(found); if (!n.length) { console.log(CH + ': the table holds every body: nothing is searched at a loading'); process.exit(0); }
++  console.log(CH + ': searched at this loading (no row, or a file made again since):', n.join(', ')); process.exit(3);
++}
++
++const chapter = fs.readFileSync(from, 'utf8'), where = files.length ? files : [PART], first = fs.existsSync(where[0]) ? fs.readFileSync(where[0], 'utf8') : ''; if (!first.includes(HEAD)) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, where[0]) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
++const { table } = tableOf(first), line = LINE.exec(first); if (!line) { console.log('the line of the files is gone from', where[0]); process.exit(2); }
++const of = Object.fromEntries(line[2].split(', ').filter(Boolean).map(x => x.split(' '))), list = ((/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(chapter) || [])[1] || '').match(/'[a-z0-9_]+'/g) || [], every = [...new Set([...Object.keys(table), ...list.map(x => x.slice(1, -1)).filter(k => fs.existsSync(glb(k)) && bones(k))])].filter(k => fs.existsSync(glb(k)));
++const old = every.filter(k => has('--all') || !table[k] || of[k] !== sha(k)); if (!old.length) { console.log(`${CH}: the table of seams is its bodies' own: ${every.length} bodies`); process.exit(0); }
++if (!has('--write') && !has('--json')) { console.log(CH + ': made again since the table was, or new to it:', old.join(', '), `· node tools/twins.mjs ${CH} --write (the assembling does it by itself)`); process.exit(3); }
++
++/* the functions, by their text */
++const { parse } = await import('acorn'), THREE = await import('three'), { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'), { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
++const taken = (src, names) => { const out = {}, go = (n) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(go); if (n.type === 'FunctionDeclaration' && n.id && names.includes(n.id.name)) out[n.id.name] = src.slice(n.start, n.end); if (n.type === 'VariableDeclarator' && n.id.name && names.includes(n.id.name) && n.init) out[n.id.name] = 'const ' + src.slice(n.start, n.end) + ';'; for (const k in n) if (k !== 'type' && n[k] && typeof n[k] === 'object') go(n[k]); };
++  go(parse(src, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true })); for (const n of names) if (!out[n]) throw new Error('no ' + n + ' to be found: this tool runs the game\'s own search and nothing else'); return names.map(n => out[n]).join('\n'); };
++const search = new Function('THREE', 'FASTTWINS', TW, `const twinMends = {}, twinFound = {}; let twinLog = null;\n${taken(chapter, ['twinPrint', 'mendTwins', 'twinsFast'])}\nreturn { mendTwins, twinFound };`)(THREE, true, {});
++const unify = new Function('THREE', 'OPT', `${taken(fs.readFileSync(path.join(ROOT, 'src/main.js'), 'utf8'), ['_ibmSame', 'unifySkeletons'])}\nreturn unifySkeletons;`)(THREE, { skelMerge: true });
++globalThis.self = globalThis; if (!globalThis.ProgressEvent) globalThis.ProgressEvent = class {}; await MeshoptDecoder.ready;
++/* (the file as three reads it, but for its pictures, which no search looks at) */
++const land = (k) => { const b = fs.readFileSync(glb(k)), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), dv = new DataView(ab); let at = 12, json, bin; while (at < ab.byteLength) { const n = dv.getUint32(at, true), t = dv.getUint32(at + 4, true); if (t === 0x4E4F534A) json = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, at + 8, n))); else bin = ab.slice(at + 8, at + 8 + n); at += 8 + n; }
++  delete json.images; delete json.textures; json.materials = (json.materials || []).map(m => ({ name: m.name })); const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.register(p => ({ name: 'ENC_file', _markDefs() { p.extensions.KHR_binary_glTF = { body: bin }; } })); return new Promise((res, rej) => l.parse(json, '', res, rej)); };
++for (const k of old) { const g = await land(k); unify(g.scene); search.mendTwins(k, g.scene); if (!search.twinFound[k]) throw new Error(k + ': the search found no skin in it'); }
++if (has('--json')) console.log(JSON.stringify(search.twinFound)); if (!has('--write')) process.exit(3);
++for (const f of where) { const t = fs.readFileSync(f, 'utf8'), { i, j, table: T } = tableOf(t); for (const k of old) T[k] = search.twinFound[k]; const made = Object.keys(T).sort().filter(k => fs.existsSync(glb(k))).map(k => k + ' ' + sha(k)).join(', '), u = t.slice(0, i) + HEAD + '\n' + say(T) + '\n    };' + t.slice(j), w = u.replace(LINE, (_, a, b, c) => a + made + c); fs.writeFileSync(f + '.new', w); fs.renameSync(f + '.new', f); }
++console.log(CH + ': the table of seams written again for', old.map(k => { const r = Object.values(search.twinFound[k]), n = r.reduce((x, y) => x + (y.length - 2) / 2, 0); return `${k} (${r.length} skin${r.length > 1 ? 's' : ''}, ${n} point${n === 1 ? '' : 's'} to mend)`; }).join(', '));

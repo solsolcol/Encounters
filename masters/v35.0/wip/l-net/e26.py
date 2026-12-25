@@ -1,0 +1,12 @@
+p='tools/net/README.md'; s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:80],s.count(a)); s=s.replace(a,b)
+rep("    node tools/net/net.mjs check e3c2 --allow tools/net/allow/e3c2-1.json\n","    node tools/net/net.mjs against [keys]          the same build against the live site (or --from <a folder>): what a change to the engine does, whatever is kept\n")
+rep("(`--patch f.diff`: a piece not in the tree yet).","(`--patch f.diff`: a piece not in the tree yet).\n\n**NOBODY HAS TO REMEMBER IT.** A build's own suite on GitHub's machines holds it by itself (`tools/farm/farm.py`, the jobs named `<build> · net <chapters>`): the chapters whose files the build changed, all of them when it changed the engine or a shared file; red in docs/FARM.md like any other harness. A CHAPTER STILL BEING MADE changes with every build and is not held: `write <key> --open \"why\"` marks it so (the finale, until it is closed), `write <key>` without the word ends it; `against <key>` says meanwhile what a change to the engine does to it.")
+rep("Each segment stands alone (the stage put back, its own row of chances, its own hour of the clock), so a film made longer or a phase added moves nothing in any other:","Each segment stands alone (the stage put back, its own row of chances, its own hour of the clock), so a film made longer or a phase added moves nothing in any other. The game's clock stands still from Start to the opening's first picture: a start made faster or slower is no other film. The segments:")
+rep("`tools/net/allow/<key>-<n>.json`, a list. Everything that is not in it is refused.","`tools/net/allow/<key>-<n>.json`, a list. Everything that is not in it is refused. The lists that lie there are read by themselves (`--allow none`: without them).")
+rep("4. **While it is built**: `check <key> --only \"film book\" --allow ...` after each step.","4. **While it is built**: `check <key> --only \"film book\"` after each step.")
+rep("there the list is empty, one difference refuses it.","there one difference refuses it (`net.mjs farm --by <you> --patch f.diff`: about ten minutes when the machines are free).")
+rep("6. **Once it is live**: `write <key>` in the same commit as the build, the list kept beside it: it is the record of what was meant.","6. **Once it is live**: `write <key>`; it lays the chapter's lists in `allow/done`, each with its build's number: the record of what was meant.")
+open(p,'w',encoding='utf-8').write(s); print('ok')

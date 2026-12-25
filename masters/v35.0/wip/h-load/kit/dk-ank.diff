@@ -1,0 +1,87 @@
+diff --git a/masters/v33.0/parts/b_worldz_people.js b/masters/v33.0/parts/b_worldz_people.js
+index f16073c..70c2769 100644
+--- a/masters/v33.0/parts/b_worldz_people.js
++++ b/masters/v33.0/parts/b_worldz_people.js
+@@ -182,7 +182,7 @@
+        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
+        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
+     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
+-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135] }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070] } };
++    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+     function plPaintOf(P, U) {
+       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
+       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
+@@ -261,13 +261,12 @@
+         if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); owned.push(PLFLOOR.geo); }
+         const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+           uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uT: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 9, 0, 0.001)) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); mats.push(m);
+-        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); F = P.plF = { J, q, u: m.uniforms, toe, ank: 0.09 }; }
++        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); const W = PLWHO[P.key.replace(/h$/, '')]; F = P.plF = { J, q, u: m.uniforms, toe, ank: (W && W.ank) || 0.13 }; if (!W || !W.ank) console.warn('[shade] nobody has measured how high the ankle of ' + P.key + ' stands over the floor (PLWHO)'); }
+       if (F.no || only) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
+       const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
+       const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); 
+       /* A SHOE'S OWN SHADE (24 Dec 2026, build 202's mirror film read full size: in his white shoes he hung over the carpet, and his soles stood on it to the millimetre). The shade was a leg's, from the ankle's joint up: his rig holds that joint 18 cm over the sole, hers 12, so under him it was a third
+-         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the sole is read as they stand (the lower of the two, never under 7 cm); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+-      const low = Math.min(V[0].y, V[2].y) - y; if (low > 0.07 && low < 0.26) F.ank = F.seen ? Math.min(F.ank, low) : low; F.seen = true;
++         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the floor as they stand is their own number, the lower of the two (PLWHO `ank`, measured by tools/gpu/q/feet.js. It was read here, the lowest seen in the sitting so far: one deep step in an earlier film, and his white shoes had no shade under them for the rest of the night, 24 Dec 2026); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+       const sh = u.uT.value; for (let i = 0; i < 2; i++) { const a = V[i * 2], A = sh[i * 2], B = sh[i * 2 + 1], up = Math.max(0, a.y - y - F.ank); A.set(a.x - x, 0.045 + up, a.z - z, 0.046); if (F.toe[i]) { F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj); B.set(_plj.x - x, 0.04, _plj.z - z, 0.044); } else B.copy(A); }      // (the toes are what a foot stands on last)
+       for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - (v === V[0] || v === V[2] ? F.ank - 0.045 : 0)); v.z -= z; }
+       const d = U.d.value, up = U.c.value[2], fl = up.x * 0.2126 + up.y * 0.7152 + up.z * 0.0722, l = U.l.value, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);      // (a lamp lower than thirty degrees would draw a shade longer than the square: it is taken from there; one right overhead throws it straight down, to no side)
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index a4cb179..86ea536 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -8843,7 +8843,7 @@
+        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
+        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
+     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
+-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135] }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070] } };
++    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+     function plPaintOf(P, U) {
+       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
+       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
+@@ -8922,13 +8922,12 @@
+         if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); owned.push(PLFLOOR.geo); }
+         const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+           uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uT: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 9, 0, 0.001)) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); mats.push(m);
+-        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); F = P.plF = { J, q, u: m.uniforms, toe, ank: 0.09 }; }
++        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); const W = PLWHO[P.key.replace(/h$/, '')]; F = P.plF = { J, q, u: m.uniforms, toe, ank: (W && W.ank) || 0.13 }; if (!W || !W.ank) console.warn('[shade] nobody has measured how high the ankle of ' + P.key + ' stands over the floor (PLWHO)'); }
+       if (F.no || only) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
+       const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
+       const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); 
+       /* A SHOE'S OWN SHADE (24 Dec 2026, build 202's mirror film read full size: in his white shoes he hung over the carpet, and his soles stood on it to the millimetre). The shade was a leg's, from the ankle's joint up: his rig holds that joint 18 cm over the sole, hers 12, so under him it was a third
+-         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the sole is read as they stand (the lower of the two, never under 7 cm); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+-      const low = Math.min(V[0].y, V[2].y) - y; if (low > 0.07 && low < 0.26) F.ank = F.seen ? Math.min(F.ank, low) : low; F.seen = true;
++         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the floor as they stand is their own number, the lower of the two (PLWHO `ank`, measured by tools/gpu/q/feet.js. It was read here, the lowest seen in the sitting so far: one deep step in an earlier film, and his white shoes had no shade under them for the rest of the night, 24 Dec 2026); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+       const sh = u.uT.value; for (let i = 0; i < 2; i++) { const a = V[i * 2], A = sh[i * 2], B = sh[i * 2 + 1], up = Math.max(0, a.y - y - F.ank); A.set(a.x - x, 0.045 + up, a.z - z, 0.046); if (F.toe[i]) { F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj); B.set(_plj.x - x, 0.04, _plj.z - z, 0.044); } else B.copy(A); }      // (the toes are what a foot stands on last)
+       for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - (v === V[0] || v === V[2] ? F.ank - 0.045 : 0)); v.z -= z; }
+       const d = U.d.value, up = U.c.value[2], fl = up.x * 0.2126 + up.y * 0.7152 + up.z * 0.0722, l = U.l.value, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);      // (a lamp lower than thirty degrees would draw a shade longer than the square: it is taken from there; one right overhead throws it straight down, to no side)
+diff --git a/src/main.js b/src/main.js
+index 8641ca8..372960a 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -14428,6 +14428,9 @@ const WARM_WANT = new Set();
+    in the engine's own house. These are in the SHARED pack, so they are the
+    one set that can be warmed unconditionally at boot. */
+ for (const n of ['hudok', 'hudnext', 'hudfail']) WARM_WANT.add(n);
++/* (24 Dec 2026, the exam (H-OWED): AND HIS FIRST FOOTSTEP AND THE FIRST CLICK. Both were first unpacked when they were asked for, so the first step a player took in every sitting was silent, on every phone and desktop, and on a desktop the
++   first button he pressed in play too) */
++for (const n of ['uiclick', 'step1', 'step2', 'step3', 'step4']) WARM_WANT.add(n);
+ /* v14.7: and the Item Unlocked splash's sting, for the same reason — it is
+    the ENGINE's (`kit.unlock`), in the shared pack, and the frame it plays on
+    is the frame the player picked the thing up. */
+diff --git a/tools/gpu/q/feet.js b/tools/gpu/q/feet.js
+new file mode 100644
+index 0000000..09527ea
+--- /dev/null
++++ b/tools/gpu/q/feet.js
+@@ -0,0 +1,9 @@
++/* where a person's feet are, over the floor, in centimetres: the ankle, and the lowest skin of the heel, the middle, the ball and the tip of each shoe, at given moments of the films ([film, seconds]); `PLWHO`'s `ank` (b_worldz_people.js) is the lower ankle of who stands */
++const out = [], r = (v) => +(v * 100).toFixed(1), v = new THREE.Vector3(), a = new THREE.Vector3(), t = new THREE.Vector3();
++for (const [k, T] of [['open', 66], ['open', 110], ['knock', 18], ['mirror', 16], ['endA', 60], ['endA', 184], ['endC', 60]]) { const [X] = FILM(k); for (let s = T - 1; s <= T; s += 1 / 30) X.frame(s); scene.updateMatrixWorld(true);
++  for (const P of people) { const F = P.plF; if (!P.group.visible || !F || F.no) continue; const S = [], y = flatGround(P.group.position.x, P.group.position.z); P.group.traverse(q => { if (!q.isSkinnedMesh || !q.skeleton || !q.skeleton.bones.includes(F.J[0])) return; let on = q.visible; for (let z = q.parent; z && z !== P.group; z = z.parent) on = on && z.visible; if (on) S.push(q); });
++    for (let s = 0; s < 2; s++) { F.J[s * 2].getWorldPosition(a); F.toe[s].getWorldPosition(t); const dx = t.x - a.x, dz = t.z - a.z, L = Math.hypot(dx, dz) || 1, h = { heel: 9, middle: 9, ball: 9, tip: 9 };
++      for (const q of S) { const K = q.skeleton.bones, f1 = K.indexOf(F.J[s * 2]), f2 = K.indexOf(F.toe[s]), I = q.geometry.attributes.skinIndex, W = q.geometry.attributes.skinWeight; for (let i = 0; i < I.count; i++) { let w = 0; for (let c = 0; c < 4; c++) { const b = I.getComponent(i, c); if (b === f1 || b === f2) w += W.getComponent(i, c); } if (w < 0.6) continue;
++        q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); if (Math.hypot(v.x - a.x, v.z - a.z) > 0.4) continue; const d = ((v.x - a.x) * dx + (v.z - a.z) * dz) / L, n = d < 0 ? 'heel' : d < L * 0.6 ? 'middle' : d < L * 1.15 ? 'ball' : 'tip'; h[n] = Math.min(h[n], v.y - y); } }
++      out.push([k, T, P.key, s ? 'right' : 'left', 'ankle', r(a.y - y), 'heel', r(h.heel), 'middle', r(h.middle), 'ball', r(h.ball), 'tip', r(h.tip)].join(' ')); } } }
++return out.join('\n');

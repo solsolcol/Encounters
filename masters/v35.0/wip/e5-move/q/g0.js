@@ -1,0 +1,3 @@
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], D = 180 / Math.PI, v = new THREE.Vector3(); const [X, T] = FM_('open'); const L = Object.entries(cast).filter(([k, p]) => p && p.group && p.group.isObject3D).map(([k, p]) => [k, p.group]); if (phoStand && phoStand.group) L.push(['phoStand', phoStand.group]);
+for (const t of [0, 1, 5, 14, 16, 20, 22, 26, 34, 36, 37, 38, 39, 40, 45, 52, 56]) { X.frame(t); R.push(...L.map(([k, g]) => 't' + t + ' ' + k + ' ' + g.position.x.toFixed(3) + ',' + g.position.y.toFixed(3) + ',' + g.position.z.toFixed(3) + ' r' + (g.rotation.y * D).toFixed(2) + (g.visible ? '' : ' off'))); }
+return R.join('\n');

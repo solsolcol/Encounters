@@ -1,0 +1,10 @@
+/* takediff.mjs <a.glb> <b.glb>: how far two files' takes stand from one another: every rotation and place key of every joint, the most in degrees and centimetres */
+import { createRequire } from 'node:module'; const R = createRequire('/home/user/Encounters/package.json');
+const { NodeIO } = await import(R.resolve('@gltf-transform/core')); const { ALL_EXTENSIONS } = await import(R.resolve('@gltf-transform/extensions')); const { MeshoptDecoder, MeshoptEncoder } = await import(R.resolve('meshoptimizer'));
+await MeshoptDecoder.ready; await MeshoptEncoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+const L = async f => { const d = await io.read(f), M = new Map(); for (const a of d.getRoot().listAnimations()) for (const c of a.listChannels()) M.set(a.getName() + '|' + c.getTargetNode().getName() + '|' + c.getTargetPath(), c.getSampler()); return M; };
+const [A, B] = [await L(process.argv[2]), await L(process.argv[3])]; const by = {}; if (A.size !== B.size) console.log('channels', A.size, B.size);
+for (const [k, s] of A) { const t = B.get(k); if (!t) { console.log('missing', k); continue; } const a = s.getOutput(), b = t.getOutput(), n = Math.min(a.getCount(), b.getCount()), p = k.split('|'); if (a.getCount() !== b.getCount()) console.log('keys', k, a.getCount(), b.getCount()); let w = 0; const x = [], y = [];
+  for (let i = 0; i < n; i++) { a.getElement(i, x); b.getElement(i, y); if (p[2] === 'rotation') { const d = Math.abs(x[0] * y[0] + x[1] * y[1] + x[2] * y[2] + x[3] * y[3]) / (Math.hypot(...x) * Math.hypot(...y)); w = Math.max(w, 2 * Math.acos(Math.min(1, d)) * 180 / Math.PI); } else w = Math.max(w, Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])); }
+  const q = by[p[0] + ' ' + p[2]] || (by[p[0] + ' ' + p[2]] = [0, '']); if (w > q[0]) { q[0] = w; q[1] = p[1]; } }
+for (const k in by) if (by[k][0] > 1e-4) console.log(k, by[k][0].toFixed(3), by[k][1]);

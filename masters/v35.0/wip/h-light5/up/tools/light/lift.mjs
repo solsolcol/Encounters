@@ -1,0 +1,74 @@
+/* tools/light/lift.mjs · THE LIGHT ON THE FINALE'S PEOPLE, LIFTED FOR EVERY OTHER CHAPTER (25 Dec 2026, R238 to R242; docs/V35.0-ALL-CHAPTERS-PLAN.md section 6: the finale is not rewritten to call a library, the library is made from it by a script). What a lamp does to a face, to black hair and to cloth in the dark, and which lamps of a
+   place are the ones on somebody as the lens sees them, was worked out in episode 5 chapter 5 against Until Dawn's own measures (docs/research/V34.0-LIGHT-MEASURED.md) and judged there room by room. This takes the very words out of that chapter as it is built (src/chapters/e5/e5c5.js), by their names, puts in what a stranger's place and
+   body must say for themselves where the finale's hotel and its three people were named, and writes src/light/lifted.mjs. RUN IT AGAIN ON THE FINALE'S LAST BUILD: a name that is no longer there, or a line that no longer reads as it did, stops it and is told.
+     node tools/light/lift.mjs            writes src/light/lifted.mjs                     node tools/light/lift.mjs --check      says whether it is what the finale would give today, and writes nothing (exit 1 if not) */
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import * as acorn from 'acorn';
+const ROOT = process.env.ENC_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FROM = process.env.LIFT_FROM || path.join(ROOT, 'src/chapters/e5/e5c5.js'), OUT = process.env.LIFT_OUT || path.join(ROOT, 'src/light/lifted.mjs'), src = fs.readFileSync(FROM, 'utf8');
+/* the names, in the order they are written */
+const TAKE = ['RLP', 'PL', 'PLM', 'PLMX', 'PLN', 'PLSHD1', 'PLWHITE', 'PLNECK', 'PLJAW', 'plV3', 'plU', 'PLGLSL', 'PLEYE', 'PLNOSE', 'PLONE', 'PLEDGE', 'PLDIR', 'PLBEGIN', 'PLHAIR', 'PLWET', 'PLBLACK', 'PLBACK', 'plHook',
+  'plSS', '_plh', '_flC', '_plF', 'plPl', 'plGo', 'plFill', '_pls', 'plAz', 'plSee', 'PLFLOOR', 'PLFJ', '_plj', 'plFloor'];
+/* what was said of the hotel and of the three of them by name, asked of anybody and any place: [name, what stands there, what is put, how many times (1)]. Each must be there exactly so often */
+const PUT = [
+  ['PL', ', place: { lobby: 1.3, front: 0.42, r1203: 0.55 }, cab: [0.19, 0.68, 6.5]', ''],
+  ['PLN', "in: { c9: 1, c12: 1, r914: 1, r916: 1, r1203: 1, lobby: 1, lift9: 1 }, door: [0.7, 1.5], ", ''],
+  ['PLN', 'at: { r914: 0.86, r916: 0.86, r1203: 1.05, lobby: 0.95, lift9: 0.85 }, who: { p55cheryl: 0.85, p55zav: 1.2 }, ', ''],
+  ['PLN', 'rimOf: { p55zav: 0.4 }, ', ''],
+  ['plHook', 'function plHook(sh, U, hair, wet)', 'function plHook(sh, U, hair, wet, nose)'],
+  ['plHook', "(wet ? PLNOSE : ", "(wet || nose ? PLNOSE : "],
+  /* the lamps: a list the holder has already put in order for this person (each with `e`: how much light of it falls on their head; `win`: a window, no lamp), and nothing between them and a lamp but what that list says */
+  ['plSee', 'const Q = plRoomAt(F, hx, hz);', 'const Q = null;'],
+  ['plSee', 'plBody(P, _plF);', 'body(P, _plF);'],
+  ['plSee', 'for (const l of plLampsOf(F)) { const r = plReach(l, Q, hx, hz); if (r < 0.01) continue; const nw = l.now(); let k = l.k * nw * r * (l.c === PLNC.win ? 1 : 1 - PLN.glass[2] * gl);', 'for (const l of F) { let k = 1;'],
+  ['plSee', 'E = k / (dx * dx + dy * dy + dz * dz + (l.wide ? 1.5 : 0.15))', 'E = k * l.e'],
+  ['plSee', '(l.wide || l.c === PLNC.win ? PLN.rim[4] : 1)', '(l.win ? PLN.rim[4] : 1)'],
+  ['plSee', 'w * Math.min(1, nw / (l.c === PLNC.win ? 0.2 : 1))', 'w'],
+  /* how bright the lit side is made: the place's own word (index.mjs `lit`) */
+  ['plSee', "PLN.lit * plGo(p => PLN.at[p] || 1) * (PLN.who[P.key.replace(/h$/, '')] || 1) * Math.sqrt(lv) * Math.min(1.6, Math.max(PLN.low, Math.pow(ef / 0.35, PLN.follow)))", 'lit(P, ef) * Math.sqrt(lv)'],
+  ['plSee', "(PLN.rimOf[P.key.replace(/h$/, '')] || 1) * (mornNew ? MORN55.edge : 1)", '(P.who.rim == null ? 1 : P.who.rim)'],
+  /* the shade under somebody lies on the ground they stand on, which need not be level: uG, how it climbs along x and along z */
+  ['PLFLOOR', 'uniform vec4 uC;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y, uC.z + vP.y, 1.0); }', 'uniform vec4 uC;\\nuniform vec2 uG;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + dot(vP, uG), uC.z + vP.y, 1.0); }'],
+  ['plFloor', 'if (!P.blob || !P.bone) return;', 'if (!P.bone) return;'],
+  ['plFloor', 'owned.push(PLFLOOR.geo);', 'own(PLFLOOR.geo);'],
+  ['plFloor', 'uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) },', 'uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uG: { value: new THREE.Vector2(0, 0) },'],
+  ['plFloor', 'mats.push(m);', 'own(m);'],
+  ['plFloor', 'P.group.add(q);', 'root.add(q);'],
+  ['plFloor', "const W = PLWHO[P.key.replace(/h$/, '')]; F = P.plF = { J, q, u: m.uniforms, toe, ank: (W && W.ank) || 0.13 }; if (!W || !W.ank) console.warn('[shade] nobody has measured how high the ankle of ' + P.key + ' stands over the floor (PLWHO)'); }", 'F = P.plF = { J, q, u: m.uniforms, toe, ank: P.ank || 0.13 }; }'],
+  ['plFloor', 'P.blob.visible = false; const u = F.u', 'const u = F.u'],
+  ['plFloor', 'const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3);', 'const g_ = ground(P, x, z), y = g_[0], G = u.uG.value.set(g_[1], g_[2]); C.set(x, y + 0.014, z, 1.3); const yAt = (a, b) => y + (a - x) * G.x + (b - z) * G.y;'],
+  ['plFloor', 'up = Math.max(0, a.y - y - F.ank);', 'up = Math.max(0, a.y - yAt(a.x, a.z) - F.ank);'],
+  ['plFloor', 'for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - ', 'for (const v of V) { const y_ = yAt(v.x, v.z); v.x -= x; v.y = Math.max(0.03, v.y - y_ - '],
+];
+/* names these ask of whoever holds them (src/light/index.mjs gives them) */
+const ASKED = ['RLU', 'EVGLSL', 'plKind', 'body', 'lit', 'ground', 'root', 'own'];
+const die = (m) => { console.error('lift: ' + m); process.exit(1); }, T = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }), HAVE = new Map();
+/* every declaration by its name and the block it stands in: the ones wanted all stand straight in the chapter's build() */
+(function walk(n, block) { if (!n || typeof n.type !== 'string') return; const B = n.type === 'BlockStatement' || n.type === 'Program' ? n : block, add = (name, a, b, kind) => { if (!HAVE.has(name)) HAVE.set(name, []); HAVE.get(name).push({ block: B, a, b, kind }); };
+  if (n.type === 'FunctionDeclaration' && n.id && TAKE.includes(n.id.name)) add(n.id.name, n.start, n.end, 'function');
+  if (n.type === 'VariableDeclaration') for (const d of n.declarations) if (d.id.type === 'Identifier' && TAKE.includes(d.id.name)) add(d.id.name, d.start, d.end, n.kind);
+  for (const k in n) { const v = n[k]; if (k === 'type' || k === 'start' || k === 'end') continue; if (Array.isArray(v)) v.forEach(c => walk(c, B)); else if (v && typeof v === 'object' && typeof v.type === 'string') walk(v, B); } })(T, null);
+const home = (HAVE.get('plSee') || [])[0]; if (!home) die('no plSee in ' + FROM); const body = [], done = new Set();
+/* what was written beside a line for the finale's sake is left there: a comment names its people and its nights, and is read where it stands */
+const bare = (s) => { const C = []; acorn.parse('(' + s + ')', { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, onComment: (b, t, a, z) => C.push([a - 1, z - 1]) }); for (const [a, z] of C.reverse()) s = s.slice(0, a).replace(/[ \t]+$/, '') + s.slice(z); return s.replace(/\n[ \t]*(?=\n)/g, ''); };
+for (const name of TAKE) { const L = (HAVE.get(name) || []).filter(d => d.block === home.block); if (L.length !== 1) die(`${name}: ${L.length} of that name stand in the chapter's build()`); let s = src.slice(L[0].a, L[0].b), v = L[0].kind === 'function' ? s : s.replace(/^[\w$]+\s*=\s*/, ''); v = bare(v); s = L[0].kind === 'function' ? v : `${name} = ${v}`;
+  for (const p of PUT) { if (p[0] !== name) continue; const n = s.split(p[1]).length - 1, want = p[3] || 1; if (n !== want) die(`${name} no longer reads "${p[1].slice(0, 90)}" (${n} times)`); s = s.split(p[1]).join(p[2]); done.add(p); }
+  body.push(L[0].kind === 'function' ? '  ' + s : `  const ${s};`); }
+if (done.size !== PUT.length) die('a change names something that is not taken');
+const text = body.join('\n').replace(/^ {4}/gm, '  '), sha = crypto.createHash('sha1').update(text).digest('hex').slice(0, 12);
+{ const own = /p55|r91[46]|r1203|cheryl|zavier|MORN|lobby|FLOORS|ROOMS|pocketW/i.exec(text); if (own) die('the finale is still named in it: ...' + text.slice(Math.max(0, own.index - 60), own.index + 60)); }
+const whole = `/* lifted.mjs · GENERATED by tools/light/lift.mjs out of episode 5 chapter 5 (${TAKE.length} names; ${sha}). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts/b_worldz_people.js) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
+export function liftedOf(THREE, H) {
+  const { ${ASKED.join(', ')} } = H;
+${text}
+  return { ${TAKE.filter(n => !/^(_pls|_plF|_plj|PLDIR|PLBEGIN)$/.test(n)).join(', ')} };
+}
+`;
+try { acorn.parse(whole, { ecmaVersion: 'latest', sourceType: 'module' }); } catch (e) { die('what was lifted does not read as code: ' + e.message); }
+/* nothing in it may ask for a name nobody gives */
+{ const known = new Set([...TAKE, ...ASKED, 'THREE', 'H', 'Math', 'Object', 'Array', 'Number', 'Set', 'Map', 'Infinity', 'undefined', 'performance', 'console', 'RegExp', 'Float64Array']), M = acorn.parse(whole, { ecmaVersion: 'latest', sourceType: 'module' }), free = new Set();
+  const names = (p, S) => { if (!p) return; if (p.type === 'Identifier') S.add(p.name); else if (p.type === 'ObjectPattern') p.properties.forEach(q => names(q.value || q.argument, S)); else if (p.type === 'ArrayPattern') p.elements.forEach(q => names(q, S)); else if (p.type === 'AssignmentPattern') names(p.left, S); else if (p.type === 'RestElement') names(p.argument, S); };
+  (function go(n, up) { if (!n || typeof n.type !== 'string') return; let S = up; if (/Function/.test(n.type) || n.type === 'BlockStatement' || n.type === 'Program' || /^For/.test(n.type)) { S = new Set(up); if (n.params) n.params.forEach(p => names(p, S)); if (n.id) S.add(n.id.name); (function decl(m, top) { if (!m || typeof m.type !== 'string') return; if (m.type === 'VariableDeclaration') m.declarations.forEach(d => names(d.id, S)); if (m.type === 'FunctionDeclaration' && m.id) S.add(m.id.name); if (/Function/.test(m.type) && !top) return; for (const k in m) { const v = m[k]; if (Array.isArray(v)) v.forEach(c => c && typeof c.type === 'string' && decl(c, false)); else if (v && typeof v === 'object' && typeof v.type === 'string') decl(v, false); } })(n, true); }
+    if (n.type === 'Identifier' && !S.has(n.name) && !known.has(n.name)) free.add(n.name);
+    for (const k in n) { if (k === 'type' || (n.type === 'MemberExpression' && k === 'property' && !n.computed) || (n.type === 'Property' && k === 'key' && !n.computed) || (/^(Break|Continue|Labeled)/.test(n.type) && k === 'label')) continue; const v = n[k]; if (Array.isArray(v)) v.forEach(c => c && typeof c.type === 'string' && go(c, S)); else if (v && typeof v === 'object' && typeof v.type === 'string') go(v, S); } })(M, new Set());
+  if (free.size) die('names nobody gives: ' + [...free].join(', ')); }
+if (process.argv.includes('--check')) { const is = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') === whole; console.log(is ? `lift: src/light/lifted.mjs is what the finale gives today (${sha})` : 'lift: the finale has changed since: node tools/light/lift.mjs, then the pictures looked at again'); process.exit(is ? 0 : 1); }
+fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT + '.new', whole); fs.renameSync(OUT + '.new', OUT); console.log(`lift: ${TAKE.length} names out of ${path.basename(FROM)}, ${done.size} changes, ${(whole.length / 1024).toFixed(1)} KB, ${sha}`);

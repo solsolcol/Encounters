@@ -1,0 +1,21 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -1984,6 +1984,9 @@
+       camera.rotation.z = 0.05 * Math.sin(t2 * 9) * k;
+     }, rawK);
+     camTo(24.0, 28.0, { x: 0.0, y: EYE, z: 1.1 }, { x: 1.6, y: EYE - 0.1, z: 1.0 }, smoothK);
++    /* (v35.0) on a phone he keeps his eyes on it as he goes: a look that never turned left the telephone behind and held a bare wall for seven seconds */
++    const N = narrowOf(api), TO_PHONE2 = TO_PHONE + (faceFrom(1.6, 1.0, -0.4, stage.R.zNear - 0.3) + 0.10 - TO_PHONE) * N;
++    if (N) yawTo(24.0, 28.0, TO_PHONE, TO_PHONE2, smoothK);
+ 
+     // 28 IT ALL STOPS. Dead. The cut is the scare.
+     step(28.0, () => {
+@@ -2004,7 +2007,7 @@
+     }, rawK);
+     sfx(30.2, 'dialtone', 0.55);
+     camTo(30.2, 33.0, { x: 1.6, y: EYE - 0.1, z: 1.0 }, { x: 0.3, y: 1.3, z: 1.6 }, smoothK);
+-    yawTo(30.2, 33.0, TO_PHONE, faceFrom(0.3, 1.6, -0.4, stage.R.zNear - 0.3), smoothK);
++    yawTo(30.2, 33.0, TO_PHONE2, faceFrom(0.3, 1.6, -0.4, stage.R.zNear - 0.3), smoothK);
+     pitchTo(30.2, 33.0, -0.30, -0.42, smoothK);   // on the hanging handset
+     sfx(33.5, 'v4regret', 1);
+     tr(36.0, 38.0, () => {}, rawK);

@@ -1,0 +1,18 @@
+--- a/src/chapters/ch2.js
++++ b/src/chapters/ch2.js
+@@ -2046,11 +2046,13 @@
+      on the fan, and time passes, and nothing is resolved — and beside his
+      head the mattress takes someone's weight.                            */
+   function scStill(c, s, api) {
+-    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, rawK, smoothK,
++    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             stage, camera, ghost, ghostOpacity, ghostLight, armR } = api;
+ 
+     camTo(0, 1.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, PILLOW, smoothK);
+-    yawTo(0, 1.4, s.yawRot, 0, smoothK);
++    /* (v35.0) UP AT THE FAN, which is what he counts ("You lie still and count the fan going round"): it hangs over the room's middle, toward his feet, and looked
++       at with his face to the window it was behind the top of the picture for the whole scene: twelve seconds of bare dark ceiling. He turns as he lies down. */
++    yawTo(0, 2.3, s.yawRot, faceFrom(PILLOW.x, PILLOW.z, 0, -0.20), smoothK);
+     pitchTo(0, 1.4, s.pitchX, 0.95, smoothK);     // flat on his back
+     step(0, () => { ghostOpacity(0); armR.visible = false; });
+     sfx(0.6, 'bedcreak', 0.6);

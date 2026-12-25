@@ -1,0 +1,42 @@
+[
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "benny",
+  "note": "head",
+  "t0": 25.53,
+  "t1": 25.83,
+  "worst": 26,
+  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it came out of his run; his head is thrown on by the blow and stops. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+ },
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "benny",
+  "note": "hips",
+  "t0": 25.53,
+  "t1": 25.83,
+  "worst": 32,
+  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it came out of his run; his hips meet the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+ },
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "benny",
+  "note": "handL",
+  "t0": 25.77,
+  "t1": 25.77,
+  "worst": 96,
+  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it came out of his run; his left hand slaps the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+ },
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "benny",
+  "note": "handR",
+  "t0": 25.47,
+  "t1": 25.77,
+  "worst": 81,
+  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it came out of his run; his right hand, put out before him, stops on the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+ }
+]

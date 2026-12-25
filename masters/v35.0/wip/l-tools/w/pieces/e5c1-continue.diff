@@ -1,0 +1,138 @@
+diff --git a/masters/v29.0/parts/c_play.js b/masters/v29.0/parts/c_play.js
+--- a/masters/v29.0/parts/c_play.js
++++ b/masters/v29.0/parts/c_play.js
+@@ -256,7 +256,7 @@
+     function nextLook() { for (const c of LOOK_ORDER) if (!play.found.has(c) && lookLive(c)()) return lookAt5(c); return null; }
+     function lookAt5(c) { const a = c === 'p' ? SPOT.herPhone : c === 'g' ? SPOT.glass : c === 'h' ? graceHands : SPOT.packet; return { x: a.x, y: a.y, z: a.z }; }
+     function objectiveFor(opts) {
+-      if (!kit || play.busy) return;                           // a line is handing off: the order waits for it
++      if (!kit || play.busy || UC.on) return;                  // a line is handing off: the order waits for it
+       let o = null, wp = null, urge = false;
+       if (phase === 'room') {
+         if (!play.found.has('w')) { o = W.objPour; wp = SPOT.jug; }
+@@ -1468,8 +1468,9 @@
+       if (things.holyBowl) things.holyBowl.visible = true;
+       if (WORLD.candleLit) WORLD.candleLit('candle2', true);
+       Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
+-      holdBowl(true);
++      holdBowl(true); if (brk.held && things.holyBowl) things.holyBowl.visible = false;      // (taken up already, under Continue's card: it stands on the cloth no more)
+       if (kit.lens) kit.lens(isNarrow() ? 50 : 44, { secs: 0.6 });
++      if (kit.lens && UC.key) kit.lens(isNarrow() ? 50 : 44, { secs: 0 });      // (laid under Continue's card: the lens is there already)
+       if (kit.vision) { kit.vision(true); kit.vision({ lock: true, why: W.visionHeld }); }
+       /* (R77: the chant begins with the seesaw, surge 0's own start: surge(), onBegin) */
+       peopleRest('breaking', 0.4);
+@@ -2044,7 +2045,7 @@
+       if (kit.press) kit.press(0, { secs: 0, tint: null, beat: 0.15, flare: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+       if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); }   // (R105: the night's slow bleed)
+       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
+-      holdBowl(false); holdPhone(false); flReset(); unseat();
++      if (booted && UC.key) unseat(); else { holdBowl(false); holdPhone(false); flReset(); unseat(); }      // (laid under Continue's card already: what floats before him stays)
+       /* (the world's evening time until three o'clock sets its own) */
+       if (WORLD.ovenClock) WORLD.ovenClock('11:52');
+       /* (2 Dec 2026: this stand was swallowed into the comment above it by 21285dc's edit, the v19.5 trap; found while reading
+@@ -2052,6 +2053,19 @@
+       if (kit.pose) kit.pose('standing', { secs: 0.05 });
+       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
+       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
++    }
++    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE PLACE AS IT WILL BE PLAYED. The saved phase was laid on play's first frame alone, and play begins only when the card has
++       gone: for the nine tenths of a second of its going he saw the place from the spot he had saved at, in another phase's light, and was then thrown to where the phase puts him. The phase is laid while the card is still black
++       (UC.on: no order is given there and no window opens; its lines and timers, which play alone runs, are let go; the save's own words are left as they were), again if a body lands meanwhile, and play's first frame lays it once
++       more, the same, and begins it. (Before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's) */
++    const UC = { key: '', on: false };
++    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };
++    function underCard() {
++      if (!cardUp()) return;
++      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
++      if (k === UC.key) return; UC.key = k; UC.on = true;
++      try { applyPhase(p); } finally { UC.on = false; }
++      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
+     }
+     function applyPhase(saved) {
+       const R = readMark(saved);
+diff --git a/masters/v29.0/parts/d_play.js b/masters/v29.0/parts/d_play.js
+--- a/masters/v29.0/parts/d_play.js
++++ b/masters/v29.0/parts/d_play.js
+@@ -27,12 +27,13 @@
+       worldFrame(wdt, st);                                     // (the world's hook: its people and their levels)
+       fxTick(wdt, st);                                         // (the play's drawn things, the chant, the beds: c_play.js)
+       /* (the bowl he carries floats where the keepsake film leaves it: c_play.js flTick, inside fxTick) */
++      if (st === 'chapter' && !booted) underCard();             // (a Continue: beside applyPhase)
+       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
+       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
+         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); UC.key = ''; }
+       runTodo(); runSpeak(); runQueue();
+       storyTick(Math.min(0.25, wdt));
+     }
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+index c279531..30f93d0 100644
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -7509,7 +7509,7 @@
+     function nextLook() { for (const c of LOOK_ORDER) if (!play.found.has(c) && lookLive(c)()) return lookAt5(c); return null; }
+     function lookAt5(c) { const a = c === 'p' ? SPOT.herPhone : c === 'g' ? SPOT.glass : c === 'h' ? graceHands : SPOT.packet; return { x: a.x, y: a.y, z: a.z }; }
+     function objectiveFor(opts) {
+-      if (!kit || play.busy) return;                           // a line is handing off: the order waits for it
++      if (!kit || play.busy || UC.on) return;                  // a line is handing off: the order waits for it
+       let o = null, wp = null, urge = false;
+       if (phase === 'room') {
+         if (!play.found.has('w')) { o = W.objPour; wp = SPOT.jug; }
+@@ -8721,8 +8721,9 @@
+       if (things.holyBowl) things.holyBowl.visible = true;
+       if (WORLD.candleLit) WORLD.candleLit('candle2', true);
+       Object.assign(brk, { i: 0, retook: false, shares: [], spills: 0, on: true, tense: new Set(), shk: { t: -1, dy: 0, dx: 0 } });
+-      holdBowl(true);
++      holdBowl(true); if (brk.held && things.holyBowl) things.holyBowl.visible = false;      // (taken up already, under Continue's card: it stands on the cloth no more)
+       if (kit.lens) kit.lens(isNarrow() ? 50 : 44, { secs: 0.6 });
++      if (kit.lens && UC.key) kit.lens(isNarrow() ? 50 : 44, { secs: 0 });      // (laid under Continue's card: the lens is there already)
+       if (kit.vision) { kit.vision(true); kit.vision({ lock: true, why: W.visionHeld }); }
+       /* (R77: the chant begins with the seesaw, surge 0's own start: surge(), onBegin) */
+       peopleRest('breaking', 0.4);
+@@ -9297,7 +9298,7 @@
+       if (kit.press) kit.press(0, { secs: 0, tint: null, beat: 0.15, flare: 0 }); if (kit.pulse) kit.pulse(null); if (kit.hush) kit.hush(0, { secs: 0 }); if (kit.lens) kit.lens(null, { secs: 0 });
+       if (kit.hurt && night5.rate) { night5.rate = 0; kit.hurt(null); }   // (R105: the night's slow bleed)
+       if (kit.tremble) kit.tremble(0, { secs: 0 }); if (kit.visionUrge) kit.visionUrge(false);
+-      holdBowl(false); holdPhone(false); flReset(); unseat();
++      if (booted && UC.key) unseat(); else { holdBowl(false); holdPhone(false); flReset(); unseat(); }      // (laid under Continue's card already: what floats before him stays)
+       /* (the world's evening time until three o'clock sets its own) */
+       if (WORLD.ovenClock) WORLD.ovenClock('11:52');
+       /* (2 Dec 2026: this stand was swallowed into the comment above it by 21285dc's edit, the v19.5 trap; found while reading
+@@ -9306,6 +9307,19 @@
+       grace5.up = false; grace5.reflWant = 0; fx.fray = 0; fx.taut = 0;
+       for (const [o, s] of shake) { o.position.copy(s.base); o.rotation.copy(s.rot); } shake.clear();
+     }
++    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE PLACE AS IT WILL BE PLAYED. The saved phase was laid on play's first frame alone, and play begins only when the card has
++       gone: for the nine tenths of a second of its going he saw the place from the spot he had saved at, in another phase's light, and was then thrown to where the phase puts him. The phase is laid while the card is still black
++       (UC.on: no order is given there and no window opens; its lines and timers, which play alone runs, are let go; the save's own words are left as they were), again if a body lands meanwhile, and play's first frame lays it once
++       more, the same, and begins it. (Before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's) */
++    const UC = { key: '', on: false };
++    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };
++    function underCard() {
++      if (!cardUp()) return;
++      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
++      if (k === UC.key) return; UC.key = k; UC.on = true;
++      try { applyPhase(p); } finally { UC.on = false; }
++      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
++    }
+     function applyPhase(saved) {
+       const R = readMark(saved);
+       /* (a jump from one phase to another drops what the last one had queued: its lines, its timers, its busy hand-off:
+@@ -14232,12 +14246,13 @@
+       worldFrame(wdt, st);                                     // (the world's hook: its people and their levels)
+       fxTick(wdt, st);                                         // (the play's drawn things, the chant, the beds: c_play.js)
+       /* (the bowl he carries floats where the keepsake film leaves it: c_play.js flTick, inside fxTick) */
++      if (st === 'chapter' && !booted) underCard();             // (a Continue: beside applyPhase)
+       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
+       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
+         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); UC.key = ''; }
+       runTodo(); runSpeak(); runQueue();
+       storyTick(Math.min(0.25, wdt));
+     }

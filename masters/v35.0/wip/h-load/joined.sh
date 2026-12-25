@@ -1,0 +1,3 @@
+#!/bin/bash
+# joined.sh <commit> <out.diff> <a.diff> <b.diff> ... : several patches laid one after another on a commit, as one
+W=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-load; C=$1; O=$2; shift 2; rm -rf "$W/tj"; mkdir -p $W/tj; F=$(cat "$@" | grep '^--- a/\|^+++ b/' | cut -c7- | sort -u | grep -v '^dev/null'); cd /home/user/Encounters; E=$(for f in $F; do git cat-file -e $C:$f 2>/dev/null && echo $f; done); git archive $C $E | tar x -C $W/tj; cd $W/tj; git init -q .; git add -A >/dev/null; git -c user.name=x -c user.email=x@x commit -qm base; for d in "$@"; do git apply --whitespace=nowarn "$d" || { echo "$d DOES NOT LAY"; exit 1; }; done; git add -A; git diff --cached > "$O"; wc "$O"; cd $W; rm -rf "$W/tj"

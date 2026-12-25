@@ -1,0 +1,494 @@
+diff --git a/docs/FACE-STANDARD.md b/docs/FACE-STANDARD.md
+index 6eed608..4b484cb 100644
+--- a/docs/FACE-STANDARD.md
++++ b/docs/FACE-STANDARD.md
+@@ -26,9 +26,9 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
+ ```
+ 
+ It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
+-the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 41 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
++the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 42 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
+ pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
+-`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 37 faults, each to be caught
++`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 38 faults, each to be caught
+ by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
+ 
+ ## 3 · What a face is brought to (mm on the person's own scale)
+@@ -53,6 +53,7 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
+ | no lashes (R138), cut off short (R147), blue, pale | 8 sq mm; to 0.08 of both corners; brown and dark |
+ | a black outline or dots on a closing lid (R130) | 0.4 and 0.05 sq mm |
+ | a shut eye crumpled (R128), bruised, pale (R132) | roughness 2.5; 0.55 to 1.2 of the cheek |
++| a shut eye like a pale coin laid on the face: pinker than the skin over it, a dark ring round it, a comb of lashes (a judge of her asleep, 25 Dec 2026) | `lid_red`: at most 1.07 times redder than the skin right over it. The ring was the shade traced a point with the eyes OPEN, the comb a lash thinner than a point: both cured in the engine for every face whose `shut` is 1 (src/faces/lids.mjs; in a person's own row 0 keeps a lid that Chad picked, to the point: Zavier's); `--code` refuses a chapter whose traced shade does not give way to a lid |
+ | dark over or under the eyes (R132, R165); a crack on the white | 0.60 and 0.70 of the cheek; 0.03 |
+ | the world or the skin's inside seen through the lids | 0.05 and 0.6 sq mm |
+ | a nostril painted as skin; brows far out (R152) | 0.45 of the cheek; 1.0 short of the inner corner |
+@@ -64,6 +65,7 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
+ | red threads across an open mouth | `threads`: no triangle of skin joining the open lips |
+ | a row of bright dots across both brows at more than arm's length (24 Dec 2026) | no limit of the file: the lids' two sheets end where they end (src/faces/cast.mjs: never left to repeat) |
+ | eyes that twitch (R169), a blink that snaps, lips too fast (R74) | `--code`; and as it plays, on every build, the motion check's kind `face` |
++| eyes shut too long and too often; a shot that opens on shut eyes (29 of the finale's 271 did, 25 Dec 2026) | no limit of the file: the blink stands within 0.02 of the 270 real ones (src/faces/mix.mjs `lid`; over half shut 5 of every 100 readable moments, real 3 to 6), and none is carried over a cut or begins in its first quarter of a second (`blinkAt`: a chapter says since when its shot stands, `film().shot`) |
+ 
+ ## 5 · What a new chapter carries
+ 
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index 5616f98..e25be40 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -89,7 +89,7 @@ counts the engine's opt-in seams):
+ | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
+ | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
+-| `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
++| `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). SINCE 25 DEC 2026: `film()` may say `shot`, the film's second its present shot began at: no blink is carried over a cut (absent: as before); whoever lights a face by a shade of its own reads `fcLidS` (how much of this place is lid now) and `fcShut` (how far down it is) under `#ifdef FC_LIDS`; the engine itself tells the cast how many points the picture has (`px`, main.js), so that no lash is drawn thinner than one. docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
+ | `render.restHidden` | v35.0 (R157, R239: what a frame costs a phone in the older chapters; the hundred-and-sixteenth seam): WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine looks at the place of every thing in the scene, shown or not, and that is a fifth to a third of what a frame costs the page; of an older chapter's things 12 to 81 in a hundred are hidden (other scenes' people and their bones, a film's own set). `true`: while a film or play runs they are left alone, and each is gone through again in the very drawing it is shown in, even where a lens shows it only as it draws (tools/patchthree.mjs). Whoever asks where a hidden thing stands is still told rightly: by its own functions, by a box laid round it, by a ray sent at it (what stands for a tap is often hidden), and a shown body whose bones hang in a hidden one has them. Only a hidden thing's `matrixWorld` read straight, without asking for it first, is as old as its last walk: a chapter that declares it proves with the net that nobody lives by one (`TRUTH=<a folder> node tools/net/net.mjs check <key>` also holds every shown thing's place to its own numbers, at every drawing). All twenty-four older chapters were stepped so on 25 Dec 2026: 0 of 528 million places wrong. `false`: never, whatever is asked of all. `?opt=restHidden:0` goes through everything, `?opt=restAll:1` asks it of every chapter that has not said `false` | — (everything is gone through, as ever) |
+ | `filmLife` (and a stage's `filmHead(name)`, `filmCut(name, how)`) | v35.0 (R244: "a camera guy feel and natural camera shake"; the hundred-and-eleventh seam): THE FINALE'S CAMERA FOR A FILM WRITTEN WITHOUT IT. `filmLife: { '*': {...}, intro, endA to endD, <a key of films>, closing, play }`; for each film any of: `hand` (an operator's hand; a number alone is this), `breath`, `float`, `walk` (his steps under a shot that is his eyes on foot), `soft` (a lens that sets off or stops between two frames carried, not slid), `focus` (on whoever is near the middle, or a list of what from when), `keep`, `place` (a face the picture's edge or a bar cuts, or nearer an edge than a tenth of the height, brought that far in: turned only, no further, never seen to move; whoever stands whole is left, and the picture with them), `cut` ([[from, to, { on, size, side, at }]]: a close picture added over the film's own shot, the film running on under it; `on` a name the stage's filmHead knows, or the place [x, y, z] of somebody's eyes; `at` 'left' or 'right', the side of the picture they keep; its lens stands where nobody else is cut by its edge, and a light hung on the engine's lens, his torch, stays where he holds it); a thing held up before the lens (a telephone to be read, nearer than a metre) is what the hand turns round, and the nearer the less it drifts, `look` (the ninety-fourth seam's look by name and part, for this film alone; never over Spirit Vision), `still`, `blows`, `at` (other numbers from a moment on). Every word and number: the head of `src/films/over.mjs`; the arithmetic is the finale's own (`hand.mjs`), the looks by name `looks.mjs`, everybody's eyes read off their own bodies `heads.mjs`. Laid on the lens after the frame is worked out, only while its picture is drawn, and taken off to the last bit: no film, save, mark, tap or minigame ever sees it. It finds the cuts itself; it lets go while a minigame is open. fixturetest lifeAbsent, lifeLaid, lifeAdded, lifeLook; tools/lens/walk.mjs (a chapter's every film in Node, the lens as drawn), eyes.py, jolts.py, sway.py | — (nothing laid, looked for or drawn: the same to the last bit) |
+ | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 170 degrees a second at the most; `pace` a walk's take goes round as fast as the ground asks, begins on a step and stays on as long as the body goes; `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
+diff --git a/masters/v33.0/parts/b_worldz_people.js b/masters/v33.0/parts/b_worldz_people.js
+index f9370c8..4e67ea4 100644
+--- a/masters/v33.0/parts/b_worldz_people.js
++++ b/masters/v33.0/parts/b_worldz_people.js
+@@ -58,6 +58,8 @@
+        cross-eyed). In the fold beside the nose a lamp fell to nothing twice over: the traced shade (worked out on the shut face, under the lids) let none of it by, and the surface there faces away from it. So on the white alone, marked on the ball itself: the traced
+        shade no deeper than PLWHITE[0], a lamp going round the ball by PLWHITE[1], the nose's shadow leaving PLWHITE[2] of it. The skin round it is as it was */
+     const PLEYE = 'plEw = (1.0 - smoothstep(0.012, 0.08, vSkW.z)) * (1.0 - smoothstep(0.0142, 0.0170, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz)))) * (1.0 - fcLidK); plO = max(plO, plEw * ' + PLWHITE[0].toFixed(2) + '); ';
++    /* A SHUT LID HAS A LID'S SHADE (25 Dec 2026, src/faces/lids.mjs: "pale ovals laid on the eyes"): each point's own shade was traced with the eyes open, and the eye's points lie in the crevice under the open lid. Where there is lid now, the shade of the skin over it and the way it faces; round a shut eye, no deep crevice left; only whoever's lids are of that kind */
++    const PLLID = '\n#ifdef FC_LIDS\nif (fcLidS > 0.0) { plO = mix(plO, 0.90, fcLidS); plD = normalize(mix(plD, plN, fcLidS) + 1e-4); } if (fcShut > 0.0) plO = max(plO, 0.92 * fcShut * (1.0 - smoothstep(0.0190, 0.0300, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz)))));\n#endif\n';
+     const PLNOSE = 'float plNose(vec3 d) { if (uPlNk.w < 0.01 || uPlNa.w < 0.001) return 1.0; vec3 u = uPlNb.xyz - uPlNa.xyz, w = vPlW - uPlNa.xyz; float b = dot(d, u), c = dot(u, u), e = dot(u, w), f = dot(d, w), t = clamp((e - b * f) / max(c - b * b, 1e-8), 0.0, 1.0), s = max(0.0, b * t - f), r = mix(uPlNa.w, uPlNb.w, t), q = length(w + s * d - t * u), p = 0.18 * r + 0.10 * s; return max(1.0 - uPlNk.w * (1.0 - smoothstep(r - p, r + p, q)) * smoothstep(0.002, 0.007, s), plEw * ' + PLWHITE[2].toFixed(2) + '); }\n';
+     const PLONE = (d, l) => '  if (on > 0.001 && uPlNk.x > 0.0 && ' + l + '.g > 0.002) { vec3 c_ = plt * ' + l + ' * uPlK.z * on * plNk * plPass(' + d + ') * plNose(' + d + '); float n0 = dot(plN, ' + d + '), b_ = plBodyAt(); c_ *= mix(vec3(1.0), uPlNm.w / plt, plHairAt(diffuseColor.rgb) * plLid()); vec3 wk = mix(mix(vec3(0.23, 0.19, 0.17), vec3(uPlNk.y), b_), vec3(' + PLWHITE[1].toFixed(2) + '), plEw); directLight.direction = normalize((viewMatrix * vec4(' + d + ', 0.0)).xyz); directLight.color = c_; directLight.visible = true; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directDiffuse += c_ * (clamp((vec3(n0) + wk) / (vec3(1.0) + wk), 0.0, 1.0) - max(n0, 0.0)) * BRDF_Lambert(diffuseColor.rgb); }\n';
+     const PLEDGE = '  if (on > 0.001 && uPlNk.x > 0.0) { float lid_ = plLid(), ff_ = plFront(), g_ = pow(1.0 - saturate(dot(nonPerturbedNormal, geometryViewDir)), 3.0), hk_ = plHairAt(diffuseColor.rgb); float st_ = 0.45 + 1.1 * smoothstep(0.002, 0.014, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))); vec3 pt_ = mix(plt, vec3(1.08, 1.0, 0.80), hk_), nb_ = inverseTransformDirection(nonPerturbedNormal, viewMatrix); float ho_ = smoothstep(0.62, 0.30, dot(normalize(vPlW - uPlH.xyz), inverseTransformDirection(geometryViewDir, viewMatrix))); for (int i = 0; i < 2; i++) { vec3 d = uPlBd[i], c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d)); float n0 = dot(mix(plN, nb_, 0.75), d); reflectedLight.directDiffuse += c_ * ff_ * clamp((n0 + 0.12) / 1.12, 0.0, 1.0) * BRDF_Lambert(diffuseColor.rgb); reflectedLight.directSpecular += c_ * (mix((0.03 + uPlNk.z * g_) * smoothstep(-0.05, 0.45, n0), uPlNm.y * st_ * ho_ * (0.2 + 0.8 * g_) * smoothstep(0.02, 0.42, n0), hk_) * RECIPROCAL_PI); } }\n';
+@@ -86,7 +88,7 @@
+         .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 15.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 31.0); }')
+         .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL + (wet ? PLNOSE : 'float plNose(vec3 d) { return 1.0; }\n'))
+-        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? PLEYE + 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float s_ = plNeck(), rg = diffuseColor.r / max(diffuseColor.g, 1e-3); plSk = smoothstep(1.12, 1.30, rg) * smoothstep(0.28, 0.42, diffuseColor.b / max(diffuseColor.g, 1e-3)) * smoothstep(0.03, 0.08, diffuseColor.g); ' + (wet ? '' : 'diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * plSk; ') + 'if (s_ != 0.0) { plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk; plNk = mix(1.0, mix(' + PLNECK[0].toFixed(2) + ', ' + PLNECK[1].toFixed(2) + ', smoothstep(-0.03, -0.12, s_)), plNw * uPlJw.w); diffuseColor.rgb *= mix(vec3(1.0), uPlNh, plNw); } } { float cf = uPlM.x * plBodyAt(); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } diffuseColor.rgb = plPaint(diffuseColor.rgb); }\n#include <emissivemap_fragment>')
++        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? PLEYE + PLLID + 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float s_ = plNeck(), rg = diffuseColor.r / max(diffuseColor.g, 1e-3); plSk = smoothstep(1.12, 1.30, rg) * smoothstep(0.28, 0.42, diffuseColor.b / max(diffuseColor.g, 1e-3)) * smoothstep(0.03, 0.08, diffuseColor.g); ' + (wet ? '' : 'diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * plSk; ') + 'if (s_ != 0.0) { plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk; plNk = mix(1.0, mix(' + PLNECK[0].toFixed(2) + ', ' + PLNECK[1].toFixed(2) + ', smoothstep(-0.03, -0.12, s_)), plNw * uPlJw.w); diffuseColor.rgb *= mix(vec3(1.0), uPlNh, plNw); } } { float cf = uPlM.x * plBodyAt(); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } diffuseColor.rgb = plPaint(diffuseColor.rgb); }\n#include <emissivemap_fragment>')
+         .replace('#include <lights_fragment_begin>', PLBEGIN)
+         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
+           + '  vec3 plt = mix(vec3(1.0), uPlT, max(plSk, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz))));\n'
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index ba0d16b..32c5dbb 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -765,7 +765,7 @@
+              segments are either side of a cut, however near their eyes stand: filmpace read the knock's cut of 0.87 m as a
+              glide and its lens change as a jump) */
+           let seg = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t && keys[j].cut) seg = j;
+-          F1.seg = seg;
++          F1.seg = seg; F1.segAt = keys.length ? keys[seg].t : 0;      // (and since when: a face does not carry a blink over a cut, src/faces/mix.mjs blinkAt)
+           filmLife(name, t, keys);
+           if (post) post(t);
+           f1Levels(); stepsSound();
+diff --git a/masters/v33.0/parts/c_zface.js b/masters/v33.0/parts/c_zface.js
+index 96b5363..aa6bc25 100644
+--- a/masters/v33.0/parts/c_zface.js
++++ b/masters/v33.0/parts/c_zface.js
+@@ -33,7 +33,7 @@
+     const lipsOf = (how, t, len, k) => { const [v, e, ina, outb] = LIPS55[how]; return { t: t + e, to: Math.max(t + e + ina, t + len - 0.12), a: ina, b: outb, v: Object.fromEntries(Object.entries(v).map(([n, x]) => [n, x * k])) }; };
+     const airKeeps = (name, who, T) => (AIR55[name] || []).filter((a) => a[0] === who && Number.isFinite(T[a[1]])).flatMap((a) => { const t = airAt(T, a), k = who === 'zavier' ? 0.7 : 1, L = a[4]; return a[5] === 'noseout' ? [lipsOf('nose', t, 0.38 * L, k), lipsOf('out', t + 0.44 * L, 0.56 * L, k)] : [lipsOf(a[5], t, L, k)]; });
+     const FC55 = FACE.cast(THREE, { keeps: airKeeps, stance: stance55, skin: { of: SKIN55, sheet: (k) => SKT55[k] || null, lights: [['uFcD', 'uFcC * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP)))'], ['uFlKD', 'uFlKC']] },
+-       camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.45, clerk: 0.9 },
++       camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, shot: F1.segAt, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.45, clerk: 0.9 },
+       who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
+       gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
+     const faceOf = FC55.of, faceClock = FC55.clock, faceFull = FC55.full, faceSay = FC55.say, facePlay = FC55.play;
+diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
+index a6e4479..0a8bc30 100644
+--- a/src/faces/cast.mjs
++++ b/src/faces/cast.mjs
+@@ -29,7 +29,7 @@ import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, chance
+ import { bodyLay, bodyBack } from './body.mjs';
+ import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
+ import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+-import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
++import { lidU, lidLine, lidHook, lashHook, lashWide, glintU, glintHook } from './lids.mjs';
+ import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
+ const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
+ export const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
+@@ -72,6 +72,7 @@ export function castOf(THREE, K) {
+   }
+   /* the skin of whoever the chapter gives one: its points' own numbers laid before the shapes are taken over. (The sheet's two sides are turned with the head in `write`, in the world and not the lens, so a mirror's drawing has them right too. Never from the
+      mesh's own onBeforeRender: a film's soft focus leaves out whatever has one of its own, and both leads' faces were a blur between sharp hair and a sharp shirt: seen in its first pictures) */
++  const PXU = { value: new THREE.Vector2(390, 844) };      // (half the picture's width and height, in points: how wide a hair is drawn, lids.mjs lashHook)
+   const _skM = new THREE.Matrix4(), skinSheet = (U) => { if (U.on) return; const T = K.skin.sheet(U.S.key); if (T) { U.t.value = T; U.on = true; } };
+   function skinFor(P, o) {
+     if (!K.skin) return null; const who = Object.keys(WHO).find(w => WHO[w].P() === P), S = who && K.skin.of[who]; if (!S) return null; const U = P.skinU || (P.skinU = skinU(THREE, S)); skinSheet(U); if (!o.geometry.attributes.aSk) skinLay(THREE, o, S); return U;
+@@ -80,14 +81,14 @@ export function castOf(THREE, K) {
+   function dress(P, o, m, made) {
+     const fu = P.faceU || (P.faceU = lidU(THREE)), mouth = m.name === 'mouth', lid = m.name === 'lid', skin = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
+     if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
+-      for (const t of [m.map, m.aoMap]) if (t) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers. They end where they end: left to repeat, a sheet drawn small mixes its first row with its last, and both his brows had a row of bright dots across them, a pixel high, whenever he stood more than arm's length off: 24 Dec 2026)
++      for (const t of [m.map, m.aoMap]) if (t) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; lashWide(THREE, o.geometry, m.map && m.map.image ? m.map.image.width : 1024); if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers. They end where they end: left to repeat, a sheet drawn small mixes its first row with its last, and both his brows had a row of bright dots across them, a pixel high, whenever he stood more than arm's length off: 24 Dec 2026)
+     const lids = skin && lidLine(o.geometry, fu.lr.value), sk = lids && o.morphTargetInfluences ? skinFor(P, o) : null, half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
+     if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
+     /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
+     if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
+     const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
+     const part = !lid && !mouth, face = part && !!fx;      // (the skin, the face's own piece and the rest of the body: no dark dots at the edges of its paint: skin.mjs edgeHook)
+-    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
++    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half, PXU); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
+   }
+   /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
+   function join(P, made) {
+@@ -135,7 +136,7 @@ export function castOf(THREE, K) {
+   const FO = new Float64Array(M), FE = new Float64Array(11), BO = new Float64Array(6);
+   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
+   function write(P, F, o, key, taken) {
+-    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
++    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+     else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
+       if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
+     if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
+@@ -145,8 +146,10 @@ export function castOf(THREE, K) {
+     const H = heldAt(P.key, id, t, q.say), live = t + H.h, hear = (l, u, own) => { const on = H.h - (H.at.has(l) ? H.at.get(l) : H.h), e = byEar(l, t - l.t + on); return u + on + (e ? own ? e.s : e.d : 0); }, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; F.as = doze ? 1 : shut; F.cr = Math.max(cry, tears); P.group.updateWorldMatrix(true, true); const how = K.stance ? K.stance(P) : null, waited = (l) => H.h - (H.at.has(l) ? H.at.get(l) : H.h); bodyBack(P); if (!doze) { const h = headAt(P.self, q, t, hear), b = bodyAt(q, t, hear, BO), turn = !!(how && how.turn && P.headRest); if (turn && !(P.lkSave && P.lkSave.on)) K.lookSave(P); if (b || turn) bodyLay(THREE, P, b, h, { t: live, id, seg: S.on ? S.seg : 'play', how }); headBeat(P, h); }
+     /* (a big look has its blink on it, from a twentieth of a second into it: nearly always past 33 degrees, more often than not past 20 (Evinger 1994), never where they have just blinked or are about to) */
+     if (P.ride && (P.ride.id !== id || t < P.ride.t - 0.06)) P.ride = null;
+-    const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, la = (sure > 0.5 || !at || !(sure > 1e-3)) && !(cry > 0 || tears > 0 || shut > 0 || taken > 0) && !(how && how.stand + how.sit + how.walk < 0.5) ? lookAway(q, t, waited) : null, cn = la ? cue + '~' + la.id : cue, since = cut ? 99 : G0.cue === cn ? t - G0.tc : 0, near = !cut && G0.cue === cn ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), yb = Math.abs(F.yw || 0), _sd = la || P.eyeOff ? aside(P, F, la, g, was, !(sure > 1e-3) || !at) : 0, e = eyesGo(P, g[0], g[1], t, seg, cn, was, F.ek === undefined ? 1 : F.ek); e.near = Math.min(e.near, yb); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
+-    face(P.self, q, t, { ride: P.ride ? P.ride.t : null, gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: hear, live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
++    /* (since when this shot stands, where the film says so: `shot` its beginning on the film's clock; on the wall's, that and what the film had been held for when it came: mix.mjs blinkAt) */
++    const S0 = S.on && Number.isFinite(S.shot) ? S.shot : null; if (S0 !== null && (P.cutS !== S0 || P.cutI !== id)) { P.cutS = S0; P.cutI = id; P.cutH = H.h; } const shot = S0 === null ? null : [S0, S0 + P.cutH];
++    const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, la = (sure > 0.5 || !at || !(sure > 1e-3)) && !(cry > 0 || tears > 0 || shut > 0 || taken > 0) && !(how && how.stand + how.sit + how.walk < 0.5) ? lookAway(q, t, waited) : null, cn = la ? cue + '~' + la.id : cue, since = cut ? 99 : G0.cue === cn ? t - G0.tc : 0, near = !cut && G0.cue === cn ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), yb = Math.abs(F.yw || 0), _sd = la || P.eyeOff ? aside(P, F, la, g, was, !(sure > 1e-3) || !at) : 0, e = eyesGo(P, g[0], g[1], t, seg, cn, was, F.ek === undefined ? 1 : F.ek); e.near = Math.min(e.near, yb); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4, shot)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
++    face(P.self, q, t, { shot, ride: P.ride ? P.ride.t : null, gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: hear, live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+     if (P.skinU) { const c = tintAt(q, t, K.book().feel, P.skinC || (P.skinC = [0, 0, 0, 0])); if (P.self.blood !== 1) for (let i = 0; i < 4; i++) c[i] *= P.self.blood; if (tears > 0) { c[2] = Math.max(c[2], 0.8 * tears); c[3] = Math.max(c[3], tears); } }
+     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
+   }
+diff --git a/src/faces/lids.mjs b/src/faces/lids.mjs
+index 3a00af6..58c6c7d 100644
+--- a/src/faces/lids.mjs
++++ b/src/faces/lids.mjs
+@@ -2,7 +2,7 @@
+      lidU(THREE)              the uniforms of one person's lids: the two sheets (lp, ld), the line into them (lr), their places on the paint (ll), how far down the lid is (b), how much of a shut eye's own line, fold and colour is theirs (s: the person's `shut`, mix.mjs)
+      lidLine(geometry, out)   the line from the face's own frame into the lids' sheets, read off the file; false: a face with no lids of this kind
+      glintU(THREE), glintHook(sh, U)   the point of light in an eye, for a chapter whose places lay no light of their own on faces (the finale's do)
+-     lidHook(sh, U)           from the face material's onBeforeCompile;  lashHook(sh, U, half) from the lashes' own */
++     lidHook(sh, U)           from the face material's onBeforeCompile;  lashHook(sh, U, half, px) from the lashes' own;  lashWide(THREE, geometry, sheet's width) before it: how wide each hair is, a point */
+ export const lidU = (THREE) => ({ lp: { value: null }, ld: { value: null }, lr: { value: new THREE.Vector4(0, 0, -9, -9) }, ll: { value: new THREE.Vector4(0.8163, 0.8265, 0.838, 0.0791) }, b: { value: 0 }, s: { value: 0 } });
+ /* THE LIDS ARE PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, R128 to R135; how it is done where an eye is paint, and where that comes from: docs/research/V33.0-EYELIDS.md; the two
+    sheets and every number here: tools/face/lidatlas.py, whose `composite` is this shader line for line). Nothing is laid over the face and no skin is pulled: the face's own
+@@ -13,10 +13,14 @@ export const lidU = (THREE) => ({ lp: { value: null }, ld: { value: null }, lr:
+    first row read with the last gave a place at the top of his brow the lid's own numbers, a row of white dots across it whenever the eye was not open (R165, seen in the game from the side). The shade painted on his open lid's skin comes down with the lid's edge (R165): taken off where the sheet has it, laid on over the
+    edge where it now is, narrower and fainter as the eye shuts; with none painted, both are 1. What it covers takes none of the eye's spark (fcLidK) */
+ /* A SHUT EYE HAS A LINE, A FOLD AND A COLOUR OF ITS OWN (24 Dec 2026, seen full size in the game: "two pale smooth discs": the lashes are there, but a hair is thinner than a phone's point and went at two metres, and nothing else said where one lid ends and the other begins). As the lid comes
+-   down: a soft dark line where the two meet, two thirds of a millimetre into the lid and four tenths below it, gone at both corners; shut, the fold, a quarter of the way down the lid from where the eye's own upper edge was, with a little shade over it; and the lid's skin, thinner than a cheek's, a touch darker and redder.
++   down: a soft dark line where the two meet, two thirds of a millimetre into the lid and four tenths below it, gone at both corners; shut, the fold, a tenth of the lid over where the eye's own upper edge was, with a little shade over it; and the lid's skin, thinner than a cheek's, a touch darker (its sheet is redder than the skin over it already: no more red is laid on it).
+    Never an outline: nothing at the sides, nothing on an open eye (the two lines he refused on 22 December, R130 to R132, ran round the whole lid). It is as much as is this person's (`uLdS`): Zavier's shut lids are Chad's own pick, R128 to R135, and stay bit for bit as they were: 0 */
+-const SHUTGLSL = '{ float shL = smoothstep(0.70, 1.0, uLdB) * ptL.a * inL * uLdS, foL = (vL - 0.25) * hL, lnL = exp(-(dL * dL) / mix(9.0e-7, 3.4e-7, step(0.0, dL))) * wxL * smoothstep(0.30, 0.80, uLdB) * ptL.a * inL * uLdS; diffuseColor.rgb *= mix(vec3(1.0), vec3(0.97, 0.90, 0.88), shL * wxL * smoothstep(-0.45, 0.20, vL) * (1.0 - smoothstep(0.97, 1.03, vL))); diffuseColor.rgb *= 1.0 - shL * wxL * smoothstep(0.0022, 0.0050, hL) * (0.17 * exp(-(foL * foL) / 5.0e-7) + 0.07 * exp(-max(-foL, 0.0) / 0.0016) * step(foL, 0.0)); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.24, 0.18, 0.17), 0.82 * lnL); } ';
+-const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; ' + SHUTGLSL + 'fcLidK = mix(kDL, kUL, upL) * inL; }';
++/* A SHUT LID IS SKIN LIKE THE SKIN ROUND IT (25 Dec 2026: a judge who had seen fourteen pairs, of her asleep in the lobby's chair: "pale ovals laid on the eyes, with a comb of lashes under them ... the first thing I would stop believing"; and in every blink "a second, inner outline runs round the lid like a coin laid on it"). The lid is paint
++   over the eye's own points, and those points kept what an EYE is: the shade traced for the open eye (dark in the crevice under its lid: a dark line round the whole shut lid, and a dark corner by the nose), no skin's shine, a flat face to the light; the fold ran across the lid's middle; and the lid coming down stopped short of
++   both corners, upright, with the eye's dark on one side of it and its white on the other. So what is lid is told to whoever lights a face: `fcLidS`, how much of this place is lid (the finale's own shade a point and the skin's shine take a lid's there: b_worldz_people.js PLLID, surface.mjs), and `fcShut`, how far down it is. The lid is a
++   little rounder to the light (skin.mjs), its fold lies over it, and the corners close with it, from three tenths of the way down. All of it as much as is this person's (`uLdS`): none of it is Zavier's or the clerk's, whose lines stand as they were, to the point */
++const SHUTGLSL = '{ float shL = smoothstep(0.70, 1.0, uLdB) * ptL.a * inL * uLdS, foL = (vL + 0.10) * hL, lnL = exp(-(dL * dL) / mix(9.0e-7, 3.4e-7, step(0.0, dL))) * wxL * smoothstep(0.30, 0.80, uLdB) * ptL.a * inL * uLdS; diffuseColor.rgb *= mix(vec3(1.0), vec3(0.92, 0.925, 0.91), shL * wxL * smoothstep(-0.45, 0.20, vL) * (1.0 - smoothstep(0.97, 1.03, vL))); diffuseColor.rgb *= 1.0 - shL * wxL * smoothstep(0.0022, 0.0050, hL) * (0.13 * exp(-(foL * foL) / 7.0e-7) + 0.05 * exp(-max(-foL, 0.0) / 0.0022) * step(foL, 0.0)); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.24, 0.18, 0.17), 0.82 * lnL); } ';
++const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(uLdS > 0.0 ? smoothstep(0.30, 0.75, uLdB) : smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, uLdS > 0.0 ? smoothstep(0.40, 0.75, uLdB) : smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; ' + SHUTGLSL + 'fcLidK = mix(kDL, kUL, upL) * inL; fcLidS = fcLidK * uLdS; fcShut = uLdS * smoothstep(0.10, 0.60, uLdB); }';
+ /* A LID THAT COMES DOWN OVER THE EYE (23 Dec 2026, R165). The blink shape brings the whole eye forward to the shut lid's surface, all at once: half shut, eye and lid stood together half way,
+    with the open lid's edge a notch over them. So each point takes its own share of it: the shut lid's height once the lid's edge has passed it (`v` of the lids' numbers: how far down the
+    eye a place lies), the eye's own until then, over a rounded edge a millimetre deep; what lies over the open edge goes with the edge; at the corners, where the lid travels no more than
+@@ -27,23 +31,31 @@ export const lidHook = function (sh, U) {
+   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLdO;\nuniform float uLdS;' + LIDVERT)
+     .replace('#include <morphnormal_vertex>', '#include <morphnormal_vertex>\n#ifdef USE_MORPHNORMALS\nobjectNormal += getMorph(gl_VertexID, 0, 1).xyz * (lidW(position.xy) - morphTargetInfluences[0]);\n#endif')
+     .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvLdO = transformed.xy;\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 0, 0).xyz * (lidW(transformed.xy) - morphTargetInfluences[0]);\n#endif');
+-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nuniform float uLdS;\nvarying vec2 vLdO;')
++  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nuniform float uLdS;\nvarying vec2 vLdO;\n#define FC_LIDS\nfloat fcLidS = 0.0;\nfloat fcShut = 0.0;')
+     .replace('#include <map_fragment>', '#include <map_fragment>\n' + LIDGLSL);
+ };
+ /* THE LASHES (the cards of the file's `lid` piece) ARE ONE SET, FROM OPEN TO SHUT (R165: "Why as he blinks the lashes go missing?"): their blink shape carries them down with the lid's edge,
+    and what a turn needs half way over a straight line lies in the slot of the lips' `press` shape, which is nothing to a lid: laid here by 4 b (1 - b) (tools/face/facerig.py lashes).
+    A hair is soft, and what is behind it shows through: over skin it is brown, over the white of the eye, half shut, it came out grey. So where the eye is still open behind it the
+-   same hair covers a little more and is a step browner, by as much as makes it the brown it is over skin (what lies behind is read by place, from the lids' numbers); open and shut, nothing */
+-export const lashHook = function (sh, U, half = 4) {
+-  sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr;
+-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nvarying vec2 vLdO;')
++   same hair covers a little more and is a step browner, by as much as makes it the brown it is over skin (what lies behind is read by place, from the lids' numbers); open and shut, nothing.
++   A HAIR IS NEVER THINNER THAN A POINT (25 Dec 2026, "a comb of lashes": a lash is a tenth of a millimetre wide, a third of a point of the picture two metres off, and of such a card a point here and a point there was drawn, each from wherever on its soft edge the point's middle fell, or past it, from the next thing painted on the sheet: a grid of
++   dots that crawls as a head moves). So each hair is drawn at least a point to either side of its middle and paler by as much as it was widened, read inside its own card (`centroid`): a soft hair at any distance, and near, where it is wider than that, the same to the point. As much ink as before: weighed. `uLdS` again: his are as they were */
++export function lashWide(THREE, g, wide = 1024) {
++  if (g.attributes.aLw || !g.index || !g.attributes.uv) return; const uv = g.attributes.uv, p = g.attributes.position, ix = g.index, a = new Float32Array(p.count * 3), line = 64 / wide;      // (each hair is a strip of pairs, and so is the line of their roots, laid the other way: the two ends of a pair lie level on the sheet)
++  for (let t = 0; t < ix.count; t += 3) for (let e = 0; e < 3; e++) { const i = ix.getX(t + e), j = ix.getX(t + (e + 1) % 3); if (Math.abs(uv.getX(i) > line ? uv.getX(i) - uv.getX(j) : uv.getY(i) - uv.getY(j)) < 1e-4) for (let q = 0; q < 3; q++) { const h = (p.getComponent(i, q) - p.getComponent(j, q)) / 2; a[i * 3 + q] = h; a[j * 3 + q] = -h; } }
++  g.setAttribute('aLw', new THREE.BufferAttribute(a, 3));
++}
++export const lashHook = function (sh, U, half = 4, px = null) {
++  sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr; sh.uniforms.uLdS = U.s; sh.uniforms.uLwP = px || { value: { x: 390, y: 844 } };
++  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nuniform float uLdS;\nuniform vec2 uLwP;\nattribute vec3 aLw;\nvarying float vLwA;\ncentroid varying vec2 vLwU;\nvarying vec2 vLdO;')
++    .replace('#include <project_vertex>', '#include <project_vertex>\nvLwA = 1.0; vLwU = uv;\n#ifdef USE_SKINNING\nif (uLdS > 0.0) { vec3 oW = mat3(modelViewMatrix) * (mat3(skinMatrix) * aLw); vec4 cW = projectionMatrix * vec4(mvPosition.xyz - oW, 1.0); float hW = length((gl_Position.xy / gl_Position.w - cW.xy / cW.w) * uLwP), sW = clamp(1.0 / max(hW, 0.02), 1.0, 12.0); mvPosition.xyz += oW * (sW - 1.0); gl_Position = projectionMatrix * mvPosition; vLwA = 1.0 / sW; }\n#endif')
+     .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, ' + half + ', 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[' + half + ']);\n#endif\nvLdO = transformed.xy;');
+   /* (no light from behind on a hair: a card's edge takes it whole, and from the side his lashes stood blue: seen in the game, 23 Dec 2026. FOUND BY THE LIGHT'S OWN NAME, whatever stands after it: these words were a copy of the chapter's line, the line
+      was given one more factor on 24 Dec (build 179) and nothing was found any more, without a word: both shut lids stood under a pale blue row of hairs, and the open ones under a row of pale dashes, for a day; one that finds nothing now says so) */
+   const RIM = 'totalEmissiveRadiance += uFlRC *', f0 = sh.fragmentShader; if (f0.includes('uFlRC') && !f0.includes(RIM)) console.warn("the lashes: the film's light from behind has moved: it is on them again");
+   sh.fragmentShader = f0.replace(RIM, 'totalEmissiveRadiance += 0.0 * uFlRC *')
+-    .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
+-    .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); diffuseColor.rgb = min(diffuseColor.rgb, vec3(0.205, 0.086, 0.053)); }');      // (no hair lighter than the palest tip painted on any of the three sheets: drawn small, the white rows that lie four above the hairs' roots were mixed into them, and stood as white specks along the lid's edge)
++    .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nuniform float uLdS;\nvarying float vLwA;\ncentroid varying vec2 vLwU;\nvarying vec2 vLdO;')
++    .replace('#include <map_fragment>', '#include <map_fragment>\nif (uLdS > 0.0) diffuseColor = vec4(diffuse, opacity) * texture2D(map, vLwU);\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); diffuseColor.rgb = min(diffuseColor.rgb, vec3(0.205, 0.086, 0.053)); if (uLdS > 0.0) diffuseColor.a = min(1.0, diffuseColor.a * vLwA * 1.15); }');      // (no hair lighter than the palest tip painted on any of the three sheets: drawn small, the white rows that lie four above the hairs' roots were mixed into them, and stood as white specks along the lid's edge)
+ };
+ /* the line from a face's own frame into the lids' sheets: every point of the face carries its place in them (the file's second texture coordinates, held to 0..1), so the
+    line through the points inside is the frame's, whatever the file's own units are */
+diff --git a/src/faces/mix.mjs b/src/faces/mix.mjs
+index 6fb0377..9210933 100644
+--- a/src/faces/mix.mjs
++++ b/src/faces/mix.mjs
+@@ -102,25 +102,29 @@ export function ready(s, feelings) {
+   return q;
+ }
+ 
+-/* a blink as real ones are (the mean of 270 measured): down in 0.060 s, shut for 0.062, then open again quickly at first and slowly at the last. `k` stretches the shut part (a tired lid) */
+-export const lid = (d, k = 1) => { if (d <= 0) return 0; if (d < 0.066) return step(d / 0.066); d -= 0.066 + 0.056 * k; if (d < 0) return 1; const w = Math.sqrt(k), u = d / (0.52 * w); return u >= 1 ? 0 : (0.42 * (1 - step(d / (0.20 * w))) + 0.58 * (1 - step(u))); };
++/* a blink as real ones are (the mean of 270 measured, docs/research/V34.0-FACES-MIND.md 1.7): down in 0.075 s, shut a thirtieth of a second, two thirds of the way open again in 0.18 and the rest slowly, nine tenths open at 0.37. `k` stretches the shut part (a tired lid).
++   (25 Dec 2026: the numbers here were said to be those and were not: held against the same table picture by picture they stood 0.14 of the eye off it on the average, and each blink kept the eye over half shut for 0.25 s where a real one does for 0.18: one second in fourteen of every readable face, hers and his. These stand 0.017 off it) */
++export const lid = (d, k = 1) => { if (d <= 0) return 0; if (d < 0.075) return step(d / 0.075); d -= 0.075 + 0.030 * k; if (d < 0) return 1; const w = Math.sqrt(k), u = d / (0.40 * w); return u >= 1 ? 0 : (0.65 * (1 - step(d / (0.18 * w))) + 0.35 * (1 - step(u))); };
+ /* what the lids do by themselves: one in every few seconds, one in six a double, the same ones at the same moments always. One that would fall inside a line is left out whole where the line
+    has one of its own beside it (`BLINKBY`): so nobody is ever seen longer than twice their own rate without one, less a second and more this (6.4 s at 3.2: the face standard's 6.5; a frightened line has few of its own, and two in a
+    row stood 9.6 s open) */
+ const BLINKBY = 0.9;
+ /* `ride`: the moment of the blink a big look carries (cast.mjs), after which none comes for a while; and where the looks to come are known (a film), one that would come of itself in the half second before a look comes with the look: people hold their blink for the turn (Goettker and Hayhoe, PNAS 2026: 38,000
+-   blinks of 81 people, fewest from half a second before a head turn, most in it) */
+-export function blinkAt(P, q, t, live = t, ride = null) {
++   blinks of 81 people, fewest from half a second before a head turn, most in it).
++   `shot`: NO SHOT OPENS ON SHUT EYES (25 Dec 2026, counted: of the finale's 271 shots with a face near enough to be read, 29 did). Since when this shot has stood, on the film's clock and on the wall's: a blink is not carried over a cut; one whose lids were still down as the cut came, or that would begin in the quarter of a second after it, comes three to seven tenths into the
++   shot instead (a fright's own stays where the fright is); null in play, and for whoever does not say */
++export function blinkAt(P, q, t, live = t, ride = null, shot = null) {
++  const from = (a, cut, fright) => shot === null || a >= cut + 0.25 ? a : a < cut - 0.22 ? -9 : fright && a >= cut ? a : cut + 0.30 + 0.40 * chance(Math.round(a * 30), P.seed + 7);
+   const gone = (a) => ride !== null && a > ride - 0.01 && a < ride + 1.2, wait = (a) => { if (q.known) for (const l of q.look) if (a > l.t - 0.5 && a < l.t + 0.05) return l.t + 0.05 - a; return 0; };
+-  let k = ride !== null ? lid(t - ride) : 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4 && !gone(b[0])) k = Math.max(k, lid(t - b[0], b[1])); }
++  let k = ride !== null && !(shot !== null && ride < shot[0]) ? lid(t - ride) : 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4 && !gone(b[0])) k = Math.max(k, lid(t - from(b[0], shot && shot[0], b[2]), b[1])); }
+   const n = Math.floor(live / P.blink), off = live - t;
+   /* (`apart`, 24 Dec 2026, R185 "overly twitchy": counted on build 177, her blinks came 21 to 25 a minute with a third of them under two seconds after the last, one in the taxi at 14.0 s and the next at 15.0: people's average over lively talk, and a flutter on a face that
+      should be still. Such a person's come one at a time: no two nearer than this, the ones between the lines at an even pace, three tenths early or late, about fourteen a minute, and never eight seconds without one) */
+-  if (P.apart > 0.42) { for (let i = n - 1; i <= n; i++) { const at = P.blink * (i + 0.35 + 0.3 * chance(i, P.seed)), a = at - off, w = wait(a); if (!gone(a + w) && !q.blink.some(b => Math.abs(b[0] - a) < P.apart)) k = Math.max(k, lid(live - at - w)); } return k; }
+-  for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY) || gone(a + wait(a))) continue; k = Math.max(k, lid(live - at - wait(a))); if (chance(i, P.seed + 31) < P.twice) k = Math.max(k, lid(live - at - 0.44)); } return k; }
++  if (P.apart > 0.42) { for (let i = n - 1; i <= n; i++) { const at = P.blink * (i + 0.35 + 0.3 * chance(i, P.seed)), a = at - off, w = wait(a); if (!gone(a + w) && !q.blink.some(b => Math.abs(b[0] - a) < P.apart)) k = Math.max(k, lid(live - from(at + w, shot && shot[1]))); } return k; }
++  for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY) || gone(a + wait(a))) continue; k = Math.max(k, lid(live - from(at + wait(a), shot && shot[1]))); if (chance(i, P.seed + 31) < P.twice) k = Math.max(k, lid(live - from(at + 0.44, shot && shot[1]))); } return k; }
+ 
+ /* whether they blink anywhere from `back` seconds ago to `on` seconds from now */
+-export function blinkNear(P, q, t, live, back, on) { for (let d = -back; d <= on; d += 0.05) if (blinkAt(P, q, t + d, live + d) > 0.3) return true; return false; }
++export function blinkNear(P, q, t, live, back, on, shot = null) { for (let d = -back; d <= on; d += 0.05) if (blinkAt(P, q, t + d, live + d, null, shot) > 0.3) return true; return false; }
+ 
+ /* the lids of someone taken over: a third of the way down over eyes that have rolled up (the eye-roll sign of a trance, Spiegel 1972: the white left showing between the iris gone up and a lid come half down), and trembling in short bouts, five or six small beats
+    a second (eyelid flutter as seizures and trances have it, 3 to 6 a second), never at rest for long; how far down is mine */
+@@ -223,7 +227,7 @@ export function face(P, q, t, env, out) {
+   gx += 0.30 * (wave(live / 7.3 + P.seed) - 0.5); gy += 0.18 * (wave(live / 5.1 + P.seed * 0.7) - 0.5); } if (taken > 0) { gx *= 1 - taken; gy += (EYE.y - gy) * taken; } const ex = Math.max(-1, Math.min(1, gx / EYE.x)), ey = Math.max(-1, Math.min(1, gy / EYE.y));
+   out[I.eyeLookOutLeft] = out[I.eyeLookInRight] = Math.max(0, ex); out[I.eyeLookInLeft] = out[I.eyeLookOutRight] = Math.max(0, -ex); out[I.eyeLookUpLeft] = out[I.eyeLookUpRight] = Math.max(0, ey); out[I.eyeLookDownLeft] = out[I.eyeLookDownRight] = Math.max(0, -ey);
+   let open = 1 - taken; for (const [a, b] of q.still) open *= 1 - window1(t, a, b, 0.2, 0.2);
+-  for (const [B, W, b] of [[I.eyeBlinkLeft, I.eyeWideLeft, blinkAt(P, q, t - 0.008, live - 0.008, ride)], [I.eyeBlinkRight, I.eyeWideRight, blinkAt(P, q, t, live, ride)]]) { const low = out[B] + (1 - out[B]) * (P.lids < 1 ? 0.24 * Math.max(0, -ey - 0.12) : 0.30 * Math.max(0, -ey)), v = low + (1 - low) * b * open; out[B] = v + (1 - v) * asleep; out[W] = Math.max(out[W], Math.min(P.hold > 0 ? P.hold : 1, out[W] + 0.07 * Math.max(0, ey))) * (1 - out[B]); }      // (the upper lid goes up with the eye as it comes down with it)
++  for (const [B, W, b] of [[I.eyeBlinkLeft, I.eyeWideLeft, blinkAt(P, q, t - 0.008, live - 0.008, ride, env.shot || null)], [I.eyeBlinkRight, I.eyeWideRight, blinkAt(P, q, t, live, ride, env.shot || null)]]) { const low = out[B] + (1 - out[B]) * (P.lids < 1 ? 0.24 * Math.max(0, -ey - 0.12) : 0.30 * Math.max(0, -ey)), v = low + (1 - low) * b * open; out[B] = v + (1 - v) * asleep; out[W] = Math.max(out[W], Math.min(P.hold > 0 ? P.hold : 1, out[W] + 0.07 * Math.max(0, ey))) * (1 - out[B]); }      // (the upper lid goes up with the eye as it comes down with it)
+   if (taken > 0) for (const [B, W, s] of [[I.eyeBlinkLeft, I.eyeWideLeft, 0], [I.eyeBlinkRight, I.eyeWideRight, 1]]) { const h = taken * hang(live - P.late[s]); out[B] = 1 - (1 - out[B]) * (1 - h); out[W] *= 1 - h; }
+   /* and where they came from: a face handed over (a film to play, play to a film) gives way over `secs` */
+   if (q.enter && t < q.enter.t + q.enter.secs) { const w = 1 - step((t - q.enter.t) / q.enter.secs); for (let i = 0; i < M; i++) out[i] += (q.enter.v[i] - out[i]) * w * (1 - VC[i]); }      // (never the lips of a voice that is speaking: half the first word of every line said in play was mumbled by it)
+diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
+index 2b0c1b6..d5c2547 100644
+--- a/src/faces/skin.mjs
++++ b/src/faces/skin.mjs
+@@ -71,7 +71,7 @@ export function fxHook(sh, X, { lids = false } = {}) {
+   rep('#include <common>', DECL(lids, X.area));                       // (a hook laid before this one put its own words after the same line: they now stand after these, and lidW with them)
+   /* (A SHUT LID IS LESS ROUND THAN THE BALL UNDER IT. Its paint is even, but the light on its own roundness made a pale bead of it in a dark ring: the lid's middle as bright as her cheek, the crease over it a third of that (ending C, second 144.8 to 149.7: asleep, her head down). On
+      the lid's own skin alone, by the lids' numbers, and only as far as the lid has come down, its roundness is turned seven tenths of the way to straight out of the face, by as much as is this person's (`uLdS`); open, nothing) */
+-  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * uLdS * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(objectNormal, vec3(0.0, 0.0, length(objectNormal)), 0.7 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
++  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * uLdS * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(objectNormal, vec3(0.0, 0.0, length(objectNormal)), 0.4 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
+   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
+ }
+ /* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
+diff --git a/src/faces/surface.mjs b/src/faces/surface.mjs
+index e069242..8717c95 100644
+--- a/src/faces/surface.mjs
++++ b/src/faces/surface.mjs
+@@ -65,9 +65,9 @@ uniform sampler2D uSkT; uniform vec4 uSkG, uSkE; uniform vec3 uSkX, uSkZ; unifor
+ vec3 skPale(vec3 c) { return mix(c, vec3(dot(c, vec3(0.30, 0.55, 0.15))), 0.80); }      /* (a shine is the lamp's own light, not the skin's: paler than what the skin gives back, or an orange lamp's comes out yellow) */
+ float skShine(vec3 n, vec3 v, vec3 l, float wet) { vec3 h = normalize(v + l); float nh = max(dot(n, h), 0.0), f = 0.028 + 0.972 * pow(1.0 - max(dot(v, h), 0.0), 5.0); return f * smoothstep(-0.05, 0.35, dot(n, l)) * (mix(0.85, 0.60, wet) * 2.6 * pow(nh, 13.0) + mix(0.15, 0.28, wet) * 8.5 * pow(nh, 60.0)); }`), '#include <emissivemap_fragment>', `{ vec3 sL = texture2D(uSkT, clamp(vSkP, vec2(0.002), vec2(0.998))).rgb; vec2 pX = dFdx(vSkP) * uSkG.xy, pY = dFdy(vSkP) * uSkG.xy; float far = 1.0 - smoothstep(0.62, 0.95, sqrt(max(dot(pX, pX), dot(pY, pY))));      /* (gone where a millimetre is less than about a pixel: nothing crawls at a distance) */
+   float wL = vSkW.x * far; vec2 gL = (sL.rg * 255.0 - 128.0) / 127.0 * 0.9 * wL; vec3 gV = (viewMatrix * vec4(uSkX * gL.x + uSkZ * gL.y, 0.0)).xyz; normal = normalize(normal - (gV - dot(gV, normal) * normal));
+-  diffuseColor.rgb *= (1.0 - 0.26 * sL.b * clamp(wL * 1.3, 0.0, 1.0) * vec3(1.04, 1.0, 0.94)) * exp(-vSkW.y * ${BL}); roughnessFactor = mix(roughnessFactor, 0.46, clamp(vSkW.z * uSkS, 0.0, 1.0));
++  diffuseColor.rgb *= (1.0 - 0.26 * sL.b * clamp(wL * 1.3, 0.0, 1.0) * vec3(1.04, 1.0, 0.94)) * exp(-vSkW.y * ${BL}); float skZ = ${lids ? 'mix(vSkW.z, 0.28, fcLidS)' : 'vSkW.z'}; roughnessFactor = mix(roughnessFactor, 0.46, clamp(skZ * uSkS, 0.0, 1.0));      /* (a lid over the eye shines as the skin round the eye does: the ball's own points have none) */
+   vec3 nS = inverseTransformDirection(normal, viewMatrix), vS = inverseTransformDirection(normalize(vViewPosition), viewMatrix);
+-${lights.map(([d, c]) => `  totalEmissiveRadiance += skPale(${c}) * (skShine(nS, vS, ${d}, vSkW.w) * vSkW.z * uSkS);`).join('\n')}
++${lights.map(([d, c]) => `  totalEmissiveRadiance += skPale(${c}) * (skShine(nS, vS, ${d}, vSkW.w) * skZ * uSkS);`).join('\n')}
+ ${lids ? `  if (uSkE.x + uSkE.y > 0.002) { vec2 qE = vLdO * uLdR.xy + uLdR.zw; vec4 dE = texture2D(uLdD, clamp(qE, vec2(0.002, 0.004), vec2(0.998, 0.996))); float inE = step(0.0, qE.x) * step(qE.x, 1.0) * step(0.0, qE.y) * step(qE.y, 1.0), vE = dE.r * 4.0 - 1.0, hE = max(dE.g * 0.016, 0.001) * uSkE.w, uE = dE.b, bE = 4.0 * uE * (1.0 - uE);
+     float dl = (1.0 - vE) * hE - uSkE.z * bE, du = vE * hE, endE = smoothstep(0.08, 0.22, uE) * smoothstep(0.08, 0.22, 1.0 - uE) * inE * smoothstep(3.0, 4.0, hE), openE = 1.0 - smoothstep(0.70, 0.96, uLdB), lu = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+     float inside = step(0.0, vE) * step(0.0, dl), white = smoothstep(0.10, 0.24, lu) * inside * smoothstep(0.03, 0.10, uE) * smoothstep(0.03, 0.10, 1.0 - uE), a = min(dl, 0.0) / 1.5, b = min(du, 0.0) / 1.6, rim = endE * (step(dl, 0.0) * step(-6.0, dl) * exp(-a * a) + 0.6 * step(du, 0.0) * step(-6.0, du) * exp(-b * b));
+diff --git a/src/main.js b/src/main.js
+index c40f12a..eaafbed 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -14718,7 +14718,7 @@ const CHCTX = {
+      asks fetches nothing and runs nothing of it */
+   faces: { ...FACES,
+     /* (R187, 24 Dec 2026) how far into this voice the EAR is now, in seconds: the sound's own clock since it began, less what the device takes to let it out; null where it is not sounding (over, never begun, the sound off) */
+-    cast: (T, K) => FACES.cast(T, { voiceAt: (name) => { if (!actx || muted) return null; for (let i = voiceLog.length - 1; i >= 0 && i > voiceLog.length - 9; i--) { const r = voiceLog[i]; if (r.name === name) return r.t1 === null ? actx.currentTime - r.t0 - Math.max(0, Math.min(0.35, +(actx.outputLatency || actx.baseLatency || 0))) : null; } return null; }, ...K }),
++    cast: (T, K) => FACES.cast(T, { px: (v) => { renderer.getDrawingBufferSize(v).multiplyScalar(0.5); }, voiceAt: (name) => { if (!actx || muted) return null; for (let i = voiceLog.length - 1; i >= 0 && i > voiceLog.length - 9; i--) { const r = voiceLog[i]; if (r.name === name) return r.t1 === null ? actx.currentTime - r.t0 - Math.max(0, Math.min(0.35, +(actx.outputLatency || actx.baseLatency || 0))) : null; } return null; }, ...K }),
+     load: (key) => { const go = (n) => assetBytes(key).then(b => FACES.book(JSON.parse(new TextDecoder().decode(b)))).catch(e => { if (n < 3) return new Promise(r => setTimeout(r, 900 * n)).then(() => go(n + 1)); console.error('[faces] ' + key + ': ' + ((e && e.message) || e)); throw e; }); return go(1); } },
+   cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
+   getState: () => state,           // `state` is declared below; read at call time
+diff --git a/tools/face/facecheck.py b/tools/face/facecheck.py
+index c81df1c..fa5e211 100644
+--- a/tools/face/facecheck.py
++++ b/tools/face/facecheck.py
+@@ -51,10 +51,11 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
+     # -- the face straight on, wide: the cheek, the skin over and under the eyes, the brows' heads, the nostrils
+     Cw = np.array([mx, G['E'][0]['C'][1] * 0.5 + G['E'][1]['C'][1] * 0.5 - 0.012, G['E'][0]['C'][2]]); Kw = 6; im, info = h.draw({}, 0, Cw, 52, Kw, asp=0.72, mode='paint', ss=1, lash=False); L = lum(h.bare); H, W = L.shape; px = lambda x, y: (int(round(H / 2 - (y - Cw[1]) * 1000 * Kw)), int(round(W / 2 + (x - Cw[0]) * 1000 * Kw))); bx = lambda x, y, r=1.5: (lambda j, i, q: med(L[max(j - q, 0):j + q + 1, max(i - q, 0):i + q + 1]))(*px(x, y), int(r * Kw))
+     ck = med([bx(E['C'][0] - E['sg'] * d, E['C'][1] - y, 4) for E in G['E'] for d, y in ((0, .028), (.006, .033), (-.004, .034))]); say['cheek'] = round(ck, 3)
+-    shp = V[(0, 0.0, 0)]['bare'].shape[:2]; hs, ws, dep, bul, fro, step = [], [], [], [], [], []; root = {b: [] for b in ST}; wav = {b: [] for b in ST}; lift = {b: [] for b in ST}; reach = []; dots = dark = 0.0; lidc, rough, white, cov, cov45 = [], [], [], [], []
++    shp = V[(0, 0.0, 0)]['bare'].shape[:2]; hs, ws, dep, bul, fro, step = [], [], [], [], [], []; root = {b: [] for b in ST}; wav = {b: [] for b in ST}; lift = {b: [] for b in ST}; reach = []; dots = dark = 0.0; lidc, lidr, rough, white, cov, cov45 = [], [], [], [], [], []
+     for e, E in enumerate(G['E']):
+         x_, y_ = np.meshgrid((np.arange(shp[1]) + 0.5 - shp[1] / 2) / KF, (shp[0] / 2 - np.arange(shp[0]) - 0.5) / KF); lidb = (np.abs(x_) < 8) & (y_ > -3.0) & (y_ < 2.5)
+         S = V[(e, 1.0, 0)]['shape'].astype(np.float32).mean(2); hp = S - ndi.gaussian_filter(S, 1.0 * KF); rough.append(float(hp[lidb].std())); Lc = lum(V[(e, 1.0, 0)]['bare'].astype(np.float32)); lidc.append(med(Lc[lidb]) / ck)
++        sk_ = (np.abs(x_) < 6) & (y_ > 7.0) & (y_ < 9.5); q_ = [np.median(lin(V[(e, 1.0, 0)]['bare'].astype(np.float32))[k_], 0) for k_ in (lidb, sk_)]; lidr.append(float((q_[0][0] / q_[0][1]) / (q_[1][0] / q_[1][1])))      # (how much redder the shut lid's middle is than the skin right over it: its paint is drawn from the eye's own rim, which is redder than an eyelid)
+         if not h.lids: continue
+         v, t, u, ok, X, Y = grids(h, E, shp); Z = V[(e, 0.0, 0)]['Z']; mid = np.abs(x_) < 0.5; k = mid & (v > 0.1) & (v < 0.9); a = np.polyfit(v[k], y_[k], 1); hs.append(abs(a[0])); k = (v > 0.3) & (v < 0.7) & (u > 0.08) & (u < 0.92); a = np.polyfit(u[k], x_[k], 1); ws.append(abs(a[0])); o = (v > 0.08) & (v < 0.92) & (u > 0.08) & (u < 0.92); front = float(np.percentile(Z[o], 99.7))
+         kc = (np.abs(u - 0.985) < 0.02) & (v > 0.2) & (v < 0.8); dep.append(front - med(Z[kc])); zt, zb = med(Z[mid & (np.abs(v - 0.06) < 0.03)]), med(Z[mid & (np.abs(v - 0.94) < 0.03)]); kk = mid & (v > 0.1) & (v < 0.9); bul.append(float(np.percentile(Z[kk] - (zt * (1 - v[kk]) + zb * v[kk]), 97))); lo = ok & (v > 1.04) & (v < 1.6) & (np.abs(u - 0.5) < 0.3); fro.append(front - float(np.percentile(Z[lo], 98)))
+@@ -78,7 +79,7 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
+         else: btw.append(float('nan'))      # (a brow whose head cannot be found, one solid line across the face, read -9 mm and 0.0: perfect twice, his own complaint of R179. What is not found is refused)
+     R['between'] = float(np.max(btw)); say['between'] = ' and '.join('%.2f' % b for b in btw)
+     jn = px(mx, G['E'][0]['C'][1] - 0.02)[0]; ZZ = info['Z']; q = (slice(jn, min(jn + int(0.036 * 1000 * Kw), H)), slice(W // 2 - 14 * Kw, W // 2 + 14 * Kw)); tip = np.unravel_index(int(np.argmax(ZZ[q])), ZZ[q].shape)[0] + jn; jt, it = np.unravel_index(int(np.argmax(ZZ[q])), ZZ[q].shape); ns = nostrils(h, np.array([mx, Cw[1] + (H / 2 - tip) / Kw / 1000, Cw[2] + ZZ[tip, it + W // 2 - 14 * Kw] / 1000]), ck); R['nostril'] = float(np.max(ns)); say['nostril'] = '%.2f and %.2f' % tuple(ns)
+-    R['over_eyes'], R['under_eyes'], R['brow_gap'] = min(ov), min(un), float(np.mean(gap)); say['brow_gap'] = ' and '.join('%.1f' % g for g in gap); R['lid_tone'] = min(lidc); R['lid_tone_high'] = max(lidc); R['lid_rough'] = max(rough) * 100
++    R['over_eyes'], R['under_eyes'], R['brow_gap'] = min(ov), min(un), float(np.mean(gap)); say['brow_gap'] = ' and '.join('%.1f' % g for g in gap); R['lid_tone'] = min(lidc); R['lid_tone_high'] = max(lidc); R['lid_rough'] = max(rough) * 100; R['lid_red'] = max(lidr); say['lid_red'] = ' and '.join('%.2f' % q for q in lidr)
+     if hs:
+         R['lash_even'] = max(max(q) for q in wav.values()); say['lash_even'] = 'at each state: ' + ' '.join('%.2f' % max(wav[b]) for b in ST)
+         R.update(eye_high=min(hs), eyes_alike=abs(hs[0] - hs[1]), eye_wide=min(ws), eyes_alike_wide=abs(ws[0] - ws[1]), depth=min(dep), depth_most=max(dep), ball=min(bul), foremost=min(fro), hood=max(step), lash_root=max(float(np.percentile(root[b], 95)) for b in ST), lash_sunk=max(-float(np.percentile(lift[b], 5)) for b in ST), lash_off=max(float(np.percentile(lift[b], 95)) for b in ST), lash_kept=min(min(c) / max(c[0], 1e-6) for c in cov + cov45), lash_much=min(c[0] for c in cov), lash_reach=max(reach), dots=dots, outline=dark, white=max(white)); say['eye_high'] = ' and '.join('%.1f' % q for q in hs); say['eye_wide'] = ' and '.join('%.1f' % q for q in ws); say['depth'] = ' and '.join('%.1f' % q for q in dep); say['lash_root'] = 'at each state: ' + ' '.join('%.2f' % np.percentile(root[b], 95) for b in ST); say['lash_kept'] = 'as it closes: ' + ' '.join('%.2f' % (c / max(cov[0][0], 1e-6)) for c in cov[0])
+diff --git a/tools/face/facecode.py b/tools/face/facecode.py
+index a40e093..c1400bd 100644
+--- a/tools/face/facecode.py
++++ b/tools/face/facecode.py
+@@ -2,6 +2,8 @@
+ import sys, os, re, json, glob
+ src = sys.argv[1]; S = json.load(open(sys.argv[2]))['moving']; J = '\n'.join(open(f, encoding='utf-8').read() for f in (sorted(glob.glob(src + '/*.js')) if os.path.isdir(src) else [src])); bare = re.sub(r'/\*.*?\*/', '', J, flags=re.S); bare = re.sub(r'(^|[\s;{}])//[^\n]*', r'\1', bare); num = lambda p: (lambda m: float(m.group(1)) if m else None)(re.search(p, bare)); rows = []
+ def row(what, ok, got): rows.append(bool(ok)); print('%s %s: %s' % ('  ok ' if ok else ' BAD ', what, got))
++# (25 Dec 2026) a chapter that lights its people by a shade traced a point (with the eyes open: the eye's points lie in the crevice under the lid) lays a lid's own shade where there is lid now: without it a dark line stood round every shut eye
++if 'vSky' in bare: row('a shade traced with the eyes open gives way to a lid', 'FC_LIDS' in bare and 'fcLidS' in bare and 'fcShut' in bare, 'yes' if 'fcLidS' in bare else 'the shade traced for the open eye is laid on the shut lid')
+ # (R170, 24 Dec 2026) a chapter whose faces are the expression engine's (src/faces, handed over as ctx.faces) holds only its own half: how a face is laid on its bodies, where the eyes go. The blink and the voice's lips are the engine's,
+ # read there, held to the same limits
+ ENG = 'ctx.faces' in bare; EJ = re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/faces/mix.mjs'), encoding='utf-8').read(), flags=re.S) if ENG else ''
+@@ -21,7 +23,7 @@ row('and then they hold it in the room while the head moves under them', 'G.x =
+ one = [q for q in re.findall(r'v\[FM\.lookX\]\s*=([^;]{0,60})', bare)]; one = re.findall(r'(?<!function )eyesGo\(', bare) if ENG else one; row('one place lays them', len(one) == 1, '%d' % len(one)); row('no random darts', 'dartAt' not in bare and not re.search(r'look[XY][^;\n]{0,80}(hash1|Math\.random)', bare), 'none' if 'dartAt' not in bare else 'dartAt is here')
+ m = re.search(r'a = ([\d.]+) \* \(v\[8\] \|\| 0\)', bare); row('the point of light goes half as far as the iris', m and abs(float(m.group(1)) - S['glint_share_of_the_look']) < 0.01, m.group(1) if m else 'not read')
+ v = num(r'FACEFAR = ([\d.]+)'); row('the full face is drawn within %g m of the lens' % S['full_face_within_m'], v and v >= S['full_face_within_m'], '%s m' % v)
+-row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC * fFl' in bare, 'yes' if '0.0 * uFlRC * fFl' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
++row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC *' in bare, 'yes' if '0.0 * uFlRC *' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
+ i = J.find('LIP55'); a = J.find('{', i) if i >= 0 else -1
+ if a >= 0:
+     t = re.findall(r"""['"]?([A-Za-z0-9_]+)['"]?\s*:\s*['"]([0-9a-f]+)['"]""", J[a:J.find('}', a)]); fast = 0; who = ''
+diff --git a/tools/face/faceprove.py b/tools/face/faceprove.py
+index 0b79587..655a9e8 100644
+--- a/tools/face/faceprove.py
++++ b/tools/face/faceprove.py
+@@ -49,6 +49,7 @@ def plant(name, h):
+     elif name == 'a black outline on the closing lid': s8[rows(120, 132), :, :3] *= 0.35
+     elif name == 'a shut lid as dark as a bruise': s8[:320, :, :3] *= 0.70
+     elif name == 'a shut lid like a pale patch': s8[:320, :, :3] = np.clip(s8[:320, :, :3] * 1.45, 0, 255)
++    elif name == 'a shut lid pinker than the skin over it': k = (d8[((np.arange(320) + .5) / 320 * d8.shape[0]).astype(int)][:, ((np.arange(s8.shape[1]) + .5) / s8.shape[1] * d8.shape[1]).astype(int), 0] * 4 - 1) > 0; s8[:320, :, :3][k] *= np.array([1.02, 0.955, 0.93], np.float32)      # (the lid alone: the sheet paints the skin over it as well)
+     elif name == 'a crumpled lid':
+         from scipy.ndimage import gaussian_filter; g = gaussian_filter(rs.randn(400, 400), 3.0); g /= np.abs(g).max();
+         for e in (0, 1): x, y = rel(h, e); i = np.clip((x * 5 + 200).astype(int), 0, 399); j = np.clip((y * 5 + 200).astype(int), 0, 399); near_ = (np.abs(x) < 14) & (np.abs(y) < 9); n = np.stack([g[j, np.clip(i + 2, 0, 399)] - g[j, np.clip(i - 2, 0, 399)], g[np.clip(j + 2, 0, 399), i] - g[np.clip(j - 2, 0, 399), i], 0 * x], 1); f['mn'] = f['mn'] + n * near_[:, None] * 0.5
+@@ -67,7 +68,7 @@ def plant(name, h):
+     else: raise SystemExit('no such fault: ' + name)
+     h.P8 = np.clip(s8, 0, 255).astype(np.uint8); h.D8 = np.clip(d8 * 255 + .5, 0, 255).astype(np.uint8); return h
+ FAULTS = [('two shapes changed places', 'shapes'), ('a shape missing on the lashes', 'shapes'), ('lashes painted on the lid as well', 'two_sets'), ('eyes a fifth lower', 'eye_high'), ('one eye lower than the other', 'eyes_alike'), ('eyes narrower', 'eye_wide'), ('an eye flat on the face', 'ball'), ('an eye sunk behind its lids', 'foremost'), ('a fold that hangs like a peak', 'hood'), ('a hole in the lid', 'inside hole'), ('lashes two millimetres too high', 'lash_root'), ('a lash line in waves as the eye shuts', 'lash_even'), ('lashes standing off the skin', 'lash_off'), ('lashes sunk in the skin', 'lash_sunk'), ('lashes gone half way through the blink', 'lash_kept lash_sunk'), ('hardly any lashes', 'lash_much'), ('lashes cut off short of the corner', 'lash_reach'), ('blue lashes', 'lash_brown'), ('pale lashes', 'lash_dark'),
+-          ('a dotted line on the closing lid', 'dots'), ('a black outline on the closing lid', 'outline'), ('a shut lid as dark as a bruise', 'lid_tone'), ('a shut lid like a pale patch', 'lid_tone_high'), ('a crumpled lid', 'lid_rough'), ('eyes that look punched', 'over_eyes'), ('dark under the eyes', 'under_eyes'), ('a brown crack on the white', 'white'), ('a nostril painted as skin', 'nostril'), ('brows that end far out', 'brow_gap'), ('teeth showing with the mouth shut', 'mouth_shut'), ('teeth like a white line', 'teeth'), ('no lining behind the lips', 'mouth_hole'), ('two brows that read as one', 'between'), ('one solid brow across the face', 'between brow_gap'), ('a face cracked where two points stand as one', 'pinholes'), ('the two lips sewn together', 'threads'), ("the face's rim moving off the body", 'seam')]
++          ('a dotted line on the closing lid', 'dots'), ('a black outline on the closing lid', 'outline'), ('a shut lid as dark as a bruise', 'lid_tone'), ('a shut lid like a pale patch', 'lid_tone_high'), ('a shut lid pinker than the skin over it', 'lid_red'), ('a crumpled lid', 'lid_rough'), ('eyes that look punched', 'over_eyes'), ('dark under the eyes', 'under_eyes'), ('a brown crack on the white', 'white'), ('a nostril painted as skin', 'nostril'), ('brows that end far out', 'brow_gap'), ('teeth showing with the mouth shut', 'mouth_shut'), ('teeth like a white line', 'teeth'), ('no lining behind the lips', 'mouth_hole'), ('two brows that read as one', 'between'), ('one solid brow across the face', 'between brow_gap'), ('a face cracked where two points stand as one', 'pinholes'), ('the two lips sewn together', 'threads'), ("the face's rim moving off the body", 'seam')]
+ sides = {'a hole in the lid'}; lips = {'no lining behind the lips', 'teeth showing with the mouth shut'}; caught = 0; n = 0; R0 = None
+ for name, want in FAULTS:
+     if ONLY and not any(o in name for o in ONLY): continue
+diff --git a/tools/face/lidatlas.py b/tools/face/lidatlas.py
+index 2ff2590..391be97 100644
+--- a/tools/face/lidatlas.py
++++ b/tools/face/lidatlas.py
+@@ -147,17 +147,17 @@ def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line
+     v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; on = float(b > 0.004)
+     t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]
+     r0 = 1 + (sh_(np.maximum(-v, 0) * hm) - 1) * near; r1 = (1 + (sh_((b - v) * hm * (1 + b)) - 1) * near) ** (1 - 0.45 * b)          # (the shade the sheet has at this place, taken off; and the shade the lid's edge, come down, has there: at b 0 the same number)
+-    wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); tn = (t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)) * wc + smo((b - 0.62) / 0.38) * (1 - wc)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
+-    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev * (wc + (1 - wc) * smo((b - 0.80) / 0.20)))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
++    wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); tn = (t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)) * wc + smo((b - 0.30) / 0.45) * (1 - wc)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
++    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev * (wc + (1 - wc) * smo((b - 0.40) / 0.35)))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
+     over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
+     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
+     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
+     wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
+     sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; out = out * (1 - (sh * inl)[..., None])
+     # a shut eye's line, fold and colour (24 Dec 2026, lids.mjs SHUTGLSL, term for term; the game lays them on light, this on the paint as it is stored: so each share to the power of 1 / 2.2)
+-    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v - 0.25) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
+-    out = out * (1 + (np.array([0.97, 0.90, 0.88], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
+-    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.17 * np.exp(-(fo * fo) / 5.0e-7) + 0.07 * np.exp(-np.maximum(-fo, 0) / 0.0016) * (fo <= 0))) ** (1 / 2.2))[..., None]
++    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v + 0.10) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
++    out = out * (1 + (np.array([0.92, 0.925, 0.91], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
++    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.13 * np.exp(-(fo * fo) / 7.0e-7) + 0.05 * np.exp(-np.maximum(-fo, 0) / 0.0022) * (fo <= 0))) ** (1 / 2.2))[..., None]
+     return out * (1 + (np.array([0.24, 0.18, 0.17], np.float32) - 1) * (0.82 * ln)[..., None]) ** (1 / 2.2)
+ if __name__ == '__main__':
+     D = dict(np.load(sys.argv[1], allow_pickle=True)); T = np.asarray(Image.open(sys.argv[2]).convert('RGB'), np.float32) / 255; S = build(D, T); P8, D8 = sheets(S)
+diff --git a/tools/face/pass.json b/tools/face/pass.json
+index e9dbbf5..8fcc850 100644
+--- a/tools/face/pass.json
++++ b/tools/face/pass.json
+@@ -883,7 +883,7 @@
+  },
+  "451abaa831b2263de4610a9c6abd62d1d1b68d431ddbbe609b42cc3330faa316": {
+   "file": "p55cherylh.glb",
+-  "on": "2026-12-24",
++  "on": "2026-12-25",
+   "read": {
+    "shapes": 0,
+    "sheets": 0,
+@@ -899,9 +899,10 @@
+    "over_eyes": 0.776,
+    "under_eyes": 0.766,
+    "brow_gap": -3.182,
+-   "lid_tone": 0.728,
+-   "lid_tone_high": 0.752,
++   "lid_tone": 0.671,
++   "lid_tone_high": 0.694,
+    "lid_rough": 1.877,
++   "lid_red": 1.013,
+    "lash_even": 0.363,
+    "eye_high": 9.459,
+    "eyes_alike": 0.201,
+@@ -930,7 +931,7 @@
+  },
+  "146f0544906a58fc3688ceb0ec0343a3c887a436c66ce01c11ebba86e1032212": {
+   "file": "p55zavh.glb",
+-  "on": "2026-12-24",
++  "on": "2026-12-25",
+   "read": {
+    "shapes": 0,
+    "sheets": 0,
+@@ -946,9 +947,10 @@
+    "over_eyes": 0.634,
+    "under_eyes": 0.803,
+    "brow_gap": -3.417,
+-   "lid_tone": 0.686,
+-   "lid_tone_high": 0.757,
++   "lid_tone": 0.632,
++   "lid_tone_high": 0.699,
+    "lid_rough": 0.393,
++   "lid_red": 1.036,
+    "lash_even": 0.252,
+    "eye_high": 9.173,
+    "eyes_alike": 0.051,
+@@ -993,9 +995,10 @@
+    "over_eyes": 0.645,
+    "under_eyes": 0.725,
+    "brow_gap": -4.036,
+-   "lid_tone": 0.662,
+-   "lid_tone_high": 0.688,
++   "lid_tone": 0.693,
++   "lid_tone_high": 0.709,
+    "lid_rough": 0.42,
++   "lid_red": 1.033,
+    "lash_even": 0.31,
+    "eye_high": 8.481,
+    "eyes_alike": 0.536,
+diff --git a/tools/face/standard.json b/tools/face/standard.json
+index 5fdaa41..ead5a16 100644
+--- a/tools/face/standard.json
++++ b/tools/face/standard.json
+@@ -272,6 +272,7 @@
+    "most": 1.2,
+    "from": "a pale patch"
+   },
++  "lid_red": {"what": "the shut lid redder than the skin right over it", "unit": "times", "most": 1.07, "from": "25 Dec 2026, a judge of her asleep: pale ovals laid on the eyes, pinker than the skin round them"},
+   "lid_rough": {
+    "what": "the shut lid's shape, crumpled",
+    "unit": "of 100",
+@@ -371,7 +372,7 @@
+   "glint_share_of_the_look": 0.5,
+   "full_face_within_m": 7.0,
+   "lips_most_a_second": 12.2,
+-  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open again in 0.2 and the rest slowly by 0.52; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: one place lays them, no look nobody asked for, never past the mark, set at once only on a cut or a seek, NO random darts, ever; HOW they go: since build 178, for R186 and R197 (`extremely rigid and stiff looking`, `barely animation at all`): the wait of 0.3 s and the slow spring of build 169 brought them to the thing a second after they were asked, behind the head; now they go the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, and then hold the thing in the room while the head comes round (docs/research/V34.0-HIGGSFIELD-FACES.md section 6); full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
++  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open 0.08 later and then a slow last third; ours since 25 Dec 2026, held against them picture by picture: down in 0.075, shut a thirtieth, two thirds open again in 0.18, the rest by 0.40; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: one place lays them, no look nobody asked for, never past the mark, set at once only on a cut or a seek, NO random darts, ever; HOW they go: since build 178, for R186 and R197 (`extremely rigid and stiff looking`, `barely animation at all`): the wait of 0.3 s and the slow spring of build 169 brought them to the thing a second after they were asked, behind the head; now they go the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, and then hold the thing in the room while the head comes round (docs/research/V34.0-HIGGSFIELD-FACES.md section 6); full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
+   "gaze_deg_a_second_most": 110,
+   "gaze_go_s": 0.12,
+   "gaze_go_s_a_degree": 0.014,

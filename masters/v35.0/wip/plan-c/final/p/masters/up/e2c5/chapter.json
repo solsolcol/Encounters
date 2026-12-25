@@ -1,0 +1,26 @@
+{
+ "key": "e2c5",
+ "out": "src/chapters/e2/e2c5.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "world.js",
+  "cast.js",
+  "play.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = { n5hi: 3.16, e5hi: 1.80, n5ord: 3.40, e5ord: 3.32, e5turn: 4.83,",
+  "world.js": "  function build(ctx) {",
+  "cast.js": "    /* ------------------------------------------------------------- the cast */",
+  "play.js": "    /* ----------------------------------------------------------- the pile",
+  "world_paint.js": "  /* ------------------------------------------------------------- textures */",
+  "films.js": "  /* ------------------------------------------------------------- the film",
+  "endings.js": "  /* ------------------------------------------------------------ the scenes",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c5 = Object.assign(DATA, {"
+ }
+}

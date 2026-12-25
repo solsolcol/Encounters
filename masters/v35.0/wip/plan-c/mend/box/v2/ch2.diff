@@ -1,0 +1,125 @@
+--- a/ch2.js
++++ b/ch2.js
+@@ -189,6 +189,9 @@
+     const floorTex = makeTerrazzo(cnv);
+     const matFloor = new THREE.MeshStandardMaterial({
+       map: floorTex, roughness: 0.62, metalness: 0.02 });
++    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
++       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
++    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
+ 
+     const matWood = new THREE.MeshStandardMaterial({ color: 0x53381f, roughness: 0.72, metalness: 0.03 });
+     const matWoodDark = new THREE.MeshStandardMaterial({ color: 0x2e1f13, roughness: 0.8, metalness: 0.03 });
+@@ -206,7 +209,7 @@
+     scene.add(world);
+ 
+     /* ---------------------------------------------------------- the shell */
+-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(R.x * 2, R.z * 2), matFloor);
++    const floor = new THREE.Mesh(laid(R.x * 2, R.z * 2), matFloor);
+     floor.rotation.x = -Math.PI / 2;
+     floor.receiveShadow = true;
+     world.add(floor);
+@@ -640,7 +643,7 @@
+     const hz1 = HALL.z1;                        // the inner face of its far wall
+     const hallW = HALL.x1 - HALL.x0, hallMidX = (HALL.x0 + HALL.x1) / 2;
+ 
+-    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(hallW, HALL.d + 0.1), matFloor);
++    const hallFloor = new THREE.Mesh(laid(hallW, HALL.d + 0.1), matFloor);
+     hallFloor.rotation.x = -Math.PI / 2;
+     hallFloor.position.set(hallMidX, 0.004, (hz0 + hz1) / 2);
+     hallFloor.receiveShadow = true;
+@@ -1136,11 +1139,13 @@
+     let fanSpeed = 1;                 // scenes slow it and stop it
+     let noteStorm = 1;                // the contract's name for "how much air"
+ 
+-    const _m4 = new THREE.Matrix4();
++    const _m4 = new THREE.Matrix4(), mumShade = { x: 99, z: 99 };      // (where her shadow was last drawn)
+     function updateNotes(dt, t) {
+       // the mother's idle, while she is on screen — a mixer is cheap, but a
+       // mixer for somebody behind a shut door is still work for nothing
+       if (mumMixer && mother.visible) mumMixer.update(dt);
++      /* (v35.0) A SHADOW GOES WITH WHOEVER CASTS IT: the maps are drawn on demand (v15.0), and nobody asked as she walked. While she is on the move, comes or goes, they are drawn again; a phone draws none */
++      if (!LOW) { const x = mother.visible ? mother.position.x : 99, z = mother.visible ? mother.position.z : 99; if (Math.abs(x - mumShade.x) + Math.abs(z - mumShade.z) > 0.02) { mumShade.x = x; mumShade.z = z; redoShadows(); } }
+       /* v4.8, the talking beat: the file ships one clip — a standing idle,
+          no talk, no walk — so when she speaks the HEAD carries it: small
+          nods laid on top of the idle after every mixer step. */
+@@ -1604,10 +1609,10 @@
+ 
+   // Terrazzo: the speckled floor every flat of this age has.
+   function makeTerrazzo(cnv) {
+-    const s = 256, [c, ctx] = cnv(s);
++    const s = 512, [c, ctx] = cnv(s);
+     ctx.fillStyle = '#6f7178'; ctx.fillRect(0, 0, s, s);
+     const chips = ['#9aa0a6', '#c9c4bb', '#4e5157', '#b8ada0', '#7d8a94'];
+-    for (let i = 0; i < 900; i++) {
++    for (let i = 0; i < 3600; i++) {
+       ctx.fillStyle = chips[(Math.random() * chips.length) | 0];
+       ctx.globalAlpha = 0.5 + Math.random() * 0.5;
+       const r = 1 + Math.random() * 3.4;
+@@ -1662,6 +1667,9 @@
+      reason skipping and seeking work at all (see LEARNINGS).
+ 
+      Where the camera lives in this room, in one place, so five scenes agree:  */
++  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
++     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
++  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
+   const EYE = 1.62;                              // standing
+   /* v5.17: 0.60, not the 0.72 the primitive bed wanted. Chad's bed is a low
+      one — measured, its pillow tops out at 0.52 where the box bed's was at
+@@ -1781,6 +1789,14 @@
+      The worst answer, and the bravest, which is the teaching. He takes the
+      edge of the mattress and puts his face over the slot, and the slot has
+      been waiting for exactly that.                                        */
++  /* (v35.0) His own hand comes down, out of the picture, as he stops walking. It is the hand that swings in play: a scene that gave it nothing to do left it standing in the lens, one
++     still thing, to the end, over whoever was speaking. (Its place is given back unseen; the engine gives its switch back when the scene is over.) */
++  function handDown(api, t0, t1) {
++    const { tr, step, smoothK, armR } = api, y = armR.position.y;
++    tr(t0, t1, k => { armR.position.y = y - 0.42 * k; }, smoothK);
++    step(t1, () => { armR.visible = false; });
++    tr(t1 + 0.05, t1 + 0.1, k => { armR.position.y = y - 0.42 * (1 - k); });
++  }
+   function scLook(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             stage, camera, ghost, ghostOpacity, ghostLight,
+@@ -1818,6 +1834,9 @@
+     camTo(4.0, 5.2, { x: P.x - 0.52, y: 1.02, z: P.z - 0.06 },
+                     { x: P.x + 0.34, y: 1.50, z: P.z + 0.55 }, rawK);
+     pitchTo(4.0, 5.2, -0.86, -0.14, rawK);
++    /* (v35.0) on a phone his eyes stay on her as he goes: the look that did not turn left her half outside the edge for the whole of the scare */
++    const N = narrowOf(api), Y_SLOT = faceFrom(P.x, P.z, GAPW.x, GAPW.z);
++    if (N) yawTo(4.0, 5.2, Y_SLOT, Y_SLOT + (faceFrom(P.x + 0.34, P.z + 0.55, stage.GAP.x - 0.03, stage.BED.z - 0.05) - Y_SLOT) * 0.8 * N, rawK);
+     tr(4.0, 6.2, k => { camera.rotation.z = 0.16 * Math.sin(k * Math.PI * 1.5); }, rawK);
+     tr(4.0, 6.4, k => { stage.noteStorm = 1 + 5 * Math.sin(Math.PI * k); }, rawK);
+     sfx(4.6, 'scream');
+@@ -1852,6 +1871,7 @@
+     const IN = { x: 1.10, z: 1.94 };
+     const BACKOUT = { x: 1.42, z: 3.04 };        // clear of the closing leaf
+     const mumAt = (x, z) => { mum.position.x = x; mum.position.z = z; };
++    handDown(api, 0.1, 0.9);
+ 
+     camTo(0, 0.9, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, P);
+     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
+@@ -2002,6 +2022,7 @@
+     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
+     pitchTo(0, 0.9, s.pitchX, -0.06);
+     step(0, () => { ghostOpacity(0); });
++    handDown(api, 0.1, 0.9);
+ 
+     sfx(0.9, 'breath', 0.55);
+ 
+@@ -2046,11 +2067,13 @@
+      on the fan, and time passes, and nothing is resolved — and beside his
+      head the mattress takes someone's weight.                            */
+   function scStill(c, s, api) {
+-    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, rawK, smoothK,
++    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             stage, camera, ghost, ghostOpacity, ghostLight, armR } = api;
+ 
+     camTo(0, 1.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, PILLOW, smoothK);
+-    yawTo(0, 1.4, s.yawRot, 0, smoothK);
++    /* (v35.0) UP AT THE FAN, which is what he counts ("You lie still and count the fan going round"): it hangs over the room's middle, toward his feet, and looked
++       at with his face to the window it was behind the top of the picture for the whole scene: twelve seconds of bare dark ceiling. He turns as he lies down. */
++    yawTo(0, 2.3, s.yawRot, faceFrom(PILLOW.x, PILLOW.z, 0, -0.20), smoothK);
+     pitchTo(0, 1.4, s.pitchX, 0.95, smoothK);     // flat on his back
+     step(0, () => { ghostOpacity(0); armR.visible = false; });
+     sfx(0.6, 'bedcreak', 0.6);

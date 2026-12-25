@@ -65,3 +65,4 @@ Held frames (gait.mjs clipOf) and the guard (index.mjs fail, whole) are in and p
 - ASKED 25075122-PLANA (GitHub, p10: 9 chapters x 2 screens over five/all6.diff); here loc/fc/e65.run runs the phone of all nine. 25074436-PLANAfx: fixturetest with the two proofs (library before ed65).
 - judge-e3c1 (six pairs) READY + key; out/e3c1-seat.diff.
 - NEXT: when green: new pictures: PATCH=five/all6.diff five/askpics.sh new (moments.txt; add e2c2 endA 14.4-16.4, 18.2-19.6), old are home (25071001-PLANAold, 25-ish e2c2 old missing); pairs with pairs3.py; one message to MAIN with all.
+- 08:10 PUT AWAY at Chad's word (R260): ../HANDOVER.md, ../handover/ (seven patches over dd1c8c5d, rows, tools).

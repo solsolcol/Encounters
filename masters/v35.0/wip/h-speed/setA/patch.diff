@@ -1,0 +1,450 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -1340,7 +1340,7 @@
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1717,6 +1717,7 @@
+    lands where that save is. Asked again each time the page is shown; a context given back in time ends it */
+ const CTX_GIVEUP = 12000;
+ let ctxGuardT = 0;
++let treeTurn = 0;                          // v34.0: how many times anything has been hung on anything or taken down (below, with the matrices): the soft focus's list asks it
+ function ctxGuard() {
+   if (ctxGuardT || !OPT.ctxRestore) return;
+   ctxGuardT = setTimeout(function check() {
+@@ -1805,6 +1806,8 @@
+     t[7] = s.x; t[8] = s.y; t[9] = s.z;
+     this.__mzPa = this.parent;
+   };
++  /* v34.0 (24 Dec 2026, H-SPEED): how many times anything has been hung on something or taken down, anywhere: who keeps a list of the scene's things asks this number, and goes through the whole scene (4,700 things in the finale) only when it has changed */
++  for (const k of ['add', 'remove', 'attach']) { const f = O[k]; O[k] = function () { treeTurn++; return f.apply(this, arguments); }; }
+   const stale = (o, pa) => pa !== null && pa.__mzW !== o.__mzPW;
+   const compute = (o, pa) => {
+     if (o.matrixWorldAutoUpdate === true) {
+@@ -3078,7 +3081,7 @@
+    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
+    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
+ const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
+-                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
++                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
+ const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
+ function kitFocus(o, opts = {}) {
+   gradeSync();
+@@ -3113,7 +3116,7 @@
+      read as a depth that stands nowhere) */
+   if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); focus.w = w; focus.h = h; }
+   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+-  let n = 0; scene.traverse(() => { n++; });
++  let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
+   if (!focus.hide || focus.hideN !== n) {
+     focus.hide = []; focus.hideN = n;
+     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
+@@ -3129,15 +3132,16 @@
+   if (lod) { try { stage.depthLod(true); focus.lod++; } catch (err) { console.warn('depthLod', err); } }
+   const was = [];
+   for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
+-  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
+-  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
++  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
++  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
++  const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
+   try {
+     renderer.setScissorTest(false);
+     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+     renderer.render(scene, camera);
+   } finally {
+-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
+-    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
++    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
++    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
+     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+     if (lod) { try { stage.depthLod(false); } catch (err) { console.warn('depthLod', err); } }
+   }
+@@ -25837,6 +25841,8 @@
+   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
+   const band = !visGo && letterbox && document.body.classList.contains('cine');
+   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
++  /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
++  if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
+   try {
+   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
+   if (visGo) {
+@@ -25884,7 +25890,7 @@
+   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
+   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
+-  } finally { if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
++  } finally { camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+ }
+ /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
+    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
+@@ -25897,6 +25903,7 @@
+    the bars start to leave only after the scissor is gone (letterboxOff runs
+    before `cine` is removed). */
+ let letterbox = null, letterboxTimer = 0;
++const bandSeen = { x0: 0, y0: 0, x1: 1, y1: 1 }, focusSeen = { x0: 0, y0: 0, x1: 1, y1: 1 };      // v34.0: the part of the picture between a film's bars, and that part as the soft focus reads it
+ function letterboxArm(tries = 20) {
+   clearTimeout(letterboxTimer); letterbox = null; letterboxTimer = 0;
+   if (!OPT.letterbox) return;
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1813,7 +1813,24 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
+-    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
++    /* (v34.0, H-SPEED) a picture drawn in the middle of the screen's own: every place in the world was worked out as that drawing began, so none is worked out again (the whole scene was gone through once more for every mirror in the picture) */
++    const placedDraw = (r, sc, cam) => { const mu = sc.matrixWorldAutoUpdate; sc.matrixWorldAutoUpdate = false; try { r.render(sc, cam); } finally { sc.matrixWorldAutoUpdate = mu; } };
++    /* (v34.0, 24 Dec 2026, H-SPEED) ONLY THE PART OF A MIRROR'S PICTURE THAT ITS GLASS SHOWS IS DRAWN. Its picture is the whole screen's, and the glass on the wall a quarter of it, the wet road the lower half: the rest was drawn, lit and never looked at, the dearest thing in those shots. `tm` takes a
++       point of the glass to its place in its own picture, 0 to 1 across and up; `C` its corners, four by four; `mx`, `my` how far aside its shader reads at the most. Back: that part, inside a film's bars where there are any; 0 where none of the glass is on the screen; null, all of it, where nothing can be
++       said. The lens and every pixel inside that part are the same to the bit: the rest is shut off, and what stands wholly outside it is not sent (tools/patchthree.mjs, camera.encSeen) */
++    const _sA = new THREE.Vector4(), _sB = new THREE.Vector4(), _sC = new THREE.Vector4(), _sZ = new THREE.Vector2();
++    function seenPart(r, tm, C, mx, my) {
++      let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const E = 0.02, put = (x, y, w) => { x /= w; y /= w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
++      for (let q = 0; q + 3 < C.length; q += 4) for (let i = 0; i < 4; i++) { const a = C[q + i], b = C[q + (i + 1) % 4]; _sA.set(a.x, a.y, a.z, 1).applyMatrix4(tm); _sB.set(b.x, b.y, b.z, 1).applyMatrix4(tm);
++        if (_sA.w > E) put(_sA.x, _sA.y, _sA.w); if (_sA.w > E !== _sB.w > E) { const k = (E - _sA.w) / (_sB.w - _sA.w); put(_sA.x + (_sB.x - _sA.x) * k, _sA.y + (_sB.y - _sA.y) * k, E); } }      // (cut off a little before the lens, where it runs past it)
++      if (!(x1 >= x0) || !Number.isFinite(x0 + x1 + y0 + y1)) return null;
++      if (r.getScissorTest()) { r.getScissor(_sC); r.getSize(_sZ); const h = _sZ.y || 1; if (_sC.w > h * 0.3) { y0 = Math.max(y0, _sC.y / h); y1 = Math.min(y1, (_sC.y + _sC.w) / h); } }      // (a film's bars: nothing under them is shown, and a mirror turns a picture side for side, never up for down)
++      if (x1 <= 0 || x0 >= 1 || y1 <= y0 || y1 <= 0 || y0 >= 1) return 0;
++      return { x0: Math.max(0, x0 - mx), y0: Math.max(0, y0 - my), x1: Math.min(1, x1 + mx), y1: Math.min(1, y1 + my) };
++    }
++    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
++    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+@@ -1889,7 +1906,7 @@
+       const K = 0.62;
+       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+-            clip = new THREE.Vector4(), q = new THREE.Vector4();
++            clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
+       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+@@ -2012,13 +2029,18 @@
+         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
+         clip.multiplyScalar(2.0 / clip.dot(q));
+         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        /* (v34.0) the part of it the glass shows; the shader's own reach aside: the ripple's 0.012, a crack's 0.03, what presses out of it 0.03 */
++        const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
++        if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
+         MIR.busy = true; glass.visible = false;
+         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+-        if (renderer.autoClear === false) renderer.clear();
++        if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
++        cam.encSeen = S;
+         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+-        renderer.render(sc, cam);
++        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
+         filmLightAim(camera);
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+@@ -2034,7 +2056,7 @@
+         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
+         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
+         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
+-        draw(renderer, sc, wc); } });
++        MIR.whole = true; try { draw(renderer, sc, wc); } finally { MIR.whole = false; } } });
+       return mat;
+     }
+     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
+@@ -3725,7 +3747,7 @@
+        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
+     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
+     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
+-      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
++      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), corners = [[-200, 0], [200, 0], [200, 1], [-200, 1]].map(([x, k]) => new THREE.Vector3(LOB.x + x, GY_ROAD + 0.009, ST.road[k]));      // (v34.0: its four corners in the world)
+       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
+         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
+@@ -3740,8 +3762,9 @@
+         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+       m.onBeforeRender = draw; }
+     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+     function wetTick(E) {
+--- a/masters/v33.0/parts/b_worldx_life.js
++++ b/masters/v33.0/parts/b_worldx_life.js
+@@ -77,7 +77,8 @@
+         if (!alive) return;
+         const m = cloneSkinned(body.scene), dress = (q, key) => { if (q.material.map) sheetOf(key, q.material.map); q.material = pplDress(q.material, R.who, R.s, R.t, R.shoe); q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; };
+         m.traverse(q => { if (q.isSkinnedMesh) { dress(q, mid); X.near.push(q); } if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) X.hips = q; });
+-        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
++        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); m.traverse(q => { if (q.isBone && !q.parent.isBone) { let hung = false; q.traverse(c => { if (!c.isBone && (c.isMesh || c.isLight || c.isSprite || c.isPoints || c.isLine)) hung = true; }); if (!hung) q.visible = false; } });      // (v34.0: bones draw nothing, and the drawing went through all of them looking for something to draw: 66 a person, every pass)
++        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+         const clip = clips.find(c => c.name === R.take);
+         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };
+--- a/tools/patchthree.mjs
++++ b/tools/patchthree.mjs
+@@ -14,8 +14,16 @@
+    before, bit for bit; a material with its own envMap (episode 3's statues and trays) is not touched by this line at
+    all and keeps its absolute value.
+ 
++   v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · TWO THINGS THREE DOES AGAIN EVERY FRAME, DONE ONCE. Neither changes a number that is drawn: the same pictures to the pixel (tools/gpu/hsame.mjs).
++   THE ARRAYS. A single number, a vector or a matrix is sent to a program only when it is not what that program was last sent (three keeps a copy, `cache`); a LIST of them (a light volume's boxes, a body's six directions of light, a face's weights) was sent
++     whole every time its material came round: 600 lists a frame in the finale's rooms, 1,580 with a mirror in the picture. Now a list is held against its own copy too.
++   THE PROGRAM ASKED FOR AGAIN. A mirror's picture is drawn in the middle of the screen's own, by other lights' lists and without the screen's tone, so every material in both goes from one of its two programs to the other and back each frame, and each time
++     three worked all hundred and fifty of its parameters out again, wrote them into one long text (our own keys carry whole functions' text) and looked the program up by it: 308 times a frame before a mirror, 2 ms of its 9.4 on a strong machine.
++     Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
++     the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
++
+    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
+-   and it STOPS THE BUILD if three's line is not there — an upgrade that moves it must have the patch redone, never
++   and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
+    dropped in silence (proven at v24.29 on a copy with the line changed).
+      node tools/patchthree.mjs [three.module.js]   (default: the one esbuild bundles, beside require.resolve('three')) */
+ import { createRequire } from 'node:module';
+@@ -23,20 +31,221 @@
+ import fs from 'node:fs';
+ 
+ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta.url).resolve('three')), 'three.module.js');
+-const ORIG = '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n';
+-const MARK = '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n';
+-const PATCHED = MARK + '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n';
+-const src = fs.readFileSync(file, 'utf8');
+-const count = (s, t) => s.split(t).length - 1;
+-if (count(src, PATCHED) === 1 && count(src, ORIG) === 0) {
+-  console.log('patchthree: already patched —', path.basename(file));
+-} else if (count(src, ORIG) === 1 && count(src, MARK) === 0) {
+-  /* the line must sit in the branch it is meant for: the scene's environment standing in for a missing envMap */
+-  const at = src.indexOf(ORIG), before = src.slice(Math.max(0, at - 400), at);
+-  if (!/material\.envMap === null && scene\.environment !== null \) \{\s*$/.test(before))
+-    throw new Error('patchthree: the line is no longer under "material.envMap === null && scene.environment !== null" in ' + file + ' — redo the patch for this three');
+-  fs.writeFileSync(file, src.replace(ORIG, PATCHED));
+-  console.log('patchthree: patched —', path.basename(file), '(a material\'s envMapIntensity multiplies the scene\'s environmentIntensity)');
+-} else {
+-  throw new Error(`patchthree: three's envMapIntensity line not found exactly once in ${file} (original ${count(src, ORIG)}, patched ${count(src, PATCHED)}) — three changed; redo the patch, never drop it`);
++const T = '\t';
++/* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
++const PATCHES = [
++  { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
++    orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
++    ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',
++    before: /material\.envMap === null && scene\.environment !== null \) \{\s*$/ },
++  { what: 'a list of numbers is sent only when it is not what the program was last sent',
++    orig: 'function setValueV1fArray( gl, v ) {\n\n\tgl.uniform1fv( this.addr, v );\n',
++    ours: `/* encounters v34.0 (tools/patchthree.mjs): is this list, number for number, what this program was last sent at this address? If not, it is kept as what it is sent now */
++function listKept( uniform, data ) {
++
++	const n = data.length, kept = uniform.kept;
++
++	if ( kept === undefined || kept.length !== n ) {
++
++		uniform.kept = Float64Array.from( data );
++		return false;
++
++	}
++
++	let i = 0;
++	while ( i < n && kept[ i ] === data[ i ] ) i ++;
++	if ( i === n ) return true;
++	for ( ; i < n; i ++ ) kept[ i ] = data[ i ];
++	return false;
++
++}
++
++/* the same asked of a list of vectors or colours as they stand, before anything is copied out of them (what is sent is kept in single precision, so that is what each is held against) */
++function vectorsKept( uniform, v, size ) {
++
++	const k = uniform.kept, n = uniform.size, f = v[ 0 ];
++	if ( k === undefined || k.length !== n * size || v.length < n || typeof f !== 'object' || f === null ) return false;
++
++	if ( size === 3 && f.isVector3 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 3 && f.isColor === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.r ) || k[ o + 1 ] !== Math.fround( e.g ) || k[ o + 2 ] !== Math.fround( e.b ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 4 && f.isVector4 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 4 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) || k[ o + 3 ] !== Math.fround( e.w ) ) return false; }
++		return true;
++
++	}
++
++	return false;
++
++}
++
++function setValueV1fArray( gl, v ) {
++
++	if ( listKept( this, v ) ) return;
++	gl.uniform1fv( this.addr, v );
++` },
++  ...[[2, 'V2f', 'gl.uniform2fv( this.addr, data )'], [3, 'V3f', 'gl.uniform3fv( this.addr, data )'], [4, 'V4f', 'gl.uniform4fv( this.addr, data )'], [4, 'M2', 'gl.uniformMatrix2fv( this.addr, false, data )'], [9, 'M3', 'gl.uniformMatrix3fv( this.addr, false, data )'], [16, 'M4', 'gl.uniformMatrix4fv( this.addr, false, data )']].map(([n, k, call]) => ({
++    what: `and so ${k} lists`, orig: `function setValue${k}Array( gl, v ) {\n\n\tconst data = flatten( v, this.size, ${n} );\n\n\t${call};\n`, ours: `function setValue${k}Array( gl, v ) {\n\n${k === 'V3f' || k === 'V4f' ? `\tif ( vectorsKept( this, v, ${n} ) ) return;\n` : ''}\tconst data = flatten( v, this.size, ${n} );\n\n\tif ( listKept( this, data ) ) return;\n\t${call};\n` })),
++  { what: 'a material keeps the last programs it was answered with, beside everything the answers were made from',
++    orig: '\t\tfunction getProgram( material, scene, object ) {\n',
++    ours: `		/* encounters v34.0 (tools/patchthree.mjs): THE PROGRAM ASKED FOR AGAIN. What an answer of getProgram is made from: the counts of this drawing's lights and shadows... */
++		function lightsKey( ls ) {
++
++			if ( ls.encKeyOf !== ls.version ) {
++
++				ls.encKeyOf = ls.version;
++				ls.encKey = ls.directional.length + ',' + ls.point.length + ',' + ls.spot.length + ',' + ls.spotLightMap.length + ',' + ls.rectArea.length + ',' + ls.hemi.length + ',' + ls.directionalShadowMap.length + ',' + ls.pointShadowMap.length + ',' + ls.spotShadowMap.length + ',' + ls.numSpotLightShadowsWithMaps + ',' + ls.numLightProbes;
++
++			}
++
++			return ls.encKey;
++
++		}
++
++		/* ...and everything else, each as it stood when the answer was given (a physical or raw material goes three's own way, and so does anything batched or clipped) */
++		function answerFits( a, material, scene, object, key, shadows, grids ) {
++
++			const g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget;
++			return a.version === material.version && a.key === key && a.shadows === shadows && a.grids === grids && a.xr === ( target !== null && target.isXRRenderTarget === true ) && a.screen === ( target === null )
++				&& a.space === _this.outputColorSpace && a.tone === _this.toneMapping && a.sm === _this.shadowMap.enabled && a.smt === _this.shadowMap.type && a.reversed === state.buffers.depth.getReversed()
++				&& a.fog === scene.fog && a.environment === scene.environment && a.envMap === material.envMap
++				&& a.instanced === ( object.isInstancedMesh === true ) && a.instanceColor === ( object.isInstancedMesh === true && object.instanceColor !== null ) && a.instanceMorph === ( object.isInstancedMesh === true && object.morphTexture !== null )
++				&& a.skinned === ( object.isSkinnedMesh === true ) && a.points === ( object.isPoints === true ) && a.uv === ( at.uv !== undefined ) && a.normal === ( at.normal !== undefined ) && a.position === ( at.position !== undefined )
++				&& a.tangent === ( at.tangent !== undefined ) && a.alphas === ( at.color !== undefined && at.color.itemSize === 4 )
++				&& a.mp === ( mo.position !== undefined ) && a.mn === ( mo.normal !== undefined ) && a.mc === ( mo.color !== undefined ) && a.mt === ( list !== undefined ? list.length : 0 )
++				&& a.side === material.side && a.transparent === material.transparent && a.blending === material.blending && a.a2c === material.alphaToCoverage && a.alphaTest === ( material.alphaTest > 0 ) && a.alphaHash === material.alphaHash
++				&& a.toneMapped === material.toneMapped && a.foggy === material.fog && a.vertexColors === material.vertexColors && a.flat === material.flatShading && a.wire === material.wireframe && a.dither === material.dithering && a.premultiplied === material.premultipliedAlpha
++				&& a.map === material.map && a.alphaMap === material.alphaMap && a.normalMap === material.normalMap && a.bumpMap === material.bumpMap && a.emissiveMap === material.emissiveMap && a.roughnessMap === material.roughnessMap && a.metalnessMap === material.metalnessMap
++				&& a.aoMap === material.aoMap && a.lightMap === material.lightMap && a.displacementMap === material.displacementMap && a.specularMap === material.specularMap && a.gradientMap === material.gradientMap && a.matcap === material.matcap
++				&& a.vs === material.vertexShader && a.fs === material.fragmentShader && a.defines === material.defines && a.keyOf === material.customProgramCacheKey && a.hook === material.onBeforeCompile;
++
++		}
++
++		function answerKept( material, materialProperties, scene, object, program, parameters ) {
++
++			if ( material.isMeshPhysicalMaterial === true || material.isRawShaderMaterial === true || material.isNodeMaterial === true || object.isBatchedMesh === true || clipping.numPlanes !== 0 || object.geometry === undefined ) return;
++
++			const lights = currentRenderState.state.lights.state, g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget, keep = materialProperties.encAnswers || ( materialProperties.encAnswers = [] );
++			/* (a material whose version goes up at every drawing, three's own two-sided see-through ones, is never answered from here: after two dozen such it is left alone) */
++			if ( keep.length > 0 && keep[ 0 ].version !== material.version ) { keep.length = 0; materialProperties.encTurned = ( materialProperties.encTurned || 0 ) + 1; }
++			if ( materialProperties.encTurned > 24 ) return;
++			if ( keep.length > 23 || ( keep.length > 0 && keep[ 0 ].uniforms !== materialProperties.uniforms ) ) keep.length = 0;
++			const p = {};
++			for ( const k of ANSWER_COMMON ) p[ k ] = parameters[ k ];
++			keep.push( { version: material.version, key: lightsKey( lights ), shadows: currentRenderState.state.shadowsArray.length, grids: currentRenderState.state.lightProbeGridArray.length, xr: target !== null && target.isXRRenderTarget === true, screen: target === null,
++				space: _this.outputColorSpace, tone: _this.toneMapping, sm: _this.shadowMap.enabled, smt: _this.shadowMap.type, reversed: state.buffers.depth.getReversed(), fog: scene.fog, environment: scene.environment, envMap: material.envMap,
++				instanced: object.isInstancedMesh === true, instanceColor: object.isInstancedMesh === true && object.instanceColor !== null, instanceMorph: object.isInstancedMesh === true && object.morphTexture !== null,
++				skinned: object.isSkinnedMesh === true, points: object.isPoints === true, uv: at.uv !== undefined, normal: at.normal !== undefined, position: at.position !== undefined, tangent: at.tangent !== undefined, alphas: at.color !== undefined && at.color.itemSize === 4,
++				mp: mo.position !== undefined, mn: mo.normal !== undefined, mc: mo.color !== undefined, mt: list !== undefined ? list.length : 0,
++				side: material.side, transparent: material.transparent, blending: material.blending, a2c: material.alphaToCoverage, alphaTest: material.alphaTest > 0, alphaHash: material.alphaHash,
++				toneMapped: material.toneMapped, foggy: material.fog, vertexColors: material.vertexColors, flat: material.flatShading, wire: material.wireframe, dither: material.dithering, premultiplied: material.premultipliedAlpha,
++				map: material.map, alphaMap: material.alphaMap, normalMap: material.normalMap, bumpMap: material.bumpMap, emissiveMap: material.emissiveMap, roughnessMap: material.roughnessMap, metalnessMap: material.metalnessMap,
++				aoMap: material.aoMap, lightMap: material.lightMap, displacementMap: material.displacementMap, specularMap: material.specularMap, gradientMap: material.gradientMap, matcap: material.matcap,
++				vs: material.vertexShader, fs: material.fragmentShader, defines: material.defines, keyOf: material.customProgramCacheKey, hook: material.onBeforeCompile, sky: materialProperties.envMap, program: program, parameters: p, uniforms: materialProperties.uniforms, uniformsList: null } );
++
++		}
++
++		/* the answer given before to the very same question: its program, wired to this drawing's own lights as getProgram wires it; null where there is none */
++		function answerAgain( material, materialProperties, scene, object ) {
++
++			const keep = materialProperties.encAnswers;
++			if ( keep === undefined || clipping.numPlanes !== 0 || object.isBatchedMesh === true ) return null;
++
++			const rs = currentRenderState.state, lights = rs.lights, key = lightsKey( lights.state ), shadows = rs.shadowsArray.length, grids = rs.lightProbeGridArray.length;
++			const environment = ( material.isMeshStandardMaterial || material.isMeshLambertMaterial || material.isMeshPhongMaterial ) ? scene.environment : null;
++			const usePMREM = material.isMeshStandardMaterial || ( material.isMeshLambertMaterial && ! material.envMap ) || ( material.isMeshPhongMaterial && ! material.envMap );
++			const sky = environments.get( material.envMap || environment, usePMREM );
++			let a = null;
++			for ( let i = 0; i < keep.length; i ++ ) if ( keep[ i ].uniforms === materialProperties.uniforms && keep[ i ].sky === sky && answerFits( keep[ i ], material, scene, object, key, shadows, grids ) ) { a = keep[ i ]; break; }
++			if ( a === null ) return null;
++
++			materialProperties.environment = environment;
++			materialProperties.fog = scene.fog;
++			materialProperties.envMap = sky;
++			materialProperties.envMapRotation = ( materialProperties.environment !== null && material.envMap === null ) ? scene.environmentRotation : material.envMapRotation;
++
++			const uniforms = materialProperties.uniforms;
++			if ( ! material.isShaderMaterial || material.clipping === true ) uniforms.clippingPlanes = clipping.uniform;
++			updateCommonMaterialProperties( material, a.parameters );
++			materialProperties.needsLights = materialNeedsLights( material );
++			materialProperties.lightsStateVersion = lights.state.version;
++			if ( materialProperties.needsLights ) wireLights( uniforms, lights.state );
++			materialProperties.lightProbeGrid = grids > 0;
++			materialProperties.currentProgram = a.program;
++			if ( a.uniformsList === null ) a.uniformsList = WebGLUniforms.seqWithValue( a.program.getUniforms().seq, uniforms );
++			materialProperties.uniformsList = a.uniformsList;
++
++			return a.program;
++
++		}
++
++		/* a see-through thing with two sides is drawn twice, its back and then its front, and three calls it a new material each time (its version goes up, so its program is worked out from nothing, twice a drawing, for ever). Once it has answers kept, its program is only
++		   asked for again, by the side it now shows: the colour space it was drawn for is forgotten, which is one of three's own reasons to ask */
++		function sideTurned( material ) {
++
++			const p = properties.get( material );
++			if ( p.encAnswers !== undefined && p.__version === material.version ) p.outputColorSpace = ''; else material.needsUpdate = true;
++
++		}
++
++		function wireLights( uniforms, ls ) {
++
++			uniforms.ambientLightColor.value = ls.ambient;
++			uniforms.lightProbe.value = ls.probe;
++			uniforms.directionalLights.value = ls.directional;
++			uniforms.directionalLightShadows.value = ls.directionalShadow;
++			uniforms.spotLights.value = ls.spot;
++			uniforms.spotLightShadows.value = ls.spotShadow;
++			uniforms.rectAreaLights.value = ls.rectArea;
++			uniforms.ltc_1.value = ls.rectAreaLTC1;
++			uniforms.ltc_2.value = ls.rectAreaLTC2;
++			uniforms.pointLights.value = ls.point;
++			uniforms.pointLightShadows.value = ls.pointShadow;
++			uniforms.hemisphereLights.value = ls.hemi;
++			uniforms.directionalShadowMatrix.value = ls.directionalShadowMatrix;
++			uniforms.spotLightMatrix.value = ls.spotLightMatrix;
++			uniforms.spotLightMap.value = ls.spotLightMap;
++			uniforms.pointShadowMatrix.value = ls.pointShadowMatrix;
++
++		}
++
++		function getProgram( material, scene, object ) {
++` },
++  { what: 'the answer kept as it is given',
++    orig: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\treturn program;\n',
++    ours: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\tanswerKept( material, materialProperties, scene, object, program, parameters );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\treturn program;\n' },
++  { what: 'and asked before three works it out again',
++    orig: '\t\t\t\tprogram = getProgram( material, scene, object );\n\n\t\t\t\t// notify the node builder',
++    ours: '\t\t\t\tprogram = answerAgain( material, materialProperties, scene, object ) || getProgram( material, scene, object );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\t\t// notify the node builder' },
++  { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
++    orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
++    ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'a two-sided see-through thing turned over is not a new material',
++    orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
++    ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },
++  { what: 'what three copies of an answer onto its material',
++    orig: 'class WebGLRenderer {\n',
++    ours: '/* encounters v34.0 (tools/patchthree.mjs): the parameters updateCommonMaterialProperties copies onto a material: all of an answer that is kept */\nconst ANSWER_COMMON = [ \'outputColorSpace\', \'batching\', \'batchingColor\', \'instancing\', \'instancingColor\', \'instancingMorph\', \'skinning\', \'morphTargets\', \'morphNormals\', \'morphColors\', \'morphTargetsCount\', \'numClippingPlanes\', \'numClipIntersection\', \'vertexAlphas\', \'vertexTangents\', \'toneMapping\' ];\n\n/* encounters v34.0: a drawing of which only a part will be looked at (a mirror\'s picture behind its glass, a film between its bars) says which: `camera.encSeen` { x0, y0, x1, y1 }, 0 to 1 across and up. The picture\'s own numbers are not touched; only what is looked for in it is that part */\nconst _encSeen = new Matrix4();\nfunction seenPartOf( s, m ) {\n\n\tconst hx = Math.max( 1e-4, s.x1 - s.x0 ), hy = Math.max( 1e-4, s.y1 - s.y0 );\n\treturn _encSeen.set( 1 / hx, 0, 0, ( 1 - s.x0 - s.x1 ) / hx, 0, 1 / hy, 0, ( 1 - s.y0 - s.y1 ) / hy, 0, 0, 1, 0, 0, 0, 0, 1 ).multiply( m );\n\n}\n\nclass WebGLRenderer {\n' },
++];
++let src = fs.readFileSync(file, 'utf8'); const count = (s, t) => s.split(t).length - 1, did = [], had = [];
++for (const P of PATCHES) {
++  const o = count(src, P.orig), u = count(src, P.ours);
++  if (u === 1 && o === (P.ours.includes(P.orig) ? count(P.ours, P.orig) : 0)) { had.push(P.what); continue; }
++  if (o !== 1 || u !== 0) throw new Error(`patchthree: "${P.what}": three's own lines not found exactly once in ${file} (theirs ${o}, ours ${u}) — three changed; redo the patch, never drop it`);
++  if (P.before) { const at = src.indexOf(P.orig); if (!P.before.test(src.slice(Math.max(0, at - 400), at))) throw new Error('patchthree: "' + P.what + '": the line no longer stands where it stood in ' + file + ' — redo the patch for this three'); }
++  src = src.replace(P.orig, () => P.ours); did.push(P.what);
+ }
++if (did.length) { const tmp = file + '.enc'; fs.writeFileSync(tmp, src); fs.renameSync(tmp, file); }      // (a new file laid over the old one, never written into it: a kept copy of the project may share its bytes)
++console.log(did.length ? 'patchthree: patched — ' + path.basename(file) + ': ' + did.length + ' places (' + did.join('; ') + ')' : 'patchthree: already patched — ' + path.basename(file));

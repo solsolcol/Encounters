@@ -1,0 +1,329 @@
+diff --git a/masters/v25.0/parts/b_build3.js b/masters/v25.0/parts/b_build3.js
+index 5ed1a80..44cf114 100644
+--- a/masters/v25.0/parts/b_build3.js
++++ b/masters/v25.0/parts/b_build3.js
+@@ -714,7 +714,7 @@
+       go();
+     }
+     /* THE SOUNDS PLAY ASKS FOR, warmed so the first of each is heard (CP13 of chapter 1: nothing warmed is silence) */
+-    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet'];
++    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet', 'x2shutter'];      // (x2shutter: in the black at the shop's end, asked for once)
+     const WARM_NIGHT = ['q2flowers', 'q2note', 'x2switch', 'x2rustle', 'x2breath', 'x2ledhum', 'x2breathslow'];
+     const WARM_CLEAR = ['lc2sit', 'lc2tell', 'q2tA', 'lc2tA', 'lc2w1', 'pg2w1', 'x2kneel', 'x2bow'];
+     if (warmSounds) warmSounds(WARM_SHOP.concat(WARM_NIGHT));
+diff --git a/masters/v28.0/parts/c_psound.js b/masters/v28.0/parts/c_psound.js
+index 236a903..6cbb6ef 100644
+--- a/masters/v28.0/parts/c_psound.js
++++ b/masters/v28.0/parts/c_psound.js
+@@ -127,7 +127,8 @@
+                             /* (R75's debug, V12: and the four endings' music, each the ending's one music cue at 0.2 s: left to the
+                                decision's own warming, among sixty others, a quick answer could begin its ending before its music
+                                had decoded, and a cue never comes again) */
+-                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD'] };
++                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD',
++                            'co5t7'] };      // (his "Take your time.", thirty seconds into the question: asked for once, and silent the first time)
+     function warm5(p) { if (warmSounds && WARM5[p]) warmSounds(WARM5[p]); }
+     function soundReset5() { for (const k of BED5_NAMES) BED5.mix[k] = 0; BED5.film = null; ambSeed5 = 0x2805; ambAt5 = 0; ambLast5 = ''; sniffN5 = 0;
+       kettleAt5 = 0; kettleDone5 = false;
+diff --git a/masters/v29.0/parts/c_play.js b/masters/v29.0/parts/c_play.js
+index 3ac9ebe..f458587 100644
+--- a/masters/v29.0/parts/c_play.js
++++ b/masters/v29.0/parts/c_play.js
+@@ -1925,7 +1925,8 @@
+       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
+              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
+       breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+-                 'u51brass'],                                                // (R110: the seesaw's good taps)
++                 'u51brass',                                                 // (R110: the seesaw's good taps)
++                 'u51wave'],                                                 // (the night's first wave, asked for in the frame that phase begins: made ready in this one)
+       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
+               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
+       ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+index c0e5619..56596fb 100644
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -4,8 +4,8 @@
+  "old": "masters/v30.0/assemble.py",
+  "ahead": {
+   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "b7959566d620beb85267c8b7bfdd33609107e589",
+-  "made": "398c68556727e2877288def9128b21f3c69502d2"
++  "file": "0a0817283a32059ece9d7c305ec6776d1f2eebd6",
++  "made": "77198edc6bdf1f9ab6db73b1ac6e374e6d1ec633"
+  },
+  "script": {
+   "file": "script/lines.json",
+diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
+index ecd9531..9541b7d 100644
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -935,8 +935,9 @@
+     }
+     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
+     const WARM52 = {
+-      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+-      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
++      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart',
++              'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
++      safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+       tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
+index e967cdd..8bbf86e 100644
+--- a/masters/v31.0/parts/c_play.js
++++ b/masters/v31.0/parts/c_play.js
+@@ -1210,7 +1210,7 @@
+     }
+     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1)$/, lift: /^zv53[A-D]$/ };
++    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
+index b53459b..f6938be 100644
+--- a/masters/v32.0/parts/c_play.js
++++ b/masters/v32.0/parts/c_play.js
+@@ -606,7 +606,7 @@
+     }
+     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
++    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^((zv|ry|js|ly|ds|bn|rs|ml)54b|zv54u)\d+$/, tree: /^((zv|ry|ly)54t|zv54u)\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/soundtest.mjs b/soundtest.mjs
+index 1666b2b..1f2258f 100644
+--- a/soundtest.mjs
++++ b/soundtest.mjs
+@@ -71,6 +71,43 @@ out.packScopedToThisChapter = Array.isArray(pk.packs) && pk.packs.length <= 2
+ for (const k of ['packFormatKnown', 'packScopedToThisChapter'])
+   if (out[k] !== true) errs.push(`ERR sound promise broken: ${k}`);
+ out.packLoopsDriven = pk.loops && typeof pk.loops.amb === 'number' && pk.loops.amb > 0;
++/* v34.0 (24 Dec 2026, found by the exam in every older chapter it played): A SHORT SOUND ASKED FOR BEFORE IT IS UNPACKED.
++   Asked for once, it is heard once, a moment late and never later than 350 ms; where a synthetic one answers for it, only
++   that is heard; asked again by the clock, every tenth of a second, until it is there, it is heard once. The world's own
++   frames stand still while this is asked (on a machine with no graphics chip one frame is longer than the moment meant);
++   what is counted is what really began, by its length. Only the leg whose sound is on can be asked */
++if (!(await audio()).muted) {
++  const r = out.late = await p.evaluate(async () => {
++    const E = window.__enc, wait = (ms) => new Promise(r => setTimeout(r, ms)), raf0 = window.requestAnimationFrame, seen = new Map(), kept = [];
++    let still = false;
++    window.requestAnimationFrame = (f) => { const n = (seen.get(f) || 0) + 1; seen.set(f, n);
++      if (!still) return raf0.call(window, f);
++      if (n > 2) { kept.push(f); return 0; }                          // a loop's own next frame: kept for afterwards
++      return setTimeout(() => f(performance.now()), 16); };
++    for (let i = 0; i < 300 && ![...seen.values()].some(n => n > 2); i++) await wait(200);
++    still = true; await wait(400);
++    const B = [], S = AudioBufferSourceNode.prototype, O = OscillatorNode.prototype, s0 = S.start, o0 = O.start; let osc = 0;
++    S.start = function (...a) { B.push([performance.now(), this.buffer ? this.buffer.duration : 0]); return s0.apply(this, a); };
++    O.start = function (...a) { osc++; return o0.apply(this, a); };
++    const cold = (L) => L.find(n => !E.sndHas(n)), long = (n) => { const s = E.snd(n, 0.0001), d = s ? s.buffer.duration : -1; if (s) s.stop(); return d; };
++    const began = (n, t, to) => { const L = B.filter(q => q[0] >= t && q[0] <= to), d = long(n); return L.filter(q => Math.abs(q[1] - d) < 1e-6).map(q => Math.round(q[0] - t)); };
++    const r = {};
++    { const n = cold(['beattick', 'beatmiss', 'matchbad', 'beathit']), t = performance.now(), at = !!E.snd(n, 0.01); await wait(900); r.once = { n, at, began: began(n, t, performance.now()) }; }
++    { const k = cold(['clang', 'whoosh', 'chime']), t = performance.now(), o = osc, b = B.length; E.sting(k, 0.01); await wait(900); const other = osc - o + B.length - b; r.synthetic = { n: k, began: began(k, t, performance.now()), other }; }
++    { const n = cold(['matchok', 'matchdone', 'beatperfect']), t = performance.now(); let asks = 0, s = null; while (asks < 9 && !s) { asks++; s = E.snd(n, 0.01); if (!s) await wait(100); } await wait(700); r.again = { n, asks, began: began(n, t, performance.now()) }; }
++    /* A LINE, ASKED AS EVERY CHAPTER ASKS FOR ONE (sayLine: once, and again on the first frame 0.2 s later by its own clock), is said once; a sound that is no voice, asked again that much later, is another blow, and sounds */
++    const frame = () => new Promise(q => setTimeout(q, 16));
++    { const n = cold(['vscare1', 'vscare2', 'vscare3', 'vscare4', 'vgasp', 'vghost', 'vscoff', 'vpant']), t = performance.now(); let at = E.snd(n, 0.01) ? 0 : null, next = 200; while (at === null && performance.now() - t < 4000) { await frame(); if (performance.now() - t >= next) { if (E.snd(n, 0.01)) at = Math.round(performance.now() - t); else next = performance.now() - t + 200; } } await wait(700); r.line = { n, at, began: began(n, t, performance.now()) }; }
++    { const n = cold(['paper', 'matchbad', 'beathit', 'beatmiss', 'matchdone']), t = performance.now(); let at = !!E.snd(n, 0.01), first = []; while (!at && !first.length && performance.now() - t < 900) { await frame(); first = B.filter(q => q[0] >= t); } const t1 = first.length ? first[0][0] : t; while (performance.now() < Math.max(t + 200, t1 + 180)) await frame(); const two = !!E.snd(n, 0.01); await wait(500); r.blows = { n, at, two, began: began(n, t, performance.now()) }; }
++    S.start = s0; O.start = o0; still = false; window.requestAnimationFrame = raf0; for (const f of kept) raf0.call(window, f);
++    return r;
++  });
++  if (!(r.once.n && !r.once.at && r.once.began.length === 1 && r.once.began[0] <= 350)) errs.push('ERR a sound asked for before it was unpacked was not heard once, within 350 ms: ' + JSON.stringify(r.once));
++  if (!(r.synthetic.n && r.synthetic.began.length === 0 && r.synthetic.other > 0)) errs.push('ERR a sound a synthetic one answers for was heard as well: ' + JSON.stringify(r.synthetic));
++  if (!(r.again.n && r.again.began.length === 1)) errs.push('ERR a sound asked for again until it was there was not heard once: ' + JSON.stringify(r.again));
++  if (!(r.line.n && r.line.began.length === 1)) errs.push('ERR a line asked for as a chapter asks, once and again after 0.2 s, was not said once: ' + JSON.stringify(r.line));
++  if (!(r.blows.n && r.blows.began.length === 2)) errs.push('ERR a sound that is no voice, asked for twice a fifth of a second apart, was not heard twice: ' + JSON.stringify(r.blows));
++}
+ await p.evaluate(() => { const e = window.__enc;
+   e.yaw.position.set(-1, 1.62, -3.6);
+   e.yaw.rotation.y = Math.atan2(-(e.PILE_POS.x + 1), -(e.PILE_POS.z + 3.6));
+diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
+index caf7ad1..c84130e 100644
+--- a/src/chapters/e4/e4c2.js
++++ b/src/chapters/e4/e4c2.js
+@@ -3012,7 +3012,7 @@
+       go();
+     }
+     /* THE SOUNDS PLAY ASKS FOR, warmed so the first of each is heard (CP13 of chapter 1: nothing warmed is silence) */
+-    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet'];
++    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet', 'x2shutter'];      // (x2shutter: in the black at the shop's end, asked for once)
+     const WARM_NIGHT = ['q2flowers', 'q2note', 'x2switch', 'x2rustle', 'x2breath', 'x2ledhum', 'x2breathslow'];
+     const WARM_CLEAR = ['lc2sit', 'lc2tell', 'q2tA', 'lc2tA', 'lc2w1', 'pg2w1', 'x2kneel', 'x2bow'];
+     if (warmSounds) warmSounds(WARM_SHOP.concat(WARM_NIGHT));
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index 99bcb54..bf0e12b 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -13837,7 +13837,8 @@
+                             /* (R75's debug, V12: and the four endings' music, each the ending's one music cue at 0.2 s: left to the
+                                decision's own warming, among sixty others, a quick answer could begin its ending before its music
+                                had decoded, and a cue never comes again) */
+-                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD'] };
++                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD',
++                            'co5t7'] };      // (his "Take your time.", thirty seconds into the question: asked for once, and silent the first time)
+     function warm5(p) { if (warmSounds && WARM5[p]) warmSounds(WARM5[p]); }
+     function soundReset5() { for (const k of BED5_NAMES) BED5.mix[k] = 0; BED5.film = null; ambSeed5 = 0x2805; ambAt5 = 0; ambLast5 = ''; sniffN5 = 0;
+       kettleAt5 = 0; kettleDone5 = false;
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+index 1c639c3..c279531 100644
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -9178,7 +9178,8 @@
+       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
+              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
+       breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+-                 'u51brass'],                                                // (R110: the seesaw's good taps)
++                 'u51brass',                                                 // (R110: the seesaw's good taps)
++                 'u51wave'],                                                 // (the night's first wave, asked for in the frame that phase begins: made ready in this one)
+       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
+               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
+       ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+index 047ef3a..9bb7840 100644
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -9003,8 +9003,9 @@
+     }
+     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
+     const WARM52 = {
+-      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+-      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
++      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart',
++              'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
++      safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+       tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index 58e98ae..ae40339 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -8035,7 +8035,7 @@
+     }
+     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1)$/, lift: /^zv53[A-D]$/ };
++    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index bce660f..2da905c 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -9552,7 +9552,7 @@
+     }
+     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
++    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^((zv|ry|js|ly|ds|bn|rs|ml)54b|zv54u)\d+$/, tree: /^((zv|ry|ly)54t|zv54u)\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/src/main.js b/src/main.js
+index 4860ac5..a0c3a8a 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -11947,14 +11947,14 @@ function ledgerOpen(mode, id, opts) {
+   ledgerPaint(performance.now() / 1000);
+   led.root.visible = true;
+   ledgerHint(true);
+-  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) snd('uiclick', 0.5);
++  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) { if (sn) sndLateDrop(sn); snd('uiclick', 0.5); }
+   haptic(12);
+ }
+ function ledgerChoose(i) {
+   if (!led.open || led.mode !== 'write' || led.chosen >= 0 || i < 0 || i > 1) return false;
+   if (performance.now() - led.t0 < UNLOCK_GUARD) return false;
+   led.chosen = i; led.inkT0 = performance.now() / 1000;
+-  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) snd('uiconfirm', 0.55);
++  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) { if (sn) sndLateDrop(sn); snd('uiconfirm', 0.55); }
+   haptic([10, 30, 10, 30, 14]);
+   return true;
+ }
+@@ -14615,7 +14615,7 @@ const CHCTX = {
+      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
+      Chapter 4's haunting is never seen, so this is the whole haunting. */
+   /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
+-  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
++  worldSfx: (name, vol, rate, pan, offset) => { const s = snd(name, vol, rate, pan, offset); if (!s && sndLate.has(name)) sndLate.get(name).world = true; return worldSfxKeep(s); },
+   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
+      people on their lines holds a line whose sample has not decoded yet (the
+      v8.0 law) — and a muted game plays nothing, so every line was held, then
+@@ -17187,10 +17187,32 @@ function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
+   /* a view into a binary pack is COPIED (decodeAudioData detaches what it is
+      given — v14.16's law), a base64 string decoded, as before */
+   actx.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer)
+-    .then(buf => { if (packPending[name] === tok) packBufs[name] = buf; })
++    .then(buf => { if (packPending[name] === tok) { packBufs[name] = buf; sndLateLand(name); } })
+     .catch(() => { if (packPending[name] === tok) delete packPending[name]; });
+   return null;
+ }
++/* v34.0 · A ONE-SHOT ASKED FOR BEFORE IT IS UNPACKED IS HEARD A MOMENT LATE, NOT NEVER (24 Dec 2026, found by the exam in
++   every older chapter it has played: his groans at the first two blows in episode 5 chapter 3, the first train at Aljunied,
++   the first sounds of the yard at the Wai Kru: each was first unpacked at the moment it was asked for, so the first of its
++   kind in every sitting was silence, unless a list had named it). A short sound (three seconds at the most: a longer one is
++   held by whoever began it) that nobody asks for again while it is being unpacked, and that lands within a third of a
++   second with the game in the same state and the same film, is played then, just as it was asked for. One asked again, as a
++   line is held and asked for on every frame, stays its asker's: two frames are let pass after it lands, for him to come */
++const SND_LATE = 350, sndLate = new Map();
++function sndLateAsk(name, a) { const q = sndLate.get(name), now = performance.now(); if (q && now - q.at < SND_LATE) q.n++; else sndLate.set(name, { a, n: 1, at: now, st: state, film: cine, world: false }); }
++function sndLateLand(name) {
++  const q = sndLate.get(name); if (!q) return;
++  requestAnimationFrame(() => requestAnimationFrame(() => {
++    if (sndLate.get(name) !== q) return;            // (asked again since, and played, or asked anew)
++    sndLate.delete(name);
++    if (q.n > 1 || state !== q.st || cine !== q.film || performance.now() - q.at > SND_LATE || !packBufs[name] || packBufs[name].duration > 3) return;
++    if (isVoice(name) && liveVoices.size) return;      // (one voice at a time: somebody has begun to speak since)
++    const s = snd(name, ...q.a); if (!s) return; if (q.world) worldSfxKeep(s); if (q.kind) { s.__kind = q.kind; if (cine) cineVoices.push(s); }      // (a film's cue is the film's: a skip or a fade ends it as it ends the others)
++    q.src = s; q.begun = performance.now(); sndLate.set(name, q); setTimeout(() => { if (sndLate.get(name) === q) sndLate.delete(name); }, 200);
++  }));
++}
++/* (whoever had another answer for a sound that was not there, a synthetic one or a plainer one, has given it: the late one is let go, or both would be heard) */
++const sndLateDrop = (name) => { sndLate.delete(name); };
+ /* v14.16: a warm list is never a reason to decode ANOTHER chapter's own
+    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
+    and without this each entry would re-decode what releaseChapterSounds let go */
+@@ -17252,7 +17274,8 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+-  if (!buf || !actx || actx.state !== 'running') return null;
++  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running' && (cine || !isVoice(name))) sndLateAsk(name, [vol, rate, pan, offset]); return null; }      // (a line in play is not one of them: every chapter asks for its line again after 0.2 s by its own clock, sayLine, and with a late one begun meanwhile it was said twice: H-OWED heard it on a real clock)
++  if (sndLate.size) { const q = sndLate.get(name); sndLate.delete(name); if (q && q.src && performance.now() - q.begun < 160) return q.src; }   // (one that asks again by the clock, every tenth of a second, is handed the one that has just begun: never a second. Asked later than that it is another blow, another step, and sounds)
+   const s = actx.createBufferSource();
+   s.buffer = buf;
+   s.playbackRate.value = rate;
+@@ -19709,7 +19732,7 @@ function chooseSeal() {
+   el?.classList.add('sealing');
+   let played = false;
+   for (const [name, vol] of (cho.sound || [])) if (snd(name, vol == null ? 1 : vol)) played = true;
+-  if (!played) snd('uiconfirm', 0.7);
++  if (!played) { for (const [name] of (cho.sound || [])) sndLateDrop(name); snd('uiconfirm', 0.7); }
+   haptic([30, 50, 90, 40, 140]);
+   const t0 = performance.now(); let frames = 0;
+   const tick = () => {
+@@ -19902,7 +19925,7 @@ function galSnd(k, rate = 1, pan = 0, volK = 1) {
+   const s = gal.sounds && gal.sounds[k];
+   if (Array.isArray(s) && s[0] && snd(s[0], (s[1] == null ? 1 : s[1]) * volK, rate, pan)) return;
+   const fb = { open: ['itemunlock', 0.5], flip: ['uiclick', 0.45], read: null, done: ['uiconfirm', 0.8], close: ['uiconfirm', 0.4] }[k];
+-  if (fb) snd(fb[0], fb[1] * volK, rate, pan);
++  if (fb) { if (Array.isArray(s) && s[0]) sndLateDrop(s[0]); snd(fb[0], fb[1] * volK, rate, pan); }
+ }
+ function kitGallery(opts = {}) {
+   const pages = (Array.isArray(opts.pages) ? opts.pages : []).filter(p => p && p.name);
+@@ -23146,6 +23169,7 @@ function sting(kind, vol = 1) {
+     const src = snd(smp[0], smp[1] * vol);
+     if (src) { src.__kind = kind; if (cine) cineVoices.push(src); rec.how = 'sample'; return; }   // v15.3: named, for sfxFade
+     rec.how = packBufs[smp[0]] ? 'ctx-' + (actx ? actx.state : 'none') : (packJson && packJson[smp[0]] ? 'decoding' : 'no-pack');
++    if (STING_SYNTH.has(kind)) sndLateDrop(smp[0]); else if (sndLate.has(smp[0])) sndLate.get(smp[0]).kind = kind;
+   }
+   if (!STING_SYNTH.has(kind)) { if (!rec.how) rec.how = 'no-sample'; return; }
+   rec.how = rec.how ? rec.how + '+synth' : 'synth';

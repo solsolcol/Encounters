@@ -1,0 +1,3 @@
+# walk.sh <key> · its films walked in plain Node on both frames with the camera's layer: whose head stands near an edge, and every jolt of the lens (eyes.py, jolts.py), beside today's
+k=$1; O=${FARM_OUT:-/tmp/out}; mkdir -p $O; case $k in ch*) f=src/chapters/$k.js;; e2*) f=src/chapters/e2/$k.js;; esac
+for v in "390 844 phone" "1280 720 desk"; do set -- $v; VW=$1 VH=$2 timeout 900 node tools/lens/walk.mjs $k $O/$k-$3.json > $O/$k-$3.txt 2>&1; echo "WALK $k $3: exit $? · $(tail -n 1 $O/$k-$3.txt | cut -c1-160)"; python3 -I tools/lens/jolts.py $O/$k-$3.json 2>&1 | tail -n 8 | cut -c1-200; python3 -I tools/lens/eyes.py $O/$k-$3.json 2>&1 | tail -n 14 | cut -c1-200; rm -f $O/$k-$3.json; done

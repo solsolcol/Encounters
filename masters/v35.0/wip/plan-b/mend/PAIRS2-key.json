@@ -1,0 +1,425 @@
+{
+"pair01": {
+"mend": "c",
+"chapter": "e5c2",
+"film": "endA",
+"second": 14.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair02": {
+"mend": "g",
+"chapter": "e4c3",
+"film": "endD",
+"second": 44.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair03": {
+"mend": "e",
+"chapter": "e5c1",
+"film": "cord",
+"second": 4.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair04": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endA",
+"second": 21.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair05": {
+"mend": "c",
+"chapter": "e5c2",
+"film": "endA",
+"second": 10.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair06": {
+"mend": "g",
+"chapter": "e4c3",
+"film": "endB",
+"second": 120.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair07": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endC",
+"second": 37.1,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair08": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "collector",
+"second": 5.6,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair09": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "collector",
+"second": 5.6,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair10": {
+"mend": "d",
+"chapter": "e4c1",
+"film": "endA",
+"second": 60.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair11": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endA",
+"second": 3.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair12": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "collector",
+"second": 0.9,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair13": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endA",
+"second": 22.5,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair14": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endD",
+"second": 24.5,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair15": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "collector",
+"second": 0.9,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair16": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endB",
+"second": 34.5,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair17": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endA",
+"second": 14.6,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair18": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "bagtied",
+"second": 50.6,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair19": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endD",
+"second": 24.5,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair20": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "endA",
+"second": 36.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair21": {
+"mend": "d",
+"chapter": "e4c1",
+"film": "endB",
+"second": 66.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair22": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endD",
+"second": 21.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair23": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "bagtied",
+"second": 50.6,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair24": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endB",
+"second": 38.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair25": {
+"mend": "c",
+"chapter": "e5c2",
+"film": "endA",
+"second": 10.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair26": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endB",
+"second": 38.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair27": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "lift",
+"second": 7.6,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair28": {
+"mend": "d",
+"chapter": "e4c1",
+"film": "endC",
+"second": 36.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair29": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endC",
+"second": 37.1,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair30": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endB",
+"second": 47.3,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair31": {
+"mend": "e",
+"chapter": "e5c1",
+"film": "keepsake",
+"second": 8.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair32": {
+"mend": "a",
+"chapter": "e4c5",
+"film": "endA",
+"second": 36.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair33": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endB",
+"second": 34.5,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair34": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endA",
+"second": 22.5,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair35": {
+"mend": "c",
+"chapter": "e5c2",
+"film": "endA",
+"second": 14.0,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair36": {
+"mend": "g",
+"chapter": "e4c3",
+"film": "endB",
+"second": 120.0,
+"screen": "phone",
+"X": "before",
+"Y": "after"
+},
+"pair37": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endA",
+"second": 21.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair38": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "lift",
+"second": 7.6,
+"screen": "desk",
+"X": "before",
+"Y": "after"
+},
+"pair39": {
+"mend": "d",
+"chapter": "e4c1",
+"film": "endA",
+"second": 60.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair40": {
+"mend": "d",
+"chapter": "e4c1",
+"film": "endC",
+"second": 36.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair41": {
+"mend": "e",
+"chapter": "e5c1",
+"film": "cord",
+"second": 4.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair42": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endA",
+"second": 14.6,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair43": {
+"mend": "b",
+"chapter": "e4c4",
+"film": "endD",
+"second": 21.0,
+"screen": "desk",
+"X": "after",
+"Y": "before"
+},
+"pair44": {
+"mend": "g",
+"chapter": "e4c3",
+"film": "endD",
+"second": 44.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair45": {
+"mend": "w",
+"chapter": "e5c1",
+"film": "endB",
+"second": 47.3,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair46": {
+"mend": "e",
+"chapter": "e5c1",
+"film": "keepsake",
+"second": 8.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+},
+"pair47": {
+"mend": "f",
+"chapter": "e5c3",
+"film": "endA",
+"second": 3.0,
+"screen": "phone",
+"X": "after",
+"Y": "before"
+}
+}

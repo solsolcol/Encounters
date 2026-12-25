@@ -1,0 +1,1 @@
+{"id": "25010022-HLNEW", "by": "HL-NEW", "commit": "fdf27853c38fc80ca9a3a46dea979cdd514729d0", "rank": 1, "jobs": [{"name": "new game", "run": "bash farm-with/own4.sh", "mins": 60, "want": "build browser"}], "patch": "25010022-HLNEW.patch", "tip": "cfbc0ac1b4d012b76fc0c0252fe9e084ebf255e6", "t": 1798160428.096002}

@@ -96,3 +96,4 @@ DONE = opened full size on both screens, by day and by night, beside the live on
 - 07:46 UTC FIRST DRAWN IN THE FILM: 0 (25071954-CITYfirst). The dots: seen in Q1-open-5: at a slant from far the pane's mirrored shops fall under a pixel. Piece four = /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/city/two/four (parts of the tip, mk5.sh, up5.sh; addresses 19, 20 of inup.txt)
 - address 19 spent on an empty file, 20 = cut20.js
 - 07:55 UTC MEASURED: the sellers' fingers end 53 to 59 cm before them (not 73), the case stood 79 to 81: cart back 20 cm (zc = z0 - 0.02): case at 59 to 61. In four/parts. Panes: T4P/T4D (tip) and N4P/N4D (cut20) run-001..066 on machine 1 to compare
+- 08:00 UTC the two small numbers: two/four.diff (c1c87870725b): cart 20 cm back, panes a soft streak from far; checks 25080006-CITY on machine 1; last look W4P/W4D (cut21.js)
