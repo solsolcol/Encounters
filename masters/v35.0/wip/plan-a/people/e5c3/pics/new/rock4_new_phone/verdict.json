@@ -1,1 +1,0 @@
-{"name":"rock4 new phone · 25054927-PLANA","verdict":"ok","secs":76,"all":106,"commit":"5c55acafe52ab5cf18e6b66dc8197e1bb4f033f2","run":"STILL=0.5 BLIND=1 OUTW=0 SHOT=3 DPR=2 node farm-with/filmpart.mjs $FARM_OUT/new \"e5c3:lift=5.2-7.7#1\" \"e5c3:endA=10.4-15.0#2\" \"e5c3:endA=24.4-29.0#3\" \"e5c3:endB=1.0-5.6#4\" \"e5c3:endD=55.4-60.0#5\""}

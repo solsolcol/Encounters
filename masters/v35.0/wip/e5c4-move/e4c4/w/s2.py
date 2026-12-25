@@ -1,0 +1,12 @@
+# s2: two takes worn at once: the shoulders let down and the head held by both, each by its share (it was the greater's alone, and a hand jumped 6 cm in the picture in which one passed the other)
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from lib4 import rep
+rep('assemble.py', "    (\"if (o.shoulders !== null) shouldersInit(P);\",", """    # v35.0: while two takes are worn at once (one gone into the other), the middle the shoulders and the head are held to is both takes', each by its share: it was the greater one's alone, so in the picture in which the one passed the other an arm and its hand jumped (5 to 19 cm, every blend of every person who has it)
+    ("if (w > 0 && H.S[0].M[n]) { k += w * H.take[n]; if (w > bw) { bw = w; best = n; } } }",
+     "if (w > 0 && H.S[0].M[n]) { k += w * H.take[n]; many++; if (w > bw) { bw = w; best = n; } } }"),
+    ("      let best = null, bw = 0, k = 0;\\n      for (const n in H.take) { const w = P.w[n] || 0; if (w > 0 && H.S[0].M[n])", "      let best = null, bw = 0, k = 0, many = 0;\\n      for (const n in H.take) { const w = P.w[n] || 0; if (w > 0 && H.S[0].M[n])"),
+    ("        _sdq.copy(R.M[best]).invert().premultiply(R.cl.quaternion);", "        _sdq.copy(many > 1 ? midShare(P, H.take, (n) => R.M[n], R.M[best]) : R.M[best]).invert().premultiply(R.cl.quaternion);"),
+    ("    function shouldersLay(P) {\\n", "    const _mdq = new THREE.Quaternion();\\n    /* the middle of the takes worn now, each by its share (v35.0) */\\n    function midShare(P, T, of, B) { let x = 0, y = 0, z = 0, w = 0; for (const n in T) { const s = P.w[n] || 0, M = s > 0 ? of(n) : null; if (!M) continue; const g = M.x * B.x + M.y * B.y + M.z * B.z + M.w * B.w < 0 ? -s : s; x += M.x * g; y += M.y * g; z += M.z * g; w += M.w * g; } return _mdq.set(x, y, z, w).normalize(); }\\n    function shouldersLay(P) {\\n"),
+    ("for (const n in H.take) { const w = P.w[n] || 0; if (w > 0) { cut += w * (1 - H.take[n].k); if (w > bw) { bw = w; best = n; } } }", "let many = 0; for (const n in H.take) { const w = P.w[n] || 0; if (w > 0) { cut += w * (1 - H.take[n].k); many++; if (w > bw) { bw = w; best = n; } } }"),
+    ("      const M = H.take[best].M, kk = 1 - Math.min(1, cut);", "      const M = many > 1 ? H.bones.map((b, j) => midShare(P, H.take, (n) => H.take[n].M[j], H.take[best].M[j]).clone()) : H.take[best].M, kk = 1 - Math.min(1, cut);"),
+    ("if (o.shoulders !== null) shouldersInit(P);",""")

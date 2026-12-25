@@ -20,7 +20,7 @@ diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
      /* (the casebook's own title: v23.3) */
      title: 'The Thing In The Tree',
      cardLabel: 'Chapter 4',
-@@ -14526,6 +14527,7 @@
+@@ -14528,6 +14529,7 @@
        arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
        get phase() { return phase; },
        setPhase, applyPhase,

@@ -462,3 +462,15 @@ index 0000000..4104964
 +  {"chapter": "e2c5", "seg": "*", "kind": "body", "who": "botak*", "why": "the two men who walk the apron: each comes to a stop at his end, turns on his own feet toward the other and sets off again (they went round at full stride in nine tenths of a second), and his take no longer stands still for two pictures a round; the same way, the same pace, the same place as play begins; a way there and back is 3.8 s longer, so later on they are elsewhere along it"},
 +  {"chapter": "e2c5", "seg": "*", "kind": "mover|thing", "who": "group #24|*target_character", "why": "the two men who walk the apron: each comes to a stop at his end, turns on his own feet toward the other and sets off again (they went round at full stride in nine tenths of a second), and his take no longer stands still for two pictures a round; the same way, the same pace, the same place as play begins; a way there and back is 3.8 s longer, so later on they are elsewhere along it"}
 +]
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index e3bb7794..afd56e1a 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -20,6 +20,7 @@
+   }
+  ],
+  "e2c5": [
++  {"what": "space empty now: 0.5 x 1.9 x 0.5 m round*", "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"},
+   {
+    "what": "prop gone: Plane 4 -: 39 -> 29",
+    "his": "R242 (\"improve, enhance, refine, upgrade\"): the same five birds: their ten strips of wing made again in a wing's shape, a body and a tail between them: fifteen shapes in the place of ten (the strips beat about their own face and stood on the lens as bent black sticks)"

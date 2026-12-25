@@ -1,1 +1,22 @@
-{}
+{
+ "1": {
+  "still": "endC-desk-013.0.jpg",
+  "new": "X",
+  "changed": 30.42
+ },
+ "2": {
+  "still": "endC-phone-013.0.jpg",
+  "new": "X",
+  "changed": 26.32
+ },
+ "3": {
+  "still": "endD-desk-042.0.jpg",
+  "new": "Y",
+  "changed": 39.98
+ },
+ "4": {
+  "still": "endD-phone-042.0.jpg",
+  "new": "X",
+  "changed": 40.06
+ }
+}

@@ -143,3 +143,5 @@
 - e4c3's camera WAITS meanwhile (cam/ch/e4c3/mine.py; on machine 2 /root/da/cam/e4c3: mk.sh, walk.sh; the walk lacks masters/v34.0/faces/cast/run/page.mjs there)
 - 06:25 machine clock: MY PAIR TOOL READ THE WRONG PIECE of a film filmed in two (judge-B whole, judge-T 02 and 04): told MAIN, mended (mkjudge*.py, same.py proves a folder), judge-B2 and judge-T2 made
 - 06:28 THE SECOND MACHINE IS NOW <id> (H-FARM; the old 97b6a02f is off). My files: /workspace/da-save (shared storage): k3, u (addresses r150..r159), tools, x7/xold* (the taxi as it was), cam/e4c3 with its walks w/. judge-B2 told to MAIN. F-CAST is not reachable by name: tell MAIN the second (knock 4.2 s desktop)
+- 06:40 taxi4.py written (over X7: taxi, fourth form; chapter y1.js 0257d6dffa8f = X7 chapter + it)
+- 06:27 TAXI is in build 241 (HEAD 9ef72bb8, chapter 8dfcc91c9fda), BEHIND lies on it. Z8 4 ok. TAXI2 = taxi4.py over the tip: step Y1
