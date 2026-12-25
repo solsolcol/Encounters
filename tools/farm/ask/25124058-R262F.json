@@ -1,0 +1,57 @@
+{
+ "id": "25124058-R262F",
+ "by": "R262-F",
+ "commit": "0c75e5fb37364b812893804ea4fca5dc49ebc42d",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "wide one open1",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=0-60",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one open2",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=60-140",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one knock",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 knock knockB",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one mirror",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 mirror mirrorB",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one glimpses",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 glimpse1 glimpse2 glimpse3",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one p1",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 WALK=36 node tools/gpu/unseen.mjs e5c5 play room",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one p2",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 WALK=36 node tools/gpu/unseen.mjs e5c5 hers hers:s,t",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "wide one p3",
+   "run": "env -u VK_ICD_FILENAMES -u GPU_ARGS DESK=1 PROVE=1 SHOTS=$FARM_OUT SHOTN=8 WALK=36 node tools/gpu/unseen.mjs e5c5 lobby c9",
+   "mins": 75,
+   "want": "build browser"
+  }
+ ]
+}
