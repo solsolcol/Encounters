@@ -1,0 +1,33 @@
+{
+ "id": "25030148-HBODY",
+ "by": "H-BODY",
+ "commit": "d682121d06c7c0ab9b967858b5a19b09bf5b75f3",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "motion check",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25030148-HBODY.patch"
+}
