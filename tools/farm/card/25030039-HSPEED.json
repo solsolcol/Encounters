@@ -1,0 +1,15 @@
+{
+ "id": "25030039-HSPEED",
+ "by": "H-SPEED",
+ "commit": "17091b92c65a4c2139f6f32f5535153f308b49be",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e4c3 with the crowd set, both screens",
+   "run": "export NET_FRAME=desk; mv dist distA; git apply --whitespace=nowarn farm-with/*.diff || exit 4; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/b$$.txt 2>&1; tail -n 1 /tmp/b$$.txt; [ -f dist/index.html ] || { tail -n 20 /tmp/b$$.txt; exit 5; }; node tools/net/net.mjs against e4c3 --from $PWD/distA --all; r=$?; NET_FRAME= node tools/net/net.mjs against e4c3 --from $PWD/distA --all; exit $((r + $?))",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25030039-HSPEED.patch"
+}
