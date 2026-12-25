@@ -1,0 +1,28 @@
+{
+ "id": "25034348-LCAM",
+ "by": "L-CAM",
+ "commit": "3349ea8b389b54bebf72d6988d6f82bdc031fb8e",
+ "rank": 3.0,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c3 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c3 phone 1 intro=15.5-24#1 endA=39.5-50#1 endB=29.5-35#1 endC=0-4#1 lift=5.5-17#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c3 desk 1 endB=29.5-35#1 endC=0-4#1 lift=5.5-17#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e5c3 desk 1 intro=15.5-24#1 endA=39.5-50#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25034348-LCAM.patch"
+}
