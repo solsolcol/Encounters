@@ -1,8 +1,8 @@
 {
- "id": "25013555-DESKA",
- "by": "DESK-A",
- "commit": "62f66609a34b307027ba474b6690daf46f4a2ad7",
- "rank": 0.5,
+ "id": "25015115-HSPEED",
+ "by": "H-SPEED",
+ "commit": "bb43666c6302905c360d67866525361aeaf57d35",
+ "rank": 1,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25013555-DESKA.patch"
+ "patch": "25015115-HSPEED.patch"
 }
