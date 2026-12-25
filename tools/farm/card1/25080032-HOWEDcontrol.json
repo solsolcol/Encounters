@@ -1,0 +1,21 @@
+{
+ "id": "25080032-HOWEDcontrol",
+ "by": "H-OWED-control",
+ "commit": "98303474570fe9a1a7c8d64810ac022979bf2871",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "control36: the new tests on the engine as it is",
+   "run": "node fixturetest.mjs && exit 1; echo 'they fail on it, as they must'; exit 0",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "control36: the other thumb on the engine as it is",
+   "run": "WALKING=1 NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what mute --screens phone && exit 1; echo 'it does nothing there, as told'; exit 0",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25080032-HOWEDcontrol.patch"
+}
