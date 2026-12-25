@@ -1,0 +1,15 @@
+{
+ "id": "25075617-PLANAfx",
+ "by": "PLAN-A-fx",
+ "commit": "60d350b1b1733f1c153b83c6bef128e6d9c956d0",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "fixture eleven",
+   "run": "node fixturetest.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075617-PLANAfx.patch"
+}
