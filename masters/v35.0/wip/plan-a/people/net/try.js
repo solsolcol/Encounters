@@ -1,0 +1,3 @@
+const E = window.__enc, [F, T] = FILM('lift'), o = [], V = new THREE.Vector3(); const hd = (P) => { let h; P.group.traverse(b => { if (!h && b.isBone && /head$/i.test(b.name)) h = b; }); P.group.updateMatrixWorld(true); return V.setFromMatrixPosition(h.matrixWorld).toArray().map(v => v.toFixed(4)).join(','); };
+for (let i = 0; i < 60; i++) { const t = i / 30; F.frame(t); camera.updateMatrixWorld(true); const a = hd(cast.desmond); E.peopleLay({ film: true, id: 'lift', t }); const b = hd(cast.desmond); E.peopleOff(); if (i % 12 === 0) o.push(t.toFixed(2) + ' raw ' + a + ' laid ' + b + ' ' + JSON.stringify(E.people()).slice(0, 300)); }
+return o.join('\n');

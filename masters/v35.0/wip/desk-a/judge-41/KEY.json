@@ -1,0 +1,32 @@
+{
+ "01-phone.jpg": {
+  "moment": "endA:14.6-30.6",
+  "new": "X",
+  "what": "after the blessing: new: nearer"
+ },
+ "02-phone.jpg": {
+  "moment": "endD:5.0-22.0",
+  "new": "X",
+  "what": "\"Enough.\": new: nearer as he comes back to him"
+ },
+ "03-phone.jpg": {
+  "moment": "endB:9.6-53.5",
+  "new": "Y",
+  "what": "the master each time his eyes come back to him: new: nearer each time"
+ },
+ "04-desktop.jpg": {
+  "moment": "endB:25.2-53.5",
+  "new": "X",
+  "what": "the same on a desktop"
+ },
+ "05-desktop.jpg": {
+  "moment": "endC:53.0-70.0",
+  "new": "X",
+  "what": "the same after another answer, on a desktop"
+ },
+ "06-phone.jpg": {
+  "moment": "endA:74.0-92.6",
+  "new": "Y",
+  "what": "the taxi home and his shop: new: the sharpness goes at \"sorry, uncle\" and does not come back"
+ }
+}

@@ -13,7 +13,7 @@ ed('c_tail.js', "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c2 = Obje
       intro: { hand: 0.5, look: 'plain', focus: [[0, soft(0.9, 0.7)], [O.q2o1 + 3.4, null], [O.o2, soft(0.95)], [O.q2o2b + 1.35, 'woman'], [O.cu2a1b + 1.45, soft(5.2, 1, 1.8)], [O.o3, null]] },
       call: { hand: 0.4, look: 'plain', focus: [[0, null], [C.ans + 1.3, soft(0.8, 0.8)], [C.q2c1 + 6.9, null], [C.offer + 1.2, soft(0.8, 0.7)], [C.offer + 5.6, null], [C.pg2c3 + 1.5, soft(0.8, 0.7)], [C.q2c3 + 0.5, null]] },
       visit: { hand: 0.4 },
-      exam: { hand: 0.3, look: 'plain', focus: [[0, soft(0.5, 1, 1.9)], [X.lc2e1 + 1.0, 'lersi'], [X.lc2e7 + 1.4, null], [X.fetch + EX_BACK, 'lersi'], [X.lc2e8 + SECS.lc2e8 * 0.86, null], [X.believe, 'lersi']], at: [[X.lc2e1 + 1.6, { hand: 0.15 }]] },
+      exam: { hand: 0.3, look: 'plain', focus: [[0, soft(0.5, 1, 1.9)], [X.lc2e1 + 1.0, soft('lersi', 1, 2.1)], [X.lc2e7 + 1.4, null], [X.fetch + EX_BACK, 'lersi'], [X.lc2e8 + SECS.lc2e8 * 0.86, null], [X.believe, soft('lersi', 1, 2.1)]], at: [[X.lc2e1 + 1.6, { hand: 0.15 }]] },
       clear: { hand: 0.15, look: 'plain', focus: [[0, null], [K.om - 0.9, 'lersi'], [K.flash, null]] },
       endA: end(END.A), endB: end(END.B, [[END.B.lc2B1 - 0.2, { hand: 0.2, place: 0 }], [END.B.go, { hand: 0.4, place: 3 }]]), endC: end(END.C), endD: end(END.D)
     };
@@ -45,7 +45,7 @@ ed('b_build4.js', '''        fLens(lp(isNarrow() ? 52 : 44, isNarrow() ? 48 : 40
         return;
 ''', '''        fLens(lp(isNarrow() ? 52 : 44, isNarrow() ? 48 : 40, smo(sgk(t, 0, X.still))) - EXH.tight[isNarrow() ? 0 : 1] * (isNarrow() ? 0.4 : 1.2) * hold);
         /* (v35.0, docs/V35.0-E4C2.md 2: "he is one picture: straight on, dead in the middle, for a minute and a half, with a white counter behind his head") IT BEGINS AS IT STOOD, straight on, before the altar, formal; as he gives him his wrist he bows in to him, so the lens comes down, nearer and off the middle, and what stands over the master's head is his altar; it is back in the middle as the wrist is let go, for the stillness */
-        at[0] += (isNarrow() ? 0.02 : 0.07) * hold;
+        at[0] += (isNarrow() ? 0.065 : 0.07) * hold; if (isNarrow()) at[1] += 0.025 * hold;
         camAt([KN_EYE[0] + 0.24 * hold, KN_EYE[1] - 0.22 * hold, KN_EYE[2] - 0.24 * hold], at);      // (no lower: at 35 cm his altar stood behind his very face, and his hand hung in the picture's middle, holding nothing: the wrist is the player's, and is not drawn)
         return;
 ''')
@@ -54,7 +54,8 @@ ed('b_build4.js', '''      fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 42 : 34, 
       camAt(KN_EYE, LC_HEAD());
 ''', '''      /* (v35.0) and "I didn't say that. I said on you." is the nearest he is in the chapter: the whole of it is in that correction */
       const kY = smo(sgk(t, X.lc2e10 - 0.25, X.lc2e10 + 2.1));
-      fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 42 : 34, smo(sgk(t, X.believe, X.q2e6))) - (isNarrow() ? 1 : 2) * kY);
-      camAt([KN_EYE[0] + 0.12 * kY, KN_EYE[1] - 0.18 * kY, KN_EYE[2] - 0.2 * kY], LC_HEAD());
+      fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 42 : 34, smo(sgk(t, X.believe, X.q2e6))) - (isNarrow() ? 1 : 0) * kY);
+      const hY = LC_HEAD(); if (!isNarrow()) hY[1] -= 0.045 * kY;      // (a wide screen: a hand of his stood up from the picture's foot with no arm to it)
+      camAt([KN_EYE[0] + 0.12 * kY, KN_EYE[1] - 0.18 * kY, KN_EYE[2] - 0.2 * kY], hY);
 ''')
 print('mine42 laid')

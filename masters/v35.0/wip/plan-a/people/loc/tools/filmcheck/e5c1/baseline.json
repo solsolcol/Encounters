@@ -1,0 +1,15 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-25T07:21:13.671Z",
+ "sha1": "5115fdf913a4260aac9d48568d954db3ea1414ae",
+ "faults": [
+  {"film":"endA","kind":"snap","who":"phoStand","t0":109.33,"t1":109.33,"n":1,"worst":13.75,"note":"degrees its head goes round in one picture","seen":1,"take":"Sit_to_Stand_Transition_M"},
+  {"film":"endB","kind":"snap","who":"phoStand","t0":132,"t1":132,"n":1,"worst":13.99,"note":"degrees its head goes round in one picture","seen":1,"take":"Sit_to_Stand_Transition_M"},
+  {"film":"endC","kind":"snap","who":"phoStand","t0":124.63,"t1":124.63,"n":1,"worst":14.12,"note":"degrees its head goes round in one picture","seen":1,"take":"Sit_to_Stand_Transition_M"},
+  {"film":"endD","kind":"snap","who":"phoStand","t0":121.17,"t1":121.17,"n":1,"worst":14.03,"note":"degrees its head goes round in one picture","seen":1,"take":"Sit_to_Stand_Transition_M"},
+  {"film":"open","kind":"snap","who":"marcus","t0":15.63,"t1":15.63,"n":1,"worst":36.72,"note":"degrees its head goes round in one picture","seen":1,"take":"Sit_Rest"}
+ ],
+ "other": [
+  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+ ]
+}

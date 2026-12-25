@@ -1,0 +1,252 @@
+{
+ "chapter": "e2c2",
+ "asset": "e2c2.85052fa356.js",
+ "sha1": "6046fde918269c894ce485a823281ede43b9bb39",
+ "at": "2026-12-25T07:57:06.554Z",
+ "films": {
+  "intro": {
+   "secs": 52.6,
+   "frames": 1216,
+   "cuts": [],
+   "read": {
+    "admintee": 799,
+    "admintee 2": 675,
+    "admintee 3": 675,
+    "admintee 4": 675,
+    "admintee 5": 675,
+    "admintee 6": 675,
+    "admintee 7": 675,
+    "admintee 8": 675,
+    "admintee 9": 675,
+    "encik2": 675,
+    "fbosling": 474,
+    "sleepanim": 510,
+    "sleepanim 2": 644,
+    "sleepanim 3": 289,
+    "sleepanim 4": 289
+   },
+   "faults": []
+  },
+  "endA": {
+   "secs": 19.3,
+   "frames": 566,
+   "cuts": [],
+   "read": {
+    "admintee 2": 26,
+    "admintee 3": 541,
+    "admintee 4": 566,
+    "admintee 5": 514,
+    "admintee 6": 566,
+    "admintee 7": 566,
+    "admintee 8": 541,
+    "admintee 9": 566,
+    "encik2": 566
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 14.8,
+     "n": 70,
+     "worst": 13.9,
+     "note": "seconds without a breath",
+     "seen": 70,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 17.3,
+   "frames": 503,
+   "cuts": [],
+   "read": {
+    "admintee 2": 227,
+    "admintee 3": 503,
+    "admintee 4": 503,
+    "admintee 5": 503,
+    "admintee 6": 503,
+    "admintee 7": 503,
+    "admintee 8": 503,
+    "admintee 9": 503,
+    "encik2": 503
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 9.8,
+     "n": 45,
+     "worst": 8.8,
+     "note": "seconds without a breath",
+     "seen": 45,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 12.8,
+     "t1": 16.6,
+     "n": 20,
+     "worst": 3.97,
+     "note": "seconds without a breath",
+     "seen": 20,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 26.4,
+   "frames": 770,
+   "cuts": [],
+   "read": {
+    "admintee 2": 26,
+    "admintee 3": 122,
+    "admintee 4": 138,
+    "admintee 5": 123,
+    "admintee 6": 141,
+    "admintee 7": 129,
+    "admintee 8": 130,
+    "admintee 9": 136,
+    "encik2": 285,
+    "sleepanim": 158,
+    "sleepanim 2": 288,
+    "sleepanim 3": 485,
+    "sleepanim 4": 485
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 3.67,
+     "t1": 4.07,
+     "n": 13,
+     "worst": 0.37,
+     "note": "its way, m/s changed in a frame",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 5.8,
+     "t1": 6.2,
+     "n": 13,
+     "worst": 0.37,
+     "note": "its way, m/s changed in a frame",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 3.6,
+     "n": 14,
+     "worst": 2.6,
+     "note": "seconds without a breath",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 6.2,
+     "t1": 9.4,
+     "n": 17,
+     "worst": 3.3,
+     "note": "seconds without a breath",
+     "seen": 17,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 4.03,
+     "t1": 4.43,
+     "n": 3,
+     "worst": 2.57,
+     "note": "m/s over the ground and no step in it",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 6.43,
+     "t1": 7.03,
+     "n": 4,
+     "worst": 3.31,
+     "note": "m/s over the ground and no step in it",
+     "seen": 4,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 4.43,
+     "t1": 6.43,
+     "n": 11,
+     "worst": 6.98,
+     "note": "m/s, faster than he walks",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 16,
+   "frames": 470,
+   "cuts": [],
+   "read": {
+    "admintee 2": 26,
+    "admintee 3": 470,
+    "admintee 4": 470,
+    "admintee 5": 470,
+    "admintee 6": 470,
+    "admintee 7": 470,
+    "admintee 8": 470,
+    "admintee 9": 470,
+    "encik2": 470
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1,
+     "t1": 15.6,
+     "n": 74,
+     "worst": 14.67,
+     "note": "seconds without a breath",
+     "seen": 74,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "looked": {
+  "doors": 339,
+  "walls": 3,
+  "seats": 0,
+  "car": 0,
+  "faces": 0,
+  "stoop": 1902
+ },
+ "new": 0,
+ "known": 11,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

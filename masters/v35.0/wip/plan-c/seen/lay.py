@@ -107,4 +107,11 @@ ed('e2c3/parts/endings.js', [
     tr(15.6, 17.4, k => { stage.buddy.group.rotation.y = BY + IN * (1 - k); }, smoothK);
     sfx(1.4, 'n3C1');                            // "Eh. You feel that?"
 """)])
+# ---- ch3, ending C: the auntie as she stops folding
+ed('ch3/parts/endings.js', [
+("""    step(23.3, () => { stage.auntie.rotation.y = TO_AUNT + 0.62; });
+""","""    /* (v35.0) a TRACK, and a little of it: as a step it threw her round for one picture (thirty-five degrees), and her turn to him above, which a film lays
+       again on every picture, had her back on the next. She stirs, and stays with him: it is him she warns */
+    tr(23.3, 24.3, k => { stage.auntie.rotation.y = TO_AUNT + 0.2 * k; }, smoothK);
+""")])
 print('laid')

@@ -601,7 +601,7 @@
       intro: { hand: 0.5, look: 'plain', focus: [[0, soft(0.9, 0.7)], [O.q2o1 + 3.4, null], [O.o2, soft(0.95)], [O.q2o2b + 1.35, 'woman'], [O.cu2a1b + 1.45, soft(5.2, 1, 1.8)], [O.o3, null]] },
       call: { hand: 0.4, look: 'plain', focus: [[0, null], [C.ans + 1.3, soft(0.8, 0.8)], [C.q2c1 + 6.9, null], [C.offer + 1.2, soft(0.8, 0.7)], [C.offer + 5.6, null], [C.pg2c3 + 1.5, soft(0.8, 0.7)], [C.q2c3 + 0.5, null]] },
       visit: { hand: 0.4 },
-      exam: { hand: 0.3, look: 'plain', focus: [[0, soft(0.5, 1, 1.9)], [X.lc2e1 + 1.0, 'lersi'], [X.lc2e7 + 1.4, null], [X.fetch + EX_BACK, 'lersi'], [X.lc2e8 + SECS.lc2e8 * 0.86, null], [X.believe, 'lersi']], at: [[X.lc2e1 + 1.6, { hand: 0.15 }]] },
+      exam: { hand: 0.3, look: 'plain', focus: [[0, soft(0.5, 1, 1.9)], [X.lc2e1 + 1.0, soft('lersi', 1, 2.1)], [X.lc2e7 + 1.4, null], [X.fetch + EX_BACK, 'lersi'], [X.lc2e8 + SECS.lc2e8 * 0.86, null], [X.believe, soft('lersi', 1, 2.1)]], at: [[X.lc2e1 + 1.6, { hand: 0.15 }]] },
       clear: { hand: 0.15, look: 'plain', focus: [[0, null], [K.om - 0.9, 'lersi'], [K.flash, null]] },
       endA: end(END.A), endB: end(END.B, [[END.B.lc2B1 - 0.2, { hand: 0.2, place: 0 }], [END.B.go, { hand: 0.4, place: 3 }]]), endC: end(END.C), endD: end(END.D)
     };

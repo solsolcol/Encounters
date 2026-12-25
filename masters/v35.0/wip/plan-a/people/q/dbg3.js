@@ -1,1 +1,0 @@
-globalThis.__gon = []; const T = []; await PLAY('trance', (t, W) => { T.push(t.toFixed(2) + ' ' + (globalThis.__gon.filter(x => x.startsWith('owner')).slice(-1)[0] || '-')); globalThis.__gon.length = 0; }, 34.5, 34.72); return T.join('\n');

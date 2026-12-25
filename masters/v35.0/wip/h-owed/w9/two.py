@@ -14,29 +14,31 @@ m=rep(m,"""function resumeAudio() {
 }
 /* v35.0 (25 Dec 2026, H-OWED): THE SOUND TAKEN BY SOMETHING ELSE WITH THE PAGE STILL IN SIGHT (an alarm, a call's banner, the phone's voice helper, earphones pulled out: an iPhone stops a page's sound, and may leave it stopped when the
    other has done, until the screen is touched: a film, where nobody touches, went on to its end in silence). Once it has run, and for as long as the page is seen and the sound does not run, it is asked for again each second: refused while the
-   other has it, granted after. Nothing is asked before the first touch that starts it, nor of a hidden page, whose sound waits with its picture (below). A film goes on meanwhile, so the line that was cut off does not run on over the next one: it is let go
-   as the sound comes back. Proven by fixturetest (soundComesBack) */
+   other has it, granted after. Nothing is asked before the first touch that starts it, nor while he has the sound off, nor of a hidden page, whose sound waits with its picture (below). A film goes on meanwhile, so the line that was cut off does not run on over the next one: it is let go
+   as the sound comes back. Proven by fixturetest (soundComesBack, soundLeftOff, soundNotAsked) */
 let soundRan = false, soundAskT = 0, soundLostAt = 0;
 function soundAsk() {
   if (!actx) return;
   if (actx.state === 'running') { const gone = soundLostAt ? performance.now() - soundLostAt : 0; soundRan = true; soundLostAt = 0; if (gone > 600 && cine) stopLiveVoices(); return; }
-  if (!soundRan || document.hidden || actx.state === 'closed') return;
+  if (!soundRan || muted || document.hidden || actx.state === 'closed') return;
   if (!soundLostAt) soundLostAt = performance.now();
   if (!soundAskT) soundAskT = setTimeout(() => { soundAskT = 0; if (!document.hidden) { resumeAudio(); soundAsk(); } }, 1000);
 }
-/* v35.0 (25 Dec 2026, H-OWED): THE SCREEN'S OWN BUTTONS ANSWER THE OTHER THUMB. A browser makes no click of a tap made while another finger is on the glass (docs/LEARNINGS.md, measured), so with the left thumb walking him the bag, the menu, the
-   sound and the torch were dead to the right one; the eye, FIRE and a chapter's `down` buttons had their own answer. A tap on one of the four made while another finger is down (within seven tenths of a second, on the spot) is its click.
-   A lone finger's tap, a mouse's and a key's are the browser's click, as ever; and should a browser make a click of the second finger's tap after all, it is the same press, never a second, told by the press (the next finger down forgets it).
-   Proven by fixturetest (thumbBagAlone, thumbBagUnderStick) */
-const otherThumb = { q: null, mine: null };
-addEventListener('touchstart', (e) => { otherThumb.q = otherThumb.mine = null;
-  if (e.touches.length < 2) return;
-  for (const t of e.changedTouches) { const b = t.target && t.target.closest && t.target.closest('#mute, #invBtn, #menuBtn, #torchBtn'); if (b) otherThumb.q = { id: t.identifier, b, x: t.clientX, y: t.clientY, at: e.timeStamp }; } }, { capture: true, passive: true });
-addEventListener('touchend', (e) => { const q = otherThumb.q; if (!q) return;
-  for (const t of e.changedTouches) if (t.identifier === q.id) { otherThumb.q = null; if (e.timeStamp - q.at < 700 && Math.hypot(t.clientX - q.x, t.clientY - q.y) < 24) { otherThumb.mine = q.b; q.b.click(); } } }, { capture: true, passive: true });
+/* v35.0 (25 Dec 2026, H-OWED): THE SCREEN'S OWN BUTTONS ANSWER THE OTHER THUMB. A browser makes no click of a tap made while another finger is on the glass (docs/LEARNINGS.md, measured), so with the left thumb walking him, or the right one looking round, the
+   bag, the menu, the sound and the torch were dead to the other; the eye, FIRE and a chapter's `down` buttons had their own answer. A tap on one of the four (within seven tenths of a second, on the spot) with another finger down at any moment of it is its click.
+   A lone finger's tap, a mouse's and a key's are the browser's click, as ever. Should a browser make a click of the other finger's tap after all, however late (a page zoomed on an old phone waits a third of a second), it is the same press, never a second: as many of
+   the browser's clicks are let through as fingers tapped alone, and one is swallowed for each press made here. Proven by fixturetest (thumbBagAlone, thumbBagUnderStick, thumbOnceLooking, thumbLateClick) */
+const otherThumb = { q: null, owed: [], alone: [] }, OWN_BTNS = '#mute, #invBtn, #menuBtn, #torchBtn';
+addEventListener('touchstart', (e) => { const T = otherThumb; if (T.q) T.q.more = true;
+  for (const t of e.changedTouches) { const b = t.target && t.target.closest && t.target.closest(OWN_BTNS); if (b) T.q = { id: t.identifier, b, x: t.clientX, y: t.clientY, at: e.timeStamp, more: e.touches.length > 1 }; } }, { capture: true, passive: true });
+addEventListener('touchend', (e) => { const T = otherThumb, q = T.q; if (!q) return;
+  for (const t of e.changedTouches) if (t.identifier === q.id) { T.q = null; if (e.timeStamp - q.at > 700 || Math.hypot(t.clientX - q.x, t.clientY - q.y) > 24) return; const at = performance.now(); if (!q.more) { T.alone.push({ b: q.b, at }); return; } T.owed.push({ b: q.b, at }); q.b.click(); return; } }, { capture: true, passive: true });
 addEventListener('touchcancel', () => { otherThumb.q = null; }, { capture: true, passive: true });
-addEventListener('click', (e) => { if (e.isTrusted && otherThumb.mine && otherThumb.mine.contains(e.target)) { otherThumb.mine = null; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+addEventListener('click', (e) => { const T = otherThumb; if (!e.isTrusted || !(T.owed.length || T.alone.length)) return; const b = e.target && e.target.closest && e.target.closest(OWN_BTNS); if (!b) return;
+  const now = performance.now(), take = (L) => { const i = L.findIndex(q => q.b === b && now - q.at < 2000); L.splice(0, i < 0 ? L.length : i + 1); return i >= 0; };
+  if (take(T.alone)) return; if (take(T.owed)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 """)
+m=rep(m,"  if (!muted) musicStart();\n  // a half-spoken line","  if (!muted) { musicStart(); soundAsk(); }      // (v35.0: and if it was taken while he had it off, it is asked for)\n  // a half-spoken line")
 m=rep(m,"  try { actx = new AC(); } catch { return; }\n","  try { actx = new AC(); } catch { return; }\n  actx.onstatechange = soundAsk;             // (v35.0: taken by something else, it is asked for again)\n")
 m=rep(m,"""  if (document.hidden) { if (actx && actx.state === 'running') actx.suspend().catch(() => {}); return; }
   resumeAudio();
@@ -61,7 +63,7 @@ for p in ('masters/v33.0/parts/b_world.js','src/chapters/e5/e5c5.js'):
         sol(5.3, W - 0.5, D - 0.4, W, 0.9);
 """)
 f=B['fixturetest.mjs']
-f=rep(f,"for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick',","for (const k of ['thumbBagAlone', 'thumbBagUnderStick', 'badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick',")
+f=rep(f,"for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick',","for (const k of ['thumbBagAlone', 'thumbBagUnderStick', 'thumbOnceLooking', 'thumbLateClick', 'soundNotAsked', 'badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick',")
 f=rep(f,"""      await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.position.x = arg.x; y.position.z = arg.z; y.rotation.y = arg.r; await frames(3); return true;`, home);
       await pp.waitForTimeout(400); }
 ""","""      await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.position.x = arg.x; y.position.z = arg.z; y.rotation.y = arg.r; await frames(3); return true;`, home);
@@ -76,11 +78,28 @@ f=rep(f,"""      await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.posi
       await touch('touchStart', [[80, 700, 1], [at[0], at[1], 7]], ts + 0.5); await touch('touchEnd', [[at[0], at[1], 7]], ts + 0.59); const b1 = await inBag(); await pp.waitForTimeout(900); const b2 = await st0();
       await touch('touchEnd', [], ts + 2); await pp.waitForTimeout(300); const b3 = await st0(); if (b3 !== 'play') await shut();
       K.thumbBagUnderStick = held === true && b1 && b2 === 'inventory' && b3 === 'inventory';
-      if (!K.thumbBagAlone || !K.thumbBagUnderStick) console.log('thumbBag parts:', JSON.stringify({ at, a1, a2, held, b1, b2, b3 })); }
+      if (!K.thumbBagAlone || !K.thumbBagUnderStick) console.log('thumbBag parts:', JSON.stringify({ at, a1, a2, held, b1, b2, b3 }));
+      /* THE SOUND'S BUTTON WHILE THE OTHER FINGER LOOKS ROUND: one press, never two; and A LATE CLICK OF THE BROWSER'S OWN (a page zoomed on an old phone makes one a third of a second after the tap: here a mouse's, trusted as that one is) that lands in the middle of a quick
+         second tap: two taps, two presses. And a lone finger's tap straight after one of the other finger's is still a press */
+      const m = await pEval(`const b = document.getElementById('mute'), r = b.getBoundingClientRect(); window.__n = 0; b.addEventListener('click', () => { window.__n++; }); return [r.x + r.width / 2, r.y + r.height / 2];`), n = () => pEval(`return window.__n;`), LOOK = [300, 600, 3];
+      const late = async () => { for (const type of ['mousePressed', 'mouseReleased']) await cdp.send('Input.dispatchMouseEvent', { type, x: m[0], y: m[1], button: 'left', clickCount: 1 }); };
+      let t2 = Date.now() / 1000; await touch('touchStart', [LOOK], t2); await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2 + 0.3); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.38); await pp.waitForTimeout(900); const c1 = await n();
+      K.thumbOnceLooking = c1 === 1;
+      t2 = Date.now() / 1000; await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.08); await touch('touchStart', [LOOK, [m[0], m[1], 8]], t2 + 0.2); await late(); await touch('touchEnd', [[m[0], m[1], 8]], t2 + 0.33); await late(); await pp.waitForTimeout(600); const c2 = await n();
+      await touch('touchEnd', [], t2 + 1); await pp.waitForTimeout(2100);
+      t2 = Date.now() / 1000; await touch('touchStart', [LOOK], t2); await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2 + 0.1); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.18); await touch('touchEnd', [], t2 + 0.2); await tap(m[0], m[1], 9); await pp.waitForTimeout(900); const c3 = await n();
+      K.thumbLateClick = c2 === 3 && c3 === 5; if (!K.thumbOnceLooking || !K.thumbLateClick) console.log('thumb parts:', JSON.stringify({ m, c1, c2, c3 }));
+      await pEval(`if (E.audio().muted) E.setMuted(false); return true;`); }
 """)
 f=rep(f,"""/* ---- v28.0: THE TAG MODE ON A PHONE (a touch page of 390 x 844,""","""/* ---- v35.0: THE SOUND TAKEN BY SOMETHING ELSE WITH THE PAGE IN SIGHT: stopped from outside, it is running again within three seconds, nobody having touched anything */
 K.soundComesBack = await p.evaluate(async () => { const c = window.__enc.actx && window.__enc.actx(); if (!c) return 'never ran'; const wait = (ms) => new Promise(r => setTimeout(r, ms)); if (c.state !== 'running') { await c.resume().catch(() => {}); await wait(300); } if (c.state !== 'running') return 'never ran'; await wait(100); await c.suspend(); const was = c.state; for (let i = 0; i < 30 && c.state !== 'running'; i++) await wait(100); return was === 'suspended' && c.state === 'running'; }).catch(e => String(e.message));
 if (K.soundComesBack === 'never ran') { console.log('soundComesBack: no sound card here'); K.soundComesBack = true; }
+/* and WITH THE SOUND TURNED OFF nothing asks for it: it stays stopped until he turns it on again */
+K.soundLeftOff = await p.evaluate(async () => { const E = window.__enc, c = E.actx && E.actx(); if (!c || c.state !== 'running') return 'never ran'; const wait = (ms) => new Promise(r => setTimeout(r, ms)), was = E.audio().muted; E.setMuted(true); await wait(200); let asked = 0; const r0 = c.resume; c.resume = function () { asked++; return r0.apply(this, arguments); }; await c.suspend(); await wait(2600); const quiet = asked === 0 && c.state === 'suspended'; E.setMuted(false); for (let i = 0; i < 30 && c.state !== 'running'; i++) await wait(100); const back = c.state === 'running'; delete c.resume; if (was) E.setMuted(true); return quiet && back; }).catch(e => String(e.message));
+if (K.soundLeftOff === 'never ran') { console.log('soundLeftOff: no sound card here'); K.soundLeftOff = true; }
+/* and ON THE TITLE, before anything of his has started it, nothing asks and there is none */
+{ const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); try { await q.addInitScript(() => { window.__asked = 0; const P = (window.AudioContext || window.webkitAudioContext).prototype, r0 = P.resume; P.resume = function () { window.__asked++; return r0.apply(this, arguments); }; });
+  await q.goto(PAGE, { waitUntil: 'load', timeout: 180000 }); await q.waitForFunction(() => window.__enc && window.__enc.getState() === 'title', null, { timeout: 180000 }); await q.waitForTimeout(2600); const z = await q.evaluate(() => [window.__asked, window.__enc.actx() ? window.__enc.actx().state : 'none']); K.soundNotAsked = z[0] === 0 && z[1] !== 'running'; if (!K.soundNotAsked) console.log('soundNotAsked parts:', JSON.stringify(z)); } catch (e) { console.log('soundNotAsked:', String(e.message).slice(0, 200)); } await c.close(); }
 
 /* ---- v28.0: THE TAG MODE ON A PHONE (a touch page of 390 x 844,""")
 f=rep(f,"""  K.stillTakenAway = live === true && r.kind === 'hold' && r.ok === true;

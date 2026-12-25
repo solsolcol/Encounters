@@ -1,8 +1,8 @@
 diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
-index 94be639e..8dd7186b 100644
+index 6c16fb5..c4cf3c1 100644
 --- a/masters/v32.0/parts/a_head.js
 +++ b/masters/v32.0/parts/a_head.js
-@@ -164,7 +164,7 @@
+@@ -165,7 +165,7 @@
         the lens drew to 160 m and the road is 305 m long, so the far bands of trees and the hawker centre were cut by the far
         plane, the cut moving as he walked. The lens draws 400 m here (the engine's ninetieth seam): the whole road and both
         its ends, every band whole; his flat, 300 m out, is never drawn from the road (worldTick shows one place at a time)) */
@@ -12,10 +12,10 @@ index 94be639e..8dd7186b 100644
         its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
      /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index e9960e64..4e56c9e7 100644
+index 6af576e..d8b2564 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -697,7 +697,7 @@
+@@ -698,7 +698,7 @@
         the lens drew to 160 m and the road is 305 m long, so the far bands of trees and the hawker centre were cut by the far
         plane, the cut moving as he walked. The lens draws 400 m here (the engine's ninetieth seam): the whole road and both
         its ends, every band whole; his flat, 300 m out, is never drawn from the road (worldTick shows one place at a time)) */

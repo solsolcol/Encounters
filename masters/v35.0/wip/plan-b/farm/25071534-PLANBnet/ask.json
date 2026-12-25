@@ -1,1 +1,0 @@
-{"id": "25071534-PLANBnet", "by": "PLAN-B-net", "commit": "035411274c85f384d0402f7942e9eb58353be0e7", "rank": 2.0, "stay": 1, "solo": 1, "jobs": [{"name": "net e4c5 gaze row", "run": "node tools/net/net.mjs check e4c5", "mins": 40, "want": "build browser"}], "patch": "25071534-PLANBnet.patch", "tip": "9df64ebf1eea9e5a31b1eacb922878a9ee7d26ae", "t": 1798182940.4664419}

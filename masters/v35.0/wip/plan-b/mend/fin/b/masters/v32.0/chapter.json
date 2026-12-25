@@ -1,0 +1,23 @@
+{
+ "key": "e5c4",
+ "out": "src/chapters/e5/e5c4.js",
+ "old": "masters/v32.0/assemble.py",
+ "script": {
+  "file": "script/lines.json",
+  "by": "masters/v32.0/assemble.py",
+  "from": "masters/v32.0/script/lines.json",
+  "tables": [
+   "SECS",
+   "LINES",
+   "SAID",
+   "POOLS",
+   "CHANTS",
+   "VOICED",
+   "WHO"
+  ],
+  "pools": {
+   "game": "*",
+   "tree": "*"
+  }
+ }
+}

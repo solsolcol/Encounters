@@ -173,3 +173,5 @@
 - 13:10 e4c1: mine41.py (LIFE41, NEARER) = out/E4C1-CAM.diff; checks asked of GitHub; films next (endA endB endD, old and new)
 - 13:25 THE SECOND MACHINE 59cdb0b7 HAS ENDED (runtime_failed): /root/da is gone there. e4c1's films: by GitHub's stills (farm.py film) instead
 - 13:45 a NEW second machine stands (session fe51861a..., being laid out); GitHub crowded; two film asks of mine (25074612/25074618) of the same second may clash: read with care
+- 14:10 e4c2's camera SEVEN OF SEVEN (judge-42), on MAIN's shelf; two small mends asked: phone wrist frame a hand higher; desktop last picture 8 cm lower; and its page's section 5 rows to give. New machine fe51861a: kit laid (/root/da: go.sh, m43.py, send.sh takes r2xx)
+- 14:20 e4c3's camera SIX OF NINE (judge-43): OUT: the half step back (both), the lift on a phone; then its checks and onto the shelf; its page's rows and what the shot before Tomorrow we begin is meant to show

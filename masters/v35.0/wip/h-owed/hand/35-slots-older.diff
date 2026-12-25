@@ -51,7 +51,7 @@ diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
 diff --git a/masters/v27.0/parts/d_play.js b/masters/v27.0/parts/d_play.js
 --- a/masters/v27.0/parts/d_play.js
 +++ b/masters/v27.0/parts/d_play.js
-@@ -59,7 +59,9 @@
+@@ -59,8 +59,12 @@
      function blockers() {
        const out = [];
        const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
@@ -60,12 +60,15 @@ diff --git a/masters/v27.0/parts/d_play.js b/masters/v27.0/parts/d_play.js
 +         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
 +      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
        for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
++      /* (and three cracks between things that all but touch, half a centimetre to five and a half, each into a place with no other way out: her wheelchair and the wall at its left; her wheelchair and Grandmaster Pho's stool; two chairs at the dining table) */
++      for (const [x0, x1, z0, z1] of [[-0.70, -0.60, 3.21, 4.45], [0.30, 0.33, 3.21, 3.95], [3.75, 3.765, 6.57, 6.72]]) out.push(new THREE.Box3(new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, 1.4, z1)));
        return out;
      }
+ 
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
-@@ -8828,7 +8828,9 @@
+@@ -8828,8 +8828,12 @@
      function blockers() {
        const out = [];
        const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
@@ -74,5 +77,8 @@ diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
 +         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
 +      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
        for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
++      /* (and three cracks between things that all but touch, half a centimetre to five and a half, each into a place with no other way out: her wheelchair and the wall at its left; her wheelchair and Grandmaster Pho's stool; two chairs at the dining table) */
++      for (const [x0, x1, z0, z1] of [[-0.70, -0.60, 3.21, 4.45], [0.30, 0.33, 3.21, 3.95], [3.75, 3.765, 6.57, 6.72]]) out.push(new THREE.Box3(new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, 1.4, z1)));
        return out;
      }
+ 

@@ -1,0 +1,19 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-25T07:57:06.554Z",
+ "sha1": "6046fde918269c894ce485a823281ede43b9bb39",
+ "who": {"admintee":[-4.699,-77.011],"admintee 2":[-1.611,2.257],"admintee 3":[-1.589,0.843],"admintee 4":[0.589,-0.843],"admintee 5":[0.589,2.257],"admintee 6":[0.611,-2.257],"admintee 7":[0.611,0.843],"admintee 8":[2.789,2.257],"admintee 9":[2.811,0.843],"encik2":[7.586,-5.581],"fbosling":[0.891,36.093],"her":[7.603,-5.598],"sleepanim":[-4.638,-81.514],"sleepanim 2":[-4.637,-78.514],"sleepanim 3":[4.619,-77.815],"sleepanim 4":[4.638,-82.186]},
+ "faults": [
+  {"film":"endA","kind":"still","who":"his own eyes","t0":1,"t1":14.8,"n":70,"worst":13.9,"note":"seconds without a breath","seen":70,"take":""},
+  {"film":"endB","kind":"still","who":"his own eyes","t0":1,"t1":9.8,"n":45,"worst":8.8,"note":"seconds without a breath","seen":45,"take":""},
+  {"film":"endB","kind":"still","who":"his own eyes","t0":12.8,"t1":16.6,"n":20,"worst":3.97,"note":"seconds without a breath","seen":20,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":1,"t1":3.6,"n":14,"worst":2.6,"note":"seconds without a breath","seen":14,"take":""},
+  {"film":"endC","kind":"lens","who":"the camera","t0":3.67,"t1":4.07,"n":13,"worst":0.37,"note":"its way, m/s changed in a frame","seen":13,"take":""},
+  {"film":"endC","kind":"slide","who":"his own eyes","t0":4.03,"t1":4.43,"n":3,"worst":2.57,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+  {"film":"endC","kind":"pace","who":"his own eyes","t0":4.43,"t1":6.43,"n":11,"worst":6.98,"note":"m/s, faster than he walks","seen":11,"take":""},
+  {"film":"endC","kind":"lens","who":"the camera","t0":5.8,"t1":6.2,"n":13,"worst":0.37,"note":"its way, m/s changed in a frame","seen":13,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":6.2,"t1":9.4,"n":17,"worst":3.3,"note":"seconds without a breath","seen":17,"take":""},
+  {"film":"endC","kind":"slide","who":"his own eyes","t0":6.43,"t1":7.03,"n":4,"worst":3.31,"note":"m/s over the ground and no step in it","seen":4,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":1,"t1":15.6,"n":74,"worst":14.67,"note":"seconds without a breath","seen":74,"take":""}
+ ]
+}

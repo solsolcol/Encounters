@@ -1,3 +1,18 @@
+diff --git a/masters/up/ch3/parts/endings.js b/masters/up/ch3/parts/endings.js
+index c85a53b..f2fecc0 100644
+--- a/masters/up/ch3/parts/endings.js
++++ b/masters/up/ch3/parts/endings.js
+@@ -434,7 +434,9 @@
+ 
+     /* 22.6  and then she stops folding. Half a second, and the whole scene
+        changes register without a single sound effect in it. */
+-    step(23.3, () => { stage.auntie.rotation.y = TO_AUNT + 0.62; });
++    /* (v35.0) a TRACK, and a little of it: as a step it threw her round for one picture (thirty-five degrees), and her turn to him above, which a film lays
++       again on every picture, had her back on the next. She stirs, and stays with him: it is him she warns */
++    tr(23.3, 24.3, k => { stage.auntie.rotation.y = TO_AUNT + 0.2 * k; }, smoothK);
+     sfx(23.4, 'trancehum', 0.45);
+     tr(23.3, 23.8, () => {}, rawK);
+     sfx(23.8, 'v3aunt4');  // "Listen to me, boy. Do not sit in the back row tonight."
 diff --git a/masters/up/ch5/parts/endings.js b/masters/up/ch5/parts/endings.js
 index 60d1f18..5ad1972 100644
 --- a/masters/up/ch5/parts/endings.js
@@ -173,6 +188,21 @@ index 86756df..82c0940 100644
        pocket, truck, tailPivot, forest, chem, roadAt, driveTo, rideCam, walkIn, fileHome,
        setRoad: (k) => { roadK = k; }, setSky: (k) => { skyK = k; }, setJungle: (k) => { jungleK = k; mixBeds(); },
        sayLine, seen, after, dayClock,
+diff --git a/src/chapters/ch3.js b/src/chapters/ch3.js
+index db66797..9709ee8 100644
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -3565,7 +3565,9 @@
+ 
+     /* 22.6  and then she stops folding. Half a second, and the whole scene
+        changes register without a single sound effect in it. */
+-    step(23.3, () => { stage.auntie.rotation.y = TO_AUNT + 0.62; });
++    /* (v35.0) a TRACK, and a little of it: as a step it threw her round for one picture (thirty-five degrees), and her turn to him above, which a film lays
++       again on every picture, had her back on the next. She stirs, and stays with him: it is him she warns */
++    tr(23.3, 24.3, k => { stage.auntie.rotation.y = TO_AUNT + 0.2 * k; }, smoothK);
+     sfx(23.4, 'trancehum', 0.45);
+     tr(23.3, 23.8, () => {}, rawK);
+     sfx(23.8, 'v3aunt4');  // "Listen to me, boy. Do not sit in the back row tonight."
 diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
 index 659cf3a..670601d 100644
 --- a/src/chapters/ch5.js

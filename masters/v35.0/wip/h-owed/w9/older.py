@@ -21,6 +21,11 @@ M={
       out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
       return out;
 """),
+ 'e4c4b':("""      for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+""","""      for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+      /* (and three cracks between things that all but touch, half a centimetre to five and a half, each into a place with no other way out: her wheelchair and the wall at its left; her wheelchair and Grandmaster Pho's stool; two chairs at the dining table) */
+      for (const [x0, x1, z0, z1] of [[-0.70, -0.60, 3.21, 4.45], [0.30, 0.33, 3.21, 3.95], [3.75, 3.765, 6.57, 6.72]]) out.push(new THREE.Box3(new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, 1.4, z1)));
+"""),
  'e4c4':("""      for (const s of solids) { solid(s); if (s === bigBowlSolid) {""","""      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
          who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
       for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) {"""),
@@ -28,8 +33,13 @@ M={
 V={'e4c4':'masters/v27.0'}
 import sys; what=sys.argv[1] if len(sys.argv)>1 else 'the thing'
 out=''
-for k,(a,b) in M.items():
-    b=b.replace('SLOT',what); f=f'src/chapters/{k}.js' if k.startswith('ch') else f'src/chapters/{k[:2]}/{k}.js'; d=V.get(k,f'masters/up/{k}')+'/parts'; parts=[p for p in ls(d) if p.endswith('.js') and a in show(p)]; assert len(parts)==1,(k,parts)
-    for p in (parts[0],f): s=show(p); assert s.count(a)==1,(p,s.count(a)); out+=diff(p,s,s.replace(a,b))
+S={}
+for k0,(a,b) in M.items():
+    k=k0.rstrip('b'); b=b.replace('SLOT',what); f=f'src/chapters/{k}.js' if k.startswith('ch') else f'src/chapters/{k[:2]}/{k}.js'; d=V.get(k,f'masters/up/{k}')+'/parts'; parts=[p for p in ls(d) if p.endswith('.js') and a in show(p)]; assert len(parts)==1,(k,parts)
+    
+    for p in (parts[0],f):
+        s=S.get(p) or show(p); assert s.count(a)==1,(p,s.count(a)); S[p]=s.replace(a,b)
+   
     j=show(V.get(k,f'masters/up/{k}')+'/chapter.json'); s0=hashlib.sha1(show(f).encode()).hexdigest(); assert s0[:12] not in j,(k,'its sum stands in chapter.json'); print(k,parts[0])
+for p in S: out+=diff(p,show(p),S[p])
 q=K+'/hand/35-slots-older.diff'; open(q,'w',encoding='utf-8').write(out); print(len(out),hashlib.sha1(out.encode()).hexdigest()[:12],subprocess.run(['git','-C',R,'apply','--check',q],capture_output=True,text=True).stderr.strip() or 'applies')
