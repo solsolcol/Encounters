@@ -1,0 +1,17 @@
+{
+ "id": "25061639-HBODY",
+ "by": "H-BODY",
+ "commit": "7889c14a65433571233fd8ee11d8083919040c04",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "the taxi's back seat over all three bodies, on trial m1",
+   "run": "ls hbkit | wc -l",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25061639-HBODY.patch"
+}
