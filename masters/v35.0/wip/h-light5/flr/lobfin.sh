@@ -1,3 +1,0 @@
-#!/bin/bash
-# lobfin.sh <way> : the new chapter's own last pictures, one page a screen
-export ROOT=/root/h-light/lob D=/root/h-light/lob/dist; cd /root/h-light; bash see.sh ln9 e5c5 /root/h-light/flr/lob_new9.json /root/h-light/flr/e5c5.new.js; mkdir -p see/lw9/ph see/lw9/dk; cp see/lw4/ph/*.jpg see/lw9/ph/; cp see/lw4/dk/*.jpg see/lw9/dk/; cp see/lw2/ph/endB-168*.jpg see/lw9/ph/; cp see/lw2/dk/endB-168*.jpg see/lw9/dk/; cp see/lw3/ph/endC-1[34]*.jpg see/lw9/ph/; cp see/lw3/dk/endC-1[34]*.jpg see/lw9/dk/; rm -rf see/ln9/pr; /root/mp/bin/python pairs5.py ln9 new was lw9; grep -h "PAGEERROR\|CONSOLE\|ERR\|DONE" see/ln9/*.log | cut -c1-200 > see/ln9/pr/log.txt; bash home.sh $1 see/ln9 pr; touch see/ln9/sent

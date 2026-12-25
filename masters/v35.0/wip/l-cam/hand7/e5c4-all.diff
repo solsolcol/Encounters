@@ -1,5 +1,16 @@
+diff --git a/docs/V35.0-E5C4.md b/docs/V35.0-E5C4.md
+index 9f28ea9..f698be7 100644
+--- a/docs/V35.0-E5C4.md
++++ b/docs/V35.0-E5C4.md
+@@ -42,4 +42,5 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] PEOPLE SMILE where they should be afraid (endings D 18 and 48 s, B 20 s, opening 49 s), and in nearly every wide picture they stand with their arms held off the body, palms open.
+ - [ ] Ryan's eyelids are strips of pale plaster near (ending A 112 s). Auntie Lily leans back from the ankles and her blouse has torn wedges at both armpits (opening 17 and 49 s).
+ - [ ] The fall is a man sitting back in the air with no stumble (ending D 24.6 s); the old man's sleeve goes through the boy's arm (D 54.6 s); the torch's light leaves two men at one stroke (turn, 0.8 s).
+-- [ ] Two glitches of one picture each: it brightens (ending D 24.6 s) and the bowl vanishes just before the cut (ending C 80.5 s). At the balcony on a phone the town's picture ends in mid sky with a straight edge (ending C 80.6 s): a small step of the lens to the left hides it.
++- [ ] Two glitches of one picture each: it brightens (ending D 24.6 s) and the bowl vanishes just before the cut (ending C 80.5 s). (At the balcony the town's picture ended in mid sky with a straight edge, ending C 80.6 s: mended with the camera, the picture's wall turned along the way they look.)
++- [ ] FROM THE BLIND JUDGE OF ITS CAMERA (25 Dec 2026, 06:14: the new one in all six pairs that differ, both controls called the same), seen in BOTH versions: "his pale peach eyelids: the worst fault of the whole set" (Ryan, near, when he looks down: F-CAST's nine heads); "orange cut blocks under the grass" (the tufts along the path at the old tree: the place's lane); "flat lighting, nobody throws a shadow" (the hawker centre and his flat: H-LIGHT's piece).
 diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
-index 6d920fb..4cd95c7 100644
+index a803ea7..a222378 100644
 --- a/masters/v32.0/parts/c_yfilm.js
 +++ b/masters/v32.0/parts/c_yfilm.js
 @@ -355,11 +355,12 @@
@@ -121,7 +132,7 @@ index db1326f..6355a54 100644
    });
  })();
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 5e881cb..bdad038 100644
+index e9960e6..a5fed7d 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -10253,11 +10253,12 @@
@@ -141,7 +152,7 @@ index 5e881cb..bdad038 100644
          keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
          /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
             plumb line so his face is seen and not the top of his head) */
-@@ -11222,10 +11223,12 @@
+@@ -11224,10 +11225,12 @@
           behind everything of the flat. Unseen until its picture lands (v4.7) */
        const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
          const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
@@ -158,7 +169,7 @@ index 5e881cb..bdad038 100644
          const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
          if (!have('w54view')) waiting.add('w54view');
          else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
-@@ -11311,7 +11314,10 @@
+@@ -11313,7 +11316,10 @@
        keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
        /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
           (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
@@ -170,7 +181,7 @@ index 5e881cb..bdad038 100644
        keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
        /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
        /* (each line at the door eased onto its speaker from the close place, never back across the room) */
-@@ -11323,8 +11329,9 @@
+@@ -11325,8 +11331,9 @@
        /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
           picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
        const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
@@ -182,7 +193,7 @@ index 5e881cb..bdad038 100644
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
        keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
-@@ -14541,6 +14548,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14543,6 +14550,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        /* (a probe's handle on the script as the chapter holds it) */
        script: { SECS, LINES, SAID, VOICED },
        films: FILMSAPI,
@@ -196,7 +207,7 @@ index 5e881cb..bdad038 100644
        hotspots: worldHotspots(hotspots),
        updateNotes, updatePile, updateFire, updateSlow,
        snap, restore, reset, dispose
-@@ -14854,10 +14868,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14856,10 +14870,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
      step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
    }
  

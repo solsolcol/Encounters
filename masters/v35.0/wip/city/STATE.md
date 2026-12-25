@@ -68,3 +68,14 @@ DONE = opened full size on both screens, by day and by night, beside the live on
 - 06:00 UTC MY FAULT found by the farm: build.py's build number clashed in the three-way merge and the marks went into the patch; mk2.sh stops on a clash now, build.py in tree/ says 234 as its base does
 - 06:08 UTC near.diff cut over 240 (e9767278); checks asked: check10.log. First drawn on the LIVE 238: the same ONE combination at 94.3 s: not mine (the soft focus's depth over a quantized instanced thing); mine adds 24 programs, all made under the curtain
 - 06:12 UTC near.diff cut over 240: the lobby's lamps' halo left to H-LIGHT (he took the cards out, judged); the porch's stay mine. Checks: check10.log. NEXT: their words, two pictures of the lobby's morning with both (endC 150 phone, desk) on machine 2, report
+- 06:16 UTC the ten judge pictures taken again on 240 (tip240.js, cut12.js on /root/city/d239): j.sh, home by address 12; checks 25060702-CITY 3 of 4 green so far (on machine 59cdb0b7). Then judge.py again, near.diff over the tip, REPORT
+- 06:20 UTC judge/ made again from pictures on build 240 (both sides), key judge-key.json
+- 06:24 UTC near.diff final over 240 (c7dfa70e, sum 1f7926378fe5, chapter ff4b5fa65b50). Only the motion check of 25060702-CITY still to be read; then REPORT and stop.
+
+# PIECE THREE (MAIN, 06:18 UTC 25 Dec): piece two judged TEN OF TEN, in build 241 (26356a11). What the judge still sees in both versions, mine to mend as one more parcel, smallest first; then the finale is done with; say what is not worth it and why:
+(1) opening, walking in (desktop, open-44): both his soles clear of the floor, his shadow a dark spot below and in front: measure his soles against the floor there. "his hand open above the pink suitcase, nobody holds it": the film's: tell DESK A
+(2) the jam (desktop, open-25): the woman by the cart: black face beside a pale neck; top right a grey barrel (transformer), a cross-bar and three cables that stop short in the sky, hardly any pole seen
+(3) the lobby at seven from behind her: two brass bars by the door post (H-LIGHT told); her hair a black helmet (H-LIGHT told)
+(4) the street at night (open-5): the pink taxi does not sit on the road: no shade, no pink in the wet; rear window solid black; roof sign unlit; reflections at lower left cut along hard slanting lines; the stallholder's hand goes into the cart, his neck bright orange. H-LIGHT asked: I SAID MINE (taxi's shade and image, street and forecourt)
+(5) his table (endD-176.5): a thin purple line along the bottom edge of the picture (fainter in three more): what is it? the cup's handle's lower end a blunt hook (the model's own); the taxi's roof sign by day blank
+(6) the bus has no passengers

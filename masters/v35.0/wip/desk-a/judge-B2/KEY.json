@@ -1,0 +1,38 @@
+{
+ "01-phone.jpg": {
+  "moment": "endD:43.6-101.2",
+  "new": "Y",
+  "what": "D: he before the glass, phone",
+  "screen": "phone"
+ },
+ "02-desktop.jpg": {
+  "moment": "endD:108.4-129.2",
+  "new": "Y",
+  "what": "D: the lens draws back from him, desktop",
+  "screen": "desktop"
+ },
+ "03-desktop.jpg": {
+  "moment": "endA:40.4-98.6",
+  "new": "Y",
+  "what": "A: he before the glass, desktop",
+  "screen": "desktop"
+ },
+ "04-phone.jpg": {
+  "moment": "endA:103.6-124.2",
+  "new": "Y",
+  "what": "A: the lens draws back from him, phone",
+  "screen": "phone"
+ },
+ "05-phone.jpg": {
+  "moment": "endA:40.4-98.6",
+  "new": "Y",
+  "what": "A: he before the glass, phone",
+  "screen": "phone"
+ },
+ "06-desktop.jpg": {
+  "moment": "endD:43.6-101.2",
+  "new": "X",
+  "what": "D: he before the glass, desktop",
+  "screen": "desktop"
+ }
+}

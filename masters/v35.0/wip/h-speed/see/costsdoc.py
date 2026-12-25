@@ -1,0 +1,15 @@
+# costsdoc.py : docs/V35.0-COSTS.md from set N's draft, with the night and the find in it (costs.md); the measured numbers from costsnum.json
+import json,os
+H='/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-speed/'
+s=open(H+'setN/files/docs/V35.0-COSTS.md',encoding='utf-8').read(); N=json.load(open(H+'see/costsnum.json')) if os.path.exists(H+'see/costsnum.json') else {}
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:90],s.count(a)); s=s.replace(a,b)
+rep('2. A CROWD (','''2. `render: { onlySeen: true }` (25 Dec 2026, the 118th seam; docs/SEAMS.md): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. Asked of the card thing by thing, nine drawings in ten in the finale's rooms showed not one point: the street and the far city stand under every room and were drawn behind its walls; a mirror was drawn for nobody through whole endings. The one word asks each thing by its own box; a chapter with rooms also lays a map of its places and openings (the finale's: b_world.js CELL55, sixty lines), and that is where the gain is. '''+N.get('gain','@@GAIN@@')+''' Its proof is part of it: `PROVE=2 node tools/gpu/unseen.mjs` over every film, ending and phase, both screens.
+3. A CROWD (''')
+rep('\n3. e5c4\'s ROAD','\n4. e5c4\'s ROAD'); rep('\n4. `render.frontFirst`','\n5. `render.frontFirst`'); rep('\n5. A glass or a wet road','\n6. A glass or a wet road'); rep('\n6. The proof of any of it','\n7. The proof of any of it')
+rep('@@LIFTED@@\n\n','' if not N.get('lifted') else N['lifted']+'\n\n')
+rep('@@NIGHT@@','''## A whole night, start to the season's last card (four nights played through by a phone's page on the card's machine, 25 Dec 2026, builds 232 and 233, a reading every ten seconds: `METER=10 OPEN=whole NOSHOT=1 node tools/probes/e5c5whole.mjs`, read with tools/gpu/q/held.py)
+NOTHING GROWS. Pictures on the chip 840 MB at the first minute, 844 at the last; shapes 105 MB throughout; the drawn-into pictures 136 to 161 (202 at the most, in the mirror's film); programs 316 from first to last; the page's own memory, at its least in each quarter of the night, 67, 67, 68 and 70 MB. NO FRAME GROWS DEARER: at full speed his room 7.8 ms, the knock 9.9, her room 11.1, the mirror 11.3, ending B 11.2, the last card 4.0, the same in the first night and the fourth. So a phone that gets hot does so from what every frame costs, not from anything that piles up.
+Held and not needed any more, looked at and left: 150 MB of pictures last seen in the opening (the taxi's inside 58, the taxi at the porch 28, two of the street's bodies 48, the key cards 4), and 208 MB that no single ending shows (another ending's). Letting them go does not lower the most the chip ever holds (all of it is there under the first curtain), and each would have to be read again for a replay. The world behind the season's last card is still drawn sixty times a second (3 to 4 ms): 14 parts in a hundred of it show through the card and it moves, so holding it still would change the picture.''')
+open(H+'see/costs.md','w',encoding='utf-8').write(s); print(len(s.split()),'words', s.count('@@'),'places open')

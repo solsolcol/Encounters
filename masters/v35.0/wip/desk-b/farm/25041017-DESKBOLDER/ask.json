@@ -1,0 +1,1 @@
+{"id": "25041017-DESKBOLDER", "by": "DESK-B-OLDER", "commit": "05fe59a5ef74302e179b2b528d786f980a36900b", "rank": 0.5, "jobs": [{"name": "older lays", "run": "git log -1 --format=%h; node tools/twins.mjs e4c3 --same 2>&1 | tail -n 2", "mins": 40, "want": ""}], "patch": "25041017-DESKBOLDER.patch", "tip": "f97d25c48c0f5434406702b86ee4e76968af268a", "t": 1798171821.2859318}

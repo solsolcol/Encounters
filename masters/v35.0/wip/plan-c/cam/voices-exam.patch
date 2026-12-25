@@ -12,9 +12,18 @@ index c52b0b9..fa7d12a 100644
                   b1day: 3.08, b1sleep: 2.19, k1board: 3.0, k1three: 4.05 };
  
 diff --git a/masters/up/e3c1/parts/play.js b/masters/up/e3c1/parts/play.js
-index 002c1ad..35de0ba 100644
+index 002c1ad..ee0cb09 100644
 --- a/masters/up/e3c1/parts/play.js
 +++ b/masters/up/e3c1/parts/play.js
+@@ -72,7 +72,7 @@
+                                 'trayset', 'coins', 'incenselit', 'e3gong',
+                                 /* fired from walkOut()/ending(), helpers the engine's source scan cannot
+                                    read (v10.2) — so warmed here, or the last line over the black is silent */
+-                                'z1close', 'z1next', 'e3close', 'step']);
++                                'z1close', 'z1next', 'e3close', 'step1', 'step2', 'step3', 'step4']);   // (a footstep is one of these four: 'step' itself is in no pack, and nothing was warmed)
+ 
+     function talk(rig, secs) {
+       rig.nod = secs;
 @@ -835,7 +835,7 @@
        const x = yaw.position.x, z = yaw.position.z;
        // the auntie greets him the first time he comes near
@@ -71,9 +80,18 @@ index d4e77eb..cb7fef5 100644
                   b1day: 3.08, b1sleep: 2.19, k1board: 3.0, k1three: 4.05 };
  
 diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
-index a3c9962..2856127 100644
+index a3c9962..91af6f8 100644
 --- a/src/chapters/e3/e3c1.js
 +++ b/src/chapters/e3/e3c1.js
+@@ -3062,7 +3062,7 @@
+                                 'trayset', 'coins', 'incenselit', 'e3gong',
+                                 /* fired from walkOut()/ending(), helpers the engine's source scan cannot
+                                    read (v10.2) — so warmed here, or the last line over the black is silent */
+-                                'z1close', 'z1next', 'e3close', 'step']);
++                                'z1close', 'z1next', 'e3close', 'step1', 'step2', 'step3', 'step4']);   // (a footstep is one of these four: 'step' itself is in no pack, and nothing was warmed)
+ 
+     function talk(rig, secs) {
+       rig.nod = secs;
 @@ -3825,7 +3825,7 @@
        const x = yaw.position.x, z = yaw.position.z;
        // the auntie greets him the first time he comes near

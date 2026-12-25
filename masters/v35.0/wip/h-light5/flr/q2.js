@@ -1,8 +1,0 @@
-const out = [], LX = LOB.x, LZ = LOB.z, C = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 200), v = new THREE.Vector3(), at = (x, y, z) => { v.set(LX + x, y, LZ + z).project(C); return [v.x, v.y / 0.786]; };
-/* the west sofa's end and arm as solid points; her chair's back; her head, her hips; the doors' middle; the front's head rail over the doors */
-const sofa = []; for (const x of [2.94, 3.2, 3.5, 3.72]) for (const [y, z] of [[0.62, -3.12], [0.8, -3.2], [1.05, -3.3], [1.09, -3.7]]) sofa.push([x, y, z]);
-for (const eye of [[5.42, 1.42, -4.32], [5.42, 1.42, -4.18], [5.42, 1.46, -4.05], [5.55, 1.46, -4.05], [5.65, 1.48, -4.0], [5.65, 1.52, -3.9], [5.5, 1.55, -3.95]]) for (const fov of [45, 48, 50]) for (const yaw of [0, 4]) for (const ay of [0.45, 0.62]) {
-  C.fov = fov; C.position.set(LX + eye[0], eye[1], LZ + eye[2]); const t = [-0.05, ay, 3.5], dx = t[0] - eye[0], dz = t[2] - eye[2], a = Math.atan2(dx, dz) + yaw * Math.PI / 180, h = Math.hypot(dx, dz); C.lookAt(LX + eye[0] + Math.sin(a) * h, ay, LZ + eye[2] + Math.cos(a) * h); C.updateProjectionMatrix(); C.updateMatrixWorld(true);
-  const ch = at(4.45, 0.64, -2.51), hd = at(4.44, 1.05, -2.18); let area = 0, x0 = 9, y1 = -9; for (const p of sofa) { const q = at(...p); if (q[0] < 1 && q[1] > -1 && v.z < 1) { x0 = Math.min(x0, q[0]); y1 = Math.max(y1, q[1]); } }
-  const share = x0 < 1 && y1 > -1 ? (1 - x0) * (y1 + 1) / 4 : 0; if (ch[1] > -0.90 && hd[1] < 0.15) out.push({ eye, fov, yaw, ay, chair: +((ch[1] + 1) / 2).toFixed(3), headX: +hd[0].toFixed(2), headY: +hd[1].toFixed(2), sofa: +share.toFixed(3), top: +at(0, 3.55, 3)[1].toFixed(2) }); }
-out.sort((a, b) => a.sofa - b.sofa); return out.slice(0, 16).map(o => JSON.stringify(o)).join('\n');
