@@ -1,0 +1,51 @@
+{
+ "id": "25040344-LIFT",
+ "by": "LIFT",
+ "commit": "d9cc0e7c3d160ec84a149a58aa7b943a26867138",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c3 motion, desktop",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && PLAIN=1 CH=e5c3 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 motion, phone",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && PLAIN=1 FRAME=phone CH=e5c3 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 net",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && node tools/net/net.mjs check e5c3 --moments --all --words 400",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 inventory",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && node tools/inventory.mjs e5c3 --run --brief",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 faces on their lines",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 words on the page",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c3 ways in",
+   "run": "echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c3.js | cut -c1-12)\" && NODE_OPTIONS=$NODRAW node waystest.mjs e5c3 --nopic",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25040344-LIFT.patch"
+}
