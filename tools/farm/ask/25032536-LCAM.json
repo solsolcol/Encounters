@@ -1,0 +1,22 @@
+{
+ "id": "25032536-LCAM",
+ "by": "L-CAM",
+ "commit": "c46cb150b0957259505cb75f2f8ad16b1c83558c",
+ "rank": 0.0,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c5 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 1 A=39.5-41#1 B=117.5-119#1 D=29.5-31#1 knock=26.5-28#1 open=51.5-53#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 1 A=39.5-41#1 B=117.5-119#1 D=29.5-31#1 knock=26.5-28#1 open=51.5-53#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25032536-LCAM.patch"
+}
