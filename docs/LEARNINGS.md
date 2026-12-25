@@ -9977,7 +9977,9 @@ always still end up with these bloody obvious issues". All four were there to be
 - **What a second finger can and cannot press.** A tap on a hotspot's THING is taken finger by finger in onTouchEnd: it
   always worked under a held stick. Anything pressed by its `click` (the badge, the torch, the bag) is dead to a
   second finger: a browser makes no click of it. The opt-in answers so far: kit.button's `down`, the eye (v31.0), a
-  hotspot's `badgeDown` (v32.0).
+  hotspot's `badgeDown` (v32.0). (SINCE v35.0, 25 Dec 2026, the screen's own four, the bag, the menu, the sound and the
+  torch, answer the second finger in every chapter: main.js `otherThumb`. A hotspot's badge is still its click alone
+  unless it declares `badgeDown`.)
 - **"The click after it" is told by the press, never by a clock.** The badge's first guard was the eye's (a click
   within 900 ms of the finger-down press is that press). Where the lift was answered a second late, the click came
   after the 900 ms and pressed again: fixturetest's badgeDownOnce caught it on its first run. Now the finger-down

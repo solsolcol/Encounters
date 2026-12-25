@@ -4,11 +4,12 @@
 #       The lips are joined where one mouth is like the other, just before the shut lips of the word that is gone; the performance is eased from one side to the other over two thirds of a second, so that a brow or a head goes and never springs
 #   A LINE SAID AGAIN IN ITS OWN READ (a word changed, the rest as it was; the new take stands in the game's files, its words in the registry): the sounds of the new take at their own moments (tools/face/voice/say.py), the lips from them (lips.py) held as act/act3.py
 #       holds them, and the performers' stretches carried from the old words to the new ones, the difference between the two voices spread evenly (over a third of a second each way), so that nobody hurries for a word. A line said in ANOTHER read is performed again: act/make.sh
+#   A LINE PERFORMED AGAIN (its note changed: what is felt in it, act/act3.py run in a work folder whose ch2, zv2, ck2.json name these lines alone, listen.json none): what that folder's out/ holds of it, with whoever listens as they were. made=<that out/ folder>
 #   A blink inside what is gone goes with it; a look away keeps its own length. Nothing here is needed twice: chapter.sh only lays what it wrote
-#     /home/user/mpenv/bin/python masters/v34.0/faces/since.py e5c5 ch55b7 ch55c4        then sh masters/v34.0/faces/chapter.sh e5c5 <folder>
+#     /home/user/mpenv/bin/python masters/v34.0/faces/since.py e5c5 ch55b7 ch55c4        (or: since.py e5c5 made=<work>/out ch55k1 ch55k2)        then sh masters/v34.0/faces/chapter.sh e5c5 <folder>
 import gzip, json, os, re, subprocess, sys, tempfile, numpy as np; sys.dont_write_bytecode = True
 from scipy.ndimage import gaussian_filter1d
-F = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(F, '..', '..', '..')); sys.path.insert(0, os.path.join(R, 'tools/face/voice')); K, LINES = sys.argv[1], sys.argv[2:]
+F = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(F, '..', '..', '..')); sys.path.insert(0, os.path.join(R, 'tools/face/voice')); K, LINES = sys.argv[1], [q for q in sys.argv[2:] if not q.startswith('made=')]; MADE = next((q[5:] for q in sys.argv[2:] if q.startswith('made=')), None)
 CH = json.load(open(f'{F}/chapters/{K}.json', encoding='utf-8')); CUTS = json.load(open(os.path.join(R, CH['cuts']), encoding='utf-8')) if CH.get('cuts') else {}
 big = lambda n: json.load(gzip.open(f'{F}/data/{K}-{n}.json.gz')); ROWS, HELD, ACTS = big('rows'), big('rows-held'), big('acts'); OUT = f'{F}/data/{K}-since.json.gz'; O = json.load(gzip.open(OUT)) if os.path.exists(OUT) else {'rows': {}, 'rows-held': {}, 'acts': {}}
 EASE = 10                                                    # (thirtieths of a second either side of a cut)
@@ -47,7 +48,9 @@ def again(k):
         q['blink'] = [round(float(new(e)), 3) for e in q['blink']]; q['look'] = [[round(float(new(g[0])), 2)] + g[1:] for g in q.get('look') or []]
     sp = np.diff(S) / 0.01; return r, h, P, 'said again: %s; %.2f s for %.2f; the performers go at %.2f to %.2f of their own pace' % (', '.join(f'"{p[0]}" is now "{q[0]}"' for p, q in zip(a, b) if p[0] != q[0]), b[-1][2] - b[0][1], a[-1][2] - a[0][1], sp.min(), sp.max())
 if __name__ == '__main__':
-    for k in LINES:
+    for k in LINES if MADE else ():
+        A, L = (json.load(open(f'{MADE}/{q}.json'))[k] for q in ('acts', 'rows3')); O['rows-held'][k], O['acts'][k] = L, {'a': A['a'], 'h': A['h'] or O['acts'].get(k, ACTS[k])['h']}; print(k + ': performed again')
+    for k in () if MADE else LINES:
         r, h, P, say_ = (cut if k in CUTS else again)(k); r['lips'] = 'words'; O['rows'][k], O['rows-held'][k], O['acts'][k] = r, h, P; print(k + ': ' + say_)
     for n in O: O[n] = {k: O[n][k] for k in sorted(O[n])}
-    b = gzip.compress(json.dumps(O, separators=(',', ':')).encode(), 9, mtime=0); open(OUT + '.new', 'wb').write(b); os.replace(OUT + '.new', OUT); print('%s: %d lines, %d KB' % (os.path.relpath(OUT, R), len(O['rows']), len(b) // 1024))
+    b = gzip.compress(json.dumps(O, separators=(',', ':')).encode(), 9, mtime=0); open(OUT + '.new', 'wb').write(b); os.replace(OUT + '.new', OUT); print('%s: %d lines, %d KB' % (os.path.relpath(OUT, R), len(O['acts']), len(b) // 1024))

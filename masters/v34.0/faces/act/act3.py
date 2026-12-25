@@ -91,7 +91,7 @@ def speak(k,m,pre=1.1,post=1.4):
     nod_,turn_,lean_=beats(k,who,t); LH=np.array([5.,6.,5.]); tk['H']=unhurried(who,LH*np.tanh((tk['H']+np.stack([nod_,turn_,0*nod_],1))/LH),hot)
     tk['H']=tk['H']*EASE.get(k,1); live*=EASE.get(k,1)
     if 'possessed' in ff: tk['X']={a:x*.35 for a,x in tk['X'].items()}; tk['H']=tk['H']*.3; live=.25
-    O=own_lips(who,upper(who,tk['X'],V,t,fs)); O,sg,c,v=calm(O); SG.append((k,sg,c,v)); L=lips(k,who,O,t,fs) if k in M.ROWS else None; return pack(t,O,tk['H'],tk['blink'],pre,unhurried_body(who,BP.body(who,tk,k,fs,live)+np.stack([lean_*(.25 if 'possessed' in ff else 1)]+[0*lean_]*5,1),hot),() if ff&{'possessed','terrified'} else BP.looks(tk,m['dur'])),L,tk
+    O=own_lips(who,upper(who,tk['X'],V,t,fs)); O,sg,c,v=calm(O); O.update({n:O[n]*(.8 if k in HELD else 1) for n in ('mouthFrownLeft','mouthFrownRight')}); SG.append((k,sg,c,v)); L=lips(k,who,O,t,fs) if k in M.ROWS else None; return pack(t,O,tk['H'],tk['blink'],pre,unhurried_body(who,BP.body(who,tk,k,fs,live)+np.stack([lean_*(.25 if 'possessed' in ff else 1)]+[0*lean_]*5,1),hot),() if ff&{'possessed','terrified'} or k in HELD else BP.looks(tk,m['dur'])),L,tk
 SG=[]
 SCORE=json.load(open('/home/user/Encounters/assets/faces-e5c5.json'))['lines']; wave=lambda x:(lambda q:np.where(q<.5,BP.st(q*2),1-BP.st(q*2-1)))(x-np.floor(x)); BEATS={'cheryl':(.9,.6),'zavier':(.55,.30),'clerk':(.8,.5)}
 def beats(k,who,t):                                              # ON THE WORDS THAT MATTER, OUR OWN: the performer's nods and leans fall on his own words; these small ones fall on ours (the line's own notes, from the recording's stresses): the head nods or shakes, the chest leans in with it, a little longer
@@ -101,7 +101,8 @@ def beats(k,who,t):                                              # ON THE WORDS 
         if kind: n=np.clip(u/1.7,0,1); turn+=a*size*(wave(np.clip(n*2,0,1.999))*(n<1)-1.15*wave(np.clip(n*2-.5,0,1))*BP.st((n-.2)/.1)*(1-BP.st((n-.72)/.1)))*(1-BP.st((n-.8)/.2)); continue
         on=(u>0)&(u<1.7); nod+=on*a*size*(wave(np.clip(u,0,1))*(u<1)-.2*np.where(u>.8,wave(np.clip((u-.8)/.9,0,1)),0)); w=(t-at+.05)/(dur*1.7); lean+=((w>0)&(w<1))*b*size*wave(np.clip(w,0,1))
     return nod,turn,lean
-EASE={'ch55m2':.55}      # (the film throws her look from the mirror to him in the middle of this line, near the quickest an eye may go: her own head and chest hold back there)
+HELD={'ch55k1'}      # (the first one sees of her that night: her eyes are on him, and stay)
+EASE={'ch55m2':.55,'ch55k1':.5}      # (she stands at his door and holds herself; and the film throws her look from the mirror to him in the middle of this line, near the quickest an eye may go: her own head and chest hold back there)
 SLOW={'cheryl':(20.,28.),'zavier':(12.,18.),'clerk':(18.,24.)}      # how fast a head's own turns may go, degrees a second, calm and upset: "a neck hardly moves, a head turns a little and slowly" (R75), and she once 'vibrated' (R79)
 def unhurried(who,H,hot):                                        # eased until none of it is quicker than that: the whole line by one measure, so what was large stays larger than what was small
     lim=SLOW[who][1 if hot else 0]

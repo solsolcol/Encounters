@@ -1783,6 +1783,9 @@
         for (const s of [-1, 1]) rb(mPadded, ae, 0.5, ad + s * 0.32, 0.72, 0.16, 0.1, 0.03);
         flush(cG);
         sol(ae - 0.38, ad - 0.38, ae + 0.38, ad + 0.38, 0.9); R.chairAt = [X(ae), 0.45, Z(ad)];
+        /* (25 Dec 2026, H-OWED: and the corner behind it is shut. Between the minibar and the chair stood one centimetre of open floor: a thumb kept down slid him through it into the corner by the window, seven tenths of a metre of floor behind the chair, and to come
+           out he had to find the same centimetre again: of a hundred who tried, the middle one needed nineteen seconds. From the minibar's own front to the wall it is one thing now: tools/exam/slits.js) */
+        sol(5.3, W - 0.5, D - 0.4, W, 0.9);
         R.chairRy = Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42));              // (M7: the way a sitter in it faces)
         /* (R12: a lower, shallower armchair, a low hotel club chair: at 0.84 m its cushion stood 0.50 m high and 0.55 deep, and
            every seated take of hers (three made at Meshy on her own rig) left her feet 13 cm off the floor with her back on its
@@ -2511,11 +2514,15 @@
       pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
       pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
       pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
+      /* WHAT A DOWNLIGHT LAYS ON THE WALL BESIDE IT (25 Dec 2026, a judge: "an orange glow halfway up the wall that does not join up with the ceiling light above it", in three shots): it was a painted oval in the middle of the wall. It is worked out now as the lamp throws it: a lamp 0.45 m from the wall, its cone cut at 60 degrees, so the light starts under the lamp as an arch, is strongest just under it and fades down the wall. `u` across and `h` down from the lamp, in metres */
+      const archTex = tex(done(THREE, (() => { const W = 128, H = 192, [c, x] = wCanvas(W, H), I = x.createImageData(W, H), a = 0.45, E = []; let top = 0;
+        for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const u = ((i + 0.5) / W - 0.5) * 2.4, h = (j + 0.5) / H * 2.35, r = Math.hypot(a, u, h), q = Math.min(1, Math.max(0, (h / r - 0.5) / 0.42)), e = q * q * (3 - 2 * q) * a / (r * r * r) * Math.min(1, (1 - (j + 0.5) / H) * 3) * Math.min(1, (1.2 - Math.abs(u)) * 3); E.push(e); if (e > top) top = e; }
+        E.forEach((e, k) => { I.data[k * 4] = I.data[k * 4 + 1] = I.data[k * 4 + 2] = Math.round(255 * Math.pow(e / top, 1 / 2.2)); I.data[k * 4 + 3] = 255; }); x.putImageData(I, 0, 0); return c; })(), false));
       const down = (x, y, z, r, wall) => {
         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
 /* (25 Dec 2026: the card of light that hung 11 cm under each of these lamps is gone, by day and by night: from across the room it was a white ball in the air under every one of them. A lamp's own bloom is the finishing pass's) */
-        if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
+        if (wall) { const [wx, wz, ry] = wall; pool(wx, yb - 2.35 / 2, wz, 2.4, 2.35, 0xffeed6, 0.08, { parent: gLin, ry, rx: 0, map: archTex, look: 'lobby' }); } };
       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
       for (const zz of [71.8, 80.2]) down(LB.x1 - BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x1 - 0.008, LOB.z - 80 + zz, -Math.PI / 2]);
@@ -3665,9 +3672,9 @@
       /* (R153: people sit on some of them now: a stool as high as its own sitter's seat comes to with both feet on the ground, worked out per body and take) */
       const LIFESTOOL = { 1: [0.483, 0.367, 0.412], 2: [0.477, 0.367], 3: [0.477, 0.455, 0.455, 0.421] };
       const stool = (m, x, z, r, H = 0.455) => { const y = GY_DRIVE; boxW(m, x, y + H - 0.01, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + H - 0.04, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + H - 0.035, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
-      const z0 = ST.drive[1] - 1.05, zc = z0 - 0.22, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, zc, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
+      const z0 = ST.drive[1] - 1.05, zc = z0 - 0.02, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, zc, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
         lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, zc + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, zc + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, zc + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
-        pool(x, GY_DRIVE + 0.008, zc, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] }); BULB55.push([x - 0.1, GY_DRIVE + 1.64, zc + 0.12]);      // (25 Dec 2026, a judge: "the stallholder's hand goes into the cart": his take reaches 73 cm out, measured, and he stood 39 from its glass case. The cart is 22 cm nearer the shops, he 14 nearer the kerb)
+        pool(x, GY_DRIVE + 0.008, zc, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] }); BULB55.push([x - 0.1, GY_DRIVE + 1.64, zc + 0.12]);      // (25 Dec 2026, a judge: "the stallholder's hand goes into the cart": his take's fingers end 53 to 59 cm before him, measured on all four, and he stood 39 from its glass case. He is 14 cm nearer the kerb and the cart 2 nearer the shops: the glass is 59 to 61 before them, where the hand ends; 22 was too far, "he reaches out to empty air")
         const tx = x + dir * 1.95, tz = z0 - 0.45; boxW(mTin, tx, GY_DRIVE + 0.72, tz, 0.86, 0.025, 0.58, 63); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(mTin, [tx + a * 0.38, GY_DRIVE + 0.71, tz + b * 0.24], [tx - a * 0.36, GY_DRIVE, tz + b * 0.24], 0.012, 5);
         [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0, (LIFESTOOL[i] || [])[k])); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
       stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
@@ -4265,7 +4272,7 @@
        its side. On top of them the street's own lamps, going over one after another: their light comes in through the shapes of
        the windows themselves (`win`, the panes' own outlines), so its patches slide back over the seats, the roof and the faces.
        The people in it are lit by the very same (CABGLSL, c_cast.js cabSkin): each lamp's light six ways where they sit, and the same moving patches */
-    const CAB = { bead: { value: 1 }, z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.2, 0.9], him: [0.39, 1.24, 0.9], drv: [0.4, 1.23, -0.04],
+    const CAB = { bead: { value: 1 }, z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.165, 0.965], him: [0.39, 1.247, 0.895], drv: [0.4, 1.23, -0.04],
                   inv: { value: new THREE.Matrix4() }, C: { value: [] }, W: { value: [] }, LP: { value: [new THREE.Vector3(0, 6, -9), new THREE.Vector3(0, 6, 9)] }, LC: { value: [new THREE.Vector3(), new THREE.Vector3()] },
                   win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0, lampK: 1,
       /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
@@ -4291,7 +4298,7 @@
          into the seat back: as a body presses a seat, hidden by himself); nothing hard is touched (the wheel, the door, the console, the floor, the roof) */
       /* (24 Dec 2026: THE TWO OF THEM LEAN BACK IN THEIR SEATS, 8 degrees, as people do after a flight. The judge: "she sits bolt upright, off the seat back", "he sits to attention, chest out". Their takes hold a back 6 degrees back (his) and 2 forward (hers); a taxi's seat back leans twenty-odd. Each is tipped about the hips' own
          line and moved toward the front by as much as their head would have gone back, so every face stands where the taxi's shots were made for it) */
-      seats: { cheryl: [-0.39, 0.1395, 0.8277, 8 * Math.PI / 180], zavier: [0.39, 0.0216, 0.7414, 8 * Math.PI / 180], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
+      seats: { cheryl: [-0.39, 0.1090, 0.8384, 8 * Math.PI / 180], zavier: [0.39, 0.0250, 0.7601, 8 * Math.PI / 180], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
       /* (R235, 24 Dec 2026: "Look at how strange zavier's body pose is in the taxi", both his elbows ringed) HE SITS AS A MAN SITS IN THE BACK OF A CAR. The lift that keeps a seated body's hands on its legs (c_yfilm.js seatLift) had
          read the hem of his cardigan on his lap as his leg, and raised both his elbows by its very limit, 16 cm: his upper arms stood 60 degrees up from hanging, the elbows 11 and 13 cm out from his shoulders, the cardigan's
          hem floating in the hoop between. Now his arms have places of their own, as the driver's have: each wrist over its own thigh, the left further to the knee than the right, no two alike; each elbow by his side (5 and 3 cm

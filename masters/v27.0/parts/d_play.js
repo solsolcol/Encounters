@@ -59,8 +59,12 @@
     function blockers() {
       const out = [];
       const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
-      for (const s of solids) { solid(s); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
+      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
+         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
+      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
       for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+      /* (and three cracks between things that all but touch, half a centimetre to five and a half, each into a place with no other way out: her wheelchair and the wall at its left; her wheelchair and Grandmaster Pho's stool; two chairs at the dining table) */
+      for (const [x0, x1, z0, z1] of [[-0.70, -0.60, 3.21, 4.45], [0.30, 0.33, 3.21, 3.95], [3.75, 3.765, 6.57, 6.72]]) out.push(new THREE.Box3(new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, 1.4, z1)));
       return out;
     }
 

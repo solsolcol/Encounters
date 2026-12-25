@@ -22,7 +22,7 @@ W = sys.argv[1]; S = json.load(open(W + "/since.json"))
 for n, L in S.items():
     f = W + "/" + n + ".json"
     if os.path.exists(f): J = json.load(open(f)); J.update(L); json.dump(J, open(f, "w"))
-print("changed since:", " ".join(S["rows"]))' "$W"; fi
+print("changed since:", " ".join(sorted({k for L in S.values() for k in L})))' "$W"; fi
 gzip -dc "$F/data/life-rows.json.gz" > "$W/life.json"; mkdir -p "$W/marks" "$W/lipmarks"; L=$F/data/$K-lipmarks.json
 if [ -n "$MARKS" ]; then "$P" -c 'import json, sys
 for w, h in json.load(open(sys.argv[1]))["heads"].items(): print(w, h["glb"], h["marks"], h["mouth"])' "$C" > "$W/heads.txt"; while read -r w g l m; do node "$F/measure/marks.mjs" "$R/assets/$g.glb" "$R/$l" "$m" "$W/marks/$w.json" < /dev/null; done < "$W/heads.txt"

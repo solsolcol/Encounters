@@ -3831,6 +3831,13 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     live = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return !!d && d.kind === 'hold' && !d.down; });
     await ptr('pointerdown', 340, 320, { id: 79 }); await untilEv(evGone, null, 30000); await ptr('pointerup', 340, 320, { id: 79 }); });
   K.stillTakenAway = live === true && r.kind === 'hold' && r.ok === true;
+  /* (v35.0, 25 Dec 2026: and a KEY the window let go as he left it, Space held and another window brought up: asked for again) */
+  let liveKey = null; const r79 = await runEvent({ kind: 'hold', ring: true, secs: 1.4, grace: 5, drift: 8 }, async () => {
+    await untilT(0.1); await p.keyboard.down('Space'); await untilT(0.5); await p.evaluate(() => { dispatchEvent(new Event('blur')); }); await untilT(0.8);
+    liveKey = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return !!d && d.kind === 'hold' && !d.down; });
+    await p.keyboard.up('Space'); await p.keyboard.down('Space'); await untilEv(evGone, null, 30000); await p.keyboard.up('Space'); });
+  K.stillKeyTaken = liveKey === true && r79.kind === 'hold' && r79.ok === true;
+  if (!K.stillKeyTaken) console.log('stillKeyTaken parts:', JSON.stringify({ liveKey, r79 }));
   if (!(K.stillKeptDown && K.stillKeyMouse && K.stillKeyPushed && K.stillTakenAway)) console.log('still, as he was told', JSON.stringify({ r76, r77, live, r }));
   K.stillGoneAfter = await p.evaluate(() => document.getElementById('evStill').classList.contains('hide') && !document.getElementById('event').classList.contains('still'));
   if (!(K.stillAbsent && K.stillShown && K.stillHeld && K.stillFlinch && K.stillGoneAfter)) console.log('still runs', JSON.stringify({ st0, st1, st2, r }));
@@ -5450,6 +5457,16 @@ K.tagGoneWithChapter = await p.evaluate(() => {
   return gone && E.tag().decl === true;
 }).catch(() => false);
 
+/* ---- v35.0: THE SOUND TAKEN BY SOMETHING ELSE WITH THE PAGE IN SIGHT: stopped from outside, it is running again within three seconds, nobody having touched anything */
+K.soundComesBack = await p.evaluate(async () => { const c = window.__enc.actx && window.__enc.actx(); if (!c) return 'never ran'; const wait = (ms) => new Promise(r => setTimeout(r, ms)); if (c.state !== 'running') { await c.resume().catch(() => {}); await wait(300); } if (c.state !== 'running') return 'never ran'; await wait(100); await c.suspend(); const was = c.state; for (let i = 0; i < 30 && c.state !== 'running'; i++) await wait(100); return was === 'suspended' && c.state === 'running'; }).catch(e => String(e.message));
+if (K.soundComesBack === 'never ran') { console.log('soundComesBack: no sound card here'); K.soundComesBack = true; }
+/* and WITH THE SOUND TURNED OFF nothing asks for it: it stays stopped until he turns it on again */
+K.soundLeftOff = await p.evaluate(async () => { const E = window.__enc, c = E.actx && E.actx(); if (!c || c.state !== 'running') return 'never ran'; const wait = (ms) => new Promise(r => setTimeout(r, ms)), was = E.audio().muted; E.setMuted(true); await wait(200); let asked = 0; const r0 = c.resume; c.resume = function () { asked++; return r0.apply(this, arguments); }; await c.suspend(); await wait(2600); const quiet = asked === 0 && c.state === 'suspended'; E.setMuted(false); for (let i = 0; i < 30 && c.state !== 'running'; i++) await wait(100); const back = c.state === 'running'; delete c.resume; if (was) E.setMuted(true); return quiet && back; }).catch(e => String(e.message));
+if (K.soundLeftOff === 'never ran') { console.log('soundLeftOff: no sound card here'); K.soundLeftOff = true; }
+/* and ON THE TITLE, before anything of his has started it, nothing asks and there is none */
+{ const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); try { await q.addInitScript(() => { window.__asked = 0; const P = (window.AudioContext || window.webkitAudioContext).prototype, r0 = P.resume; P.resume = function () { window.__asked++; return r0.apply(this, arguments); }; });
+  await q.goto(PAGE, { waitUntil: 'load', timeout: 180000 }); await q.waitForFunction(() => window.__enc && window.__enc.getState() === 'title', null, { timeout: 180000 }); await q.waitForTimeout(2600); const z = await q.evaluate(() => [window.__asked, window.__enc.actx() ? window.__enc.actx().state : 'none']); K.soundNotAsked = z[0] === 0 && z[1] !== 'running'; if (!K.soundNotAsked) console.log('soundNotAsked parts:', JSON.stringify(z)); } catch (e) { console.log('soundNotAsked:', String(e.message).slice(0, 200)); } await c.close(); }
+
 /* ---- v28.0: THE TAG MODE ON A PHONE (a touch page of 390 x 844, as his phone lays it out; real touches with their own
    timestamps, CDP): a finger already down when the mode opens is not its stick; the stick moves the played one by the screen;
    a drag on the right turns nothing; a tap on a target's mark is a pick even in the stick's half; a button by a tap; the
@@ -5468,7 +5485,7 @@ K.tagGoneWithChapter = await p.evaluate(() => {
     if (!ok) console.log('tag phone ' + name + ' parts:', JSON.stringify(r));
     return ok;
   };
-  for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick', 'motionAbsent', 'motionStill', 'motionFlinch', 'motionQuiet', 'tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
+  for (const k of ['thumbBagAlone', 'thumbBagUnderStick', 'thumbOnceLooking', 'thumbLateClick', 'soundNotAsked', 'badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick', 'motionAbsent', 'motionStill', 'motionFlinch', 'motionQuiet', 'tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
                    'tagPartyShown', 'tagCallSeam', 'tagArtSeam', 'tagWideSeam', 'tagPartyFilm', 'tagPartyTap', 'tagPartyHere', 'tagPartyLock', 'tagPartyAsk', 'tagPartyTab', 'tagPartyHudPhone', 'tagPartyHudLowPhone', 'tagPartyHudWide', 'tagArrowClear', 'tagArrowBy',
                    'tagSlowSeam', 'popSeam', 'cutInWide', 'cutInSeam', 'barsSeam']) K[k] = false;
   try {
@@ -5527,6 +5544,28 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       if (!K.badgeDownUnderStick) console.log('badgeDownUnderStick parts:', JSON.stringify({ held, b2, c1, c2 }));
       await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.position.x = arg.x; y.position.z = arg.z; y.rotation.y = arg.r; await frames(3); return true;`, home);
       await pp.waitForTimeout(400); }
+    /* ---- v35.0: THE SCREEN'S OWN BUTTONS AND THE OTHER THUMB. The bag's button tapped by a lone finger opens the bag once (the browser's click, as ever); tapped with the left thumb on the stick it opens it too, once
+       (no browser makes a click of that tap), and what the browser does after it presses nothing more */
+    { const at = await pEval(`const r = document.getElementById('invBtn').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];`), st0 = () => pEval(`return E.getState();`), inBag = () => pUntil(`return E.getState() === 'inventory';`, 8000);
+      const shut = async () => { await pEval(`document.getElementById('invCloseBtn').click(); return true;`); await pUntil(`return E.getState() === 'play';`, 8000); await pp.waitForTimeout(500); };
+      await tap(at[0], at[1], 7); const a1 = await inBag(); await pp.waitForTimeout(900); const a2 = await st0(); await shut();
+      K.thumbBagAlone = a1 && a2 === 'inventory';
+      const ts = Date.now() / 1000; await touch('touchStart', [[80, 700, 1]], ts); await pp.waitForTimeout(250); const held = await pEval(`return document.getElementById('stick').classList.contains('on');`);
+      await touch('touchStart', [[80, 700, 1], [at[0], at[1], 7]], ts + 0.5); await touch('touchEnd', [[at[0], at[1], 7]], ts + 0.59); const b1 = await inBag(); await pp.waitForTimeout(900); const b2 = await st0();
+      await touch('touchEnd', [], ts + 2); await pp.waitForTimeout(300); const b3 = await st0(); if (b3 !== 'play') await shut();
+      K.thumbBagUnderStick = held === true && b1 && b2 === 'inventory' && b3 === 'inventory';
+      if (!K.thumbBagAlone || !K.thumbBagUnderStick) console.log('thumbBag parts:', JSON.stringify({ at, a1, a2, held, b1, b2, b3 }));
+      /* THE SOUND'S BUTTON WHILE THE OTHER FINGER LOOKS ROUND: one press, never two; and A LATE CLICK OF THE BROWSER'S OWN (a page zoomed on an old phone makes one a third of a second after the tap: here a mouse's, trusted as that one is) that lands in the middle of a quick
+         second tap: two taps, two presses. And a lone finger's tap straight after one of the other finger's is still a press */
+      const m = await pEval(`const b = document.getElementById('mute'), r = b.getBoundingClientRect(); window.__n = 0; b.addEventListener('click', () => { window.__n++; }); return [r.x + r.width / 2, r.y + r.height / 2];`), n = () => pEval(`return window.__n;`), LOOK = [300, 600, 3];
+      const late = async () => { for (const type of ['mousePressed', 'mouseReleased']) await cdp.send('Input.dispatchMouseEvent', { type, x: m[0], y: m[1], button: 'left', clickCount: 1 }); };
+      let t2 = Date.now() / 1000; await touch('touchStart', [LOOK], t2); await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2 + 0.3); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.38); await pp.waitForTimeout(900); const c1 = await n();
+      K.thumbOnceLooking = c1 === 1;
+      t2 = Date.now() / 1000; await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.08); await touch('touchStart', [LOOK, [m[0], m[1], 8]], t2 + 0.2); await late(); await touch('touchEnd', [[m[0], m[1], 8]], t2 + 0.33); await late(); await pp.waitForTimeout(600); const c2 = await n();
+      await touch('touchEnd', [], t2 + 1); await pp.waitForTimeout(2100);
+      t2 = Date.now() / 1000; await touch('touchStart', [LOOK], t2); await touch('touchStart', [LOOK, [m[0], m[1], 7]], t2 + 0.1); await touch('touchEnd', [[m[0], m[1], 7]], t2 + 0.18); await touch('touchEnd', [], t2 + 0.2); await tap(m[0], m[1], 9); await pp.waitForTimeout(900); const c3 = await n();
+      K.thumbLateClick = c2 === 3 && c3 === 5; if (!K.thumbOnceLooking || !K.thumbLateClick) console.log('thumb parts:', JSON.stringify({ m, c1, c2, c3 }));
+      await pEval(`if (E.audio().muted) E.setMuted(false); return true;`); }
     /* ---- v33.0 (the ninety-seventh seam): THE PHONE HELD STILL (the hold kind's `motion`, R33 of episode 5 chapter 5, the AAA
        pass's C2). On this phone page (touchFirst) a sensor is played as a phone's sends (a devicemotion with a rotation rate
        every 50 ms, from the page) and the finger held by a real touch (CDP). ABSENT: nothing listened to, and a phone turning

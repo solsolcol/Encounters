@@ -367,14 +367,14 @@
        Never in the taxi (R15: her head there is her take's own; she says nothing in it now). `base` a look the picture lays
        there already (A's corridor, where her take turns her head well away: `baseReach` 1.1), kept where it is the stronger,
        one reach throughout so nothing jumps as a line comes and goes. Undone by her next pose (armsBack, lookBack) */
-    function herEyes(t, lines, base = 0, baseReach = 0.8) {
+    function herEyes(t, lines, base = 0, baseReach = 0.8, low = 0.03) {
       const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || !P.head) return;
       let k = 0, at = 'lens';
       for (const L of lines) { const st = L[1]; if (!Number.isFinite(st)) continue; const len = L[3] != null ? L[3] : (SECS[L[0]] || 2.5);
         const w = smo(c01((t - st + 0.35) / 0.45)) * (1 - smo(c01((t - st - len - 0.1) / 0.6)));
         if (w > k) { k = w; at = L[2] ? L[2]() : 'lens'; } }
       const reach = base > 1e-3 ? Math.max(0.8, baseReach) : 0.8;
-      if (base >= k && base > 1e-3) lookNow(P, 'lens', base, reach, 0.03);
+      if (base >= k && base > 1e-3) lookNow(P, 'lens', base, reach, low);
       else if (k > 1e-3 && at) lookNow(P, at, k, reach, 0.03);
     }
     /* (R69, R74, R75) A HEAD'S WAY THROUGH A SCENE: `seq` [[from, name], ...] the places it looks at (`places` name -> a point). R75 (22 Dec 2026: "The necks move
@@ -1167,6 +1167,8 @@
       const r = P.group.rotation.y, c = Math.cos(r), n = Math.sin(r); return [g.x + M[0] * c + (M[2] + lead) * n, g.y + M[1] + hi, g.z - M[0] * n + (M[2] + lead) * c]; }, { who });      // (24 Dec 2026: `up` was written over in here, so a head named without a height was the head itself only the first time it was asked for: from then on every eye that looked at it looked 9.5 cm in front of the face, and a phone's picture of her at the mirror jumped four degrees on its second frame)
     /* (named with a height, headAt(who, up), it is a SHOT'S aim, and the picture leaves room on the side the face looks to, more of it on a phone's narrow frame: a
        face against the edge it looks at reads as a mistake. Named alone it is the head itself, for another's eyes) */
+    /* (25 Dec 2026) WHEN THE STRANGE WORDS HAVE HIM: from half a second before one begins until a while after it ends, eased, 0 to 1. His face and his eyes in the glass keep this one time (c_zface.js GRIP55, gripsOf) */
+    function gripOf(T, t) { let w = 0; for (const [, a, b] of gripsOf(T)) if (t > a - GRIP55.pre && t < b + GRIP55.stay + GRIP55.out) w = Math.max(w, smo(c01((t - a + GRIP55.pre) / GRIP55.in)) * (1 - smo(c01((t - b - GRIP55.stay) / GRIP55.out)))); return w; }
     function eyesF(who, seq, places, t, o = {}) {
       const P = cast[who]; if (!P || !P.ready || P.hidden || !P.group.visible) return; const g = P.group.position, ry = P.group.rotation.y, H = () => { const q = headAt(who)(); return { x: q[0], y: q[1], z: q[2] }; };
       lookNow(P, glanceAt(P, headTo(P, seq, places, t, o.s || 1.1, o.lim || 0.95, ry, H), t), 1, o.reach || 1.0, 0); headUp(P, o.up != null ? o.up : 0.75, null);
@@ -1283,7 +1285,7 @@
       const X0 = cabX(1.15) + 0.9, X1 = cabX(T_IN) - 10.5, RW = (t) => { const w = c01((t - 1.25) / (T_IN - 1.25)); return w * w * (1.45 - 0.45 * w); };
       const CRE = () => { const t = F1.t != null ? F1.t : 0, u = RW(t); return [lp(X0 + 0.25 * t, X1, u), GY_ROAD + lp(0.30, 5.4, u * (0.55 + 0.45 * u)), lp(CAB.z + 1.74, CAB.z + 0.5, u)]; };
       const CRA0 = (d) => () => { const t = F1.t != null ? F1.t : 0, k = smo(c01((t - 1.1) / 2.2)); return [lp(X0 + 17, cabX(t) + 3.2, k), GY_ROAD + lp(1.75, 1.0, k), lp(CAB.z - d, CAB.z - 0.2, k)]; };
-      const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
+      const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.198, 1.253, u), lp(0.935, 0.86, u)])(); };
       /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
       const LX0 = (() => { const x = cabX(T.zv55o8 + 1.62) + 9.5; let b = 1e9; for (let i = 0; i < 16; i++) { const q = LAMPX(i) - 1.7; if (q >= x && q < b) b = q; } return b < x + 22 ? b : x + 4; })();
       /* (a phone's aim as the two of them come in: between them, so neither walks out of its narrow picture) */
@@ -1301,25 +1303,25 @@
       const keys = [].concat(
         SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
         /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
-        SH(T_IN, c1, 'window', CW([-1.66, 1.25, 0.40]), CW([0.02, 1.235, 0.83]), [46, 28], CW([-1.30, 1.25, 0.54]), CW([0.0, 1.235, 0.86]), [43, 26], { eyes: ['cheryl'], lift: 0.6, p: [null, CW([-0.36, 1.235, 0.87]), null, CW([-0.36, 1.235, 0.88])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.255, 0.80])], [T.ch55o7 - 0.05, CW([-0.45, 1.235, 0.82])]] }),
+        SH(T_IN, c1, 'window', CW([-1.66, 1.29, 0.45]), CW([0.02, 1.205, 0.88]), [46, 28], CW([-1.30, 1.27, 0.59]), CW([0.0, 1.205, 0.91]), [43, 26], { eyes: ['cheryl'], lift: 0.6, p: [null, CW([-0.36, 1.20, 0.94]), null, CW([-0.36, 1.20, 0.95])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.262, 0.79])], [T.ch55o7 - 0.05, CW([-0.45, 1.197, 0.89])]] }),
         /* 2 · between the front seats, looking back at the two of them, the car behind them in the rear glass (a phone's narrow picture turns from her to him as he answers) */
-        SH(c1, T.ch55o8 - 0.35, 'two', CW([0.0, 1.25, -0.34]), CW([0.0, 1.215, 0.9]), [42, 34], CW([0.0, 1.25, -0.27]), CW([0.0, 1.215, 0.9]), [40, 33], { eyes: ['cheryl', 'zavier'], lift: 0.8, p: [null, PANP], focus: false }),
+        SH(c1, T.ch55o8 - 0.35, 'two', CW([0.0, 1.25, -0.32]), CW([0.0, 1.208, 0.93]), [42, 34], CW([0.0, 1.25, -0.25]), CW([0.0, 1.208, 0.93]), [40, 33], { eyes: ['cheryl', 'zavier'], lift: 0.8, p: [null, PANP], focus: false }),
         /* 3 · hers alone, turned to her window and the wet lights in it, room in the picture where she looks */
         /* (she looks ahead for it as she asks: the lens goes in with her look and lands on the last word. THE FOUR IN THE TAXI, on a phone: a quarter smaller than the first cut of 194, whose judge had to choose between
            "the back of her head" and the street she looks at: whole heads, and the wet street in front of them) */
-        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.275, 0.22]), CWF('cheryl', [-0.45, 1.235, 0.80]), [68, 37], CW([0.11, 1.275, 0.27]), CWF('cheryl', [-0.455, 1.24, 0.80]), [62, 32.5], { on: [T.ch55o8 + 0.1, T.ch55o8 + 1.9] }),
+        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.24, 0.275]), CWF('cheryl', [-0.45, 1.197, 0.87]), [68, 37], CW([0.11, 1.24, 0.325]), CWF('cheryl', [-0.455, 1.202, 0.87]), [62, 32.5], { on: [T.ch55o8 + 0.1, T.ch55o8 + 1.9] }),
         /* 4 · his: "Not far now.", his eyes going up; and what he sees, from the road: the train over them, the taxi small in the jam under it */
-        heldF(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CWF('zavier', [0.45, 1.255, 0.76]), [63, 35]),
+        heldF(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.264, 0.23]), CWF('zavier', [0.45, 1.264, 0.75]), [63, 35]),
         SH(tr0, tr1, 'train', [LX0, 0.72, CAB.z - 2.9], [LX0 - 17, 7.2, CAB.z + 5.1], [76, 65], [LX0 + 0.25, 0.78, CAB.z - 2.9], [LX0 - 17, 7.7, CAB.z + 5.1], [75, 64], { focus: false }),
         /* (25 Dec 2026, the last look at the whole film: he had one same picture three times in the taxi) "The hotel is right next to it.": down from the train to the road beside the car, and through HIS wet window: he glances out at it, and she, at her own
            window beyond him, looks for it too (the opening's first look at her, from the other side of the car). A phone's narrow picture has him alone in his window */
-        SH(tr1, T.porch, 'window', CW([1.62, 1.29, 0.155]), CW([0.02, 1.215, 1.02]), [46, 26.5], CW([1.50, 1.29, 0.235]), CW([0.04, 1.215, 1.04]), [45, 25.5], { eyes: ['zavier'], lift: 0.6, p: [CW([1.40, 1.25, -0.08]), CW([0.45, 1.235, 0.83]), CW([1.30, 1.25, -0.02]), CW([0.45, 1.235, 0.83])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.255, 0.80])]] }),
+        SH(tr1, T.porch, 'window', CW([1.62, 1.29, 0.155]), CW([0.02, 1.21, 1.02]), [46, 26.5], CW([1.50, 1.29, 0.235]), CW([0.04, 1.21, 1.04]), [45, 25.5], { eyes: ['zavier'], lift: 0.6, p: [CW([1.40, 1.259, -0.09]), CW([0.45, 1.244, 0.82]), CW([1.30, 1.259, -0.03]), CW([0.45, 1.244, 0.82])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.264, 0.79])]] }),
         /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging; the cab turns in, the lobby's lit glass swinging into the windscreen */
         SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.13]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 0.95]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false, p: [CW([0.0, 1.25, 1.46]), null, CW([0.0, 1.27, 1.06]), null] }),      // (a desktop: from between the two of them: from behind them the half of her head stood black at the picture's edge)
         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
-        SH(T.dr55o1 - 0.2, T.dr55o1 + 1.22, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [56, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [55, 38.5], { focus: false, p: [CW([0.26, 1.33, 0.60]), CW([-1.25, 1.06, 1.26]), CW([0.23, 1.33, 0.62]), CW([-1.25, 1.06, 1.26])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
+        SH(T.dr55o1 - 0.2, T.dr55o1 + 1.22, 'arrive', CW([0.50, 1.275, 0.67]), CW([-1.2, 1.15, 0.91]), [56, 40], CW([0.46, 1.275, 0.69]), CW([-1.2, 1.15, 0.91]), [55, 38.5], { focus: false, p: [CW([0.26, 1.315, 0.65]), CW([-1.25, 1.03, 1.31]), CW([0.23, 1.315, 0.67]), CW([-1.25, 1.03, 1.31])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
         /* (25 Dec 2026) THE DRIVER, from the back seat: his garland, the hotel's lights in the rain on the windscreen, "You have arrived" on his map: as he says "This is your hotel."; and again on "Have a good night.", said to him: he nods. Between the two, "Thank you." on the face that says it */
-        drvF(T.dr55o1 + 1.22, T.zv55o10 - 0.12), heldF(T.zv55o10 - 0.12, T.zv55o10 + 0.86, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [64, 37]), drvF(T.zv55o10 + 0.86, T.out, true),
+        drvF(T.dr55o1 + 1.22, T.zv55o10 - 0.12), heldF(T.zv55o10 - 0.12, T.zv55o10 + 0.86, 'thanks', CW([-0.20, 1.269, 0.19]), CWF('zavier', [0.44, 1.264, 0.77]), [64, 37]), drvF(T.zv55o10 + 0.86, T.out, true),
         /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
            some way after him with her case; the lens climbs the tower over them */
         [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
@@ -1492,6 +1494,7 @@
     /* (R73, R85, R86 and R89, 22 Dec 2026) THE KNOCK AS A SCENE: his own eyes to the door, until it is open on her and she has asked; then the corridor itself, the two of them in it:
        her at his door from down the corridor; over his shoulder at her, over hers at him, the size closing as it stops being a joke; the long empty corridor as she says there was
        nobody in it; and on "who was knocking?" the picture is from beside HER open door, with nobody in the room behind it. Then his own eyes again, for the choice */
+    const KNOCKLOW = 0.19;
     const KNK = { z: { x: FL9.x + 1.02, z: FL9.z + doorZ(B914) - 0.02 }, ry: -Math.PI / 2 };
     const FAR9 = (x, y, dz) => [FL9.x + x, y, FL9.z + doorZ(B916) + dz];
     function picKnock(T) {
@@ -1548,7 +1551,10 @@
         if (out) { standF(Z, KNK.z.x, KNK.z.z, KNK.ry, t + 1.7, null); if (Z) Z.force = 0;
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
-      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+      }, (t) => { if (t < cA) walkBob(t, walks);
+        /* (25 Dec 2026, two judges who knew nothing of it, of the first one sees of her that night: "one eye turned in towards her nose, chin up, close to smiling: nobody who has just heard banging stands at a door like that") She has been listening at that door: as it opens her face is there already, on his, her chin a
+           little down (the look is measured from the root of the head, a hand's width under her eyes: aimed at his own eyes from a step away it threw her chin up nine degrees), and it stays there until the picture is the corridor's */
+        if (t < cA) herEyes(t, [], 1, 0.8, KNOCKLOW); else if (t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
     }
     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
@@ -2596,8 +2602,11 @@
           if ((isB && (isNarrow() ? /^(front|glass[1-3])/ : /^front/).test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || '')) || (k === 'C' && (t > T.change ? /^(instinct|toHim)/ : /^instinct/).test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || ''))) hideF(C);
           eyesF('cheryl', LKH, PT, t); if (Z && Z.group.visible) {
             /* (25 Dec 2026) HE MOVES AS HE SPEAKS: while an answer comes out of him his head goes with it, two or three degrees, his eyes staying where they are */
-            let nd = 0; if (k === 'A' || k === 'D') for (const q in T) { if (!/^zv55v/.test(q) || !(t > T[q] && t < T[q] + (SECS[q] || 3))) continue; const n = SECS[q] || 3, i = q.charCodeAt(5) + q.length, u = t - T[q], e = smo(c01(u / 0.35)) * (1 - smo(c01((u - n + 0.5) / 0.5))); nd = 0.075 * e * (0.5 - 0.5 * Math.cos(u * 2 * Math.PI * 1.15 + 0.35 * Math.sin(u * 2.3 + i))) * (0.62 + 0.38 * Math.sin(u * 1.7 + i * 2.1)); }
-            eyesF('zavier', LKZ, nd ? Object.assign({}, PT, { glass: () => { const g = PT.glass(); return [g[0], g[1] - nd, g[2]]; } }) : PT, t); if (nd) { const g0 = PT.glass; F1.eyesOn.zavier = () => g0(); }
+            const gw = gripOf(T, t); let nd = 0; if (k === 'A' || k === 'D') for (const q in T) { if (!/^zv55v/.test(q) || !(t > T[q] && t < T[q] + (SECS[q] || 3))) continue; const n = SECS[q] || 3, i = q.charCodeAt(5) + q.length, u = t - T[q], e = smo(c01(u / 0.35)) * (1 - smo(c01((u - n + 0.5) / 0.5))); nd = 0.18 * e * (0.5 - 0.5 * Math.cos(u * 2 * Math.PI * 1.15 + 0.35 * Math.sin(u * 2.3 + i))) * (0.62 + 0.38 * Math.sin(u * 1.7 + i * 2.1)); }
+            /* (25 Dec 2026: under `in`, the name his look has through every one of these words, the nod had moved nothing; and at 0.075 it was half a degree, his neck taking a third of it: 0.18 is the two degrees meant. And while they have him his eyes are level, on his own in the glass; a look a hand's width down into it had taken his lids down with it) */
+            if (nd || gw > 0) { const at = (f) => Object.assign({}, PT, { glass: () => f(PT.glass()), in: () => f(PT.in()) }), hz = headAt('zavier'), E = at((g) => [g[0], g[1] + (hz()[1] - g[1]) * gw, g[2]]);
+              eyesF('zavier', LKZ, at((g) => [g[0], g[1] - nd, g[2]]), t); F1.eyesOn.zavier = () => headTo(Z, LKZ, E, t + 0.16, 0.001, null, 0, () => { const q = hz(); return { x: q[0], y: q[1], z: q[2] }; }); }
+            else eyesF('zavier', LKZ, PT, t);
           } else F1.eyesOn && delete F1.eyesOn.zavier;
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;

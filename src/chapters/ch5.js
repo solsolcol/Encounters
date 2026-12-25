@@ -1576,6 +1576,8 @@
       solid(ptTop); solid(shoeRack); box(doorLeaf);
       box(tangProxy); box(maProxy);              // two people are solid
       for (const c of chairs) solid(c);          // the whole chair, not the seat slab
+      /* (v35.0, 25 Dec 2026, H-OWED: 1.8 cm of open floor stood between Ma, where she stands, and the wall, 77 cm long: he could slip in behind it. Closed: tools/exam/slits.js) */
+      out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
       return out;
     }
 

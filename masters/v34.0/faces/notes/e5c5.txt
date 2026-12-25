@@ -189,15 +189,13 @@ On "hello": lifts his brows.
 After: 2 seconds, goes still.
 
 ## knock
-# ch55k1 | Cheryl | half laughing; she wants it to be a joke
-Feels: amused, a little; puzzled, a little.
-Then, from "were": puzzled, clearly.
-Looks: at him; at the corridor from "knocking"; at him from "door".
-On "pranking": half a smile.
-On "me": one brow goes up.
-On "were": the smile goes.
+# ch55k1 | Cheryl | she hopes it was only him: frightened, and holding it (25 Dec 2026: "half laughing" till then, and two judges who knew nothing of it: "nobody who has just heard banging stands at a door like that")
+Feels: uneasy, clearly; puzzled, a little.
+Then, from "were": uneasy, clearly; frightened, a little.
+Looks: at him.
+On "pranking": bows her brows, a little.
 On "knocking": bows her brows.
-On "door": lifts her brows.
+On "door": eyes widen, a little.
 After: 1.5 seconds, presses her lips.
 Listening: Zavier, puzzled, clearly, from "knocking"; bows his brows on "knocking"; lips part on "door".
 
@@ -244,13 +242,12 @@ On "around": presses his lips.
 After: 1.5 seconds, breathes out.
 Listening: Cheryl, uneasy, clearly, from "too"; eyes widen on "too"; lips part on "moving".
 
-# ch55k2 | Cheryl | the joke runs out while she is still saying it
-Feels: amused, a little; puzzled, a little.
+# ch55k2 | Cheryl | she works it out aloud, and does not like where it goes
+Feels: puzzled, clearly; uneasy, a little.
 Then, from "so": uneasy, clearly; frightened, a little.
 Looks: at him; at the wall from "wasn't" (3); at him from "who".
 On "wasn't": shakes her head.
 On "unpacking": lifts her brows.
-On "so": the smile goes.
 On "if": bows her brows.
 On "who": eyes widen.
 On "knocking": swallows.

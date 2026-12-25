@@ -13,5 +13,5 @@ pose() { node $L/dump.mjs assets/$1.glb assets/$2.glb ${3%:*} ${3#*:} "$4" < /de
 while read -r j; do set -- $j
   b=$1; f=$2; t=$3; shift 3; o="$W/$b"; P="$P $b=$o"; H="$H $(print $b) $(print $f)"; pose $b $f $t "$o"; nice -n 10 "$W/sky" "$o.bin" "$o.sky" 256; [ "${MEND:-1}" = 0 ] && continue
   nice -n 10 "$W/sky" "$o.bin" "$o.u.sky" 256 under; i=0; M=; for t in "$@"; do i=$((i + 1)); pose $b $f $t "$o.$i"; nice -n 10 "$W/sky" "$o.$i.bin" "$o.$i.sky" 128 under; rm -f "$o.$i.bin"; M="$M $o.$i"; done
-  node $L/skymend.mjs assets/$b.glb "$o" "$o.u" $M < /dev/null; done < "$W/bodies.txt"
+  node $L/skymend.mjs assets/$b.glb "$o" "$o.u" $M < /dev/null; Q=$($T spots $b); [ "$Q" = "[]" ] || node $L/skyspot.mjs assets/$b.glb "$o" "$Q" < /dev/null; done < "$W/bodies.txt"
 OVER="$H" node $L/packsky.mjs "${OUT:-assets/$FILE.glb}" $P

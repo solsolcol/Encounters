@@ -154,6 +154,7 @@ def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
     wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
     sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; out = out * (1 - (sh * inl)[..., None])
+    out = out * (1 - (0.30 * smo((b - 0.12) / 0.33) * (1 - smo((b - 0.82) / 0.16)) * np.exp(-np.maximum(d, 0) / 0.0050) * (d >= 0) * (v <= 1.06) * wc * pt[..., 3]))[..., None] ** (1 / 2.2)          # (what is still open of an eye lies in the shade of the lid coming down over it, 25 Dec 2026)
     # a shut eye's line, fold and colour (24 Dec 2026, lids.mjs SHUTGLSL, term for term; the game lays them on light, this on the paint as it is stored: so each share to the power of 1 / 2.2)
     st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v + 0.10) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
     out = out * (1 + (np.array([0.92, 0.925, 0.91], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])

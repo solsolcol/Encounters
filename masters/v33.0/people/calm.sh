@@ -99,4 +99,9 @@ rm -r $T
 node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Walk_Even=pelvis=6.5,8,4" "Walk_Hurry=pelvis=7,9,4"
 # SHE WAITS UNEASY, NOT SHAKING (R263: "way too fidgety that she looks crazy, slow it down and ease it more"): last of hers, on her stand as all of the above leaves it
 node tools/takesoft.mjs assets/p55cheryl.glb assets/p55cheryl.glb Shaken:0.933:4.467:0.45 Idle_Calm Shaken soft=0.22 size=0.8 share=0.85
+# THE TAXI'S SEAT (25 Dec 2026; measured in the cabin itself, whose backrest leans 23.8 degrees): both sat up from it like people on a stool. Hers: hips to neck 10 degrees back, her shoulder blades 13 to 18 cm off the backrest, her trousers 1 to 5 cm OVER the cushion; his: 17, 11 to 15 off it, 3 to 6 cm in it, his neck bent back 40 to hold his
+# head up. People in a car's seat that leans 23 degrees (Reed and Ebert 2018, UMTRI-2018-2, 24 of them): pelvis 53, low back 21, chest 6.5, neck 1, a C, hips to neck about 18. The pelvis cannot turn so far on a skirtless rig without opening the trousers: 36 and 34, the rest of the C over it, hips to neck 21 and 20; their backs 1.5 cm in the
+# backrest, her trousers 2 in the cushion and his 5 (b_world.js CAB.seats, found by contact), and every lens of the taxi gone with their heads. Legs, arms and hands: Meshy's own
+node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Chair_Sit_Idle_M=sit=36,16,9,5,2,8@10"
+node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Chair_Sit_Idle_M=sit=34,15,10,8,0,8@10"
 # LEFT TO THE LAST BIT AS THEY WERE, for a hand does something in each: Casual_Walk (the arm that pulls the case), Walk_Flee (her hand at door 916), Step_Back, the fall, both seated takes, the doze. Proved: node tools/sametakes.mjs <the file before> <the file now>

@@ -9397,7 +9397,8 @@ function evRelease(pid, ts, cancel) {
   /* (23 Dec 2026, R125's debug; episode 5 chapter 2's R122: "Its extremely likely for mobile players to keep switching apps") A FINGER
      THE SYSTEM TOOK out of DON'T MOVE, a call or another app, is no flinch of his: it is asked for again, with the whole of its
      grace, where it was charged ten and cracked the glass */
-  if (e.kind === 'hold' && e.o.ring && cancel) { e.downAt = -1; e.graceAt = e.t; e.stX = e.stY = undefined; e.seat = false; return; }
+  if (e.kind === 'hold' && e.o.ring && (cancel || lettingGo)) {      // (v35.0: nor is a key the window let go as he left it: Alt-Tab with Space held cost him ten)
+    e.downAt = -1; e.graceAt = e.t; e.stX = e.stY = undefined; e.seat = false; return; }
   if (e.kind === 'hold' && e.t < e.o.secs) evResolve({ ok: false, score: 0 });
   if (e.kind === 'stabilise' && e.t < e.o.secs) evResolve({ ok: false, score: 0 });
 }
@@ -16353,6 +16354,7 @@ function musicSetup() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try { actx = new AC(); } catch { return; }
+  actx.onstatechange = soundAsk;             // (v35.0: taken by something else, it is asked for again)
   // iPhone Safari treats Web Audio as "ambient" and the ringer/silent
   // switch kills it outright — videos keep playing, the game goes mute.
   // Declaring the page playback media opts out (iOS 16.4+, harmless
@@ -16426,7 +16428,7 @@ function setMuted(v) {
     g.setValueAtTime(g.value, now);
     g.linearRampToValueAtTime(musicVolNow(), now + 0.35);
   }
-  if (!muted) musicStart();
+  if (!muted) { musicStart(); soundAsk(); }      // (v35.0: and if it was taken while he had it off, it is asked for)
   // a half-spoken line under a mute button that was just pressed is a bug,
   // not an atmosphere
   if (muted && voiceSrc) { try { voiceSrc.stop(); } catch {} voiceSrc = null; }
@@ -16491,6 +16493,31 @@ if (CH.voiceLine && (HOSTED ? ASSET_MAP[CH.voiceLine] : EMBED[CH.voiceLine])) as
 function resumeAudio() {
   if (actx && actx.state !== 'running') actx.resume().catch(() => {});
 }
+/* v35.0 (25 Dec 2026, H-OWED): THE SOUND TAKEN BY SOMETHING ELSE WITH THE PAGE STILL IN SIGHT (an alarm, a call's banner, the phone's voice helper, earphones pulled out: an iPhone stops a page's sound, and may leave it stopped when the
+   other has done, until the screen is touched: a film, where nobody touches, went on to its end in silence). Once it has run, and for as long as the page is seen and the sound does not run, it is asked for again each second: refused while the
+   other has it, granted after. Nothing is asked before the first touch that starts it, nor while he has the sound off, nor of a hidden page, whose sound waits with its picture (below). The film and the talk go on meanwhile, so the line that was cut off does not run on over the next one: it is
+   let go as the sound comes back. Proven by fixturetest (soundComesBack, soundLeftOff, soundNotAsked) */
+let soundRan = false, soundAskT = 0, soundLostAt = 0;
+function soundAsk() {
+  if (!actx) return;
+  if (actx.state === 'running') { const gone = soundLostAt ? performance.now() - soundLostAt : 0; soundRan = true; soundLostAt = 0; if (gone > 600) stopLiveVoices(); return; }
+  if (!soundRan || muted || document.hidden || actx.state === 'closed') return;
+  if (!soundLostAt) soundLostAt = performance.now();
+  if (!soundAskT) soundAskT = setTimeout(() => { soundAskT = 0; if (!document.hidden) { resumeAudio(); soundAsk(); } }, 1000);
+}
+/* v35.0 (25 Dec 2026, H-OWED): THE SCREEN'S OWN BUTTONS ANSWER THE OTHER THUMB. A browser makes no click of a tap made while another finger is on the glass (docs/LEARNINGS.md, measured), so with the left thumb walking him, or the right one looking round, the
+   bag, the menu, the sound and the torch were dead to the other; the eye, FIRE and a chapter's `down` buttons had their own answer. A tap on one of the four (within seven tenths of a second, on the spot) with another finger down at any moment of it is its click.
+   A lone finger's tap, a mouse's and a key's are the browser's click, as ever. Should a browser make a click of the other finger's tap after all, however late (a page zoomed on an old phone waits a third of a second), it is the same press, never a second: as many of
+   the browser's clicks are let through as fingers tapped alone, and one is swallowed for each press made here. Proven by fixturetest (thumbBagAlone, thumbBagUnderStick, thumbOnceLooking, thumbLateClick) */
+const otherThumb = { q: null, owed: [], alone: [] }, OWN_BTNS = '#mute, #invBtn, #menuBtn, #torchBtn';
+addEventListener('touchstart', (e) => { const T = otherThumb; if (T.q) T.q.more = true;
+  for (const t of e.changedTouches) { const b = t.target && t.target.closest && t.target.closest(OWN_BTNS); if (b) T.q = { id: t.identifier, b, x: t.clientX, y: t.clientY, at: e.timeStamp, more: e.touches.length > 1 }; } }, { capture: true, passive: true });
+addEventListener('touchend', (e) => { const T = otherThumb, q = T.q; if (!q) return;
+  for (const t of e.changedTouches) if (t.identifier === q.id) { T.q = null; if (e.timeStamp - q.at > 700 || Math.hypot(t.clientX - q.x, t.clientY - q.y) > 24) return; const at = performance.now(); if (!q.more) { T.alone.push({ b: q.b, at }); return; } T.owed.push({ b: q.b, at }); q.b.click(); return; } }, { capture: true, passive: true });
+addEventListener('touchcancel', () => { otherThumb.q = null; }, { capture: true, passive: true });
+addEventListener('click', (e) => { const T = otherThumb; if (!e.isTrusted || !(T.owed.length || T.alone.length)) return; const b = e.target && e.target.closest && e.target.closest(OWN_BTNS); if (!b) return;
+  const now = performance.now(), take = (L) => { const i = L.findIndex(q => q.b === b && now - q.at < 2000); L.splice(0, i < 0 ? L.length : i + 1); return i >= 0; };
+  if (take(T.alone)) return; if (take(T.owed)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 /* v30.0 (R122, "Its extremely likely for mobile players to keep switching apps in different types of scenarios"): WHAT IS
    HELD IS LET GO WHEN THE PAGE IS LEFT, THE RUN IS SAVED AS IT HIDES, AND WHAT WAITS WITH THE SOUND WAITS EXACTLY AS LONG.
    (1) A key, a finger or a mouse button down as the window loses its focus or the page hides sends its release to the
@@ -16509,7 +16536,9 @@ addEventListener('keydown', e => { if (e.code) heldKeys.set(e.code, e.key); }, t
 addEventListener('keyup', e => { heldKeys.delete(e.code); }, true);
 addEventListener('pointerdown', e => { heldPtrs.set(e.pointerId, { target: e.target, type: e.pointerType, primary: e.isPrimary, x: e.clientX, y: e.clientY }); }, true);
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { heldPtrs.delete(e.pointerId); }, true);
-function letGoAll() {
+let lettingGo = false;                         // (v35.0, 25 Dec 2026, H-OWED: true while the page itself lets go what was held as it is left: no lift of his)
+function letGoAll() { lettingGo = true; try { letGoEach(); } finally { lettingGo = false; } }
+function letGoEach() {
   for (const [code, key] of [...heldKeys]) {
     heldKeys.delete(code);
     try { (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true, cancelable: true })); } catch (e) { keys[code] = false; }
@@ -16558,6 +16587,7 @@ document.addEventListener('visibilitychange', () => {
      (resumeAudio, here and on any press): what was playing goes on from where it was, in step with the picture */
   if (document.hidden) { if (actx && actx.state === 'running') actx.suspend().catch(() => {}); return; }
   resumeAudio();
+  soundAsk();                                  // (v35.0: refused just now, it is asked for again)
   /* v18.5: an event's clock runs on the wall, and a hidden tab draws no frame:
      the first frame back must not charge the gap. Seed the mark again; a
      rapid-tap fight also forgets the old taps and gives back its start grace */
