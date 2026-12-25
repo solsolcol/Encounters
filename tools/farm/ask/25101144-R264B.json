@@ -1,0 +1,16 @@
+{
+ "id": "25101144-R264B",
+ "by": "R264-B",
+ "commit": "b271af63c4db92047a9eee27781654c39f446dc0",
+ "rank": 0.0,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "see rooms d1 again",
+   "run": "DESK=1 PROVE=1 FINISH=1 WALK=50 SHOTS=$FARM_OUT node tools/gpu/unseen.mjs e5c5 play room hers",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
