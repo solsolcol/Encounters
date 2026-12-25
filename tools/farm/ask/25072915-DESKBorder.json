@@ -1,0 +1,22 @@
+{
+ "id": "25072915-DESKBorder",
+ "by": "DESK-B-order",
+ "commit": "35d45696c007ca5c007b3f770b07903eb6f7857c",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "order e2c1",
+   "run": "ORDER=30303 node farm-with/strict.mjs e2c1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "order e5c3",
+   "run": "ORDER=30303 node farm-with/strict.mjs e5c3",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25072915-DESKBorder.patch"
+}
