@@ -1,0 +1,18 @@
+/* q-turn.js (the question; hq.mjs asks it): EVERY LIMB THAT TURNS IN ONE PICTURE. The motion check reads where a head, a hip, a hand and a foot IS from picture to picture; a head thrown round on its neck stays where it is. Here each part's own TURN is read, sixty times a second, and what
+   goes further in one picture than FLOOR degrees and three times what it goes in the pictures either side, with no cut there and the person in the picture, is written. FILMS=<names> (all if unsaid), FROM, TO */
+window.HQ_FILMS = "open"; const NAMES = (window.HQ_FILMS || 'open,knock,knockH,knockB,knockBP,glimpse1,glimpse2,glimpse3,mirror,mirrorHeld,mirrorB,mirrorBx,endA,endAp,endAx,endB,endBx,endC,endD,endDp,endDx,close').split(','), PARTS = ['Hips', 'Spine', 'Spine01', 'Spine02', 'neck', 'Neck', 'Head', 'LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'LeftFoot', 'RightFoot'], FLOOR = window.HQ_FLOOR || 3, FPS = 60;
+const o = [], q = new THREE.Quaternion(), M = new THREE.Matrix4(), v = new THREE.Vector3(); let now = performance.now() + 100; Object.defineProperty(performance, 'now', { value: () => now, configurable: true, writable: true });
+for (const k of NAMES) {
+  let X, T; try { [X, T] = FILM(k); } catch (e) { o.push('== ' + k + ' did not open: ' + String(e.message).slice(0, 120)); continue; } const END = Math.min(T.end != null ? T.end : T.stop, window.HQ_TO || 1e9), R = {}, B = {}; let last = null, n = 0; const L = [];
+  for (const P of people) B[P.key] = PARTS.map(p => slBone(P, p)).map((b, i) => b && { b, p: PARTS[i], q: new THREE.Quaternion(), a: [], has: false }).filter(Boolean);
+  for (let t = window.HQ_FROM || 0; t < END; t += 1 / FPS) { now += 1000 / FPS; X.frame(t); yaw.updateMatrixWorld(true); scene.updateMatrixWorld(); n++; const cut = last !== F1.seg; last = F1.seg; camera.updateMatrixWorld(true); M.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.46);
+    for (const P of people) { const on = P.ready && !P.hidden && P.group.visible; for (const c of B[P.key]) {
+      if (!on) { c.has = false; c.a.length = 0; continue; } c.b.getWorldQuaternion(q); if (!c.has || cut) { c.q.copy(q); c.has = true; c.a.length = 0; continue; }
+      const a = 2 * Math.acos(Math.min(1, Math.abs(c.q.dot(q)))) * 57.2958; c.q.copy(q); v.setFromMatrixPosition(c.b.matrixWorld).applyMatrix4(M); const z = -v.z, see = z > 0.05 && Math.abs(v.x / z / tn / as) < 1.05 && Math.abs(v.y / z / tn) < 1.05;
+      c.a.push([t, a, see, z > 0.05 ? 0.24 / tn / z / 2 * 100 : 0]); if (c.a.length > 3) c.a.shift(); if (c.a.length === 3) { const [x, y, w] = c.a; if (y[1] > FLOOR && y[1] > 3 * Math.max(x[1], w[1]) && y[2]) L.push([y[0], P.key, c.p, y[1], x[1], w[1], y[3], F1.shot]); } } } }
+  /* (one line a moment: the parts under it go with it) */
+  const G = []; for (const l of L) { const g = G.find(g => g.who === l[1] && Math.abs(g.t - l[0]) < 0.02); if (g) g.p.push(l); else G.push({ who: l[1], t: l[0], p: [l] }); }
+  o.push('== ' + k + ' ' + END.toFixed(1) + ' s, ' + n + ' pictures: ' + (G.length || 'nothing')); for (const g of G) { const m = g.p.slice().sort((a, b) => b[3] - a[3])[0]; o.push('  ' + g.who + ' ' + g.t.toFixed(2) + ' s  ' + m[2] + ' ' + m[3].toFixed(1) + ' degrees in one picture (' + m[4].toFixed(1) + ' before, ' + m[5].toFixed(1) + ' after)  a head ' + m[6].toFixed(0) + '% of the picture  shot ' + m[7] + (g.p.length > 1 ? '  and ' + g.p.filter(x => x !== m).map(x => x[2] + ' ' + x[3].toFixed(0)).join(', ') : '')); }
+  if (X.end) try { X.end(); } catch (e) { /* its end is not read here */ }
+}
+return o.join('\n');

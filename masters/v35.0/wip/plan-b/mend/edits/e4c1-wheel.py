@@ -35,5 +35,8 @@ E = [
     }
     function gripTick(P) {
 """),
+# ending B: the lens sits a hand's breadth from his face now, and a quick shake of his head (8 cm in half a second, his own take's) swung the whole picture with a jolt
+(S, "T.cab + 10.2)));\n        gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);\n        fLens(cabLens());\n        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk));\n",
+"T.cab + 10.2)));\n        gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);\n        fLens(cabLens());\n        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk));      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)\n"),
 ]
 T = [(S, "    function driveSit(P) {\n", "    window.__DR = DRIVE5; window.__PW = () => PK_WHEEL;\n    function driveSit(P) {\n")]

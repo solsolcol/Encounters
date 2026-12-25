@@ -1,5 +1,0 @@
-# PLAN-C · the mends of what a player sees wrong today, chapters 1 to 5 of episode 1, 1 to 5 of episode 2, 1, 2 and 5 of episode 3
-- `finds.py`: every mend by unique strings (what it is, what it rests on); `mk.py` makes `diffs/<id>.diff` (one find), `sets/<name>.diff` (a chapter's finds together), `new/<chapter>.js` (the chapter with all of them).
-- `checks.sh`: the clash scans over all of them together. `inv.sh`: the guard (nothing gone), its running stage too. Both green on 25 Dec 2026.
-- `lay.py <set> <chapter> <film[:from-to],...> [phone,desk] [most] [every] [least %]`: old beside new from the stills of m3/out, and a blind judge's folder: `../judge/<set>/judge` (the key beside it, never shown to the judge), the questions in `../judge/ASK.txt`.
-- WHAT GOES IN, a chapter's one diff: ch1.diff, ch2-all.diff, ch3.diff, ch4-all.diff, ch5-all.diff, e2c1.diff, e2c2.diff, e2c3.diff, e2c4.diff, e2c5.diff, e3c1.diff, e3c2-floor.diff, e3c5.diff (each lays alone on the tree's file). A find that loses before the judge is taken out of its line in SETS and mk.py run again.

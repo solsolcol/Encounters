@@ -126,3 +126,8 @@
 - 05:42 mends4.py written (over mends3.py): D phone two-shot E6(4.70,1.55,0.27) V 68; his (6.35/5.92, n 1.80/1.76) side -.06; hers (5.46,1.22) side -.04; still mirror dim .86 -> 1.15 and lens y 1.53 (chip out); knock desktop nearer (V 36, aim 1.345). NEXT: step.sh L6 mends3.py longframe.py mends4.py; ask.sh L6; film old (live) and new for the pairs. The taxi's lens tries (x3) again: WORLD.cabWorld gives one shared vector: copy it.
 - 05:46 steps/L6.diff 3c37d2f4a10e over ee95e006 (tip, sources of build 237), chapter 12405e895992; asked: steps/L6.check.txt
 - 05:55 taxi3.py written (desktop window, drops, phone aim); its phone driver lens to be put in from x3/s3p.jpg (r133)
+- 06:03 L6 CHECK 4 ok (25052959-DESKA). judge-M/for-judge = 6 pairs old (tip ee95e006) against L6, key judge-M/KEY.json. The taxi's lenses pk5/s3p.jpg (six for the driver on a phone), s3d.jpg (four for his window).
+- 06:20 L7 = L6 with D's phone lenses again (two-shot e 4.80 V 71; his high .39; hers from e 5.31, a metre of plain wall between cabinet and curtain): steps/L7.*; asked
+- 06:30 X7 = L7 + taxi3.py (steps/X7.diff 380fdef7a34a, chapter 55e493fbbce7), asked. NEXT: film both on machine 2 (dN = ee95e006 built)
+- 06:36 addresses r140 to r143 (slots140.txt), r134 left too
+- 06:48 judge-O (6 pairs of the last look's changed pieces, BRIEF, KEY) and judge-T (4 pairs of the taxi) ready; L7 and X7 seen on both screens: right; waiting for their checks

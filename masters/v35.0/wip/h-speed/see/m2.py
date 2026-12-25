@@ -19,11 +19,11 @@ edit('masters/v33.0/parts/b_world.js',[
       const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
       if (at === 'L') {
         const lob = cell('lobby', LB.x0, LB.x1, LB.z0, LB.z1, LB.h), caf = cell('cafe', BR.x0, BR.x1, BR.z0, BR.z1, LB.h), car = cell('lift', LOB.x + CAR.x0, LOB.x + CAR.x1, LB.z0 - 0.12 - 1.6, LB.z0 - 0.12, CAR.h);
-        doors.push({ a: lob, b: OUT, open, q: wZ(LB.z1, LB.x0, LB.x1, 0, LB.h) }, { a: caf, b: OUT, open, q: wZ(LB.z1 - 0.06, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1) }, { a: lob, b: car, open: () => FLOORS.L.lift.k > 0, q: wZ(LB.z0 - 0.06, LOB.x - 0.46, LOB.x + 0.46, 0, DOOR_H) });
+        doors.push({ a: lob, b: OUT, open, q: wZ(LB.z1, LB.x0, LB.x1, 0, LB.h) }, { a: caf, b: OUT, open, q: wZ(LB.z1 - 0.06, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1) }, { a: lob, b: car, open, q: wZ(LB.z0 - 0.06, LOB.x - 0.46, LOB.x + 0.46, 0, DOOR_H) });
         return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
       }
       const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
-      doors.push({ a: cor, b: car, open: () => FLOORS[F].lift.k > 0, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });
+      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) }, { a: cor, b: OUT, open, q: wZ(P.z + COR.ze - COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them, and the fire door at the far end 5 mm round it: what stands behind shows there)
       for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
         doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
       const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);

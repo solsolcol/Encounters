@@ -1,6 +1,6 @@
 # PLAN-B (the new one, since 04:58 UTC, 25 Dec 2026): the seven chapters' mends as final diffs
 FOLDER mend/. `final.py <key>` makes mend/final/<key>.diff and .js over git's HEAD (tips unchanged since 03:20). The old helper's whole summary: mend/lastsummary.txt.
-SUMS now: e4c1 6795399a7439 · e4c3 c4a28bb19078 · e4c4 aac73dca0228 (his steps beside the women given) · e4c5 1546f149ba36 (05:03: turns between the two faces 1.5 s on a desktop too; the held wide picture breathes; hand-back to play 0.17 s earlier) · e5c1 916398b21b3b (the glass, third cut: figure whole to its feet, less room) · e5c2 c5d2cd493fd5 · e5c3 4813d47a0244
+SUMS now: e4c1 046fe2fbee46 (05:38: the lens follows three fifths of his head in ending B) · e4c3 c4a28bb19078 · e4c4 aac73dca0228 (his steps beside the women given) · e4c5 1546f149ba36 (05:03: turns between the two faces 1.5 s on a desktop too; the held wide picture breathes; hand-back to play 0.17 s earlier) · e5c1 916398b21b3b (the glass, third cut: figure whole to its feet, less room) · e5c2 c5d2cd493fd5 · e5c3 4813d47a0244
 DONE: e5c3's gold looked at full size (halo over face and shoulders, the shirt no longer burnt): right.
 RUNNING on the second card, /root/plan-b (one.sh a chapter: motion both screens, net, seen; words in out/, a line each in out/ALL.txt; pic.sh the glass at three strengths, shots/e5c1): begun 05:08.
 NEXT: read them; choose the glass's strength; net rows <key>-n.json; known lists; final/ folder in PLAN-C's form; all7.diff; README; report.
@@ -8,3 +8,4 @@ NEXT: read them; choose the glass's strength; net rows <key>-n.json; known lists
 DONE ON 234's BUILD: motion e5c3, e5c1, e5c2 0 new on both screens. Net THE SAME with my rows: e5c1 (267 allowed), e4c4 (40), e4c5 (119), e4c1 (15), e5c2 (13).
 ROWS for the net: mend/allow/rows/<key>-n.json (e5c3-2 has the nine new ones: the call buttons, the key board, the badge, the gold; seven dead rows taken out of the others).
 PACKER: mend/pack.py -> ag/plan-b/final/<key>.diff + all7.diff (needs mend/known/<key>/baseline*.json for e4c1, e4c3, e4c4, e4c5: `--rebase` with CHFILE = my file once 0 new). JUDGE'S FOLDER: mend/folder3.py -> PAIRS3 (18 pairs; needs the glass at endC on a phone (n3) and today's endC on a desktop).
+05:45 UTC: motion 0 new on both screens in ALL SEVEN. Left on the second card: laneD (known lists -> /root/plan-b/known), laneB (seen of e4c1, e4c3, e5c2), laneE's net of e4c1, one picture (e5c1 endC phone n3). Then: home.sh out2 known shots/e5c1 -> addr.json's pb-out2.zip; folder3.py; pack.py; README's @ marks; report.

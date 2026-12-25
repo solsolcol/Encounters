@@ -1,0 +1,2 @@
+const [F, T] = FILM('endC'), out = []; const pt = (x, y, z) => { const q = NDC(LOB.x + x, y, LOB.z + z); return [q[0].toFixed(2), (q[1] / 0.786).toFixed(2)]; };
+for (const t of [149.4, 152.5, 156]) { F.frame(t); out.push(t + ' chair back ' + pt(4.45, 0.64, -2.51) + ' | her head ' + pt(4.44, 1.0, -2.18) + ' | sofa end ' + pt(3.72, 0.8, -3.2) + ' ' + pt(3.3, 1.05, -3.3) + ' | head rail over the doors ' + pt(0, 3.55, 3)); } return out.join('\n');
