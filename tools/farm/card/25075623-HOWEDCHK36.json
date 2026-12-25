@@ -1,0 +1,69 @@
+{
+ "id": "25075623-HOWEDCHK36",
+ "by": "H-OWED-CHK36",
+ "commit": "e95f2e8c1adef7e8561d73b95568a661b6be2371",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "motion check",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check ch5",
+   "run": "CH=ch5 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=ch5 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e2c1",
+   "run": "CH=e2c1 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e2c1 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e4c4",
+   "run": "CH=e4c4 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e4c4 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory ch5",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs ch5 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e2c1",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e2c1 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e4c4",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e4c4 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075623-HOWEDCHK36.patch"
+}
