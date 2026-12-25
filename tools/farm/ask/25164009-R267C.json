@@ -1,0 +1,237 @@
+{
+ "id": "25164009-R267C",
+ "by": "R267-C",
+ "commit": "03526530cbec8b737e32f1092fc1f0db6bf15eef",
+ "rank": 1.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "hud planted",
+   "run": "HUD_ONLY=planted node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud rewrite",
+   "run": "HUD_ONLY=rewrite node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud states",
+   "run": "HUD_ONLY=states node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud phone",
+   "run": "HUD_ONLY=phone node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud bars",
+   "run": "HUD_ONLY=bars node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud windows",
+   "run": "HUD_ONLY=windows node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud realpage",
+   "run": "HUD_ONLY=realpage node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch3",
+   "run": "WALK_ONLY=ch3 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c1",
+   "run": "WALK_ONLY=e2c1 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c2",
+   "run": "WALK_ONLY=e2c2 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c3",
+   "run": "WALK_ONLY=e2c3 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c4",
+   "run": "WALK_ONLY=e2c4 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c5",
+   "run": "WALK_ONLY=e2c5 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e3c1",
+   "run": "WALK_ONLY=e3c1 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e3c2",
+   "run": "WALK_ONLY=e3c2 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e3c3",
+   "run": "WALK_ONLY=e3c3 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e3c4",
+   "run": "WALK_ONLY=e3c4 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e3c5",
+   "run": "WALK_ONLY=e3c5 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c1",
+   "run": "WALK_ONLY=e4c1 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c2",
+   "run": "WALK_ONLY=e4c2 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c3",
+   "run": "WALK_ONLY=e4c3 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c4",
+   "run": "WALK_ONLY=e4c4 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c5",
+   "run": "WALK_ONLY=e4c5 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c1",
+   "run": "WALK_ONLY=e5c1 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c2",
+   "run": "WALK_ONLY=e5c2 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c3",
+   "run": "WALK_ONLY=e5c3 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c4",
+   "run": "WALK_ONLY=e5c4 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c5",
+   "run": "WALK_ONLY=e5c5 NODE_OPTIONS=$NODRAW node runtests.mjs walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "restart",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs restart",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "perf",
+   "run": "node runtests.mjs perf",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "state",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs state",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "csp",
+   "run": "node runtests.mjs csp",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "step",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs step",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "cine",
+   "run": "node runtests.mjs cine",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "title",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs title",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
