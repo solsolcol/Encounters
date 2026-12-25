@@ -1,0 +1,33 @@
+{
+ "id": "25091437-R262",
+ "by": "R262",
+ "commit": "1b19a67823ec3cb5e77bb756e055e0a62b70a085",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "r262 edges opening phone",
+   "run": "PROVE=1 EDGES=1 SHOTS=$FARM_OUT node tools/gpu/unseen.mjs e5c5 opening",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "r262 edges knock phone",
+   "run": "PROVE=1 EDGES=1 SHOTS=$FARM_OUT node tools/gpu/unseen.mjs e5c5 knock knockB",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "r262 finish knock desk",
+   "run": "DESK=1 PROVE=3 FINISH=1 SHOTS=$FARM_OUT node tools/gpu/unseen.mjs e5c5 knock",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "r262 walk room phone",
+   "run": "PROVE=1 FINISH=1 WALK=60 SHOTS=$FARM_OUT node tools/gpu/unseen.mjs e5c5 room",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ]
+}
