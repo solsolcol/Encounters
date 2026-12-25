@@ -29,6 +29,14 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 ---
 
+### WHEN THE MACHINE RESTARTS (R253, 25 Dec 2026, Chad: "I already told u to be well prepared for these sudden restarts and sudden crashes")
+It restarts without a word, and then: every file is still here; every background program is stopped (the conveyor, wip.py, the farm's feed); every agent is stopped. An agent that began FRESH (a judge) goes on when written to (SendMessage: "go on from exactly where you were"); a FORK of the session may not ("part of its transcript is missing": all nineteen, that day), but its transcript can be READ.
+1. `python3 -I tools/back.py <scratchpad>`: one screen: the time, the disk, the branch, what is live, what runs, and every lane's agent, last word and NEXT.
+2. Record the message that is waiting; then the conveyor (a fresh address, section 6) and `(setsid nohup env ENC_COAUTHOR=... python3 -I tools/wip.py <scratchpad> --every 600 > <scratchpad>/wip.log 2>&1 &)`.
+3. Write to every agent. The ones that cannot go on: a new fork each, in ONE message, its brief four lines: which lane, "read S/ag/RESTART.md and take over", what is its own now, what MAIN has taken over itself. RESTART.md (in masters/v35.0/wip/ too) tells it how: `tools/lastwords.py <the old id> 60 700`, its folder's STATE.md, nothing done twice, no ask asked again: GitHub's and the cards' jobs went on. Then LANES.json gets the new ids.
+4. What was under way in MAIN's own hands: `git status`, then the last build's words.
+READY FOR IT BEFORE IT COMES: every lane writes STATE.md at every step (NOW, NEXT, the exact command); wip.py carries each lane's notes, patches and small scripts to masters/v35.0/wip/ on GitHub every ten minutes, so that a machine REPLACED (its disk gone too) loses ten minutes: `python3 -I tools/wip.py <new scratchpad> --back`. A second machine that stops answering is choking on browsers nobody owns: `python3 /root/sweep.py` there.
+
 ## 3. Agents
 
 **How many.** As many as there are pieces that do not touch each other: ten to thirteen ran at once on 24 Dec 2026. Never one agent for a list of small things that one script does; never two agents in the same file at the same time.
