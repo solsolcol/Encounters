@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '234'
+NOW = '235'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -249,7 +249,7 @@ A = {
  243: [("The backpack's straps right, before anything else goes out", 'live', 'build 211: both straps lie on his shoulders from the front too; a judge who did not know which was new took it 10 times of 10')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
- 246: [("Zavier's shoulders open while he walks, as when he stands", 'doing', ''), ('No neck flashes between bright and dark, on anybody', 'live', 'Build 234: it went out at every blink; it no longer can')],
+ 246: [("Zavier's shoulders open while he walks, as when he stands", 'live', "Build 235: his upper arms as wide walking as standing, a walk whose knees are people's"), ('No neck flashes between bright and dark, on anybody', 'live', 'Build 234: it went out at every blink; it no longer can')],
  247: [('Say what was done in these hours and where the usage went', 'said', ''), ('Stop spending it', 'doing', '')],
  248: [('Start the agents again', 'said', 'All of them run again since 04:41 UTC, the second machine rented again'), ('Answer what was done in these hours', 'doing', '')],
  249: [('What was done, in bullet points', 'said', '')],
