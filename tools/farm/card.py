@@ -166,12 +166,12 @@ def used(was):
     ONE LINE, AND NOT EVERY PROCESS'S: until 25 Dec 2026, 06:30, every two seconds each process was asked by name, and with 1,340 of them that alone was five to seven seconds of the kernel's time a round: the measure was a good part of what it measured"""
     t = time.time(); D = [int(l.split()[1]) for l in open('/sys/fs/cgroup/cpuacct/cpuacct.stat')]; PULSE['wants'], PULSE['threads'] = (int(x) for x in open('/proc/loadavg').read().split()[3].split('/')); a = time.perf_counter()
     for _ in range(20): open('/proc/self/stat').read()
-    b = time.perf_counter(); q = 0.
-    for _ in range(8):
-        time.sleep(.01); c = time.perf_counter(); x = 0
-        for i in range(60000): x += i * i % 7
-        q += time.perf_counter() - c
-    PULSE['ms'] = 50 * (b - a); PULSE['last'] = (PULSE.get('last') or [])[-2:] + [1000 * q]; PULSE['sum'] = sum(PULSE['last']) / len(PULSE['last']); PULSE['rest'] = min(PULSE.get('rest') or 999, 1000 * q); hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
+    b = time.perf_counter(); x = 0
+    for i in range(800000): x += i * i % 7      # (in one go: a short one is let through at full speed by a machine that has nothing left, 3.2 ms beside 3.0, while a long one takes five times as long)
+    q = 1000 * (time.perf_counter() - b); f = F / 'rest'; PULSE['ms'] = 50 * (b - a); PULSE['last'] = (PULSE.get('last') or [])[-2:] + [(q, PULSE['wants'])]; PULSE['sum'], PULSE['w'] = (sum(l[i] for l in PULSE['last']) / len(PULSE['last']) for i in (0, 1))
+    if not PULSE.get('rest'): PULSE['rest'] = float(f.read_text()) if f.exists() else 999.
+    if q < PULSE['rest']: PULSE['rest'] = q; f.write_text(f'{q:.1f}')      # (its time on an empty machine, kept: a feed begun again in a crowd would take the crowd's for it)
+    hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
     for i, w in enumerate(('user', 'kernel')): PULSE[w] = (D[i] - was[0][i]) / hz if was else 0.
     return D, t, PULSE['user'] + PULSE['kernel'] if was else 99.0
 
@@ -192,7 +192,7 @@ def look():
 def crowded():
     """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, AND ITS OWN CLOCK DOES NOT SAY SO: 25 Dec 2026, 06:30, the second machine: "8 of 20 cores busy", and a plain
     sum that takes 160 ms on it took 711: the other twelve were the sandbox's own, sorting 7,550 threads of which 400 wanted to run. So it is asked in the three ways a job feels it: how long a plain sum takes beside its time at rest, how long the kernel takes to say what one process does (0.02 ms at rest, 0.1 with seventeen jobs on the first machine, 3 to 9 where nothing got on any more), and how many threads want to run at once"""
-    P = PULSE; r = P['sum'] / max(.01, P['rest']); bad = P['ms'] > 1.5 or r > 2.2 or P['wants'] > 9 * os.cpu_count(); good = P['ms'] < .8 and r < 1.8 and P['wants'] < 6 * os.cpu_count(); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0; w = f"a plain sum takes {r:.1f} times its time, the kernel {P['ms']:.2f} ms to say what one process does, {P['wants']} of {P['threads']} threads want to run"
+    P = PULSE; r = P['sum'] / max(.01, P['rest']); bad = P['ms'] > 1.5 or r > 4 or P['w'] > 7 * os.cpu_count(); good = P['ms'] < .8 and r < 2.8 and P['w'] < 5 * os.cpu_count(); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0; w = f"a plain sum takes {r:.1f} times its time, the kernel {P['ms']:.2f} ms to say what one process does, {P['wants']} of {P['threads']} threads want to run"
     if P['bad'] >= 4 and not P['full']: P['full'] = True; say('FULL: nothing new begins: ' + w)
     elif P['good'] >= 3 and P['full']: P['full'] = False; say('room again: ' + w)
     (F / 'full').touch() if P['full'] else (F / 'full').unlink(missing_ok=True); return P['full']
@@ -299,7 +299,7 @@ def lanes():
         feel = PULSE['sum'] / max(.01, PULSE['rest'])
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
-            if feel > 1.5 or PULSE['ms'] > .3 or n - u - 2 * young <= FREE or young >= (6 if feel < 1.2 else 3): break
+            if feel > 2 or PULSE['ms'] > .3 or PULSE['w'] > 3 * n or n - u - 2 * young <= FREE or young >= (6 if feel < 1.4 else 3): break
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
