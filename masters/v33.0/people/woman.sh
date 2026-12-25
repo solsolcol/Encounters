@@ -11,6 +11,8 @@ node tools/manwalk.mjs "$W" $T/1.glb $T/2.glb Walk_Flee $B beat=2.45 reach=1.1 f
 # her turns where she stands, a person's own as his are (69_17: man.sh), one for each angle the films ask of her, on the stand the chapter makes for her (c_cast.js `mix`: written in for the tool, taken out again); c_yfilm.js TURN55 holds the numbers the line prints
 node tools/mixtake.mjs $T/2.glb $T/3.glb Rest=Idle_Calm/Idle@0; node tools/manturn.mjs "$D/69_17.bvh" $T/3.glb $T/4.glb fps=60 rest=Rest@0 Turn_83=83.1:1.2 Turn_45R=-44.8:0.95 Turn_162R=-161.7:2.1 Turn_178=178.2:2.3; node tools/mixtake.mjs $T/4.glb $T/5.glb drop=Rest
 # her two trouser legs, made as one down to mid thigh (R276: "And you dont see the fucking problem with cheryl's walk?"), cut apart in both her bodies, a plain place of each one's own cloth on their inner sides
-node tools/legcut.mjs $T/5.glb $T/6.glb uv=0.29718,0.57436; node tools/legcut.mjs $A/p55cherylh.glb $T/h.glb uv=0.25985,0.48397; cp $T/h.glb assets/.tmp.p55cherylh.glb; mv assets/.tmp.p55cherylh.glb assets/p55cherylh.glb
+node tools/legcut.mjs $T/5.glb $T/6.glb uv=0.29718,0.57436; node tools/legcut.mjs $A/p55cherylh.glb $T/h.glb uv=0.25985,0.48397; # her hair line and her parting (R275): the grey the generator mixed there made the skin's own colour, and the hair's shade on her forehead along the line itself. PY: a python with numpy, scipy and OpenCV
+for b in 6 h; do ${PY:-python3} tools/face/locktips.py $T/$b.glb $T/$b.p.glb --tips 0 --shade 0.32; mv $T/$b.p.glb $T/$b.glb; done
+cp $T/h.glb assets/.tmp.p55cherylh.glb; mv assets/.tmp.p55cherylh.glb assets/p55cherylh.glb
 cp $T/6.glb assets/.tmp.p55cheryl.glb; mv assets/.tmp.p55cheryl.glb assets/p55cheryl.glb; rm -r "$T"
 # then: the light on her traced again (sh tools/light/shade.sh e5c5 <a folder>), and c_yfilm.js PACE55 and GAIT55 set by what the walks printed
