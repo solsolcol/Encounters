@@ -1,0 +1,45 @@
+{
+ "id": "25070004-E5MOVE",
+ "by": "E5-MOVE",
+ "commit": "33ba50fc60baab07dc11a0ed619b8f3a1b1331cd",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e4c5 desk",
+   "run": "OUT=$FARM_OUT/desk.json PLAIN=1 CH=e4c5 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e4c5 phone",
+   "run": "OUT=$FARM_OUT/phone.json FRAME=phone PLAIN=1 CH=e4c5 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e4c5",
+   "run": "node tools/inventory.mjs e4c5 --run",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c5",
+   "run": "node tools/net/net.mjs check e4c5 --words 200",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "data e4c5",
+   "run": "node chaptertest.mjs && python3 -I tools/assemble.py --same e4c5 && node tools/clashscan.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "seen e4c5",
+   "run": "node tools/net/seen.mjs e4c5 --new src/chapters/e4/e4c5.js",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25070004-E5MOVE.patch"
+}
