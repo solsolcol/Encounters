@@ -127,7 +127,7 @@ index 494c3ac..92a94a7 100644
      /* (his arms are a copy of the engine's own hand: its shape and its pictures are the engine's, drawn in every
         chapter's play, and never this chapter's to dispose. dispose() takes them out of the world before it disposes
 diff --git a/masters/v26.0/parts/y_stage.js b/masters/v26.0/parts/y_stage.js
-index 22c59a7..47294cf 100644
+index 22c59a7..e2d8f06 100644
 --- a/masters/v26.0/parts/y_stage.js
 +++ b/masters/v26.0/parts/y_stage.js
 @@ -692,6 +692,7 @@
@@ -166,7 +166,7 @@ index 22c59a7..47294cf 100644
        begin(api) { if (api.handsRoot) api.handsRoot.visible = false; FL.wai = false; FL.bai = false; endStage(); },
        frame(t, api) {
          const T = ENDT.D, Ph = cast.phoH;
-+        if (t < 0.7) myArmsAt(api, EK, 0, null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
++        if (t < 0.7) myArmsAt(api, EK, 0, t < 0.6 ? [EK[0], EK[1] - 0.6, EK[2]] : null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
          shutVisionAt(t - T.shut);                                                  // (v26.12: his opening closed, seen: SHUTV)
          if (t >= T.close) { closeFrame(t - T.close, 'D', api); return; }
          auntRest(t);
@@ -187,7 +187,7 @@ index 22c59a7..47294cf 100644
            const [fP, fD] = lensAt(t, [[T.back, 46, 34], [T.q3D4 + SECS['q3D4'], 34, 25], [T.ph3D4 + SECS['ph3D4'], 27, 20], [T.close, 31, 23]]);
            const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);
 diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
-index 6fe6e7f..e2fea53 100644
+index 6fe6e7f..d016c2b 100644
 --- a/src/chapters/e4/e4c3.js
 +++ b/src/chapters/e4/e4c3.js
 @@ -5880,6 +5880,43 @@
@@ -350,7 +350,7 @@ index 6fe6e7f..e2fea53 100644
        begin(api) { if (api.handsRoot) api.handsRoot.visible = false; FL.wai = false; FL.bai = false; endStage(); },
        frame(t, api) {
          const T = ENDT.D, Ph = cast.phoH;
-+        if (t < 0.7) myArmsAt(api, EK, 0, null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
++        if (t < 0.7) myArmsAt(api, EK, 0, t < 0.6 ? [EK[0], EK[1] - 0.6, EK[2]] : null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
          shutVisionAt(t - T.shut);                                                  // (v26.12: his opening closed, seen: SHUTV)
          if (t >= T.close) { closeFrame(t - T.close, 'D', api); return; }
          auntRest(t);

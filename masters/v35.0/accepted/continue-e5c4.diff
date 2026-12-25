@@ -10,6 +10,15 @@ diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
      }
      function fenceTick() {
        if (phase !== 'fence' || play.busy || getState() !== 'play') return;
+@@ -638,7 +638,7 @@
+     const HOLD54 = { live: false, on: false, t: 0 };
+     const HOLD_ST = new Set(['play', 'decide', 'menu', 'inventory']);
+     function holdTick(wdt, st) {
+-      if (HOLD54.live && phase === 'turn' && HOLD_ST.has(st)) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
++      if (HOLD54.live && phase === 'turn' && (HOLD_ST.has(st) || (st === 'chapter' && UC.key))) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
+       else if (HOLD54.on && st !== 'cine') { HOLD54.on = false; hairFilm(false); }
+     }
+ 
 @@ -657,6 +657,20 @@
        flRestore();
        if (kit.pose) kit.pose('standing', { secs: 0.05 });
@@ -25,7 +34,7 @@ diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
 +      flNoArms('play');
 +      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
 +      if (k === UC.key) return; UC.key = k; UC.on = true;
-+      try { applyPhase(p); } finally { UC.on = false; }
++      try { applyPhase(/^fence/.test(p || '') ? 'back' : p); } finally { UC.on = false; }      // (the stair's foot is played for one frame: the way back's game begins there)
 +      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
 +    }
      function applyPhase(saved) {
@@ -50,7 +59,7 @@ diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
        storyTick(Math.min(0.25, wdt));
      }
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 2da905c..41d9835 100644
+index 2da905c..d046673 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -9464,7 +9464,7 @@
@@ -62,6 +71,15 @@ index 2da905c..41d9835 100644
      }
      function fenceTick() {
        if (phase !== 'fence' || play.busy || getState() !== 'play') return;
+@@ -9584,7 +9584,7 @@
+     const HOLD54 = { live: false, on: false, t: 0 };
+     const HOLD_ST = new Set(['play', 'decide', 'menu', 'inventory']);
+     function holdTick(wdt, st) {
+-      if (HOLD54.live && phase === 'turn' && HOLD_ST.has(st)) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
++      if (HOLD54.live && phase === 'turn' && (HOLD_ST.has(st) || (st === 'chapter' && UC.key))) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
+       else if (HOLD54.on && st !== 'cine') { HOLD54.on = false; hairFilm(false); }
+     }
+ 
 @@ -9603,6 +9603,20 @@
        flRestore();
        if (kit.pose) kit.pose('standing', { secs: 0.05 });
@@ -77,7 +95,7 @@ index 2da905c..41d9835 100644
 +      flNoArms('play');
 +      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
 +      if (k === UC.key) return; UC.key = k; UC.on = true;
-+      try { applyPhase(p); } finally { UC.on = false; }
++      try { applyPhase(/^fence/.test(p || '') ? 'back' : p); } finally { UC.on = false; }      // (the stair's foot is played for one frame: the way back's game begins there)
 +      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
 +    }
      function applyPhase(saved) {

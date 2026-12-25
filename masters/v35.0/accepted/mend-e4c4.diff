@@ -95,7 +95,7 @@ index 2b7c31e..0075226 100644
      /* THE HOLY WATER: the small silver bowl by his teacher's large one; taken, it is his (ITEM UNLOCKED, rare) */
      const bowlOnFloor = stand('w4waterbowl', SMALLBOWL_AT.x, 0, SMALLBOWL_AT.z, 0.4, { lift: 3 });
 diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
-index 16cb0b6..04b6385 100644
+index 16cb0b6..9396c41 100644
 --- a/masters/v27.0/parts/c_ufilm.js
 +++ b/masters/v27.0/parts/c_ufilm.js
 @@ -18,6 +18,11 @@
@@ -148,7 +148,7 @@ index 16cb0b6..04b6385 100644
                && !malaCall(P, t, E.Rm, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', 2 + Math.max(0, t - s1) * 0.35)) {
              if (stand <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', 2 + Math.max(0, t - s1) * 0.35, true); }
            P.group.rotation.y = lpA(lpA(0, faceTo(MALA_T.x, MALA_T.z, RG.x, RG.z), turn), MALA_TO_HER, back);
-+          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.07 * w; P.group.position.z = MALA_T.z + 0.15 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
++          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.12 * w; P.group.position.z = MALA_T.z + 0.18 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
            lookNow(P, t < s1 ? [RG.x, 1.5, RG.z] : (t < E.rise ? AMMA_FACE : HER_HEAD()), t < s1 ? 0.8 : 0.9, 0.9); });
          visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
          /* THE LENS: in on Ravi's shoulder as he is caught (his mother beyond him); held through the cry; the light; out
@@ -176,7 +176,7 @@ index 16cb0b6..04b6385 100644
          track(t, [
            { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
            { t: 1.2, name: 'pho', eye: S_EYE, at: PHO_BOW, fp: 52, fd: 48 },
-@@ -825,10 +839,14 @@
+@@ -825,14 +839,19 @@
            { t: E.kneel + 2.0, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
            { t: E.rise, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
            /* (19 Nov: her rise followed, RISE_HEAD: from his place the frame held her back as she leaned, her head at its edge) */
@@ -195,7 +195,12 @@ index 16cb0b6..04b6385 100644
            { t: E.ph + 0.5, name: 'pho', eye: D_PHO_EYE, at: [cast.phoB.home.x, 1.62, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
            { t: E.close, name: 'pho', eye: D_PHO_EYE, at: [cast.phoB.home.x, 1.62, cast.phoB.home.z], fp: 46, fd: 42 }
          ]);
-@@ -1048,6 +1066,7 @@
+         phoTurn(t, E.ph, false, 'ph4D1');
++        whenReady(cast.phoB, (P) => { P.group.position.z = P.home.z - (t < E.ph + 0.5 ? 0.04 * smo(c01((t - E.ph + 0.7) / 0.7)) : 0); });      // (v35.0: turned to where he stands now, his sleeve went into the wheelchair for a third of a second)
+       }
+     };
+     /* Grandmaster Pho turns his face to him for his word (and talks: his own talking take, the line's length) */
+@@ -1048,6 +1067,7 @@
      const O_EYE = [0.98, 1.62, 3.32];                                         // where he stops, at her left side
      FILMS.open = {
        begin(api) {
@@ -204,7 +209,7 @@ index 16cb0b6..04b6385 100644
          FM.once = new Set(); FM.visHeld = false; castHome(); spiritsHome(); whenReady(cast.phoB, (P) => bowSet(P, 0));
          whenReady(cast.pho, (P) => { P.group.visible = false; });
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 86b6dd4..f97eb5b 100644
+index 86b6dd4..bb29fd0 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -5495,6 +5495,7 @@
@@ -345,7 +350,7 @@ index 86b6dd4..f97eb5b 100644
                && !malaCall(P, t, E.Rm, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', 2 + Math.max(0, t - s1) * 0.35)) {
              if (stand <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', 2 + Math.max(0, t - s1) * 0.35, true); }
            P.group.rotation.y = lpA(lpA(0, faceTo(MALA_T.x, MALA_T.z, RG.x, RG.z), turn), MALA_TO_HER, back);
-+          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.07 * w; P.group.position.z = MALA_T.z + 0.15 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
++          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.12 * w; P.group.position.z = MALA_T.z + 0.18 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
            lookNow(P, t < s1 ? [RG.x, 1.5, RG.z] : (t < E.rise ? AMMA_FACE : HER_HEAD()), t < s1 ? 0.8 : 0.9, 0.9); });
          visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
          /* THE LENS: in on Ravi's shoulder as he is caught (his mother beyond him); held through the cry; the light; out
@@ -373,7 +378,7 @@ index 86b6dd4..f97eb5b 100644
          track(t, [
            { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
            { t: 1.2, name: 'pho', eye: S_EYE, at: PHO_BOW, fp: 52, fd: 48 },
-@@ -8342,10 +8405,14 @@
+@@ -8342,14 +8405,19 @@
            { t: E.kneel + 2.0, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
            { t: E.rise, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
            /* (19 Nov: her rise followed, RISE_HEAD: from his place the frame held her back as she leaned, her head at its edge) */
@@ -392,7 +397,12 @@ index 86b6dd4..f97eb5b 100644
            { t: E.ph + 0.5, name: 'pho', eye: D_PHO_EYE, at: [cast.phoB.home.x, 1.62, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
            { t: E.close, name: 'pho', eye: D_PHO_EYE, at: [cast.phoB.home.x, 1.62, cast.phoB.home.z], fp: 46, fd: 42 }
          ]);
-@@ -8565,6 +8632,7 @@
+         phoTurn(t, E.ph, false, 'ph4D1');
++        whenReady(cast.phoB, (P) => { P.group.position.z = P.home.z - (t < E.ph + 0.5 ? 0.04 * smo(c01((t - E.ph + 0.7) / 0.7)) : 0); });      // (v35.0: turned to where he stands now, his sleeve went into the wheelchair for a third of a second)
+       }
+     };
+     /* Grandmaster Pho turns his face to him for his word (and talks: his own talking take, the line's length) */
+@@ -8565,6 +8633,7 @@
      const O_EYE = [0.98, 1.62, 3.32];                                         // where he stops, at her left side
      FILMS.open = {
        begin(api) {

@@ -74,7 +74,7 @@ index 70f1035..7c4231b 100644
      /* (each phase's places for them are the play's: c_play.js castPhase, from the world's STATION; a film that hands to a
         phase leaves them there: c_yfilm.js endPhase5) */
 diff --git a/masters/v28.0/parts/c_yfilm.js b/masters/v28.0/parts/c_yfilm.js
-index 3589f74..ddb7881 100644
+index 3589f74..c164074 100644
 --- a/masters/v28.0/parts/c_yfilm.js
 +++ b/masters/v28.0/parts/c_yfilm.js
 @@ -295,6 +295,18 @@
@@ -219,8 +219,8 @@ index 3589f74..ddb7881 100644
 +            { t: T.laid, name: 'case', eye: [me[0] + 0.14, me[1] + 0.02, me[2] + 0.04], at: [R.cx - 0.24, 0.41, R.cz - 0.04], fp: 48, fd: 38 },      // (seen from the student's left the case stands open; from his right it was a black box that nobody opened. What was in it lies beside it by now: he has been laying it out while his face was all that was seen)
 +            { t: T.laid + 1.3, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx, 0.35, R.cz - 0.12], fp: 40, fd: 34 }]),
 +          { t: T.co5t1 + SECS.co5t1 + 0.2, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx - 0.1, 0.36, R.cz - 0.15], fp: 44, fd: 39.5 },
-+          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48, 40),
-+          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.05, me[1], me[2] + 0.03], 'col', 45, 38),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
++          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48.6, 40.4),
++          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.07, me[1], me[2] + 0.045], 'col', 44.4, 37.6),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
            /* (it ends on his seat's own view and KEEPS it (z_tail.js: keep.view), where the table's play seats him (c_story.js
               seatHim): the view it began in was the court's, where the bag tied film left the rig) */
            { t: T.end, name: 'table', eye: me, yaw: STATION.table.at.ry, pitch: SIT5.pitch, fp: PLAYFOV5, fd: PLAYFOV5 }   // (the seat's own look, PLAY's SIT5: no turn as play takes over)
@@ -264,7 +264,7 @@ index 3589f74..ddb7881 100644
               { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
               { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
 diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
-index bf0e12b..8d2e6f3 100644
+index bf0e12b..7c6c7ce 100644
 --- a/src/chapters/e4/e4c5.js
 +++ b/src/chapters/e4/e4c5.js
 @@ -1995,6 +1995,41 @@
@@ -476,8 +476,8 @@ index bf0e12b..8d2e6f3 100644
 +            { t: T.laid, name: 'case', eye: [me[0] + 0.14, me[1] + 0.02, me[2] + 0.04], at: [R.cx - 0.24, 0.41, R.cz - 0.04], fp: 48, fd: 38 },      // (seen from the student's left the case stands open; from his right it was a black box that nobody opened. What was in it lies beside it by now: he has been laying it out while his face was all that was seen)
 +            { t: T.laid + 1.3, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx, 0.35, R.cz - 0.12], fp: 40, fd: 34 }]),
 +          { t: T.co5t1 + SECS.co5t1 + 0.2, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx - 0.1, 0.36, R.cz - 0.15], fp: 44, fd: 39.5 },
-+          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48, 40),
-+          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.05, me[1], me[2] + 0.03], 'col', 45, 38),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
++          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48.6, 40.4),
++          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.07, me[1], me[2] + 0.045], 'col', 44.4, 37.6),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
            /* (it ends on his seat's own view and KEEPS it (z_tail.js: keep.view), where the table's play seats him (c_story.js
               seatHim): the view it began in was the court's, where the bag tied film left the rig) */
            { t: T.end, name: 'table', eye: me, yaw: STATION.table.at.ry, pitch: SIT5.pitch, fp: PLAYFOV5, fd: PLAYFOV5 }   // (the seat's own look, PLAY's SIT5: no turn as play takes over)
