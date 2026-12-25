@@ -903,5 +903,12 @@ for (const H of Object.values(homes())) { const P = join(DIR, H.parts || H.dir, 
     console.log(`${H.key}'s table of seams is its bodies' own: ${errs.length === was} (${n} bodies)`);
   } }
 
+/* v35.0 (25 Dec 2026): A TRACED SHADE IS THE SHADE OF THE BODIES THAT SHIP. Each body's own soft shade is traced once, in the way it stands (sh tools/light/shade.sh); build 228 let the arms down, and until 231 Zavier's sleeves wore the shade of arms he no longer had, near black, with nothing saying so. The shade's file names every file it was
+   traced over by its sha1: one made again since is red here until the shade is made again */
+for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'light.json'), S = existsSync(L) && JSON.parse(readFileSync(L, 'utf8')).shade; if (!S) continue; const f = join(DIR, 'assets', S.file + '.glb'), again = `sh tools/light/shade.sh ${H.key} <a scratch folder>, then commit assets/${S.file}.glb with the bodies`, was = errs.length;
+  if (!existsSync(f)) { errs.push(`shade: assets/${S.file}.glb is not there: ${again}`); continue; } const b = readFileSync(f), over = ((J) => (J.extras && J.extras.over) || (J.asset.extras && J.asset.extras.over) || {})(JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)))), names = [...new Set(S.bodies.flatMap(r => [r[0], r[1]]))];
+  for (const k of names) { const g = join(DIR, 'assets', k + '.glb'), now = existsSync(g) ? createHash('sha1').update(readFileSync(g)).digest('hex').slice(0, 12) : 'not there'; if (over[k] !== now) errs.push(`shade: assets/${k}.glb (${now}) is not the file ${H.key}'s soft shade was traced over (${over[k] || 'none named'}): the arms it had throw their shade on it still: ${again}`); }
+  console.log(`${H.key}'s soft shade is its bodies' own: ${errs.length === was} (${names.length} files)`); }
+
 console.log('errors:', errs.length ? errs : 'none');
 if (errs.length) process.exit(1);
