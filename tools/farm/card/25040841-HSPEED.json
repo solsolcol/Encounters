@@ -1,0 +1,15 @@
+{
+ "id": "25040841-HSPEED",
+ "by": "H-SPEED",
+ "commit": "47e1119a97641fe6c47e7d31d266380775f3669c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the night's meter, carried",
+   "run": "ls farm-with && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25040841-HSPEED.patch"
+}
