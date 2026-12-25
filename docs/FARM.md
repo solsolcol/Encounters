@@ -65,7 +65,7 @@ A still of the whole page as the player sees it (picture, bars, captions, button
 
 ## The harnesses, build by build
 
-Written by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub's machines by itself. A gap: nothing that test reads had changed since the build before, or its run for that one was still at work. A number: green, in so many seconds, drawn in software. `step`, `cine` and `leak` are not here: they need the rented card.
+Written by `python3 -I tools/farm/farm.py builds`; all above this line is written by hand. Every push with a new BUILD number runs them on GitHub's machines by itself. A gap: nothing that test reads had changed since the build before, or its run for that one was still at work. A number: green, in so many seconds, drawn in software. `fixture`, `step`, `cine`, `leak` and the HUD test's stillness are not here: they run on the second rented machine.
 
 **Red as they stand:** 
 - `hud` (build 199): RED: exit 1 · a phone is a phone whatever it says (951 s): phonetest: 11 check(s) FAILED
