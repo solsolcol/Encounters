@@ -1,0 +1,33 @@
+{
+ "id": "25012500-HOWED",
+ "by": "H-OWED",
+ "commit": "001bbf04cd32f953ead1915dccb19164a13b65af",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "engine test",
+   "run": "node fixturetest.mjs",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "lamps: from the title, phone",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only play-phone-A",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "lamps: from the title, desktop",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens desktop --only play-desktop-A",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "lamps: Continue and the advance",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only from-phone; NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only in-phone; NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens desktop --only in-desktop",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25012500-HOWED.patch"
+}
