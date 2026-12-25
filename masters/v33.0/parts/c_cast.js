@@ -137,7 +137,14 @@
       const st = STATION[p] || STATION.room; worldAt = p;
       standAt(cast.cheryl, st.cheryl || null);
       standAt(cast.clerk, st.clerk || null);
-      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
+      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry + (p === 'hers' ? lookShe(st) : 0); pitch.rotation.x = -0.05; }
+    }
+    /* (25 Dec 2026) HIS FIRST LOOK IN HER ROOM HAS HER IN IT, after the knock's film and after a Continue alike. A phone held upright sees 18 degrees to each side of straight ahead and she stands 26
+       to his right: its first picture was a dark wardrobe and an empty room. The look is turned toward her by what this page lacks, until she stands no further out than a little over half way to its
+       edge; a page wide enough for her as it is (a desktop's, a phone on its side) is not turned at all */
+    function lookShe(st) {
+      const a = Math.atan2(-(st.cheryl.x - st.at.x), -(st.cheryl.z - st.at.z)) - st.at.ry, d = Math.atan2(Math.sin(a), Math.cos(a)), reach = Math.atan(0.56 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
+      return Math.sign(d) * Math.max(0, Math.abs(d) - reach);
     }
     /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
        interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her

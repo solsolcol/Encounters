@@ -123,7 +123,7 @@
       if (!kit || play.busy) return;
       let o = null, wp = null;
       if (phase === 'room') {
-        if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
+        if (!play.found.has('b')) { o = W.objBag; room.bagAt = bagStage(); wp = room.bagAt === 1 ? BAGWAY : SPOT.rack; }
         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
         /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
@@ -229,7 +229,15 @@
        1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
        `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
+    /* (25 Dec 2026) THE BAG'S MARK LEADS HIM ROUND THE WARDROBE. His door opens straight at the wardrobe's end, and the rack stands behind it: a mark on the rack pointed him, through the wardrobe, into the nook beside the door, and who
+       followed it stood there. Until he is past the wardrobe the mark stands where his entry opens into the room, half a metre clear of its front; then on the rack, in sight by then */
+    const BAGWAY = { x: ROOMS.r914.X(2.3), y: 1.3, z: ROOMS.r914.Z(2.92) }, bagStage = () => (Math.abs(myX() - ROOMS.r914.X(0)) < (room.bagAt === 2 ? 1.2 : 1.55) ? 1 : 2);
+    function bagTick() {
+      if (phase !== 'room' || !room.bagAt || play.busy || play.found.has('b') || !kit) return;
+      const k = bagStage(); if (k !== room.bagAt) { room.bagAt = k; kit.waypoint(k === 1 ? BAGWAY : SPOT.rack); }
+    }
     function roomBegin(found) {
+      room.bagAt = 0;
       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
       if (found.includes('l')) WORLD.light('r914Light', 0);
@@ -619,8 +627,9 @@
        offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
     const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
     const hotspots = [
-      { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
-        enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
+      /* (25 Dec 2026: 2.2 m until then, which reached him at his own door with the wardrobe between: one press and the bag was down, a thud, nothing seen. Now past the wardrobe, the rack in sight) */
+      { id: 'rack', pos: SPOT.rack, radius: 1.6, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
+        enabled: () => phase === 'room' && !play.busy && !play.found.has('b') && bagStage() === 2, onInteract() { return putBag(); } },      // (and no mark of it through the wardrobe before that)
       { id: 'curtains', pos: SPOT.curtains, radius: 2.4, prompt: W.hotCurtains, markY: 0, hits: markHit(() => SPOT.curtains),
         enabled: () => phase === 'room' && !play.busy && play.found.has('b') && !play.found.has('c'), onInteract() { return closeCurtains(); } },
       { id: 'switch', pos: SPOT.switch, radius: 2.0, prompt: W.hotLight, markY: 0, hits: markHit(() => SPOT.switch),
@@ -683,7 +692,7 @@
     }
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
+    function storyTick(wdt) { strainTick(wdt); bagTick(); bangTick(); shakeTick(); ambTick(); herTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
