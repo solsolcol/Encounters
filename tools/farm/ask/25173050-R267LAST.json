@@ -1,0 +1,70 @@
+{
+ "id": "25173050-R267LAST",
+ "by": "R267-LAST",
+ "commit": "4b7721bd85de408ce54e906a5d919a1818a1dd61",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "last: finale whole, phone",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --lanes 3 --out $FARM_OUT | tail -n 60",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: finale whole, small",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens small --lanes 3 --out $FARM_OUT | tail -n 60",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: finale whole, desktop",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens desktop --lanes 3 --out $FARM_OUT | tail -n 60",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: in from the chapter before",
+   "run": "export NODRAW=1; node tools/exam/exam.mjs e5c4 --screens phone --lanes 1 --only play-phone-A --out $FARM_OUT | tail -n 6; node tools/exam/exam.mjs e5c5 --screens phone --lanes 1 --only in-phone --out $FARM_OUT | tail -n 12",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: an ending after another",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --lanes 2 --only again --pairs BA,CB,DC,AD --out $FARM_OUT | tail -n 40",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: every way in, by numbers",
+   "run": "export NODRAW=1; a=0; node waystest.mjs e5c5 --out $FARM_OUT/w1 || a=1; node waystest.mjs e5c5 --endings --out $FARM_OUT/w2 || a=1; node waystest.mjs e5c5 --card --out $FARM_OUT/w3 || a=1; node waystest.mjs e5c5 --card --desk --out $FARM_OUT/w4 || a=1; exit $a",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: every way in, drawn",
+   "run": "node waystest.mjs e5c5 --out $FARM_OUT/w",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: the HUD's net, planted,rewrite,bars",
+   "run": "HUD_ONLY=planted,rewrite,bars node runtests.mjs hud",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: the HUD's net, states",
+   "run": "HUD_ONLY=states node runtests.mjs hud",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "last: the HUD's net, phone,windows,realpage",
+   "run": "HUD_ONLY=phone,windows,realpage node runtests.mjs hud",
+   "mins": 58,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25173050-R267LAST.patch"
+}
