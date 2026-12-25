@@ -141,22 +141,31 @@ class Old:
 def olds():
     L = []
     for p in os.listdir('/proc'):
-        try: L += [(Old(p), 0.)] if p.isdigit() and re.search(r'card\.py\0job\0', open(f'/proc/{p}/cmdline').read()) and 'bash' not in open(f'/proc/{p}/cmdline').read()[:9] else []
-        except OSError: pass
+        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
+        except (OSError, ValueError, TypeError): pass
     return L
+SLOW, KNOWN = {'fixture', 'leak', 'hud motion', 'hud states'}, {}
+def slow(id_, i):
+    """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
+    if (id_, i) not in KNOWN:
+        try: KNOWN[id_, i] = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]['name'] in SLOW
+        except (OSError, ValueError, IndexError): KNOWN[id_, i] = False
+    return KNOWN[id_, i]
 
 def lanes():
     run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
     while True:
-        time.sleep(2); D, t, u = used(was); was = (D, t); run = [(q, s) for q, s in run if q.poll() is None]; young = sum(t - s < 14 for _, s in run); B_ = sum(k[1] for k in SEEN.values()); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_}')
+        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_}')
         on = pathlib.Path('/root/release.on')
         if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
         while J and len(run) < most and n - u - 2 * young > FREE and max(B_ + young, len(run)) < full:      # (a job still being laid out has no browser yet: it is counted all the same)
                  # (one just begun has not yet taken what it will: it is counted as two cores)
-            k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
-            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
+            at = next((x for x in J if sum(r[2] for r in run) < 3 or not slow(*x.split('_')[1:])), None)
+            if not at: break
+            J.remove(at); k, id_, i = at.split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
+            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i)))
 
 def suite(h, n):
     """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
