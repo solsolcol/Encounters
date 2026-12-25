@@ -1,0 +1,27 @@
+{
+ "id": "25010533-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "a3e3fff5586492f792785adb4da34c0b3f62ae67",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e5c4 desktop",
+   "run": "CH=e5c4 QUICK=1 node tools/filmcheck/filmcheck.mjs --rebase; r=$?; mkdir -p $FARM_OUT; cp tools/filmcheck/e5c4/*.json $FARM_OUT/; exit $r",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c4 phone",
+   "run": "CH=e5c4 QUICK=1 FRAME=phone node tools/filmcheck/filmcheck.mjs --rebase; r=$?; mkdir -p $FARM_OUT; cp tools/filmcheck/e5c4/*.json $FARM_OUT/; exit $r",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "text and names e5c4",
+   "run": "node chaptertest.mjs | tail -5 && node tools/namescan.mjs | tail -5 && node tools/inventory.mjs e5c4 | tail -5",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25010533-E5C4MOVE.patch"
+}
