@@ -1,0 +1,93 @@
+{
+ "id": "25050457-PLANC",
+ "by": "PLAN-C",
+ "commit": "3a097e69c67b813cd8b1d5d176c256600a1938eb",
+ "rank": 2.0,
+ "jobs": [
+  {
+   "name": "last e3c1",
+   "run": "bash farm-with/last.sh e3c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "whole thirteen",
+   "run": "bash farm-with/whole.sh",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate ch1",
+   "run": "bash farm-with/gate13.sh ch1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate ch2",
+   "run": "bash farm-with/gate13.sh ch2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate ch3",
+   "run": "bash farm-with/gate13.sh ch3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate ch4",
+   "run": "bash farm-with/gate13.sh ch4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate ch5",
+   "run": "bash farm-with/gate13.sh ch5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e2c1",
+   "run": "bash farm-with/gate13.sh e2c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e2c2",
+   "run": "bash farm-with/gate13.sh e2c2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e2c3",
+   "run": "bash farm-with/gate13.sh e2c3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e2c4",
+   "run": "bash farm-with/gate13.sh e2c4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e2c5",
+   "run": "bash farm-with/gate13.sh e2c5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e3c2",
+   "run": "bash farm-with/gate13.sh e3c2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check gate e3c5",
+   "run": "bash farm-with/gate13.sh e3c5",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25050457-PLANC.patch"
+}
