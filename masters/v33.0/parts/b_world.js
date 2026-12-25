@@ -2373,7 +2373,11 @@
     rbox(mDeskWood, (DESK.x0 + DESK.x1) / 2, DESK.top / 2, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0, DESK.top, DESK.z1 - DESK.z0, 0.02);
     rbox(mDeskTop, (DESK.x0 + DESK.x1) / 2 + 0.05, DESK.top + 0.02, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0 + 0.2, 0.04, DESK.z1 - DESK.z0 + 0.1, 0.01);
     solidXZ(DESK.x0, DESK.z0, DESK.x1 + 0.1, DESK.z1, DESK.top + 0.03);      // (up to the underside of its top's last centimetre, 25 Dec 2026: the clerk's forearms lie on it, and a wall drawn 6 cm over the wood had them in it)
-    lathe(mBrass, [[0.0, 0], [0.05, 0], [0.05, 0.008], [0.042, 0.03], [0.012, 0.055], [0.006, 0.07], [0.0, 0.072]], DESK.x1 - 0.12, DESK.top + 0.04, LOB.z - 3.4, 18);
+    /* (25 Dec 2026, looking at every scene again on a computer: seven points spun into a cone, creased like a sweet in its wrapper, in front of him at the desk for ten seconds) THE BELL IS A CALL BELL: a dark round foot, a polished dome with a rolled lip, a stem and the button one strikes */
+    { const bx = DESK.x1 - 0.12, by = DESK.top + 0.04, bz = LOB.z - 3.4, dome = []; for (let i = 0; i <= 14; i++) { const q = i / 14 * 1.46; dome.push([0.0402 * Math.cos(q), 0.0152 + 0.0262 * Math.sin(q)]); }
+      lathe(mSteelDark, [[0.0, 0], [0.0425, 0], [0.0438, 0.0016], [0.0438, 0.0078], [0.0424, 0.0100], [0.0350, 0.0112], [0.0, 0.0112]], bx, by, bz, 40);
+      lathe(mBrass, [[0.0385, 0.0128], [0.0412, 0.0120], [0.0420, 0.0130], [0.0414, 0.0144], ...dome, [0.0, 0.0415]], bx, by, bz, 48);
+      lathe(mSteelDark, [[0.0026, 0.0405], [0.0026, 0.0500]], bx, by, bz, 14); lathe(mBrass, [[0.0022, 0.0488], [0.0070, 0.0492], [0.0080, 0.0504], [0.0077, 0.0520], [0.0058, 0.0534], [0.0, 0.0540]], bx, by, bz, 24); }
     /* (build 17) BEHIND THE DESK, on the left wall (the plan's 6.1, the reader standing at the desk): the old key cabinet, its
        pigeonholes in five rows of six with a few cards and envelopes left in them; the four world clocks over it on their
        gilt plaques (Bangkok at twenty to eleven at night: the hour they check in); RECEPTION in gilt over the clocks. The
