@@ -1,0 +1,27 @@
+{
+ "id": "25044513-HLSMALL",
+ "by": "HL-SMALL",
+ "commit": "1286b373c9fe0c286a2786aa18dac3f2e4f68c7e",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "off quarter",
+   "run": "bash farm-with/own10.sh off4",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "off full",
+   "run": "bash farm-with/own10.sh off1",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "off roads",
+   "run": "bash farm-with/own10.sh offroads",
+   "mins": 75,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25044513-HLSMALL.patch"
+}
