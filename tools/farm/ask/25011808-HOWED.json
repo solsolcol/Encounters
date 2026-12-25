@@ -1,0 +1,51 @@
+{
+ "id": "25011808-HOWED",
+ "by": "H-OWED",
+ "commit": "7f5af4fd37da81e2b5e9df28fe94764bf811e680",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "first look on ten pages",
+   "run": "NODRAW=1 OUT=exam-out/first node tools/exam/first.mjs",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale phone A",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only play-phone-A",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale small A",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens small --only play-small-A",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale desktop A",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens desktop --only play-desktop-A",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale phone C",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only play-phone-C",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale continues",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only from-phone; NODRAW=1 node tools/exam/exam.mjs e5c5 --out exam-out --lanes 1 --screens phone --only in-phone",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "finale floors",
+   "run": "NODRAW=1 node tools/exam/reach.mjs e5c5 --out exam-out/reach",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25011808-HOWED.patch"
+}
