@@ -352,7 +352,9 @@ def feed():
                 for id_ in fetch(h, 'tools/farm/' + CARD): queue(id_)
                 b = re.search(r'^BUILD = "(\d+)"', sh(f'git show {h}:build.py', F / 'repo').stdout, re.M); b = b[1] if b else ''
                 if b and last_b and b != last_b and (CARD == 'card' or 'parted' in sh(f'git show {h}:tools/farm/card/on', F / 'repo').stdout): suite(h, b)
-                last_b = b or last_b
+                last_b = b or last_b; no = F / 'out' / f'build-{b}' / 'NOT_RUN'
+                if b and no.exists() and sh(f'git diff --quiet {json.loads((F / "asks" / f"build-{b}" / "ask.json").read_text())["commit"]} {h} -- . ":!tools/farm" ":!docs"', F / 'repo').returncode == 1:      # (a build whose first push could not be built is made again under the same number: it is this one that has to be told. 242, 25 Dec 2026)
+                    say(f'build {b} was not built as first pushed: asked again as it is now'); [shutil.rmtree(F / x / f'build-{b}', ignore_errors=True) for x in ('asks', 'out', 'w')]; [p.unlink(missing_ok=True) for p in JOBS.glob(f'*_build-{b}_*')]; suite(h, b)
                 for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
                 last = h
             except Exception as e: say('the push could not be read:', e)
