@@ -1,0 +1,50 @@
+{
+ "id": "25024854-HOWEDhud",
+ "by": "H-OWED-hud",
+ "commit": "e9241e4f0c879c4e6c8a41739b702fae31b600c4",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "hud planted",
+   "run": "HUD_ONLY=planted node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud rewrite",
+   "run": "HUD_ONLY=rewrite node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud states",
+   "run": "HUD_ONLY=states node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud phone",
+   "run": "HUD_ONLY=phone node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud bars",
+   "run": "HUD_ONLY=bars node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud windows",
+   "run": "HUD_ONLY=windows node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud realpage",
+   "run": "HUD_ONLY=realpage node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ]
+}
