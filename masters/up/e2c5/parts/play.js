@@ -318,7 +318,6 @@
       const wdt = lastMix ? Math.min(0.5, nowW - lastMix) : 0;
       lastMix = nowW;
       walkTick(dt);                                   // the same dt the walkers' mixers were given
-      if (!LOW) shadesGo(getState() === 'cine');
       updateWorldLife(t);
       mixBeds(wdt);
       /* a card or a scene arriving mid-turn must not leave him stepping on
