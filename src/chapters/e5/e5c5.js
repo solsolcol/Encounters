@@ -3788,9 +3788,9 @@
     }
     /* (25 Dec 2026) THE KEY CABINET'S PICTURES. The back of a pigeonhole, 185 by 153 mm: old veneer in the shade of its own four boards, darkest under the shelf above. And one sheet of what hangs and lies in it: thirty brass number plates (901 to 930, a stencil's strokes, no phone's font), three envelopes, a key on its fob */
     function wKeyHole() {
-      const [c, x] = wCanvas(128, 106), r = rng(55641); x.fillStyle = '#4a2f1d'; x.fillRect(0, 0, 128, 106);
+      const [c, x] = wCanvas(128, 106), r = rng(55641); x.fillStyle = '#6b4529'; x.fillRect(0, 0, 128, 106);
       for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.4 ? '120,80,48' : '20,10,5'},${0.05 + r() * 0.08})`; x.fillRect(0, r() * 106, 128, 0.6 + r() * 1.6); }
-      let g = x.createLinearGradient(0, 0, 0, 106); g.addColorStop(0, 'rgba(0,0,0,0.90)'); g.addColorStop(0.45, 'rgba(0,0,0,0.58)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106);
+      let g = x.createLinearGradient(0, 0, 0, 106); g.addColorStop(0, 'rgba(0,0,0,0.80)'); g.addColorStop(0.45, 'rgba(0,0,0,0.40)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106);
       g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.2, 'rgba(0,0,0,0)'); g.addColorStop(0.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106); return c; }
     function wKeyPost(seed) {
       const W = 768, H = 1024, [c, x] = wCanvas(W, H), r = rng(seed), SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
@@ -5631,7 +5631,7 @@
       /* (25 Dec 2026: the desk's near pictures, ten seconds of them: the cabinet was one block with thirty black squares painted on it and six blank white boxes stuck to them, the palest things beside the man's face) THE KEY CABINET IS A CABINET: a back, boards and
          shelves, so each pigeonhole is as deep as it is; its back in the shade a hole has (darkest under the shelf above it), a brass plate with the room's number on every shelf's edge, an old brass key on its fob in some, and in the same six the letters: envelopes leaning against the back, a flap, a
          stamp, somebody's hand on them. Nothing is lit that was not: the same paints, the room's own light */
-      { const X0 = LB.x0 + 0.004, D = 0.176, FX = LB.x0 + 0.18, zc = kz, yT = 2.08, yB = 1.16, mHole = M({ map: tex(done(THREE, wKeyHole(), false)), roughness: 0.8, emissive: 0x040201 }), mPost = M({ map: tex(done(THREE, wKeyPost(55640), false)), roughness: 0.72, alphaTest: 0.5, emissive: 0x0a0907 });
+      { const X0 = LB.x0 + 0.004, D = 0.176, FX = LB.x0 + 0.18, zc = kz, yT = 2.08, yB = 1.16, mHole = M({ map: tex(done(THREE, wKeyHole(), false)), roughness: 0.8, emissive: 0x040201 }), postTex = tex(done(THREE, wKeyPost(55640), false)), mPost = M({ map: postTex, roughness: 0.72, alphaTest: 0.5, emissive: 0x0a0907 }); postTex.flipY = false;      // (its parts are named from the picture's top, as the signs' sheet's: quadPart)
         const cx = X0 + D / 2, inY = 1.25, S = 0.17, T = 0.2;
         boxW(mWood, X0 + 0.004, (yT + yB) / 2, zc, 0.008, yT - yB, 1.18, 4);
         rbox(mWood, cx, yT - 0.0125, zc, D, 0.025, 1.18, 0.006); rbox(mWood, cx, (yB + inY - 0.01) / 2, zc, D, inY - 0.01 - yB, 1.18, 0.006);
@@ -12008,6 +12008,24 @@
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
+    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE NIGHT AS IT WILL BE PLAYED. The saved phase was laid on the first frame of play alone, and play begins only when the
+       card has gone: for the nine tenths of a second of its going he saw the room from the spot he had saved at, its lamps lit and its curtains open whatever he had done, a bare hand of his in the lower corner (R17: none of his is
+       drawn), and was then thrown up to five metres to the phase's place. All of a phase that is SEEN is laid under the black now (where he stands and looks, who is there, the lamps, the curtains, his bag on the rack, no hand); play's
+       first frame lays it once more, the same, and begins its order and its lines. `under`: laid again if a body lands while the card is up */
+    let under = '';
+    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };      // (before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's)
+    function underCard() {
+      if (!cardUp()) return;
+      flNoArms('play');
+      const R = readMark(kit ? kit.getPhase() : null), k = [R.p, ...R.found, people.filter(P => P && P.ready).length].join();
+      if (k === under) return; under = k; phase = R.p; play.found = new Set(R.found); standAs(R);
+    }
+    function standAs(R) {
+      const his = R.p === 'room', shut = his && R.found.includes('c') ? 1 : 0, dark = !his || R.found.includes('l');
+      WORLD.rest(); curt55.k = shut; curt55.want = shut; curt55.name = 'r914';
+      worldPhase(R.p); BEDS.where = R.p; lookAt0(dark ? 'LAMPS' : 'ROOM'); WORLD.curtainsAt('r914', shut);
+      if (his && dark) WORLD.light('r914Light', 0);
+    }
     function applyPhase(saved) {
       const R = readMark(saved);
       phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
@@ -12015,15 +12033,14 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      WORLD.rest(); curt55.k = 0; curt55.want = 0; curt55.name = 'r914';
       hers.looking = false; hers.said = 0; room.banging = false; room.blows = 0;
-      worldPhase(R.p); warm(R.p); BEDS.where = R.p; ambReset();
-      if (R.p === 'room') { if (R.found.includes('c')) { curt55.k = 1; curt55.want = 1; } roomBegin(R.found); }
+      standAs(R); warm(R.p); ambReset();
+      if (R.p === 'room') roomBegin(R.found);
       else if (R.p === 'hers') hersBegin(R.found);
       else askBegin();
     }
     function storyReset() {
-      play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
+      play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined; under = '';
       recReset(); exReset(); herOff();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
@@ -15316,6 +15333,7 @@
       wallClock.t += wdt;
       worldFrame(wdt, st);                                     // (the world's hook: its people and their levels)
       fxTick(wdt, st);                                         // (the play's drawn things: c_play.js)
+      if (st === 'chapter' && !booted) underCard();             // (a Continue: c_play.js)
       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }

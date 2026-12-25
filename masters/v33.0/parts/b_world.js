@@ -498,9 +498,9 @@
     }
     /* (25 Dec 2026) THE KEY CABINET'S PICTURES. The back of a pigeonhole, 185 by 153 mm: old veneer in the shade of its own four boards, darkest under the shelf above. And one sheet of what hangs and lies in it: thirty brass number plates (901 to 930, a stencil's strokes, no phone's font), three envelopes, a key on its fob */
     function wKeyHole() {
-      const [c, x] = wCanvas(128, 106), r = rng(55641); x.fillStyle = '#4a2f1d'; x.fillRect(0, 0, 128, 106);
+      const [c, x] = wCanvas(128, 106), r = rng(55641); x.fillStyle = '#6b4529'; x.fillRect(0, 0, 128, 106);
       for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.4 ? '120,80,48' : '20,10,5'},${0.05 + r() * 0.08})`; x.fillRect(0, r() * 106, 128, 0.6 + r() * 1.6); }
-      let g = x.createLinearGradient(0, 0, 0, 106); g.addColorStop(0, 'rgba(0,0,0,0.90)'); g.addColorStop(0.45, 'rgba(0,0,0,0.58)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106);
+      let g = x.createLinearGradient(0, 0, 0, 106); g.addColorStop(0, 'rgba(0,0,0,0.80)'); g.addColorStop(0.45, 'rgba(0,0,0,0.40)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106);
       g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.2, 'rgba(0,0,0,0)'); g.addColorStop(0.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106); return c; }
     function wKeyPost(seed) {
       const W = 768, H = 1024, [c, x] = wCanvas(W, H), r = rng(seed), SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
@@ -2341,7 +2341,7 @@
       /* (25 Dec 2026: the desk's near pictures, ten seconds of them: the cabinet was one block with thirty black squares painted on it and six blank white boxes stuck to them, the palest things beside the man's face) THE KEY CABINET IS A CABINET: a back, boards and
          shelves, so each pigeonhole is as deep as it is; its back in the shade a hole has (darkest under the shelf above it), a brass plate with the room's number on every shelf's edge, an old brass key on its fob in some, and in the same six the letters: envelopes leaning against the back, a flap, a
          stamp, somebody's hand on them. Nothing is lit that was not: the same paints, the room's own light */
-      { const X0 = LB.x0 + 0.004, D = 0.176, FX = LB.x0 + 0.18, zc = kz, yT = 2.08, yB = 1.16, mHole = M({ map: tex(done(THREE, wKeyHole(), false)), roughness: 0.8, emissive: 0x040201 }), mPost = M({ map: tex(done(THREE, wKeyPost(55640), false)), roughness: 0.72, alphaTest: 0.5, emissive: 0x0a0907 });
+      { const X0 = LB.x0 + 0.004, D = 0.176, FX = LB.x0 + 0.18, zc = kz, yT = 2.08, yB = 1.16, mHole = M({ map: tex(done(THREE, wKeyHole(), false)), roughness: 0.8, emissive: 0x040201 }), postTex = tex(done(THREE, wKeyPost(55640), false)), mPost = M({ map: postTex, roughness: 0.72, alphaTest: 0.5, emissive: 0x0a0907 }); postTex.flipY = false;      // (its parts are named from the picture's top, as the signs' sheet's: quadPart)
         const cx = X0 + D / 2, inY = 1.25, S = 0.17, T = 0.2;
         boxW(mWood, X0 + 0.004, (yT + yB) / 2, zc, 0.008, yT - yB, 1.18, 4);
         rbox(mWood, cx, yT - 0.0125, zc, D, 0.025, 1.18, 0.006); rbox(mWood, cx, (yB + inY - 0.01) / 2, zc, D, inY - 0.01 - yB, 1.18, 0.006);

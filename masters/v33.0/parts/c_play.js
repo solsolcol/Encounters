@@ -709,6 +709,24 @@
       flRestore();
       if (kit.pose) kit.pose('standing', { secs: 0.05 });
     }
+    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE NIGHT AS IT WILL BE PLAYED. The saved phase was laid on the first frame of play alone, and play begins only when the
+       card has gone: for the nine tenths of a second of its going he saw the room from the spot he had saved at, its lamps lit and its curtains open whatever he had done, a bare hand of his in the lower corner (R17: none of his is
+       drawn), and was then thrown up to five metres to the phase's place. All of a phase that is SEEN is laid under the black now (where he stands and looks, who is there, the lamps, the curtains, his bag on the rack, no hand); play's
+       first frame lays it once more, the same, and begins its order and its lines. `under`: laid again if a body lands while the card is up */
+    let under = '';
+    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };      // (before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's)
+    function underCard() {
+      if (!cardUp()) return;
+      flNoArms('play');
+      const R = readMark(kit ? kit.getPhase() : null), k = [R.p, ...R.found, people.filter(P => P && P.ready).length].join();
+      if (k === under) return; under = k; phase = R.p; play.found = new Set(R.found); standAs(R);
+    }
+    function standAs(R) {
+      const his = R.p === 'room', shut = his && R.found.includes('c') ? 1 : 0, dark = !his || R.found.includes('l');
+      WORLD.rest(); curt55.k = shut; curt55.want = shut; curt55.name = 'r914';
+      worldPhase(R.p); BEDS.where = R.p; lookAt0(dark ? 'LAMPS' : 'ROOM'); WORLD.curtainsAt('r914', shut);
+      if (his && dark) WORLD.light('r914Light', 0);
+    }
     function applyPhase(saved) {
       const R = readMark(saved);
       phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
@@ -716,15 +734,14 @@
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
       playClear();
-      WORLD.rest(); curt55.k = 0; curt55.want = 0; curt55.name = 'r914';
       hers.looking = false; hers.said = 0; room.banging = false; room.blows = 0;
-      worldPhase(R.p); warm(R.p); BEDS.where = R.p; ambReset();
-      if (R.p === 'room') { if (R.found.includes('c')) { curt55.k = 1; curt55.want = 1; } roomBegin(R.found); }
+      standAs(R); warm(R.p); ambReset();
+      if (R.p === 'room') roomBegin(R.found);
       else if (R.p === 'hers') hersBegin(R.found);
       else askBegin();
     }
     function storyReset() {
-      play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
+      play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined; under = '';
       recReset(); exReset(); herOff();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
