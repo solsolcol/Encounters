@@ -1,0 +1,22 @@
+{
+ "id": "25044525-DESKA",
+ "by": "DESK-A",
+ "commit": "ddf4749d35f0b2793c7dfcad53660a796072beb0",
+ "rank": 0.5,
+ "parts": [
+  "motion check",
+  "faces on the lines",
+  "every chapter",
+  "text"
+ ],
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "motion check + faces on the lines + every chapter + text",
+   "run": "d=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c \"$2\" > $d/$1.txt 2>&1; echo \"$? $(( $(date +%s) - t ))\" > $d/$1.end; }; part 1 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))' & part 2 'node tools/face/lates.mjs' & part 3 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3' & part 4 'node runtests.mjs text' & wait; x=0; for i in $(seq 4); do read e s < $d/$i.end; [ \"$e\" = 0 ] || x=1; echo \"=== part $i $e $s\"; cat $d/$i.txt; echo; done; exit $x",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25044525-DESKA.patch"
+}
