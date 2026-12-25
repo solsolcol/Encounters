@@ -1838,7 +1838,7 @@
       const g = new THREE.BufferGeometry(); g.setAttribute('position', ASK55.a); g.boundingSphere = host.geometry.boundingSphere; owned.push(g);      // (in the picture exactly when the glass is: a glass outside it draws nothing, and sets nothing for an eye of its own)
       const q = new THREE.Mesh(g, ASK55.m); q.name = 'asks for the picture in it, before the frame'; q.frustumCulled = host.frustumCulled; q.castShadow = q.receiveShadow = false; q.encFirst = -3; q.onBeforeRender = (r, sc, cam) => { if (!MIR.busy) fn(r, sc, cam); }; host.add(q); return q;
     }
-    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(), asked: null, askedAt: -1, holds: null,
+    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(), asked: null, askedAt: -1, holds: null, z: null,
                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
@@ -2042,14 +2042,14 @@
         const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
         const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
         if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
-        MIR.busy = true; glass.visible = false;
+        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)
         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
         cam.encSeen = S;
         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
-        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
+        try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
@@ -2058,7 +2058,7 @@
         if (glass.material !== mat) glass.material = mat;
       };
       /* (H-SPEED: ONE PICTURE SERVES EVERY GLASS (MIR.rt), each made as its glass's turn came. Asked for before the frame, two glasses in one lens (a desktop's, at 21 s of the mirror's film) would both show the last one asked for. So one glass a drawing asks ahead; and a glass at its own turn makes its picture there and then, as it always did, unless the one in it is its own, made for this very drawing) */
-      askFirst(glass, (r, sc, cam) => { if (MIR.asked !== null && MIR.askedAt === r.info.render.frame) return; const n = MIR.n; draw(r, sc, cam); if (MIR.n !== n) { MIR.asked = glass; MIR.askedAt = r.info.render.frame; } });
+      askFirst(glass, (r, sc, cam) => { if (MIR.asked !== null && MIR.askedAt === r.info.render.frame) return; const n = MIR.n; draw(r, sc, cam); if (MIR.n !== n) { MIR.asked = glass; MIR.askedAt = r.info.render.frame; worldTick(cam, r); } });      // (25 Dec 2026: and all that its eye set, put back by the tick that set it, before a wall of the frame is painted: as the road's)
       glass.onBeforeRender = (r, sc, cam) => { if (MIR.busy) return; const mine = MIR.asked === glass && MIR.askedAt === r.info.render.frame && MIR.holds === glass; if (!mine) draw(r, sc, cam); else MIR.asked = null; };
       /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
          the black lifts (v14.15), as the last chapter warmed its phone's picture */
@@ -4366,8 +4366,10 @@
     for (const g of [g9, g12, gL, gLin]) rests(g);
     function worldTick(cam, r) {
       cityTick();
-      cam.getWorldPosition(_camW); pplShow(cam);
-      const at = _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9';
+      cam.getWorldPosition(_camW);
+      /* (25 Dec 2026, DESK A's last look, after R230: "What happened to the hotel room corridor lighting?") A GLASS SHOWS THE PLACE IT STANDS IN. Its picture is drawn from an eye as far behind it as the lens is before it: from the far end of the corridor that eye fell past the
+         edge of the ninth floor, the tick took it for the lobby, and the lobby's light was laid on the corridor. Until build 219 the glass was drawn after the walls and nobody saw it; since then it is drawn before them, and on a desktop the corridor stood dark for two seconds of the knock */
+      const z = MIR.z != null ? MIR.z : _camW.z, at = z > 40 ? 'L' : z < -40 ? '12' : '9'; if (at === 'L') pplShow(cam);
       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
          the lens stands in is never rightly hidden: when it is, every place is put right again) */
       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
