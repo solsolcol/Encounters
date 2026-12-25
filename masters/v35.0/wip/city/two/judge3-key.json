@@ -1,0 +1,62 @@
+{
+ "01": {
+  "moment": "the opening, the jam",
+  "name": "open-25",
+  "screen": "desktop",
+  "new": "X"
+ },
+ "02": {
+  "moment": "the opening, the street from above",
+  "name": "open-6.2",
+  "screen": "phone",
+  "new": "X"
+ },
+ "03": {
+  "moment": "the opening, walking in, from the lobby",
+  "name": "open-44",
+  "screen": "phone",
+  "new": "X"
+ },
+ "04": {
+  "moment": "the opening, walking in, from the street",
+  "name": "open-41",
+  "screen": "phone",
+  "new": "X"
+ },
+ "05": {
+  "moment": "ending D, his table",
+  "name": "endD-176.5",
+  "screen": "desktop",
+  "new": "Y"
+ },
+ "06": {
+  "moment": "the opening, the street, near the taxi",
+  "name": "open-3",
+  "screen": "phone",
+  "new": "Y"
+ },
+ "07": {
+  "moment": "the opening, the street at night",
+  "name": "open-5",
+  "screen": "desktop",
+  "new": "Y"
+ },
+ "08": {
+  "moment": "the opening, the street at night",
+  "name": "open-5",
+  "screen": "phone",
+  "new": "X"
+ },
+ "09": {
+  "moment": "the opening, walking in, from the lobby",
+  "name": "open-44",
+  "screen": "desktop",
+  "new": "Y"
+ },
+ "10": {
+  "moment": "the opening, the taxi has stopped",
+  "name": "open-40",
+  "screen": "desktop",
+  "new": "Y"
+ }
+}

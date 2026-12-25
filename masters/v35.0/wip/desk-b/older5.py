@@ -1,11 +1,12 @@
 # THE WATER'S LIGHT, WORKED OUT BY COLUMN AND ROW (25 Dec 2026, the older chapters' wait): episode 3 chapter 4's and chapter 5's caustic pictures, the same numbers, in a hundredth of the time. python3 -I older5.py <tree/>
 import sys
 R = sys.argv[1]
-def ed(p, pairs):
+def ed(ps, pairs):
+  for p in ps:      # (the chapter's file, and the part it is made from)
     s = open(R + p, encoding='utf-8').read()
     for a, b in pairs: assert s.count(a) == 1, (p, s.count(a), a[:90]); s = s.replace(a, b)
     open(R + p, 'w', encoding='utf-8').write(s); print(p)
-ed('src/chapters/e3/e3c4.js', [("""    const img = x.createImageData(S, S), d = img.data;
+ed(['src/chapters/e3/e3c4.js', 'masters/up/e3c4/world_paint_tray.js'], [("""    const img = x.createImageData(S, S), d = img.data;
     for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
       let f1 = 1e9, f2 = 1e9;
       for (const [qx, qy] of pts) {
@@ -23,7 +24,7 @@ ed('src/chapters/e3/e3c4.js', [("""    const img = x.createImageData(S, S), d = 
       let f1 = 1e9, f2 = 1e9;
       for (let i = 0, a = px * N, b = py * N; i < N; i++) { const dd = XX[a + i] + YY[b + i]; if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) f2 = dd; }
 """)])
-ed('src/chapters/e3/e3c5.js', [("""    const img = x.createImageData(S, S);
+ed(['src/chapters/e3/e3c5.js', 'masters/up/e3c5/world_paint.js'], [("""    const img = x.createImageData(S, S);
     for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) {
       let d1 = 1e9, d2 = 1e9;
       for (const [px, py] of pts) for (let oy = -S; oy <= S; oy += S) for (let ox = -S; ox <= S; ox += S) {

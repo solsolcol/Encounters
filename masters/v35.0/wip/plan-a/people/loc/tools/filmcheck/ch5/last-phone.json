@@ -3,7 +3,7 @@
  "frame": "phone",
  "asset": "ch5.7d735dcb79.js",
  "sha1": "6b4135758c6fb7c0030137434c6dbd5f43158b19",
- "at": "2026-12-25T07:18:01.534Z",
+ "at": "2026-12-25T07:25:27.796Z",
  "films": {
   "intro": {
    "secs": 42.6,
@@ -80,42 +80,6 @@
     {
      "state": "known",
      "kind": "snap",
-     "who": "tangki",
-     "t0": 22.57,
-     "t1": 22.57,
-     "n": 1,
-     "worst": 23.6,
-     "note": "head",
-     "seen": 1,
-     "take": "turn"
-    },
-    {
-     "state": "NEW",
-     "kind": "snap",
-     "who": "tangki",
-     "t0": 22.57,
-     "t1": 22.57,
-     "n": 1,
-     "worst": 14.03,
-     "note": "hips",
-     "seen": 1,
-     "take": "turn"
-    },
-    {
-     "state": "known",
-     "kind": "snap",
-     "who": "tangki",
-     "t0": 25.8,
-     "t1": 25.8,
-     "n": 1,
-     "worst": 110.54,
-     "note": "footL",
-     "seen": 1,
-     "take": "walk"
-    },
-    {
-     "state": "known",
-     "kind": "snap",
      "who": "mother",
      "t0": 27.4,
      "t1": 27.43,
@@ -184,18 +148,6 @@
      "note": "degrees its head goes round in one picture",
      "seen": 0,
      "take": "walkstop"
-    },
-    {
-     "state": "known",
-     "kind": "spin",
-     "who": "tangki",
-     "t0": 23,
-     "t1": 23,
-     "n": 1,
-     "worst": 235.56,
-     "note": "",
-     "seen": 1,
-     "take": "turn"
     },
     {
      "state": "known",
@@ -311,7 +263,7 @@
      "t0": 21,
      "t1": 21,
      "n": 1,
-     "worst": 56.44,
+     "worst": 56.48,
      "note": "handL",
      "seen": 0,
      "take": "walk"
@@ -323,7 +275,7 @@
      "t0": 21,
      "t1": 21,
      "n": 1,
-     "worst": 52.85,
+     "worst": 52.8,
      "note": "handR",
      "seen": 0,
      "take": "walk"
@@ -516,18 +468,6 @@
      "take": "torch"
     },
     {
-     "state": "NEW",
-     "kind": "stoop",
-     "who": "tangki",
-     "t0": 30.17,
-     "t1": 30.7,
-     "n": 4,
-     "worst": 77.78,
-     "note": "degrees of a bent knee, standing",
-     "seen": 4,
-     "take": "turn"
-    },
-    {
      "state": "known",
      "kind": "still",
      "who": "his own eyes",
@@ -590,54 +530,6 @@
     {
      "state": "known",
      "kind": "snap",
-     "who": "tangki",
-     "t0": 27.57,
-     "t1": 27.57,
-     "n": 1,
-     "worst": 25.32,
-     "note": "head",
-     "seen": 1,
-     "take": "turn"
-    },
-    {
-     "state": "known",
-     "kind": "snap",
-     "who": "tangki",
-     "t0": 27.57,
-     "t1": 27.57,
-     "n": 1,
-     "worst": 14.96,
-     "note": "hips",
-     "seen": 1,
-     "take": "turn"
-    },
-    {
-     "state": "NEW",
-     "kind": "snap",
-     "who": "tangki",
-     "t0": 10.67,
-     "t1": 10.67,
-     "n": 1,
-     "worst": 96.31,
-     "note": "footL",
-     "seen": 1,
-     "take": "turn"
-    },
-    {
-     "state": "known",
-     "kind": "snap",
-     "who": "tangki",
-     "t0": 30.83,
-     "t1": 30.83,
-     "n": 1,
-     "worst": 89.95,
-     "note": "footL",
-     "seen": 1,
-     "take": "idle"
-    },
-    {
-     "state": "known",
-     "kind": "snap",
      "who": "mother",
      "t0": 27.6,
      "t1": 27.6,
@@ -662,8 +554,8 @@
    ]
   }
  },
- "new": 5,
- "known": 45,
+ "new": 2,
+ "known": 39,
  "meant": 0,
  "dnf": 0,
  "errors": 0

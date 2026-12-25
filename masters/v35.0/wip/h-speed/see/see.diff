@@ -1,12 +1,12 @@
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index 0719839..1dd52fb 100644
+index 0719839..e5d8f12 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
 @@ -89,6 +89,7 @@ counts the engine's opt-in seams):
  | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
  | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
  | `playUnder` | v35.0 (25 Dec 2026; the card of every save watched as it goes; the 118th seam): PLAY BEGINS UNDER ITS CARD. A chapter lays a saved phase on play's own first frame, and play began only when the card had gone: through its going the player saw the place as its build left it, from where he had saved, and was then thrown to where the phase puts him. `true`: play begins while the card is still black, its first frames pass under it, and the card goes over the game as it is played; only where no opening film has just been. A stage that has `warmPhase(phase)` is asked, as that card begins, to unpack the sounds the saved phase says first. Proven by fixturetest (playUnderAbsent, playUnder); a chapter that declares it by `node waystest.mjs <key> --card`, every save it can write | — (play begins when the card has gone); the finale lays its phase under the card itself |
-+| `render.onlySeen` (and `encPart`, `encReach`, `ctx.seeThrough`) | v35.0 (25 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-eighteenth seam): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. three leaves a thing out when the ball round it stands outside the picture's cone, and never asks a body, an instanced lot or a thing told `frustumCulled = false`; what stands behind a wall it always draws. Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not one point. `true`: each thing is asked by its own box too, a body by its bones (`encReach` on the skin: how many metres it stands out from them, 0.5 unless said, -1 never asked), and by its PLACE: a chapter lays `encPart` on a group before a drawing, for that drawing's own lens (its scene.onBeforeRender, a mirror's too): `null` as ever, `0` nothing of it can be seen, or the cones it can be seen through, from `ctx.seeThrough(lens, corners)` (a window, an open door: a cone; `0` the opening is not in the picture; `null` the lens stands in it). A light never stands in a group given 0. Whatever is drawn to be made ready (under the curtain, the pre-roll) is drawn whole, so nothing is first met on screen. The finale's map of its places and openings: b_world.js CELL55, cellTick. A chapter that declares it proves it whole, on both screens: `PROVE=2 [DESK=1] node tools/gpu/unseen.mjs <chapter>` (hsame.mjs against the build before names, as differences, the pinholes of a set's own joints, where what stands behind a wall used to glint through). `?opt=onlySeen:0` sends everything. Proven by fixturetest (seenSeam) | — (all as ever); e5c5 |
++| `render.onlySeen` (and `encPart`, `encReach`, `ctx.seeThrough`) | v35.0 (25 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-nineteenth seam): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. three leaves a thing out when the ball round it stands outside the picture's cone, and never asks a body, an instanced lot or a thing told `frustumCulled = false`; what stands behind a wall it always draws. Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not one point. `true`: each thing is asked by its own box too, a body by its bones (`encReach` on the skin: how many metres it stands out from them, 0.5 unless said, -1 never asked), and by its PLACE: a chapter lays `encPart` on a group before a drawing, for that drawing's own lens (its scene.onBeforeRender, a mirror's too): `null` as ever, `0` nothing of it can be seen, or the cones it can be seen through, from `ctx.seeThrough(lens, corners)` (a window, an open door: a cone; `0` the opening is not in the picture; `null` the lens stands in it). A light never stands in a group given 0. Whatever is drawn to be made ready (under the curtain, the pre-roll) is drawn whole, so nothing is first met on screen. The finale's map of its places and openings: b_world.js CELL55, cellTick. A chapter that declares it proves it whole, on both screens: `PROVE=2 [DESK=1] node tools/gpu/unseen.mjs <chapter>` (hsame.mjs against the build before names, as differences, the pinholes of a set's own joints, where what stands behind a wall used to glint through). `?opt=onlySeen:0` sends everything. Proven by fixturetest (seenSeam) | — (all as ever); e5c5 |
  | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
  | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
  | `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). SINCE 25 DEC 2026: `film()` may say `shot`, the film's second its present shot began at: no blink is carried over a cut (absent: as before); whoever lights a face by a shade of its own reads `fcLidS` (how much of this place is lid now) and `fcShut` (how far down it is) under `#ifdef FC_LIDS`; the engine itself tells the cast how many points the picture has (`px`, main.js), so that no lash is drawn thinner than one. docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
@@ -87,7 +87,7 @@ index 0000000..af396e2
 +- Bodies moved while nobody can see them: e5c2 (1,279 bones a frame), e3c1, e4c4.
 +- 192 MB of e5c2's pictures stay on the chip after the last film that shows them (mend50.py, set D, ready and left at MAIN's word).
 diff --git a/docs/WORKFLOW.md b/docs/WORKFLOW.md
-index c008f0b..69eda6e 100644
+index d56567e..0fbb4fd 100644
 --- a/docs/WORKFLOW.md
 +++ b/docs/WORKFLOW.md
 @@ -124,9 +124,12 @@ The rented machine was no bottleneck (middle wait 80 s, a job under two minutes)
@@ -104,7 +104,7 @@ index c008f0b..69eda6e 100644
  | the page itself, for any script of one's own | `import { openChapter } from './tools/gpu/open.mjs'` : a page that stands open is lent by `pool.mjs` (started by up.sh; the same build, screen and flags, else one is opened as before; `POOL=0`: always its own). **One's own cut of the chapter, `CHFILE=<file>`, is laid in the standing page, and `PRE=` runs in one too: neither needs a page of its own any more, so leave `POOL=0` out.** (`AGAIN=1`: a recorder gives its page back for the next recorder. Off until it is proven that nothing of the last film stays in the pictures) | 0.1 s where it was 12 to 25; another cut 4 to 16 s and a quarter of the processor |
  | strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index a4bca65..7ecc60e 100644
+index a4bca65..c23dd1e 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -780,6 +780,9 @@ K.farSeam = await p.evaluate(() => {
@@ -121,7 +121,7 @@ index a4bca65..7ecc60e 100644
      hid.visible = false; O.restAll = was; await drawn(6); at.position.x = 8; await drawn(6); o.again = E.resting() === false && X(m) === 8; return Object.values(o).every(v => v === true) ? true : o; }
    finally { O.restAll = was; S.remove(out); sk.dispose(); for (const d of own) d.dispose(); }
  }).catch(e => String(e && e.message || e)); K.restSeam = rest === true; if (!K.restSeam) console.log('rest seam:', JSON.stringify(rest)); }
-+/* v35.0 (25 Dec 2026, H-SPEED; R157) · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-eighteenth seam, `render: { onlySeen }`): the fixture declares none, and whatever stands in the lens's cone by its ball is drawn as ever, even in a group laid out of sight. With the rule: a long bar whose ball touches the picture and whose box does not is left out;
++/* v35.0 (25 Dec 2026, H-SPEED; R157) · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-nineteenth seam, `render: { onlySeen }`): the fixture declares none, and whatever stands in the lens's cone by its ball is drawn as ever, even in a group laid out of sight. With the rule: a long bar whose ball touches the picture and whose box does not is left out;
 +   a group given 0 is not gone through, given null it is; given the cones of an opening, what stands behind the opening is drawn and what stands beside it is not; a body is asked by its bones and their reach, and one told -1 never; an opening behind the lens is 0, a lens standing in the opening null */
 +{ const seen = await p.evaluate(() => {
 +  const E = window.__enc, T = E.stage.three, R = E.renderer, S = new T.Scene(), own = [], C = new T.PerspectiveCamera(60, 1, 0.05, 100), t = new T.WebGLRenderTarget(64, 64); C.position.set(0, 0, 5); C.updateMatrixWorld();
@@ -154,7 +154,7 @@ index 3b06200..443edc9 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index fef7507..49b081b 100644
+index 0e7a747..d32fcfb 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
 @@ -1247,7 +1247,7 @@
@@ -211,7 +211,7 @@ index fef7507..49b081b 100644
          filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
          renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
          renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
-@@ -2515,7 +2519,7 @@
+@@ -2524,7 +2528,7 @@
      /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
      { const X = LOB.x, zl = LB.z0;
        floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
@@ -220,11 +220,11 @@ index fef7507..49b081b 100644
        ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
        vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
        vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
-@@ -4478,6 +4482,55 @@
+@@ -4488,6 +4492,57 @@
         thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
      const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
      for (const g of [g9, g12, gL, gLin]) rests(g);
-+    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
++    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 119). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
 +       point: the street, the houses behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door; the street outside while the lens looked at the lobby's desk. A floor is four places, its two rooms, the corridor and the lift's car; the ground
 +       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
 +       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
@@ -261,6 +261,8 @@ index fef7507..49b081b 100644
 +    }
 +    /* (a floor left: whatever was laid on its things is taken off, or the street would keep on the ninth floor what a lens in the lobby saw of it) */
 +    function cellOff() { const W = CELL55.was; CELL55.was = null; if (W) { for (const o of W.out) o.encPart = null; for (const G of W.kids) for (const o of G.children) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; } }
++    /* (a thing with a light inside is never left out whole: the number of lights would change, and every shader be built again on the screen. None here has one; asked once of each, the first time it would be) */
++    const lay55 = (o, p) => { if (p === 0) { if (o.__lit55 === undefined) { o.__lit55 = false; o.traverse(s => { if (s.isLight) o.__lit55 = true; }); } if (o.__lit55) p = null; } o.encPart = p; };
 +    function cellTick(cam, at) {
 +      if (CELL55.off || waiting.size) { if (CELL55.was) cellOff(); return; } const K = CELL55.K[at] || cellsMake(at); if (CELL55.was !== K) { cellOff(); CELL55.was = K; }
 +      const E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E;
@@ -269,22 +271,22 @@ index fef7507..49b081b 100644
 +        for (const d of K.doors) { const to = d.a === c ? d.b : d.b === c ? d.a : null; if (to === null || to === me || !d.open()) continue; const t = by === undefined || to === K.OUT ? ctx.seeThrough(cam, d.q) : by; if (t === 0) continue;
 +          const had = part.get(to); if (had === null || (had !== undefined && had.includes(t))) continue; if (t === null) part.set(to, null); else if (had === undefined) part.set(to, [t]); else had.push(t); next.push([to, t]); } } }
 +      const of = (c) => { if (all || c === null) return null; const p = part.get(c); return p === undefined ? 0 : p; };
-+      { const p = of(K.OUT); for (const o of K.out) o.encPart = p; }
-+      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; o.encPart = all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o)); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)
-+      for (const P of people) if (P.group) { const p = P.group.position; P.group.encPart = all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null)); }
++      { const p = of(K.OUT); for (const o of K.out) lay55(o, p); }
++      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; lay55(o, all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o))); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)
++      for (const P of people) if (P.group) { const p = P.group.position; lay55(P.group, all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null))); }
 +    }
      function worldTick(cam, r) {
        cityTick();
        cam.getWorldPosition(_camW);
-@@ -4502,6 +4555,7 @@
+@@ -4512,6 +4567,7 @@
        /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
-+      cellTick(cam, at);                                                   // (seam 118: what this lens can see from where it stands)
++      cellTick(cam, at);                                                   // (seam 119: what this lens can see from where it stands)
        if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
        rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
        filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
-@@ -4525,7 +4579,7 @@
+@@ -4535,7 +4591,7 @@
      /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
         scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
         city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
@@ -294,14 +296,14 @@ index fef7507..49b081b 100644
      const worldBR = function (r, s, cam, rt) {
        if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
 diff --git a/src/main.js b/src/main.js
-index be2eb84..8397c19 100644
+index be2eb84..4c33b7a 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -898,9 +898,18 @@ function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; retur
     chapter that declares it proves by the net (tools/net) that nobody does. `?opt=restHidden:0` goes through everything; `?opt=restAll:1` asks it of every chapter that has not said `restHidden: false`. `restFor` is a pure function the fixture proves */
  let restHid = null, resting = false, restDeep = 0, restBones = null;
  function restFor(ch) { const r = ch && ch.render ? ch.render.restHidden : null; return r === true || r === false ? r : null; }
-+/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-eighteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
++/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-nineteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
 +   one point: the street and the city under the hotel, drawn behind the walls whatever way he looked; the two leads, up to 640,000 triangles, drawn while they stood behind the lens; long flat things whose ball touched the picture and whose box did not. Each costs a phone a tenth of a millisecond, seen or not. A chapter that declares it has
 +   three more things asked of whatever three itself would draw (tools/patchthree.mjs, `see` below):
 +   ITS OWN BOX, not the ball round it, against the picture's cone. A body: every bone of it, with `encReach` metres of skin round each (0.5 unless the skin says; -1: never asked). And THROUGH WHICH OPENINGS it is seen: a chapter that knows its walls lays `encPart` on a group before each drawing (its scene.onBeforeRender, for that
@@ -339,7 +341,7 @@ index be2eb84..8397c19 100644
      }
    }
  }
-+/* v35.0 (seam 118, `onlySeen`, above) */
++/* v35.0 (seam 119, `onlySeen`, above) */
 +THREE.Object3D.prototype.encPart = null;
 +const see = (() => {
 +  const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0 };
@@ -412,7 +414,7 @@ index be2eb84..8397c19 100644
       clone posed from a skeleton elsewhere), culled by a generous sphere in
       the root's own space: (root, cx, cy, cz, radius) */
    cullBySphere, cullTurns,
-+  seeThrough,                         // v35.0 (seam 118): what this drawing's lens sees through a window or a door
++  seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
    loadFail,                           // v15.1: a model landed but its placement threw
    /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
       from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
@@ -438,7 +440,7 @@ index be2eb84..8397c19 100644
    if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
    /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
    if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
-+  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 118): a frame of the game itself; whatever is drawn to be made ready is drawn whole
++  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 119): a frame of the game itself; whatever is drawn to be made ready is drawn whole
    try {
    framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
    if (visGo) {
@@ -651,7 +653,7 @@ index 14437f1..48f46ad 100644
      for (let i = 0; i < n; i++) { if (!E.cine.active()) { o.over = true; break; } window.__seed(seed + at + i); await window.__roll(k, 1000 / 30); if (!E.cine.active()) { o.over = true; break; } const t = E.cine.t(); if (t - was < 0.01) { if (++still > 5) { E.cine.seek(t + 0.5); E.cine.resume(); still = 0; } } else still = 0; was = t;      /* (a film that waits for his hand is moved on past it) */
 diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
 new file mode 100644
-index 0000000..5aa4d1c
+index 0000000..b432d12
 --- /dev/null
 +++ b/tools/gpu/unseen.mjs
 @@ -0,0 +1,74 @@
@@ -659,7 +661,7 @@ index 0000000..5aa4d1c
 +   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
 +     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
 +   A phase of play without seconds is looked round in from where it puts him.
-+     PROVE=10 ... <chapter> [<what> ...]      IS ANYTHING LEFT OUT THAT WOULD HAVE BEEN SEEN? For a chapter that declares `render: { onlySeen: true }` (main.js, seam 118): each film whole, ten times a second (or as many as said), each phase of play from 160 places he can stand in (WALK=<how many>), every way he can look: the one instant is drawn with the rule
++     PROVE=10 ... <chapter> [<what> ...]      IS ANYTHING LEFT OUT THAT WOULD HAVE BEEN SEEN? For a chapter that declares `render: { onlySeen: true }` (main.js, seam 119): each film whole, ten times a second (or as many as said), each phase of play from 160 places he can stand in (WALK=<how many>), every way he can look: the one instant is drawn with the rule
 +   and without it, and the two pictures are held point for point, and so is every picture a drawing makes on its way (a mirror's). Without names, everything there is: the opening, play, every phase, film and ending (PART=2/3: the second third of them, a page each). SHOTS=<a folder>: the place where they differ, with the rule, without it, and the points that differ, cut out of the pictures. Its exit: 0 the same, 1 something seen was left out (where, how much, the first of its kind named), 3 not proved. */
 +import fs from 'node:fs'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END, PLAY, LOOK } from '../net/ways.mjs';
 +const [KEY = 'e5c5', ...ASK] = process.argv.slice(2), TOP = +(process.env.TOP || 14), T0 = Date.now(), say = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), out = {};

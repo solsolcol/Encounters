@@ -1,52 +1,47 @@
 {
- "01-desktop.jpg": {
-  "moment": "endA:89.6-93.6",
+ "01-phone.jpg": {
+  "moment": "festival:21.6-25.8",
   "new": "X",
-  "what": "the same on a desktop"
- },
- "02-desktop.jpg": {
-  "moment": "festival:21.6-25.8",
-  "new": "Y",
-  "what": "the same on a desktop"
- },
- "03-phone.jpg": {
-  "moment": "endC:23.4-28.6",
-  "new": "Y",
-  "what": "the first of those who wait: new: near"
- },
- "04-desktop.jpg": {
-  "moment": "endA:27.4-32.4",
-  "new": "Y",
-  "what": "the same on a desktop"
- },
- "05-phone.jpg": {
-  "moment": "endA:27.4-32.4",
-  "new": "Y",
-  "what": "Ton hands on the mat: new: near"
- },
- "06-phone.jpg": {
-  "moment": "festival:21.6-25.8",
-  "new": "Y",
   "what": "the man cries out: new: half a step back from him"
  },
- "07-phone.jpg": {
+ "02-phone.jpg": {
+  "moment": "endA:58.9-64.6",
+  "new": "Y",
+  "what": "\"It is not the flowers. It is your trust.\": new: the sharpness goes from the flowers to him"
+ },
+ "03-phone.jpg": {
   "moment": "festival:7.4-13.0",
   "new": "Y",
   "what": "\"I knew those hands.\": new: the look goes up to them"
  },
- "08-desktop.jpg": {
+ "04-phone.jpg": {
+  "moment": "endA:89.6-93.6",
+  "new": "X",
+  "what": "\"Tomorrow we begin.\": new: nearest"
+ },
+ "05-phone.jpg": {
+  "moment": "endA:27.4-32.4",
+  "new": "X",
+  "what": "Ton hands on the mat: new: near"
+ },
+ "06-desktop.jpg": {
   "moment": "festival:7.4-13.0",
   "new": "Y",
   "what": "the same on a desktop"
  },
- "09-phone.jpg": {
-  "moment": "endA:58.9-64.6",
-  "new": "X",
-  "what": "\"It is not the flowers. It is your trust.\": new: the sharpness goes from the flowers to him"
+ "07-desktop.jpg": {
+  "moment": "endA:27.4-32.4",
+  "new": "Y",
+  "what": "the same on a desktop"
  },
- "10-phone.jpg": {
+ "08-desktop.jpg": {
   "moment": "endA:89.6-93.6",
-  "new": "X",
-  "what": "\"Tomorrow we begin.\": new: nearest"
+  "new": "Y",
+  "what": "the same on a desktop"
+ },
+ "09-desktop.jpg": {
+  "moment": "festival:21.6-25.8",
+  "new": "Y",
+  "what": "the same on a desktop"
  }
 }

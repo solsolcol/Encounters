@@ -37,7 +37,7 @@ edit('tools/patchthree.mjs',[
 ])
 edit('src/main.js',[
 ("function restFrame() { resting = OPT.restHidden",
-"""/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-eighteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
+"""/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-nineteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
    one point: the street and the city under the hotel, drawn behind the walls whatever way he looked; the two leads, up to 640,000 triangles, drawn while they stood behind the lens; long flat things whose ball touched the picture and whose box did not. Each costs a phone a tenth of a millisecond, seen or not. A chapter that declares it has
    three more things asked of whatever three itself would draw (tools/patchthree.mjs, `see` below):
    ITS OWN BOX, not the ball round it, against the picture's cone. A body: every bone of it, with `encReach` metres of skin round each (0.5 unless the skin says; -1: never asked). And THROUGH WHICH OPENINGS it is seen: a chapter that knows its walls lays `encPart` on a group before each drawing (its scene.onBeforeRender, for that
@@ -51,7 +51,7 @@ function restFrame() { resting = OPT.restHidden"""),
 ("renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH);\n","renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH); seeing = seeFor(CH);\n"),
 ("restHidden: true, restAll: false, bandCull: true,","onlySeen: true, restHidden: true, restAll: false, bandCull: true,"),
 ("""/* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
-""","""/* v35.0 (seam 118, `onlySeen`, above) */
+""","""/* v35.0 (seam 119, `onlySeen`, above) */
 THREE.Object3D.prototype.encPart = null;
 const see = (() => {
   const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0 };
@@ -109,10 +109,10 @@ function seeThrough(cam, C, near = 0.04) {
 }
 /* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
 """),
-("  loadFail,                           // v15.1: a model landed but its placement threw\n","  seeThrough,                         // v35.0 (seam 118): what this drawing's lens sees through a window or a door\n  loadFail,                           // v15.1: a model landed but its placement threw\n"),
+("  loadFail,                           // v15.1: a model landed but its placement threw\n","  seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door\n  loadFail,                           // v15.1: a model landed but its placement threw\n"),
 ("  return warmWorld([]).catch(() => {}).then(() => {\n    try { picsFree(); } catch {} ","  return warmWorld([]).catch(() => {}).then(() => {\n    if (seeing) try { see.ready(scene); } catch {}\n    try { picsFree(); } catch {} "),
 ("      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false;","      warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false;"),
-("  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n","  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 118): a frame of the game itself; whatever is drawn to be made ready is drawn whole\n  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n"),
+("  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n","  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 119): a frame of the game itself; whatever is drawn to be made ready is drawn whole\n  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n"),
 ("  } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band)","  } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band)"),
 ("  if (forceDraw > 0) forceDraw--;\n  if (shadowDirty > 0)","  const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;\n  if (shadowDirty > 0)"),
 ("                 farFor, frontFor, restFor, resting: () => resting,","                 farFor, frontFor, restFor, seeFor, seeThrough, see, seeing: () => seeing, resting: () => resting,"),

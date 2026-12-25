@@ -27,3 +27,18 @@ s=s[:i]+"""    const moves55 = (s) => s.matrixAutoUpdate !== false || s.children
 open(sys.argv[2],'w',encoding='utf-8').write(s); a="      for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) o.encPart = all ? null : of(cellOfThing(K, o));"; s=open(sys.argv[2],encoding='utf-8').read(); assert s.count(a)==1
 s=s.replace(a,"      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; o.encPart = all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o)); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)")
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('cellOfThing written anew')
+# (MAIN's question, 25 Dec 2026: does any of it hold a light?) none does today; whatever ever does is always drawn: a light come and gone would build every shader of the picture on the screen
+s=open(sys.argv[2],encoding='utf-8').read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(a[:120],s.count(a)); s=s.replace(a,b)
+one("    function cellTick(cam, at) {\n",
+    "    /* (a thing with a light inside is never left out whole: the number of lights would change, and every shader be built again on the screen. None here has one; asked once of each, the first time it would be) */\n    const lay55 = (o, p) => { if (p === 0) { if (o.__lit55 === undefined) { o.__lit55 = false; o.traverse(s => { if (s.isLight) o.__lit55 = true; }); } if (o.__lit55) p = null; } o.encPart = p; };\n    function cellTick(cam, at) {\n")
+one("for (const o of K.out) o.encPart = p; }","for (const o of K.out) lay55(o, p); }")
+one("{ const q = o.__c55; i++; o.encPart = all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o)); }",
+    "{ const q = o.__c55; i++; lay55(o, all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o))); }")
+i=s.index("      for (const P of people) if (P.group) { const p = P.group.position; P.group.encPart = "); j=s.index(" }\n",i); L=s[i:j]
+assert L.count("P.group.encPart = ")==1 and L.endswith(";"), L
+L=L.replace("P.group.encPart = ","lay55(P.group, ")[:-1]+");"
+s=s[:i]+L+s[j:]
+open(sys.argv[2],'w',encoding='utf-8').write(s); print('no light is ever left out')

@@ -1619,6 +1619,22 @@ index 6af576e..285fed6 100644
          return false; };
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
+diff --git a/csptest.mjs b/csptest.mjs
+index 3bc4377..8b692c2 100644
+--- a/csptest.mjs
++++ b/csptest.mjs
+@@ -67,4 +67,11 @@ for (const [label, url] of [['no CSP (wrapped)','http://localhost:8099/nocsp'],
+   if (blocked.length) console.log('   CSP violations:', blocked.slice(0,3));
+   await p.close();
+ }
++/* v35.0 (25 Dec 2026) · THE SITE'S OWN FILES UNDER THE SAME POLICY. The reader beside the page (main.js, readAside) is a worker made from a blob, and this policy refuses it: the page must find that out by itself, ask for every file as it always did, and play must come. The same page without the policy beside it, where the reader reads */
++{ const { PAGE } = await import('./testlib.mjs'), seen = {};
++  for (const strict of [false, true]) { const c = await b.newContext({ viewport: { width: 600, height: 400 } }), p = await c.newPage(); let refused = 0, errs = []; p.on('console', m => { if (/worker/i.test(m.text()) && /Content Security|Refused/i.test(m.text())) refused++; }); p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
++    if (strict) await p.route(u => u.href.split('?')[0] === PAGE, async r => { const a = await r.fetch(); await r.fulfill({ response: a, headers: { ...a.headers(), 'content-security-policy': CSP } }); });
++    await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => window.__enc && !window.__enc.readAside().waits && (window.__enc.readAside().read || window.__enc.readAside().off), null, { timeout: 180000, polling: 200 });
++    await p.evaluate(() => document.getElementById('startBtn').click()); await p.waitForFunction(() => window.__enc.getState() === 'play' && !window.__enc.loads().pending, null, { timeout: 180000, polling: 200 }); seen[strict ? 'strict' : 'open'] = { ...await p.evaluate(() => { const E = window.__enc, L = E.loads(); return { ...E.readAside(), failed: L.failed ? (L.failed.length ?? L.failed) : 0 }; }), refused, errs }; await c.close(); }
++  const O = seen.open, S = seen.strict, ok = O.at && !O.off && O.read > 0 && !O.back && !O.refused && S.refused > 0 && S.off && !S.at && !S.read && S.back > 0 && !O.errs.length && !S.errs.length; console.log('the site, a worker allowed and refused:', ok ? 'both play' : 'WRONG', JSON.stringify(seen)); if (!ok) process.exitCode = 1; }
+ await b.close(); srv.close();
 diff --git a/docs/WORKFLOW.md b/docs/WORKFLOW.md
 index d56567e..7871b03 100644
 --- a/docs/WORKFLOW.md
@@ -1709,7 +1725,7 @@ index 6eb58e7..e3cd700 100644
        img.data[o] = 150 * v; img.data[o + 1] = 210 * v; img.data[o + 2] = 255 * v; img.data[o + 3] = 255;
      }
 diff --git a/src/main.js b/src/main.js
-index be2eb84..bd2072d 100644
+index be2eb84..f05b7b6 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -350,6 +350,27 @@ function assetUrl(name) {
@@ -1772,7 +1788,7 @@ index be2eb84..bd2072d 100644
  };
 +/* v35.0 · A POINT OF A POSED BODY, READ WHERE ITS NUMBERS LIE (25 Dec 2026; the wait before an older chapter). A chapter seats a person, lays a hand on him and finds the ground under him by asking three for the points of his skin as he is posed, one after another, a hundred thousand of them; a ray cast at a
 +   body asks for three a triangle. For each three fetched twelve numbers through four calls apiece and wrote them into vectors to read them out again, and made each of its bones' products whole where three of their four rows are used. Here the same numbers are read from the file's own lists by three's own rule for each kind of
-+   number, and every sum is three's own, in its own order: the point is the same to the last bit (the engine's own test holds the two against each other over every kind of list; tools/probes/skinsame.mjs over every body of a chapter). A list of another kind, and a point asked for in four numbers, go three's own way */
++   number, and every sum is three's own, in its own order: the point is the same to the last bit (the engine's own test holds the two against each other over every kind of list; tools/probes/posesame.mjs over every body of a chapter). A list of another kind, and a point asked for in four numbers, go three's own way */
 +const skinBone3 = THREE.SkinnedMesh.prototype.applyBoneTransform, skinWeigh3 = THREE.SkinnedMesh.prototype.normalizeSkinWeights;
 +let sbI = null, sbW = null, sbA = null, sbB = null;      // (the last lists read, and where their numbers lie: a body is read point after point)
 +THREE.SkinnedMesh.prototype.applyBoneTransform = function (i, target) {
@@ -1931,62 +1947,17 @@ index 0000000..5e17829
 +  let line = k, w = v; for (let i = 0; i < 40 && w.kids.size; i++) { const [k2, v2] = [...w.kids].sort((a, b) => b[1].ms - a[1].ms)[0]; if (v2.ms < 0.94 * w.ms) break; line += ' > ' + k2; w = v2; }
 +  console.log(pct(v.ms) + String(Math.round(v.ms)).padStart(7) + ' ms ' + ' '.repeat(depth * 2) + line.slice(0, 210) + (w.own > 0.3 * w.ms && w.kids.size ? '  (its own ' + Math.round(w.own) + ')' : '')); if (depth < DEPTH) show(w, depth + 1); } };
 +console.log('the whole: ' + Math.round(total) + ' ms'); show(root, 0);
-diff --git a/tools/probes/skinsame.mjs b/tools/probes/skinsame.mjs
-index c57f259..150df06 100644
---- a/tools/probes/skinsame.mjs
-+++ b/tools/probes/skinsame.mjs
-@@ -1,46 +1,24 @@
--/* v28.0 (E4C5, R26): TWO SKINNED FILES DRAW THE SAME BODY, measured with no browser: every point of every skinned piece of
--   each file skinned on the CPU (the sum over its joints of weight . W . IBM, W from the node tree as a take poses it, in
--   float64), at the bind pose and at moments of the takes named, and the two bodies' points compared one for one (the same
--   pieces, the same points: a graft that only adds joints and splits weights between them). The first file's joints are
--   found in the second by name; the second's own extra joints stand at their rest (no take moves them).
--     node tools/probes/skinsame.mjs <a.glb> <b.glb> [take@t,take@t...] */
--import { NodeIO } from '@gltf-transform/core';
--import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
--import { MeshoptDecoder } from 'meshoptimizer';
--import * as THREE from 'three';
--await MeshoptDecoder.ready;
--const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
--const [FA, FB, POSES] = process.argv.slice(2);
--const load = async (f) => {
--  const doc = await io.read(f), root = doc.getRoot(), obj = new Map();
--  for (const n of root.listNodes()) { const o = new THREE.Object3D(); o.name = n.getName(); o.position.fromArray(n.getTranslation()); o.quaternion.fromArray(n.getRotation()); o.scale.fromArray(n.getScale()); obj.set(n, o); }
--  const scene = new THREE.Object3D(); for (const n of root.listNodes()) { const o = obj.get(n); for (const k of n.listChildren()) o.add(obj.get(k)); } for (const o of obj.values()) if (!o.parent) scene.add(o);
--  const rest = new Map(); for (const o of obj.values()) rest.set(o, [o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
--  const skin = root.listSkins()[0], joints = skin.listJoints().map(j => obj.get(j)), ibm = skin.getInverseBindMatrices().getArray();
--  const IBM = joints.map((_, k) => new THREE.Matrix4().fromArray(ibm, k * 16));
--  const prims = []; root.listMeshes().forEach(m => m.listPrimitives().forEach(p => { if (p.getAttribute('JOINTS_0')) prims.push(p); }));
--  const pose = (take, t) => { for (const [o, r] of rest) { o.position.copy(r[0]); o.quaternion.copy(r[1]); o.scale.copy(r[2]); }
--    if (take) { const A = root.listAnimations().find(a => a.getName() === take); if (!A) throw new Error(f + ' has no take ' + take);
--      const v = new THREE.Vector3(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion();
--      for (const c of A.listChannels()) { const s = c.getSampler(), ti = s.getInput().getArray(), va = s.getOutput().getArray(), o = obj.get(c.getTargetNode()), p = c.getTargetPath();
--        let i = 0; while (i < ti.length - 1 && ti[i + 1] <= t) i++; const j = Math.min(ti.length - 1, i + 1), u = j === i ? 0 : Math.max(0, Math.min(1, (t - ti[i]) / (ti[j] - ti[i])));
--        if (p === 'rotation') { q.fromArray(va, i * 4); q2.fromArray(va, j * 4); o.quaternion.copy(q).slerp(q2, u); } else if (p === 'translation') { o.position.fromArray(va, i * 3).lerp(v.fromArray(va, j * 3), u); } else if (p === 'scale') { o.scale.fromArray(va, i * 3).lerp(v.fromArray(va, j * 3), u); } } }
--    scene.updateMatrixWorld(true); return joints.map((jo, k) => jo.matrixWorld.clone().multiply(IBM[k])); };
--  const skinned = (B) => prims.map(p => { const P = p.getAttribute('POSITION'), J = p.getAttribute('JOINTS_0'), W = p.getAttribute('WEIGHTS_0'), n = P.getCount(), out = new Float64Array(n * 3);
--    const e = [0, 0, 0], j = [0, 0, 0, 0], w = [0, 0, 0, 0], v = new THREE.Vector3(), acc = new THREE.Vector3(), t = new THREE.Vector3();
--    for (let i = 0; i < n; i++) { P.getElement(i, e); J.getElement(i, j); W.getElement(i, w); v.fromArray(e); acc.set(0, 0, 0); let s = 0;
--      for (let q = 0; q < 4; q++) { if (!(w[q] > 0)) continue; t.copy(v).applyMatrix4(B[j[q]]).multiplyScalar(w[q]); acc.add(t); s += w[q]; }
--      acc.divideScalar(s || 1); out[i * 3] = acc.x; out[i * 3 + 1] = acc.y; out[i * 3 + 2] = acc.z; } return out; });
--  return { pose, skinned, prims };
--};
--const A = await load(FA), B = await load(FB);
--const poses = [[null, 0]].concat((POSES || '').split(',').filter(Boolean).map(s => { const [k, t] = s.split('@'); return [k, +t]; }));
--let worst = 0;
--for (const [take, t] of poses) {
--  const a = A.skinned(A.pose(take, t)), b = B.skinned(B.pose(take, t));
--  let mx = 0, n = 0; a.forEach((pa, pi) => { const pb = b[pi]; for (let i = 0; i < pa.length; i++) { const d = Math.abs(pa[i] - pb[i]); if (d > mx) mx = d; } n += pa.length / 3; });
--  worst = Math.max(worst, mx);
--  console.log(`${take ? take + ' at ' + t + ' s' : 'the bind pose'}: ${n} points, the most any moved ${mx.toExponential(2)} (the file's units)`);
--}
--console.log('worst', worst.toExponential(2));
--process.exit(worst < 1e-6 ? 0 : 1);
+diff --git a/tools/probes/posesame.mjs b/tools/probes/posesame.mjs
+new file mode 100644
+index 0000000..8e893fd
+--- /dev/null
++++ b/tools/probes/posesame.mjs
+@@ -0,0 +1,24 @@
 +/* v35.0 · THE QUICK READING OF A POSED BODY, HELD AGAINST THE LIBRARY'S OWN (25 Dec 2026, DESK B; the older chapters' wait). For each chapter, as it stands in play:
 +     1. every point of every body with bones in the world, shown or put away, read by the engine's quick way (applyBoneTransform, main.js) and by three's own (__enc.skin3): the same to the last bit, or it says how many are not;
 +     2. the chapter's own proof, where it has one (stage.skinProof: its skinVertex against three);
 +     3. WHERE EVERY PERSON LANDED: what was read off his skin as he came (his ground, his seat, his hands' and his legs' rest, his pace), every number whole, to OUT: two builds' files held against each other by `cmp`.
-+     CH="e4c3 e4c4" ENC_DIST=<a build> [OUT=<folder>] [MOST=400000 points a chapter, evenly taken] node tools/probes/skinsame.mjs */
++     CH="e4c3 e4c4" ENC_DIST=<a build> [OUT=<folder>] [MOST=400000 points a chapter, evenly taken] node tools/probes/posesame.mjs */
 +import { chromium } from 'playwright'; import fs from 'node:fs'; import crypto from 'node:crypto'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 +const E = process.env, OUT = E.OUT || '', MOST = +(E.MOST || 400000); let red = 0; if (OUT) fs.mkdirSync(OUT, { recursive: true });
 +for (const ch of (E.CH || 'e4c3').split(/[ ,]+/)) { const b = await chromium.launch({ ...LAUNCH, timeout: 600000 }), c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));

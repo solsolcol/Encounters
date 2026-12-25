@@ -8,7 +8,7 @@ def edit(p,pairs):
     open(R+p,'w',encoding='utf-8').write(s); print('edited',p,len(pairs))
 edit('masters/v33.0/parts/b_world.js',[
 ("    function worldTick(cam, r) {\n",
-"""    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
+"""    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 119). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
        point: the street, the houses behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door; the street outside while the lens looked at the lobby's desk. A floor is four places, its two rooms, the corridor and the lift's car; the ground
        floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
        place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
@@ -58,7 +58,7 @@ edit('masters/v33.0/parts/b_world.js',[
     }
     function worldTick(cam, r) {
 """),
-("      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);","      cellTick(cam, at);                                                   // (seam 118: what this lens can see from where it stands)\n      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);"),
+("      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);","      cellTick(cam, at);                                                   // (seam 119: what this lens can see from where it stands)\n      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);"),
 ("fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }\n","fg.updateMatrixWorld(true); } cellTick(cam, _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9'); cutTick(r, cam, _camW); }\n"),
 ("        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)\n",
  "        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)\n"),
