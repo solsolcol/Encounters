@@ -1,0 +1,15 @@
+{
+ "id": "25033038-HSPEED",
+ "by": "H-SPEED",
+ "commit": "6c7fdcae542df8ed1a1d09a175c0b5c0a7c3e468",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the parcel's last stage, and its timing copy, carried",
+   "run": "git apply --check farm-with/GP3.diff && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25033038-HSPEED.patch"
+}
