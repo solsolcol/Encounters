@@ -80,6 +80,9 @@
            films can blend his talk with its own quiet start: his hands stay on the table's top as the take has them, never
            carried up through it from his thighs. c_yfilm.js darrenSits) */
         mix: [['TalkRest', 'Sitting_Answering_Questions', 'Sitting_Answering_Questions', DTALK_FROM]],
+        /* (v35.0, docs/V35.0-MOTION-FIRST.md) two of his takes did not close: his Idle ended with his hips 23 mm from where it begins and put them back in one picture, every six seconds he stood; his Walking begins with the same picture twice, so once a cycle he
+           stood dead still for a thirtieth of a second. The Idle's last 0.4 s are eased onto its start, the walk's cycle is cut from its second picture to its last, which is its first again */
+        loops: { Idle: [0, 179 / 30, 0.4], Walking: [1 / 30, 32 / 30, 0] },
         /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
            seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
            measured) */

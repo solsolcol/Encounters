@@ -248,6 +248,7 @@
   const DATA = {
     id: 3,
     episode: 4,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'I Finally Found My Answers',
     cardLabel: 'Chapter 3',
     cardTitle: 'I Finally Found My Answers',

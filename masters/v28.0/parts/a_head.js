@@ -93,6 +93,7 @@
   const DATA = {
     id: 5,
     episode: 4,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     /* (the casebook's own title until Chad names one: v23.3) */
     title: 'The House With Nine Prai',
     cardLabel: 'Chapter 5',

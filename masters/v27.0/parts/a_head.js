@@ -116,6 +116,7 @@
   const DATA = {
     id: 4,
     episode: 4,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Woman Who Rose From Her Wheelchair',
     cardLabel: 'Chapter 4',
     cardTitle: 'The Woman Who Rose From Her Wheelchair',

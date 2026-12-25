@@ -631,6 +631,7 @@
   const DATA = {
     id: 4,
     episode: 5,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     /* (the casebook's own title: v23.3) */
     title: 'The Thing In The Tree',
     cardLabel: 'Chapter 4',
@@ -14528,6 +14529,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
       get phase() { return phase; },
       setPhase, applyPhase,
+      warmPhase: (p) => warm(String(p || 'in').split(':')[0]),      // (under Continue's card: seam 118)
       presets: PRESETS,
       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
       onVision,

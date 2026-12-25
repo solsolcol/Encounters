@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "242"
+BUILD = "243"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each

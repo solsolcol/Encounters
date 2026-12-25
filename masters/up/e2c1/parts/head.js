@@ -28,6 +28,7 @@
   const DATA = {
     id: 1,
     episode: 2,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Worst Bed',
     cardLabel: 'Chapter 1',
     cardTitle: 'The Worst Bed',

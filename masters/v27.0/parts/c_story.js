@@ -116,7 +116,7 @@
     let lookName = 'FLAT';
     function lookAt0(name, secs = 0) {
       lookName = name; if (kit) kit.daylight(PRESETS[name] || FLAT, secs);
-      phoLook.level.value = name === 'DARK' ? 0.55 : 1;
+      phoLook.level.value = name === 'DARK' ? 0.55 : 1; famLook(name, secs);
       tubeLevel(name === 'DARK' ? 0 : 1);
       if (name !== 'DARK') { play.fanTo = 1; }
     }
@@ -489,6 +489,7 @@
     let lampK = 0, lampTo = 0;
     function lampLit(now) { lampTo = 1; if (now) lampK = 1; }
     function lampTick(wdt, t) {
+      famTick(wdt);
       lampK += (lampTo - lampK) * Math.min(1, wdt * 1.2);
       for (let i = 0; i < flames.length; i++) { const f = flames[i]; f.visible = lampK > 0.02; if (!f.visible) continue;
         const fl = 0.85 + 0.15 * Math.sin(t * 13 + i * 2) + 0.08 * Math.sin(t * 31 + i);
@@ -507,7 +508,7 @@
     function roomDark(now) {
       lookName = 'DARK'; if (kit) kit.daylight(DARK, now ? 0 : 1.6); tubeLevel(0);
       play.fanTo = 0; if (now) play.fanK = 0;
-      phoLook.level.value = 0.55;
+      phoLook.level.value = 0.55; famLook('DARK', now ? 0 : 1.6);
     }
     /* THE HOLY WATER: the small silver bowl by his teacher's large one; taken, it is his (ITEM UNLOCKED, rare) */
     const bowlOnFloor = stand('w4waterbowl', SMALLBOWL_AT.x, 0, SMALLBOWL_AT.z, 0.4, { lift: 3 });

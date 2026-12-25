@@ -316,13 +316,16 @@
        paint with a brown dado, teak-veneer doors with brass number plates, brushed steel at the lift; the rooms peach and
        tiled, white sheets, a brown curtain */
     /* brushed steel: fine vertical strokes, a soft sheen across it, a few fingerprints at hand height */
+    /* (v35.0: 2.4 m of it across and 3.2 m up, floor to over the ceiling, at the same 320 dots a metre. It was 80 cm by 160 laid over and over: the same ten marks stood side by side along a wall and again under the ceiling, where no hand comes, and a step ran down the metal at every edge. The marks are where hands are, each once in a
+       wall's width; the sheen comes and goes and ends as it began) */
     function wBrushed(seed, base = 168) {
-      const [c, x] = wCanvas(256, 512), r = rng(seed);
-      x.fillStyle = `rgb(${base},${base + 2},${base + 6})`; x.fillRect(0, 0, 256, 512);
-      for (let i = 0; i < 900; i++) { const v = base - 30 + r() * 60; x.fillStyle = `rgba(${v},${v + 2},${v + 6},${0.12 + r() * 0.2})`; x.fillRect(r() * 256, r() * 512, 1, 20 + r() * 160); }
-      const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.06)');
-      x.fillStyle = g; x.fillRect(0, 0, 256, 512);
-      for (let i = 0; i < 10; i++) { x.fillStyle = `rgba(90,90,90,${0.04 + r() * 0.05})`; x.beginPath(); x.ellipse(r() * 256, 180 + r() * 140, 6 + r() * 8, 9 + r() * 8, r() * 3, 0, Math.PI * 2); x.fill(); }
+      const W = 768, H = 1024, [c, x] = wCanvas(W, H), r = rng(seed);
+      x.fillStyle = `rgb(${base},${base + 2},${base + 6})`; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 5400; i++) { const v = base - 30 + r() * 60; x.fillStyle = `rgba(${v},${v + 2},${v + 6},${0.12 + r() * 0.2})`; x.fillRect(r() * W, r() * (H + 160) - 160, 1, 20 + r() * 160); }
+      const g = x.createLinearGradient(0, 0, W, 0); [[0, 255, 0], [0.16, 255, 0.09], [0.33, 0, 0.05], [0.47, 255, 0.03], [0.62, 255, 0.10], [0.85, 0, 0.06], [1, 255, 0]].forEach(([at, v, a]) => g.addColorStop(at, `rgba(${v},${v},${v},${a})`));
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 17; i++) { const px = (i + 0.15 + 0.7 * r()) / 17 * W, py = 560 + r() * 190;      // (1.45 m down to 0.86 m)
+        for (const o of [0, -W, W]) { x.fillStyle = `rgba(90,90,90,${0.035 + ((i * 7) % 5) * 0.011})`; x.beginPath(); x.ellipse(px + o, py, 5 + (i * 5) % 9, 8 + (i * 3) % 9, i * 1.9, 0, Math.PI * 2); x.fill(); } }
       return c;
     }
     /* a door's brass number plate: the number engraved, a little worn at its edges */
@@ -406,6 +409,7 @@
       x.fillStyle = '#ff3a1e'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 46px Arial, Helvetica, sans-serif'; x.fillText(text, 78, 35);
       if (dir) { x.beginPath(); if (dir > 0) { x.moveTo(22, 44); x.lineTo(42, 44); x.lineTo(32, 20); } else { x.moveTo(22, 22); x.lineTo(42, 22); x.lineTo(32, 46); } x.closePath(); x.fill(); }
       LIFTNUM.tx.needsUpdate = true;
+      if (LIFTNUM.lit) { LIFTNUM.lit[0].visible = dir > 0; LIFTNUM.lit[1].visible = dir < 0; }      // (v35.0: the pressed floor's button in the car: 5 on the way up, G on the way down)
     }
     liftNum('3');
 
@@ -419,7 +423,7 @@
     const mFrame = M({ color: 0x4a3222, roughness: 0.6, emissive: 0x060403 });
     const mSkirt = M({ color: 0x3e2a1c, roughness: 0.6 });
     const mBrass = M({ color: 0xc8a050, roughness: 0.35, metalness: 0.8, emissive: 0x241a08 });
-    const mSteel = M({ map: wPic(wBrushed(53007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
+    const mSteel = M({ map: wPic(wBrushed(53007), 2.4, 3.2), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
     const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
     /* (R20: the room key a card) a card lock's reader glass, and its small lamp as it waits (dim red: no light added, v9.4) */
     const mReader = M({ color: 0x08090b, roughness: 0.12, metalness: 0.3, emissive: 0x020203 });
@@ -453,6 +457,30 @@
     const mACFace = M({ map: tex(done(THREE, wACFace(53013), false)), roughness: 0.5, emissive: 0x101010 });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
     const mLiftNum = B({ map: LIFTNUM.tx });
+    /* (v35.0, R240 to R242) THE CAR'S PANEL HAS ITS BUTTONS. Its seven were turned pieces standing on their edges in the wall (R50's peephole over again), thin dark lines on a black plate beside Desmond's face: a plate with no buttons. The same seven, at the same heights, face whoever rides: the bell, G and 1 to 5, each a cap in a
+       raised ring on brushed steel, the car's load over them; the floor that was pressed glows. The plate itself stands as it stood */
+    const PLATE = { w: 0.16, h: 0.5, y0: 0.9, n: ['', 'G', '1', '2', '3', '4', '5'] };
+    const mPlate = M({ map: tex(done(THREE, (() => { const W = 256, H = 800, k = W / PLATE.w, [c, x] = wCanvas(W, H), r = rng(53021); x.fillStyle = 'rgb(146,148,152)'; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 1500; i++) { const v = 118 + r() * 66; x.fillStyle = `rgba(${v},${v + 2},${v + 5},${0.10 + r() * 0.2})`; x.fillRect(r() * W, r() * H - 80, 1, 40 + r() * 200); }
+      x.strokeStyle = 'rgba(30,32,36,0.55)'; x.lineWidth = 2; x.strokeRect(9, 9, W - 18, H - 18); x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 1; x.strokeRect(11.5, 11.5, W - 23, H - 23);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#26282c'; x.font = 'bold 25px Arial, Helvetica, sans-serif'; x.fillText('10 PERSONS', W / 2, 60); x.font = '23px Arial, Helvetica, sans-serif'; x.fillText('750 KG', W / 2, 92);
+      PLATE.n.forEach((t, i) => { const cy = H - (0.96 + i * 0.055 - PLATE.y0) * k, cx = W / 2, R = 0.0152 * k; const g = x.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.75); g.addColorStop(0, 'rgba(10,12,16,0.55)'); g.addColorStop(1, 'rgba(10,12,16,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.75, 0, 7); x.fill();
+        const f = x.createLinearGradient(0, cy - R, 0, cy + R); f.addColorStop(0, i ? '#f4f3ee' : '#f2cf5a'); f.addColorStop(1, i ? '#c9c8c4' : '#c79a2a'); x.fillStyle = f; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
+        x.fillStyle = '#17181b'; if (t) { x.font = 'bold 34px Arial, Helvetica, sans-serif'; x.fillText(t, cx, cy + 2); return; }
+        x.beginPath(); x.moveTo(cx - 13, cy + 8); x.quadraticCurveTo(cx - 8, cy + 3, cx - 8, cy - 4); x.arc(cx, cy - 4, 8, Math.PI, 0); x.quadraticCurveTo(cx + 8, cy + 3, cx + 13, cy + 8); x.closePath(); x.fill(); x.beginPath(); x.arc(cx, cy + 11, 3.2, 0, 7); x.fill(); });      // (the bell)
+      return c; })(), false)), roughness: 0.42, metalness: 0.3, emissive: 0x1a1a1a });
+    const litTex = tex(done(THREE, (() => { const [c, x] = wCanvas(128, 128), g = x.createRadialGradient(64, 64, 22, 64, 64, 62); g.addColorStop(0, 'rgba(255,150,40,0.10)'); g.addColorStop(0.24, 'rgba(255,168,60,0.35)'); g.addColorStop(0.34, 'rgba(255,196,96,1)'); g.addColorStop(0.44, 'rgba(255,196,96,1)'); g.addColorStop(0.56, 'rgba(255,140,40,0.30)'); g.addColorStop(1, 'rgba(255,120,20,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c; })(), false));
+    LIFTNUM.lit = [0, 1].map(() => { const m = B({ map: litTex, transparent: true, depthWrite: false }); m.visible = false; return m; });
+    /* the panel on the car's side wall: `x` its face, `z` its middle, `s` the way it looks (-1: from the +x wall into the car) */
+    function carPanel(x, z, s) {
+      const q = (mat, d, y0, y1, h) => { const X = x + s * d; quadUV(mat, [X, y0, z + s * h], [X, y0, z - s * h], [X, y1, z - s * h], [X, y1, z + s * h]); };
+      q(mPlate, 0.0006, PLATE.y0, PLATE.y0 + PLATE.h, PLATE.w / 2);
+      PLATE.n.forEach((t, i) => latheX(mSteel, [[0.0182, 0], [0.0182, 0.0018], [0.0172, 0.0028], [0.0152, 0.0028], [0.0152, 0.0004]], x + s * 0.0008, 0.96 + i * 0.055, z, s, 24));
+      q(LIFTNUM.lit[0], 0.0046, 0.96 + 6 * 0.055 - 0.029, 0.96 + 6 * 0.055 + 0.029, 0.029); q(LIFTNUM.lit[1], 0.0046, 0.96 + 0.055 - 0.029, 0.96 + 0.055 + 0.029, 0.029);
+    }
+    /* THE CAR'S LAMP is a lamp: a pane with its two tubes behind it, brighter along them and dimmer to its frame. It was one flat colour, a white hole in the ceiling */
+    const mCarLamp = B({ map: tex(done(THREE, (() => { const N = 256, [c, x] = wCanvas(N, N), d = x.createImageData(N, N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N, v = j / N, e = Math.min(u, 1 - u, v, 1 - v), tube = Math.exp(-(((u - 0.29) / 0.115) ** 2)) + Math.exp(-(((u - 0.71) / 0.115) ** 2)), end = Math.min(1, Math.min(v, 1 - v) / 0.16), k = Math.min(1, 0.60 + 0.44 * tube * (0.55 + 0.45 * end)) * (0.80 + 0.20 * Math.min(1, e / 0.10)), o = (j * N + i) * 4, fr = e < 0.022; d.data[o] = fr ? 122 : 255 * k; d.data[o + 1] = fr ? 122 : 250 * k; d.data[o + 2] = fr ? 118 : 238 * k; d.data[o + 3] = 255; } x.putImageData(d, 0, 0); return c; })(), false)) });
+    const carLamp = (x, y, z) => quadUV(mCarLamp, [x - 0.45, y, z - 0.45], [x + 0.45, y, z - 0.45], [x + 0.45, y, z + 0.45], [x - 0.45, y, z + 0.45]);
     const mLobbyFloor = M({ map: wPic(wTiles(512, 512, 2, 2, [168, 160, 150], '#5a554e', 53014, 0.05, 40), 1.2, 1.2), roughness: 0.22, metalness: 0.05, emissive: 0x0c0b0a });
     const mLobbyWall = M({ map: wPic(wPaint('#e0d6c2', 53015, 140, 0.016), 2.0, 2.0), roughness: 0.9, emissive: 0x100e0a });
     const mCounterWood = M({ map: wPic(wBoards(53016, [96, 60, 36], 24), 1.2, 1.2), roughness: 0.5, emissive: 0x080503 });
@@ -745,7 +773,10 @@
       rbox(mSteelDark, X, 2.28, zl - 0.02, 0.38, 0.22, 0.02, 0.004);
       rbox(mSteel, X + 0.66, 1.12, zl - 0.012, 0.1, 0.22, 0.016, 0.003);
       const btn = B({ color: 0x504a40 });
-      for (const y of [1.06, 1.18]) lathe(btn, [[0.0, 0], [0.018, 0], [0.018, 0.006], [0.0, 0.008]], X + 0.66, y, zl - 0.02, 14);
+      /* (v35.0: the same two, turned to whoever waits: they lay on their backs in the wall. A ring round each, and which way it calls) */
+      for (const y of [1.06, 1.18]) { const face = (mat, prof, n) => { const g = new THREE.LatheGeometry(prof.map(([rr, yy]) => new THREE.Vector2(Math.max(1e-4, rr), yy)), n); _rq.setFromAxisAngle(_rv.set(1, 0, 0), -Math.PI / 2); _rm.compose(_rv.set(X + 0.66, y, zl - 0.0205), _rq, _rs); geo(mat, g, _rm); };
+        face(btn, [[0.018, 0], [0.018, 0.003], [0.0, 0.004]], 24); face(mSteelDark, [[0.0225, 0], [0.0225, 0.004], [0.0185, 0.004], [0.0185, 0]], 24);
+        const up = y > 1.1 ? 1 : -1, zz = zl - 0.0250, a = [X + 0.66 + up * 0.0085, y - up * 0.0055, zz], b = [X + 0.66 - up * 0.0085, y - up * 0.0055, zz], c = [X + 0.66, y + up * 0.0085, zz]; quadUV(mWhite, a, b, c, c); }
       /* the car: brushed steel all round, a dark stone floor, a handrail at the back, its panel and its own number, its
          ceiling's light and the little fan's grille */
       const cz0 = Z + CAR.z0, cz1 = Z + CAR.z1;
@@ -759,13 +790,13 @@
       bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz1 - 0.05], [X + CAR.x1 - 0.12, 0.92, cz1 - 0.05], 0.016, 10);
       for (const s of [-1, 1]) bar(mSteel, [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.05], [X + s * (CAR.x1 - 0.12), 0.92, cz1 - 0.002], 0.012, 8);
       rbox(mSteelDark, X + CAR.x1 - 0.008, 1.15, cz0 + 0.35, 0.012, 0.5, 0.16, 0.004);
-      for (let k = 0; k < 7; k++) lathe(btn, [[0.0, 0], [0.012, 0], [0.012, 0.004], [0.0, 0.006]], X + CAR.x1 - 0.016, 0.96 + k * 0.055, cz0 + 0.35, 12);
+      carPanel(X + CAR.x1 - 0.014, cz0 + 0.35, -1);
       /* (R10, "in the lift, the floor number display is clipped": at 2.12 to 2.24 m, 1 cm off the wall, its lower half lay
          behind the doorway frame's top bar (archX: 2.10 to 2.17 m, standing 2.2 cm off the wall); raised clear of it on a
          dark bezel of its own, 4 cm under the car's ceiling) */
       rbox(mSteelDark, X, 2.25, zl + wd + 0.01, 0.30, 0.15, 0.02, 0.004);
       quadUV(mLiftNum, [X - 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.19, zl + wd + 0.023], [X + 0.12, 2.31, zl + wd + 0.023], [X - 0.12, 2.31, zl + wd + 0.023]);
-      const carLight = B({ color: 0xfff6e8 }); boxW(carLight, X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
+      const carLight = B({ color: 0xfff6e8 }); boxW(carLight, X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32); carLamp(X, CAR.h - 0.0175, (cz0 + cz1) / 2);
       /* the doors: two brushed leaves on their own groups, sliding into the wall's pocket (liftDoors) */
       flush(G);
       const doorsG = new THREE.Group(); G.add(doorsG);
@@ -1436,7 +1467,8 @@
       bar(mSteel, [X + CAR.x0 + 0.12, 0.92, cz0 + 0.05], [X + CAR.x1 - 0.12, 0.92, cz0 + 0.05], 0.016, 10);
       rbox(mSteelDark, X, 2.25, cz1 - 0.01, 0.30, 0.15, 0.02, 0.004);
       quadUV(mLiftNum, [X + 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.19, cz1 - 0.023], [X - 0.12, 2.31, cz1 - 0.023], [X + 0.12, 2.31, cz1 - 0.023]);
-      boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32);
+      boxW(B({ color: 0xfff6e8 }), X, CAR.h - 0.01, (cz0 + cz1) / 2, 0.9, 0.012, 0.9, 32); carLamp(X, CAR.h - 0.0175, (cz0 + cz1) / 2);
+      rbox(mSteelDark, X + CAR.x0 + 0.008, 1.15, cz1 - 0.35, 0.012, 0.5, 0.16, 0.004); carPanel(X + CAR.x0 + 0.014, cz1 - 0.35, 1);      // (v35.0: the floors' cars have it on this side as he faces their doors)
       /* THE COUNTER: a dark wood front, a black top, a raised ledge toward the lobby; the bell, the ledger, the desk lamp */
       const C = COUNTER, cx = (C.x0 + C.x1) / 2, cz = (C.z0 + C.z1) / 2;
       rbox(mCounterWood, cx, C.top / 2, cz, C.x1 - C.x0, C.top, C.z1 - C.z0, 0.02);
@@ -1470,9 +1502,19 @@
         things.clockHands = { ph, pm }; }
       rbox(mCounterWood, LB.x0 + 0.04, 1.7, Z - 5.3, 0.06, 0.6, 0.9, 0.006);
       const mTags = [B({ color: 0x2a6ab0 }), B({ color: 0xb03a2a }), B({ color: 0x2a8a4a })];
+      const mTagNo = B({ transparent: true, depthWrite: false, map: tex(done(THREE, (() => { const [c, x] = wCanvas(256, 420); x.clearRect(0, 0, 256, 420); x.fillStyle = '#f6f2e8'; x.font = 'bold 47px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { x.save(); x.translate(i * 64 + 33, 420 - (j * 140 + 70)); x.rotate(-Math.PI / 2); x.fillText(String((j + 2) * 100 + i + 1), 0, 0); x.restore(); } return c; })(), false)) });
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const kz = Z - 5.66 + i * 0.24, ky = 1.5 + j * 0.2;
         bar(mBrass, [LB.x0 + 0.08, ky + 0.06, kz], [LB.x0 + 0.1, ky + 0.06, kz], 0.004, 6);
-        if ((i + j) % 3 !== 1) rbox(mTags[(i + 2 * j) % 3], LB.x0 + 0.11, ky - 0.02, kz, 0.012, 0.1, 0.05, 0.004); }
+        if ((i + j) % 3 !== 1) rbox(mTags[(i + 2 * j) % 3], LB.x0 + 0.11, ky - 0.02, kz, 0.012, 0.1, 0.05, 0.004);
+        /* (v35.0, R240 to R242: each tag stands where it stood, and now it hangs there: the hook screwed to the board (it began a centimetre before it) and turned up at its end, a ring over it, the key beside its tag, and the room's number on it; the hooks with nothing on them are rooms that are out, 304 among them) */
+        latheX(mBrass, [[0.0095, 0], [0.0095, 0.0012], [0.0045, 0.0028]], LB.x0 + 0.0698, ky + 0.06, kz, 1, 14); bar(mBrass, [LB.x0 + 0.0698, ky + 0.06, kz], [LB.x0 + 0.081, ky + 0.06, kz], 0.004, 6); bar(mBrass, [LB.x0 + 0.099, ky + 0.0595, kz], [LB.x0 + 0.1055, ky + 0.072, kz], 0.0036, 6);
+        if ((i + j) % 3 !== 1) { const tilt = ((i * 5 + j * 3) % 4 - 1.5) * 0.012, sd = (i + j) % 2 ? 1 : -1, xk = LB.x0 + 0.1015;
+          geo(mSteel, new THREE.TorusGeometry(0.0165, 0.0014, 6, 20), _rm.compose(_rv.set(xk, ky + 0.0445, kz), _rq.setFromAxisAngle(_ry, Math.PI / 2), _rs));
+          const kb = [xk - 0.001, ky + 0.024, kz + sd * 0.010], ke = [xk - 0.003, ky - 0.040, kz + sd * (0.036 + tilt)], at = (u, side) => [kb[0] + (ke[0] - kb[0]) * u, kb[1] + (ke[1] - kb[1]) * u + side * 0.30 * sd, kb[2] + (ke[2] - kb[2]) * u + side];
+          latheX(mBrass, [[0.0115, 0], [0.0115, 0.002], [0.0045, 0.002], [0.0045, 0]], kb[0], kb[1] - 0.004, kb[2], 1, 18); bar(mBrass, at(0.16, 0), at(1, 0), 0.0021, 8); bar(mBrass, at(0.86, 0), at(0.86, sd * 0.0085), 0.0016, 5); bar(mBrass, at(0.96, 0), at(0.96, sd * 0.0075), 0.0016, 5);
+          const u0 = i / 4, v0 = j / 3, y0 = ky - 0.062, y1 = ky + 0.022, xf = LB.x0 + 0.1166, z0 = kz + 0.019, z1 = kz - 0.019, Bt = batchOf(mTagNo), Q = [[y0, z0, 0, 0], [y0, z1, 1, 0], [y1, z1, 1, 1], [y0, z0, 0, 0], [y1, z1, 1, 1], [y1, z0, 0, 1]];
+          for (const [yy, zz, uu, vv] of Q) { Bt.p.push(xf, yy, zz); Bt.n.push(1, 0, 0); Bt.u.push(u0 + uu / 4, v0 + vv / 3); } } }
       /* THE TELEVISION on the right-hand wall (its picture a drama's colours, its blue light on the wall and the floor) and
          the two sofas facing it, a low table between; the ceiling fan over them */
       const TVZ = Z - 4.0;
@@ -1805,7 +1847,7 @@
       /* BACK AWAY: he before 508, looking at its doorway; Desmond at the lift, jabbing its button */
       retreat: { at: { x: FL5.x + 0.05, z: Z5 + doorZ(3) + 2.0, ry: -0.42 }, desmond: { x: FL5.x + 0.45, z: Z5 + COR.zl - 0.45, ry: Math.PI }, pim: null, lily: null },
       /* the lobby's lift as its doors open: he and Desmond in it, looking out; Pim at her counter */
-      lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.42, z: LB.z0 - 1.05, ry: 0 }, pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
+      lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.35, z: LB.z0 - 1.05, ry: 0 }, pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
       /* (the films' own: the lobby at night with Pim at the counter) */
       lobby:   { pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 } }
     };

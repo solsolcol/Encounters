@@ -1621,7 +1621,7 @@
       /* (v24.18) the model is the pickup outside AND in: from inside its own tinted glass clears (the rain glass is the
          windscreen) and the drawn cab never shows; the drawn body and cab stand in only without the model */
       if (M) { M.visible = true; for (const o of pk.children) if (o !== M && o !== cab.root && !o.userData.rider) o.visible = false;
-        for (const g of yard.pickupGlass || []) g.visible = !on;
+        for (const g of yard.pickupGlass || []) g.visible = !on; if (yard.roofPane) yard.roofPane.visible = on && !!(domeLive.mat && domeLive.mat.map);
         for (const o of cab.drawn || []) o.visible = false; }
       else { for (const g of gl) g.visible = !on; for (const o of cab.drawn || []) o.visible = true; }
     }

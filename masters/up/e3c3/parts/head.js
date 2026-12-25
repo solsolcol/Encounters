@@ -47,6 +47,7 @@
   const DATA = {
     id: 3,
     episode: 3,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Dance On Buddha Day',
     cardLabel: 'Chapter 3',
     cardTitle: 'The Dance On Buddha Day',

@@ -692,6 +692,7 @@
        his hands are seen on its sides under the ring of marigolds; held at his chest, looked down on, the marigolds hid
        both hands: photographed, v26.10's third build) */
     const HOLD = { d: 0.48, y: 0.12, mid: 0.24 };
+    const LEANC = { by: 0.17, off: 0.08 };      // (how far he leans to see past the flowers, metres; how far his teacher's face then stands to the other side, radians)
     function closeFrame(tc, k, api) {
       const T = CLOSE, Ph = cast.phoH, Au = cast.aunt;
       if (FL.shot !== 'close') { FL.shot = 'close'; closeStage(k); }
@@ -699,6 +700,9 @@
       const kf = smo(sgk(tc, T.take + 1.3, T.take + 3.3)), eye = lp3(EK, EKN, kf);
       eye[1] += 0.016 * Math.abs(Math.sin(kf * Math.PI * 3));
       const F = phoFace(), yF = aimOf(eye, F)[0], fx = -Math.sin(yF), fz = -Math.cos(yF);
+      /* HIS TEACHER'S FACE BESIDE THE FLOWERS, NEVER BEHIND THEM (v35.0, R240). From the moment he holds the bai sri out until he draws it in again, twenty seconds in every ending, its joss sticks and its candle stood across the old man's chin and mouth while he said "It is not the flowers you give a
+         teacher. It is your trust." He leans a hand's breadth to one side to see him, as anybody would: the lens alone (his arms, the bowl and his teacher's hands on it are where they were), eased over a second and a half and back, and the face a little to the side the flowers are not on */
+      const kL = bump(tc, T.take + 2.0, T.glow - 0.2, 1.6, 1.5), eL = [eye[0] - fz * LEANC.by * kL, eye[1], eye[2] + fx * LEANC.by * kL];
       /* THE LENS */
       /* (what this stretch must hold is TALL, not wide: his face over his two hands on the bowl, from 1.3 m. So a desktop is
          given nearly a phone's lens: at 50 it cut his brow at the top and his hands at the foot: photographed. And at 33
@@ -784,7 +788,7 @@
          and large, his model's ragged robe at the waist and the band round his wrist (photographed on a phone and a
          desktop, at 1.8 s and at 1.3 s): the cut shows neither. The hand has come up below the frame before it) */
       const kPalm = tc >= T.palm + 1.0 ? 1 : 0, [yPm, pPm] = aimOf(eye, openHandAt(eye, yF));
-      eyes(eye, yawMix(ya, yPm, kPalm), lp(pi, pPm, kPalm), fP, fD);
+      eyes(eL, yawMix(ya, yPm, kPalm) + (kL > 0 ? kL * (angTo(yF, aimOf(eL, F)[0]) + LEANC.off) : 0), lp(pi, pPm, kPalm), fP, fD);
     }
 
     FILMS.A = {
@@ -983,10 +987,12 @@
        in the middle of a phone's picture and cut the banner's face in two (photographed, v26.18); from here the post is
        twelve degrees west of the banner's middle, at the frame's side, and the look to his teacher is straight ahead) */
     const D_SIT = [2.55, HF + KNEEL.y, HIN.zN + 12.3];
+    const STILLHAND = { fwd: 0.31, down: 0.21, right: 0.035, bare: true };      // (where his open hand is held for him to look at, higher than the last picture's: the chant's words stand under it)
     FILMS.D = {
       begin(api) { if (api.handsRoot) api.handsRoot.visible = false; FL.wai = false; FL.bai = false; endStage(); },
       frame(t, api) {
         const T = ENDT.D, Ph = cast.phoH;
+        if (t < 0.7) myArmsAt(api, EK, 0, t < 0.6 ? [EK[0], EK[1] - 0.6, EK[2]] : null, 0, 0, t, t < 0.6);                // (v35.0: his own arms' shading built under the ending's first black, for his still hand)
         shutVisionAt(t - T.shut);                                                  // (v26.12: his opening closed, seen: SHUTV)
         if (t >= T.close) { closeFrame(t - T.close, 'D', api); return; }
         auntRest(t);
@@ -1010,11 +1016,13 @@
              go down to it: and it does not move. (Two other ways were photographed and refused: at its walking place the
              hand lay at the frame's foot under the chant's words; the engine's `reach` pose lifted clear of them was a
              limp hand hanging from a bent wrist, seen from the side it was never made to be seen from) */
-          handStill(kH);
+          /* (v35.0, R240: that hand was a claw at the frame's foot, its wrist bent, seen from the one side it was never made to be seen from. He looks at his hand as a man does who wants to see whether it is his: open before him, palm up, as it lies in the last picture of the chapter with a petal on it; and it does
+             not move) */
+          { const yS = yawMix(yN + drift, yP, kP); myArmsAt(api, D_SIT, yS, null, 0, 0, t, false); myOpenHand(api, D_SIT, yS, kH, STILLHAND); }
           if (ts >= 0.3 && !FL.once.has('chant')) { FL.once.add('chant');
             if (kit && kit.captions) kit.captions([1, 2, 3].map((n) => ({ at: CHANT.far[n - 1][0], end: CHANT.far[n - 1][1], text: W['cap' + n], sub: W['cap' + n + 'Sub'] }))); }
         } else {
-          if (FL.shot !== 'd4') { FL.shot = 'd4'; handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
+          if (FL.shot !== 'd4') { FL.shot = 'd4'; myOpenHand(api, D_SIT, 0, 0); myArmsAt(api, D_SIT, 0, null, 0, 0, t, false); handStill(0); if (api.handsRoot) api.handsRoot.visible = false; myBai.visible = true; if (kit && kit.captions) kit.captions(null); }
           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D4']); lookNow(Ph, 'lens', 1, 0.5, 0);
           const [fP, fD] = lensAt(t, [[T.back, 46, 34], [T.q3D4 + SECS['q3D4'], 34, 25], [T.ph3D4 + SECS['ph3D4'], 27, 20], [T.close, 31, 23]]);
           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);

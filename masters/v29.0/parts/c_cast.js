@@ -211,7 +211,9 @@
          8 s). So her rest is its UPRIGHT STRETCH only, as v8.0's rule has it for a take that folds the body over: from 0.05,
          3.6 s of it, there and back on a cosine over 11.3 s (its fastest moment the take's own pace). The films use the same
          numbers (c_yfilm.js gsofaUp1) */
-      cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() },
+      /* (v35.0, docs/V35.0-MOTION-FIRST.md) Meshy's Walking begins with the same picture twice, hers and Marcus's: once a cycle the whole body stood dead still for a thirtieth of a second. The cycle is cut from its second picture to its last, which is its first again */
+      const WALK_CUT = { Walking: [1 / 30, 32 / 30, 0] };
+      cast.grace = mkPerson('p51grace', S0.x, S0.z, S0.ry, { y: 0, take: 'gsofa', centre: true, win: { gsofa: GSOFA_WIN.slice(), Idle: IDLE_WIN.slice() }, loops: WALK_CUT,
         skins: { 0: 'p51graceh' }, blobW: 0.75, blobD: 0.6,
         seat: { y: GRACE_SEAT, takes: GRACE_SITS, down: Object.assign({}, MASTER_DOWN, { hipOver: GRACE_HIPOVER, edge: -9 }), rise: 'rise' } });
       whenReady(cast.grace, () => graceDouble());              // (her body's own copy, made once she is: riseFwd, her standing reflection)
@@ -289,7 +291,7 @@
          Meshy ("sits upright ... both hands resting flat on the tops of his thighs"): the library's Sit_on_Chair_Arms_Crossed
          crossed his forearms in an X with both hands splayed open, and Chair_Sit_Idle_F, Grace's calm sit, sank his hands into
          his own thighs (build 9's pictures from in front of him). The talk is still his own take while he speaks) */
-      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() },
+      cast.marcus = mkPerson('p51marcus', S0.x, S0.z, S0.ry, { y: 0, take: 'Sit_Rest', centre: true, win: { Idle: IDLE_WIN.slice() }, loops: { Walking: [1 / 30, 32 / 30, 0] },
         skins: { 0: 'p51marcush' }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
         seat: { y: MARCUS_SEAT, takes: /^(Sit|Chair)/, down: Object.assign({}, MASTER_DOWN, { hipOver: 0.1, edge: -9 }) } });
       cast.marcus.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };

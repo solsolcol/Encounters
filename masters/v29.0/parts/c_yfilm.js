@@ -142,14 +142,16 @@
       }
       if (A.flow && B.flow && A.at && B.at && A.yaw == null && B.yaw == null) {
         const P0 = !A.cut && K[i - 1] && K[i - 1].flow ? f1Shape(K[i - 1], nar) : null, P3 = K[i + 2] && K[i + 2].flow && !K[i + 2].cut ? f1Shape(K[i + 2], nar) : null;
-        const val = (X) => { const e = f1v(X.eye), a = f1v(X.at); return [e[0], e[1], e[2], a[0], a[1], a[2], nar ? X.fp : X.fd, X.roll || 0]; };
+        /* (v35.0: `turn`: the run goes by where he looks, its yaw and pitch, and not along the line of the points he looks at: where that line passes close to his eye the whole turn went by in two or three pictures) */
+        const byAngle = !!(A.turn && B.turn), yw0 = byAngle ? f1KeyYP(A)[0] : 0;
+        const val = (X) => { const e = f1v(X.eye); if (byAngle) { const [yw, pt] = f1KeyYP(X); return [e[0], e[1], e[2], yw0 + angTo(yw0, yw), pt, 0, nar ? X.fp : X.fd, X.roll || 0]; } const a = f1v(X.at); return [e[0], e[1], e[2], a[0], a[1], a[2], nar ? X.fp : X.fd, X.roll || 0]; };
         const vA = val(A), vB = val(B), dt = Math.max(1e-3, B.t - A.t), n = vA.length;
         const m0 = new Array(n).fill(0), m1 = new Array(n).fill(0);
         if (P0 && !A.stop) { const v0 = val(P0), d = Math.max(1e-3, B.t - P0.t); for (let j = 0; j < n; j++) m0[j] = (vB[j] - v0[j]) / d; }
         if (P3 && !B.stop) { const v3 = val(P3), d = Math.max(1e-3, P3.t - A.t); for (let j = 0; j < n; j++) m1[j] = (v3[j] - vA[j]) / d; }
         const sx = c01((t - A.t) / dt), s2 = sx * sx, s3 = s2 * sx, h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + sx, h01 = 3 * s2 - 2 * s3, h11 = s3 - s2;
         const v = vA.map((a, j) => h00 * a + h10 * dt * m0[j] + h01 * vB[j] + h11 * dt * m1[j]);
-        f1Lens(v[6]); f1Aim([v[0], v[1], v[2]], [v[3], v[4], v[5]], v[7]);
+        f1Lens(v[6]); if (byAngle) { yaw.position.set(v[0], v[1], v[2]); yaw.rotation.y = v[3]; pitch.rotation.x = v[4]; camera.rotation.z = v[7]; camera.updateMatrixWorld(true); } else f1Aim([v[0], v[1], v[2]], [v[3], v[4], v[5]], v[7]);
         f1Hold(A, B, smo(sx), nar);
         F1.shot = (A.name || '') + '>' + (B.name || ''); return;
       }
@@ -162,12 +164,21 @@
       f1Hold(A, B, u, nar);
       F1.shot = (A.name || '') + '>' + (B.name || '');
     }
+    /* (v35.0) ONE LOOK LAID OVER THE TRACK: from t0 to t1 his look goes from wherever the track has it to `at`, by the angle, in one smooth movement, and stays there until t2, a key that looks there itself; his eye keeps to its own way under it (`at` as it is
+       seen from `e1`, where he stands by then: a thing near him swings as he walks up to it) */
+    function f1LookOver(t, t0, t1, t2, at, e1) {
+      if (t <= t0 || t >= t2) return;
+      const k = smo(c01((t - t0) / (t1 - t0))), q = f1v(at), dx = q[0] - e1[0], dy = q[1] - e1[1], dz = q[2] - e1[2];
+      yaw.rotation.y += angTo(yaw.rotation.y, Math.atan2(-dx, -dz)) * k; pitch.rotation.x = lp(pitch.rotation.x, Math.atan2(dy, Math.hypot(dx, dz)), k); camera.updateMatrixWorld(true);
+    }
     /* the view a phase begins in (the snapshot the engine restores at a film's end), as a key */
     const f1SnapKey = (t, name = 'play') => { const s = F1.s; return s && s.yawPos ? { t, name, eye: [s.yawPos.x, s.yawPos.y, s.yawPos.z], yaw: s.yawRot, pitch: s.pitchX, fp: PLAYFOV1, fd: PLAYFOV1 } : null; };
     const f1Run = (t, t0, t1, a, b) => lp(a, b, smo(c01((t - t0) / Math.max(1e-3, t1 - t0))));
     const f1Ping = (t, from, len, secs) => from + len * (0.5 - 0.5 * Math.cos(Math.PI * 2 * t / secs));
     /* a smooth bump: 0 before t0, up to 1 over `a`, held, down to 0 over `b` before t1 */
     const f1Env = (t, t0, t1, a = 0.4, b = 0.4) => smo(c01((t - t0) / Math.max(1e-3, a))) * (1 - smo(c01((t - t1 + b) / Math.max(1e-3, b))));
+    /* (v35.0) how far down a walker's eye is at a step's moment (`s` in steps, 0 to 1): the bottom of a step is round. It had an edge there, a knock of 0.17 m a second in one picture at every footfall */
+    const F1BOB = 0.3, f1Bob = (s) => (Math.hypot(Math.sin(s * Math.PI), F1BOB) - F1BOB) / (Math.hypot(1, F1BOB) - F1BOB);
     /* WHERE A PERSON'S HEAD IS, FOR A SHOT OR A LOOK: where the film stands him (his group) at the height named, never his
        LIVING head (v25.5: a shot whose aim rides a talking head sways with his take) */
     function f1Head(P, fb, h) { if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, h != null ? g.y + h : (fb ? fb[1] : 1.55), g.z]; } return fb; }
@@ -361,6 +372,14 @@
       const L = f1PathLen(pts), a = f1PathAt(pts, Math.max(0, s - d)), b = f1PathAt(pts, Math.min(L, s + d));
       return Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-4 ? Math.atan2(b[0] - a[0], b[1] - a[1]) : f1PathAt(pts, s)[2];
     }
+    /* (v35.0) and his way rounds them too: the mean of the path over 0.2 m either side of him, so he walks round a corner; his feet changed direction there in one picture (Grace at the sofa's end, 74 degrees). On a straight stretch, and at both ends, it is the path itself */
+    function f1PathRound(pts, s, r0 = 0.2) {
+      const L = f1PathLen(pts), r = Math.min(r0, s, L - s); if (!(r > 1e-3)) return f1PathAt(pts, s);
+      let x = 0, z = 0, at = 0; const a = s - r, b = s + r;
+      for (let i = 1; i < pts.length; i++) { const p = pts[i - 1], q = pts[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), u0 = Math.max(a, at), u1 = Math.min(b, at + l);
+        if (l > 1e-6 && u1 > u0) { const k = ((u0 + u1) / 2 - at) / l, w = (u1 - u0) / (b - a); x += w * lp(p[0], q[0], k); z += w * lp(p[1], q[1], k); } at += l; }
+      return [x, z];
+    }
     function f1Walk(P, t, t0, pts, v, rest, ryEnd, o = {}) {
       if (!P || !P.ready) return false;
       const L = f1PathLen(pts), v1 = Math.max(0.1, v), ease = Math.min(o.ease || 0.45, L / v1), T = L / v1 + ease, tw = t - t0, pace = (P.pace && P.pace.Walking) || 1.29;
@@ -370,11 +389,12 @@
       if (tw >= T) { const b = pts[pts.length - 1]; const turnK = smo(c01((tw - T) / (o.turn || 0.6))), h = f1PathHead(pts, L);
         put(P, b[0], b[1], ryEnd != null ? h + angTo(h, ryEnd) * turnK : h, Y(b[0], b[1])); pose(P, rest[0], restT(), !!rest[3]); return false; }
       const s = !(ease > 0) ? L * tw / T : tw < ease ? 0.5 * v1 * tw * tw / ease : tw > T - ease ? L - 0.5 * v1 * (T - tw) * (T - tw) / ease : v1 * (tw - 0.5 * ease);
-      const sc = Math.max(0, Math.min(L, s)), at = f1PathAt(pts, sc), hd = f1PathHead(pts, sc), r0 = o.ry0 != null ? o.ry0 : hd;
+      const sc = Math.max(0, Math.min(L, s)), at = f1PathRound(pts, sc), hd = f1PathHead(pts, sc), r0 = o.ry0 != null ? o.ry0 : hd;
       put(P, at[0], at[1], r0 + angTo(r0, hd) * smo(c01(tw / 0.35)), Y(at[0], at[1]));
       const into = smo(c01(tw / 0.35)), outOf = smo(c01((tw - T + 0.35) / 0.35));
+      const wA = P.acts.Walking, wt = wA ? (sc / pace) % wA.getClip().duration : 0;      // (v35.0: the walk's own moment in its cycle. As the second take of a mix it was held at the cycle's END on every walk longer than one: the legs jumped there in one picture as each walk began to stop, 8 to 21 cm)
       if (outOf <= 0) pose(P, 'Walking', sc / pace, true, rest[0], 1 - into, restT());
-      else pose(P, rest[0], restT(), !!rest[3], 'Walking', 1 - outOf, sc / pace);
+      else pose(P, rest[0], restT(), !!rest[3], 'Walking', 1 - outOf, wt);
       return true;
     }
     /* the street's heights under a walk (the ground function reads her floor under the five-foot way: WORLD.md 2): the road
@@ -692,8 +712,10 @@
       const cl = s > CLIMB1.n ? Math.min(1, s - CLIMB1.n) : 0;
       /* (the body over the treads it stands between: its group a third of a tread behind the foot that stands, on the line of
          the nosings, so the hips are never further from either foot than the leg reaches) */
-      const xb = s <= 0 ? CLIMB1.x1 + 0.12 : Math.min(CLIMB1.x1 + 0.12, treadX(ss - 0.15 * (1 - cl)));
-      const yb = GY + Math.max(0, Math.min(CLIMB1.n, ss - 0.35 * (1 - cl))) * CLIMB1.rise;
+      /* (v35.0: over the last tread and the closing step the body comes to its rest on the landing, `d` behind its count of treads before it and level with it at the end; it lost four fifths of its way in one picture as the count reached the landing) */
+      const lastTreads = (d) => { const a = CLIMB1.n - 1; if (s <= a) return ss - d; const u = Math.min(1, (s - a) / 2), u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * (a - d) + (u3 - 2 * u2 + u) * 2 + (3 * u2 - 2 * u3) * CLIMB1.n; };
+      const xb = s <= 0 ? CLIMB1.x1 + 0.12 : Math.min(CLIMB1.x1 + 0.12, treadX(lastTreads(0.15)));
+      const yb = GY + Math.max(0, Math.min(CLIMB1.n, lastTreads(0.35))) * CLIMB1.rise;
       put(P, xb, zc, ry, s <= 0 ? GY : yb);
       const moving = o.moving !== false, wph = ph + Math.min(s, CLIMB1.n + 1) * d / 2;
       if (o.settle > 0.001 && o.rest) pose(P, 'Walking', wph, true, o.rest[0], Math.min(1, o.settle), o.rest[1]); else pose(P, 'Walking', wph, true);
@@ -742,8 +764,10 @@
     const STAIR1 = { mk: { s0: 7.0, z: -3.9 }, pho: { s0: 4.0, cad: 0.6, z: -3.55 }, eye: { s0: -2.5, cad: 0.6, wait: 0.6, z: -3.72 } };
     /* how many treads a climber has climbed at film time t: from `t0` at `cad` seconds a tread, starting with `s0` climbed,
        standing still through [p0, p1] (Marcus stops to look back down; those behind him wait), never past the landing */
+    /* (v35.0, docs/V35.0-MOTION-FIRST.md: he slows into his stop and gathers way out of it, each over 0.45 s; the whole body stood still, and set off again, inside one picture. The treads he has climbed by then and the moments are the same) */
+    const climbStood = (t, p, r = 0.45) => { const x = t - p + r / 2; return x <= 0 ? 0 : x >= r ? t - p : x * x / (2 * r); };   // how long he has stood by t, of a stand that begins at p
     function climbAt(t, t0, cad, s0, p0, p1, top) {
-      let tw = Math.max(0, t - t0); if (p1 > p0 && t > p0) tw -= Math.min(t, p1) - Math.max(p0, t0) > 0 ? Math.min(t, p1) - Math.max(p0, t0) : 0;
+      let tw = Math.max(0, t - t0); if (p1 > p0) tw -= climbStood(t, p0) - climbStood(t, p1);
       return Math.min(top != null ? top : CLIMB1.n, s0 + Math.max(0, tw) / cad);
     }
 
@@ -908,7 +932,7 @@
     const wristRing1 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wristMat1); wristRing1.renderOrder = 10; owned.push(wristRing1.geometry);
     /* THE KNOT'S GLOW (the room's red, in Spirit Vision): the play's; the films lay a dull red glow on the packet's knot
        while it is the subject */
-    const knotGlow1 = glow(0, -50, 0, 0.12, 0xff3020, 0, world, null);
+    const knotGlow1 = glow(0, -50, 0, 0.12, 0xff3020, 0, world, null); knotGlow1.m.depthTest = false;      // (v35.0: laid over the packet whole; tested against it the packet cut it in two along a curved edge, half of it pink and half grey: v25.5's own finding)
     /* THE AIR-CONDITIONER'S SMALL BLUE LIGHT over his bed (the plan's 9.4: "the air-conditioner's blue light") */
     const acLed1 = glow(HIS.aircon.x - 0.18, HIS.aircon.y - 0.1, HIS.aircon.z + 0.32, 0.035, 0x58a8ff, 0, hisG, null);
     /* THE TAXI'S LIGHTS (painted: v9.4): its headlamps and the kerbside indicator, carried with it */
@@ -987,7 +1011,7 @@
          side by the wall, clear of the plant; she opens the door and stands on its threshold, before its leaf, then steps
          back into her room to let them in; the lens at the stair's top looking through the lobby's opening. Nobody walks in
          under this shot (the lobby is 1.2 by 1.25 m, her slippers in its middle): the cut inside finds them in) */
-      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.28, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.6, z: -1.95 }, grace: { x: -2.35, z: -1.7, ry: -Math.PI / 2 } },
+      land:    { eye: [-3.62, EYE, -3.38], marcus: { x: -3.43, z: -2.3, ry: Math.PI / 2 }, pho: { x: -3.74, z: -1.95 }, grace: { x: -2.35, z: -1.7, ry: -Math.PI / 2 } },
       /* (Grace, R21 30 Nov: "The door opens clipping through Grace". Her door's leaf, 0.95 m on its hinge at (FRONT.x0 - 0.075,
          -2.85), swings 79 degrees into her room over 1.3 s; at -2.8, -2.3 she stood 0.57 m from the hinge, inside its sweep, and
          it went through her. Now she stands back on its latch side, 1.24 m from the hinge: her nearest side 1.04 m from it, 9 cm
@@ -996,7 +1020,7 @@
          tenth of a metre from it, the lens over his head), his teacher at the left, to his place by the windows */
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
       graceIn: { x: -2.05, z: -2.3, ry: Math.PI / 2 - 0.3 },             // just inside her door, a step back and aside from it (clear of its leaf), facing the room
-      graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.5, 0.3], [0.38, 0.42]],
+      graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.56, 0.36], [0.38, 0.42]],   // (v35.0: its corner 8 cm out, as she rounds it)
       marcusIn: [[-2.3, -1.95], [-2.24, -1.3], [-2.1, -0.62]]   // (R91: to his chair's new place, along the wall away from the door)
     };
     FILMS1.open = {
@@ -1018,7 +1042,7 @@
         taxiFrame1(t, T);
         /* HER PLACE AS IT STANDS: the street door shut until Marcus opens it; the tube on the stair, flickering twice; her door
            shut until she opens it; her shutters as the play keeps them; the cloth laid by his teacher inside */
-        WORLD.streetDoor(smo(c01((t - T.turn - 0.25) / 0.7)) * (1 - smo(c01((t - T.stair - 3.5) / 1.2))));   // (shut behind him once he is two treads up)
+        WORLD.streetDoor((t < T.stair ? smo(c01((t - T.turn - MKTURN1.opens) / 0.7)) : 1) * (1 - smo(c01((t - T.stair - 3.5) / 1.2))));   // (shut behind him once he is two treads up; v35.0: wide open from the cut to the stair on)
         { const d = t - T.tube; WORLD.stairTube(d > 0 && d < 0.9 ? (d < 0.12 || (d > 0.3 && d < 0.42) ? 0.08 : 1) : 1); }
         WORLD.herDoor(t < T.lock + 0.15 ? 0 : t < T.inn ? 0.86 * smo(c01((t - T.lock - 0.15) / 1.3)) : 0);
         WORLD.cloth(t < T.inn ? 0 : smo(c01((t - T.cloth + 0.3) / 1.4)));
@@ -1030,9 +1054,12 @@
         openMarcus1(t, T); openPho1(t, T); openGrace1(t, T);
         /* THE LENS */
         f1Track(t, openKeys1(T));
+        /* (v35.0: on a phone, whose picture holds one of them at a time, his look stays on his teacher until he has turned his face to Marcus, and goes to Marcus after it, in nine tenths of a second) */
+        if (isNarrow()) f1LookOver(t, T.mk1 - 0.8, T.mk1 + 0.1, T.ph1 - 0.2, () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.5, OPEN1.meet.z], 1.5), [OPEN1.eyeAt[0], GY + EYE, OPEN1.eyeAt[1]]);
         /* (his steps on the five-foot way and the stair carry a small bob of the eye; kneeling eases it down) */
-        if (t > T.out && t < T.mk1 - 0.2) yaw.position.y += -0.016 * Math.abs(Math.sin((t - T.out) * Math.PI / 0.55)) * smo(c01((t - T.out - 0.6) / 0.4));
-        if (t > T.inn && t < T.kneel) yaw.position.y += -0.014 * Math.abs(Math.sin((t - T.inn) * Math.PI / 0.55));
+        /* (v35.0: f1Bob: the bottom of a step is round, and the bob goes as his walk ends; it was cut off between two pictures) */
+        if (t > T.out && t < T.mk1) yaw.position.y += -0.016 * f1Bob((t - T.out) / 0.55) * f1Env(t, T.out + 0.6, T.mk1 - 0.05, 0.4, 0.55);
+        if (t > T.inn && t < T.kneel) yaw.position.y += -0.014 * f1Bob((t - T.inn) / 0.55) * (1 - smo(c01((t - T.kneel + 0.7) / 0.7)));
         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
@@ -1100,7 +1127,9 @@
        body 168 degrees by chasing its heading a share a frame: done in a few frames. NOW he turns on the spot from `lead` s
        before the walk to `walk` s after its old start, a smooth function of the film's clock, his head going to the door
        first and staying on it; he steps off facing the stair (the cut to the stair stays where it was)) */
-    const MKTURN1 = { lead: 0.45, walk: 0.55, look: 0.8 };
+    /* (v35.0: he begins it 0.25 s sooner, as "Show us the way." ends: 168 degrees in a second went by at 253 degrees a second; and as he comes round to the door his left hand goes out to its handle, from his own talking take, before it opens: it
+       opened by itself behind a man with his arms at his sides) */
+    const MKTURN1 = { lead: 0.7, round: 0.55, walk: 0.72, look: 0.8, opens: 0.38 };
     const MKDOOR1 = [1.15, GY + 1.3, -3.7];
     function openMarcus1(t, T) {
       const P = cast.marcus; if (!P || !P.ready) return;
@@ -1115,10 +1144,14 @@
         } else if (t < T.turn + MKTURN1.walk) {
           /* (to meet them, under the five-foot way, turned to his teacher and a little toward him, so his face is seen) */
           const mRy = faceTo(OPEN1.meet.x, OPEN1.meet.z, OPEN1.phoAt.x + 0.3, OPEN1.phoAt.z + 0.1);
-          const walked = f1Walk(P, t, T.mk1 - 1.4, [[st.x, st.z], [OPEN1.meet.x, OPEN1.meet.z]], 0.9, MK_REST1, mRy, { y: GY, ry0: P.group.rotation.y });
+          const toMeet = [[st.x, st.z], [OPEN1.meet.x, OPEN1.meet.z]], met = T.mk1 - 1.4 + f1WalkSecs(toMeet, 0.9), away = f1PathHead(OPEN1.stairIn, 0);
+          const walked = f1Walk(P, t, T.mk1 - 1.4, toMeet, 0.9, MK_REST1, mRy, { y: GY, ry0: faceTo(st.x, st.z, 4.4, 2.0) });
           /* (R102: his about-turn to the stair door a smooth function of the film's clock, MKTURN1) */
-          if (!walked && t > T.mk1 - 0.3) { put(P, OPEN1.meet.x, OPEN1.meet.z, f1Turn(t, T.turn - MKTURN1.lead, T.turn + MKTURN1.walk, mRy, f1PathHead(OPEN1.stairIn, 0)), GY);
-            f1Speak(P, t, MK_REST1, [[T.mk1, SECS.mk51o1, 'Stand_and_Chat', 0.55]]); }
+          /* (v35.0: at the end of his walk he goes on round to them over 0.75 s; he was set facing them in one picture, 35 degrees) */
+          if (!walked && t > T.mk1 - 0.3) { const g0 = T.turn - MKTURN1.lead, g1 = T.turn + MKTURN1.round;
+            put(P, OPEN1.meet.x, OPEN1.meet.z, t < g0 ? f1Turn(t, met, met + 0.75, f1PathHead(toMeet, 9), mRy) : f1Turn(t, g0, g1, mRy, away), GY);
+            if (t < g0) f1Speak(P, t, MK_REST1, [[T.mk1, SECS.mk51o1, 'Stand_and_Chat', 0.55]]);
+            else pose(P, MK_REST1[0], restTime1(MK_REST1, t), true, 'Stand_and_Chat', 0.55 * f1Env(t, T.turn + 0.02, T.turn + MKTURN1.walk, 0.32, 0.26), Math.max(0, t - T.turn + 0.64)); }
           /* his look: to his teacher as he speaks and as his teacher answers, then, as he turns, to the stair door, leading his
              body round (R102: the glance up toward her flat that came between was dropped: in the same second as the door it
              swung his head three ways at once) */
@@ -1139,7 +1172,7 @@
            at the stop he turns on his tread toward the flight's middle, a third of a right angle, and his head goes on over
            his left shoulder, down to the door: his face to the lens below) */
         const s = climbAt(t, T.stair, 0.5, STAIR1.mk.s0, T.tube, T.tube + 1.4, CLIMB1.n + 1);
-        const back = f1Env(t, T.tube + 0.1, T.tube + 1.5, 0.35, 0.4);
+        const back = f1Env(t, T.tube + 0.02, T.tube + 1.75, 0.8, 0.85);   // (v35.0: his head went from the back of it to over his shoulder in a fifth of a second, and back)
         /* (at the top: the closing step onto the landing's tread, then his rest, his look going along the landing to her door) */
         const tTop = T.stair + (CLIMB1.n + 1 - STAIR1.mk.s0) * 0.5 + 1.4, settle = smo(c01((t - tTop) / 0.7));
         climbPose(P, s, { z: STAIR1.mk.z, ry: -Math.PI / 2 + 0.6 * back, settle, rest: [MK_REST1[0], restTime1(MK_REST1, Math.max(0, t - tTop))] });
@@ -1184,7 +1217,7 @@
       }
       /* INSIDE: to the rattan chair by the door, and seated (the play's station) before the lens can see that corner, in the
          glass or out of it (the glass is down while he walks: above) */
-      if (t < T.inn + 2.6) { f1Walk(P, t, T.inn - 0.6, OPEN1.marcusIn, 0.9, MK_REST1, HER.rattan.ry, {}); return; }
+      /* (v35.0: in his chair from the cut: his way to it, OPEN1.marcusIn, went through the chair and he was set down in it in one picture, behind the lens and with the glass still down: no picture ever held it) */
       const st = STATION.room.marcus; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0);
       /* (build 9: seated in his rest as the play has it, Meshy's own, at its own pace; it was a slice of his seated talk, both
          hands raised mid-gesture) */
@@ -1209,12 +1242,13 @@
         if (t < T.ph1 + SECS.ph51o1 + 0.2) {
           /* (out of the taxi 1.6 s before the cut, so the cut finds him walking ahead of the lens, 1.1 m off and going; at his
              stand he turns to Marcus) */
-          const pa = OPEN1.phoAt, pEnd = OPEN1.phoOut[OPEN1.phoOut.length - 1];
-          f1Walk(P, t, T.out - 1.6, OPEN1.phoOut, 0.95, phoRest1(t), faceTo(pa.x, pa.z, OPEN1.meet.x, OPEN1.meet.z), { y: (x) => streetY1(x) });
-          const g = P.group.position;
-          if (Math.hypot(g.x - pEnd[0], g.z - pEnd[1]) < 0.02) f1Speak(P, t, phoRest1(t), [[T.ph1, SECS.ph51o1]]);
-          f1Gaze(P, t, [[T.out - 1.6, [2.4, GY + 1.6, -1.9]], [T.mk1 - 0.6, () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.6, OPEN1.meet.z], 1.58), 0.8], [T.turn, [1.15, GY + 1.4, -3.72], 0.8]], 0.7, 0.6, 0.02);
-        } else f1Walk(P, t, T.ph1 + SECS.ph51o1 + 0.2, OPEN1.phoIn, 0.9, phoRest1(t), -Math.PI / 2, { y: GY, ry0: P.group.rotation.y });
+          const pa = OPEN1.phoAt;
+          const walks = f1Walk(P, t, T.out - 1.6, OPEN1.phoOut, 0.95, phoRest1(t), faceTo(pa.x, pa.z, OPEN1.meet.x, OPEN1.meet.z), { y: (x) => streetY1(x) });
+          /* (v35.0: he rests once his walk is over: 2 cm before its end he was put into his rest at once, his legs still apart, 20 cm in one picture; and his hands are down again as he sets off, where his talk was cut off by his first step, 14 cm) */
+          if (!walks) f1Speak(P, t, phoRest1(t), [[T.ph1, SECS.ph51o1 - 0.2]]);
+        } else f1Walk(P, t, T.ph1 + SECS.ph51o1 + 0.2, OPEN1.phoIn, 0.9, phoRest1(t), -Math.PI / 2, { y: GY, ry0: faceTo(OPEN1.phoAt.x, OPEN1.phoAt.z, OPEN1.meet.x, OPEN1.meet.z) });
+        /* (v35.0: his look stays on the stair door as he sets off: it was let go with his first step and his head jumped) */
+        f1Gaze(P, t, [[T.out - 1.6, [2.4, GY + 1.6, -1.9]], [T.mk1 - 0.6, () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.6, OPEN1.meet.z], 1.58), 0.8], [T.turn, [1.15, GY + 1.4, -3.72], 0.8]], 0.7, 0.6, 0.02);
       } else if (t < T.land) {
         /* (he stops 0.4 s after Marcus, on a whole tread: at 0.6 s a tread from four, the thirteenth, both feet down; a stop
            between treads held one foot in the air) */
@@ -1256,7 +1290,7 @@
       const P = cast.pho; f1Show(P, true); if (!P || !P.ready) return;
       const st = STATION.room.pho; put(P, st.x, st.z, st.ry, (P.home && P.home.y) || 0.12);
       pose(P, 'Sit_to_Stand_Transition_M', 0.02 + 0.01 * Math.sin(t * 0.9), false);
-      const k = f1Env(t, T.inn - 0.4, T.cloth + 1.5, 0.3, 0.6);
+      const k = f1Env(t, T.inn - 0.4, T.cloth + 1.8, 0.3, 1.2);   // (v35.0: his hands leave the cloth over 1.2 s: over 0.6 the left one jumped)
       if (k > 0.001) { const u = smo(c01((t - T.cloth + 0.3) / 1.4)), tz = lp(HER.table.z + 0.05, HER.table.z - 0.2, u);
         for (const [sd, dx] of [['L', 0.3], ['R', -0.3]]) handTo(P, sd, [st.x + dx * (0.75 + 0.35 * u), CLOTH_Y + 0.03, tz], [0, -0.25, -1], [0, -1, 0], k, { out: 0.22, down: 0.25 }); }   // (palms down, smoothing it: R17, they were turned up)
     }
@@ -1385,6 +1419,8 @@
         return (f(t - 0.3) + f(t) + f(t + 0.3)) / 3; };
       const highEye = (t) => { const s = phoClimbS(t); return [Math.min(0.85, treadX(s) + 1.05), treadY(s) + 2.75, -3.78]; };
       const highAt = (t) => { const s = phoClimbS(t); return [treadX(s) - 1.0, treadY(s) + 1.25, -3.68]; };
+      const landLook = (h) => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, h, OPEN1.land.grace.z], h); return [g[0] - 0.145, g[1], g[2] + 0.107]; };
+      const stairEye = (t) => { const e = highEye(t); if (isNarrow()) return e; const a = highAt(t), d = [a[0] - e[0], a[1] + 0.45 - e[1], a[2] - e[2]], k = 0.3 / Math.hypot(d[0], d[1], d[2]); return e.map((q, j) => q - d[j] * k); };
       return [
         /* THE CRANE (2 to 15.5 s): from 7 m up and over the road, the row's roofline against the deep blue and her lit windows
            in the lower half, down and in under the five-foot way's ceiling to Marcus by the stair door, seen from up the
@@ -1403,9 +1439,10 @@
         /* (his eye rising from the taxi's seat on the road, onto the drain's grating, onto the five-foot way's edge: the
            heights are the ground's own, GY - 0.15 the road and GY - 0.03 the grating; it looks after his teacher walking
            ahead, then at Marcus; the lens stays 0.9 m and more from every head) */
-        { t: T.out, name: 'out', eye: [OPEN1.eyeOut[0][0], GY - 0.15 + 1.2, OPEN1.eyeOut[0][1]], at: [2.5, GY + 1.5, -1.38], fp: 60, fd: 52, cut: true },
-        { t: T.out + 0.75, name: 'out', eye: [OPEN1.eyeOut[1][0], GY - 0.03 + EYE - 0.02, OPEN1.eyeOut[1][1]], at: [2.2, GY + 1.52, -1.62], fp: 60, fd: 52 },
-        { t: T.mk1 - 0.1, name: 'meet', eye: [OPEN1.eyeAt[0], GY + EYE, OPEN1.eyeAt[1]], at: () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.5, OPEN1.meet.z], 1.5), fp: 60, fd: 52 },
+        /* (v35.0: one movement, out of the taxi, onto the five-foot way and round to Marcus: it stood still between its two halves, and the second turned 44 degrees in 0.65 s) */
+        { t: T.out, name: 'out', eye: [OPEN1.eyeOut[0][0], GY - 0.15 + 1.2, OPEN1.eyeOut[0][1]], at: [2.5, GY + 1.5, -1.38], fp: 60, fd: 52, cut: true, flow: true, turn: true },
+        { t: T.out + 0.7, name: 'out', eye: [OPEN1.eyeOut[1][0], GY - 0.03 + EYE - 0.02, OPEN1.eyeOut[1][1]], at: [2.2, GY + 1.5, -1.8], atP: [2.2, GY + 1.52, -1.62], fp: 60, fd: 52, flow: true, turn: true },
+        { t: T.mk1 + 0.15, name: 'meet', eye: [OPEN1.eyeAt[0], GY + EYE, OPEN1.eyeAt[1]], at: () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.5, OPEN1.meet.z], 1.5), atP: [2.1, GY + 1.52, -1.52], fp: 60, fd: 52, flow: true, turn: true, stop: true },
         { t: T.ph1 - 0.2, name: 'meet', eye: [OPEN1.eyeAt[0], GY + EYE, OPEN1.eyeAt[1]], at: () => f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.5, OPEN1.meet.z], 1.5), fp: 60, fd: 52 },
         { t: T.look + 0.3, name: 'up', eye: [OPEN1.eyeAt[0] - 0.02, GY + EYE, OPEN1.eyeAt[1] - 0.03], at: () => { const h = f1Head(cast.marcus, [OPEN1.meet.x, GY + 1.5, OPEN1.meet.z], 1.5); return [h[0], h[1] + 0.3, h[2]]; }, fp: 60, fd: 52 },
         { t: T.turn + 0.2, name: 'door', eye: [OPEN1.eyeAt[0] - 0.05, GY + EYE, OPEN1.eyeAt[1] - 0.08], at: [1.15, GY + 1.45, -3.72], fp: 60, fd: 52 },
@@ -1420,20 +1457,25 @@
            from its old aim the hold needed 74.7 to 75.2 degrees, past its 74, so it held nothing and the top of Marcus's crown
            stood under the top bar at 30.5 to 31.2 s (holdband: his skin to 0.88 of the half-height); tilted, his crown is
            inside the bar and Grandmaster Pho's head, low in the picture, still well clear of the bottom one) */
-        { t: T.stair, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, cut: true,
-          hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
-        { t: T.land - 0.05, name: 'stair', eye: () => highEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; }, atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 5), fp: 64, fd: 56, ease: 'lin',
-          hold: () => { const m = f1Head(cast.marcus, null, 1.62), q = f1Head(phoStand, null, 1.58); return [m && [m[0], m[1], m[2], 0.16], q && [q[0], q[1], q[2], 0.16]]; }, back: 0.3, fmax: 74 },
+        /* (v35.0: ONE LENS AND ONE DISTANCE FOR THE WHOLE CLIMB. Solved again every frame for two men who climb, the hold drew back and came in, widened and closed, as they went (a phone's eye 0.3 m and back four times, 0.8 m a second changed in one picture), and in its first tenth of a second it
+           asked for 75.6 degrees, past its 74, gave up and then took the whole of it at once: 56 to 74 in one picture. What it settled on for nearly all of the shot is what it is given now: 0.3 m further back and 62.5 degrees on a desk, the plain place and 64 to 69 on a phone; both heads inside the bars from the first half second to the landing) */
+        /* (a phone's picture is as high as it is narrow: it begins wider and lower, his teacher whole at the foot of the stair, draws in, and from 27 to 30.6 s opens again by five degrees, evenly, and looks two degrees higher: Marcus's head keeps its room over the last steps) */
+        ...[[T.stair, 68.5], [T.stair + 1.6, 64], [T.stair + 3.4, 64], [T.stair + 7.0, 69], [T.land - 0.05, 69]].map(([t0, fp], i) => ({ t: t0, name: 'stair', eye: () => stairEye(F1.t), at: () => { const a = highAt(F1.t); return [a[0], a[1] + 0.45, a[2]]; },
+          atP: () => f1Tilt(highEye(F1.t), highAt(F1.t), 3 + 2 * smo(c01((F1.t - T.stair) / 1.4)) + 2 * smo(c01((F1.t - T.stair - 3.4) / 3.2)) * (1 - smo(c01((F1.t - T.land + 2.2) / 1.6)))), fp, fd: 62.5, cut: !i, flow: true })),
         /* THE LANDING: at the top of the stair, level with her; her door, Marcus's knock; Grace, her head, both hands and the
            door's edge held */
-        { t: T.land, name: 'land', eye: OPEN1.land.eye, at: [-2.95, 1.38, -2.12], fp: 52, fd: 44, cut: true },
+        /* (v35.0: his arm goes to her door as he calls, and stops at its face: it went 15 cm into it, so he stands that much further back, his teacher behind him. The lens stands a step further back, so his arm is in the picture as it goes to
+           the door, and stays on him until the door begins to open, and only then goes to it: it was sliding off his face all through his line, and on a phone he spoke it half out of the picture) */
+        { t: T.land, name: 'land', eye: isNarrow() ? [OPEN1.land.eye[0], EYE, OPEN1.land.eye[2] - 0.32] : [OPEN1.land.eye[0], EYE - 0.12, OPEN1.land.eye[2] - 0.12], at: [-3.084, 1.24, -2.174], atP: [-3.2, 1.42, -2.332], fp: 60, fd: 53, cut: true },
+        { t: T.lock + 0.15, name: 'land', eye: isNarrow() ? [OPEN1.land.eye[0] + 0.02, EYE, OPEN1.land.eye[2] - 0.28] : [OPEN1.land.eye[0] + 0.02, EYE - 0.12, OPEN1.land.eye[2] - 0.1], at: [-3.084, 1.24, -2.174], atP: [-3.2, 1.42, -2.332], fp: 58.5, fd: 52 },
+        /* (v35.0: on a desk the look rests a hand's breadth to the men's side of her, so his teacher stays in the picture with her as he did) */
         /* (her stand-in place before she is drawn is where she stands, on her floor: 27 Nov, measured, the old stand-in 0.5 m
            off and 1.4 m up swung the look 13 degrees in a tenth of a second as she came into the light) */
-        { t: T.gr1 - 0.3, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.32, OPEN1.land.grace.z], 1.32), fp: 52, fd: 44,
+        { t: T.gr1 - 0.3, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => landLook(1.32), atP: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.32, OPEN1.land.grace.z], 1.32), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3], [FRONT.x0, 1.2, HER.door.z + 0.45, 0.05]]; }, back: 0.25, fmax: 64 },
         /* (R21, 30 Nov: his teacher no longer thanks her, so the look stays on her until the cut inside; she stands where the
            door's swing left her, and looks past them down the stairs) */
-        { t: T.ph2 - 0.45, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.3, OPEN1.land.grace.z], 1.3), fp: 52, fd: 44,
+        { t: T.ph2 - 0.45, name: 'grace', eye: [OPEN1.land.eye[0] + 0.05, EYE, OPEN1.land.eye[2] + 0.04], at: () => landLook(1.3), atP: () => f1Head(cast.grace, [OPEN1.land.grace.x, 1.3, OPEN1.land.grace.z], 1.3), fp: 52, fd: 44,
           hold: () => { const g = f1Head(cast.grace, [OPEN1.land.grace.x, 0, OPEN1.land.grace.z], 0); return [[g[0], g[1] + 1.58, g[2], 0.14], [g[0], g[1] + 0.85, g[2], 0.3]]; }, back: 0.25, fmax: 64 },
         /* INSIDE (cut in the black of the doorway): along her room's north side, his teacher at the left spreading his cloth;
            he kneels at his place; his look goes to the black glass by the shutter's edge; the lens narrows on it */
@@ -1455,6 +1497,20 @@
        and hold it before him, the water catching the candlelight; the wax: three drops, the ripples, the chant begins; into
        the breaking's brief, the lens looking down into the bowl in his hands */
     const KEEP1 = { mkStand: { x: 0.12, z: -1.12, ry: 0.12 } };   // behind the sofa at her right shoulder (27 Nov, limbclip: at z -1.02 his left hand went 25 cm into the sofa's back as he talked)
+    /* THE PACKET CAN BE SEEN (v35.0, R240). In the one shot that shows it, from over the plate, the candle's light lay twice on a white cloth already as bright as a cloth can be drawn: a third of a phone's picture was plain white, the plate had no rim and the thing the chapter turns on no edge. For that shot
+       alone, from its cut to the next, the lens is stopped down as a camera's is before a flame: the cloth, the plate, the candles and the packet take less of the room's light (each its own paint, taken down and given back), and the flame's own halo is held; the candle's warmth is then what is seen on
+       them. No light is touched, nothing else in the room, no other shot */
+    const KDIM = { cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75 };
+    let kdimL = null, kdimOn = false;
+    function keepDim1(on) {
+      if (on === kdimOn) return; kdimOn = on;
+      if (on) { kdimL = []; const got = new Set(), take = (g, k) => { if (g) g.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m && m.color && !m.isShaderMaterial && !got.has(m)) { got.add(m); kdimL.push([m.color, m.color.clone(), k]); } }); };
+        take(things.keepsake, KDIM.packet); take(things.plate, KDIM.plate); take(things.candle1, KDIM.candle); take(things.candle2, KDIM.candle); take(clothG, KDIM.cloth);
+        for (const n of ['candle1', 'candle2']) for (const [w, k] of [['Glow', KDIM.glow], ['Pool', KDIM.pool]]) { const p = pools.find(q => q === things[n + w] || q.q === things[n + w] || (things[n + w] && q.q === things[n + w].q)); if (p) kdimL.push([p, p.o0, k]); }
+        for (const [a, b, k] of kdimL) if (a.isColor) a.copy(b).multiplyScalar(k); else a.o0 = b * k; }
+      else if (kdimL) { for (const [a, b] of kdimL) if (a.isColor) a.copy(b); else a.o0 = b; kdimL = null; }
+      WORLD.candleLit('candle1', F1.film === 'keepsake' ? true : null);        // (the halo and the pool laid again at their strength of now)
+    }
     FILMS1.keepsake = {
       begin(api, s) { F1.s = s; F1.lit = ''; F1.film = 'keepsake'; F1.api = api; F1.hands = false;
         if (api && api.handsRoot) api.handsRoot.visible = false;
@@ -1463,7 +1519,7 @@
         const T = KS51, api = F1.api; F1.t = t;
         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
         f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
-        WORLD.cloth(1); WORLD.candleLit('candle1', true);
+        WORLD.cloth(1); WORLD.candleLit('candle1', true); keepDim1(t >= T.place - 0.1 && t < T.turn);
         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
            with them (kit.hold, the left hand under it; the engine's `bowl` pose); its water catching the candle */
@@ -1472,7 +1528,7 @@
         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
         f1Levels();
       },
-      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
+      end() { keepDim1(false); f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; waxMat1.opacity = 0; f1LeanBack(cast.pho); f1LeanBack(cast.grace); f1LeanBack(cast.marcus); F1.api = null; }
     };
     function keepPho1(t, T) {
@@ -1559,7 +1615,8 @@
          breaking's own station since 1187810, clears it, and he leans further over to her shoulder) */
       /* (R35: Meshy's stand at its own pace (it was slowed to three tenths here), and no hand on her shoulder: no lean, no arm laid;
          build 9: his plain Idle, where Idle_3 held both arms out behind her, palms forward, fingers spread) */
-      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.93, M.ry, 0); pose(P, 'Idle', restTime1(MK_REST1, t), true);   // (build 9: Meshy's plain Idle, its calm stretch)
+      const M = KEEP1.mkStand; put(P, M.x + 0.02, -0.97, M.ry, 0); pose(P, 'Idle', restTime1(MK_REST1, t), true);   // (v35.0: 4 cm back: his thighs were 2.5 cm in the sofa's back)
+        // (build 9: Meshy's plain Idle, its calm stretch)
       const on = 0;
       /* (her shoulder is 0.7 m from his across the sofa's back: he leans over it to lay his hand there, as a person does;
          photographed 27 Nov, leaning 0.28 rad his left hand stopped short of her shoulder, over her bowed head) */
@@ -1731,10 +1788,9 @@
            kneels: aimed at her he stands past any lens up to fmax, and aimed between them (tried) he came half into the edge;
            so the shot stays a clean single of her, his teacher out of the picture, as it has always drawn (the hold says so
            once in the console) */
-        { t: 0, name: 'ask', eye, at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
-          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
-        { t: T.bag - 0.6, name: 'ask', eye: [eye[0] - 0.08, eye[1], eye[2] - 0.05], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44, hold: () => { const g = graceFace(); return [[phoFace()[0], phoFace()[1] + 0.08, phoFace()[2], 0.12], [g[0], g[1] + 0.04, g[2], 0.13]]; }, back: 0.45, fmax: 60,
-          holdP: () => { const g = graceFace(); return [[g[0], g[1] + 0.04, g[2], 0.16]]; } },
+        /* (v35.0: the same picture, asked for as it is drawn: on a desk his eye 0.45 m back from where he kneels, which is as far as the hold ever took it; it is not asked any more for what no lens there can give) */
+        { t: 0, name: 'ask', eye: isNarrow() ? eye : [eye[0] + 0.194, eye[1] + 0.056, eye[2] + 0.402], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.18, g[2] + 0.12]; }, fp: 48, fd: 46 },
+        { t: T.bag - 0.6, name: 'ask', eye: isNarrow() ? [eye[0] - 0.08, eye[1], eye[2] - 0.05] : [eye[0] + 0.105, eye[1] + 0.062, eye[2] + 0.356], at: () => { const g = graceFace(); return [g[0] + 0.05, g[1] - 0.2, g[2] + 0.12]; }, fp: 46, fd: 44 },
         /* (R65, 1 Dec 2026: no shot of her at her bag. The picture stays on her as he asks and her zip is heard, and cuts to
            the packet on the plate as the zip ends) */
         /* INSERT from above: the small white plate at the cloth's far corner, the packet and its red knot */
@@ -1886,7 +1942,7 @@
       /* (he stands behind the sofa from the cut to the two of them, T.c3 - 0.3: 27 Nov, the rows: risen 0.5 s before it he
          was seen to jump at the edge of the insert from above, 26 to 42 px tall) */
       if (P.acts.kneelhold && tau < T.c3 - 0.3) { put(P, M.x, M.z, faceTo(M.x, M.z, M.to[0], M.to[1]), 0); pose(P, 'kneelhold', 1.4 + 0.25 * Math.sin(tau * 0.6), false); }
-      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, MK_REST1, [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.55]]); }
+      else { const K = KEEP1.mkStand; put(P, K.x, K.z, K.ry, 0); f1Speak(P, tau, MK_REST1, [[T.m1, SECS.mk51c1, 'Stand_and_Chat', 0.26]]); }   // (v35.0: his hand moves half as far: it went into the sofa's back)
       f1Gaze(P, tau, [[0, () => f1Head(cast.grace, [0.42, 1.02, -0.32], GRACE_HEAD_SEATED)], [T.c3 - 0.2, () => f1Head(cast.pho, [0.5, 1.0, 1.87], 0.95), 0.8]], 0.8, 0.75, 0.04);
     }
     /* (R94: the packet's cloth darkened as if scorched as it smokes, by the story's clock; every colour kept and given back) */
@@ -2103,7 +2159,7 @@
        phone's picture is under it), and changed inside that shot the packet turned white in view. Until its file lands, the
        red-corded one stays. The film's end gives the play its red-corded packet back, as it was (v24.12) */
     const WRAP1 = { cut: 0.3 };   // (seconds before T.c3: the cut to the two of them)
-    PROPS1.wrapped = stand('w51wrapped', 0, -50, 0, 0, { parent: world }); PROPS1.wrapped.visible = false;
+    PROPS1.wrapped = stand('w51wrapped', 0, -50, 0, 0, { parent: world }); PROPS1.wrapped.visible = false; things.packetWhite = PROPS1.wrapped;
     /* the bowl in his teacher's right hand through the pour: a copy of it (the play's own, things.holyBowl, keeps its place
        on the cloth and its glint: PLAY.md 4), painted as the play paints it, hung from his palm by its near rim, turned about
        that rim to pour toward the bottle, then eased onto the play's bowl's own place and turn, where the play's is shown
@@ -2384,9 +2440,12 @@
         clockMat1.opacity = 1; clockSet1(t < T.open ? (t < T.clock - 6 ? '11:52' : '11:58') : '3:00');
         homeHands1(t, T, api); homeKeyDish1(t, T); homeShower1(t, T);
         f1Track(t, homeKeys1(T));
+        /* (v35.0: down his lit corridor until his door is two steps away, then to the reader beside it in one look over 1.6 s, and it stays there as he comes up to it: he looked at his window until he stood at his door and went round 100 degrees in 0.8 s) */
+        f1LookOver(t, 4.05, 5.65, 5.7, [HIS.door.x + 0.42, 1.12, LIV.z0], [HIS.door.x + 0.22, EYE, -3.25]);
         /* his walk's small bob down the corridor and across his flat */
-        const walking = (t > 0.3 && t < 5.2) || (t > T.walkIn + 0.1 && t < T.altar - 0.25) || (t > T.table0 && t < T.phone - 0.1);
-        if (walking) yaw.position.y += -0.015 * Math.abs(Math.sin(t * Math.PI / 0.55));
+        /* (v35.0: it comes and goes with each walk; it was switched on and off between two pictures, 5 to 15 mm) */
+        const walking = f1Env(t, 0, 5.4, 0.8, 0.9) + f1Env(t, T.walkIn, T.altar - 0.1, 0.8, 0.9) + (t >= T.table0 ? 1 - smo(c01((t - T.phone + 0.5) / 0.5)) : 0);
+        if (walking > 0) yaw.position.y += -0.015 * f1Bob(t / 0.55) * walking;
         /* HIS EYES CLOSING (never to full black: the lids' warm glow) and opening on 3:00: the picture narrowed to a sliver
            from top and bottom, and dimmed (the engine's pressure seam is not this; this is the film's own fade in a warm
            near-black) */
@@ -2492,16 +2551,17 @@
       return [
         /* the corridor: his eyes at a walk toward the window at its end, the city in it; turning left to his door as he
            comes to it, to the keycard's reader beside it */
-        { t: 0, name: 'corr', eye: [c0[0], EYE, c0[1]], at: [CORR.x0, 1.45, c0[1] + 0.1], fp: 60, fd: 52, flow: true },
-        { t: 1.6, name: 'corr', eye: [HX + 0.05, EYE, -3.42], at: [CORR.x0, 1.45, -3.32], fp: 60, fd: 52, flow: true },
-        { t: 3.2, name: 'corr', eye: [HX - 1.6, EYE, -3.36], at: [CORR.x0, 1.43, -3.26], fp: 60, fd: 52, flow: true },
-        { t: 4.6, name: 'corr', eye: [HX - 3.0, EYE, -3.3], at: [HIS.door.x, 1.45, LIV.z0], fp: 60, fd: 52, flow: true },
-        { t: 5.6, name: 'door', eye: [HIS.door.x + 0.22, EYE, -3.25], at: reader, fp: 60, fd: 52, flow: true, stop: true },
-        { t: T.card + 0.3, name: 'door', eye: [HIS.door.x + 0.22, EYE, -3.25], at: reader, fp: 60, fd: 52 },
+        { t: 0, name: 'corr', eye: [c0[0], EYE, c0[1]], at: [CORR.x0, 1.45, c0[1] + 0.1], fp: 60, fd: 52, flow: true, turn: true },
+        { t: 1.6, name: 'corr', eye: [HX + 0.05, EYE, -3.42], at: [CORR.x0, 1.45, -3.32], fp: 60, fd: 52, flow: true, turn: true },
+        { t: 3.2, name: 'corr', eye: [HX - 1.6, EYE, -3.36], at: [CORR.x0, 1.43, -3.26], fp: 60, fd: 52, flow: true, turn: true },
+        { t: 4.6, name: 'corr', eye: [HX - 3.0, EYE, -3.3], at: [CORR.x0, 1.43, -3.24], fp: 60, fd: 52, flow: true, turn: true },
+        { t: 5.69, name: 'corr', eye: [HIS.door.x + 0.22, EYE, -3.25], at: [CORR.x0, 1.43, -3.24], fp: 60, fd: 52, flow: true, turn: true, stop: true },
+        { t: 5.7, name: 'door', eye: [HIS.door.x + 0.22, EYE, -3.25], at: reader, fp: 60, fd: 52, flow: true, turn: true, stop: true },
+        { t: T.card + 0.3, name: 'door', eye: [HIS.door.x + 0.22, EYE, -3.25], at: reader, fp: 60, fd: 52, flow: true, turn: true, stop: true },
         /* the door opens on his dark flat, the city glowing through the glass across the room */
-        { t: T.door + 0.6, name: 'door', eye: [HIS.door.x + 0.15, EYE, -3.2], at: [HIS.door.x + 0.6, 1.3, LIV.z1], fp: 60, fd: 52 },
+        { t: T.door + 0.6, name: 'door', eye: [HIS.door.x + 0.15, EYE, -3.2], at: [HIS.door.x + 0.6, 1.3, LIV.z1], fp: 60, fd: 52, flow: true, turn: true, stop: true },
         /* in, at a walk, and to his altar on the left wall (the turn to it laid along the last metre and a half) */
-        { t: T.walkIn, name: 'in', eye: [HIS.door.x + 0.15, EYE, -3.2], at: [HIS.door.x + 0.6, 1.3, LIV.z1], fp: 60, fd: 52, flow: true },
+        { t: T.walkIn, name: 'in', eye: [HIS.door.x + 0.15, EYE, -3.2], at: [HIS.door.x + 0.6, 1.3, LIV.z1], fp: 60, fd: 52, flow: true, stop: true },
         { t: T.walkIn + 1.4, name: 'in', eye: [HIS.door.x + 0.13, EYE, LIV.z0 + 0.65], at: [HIS.door.x - 0.1, 1.3, 1.6], fp: 58, fd: 50, flow: true },
         { t: T.walkIn + 2.5, name: 'in', eye: [HIS.door.x + 0.2, EYE, -0.6], at: [HIS.altar.x - 0.1, 1.2, 0.45], fp: 54, fd: 46, flow: true },
         { t: T.altar, name: 'altar', eye: altarEye, at: [HIS.altar.x + 0.1, HIS.altar.top + 0.15, HIS.altar.z - 0.05], fp: 50, fd: 42, flow: true, stop: true },
@@ -2517,8 +2577,9 @@
            up into the rain head, the water coming down at him; his head bowing (71 degrees a second at most) to the back wall's
            tiles and the drain, the water falling past his face; the water off; then the bed's edge, looking out at the city */
         { t: T.bed, name: 'shower', eye: shA, at: shUp, fp: 66, fd: 58, cut: true },
-        { t: T.bed + 1.9, name: 'shower', eye: shA2, at: shUp2, fp: 66, fd: 58 },
-        { t: T.bed + 3.3, name: 'shower', eye: shB, at: shDn, fp: 64, fd: 56, flow: true },
+        /* (v35.0: his head bows by its angle, over 1.6 s: along the line from the rain head to the floor, close past his eye, most of it went by at 155 degrees a second) */
+        { t: T.bed + 1.8, name: 'shower', eye: shA2, at: shUp2, fp: 66, fd: 58, flow: true, turn: true, stop: true },
+        { t: T.bed + 3.4, name: 'shower', eye: shB, at: shDn, fp: 64, fd: 56, flow: true, turn: true, stop: true },
         { t: T.sit - 0.05, name: 'shower', eye: shB2, at: shDn2, fp: 64, fd: 56 },
         { t: T.sit, name: 'bed', eye: bedEye, at: [BED.x0 - 1.0, 1.15, 1.4], fp: 66, fd: 58, cut: true },
         { t: T.lie - 0.1, name: 'bed', eye: bedEye, at: [BED.x0 - 1.2, 1.1, 1.5], fp: 66, fd: 58 },
@@ -2530,11 +2591,11 @@
         { t: T.clock + 5.95, name: 'clockface', eye: [clk[0] - 0.52, clk[1] + 0.3, clk[2] - 0.42], at: clk, fp: 32, fd: 27 },
         /* the ceiling in the dark; his eyes close; they open: the ceiling, held in the silence */
         { t: T.clock + 6.0, name: 'lie', eye: lieEye, at: ceil, fp: 66, fd: 58, cut: true },
-        { t: T.open + 0.6, name: 'lie', eye: lieEye, at: ceil, fp: 66, fd: 58 },
+        { t: T.open + 0.6, name: 'lie', eye: lieEye, at: ceil, fp: 66, fd: 58, flow: true, turn: true, stop: true },
         /* his head turned slowly on the pillow to the bedside clock: 3:00; then back across the ceiling over him and down the
            far side, to the room where the play begins (its own lying view: PLAY.md 2), one unbroken roll of his head */
-        { t: T.open + 2.6, name: 'wake', eye: lieEye, at: clkAt, fp: 66, fd: 58 },
-        { t: T.open + 3.7, name: 'wake', eye: lieEye, at: clkAt, fp: 66, fd: 58, flow: true },
+        { t: T.open + 2.6, name: 'wake', eye: lieEye, at: clkAt, fp: 66, fd: 58, flow: true, turn: true, stop: true },
+        { t: T.open + 3.7, name: 'wake', eye: lieEye, at: clkAt, fp: 66, fd: 58, flow: true, stop: true },
         { t: T.open + 5.3, name: 'wake', eye: lieEye, at: [lieEye[0] + 0.05, FLAT.ceil, lieEye[2] - 0.05], fp: 68, fd: 64, flow: true },
         { t: T.end - 0.05, name: 'play', eye: lieEye, at: playAt, fp: PLAYFOV1, fd: PLAYFOV1, flow: true }
       ];

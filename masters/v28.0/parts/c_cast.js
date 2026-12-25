@@ -473,6 +473,7 @@
        Pho's seated talk is (0.3); the stand (Jun's Idle_3) and his own walk are clean; the standing talk (Mr Koh's) slopes
        his shoulders and stands his collar off his neck: NEVER CAST HERE (he talks seated). His hands are each one rigid
        piece, the fingers spread: no shot shows him gripping a piece (they are laid on a cut, the case moved by itself) */
+    const COLNECK5 = 0.74;
     { const S0 = at0('table', 'collector');
       cast.col = mkPerson('p5collector', S0.x, S0.z, S0.ry, { take: 'Sitting_Answering_Questions', centre: true, hidden: true, skins: false,
         win: { Sitting_Answering_Questions: [0.2, 1.2, 9] }, talk: 'Sitting_Answering_Questions', blobW: 0.8, blobD: 0.8,
@@ -480,6 +481,16 @@
         shoulders: { Sitting_Answering_Questions: 0.5, Idle_3: 1 },              // (the sit's shrug let down half: let down whole, his collar stood off his neck in the close shot: collector-00015)
         headDamp: { Sitting_Answering_Questions: [0.3, 'Sitting_Answering_Questions'] } });
       cast.col.home = { x: S0.x, z: S0.z, ry: S0.ry }; }
+    /* (v35.0) HIS NECK. The rig that carries his body stands his head 16 cm over the root of his neck, where a man of his height has eleven or twelve: in every close picture a long bare neck, and on it a head the seated take leans up and aside, a bird's. His file is not touched: his head is carried
+       nearer to his shoulders, and in a film it stands upright on whatever way he looks (headLevel5, c_yfilm.js) */
+    whenReady(cast.col, (P) => { if (P.head) P.head.position.multiplyScalar(COLNECK5); });
+    /* (v35.0) the window's light falls on him from where the window is: the sky and the sun of the day's look lit him the same on every side, as if there were no room. The side of him that is turned from it takes six tenths of the day's light, eased round him; his file untouched, no light added */
+    if (have('p5collector')) parseOnce('p5collector').then(({ scene: sc }) => { if (!alive) return; const got = new Set(); sc.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) { if (!m || got.has(m) || !m.isMeshStandardMaterial) continue; got.add(m); const was = m.onBeforeCompile;
+      m.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+        const put = (s, at, add) => { if (!s.includes(at)) console.warn('e4c5: the window\'s light on him has no place in this shader', at); return s.replace(at, add); };
+        sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nvarying vec3 vColW;'), '#include <project_vertex>', '#include <project_vertex>\nvColW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying vec3 vColW;'), '#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ vec3 cw = normalize(vec3(' + ROOM.x1.toFixed(2) + ', 1.70, 240.0) - vColW), cn = inverseTransformDirection(normal, viewMatrix);\n  float cs = mix(0.60, 1.06, smoothstep(-0.55, 0.80, dot(cn, cw))); reflectedLight.directDiffuse *= cs; reflectedLight.indirectDiffuse *= cs; }'); };
+      m.customProgramCacheKey = () => 'colLit'; m.needsUpdate = true; } }); }).catch(() => {});
 
     /* (each phase's places for them are the play's: c_play.js castPhase, from the world's STATION; a film that hands to a
        phase leaves them there: c_yfilm.js endPhase5) */

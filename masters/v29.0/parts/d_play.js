@@ -94,6 +94,7 @@
       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
       get phase() { return phase; },
       setPhase, applyPhase,
+      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
       presets: PRESETS,
       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */

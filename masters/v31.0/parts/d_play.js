@@ -107,6 +107,7 @@
       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
       get phase() { return phase; },
       setPhase, applyPhase,
+      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
       presets: PRESETS,
       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
       onVision,

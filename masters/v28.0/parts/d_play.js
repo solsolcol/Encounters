@@ -104,6 +104,7 @@
       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
       get phase() { return phase; },
       setPhase, applyPhase, onVision,
+      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
       presets: PRESETS,
       plan: { FLOOR, SPOT },
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),

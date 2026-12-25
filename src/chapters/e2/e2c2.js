@@ -33,6 +33,7 @@
   const DATA = {
     id: 2,
     episode: 2,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'Nobody There',
     cardLabel: 'Chapter 2',
     cardTitle: 'Nobody There',

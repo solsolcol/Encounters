@@ -310,14 +310,14 @@
       // the mixers run in every state (v5.19): a cutscene owns the poses, never the clocks
       if (encik.mixer && encik.group.visible) encik.mixer.update(dt);
       if (storeman.mixer && storeman.group.visible) storeman.mixer.update(dt);
-      for (const e of extras) if (e.mixer && e.group.visible) e.mixer.update(dt);
+      for (const e of extras) if (e.mixer && e.group.visible && e !== extras[1]) e.mixer.update(dt);
       for (const r of pushers) if (r.mixer) r.mixer.update(dt);
       if (corporal && corporal.mixer) corporal.mixer.update(dt);
-      for (const w of walkers) if (w.rig.mixer && w.rig !== extras[1]) w.rig.mixer.update(dt);
       const nowW = performance.now() / 1000;
       const wdt = lastMix ? Math.min(0.5, nowW - lastMix) : 0;
       lastMix = nowW;
-      walkTick(dt);                                   // the same dt the walkers' mixers were given
+      walkTick(dt);                                   // (v35.0) the two walkers' own clock, and their mixers with it
+      if (!LOW) shadesGo(getState() === 'cine');
       updateWorldLife(t);
       mixBeds(wdt);
       /* a card or a scene arriving mid-turn must not leave him stepping on

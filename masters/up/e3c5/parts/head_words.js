@@ -1,6 +1,7 @@
   const DATA = {
     id: 5,
     episode: 3,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Children On My Altar',
     cardLabel: 'Chapter 5',
     cardTitle: 'The Children On My Altar',

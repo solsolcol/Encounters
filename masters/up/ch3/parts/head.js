@@ -42,6 +42,7 @@
     items: ['amulet'],
     id: 3,
     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Gathering',
 
     cardLabel: 'Chapter 3',

@@ -303,6 +303,7 @@
        its reason there): his face, hands and beads laid back at their own colour after the tone mapping, the robe lit.
        `level` is the hour's: under the tube he is lit as the room is (1); by the lamp alone the laid colour is dimmed */
     const phoLook = { k: { value: 1 }, level: { value: 1 }, lift: { value: 0.55 } };
+    const KINC = { lamp: [2.6, 1.72, 1.02], fill: 0.14, low: [0.25, 1.12] };      // (the altar's lamps on her family, and how much of a lamp the walls give back to the side turned from it: famLit, below)
     /* R43 (Chad, 18 Nov 2026: "There are also some skin colour bits on the back of his robe that can be easily seen during
        gameplay"): his body sheet holds small islands of skin colour lying inside the white of the robe, and look D draws
        whatever its test calls skin unlit, so each one stood out of the lit robe as an orange speck (in his file's own lit
@@ -387,6 +388,53 @@
       cast.phoB.home = { x: AT.phoB.x, z: AT.phoB.z, ry: phoBRy };
     }
     buildCast();
+    /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
+       whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
+       the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
+       room's own light comes and goes), and never in what Spirit Vision has turned (`uFamR`, its wave from his eyes): the negative is his, to the pixel. No light is added to the scene (v15.1): it is laid in the three people's own programs */
+    const KINL = { k: 0, to: 0, secs: 1.6, on: { value: new THREE.Vector4(-0.10, 1.85, 5.00, 0) }, r: { value: 0 }, lamp: { value: new THREE.Color(KINC.lamp[0], KINC.lamp[1], KINC.lamp[2]) }, fill: { value: KINC.fill }, low: { value: new THREE.Vector2(KINC.low[0], KINC.low[1]) } };
+    function famLook(name, secs) { KINL.to = name === 'DARK' ? 1 : 0; KINL.secs = secs || 1.6; if (!secs) KINL.k = KINL.to; }
+    function famTick(wdt) {
+      const d = KINL.to - KINL.k; if (d) KINL.k += Math.sign(d) * Math.min(Math.abs(d), wdt / KINL.secs);
+      const v = kit && kit.vision ? kit.vision() : null; KINL.on.value.w = KINL.k; KINL.r.value = v ? v.r : 0;
+    }
+    const KINDONE = new Set();
+    function famLit(mt) {
+      if (!mt || KINDONE.has(mt)) return; KINDONE.add(mt); const was = mt.onBeforeCompile;
+      mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+        sh.uniforms.uFam = KINL.on; sh.uniforms.uFamR = KINL.r; sh.uniforms.uFamL = KINL.lamp; sh.uniforms.uFamF = KINL.fill; sh.uniforms.uFamY = KINL.low;
+        const put = (s, at, add) => { if (!s.includes(at)) console.warn('e4c4: her lamp\'s light has no place in this shader', at); return s.replace(at, add); };
+        sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nvarying vec3 vFamW;'), '#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform float uFamF;\nuniform vec2 uFamY;'),
+          '#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
+            + '  if (fo > 0.001) { vec3 fv = uFam.xyz - vFamW, fn = inverseTransformDirection(normal, viewMatrix); float fd = length(fv); fv /= fd; float nl = dot(fn, fv);\n'
+            + '    directLight.direction = normalize((viewMatrix * vec4(fv, 0.0)).xyz); directLight.color = uFamL * (fo * (0.12 + 0.88 * smoothstep(uFamY.x, uFamY.y, vFamW.y)) / (1.0 + 0.25 * fd * fd)); directLight.visible = true;\n'
+            + '    vec3 fs = reflectedLight.directSpecular; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);\n'
+            + '    reflectedLight.directSpecular = fs + min(reflectedLight.directSpecular - fs, vec3(0.09));\n'      // (a lamp's shine on carved hair, never a white speck on one thread of it)
+            + '    vec3 fw = vec3(0.26, 0.15, 0.10); reflectedLight.directDiffuse += directLight.color * (max(saturate((nl + fw) / (1.0 + fw)) - saturate(nl), vec3(0.0)) + uFamF * (0.75 + 0.25 * fn.y)) * BRDF_Lambert(material.diffuseColor);\n'      // (skin lets a little of a lamp round the edge of its shade, redder there)
+            + '  } }'); };
+      mt.customProgramCacheKey = () => 'famLit'; mt.needsUpdate = true;
+    }
+    /* AND ON THE ROOM IT BURNS IN (v35.0): a warm light lay on three people and on no wall beside them. The same lamps, by the same measure of how far and how turned away, on the walls, the ceiling and the floor about her altar and in its own cabinet, and gone three steps from it; and the three flames of her brass
+       lamp, which burned on the floor and lit nothing, their small pool. Only while the room is dark, and never in what his sight has turned; no light is added to the scene */
+    const ROOML = { a: { value: new THREE.Vector4(-0.15, 1.72, 4.80, 0.32) }, b: { value: new THREE.Vector4(VILAKKU.x, 0.50, VILAKKU.z, 0.08) } };
+    function roomLit(mt) {
+      if (!mt || KINDONE.has(mt) || !mt.isMeshStandardMaterial) return; KINDONE.add(mt); const was = mt.onBeforeCompile, key = mt.customProgramCacheKey ? mt.customProgramCacheKey() : '';
+      mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+        sh.uniforms.uRoo = KINL.on; sh.uniforms.uRooR = KINL.r; sh.uniforms.uRooL = KINL.lamp; sh.uniforms.uRoA = ROOML.a; sh.uniforms.uRoB = ROOML.b;
+        const put = (s, at, add) => { if (!s.includes(at)) console.warn('e4c4: the room\'s lamp light has no place in this shader', at); return s.replace(at, add); };
+        sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nvarying vec3 vRooW;'), '#include <project_vertex>', '#include <project_vertex>\nvRooW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying vec3 vRooW;\nuniform vec4 uRoo;\nuniform float uRooR;\nuniform vec3 uRooL;\nuniform vec4 uRoA;\nuniform vec4 uRoB;'),
+          '#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uRoo.w * (uRooR > 0.01 ? smoothstep(uRooR - 0.35, uRooR + 0.35, distance(cameraPosition, vRooW)) : 1.0);\n'
+            + '  if (fo > 0.001) { vec3 rn = inverseTransformDirection(normal, viewMatrix), rv = uRoA.xyz - vRooW; float rd = length(rv), ra = uRoA.w * saturate((dot(rn, rv / rd) + 0.25) / 1.25) / (0.5 + 1.5 * rd * rd);\n'
+            + '    rv = uRoB.xyz - vRooW; rd = length(rv); ra += uRoB.w * saturate((dot(rn, rv / rd) + 0.15) / 1.15) / (0.06 + 2.2 * rd * rd);\n'
+            + '    reflectedLight.directDiffuse += uRooL * (fo * ra) * BRDF_Lambert(material.diffuseColor); } }'); };
+      mt.customProgramCacheKey = () => key + 'roomLit'; mt.needsUpdate = true;
+    }
+    for (const m of [mWall, mCeil, mFloor, mSkirt]) roomLit(m);
+    if (have('w4prayershelf')) parseOnce('w4prayershelf').then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) roomLit(m); }); }).catch(() => {});
+    /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
+    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
     /* WHERE A TAKE CARRIES A BODY: its hips over the floor from the take's first moment to `t`, in the person's own
        group's metres (its hips' track read through the fixed frame the armature stands in). Measured 18 Nov: her rise
        ends 0.35 m before the chair's middle and her steps carry her 0.29 m a second; Ravi's rush runs 2.94 m */

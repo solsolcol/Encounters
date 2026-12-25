@@ -853,6 +853,7 @@
       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
       backStop();
+      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
       film('lift', () => { liftBegin(); });
       return true;
     }

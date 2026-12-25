@@ -391,6 +391,7 @@
         if (P.head && P.headWrote) P.head.quaternion.copy(P.headWrote);
         if (P.spine && P.spineWrote) P.spine.quaternion.copy(P.spineWrote);
         if (P.arms) for (const sd in P.arms) { const a = P.arms[sd]; if (a.wrote) { a.up.quaternion.copy(a.wUp); a.fore.quaternion.copy(a.wFore); } }
+        if (P.drive && P.drive.on) P.drive.b.forEach((b, i) => b.quaternion.copy(P.drive.q[i]));
         walkTick(P, wdt);
         if (P.turnTo != null) { const d = angTo(P.group.rotation.y, P.turnTo); P.group.rotation.y += d * Math.min(1, wdt * 3.5); if (Math.abs(d) < 0.01) P.turnTo = null; }
         /* the layers' weights, eased */
@@ -411,6 +412,7 @@
         if (P.one) P.one.a.setEffectiveWeight(P.oneW);
         if (L.standLo && L.sitLo) { P.inner.position.lerpVectors(P.standInner, P.sitInner, P.sitW); sitStep(P); }
         P.mixer.update(wdt);
+        if (P.drive) driveSit(P);
         if (P.head) {
           if (!P.headWrote) P.headWrote = new THREE.Quaternion();
           P.headWrote.copy(P.head.quaternion);
@@ -446,7 +448,7 @@
                answer him and it read as a man craning at the ceiling) */
             if (P.spine) {
               const dyw = angTo(Math.atan2(_fv.x, _fv.z), Math.atan2(P.lookDir.x, P.lookDir.z));
-              const sh = Math.sign(dyw) * Math.max(0, Math.abs(dyw) - 0.45) * 0.55 * Math.min(1, P.lookW);
+              const sh = Math.sign(dyw) * Math.max(0, Math.abs(dyw) - 0.45) * (P.drive ? 0.25 : 0.55) * Math.min(1, P.lookW);      // (v35.0: a driver's chest stays with his hands)
               if (Math.abs(sh) > 1e-4) {
                 P.spine.updateWorldMatrix(true, false); P.spine.getWorldQuaternion(_spq);
                 _dq.setFromAxisAngle(_UPV, sh); P.spine.parent.getWorldQuaternion(_pq2);
@@ -531,6 +533,19 @@
       a.fore.parent.getWorldQuaternion(_iqp); a.fore.quaternion.copy(_iqa.premultiply(_iqp.invert()));
       a.fore.updateWorldMatrix(false, true);
     }
+    /* A DRIVER IN HIS SEAT (v35.0): his sitting take turns his chest a sixth of a circle aside and holds one shoulder back; a man driving sits square to the road, and reaches for the wheel from his shoulder blades. Laid on the take each frame, before his look and his arms: the chest turned square to the car (`turn`, how much of it: a little of the take's own
+       sway stays), each collar bone laid forward (`fwd`, radians from straight aside: some six centimetres at the shoulder). ABSOLUTE and undone before the mixer runs again, as the arms are; no wrist and no hand touched */
+    const DRIVE5 = { back: 0.18, up: 0.056, out: 0.338, turn: 0.9, fwd: 0.6 };
+    function driveSit(P) {
+      const D = P.drive, A = P.arms; if (!A || !A.Left || !A.Right) return;
+      if (!D.b) { const f = (re) => { let o = null; P.group.traverse(b => { if (!o && b.isBone && re.test(b.name)) o = b; }); return o; }; D.b = [f(/Spine1(_\d+)?$/), f(/LeftShoulder(_\d+)?$/), f(/RightShoulder(_\d+)?$/)]; D.q = D.b.map(() => new THREE.Quaternion()); if (D.b.some(b => !b)) { console.warn('e4c1: a driver without his chest or his collar bones', P.o); P.drive = null; return; } }
+      D.b.forEach((b, i) => D.q[i].copy(b.quaternion)); D.on = true;
+      const turn = (b, ax, a) => { b.updateWorldMatrix(true, false); b.getWorldQuaternion(_iqa); b.parent.getWorldQuaternion(_iqb); b.quaternion.copy(_iqb.invert().multiply(_iqp.setFromAxisAngle(ax, a).multiply(_iqa))); };
+      P.spine.getWorldQuaternion(_iqp); _iu.set(0, 1, 0).applyQuaternion(_iqp); _iv.set(1, 0, 0).applyQuaternion(_iqp); _ig.set(0, 0, 1).applyQuaternion(_iqp);      // (his chest's up, his left, his front)
+      for (const [b, a, k] of [[D.b[1], A.Left, 1], [D.b[2], A.Right, -1]]) { a.up.getWorldPosition(_ia); b.getWorldPosition(_ib); _ia.sub(_ib); turn(b, _iu, k * (Math.atan2(_ia.dot(_ig), k * _ia.dot(_iv)) - DRIVE5.fwd)); }
+      D.car.getWorldQuaternion(_iqp); _iu.set(0, 1, 0).applyQuaternion(_iqp); _iv.set(1, 0, 0).applyQuaternion(_iqp); _ig.set(0, 0, 1).applyQuaternion(_iqp);
+      A.Left.up.getWorldPosition(_ia); A.Right.up.getWorldPosition(_ib); _ia.sub(_ib); turn(D.b[0], _iu, DRIVE5.turn * Math.atan(_ia.dot(_ig) / _ia.dot(_iv)));
+    }
     function gripTick(P) {
       for (const sd in P.arms) {
         const a = P.arms[sd]; a.wUp.copy(a.up.quaternion); a.wFore.copy(a.fore.quaternion); a.wrote = true;
@@ -554,11 +569,11 @@
        centimetres back from the rim toward the driver and a little down (a Mixamo hand bone is the wrist; the palm wraps
        the rim in front of it). PK_WHEEL is the Rivian's own wheel, found in its file: the rim's ring of vertices in
        front of the driver's seat, its top 12 cm further forward than its foot */
-    const PK_WHEEL = { x: 0.385, y: 1.275, z: -0.66, r: 0.18, tilt: -0.37 };
+    const PK_WHEEL = { x: 0.385, y: 1.275, z: -0.66, r: 0.18, tilt: -0.37, at: -0.5 };      // (v35.0: `at`: how high on the rim, 1 its top: at eight and four, where a man's hands lie on a long road)
     function wheelGrip(parent, Wh) {
       const out = {};
       for (const [sd, sx] of [['Left', -1], ['Right', 1]]) {
-        const o3 = new THREE.Object3D(), ux = sx * Wh.r * 0.87, uy = Wh.r * 0.5;
+        const o3 = new THREE.Object3D(), ux = sx * Wh.r * (Wh.at != null ? Math.sqrt(1 - Wh.at * Wh.at) : 0.87), uy = Wh.r * (Wh.at != null ? Wh.at : 0.5);
         o3.position.set(Wh.x + ux + sx * 0.02, Wh.y + uy * Math.cos(Wh.tilt) - 0.025, Wh.z + uy * Math.sin(Wh.tilt) + 0.06);
         o3.userData.rider = true; parent.add(o3); out[sd] = o3;
       }
@@ -668,6 +683,8 @@
            stretch still lifts his chin; the absolute look holds his face level on the road) */
         grip: { pole: [0.35, -0.6, -0.15] },
         then: (P) => { const ahead = new THREE.Object3D(); ahead.position.set(CAB_SEAT.x, 1.6, -3.2); ahead.userData.rider = true; yard.pickup.add(ahead); P.lookAt = ahead; P.lookHome = ahead;
+          /* (v35.0: his seat's back leans fourteen degrees and he sat upright a hand's length inside it, from where the rim lay beyond his arms' reach. Laid back with it and brought forward out of it, his hips at the height they had; what is left between his shoulders and the wheel is DRIVE5's) */
+          P.group.rotation.x = DRIVE5.back; P.group.position.set(CAB_SEAT.x, DRIVE5.up, CAB_SEAT.z - DRIVE5.out); P.drive = { car: yard.pickup };
           P.grip = wheelGrip(yard.pickup, PK_WHEEL); driverSync(); } });
       cast.pongCab.group.userData.rider = true;
       /* (v24.21) THE TAXI UNCLE at the wheel (Chad, 30 Oct: "The taxi scene has no driver in front"): front right, as

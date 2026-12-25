@@ -1,6 +1,7 @@
   const DATA = {
     id: 1,
     episode: 4,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Master I Did Not Know',
     cardLabel: 'Chapter 1',
     cardTitle: 'The Master I Did Not Know',

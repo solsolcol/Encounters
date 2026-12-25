@@ -133,6 +133,11 @@ EDITS = [
     # the one under its neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+    # (v35.0, docs/V35.0-MOTION-FIRST.md) two more ways from one key of a film's lens to the next, asked for by name (c_yfilm.js):
+    # `turn`, a head going round (from rest to rest, the way a neck moves), and `drop`, a body sliding down (it gathers way and
+    # the floor stops it, over the last fifth). A key that asks for neither goes exactly as it went
+    ("u = B.ease === 'in' ? x0 * x0 : B.ease === 'lin' ? x0 : smo(x0);",
+     "u = B.ease === 'in' ? x0 * x0 : B.ease === 'lin' ? x0 : B.ease === 'turn' ? x0 * x0 * x0 * (10 - 15 * x0 + 6 * x0 * x0) : B.ease === 'drop' ? (x0 < 0.82 ? x0 * x0 / 0.82 : 1 - (1 - x0) * (1 - x0) / 0.18) : smo(x0);"),
 ]
 
 AT = ['open', 'room', 'knock', 'up', 'fifth', 'door', 'back', 'lift', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3)

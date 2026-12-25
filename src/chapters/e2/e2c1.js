@@ -28,6 +28,7 @@
   const DATA = {
     id: 1,
     episode: 2,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Worst Bed',
     cardLabel: 'Chapter 1',
     cardTitle: 'The Worst Bed',
@@ -928,7 +929,7 @@
     const clockGlow = new THREE.PointLight(0xffd9a8, 0, 2.2, 2.4);
     clockGlow.position.set(DOOR_WC.x, 2.35, R.z - 0.3);
     scene.add(clockGlow); owned.push(clockGlow);
-    const balcLight = new THREE.PointLight(0xffb060, 0, 14, 1.5);
+    const balcLight = new THREE.PointLight(0xffb060, 5, 14, 1.5);      // (25 Dec 2026, waystest: built dark, it was dark again after the opening for whoever came by Continue, for the film gives back what stood as it began; reset() and the film's own last step both say 5, and whoever came by the list or from chapter 5 had it so)
     balcLight.position.set(BALC.x1 - 0.4, 2.6, 0);
     scene.add(balcLight); owned.push(balcLight);
     // and what the night leaves in the room: a cold spill over his end of it

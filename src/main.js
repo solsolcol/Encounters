@@ -24570,7 +24570,14 @@ const painted = () => new Promise(r => { let done = false; const go = () => { if
    black anywhere. Only after an opening film (a Continue still gets the black card: the world is being placed behind
    it). Absent, nothing about the card changes: the class is never set and worldCovered asks what it always asked. Proven
    by fixturetest (cardOverAbsent, cardOverOn) */
-function playChapterCard(then, afterFilm = false, over = false) {
+/* v35.0 · THE HUNDRED-AND-EIGHTEENTH SEAM, a chapter's `playUnder: true`: PLAY BEGINS UNDER ITS CARD (25 Dec 2026, H-OWED, watching the card of every save go: "Black over everything while the scene is already running behind it" is
+   what the card was written for, and nothing ran). A chapter lays a saved phase on play's own first frame (v9.3), and play began once the card had GONE: for the nine tenths of a second of its going the player saw the place as its build left
+   it, from the spot he had saved at, in another phase's light, a bare hand of his in the corner, and was then thrown to where the phase puts him; twenty of the twenty-four older chapters did it. Declared, play begins while the card is
+   still black: its first frames (the heaviest: the phase laid, what it shows first drawn) pass under it, and the card goes over the game as it is played. What play puts over everything waits behind the card until it has gone. Only where
+   no opening film has just been: play goes on from that one's last picture. Absent, as ever. Proven by fixturetest (playUnderAbsent, playUnder) and, for a chapter that declares it, by `node waystest.mjs <key> --card` */
+const underDrawn = (go) => { let n = 0, done = false; const t0 = performance.now(), end = () => { if (!done) { done = true; go(); } }, f = () => { if (++n >= 4 && performance.now() - t0 > 140) end(); else requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(end, 2500); };      // (four of the page's frames, and time for three of the engine's own)
+function playChapterCard(then, afterFilm = false, over = false, under = false) {
+  if (under) packLoad(CH_KEY).then(() => { if (stage && stage.warmPhase) stage.warmPhase(kitPhase); }).catch(e => console.error('warmPhase', e));      // (what the saved phase says first is unpacked while the card stands: it is asked for on play's first frame, and what is not unpacked by then is not heard)
   const el = ui.chapter;
   el.classList.remove('hide');
   if (over) { el.classList.add('over'); ui.hud.classList.add('hide'); }
@@ -24613,13 +24620,14 @@ function playChapterCard(then, afterFilm = false, over = false) {
          a loading screen — and says so, rather than dropping the player into
          an empty night. The cap means a lost fetch can't hold it forever:
          past it we proceed and models pop in late, exactly like today.     */
-      whenWorldReady(() => {
+      const go = () => {
         el.style.transition = '';            // hand it back to the stylesheet
         void el.offsetWidth;
         el.style.opacity = '';
         el.classList.remove('in');
-        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over'); then(); }, CARD_FADE);
-      }, WORLD_CAP, false, afterFilm);
+        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over', 'under'); if (!under) then(); }, CARD_FADE);
+      };
+      whenWorldReady(under ? () => { el.classList.add('under'); then(); forceDraw = Math.max(forceDraw, 3); underDrawn(go); } : go, WORLD_CAP, false, afterFilm);
     }, CARD_HOLD);
   };
   if (goingDark) return cover();     // (25 Dec 2026: the screen is black already, under goDark's cover: nothing to fade to, and the title must not be seen through a card half up as that cover goes)
@@ -24677,7 +24685,7 @@ function enterWorld(place, opts = {}) {
     queueVoice();                  // his own voice, two seconds in
     autosave(true);                // the run is recorded from its first moment
     markReached(CH_KEY);           // and the chapter is open in the selector from now on (v5.12)
-  }, !!intro, !!(intro && CH.cardOver));   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture
+  }, !!intro, !!(intro && CH.cardOver), !intro && CH.playUnder === true);   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture; v35.0 (seam 118): play begins under it
 
   /* v8.2: BEFORE the branch, not inside the film's arm. This used to sit
      below, on the film path only — so a chapter entered with no film (the

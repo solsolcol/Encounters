@@ -3483,6 +3483,10 @@ body.cine #barTop,body.cine #barBot{transform:translateY(0)}
    behind the words so they read over a lit room */
 #chapter.over{background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,.1) 100%)}
 #chapter.over .chapCard{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.7)}
+/* v35.0 (seam 118, a chapter's playUnder): play has begun behind the black, and what it lays over everything (a brief's window, a button) stays
+   behind it until it has gone; the sound's own button is seen through it all, as ever */
+#chapter.under{z-index:14}
+body:has(#chapter.under) #mute{z-index:15}
 .chapCard{text-align:center;padding:24px;max-width:min(760px,92vw)}
 .chapCard .stencil{color:var(--seal);letter-spacing:.24em;margin-bottom:20px}
 .chapCard .stencil.ep{color:#8A91A0;font-size:.86rem;margin-bottom:8px}   /* v6.0: the case above the chapter, one step dimmer */

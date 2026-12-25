@@ -28,6 +28,7 @@
   const DATA = {
     id: 4,
     episode: 2,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Ghost Cyclist',
     cardLabel: 'Chapter 4',
     cardTitle: 'The Ghost Cyclist',

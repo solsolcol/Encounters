@@ -46,6 +46,7 @@
   const DATA = {
     id: 1,
     episode: 3,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     title: 'The Luck I Went Looking For',
     cardLabel: 'Chapter 1',
     cardTitle: 'The Luck I Went Looking For',
