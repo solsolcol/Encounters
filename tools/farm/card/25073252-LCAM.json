@@ -1,0 +1,39 @@
+{
+ "id": "25073252-LCAM",
+ "by": "L-CAM",
+ "commit": "7b4cba5d1fe14d161bb3cad50f780c31780fa661",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e4c4 C phone",
+   "run": "node farm-with/shotwhy.mjs e4c4 endC - phone '[[15.9,null,\"as\"],[15.9,{\"on\":\"amma\",\"size\":[0.27,0.26],\"eye\":[0.6,1.1,4.8],\"at\":\"right\"},\"side\"],[15.9,{\"on\":\"amma\",\"size\":[0.3,0.3],\"eye\":[0.3,1.0,4.95],\"at\":\"left\"},\"near\"],[15.4,{\"on\":\"amma\",\"size\":[0.27,0.26],\"eye\":[0.6,1.1,4.8],\"at\":\"right\"},\"side0\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 C desk",
+   "run": "node farm-with/shotwhy.mjs e4c4 endC - desk '[[15.9,null,\"as\"],[15.9,{\"on\":\"amma\",\"size\":[0.27,0.26],\"eye\":[0.6,1.1,4.8],\"at\":\"right\"},\"side\"],[15.9,{\"on\":\"amma\",\"size\":[0.3,0.3],\"eye\":[0.3,1.0,4.95],\"at\":\"left\"},\"near\"],[15.4,{\"on\":\"amma\",\"size\":[0.27,0.26],\"eye\":[0.6,1.1,4.8],\"at\":\"right\"},\"side0\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 A phone",
+   "run": "node farm-with/shotwhy.mjs e4c4 endA - phone '[[21.6,null,\"as\"],[21.6,{\"on\":\"ravi\",\"size\":[0.32,0.36],\"eye\":[[-0.18,1.5,4.94],[0.12,1.5,4.96]],\"at\":\"left\"},\"left\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 A desk",
+   "run": "node farm-with/shotwhy.mjs e4c4 endA - desk '[[21.6,null,\"as\"],[21.6,{\"on\":\"ravi\",\"size\":[0.32,0.36],\"eye\":[[-0.18,1.5,4.94],[0.12,1.5,4.96]],\"at\":\"left\"},\"left\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 B phone",
+   "run": "node farm-with/shotwhy.mjs e4c4 endB - phone '[[18.6,null,\"as\"],[20.4,{\"on\":\"ravi\",\"size\":0.26,\"eye\":[0.62,0.5,4.55]},\"wide\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073252-LCAM.patch"
+}
