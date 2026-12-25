@@ -1,0 +1,28 @@
+{
+ "id": "25063704-DESKB",
+ "by": "DESK-B",
+ "commit": "dfb2baf317c676dd64e5c5684e3b983d629f11ce",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "ahead e4c3",
+   "run": "for q in '' '&opt=picAhead:0' '' '&opt=picAhead:0'; do echo \"## $q\"; CH=e4c3 FROM=e4c2 TOP=7 QS=\"$q\" timeout 900 node tools/probes/loadtrace.mjs | cut -c1-230; done",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "ahead e3c4",
+   "run": "for q in '' '&opt=picAhead:0' '' '&opt=picAhead:0'; do echo \"## $q\"; CH=e3c4 FROM=e3c3 TOP=7 QS=\"$q\" timeout 900 node tools/probes/loadtrace.mjs | cut -c1-230; done",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "ahead e5c4",
+   "run": "for q in '' '&opt=picAhead:0' '' '&opt=picAhead:0'; do echo \"## $q\"; CH=e5c4 FROM=e5c3 TOP=7 QS=\"$q\" timeout 900 node tools/probes/loadtrace.mjs | cut -c1-230; done",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25063704-DESKB.patch"
+}
