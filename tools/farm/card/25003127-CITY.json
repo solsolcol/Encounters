@@ -1,0 +1,15 @@
+{
+ "id": "25003127-CITY",
+ "by": "CITY",
+ "commit": "33af1135b16eb1ea5da3766a163b6935c1966ae9",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "motion check, desktop",
+   "run": "DESK=1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25003127-CITY.patch"
+}
