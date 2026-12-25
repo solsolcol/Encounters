@@ -1,0 +1,17 @@
+{
+ "id": "25195237-MAIN",
+ "by": "MAIN",
+ "commit": "e23a2fdc4010ee9e26b724d11623a29810383b21",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "facebeside",
+   "run": "NOWORK=1 NODE_OPTIONS=$NODRAW node tools/probes/facebeside.mjs; ls $FARM_OUT",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25195237-MAIN.patch"
+}
