@@ -12,7 +12,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 **EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,
 the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.
 
-112 rigged files, 590 takes. Rig families: meshy 46, mixamo 64, other 2.
+112 rigged files, 592 takes. Rig families: meshy 46, mixamo 64, other 2.
 
 ## Seated, kneeling, lying (107)
 
@@ -126,10 +126,11 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Walk_to_Sit | owner | mixamo | 8.33 | e3c3 e3c4 e3c5 e4c1 |  |
 | wsit | p4amma | mixamo | 7.97 | e4c4 | A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it). |
 
-## Standing and resting (84)
+## Standing and resting (85)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
+| Desk_Stand | p55clerk | mixamo | 9.97 | e5c5 | A man behind a counter, both forearms at rest on it, palms down, his shoulders down; his Idle_3's own head and a third of its rocking (tools/handsrest.mjs, masters/v33.0/people/clerk.sh, 25 Dec 2026). Made for one place: a top 1.06 m over his soles, its edge 19 cm before him. For another body or counter run the tool again with its numbers. |
 | Idle | p51grace | meshy, no fingers | 5.97 | e5c1 |  |
 | Idle | p51marcus | meshy, no fingers | 5.97 | e5c1 e5c4 |  |
 | Idle | p52darren | meshy, no fingers | 5.97 | e5c2 e5c4 |  |
@@ -267,10 +268,10 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Unsteady_Walk | p5praicome | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praiheavy | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praihide | meshy, no fingers | 2.97 | e4c5 |  |
-| Walk_Even | p55zav | mixamo | 4.13 | e5c5 |  |
+| Walk_Even | p55zav | mixamo | 4.00 | e5c5 |  |
 | Walk_Fight_Forward | owner | mixamo | 1.70 | e3c3 e3c4 e3c5 e4c1 |  |
 | Walk_Flee | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: "no fear in her hurry: the trunk upright, arms straight"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B. |
-| Walk_Hurry | p55zav | mixamo | 4.13 | e5c5 |  |
+| Walk_Hurry | p55zav | mixamo | 4.00 | e5c5 |  |
 | walkdance | e4dancera | mixamo | 7.97 | e4c3 |  |
 | walkdance | e4dancerb | mixamo | 7.97 | e4c3 |  |
 | Walking | admintee | mixamo | 1.04 | e2c1 e2c2 e2c5 e3c4 |  |
@@ -419,7 +420,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Wave_One_Hand | e4noi | mixamo | 4.10 | e4c1 |  |
 | Wave_One_Hand | yinkeeper | mixamo | 4.10 | e3c4 |  |
 
-## Reactions (28)
+## Reactions (29)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -445,6 +446,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | idle_to_push_up | admintee | mixamo | 2.71 | e2c1 e2c2 e2c5 e3c4 |  |
 | push_up | admintee | mixamo | 1.62 | e2c1 e2c2 e2c5 e3c4 |  |
 | push_up_to_idle | admintee | mixamo | 3.21 | e2c1 e2c2 e2c5 e3c4 |  |
+| Shaken | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
 | Shot_and_Fall_Backward | p54gsoldier | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Fall_Backward | p54gsoldierfar | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Slow_Fall_Backward | p55cheryl | meshy, no fingers | 4.40 | e5c5 | Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur. |

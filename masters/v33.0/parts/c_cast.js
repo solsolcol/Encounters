@@ -61,9 +61,10 @@
          the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
       cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
-         seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
+         seiza, prostrate, offer, sway: Meshy's, on his rig; and Desk_Stand, 25 Dec 2026: his Idle_3 with both forearms at rest on the desk's top, for he spoke with both arms hanging dead behind it:
+         tools/handsrest.mjs, clerk.sh; made for the place he stands at, b_world.js STATION.lobby), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
-      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      clerk: { rest: 'Desk_Stand', walk: 'Desk_Stand', talk: 'Desk_Stand' },
       /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
       /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch

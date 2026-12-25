@@ -3229,7 +3229,7 @@
  {
   "key": "p54lily",
   "file": "assets/p54lily.glb",
-  "bytes": 2328572,
+  "bytes": 2325032,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3528,7 +3528,7 @@
  {
   "key": "p54rose",
   "file": "assets/p54rose.glb",
-  "bytes": 1842788,
+  "bytes": 1839652,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2568592,
+  "bytes": 2620244,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3805,6 +3805,12 @@
     "note": ""
    },
    {
+    "take": "Walk_Flee",
+    "secs": 4.0,
+    "kind": "walk",
+    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
+   },
+   {
     "take": "Idle_Calm",
     "secs": 9.97,
     "kind": "stand",
@@ -3829,17 +3835,17 @@
     "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case); her hurry is Walk_Flee. Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
    },
    {
-    "take": "Walk_Flee",
-    "secs": 4.0,
-    "kind": "walk",
-    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
+    "take": "Shaken",
+    "secs": 4.97,
+    "kind": "react",
+    "note": ""
    }
   ]
  },
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 7268164,
+  "bytes": 7255880,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3858,7 +3864,7 @@
  {
   "key": "p55clerk",
   "file": "assets/p55clerk.glb",
-  "bytes": 5485576,
+  "bytes": 5780280,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3895,6 +3901,12 @@
     "secs": 9.97,
     "kind": "other",
     "note": ""
+   },
+   {
+    "take": "Desk_Stand",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": "A man behind a counter, both forearms at rest on it, palms down, his shoulders down; his Idle_3's own head and a third of its rocking (tools/handsrest.mjs, masters/v33.0/people/clerk.sh, 25 Dec 2026). Made for one place: a top 1.06 m over his soles, its edge 19 cm before him. For another body or counter run the tool again with its numbers."
    }
   ]
  },
@@ -4002,7 +4014,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2596960,
+  "bytes": 2607288,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4060,13 +4072,13 @@
    },
    {
     "take": "Walk_Even",
-    "secs": 4.13,
+    "secs": 4.0,
     "kind": "walk",
     "note": ""
    },
    {
     "take": "Walk_Hurry",
-    "secs": 4.13,
+    "secs": 4.0,
     "kind": "walk",
     "note": ""
    }

@@ -84,8 +84,8 @@
    [
     "p55clerk",
     "p55clerk",
-    "Idle_3:1.0",
-    "offer:3.5 offer:1.5 sway:3.0 sway:6.5 seiza:3.0"
+    "Desk_Stand:1.0",
+    "Idle_3:1.0 offer:3.5 offer:1.5 sway:3.0 sway:6.5"
    ],
    [
     "p55drv",

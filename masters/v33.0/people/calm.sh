@@ -72,13 +72,18 @@ fi
 node tools/shoulders.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 24 "Idle_Calm=16,-5.6,-1" "Talk_Calm=16,-5.6,-1" "Quick_Walk=16,-5.6,-1"
 node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Quick_Walk=palm=12,17;arms=7,-7,7.5,-7"
 # HER ARMS AGAINST HER, HER WEIGHT SEEN (the third cut of her stand, 25 Dec 2026; a judge of the second: "her arms never rest against her: a gap from elbow to hand on both sides", "at 90 she tips over with no hip under it"). `hang` had her FOREARM a hair off her shirt's loose hem and left the hands 2 to 5 cm off
-# her trousers; `rest` brings the hand itself, from the knuckles down, to the cloth beside it as somebody in front sees it, and keeps it there as she shifts. Both elbows fold 20 degrees inward, so the forearm hangs straight down from them. The hip over the leg that bears her 6 degrees up, her neck over that foot (it stood 2 cm to the
-# other side), the free foot 15 cm before it and turned out, her chest 5 degrees turned; her talk rocks a third as far
+# her trousers; `rest` brings the hand itself, from the knuckles down, to the cloth beside it as somebody in front sees it, and keeps it there as she shifts. Both elbows fold 20 degrees inward, so the forearm hangs straight down from them. Her talk rocks a third as far
+# THE SAME ARMS ON A STRAIGHT TRUNK (the fifth cut, the same day; the judge of the fourth, live in build 240: "her chest has slid over to her right and her belly sticks out, as if pregnant"): that hip stood 6 degrees up and her neck over the foot that bears her, so her back made an S: read on her shirt from in front, the chest's middle was 3 to 5 cm
+# to one side of the waist's. 3.5 degrees now, the neck over the hips' middle, the chest's middle within 1.5 cm of the hips' all the way up, her shirt falling straight from the bust; the free foot 10 cm before the other
 R="fold=20,20;elbow=16,18;palm=10,16;arms=6,-4,6,-4;rest=-0.2,-0.4,2"
-node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Idle=weight=-1,6,2,15,16,6,25,-4" "Idle_Calm=on=Idle:0;tilt=3,-2;turn=5;$R" "Talk_Calm=on=Idle:0;tilt=3,-2;sway=5.1;turn=5;$R"
-node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Shaken=legs=Idle:0;trunk=3;tilt=3,-1.5;fold=20,20;elbow=22,20;palm=12,18;arms=6,-3,6,-3;rest=-0.2,-0.4,2"
+node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Idle=weight=-1,3.5,2,14,14,6,22,-3" "Idle_Calm=on=Idle:0;tilt=1,0.6;turn=4;$R" "Talk_Calm=on=Idle:0;tilt=1,0.6;sway=5.1;turn=4;$R"
+node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Shaken=legs=Idle:0;trunk=3;tilt=1,0.6;fold=20,20;elbow=22,20;palm=12,18;arms=6,-3,6,-3;rest=-0.2,-0.4,2"
 # (the clerk's arms: clerk.sh)
-node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Idle=weight=1,4.5,5.5,21,10,8,14,-4" "Idle_3=on=Idle:0;trunk=3;tilt=-1,-1.5;turn=-6;fold=18,20;elbow=16,12;palm=27,24;arms=8,1,7,1"
+node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Idle=weight=1,4.5,5.5,21,10,8,14,-4"
+# HIS SHOULDERS OVER HIS CHEST FROM THE SIDE TOO (the judge of build 240, D 134.2 on a desktop, he in the foreground: "round-shouldered, the neck poked forward, the upper arm pushed back"): the shoulders R237 opened stood 3.2 cm behind the foot of his neck as he stands (2.3 more on the side his chest turns to), as he was modelled 0.9.
+# Level with it now, as wide and as high as they were (37 cm from joint to joint, 36.2 before), and the arms hang straight down from them
+node tools/shoulders.mjs assets/p55zav.glb assets/p55zav.glb --cm 24.1 "Idle_3=17.8,-7.0,0.6"
+node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Idle_3=on=Idle:0;trunk=3;tilt=-1,-1.5;turn=-5;fold=18,20;elbow=16,12;palm=27,24;arms=8,0,7,0"
 # (trunk=3 and the last -4, 25 Dec 2026: at A 163, seen from the side, he leaned back, "the head behind the feet": against the foot that bears him his hips stood 1 cm before it, his shoulders 4 and his head 1 behind; now 4 before, 1 before and 5 before, as people's)
 # HIS WALK (25 Dec 2026, R246: "Zavier shoulders is still tight and compressed together while walking compared to when he is standing still"). Measured on his skin: the shoulders were as wide walking as standing (50 cm of coat, 36.7 from joint to joint, the same slope); his upper arms were not:
 # 6 to 12 degrees out as he stands, 9 IN to 2 out as he walked, a forearm across his belly, the chest swung 15 degrees each way. And the library's Walking bends the leg it lands on 36 degrees (people 20) and leaves the other straight behind: both knees bent, "as if creeping". So his walk is

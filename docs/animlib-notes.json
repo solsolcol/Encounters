@@ -19,5 +19,6 @@
   "Walking_Woman (Meshy 1), 0.97 s": "on Cheryl: steps 30.4 and 32.3 cm, push 33.3 and 36.3, knees 22 and 24 degrees as the feet land: a soft-kneed walk. In masters/v33.0/src/people/take-p55cheryl-walk.glb and take-p55cheryl2-walks4.glb",
   "Confident_Walk (Meshy 106), 5.73 s": "on Cheryl: the left knee 2, 2, 2, 10 degrees as the foot lands, the right 7, 12, 18, 17; the left ankle lifted 15 cm, the right 12 (22 % apart); the head 5.5 cm to each side: uneven too. In take-p55cheryl2-walks4.glb",
   "walking_2 (Meshy 566), 1.17 s": "on Cheryl: steps 28.0 and 25.3 cm (10 % apart), the left knee 21 degrees as the foot lands, the head 5 cm to each side. In take-p55cheryl2-walks4.glb"
- }
+ },
+ "p55clerk:Desk_Stand": "A man behind a counter, both forearms at rest on it, palms down, his shoulders down; his Idle_3's own head and a third of its rocking (tools/handsrest.mjs, masters/v33.0/people/clerk.sh, 25 Dec 2026). Made for one place: a top 1.06 m over his soles, its edge 19 cm before him. For another body or counter run the tool again with its numbers."
 }

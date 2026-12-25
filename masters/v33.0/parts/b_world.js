@@ -2340,7 +2340,7 @@
     /* the desk: its wooden front toward the lobby, its dark top, the bell, the rack of key cards behind */
     rbox(mDeskWood, (DESK.x0 + DESK.x1) / 2, DESK.top / 2, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0, DESK.top, DESK.z1 - DESK.z0, 0.02);
     rbox(mDeskTop, (DESK.x0 + DESK.x1) / 2 + 0.05, DESK.top + 0.02, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0 + 0.2, 0.04, DESK.z1 - DESK.z0 + 0.1, 0.01);
-    solidXZ(DESK.x0, DESK.z0, DESK.x1 + 0.1, DESK.z1, 1.2);
+    solidXZ(DESK.x0, DESK.z0, DESK.x1 + 0.1, DESK.z1, DESK.top + 0.03);      // (up to the underside of its top's last centimetre, 25 Dec 2026: the clerk's forearms lie on it, and a wall drawn 6 cm over the wood had them in it)
     lathe(mBrass, [[0.0, 0], [0.05, 0], [0.05, 0.008], [0.042, 0.03], [0.012, 0.055], [0.006, 0.07], [0.0, 0.072]], DESK.x1 - 0.12, DESK.top + 0.04, LOB.z - 3.4, 18);
     /* (build 17) BEHIND THE DESK, on the left wall (the plan's 6.1, the reader standing at the desk): the old key cabinet, its
        pigeonholes in five rows of six with a few cards and envelopes left in them; the four world clocks over it on their
@@ -4579,7 +4579,9 @@
          them (tools/probes/e5c5clips.mjs, e5c5take.mjs). His front stands about 10 cm off the desk's back. Still 1 or 2 points
          of it in sight there: turned 13 degrees to his right, his right side (the one in sight, a little left of the
          picture's middle) goes back from the lens; he still faces the counter) */
-      lobby: { clerk: { x: DESK.x0 - 0.30, z: LOB.z - 3.6, ry: Math.PI / 2 - 0.22 } }
+      /* (25 Dec 2026: 6 cm nearer, and on the raised floor a hotel gives whoever works behind so high a counter, 8 cm: its top, 1.14 m, is at the lowest rib of a man of 1.66, and his forearms lie on it now. His arms are
+         made for this place (Desk_Stand in his file): move him, turn him or change the desk, and clerk.sh's last line is run again) */
+      lobby: { clerk: { x: DESK.x0 - 0.24, y: 0.08, z: LOB.z - 3.6, ry: Math.PI / 2 - 0.22 } }
     };
     /* THE FILMS' PLACES (the plan's 13): an eye and the point it looks at */
     const FILMPLACE = {

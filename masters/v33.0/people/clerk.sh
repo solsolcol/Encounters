@@ -41,3 +41,11 @@ echo "look at $D/face/face.sheet.png full size. These are the first eleven movem
 # HOW HIS ARMS HANG (25 Dec 2026; the story: calm.sh, docs/research/V34.0-BODIES.md): the backs of both his hands looked at the guest, 57 and 56 degrees behind straight at the thigh; 14 and 21 now, the whole arm turned from the shoulder. Laid on the shipped file; his legs, behind his
 # desk, are his own take's. His file carries his face: after any change to it, sh tools/face/facecheck assets/p55clerk.glb
 node tools/carriage.mjs assets/p55clerk.glb assets/p55clerk.glb --cm 40 "Idle_3=palm=14,21;arms=6,3,7,5"
+# HIS HANDS ON HIS DESK (25 Dec 2026, five judges of the lobby: "he talks with both arms hanging dead behind his desk"). No take the game owns stands with its hands at rest on a counter (read over all 112 bodies), and Meshy's list has none. So Desk_Stand: his own Idle_3, its rocking kept to a third (a man who leans on a counter), his collar bones let
+# down as the game lets Idle_3's down (c_cast.js STAND_SH, by the take's name: without it he stood hunched), and the arms of Meshy's Sit_Rest (e5c1's Marcus: both hands flat and still) laid on his rig and solved by shoulder and elbow alone so that both hands lie on the desk's top all through, palms down; his wrists and fingers are Idle_3's own, not one bent, his
+# forearms turned 33 degrees at the elbow at the most (R20: 35). IT IS MADE FOR THE PLACE HE STANDS AT (b_world.js STATION.lobby: 0.24 m behind DESK.x0, 8 cm up on his side's raised floor, turned 0.22; the desk's top 1.14 m, 1.017 over his soles in his file, for the game draws him 4.3 cm higher than it): move him, turn him or change the desk, and these
+# lines are run again with the new numbers. It prints how far over the wood his hands lie: half a centimetre in it at the worst
+node tools/retarget.mjs assets/p51marcus.glb assets/p55clerk.glb $D/rest.glb Sit_Rest same --align
+node tools/handsrest.mjs assets/p55clerk.glb assets/p55clerk.glb "Desk_Stand=Idle_3;arms=Sit_Rest@2;hands=Idle_3@2;still=0.35;collar=1;top=1.017;edge=0.1947;slant=12.6;L=0.115,0.06,45,0;R=0.155,0.035,38,0" --armsfile $D/rest.glb --find
+# (and the white between his ring finger and his little one, the generator's own bare paper, never seen before his hands lay on the desk)
+node tools/handfleck.mjs assets/p55clerk.glb assets/p55clerk.glb

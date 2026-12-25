@@ -617,7 +617,7 @@
        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl ab7d5a9616e7, p55cherylh 9d5dce75419a, p55clerk c54a7d236bc8, p55drv 6593cf0f4a0c, p55zav e663916558d2, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl fc82a96d1f18, p55cherylh 9d5dce75419a, p55clerk 0be2b44b6945, p55drv 6593cf0f4a0c, p55zav 36828a5d3fe2, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
     const TWINS55 = {
       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
@@ -5630,7 +5630,7 @@
     /* the desk: its wooden front toward the lobby, its dark top, the bell, the rack of key cards behind */
     rbox(mDeskWood, (DESK.x0 + DESK.x1) / 2, DESK.top / 2, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0, DESK.top, DESK.z1 - DESK.z0, 0.02);
     rbox(mDeskTop, (DESK.x0 + DESK.x1) / 2 + 0.05, DESK.top + 0.02, (DESK.z0 + DESK.z1) / 2, DESK.x1 - DESK.x0 + 0.2, 0.04, DESK.z1 - DESK.z0 + 0.1, 0.01);
-    solidXZ(DESK.x0, DESK.z0, DESK.x1 + 0.1, DESK.z1, 1.2);
+    solidXZ(DESK.x0, DESK.z0, DESK.x1 + 0.1, DESK.z1, DESK.top + 0.03);      // (up to the underside of its top's last centimetre, 25 Dec 2026: the clerk's forearms lie on it, and a wall drawn 6 cm over the wood had them in it)
     lathe(mBrass, [[0.0, 0], [0.05, 0], [0.05, 0.008], [0.042, 0.03], [0.012, 0.055], [0.006, 0.07], [0.0, 0.072]], DESK.x1 - 0.12, DESK.top + 0.04, LOB.z - 3.4, 18);
     /* (build 17) BEHIND THE DESK, on the left wall (the plan's 6.1, the reader standing at the desk): the old key cabinet, its
        pigeonholes in five rows of six with a few cards and envelopes left in them; the four world clocks over it on their
@@ -7869,7 +7869,9 @@
          them (tools/probes/e5c5clips.mjs, e5c5take.mjs). His front stands about 10 cm off the desk's back. Still 1 or 2 points
          of it in sight there: turned 13 degrees to his right, his right side (the one in sight, a little left of the
          picture's middle) goes back from the lens; he still faces the counter) */
-      lobby: { clerk: { x: DESK.x0 - 0.30, z: LOB.z - 3.6, ry: Math.PI / 2 - 0.22 } }
+      /* (25 Dec 2026: 6 cm nearer, and on the raised floor a hotel gives whoever works behind so high a counter, 8 cm: its top, 1.14 m, is at the lowest rib of a man of 1.66, and his forearms lie on it now. His arms are
+         made for this place (Desk_Stand in his file): move him, turn him or change the desk, and clerk.sh's last line is run again) */
+      lobby: { clerk: { x: DESK.x0 - 0.24, y: 0.08, z: LOB.z - 3.6, ry: Math.PI / 2 - 0.22 } }
     };
     /* THE FILMS' PLACES (the plan's 13): an eye and the point it looks at */
     const FILMPLACE = {
@@ -11250,9 +11252,10 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
          the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
       cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
-         seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
+         seiza, prostrate, offer, sway: Meshy's, on his rig; and Desk_Stand, 25 Dec 2026: his Idle_3 with both forearms at rest on the desk's top, for he spoke with both arms hanging dead behind it:
+         tools/handsrest.mjs, clerk.sh; made for the place he stands at, b_world.js STATION.lobby), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
-      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      clerk: { rest: 'Desk_Stand', walk: 'Desk_Stand', talk: 'Desk_Stand' },
       /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
       /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
@@ -13354,7 +13357,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
     /* (tools/filmcheck's skin test, 22 Dec 2026: 0.45 m from the desk's front her talking hands went into its front below the counter, 8 to 26 points of them, through the opening's
        desk scene, and his as he said his own line with the same gesture, 33 points at 0.59 m: 0.70 m, an arm's length from the counter; the shots that stand on the desk go with them) */
     const HER_DESK = { x: DESK.x1 + 0.70, z: LOB.z - 3.95 };
-    function clerkAt(t) { const C = STATION.lobby.clerk; standF(cast.clerk, C.x, C.z, C.ry, t); }
+    function clerkAt(t) { const C = STATION.lobby.clerk; standF(cast.clerk, C.x, C.z, C.ry, t, undefined, C.y); }
     /* where Cheryl stands in a film: her station's place, else a point given */
     const herAt = (x, z, ry, t) => standF(cast.cheryl, x, z, ry, t);
 
@@ -14684,7 +14687,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
         leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06], true);
       }
       /* ---------------------------------------------------------------- THE EXCHANGE */
-      const p0 = T.link + 4.3, p1 = p0 + 4.4, p2 = p1 + 3.0, HK = Number.isFinite(T.hook), tA = T.change + 0.3, tC = dir ? T.out + 0.62 : tA + 0.5; let DM2 = [];      // (tC: the picture goes out to the corridor)
+      const p0 = T.link + 4.3, p1 = p0 + 4.4, p2 = p1 + 3.0, HK = Number.isFinite(T.hook), tA = T.change + 0.3, tC = dir ? T.out + 0.62 : tA + 0.5; let DM2 = []; const REFL = [];      // (tC: the picture goes out to the corridor)
       /* (24 Dec 2026, R198, the second piece: ENDINGS B AND C, directed by the form. Two blind judges, of what stood here: "the side to be afraid of is squeezed out ... the mirror is the same angled picture every time, with nobody in the
          glass ... show the man and the glass together up close ... come closer each time") */
       if (isB || k === 'C') {
@@ -14749,26 +14752,27 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
         /* A AND D, ALONE WITH IT. Two lenses take turns, each nearer every time. One is what stands behind him. The other stands by the glass, on the window's side, thirty degrees off his nose: IT BEGINS FAR BACK, him small and alone in the room, and comes plainly nearer answer by answer, until what is said through
            him the last time is his face at its largest of the night, black closing in on both sides (the pictures it had before build 214, four pairs of four for a judge who did not know which was which, over ones that began near). Between them his profile against the city, and HIS OWN REFLECTION, the true one (R55): from the window's side, where the glass gives him back facing out of it.
            (In the exchange his eyes are at E6(5.02, 1.62, 1.33)) */
+        /* (25 Dec 2026, from the words of a judge who did not know: "the mirror never looks like a mirror", "nothing shows that he speaks") THE FIRST WORDS COME OUT OF HIS IMAGE IN THE GLASS, near, and as light as he is (`REFL`: the seconds the glass is the picture); then he is small and alone in the room, under "My mouth would speak" */
         const GL = [[6.14, 1.53, 0.12], [6.02, 1.545, 0.26], [5.90, 1.56, 0.40], [5.64, 1.60, 0.60], [5.55, 1.585, 0.71]], GF = [[60, 44], [50, 37], [42, 31]];
         const inGl = (t0, t1, n) => { const e = E6(...GL[n]), low = camera.aspect > 0.53; if (n < 3) { shot(t0, t1, 'glass' + n, e, headAt('zavier', -0.04), GF[n], e, headAt('zavier', -0.01), GF[n].map(v => v * 0.88), { lift: 0 }); return; }      // (`lift: 0`: framed by this aim alone, him low in the room)
           /* (the last two: a hand's breadth of the lens's place, and the wardrobe's edge is off his cheek, on a desktop the white kettle out of the picture; a phone's with more room before his face than behind it, and air beside his ear) */
           if (n === 3) sees(t0, t1, 'glass3', 'zavier', e, [0.365, 0.49], { s: [0.41, 0.545] }, { side: [-0.15, 0.03], high: [null, 0.32] }); else sees(t0, t1, 'glass4', 'zavier', e, [0.46, 0.685], { s: [0.50, 0.755] }, { side: [low ? -0.16 : -0.29, -0.08], high: [null, 0.29] }); }, prof6 = (t0, t1, s) => sees(t0, t1, 'prof', 'zavier', E6(3.78, 1.53, 1.04), s, null, { side: [0, null] });
         /* his reflection from `e`, its face `s0` large, coming to `s1` over `on`: on a phone the frame of the mirror stands at the picture's right, on a desktop the dark room behind him fills its left */
-        const refl = (t0, t1, e, s0, s1, on) => { const I = E6(5.02, 1.62, -1.29), dx = I[0] - e[0], dz = I[2] - e[2], q = Math.hypot(dx, I[1] - e[1], dz), l = Math.hypot(dx, dz);
+        const refl = (t0, t1, e, s0, s1, on) => { REFL.push([t0, t1]); const I = E6(5.02, 1.62, -1.29), dx = I[0] - e[0], dz = I[2] - e[2], q = Math.hypot(dx, I[1] - e[1], dz), l = Math.hypot(dx, dz);
           const L = (z, as, x) => { const h = FACE55 / (SEEN55 * z), a = -x * h * as / 2; return [[I[0] - dz / l * a, I[1] - (0.5 - onBend(EYEAT, z)) * FACE55 / z, I[2] + dx / l * a], 2 * Math.atan(h / 2 / q) * 180 / Math.PI]; }, p0 = L(s0[0], 0.462, -0.20), d0 = L(s0[1], 1.778, 0.22), p1 = L(s1[0], 0.462, -0.18), d1 = L(s1[1], 1.778, 0.18);
           shot(t0, t1, 'own', e, d0[0], [p0[1], d0[1]], e, d1[0], [p1[1], d1[1]], Object.assign({ focus: false, p: [null, p0[0], null, p1[0]] }, on ? { on } : { go: 1 })); };
         /* his own eyes on the glass, where what he plays is: the whole of it, and nothing else cut by the picture's edge; the table before it and what lies there in the first two, and from the second answer, on a phone, nothing but the glass; a desktop's lens (`fd`) opens as it draws him in, or the frame's top went out */
         const F4 = HOLD.slice(0, 4), AT1 = E6(6.0, 1.52, 0.14), round = (t0, t1, fd, near, o = {}) => { const q = { at: AT1, atP: near ? E6(5.73, 1.605, 0.14) : E6(5.715, 1.355, 0.14), hold: F4, fp: near ? 58 : 65, fd }; POVS.push([t0, t1]); keys.push(held(t0, OWN, Object.assign({ cut: true }, q, o)), held(t1 - 0.01, OWN, q)); };
         round(T.link - 0.05, p0, 46); inGl(p0, p1, 0); behind(p1, p2, 0.45, 0.62); prof6(p2, T.a1 - 0.9, [0.24, 0.34]);
-        round(T.a1 - 0.9, T.a1 + 0.45, 48.5); inGl(T.a1 + 0.45, T.zv55l2 - 0.1, 0); refl(T.zv55l2 - 0.1, T.zv55l2 + 5.1, E6(6.40, 1.55, 2.20), [0.13, 0.17], [0.18, 0.24], [T.zv55l2 + 2.5, T.zv55l2 + 4.9]); prof6(T.zv55l2 + 5.1, T.a2 - 0.9, [0.26, 0.38]);
+        round(T.a1 - 0.9, T.a1 + 0.45, 48.5); refl(T.a1 + 0.45, T.zv55l2 - 0.1, E6(6.40, 1.55, 2.20), [0.24, 0.31], [0.28, 0.37]); inGl(T.zv55l2 - 0.1, T.zv55l2 + 5.1, 0); prof6(T.zv55l2 + 5.1, T.a2 - 0.9, [0.26, 0.38]);
         round(T.a2 - 0.9, T.a2 + 0.45, 53, true); inGl(T.a2 + 0.45, T.a3 - 0.9, 1);
-        round(T.a3 - 0.9, T.a3 + 0.45, 54.5, true); refl(T.a3 + 0.45, T.a4 - 0.9, E6(6.50, 1.55, 2.42), [0.22, 0.30], [0.26, 0.36]);
+        round(T.a3 - 0.9, T.a3 + 0.45, 54.5, true); refl(T.a3 + 0.45, T.a4 - 0.9, E6(6.50, 1.55, 2.42), [0.30, 0.40], [0.35, 0.47]);
         round(T.a4 - 0.9, T.a4 + 0.45, 58, true); inGl(T.a4 + 0.45, T.zv55l3 - 0.3, 2);
         /* DON'T MOVE and his sixth answer are ONE picture of the glass: cut to itself at the answer it gave its push back and began it a second time. He is held still in it, and so is the lens; the voice's picture in it only where he has not moved */
         round(T.zv55l3 - 0.3, T.a6 + 0.45, 55, true, { pushT: T.a6 + 0.4 });
         { const n0 = keys.length; inGl(T.dm2 + 0.3, T.dm2 + 4.4, 3); DM2 = keys.splice(n0); DM2.push(held(T.dm2 + 4.4, OWN, { cut: true, at: AT1, atP: E6(5.73, 1.605, 0.14), hold: F4, fp: 58, fd: 55, pushT: T.a6 + 0.4 })); }
         behind(T.a6 + 0.45, T.a7 - 0.9, 0.72, 1);
-        round(T.a7 - 0.9, T.a7 + 0.45, 56, true); { const qz = T.quiet - 0.1, e = Math.min(qz, T.a7 + 6.4); inGl(T.a7 + 0.45, e, 4); if (qz > e + 0.01) refl(e, qz, E6(6.50, 1.55, 2.42), [0.26, 0.36], [0.27, 0.37]); }
+        round(T.a7 - 0.9, T.a7 + 0.45, 56, true); { const qz = T.quiet - 0.1, e = Math.min(qz, T.a7 + 6.4); inGl(T.a7 + 0.45, e, 4); if (qz > e + 0.01) refl(e, qz, E6(6.50, 1.55, 2.42), [0.36, 0.48], [0.37, 0.50]); }
         /* THE QUIET: what stood behind him draws away to where it set out from, and is there as he has "normal control again"; then his face, his own again */
         behind(T.quiet - 0.1, T.zv55q1 + 3.9, 0.45, 0, [T.quiet + 0.2, T.zv55q1 + 3.4]); sees(T.zv55q1 + 3.9, HK ? T.hook - 1.1 : T.zv55q2 - 0.15, 'himself', 'zavier', E6(5.99, 1.53, 0.82), [0.30, 0.40], null, { side: [0.05, null] });
       }
@@ -14783,7 +14787,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
         /* THE INSTINCT: his face against the city. It stands while the night is over; in on "one extremely strong instinct", there on "change the room", and it stays while he does not argue with it. Then, cut as he turns: the room, and he walks out of it,
            the glass behind him */
         { const X0 = OWN2[0], Z0 = OWN2[2]; sees(T.zv55q2 - 0.15, T.change - 0.12, 'instinct', 'zavier', [X0 - 0.95, 1.55, Z0 + 0.82], [0.26, 0.38], { on: [T.zv55q2 + 1.5, T.zv55q2 + 5.7], s: [0.43, 0.58], e: [X0 - 0.72, 1.56, Z0 + 0.68] }, { side: [-0.05, null] }); }
-        { const a = behindAt(0); shot(T.change - 0.12, tC, 'alone', a[0], a[1], a[2], a[0], a[1], a[2], { focus: false, on: [T.out - 0.1, tC - 0.02], p: [null, a[3], null, E6(5.41, 1.04, 1.15)] }); }
+        { const a = behindAt(0), up = E6(5.33, 1.24, 1.08), up2 = E6(5.42, 1.24, 1.12); shot(T.change - 0.12, tC, 'alone', a[0], up, [36, 31], a[0], up2, [35, 30], { focus: false, on: [T.out - 0.1, tC - 0.02], p: [null, E6(5.24, 1.24, 1.05), null, E6(5.44, 1.24, 1.15)] }); }      // (25 Dec 2026: nearer: he was small in it, his toes cut off by its foot)
       }
       /* ---------------------------------------------------------------- AFTER IT */
       const HC = { x: FL9.x + HCX, z: HCZ };
@@ -15020,7 +15024,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, pov = isPov(t) || (HK && t >= T.hook - 1.1 && t < T.zv55q2 - 0.15);
         /* (the voice's own picture in the second DON'T MOVE's place, only while he has not moved) */
         if (k === 'D' && WORLD.keyCardsOn && WORLD.keyCardsOn.room) WORLD.keyCardsOn.room(t >= T.zv55d1 + 2.30 && t < T.zv55d1 + 4.20);
-        if (R12.mirror && R12.mirror.u) R12.mirror.u.dim.value = (k === 'A' && t >= T.ch55a7 - 0.16 && t < T.zv55a6 - 0.15) || (isB && t >= T.ch55b6 - 0.16 && t < T.ch55b6 + 5.4) ? 1.15 : 0.86;      // (the still mirror: his face in it was under half as bright as close up, and his eyes read as shut)
+        if (R12.mirror && R12.mirror.u) R12.mirror.u.dim.value = (k === 'A' && t >= T.ch55a7 - 0.16 && t < T.zv55a6 - 0.15) || (isB && t >= T.ch55b6 - 0.16 && t < T.ch55b6 + 5.4) ? 1.15 : REFL.some(w => t >= w[0] - 0.02 && t < w[1]) ? 1.35 : 0.86;      // (the still mirror: his face in it was under half as bright as close up, and his eyes read as shut)
         if (DM2.length && t >= T.dm2 && t < T.a6 - 0.9) { const want = !EX.flinch; if (want !== dm2in) { dm2in = want; if (want) { keys.push(...DM2); keys.sort((a, b) => a.t - b.t || (a.cut ? 1 : 0) - (b.cut ? 1 : 0)); } else for (const q of DM2) { const i = keys.indexOf(q); if (i >= 0) keys.splice(i, 1); } } }
         const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
         bedsFilm(endBeds(t));
@@ -15070,7 +15074,11 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * 
           /* (23 Dec 2026, every phone picture read: in B's pictures of him from the glass she stands a step behind him, and so long a lens, five metres off, laid her against his shoulder like a couple's portrait
              or left a sliver of her sleeve beside his. It is his face alone: she is not drawn in them) */
           if ((isB && (isNarrow() ? /^(front|glass[1-3])/ : /^front/).test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || '')) || (k === 'C' && (t > T.change ? /^(instinct|toHim)/ : /^instinct/).test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || ''))) hideF(C);
-          eyesF('cheryl', LKH, PT, t); if (Z && Z.group.visible) eyesF('zavier', LKZ, PT, t); else F1.eyesOn && delete F1.eyesOn.zavier;
+          eyesF('cheryl', LKH, PT, t); if (Z && Z.group.visible) {
+            /* (25 Dec 2026) HE MOVES AS HE SPEAKS: while an answer comes out of him his head goes with it, two or three degrees, his eyes staying where they are */
+            let nd = 0; if (k === 'A' || k === 'D') for (const q in T) { if (!/^zv55v/.test(q) || !(t > T[q] && t < T[q] + (SECS[q] || 3))) continue; const n = SECS[q] || 3, i = q.charCodeAt(5) + q.length, u = t - T[q], e = smo(c01(u / 0.35)) * (1 - smo(c01((u - n + 0.5) / 0.5))); nd = 0.075 * e * (0.5 - 0.5 * Math.cos(u * 2 * Math.PI * 1.15 + 0.35 * Math.sin(u * 2.3 + i))) * (0.62 + 0.38 * Math.sin(u * 1.7 + i * 2.1)); }
+            eyesF('zavier', LKZ, nd ? Object.assign({}, PT, { glass: () => { const g = PT.glass(); return [g[0], g[1] - nd, g[2]]; } }) : PT, t); if (nd) { const g0 = PT.glass; F1.eyesOn.zavier = () => g0(); }
+          } else F1.eyesOn && delete F1.eyesOn.zavier;
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;
             WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', EX.shake, now, -1, EX.tilt, EX.swing || 0);

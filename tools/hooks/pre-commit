@@ -1,0 +1,4 @@
+#!/bin/sh
+# THE SHARED PROJECT TAKES A COMMIT FROM tools/gitsave.sh ALONE (25 Dec 2026: a helper's broken command line left its `git add -A && git commit` running in this tree, not in its own copy; the farm's next push carried it out).
+[ "$ENC_SAVE" = 1 ] && exit 0
+echo "NOT COMMITTED: this is the shared project; only tools/gitsave.sh commits here. Yours is a copy of your own: git -C <that copy> ..." >&2; exit 1

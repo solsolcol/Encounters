@@ -30,7 +30,9 @@ for p in "$@"; do if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/n
 # DOES NOT GO OUT: the scripts this commit changes go through the build's own scan first, a fraction of a second
 js=$(git diff --cached --name-only --diff-filter=AM -- "$@" | grep -E '^(src/.*|masters/v[0-9.]+/parts/.*|tools/.*)\.js$')
 if [ -n "$js" ]; then say=$(node tools/swallowscan.mjs $js 2>&1) || { echo "gitsave: NOT SAVED, the build would refuse it:"; echo "$say" | tail -n 8; git reset -q -- "$@"; exit 3; }; fi
-git commit -q -m "$msg
+# (25 Dec 2026: a helper's broken command line committed into this tree instead of its own copy, and the next push carried it out. The hook, tools/hooks/pre-commit, laid here, refuses every commit in this tree but this one)
+cmp -s tools/hooks/pre-commit .git/hooks/pre-commit 2>/dev/null || { [ -d .git/hooks ] && cp tools/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; }
+ENC_SAVE=1 git commit -q -m "$msg
 
 Co-Authored-By: ${ENC_COAUTHOR:-Claude Opus 5.5} <noreply@anthropic.com>
 Claude-Session: $sess" -- "$@" && { for i in 1 2 3 4; do git push -q -u origin "$br" && break; sleep $((i * 4)); done; mirror; git log --oneline -1; }
