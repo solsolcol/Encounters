@@ -1,0 +1,15 @@
+{
+ "id": "25020212-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "235c34857f3d5e273be6de90537a438ee8df3d65",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "seen e5c4",
+   "run": "node tools/net/seen.mjs e5c4 --new farm-with/e5c4.6n.js --jobs 4 || true",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25020212-E5C4MOVE.patch"
+}
