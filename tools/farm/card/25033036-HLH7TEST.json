@@ -1,0 +1,51 @@
+{
+ "id": "25033036-HLH7TEST",
+ "by": "HL-H7TEST",
+ "commit": "97c959b1bd2bb6300129d4e6ef1640c4f0a96349",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "restart",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs restart",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "state",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs state",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "cine",
+   "run": "node runtests.mjs cine",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "title",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs title",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25033036-HLH7TEST.patch"
+}
