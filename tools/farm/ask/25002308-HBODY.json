@@ -1,0 +1,40 @@
+{
+ "id": "25002308-HBODY",
+ "by": "H-BODY",
+ "commit": "3974656f4c6b1b6ec6c645f3ef414fb3cb4737ff",
+ "rank": 0,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 1 intro=45.5-88#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, phone 2",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 1 endA=180.5-185#1 endB=12.5-16#1 endD=151.5-155#1 knock=2.5-7#1 mirror=0-4#1 mirrorB=2.5-6#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 1 intro=45.5-66.5#1 endB=12.5-16#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 1 intro=66.5-88#2 endD=151.5-155#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 3",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 1 endA=180.5-185#1 knock=2.5-7#1 mirror=0-4#1 mirrorB=2.5-6#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25002308-HBODY.patch"
+}
