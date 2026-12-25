@@ -1,0 +1,1046 @@
+diff --git a/build.py b/build.py
+index f9452a0..ae64fab 100644
+--- a/build.py
++++ b/build.py
+@@ -22,7 +22,11 @@ VERSION = "33.0"
+ # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
+ # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
+ # again at 1 with its own version above.
++<<<<<<< /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/city/two/d2/base/m
++BUILD = "235"
++=======
+ BUILD = "238"
++>>>>>>> /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/city/two/d2/A/build.py
+ 
+ d = pathlib.Path(__file__).resolve().parent
+ # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
+@@ -1216,10 +1220,8 @@ ASSETS = {
+     'w55motoup':    ('assets/w55motoup.glb', True, False),     # the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)
+     # e5c5 (props): the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)
+     'w55bistro':    ('assets/w55bistro.glb', True, False),     # e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512
+-    'w55dish':      ('assets/w55dish.glb', True, False),     # e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256
+     'w55saucer':    ('assets/w55saucer.glb', True, False),     # e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256
+     'w55kopi':      ('assets/w55kopi.glb', True, False),     # e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256
+-    'w55napkin':    ('assets/w55napkin.glb', True, False),     # e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256
+     'w55handset':   ('assets/w55handset.glb', True, False),     # e4c2's phone, his own (e4phone, v25.5), face up on his table; its shine at 256
+     # e5c5 (props): the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)
+     'w55ltr914':    ('assets/w55ltr914.glb', True, False),     # his room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
+@@ -1436,11 +1438,11 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
+            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
+            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
+            'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky',
+-           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
+-           'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
+-           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
+-           'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
+-           'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
++           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
++           'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi',
++           'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill',
++           'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road',
++           'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi',
+            'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env',
+            'w55season',
+            # <<< e5c5 keys <<<
+diff --git a/masters/v33.0/parts/a_head.js b/masters/v33.0/parts/a_head.js
+index aec9c1e..3b06200 100644
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -229,12 +229,12 @@
+       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
+       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
+       'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
+-      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+-      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+-      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+-      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
+-      'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
+-      'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
++      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
++      'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
++      'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
++      'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin',
++      'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi', 'w55handset', 'w55ltr914', 'w55ltr916',
++      'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
+       /* <<< this chapter's own keys <<< */
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index dcd683b..d0ce3af 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -2472,7 +2472,7 @@
+       const down = (x, y, z, r, wall) => {
+         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
+         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
+-        glow(x, y - 0.112, z, 0.21, 0xfff0d8, 0.42, 'lobby', gLin);      // (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
++        haloOn(glow(x, y - 0.006, z, 0.30, 0xfff0d8, 0.42, 'lobby', gLin));      // (25 Dec 2026: round the lamp itself, read a hand nearer than it stands: under it, it hung in the air) (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
+         if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
+       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
+       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
+@@ -2536,9 +2536,9 @@
+        room's length); the buffet along the back wall */
+     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
+     const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
+-    const mTableTop = M({ color: 0xb8b3a9, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
++    const mTableTop = M({ map: tex(done(THREE, (() => { const c = wVeneer(55372, [188, 168, 140], 1024), x = c.getContext('2d'); x.globalAlpha = 0.45; x.fillStyle = 'rgb(188,168,140)'; x.fillRect(0, 0, 1024, 1024); return c; })(), false)), color: 0xf2f0ec, roughness: 0.44, metalness: 0 });     // (25 Dec 2026: pale ash, its grain across the table: it was a blank sheet) (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
+     for (const [tx, tz] of BREAKFAST) {
+-      lathe(mTableTop, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
++      lathe(mTableTop, [[0.0, 0], [0.386, 0], [0.396, 0.004], [0.4, 0.012], [0.4, 0.02], [0.3975, 0.0265], [0.393, 0.03]], tx, 0.72, tz, 96); { const g = new THREE.CircleGeometry(0.3935, 96); g.rotateX(-Math.PI / 2); _rm.makeTranslation(tx, 0.75, tz); geo(mTableTop, g, _rm); }
+       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
+       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
+       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
+@@ -2563,11 +2563,8 @@
+        sized to the model as it lands (e5c1's holdPhone measures the same way), its top away from him */
+     const bkScr = { m: null, k: 0 };
+     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
+-    { const [tx, tz] = BKT, top = 0.752;
+-      place('bkPlate', 'w55dish', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
+-      place('bkSaucer', 'w55saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
+-      place('bkCup', 'w55kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
+-      place('bkNapkin', 'w55napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
++    { const [tx, tz] = BKT, top = 0.7503;
++      cafeTable(tx, tz, top);      // (his plate, his napkin, his cup on its saucer, and the shade of each: b_worldy_near.js)
+       place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
+         g.updateWorldMatrix(true, true);
+         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
+@@ -3270,7 +3267,7 @@
+       x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+       return c; }
+     const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
+-    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0xb09a6a, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
++    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0x2f6a74, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
+     const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
+     const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
+     const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
+@@ -3343,10 +3340,7 @@
+         pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
+         wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
+         if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
+-          const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
+-          for (const dx of [-0.032, 0.032]) quadPart(mCross, [px + dx, py - 0.35, zA], [px + dx, py - 0.35, zB], [px + dx, py + 0.35, zB], [px + dx, py + 0.35, zA], CROSSCELL);
+-          const zc = (zA + zB) / 2; boxW(mCrossBox, px, py, zc, 0.05, 0.623, 0.24, 63); boxW(mCrossBox, px, py, zc, 0.05, 0.24, 0.623, 63);
+-          bar(mSteelDark, [px, py, Z(0)], [px, py, Z(0.22)], 0.02, 6);
++          const px = u1 - 0.55, py = sh + 0.95; crossSign(px, py, Z(0.15), Z(1.05), Z(0));
+           glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' });
+           wetSrc(px, py, Z(0.5), 0.7, 0x40ff90, 0.5); }
+       }
+@@ -3418,7 +3412,8 @@
+     const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
+     const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
+     if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
+-    function hangSign(x, zf, f, y0, i, k) { const w = 0.95 * k, h = 3.8 * k, za = zf + f * 0.14, zb = za + f * w, y1 = y0 + h, cell = [(i % 8) / 8, (i >> 3) / 2, (i % 8 + 1) / 8, (i >> 3) / 2 + 0.5], t = 0.07, c = SIGNLIGHT[i];
++    function hangSign(x, zf, f, y0, i, k) { if (i === 13 && f < 0 && Math.abs(x - LOB.x + 43.7) < 0.4) i = 4;      // (25 Dec 2026: seen from the lobby past a neighbour's awning, PHOTO, its letters lying on their sides, read back to front: this one is the laundry's)
++      const w = 0.95 * k, h = 3.8 * k, za = zf + f * 0.14, zb = za + f * w, y1 = y0 + h, cell = [(i % 8) / 8, (i >> 3) / 2, (i % 8 + 1) / 8, (i >> 3) / 2 + 0.5], t = 0.07, c = SIGNLIGHT[i];
+       const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
+       quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
+       boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
+@@ -3490,9 +3485,9 @@
+       forecourtWalls([[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]);
+       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
+         const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
+-        vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
++        vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near + 0.06, y0, y1, -sx);      // (6 cm on, behind the front's own corner: it stops a centimetre behind that, and the street showed through as a line of light)
+         const Xo = X - sx * 0.012, pz = ST.porch + 1.0;
+-        bar(mACBody, [X - sx * 0.08, y0 + 0.1, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 8);
++        bar(mACBody, [X - sx * 0.08, y0, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 10); drainFoot(X - sx * 0.08, y0, pz, 0.05);
+         for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
+           const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
+           if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
+@@ -3577,7 +3572,7 @@
+       for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) { lathe(mSodiumWarm, [[0.0, -0.002], [0.11, -0.002], [0.12, 0.0]], LOB.x + px, 3.990, LOB.z + pz, 20);
+         lathe(mSteelDark, [[0.12, -0.001], [0.15, -0.001], [0.15, 0.002], [0.12, 0.002]], LOB.x + px, 3.990, LOB.z + pz, 20);
+         pool(LOB.x + px, 3.991, LOB.z + pz, 2.4, 2.4, 0xffe0b0, 0.18, { parent: gL, rx: Math.PI / 2, look: 'street' });
+-        glow(LOB.x + px, 3.93, LOB.z + pz, 0.7, 0xfff0d8, 0.45, 'street', gL); }
++        haloOn(glow(LOB.x + px, 3.985, LOB.z + pz, 0.62, 0xfff0d8, 0.45, 'street', gL)); }
+       /* (its soffit a painted white under the slab, and the transom over the lobby's glass to the porch's roof: through the gap
+          between them the night sky had shown, a band of navy over the doors) */
+       vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
+@@ -3596,11 +3591,7 @@
+       rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
+       solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
+       { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
+-        rbox(mCarpetRed, bx, by + 0.2, bz, 1.0, 0.06, 0.6, 0.01);
+-        for (const [wx, wz] of [[-0.42, -0.24], [0.42, -0.24], [-0.42, 0.24], [0.42, 0.24]]) latheX(mBlackRub, [[0.06, 0], [0.06, 0.03], [0.0, 0.03]], bx + wx, by + 0.07, bz + wz, 1, 12);
+-        for (const sx of [-0.48, 0.48]) bar(mBrass, [bx + sx, by + 0.23, bz], [bx + sx, by + 1.85, bz], 0.018, 10);
+-        bar(mBrass, [bx - 0.48, by + 1.85, bz], [bx + 0.48, by + 1.85, bz], 0.02, 10);
+-        for (const sx of [-0.48, 0.48]) bar(mBrass, [bx + sx, by + 0.24, bz - 0.29], [bx + sx, by + 0.24, bz + 0.29], 0.012, 8);
++        trolley(bx, by, bz);
+         solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
+       if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
+     /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
+@@ -3637,7 +3628,7 @@
+       stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
+       if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
+       if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
+-      if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
++      if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85, near: true }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
+       if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
+     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
+     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
+@@ -3866,7 +3857,7 @@
+        The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
+        and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
+        in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
+-       shot's start, over the taxi turning in). Their glass is painted dark, as the taxi's: nobody is seen inside them */
++       shot's start, over the taxi turning in). Near the lens their painted glass is looked through, and each has its driver (carDress, b_worldy_near.js) */
+     const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
+     const TRAF55 = [
+       /* (R96, 22 Dec 2026: "we're still stuck in traffic", said in a cab with the road to itself) THE JAM: cars that go with the cab, each `far` metres from it while
+@@ -3897,7 +3888,7 @@
+     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+       const mB = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
+-      mats.push(mH, mT, mB);
++      mats.push(mH, mT, mB); streetTraffic.beam = mB;
+       for (const R of TRAF55) {
+         const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
+         R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
+@@ -3907,17 +3898,17 @@
+         pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
+         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
+         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
+-        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
++        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, near: true, done: (m) => carDress(R, m) });      // (near: the bus's and the tuk-tuks' own bodies always, with their lighter lists: their far files' paint is torn along its seams, which a passing one showed)
+         if (R.rider) lifeRider(g, R.rider); if (R.cab) lifeCab(g);
+-      } }
++      } carShade(); }
+     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+        street, from where the lens stands (worldTick) */
+     function trafficFacing(E) {
+       const face = (fx, fz, x, z) => { const dx = E.x - x, dz = E.z - z, d = Math.hypot(dx, dz) || 1; return (fx * dx + fz * dz) / d; };
+-      for (const R of TRAF55) { if (!R.g.visible) continue;
++      for (const R of TRAF55) { if (!R.g.visible) continue; carNear(R, E);
+         const k = face(R.dir, 0, R.g.position.x, R.g.position.z);
+-        R.mh.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
++        R.mh.opacity = (0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7)) * carLamp(R, 'head'); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)) * carLamp(R, 'tail'); }
+       if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
+         mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+     }
+@@ -3929,13 +3920,14 @@
+         const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;
+         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
+         if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
+-        const zl = LANE55[R.lane] + (R.dz || 0);
++        const zl = LANE55[R.lane] + (R.dz || 0); R.spin = R.jam ? c01((1 - J.k) * 2.5) : 1;                // (its wheels run, or stand in the jam)
+         R.g.visible = true; R.g.position.set(x, GY_ROAD, zl); R.g.rotation.y = R.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+         const hx = x + R.dir * (R.half - 0.06), tx = x - R.dir * (R.half - 0.05);
+         for (const sd of R.lw != null && R.lw < 0.1 ? [0] : [-(R.lw || 0.62), R.lw || 0.62]) {   // (a motorbike and a tuk-tuk have one head lamp, a bus its own width)
+           WET.cars.push({ x: hx, y: GY_ROAD + R.lamp, z: zl + sd, w: 0.5, c: 0xfff0dc, k: 0.85, f: [R.dir, 0], own: true });
+           WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
+       }
++      carShade();
+     }
+     /* (R65 of the finale; the AAA pass's A4: "a street is never left empty", R49 of episode 5 chapter 2) THE STREET'S PEOPLE
+        near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
+@@ -3976,7 +3968,7 @@
+     function streetPeople(t) {
+       PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
+       for (const X of PPL55.list) {
+-        if (!X.ready || PPL55.t == null) { X.on = false; X.g.visible = false; continue; }
++        if (!X.ready || PPL55.t == null || (X.night && dayW)) { X.on = false; X.g.visible = false; continue; }      // (`night`: gone home by the morning)
+         const T = PPL55.t + (X.phase || 0);
+         if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+           if (d > X.L) { X.on = false; X.g.visible = false; continue; }
+@@ -4393,7 +4385,7 @@
+       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) q.m.color.multiplyScalar(M[q.k]); }
+       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
+       for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
+-      ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
++      nearDay(on); ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
+     }
+     const lookOver = {};
+     /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
+diff --git a/masters/v33.0/parts/b_worldh_hotel.js b/masters/v33.0/parts/b_worldh_hotel.js
+index b332f19..cc0b066 100644
+--- a/masters/v33.0/parts/b_worldh_hotel.js
++++ b/masters/v33.0/parts/b_worldh_hotel.js
+@@ -200,18 +200,17 @@
+     /* THE NEIGHBOURS' BARE SIDES on the hotel's forecourt (each a party wall left open when the hotel was set back): what such a wall carries: the electricity meters and their conduits, a
+        second pipe, a compressor to each floor with its stain, and on the noodle shop's side its kitchen's duct climbing past the roof; a caged lamp over the forecourt */
+     function forecourtWalls(sides) {
+-      const K = hvKit(), L = K.L, mDial = M({ color: 0xefece0, roughness: 0.55, emissive: 0x151411 });
++      const K = hvKit(), L = K.L;
+       { for (const [sx, o] of sides) { const X = LOB.x + sx * STX.hw, f = -sx, xo = (d) => X + f * d, top = GY_DRIVE + SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95), fs = f > 0 ? 4 : 8;
+           const ac = (y, z) => { rbox(mACBody, xo(0.2), y, z, 0.28, 0.52, 0.78, 0.02); hvX(mACFront, xo(0.341), z - 0.37, z + 0.37, y - 0.24, y + 0.24, f); for (const bz of [z - 0.3, z + 0.3]) { bar(mBracket, [X, y - 0.27, bz], [xo(0.36), y - 0.27, bz], 0.012, 4); bar(mBracket, [xo(0.34), y - 0.27, bz], [X, y - 0.6, bz], 0.01, 4); }
+             hvX(mStreak, xo(0.02), z - 0.14, z + 0.14, y - 1.9, y - 0.27, f); bar(mACBody, [xo(0.03), y + 0.1, z + 0.36], [xo(0.03), Math.min(top - 0.3, y + 2.4), z + 0.36], 0.016, 5); };
+           for (let s = 1; s < o.storeys; s++) { const y = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st; ac(y + 2.5, ST.porch + 4.7 - (s % 2) * 0.35); if (s % 2 === 0) ac(y + 0.62, ST.porch + 1.9); }
+           for (let s = 1; s < o.storeys; s++) boxW(PAINTS[o.paint], xo(0.05), GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 0.06, ST.porch + 3.25, 0.1, 0.16, 6.5, fs | 16 | 32);
+           /* the meters: two rows on their board, a conduit up from each three */
+-          boxW(mBracket, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 63); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
+-            rbox(mACBody, xo(0.095), y - 0.02, z, 0.07, 0.34, 0.2, 0.012); latheX(mBracket, [[0.0, 0], [0.086, 0], [0.086, 0.03], [0.078, 0.046], [0.0, 0.046]], xo(0.13), y + 0.035, z, f, 18);
+-            latheX(mDial, [[0.0, 0], [0.068, 0], [0.066, 0.006], [0.0, 0.008]], xo(0.176), y + 0.035, z, f, 18); boxW(mSteelDark, xo(0.186), y + 0.058, z, 0.004, 0.02, 0.072, fs); boxW(mSteelDark, xo(0.186), y + 0.008, z, 0.004, 0.006, 0.05, fs); boxW(mSteelDark, xo(0.134), y - 0.13, z, 0.006, 0.05, 0.12, fs); }
++          rbox(meterFaces().board, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 0.008); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
++            wallMeter(xo, y, z, f, c * 3 + r * 2 + (sx > 0 ? 1 : 0)); }
+           for (let c = 0; c < 4; c++) { const z = ST.porch + 1.55 + c * 0.32, y2 = 3.3 + c * 0.16; bar(mBracket, [xo(0.05), 2.24, z], [xo(0.05), y2, z], 0.018, 5); bar(mBracket, [xo(0.05), y2, z], [xo(0.05), y2, ST.porch + 6.5], 0.018, 5); }
+-          bar(mACBody, [xo(0.09), GY_DRIVE + 0.1, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 8); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
++          bar(mACBody, [xo(0.09), GY_DRIVE, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 10); drainFoot(xo(0.09), GY_DRIVE, ST.porch + 6.1, 0.055); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
+           if (sx < 0) { const z = ST.porch + 3.55; boxW(mGalv, xo(0.26), (2.7 + top + 1.3) / 2, z, 0.42, top + 1.3 - 2.7, 0.46, 63); boxW(mGalv, xo(0.12), 2.9, z, 0.24, 0.5, 0.46, 63); for (let y = 3.4; y < top + 1; y += 1.15) boxW(mSteelDark, xo(0.265), y, z, 0.47, 0.05, 0.51, 63); lathe(mGalv, [[0.0, 0], [0.24, 0], [0.24, 0.3], [0.36, 0.34], [0.05, 0.62], [0.0, 0.62]], xo(0.26), top + 1.3, z, 12); }
+           { const y = 3.55, z = ST.porch + 5.55; rbox(mSteelDark, xo(0.1), y, z, 0.2, 0.16, 0.26, 0.02); boxW(mSodiumWarm, xo(0.13), y - 0.09, z, 0.13, 0.02, 0.18, 63); L.push([xo(0.03), y - 1.15, z, 0, 0, 1.5, 0, 1.5, 0, 0.24, 0.18, 0.10], [xo(1.0), GY_DRIVE + 0.007, z, 0, 0, 1.6, 1.5, 0, 0, 0.13, 0.095, 0.05]); } }
+       }
+diff --git a/masters/v33.0/parts/b_worldx_life.js b/masters/v33.0/parts/b_worldx_life.js
+index 6c96361..3405e73 100644
+--- a/masters/v33.0/parts/b_worldx_life.js
++++ b/masters/v33.0/parts/b_worldx_life.js
+@@ -28,7 +28,8 @@
+       /* the motorbike taxi men in their orange vests at the stand past the porch, a third on his bike (lifeThings); a woman waiting by the tuk-tuks, a girl by the shut noodle cart */
+       add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, grey); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, denim); add('devf', 26.3, N - 0.8, 0.9, I, grey, denim); add('deva', 21.2, N - 1.6, -0.4, I, forest, khaki);
+       /* at the far kerb looking up the road for a taxi; at the bus stop, waiting */
+-      add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
++      add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); R[R.length - 1].night = true;      // (she is looking for a taxi near midnight: by the endings' mornings she is home, and hers was the head that sat on every car's roof as it went by)
++      add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
+       /* the walkers: an old man walking the way the cab goes, a couple after him; a woman coming the other way past the hotel, a couple after her; a young man along the near fronts */
+       walk('devd', -150, -86, F + 2.75, black, ink, 14.4); walk('devf', -80, -14, F + 2.42, brick, khaki); walk('devd', -80.1, -14.1, F + 2.86, mustard, khaki, 0.12);
+       walk('devb', 45, -27, F + 3.45, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
+@@ -146,6 +147,7 @@
+           lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
+           if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
+         const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
++        if (o.helmet != null) { const a = b.Head.getWorldPosition(V(0, 0, 0)), z = b.head_end ? b.head_end.getWorldPosition(V(0, 0, 0)) : a.clone().add(V(0, 0.2, 0)); a.lerp(z, 0.46); for (let i = 0; i < pos.length; i += 3) { const x = (pos[i] - a.x) / 0.128, y = (pos[i + 1] - a.y) / 0.142, q = (pos[i + 2] - a.z) / 0.152, r = Math.hypot(x, y, q); if (r > 0.95 && r < 1.6 && y > -0.62) { const k = 0.95 / r; pos[i] = a.x + (pos[i] - a.x) * k; pos[i + 1] = a.y + (pos[i + 1] - a.y) * k; pos[i + 2] = a.z + (pos[i + 2] - a.z) * k; } } }      // (his hair inside his helmet: it stood out through the front of it)
+         if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
+         const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
+         const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
+@@ -185,8 +187,10 @@
+     function lifeCab(g) { if (!lifeCab.sg) { const [c, x] = wCanvas(256, 64); x.fillStyle = '#ffe9a0'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#b01818'; x.font = 'bold 40px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI-METER', 128, 34); lifeCab.sg = B({ map: tex(done(THREE, c, false)) });
+         const [c2, x2] = wCanvas(128, 48); x2.fillStyle = '#2a0202'; x2.fillRect(0, 0, 128, 48); x2.fillStyle = '#ff2a1c'; x2.fillRect(6, 6, 116, 36); x2.fillStyle = '#ffd9d0'; x2.fillRect(14, 20, 100, 8); lifeCab.vg = B({ map: tex(done(THREE, c2, false)) }); }
+       const base = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.03, 0.24), M({ color: 0x202226, roughness: 0.5 })); owned.push(base.geometry); base.position.set(0, 1.402, 0.4); g.add(base);
+-      const sg = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.15, 0.17), lifeCab.sg); owned.push(sg.geometry); sg.position.set(0, 1.49, 0.4); sg.name = "a taxi's roof sign"; g.add(sg);
+-      const v = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.09), lifeCab.vg); owned.push(v.geometry); v.position.set(0.42, 1.075, -1.0); v.rotation.set(0.95, Math.PI, 0, 'YXZ'); v.name = 'its vacant light'; g.add(v); glow(0.42, 1.09, -1.04, 0.9, 0xff2a1c, 0.55, 'street', g); glow(0, 1.5, 0.4, 1.3, 0xffd070, 0.3, 'street', g); }
++      const sg = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.15, 0.17), lifeCab.sg); owned.push(sg.geometry); { const uv = sg.geometry.attributes.uv; for (let i = 0; i < 16; i++) uv.setXY(i, 0.012, 0.94); }      // (its words on its two faces, front and back; its ends plain)
++      sg.position.set(0, 1.49, 0.4); sg.name = "a taxi's roof sign"; g.add(sg);
++      const v = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.09), lifeCab.vg); owned.push(v.geometry); v.position.set(-0.36, 0.985, -0.9); v.rotation.set(0.25, Math.PI, 0, 'YXZ'); v.name = 'its vacant light'; g.add(v); glow(-0.36, 1.03, -1.06, 0.9, 0xff2a1c, 0.55, 'street', g);      // (it stands on the dashboard's far side from the driver, behind the glass: carDress)
++      glow(0, 1.5, 0.4, 1.3, 0xffd070, 0.3, 'street', g); }
+     /* THE SMALL THINGS (R153's list), and the marks people leave: the dark under every pair of feet; a tree wrapped in coloured cloth with a shrine at its foot on the far kerb, garlands and a lamp, as
+        Bangkok's old trees are kept; a bus stop with two people waiting; street trees along the far kerb clear of the cables; menu boards outside the lit shops; a motorbike taxi man on his bike */
+     function lifeThings() {
+diff --git a/masters/v33.0/parts/b_worldy_near.js b/masters/v33.0/parts/b_worldy_near.js
+new file mode 100644
+index 0000000..ea43bd2
+--- /dev/null
++++ b/masters/v33.0/parts/b_worldy_near.js
+@@ -0,0 +1,205 @@
++    /* ================================================================ THE STREET BY DAY, NEAR (25 Dec 2026). The endings' mornings look out on the street from the lobby and from his table (build 230), and a
++       reader who saw fourteen pairs of those pictures blind named the same things on both sides of every pair, so they were the street's own: nobody at any wheel, wheels in the body's colour and no dark under a
++       car, a woman's head on a taxi's roof, a pipe that stops above the ground, a lamp's glow hanging in the air, ten electricity meters with blank white faces, a green stroke that is no cross, a trolley on
++       four black discs, a table where nothing throws a shade. What mends them is here (functions only, so nothing at this level is read before it is written); b_world.js, b_worldh_hotel.js and b_worldx_life.js
++       call them where the old piece stood. Every film that shows the street by night, and the opening's jam, has them too. */
++
++    /* WHERE A VEHICLE'S GLASS IS, in metres of its own space (nose down -z, its right +x, 0 the road), traced from each model's own paint drawn square on: `side` panes as [z, y], `front` and `back` as [x, y].
++       The models are closed shells with their glass painted on. `pn`: how bright the paint of its glass may be (the bus's wipers are paler and stay; the tuk-tuk's was left blank white); `wh`: its two wheels'
++       middles [z, y]; `wr`: a wheel's outside, how far from the middle line wheels stand, a rim's share of the wheel; `bd`: how bright its body's paint is, which alone takes a car's colour; `lm`: its head lamps, as grey as its paint and not its paint (before z, beyond x, their lower and upper edge at the nose, both rising toward the door); `pl`: its two number plates [x, y, z, wide, high, leaning] */
++    function carSpec(key) { if (!carSpec.T) { const box = (a0, a1, b0, b1, r = 0.03) => [[a0 + r, b0], [a1 - r, b0], [a1, b0 + r], [a1, b1 - r], [a1 - r, b1], [a0 + r, b1], [a0, b1 - r], [a0, b0 + r]];
++        carSpec.T = {
++          e4sedanfar: { hw: 0.95, z0: -2.3, len: 4.6, y0: 0.86, h: 0.5, zz: [-0.2, 0.95], sd: [0.4, 0], pn: [0, 9], wh: [-1.346, 0.3, 1.201, 0.3], wr: [0.325, 0.5, 0.66], bd: [0.16, 0.30, 0.88, 0.97], lm: [-1.66, 0.45, 0.575, 0.718], pl: [[0, 0.44, -2.2, 0.36, 0.148, 0.05], [0, 0.79, 2.084, 0.35, 0.132, 0.2]], k: [44, 28],
++            side: [[[-0.605, 1.045], [-0.605, 0.912], [-0.35, 0.918], [0, 0.937], [0.132, 0.956], [0.205, 1.281], [0, 1.277], [-0.12, 1.261], [-0.2, 1.236], [-0.4, 1.166], [-0.6, 1.06]],
++                   [[0.286, 0.965], [0.6, 0.978], [0.836, 0.99], [0.871, 1.213], [0.80, 1.248], [0.7, 1.267], [0.5, 1.281], [0.318, 1.285]], [[0.887, 0.992], [1.1, 0.998], [1.106, 1.055], [1.0, 1.141], [0.911, 1.205]]],
++            front: [[[-0.59, 0.975], [-0.545, 1.10], [-0.5, 1.205], [-0.465, 1.28], [-0.4, 1.296], [0, 1.303], [0.4, 1.296], [0.465, 1.28], [0.5, 1.205], [0.545, 1.10], [0.59, 0.975]]],
++            back: [[[-0.528, 1.038], [-0.492, 1.18], [-0.456, 1.276], [-0.42, 1.296], [0, 1.303], [0.42, 1.296], [0.456, 1.276], [0.495, 1.18], [0.531, 1.038]]],
++            man: { at: [0.36, 0.44, -0.17], s: 0.9, top: 1.29, lean: -0.34, feet: [0.12, 0.30, -0.76], cut: 0.60 }, wheel: [0.36, 0.875, -0.52, 0.185, 0.34],
++            in: [[[0.36, 0.80, 0.09], [0.235, 0.31, 0.065], 0.3], [[-0.36, 0.80, 0.09], [0.235, 0.31, 0.065], 0.3], [[0.36, 1.135, 0.185], [0.125, 0.08, 0.045], 0.2], [[-0.36, 1.135, 0.185], [0.125, 0.08, 0.045], 0.2],
++                 [[0, 0.80, 0.84], [0.62, 0.26, 0.08], 0.35], [[0.33, 1.08, 0.96], [0.12, 0.065, 0.045], 0.3], [[-0.33, 1.08, 0.96], [0.12, 0.065, 0.045], 0.3], [[0, 0.875, -0.80], [0.68, 0.06, 0.2], 0], [[0.36, 0.94, -0.72], [0.17, 0.035, 0.08], 0]] },
++          e4suvfar: { hw: 1.05, z0: -2.5, len: 5, y0: 1.2, h: 0.55, zz: [-0.2, 1.75], sd: [0.45, 0], pn: [0, 9], wh: [-1.51, 0.4, 1.18, 0.4], wr: [0.41, 0.55, 0.64], bd: [0.0, 0.004, 0.11, 0.17], k: [44, 28], pl: [[0, 0.6, -2.401, 0.375, 0.15, 0], [0, 1.11, 2.262, 0.44, 0.134, 0.11]],
++            side: [[[-0.48, 1.31], [-0.485, 1.268], [-0.32, 1.273], [0.05, 1.283], [0.165, 1.663], [-0.02, 1.653], [-0.12, 1.628], [-0.27, 1.573], [-0.42, 1.508], [-0.515, 1.463], [-0.495, 1.42]],
++                   [[0.29, 1.298], [0.58, 1.303], [0.825, 1.318], [0.855, 1.668], [0.58, 1.673], [0.355, 1.668]], [[0.858, 1.318], [0.96, 1.333], [1.075, 1.378], [0.915, 1.658], [0.882, 1.653]],
++                   [[1.245, 1.663], [1.27, 1.688], [1.58, 1.688], [1.845, 1.678], [1.95, 1.533], [2.065, 1.368], [1.53, 1.375], [1.38, 1.533]]],
++            front: [[[-0.645, 1.348], [-0.655, 1.403], [-0.6, 1.593], [-0.565, 1.668], [-0.52, 1.703], [0, 1.718], [0.52, 1.703], [0.575, 1.653], [0.62, 1.563], [0.665, 1.413], [0.645, 1.348], [0, 1.361]]],
++            back: [[[-0.62, 1.363], [-0.585, 1.563], [-0.54, 1.658], [-0.3, 1.678], [0, 1.688], [0.3, 1.681], [0.52, 1.665], [0.58, 1.613], [0.63, 1.363]]],
++            man: { at: [0.38, 0.78, -0.30], s: 0.95, top: 1.68, lean: -0.24, feet: [0.12, 0.52, -0.92], cut: 0.94 }, wheel: [0.38, 1.17, -0.64, 0.19, 0.4],
++            in: [[[0.38, 1.13, -0.04], [0.245, 0.31, 0.07], 0.25], [[-0.38, 1.13, -0.04], [0.245, 0.31, 0.07], 0.25], [[0.38, 1.47, 0.045], [0.13, 0.085, 0.05], 0.18], [[-0.38, 1.47, 0.045], [0.13, 0.085, 0.05], 0.18],
++                 [[0, 1.12, 0.78], [0.66, 0.27, 0.08], 0.3], [[0.35, 1.44, 0.88], [0.125, 0.07, 0.05], 0.25], [[-0.35, 1.44, 0.88], [0.125, 0.07, 0.05], 0.25], [[0, 1.14, 1.5], [0.62, 0.24, 0.07], 0.25], [[0, 1.19, -0.9], [0.74, 0.07, 0.2], 0]] },
++          w55bus: { hw: 1.3, z0: -5.7, len: 2, y0: 1.4, h: 1.2, zz: [-5.0, 99], sd: [0.7, 1], pn: [0, 0.12], k: [70, 48], pane: 0.5,
++            side: [box(-5.01, -4.74, 1.585, 2.375), box(-4.54, -4.27, 1.585, 2.375)], front: [box(-1.0, -0.03, 1.53, 2.41, 0.05), box(0.03, 1.0, 1.53, 2.41, 0.05)],
++            man: { at: [0.6, 1.33, -4.55], s: 0.96, top: 2.45, lean: 0.02, feet: [0.14, 0.92, -5.05], hands: [0.17, 1.51, -4.98, 0.75, 1.2, -4.5], cut: 1.22 }, wheel: [0.6, 1.50, -5.02, 0.235, 2.2],
++            in: [[[0.6, 1.70, -4.33], [0.25, 0.36, 0.07], 0.1], [[0.6, 1.27, -4.55], [0.26, 0.06, 0.25], 0], [[0, 1.42, -5.24], [0.93, 0.07, 0.14], 0], [[0.6, 1.52, -5.22], [0.3, 0.05, 0.1], 0.3], [[0.56, 1.72, -4.08], [0.46, 0.42, 0.018], 0],
++                 [[0, 1.95, -3.75], [1.0, 0.85, 0.03], 0, [0.022, 0.021, 0.02]], [[-0.02, 1.95, -4.5], [0.017, 0.7, 0.017], 0, [0.42, 0.30, 0.03]], [[0.1, 2.14, -4.08], [0.5, 0.017, 0.017], 0, [0.42, 0.30, 0.03]]] },
++          w55tuk: { hw: 0.75, z0: -1.5, len: 3, y0: 1.0, h: 0.62, zz: [-0.966, 99], sl: 0.42, sd: [9, 0], pn: [0.42, 9], open: true, k: [130, 100],
++            front: [[[-0.25, 1.062], [0.262, 1.062], [0.306, 1.085], [0.304, 1.30], [0.288, 1.49], [0.264, 1.55], [-0.262, 1.55], [-0.288, 1.49], [-0.302, 1.30], [-0.302, 1.10], [-0.285, 1.075]]],
++            man: { at: [0, 0.80, -0.13], s: 0.86, top: 1.70, lean: 0.33, feet: [0.19, 0.42, -0.56], hands: [0.33, 1.168, -0.618, 0.60, 0.98, -0.2], cut: 0 } } }; }
++      return carSpec.T[key] || null; }
++    /* its panes as one small picture (side red, windscreen green, rear window blue), and the numbers its program reads */
++    function carMask(S) { if (S.u) return S.u; const W = 512, H = 128, [c, x] = wCanvas(W, H); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
++      const lay = (L, col, fx) => { x.fillStyle = col; for (const P of L || []) { x.beginPath(); P.forEach(([a, b], i) => { const px = fx(a) * W, py = (1 - (b - S.y0) / S.h) * H; if (i) x.lineTo(px, py); else x.moveTo(px, py); }); x.closePath(); x.fill(); } };
++      lay(S.side, '#f00', a => (a - S.z0) / S.len); lay(S.front, '#0f0', a => a / (2 * S.hw) + 0.5); lay(S.back, '#00f', a => a / (2 * S.hw) + 0.5);
++      const t = tex(done(THREE, c, false)); t.colorSpace = THREE.NoColorSpace; const V = (...a) => ({ value: new THREE.Vector4(...a) }), wr = S.wr || [0, 9, 0], bd = S.bd || [9, 10, 11, 12], lm = S.lm || [-99, 0, 0, 0];
++      return S.u = { uMask: { value: t }, uMk: V(S.z0, 1 / S.len, S.y0, 1 / S.h), uZz: V(S.zz[0], S.zz[1], S.sd[0], S.sd[1]), uPn: V(S.pn[0], S.pn[1], 1 / (2 * S.hw), S.sl || 0), uWh: V(...(S.wh || [0, -9, 0, -9])), uWr: V(wr[0], wr[1], wr[2], 0), uBd: V(...bd), uLm: V(...lm) }; }
++    /* A VEHICLE'S PAINT, read for what each part of it is (its own picture untouched, v12.4). Only the body's paint takes the car's colour: its tyres, trims, lamps, plates and rims keep their own, and a rim is silver
++       where the model's was chalk; at speed its spokes run into one another. From where the glass can be looked through (`uCar.x`) the painted panes are cut out of the shell, its inside is dark, and a pane of its own
++       (`pane`) is drawn over whoever sits there: the painted glass by its share, the sky and the houses across the road in it by day, more of them the flatter one looks. uCar: cut or not, how clear, how fast */
++    function carPaint(mt, U, S, pane) { const prev = mt.onBeforeCompile, was = mt.customProgramCacheKey();
++      mt.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U, carMask(S));
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uCm; varying vec3 vCp; varying vec3 vCn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCp = (uCm * vec4(position, 1.0)).xyz; vCn = mat3(uCm) * normal;');
++        const read = '#include <map_fragment>\nvec3 cP = diffuseColor.rgb; float cM = max(cP.r, max(cP.g, cP.b)), cL = min(cP.r, min(cP.g, cP.b)), cG = carGl(cM);\n';
++        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
++varying vec3 vCp; varying vec3 vCn; uniform sampler2D uMask; uniform vec4 uMk; uniform vec4 uZz; uniform vec4 uPn; uniform vec4 uWh; uniform vec4 uWr; uniform vec4 uBd; uniform vec4 uLm; uniform vec4 uCar; uniform vec3 uTn; uniform vec3 uSky;
++float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * uMk.w; vec3 a = texture2D(uMask, vec2((vCp.z - uMk.x) * uMk.y, v)).rgb, b = texture2D(uMask, vec2(vCp.x * uPn.z + 0.5, v)).rgb;
++  float g = max(a.r * smoothstep(0.28, 0.45, ax) * step(uZz.z, mix(abs(vCp.x), vCp.x, uZz.w)), (1.0 - smoothstep(0.74, 0.88, ax)) * max(b.g * step(vCp.z, uZz.x + uPn.w * (vCp.y - uMk.z)), b.b * step(uZz.y, vCp.z)));
++  return g * step(0.0, v) * step(v, 1.0) * step(uPn.x, mx) * step(mx, uPn.y); }`)
++          .replace('#include <map_fragment>', read + (pane ? 'if (cG < 0.5) discard; diffuseColor.rgb = mix(cP, vec3(0.045, 0.05, 0.053), uCar.y);' : `if (uCar.x > 0.5 && cG > 0.5) discard;
++{ float nu = 1.0 - smoothstep(0.14, 0.3, (cM - cL) / max(cM, 0.001)), rw = min(length(vCp.zy - uWh.xy), length(vCp.zy - uWh.zw)), wh = step(rw, uWr.x) * step(uWr.y, abs(vCp.x)), q = rw / max(uWr.x, 0.001), rim = wh * step(q, uWr.z);
++  vec3 c = mix(cP, cP * uTn, smoothstep(uBd.x, uBd.y, cM) * (1.0 - smoothstep(uBd.z, uBd.w, cM)) * nu * (1.0 - wh) * (1.0 - step(vCp.z, uLm.x) * step(uLm.y + 0.4 * (vCp.y - 0.58), abs(vCp.x)) * step(uLm.z + 0.18 * (vCp.z + 2.13), vCp.y) * step(vCp.y, uLm.w + 0.1 * (vCp.z + 2.13)))); c = mix(c, c * vec3(0.44, 0.45, 0.47), rim);
++  float ring = mix(mix(0.13, 0.30, smoothstep(0.10, 0.13, q)), mix(0.17, 0.25, smoothstep(0.88, 0.92, q / max(uWr.z, 0.001))), smoothstep(0.2, 0.26, q)); c = mix(c, vec3(ring), rim * uCar.z);
++  diffuseColor.rgb = gl_FrontFacing ? c : vec3(0.014); }`));
++        if (pane) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 pv = normalize(vViewPosition); float fr = pow(1.0 - abs(dot(normal, pv)), 4.0); vec3 rw = (vec4(reflect(-pv, normal), 0.0) * viewMatrix).xyz;
++  outgoingLight += uSky * mix(0.3, 1.0, smoothstep(0.08, 0.5, rw.y)) * (0.05 + 0.6 * fr) * uCar.y; diffuseColor.a = mix(1.0, mix(uCar.w, 0.93, fr), uCar.y); }
++#include <opaque_fragment>`);
++        else sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif (!gl_FrontFacing) { roughnessFactor = 1.0; metalnessFactor = 0.0; }'); };
++      mt.customProgramCacheKey = () => (pane ? 'car55p|' : 'car55b|') + was; if (!pane) mt.side = THREE.DoubleSide; mt.needsUpdate = true; }
++    /* the triangles its panes lie on, over the model's own points: an index of its own and nothing else, one a kind of vehicle */
++    function carPanes(me, Cm, S) { if (S.pg) return S.pg; const g = me.geometry, P = g.attributes.position, I = g.index, bb = [], e = 0.02, add = (L, k) => { for (const q of L || []) { const a = q.map(v => v[0]), b = q.map(v => v[1]); bb.push([k, Math.min(...a) - e, Math.max(...a) + e, Math.min(...b) - e, Math.max(...b) + e]); } }; add(S.side, 0); add(S.front, 1); add(S.back, 2);
++      const v = lfv(8), X = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(Cm); X[i * 3] = v.x; X[i * 3 + 1] = v.y; X[i * 3 + 2] = v.z; }
++      const on = (x, y, z) => bb.some(([k, a0, a1, b0, b1]) => { if (y < b0 || y > b1) return false; const a = k ? x : z; if (a < a0 || a > a1) return false; return k === 0 ? (S.sd[1] ? x : Math.abs(x)) > S.sd[0] - 0.02 : k === 1 ? z < S.zz[0] + 0.02 : z > S.zz[1] - 0.02; }), out = [];
++      for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2), at = (i) => on(X[i * 3], X[i * 3 + 1], X[i * 3 + 2]); if (at(a) || at(b) || at(c)) out.push(a, b, c); }
++      const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(P.count > 65535 ? new THREE.Uint32BufferAttribute(out, 1) : new THREE.Uint16BufferAttribute(out, 1));
++      if (!g.boundingSphere) g.computeBoundingSphere(); q.boundingSphere = g.boundingSphere; q.boundingBox = g.boundingBox; owned.push(q); return S.pg = q; }
++    /* a cushion: a box with every edge rounded (a superellipsoid), 140 triangles, added to the lists of the mesh it goes into */
++    function carPuff(O, c, h, tilt, col, nu = 10, nv = 7, e = 0.42) { const o = O.P.length / 3, pw = (w, m) => Math.sign(w) * Math.pow(Math.abs(w), m), ca = Math.cos(tilt), sa = Math.sin(tilt), n = lfv(9);
++      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const f = -Math.PI / 2 + Math.PI * j / nv, t = 2 * Math.PI * i / nu, cf = Math.cos(f), sf = Math.sin(f), ct = Math.cos(t), st = Math.sin(t);
++        const x = h[0] * pw(cf, e) * pw(ct, e), y = h[1] * pw(sf, e), z = h[2] * pw(cf, e) * pw(st, e); n.set(pw(cf, 2 - e) * pw(ct, 2 - e) / h[0], pw(sf, 2 - e) / h[1], pw(cf, 2 - e) * pw(st, 2 - e) / h[2]).normalize();
++        O.P.push(c[0] + x, c[1] + y * ca - z * sa, c[2] + y * sa + z * ca); O.N.push(n.x, n.y * ca - n.z * sa, n.y * sa + n.z * ca); O.C.push(...col); O.U.push(O.w[0], O.w[1]); O.H.push(0, 0.8, 0); }
++      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = o + j * (nu + 1) + i, b = a + nu + 1; O.I.push(a, b, a + 1, a + 1, b, b + 1); } }
++    /* WHO DRIVES (v24.22: every moving vehicle has its driver): one of the street's own bodies, its lightest file (2,600 triangles), sat down once by the library's chair sit, leaned as the seat leans, his feet to the
++       floor, baked as a still as the motorbikes' riders are; what is under the sill and nobody sees is left out. A driver behind a door has his hands low on the wheel, out of sight (R17); a tuk-tuk's has his
++       wrists at the bar's grips in dark gloves, as they wear against the sun. The seats, the dashboard and the wheel are in the same mesh: one drawing a vehicle. All in the vehicle's own space (nose -z, right +x) */
++    function carMan(R, S, o) { const M0 = S.man, [takes, , far] = PPLBODY55[o.who]; if (![takes, far].every(have)) { waiting.add(far); return; }
++      Promise.all([parseOnce(far), pplClips55(o.who)]).then(([body, clips]) => { if (!alive) return; const t = new THREE.Group(), m = cloneSkinned(body.scene), b = {}; m.scale.multiplyScalar(M0.s || 1); const V = (x, y, z) => new THREE.Vector3(-x, y, -z), Q = () => new THREE.Quaternion(); t.add(m); let mesh = null; m.traverse(q => { if (q.isBone) b[q.name] = q; if (q.isSkinnedMesh && !mesh) mesh = q; });
++        const clip = clips.find(c => c.name === 'Chair_Sit_Idle_M') || clips.find(c => /Sit/.test(c.name)), mx = new THREE.AnimationMixer(m), ac = mx.clipAction(clip); ac.play(); ac.time = 0.35; mx.update(0); t.updateMatrixWorld(true);
++        const r = lifeSkin({ near: [mesh], g: t, hips: b.Hips }, 'seat'), at = V(...M0.at); m.position.set(at.x - r.hx, at.y - r.lo, at.z - r.hz); t.updateMatrixWorld(true);
++        const tip = (s, ax, a) => { if (!s || !a) return; const w = s.getWorldQuaternion(Q()), p = s.parent.getWorldQuaternion(Q()); s.quaternion.copy(p.invert().multiply(Q().setFromAxisAngle(ax, a).multiply(w))); t.updateMatrixWorld(true); };
++        const ex = new THREE.Vector3(1, 0, 0), ey = new THREE.Vector3(0, 1, 0); tip(b.Spine02, ex, M0.lean); tip(b.neck, ex, -M0.lean * 0.8); tip(b.neck, ey, o.look || 0);
++        { const P0 = mesh.geometry.attributes.position, v0 = new THREE.Vector3(); let hi = 0; for (let i = 0; i < P0.count; i++) if (P0.getY(i) > 0.7) { mesh.getVertexPosition(i, v0); hi = Math.max(hi, mesh.localToWorld(v0).y); } if (hi > M0.top) { m.position.y -= hi - M0.top; t.updateMatrixWorld(true); } }      // (his head under its roof: a small car, a tall man; what is let down is under the sill. Before the arms and legs: his hands and feet are where they are sent)
++        for (const [N, sx] of [['Left', -1], ['Right', 1]]) { const f = M0.feet, fq = b[N + 'Foot'].getWorldQuaternion(Q()); lifeLimb(b[N + 'UpLeg'], b[N + 'Leg'], b[N + 'Foot'], V(M0.at[0] + sx * f[0], f[1], f[2]), V(M0.at[0] + sx * (f[0] + 0.12), f[1] + 1.2, f[2] - 0.5));
++          b[N + 'Foot'].quaternion.copy(b[N + 'Leg'].getWorldQuaternion(Q()).invert().multiply(fq)); t.updateMatrixWorld(true);
++          if (M0.hands) { const h = M0.hands; lifeLimb(b[N + 'Arm'], b[N + 'ForeArm'], b[N + 'Hand'], V(M0.at[0] + sx * h[0], h[1], h[2]), V(M0.at[0] + sx * h[3], h[4], h[5])); } }
++        const P = mesh.geometry.attributes.position, uv = mesh.geometry.attributes.uv, n = P.count, pos = new Float32Array(n * 3), v = new THREE.Vector3(); for (let i = 0; i < n; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([-v.x, v.y, -v.z], i * 3); }
++        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); const N0 = ge.attributes.normal;
++        const wr = ['Left', 'Right'].map(s => { const h = b[s + 'Hand'].getWorldPosition(new THREE.Vector3()), f = b[s + 'ForeArm'].getWorldPosition(new THREE.Vector3()); return { h: [-h.x, h.y, -h.z], d: new THREE.Vector3(f.x - h.x, h.y - f.y, f.z - h.z).normalize() }; }), glove = (i) => S.open && wr.some(({ h, d }) => { const x = pos[i * 3] - h[0], y = pos[i * 3 + 1] - h[1], z = pos[i * 3 + 2] - h[2]; return x * d.x + y * d.y + z * d.z > -0.015 && Math.hypot(x, y, z) < 0.24; });
++        const O = { P: [], N: [], C: [], U: [], H: [], I: [], w: { devb: [0.841, 0.0532], devc: [0.2667, 0.2635], devd: [0.5302, 0.1087], devg: [0.6696, 0.1687] }[o.who] }, at2 = new Map(), I = mesh.geometry.index;      // (w: a white place on that body's own picture, where a seat takes its colour from the mesh)
++        const put = (i) => { let k = at2.get(i); if (k == null) { at2.set(i, k = O.P.length / 3); O.P.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); O.N.push(N0.getX(i), N0.getY(i), N0.getZ(i)); O.U.push(uv.getX(i), uv.getY(i)); O.H.push(P.getX(i), P.getY(i), P.getZ(i)); const g = glove(i) ? 0.07 : 1; O.C.push(g, g, g); } return k; };
++        for (let q = 0; q < I.count; q += 3) { const a = I.getX(q), c = I.getX(q + 1), d = I.getX(q + 2); if (Math.max(pos[a * 3 + 1], pos[c * 3 + 1], pos[d * 3 + 1]) < M0.cut) continue; O.I.push(put(a), put(c), put(d)); }
++        ge.dispose(); const dark = [0.05, 0.05, 0.053]; for (const [c, h, tl, col] of S.in || []) carPuff(O, c, h, tl, col || dark);
++        if (S.wheel) { const [wx, wy, wz, wr, wt] = S.wheel, g = new THREE.TorusGeometry(wr, 0.014, 5, 22), k = O.P.length / 3, qt = Q().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, wt, 1).normalize()); for (let i = 0; i < g.attributes.position.count; i++) { v.fromBufferAttribute(g.attributes.position, i).applyQuaternion(qt); O.P.push(v.x + wx, v.y + wy, v.z + wz); v.fromBufferAttribute(g.attributes.normal, i).applyQuaternion(qt); O.N.push(v.x, v.y, v.z); O.C.push(0.03, 0.03, 0.032); O.U.push(...O.w); O.H.push(0, 0.8, 0); } for (let i = 0; i < g.index.count; i++) O.I.push(g.index.getX(i) + k); g.dispose(); }
++        const F = (a, s) => new THREE.Float32BufferAttribute(a, s), q = new THREE.BufferGeometry(); q.setAttribute('position', F(O.P, 3)); q.setAttribute('normal', F(O.N, 3)); q.setAttribute('uv', F(O.U, 2)); q.setAttribute('aH', F(O.H, 3)); q.setAttribute('color', F(O.C, 3)); q.setIndex(O.I); q.computeBoundingSphere(); owned.push(q);
++        const mt = lifeStill(mesh.material, o.who, o.s, o.t); mt.vertexColors = true; if (!S.open) mt.color.setScalar(0.62); if (mt.map) sheetOf(far, mt.map); const still = new THREE.Mesh(q, mt); still.name = 'the driver: ' + o.who; still.castShadow = still.receiveShadow = false; R.inn.add(still);
++      }).catch(err => { console.warn('e5c5 street: a driver failed', err); if (ctx.loadFail) ctx.loadFail(far, err); }); }
++    /* who sits in which of the street's vehicles, by their order in TRAF55 */
++    function carMen(i) { const navy = [0.05, 0.08, 0.2], black = [0.04, 0.04, 0.045], blue = [0.36, 0.5, 0.74], grey = [0.3, 0.31, 0.33]; return [{ who: 'devc', s: [0.62, 0.62, 0.6], t: black, look: 0.1 }, { who: 'devb', s: [0.18, 0.3, 0.26], t: grey, look: -0.12 }, { who: 'devg', s: [0.5, 0.48, 0.44], t: black }, { who: 'devd', s: blue, t: navy, look: 0.08 },
++        { who: 'devg', s: [0.42, 0.12, 0.1], t: navy, look: -0.1 }, { who: 'devb', s: [0.55, 0.55, 0.58], t: black, look: 0.14 }, { who: 'devc', s: [0.12, 0.16, 0.26], t: grey }, { who: 'devd', s: blue, t: navy, look: -0.06 }, { who: 'devb', s: [0.42, 0.52, 0.66], t: navy }, { who: 'devd', s: [0.45, 0.1, 0.08], t: navy, look: 0.12 }, { who: 'devg', s: [0.14, 0.3, 0.2], t: black }][i] || null; }
++    /* a vehicle of the traffic as its model lands: its paint, its panes, its driver */
++    function carDress(R, m) { const S = carSpec(R.key); if (!S) { m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }); return; }
++      let me = null; m.traverse(q => { if (q.isMesh && !/_far$/.test(q.name) && (!me || q.geometry.index.count > me.geometry.index.count)) me = q; }); if (!me) return; R.g.updateMatrixWorld(true);
++      if (!carDress.sky) carDress.sky = { value: new THREE.Vector3(0.05, 0.036, 0.022) }; const U = { uCm: { value: new THREE.Matrix4().copy(R.g.matrixWorld).invert().multiply(me.matrixWorld) }, uTn: { value: new THREE.Vector3(...R.tint) }, uCar: { value: new THREE.Vector4(S.open ? 1 : 0, 0, 0, S.pane || 0.42) }, uSky: carDress.sky };
++      R.inn = new THREE.Group(); R.inn.name = 'who drives it, and its glass'; R.inn.visible = false; R.g.add(R.inn); R.car = { S, U };
++      if (!S.open) { const gm = me.material.clone(); mats.push(gm); gm.transparent = true; gm.depthWrite = false; carPaint(gm, U, S, true); const q = new THREE.Mesh(carPanes(me, U.uCm.value, S), gm); q.name = 'its glass'; q.matrixAutoUpdate = false; q.matrix.copy(U.uCm.value); q.castShadow = q.receiveShadow = false; R.inn.add(q); }
++      if (R.key === 'w55bus') busBoard(R.g);
++      carPaint(me.material, U, S, false); const who = carMen(TRAF55.indexOf(R)); if (who) carMan(R, S, who); }
++    /* the bus's route over its windscreen, black on its cream roller blind (the model's was blank), and its number plate */
++    function busBoard(g) { const [c, x] = wCanvas(512, 192); x.fillStyle = '#d8d2bf'; x.fillRect(0, 0, 512, 192); x.fillStyle = '#15140f'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 92px Arial, Helvetica, sans-serif'; x.fillText('511', 256, 58); x.fillStyle = '#e2ded2'; x.fillRect(0, 112, 256, 80); x.fillStyle = '#17191d'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('11-8263', 128, 154);
++      const q = new THREE.BufferGeometry(), P = [], U = [], add = (w, h, y, z, u1, v0, v1) => { P.push(w, y - h, z, -w, y - h, z, -w, y + h, z, w, y - h, z, -w, y + h, z, w, y + h, z); U.push(0, v0, u1, v0, u1, v1, 0, v0, u1, v1, 0, v1); }; add(0.63, 0.115, 2.685, -5.362, 1, 0.417, 1); add(0.165, 0.048, 0.60, -5.545, 0.5, 0, 0.417);
++      q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.computeVertexNormals(); owned.push(q); const t = tex(done(THREE, c, false)), m = new THREE.Mesh(q, M({ map: t, roughness: 0.6, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.12 })); m.name = "the bus's route and its plate"; g.add(m); }
++    /* WHAT OF IT THE LENS IS NEAR ENOUGH TO SEE, each drawing of the street (trafficFacing, from where the lens stands, flat over the road, so the wet road's own picture has the same): past `k[0]` metres a car is the shell
++       it always was; from there in the painted glass gives way to the pane over the driver, which clears by `k[1]`: no step to see, for the pane begins as the paint it takes over from */
++    function carNear(R, E) { if (!R.car) return; const { S, U } = R.car, d = Math.hypot(R.g.position.x - E.x, R.g.position.z - E.z), on = d < S.k[0]; if (R.inn.visible !== on) R.inn.visible = on; U.uCar.value.x = on || S.open ? 1 : 0; U.uCar.value.y = on ? c01((S.k[0] - d) / (S.k[0] - S.k[1])) : 0; U.uCar.value.z = R.spin || 0; }
++    /* THE DARK UNDER EVERY VEHICLE (the porch's taxi had it, build 131): one mesh, laid with the traffic. Low lamps and beams are the night's: by day a car's are off, a motorbike's stay lit, as the law there has it */
++    function carShade() { let q = carShade.m; if (!q) { const [c, x] = wCanvas(256, 128); x.shadowColor = 'rgba(0,0,0,1)'; x.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[24, 34, 28, 188, 72, 0.7], [10, 42, 34, 172, 60, 0.75]]) { x.shadowBlur = bl; x.globalAlpha = a; x.fillStyle = '#000'; x.fillRect(x0 - 600, y0, w, h); }
++        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); q = carShade.m = new THREE.InstancedMesh(g, B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), TRAF55.length); q.name = 'the dark under the traffic'; q.frustumCulled = false; q.renderOrder = 1; q.count = 0; q.visible = false; q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(q); owned.push(q); carShade.t = new THREE.Matrix4(); }
++      let n = 0; for (const R of TRAF55) { if (!R.g.visible) continue; const w = { w55bus: 3.1, w55tuk: 1.75, e4moto: 0.95, e4suvfar: 2.75 }[R.key] || 2.55; q.setMatrixAt(n++, carShade.t.makeScale(R.half * 2 * 1.26, 1, w).setPosition(R.g.position.x, GY_ROAD + 0.012, R.g.position.z)); } q.count = n; q.visible = n > 0; q.instanceMatrix.needsUpdate = true; carPlates(); }
++    /* THEIR NUMBER PLATES (the models' were blank white boards, one of them 3 m before the lens as the film opens): four white and two yellow, a taxi's, all of them one mesh laid with the traffic. The two letters are
++       drawn as strokes, never left to a phone's fonts (R49 of episode 5 chapter 2) */
++    function carPlates() { let q = carPlates.m; const L = carPlates.at || (carPlates.at = TRAF55.filter(R => (carSpec(R.key) || {}).pl)); if (!q) { const [c, x] = wCanvas(768, 256), ko = (X, Y, s) => { x.beginPath(); x.moveTo(X, Y + 10 * s); x.lineTo(X, Y + 5.2 * s); x.lineTo(X + 1.5 * s, Y + 4.2 * s); x.lineTo(X + 0.2 * s, Y + 3 * s); x.quadraticCurveTo(X + 1.2 * s, Y, X + 4 * s, Y); x.quadraticCurveTo(X + 7.4 * s, Y, X + 7.4 * s, Y + 3.4 * s); x.lineTo(X + 7.4 * s, Y + 10 * s); x.stroke(); },
++          kho = (X, Y, s) => { x.beginPath(); x.arc(X + 1.3 * s, Y + 1.5 * s, 1.1 * s, 0, 6.3); x.stroke(); x.beginPath(); x.moveTo(X + 2.3 * s, Y + 2.2 * s); x.lineTo(X + 1.4 * s, Y + 5 * s); x.lineTo(X + 1.9 * s, Y + 9.8 * s); x.lineTo(X + 6.8 * s, Y + 9.8 * s); x.lineTo(X + 6.8 * s, Y); x.stroke(); };
++          ['3 5164', '2 718', '6 9032', '1 4475', ' 2286', ' 6103'].forEach((t, i) => { const X = (i % 3) * 256, Y = (i / 3 | 0) * 128, [a, b] = t.split(' '), ink = '#16181c'; x.fillStyle = i > 3 ? '#c99a1c' : '#d9d8d2'; x.fillRect(X, Y, 256, 128); x.strokeStyle = ink; x.lineWidth = 3; x.strokeRect(X + 6, Y + 6, 244, 116); x.fillStyle = ink; x.font = 'bold 62px Arial, Helvetica, sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'left'; let px = X + 20; if (a) { x.fillText(a, px, Y + 48); px += 38; }
++            x.lineWidth = 7; x.lineJoin = 'round'; (i % 2 ? kho : ko)(px, Y + 27, 4.1); (i % 3 ? ko : kho)(px + 38, Y + 27, 4.1); px += 82; x.fillText(b, Math.min(px, X + 244 - x.measureText(b).width), Y + 48); x.lineWidth = 2.4; for (let k = 0; k < 12; k++) ('011010011010'[k] === '1' ? ko : kho)(X + 50 + k * 13, Y + 92, 1.35); });
++          const m = M({ map: tex(done(THREE, c, false)), roughness: 0.45 }), prev = m.onBeforeCompile, was = m.customProgramCacheKey(); m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aCell;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv = vMapUv * vec2(1.0 / 3.0, 0.5) + aCell;'); }; m.customProgramCacheKey = () => 'plate55|' + was;
++          const g = new THREE.PlaneGeometry(1, 1), n = L.length * 2, cell = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2); cell.setUsage(THREE.DynamicDrawUsage); owned.push(g); g.setAttribute('aCell', cell); q = carPlates.m = new THREE.InstancedMesh(g, m, n); q.name = "the traffic's number plates"; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.count = 0; q.visible = false; q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(q); owned.push(q);
++          L.forEach((R, i) => { const k = R.cab ? 4 + (i % 2) : i % 4; R.pl = { u: (k % 3) / 3, v: k < 3 ? 0.5 : 0, at: carSpec(R.key).pl.map(([px, py, pz, w, h, a]) => new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(pz < 0 ? a : -a, pz < 0 ? Math.PI : 0, 0, 'YXZ')), new THREE.Vector3(w, h, 1))) }; }); carPlates.t = new THREE.Matrix4(); }
++      let n = 0; const cell = q.geometry.attributes.aCell; for (const R of L) { if (!R.g.visible) continue; for (const A of R.pl.at) { q.setMatrixAt(n, carPlates.t.makeRotationY(R.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(R.g.position.x, GY_ROAD, R.g.position.z).multiply(A)); cell.setXY(n++, R.pl.u, R.pl.v); } } q.count = n; q.visible = n > 0; q.instanceMatrix.needsUpdate = true; cell.needsUpdate = true; }
++    function carLamp(R, what) { return !dayW ? 1 : what === 'tail' ? (R.rider ? 0.6 : 0.25) : R.rider ? 0.6 : 0.1; }
++    /* what of all this follows the day: the sky in the cars' glass and in his coffee, the beams on the road (dayOut) */
++    function nearDay(on) { if (carDress.sky) carDress.sky.value.set(...(on ? [1.15, 1.18, 1.2] : [0.05, 0.036, 0.022])); if (streetTraffic.beam) streetTraffic.beam.opacity = on ? 0 : 0.2; if (cafeTable.sheen) cafeTable.sheen.value = on ? 1 : 0.12; }
++    /* A LAMP'S GLOW ROUND THE LAMP ITSELF: a card that faces the lens, hung at a ceiling, is cut by the ceiling along a straight line, so it had been let down 11 cm under the lamp and hung there in the air. It is
++       centred on the lamp again, and only its depth is read a hand nearer the lens than it stands: nothing of the ceiling is before it, and whatever stands before the lamp still is */
++    function haloOn(rec, by = 0.4) { const m = rec.m; m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;', `gl_Position = projectionMatrix * mvPosition; { vec4 hq = projectionMatrix * vec4(mvPosition.xy, min(mvPosition.z + ${by.toFixed(2)}, -0.1), 1.0); gl_Position.z = hq.z / hq.w * gl_Position.w; }`); }; m.customProgramCacheKey = () => 'halo55|' + by; return rec; }
++    /* THE FOOT OF A DRAINPIPE: down to the paving, in its collar */
++    function drainFoot(x, y, z, r) { lathe(mACBody, [[r + 0.002, 0.0], [r + 0.022, 0.0], [r + 0.022, 0.035], [r + 0.004, 0.06]], x, y, z, 14); }
++    /* AN ELECTRICITY METER as they hang in rows on a Bangkok wall: a dull enamelled case, a round glass over a yellowed face with its numbers, its lines of small print and its turning disc, the cover over its screws,
++       two leads down, the rain's mark under it. Four faces on one picture, so no two side by side read the same */
++    function meterFaces() { if (meterFaces.m) return meterFaces.m; const W = 512, [c, x] = wCanvas(W, W), R = rng(55371), nums = ['04731', '18206', '09554', '27318'];
++      for (let i = 0; i < 4; i++) { const ox = (i % 2) * 256, oy = (i >> 1) * 256; x.save(); x.translate(ox, oy); x.fillStyle = ['#b9b29a', '#aeaa98', '#bdb48f', '#a7a28c'][i]; x.fillRect(0, 0, 256, 256);
++        const g = x.createRadialGradient(128, 128, 60, 128, 128, 128); g.addColorStop(0, 'rgba(60,48,26,0)'); g.addColorStop(0.75, 'rgba(60,48,26,0.16)'); g.addColorStop(1, 'rgba(28,22,14,0.75)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
++        x.fillStyle = '#15161a'; x.fillRect(56, 66, 144, 38); x.font = 'bold 32px monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let k = 0; k < 5; k++) { x.fillStyle = k === 4 ? '#8e2018' : '#24262b'; x.fillRect(60 + k * 27.6, 69, 25, 32); x.fillStyle = '#e6e2d4'; x.fillText(nums[i][k], 72.5 + k * 27.6, 87); }
++        x.fillStyle = 'rgba(30,28,24,0.78)'; x.font = 'bold 13px sans-serif'; x.fillText('kWh', 128, 118); for (const [yy, w] of [[42, 60], [52, 92], [186, 104], [198, 84], [210, 60]]) for (let q = 0, px = 128 - w / 2; px < 128 + w / 2; q++) { const l = 4 + R() * 11; x.fillRect(px, yy, l, 3); px += l + 4; }
++        x.fillStyle = '#3a3830'; x.fillRect(48, 134, 160, 20); x.fillStyle = '#9a958a'; x.fillRect(50, 141, 156, 6); x.fillStyle = '#141414'; x.fillRect(70 + R() * 90, 141, 12, 6); x.fillStyle = 'rgba(255,255,255,0.10)'; x.beginPath(); x.ellipse(92, 84, 66, 30, -0.6, 0, 6.3); x.fill(); x.restore(); }
++      return meterFaces.m = { face: M({ map: tex(done(THREE, c, false)), roughness: 0.35, emissive: 0x070706 }), box: M({ map: wPic(wPaint('#8b8a82', 55373, 200, 0.02), 0.5, 0.5), roughness: 0.62, emissive: 0x050505 }), cover: M({ color: 0x34353a, roughness: 0.7 }), board: M({ map: wPic(wPaint('#7c7a72', 55376, 260, 0.03), 0.7, 0.7), roughness: 0.85, emissive: 0x040404 }) }; }
++    function wallMeter(xo, y, z, f, i) { const K = meterFaces(), g = new THREE.CircleGeometry(0.066, 26), uv = g.attributes.uv; for (let q = 0; q < uv.count; q++) uv.setXY(q, uv.getX(q) * 0.5 + (i % 2) * 0.5, uv.getY(q) * 0.5 + ((i >> 1) % 2) * 0.5);
++      rbox(K.box, xo(0.095), y - 0.02, z, 0.07, 0.34, 0.2, 0.012); latheX(K.box, [[0.0, 0], [0.084, 0], [0.084, 0.03], [0.079, 0.044], [0.067, 0.046]], xo(0.13), y + 0.035, z, f, 24); _rq.setFromAxisAngle(_ry, f * Math.PI / 2); _rm.compose(_rv.set(xo(0.1745), y + 0.035, z), _rq, _rs); geo(K.face, g, _rm);
++      rbox(K.cover, xo(0.136), y - 0.135, z, 0.014, 0.075, 0.15, 0.004); for (const s of [-0.045, 0.045]) boxW(mBracket, xo(0.1445), y - 0.135, z + s, 0.004, 0.012, 0.012, 63); for (const s of [-0.03, 0.035]) bar(mBlackRub, [xo(0.09), y - 0.19, z + s], [xo(0.05), y - 0.31, z + s * 1.6], 0.007, 5);
++      hvX(mStreak, xo(0.0635), z - 0.09, z + 0.09, y - 0.52, y - 0.19, f); }
++    /* A PHARMACY'S CROSS, out from its board on two arms: a grey metal case a hand deep, on each side the rows of small green lamps, one cross inside another; from beside it one sees the case. (It was two flat cards
++       and a green box between them: edge on, from across the road, a crooked green stroke.) */
++    function crossSign(px, py, za, zb, zw) { if (!crossSign.m) { const S = 256, [c, x] = wCanvas(S, S), path = (o) => { const a = 82 + o, b = 174 - o, l = 4 + o, h = 252 - o; x.beginPath(); [[a, l], [b, l], [b, a], [h, a], [h, b], [b, b], [b, h], [a, h], [a, b], [l, b], [l, a], [a, a]].forEach(([p, q], i) => { if (i) x.lineTo(p, q); else x.moveTo(p, q); }); x.closePath(); };
++          x.fillStyle = '#06180d'; x.fillRect(0, 0, S, S); path(0); x.fillStyle = '#0b2a17'; x.fill(); x.lineCap = 'round'; for (const [o, w, col] of [[9, 7, '#2fd374'], [22, 6, '#1f9a54'], [34, 7, '#55f09a']]) { path(o); x.setLineDash([0.1, w * 1.55]); x.lineWidth = w; x.strokeStyle = col; x.stroke(); } x.setLineDash([]);
++          crossSign.m = B({ map: tex(done(THREE, c, false)) }); crossSign.c = M({ color: 0x8c8f92, roughness: 0.5, metalness: 0.35, emissive: 0x050505 }); }
++      const zc = (za + zb) / 2, L = 0.45, a = 0.148, t = 0.06, e = 0.026; const cr = (m, l, w, x0, d) => { boxW(m, x0, py, zc, d, 2 * l, 2 * w, 63); boxW(m, x0, py, zc - (l + w) / 2, d, 2 * w, l - w, 63 & ~1); boxW(m, x0, py, zc + (l + w) / 2, d, 2 * w, l - w, 63 & ~2); };
++      cr(crossSign.c, L, a, px, t * 2); for (const s of [-1, 1]) { const X = px + s * (t + 0.0015), l = L - e, w = a - e, q = (y0, y1, z0, z1) => { const u = (z) => 0.5 + (z - zc) / (2 * l), v = (y) => 0.5 - (y - py) / (2 * l); if (s > 0) quadPart(crossSign.m, [X, y0, z1], [X, y0, z0], [X, y1, z0], [X, y1, z1], [u(z1), v(y1), u(z0), v(y0)]); else quadPart(crossSign.m, [X, y0, z0], [X, y0, z1], [X, y1, z1], [X, y1, z0], [u(z0), v(y1), u(z1), v(y0)]); };
++        q(py - l, py + l, zc - w, zc + w); q(py - w, py + w, zc - l, zc - w); q(py - w, py + w, zc + w, zc + l); }
++      for (const dy of [-0.1, 0.1]) bar(mSteelDark, [px, py + dy, zw], [px, py + dy, zc], 0.018, 6); }
++    /* THE PORTER'S TROLLEY: a carpeted deck in a brass edge, its two hoops of one bent tube with round corners, a rail along the bottom, and under each corner a castor: its plate, its fork, its tyre on a steel hub */
++    function trolley(bx, by, bz) { const H = 1.88, w = 0.48, r = 0.15, y0 = by + 0.215; rbox(mCarpetRed, bx, by + 0.2, bz, 1.0, 0.035, 0.6, 0.01); rbox(mBrass, bx, by + 0.183, bz, 1.03, 0.03, 0.63, 0.008);
++      for (const sz of [-0.24, 0.24]) { const P = [[-w, y0], [-w, by + H - r]]; for (let i = 1; i <= 7; i++) { const a = Math.PI - i / 7 * Math.PI / 2; P.push([-w + r + r * Math.cos(a), by + H - r + r * Math.sin(a)]); } for (let i = 0; i <= 7; i++) { const a = Math.PI / 2 - i / 7 * Math.PI / 2; P.push([w - r + r * Math.cos(a), by + H - r + r * Math.sin(a)]); } P.push([w, y0]);
++        for (let i = 1; i < P.length; i++) { bar(mBrass, [bx + P[i - 1][0], P[i - 1][1], bz + sz], [bx + P[i][0], P[i][1], bz + sz], 0.016, 10); } for (const s of [-w, w]) lathe(mBrass, [[0.0, 0], [0.03, 0], [0.03, 0.008], [0.017, 0.02]], bx + s, y0, bz + sz, 12); }
++      for (const s of [-w, w]) { bar(mBrass, [bx + s, by + H - r, bz - 0.24], [bx + s, by + H - r, bz + 0.24], 0.012, 8); bar(mBrass, [bx + s, by + 0.42, bz - 0.24], [bx + s, by + 0.42, bz + 0.24], 0.01, 8); } bar(mBrass, [bx, by + H, bz - 0.24], [bx, by + H, bz + 0.24], 0.012, 8);
++      for (const [cx, cz, a] of [[-0.42, -0.24, 0.5], [0.42, -0.24, 0.2], [-0.42, 0.24, 0.8], [0.42, 0.24, 0.35]]) { const x = bx + cx, z = bz + cz, R = 0.058; boxW(mSteel, x, by + 0.163, z, 0.08, 0.008, 0.07, 63); lathe(mSteelDark, [[0.022, 0], [0.022, 0.03], [0.0, 0.03]], x, by + 0.132, z, 10);
++        for (const s of [-1, 1]) { rbox(mSteel, x + s * 0.021, by + 0.098, z + 0.004, 0.005, 0.082, 0.036, 0.002); latheX(mSteel, [[0.0, 0.004], [0.012, 0.004], [0.012, 0.0]], x + s * 0.0235, by + R, z, s, 8); } bar(mSteel, [x - 0.022, by + 0.137, z], [x + 0.022, by + 0.137, z], 0.02, 6);
++        latheX(mBlackRub, [[0.032, -0.013], [R - 0.006, -0.013], [R, -0.008], [R, 0.008], [R - 0.006, 0.013], [0.032, 0.013]], x, by + R, z, 1, 20); for (const s of [-1, 1]) latheX(mSteel, [[0.034, 0.0115], [0.0, 0.0125]], x, by + R, z, s, 14); } }
++    /* HIS TABLE, LAID: a plate and its napkin made here (smooth to a tenth of a millimetre at the film's own distance), the cup on a saucer of its own size again (it had been fitted by its spoon's height, a third too
++       small), and what a table laid by a window has and this one had not: under and before each thing its shade, falling toward the room, all in one painted layer on the wood. His coffee's top gives back the
++       window as a cup does, by where the lens stands; by night there is hardly any window in it */
++    function cafeTable(tx, tz, top) { const P = [tx, tz - 0.2], SC = [tx - 0.2375, tz - 0.1056];
++      const mPorc = M({ color: 0xd2d3d3, roughness: 0.2 }), mBand = M({ color: 0x17402f, roughness: 0.3 }), prof = [[0.0, 0.003], [0.052, 0.003], [0.054, 0.0], [0.061, 0.0], [0.068, 0.0025], [0.084, 0.0085], [0.100, 0.0152], [0.1138, 0.0205], [0.1149, 0.0219], [0.1138, 0.0232], [0.1115, 0.0228], [0.104, 0.0206], [0.094, 0.0172], [0.084, 0.0128], [0.076, 0.0086], [0.069, 0.0066], [0.060, 0.006], [0.0, 0.006]];
++      lathe(mPorc, prof, P[0], top, P[1], 144); lathe(mBand, [[0.1095, 0.02235], [0.1072, 0.02165]], P[0], top + 0.0003, P[1], 144); lathe(mBand, [[0.1048, 0.02095], [0.1040, 0.0207]], P[0], top + 0.0003, P[1], 144);
++      { const [c, x] = wCanvas(256, 384); x.fillStyle = '#d9d6cf'; x.fillRect(0, 0, 256, 384); const R = rng(55374); for (let i = 0; i < 2600; i++) { x.fillStyle = R() < 0.5 ? 'rgba(120,112,100,0.05)' : 'rgba(255,255,255,0.08)'; x.fillRect(R() * 256, R() * 384, 1 + R() * 7, 1); } for (const o of [14, 20, 26]) { x.setLineDash([2, 4]); x.strokeStyle = 'rgba(116,108,96,0.34)'; x.lineWidth = 2; x.strokeRect(o, o, 256 - 2 * o, 384 - 2 * o); } x.setLineDash([]);
++        const nx = tx + 0.225, nz = tz - 0.145, a = 0.12, mNap = M({ color: 0xc6c2ba, roughness: 0.95 }), mTop = M({ map: tex(done(THREE, c, false)), color: 0xe9e6e0, roughness: 0.95 }), ca = Math.cos(a), sa = Math.sin(a), W = (dx, dz) => [nx + dx * ca + dz * sa, top + 0.0051, nz - dx * sa + dz * ca];
++        rbox(mNap, nx + 0.0012, top + 0.0013, nz + 0.0012, 0.122, 0.0024, 0.182, 0.0011, a + 0.012); rbox(mNap, nx, top + 0.0037, nz, 0.120, 0.0024, 0.180, 0.0011, a); quadUV(mTop, W(-0.0588, 0.0888), W(0.0588, 0.0888), W(0.0588, -0.0888), W(-0.0588, -0.0888)); }
++      place('bkSaucer', 'w55saucer', SC[0] + 0.0188, top, SC[1], 0, { parent: gLin, h: 0.0245, done: (m, g) => { g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(); m.traverse(q => { if (!q.isMesh) return; const mt = q.material, U = { uSm: { value: inv.clone().multiply(q.matrixWorld) } }, prev = mt.onBeforeCompile, was = mt.customProgramCacheKey();      // (the cup's own dark on it, round its foot and toward the room; its green ring less glazed than the white, or the window's light on the slope of its rim breaks the ring in two)
++        mt.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uSm; varying vec3 vSm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSm = (uSm * vec4(position, 1.0)).xyz;');
++          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSm;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= mix(0.30, 1.0, smoothstep(0.024, 0.036, length(vSm.xz - vec2(-0.0288, -0.004)))) * mix(0.62, 1.0, smoothstep(0.026, 0.056, length((vSm.xz - vec2(-0.0288, -0.013)) * vec2(1.0, 0.85))));').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n{ float rq = length(vSm.xz - vec2(-0.0188, 0.0)); roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.42), smoothstep(0.0555, 0.0572, rq) * (1.0 - smoothstep(0.0606, 0.0623, rq))); }'); };
++        mt.customProgramCacheKey = () => 'sauc55|' + was; mt.needsUpdate = true; }); } });
++      cafeTable.sheen = { value: 0.12 };      // (nearDay)
++      place('bkCup', 'w55kopi', tx - 0.24, top + 0.0085, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068, done: (m, g) => { const S = 256, [c, x] = wCanvas(S, S), R = rng(55375), gr = x.createRadialGradient(128, 128, 6, 128, 128, 127); gr.addColorStop(0, '#6a3a1c'); gr.addColorStop(0.62, '#613318'); gr.addColorStop(0.86, '#6f4122'); gr.addColorStop(0.94, '#94673c'); gr.addColorStop(1, '#a87d52'); x.fillStyle = gr; x.fillRect(0, 0, S, S);
++          for (let i = 0; i < 26; i++) { const a = R() * 6.28, r = 20 + R() * 86; x.strokeStyle = `rgba(${R() < 0.6 ? '168,118,74' : '58,28,12'},${0.05 + R() * 0.09})`; x.lineWidth = 2 + R() * 7; x.beginPath(); x.arc(128, 128, r, a, a + 0.5 + R() * 1.6); x.stroke(); }
++          for (let i = 0; i < 150; i++) { const a = R() * 6.28, r = 127 - Math.pow(R(), 2.2) * 26, s = 0.7 + R() * 2.4; x.fillStyle = `rgba(206,170,124,${0.25 + R() * 0.4})`; x.beginPath(); x.arc(128 + r * Math.cos(a), 128 + r * Math.sin(a), s, 0, 6.3); x.fill(); x.fillStyle = 'rgba(70,38,18,0.5)'; x.beginPath(); x.arc(128 + r * Math.cos(a), 128 + r * Math.sin(a), s * 0.45, 0, 6.3); x.fill(); }
++          const mc = M({ map: tex(done(THREE, c, false)), roughness: 0.5 }), U = { uSh: cafeTable.sheen, uCw: { value: new THREE.Vector4(CAFEWIN.x0, CAFEWIN.x1, LB.z1, 0) } }, prev = mc.onBeforeCompile, was = mc.customProgramCacheKey(); mc.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U);
++            sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCf;').replace('#include <project_vertex>', '#include <project_vertex>\nvCf = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++            sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCf; uniform float uSh; uniform vec4 uCw;').replace('#include <opaque_fragment>', `{ vec3 e = normalize(vCf - cameraPosition); float f = 0.03 + 0.97 * pow(1.0 - clamp(-e.y, 0.0, 1.0), 5.0), t = (uCw.z - vCf.z) / max(e.z, 0.05); vec2 h = vec2(vCf.x + e.x * t, vCf.y - e.y * t);
++  float w = smoothstep(0.0, 0.12, h.x - uCw.x) * smoothstep(0.0, 0.12, uCw.y - h.x) * smoothstep(0.88, 0.98, h.y) * (1.0 - smoothstep(3.0, 3.2, h.y)), b = (1.0 - smoothstep(0.03, 0.07, abs(h.x - uCw.x - 1.0))) + (1.0 - smoothstep(0.03, 0.07, abs(h.y - 2.55)));
++  outgoingLight += vec3(1.5, 1.42, 1.28) * uSh * f * w * (1.0 - 0.8 * clamp(b, 0.0, 1.0)) * mix(0.6, 1.0, smoothstep(1.0, 1.6, h.y)); }
++#include <opaque_fragment>`); }; mc.customProgramCacheKey = () => 'cof55|' + was;
++          const q = new THREE.Mesh(new THREE.CircleGeometry(0.0347, 48), mc); owned.push(q.geometry); q.rotation.x = -Math.PI / 2; q.position.set(-0.0128, 0.0531, 0); q.name = 'his coffee, its top'; g.add(q); } });
++      /* the shades, drawn once: x along the window, down the picture toward it; [how soft, how dark, how far toward the room] */
++      { const S = 1024, W = 0.86, k = S / W, [c, x] = wCanvas(S, S), at = (v) => (v / W + 0.5) * S; x.fillStyle = '#000'; x.shadowColor = '#000'; x.shadowOffsetX = 3000;
++        const lay = (sets, path) => { for (const [bl, al, dz] of sets) { x.shadowBlur = bl * k; x.globalAlpha = al; x.save(); x.translate(-3000, -dz * k); x.beginPath(); path(); x.fill(); x.restore(); } }, disc = (cx, cz, r) => () => x.arc(at(cx), at(cz), r * k, 0, Math.PI * 2), rect = (cx, cz, w, d, ry) => () => { const ca = Math.cos(ry), sa = Math.sin(ry); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], i) => { const u = a * w / 2, v = b * d / 2, X = at(cx + u * ca + v * sa), Y = at(cz - u * sa + v * ca); if (i) x.lineTo(X, Y); else x.moveTo(X, Y); }); };
++        lay([[0.012, 0.85, 0], [0.03, 0.55, 0.004]], disc(0, -0.2, 0.066)); lay([[0.022, 0.5, 0.006], [0.06, 0.34, 0.02]], disc(0, -0.2, 0.108));
++        const sx = SC[0] - tx, sz = SC[1] - tz; lay([[0.012, 0.8, 0]], disc(sx, sz, 0.045)); lay([[0.016, 0.55, 0.005], [0.06, 0.3, 0.022]], disc(sx, sz, 0.063)); lay([[0.05, 0.34, 0.055]], disc(sx - 0.01, sz, 0.036));
++        { const a = [sx + 0.0188 + 0.047, sz + 0.0325], b = [sx + 0.0188 + 0.0835, sz + 0.0505]; for (const [bl, al, w, dz] of [[0.008, 0.6, 0.0045, 0.002], [0.02, 0.35, 0.007, 0.005]]) { x.shadowBlur = bl * k; x.globalAlpha = al; x.save(); x.translate(-3000, -dz * k); x.lineCap = 'round'; x.lineWidth = w * k; x.beginPath(); x.moveTo(at(a[0]), at(a[1])); x.lineTo(at(b[0]), at(b[1])); x.stroke(); x.restore(); } }
++        lay([[0.008, 0.9, 0.001], [0.022, 0.5, 0.008], [0.05, 0.3, 0.02]], rect(-0.07, 0.08, 0.071, 0.156, 0.12)); lay([[0.006, 0.7, 0], [0.018, 0.4, 0.003]], rect(0.226, -0.144, 0.121, 0.181, 0.13));
++        const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), g = new THREE.PlaneGeometry(W, W); g.rotateX(-Math.PI / 2); owned.push(g); const q = new THREE.Mesh(g, m); q.position.set(tx, top + 0.0004, tz); q.renderOrder = 1; q.name = 'what lies on his table, its shade'; gLin.add(q); }
++      flush(gLin); }
+diff --git a/masters/v33.0/props/keys.json b/masters/v33.0/props/keys.json
+index 4c018b4..afd5b38 100644
+--- a/masters/v33.0/props/keys.json
++++ b/masters/v33.0/props/keys.json
+@@ -27,7 +27,7 @@
+   "group": "the rooms' things, made his way (18 Dec 2026)",
+   "key": "w55worn",
+   "file": "w55worn.glb",
+-  "note": "his backpack worn (R234): w55bag itself, its own straps laid over his coat and bound to his bones by name (props/worn); no picture of its own, it wears w55bag's paint"
++  "note": "the same backpack WORN (R234): its own straps laid over his coat and bound to his bones by name (masters/v33.0/props/worn); it wears w55bag's paint, so no picture of its own"
+  },
+  {
+   "group": "the rooms' things, made his way (18 Dec 2026)",
+@@ -233,12 +233,6 @@
+   "file": "w55bistro.glb",
+   "note": "e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512"
+  },
+- {
+-  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+-  "key": "w55dish",
+-  "file": "w55dish.glb",
+-  "note": "e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256"
+- },
+  {
+   "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+   "key": "w55saucer",
+@@ -251,12 +245,6 @@
+   "file": "w55kopi.glb",
+   "note": "e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256"
+  },
+- {
+-  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+-  "key": "w55napkin",
+-  "file": "w55napkin.glb",
+-  "note": "e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256"
+- },
+  {
+   "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+   "key": "w55handset",
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 3e33440..536c48e 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -446,12 +446,12 @@
+       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
+       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
+       'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
+-      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+-      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+-      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+-      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
+-      'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
+-      'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
++      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
++      'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
++      'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
++      'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin',
++      'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi', 'w55handset', 'w55ltr914', 'w55ltr916',
++      'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
+       /* <<< this chapter's own keys <<< */
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+@@ -5762,7 +5762,7 @@
+       const down = (x, y, z, r, wall) => {
+         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
+         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
+-        glow(x, y - 0.112, z, 0.21, 0xfff0d8, 0.42, 'lobby', gLin);      // (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
++        haloOn(glow(x, y - 0.006, z, 0.30, 0xfff0d8, 0.42, 'lobby', gLin));      // (25 Dec 2026: round the lamp itself, read a hand nearer than it stands: under it, it hung in the air) (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
+         if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
+       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
+       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
+@@ -5826,9 +5826,9 @@
+        room's length); the buffet along the back wall */
+     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
+     const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
+-    const mTableTop = M({ color: 0xb8b3a9, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
++    const mTableTop = M({ map: tex(done(THREE, (() => { const c = wVeneer(55372, [188, 168, 140], 1024), x = c.getContext('2d'); x.globalAlpha = 0.45; x.fillStyle = 'rgb(188,168,140)'; x.fillRect(0, 0, 1024, 1024); return c; })(), false)), color: 0xf2f0ec, roughness: 0.44, metalness: 0 });     // (25 Dec 2026: pale ash, its grain across the table: it was a blank sheet) (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
+     for (const [tx, tz] of BREAKFAST) {
+-      lathe(mTableTop, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
++      lathe(mTableTop, [[0.0, 0], [0.386, 0], [0.396, 0.004], [0.4, 0.012], [0.4, 0.02], [0.3975, 0.0265], [0.393, 0.03]], tx, 0.72, tz, 96); { const g = new THREE.CircleGeometry(0.3935, 96); g.rotateX(-Math.PI / 2); _rm.makeTranslation(tx, 0.75, tz); geo(mTableTop, g, _rm); }
+       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
+       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
+       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
+@@ -5853,11 +5853,8 @@
+        sized to the model as it lands (e5c1's holdPhone measures the same way), its top away from him */
+     const bkScr = { m: null, k: 0 };
+     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
+-    { const [tx, tz] = BKT, top = 0.752;
+-      place('bkPlate', 'w55dish', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
+-      place('bkSaucer', 'w55saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
+-      place('bkCup', 'w55kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
+-      place('bkNapkin', 'w55napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
++    { const [tx, tz] = BKT, top = 0.7503;
++      cafeTable(tx, tz, top);      // (his plate, his napkin, his cup on its saucer, and the shade of each: b_worldy_near.js)
+       place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
+         g.updateWorldMatrix(true, true);
+         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
+@@ -6560,7 +6557,7 @@
+       x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+       return c; }
+     const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
+-    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0xb09a6a, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
++    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0x2f6a74, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
+     const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
+     const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
+     const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
+@@ -6633,10 +6630,7 @@
+         pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
+         wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
+         if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
+-          const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
+-          for (const dx of [-0.032, 0.032]) quadPart(mCross, [px + dx, py - 0.35, zA], [px + dx, py - 0.35, zB], [px + dx, py + 0.35, zB], [px + dx, py + 0.35, zA], CROSSCELL);
+-          const zc = (zA + zB) / 2; boxW(mCrossBox, px, py, zc, 0.05, 0.623, 0.24, 63); boxW(mCrossBox, px, py, zc, 0.05, 0.24, 0.623, 63);
+-          bar(mSteelDark, [px, py, Z(0)], [px, py, Z(0.22)], 0.02, 6);
++          const px = u1 - 0.55, py = sh + 0.95; crossSign(px, py, Z(0.15), Z(1.05), Z(0));
+           glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' });
+           wetSrc(px, py, Z(0.5), 0.7, 0x40ff90, 0.5); }
+       }
+@@ -6708,7 +6702,8 @@
+     const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
+     const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
+     if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
+-    function hangSign(x, zf, f, y0, i, k) { const w = 0.95 * k, h = 3.8 * k, za = zf + f * 0.14, zb = za + f * w, y1 = y0 + h, cell = [(i % 8) / 8, (i >> 3) / 2, (i % 8 + 1) / 8, (i >> 3) / 2 + 0.5], t = 0.07, c = SIGNLIGHT[i];
++    function hangSign(x, zf, f, y0, i, k) { if (i === 13 && f < 0 && Math.abs(x - LOB.x + 43.7) < 0.4) i = 4;      // (25 Dec 2026: seen from the lobby past a neighbour's awning, PHOTO, its letters lying on their sides, read back to front: this one is the laundry's)
++      const w = 0.95 * k, h = 3.8 * k, za = zf + f * 0.14, zb = za + f * w, y1 = y0 + h, cell = [(i % 8) / 8, (i >> 3) / 2, (i % 8 + 1) / 8, (i >> 3) / 2 + 0.5], t = 0.07, c = SIGNLIGHT[i];
+       const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
+       quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
+       boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
+@@ -6780,9 +6775,9 @@
+       forecourtWalls([[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]);
+       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
+         const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
+-        vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
++        vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near + 0.06, y0, y1, -sx);      // (6 cm on, behind the front's own corner: it stops a centimetre behind that, and the street showed through as a line of light)
+         const Xo = X - sx * 0.012, pz = ST.porch + 1.0;
+-        bar(mACBody, [X - sx * 0.08, y0 + 0.1, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 8);
++        bar(mACBody, [X - sx * 0.08, y0, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 10); drainFoot(X - sx * 0.08, y0, pz, 0.05);
+         for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
+           const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
+           if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
+@@ -6867,7 +6862,7 @@
+       for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) { lathe(mSodiumWarm, [[0.0, -0.002], [0.11, -0.002], [0.12, 0.0]], LOB.x + px, 3.990, LOB.z + pz, 20);
+         lathe(mSteelDark, [[0.12, -0.001], [0.15, -0.001], [0.15, 0.002], [0.12, 0.002]], LOB.x + px, 3.990, LOB.z + pz, 20);
+         pool(LOB.x + px, 3.991, LOB.z + pz, 2.4, 2.4, 0xffe0b0, 0.18, { parent: gL, rx: Math.PI / 2, look: 'street' });
+-        glow(LOB.x + px, 3.93, LOB.z + pz, 0.7, 0xfff0d8, 0.45, 'street', gL); }
++        haloOn(glow(LOB.x + px, 3.985, LOB.z + pz, 0.62, 0xfff0d8, 0.45, 'street', gL)); }
+       /* (its soffit a painted white under the slab, and the transom over the lobby's glass to the porch's roof: through the gap
+          between them the night sky had shown, a band of navy over the doors) */
+       vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
+@@ -6886,11 +6881,7 @@
+       rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
+       solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
+       { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
+-        rbox(mCarpetRed, bx, by + 0.2, bz, 1.0, 0.06, 0.6, 0.01);
+-        for (const [wx, wz] of [[-0.42, -0.24], [0.42, -0.24], [-0.42, 0.24], [0.42, 0.24]]) latheX(mBlackRub, [[0.06, 0], [0.06, 0.03], [0.0, 0.03]], bx + wx, by + 0.07, bz + wz, 1, 12);
+-        for (const sx of [-0.48, 0.48]) bar(mBrass, [bx + sx, by + 0.23, bz], [bx + sx, by + 1.85, bz], 0.018, 10);
+-        bar(mBrass, [bx - 0.48, by + 1.85, bz], [bx + 0.48, by + 1.85, bz], 0.02, 10);
+-        for (const sx of [-0.48, 0.48]) bar(mBrass, [bx + sx, by + 0.24, bz - 0.29], [bx + sx, by + 0.24, bz + 0.29], 0.012, 8);
++        trolley(bx, by, bz);
+         solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
+       if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
+     /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
+@@ -6927,7 +6918,7 @@
+       stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
+       if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
+       if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
+-      if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
++      if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85, near: true }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
+       if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
+     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
+     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
+@@ -7156,7 +7147,7 @@
+        The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
+        and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
+        in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
+-       shot's start, over the taxi turning in). Their glass is painted dark, as the taxi's: nobody is seen inside them */
++       shot's start, over the taxi turning in). Near the lens their painted glass is looked through, and each has its driver (carDress, b_worldy_near.js) */
+     const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
+     const TRAF55 = [
+       /* (R96, 22 Dec 2026: "we're still stuck in traffic", said in a cab with the road to itself) THE JAM: cars that go with the cab, each `far` metres from it while
+@@ -7187,7 +7178,7 @@
+     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+       const mB = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
+-      mats.push(mH, mT, mB);
++      mats.push(mH, mT, mB); streetTraffic.beam = mB;
+       for (const R of TRAF55) {
+         const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
+         R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
+@@ -7197,17 +7188,17 @@
+         pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
+         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
+         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
+-        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
++        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, near: true, done: (m) => carDress(R, m) });      // (near: the bus's and the tuk-tuks' own bodies always, with their lighter lists: their far files' paint is torn along its seams, which a passing one showed)
+         if (R.rider) lifeRider(g, R.rider); if (R.cab) lifeCab(g);
+-      } }
++      } carShade(); }
+     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+        street, from where the lens stands (worldTick) */
+     function trafficFacing(E) {
+       const face = (fx, fz, x, z) => { const dx = E.x - x, dz = E.z - z, d = Math.hypot(dx, dz) || 1; return (fx * dx + fz * dz) / d; };
+-      for (const R of TRAF55) { if (!R.g.visible) continue;
++      for (const R of TRAF55) { if (!R.g.visible) continue; carNear(R, E);
+         const k = face(R.dir, 0, R.g.position.x, R.g.position.z);
+-        R.mh.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
++        R.mh.opacity = (0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7)) * carLamp(R, 'head'); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)) * carLamp(R, 'tail'); }
+       if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
+         mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+     }
+@@ -7219,13 +7210,14 @@
+         const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;
+         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
+         if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
+-        const zl = LANE55[R.lane] + (R.dz || 0);
++        const zl = LANE55[R.lane] + (R.dz || 0); R.spin = R.jam ? c01((1 - J.k) * 2.5) : 1;                // (its wheels run, or stand in the jam)
+         R.g.visible = true; R.g.position.set(x, GY_ROAD, zl); R.g.rotation.y = R.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+         const hx = x + R.dir * (R.half - 0.06), tx = x - R.dir * (R.half - 0.05);
+         for (const sd of R.lw != null && R.lw < 0.1 ? [0] : [-(R.lw || 0.62), R.lw || 0.62]) {   // (a motorbike and a tuk-tuk have one head lamp, a bus its own width)
+           WET.cars.push({ x: hx, y: GY_ROAD + R.lamp, z: zl + sd, w: 0.5, c: 0xfff0dc, k: 0.85, f: [R.dir, 0], own: true });
+           WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
+       }
++      carShade();
+     }
+     /* (R65 of the finale; the AAA pass's A4: "a street is never left empty", R49 of episode 5 chapter 2) THE STREET'S PEOPLE
+        near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
+@@ -7266,7 +7258,7 @@
+     function streetPeople(t) {
+       PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
+       for (const X of PPL55.list) {
+-        if (!X.ready || PPL55.t == null) { X.on = false; X.g.visible = false; continue; }
++        if (!X.ready || PPL55.t == null || (X.night && dayW)) { X.on = false; X.g.visible = false; continue; }      // (`night`: gone home by the morning)
+         const T = PPL55.t + (X.phase || 0);
+         if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+           if (d > X.L) { X.on = false; X.g.visible = false; continue; }
+@@ -7683,7 +7675,7 @@
+       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) q.m.color.multiplyScalar(M[q.k]); }
+       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
+       for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
+-      ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
++      nearDay(on); ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
+     }
+     const lookOver = {};
+     /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
+@@ -8077,18 +8069,17 @@
+     /* THE NEIGHBOURS' BARE SIDES on the hotel's forecourt (each a party wall left open when the hotel was set back): what such a wall carries: the electricity meters and their conduits, a
+        second pipe, a compressor to each floor with its stain, and on the noodle shop's side its kitchen's duct climbing past the roof; a caged lamp over the forecourt */
+     function forecourtWalls(sides) {
+-      const K = hvKit(), L = K.L, mDial = M({ color: 0xefece0, roughness: 0.55, emissive: 0x151411 });
++      const K = hvKit(), L = K.L;
+       { for (const [sx, o] of sides) { const X = LOB.x + sx * STX.hw, f = -sx, xo = (d) => X + f * d, top = GY_DRIVE + SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95), fs = f > 0 ? 4 : 8;
+           const ac = (y, z) => { rbox(mACBody, xo(0.2), y, z, 0.28, 0.52, 0.78, 0.02); hvX(mACFront, xo(0.341), z - 0.37, z + 0.37, y - 0.24, y + 0.24, f); for (const bz of [z - 0.3, z + 0.3]) { bar(mBracket, [X, y - 0.27, bz], [xo(0.36), y - 0.27, bz], 0.012, 4); bar(mBracket, [xo(0.34), y - 0.27, bz], [X, y - 0.6, bz], 0.01, 4); }
+             hvX(mStreak, xo(0.02), z - 0.14, z + 0.14, y - 1.9, y - 0.27, f); bar(mACBody, [xo(0.03), y + 0.1, z + 0.36], [xo(0.03), Math.min(top - 0.3, y + 2.4), z + 0.36], 0.016, 5); };
+           for (let s = 1; s < o.storeys; s++) { const y = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st; ac(y + 2.5, ST.porch + 4.7 - (s % 2) * 0.35); if (s % 2 === 0) ac(y + 0.62, ST.porch + 1.9); }
+           for (let s = 1; s < o.storeys; s++) boxW(PAINTS[o.paint], xo(0.05), GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 0.06, ST.porch + 3.25, 0.1, 0.16, 6.5, fs | 16 | 32);
+           /* the meters: two rows on their board, a conduit up from each three */
+-          boxW(mBracket, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 63); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
+-            rbox(mACBody, xo(0.095), y - 0.02, z, 0.07, 0.34, 0.2, 0.012); latheX(mBracket, [[0.0, 0], [0.086, 0], [0.086, 0.03], [0.078, 0.046], [0.0, 0.046]], xo(0.13), y + 0.035, z, f, 18);
+-            latheX(mDial, [[0.0, 0], [0.068, 0], [0.066, 0.006], [0.0, 0.008]], xo(0.176), y + 0.035, z, f, 18); boxW(mSteelDark, xo(0.186), y + 0.058, z, 0.004, 0.02, 0.072, fs); boxW(mSteelDark, xo(0.186), y + 0.008, z, 0.004, 0.006, 0.05, fs); boxW(mSteelDark, xo(0.134), y - 0.13, z, 0.006, 0.05, 0.12, fs); }
++          rbox(meterFaces().board, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 0.008); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
++            wallMeter(xo, y, z, f, c * 3 + r * 2 + (sx > 0 ? 1 : 0)); }
+           for (let c = 0; c < 4; c++) { const z = ST.porch + 1.55 + c * 0.32, y2 = 3.3 + c * 0.16; bar(mBracket, [xo(0.05), 2.24, z], [xo(0.05), y2, z], 0.018, 5); bar(mBracket, [xo(0.05), y2, z], [xo(0.05), y2, ST.porch + 6.5], 0.018, 5); }
+-          bar(mACBody, [xo(0.09), GY_DRIVE + 0.1, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 8); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
++          bar(mACBody, [xo(0.09), GY_DRIVE, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 10); drainFoot(xo(0.09), GY_DRIVE, ST.porch + 6.1, 0.055); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
+           if (sx < 0) { const z = ST.porch + 3.55; boxW(mGalv, xo(0.26), (2.7 + top + 1.3) / 2, z, 0.42, top + 1.3 - 2.7, 0.46, 63); boxW(mGalv, xo(0.12), 2.9, z, 0.24, 0.5, 0.46, 63); for (let y = 3.4; y < top + 1; y += 1.15) boxW(mSteelDark, xo(0.265), y, z, 0.47, 0.05, 0.51, 63); lathe(mGalv, [[0.0, 0], [0.24, 0], [0.24, 0.3], [0.36, 0.34], [0.05, 0.62], [0.0, 0.62]], xo(0.26), top + 1.3, z, 12); }
+           { const y = 3.55, z = ST.porch + 5.55; rbox(mSteelDark, xo(0.1), y, z, 0.2, 0.16, 0.26, 0.02); boxW(mSodiumWarm, xo(0.13), y - 0.09, z, 0.13, 0.02, 0.18, 63); L.push([xo(0.03), y - 1.15, z, 0, 0, 1.5, 0, 1.5, 0, 0.24, 0.18, 0.10], [xo(1.0), GY_DRIVE + 0.007, z, 0, 0, 1.6, 1.5, 0, 0, 0.13, 0.095, 0.05]); } }
+       }
+@@ -8649,7 +8640,8 @@
+       /* the motorbike taxi men in their orange vests at the stand past the porch, a third on his bike (lifeThings); a woman waiting by the tuk-tuks, a girl by the shut noodle cart */
+       add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, grey); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, denim); add('devf', 26.3, N - 0.8, 0.9, I, grey, denim); add('deva', 21.2, N - 1.6, -0.4, I, forest, khaki);
+       /* at the far kerb looking up the road for a taxi; at the bus stop, waiting */
+-      add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
++      add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); R[R.length - 1].night = true;      // (she is looking for a taxi near midnight: by the endings' mornings she is home, and hers was the head that sat on every car's roof as it went by)
++      add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
+       /* the walkers: an old man walking the way the cab goes, a couple after him; a woman coming the other way past the hotel, a couple after her; a young man along the near fronts */
+       walk('devd', -150, -86, F + 2.75, black, ink, 14.4); walk('devf', -80, -14, F + 2.42, brick, khaki); walk('devd', -80.1, -14.1, F + 2.86, mustard, khaki, 0.12);
+       walk('devb', 45, -27, F + 3.45, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
+@@ -8767,6 +8759,7 @@
+           lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
+           if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
+         const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
++        if (o.helmet != null) { const a = b.Head.getWorldPosition(V(0, 0, 0)), z = b.head_end ? b.head_end.getWorldPosition(V(0, 0, 0)) : a.clone().add(V(0, 0.2, 0)); a.lerp(z, 0.46); for (let i = 0; i < pos.length; i += 3) { const x = (pos[i] - a.x) / 0.128, y = (pos[i + 1] - a.y) / 0.142, q = (pos[i + 2] - a.z) / 0.152, r = Math.hypot(x, y, q); if (r > 0.95 && r < 1.6 && y > -0.62) { const k = 0.95 / r; pos[i] = a.x + (pos[i] - a.x) * k; pos[i + 1] = a.y + (pos[i + 1] - a.y) * k; pos[i + 2] = a.z + (pos[i + 2] - a.z) * k; } } }      // (his hair inside his helmet: it stood out through the front of it)
+         if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
+         const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
+         const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
+@@ -8806,8 +8799,10 @@
+     function lifeCab(g) { if (!lifeCab.sg) { const [c, x] = wCanvas(256, 64); x.fillStyle = '#ffe9a0'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#b01818'; x.font = 'bold 40px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI-METER', 128, 34); lifeCab.sg = B({ map: tex(done(THREE, c, false)) });
+         const [c2, x2] = wCanvas(128, 48); x2.fillStyle = '#2a0202'; x2.fillRect(0, 0, 128, 48); x2.fillStyle = '#ff2a1c'; x2.fillRect(6, 6, 116, 36); x2.fillStyle = '#ffd9d0'; x2.fillRect(14, 20, 100, 8); lifeCab.vg = B({ map: tex(done(THREE, c2, false)) }); }
+       const base = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.03, 0.24), M({ color: 0x202226, roughness: 0.5 })); owned.push(base.geometry); base.position.set(0, 1.402, 0.4); g.add(base);
+-      const sg = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.15, 0.17), lifeCab.sg); owned.push(sg.geometry); sg.position.set(0, 1.49, 0.4); sg.name = "a taxi's roof sign"; g.add(sg);
+-      const v = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.09), lifeCab.vg); owned.push(v.geometry); v.position.set(0.42, 1.075, -1.0); v.rotation.set(0.95, Math.PI, 0, 'YXZ'); v.name = 'its vacant light'; g.add(v); glow(0.42, 1.09, -1.04, 0.9, 0xff2a1c, 0.55, 'street', g); glow(0, 1.5, 0.4, 1.3, 0xffd070, 0.3, 'street', g); }
++      const sg = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.15, 0.17), lifeCab.sg); owned.push(sg.geometry); { const uv = sg.geometry.attributes.uv; for (let i = 0; i < 16; i++) uv.setXY(i, 0.012, 0.94); }      // (its words on its two faces, front and back; its ends plain)
++      sg.position.set(0, 1.49, 0.4); sg.name = "a taxi's roof sign"; g.add(sg);
++      const v = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.09), lifeCab.vg); owned.push(v.geometry); v.position.set(-0.36, 0.985, -0.9); v.rotation.set(0.25, Math.PI, 0, 'YXZ'); v.name = 'its vacant light'; g.add(v); glow(-0.36, 1.03, -1.06, 0.9, 0xff2a1c, 0.55, 'street', g);      // (it stands on the dashboard's far side from the driver, behind the glass: carDress)
++      glow(0, 1.5, 0.4, 1.3, 0xffd070, 0.3, 'street', g); }
+     /* THE SMALL THINGS (R153's list), and the marks people leave: the dark under every pair of feet; a tree wrapped in coloured cloth with a shrine at its foot on the far kerb, garlands and a lamp, as
+        Bangkok's old trees are kept; a bus stop with two people waiting; street trees along the far kerb clear of the cables; menu boards outside the lit shops; a motorbike taxi man on his bike */
+     function lifeThings() {
+@@ -8833,6 +8828,211 @@
+       { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.04, 0.04, 0.045], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
+       flush(gLs);
+     }
++    /* ================================================================ THE STREET BY DAY, NEAR (25 Dec 2026). The endings' mornings look out on the street from the lobby and from his table (build 230), and a
++       reader who saw fourteen pairs of those pictures blind named the same things on both sides of every pair, so they were the street's own: nobody at any wheel, wheels in the body's colour and no dark under a
++       car, a woman's head on a taxi's roof, a pipe that stops above the ground, a lamp's glow hanging in the air, ten electricity meters with blank white faces, a green stroke that is no cross, a trolley on
++       four black discs, a table where nothing throws a shade. What mends them is here (functions only, so nothing at this level is read before it is written); b_world.js, b_worldh_hotel.js and b_worldx_life.js
++       call them where the old piece stood. Every film that shows the street by night, and the opening's jam, has them too. */
++
++    /* WHERE A VEHICLE'S GLASS IS, in metres of its own space (nose down -z, its right +x, 0 the road), traced from each model's own paint drawn square on: `side` panes as [z, y], `front` and `back` as [x, y].
++       The models are closed shells with their glass painted on. `pn`: how bright the paint of its glass may be (the bus's wipers are paler and stay; the tuk-tuk's was left blank white); `wh`: its two wheels'
++       middles [z, y]; `wr`: a wheel's outside, how far from the middle line wheels stand, a rim's share of the wheel; `bd`: how bright its body's paint is, which alone takes a car's colour; `lm`: its head lamps, as grey as its paint and not its paint (before z, beyond x, their lower and upper edge at the nose, both rising toward the door); `pl`: its two number plates [x, y, z, wide, high, leaning] */
++    function carSpec(key) { if (!carSpec.T) { const box = (a0, a1, b0, b1, r = 0.03) => [[a0 + r, b0], [a1 - r, b0], [a1, b0 + r], [a1, b1 - r], [a1 - r, b1], [a0 + r, b1], [a0, b1 - r], [a0, b0 + r]];
++        carSpec.T = {
++          e4sedanfar: { hw: 0.95, z0: -2.3, len: 4.6, y0: 0.86, h: 0.5, zz: [-0.2, 0.95], sd: [0.4, 0], pn: [0, 9], wh: [-1.346, 0.3, 1.201, 0.3], wr: [0.325, 0.5, 0.66], bd: [0.16, 0.30, 0.88, 0.97], lm: [-1.66, 0.45, 0.575, 0.718], pl: [[0, 0.44, -2.2, 0.36, 0.148, 0.05], [0, 0.79, 2.084, 0.35, 0.132, 0.2]], k: [44, 28],
++            side: [[[-0.605, 1.045], [-0.605, 0.912], [-0.35, 0.918], [0, 0.937], [0.132, 0.956], [0.205, 1.281], [0, 1.277], [-0.12, 1.261], [-0.2, 1.236], [-0.4, 1.166], [-0.6, 1.06]],
++                   [[0.286, 0.965], [0.6, 0.978], [0.836, 0.99], [0.871, 1.213], [0.80, 1.248], [0.7, 1.267], [0.5, 1.281], [0.318, 1.285]], [[0.887, 0.992], [1.1, 0.998], [1.106, 1.055], [1.0, 1.141], [0.911, 1.205]]],
++            front: [[[-0.59, 0.975], [-0.545, 1.10], [-0.5, 1.205], [-0.465, 1.28], [-0.4, 1.296], [0, 1.303], [0.4, 1.296], [0.465, 1.28], [0.5, 1.205], [0.545, 1.10], [0.59, 0.975]]],
++            back: [[[-0.528, 1.038], [-0.492, 1.18], [-0.456, 1.276], [-0.42, 1.296], [0, 1.303], [0.42, 1.296], [0.456, 1.276], [0.495, 1.18], [0.531, 1.038]]],
++            man: { at: [0.36, 0.44, -0.17], s: 0.9, top: 1.29, lean: -0.34, feet: [0.12, 0.30, -0.76], cut: 0.60 }, wheel: [0.36, 0.875, -0.52, 0.185, 0.34],
++            in: [[[0.36, 0.80, 0.09], [0.235, 0.31, 0.065], 0.3], [[-0.36, 0.80, 0.09], [0.235, 0.31, 0.065], 0.3], [[0.36, 1.135, 0.185], [0.125, 0.08, 0.045], 0.2], [[-0.36, 1.135, 0.185], [0.125, 0.08, 0.045], 0.2],
++                 [[0, 0.80, 0.84], [0.62, 0.26, 0.08], 0.35], [[0.33, 1.08, 0.96], [0.12, 0.065, 0.045], 0.3], [[-0.33, 1.08, 0.96], [0.12, 0.065, 0.045], 0.3], [[0, 0.875, -0.80], [0.68, 0.06, 0.2], 0], [[0.36, 0.94, -0.72], [0.17, 0.035, 0.08], 0]] },
++          e4suvfar: { hw: 1.05, z0: -2.5, len: 5, y0: 1.2, h: 0.55, zz: [-0.2, 1.75], sd: [0.45, 0], pn: [0, 9], wh: [-1.51, 0.4, 1.18, 0.4], wr: [0.41, 0.55, 0.64], bd: [0.0, 0.004, 0.11, 0.17], k: [44, 28], pl: [[0, 0.6, -2.401, 0.375, 0.15, 0], [0, 1.11, 2.262, 0.44, 0.134, 0.11]],
++            side: [[[-0.48, 1.31], [-0.485, 1.268], [-0.32, 1.273], [0.05, 1.283], [0.165, 1.663], [-0.02, 1.653], [-0.12, 1.628], [-0.27, 1.573], [-0.42, 1.508], [-0.515, 1.463], [-0.495, 1.42]],
++                   [[0.29, 1.298], [0.58, 1.303], [0.825, 1.318], [0.855, 1.668], [0.58, 1.673], [0.355, 1.668]], [[0.858, 1.318], [0.96, 1.333], [1.075, 1.378], [0.915, 1.658], [0.882, 1.653]],
++                   [[1.245, 1.663], [1.27, 1.688], [1.58, 1.688], [1.845, 1.678], [1.95, 1.533], [2.065, 1.368], [1.53, 1.375], [1.38, 1.533]]],
++            front: [[[-0.645, 1.348], [-0.655, 1.403], [-0.6, 1.593], [-0.565, 1.668], [-0.52, 1.703], [0, 1.718], [0.52, 1.703], [0.575, 1.653], [0.62, 1.563], [0.665, 1.413], [0.645, 1.348], [0, 1.361]]],
++            back: [[[-0.62, 1.363], [-0.585, 1.563], [-0.54, 1.658], [-0.3, 1.678], [0, 1.688], [0.3, 1.681], [0.52, 1.665], [0.58, 1.613], [0.63, 1.363]]],
++            man: { at: [0.38, 0.78, -0.30], s: 0.95, top: 1.68, lean: -0.24, feet: [0.12, 0.52, -0.92], cut: 0.94 }, wheel: [0.38, 1.17, -0.64, 0.19, 0.4],
++            in: [[[0.38, 1.13, -0.04], [0.245, 0.31, 0.07], 0.25], [[-0.38, 1.13, -0.04], [0.245, 0.31, 0.07], 0.25], [[0.38, 1.47, 0.045], [0.13, 0.085, 0.05], 0.18], [[-0.38, 1.47, 0.045], [0.13, 0.085, 0.05], 0.18],
++                 [[0, 1.12, 0.78], [0.66, 0.27, 0.08], 0.3], [[0.35, 1.44, 0.88], [0.125, 0.07, 0.05], 0.25], [[-0.35, 1.44, 0.88], [0.125, 0.07, 0.05], 0.25], [[0, 1.14, 1.5], [0.62, 0.24, 0.07], 0.25], [[0, 1.19, -0.9], [0.74, 0.07, 0.2], 0]] },
++          w55bus: { hw: 1.3, z0: -5.7, len: 2, y0: 1.4, h: 1.2, zz: [-5.0, 99], sd: [0.7, 1], pn: [0, 0.12], k: [70, 48], pane: 0.5,
++            side: [box(-5.01, -4.74, 1.585, 2.375), box(-4.54, -4.27, 1.585, 2.375)], front: [box(-1.0, -0.03, 1.53, 2.41, 0.05), box(0.03, 1.0, 1.53, 2.41, 0.05)],
++            man: { at: [0.6, 1.33, -4.55], s: 0.96, top: 2.45, lean: 0.02, feet: [0.14, 0.92, -5.05], hands: [0.17, 1.51, -4.98, 0.75, 1.2, -4.5], cut: 1.22 }, wheel: [0.6, 1.50, -5.02, 0.235, 2.2],
++            in: [[[0.6, 1.70, -4.33], [0.25, 0.36, 0.07], 0.1], [[0.6, 1.27, -4.55], [0.26, 0.06, 0.25], 0], [[0, 1.42, -5.24], [0.93, 0.07, 0.14], 0], [[0.6, 1.52, -5.22], [0.3, 0.05, 0.1], 0.3], [[0.56, 1.72, -4.08], [0.46, 0.42, 0.018], 0],
++                 [[0, 1.95, -3.75], [1.0, 0.85, 0.03], 0, [0.022, 0.021, 0.02]], [[-0.02, 1.95, -4.5], [0.017, 0.7, 0.017], 0, [0.42, 0.30, 0.03]], [[0.1, 2.14, -4.08], [0.5, 0.017, 0.017], 0, [0.42, 0.30, 0.03]]] },
++          w55tuk: { hw: 0.75, z0: -1.5, len: 3, y0: 1.0, h: 0.62, zz: [-0.966, 99], sl: 0.42, sd: [9, 0], pn: [0.42, 9], open: true, k: [130, 100],
++            front: [[[-0.25, 1.062], [0.262, 1.062], [0.306, 1.085], [0.304, 1.30], [0.288, 1.49], [0.264, 1.55], [-0.262, 1.55], [-0.288, 1.49], [-0.302, 1.30], [-0.302, 1.10], [-0.285, 1.075]]],
++            man: { at: [0, 0.80, -0.13], s: 0.86, top: 1.70, lean: 0.33, feet: [0.19, 0.42, -0.56], hands: [0.33, 1.168, -0.618, 0.60, 0.98, -0.2], cut: 0 } } }; }
++      return carSpec.T[key] || null; }
++    /* its panes as one small picture (side red, windscreen green, rear window blue), and the numbers its program reads */
++    function carMask(S) { if (S.u) return S.u; const W = 512, H = 128, [c, x] = wCanvas(W, H); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
++      const lay = (L, col, fx) => { x.fillStyle = col; for (const P of L || []) { x.beginPath(); P.forEach(([a, b], i) => { const px = fx(a) * W, py = (1 - (b - S.y0) / S.h) * H; if (i) x.lineTo(px, py); else x.moveTo(px, py); }); x.closePath(); x.fill(); } };
++      lay(S.side, '#f00', a => (a - S.z0) / S.len); lay(S.front, '#0f0', a => a / (2 * S.hw) + 0.5); lay(S.back, '#00f', a => a / (2 * S.hw) + 0.5);
++      const t = tex(done(THREE, c, false)); t.colorSpace = THREE.NoColorSpace; const V = (...a) => ({ value: new THREE.Vector4(...a) }), wr = S.wr || [0, 9, 0], bd = S.bd || [9, 10, 11, 12], lm = S.lm || [-99, 0, 0, 0];
++      return S.u = { uMask: { value: t }, uMk: V(S.z0, 1 / S.len, S.y0, 1 / S.h), uZz: V(S.zz[0], S.zz[1], S.sd[0], S.sd[1]), uPn: V(S.pn[0], S.pn[1], 1 / (2 * S.hw), S.sl || 0), uWh: V(...(S.wh || [0, -9, 0, -9])), uWr: V(wr[0], wr[1], wr[2], 0), uBd: V(...bd), uLm: V(...lm) }; }
++    /* A VEHICLE'S PAINT, read for what each part of it is (its own picture untouched, v12.4). Only the body's paint takes the car's colour: its tyres, trims, lamps, plates and rims keep their own, and a rim is silver
++       where the model's was chalk; at speed its spokes run into one another. From where the glass can be looked through (`uCar.x`) the painted panes are cut out of the shell, its inside is dark, and a pane of its own
++       (`pane`) is drawn over whoever sits there: the painted glass by its share, the sky and the houses across the road in it by day, more of them the flatter one looks. uCar: cut or not, how clear, how fast */
++    function carPaint(mt, U, S, pane) { const prev = mt.onBeforeCompile, was = mt.customProgramCacheKey();
++      mt.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U, carMask(S));
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uCm; varying vec3 vCp; varying vec3 vCn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCp = (uCm * vec4(position, 1.0)).xyz; vCn = mat3(uCm) * normal;');
++        const read = '#include <map_fragment>\nvec3 cP = diffuseColor.rgb; float cM = max(cP.r, max(cP.g, cP.b)), cL = min(cP.r, min(cP.g, cP.b)), cG = carGl(cM);\n';
++        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
++varying vec3 vCp; varying vec3 vCn; uniform sampler2D uMask; uniform vec4 uMk; uniform vec4 uZz; uniform vec4 uPn; uniform vec4 uWh; uniform vec4 uWr; uniform vec4 uBd; uniform vec4 uLm; uniform vec4 uCar; uniform vec3 uTn; uniform vec3 uSky;
++float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) * uMk.w; vec3 a = texture2D(uMask, vec2((vCp.z - uMk.x) * uMk.y, v)).rgb, b = texture2D(uMask, vec2(vCp.x * uPn.z + 0.5, v)).rgb;
++  float g = max(a.r * smoothstep(0.28, 0.45, ax) * step(uZz.z, mix(abs(vCp.x), vCp.x, uZz.w)), (1.0 - smoothstep(0.74, 0.88, ax)) * max(b.g * step(vCp.z, uZz.x + uPn.w * (vCp.y - uMk.z)), b.b * step(uZz.y, vCp.z)));
++  return g * step(0.0, v) * step(v, 1.0) * step(uPn.x, mx) * step(mx, uPn.y); }`)
++          .replace('#include <map_fragment>', read + (pane ? 'if (cG < 0.5) discard; diffuseColor.rgb = mix(cP, vec3(0.045, 0.05, 0.053), uCar.y);' : `if (uCar.x > 0.5 && cG > 0.5) discard;
++{ float nu = 1.0 - smoothstep(0.14, 0.3, (cM - cL) / max(cM, 0.001)), rw = min(length(vCp.zy - uWh.xy), length(vCp.zy - uWh.zw)), wh = step(rw, uWr.x) * step(uWr.y, abs(vCp.x)), q = rw / max(uWr.x, 0.001), rim = wh * step(q, uWr.z);
++  vec3 c = mix(cP, cP * uTn, smoothstep(uBd.x, uBd.y, cM) * (1.0 - smoothstep(uBd.z, uBd.w, cM)) * nu * (1.0 - wh) * (1.0 - step(vCp.z, uLm.x) * step(uLm.y + 0.4 * (vCp.y - 0.58), abs(vCp.x)) * step(uLm.z + 0.18 * (vCp.z + 2.13), vCp.y) * step(vCp.y, uLm.w + 0.1 * (vCp.z + 2.13)))); c = mix(c, c * vec3(0.44, 0.45, 0.47), rim);
++  float ring = mix(mix(0.13, 0.30, smoothstep(0.10, 0.13, q)), mix(0.17, 0.25, smoothstep(0.88, 0.92, q / max(uWr.z, 0.001))), smoothstep(0.2, 0.26, q)); c = mix(c, vec3(ring), rim * uCar.z);
++  diffuseColor.rgb = gl_FrontFacing ? c : vec3(0.014); }`));
++        if (pane) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 pv = normalize(vViewPosition); float fr = pow(1.0 - abs(dot(normal, pv)), 4.0); vec3 rw = (vec4(reflect(-pv, normal), 0.0) * viewMatrix).xyz;
++  outgoingLight += uSky * mix(0.3, 1.0, smoothstep(0.08, 0.5, rw.y)) * (0.05 + 0.6 * fr) * uCar.y; diffuseColor.a = mix(1.0, mix(uCar.w, 0.93, fr), uCar.y); }
++#include <opaque_fragment>`);
++        else sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nif (!gl_FrontFacing) { roughnessFactor = 1.0; metalnessFactor = 0.0; }'); };
++      mt.customProgramCacheKey = () => (pane ? 'car55p|' : 'car55b|') + was; if (!pane) mt.side = THREE.DoubleSide; mt.needsUpdate = true; }
++    /* the triangles its panes lie on, over the model's own points: an index of its own and nothing else, one a kind of vehicle */
++    function carPanes(me, Cm, S) { if (S.pg) return S.pg; const g = me.geometry, P = g.attributes.position, I = g.index, bb = [], e = 0.02, add = (L, k) => { for (const q of L || []) { const a = q.map(v => v[0]), b = q.map(v => v[1]); bb.push([k, Math.min(...a) - e, Math.max(...a) + e, Math.min(...b) - e, Math.max(...b) + e]); } }; add(S.side, 0); add(S.front, 1); add(S.back, 2);
++      const v = lfv(8), X = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(Cm); X[i * 3] = v.x; X[i * 3 + 1] = v.y; X[i * 3 + 2] = v.z; }
++      const on = (x, y, z) => bb.some(([k, a0, a1, b0, b1]) => { if (y < b0 || y > b1) return false; const a = k ? x : z; if (a < a0 || a > a1) return false; return k === 0 ? (S.sd[1] ? x : Math.abs(x)) > S.sd[0] - 0.02 : k === 1 ? z < S.zz[0] + 0.02 : z > S.zz[1] - 0.02; }), out = [];
++      for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2), at = (i) => on(X[i * 3], X[i * 3 + 1], X[i * 3 + 2]); if (at(a) || at(b) || at(c)) out.push(a, b, c); }
++      const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(P.count > 65535 ? new THREE.Uint32BufferAttribute(out, 1) : new THREE.Uint16BufferAttribute(out, 1));
++      if (!g.boundingSphere) g.computeBoundingSphere(); q.boundingSphere = g.boundingSphere; q.boundingBox = g.boundingBox; owned.push(q); return S.pg = q; }
++    /* a cushion: a box with every edge rounded (a superellipsoid), 140 triangles, added to the lists of the mesh it goes into */
++    function carPuff(O, c, h, tilt, col, nu = 10, nv = 7, e = 0.42) { const o = O.P.length / 3, pw = (w, m) => Math.sign(w) * Math.pow(Math.abs(w), m), ca = Math.cos(tilt), sa = Math.sin(tilt), n = lfv(9);
++      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const f = -Math.PI / 2 + Math.PI * j / nv, t = 2 * Math.PI * i / nu, cf = Math.cos(f), sf = Math.sin(f), ct = Math.cos(t), st = Math.sin(t);
++        const x = h[0] * pw(cf, e) * pw(ct, e), y = h[1] * pw(sf, e), z = h[2] * pw(cf, e) * pw(st, e); n.set(pw(cf, 2 - e) * pw(ct, 2 - e) / h[0], pw(sf, 2 - e) / h[1], pw(cf, 2 - e) * pw(st, 2 - e) / h[2]).normalize();
++        O.P.push(c[0] + x, c[1] + y * ca - z * sa, c[2] + y * sa + z * ca); O.N.push(n.x, n.y * ca - n.z * sa, n.y * sa + n.z * ca); O.C.push(...col); O.U.push(O.w[0], O.w[1]); O.H.push(0, 0.8, 0); }
++      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = o + j * (nu + 1) + i, b = a + nu + 1; O.I.push(a, b, a + 1, a + 1, b, b + 1); } }
++    /* WHO DRIVES (v24.22: every moving vehicle has its driver): one of the street's own bodies, its lightest file (2,600 triangles), sat down once by the library's chair sit, leaned as the seat leans, his feet to the
++       floor, baked as a still as the motorbikes' riders are; what is under the sill and nobody sees is left out. A driver behind a door has his hands low on the wheel, out of sight (R17); a tuk-tuk's has his
++       wrists at the bar's grips in dark gloves, as they wear against the sun. The seats, the dashboard and the wheel are in the same mesh: one drawing a vehicle. All in the vehicle's own space (nose -z, right +x) */
++    function carMan(R, S, o) { const M0 = S.man, [takes, , far] = PPLBODY55[o.who]; if (![takes, far].every(have)) { waiting.add(far); return; }
++      Promise.all([parseOnce(far), pplClips55(o.who)]).then(([body, clips]) => { if (!alive) return; const t = new THREE.Group(), m = cloneSkinned(body.scene), b = {}; m.scale.multiplyScalar(M0.s || 1); const V = (x, y, z) => new THREE.Vector3(-x, y, -z), Q = () => new THREE.Quaternion(); t.add(m); let mesh = null; m.traverse(q => { if (q.isBone) b[q.name] = q; if (q.isSkinnedMesh && !mesh) mesh = q; });
++        const clip = clips.find(c => c.name === 'Chair_Sit_Idle_M') || clips.find(c => /Sit/.test(c.name)), mx = new THREE.AnimationMixer(m), ac = mx.clipAction(clip); ac.play(); ac.time = 0.35; mx.update(0); t.updateMatrixWorld(true);
++        const r = lifeSkin({ near: [mesh], g: t, hips: b.Hips }, 'seat'), at = V(...M0.at); m.position.set(at.x - r.hx, at.y - r.lo, at.z - r.hz); t.updateMatrixWorld(true);
++        const tip = (s, ax, a) => { if (!s || !a) return; const w = s.getWorldQuaternion(Q()), p = s.parent.getWorldQuaternion(Q()); s.quaternion.copy(p.invert().multiply(Q().setFromAxisAngle(ax, a).multiply(w))); t.updateMatrixWorld(true); };
++        const ex = new THREE.Vector3(1, 0, 0), ey = new THREE.Vector3(0, 1, 0); tip(b.Spine02, ex, M0.lean); tip(b.neck, ex, -M0.lean * 0.8); tip(b.neck, ey, o.look || 0);
++        { const P0 = mesh.geometry.attributes.position, v0 = new THREE.Vector3(); let hi = 0; for (let i = 0; i < P0.count; i++) if (P0.getY(i) > 0.7) { mesh.getVertexPosition(i, v0); hi = Math.max(hi, mesh.localToWorld(v0).y); } if (hi > M0.top) { m.position.y -= hi - M0.top; t.updateMatrixWorld(true); } }      // (his head under its roof: a small car, a tall man; what is let down is under the sill. Before the arms and legs: his hands and feet are where they are sent)
++        for (const [N, sx] of [['Left', -1], ['Right', 1]]) { const f = M0.feet, fq = b[N + 'Foot'].getWorldQuaternion(Q()); lifeLimb(b[N + 'UpLeg'], b[N + 'Leg'], b[N + 'Foot'], V(M0.at[0] + sx * f[0], f[1], f[2]), V(M0.at[0] + sx * (f[0] + 0.12), f[1] + 1.2, f[2] - 0.5));
++          b[N + 'Foot'].quaternion.copy(b[N + 'Leg'].getWorldQuaternion(Q()).invert().multiply(fq)); t.updateMatrixWorld(true);
++          if (M0.hands) { const h = M0.hands; lifeLimb(b[N + 'Arm'], b[N + 'ForeArm'], b[N + 'Hand'], V(M0.at[0] + sx * h[0], h[1], h[2]), V(M0.at[0] + sx * h[3], h[4], h[5])); } }
++        const P = mesh.geometry.attributes.position, uv = mesh.geometry.attributes.uv, n = P.count, pos = new Float32Array(n * 3), v = new THREE.Vector3(); for (let i = 0; i < n; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([-v.x, v.y, -v.z], i * 3); }
++        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); const N0 = ge.attributes.normal;
++        const wr = ['Left', 'Right'].map(s => { const h = b[s + 'Hand'].getWorldPosition(new THREE.Vector3()), f = b[s + 'ForeArm'].getWorldPosition(new THREE.Vector3()); return { h: [-h.x, h.y, -h.z], d: new THREE.Vector3(f.x - h.x, h.y - f.y, f.z - h.z).normalize() }; }), glove = (i) => S.open && wr.some(({ h, d }) => { const x = pos[i * 3] - h[0], y = pos[i * 3 + 1] - h[1], z = pos[i * 3 + 2] - h[2]; return x * d.x + y * d.y + z * d.z > -0.015 && Math.hypot(x, y, z) < 0.24; });
++        const O = { P: [], N: [], C: [], U: [], H: [], I: [], w: { devb: [0.841, 0.0532], devc: [0.2667, 0.2635], devd: [0.5302, 0.1087], devg: [0.6696, 0.1687] }[o.who] }, at2 = new Map(), I = mesh.geometry.index;      // (w: a white place on that body's own picture, where a seat takes its colour from the mesh)
++        const put = (i) => { let k = at2.get(i); if (k == null) { at2.set(i, k = O.P.length / 3); O.P.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); O.N.push(N0.getX(i), N0.getY(i), N0.getZ(i)); O.U.push(uv.getX(i), uv.getY(i)); O.H.push(P.getX(i), P.getY(i), P.getZ(i)); const g = glove(i) ? 0.07 : 1; O.C.push(g, g, g); } return k; };
++        for (let q = 0; q < I.count; q += 3) { const a = I.getX(q), c = I.getX(q + 1), d = I.getX(q + 2); if (Math.max(pos[a * 3 + 1], pos[c * 3 + 1], pos[d * 3 + 1]) < M0.cut) continue; O.I.push(put(a), put(c), put(d)); }
++        ge.dispose(); const dark = [0.05, 0.05, 0.053]; for (const [c, h, tl, col] of S.in || []) carPuff(O, c, h, tl, col || dark);
++        if (S.wheel) { const [wx, wy, wz, wr, wt] = S.wheel, g = new THREE.TorusGeometry(wr, 0.014, 5, 22), k = O.P.length / 3, qt = Q().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, wt, 1).normalize()); for (let i = 0; i < g.attributes.position.count; i++) { v.fromBufferAttribute(g.attributes.position, i).applyQuaternion(qt); O.P.push(v.x + wx, v.y + wy, v.z + wz); v.fromBufferAttribute(g.attributes.normal, i).applyQuaternion(qt); O.N.push(v.x, v.y, v.z); O.C.push(0.03, 0.03, 0.032); O.U.push(...O.w); O.H.push(0, 0.8, 0); } for (let i = 0; i < g.index.count; i++) O.I.push(g.index.getX(i) + k); g.dispose(); }
++        const F = (a, s) => new THREE.Float32BufferAttribute(a, s), q = new THREE.BufferGeometry(); q.setAttribute('position', F(O.P, 3)); q.setAttribute('normal', F(O.N, 3)); q.setAttribute('uv', F(O.U, 2)); q.setAttribute('aH', F(O.H, 3)); q.setAttribute('color', F(O.C, 3)); q.setIndex(O.I); q.computeBoundingSphere(); owned.push(q);
++        const mt = lifeStill(mesh.material, o.who, o.s, o.t); mt.vertexColors = true; if (!S.open) mt.color.setScalar(0.62); if (mt.map) sheetOf(far, mt.map); const still = new THREE.Mesh(q, mt); still.name = 'the driver: ' + o.who; still.castShadow = still.receiveShadow = false; R.inn.add(still);
++      }).catch(err => { console.warn('e5c5 street: a driver failed', err); if (ctx.loadFail) ctx.loadFail(far, err); }); }
++    /* who sits in which of the street's vehicles, by their order in TRAF55 */
++    function carMen(i) { const navy = [0.05, 0.08, 0.2], black = [0.04, 0.04, 0.045], blue = [0.36, 0.5, 0.74], grey = [0.3, 0.31, 0.33]; return [{ who: 'devc', s: [0.62, 0.62, 0.6], t: black, look: 0.1 }, { who: 'devb', s: [0.18, 0.3, 0.26], t: grey, look: -0.12 }, { who: 'devg', s: [0.5, 0.48, 0.44], t: black }, { who: 'devd', s: blue, t: navy, look: 0.08 },
++        { who: 'devg', s: [0.42, 0.12, 0.1], t: navy, look: -0.1 }, { who: 'devb', s: [0.55, 0.55, 0.58], t: black, look: 0.14 }, { who: 'devc', s: [0.12, 0.16, 0.26], t: grey }, { who: 'devd', s: blue, t: navy, look: -0.06 }, { who: 'devb', s: [0.42, 0.52, 0.66], t: navy }, { who: 'devd', s: [0.45, 0.1, 0.08], t: navy, look: 0.12 }, { who: 'devg', s: [0.14, 0.3, 0.2], t: black }][i] || null; }
++    /* a vehicle of the traffic as its model lands: its paint, its panes, its driver */
++    function carDress(R, m) { const S = carSpec(R.key); if (!S) { m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }); return; }
++      let me = null; m.traverse(q => { if (q.isMesh && !/_far$/.test(q.name) && (!me || q.geometry.index.count > me.geometry.index.count)) me = q; }); if (!me) return; R.g.updateMatrixWorld(true);
++      if (!carDress.sky) carDress.sky = { value: new THREE.Vector3(0.05, 0.036, 0.022) }; const U = { uCm: { value: new THREE.Matrix4().copy(R.g.matrixWorld).invert().multiply(me.matrixWorld) }, uTn: { value: new THREE.Vector3(...R.tint) }, uCar: { value: new THREE.Vector4(S.open ? 1 : 0, 0, 0, S.pane || 0.42) }, uSky: carDress.sky };
++      R.inn = new THREE.Group(); R.inn.name = 'who drives it, and its glass'; R.inn.visible = false; R.g.add(R.inn); R.car = { S, U };
++      if (!S.open) { const gm = me.material.clone(); mats.push(gm); gm.transparent = true; gm.depthWrite = false; carPaint(gm, U, S, true); const q = new THREE.Mesh(carPanes(me, U.uCm.value, S), gm); q.name = 'its glass'; q.matrixAutoUpdate = false; q.matrix.copy(U.uCm.value); q.castShadow = q.receiveShadow = false; R.inn.add(q); }
++      if (R.key === 'w55bus') busBoard(R.g);
++      carPaint(me.material, U, S, false); const who = carMen(TRAF55.indexOf(R)); if (who) carMan(R, S, who); }
++    /* the bus's route over its windscreen, black on its cream roller blind (the model's was blank), and its number plate */
++    function busBoard(g) { const [c, x] = wCanvas(512, 192); x.fillStyle = '#d8d2bf'; x.fillRect(0, 0, 512, 192); x.fillStyle = '#15140f'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 92px Arial, Helvetica, sans-serif'; x.fillText('511', 256, 58); x.fillStyle = '#e2ded2'; x.fillRect(0, 112, 256, 80); x.fillStyle = '#17191d'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.fillText('11-8263', 128, 154);
++      const q = new THREE.BufferGeometry(), P = [], U = [], add = (w, h, y, z, u1, v0, v1) => { P.push(w, y - h, z, -w, y - h, z, -w, y + h, z, w, y - h, z, -w, y + h, z, w, y + h, z); U.push(0, v0, u1, v0, u1, v1, 0, v0, u1, v1, 0, v1); }; add(0.63, 0.115, 2.685, -5.362, 1, 0.417, 1); add(0.165, 0.048, 0.60, -5.545, 0.5, 0, 0.417);
++      q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.computeVertexNormals(); owned.push(q); const t = tex(done(THREE, c, false)), m = new THREE.Mesh(q, M({ map: t, roughness: 0.6, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.12 })); m.name = "the bus's route and its plate"; g.add(m); }
++    /* WHAT OF IT THE LENS IS NEAR ENOUGH TO SEE, each drawing of the street (trafficFacing, from where the lens stands, flat over the road, so the wet road's own picture has the same): past `k[0]` metres a car is the shell
++       it always was; from there in the painted glass gives way to the pane over the driver, which clears by `k[1]`: no step to see, for the pane begins as the paint it takes over from */
++    function carNear(R, E) { if (!R.car) return; const { S, U } = R.car, d = Math.hypot(R.g.position.x - E.x, R.g.position.z - E.z), on = d < S.k[0]; if (R.inn.visible !== on) R.inn.visible = on; U.uCar.value.x = on || S.open ? 1 : 0; U.uCar.value.y = on ? c01((S.k[0] - d) / (S.k[0] - S.k[1])) : 0; U.uCar.value.z = R.spin || 0; }
++    /* THE DARK UNDER EVERY VEHICLE (the porch's taxi had it, build 131): one mesh, laid with the traffic. Low lamps and beams are the night's: by day a car's are off, a motorbike's stay lit, as the law there has it */
++    function carShade() { let q = carShade.m; if (!q) { const [c, x] = wCanvas(256, 128); x.shadowColor = 'rgba(0,0,0,1)'; x.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[24, 34, 28, 188, 72, 0.7], [10, 42, 34, 172, 60, 0.75]]) { x.shadowBlur = bl; x.globalAlpha = a; x.fillStyle = '#000'; x.fillRect(x0 - 600, y0, w, h); }
++        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); q = carShade.m = new THREE.InstancedMesh(g, B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), TRAF55.length); q.name = 'the dark under the traffic'; q.frustumCulled = false; q.renderOrder = 1; q.count = 0; q.visible = false; q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(q); owned.push(q); carShade.t = new THREE.Matrix4(); }
++      let n = 0; for (const R of TRAF55) { if (!R.g.visible) continue; const w = { w55bus: 3.1, w55tuk: 1.75, e4moto: 0.95, e4suvfar: 2.75 }[R.key] || 2.55; q.setMatrixAt(n++, carShade.t.makeScale(R.half * 2 * 1.26, 1, w).setPosition(R.g.position.x, GY_ROAD + 0.012, R.g.position.z)); } q.count = n; q.visible = n > 0; q.instanceMatrix.needsUpdate = true; carPlates(); }
++    /* THEIR NUMBER PLATES (the models' were blank white boards, one of them 3 m before the lens as the film opens): four white and two yellow, a taxi's, all of them one mesh laid with the traffic. The two letters are
++       drawn as strokes, never left to a phone's fonts (R49 of episode 5 chapter 2) */
++    function carPlates() { let q = carPlates.m; const L = carPlates.at || (carPlates.at = TRAF55.filter(R => (carSpec(R.key) || {}).pl)); if (!q) { const [c, x] = wCanvas(768, 256), ko = (X, Y, s) => { x.beginPath(); x.moveTo(X, Y + 10 * s); x.lineTo(X, Y + 5.2 * s); x.lineTo(X + 1.5 * s, Y + 4.2 * s); x.lineTo(X + 0.2 * s, Y + 3 * s); x.quadraticCurveTo(X + 1.2 * s, Y, X + 4 * s, Y); x.quadraticCurveTo(X + 7.4 * s, Y, X + 7.4 * s, Y + 3.4 * s); x.lineTo(X + 7.4 * s, Y + 10 * s); x.stroke(); },
++          kho = (X, Y, s) => { x.beginPath(); x.arc(X + 1.3 * s, Y + 1.5 * s, 1.1 * s, 0, 6.3); x.stroke(); x.beginPath(); x.moveTo(X + 2.3 * s, Y + 2.2 * s); x.lineTo(X + 1.4 * s, Y + 5 * s); x.lineTo(X + 1.9 * s, Y + 9.8 * s); x.lineTo(X + 6.8 * s, Y + 9.8 * s); x.lineTo(X + 6.8 * s, Y); x.stroke(); };
++          ['3 5164', '2 718', '6 9032', '1 4475', ' 2286', ' 6103'].forEach((t, i) => { const X = (i % 3) * 256, Y = (i / 3 | 0) * 128, [a, b] = t.split(' '), ink = '#16181c'; x.fillStyle = i > 3 ? '#c99a1c' : '#d9d8d2'; x.fillRect(X, Y, 256, 128); x.strokeStyle = ink; x.lineWidth = 3; x.strokeRect(X + 6, Y + 6, 244, 116); x.fillStyle = ink; x.font = 'bold 62px Arial, Helvetica, sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'left'; let px = X + 20; if (a) { x.fillText(a, px, Y + 48); px += 38; }
++            x.lineWidth = 7; x.lineJoin = 'round'; (i % 2 ? kho : ko)(px, Y + 27, 4.1); (i % 3 ? ko : kho)(px + 38, Y + 27, 4.1); px += 82; x.fillText(b, Math.min(px, X + 244 - x.measureText(b).width), Y + 48); x.lineWidth = 2.4; for (let k = 0; k < 12; k++) ('011010011010'[k] === '1' ? ko : kho)(X + 50 + k * 13, Y + 92, 1.35); });
++          const m = M({ map: tex(done(THREE, c, false)), roughness: 0.45 }), prev = m.onBeforeCompile, was = m.customProgramCacheKey(); m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aCell;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv = vMapUv * vec2(1.0 / 3.0, 0.5) + aCell;'); }; m.customProgramCacheKey = () => 'plate55|' + was;
++          const g = new THREE.PlaneGeometry(1, 1), n = L.length * 2, cell = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2); cell.setUsage(THREE.DynamicDrawUsage); owned.push(g); g.setAttribute('aCell', cell); q = carPlates.m = new THREE.InstancedMesh(g, m, n); q.name = "the traffic's number plates"; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.count = 0; q.visible = false; q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(q); owned.push(q);
++          L.forEach((R, i) => { const k = R.cab ? 4 + (i % 2) : i % 4; R.pl = { u: (k % 3) / 3, v: k < 3 ? 0.5 : 0, at: carSpec(R.key).pl.map(([px, py, pz, w, h, a]) => new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(pz < 0 ? a : -a, pz < 0 ? Math.PI : 0, 0, 'YXZ')), new THREE.Vector3(w, h, 1))) }; }); carPlates.t = new THREE.Matrix4(); }
++      let n = 0; const cell = q.geometry.attributes.aCell; for (const R of L) { if (!R.g.visible) continue; for (const A of R.pl.at) { q.setMatrixAt(n, carPlates.t.makeRotationY(R.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(R.g.position.x, GY_ROAD, R.g.position.z).multiply(A)); cell.setXY(n++, R.pl.u, R.pl.v); } } q.count = n; q.visible = n > 0; q.instanceMatrix.needsUpdate = true; cell.needsUpdate = true; }
++    function carLamp(R, what) { return !dayW ? 1 : what === 'tail' ? (R.rider ? 0.6 : 0.25) : R.rider ? 0.6 : 0.1; }
++    /* what of all this follows the day: the sky in the cars' glass and in his coffee, the beams on the road (dayOut) */
++    function nearDay(on) { if (carDress.sky) carDress.sky.value.set(...(on ? [1.15, 1.18, 1.2] : [0.05, 0.036, 0.022])); if (streetTraffic.beam) streetTraffic.beam.opacity = on ? 0 : 0.2; if (cafeTable.sheen) cafeTable.sheen.value = on ? 1 : 0.12; }
++    /* A LAMP'S GLOW ROUND THE LAMP ITSELF: a card that faces the lens, hung at a ceiling, is cut by the ceiling along a straight line, so it had been let down 11 cm under the lamp and hung there in the air. It is
++       centred on the lamp again, and only its depth is read a hand nearer the lens than it stands: nothing of the ceiling is before it, and whatever stands before the lamp still is */
++    function haloOn(rec, by = 0.4) { const m = rec.m; m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;', `gl_Position = projectionMatrix * mvPosition; { vec4 hq = projectionMatrix * vec4(mvPosition.xy, min(mvPosition.z + ${by.toFixed(2)}, -0.1), 1.0); gl_Position.z = hq.z / hq.w * gl_Position.w; }`); }; m.customProgramCacheKey = () => 'halo55|' + by; return rec; }
++    /* THE FOOT OF A DRAINPIPE: down to the paving, in its collar */
++    function drainFoot(x, y, z, r) { lathe(mACBody, [[r + 0.002, 0.0], [r + 0.022, 0.0], [r + 0.022, 0.035], [r + 0.004, 0.06]], x, y, z, 14); }
++    /* AN ELECTRICITY METER as they hang in rows on a Bangkok wall: a dull enamelled case, a round glass over a yellowed face with its numbers, its lines of small print and its turning disc, the cover over its screws,
++       two leads down, the rain's mark under it. Four faces on one picture, so no two side by side read the same */
++    function meterFaces() { if (meterFaces.m) return meterFaces.m; const W = 512, [c, x] = wCanvas(W, W), R = rng(55371), nums = ['04731', '18206', '09554', '27318'];
++      for (let i = 0; i < 4; i++) { const ox = (i % 2) * 256, oy = (i >> 1) * 256; x.save(); x.translate(ox, oy); x.fillStyle = ['#b9b29a', '#aeaa98', '#bdb48f', '#a7a28c'][i]; x.fillRect(0, 0, 256, 256);
++        const g = x.createRadialGradient(128, 128, 60, 128, 128, 128); g.addColorStop(0, 'rgba(60,48,26,0)'); g.addColorStop(0.75, 'rgba(60,48,26,0.16)'); g.addColorStop(1, 'rgba(28,22,14,0.75)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
++        x.fillStyle = '#15161a'; x.fillRect(56, 66, 144, 38); x.font = 'bold 32px monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let k = 0; k < 5; k++) { x.fillStyle = k === 4 ? '#8e2018' : '#24262b'; x.fillRect(60 + k * 27.6, 69, 25, 32); x.fillStyle = '#e6e2d4'; x.fillText(nums[i][k], 72.5 + k * 27.6, 87); }
++        x.fillStyle = 'rgba(30,28,24,0.78)'; x.font = 'bold 13px sans-serif'; x.fillText('kWh', 128, 118); for (const [yy, w] of [[42, 60], [52, 92], [186, 104], [198, 84], [210, 60]]) for (let q = 0, px = 128 - w / 2; px < 128 + w / 2; q++) { const l = 4 + R() * 11; x.fillRect(px, yy, l, 3); px += l + 4; }
++        x.fillStyle = '#3a3830'; x.fillRect(48, 134, 160, 20); x.fillStyle = '#9a958a'; x.fillRect(50, 141, 156, 6); x.fillStyle = '#141414'; x.fillRect(70 + R() * 90, 141, 12, 6); x.fillStyle = 'rgba(255,255,255,0.10)'; x.beginPath(); x.ellipse(92, 84, 66, 30, -0.6, 0, 6.3); x.fill(); x.restore(); }
++      return meterFaces.m = { face: M({ map: tex(done(THREE, c, false)), roughness: 0.35, emissive: 0x070706 }), box: M({ map: wPic(wPaint('#8b8a82', 55373, 200, 0.02), 0.5, 0.5), roughness: 0.62, emissive: 0x050505 }), cover: M({ color: 0x34353a, roughness: 0.7 }), board: M({ map: wPic(wPaint('#7c7a72', 55376, 260, 0.03), 0.7, 0.7), roughness: 0.85, emissive: 0x040404 }) }; }
++    function wallMeter(xo, y, z, f, i) { const K = meterFaces(), g = new THREE.CircleGeometry(0.066, 26), uv = g.attributes.uv; for (let q = 0; q < uv.count; q++) uv.setXY(q, uv.getX(q) * 0.5 + (i % 2) * 0.5, uv.getY(q) * 0.5 + ((i >> 1) % 2) * 0.5);
++      rbox(K.box, xo(0.095), y - 0.02, z, 0.07, 0.34, 0.2, 0.012); latheX(K.box, [[0.0, 0], [0.084, 0], [0.084, 0.03], [0.079, 0.044], [0.067, 0.046]], xo(0.13), y + 0.035, z, f, 24); _rq.setFromAxisAngle(_ry, f * Math.PI / 2); _rm.compose(_rv.set(xo(0.1745), y + 0.035, z), _rq, _rs); geo(K.face, g, _rm);
++      rbox(K.cover, xo(0.136), y - 0.135, z, 0.014, 0.075, 0.15, 0.004); for (const s of [-0.045, 0.045]) boxW(mBracket, xo(0.1445), y - 0.135, z + s, 0.004, 0.012, 0.012, 63); for (const s of [-0.03, 0.035]) bar(mBlackRub, [xo(0.09), y - 0.19, z + s], [xo(0.05), y - 0.31, z + s * 1.6], 0.007, 5);
++      hvX(mStreak, xo(0.0635), z - 0.09, z + 0.09, y - 0.52, y - 0.19, f); }
++    /* A PHARMACY'S CROSS, out from its board on two arms: a grey metal case a hand deep, on each side the rows of small green lamps, one cross inside another; from beside it one sees the case. (It was two flat cards
++       and a green box between them: edge on, from across the road, a crooked green stroke.) */
++    function crossSign(px, py, za, zb, zw) { if (!crossSign.m) { const S = 256, [c, x] = wCanvas(S, S), path = (o) => { const a = 82 + o, b = 174 - o, l = 4 + o, h = 252 - o; x.beginPath(); [[a, l], [b, l], [b, a], [h, a], [h, b], [b, b], [b, h], [a, h], [a, b], [l, b], [l, a], [a, a]].forEach(([p, q], i) => { if (i) x.lineTo(p, q); else x.moveTo(p, q); }); x.closePath(); };
++          x.fillStyle = '#06180d'; x.fillRect(0, 0, S, S); path(0); x.fillStyle = '#0b2a17'; x.fill(); x.lineCap = 'round'; for (const [o, w, col] of [[9, 7, '#2fd374'], [22, 6, '#1f9a54'], [34, 7, '#55f09a']]) { path(o); x.setLineDash([0.1, w * 1.55]); x.lineWidth = w; x.strokeStyle = col; x.stroke(); } x.setLineDash([]);
++          crossSign.m = B({ map: tex(done(THREE, c, false)) }); crossSign.c = M({ color: 0x8c8f92, roughness: 0.5, metalness: 0.35, emissive: 0x050505 }); }
++      const zc = (za + zb) / 2, L = 0.45, a = 0.148, t = 0.06, e = 0.026; const cr = (m, l, w, x0, d) => { boxW(m, x0, py, zc, d, 2 * l, 2 * w, 63); boxW(m, x0, py, zc - (l + w) / 2, d, 2 * w, l - w, 63 & ~1); boxW(m, x0, py, zc + (l + w) / 2, d, 2 * w, l - w, 63 & ~2); };
++      cr(crossSign.c, L, a, px, t * 2); for (const s of [-1, 1]) { const X = px + s * (t + 0.0015), l = L - e, w = a - e, q = (y0, y1, z0, z1) => { const u = (z) => 0.5 + (z - zc) / (2 * l), v = (y) => 0.5 - (y - py) / (2 * l); if (s > 0) quadPart(crossSign.m, [X, y0, z1], [X, y0, z0], [X, y1, z0], [X, y1, z1], [u(z1), v(y1), u(z0), v(y0)]); else quadPart(crossSign.m, [X, y0, z0], [X, y0, z1], [X, y1, z1], [X, y1, z0], [u(z0), v(y1), u(z1), v(y0)]); };
++        q(py - l, py + l, zc - w, zc + w); q(py - w, py + w, zc - l, zc - w); q(py - w, py + w, zc + w, zc + l); }
++      for (const dy of [-0.1, 0.1]) bar(mSteelDark, [px, py + dy, zw], [px, py + dy, zc], 0.018, 6); }
++    /* THE PORTER'S TROLLEY: a carpeted deck in a brass edge, its two hoops of one bent tube with round corners, a rail along the bottom, and under each corner a castor: its plate, its fork, its tyre on a steel hub */
++    function trolley(bx, by, bz) { const H = 1.88, w = 0.48, r = 0.15, y0 = by + 0.215; rbox(mCarpetRed, bx, by + 0.2, bz, 1.0, 0.035, 0.6, 0.01); rbox(mBrass, bx, by + 0.183, bz, 1.03, 0.03, 0.63, 0.008);
++      for (const sz of [-0.24, 0.24]) { const P = [[-w, y0], [-w, by + H - r]]; for (let i = 1; i <= 7; i++) { const a = Math.PI - i / 7 * Math.PI / 2; P.push([-w + r + r * Math.cos(a), by + H - r + r * Math.sin(a)]); } for (let i = 0; i <= 7; i++) { const a = Math.PI / 2 - i / 7 * Math.PI / 2; P.push([w - r + r * Math.cos(a), by + H - r + r * Math.sin(a)]); } P.push([w, y0]);
++        for (let i = 1; i < P.length; i++) { bar(mBrass, [bx + P[i - 1][0], P[i - 1][1], bz + sz], [bx + P[i][0], P[i][1], bz + sz], 0.016, 10); } for (const s of [-w, w]) lathe(mBrass, [[0.0, 0], [0.03, 0], [0.03, 0.008], [0.017, 0.02]], bx + s, y0, bz + sz, 12); }
++      for (const s of [-w, w]) { bar(mBrass, [bx + s, by + H - r, bz - 0.24], [bx + s, by + H - r, bz + 0.24], 0.012, 8); bar(mBrass, [bx + s, by + 0.42, bz - 0.24], [bx + s, by + 0.42, bz + 0.24], 0.01, 8); } bar(mBrass, [bx, by + H, bz - 0.24], [bx, by + H, bz + 0.24], 0.012, 8);
++      for (const [cx, cz, a] of [[-0.42, -0.24, 0.5], [0.42, -0.24, 0.2], [-0.42, 0.24, 0.8], [0.42, 0.24, 0.35]]) { const x = bx + cx, z = bz + cz, R = 0.058; boxW(mSteel, x, by + 0.163, z, 0.08, 0.008, 0.07, 63); lathe(mSteelDark, [[0.022, 0], [0.022, 0.03], [0.0, 0.03]], x, by + 0.132, z, 10);
++        for (const s of [-1, 1]) { rbox(mSteel, x + s * 0.021, by + 0.098, z + 0.004, 0.005, 0.082, 0.036, 0.002); latheX(mSteel, [[0.0, 0.004], [0.012, 0.004], [0.012, 0.0]], x + s * 0.0235, by + R, z, s, 8); } bar(mSteel, [x - 0.022, by + 0.137, z], [x + 0.022, by + 0.137, z], 0.02, 6);
++        latheX(mBlackRub, [[0.032, -0.013], [R - 0.006, -0.013], [R, -0.008], [R, 0.008], [R - 0.006, 0.013], [0.032, 0.013]], x, by + R, z, 1, 20); for (const s of [-1, 1]) latheX(mSteel, [[0.034, 0.0115], [0.0, 0.0125]], x, by + R, z, s, 14); } }
++    /* HIS TABLE, LAID: a plate and its napkin made here (smooth to a tenth of a millimetre at the film's own distance), the cup on a saucer of its own size again (it had been fitted by its spoon's height, a third too
++       small), and what a table laid by a window has and this one had not: under and before each thing its shade, falling toward the room, all in one painted layer on the wood. His coffee's top gives back the
++       window as a cup does, by where the lens stands; by night there is hardly any window in it */
++    function cafeTable(tx, tz, top) { const P = [tx, tz - 0.2], SC = [tx - 0.2375, tz - 0.1056];
++      const mPorc = M({ color: 0xd2d3d3, roughness: 0.2 }), mBand = M({ color: 0x17402f, roughness: 0.3 }), prof = [[0.0, 0.003], [0.052, 0.003], [0.054, 0.0], [0.061, 0.0], [0.068, 0.0025], [0.084, 0.0085], [0.100, 0.0152], [0.1138, 0.0205], [0.1149, 0.0219], [0.1138, 0.0232], [0.1115, 0.0228], [0.104, 0.0206], [0.094, 0.0172], [0.084, 0.0128], [0.076, 0.0086], [0.069, 0.0066], [0.060, 0.006], [0.0, 0.006]];
++      lathe(mPorc, prof, P[0], top, P[1], 144); lathe(mBand, [[0.1095, 0.02235], [0.1072, 0.02165]], P[0], top + 0.0003, P[1], 144); lathe(mBand, [[0.1048, 0.02095], [0.1040, 0.0207]], P[0], top + 0.0003, P[1], 144);
++      { const [c, x] = wCanvas(256, 384); x.fillStyle = '#d9d6cf'; x.fillRect(0, 0, 256, 384); const R = rng(55374); for (let i = 0; i < 2600; i++) { x.fillStyle = R() < 0.5 ? 'rgba(120,112,100,0.05)' : 'rgba(255,255,255,0.08)'; x.fillRect(R() * 256, R() * 384, 1 + R() * 7, 1); } for (const o of [14, 20, 26]) { x.setLineDash([2, 4]); x.strokeStyle = 'rgba(116,108,96,0.34)'; x.lineWidth = 2; x.strokeRect(o, o, 256 - 2 * o, 384 - 2 * o); } x.setLineDash([]);
++        const nx = tx + 0.225, nz = tz - 0.145, a = 0.12, mNap = M({ color: 0xc6c2ba, roughness: 0.95 }), mTop = M({ map: tex(done(THREE, c, false)), color: 0xe9e6e0, roughness: 0.95 }), ca = Math.cos(a), sa = Math.sin(a), W = (dx, dz) => [nx + dx * ca + dz * sa, top + 0.0051, nz - dx * sa + dz * ca];
++        rbox(mNap, nx + 0.0012, top + 0.0013, nz + 0.0012, 0.122, 0.0024, 0.182, 0.0011, a + 0.012); rbox(mNap, nx, top + 0.0037, nz, 0.120, 0.0024, 0.180, 0.0011, a); quadUV(mTop, W(-0.0588, 0.0888), W(0.0588, 0.0888), W(0.0588, -0.0888), W(-0.0588, -0.0888)); }
++      place('bkSaucer', 'w55saucer', SC[0] + 0.0188, top, SC[1], 0, { parent: gLin, h: 0.0245, done: (m, g) => { g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(); m.traverse(q => { if (!q.isMesh) return; const mt = q.material, U = { uSm: { value: inv.clone().multiply(q.matrixWorld) } }, prev = mt.onBeforeCompile, was = mt.customProgramCacheKey();      // (the cup's own dark on it, round its foot and toward the room; its green ring less glazed than the white, or the window's light on the slope of its rim breaks the ring in two)
++        mt.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uSm; varying vec3 vSm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSm = (uSm * vec4(position, 1.0)).xyz;');
++          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSm;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= mix(0.30, 1.0, smoothstep(0.024, 0.036, length(vSm.xz - vec2(-0.0288, -0.004)))) * mix(0.62, 1.0, smoothstep(0.026, 0.056, length((vSm.xz - vec2(-0.0288, -0.013)) * vec2(1.0, 0.85))));').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n{ float rq = length(vSm.xz - vec2(-0.0188, 0.0)); roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.42), smoothstep(0.0555, 0.0572, rq) * (1.0 - smoothstep(0.0606, 0.0623, rq))); }'); };
++        mt.customProgramCacheKey = () => 'sauc55|' + was; mt.needsUpdate = true; }); } });
++      cafeTable.sheen = { value: 0.12 };      // (nearDay)
++      place('bkCup', 'w55kopi', tx - 0.24, top + 0.0085, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068, done: (m, g) => { const S = 256, [c, x] = wCanvas(S, S), R = rng(55375), gr = x.createRadialGradient(128, 128, 6, 128, 128, 127); gr.addColorStop(0, '#6a3a1c'); gr.addColorStop(0.62, '#613318'); gr.addColorStop(0.86, '#6f4122'); gr.addColorStop(0.94, '#94673c'); gr.addColorStop(1, '#a87d52'); x.fillStyle = gr; x.fillRect(0, 0, S, S);
++          for (let i = 0; i < 26; i++) { const a = R() * 6.28, r = 20 + R() * 86; x.strokeStyle = `rgba(${R() < 0.6 ? '168,118,74' : '58,28,12'},${0.05 + R() * 0.09})`; x.lineWidth = 2 + R() * 7; x.beginPath(); x.arc(128, 128, r, a, a + 0.5 + R() * 1.6); x.stroke(); }
++          for (let i = 0; i < 150; i++) { const a = R() * 6.28, r = 127 - Math.pow(R(), 2.2) * 26, s = 0.7 + R() * 2.4; x.fillStyle = `rgba(206,170,124,${0.25 + R() * 0.4})`; x.beginPath(); x.arc(128 + r * Math.cos(a), 128 + r * Math.sin(a), s, 0, 6.3); x.fill(); x.fillStyle = 'rgba(70,38,18,0.5)'; x.beginPath(); x.arc(128 + r * Math.cos(a), 128 + r * Math.sin(a), s * 0.45, 0, 6.3); x.fill(); }
++          const mc = M({ map: tex(done(THREE, c, false)), roughness: 0.5 }), U = { uSh: cafeTable.sheen, uCw: { value: new THREE.Vector4(CAFEWIN.x0, CAFEWIN.x1, LB.z1, 0) } }, prev = mc.onBeforeCompile, was = mc.customProgramCacheKey(); mc.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, U);
++            sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCf;').replace('#include <project_vertex>', '#include <project_vertex>\nvCf = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++            sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCf; uniform float uSh; uniform vec4 uCw;').replace('#include <opaque_fragment>', `{ vec3 e = normalize(vCf - cameraPosition); float f = 0.03 + 0.97 * pow(1.0 - clamp(-e.y, 0.0, 1.0), 5.0), t = (uCw.z - vCf.z) / max(e.z, 0.05); vec2 h = vec2(vCf.x + e.x * t, vCf.y - e.y * t);
++  float w = smoothstep(0.0, 0.12, h.x - uCw.x) * smoothstep(0.0, 0.12, uCw.y - h.x) * smoothstep(0.88, 0.98, h.y) * (1.0 - smoothstep(3.0, 3.2, h.y)), b = (1.0 - smoothstep(0.03, 0.07, abs(h.x - uCw.x - 1.0))) + (1.0 - smoothstep(0.03, 0.07, abs(h.y - 2.55)));
++  outgoingLight += vec3(1.5, 1.42, 1.28) * uSh * f * w * (1.0 - 0.8 * clamp(b, 0.0, 1.0)) * mix(0.6, 1.0, smoothstep(1.0, 1.6, h.y)); }
++#include <opaque_fragment>`); }; mc.customProgramCacheKey = () => 'cof55|' + was;
++          const q = new THREE.Mesh(new THREE.CircleGeometry(0.0347, 48), mc); owned.push(q.geometry); q.rotation.x = -Math.PI / 2; q.position.set(-0.0128, 0.0531, 0); q.name = 'his coffee, its top'; g.add(q); } });
++      /* the shades, drawn once: x along the window, down the picture toward it; [how soft, how dark, how far toward the room] */
++      { const S = 1024, W = 0.86, k = S / W, [c, x] = wCanvas(S, S), at = (v) => (v / W + 0.5) * S; x.fillStyle = '#000'; x.shadowColor = '#000'; x.shadowOffsetX = 3000;
++        const lay = (sets, path) => { for (const [bl, al, dz] of sets) { x.shadowBlur = bl * k; x.globalAlpha = al; x.save(); x.translate(-3000, -dz * k); x.beginPath(); path(); x.fill(); x.restore(); } }, disc = (cx, cz, r) => () => x.arc(at(cx), at(cz), r * k, 0, Math.PI * 2), rect = (cx, cz, w, d, ry) => () => { const ca = Math.cos(ry), sa = Math.sin(ry); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], i) => { const u = a * w / 2, v = b * d / 2, X = at(cx + u * ca + v * sa), Y = at(cz - u * sa + v * ca); if (i) x.lineTo(X, Y); else x.moveTo(X, Y); }); };
++        lay([[0.012, 0.85, 0], [0.03, 0.55, 0.004]], disc(0, -0.2, 0.066)); lay([[0.022, 0.5, 0.006], [0.06, 0.34, 0.02]], disc(0, -0.2, 0.108));
++        const sx = SC[0] - tx, sz = SC[1] - tz; lay([[0.012, 0.8, 0]], disc(sx, sz, 0.045)); lay([[0.016, 0.55, 0.005], [0.06, 0.3, 0.022]], disc(sx, sz, 0.063)); lay([[0.05, 0.34, 0.055]], disc(sx - 0.01, sz, 0.036));
++        { const a = [sx + 0.0188 + 0.047, sz + 0.0325], b = [sx + 0.0188 + 0.0835, sz + 0.0505]; for (const [bl, al, w, dz] of [[0.008, 0.6, 0.0045, 0.002], [0.02, 0.35, 0.007, 0.005]]) { x.shadowBlur = bl * k; x.globalAlpha = al; x.save(); x.translate(-3000, -dz * k); x.lineCap = 'round'; x.lineWidth = w * k; x.beginPath(); x.moveTo(at(a[0]), at(a[1])); x.lineTo(at(b[0]), at(b[1])); x.stroke(); x.restore(); } }
++        lay([[0.008, 0.9, 0.001], [0.022, 0.5, 0.008], [0.05, 0.3, 0.02]], rect(-0.07, 0.08, 0.071, 0.156, 0.12)); lay([[0.006, 0.7, 0], [0.018, 0.4, 0.003]], rect(0.226, -0.144, 0.121, 0.181, 0.13));
++        const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), g = new THREE.PlaneGeometry(W, W); g.rotateX(-Math.PI / 2); owned.push(g); const q = new THREE.Mesh(g, m); q.position.set(tx, top + 0.0004, tz); q.renderOrder = 1; q.name = 'what lies on his table, its shade'; gLin.add(q); }
++      flush(gLin); }
+     /* ================================================================ THE PLACE'S LIGHT ON ITS PEOPLE (24 Dec 2026, R195 to R198: "simply not aaa game quality", "it looks like a 25 year old game",
+        "bring everything up to until dawn's standard"; docs/research/V34.0-HIGGSFIELD-BLENDER.md sections 3 and 4.1). The knock's close shot of her was drawn truly (Blender's path tracer, this very model,
+        paint, corridor and lamps) and laid beside the game's: what parts them first is not the head but the LIGHT. The hotel's walls have been lit by their own lamps since 23 Dec; the people were not:
+diff --git a/assets/w55dish.glb b/assets/w55dish.glb
+deleted file mode 100644
+index 4e86d4335e9cee2201c2c10a8a75915e2fdd8a59..0000000000000000000000000000000000000000
+Binary files a/assets/w55dish.glb and /dev/null differ
+diff --git a/assets/w55napkin.glb b/assets/w55napkin.glb
+deleted file mode 100644
+index dc361b6592bb533b97b956a74da803111b32aad1..0000000000000000000000000000000000000000
+Binary files a/assets/w55napkin.glb and /dev/null differ
