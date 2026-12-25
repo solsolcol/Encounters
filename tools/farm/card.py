@@ -61,7 +61,8 @@ def job(id_, n):
     t1 = time.time(); V = {}
     if no.exists(): V = {'verdict': 'NOT RUN: ' + no.read_text(), 'secs': 0}; (o / 'words.txt').write_text(no.read_text())
     else:
-        env = dict(os.environ, FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'], **({'LEAN': LEAN} if LEAN and 'BARE1 && PHONE' in (w / 'tools/filmcheck/filmcheck.mjs').read_text(encoding='utf-8') else {}))      # (a tree whose check knows how to tell the lean browser a phone's page)
+        env = dict(os.environ, PATH=('/root/mp/bin:' if os.path.isdir('/root/mp/bin') else '') + os.environ['PATH'], FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'],      # (its python3 is the one that reads pictures: cv2, numpy)
+                   **({'LEAN': LEAN} if LEAN and 'BARE1 && PHONE' in (w / 'tools/filmcheck/filmcheck.mjs').read_text(encoding='utf-8') else {}))      # (a tree whose check knows how to tell the lean browser a phone's page)
         for go in (1, 2):
           with open(o / 'words.txt', 'wb') as q:
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
