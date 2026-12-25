@@ -1,0 +1,15 @@
+{
+ "id": "25052539-PLANCE2C5",
+ "by": "PLAN-C-E2C5",
+ "commit": "90a54ac8054f0cfca11ecd45bf04848be62763d8",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "e2c5 whole, three times",
+   "run": "bash farm-with/three.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25052539-PLANCE2C5.patch"
+}
