@@ -1,0 +1,14 @@
+{
+ "id": "25055609-HFARM",
+ "by": "H-FARM",
+ "commit": "ca97a28edf2855e86e82e7bf65bf92b0efb0e3cd",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "a trial of the way there",
+   "run": "echo the new way; sleep 2",
+   "mins": 40,
+   "want": ""
+  }
+ ]
+}
