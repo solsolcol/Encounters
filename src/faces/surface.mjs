@@ -24,13 +24,16 @@ export function skinU(THREE, S) {
   const V4 = (...a) => ({ value: new THREE.Vector4(...a) }), V3 = (...a) => ({ value: new THREE.Vector3(...a) });
   return { S, t: { value: NONE }, a: V3(S.at[0], S.at[1], S.at[2]), b: V3(S.at[3], S.at[4], S.at[5]), g: V4(S.mm[0], S.mm[1], S.x0, S.y1), y: V4(S.k, S.y[0], S.y[1], S.y[2]), ax: V3(1, 0, 0), ay: V3(0, 1, 0), wa: V4(0, 0, 0, 0), wb: V4(0, 0, 0, 0), wc: V4(0, 0, 0, 0), c: V4(0, 0, 0, 0), e: V4(0, 0, 0, 0), s: { value: S.sheen === undefined ? 0.45 : S.sheen } };
 }
-export function skinLay(THREE, mesh, S) {
-  const g = mesh.geometry, p = g.attributes.position, n = p.count, A = g.morphAttributes.position, D = mesh.morphTargetDictionary || {}, la = A && A['lookX' in D ? D.lookX : 8], out = new Uint8Array(n * 4), mx = new Float32Array(n), my = new Float32Array(n), k = S.k, P3 = flat(p, n, 3, Float64Array), lx = la ? flat(la, n, 1, Float64Array) : null; let top = 0;
+/* THE SKIN'S OWN NUMBERS, IN A PIECE OF THEIR OWN (25 Dec 2026, with skin.mjs fxSums): nothing between these braces is asked of anything outside them, so a second core may be given the same words (ahead.mjs). `P3` the points, three numbers each, `lx` how far the look moves each, `ix` the triangles' points, the first `IN` of them the model's own */
+export function skSums() {
+const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (a, b, x) => { const u = c01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+return function ({ P3, lx, ix, IN, n, S }) {
+  const out = new Uint8Array(n * 4), mx = new Float32Array(n), my = new Float32Array(n), k = S.k; let top = 0;
   for (let i = 0; i < n; i++) { const x = P3[i * 3], y = P3[i * 3 + 1]; mx[i] = S.x0 + (S.at[0] * x + S.at[1] * y + S.at[2]) * S.mm[0]; my[i] = S.y1 - (S.at[3] * x + S.at[4] * y + S.at[5]) * S.mm[1]; if (lx) { const v = lx[i] < 0 ? -lx[i] : lx[i]; if (v > top) top = v; } }
   /* the piece's own border (the edges only one triangle has, two points at one place being one), its holes left out: whatever colours the whole skin is gone over the last 16 mm before it, as the head beyond is another piece */
   /* (24 Dec 2026, H-SPEED: of the triangles only the MODEL'S OWN: lighter lists of it may lie behind them in the same index (b_world.js CUT55), and counted too, each of their edges had another like it and half the border was lost: the skin over the neck changed by a few levels the day the lists fitted the face again) */
-  const key = new Map(), id = new Int32Array(n), ix = g.index, IN = Math.min(ix.count, (g.userData && g.userData.own) || ix.count); for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
-  const E = new Float64Array(IN); for (let t = 0; t < IN; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
+  const key = new Map(), id = new Int32Array(n); for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
+  const E = new Float64Array(IN); for (let t = 0; t < IN; t += 3) { const v0 = id[ix[t]], v1 = id[ix[t + 1]], v2 = id[ix[t + 2]]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
   const mm = S.mm[0] * Math.hypot(S.at[0], S.at[1]), C = 16 * k, grid = new Map(), cell = (a, b, c) => ((a + 32768) * 65536 + (b + 32768)) * 65536 + (c + 32768), seen = new Uint8Array(n);
   const edge = (i) => { if (seen[i] || (Math.abs(mx[i]) < 38 * k && my[i] < 8 * k && my[i] > S.y[2] - 30 * k)) return; seen[i] = 1; const z = P3[i * 3 + 2] * mm, w = cell(Math.floor(mx[i] / C), Math.floor(my[i] / C), Math.floor(z / C)); let G = grid.get(w); if (!G) grid.set(w, G = []); G.push(mx[i], my[i], z); };
   for (let e = 0; e < E.length; e++) { const q = E[e]; if ((e && E[e - 1] === q) || (e + 1 < E.length && E[e + 1] === q)) continue; edge(Math.floor(q / n)); edge(q % n); }
@@ -46,8 +49,16 @@ export function skinLay(THREE, mesh, S) {
     sh *= 1 - 0.75 * (1 - smo(3.5 * k, 7 * k, brow(x, y))); sh = sh * (1 - lp) + lp * (y < S.y[2] ? 0.75 : 0.40);
     out[i * 4] = Math.round(255 * c01(sh) * skin); out[i * 4 + 1] = Math.round(255 * c01(bl) * (1 - lp) * skin); out[i * 4 + 2] = Math.round(255 * skin); out[i * 4 + 3] = Math.round(255 * lp);
   }
-  g.setAttribute('aSk', new THREE.BufferAttribute(out, 4, true)); return out;
+  return out;
+};
 }
+const skinNums = skSums();
+/* what they are made from: a landed face's own numbers */
+export function skinAsk(mesh, S) {
+  const g = mesh.geometry, p = g.attributes.position, n = p.count, A = g.morphAttributes.position, D = mesh.morphTargetDictionary || {}, la = A && A['lookX' in D ? D.lookX : 8], ix = g.index;
+  return { P3: flat(p, n, 3, Float64Array), lx: la ? flat(la, n, 1, Float64Array) : null, ix: ix.array, IN: Math.min(ix.count, (g.userData && g.userData.own) || ix.count), n, S };
+}
+export function skinLay(THREE, mesh, S, made = null) { const out = made || skinNums(skinAsk(mesh, S)); mesh.geometry.setAttribute('aSk', new THREE.BufferAttribute(out, 4, true)); return out; }
 /* a line shows once its muscle is well at work, and then quickly: at half a feeling a face reads the same without it (measured), and a crease at every small lift is an old face */
 const BL = 'vec3(0.0175, 0.150, 0.115)';      // (what one unit of blood takes from red, green and blue: haemoglobin's own)
 export function skinHook(sh, U, { lids = false, lights = [] } = {}) {

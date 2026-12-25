@@ -11,35 +11,45 @@
 
    `whole`: of the chapter's own functions (their names stand in the built file; the engine's do not), what each took with everything it called, of that what was the browser's own, and which of the engine's it asked for most (a build with names, not letters: esbuild without --minify in tools/build.mjs): 25 Dec 2026, for the older chapters' wait.
 
-     CHROMIUM_PATH=... [CH=e4c3] [TOP=40] [QS='&opt=...'] [EVAL=<file>] OUT=<file.json> node tools/probes/loadprof.mjs
+   FROM=<the chapter before>: what a player really waits for (25 Dec 2026): that chapter opened and played first, and the profile taken from the press that goes on to the first picture of this one, not from the page's first byte to play. A page opened fresh at ?ch= tells a fifth of it.
+   RAW=<file.gz>: the browser's own record kept, for tools/probes/loadtree.mjs, which prints the same wait as a tree: what asked for what.
+
+     CHROMIUM_PATH=... [CH=e4c3] [FROM=e4c2] [TOP=40] [QS='&opt=...'] [EVAL=<file>] [RAW=<file.gz>] OUT=<file.json> node tools/probes/loadprof.mjs
 */
 import { chromium } from 'playwright';
-import fs from 'node:fs';
+import fs from 'node:fs'; import zlib from 'node:zlib';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const CH = process.env.CH || 'e4c3', TOP = +(process.env.TOP || 40), OUT = process.env.OUT || '/tmp/loadprof.json';
-const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+const FROM = process.env.FROM || '', b = await chromium.launch({ ...LAUNCH, timeout: 1700000 });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: FROM ? 2 : 1, hasTouch: true, isMobile: true });
 const p = await ctx.newPage();
 const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 200)); });
 await p.addInitScript(() => {
-  window.__long = [];
+  window.__long = []; try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); } catch { /* no store */ }
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true }); } catch {}
 });
 const cdp = await ctx.newCDPSession(p);
 await cdp.send('Profiler.enable');
 await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
-await cdp.send('Profiler.start');
-const T0 = Date.now();
-await p.goto(PAGE + '?ch=' + CH + (process.env.QS || ''), { waitUntil: 'load', timeout: 600000 });
+if (!FROM) await cdp.send('Profiler.start');
+let T0 = Date.now();
+await p.goto(PAGE + '?ch=' + (FROM || CH) + (process.env.QS || ''), { waitUntil: 'load', timeout: 600000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 600000 });
 const tBoot = Date.now() - T0;
 await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 1800000);
 await p.waitForFunction(() => { try { return window.__enc.getState() === 'play'; } catch { return false; } }, null, { timeout: 600000, polling: 200 });
+if (FROM) {
+  await p.waitForFunction((c) => { const X = window.__enc; return X.chapterKey() === c && (!X.stage.ready || X.stage.ready()); }, FROM, { timeout: 600000, polling: 200 });
+  await p.waitForTimeout(6000); await p.evaluate(() => { window.__long = []; }); await cdp.send('Profiler.start'); T0 = Date.now();
+  if (!await p.evaluate((c) => { window.__enc.setMuted(true); return window.__enc.startChapter(c); }, CH)) throw new Error('startChapter refused ' + CH);
+  await p.waitForFunction((c) => { const X = window.__enc, s = X.getState(); return X.chapterKey() === c && (s === 'cine' && X.cine && X.cine.t && X.cine.t() > 0.02 || s === 'play'); }, CH, { timeout: 600000, polling: 20 });
+}
 const tPlay = Date.now() - T0;
 const { profile } = await cdp.send('Profiler.stop');
+if (process.env.RAW) fs.writeFileSync(process.env.RAW, zlib.gzipSync(JSON.stringify(profile)));
 const long = await p.evaluate(() => window.__long);
 /* (EVAL=<file>: an expression read from a file, evaluated once play has begun, its answer kept in the report: a census) */
 const extra = process.env.EVAL ? await p.evaluate(new Function('const E = window.__enc; return (' + fs.readFileSync(process.env.EVAL, 'utf8') + ');')).catch(e => 'THREW ' + e.message) : null;

@@ -27,10 +27,11 @@
    Nothing here decides by chance and nothing but the eyes' own spring and a held breath of the clock is remembered from frame to frame. */
 import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, chance } from './mix.mjs';
 import { bodyLay, bodyBack } from './body.mjs';
-import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
+import { fxLay, fxAsk, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
+import { aheadAsk, aheadStop, aheadTold } from './ahead.mjs';
 import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
 import { lidU, lidLine, lidHook, lashHook, lashWide, glintU, glintHook } from './lids.mjs';
-import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
+import { skinU, skinAsk, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
 const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
 export const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
 /* WHERE THE EYES ARE, against where they are asked to be. R169 (23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch
@@ -76,6 +77,14 @@ export function castOf(THREE, K) {
   const _skM = new THREE.Matrix4(), skinSheet = (U) => { if (U.on) return; const T = K.skin.sheet(U.S.key); if (T) { U.t.value = T; U.on = true; } };
   function skinFor(P, o) {
     if (!K.skin) return null; const who = Object.keys(WHO).find(w => WHO[w].P() === P), S = who && K.skin.of[who]; if (!S) return null; const U = P.skinU || (P.skinU = skinU(THREE, S)); skinSheet(U); if (!o.geometry.attributes.aSk) skinLay(THREE, o, S); return U;
+  }
+  /* A FACE'S SUMS BEGUN AS IT LANDS, BESIDE THE PAGE (ahead.mjs; 25 Dec 2026): asked again and again under the curtain (a chapter's `ready`), it answers whether anything of this person's face is still awaited. What comes back is laid where `dress` looks for it; where nothing can (no second core, eight seconds without a word), `dress` does the
+     sums itself, as it always did. `K.beside` false: never asked */
+  function ahead(P) {
+    const LV = P && P.ready && P.lv && (P.lv[0] || P.lv[1]); if (!LV || K.beside === false || LV.fcA === true) return true; if (LV.fcA) { if (performance.now() - LV.fcA > 8000) { aheadStop(); LV.fcA = true; } return LV.fcA === true; }
+    const F = of(P), o = F && F.hd ? F.q : null; if (!o || !o.geometry.morphAttributes.position || o.userData.fx || o.userData.fxL) { LV.fcA = true; return true; }
+    const who = K.skin ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, S = who && K.skin.of[who], sk = S && o.geometry.attributes.uv1 && !o.geometry.attributes.aSk ? skinAsk(o, S) : null; LV.fcA = performance.now() || 1;
+    aheadAsk(fxAsk(o), sk).then((r) => { if (LV.fcA === true || o.userData.fx || !o.geometry.morphAttributes.position) return; o.userData.fxL = r.fx; if (r.skin && !o.geometry.attributes.aSk) skinLay(THREE, o, S, r.skin); }, () => {}).then(() => { LV.fcA = true; }); return false;
   }
   /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
   function dress(P, o, m, made) {
@@ -204,5 +213,5 @@ export function castOf(THREE, K) {
     if (!L.q || L.film) { const old = (l) => t - l.t < 14; L.say = L.say.filter(old); L.hear = L.hear.filter(old); L.q = ready({ apart: W.self.apart, say: L.say, hear: L.hear, mood: L.mood || moodOf(B, L.Q || ['calm', 0.4]), looks: K.place ? undefined : false, look: L.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: L.film ? 0.6 : 0.35 } : null }, B.feels(who)); L.film = false; }
     F.murmur = W.murmur; drive(P, F, L.q, t, 'play', tg === 'lens' ? spot(who, L.q, t) || E : tg, 0.92, seen(L.q, t));
   }
-  const API = { of, dress, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), bodyBack, tap: null }; return API;
+  const API = { of, dress, ahead, aheadTold, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), bodyBack, tap: null }; return API;
 }

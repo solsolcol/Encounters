@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2704644,
+  "bytes": 2746648,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3805,12 +3805,6 @@
     "note": ""
    },
    {
-    "take": "Walk_Flee",
-    "secs": 4.0,
-    "kind": "walk",
-    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
-   },
-   {
     "take": "Idle_Calm",
     "secs": 9.97,
     "kind": "stand",
@@ -3829,16 +3823,22 @@
     "note": "IT LIMPS: never cast again (R207, 24 Dec 2026: \"I dont know why cheryl walks as though she has a limp\"). Its left foot lands with the knee straight (3 to 9 degrees), its right with the knee bent (18 to 21), the right pushes off 3 cm shorter and stands 4 % less, stride after stride (tools/gaitsym.mjs). A stroll of 0.69 m/s, 87 steps a minute; not a loop as it comes. Her walk in the finale from build 152 to 178."
    },
    {
-    "take": "Quick_Walk",
-    "secs": 4.0,
-    "kind": "walk",
-    "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case); her hurry is Walk_Flee. Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
-   },
-   {
     "take": "Shaken",
     "secs": 9.97,
     "kind": "react",
     "note": ""
+   },
+   {
+    "take": "Walk_Even",
+    "secs": 4.32,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Flee",
+    "secs": 3.27,
+    "kind": "walk",
+    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
    }
   ]
  },
@@ -4014,7 +4014,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2754444,
+  "bytes": 2868820,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4075,6 +4075,12 @@
     "secs": 9.97,
     "kind": "stand",
     "note": "HIS STAND from build 252 (R271: 'he stands bent as though his butt is poking out'): Idle_3's own small life on the body as it was modelled, upright, feet planted 21 cm apart: tools/manwalk.mjs @Idle_3."
+   },
+   {
+    "take": "Arms_In",
+    "secs": 1.0,
+    "kind": "other",
+    "note": ""
    },
    {
     "take": "Walk_Even",

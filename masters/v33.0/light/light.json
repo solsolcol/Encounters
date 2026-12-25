@@ -69,25 +69,25 @@
     "p55cheryl",
     "p55cheryl",
     "Idle_3:1.0",
-    "Casual_Walk:1.0 Casual_Walk:1.52 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
+    "Walk_Even:0.27 Walk_Even:0.81 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
    ],
    [
     "p55cherylh",
     "p55cheryl",
     "Idle_3:1.0",
-    "Casual_Walk:1.0 Casual_Walk:1.52 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
+    "Walk_Even:0.27 Walk_Even:0.81 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
    ],
    [
     "p55zav",
     "p55zav",
     "Rest:1.0",
-    "Walk_Even:1.0 Walk_Even:1.52 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
+    "Walk_Even:0.26 Walk_Even:0.79 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
    ],
    [
     "p55zavh",
     "p55zav",
     "Rest:1.0",
-    "Walk_Even:1.0 Walk_Even:1.52 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
+    "Walk_Even:0.26 Walk_Even:0.79 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
    ],
    [
     "p55clerk",

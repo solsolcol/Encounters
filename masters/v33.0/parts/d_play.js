@@ -108,7 +108,7 @@
          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
          makes them; with the lamp at nothing it draws her exactly as before) */
-      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm) FILMSAPI.lampWarm(); } return r; },   // (R157: and the lighter levels laid, before anything is warmed)
+      ready: () => { const fa = !FILMSAPI || !FILMSAPI.facesAhead || FILMSAPI.facesAhead(), r = worldReady() && cutLay() && fa; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm) FILMSAPI.lampWarm(); } return r; },   // (R157: and the lighter levels laid, before anything is warmed)
       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a

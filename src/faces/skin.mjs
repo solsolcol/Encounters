@@ -10,21 +10,24 @@
      fxSet(X, w)                                       the strengths, 0..1, in X.names' order, every frame
      fxDepth(THREE, mesh)                              a material that asks only how far off the face is, with the same movements in it (the film's soft focus: main.js focusDepthPass)
    Two of Apple's own faults are kept clear of: no gl_VertexID in a texture read (WebKit bug 244152), no whole number taken from a whole-number vector (283576). */
-export const FXV = 40, FXWIDE = 1024;
+/* THE SUMS OF A LANDING FACE, IN A PIECE OF THEIR OWN (25 Dec 2026, R268, the wait after Start: the three heads of the finale were two thirds of a second of it on a quick machine, three on a phone, all in one go at the very end). Whatever stands between these braces asks for nothing outside them, so a second
+   core can be given the very same words to run (ahead.mjs) while the page goes on with the rest; the page's own are these too */
+export function fxSums() {
+const FXV = 40, FXWIDE = 1024;
 const q = (v, s, b) => { const m = (1 << (b - 1)) - 1, x = Math.round(v / s * m); return (x > m ? m : x < -m ? -m : x) & (b === 32 ? -1 : (1 << b) - 1); };
 /* AN ATTRIBUTE'S NUMBERS, ALL AT ONCE, just as three.js's getX, getY and getZ say them one by one (the whole numbers of a pressed file read back by three's own rule; laid in rows with others or alone). (24 Dec 2026, R222: the loading measured. Asked one by
    one, through a call and a rule looked up each time, the shapes of the finale's three heads were a tenth of the whole of it, and left 200 MB behind them to be cleared away)
      raw(a, s)            where its numbers lie: A, one point every `st` of them from `at` on, each to be divided by `m` (0: as it is), and then times `s`
      flat(a, n, w, T)     `w` numbers for each of `n` points, in an array of their own */
-export function raw(a, s = 1) { if (!a.isBufferAttribute && !a.isInterleavedBufferAttribute) return { A: a, st: 3, at: 0, m: 0, s }; const D = a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a.array, m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1;
+function raw(a, s = 1) { if (!a.isBufferAttribute && !a.isInterleavedBufferAttribute) return { A: a, st: 3, at: 0, m: 0, s }; const D = a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a.array, m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1;
   return m < 0 ? { A: flat(a, a.count), st: 3, at: 0, m: 0, s } : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m, s }; }
-export function flat(a, n, w = 3, T = Float32Array) {
+function flat(a, n, w = 3, T = Float32Array) {
   const o = new T(n * w), D = a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a.array, st = D ? D.stride : a.itemSize, at = D ? a.offset : 0, m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1;
   if (m < 0) for (let i = 0, k = 0; i < n; i++) for (let j = 0; j < w; j++) o[k++] = a.getComponent(i, j); else if (!m) for (let i = 0, k = 0; i < n; i++) for (let j = 0, e = at + i * st; j < w; j++) o[k++] = A[e + j]; else for (let i = 0, k = 0; i < n; i++) for (let j = 0, e = at + i * st; j < w; j++) { const v = A[e + j] / m; o[k++] = v < -1 ? -1 : v; }
   return o;
 }
 /* the list itself: `P` and `N` each shape's own [x, y, z] a point (three.js's own attributes, a `raw` one or a plain row of numbers; N may be missing: the light then does not turn, as three.js has it), `n` points. A point is let go of a shape that moves it less than `still` (a unit of the file: metres) and turns its light less than `turn` (a sine) */
-export function fxList(P, N, n, still = 4e-5, turn = 0.03) {
+function fxList(P, N, n, still = 4e-5, turn = 0.03) {
   const M = P.length, cnt = new Uint32Array(n + 1), sc = new Float32Array(M * 2), on = [], F = Math.fround, s2 = still * still, t2 = turn * turn, V = new Float32Array(n * 6), I = new Uint32Array(n); if (M > FXV * 2) throw new Error(`${M} shapes, room for ${FXV * 2}`);
   const of = (a) => a.A ? a : raw(a), num = (v, m) => { if (!m) return v; v /= m; return v < -1 ? -1 : F(v); };
   for (let k = 0; k < M; k++) { const a = of(P[k]), b = N && N[k] ? of(N[k]) : null, A = a.A, m = a.m, s = a.s, B = b && b.A, bm = b && b.m, bs = b && b.s; let mx = 1e-9, nm = 1e-9, c = 0;      // (first what each shape moves, and the most it moves anything: two points in three it does not touch at all, and those are passed by as they lie)
@@ -38,6 +41,9 @@ export function fxList(P, N, n, still = 4e-5, turn = 0.03) {
   for (let k = 0; k < M; k++) { const [id, v, b] = on[k], mx = sc[k * 2], nm = sc[k * 2 + 1]; for (let l = 0, j = 0; l < id.length; l++, j += 6) { const e = at[id[l]]++ * 2; data[e] = (q(v[j], mx, 11) | (q(v[j + 1], mx, 11) << 11) | (q(v[j + 2], mx, 10) << 22)) >>> 0; data[e + 1] = ((b ? q(v[j + 3], nm, 8) | (q(v[j + 4], nm, 8) << 8) | (q(v[j + 5], nm, 8) << 16) : 0) | (k << 24)) >>> 0; } }
   for (let k = 0; k < M; k++) { sc[k * 2] /= 1023; sc[k * 2 + 1] /= 127; } return { n, M, H, tot, most, data, off, sc };
 }
+return { FXV, FXWIDE, raw, flat, fxList };
+}
+export const { FXV, FXWIDE, raw, flat, fxList } = fxSums();
 /* the same sum the shader makes, for a point, on the processor: what a test holds against the shapes themselves, and what finds an iris for the lamp's spark */
 export function fxRead(L, i, w, out) { out.fill(0); const e0 = L.off[i] >>> 8, m = L.off[i] & 255; for (let j = 0; j < m; j++) { const e = (e0 + j) * 2, a = L.data[e] | 0, b = L.data[e + 1] | 0, k = L.data[e + 1] >>> 24, p = w[k] * L.sc[k * 2], u = w[k] * L.sc[k * 2 + 1]; if (!w[k]) continue; out[0] += ((a << 21) >> 21) * p; out[1] += ((a << 10) >> 21) * p; out[2] += (a >> 22) * (1023 / 511) * p; out[3] += ((b << 24) >> 24) * u; out[4] += ((b << 16) >> 24) * u; out[5] += ((b << 8) >> 24) * u; } return out; }
 const DECL = (lids, area) => `
@@ -103,11 +109,16 @@ vec3 fxAt() {
   X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
   return m;
 }
+/* what the list is made from: a landed face's own numbers, where they lie (ahead.mjs sends them to the other core) */
+export function fxAsk(mesh, still = 4e-5) {
+  const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = [], turn = (mesh.userData && mesh.userData.turn) || {}; for (const k in D) names[D[k]] = k;
+  return { P: A.map(a => raw(a)), N: B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, n: g.attributes.position.count, still };
+}
 export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
-  const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const n = g.attributes.position.count;
-  const turn = (mesh.userData && mesh.userData.turn) || {}, area = !!(B && g.attributes._g0), L = fxList(A.map(a => raw(a)), B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, n, still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
+  const g = mesh.geometry, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k;
+  const area = !!(B && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still); return fxList(Q.P, Q.N, Q.n, Q.still); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
   g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
-  const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; return X;
+  const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; delete mesh.userData.fxL; return X;
 }
 /* NO DOTS ON THE SKIN (R180, 24 Dec 2026: rows of black pinholes above her lip and along her jaw). A graphics chip works out a pixel's paint and light once, at its middle, even where only a corner of it is covered: at the rim of a triangle
    as thin as a hair that middle lies far outside it, and the paint read there is another island's, hair or darkness (four dots in five: masters/v34.0/faces/rig/dots.py). `centroid` has both read where the skin really is. And a sliver that
@@ -116,6 +127,9 @@ export const edgeKey = (face) => face ? 'cF' : 'c';
 export function edgeHook(THREE, sh, { face = false } = {}) {
   const C = THREE.ShaderChunk, put = (where, name, f) => { const i = '#include <' + name + '>', t = f(C[name]); if (t === C[name]) throw new Error('edgeHook: nothing to change in ' + name); if (sh[where].includes(i)) sh[where] = sh[where].replace(i, t); };
   const uv = (t) => t.replace('varying vec2 vMapUv;', 'centroid varying vec2 vMapUv;'), no = (t) => t.replace('varying vec3 vNormal;', 'centroid varying vec3 vNormal;');
+  /* (25 Dec 2026, a judge of the finished finale: "pinpricks", "a stitched line of dark dots along the jaw", "dotted outlines along arms, sleeves and trouser edges": the same thing again, in the numbers laid on the skin since: its traced shade and what light passes there were read outside it at every outline, and came out dark. So whatever a hook sends across a triangle is read where the skin is:
+     every `varying` written out in the program by now. Not the place in view (`vViewPosition`, whose steps from point to point other rules take) nor the pores' own place (`vSkP`, the same, and held inside its sheet anyway). A pixel wholly on the skin is the same to the last bit) */
+  const own = (t) => t.replace(/(centroid )?varying (?:float|vec[234]) ([^;]+);/g, (m, c, n) => c || /\b(vViewPosition|vSkP)\b/.test(n) ? m : 'centroid ' + m); sh.vertexShader = own(sh.vertexShader); sh.fragmentShader = own(sh.fragmentShader);
   put('vertexShader', 'uv_pars_vertex', uv); put('fragmentShader', 'uv_pars_fragment', uv); put('vertexShader', 'normal_pars_vertex', no); put('fragmentShader', 'normal_pars_fragment', no); if (face) put('fragmentShader', 'normal_fragment_begin', (t) => t.replace('normal *= faceDirection;', ''));
 }
 /* `share`: the blink's own strength is the lids' business (lidW): its shapes go to the shader whole */

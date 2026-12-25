@@ -920,7 +920,7 @@
        that stays where it is, a planted toe goes back at the pace the body would go forward; the ankle, which the cast's own measure reads, rolls forward over the toe and reads
        slow: 1.20 for 1.35). Her Casual_Walk was never measured at all (the cast measures only takes named Walking) and was played as if it went 1.1 m a second: it goes 0.69,
        so over every metre her feet walked 0.63 and slid the rest. Her stroll where she strolls, her brisker walk where she hurries (over 0.98 m/s) */
-    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walk_Flee: 1.41 }, zavier: { Walk_Even: 1.306, Walk_Hurry: 1.501 } };
+    const PACE55 = { cheryl: { Walk_Even: 1.128, Walk_Flee: 1.619 }, zavier: { Walk_Even: 1.306, Walk_Hurry: 1.501 } };
     const VHER = 1.15, VHURRY = 1.85;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.05)
     const nameOf = (P) => P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : '';
     const paceOf = (P, take) => { const M = PACE55[nameOf(P)]; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
@@ -929,7 +929,7 @@
        So (1) every walk begins and ends at the moment of its take when the feet pass each other under the body (GAIT55: that moment, and half a stride); (2) its steps are a whole number: a few shorter ones where the ground asks for a part of one, as
        anybody does, the swing smaller by just as much as the steps are quicker, so the planted foot stays where it is; (3) as a body gathers speed it lengthens its step and quickens it, each by the root of the speed: together they are the speed, and
        nothing slides; (4) faster than 1.45 m a second his is the same walk with a longer stride (Walk_Hurry), and hers a frightened one (Walk_Flee: tools/fleewalk.mjs); (5) a turn where someone stands is stepped, not spun: a foot for every fifty degrees or so */
-    const GAIT55 = { cheryl: { Quick_Walk: [0.183, 0.5], Walk_Flee: [0.183, 0.5] }, zavier: { Walk_Even: [0, 0.526316], Walk_Hurry: [0, 0.476190] } };      // (his from 25 Dec 2026, R246: the walk whose knees are people's; from the moment his left foot passes, hers from her right: side by side they are never in step)
+    const GAIT55 = { cheryl: { Walk_Even: [0.540541, 0.540541], Walk_Flee: [0.408163, 0.408163] }, zavier: { Walk_Even: [0, 0.526316], Walk_Hurry: [0, 0.476190] } };      // (his from 25 Dec 2026, R246: the walk whose knees are people's; from the moment his left foot passes, hers from her right: side by side they are never in step)
     function stepClock(t, t0, t1, L, pace, G, ta = 0.55, td = 0.75) {
       const D = Math.max(1e-3, t1 - t0), a = Math.min(ta, D * 0.35), d = Math.min(td, D * 0.4), V = L / (D - a / 2 - d / 2), x = Math.min(D, Math.max(0, t - t0)), A = 2 * a / 3, C = D - a - d, E = 2 * d / 3;
       const F = x < a ? A * Math.pow(x / a, 1.5) : x > D - d ? A + C + E * (1 - Math.pow((D - x) / d, 1.5)) : A + x - a, S = Math.max(1e-4, (A + C + E) * V / pace), n = G ? Math.max(1, Math.ceil(S / G[1] - 0.12)) : 0, s = G ? n * G[1] / S : 1;
@@ -2592,7 +2592,7 @@
           else if (isB) { const ATD = [R6.X(0.80), R6.Z(2.75)], SILL = [R6.X(-0.30), R6.Z(3.48)], HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ATD], HBX = [ATD, SILL];
             /* (24 Dec 2026, a blind judge: "the door opens with her hands at her sides"; "he closes right up behind her in the doorway". She comes to a stop AT the door, her back to the picture and the handle before her, and it opens; she goes through it and turns in the doorway itself,
                a metre and a half from where he stops (R115): it was one, on the room's side of the sill. A hand's breadth to the hinges' side, so the corridor's lamp stands clear of her head in every picture of the two) */
-            C.gl55 = { t: her0 + 1.3, at: PT.glass }; const tD = her0 + walkSecs(HBW, VHURRY), tG = T.ch55b2 - 1.95; C.hold55 = (q) => q > tD - 0.6 && q < tG + 0.6 ? ['Walk_Flee', 0.958 + 0.24 * smo(c01((q - tG + 0.48) / 0.55)), smo(c01((q - tD + 0.55) / 0.45)) * (1 - smo(c01((q - tG - 0.12) / 0.45)))] : null;
+            C.gl55 = { t: her0 + 1.3, at: PT.glass }; const tD = her0 + walkSecs(HBW, VHURRY), tG = T.ch55b2 - 1.95; C.hold55 = (q) => q > tD - 0.6 && q < tG + 0.6 ? ['Walk_Flee', 0.12 + 0.55 * smo(c01((q - tG + 0.58) / 0.55)), smo(c01((q - tD + 0.55) / 0.45)) * (1 - smo(c01((q - tG - 0.12) / 0.45)))] : null;
             if (t < T.ch55b2 - 1.95) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }), ryTH, undefined, undefined, 0.6);
             else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 1.95, T.ch55b2 - 1.95 + walkSecs(HBX, 1.5), t, toward({ x: SILL[0], z: SILL[1] }, OWNZ), toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }));
             else walkP(C, [SILL, [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([SILL, [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: SILL[0], z: SILL[1] }, OWNZ)); }

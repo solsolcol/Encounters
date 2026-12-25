@@ -350,6 +350,27 @@ function assetUrl(name) {
   return HOSTED ? (ASSET_MAP[name] || null) : null;
 }
 
+/* v35.0 · THE FILES READ BESIDE THE PAGE (25 Dec 2026; the wait before a chapter, by the browser's own record: tools/probes/loadtrace.mjs). A file asked for by the page is handed to it by the browser in pieces and joined there, on the one thread that also builds and draws the world: a chapter's two hundred files
+   were a quarter of its whole wait (episode 4 chapter 3: 7 s of 27), and the next chapter's, fetched ahead while one plays, small stops in play. A worker asks instead: the same address, the same store, the pieces joined on its own thread, and the whole handed over without a copy. What the page itself asked for as
+   it opened (its preloads) is still taken by the page, or it would be fetched twice. A worker that cannot be made, a file it cannot bring and a worker that has stopped answering all come to the same: the page asks for itself, as it always did. Only where the files are files (the site); `?opt=readAside:0` never uses it */
+const RDR = { w: null, off: false, seq: 0, wait: new Map(), pre: null, beat: 0, miss: 0, read: 0, back: 0 };
+const RDR_SRC = 'self.onmessage=function(e){var d=e.data;if(d.p){self.postMessage({p:1});return;}fetch(d.u,d.o).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);' +
+  'if(!d.d||!r.body)return r.arrayBuffer();var q=r.body.getReader(),f=function(c){return c.done?null:q.read().then(f);};return q.read().then(f);})' +      // (d: only so that the browser's store has it; read to its end and let go)
+  '.then(function(b){if(d.d||!b)self.postMessage({i:d.i});else self.postMessage({i:d.i,b:b},[b]);}).catch(function(x){self.postMessage({i:d.i,e:String(x&&x.message||x)});});};';
+function rdrStop() { RDR.off = true; clearInterval(RDR.beat); RDR.beat = 0; try { RDR.w && RDR.w.terminate(); } catch {} RDR.w = null; for (const p of [...RDR.wait.values()]) p.rej(new Error('the reader stopped')); RDR.wait.clear(); }
+const rdrBeat = () => { if (!RDR.wait.size) { clearInterval(RDR.beat); RDR.beat = 0; } else if (++RDR.miss > 2) rdrStop(); else RDR.w.postMessage({ p: 1 }); };      // (asked every four seconds while a file is awaited whether it still hears; three times unanswered, it has stopped)
+function readAside(url, opts, drain) {      // -> a file's bytes, read beside the page; null where the page must ask for itself
+  if (RDR.off || !HOSTED || !OPT.readAside || typeof Worker !== 'function') return null;
+  if (!RDR.pre) RDR.pre = new Set([...document.querySelectorAll('link[rel="preload"]')].map(l => l.href));
+  const u = new URL(url, location.href).href; if (RDR.pre.has(u)) return null;
+  if (!RDR.w) try {
+    const at = URL.createObjectURL(new Blob([RDR_SRC], { type: 'text/javascript' })), w = RDR.w = new Worker(at);
+    w.onmessage = (e) => { if (e.data.p) { URL.revokeObjectURL(at); RDR.miss = 0; return; } const p = RDR.wait.get(e.data.i); if (!p) return; RDR.wait.delete(e.data.i); if (e.data.e) p.rej(new Error(e.data.e)); else { RDR.read++; p.res(e.data.b); } };
+    w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); rdrStop(); };
+  } catch { RDR.off = true; return null; }
+  return new Promise((res, rej) => { const i = ++RDR.seq; RDR.wait.set(i, { res, rej }); if (!RDR.beat) { RDR.miss = 0; RDR.w.postMessage({ p: 1 }); RDR.beat = setInterval(rdrBeat, 4000); } RDR.w.postMessage({ i, u, o: opts, d: drain ? 1 : 0 }); });
+}
+
 function assetBytes(name, lowPriority) {       // -> Promise<ArrayBuffer>
   if (_assetCache[name]) return _assetCache[name];
   let p;
@@ -357,11 +378,12 @@ function assetBytes(name, lowPriority) {       // -> Promise<ArrayBuffer>
     const url = ASSET_MAP[name];
     // `priority` keeps sound files from elbowing the world models on a slow
     // connection; browsers that don't know the option simply ignore it
+    const own = () => fetch(url, lowPriority ? { priority: 'low' } : {}).then(r => {
+      if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+      return r.arrayBuffer();
+    }), beside = url && readAside(url, lowPriority ? { priority: 'low' } : {});
     p = url
-      ? fetch(url, lowPriority ? { priority: 'low' } : {}).then(r => {
-          if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-          return r.arrayBuffer();
-        })
+      ? beside ? beside.catch(() => { RDR.back++; return own(); }) : own()
       : Promise.reject(new Error(`${name}: not in the asset map`));
   } else {
     p = EMBED[name]
@@ -1398,7 +1420,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -1704,6 +1726,32 @@ THREE.SkinnedMesh.prototype.computeBoundingSphere = function () {
     const dx = X - cx, dy = Y - cy, dz = Z - cz, l2 = dx * dx + dy * dy + dz * dz; if (l2 > R * R) { const l = Math.sqrt(l2), h = (l - R) * 0.5, f = h / l; cx += dx * f; cy += dy * f; cz += dz * f; R += h; }
   }
   if (this.boundingSphere === null) this.boundingSphere = new THREE.Sphere(); this.boundingSphere.center.set(cx, cy, cz); this.boundingSphere.radius = R;
+};
+/* v35.0 · A POINT OF A POSED BODY, READ WHERE ITS NUMBERS LIE (25 Dec 2026; the wait before an older chapter). A chapter seats a person, lays a hand on him and finds the ground under him by asking three for the points of his skin as he is posed, one after another, a hundred thousand of them; a ray cast at a
+   body asks for three a triangle. For each three fetched twelve numbers through four calls apiece and wrote them into vectors to read them out again, and made each of its bones' products whole where three of their four rows are used. Here the same numbers are read from the file's own lists by three's own rule for each kind of
+   number, and every sum is three's own, in its own order: the point is the same to the last bit (the engine's own test holds the two against each other over every kind of list; tools/probes/posesame.mjs over every body of a chapter). A list of another kind, and a point asked for in four numbers, go three's own way */
+const skinBone3 = THREE.SkinnedMesh.prototype.applyBoneTransform, skinWeigh3 = THREE.SkinnedMesh.prototype.normalizeSkinWeights;
+let sbI = null, sbW = null, sbA = null, sbB = null;      // (the last lists read, and where their numbers lie: a body is read point after point)
+THREE.SkinnedMesh.prototype.applyBoneTransform = function (i, target) {
+  const t = this.geometry.attributes, ai = t.skinIndex, aw = t.skinWeight;
+  if (sbI !== ai || !sbA || sbA.A !== ai.array) { sbI = ai; sbA = skinRow(ai, 4); } if (sbW !== aw || !sbB || sbB.A !== aw.array) { sbW = aw; sbB = skinRow(aw, 4); }
+  const I = sbA, W = sbB; if (!I || !W || I.m || W.m === 32767 || W.m === 127 || target.isVector4) return skinBone3.call(this, i, target);
+  const S = this.skeleton, B = this.bindMatrix.elements, V = this.bindMatrixInverse.elements, x = target.x, y = target.y, z = target.z, q = W.at + i * W.st, p = I.at + i * I.st, WA = W.A, IA = I.A;
+  const bx = B[0] * x + B[4] * y + B[8] * z + B[12], by = B[1] * x + B[5] * y + B[9] * z + B[13], bz = B[2] * x + B[6] * y + B[10] * z + B[14], bw = B[3] * x + B[7] * y + B[11] * z + B[15]; let tx = 0, ty = 0, tz = 0;
+  for (let j = 0; j < 4; j++) { let k = WA[q + j]; if (k === 0) continue; if (W.m) k /= W.m; const b = IA[p + j], a = S.bones[b].matrixWorld.elements, c = S.boneInverses[b].elements;
+    const c0 = c[0], c1 = c[1], c2 = c[2], c3 = c[3], c4 = c[4], c5 = c[5], c6 = c[6], c7 = c[7], c8 = c[8], c9 = c[9], c10 = c[10], c11 = c[11], c12 = c[12], c13 = c[13], c14 = c[14], c15 = c[15];
+    let u = a[0], v = a[4], w = a[8], o = a[12];
+    tx += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; u = a[1]; v = a[5]; w = a[9]; o = a[13];
+    ty += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; u = a[2]; v = a[6]; w = a[10]; o = a[14];
+    tz += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; }
+  const d = 1 / (V[3] * tx + V[7] * ty + V[11] * tz + V[15]); target.x = (V[0] * tx + V[4] * ty + V[8] * tz + V[12]) * d; target.y = (V[1] * tx + V[5] * ty + V[9] * tz + V[13]) * d; target.z = (V[2] * tx + V[6] * ty + V[10] * tz + V[14]) * d;
+  return target;
+};
+/* (and each point's four weights made to add up to one as a body lands, by the same sums on the same lists) */
+THREE.SkinnedMesh.prototype.normalizeSkinWeights = function () {
+  const a = this.geometry.attributes.skinWeight, W = skinRow(a, 4); if (!W || a.itemSize !== 4 || W.m === 32767 || W.m === 127 || !W.m && !(W.A instanceof Float32Array)) return skinWeigh3.call(this);
+  const A = W.A, m = W.m; for (let i = 0, p = W.at, n = a.count; i < n; i++, p += W.st) { let x = A[p], y = A[p + 1], z = A[p + 2], w = A[p + 3]; if (m) { x /= m; y /= m; z /= m; w /= m; } const s = 1.0 / (Math.abs(x) + Math.abs(y) + Math.abs(z) + Math.abs(w));
+    if (s !== Infinity) { x *= s; y *= s; z *= s; w *= s; } else { x = 1; y = z = w = 0; } if (m) { A[p] = Math.round(x * m); A[p + 1] = Math.round(y * m); A[p + 2] = Math.round(z * m); A[p + 3] = Math.round(w * m); } else { A[p] = x; A[p + 1] = y; A[p + 2] = z; A[p + 3] = w; } }
 };
 const picsCopyOf = THREE.Texture.prototype.copy;
 THREE.Texture.prototype.copy = function (from) {
@@ -14822,6 +14870,7 @@ const CHCTX = {
     load: (key) => { const go = (n) => assetBytes(key).then(b => FACES.book(JSON.parse(new TextDecoder().decode(b)))).catch(e => { if (n < 3) return new Promise(r => setTimeout(r, 900 * n)).then(() => go(n + 1)); console.error('[faces] ' + key + ': ' + ((e && e.message) || e)); throw e; }); return go(1); } },
   cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
   getState: () => state,           // `state` is declared below; read at call time
+  prerolling: () => pre.on,        // v35.0 (25 Dec 2026): true while a film's shots are drawn once under the curtain (seam 107): what is hidden then may rest as it does in the film itself
   startDecision,                   // a hoisted declaration, so naming it here is safe
   /* the thirteenth leak (v4.91): a chapter's WORLD may make a noise outside a
      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
@@ -24168,8 +24217,8 @@ function prefetchPump() {
     if (!rd) { await r.arrayBuffer(); return; }
     for (;;) { const c = await rd.read(); if (c.done) break; }
   };
-  const go = () => fetch(ASSET_MAP[k], { priority: 'low' })
-    .then(drain).catch(() => null)
+  const own = () => fetch(ASSET_MAP[k], { priority: 'low' }).then(drain), go = () => (readAside(ASSET_MAP[k], { priority: 'low' }, true) || own())
+    .catch(() => null)
     .then(() => { prefetchBusy = false; setTimeout(prefetchPump, 400); });
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 300);
 }
@@ -26853,7 +26902,7 @@ async function skelLab(key, o = {}) {
   normalMat.dispose(); rt.dispose();
   return out;
 }
-window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
