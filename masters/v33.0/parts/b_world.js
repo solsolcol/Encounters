@@ -2333,6 +2333,8 @@
        AND WHAT TELLS A CLEAR PANE FROM NOTHING: a row of small frosted squares at breast height, as on any glass one could walk into, on the doors' leaves too, so their pulls hang on something; the green of its cut edges and the lit lobby given back in it, faintly (FGLASS, below) */
     boxW(mSteelDark, LOB.x, LB.h - 0.045, LB.z1, LB.x1 - LB.x0, 0.09, 0.085);
     for (const sd of [-1, 1]) { const cx = LOB.x + sd * 3.5; boxW(mSteelDark, cx, 0.045, LB.z1, 4.96, 0.09, 0.085); boxW(mSteelDark, cx, 2.42, LB.z1, 4.96, 0.05, 0.07); boxW(mSteelDark, cx, LB.h / 2, LB.z1, 0.05, LB.h, 0.075); }
+    /* (the ceiling's drop along both side walls hangs lower than the head: the head steps down under it, or it is cut off in the air) */
+    for (const sd of [-1, 1]) { boxW(mSteelDark, LOB.x + sd * 5.55, 3.262, LB.z1, 0.9, 0.076, 0.085); boxW(mSteelDark, LOB.x + sd * 5.095, 3.43, LB.z1, 0.05, 0.34, 0.085); }
     const [frostC, frostX] = wCanvas(64, 64); frostX.fillStyle = '#ffffff'; frostX.fillRect(18, 18, 28, 28);
     const mFrost = M({ map: wPic(frostC, 0.12, 0.12), color: 0xd4deda, emissive: 0x9aa6a2, emissiveIntensity: 0.05, roughness: 0.95, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide });
     vquadZ(mFrost, LB.z1, LB.x0 + 0.09, LOB.x - 1.04, 1.08, 1.20, -1); vquadZ(mFrost, LB.z1, LOB.x + 1.04, LB.x1 - 0.09, 1.08, 1.20, -1);
@@ -2429,6 +2431,7 @@
     /* (build 21) THE SOFAS (props/PROMPTS.txt 16: a 1990s three-seater in burgundy velvet on carved teak; Meshy, his way): one
        against the right wall under the painting, facing the lobby, the other facing it across the table, the rug under the
        three; the boxes that stood for them are drawn only until the model lands (their own group, out of the lobby's merge) */
+    const SOFA55 = [1.6, 1.8, 1.8];
     { const sz = LOB.z - 4.15, SOFAS = [[LB.x1 - 0.43, -Math.PI / 2, 0], [LB.x1 - 2.67, Math.PI / 2, 1]];
       quadUV(mRug, [LB.x1 - 3.15, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz - 1.2], [LB.x1 - 3.15, 0.003, sz - 1.2]);
       flush(gLin);
@@ -2437,7 +2440,9 @@
         rbox(mPadded, sx, 0.22, sz, 0.78, 0.44, 1.9, 0.06); rbox(mPadded, sx + back * 0.3, 0.62, sz, 0.18, 0.8, 1.9, 0.04);
         solidXZ(sx - 0.39, sz - 1.03, sx + 0.39, sz + 1.03, 0.9); }
       flush(stand0);
-      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gLin, h: 1.087, done: () => { stand0.visible = false; } }); }
+      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gLin, h: 1.087, done: (m) => { stand0.visible = false;
+        /* (25 Dec 2026, a judge of the lobby's wide pictures: "the red sofas are solid black") VELVET AND TEAK, NOT METAL: the generator's own sheet calls the burgundy more than half a metal, and a metal gives back the room and nothing of its colour; and its red is the red of a cloth in the shade, so it is let up to what velvet has under a lamp */
+        m.traverse(q => { if (q.isMesh) { q.material.metalness = 0; q.material.envMapIntensity = 1; q.material.color.setRGB(...SOFA55); } }); } }); }
     /* (R37, 21 Dec 2026: "Is there any part in this chapter that could be non platonic? Make sure it is kept strictly platonic with
        no room for other interpretation") AN ARMCHAIR IN THE LOBBY, the rooms' own low club chair, before the coffee table and
        facing the glass doors: in ending C the two of them wait down here for the light, in the lobby with the night clerk at his
@@ -2464,6 +2469,10 @@
     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
       place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gLin, h: 1.6, solid: [0.5, 0.5, 1.2] });
+    /* (25 Dec 2026, a judge: "no shade under the plant pots") THE SOFT SHADE A POT STANDS IN: dark where it touches the stone, gone a hand's width out */
+    const mPotShade = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(128, 128), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.36, 'rgba(0,0,0,0.95)'); g.addColorStop(0.55, 'rgba(0,0,0,0.42)'); g.addColorStop(0.78, 'rgba(0,0,0,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c; })(), false)), transparent: true, opacity: 0.6, depthWrite: false });
+    function potShades(parent, y, L) { const g = new THREE.PlaneGeometry(0.92, 0.92); g.rotateX(-Math.PI / 2); owned.push(g); const q = new THREE.InstancedMesh(g, mPotShade, L.length), m = new THREE.Matrix4(); L.forEach(([x, z], i) => q.setMatrixAt(i, m.makeTranslation(x, 0, z))); q.name = "the shade the palms' pots stand in"; q.position.y = y; q.renderOrder = 1; q.frustumCulled = false; owned.push(q); parent.add(q); }
+    if (have(WK.plant)) potShades(gLin, 0.0045, [[LOB.x - 1.75, LB.z1 - 0.7], [LOB.x + 1.75, LB.z1 - 0.7], [LOB.x - 1.45, LB.z0 + 0.7], [LOB.x + 1.45, LB.z0 + 0.7]]);
     /* the warm downlights' pools on the stone */
     for (const [px, pz] of [[LOB.x - 3, LOB.z - 6], [LOB.x + 3, LOB.z - 6], [LOB.x - 3, LOB.z - 1.5], [LOB.x + 3, LOB.z - 1.5], [LOB.x, LOB.z - 4]]) {
       pool(px, 0.006, pz, 2.6, 2.6, 0xffe2b8, 0.22, { parent: gLin, look: 'lobby' }); }
@@ -3581,7 +3590,7 @@
       solidXZ(Math.min(xa, xb), zf - 0.1, Math.max(xa, xb), zf, 1.2); }      // (its stone, its pilasters, the function room's window: hotelFoot)
     pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.07, { parent: gL, look: 'street' });      // (the coffee shop is shut: cafeNight, b_worldh_hotel.js)
     /* THE FRONT'S OWN SHINE, for whoever looks out through it (25 Dec 2026): a pane gives back the lobby behind the lens, the lit cove round its ceiling, the lamps in it, the walls' sconces over the dark boards, by how much glass gives back at that angle; and its cut edge is green. Light added and nothing else, so it needs no order among what is seen through it; from outside there is none of it */
-    const FGLASS = { u: { uR: { value: new THREE.Vector4(LOB.x, LB.z0, (LB.x1 - LB.x0) / 2, LB.h) }, uK: { value: new THREE.Vector2(0.10, 0.30) } }, m: null };
+    const FGLASS = { u: { uR: { value: new THREE.Vector4(LOB.x, LB.z0, (LB.x1 - LB.x0) / 2, LB.h) }, uK: { value: new THREE.Vector2(0.10, 0.10) } }, m: null };
     function glassPane(L, z) {
       if (!FGLASS.m) { FGLASS.m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: FGLASS.u,
         vertexShader: 'attribute vec2 aE; varying vec3 vW; varying vec2 vE;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vE = aE; gl_Position = projectionMatrix * viewMatrix * w; }',
@@ -3625,7 +3634,8 @@
       { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
         trolley(bx, by, bz);
         solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
-      if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
+      if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });
+      if (have(WK.plant)) potShades(gL, GY_DRIVE + 0.006, [[LOB.x - 1.75, ST.porch + 0.75], [LOB.x + 1.75, ST.porch + 0.75]]); }
     /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
     if (have('w55foodcart')) for (const [px, ry, i] of [[19.6, Math.PI, 0], [-20.4, Math.PI + 0.12, 1]]) place('streetCart' + i, 'w55foodcart', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.05, ry, { parent: gL, h: 1.85 });
     /* (R72, 22 Dec 2026: the street outside the taxi alive) ALONG THE TAXI'S WAY: noodle carts still open under a bulb, a tin table and plastic stools by each, motorbikes
@@ -4418,7 +4428,7 @@
        Worn by the two endings alone (c_yfilm.js: WORLD.morn, while the film's own frame asks); the vision of her asleep keeps DAY55, and at night nothing here is read. `on: 0` gives the old morning back whole.
        pane: how much of the night's dark film is left in the glass one looks out through (0.28 of it by night: whatever stands behind it could come no nearer to white than two thirds, which was half of the dusk); self: a sign, a tube; paint: the street's paints; sun, shade: what the low sun and the open shade lay on the row across the road; line: how high the sun stands on it, from, and how much it goes up and down; pave, road, soff, clad: the porch's paving, the road, the porch's ceiling and columns; warm: how much of its lamps' warmth that ceiling keeps; stone, sill, table: the lobby's floor, the window's sill, his table;
        day: the light through the glass and its colour; edge: the day along a person; hair: how much of that her hair takes; face: how much more of the place's light a person is given, so that her own face, near, stays as bright as it was; glass: the street in the floor (how strong, how soft a metre away and how much more so up and down; how far a slab lies off its neighbour; how uneven the line where the porch's ceiling takes over, in metres of its height; how much of it is lost over the metres from the doors, in a vein, where the polish is worn; how dark a joint is; the dark under a pot; what of the sun's wall, what of the shade's, what of the porch's ceiling) */
-    const MORN55 = { on: 1, pane: 0.05, self: 0.45, paint: 1.6, high: 1.0, room: 0.16, far: 6.0, sun: [2.5, 2.02, 1.4], shade: [0.68, 0.72, 0.78], line: [5.1, 2.2], pave: 2.9, road: 1.3, soff: 1.6, warm: 0.5, clad: 1.4, stone: [0.187, 0.160, 0.128], sill: 0.70, table: 0.74, day: 1.5, sky: [1.0, 1.0, 1.0], edge: 20.0, hair: 0.45, face: 1.3,
+    const MORN55 = { on: 1, pane: 0.05, self: 0.45, paint: 1.6, high: 1.0, room: 0.16, far: 6.0, sun: [2.5, 2.02, 1.4], shade: [0.68, 0.72, 0.78], line: [5.1, 2.2], pave: 2.9, road: 1.3, soff: 1.6, warm: 0.5, clad: 1.4, stone: [0.187, 0.160, 0.128], sill: 0.70, table: 0.74, day: 1.5, sky: [1.0, 1.0, 1.0], edge: 20.0, hair: 0.45, strand: [0.45, 3.4], face: 1.3,
       glass: { k: 2.2, soft: 0.03, up: 2.6, tilt: 0.014, line: 0.35, fade: 0.5, joint: 0.6, vein: 0.3, worn: 0.10, foot: 0.55, sun: [0.33, 0.27, 0.185], shade: [0.15, 0.16, 0.17], soff: [0.06, 0.052, 0.04] } };
     let mornNew = false, mornNext = '', MORNOWN = null;
     /* (25 Dec 2026, the second hunt) A film asks for it in the very picture it cuts to the morning, when the night's look is still laid: it is taken up WITH the day then (`mornNext`, the film that asked), not a picture after it. The first picture of ending C's morning, and of ending D's, stood in the
@@ -4436,7 +4446,7 @@
       if (!MORNOWN) { const K = hvKit.v || {}; MORNOWN = [[mPave, 'pave'], [mAsphalt, 'road'], [K.soff, 'soff'], [K.clad, 'clad'], [mStone, 'stone'], [mStonePale, 'sill'], [mTableTop, 'table']].filter(([m]) => m).map(([m, k]) => { const q = NIGHTLIT.find(q => q.m === m); return { m, k, c: q ? q.c : m.color.clone() }; }); MORNOWN.pane = mGlass.opacity; }      // (what has a share of its own in the endings' morning, each with the night's colour it goes back to)
       if (hvKit.v && hvKit.v.soff) hvKit.v.soff.emissiveIntensity = mornNew ? M.warm : 1;
       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) { const w = M[q.k]; if (Array.isArray(w)) { q.m.color.r *= w[0]; q.m.color.g *= w[1]; q.m.color.b *= w[2]; } else q.m.color.multiplyScalar(w); } }
-      mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; mFrost.emissiveIntensity = mornNew ? 0.6 : 0.05; FGLASS.u.uK.value.set(mornNew ? 0.16 : 0.10, mornNew ? 0.8 : 0.30); if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, g.tilt); u.uK.value.set(g.up, g.fade, g.joint, g.vein); u.uK2.value.set(g.line, g.worn, g.foot, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
+      mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; mFrost.emissiveIntensity = mornNew ? 0.6 : 0.05; FGLASS.u.uK.value.set(mornNew ? 0.16 : 0.10, mornNew ? 0.2 : 0.10); if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, g.tilt); u.uK.value.set(g.up, g.fade, g.joint, g.vein); u.uK2.value.set(g.line, g.worn, g.foot, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
       for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
       nearDay(on); ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
     }
