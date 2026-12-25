@@ -2365,8 +2365,8 @@
       } else if (k === 'C') {
         /* by the armchairs, the desk a long way off with its one lamp */
         /* (the two of them whole, past the end of the sofas: from beside them she stood behind the back of one) */
-        creeps(T.lobby, T.ch55c4 + 3.0, 'lobC', [LX - 1.5, 1.34, LZ - 8.0], [LX + 3.62, 1.06, LZ - 1.62], [50, 38], [LX - 1.3, 1.34, LZ - 7.6], [LX + 3.62, 1.07, LZ - 1.62], [49, 37]);
-        const HERL1 = [LX + 3.68, 1.55, LZ - 2.42], HIML1 = [LX + 4.45, 1.52, LZ - 2.10]; /* (from one side of the line between them, the lobby's: hers was from across it, and both of them looked to the left) */ sees(T.ch55c4 + 3.0, T.zv55c5 - 0.15, 'her', 'cheryl', HERL1, [0.21, 0.31], null, { side: [-0.16, -0.12] });
+        creeps(T.lobby, T.ch55c4 + 3.1, 'lobC', [LX - 1.5, 1.34, LZ - 8.0], [LX + 3.62, 1.06, LZ - 1.62], [50, 38], [LX - 1.3, 1.34, LZ - 7.6], [LX + 3.62, 1.07, LZ - 1.62], [49, 37]);
+        const HERL1 = [LX + 3.68, 1.55, LZ - 2.42], HIML1 = [LX + 4.45, 1.52, LZ - 2.10]; /* (from one side of the line between them, the lobby's: hers was from across it, and both of them looked to the left) */ sees(T.ch55c4 + 3.1, T.zv55c5 - 0.15, 'her', 'cheryl', HERL1, [0.21, 0.31], null, { side: [-0.16, -0.12] });
         sees(T.zv55c5 - 0.15, T.ch55c5 - 0.15, 'him', 'zavier', HIML1, [0.21, 0.31], null, { side: [null, 0.23] });
         sees(T.ch55c5 - 0.15, T.ch55c5 + 2.9, 'her', 'cheryl', HERL1, [0.25, 0.36], null, { side: [-0.14, null] }); sees(T.ch55c5 + 2.9, T.ch55c5 + 4.9, 'him', 'zavier', HIML1, [0.23, 0.34], null, { side: [null, 0.10] }); sees(T.ch55c5 + 4.9, T.zv55c4 - 0.15, 'her', 'cheryl', HERL1, [0.31, 0.44], null, { side: [0.06, null] });
         creeps(T.zv55c4 - 0.15, T.after, 'lobC', [LX - 1.4, 1.34, LZ - 7.8], [LX + 3.62, 1.07, LZ - 1.62], [49, 37], [LX - 1.7, 1.35, LZ - 8.15], [LX + 3.62, 1.08, LZ - 1.62], [49, 37]);      // (the goodbye: the same place, leaving them; she stood behind the back of a sofa to her waist)

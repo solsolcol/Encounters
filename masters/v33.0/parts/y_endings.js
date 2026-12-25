@@ -75,7 +75,7 @@
                                           ['@lobby'], [1.0], ['ck55b1', 0.35]],
               X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
-    else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.45], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
+    else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.23], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 7.3]] : [['ch55d9', 0.4], ['ch55d8', 7.3]], link,
               [['@out'], [6.0], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);

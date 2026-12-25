@@ -25,7 +25,7 @@ GLIDE = {'AW': 'UW', 'AY': 'IY', 'EY': 'IY', 'OW': 'UW', 'OY': 'IY'}      # a vo
 SHUT, TEETH = {'P', 'B', 'M'}, {'F', 'V'}
 JAW, WIDEST = 0.27, 1.0                                                      # the jaw on the widest vowel (of the shape's own full travel, a yawn): 9 to 10 mm between the lips, what an ordinary talker opens on "ah"
 def wav(k):
-    f = next((q for q in (f"{os.environ.get('WHOLE') or '-'}/{k}.mp3", f'{REPO}/assets/audio-opus/{k}.ogg', f'{REPO}/assets/audio/{k}.mp3') if os.path.exists(q)), None)      # (WHOLE: takes as they were before a cut, act/make.sh)
+    f = next((q for q in (f'{REPO}/assets/audio-opus/{k}.ogg', f'{REPO}/assets/audio/{k}.mp3') if os.path.exists(q)), None)
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float) if f else None
 def loud(x):                                                                 # how loud the VOICE is, 120 a second, in decibels under the line's own loud syllables (90 Hz to 1 kHz, where a voice is and a breath is not)
     b, a = butter(2, [90 / 8000, 1000 / 8000], 'band'); y = filtfilt(b, a, x) ** 2; n = len(x) * HZ // 16000; i = (np.arange(n) * 16000 // HZ).astype(int); c = np.concatenate([[0], np.cumsum(y)]); w = 200

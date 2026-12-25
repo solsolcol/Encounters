@@ -1045,7 +1045,7 @@ Listening: Cheryl, relieved, clearly, from "exactly"; lets go on "asked"; chin t
 # ch55c4 | Cheryl | emptied out; the lights are on and she wants to stay in them
 Feels: tired, strongly; near tears, a little.
 Looks: at the chairs; at the lift from "back"; at him from "bright".
-On "sit": pleads, a little.
+On "stay": pleads, a little.
 On "while": lifts her brows.
 On "don't": shakes her head.
 On "any": bows her brows.

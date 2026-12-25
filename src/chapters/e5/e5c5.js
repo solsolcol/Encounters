@@ -169,7 +169,7 @@
     'ch55m4': 5.47, 'ch55a1': 3.98, 'ch55a2': 5.64, 'ch55a9': 4.89, 'ch55a3': 6.01, 'ch55a4': 2.73, 'ch55a10': 4.3,
     'ch55a11': 4.4, 'ch55a5': 6.31, 'ch55a6': 3.66, 'ch55a7': 4.08, 'ch55b1': 2.82, 'ch55b2': 5, 'ch55b3': 4,
     'ch55b4': 7.05, 'ch55b5': 2.89, 'ch55b7': 5.66, 'ch55b6': 8.77, 'ch55c1': 5.43, 'ch55c2': 3.28, 'ch55c3': 10.97,
-    'ch55c4': 6.56, 'ch55c5': 6.33, 'ch55d1': 4.75, 'ch55d2': 3.51, 'ch55d9': 3.35, 'ch55d8': 4.57, 'ch55d3': 5.5,
+    'ch55c4': 6.78, 'ch55c5': 6.33, 'ch55d1': 4.75, 'ch55d2': 3.51, 'ch55d9': 3.35, 'ch55d8': 4.57, 'ch55d3': 5.5,
     'ch55d4': 2.39, 'ch55d10': 6.8, 'ch55d5': 3.61, 'ch55d6': 6.48,
     /* the night clerk */
     'ck55o1': 3.21, 'ck55o3': 2.09, 'ck55o2': 2.73, 'ck55a1': 5.76, 'ck55a2': 3.45, 'ck55b1': 5.86, 'ck55b2': 3.34,
@@ -296,7 +296,7 @@
     'ch55c2': ['ch', 'endC', "Zavier! Zavier, wake up! Wake up!"],
     'ch55c3': ['ch', 'endC', "You told me to shake you. You were talking and talking, and your eyes were open, but you weren't looking at anything. I'm sorry. Did I do it wrong?"],
     'zv55c2': ['zv', 'endC', "No, you did exactly what I asked you to do."],
-    'ch55c4': ['ch', 'endC', "Can we just sit down here for a while? I don't want to go back up to any room until it's bright."],
+    'ch55c4': ['ch', 'endC', "Can we just stay down here for a while? I don't want to go back up to any room until it's bright."],
     'zv55c5': ['zv', 'endC', "Of course. We'll stay down here until morning."],
     'ch55c5': ['ch', 'endC', "You know, it sounded like two people in there. One would talk, and then the other one would answer."],
     'zv55c4': ['zv', 'endC', "That's how it felt to me too."],
@@ -14501,8 +14501,8 @@
       } else if (k === 'C') {
         /* by the armchairs, the desk a long way off with its one lamp */
         /* (the two of them whole, past the end of the sofas: from beside them she stood behind the back of one) */
-        creeps(T.lobby, T.ch55c4 + 3.0, 'lobC', [LX - 1.5, 1.34, LZ - 8.0], [LX + 3.62, 1.06, LZ - 1.62], [50, 38], [LX - 1.3, 1.34, LZ - 7.6], [LX + 3.62, 1.07, LZ - 1.62], [49, 37]);
-        const HERL1 = [LX + 3.68, 1.55, LZ - 2.42], HIML1 = [LX + 4.45, 1.52, LZ - 2.10]; /* (from one side of the line between them, the lobby's: hers was from across it, and both of them looked to the left) */ sees(T.ch55c4 + 3.0, T.zv55c5 - 0.15, 'her', 'cheryl', HERL1, [0.21, 0.31], null, { side: [-0.16, -0.12] });
+        creeps(T.lobby, T.ch55c4 + 3.1, 'lobC', [LX - 1.5, 1.34, LZ - 8.0], [LX + 3.62, 1.06, LZ - 1.62], [50, 38], [LX - 1.3, 1.34, LZ - 7.6], [LX + 3.62, 1.07, LZ - 1.62], [49, 37]);
+        const HERL1 = [LX + 3.68, 1.55, LZ - 2.42], HIML1 = [LX + 4.45, 1.52, LZ - 2.10]; /* (from one side of the line between them, the lobby's: hers was from across it, and both of them looked to the left) */ sees(T.ch55c4 + 3.1, T.zv55c5 - 0.15, 'her', 'cheryl', HERL1, [0.21, 0.31], null, { side: [-0.16, -0.12] });
         sees(T.zv55c5 - 0.15, T.ch55c5 - 0.15, 'him', 'zavier', HIML1, [0.21, 0.31], null, { side: [null, 0.23] });
         sees(T.ch55c5 - 0.15, T.ch55c5 + 2.9, 'her', 'cheryl', HERL1, [0.25, 0.36], null, { side: [-0.14, null] }); sees(T.ch55c5 + 2.9, T.ch55c5 + 4.9, 'him', 'zavier', HIML1, [0.23, 0.34], null, { side: [null, 0.10] }); sees(T.ch55c5 + 4.9, T.zv55c4 - 0.15, 'her', 'cheryl', HERL1, [0.31, 0.44], null, { side: [0.06, null] });
         creeps(T.zv55c4 - 0.15, T.after, 'lobC', [LX - 1.4, 1.34, LZ - 7.8], [LX + 3.62, 1.07, LZ - 1.62], [49, 37], [LX - 1.7, 1.35, LZ - 8.15], [LX + 3.62, 1.08, LZ - 1.62], [49, 37]);      // (the goodbye: the same place, leaving them; she stood behind the back of a sofa to her waist)
@@ -15482,7 +15482,7 @@
                                           ['@lobby'], [1.0], ['ck55b1', 0.35]],
               X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
-    else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.45], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
+    else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.23], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 7.3]] : [['ch55d9', 0.4], ['ch55d8', 7.3]], link,
               [['@out'], [6.0], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);

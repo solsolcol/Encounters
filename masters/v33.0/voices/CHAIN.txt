@@ -65,7 +65,7 @@ zv55c1    zv take c  the tighter read               voice 0.10-3.18 s of 3.20, 2
 ch55c2    ch take d  the tighter read               voice 0.12-3.08 s of 3.36, 2.03 words a second  (e 3.06 s)  -> 3.28 s  [cast, RMS -16]
 ch55c3    ch take d  the tighter read               voice 0.08-10.74 s of 10.96, 2.72 words a second  (c 10.80 s)  -> 10.97 s  [cast, RMS -16]
 zv55c2    zv take e  c, its last word let go        voice 0.02-2.92 s of 2.93, 3.45 words a second  (c 2.68 s (cut on a word), d 2.36 s (cut on a word))  -> 2.94 s  [him]
-ch55c4    ch take e  the tighter read               voice 0.08-6.42 s of 6.64, 3.47 words a second  (c 6.36 s)  -> 6.56 s  [cast, RMS -16]
+ch55c4    ch take f  the tighter read               voice 0.10-6.60 s of 6.88, 3.38 words a second  (g 6.78 s, h 6.54 s)  -> 6.78 s  [cast, RMS -16]
 zv55c3    zv take a  equal by every measure: the first voice 0.10-7.48 s of 7.52, 3.12 words a second  (b 7.38 s)  -> 7.53 s  [him]
 ch55d1    ch take d  the tighter read               voice 0.16-4.64 s of 4.80, 2.23 words a second  (c 4.52 s)  -> 4.75 s  [cast, RMS -16]
 zv55d1    zv take d  the tighter read               voice 0.08-6.30 s of 6.32, 2.73 words a second  (c 7.76 s)  -> 6.33 s  [him]

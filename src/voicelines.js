@@ -4265,7 +4265,7 @@
     { id: "zv55c2", who: "jamesAdult", ch: "e5c5", where: "ending C (the plan's draft)",
       text: "[gentle] No, you did exactly what I asked you to do.", secs: 2.94 },
     { id: "ch55c4", who: "cheryl55", ch: "e5c5", where: "C: the lobby, after",
-      text: "[tired] Can we just sit down here for a while? I don't want to go back up to any room until it's bright.", secs: 6.56 },
+      text: "[tired] Can we just stay down here for a while? I don't want to go back up to any room until it's bright.", secs: 6.78 },
     { id: "zv55c5", who: "jamesAdult", ch: "e5c5", where: "C: the lobby, after",
       text: "[gentle] Of course. We'll stay down here until morning.", secs: 3.29 },
     { id: "ch55c5", who: "cheryl55", ch: "e5c5", where: "ending C: in the lobby, sitting up (R55 to R57: what happens that night, no history made up)",

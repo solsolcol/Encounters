@@ -11,7 +11,7 @@
 #   every take           its last 0.12 s faded (0.03 s where the voice runs into its last 0.15 s: R106); a silent tail
 #                        longer than 0.45 s cut at the voice's end + 0.3 s; a lead longer than 0.3 s cut 0.15 s before
 #   A TAKE CUT           (cuts.json; 25 Dec 2026) some words of a line taken out of its own take where the breath is quiet on both sides, before anything else is done to it: whole thirtieths of a second, so that its lips and the
-#                        performer under it are cut by the very same (masters/v34.0/faces/cutlines.py)
+#                        performer under it are cut by the very same (masters/v34.0/faces/since.py)
 #   THE PHONE'S COPY     (phone.json: the barrier and the four endings' calls, plan 9.7 and 9.8) the prepped take through
 #                        a phone's band, 300 to 3400 Hz (two second-order passes each side, so it falls off steeply), a
 #                        little compression (3:1 over -24 dB, 5 ms / 120 ms) and the same RMS as its own take; written
