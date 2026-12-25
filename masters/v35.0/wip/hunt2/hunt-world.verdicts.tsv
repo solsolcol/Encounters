@@ -59,7 +59,7 @@
 192	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 193	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 194	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
-195	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+195	FAULT	WORLD.morn() is asked in the picture that cuts to the morning, before the day is laid, and did nothing until the next: the first picture of ending C's and of D's morning in the other day's light (the stone table 25 levels brighter); mends/195.diff
 196	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 197	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 198	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back

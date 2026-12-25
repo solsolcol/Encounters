@@ -1,0 +1,23 @@
+{
+ "key": "e5c2",
+ "out": "src/chapters/e5/e5c2.js",
+ "old": "masters/v30.0/assemble.py",
+ "ahead": {
+  "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+  "file": "c5d2cd493fd57f4087e6aea11209adcaaf6331db",
+  "made": "2641ac183b2847160f092516fec921cc758c85c1"
+ },
+ "script": {
+  "file": "script/lines.json",
+  "by": "masters/v30.0/assemble.py",
+  "from": "masters/v30.0/script/lines.json",
+  "tables": [
+   "SECS",
+   "LINES",
+   "SAID",
+   "CHANTS",
+   "VOICED",
+   "WHO"
+  ]
+ }
+}

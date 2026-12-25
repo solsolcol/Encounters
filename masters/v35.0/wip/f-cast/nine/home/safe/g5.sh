@@ -1,0 +1,2 @@
+# g5.sh <name> <old|new> <who...>   (env CH, ST, FOV, MOUTH, DESK pass through)
+source /root/env.sh; GD=${GD:-game}; cd /root/fcast/$GD; export POOL=0; NM=$1; KIND=$2; shift 2; [ $KIND = old ] && export ENC_DIST=/root/dist || export ENC_DIST=/root/fcast/$GD/dist; mkdir -p /root/fcast/g54/$NM; timeout 2600 node tools/gpu/heads.mjs /root/fcast/g54/$NM $KIND $* > /root/fcast/g54/$NM-$KIND.log 2>&1; echo "EXIT $?" >> /root/fcast/g54/$NM-$KIND.log

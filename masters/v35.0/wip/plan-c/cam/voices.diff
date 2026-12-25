@@ -1,0 +1,131 @@
+diff --git a/masters/up/e2c1/parts/sounds.js b/masters/up/e2c1/parts/sounds.js
+index c52b0b9..fa7d12a 100644
+--- a/masters/up/e2c1/parts/sounds.js
++++ b/masters/up/e2c1/parts/sounds.js
+@@ -12,7 +12,7 @@
+                     than off a gap typed in by hand (see `runCount`). */
+                  e1count: 5.25, e1extra: 9.8, e1rope: 6.53, n1rope: 5.72, n1ghost: 3.16,
+                  n1one: 0.99, c1two: 0.47, c1three: 0.55, c1four: 0.55, c1five: 0.52,
+-                 c1six: 0.68, c1seven: 0.55, c1eight: 0.65, c1nine: 0.63, c1ten: 2.17,
++                 c1six: 0.68, c1seven: 0.55, c1eight: 0.65, c1nine: 0.63, c1ten: 2.83,
+ 
+                  b1day: 3.08, b1sleep: 2.19, k1board: 3.0, k1three: 4.05 };
+ 
+diff --git a/masters/up/e3c1/parts/play.js b/masters/up/e3c1/parts/play.js
+index 002c1ad..35de0ba 100644
+--- a/masters/up/e3c1/parts/play.js
++++ b/masters/up/e3c1/parts/play.js
+@@ -835,7 +835,7 @@
+       const x = yaw.position.x, z = yaw.position.z;
+       // the auntie greets him the first time he comes near
+       if (phase === 'stall' && !heard.has('hi') && Math.hypot(x - STALL.x, z - STALL.z) < 6.0) {
+-        heard.add('hi'); talk(auntie, SECS.au1hi); queueLine('au1hi');
++        heard.add('hi'); queueLine('au1hi', () => talk(auntie, SECS.au1hi));      // (v35.0: she talks as the line begins, now that it may wait for his)
+       }
+       // and calls after him if he walks into the sala in his shoes
+       if (pIdx(phase) <= 1 && inSala(x, z) && !heard.has('shoes')) {
+@@ -954,7 +954,15 @@
+       const now = performance.now() / 1000;
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) {
++        booted = true;
++        /* (v35.0) the engine says this chapter's own first line ('z1arrive': "Five in the morning, and the temple was already awake.") about two seconds into play, outside the chapter's window for lines: the auntie, who stands within his reach as he comes in, began her greeting 1.3 s before he had
++           finished (v5.30: one voice at a time; found by the examiner, 25 Dec 2026). The window is booked for it, as the next chapter has done since v18.5; and, as there, only a run that begins in the courtyard says it: taken up again in the master's room it was not five in the morning any more */
++        const p0 = kit ? kit.getPhase() : null, fresh = !p0 || String(p0).split(':')[0] === PHASES[0];
++        DATA.voiceLine = fresh ? 'z1arrive' : null;
++        if (fresh) speak.until = Math.max(speak.until, dayClock.t + 2.2 + SECS.z1arrive + 0.3);
++        applyPhase(p0);
++      }
+       runTodo(); runSpeak(); runQueue();
+       watchTick(); kneelTick(); blessTick(); turnTick(wdt); workTick(wdt);
+     }
+@@ -1048,6 +1056,7 @@
+       yantPick = null;
+       if (kit) for (const y of YANTS) if (kit.has(y)) kit.take(y);
+       booted = false; dayClock.t = 0; lastWall = 0;
++      DATA.voiceLine = 'z1arrive';   // (v35.0) the boot decides again whether it is said
+       pigeonReset(); bellNext = 2;                     // v16.4: the flock back on the paving
+       seated = null; kneel = null; turning = null; otherLeaving = null; workOn = true; strikeAt = 0; burst = 0; warmK = 0;
+       blessing = null; entering = null; helperLook = false; monkArmK = 0; monkArmFlick = 0;
+@@ -1109,6 +1118,7 @@
+     }
+     function dispose() {
+       alive = false;
++      DATA.voiceLine = 'z1arrive';   // (v35.0) DATA outlives the build
+       if (treeStand) treeStand.userData.disposeTrees?.();   // BEFORE the sweep: the kit's maps are shared (v6.15)
+       if (ordTrees) ordTrees.userData.disposeTrees?.();
+       camera.remove(handTray);
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index d4e77eb..cb7fef5 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -202,7 +202,7 @@
+                     than off a gap typed in by hand (see `runCount`). */
+                  e1count: 5.25, e1extra: 9.8, e1rope: 6.53, n1rope: 5.72, n1ghost: 3.16,
+                  n1one: 0.99, c1two: 0.47, c1three: 0.55, c1four: 0.55, c1five: 0.52,
+-                 c1six: 0.68, c1seven: 0.55, c1eight: 0.65, c1nine: 0.63, c1ten: 2.17,
++                 c1six: 0.68, c1seven: 0.55, c1eight: 0.65, c1nine: 0.63, c1ten: 2.83,
+ 
+                  b1day: 3.08, b1sleep: 2.19, k1board: 3.0, k1three: 4.05 };
+ 
+diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
+index a3c9962..2856127 100644
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -3825,7 +3825,7 @@
+       const x = yaw.position.x, z = yaw.position.z;
+       // the auntie greets him the first time he comes near
+       if (phase === 'stall' && !heard.has('hi') && Math.hypot(x - STALL.x, z - STALL.z) < 6.0) {
+-        heard.add('hi'); talk(auntie, SECS.au1hi); queueLine('au1hi');
++        heard.add('hi'); queueLine('au1hi', () => talk(auntie, SECS.au1hi));      // (v35.0: she talks as the line begins, now that it may wait for his)
+       }
+       // and calls after him if he walks into the sala in his shoes
+       if (pIdx(phase) <= 1 && inSala(x, z) && !heard.has('shoes')) {
+@@ -3944,7 +3944,15 @@
+       const now = performance.now() / 1000;
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) {
++        booted = true;
++        /* (v35.0) the engine says this chapter's own first line ('z1arrive': "Five in the morning, and the temple was already awake.") about two seconds into play, outside the chapter's window for lines: the auntie, who stands within his reach as he comes in, began her greeting 1.3 s before he had
++           finished (v5.30: one voice at a time; found by the examiner, 25 Dec 2026). The window is booked for it, as the next chapter has done since v18.5; and, as there, only a run that begins in the courtyard says it: taken up again in the master's room it was not five in the morning any more */
++        const p0 = kit ? kit.getPhase() : null, fresh = !p0 || String(p0).split(':')[0] === PHASES[0];
++        DATA.voiceLine = fresh ? 'z1arrive' : null;
++        if (fresh) speak.until = Math.max(speak.until, dayClock.t + 2.2 + SECS.z1arrive + 0.3);
++        applyPhase(p0);
++      }
+       runTodo(); runSpeak(); runQueue();
+       watchTick(); kneelTick(); blessTick(); turnTick(wdt); workTick(wdt);
+     }
+@@ -4038,6 +4046,7 @@
+       yantPick = null;
+       if (kit) for (const y of YANTS) if (kit.has(y)) kit.take(y);
+       booted = false; dayClock.t = 0; lastWall = 0;
++      DATA.voiceLine = 'z1arrive';   // (v35.0) the boot decides again whether it is said
+       pigeonReset(); bellNext = 2;                     // v16.4: the flock back on the paving
+       seated = null; kneel = null; turning = null; otherLeaving = null; workOn = true; strikeAt = 0; burst = 0; warmK = 0;
+       blessing = null; entering = null; helperLook = false; monkArmK = 0; monkArmFlick = 0;
+@@ -4099,6 +4108,7 @@
+     }
+     function dispose() {
+       alive = false;
++      DATA.voiceLine = 'z1arrive';   // (v35.0) DATA outlives the build
+       if (treeStand) treeStand.userData.disposeTrees?.();   // BEFORE the sweep: the kit's maps are shared (v6.15)
+       if (ordTrees) ordTrees.userData.disposeTrees?.();
+       camera.remove(handTray);
+diff --git a/src/voicelines.js b/src/voicelines.js
+index 791a06d..105d076 100644
+--- a/src/voicelines.js
++++ b/src/voicelines.js
+@@ -638,7 +638,7 @@
+     { id: "c1eight", who: "buddy", ch: "e2c1", where: "The count-off", text: "Eight!", secs: 0.65 },
+     { id: "c1nine", who: "bunkmate", ch: "e2c1", where: "The count-off: the last man in the section", text: "Nine!", secs: 0.63 },
+     { id: "c1ten", who: "ghost", ch: "e2c1", where: "The count-off: the number nobody called",
+-      text: "Ten.", secs: 2.17 },
++      text: "Ten.", secs: 2.83 },
+     { id: "e1extra", who: "encik", ch: "e2c1", where: "The headcount comes out one too many",
+       text: "Ten? Who say ten? I only got nine recruits in this section. Nine! ...Never mind. Go back to your bunk. I want standby bed. Now!", secs: 9.8 },
+     { id: "e1rope", who: "encik", ch: "e2c1", where: "The standby bed passed: one item too many",

@@ -1,0 +1,9 @@
+# L-TOOLS (second helper since 05:00 UTC, 25 Dec 2026; the first was aed5c69d18b103f08)
+05:00 Both desks came home from the second machine: 25044738-LIFT (e5c4: RED, ways in only) and 25044747-LIFT (e5c3: RED, inventory 11, net 400, ways in). Their words: /root/farm/out/<id>/01/lift/<key>/words on 97b6a02f.
+05:08 WHY RED. ways in, grade.cur 0.417 -> 1: the test sought the opening before one frame of it was drawn (the film's look is laid at once only while the film is dark and under 0.5 s old): the TEST's own; people.seg: a count of cuts; share: a rounding; the burner's lamp: today's own in 24 chapters (task 418; e5c4: seen in none of 59 moments, H-OWED's 25023424).
+      inventory e5c3: 11 joined batches known only by their number of points: PLAN-B turned the lift's buttons round, nothing gone (their space is as full). net e5c3: PLAN-B's rows for the net are not in its piece (mend/lists/e5c3).
+05:10 PLAN-C asks motion x2, net, guard, chaptertest, namescan of the thirteen itself (25050457-PLANC): the desk asks only what it does not: merge gate, ways in, faces, words.
+NEXT: lift.py for several chapters at once (ch1,ch2,...); waystest.mjs and inventory.mjs mended; e5c4 and e5c3 again; the thirteen.
+05:12 now/a, now/b = the tip's files and mine; cut.sh makes pa/whole.diff (what MAIN lays: the desk, WORKFLOW row, waystest, inventory + the earlier 8-cuts in one) and w/pieces/0-desk-tools.diff. LIFT_REPO=/home/user/Encounters python3 -I now/b/tools/lift.py <keys> <pieces> --on card2
+05:08 asked 25050804-LIFT: the thirteen (all13.diff of 05:04), only merge gate, ways in, faces, words, chaptertest, askscan. 05:13 asked 25051330-LTOOLSlamp: e5c4 desk, e5c3 phone + desk (is chapter 1's lamp seen). 05:15 asked e5c4 with move.11, camera, continue, own-lamps: w/lift/e5c4-11.txt
+     e5c3 waits for PLAN-B's final piece (its rows for the net).

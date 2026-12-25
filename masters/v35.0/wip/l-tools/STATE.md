@@ -7,3 +7,4 @@ NEXT: lift.py for several chapters at once (ch1,ch2,...); waystest.mjs and inven
 05:12 now/a, now/b = the tip's files and mine; cut.sh makes pa/whole.diff (what MAIN lays: the desk, WORKFLOW row, waystest, inventory + the earlier 8-cuts in one) and w/pieces/0-desk-tools.diff. LIFT_REPO=/home/user/Encounters python3 -I now/b/tools/lift.py <keys> <pieces> --on card2
 05:08 asked 25050804-LIFT: the thirteen (all13.diff of 05:04), only merge gate, ways in, faces, words, chaptertest, askscan. 05:13 asked 25051330-LTOOLSlamp: e5c4 desk, e5c3 phone + desk (is chapter 1's lamp seen). 05:15 asked e5c4 with move.11, camera, continue, own-lamps: w/lift/e5c4-11.txt
      e5c3 waits for PLAN-B's final piece (its rows for the net).
+05:21 THE THIRTEEN on the desk (25050804-LIFT, all13.diff of 05:04): built, MERGE GATE nothing lost, chaptertest none, faces PASSED, askscan 0 in all; words and ways in still at work. e5c4 (25051430-LIFT) begun

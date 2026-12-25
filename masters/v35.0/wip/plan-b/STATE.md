@@ -4,3 +4,7 @@ SUMS now: e4c1 6795399a7439 · e4c3 c4a28bb19078 · e4c4 aac73dca0228 (his steps
 DONE: e5c3's gold looked at full size (halo over face and shoulders, the shirt no longer burnt): right.
 RUNNING on the second card, /root/plan-b (one.sh a chapter: motion both screens, net, seen; words in out/, a line each in out/ALL.txt; pic.sh the glass at three strengths, shots/e5c1): begun 05:08.
 NEXT: read them; choose the glass's strength; net rows <key>-n.json; known lists; final/ folder in PLAN-C's form; all7.diff; README; report.
+05:21 UTC: my first run on the second card (28 checks at once, 8 pages each) died at 05:17; now three lanes, one thing after another: /root/plan-b/laneA.sh (motion of the four chapters of episode 4), laneB.sh (net of e5c3 with my new rows, net of e4c3, seen of all), laneC.sh (the glass's last two pictures); words in /root/plan-b/out/ALL.txt.
+DONE ON 234's BUILD: motion e5c3, e5c1, e5c2 0 new on both screens. Net THE SAME with my rows: e5c1 (267 allowed), e4c4 (40), e4c5 (119), e4c1 (15), e5c2 (13).
+ROWS for the net: mend/allow/rows/<key>-n.json (e5c3-2 has the nine new ones: the call buttons, the key board, the badge, the gold; seven dead rows taken out of the others).
+PACKER: mend/pack.py -> ag/plan-b/final/<key>.diff + all7.diff (needs mend/known/<key>/baseline*.json for e4c1, e4c3, e4c4, e4c5: `--rebase` with CHFILE = my file once 0 new). JUDGE'S FOLDER: mend/folder3.py -> PAIRS3 (18 pairs; needs the glass at endC on a phone (n3) and today's endC on a desktop).

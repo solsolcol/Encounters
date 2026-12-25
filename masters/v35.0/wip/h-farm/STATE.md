@@ -1,3 +1,9 @@
+# H-FARM (the new one, after the restart of 25 Dec 04:52) : state, newest first
+05:26 PART 1, the second card's crowd (MAIN's orders of 05:12 and 05:18): written in $S/ag/h-farm/crowd/ : a/ as it was, b/ as it shall be, crowd.patch over the tip (card.py: clear() a job takes everybody with it; strays() twice a minute; crowded() nothing new while FULL; seat.sh and plainpage.mjs wait while full; sweep.py; the line in docs/FARM.md). NOW: tried on the machine (/root/hf/new, /root/hf/try). Then newcard, then the diff to MAIN.
+     my sampler there: /root/hf/pulse.py (writes pulse.txt; to be stopped by its own pid)
+PART 2, the hunt: all 197 changes and 184 185 206 242 READ; the verdicts stand in my summary and are being written into $S/hunt2/hunt-flow.verdicts.tsv; mends/276.diff made and proved; 328 to be made (the case jumps 66 cm at 80.20 s of the opening)
+     my two pages of plain Node here: hunt/desk, hunt/phone (touch in/stop to end them)
+-----
 # H-FARM, state (24 Dec 2026, 22:xx UTC). Agent id af9badfcd43e40446. Commits only tools/farm, .github/workflows/farm.yml, docs/FARM.md; the rest as patches for DESK B (a558032d4fd35e974)
 NOW (MAIN's ask of 21:57): GitHub's machines FILM. film/filmpart.mjs (from H-BASE's recany.mjs: FROM/TO/EVERY/PART/BLIND) goes there with --with. Numbers to MAIN in five lines, then `farm.py film`.
 DONE: farm on GitHub; a build's suite and the build itself by themselves; 8 machines a suite; drop; busy; card.py on the second machine (held for H-BASE's films: /root/farm/hold, lanes 4; /tmp/enc-farm/card2.json "held"); Mesa's driver on GitHub's machines (2x SwiftShader).

@@ -1,0 +1,11 @@
+diff --git a/masters/v34.0/faces/act/shipdraw.py b/masters/v34.0/faces/act/shipdraw.py
+--- a/masters/v34.0/faces/act/shipdraw.py
++++ b/masters/v34.0/faces/act/shipdraw.py
+@@ -1,6 +1,6 @@
+ # shipdraw.py <out.jpg> <raw/new> <line>[@who][:t,t,..] ... [K HW FPS COLS YAW]: the shipped heads as the game paints them (tools/face/facelook.py: skin, lids, lashes, mouth), in the strengths the engine gave; the word under each
+ import os,sys,json,time,numpy as np; sys.path.insert(0,'/home/user/Encounters/tools/face'); sys.path.insert(0,'.'); from shipnum import rows; import facelook as FL; from PIL import Image,ImageDraw,ImageFont
+-ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',15); DUMP={w:(os.environ.get('ACT_WORK') or os.getcwd())+'/dump/'+w for w in ('cheryl','zavier','clerk')}      # (each shipped head taken apart: tools/face/facedump.mjs <head.glb> <that folder>); _L={}
++ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',15); DUMP={w:(os.environ.get('ACT_WORK') or os.getcwd())+'/dump/'+w for w in ('cheryl','zavier','clerk')}; _L={}      # (each shipped head taken apart: tools/face/facedump.mjs <head.glb> <that folder>)
+ E=lambda n,d:float(os.environ.get(n,d))
+ def look(w):
+     if w not in _L: h=FL.Look(DUMP[w]); p=h.f.pos*h.SC; _L[w]=(h,np.array([np.median(p[:,0]),p[:,1].min()+0.60*np.ptp(p[:,1]),p[:,2].max()-0.06]))

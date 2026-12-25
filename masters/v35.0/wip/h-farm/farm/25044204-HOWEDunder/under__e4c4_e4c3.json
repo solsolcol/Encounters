@@ -1,0 +1,1 @@
+{"verdict": "RED: exit 1", "secs": 338, "all": 363, "commit": "3e7cc06f", "last": "  50s NOT e4c4 kept goes on into cine\n  50s e4c4: 4 of 5 saves come back to one picture\n 338s e4c3: 15 of 15 saves come back to one picture\n 338s 1 not one picture\nerrors: [ '1 not one picture' ]", "machine": ""}

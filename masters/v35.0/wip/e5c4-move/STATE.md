@@ -97,3 +97,5 @@ My films' job halted (the chapter changes): 25015347
 11:58 (05:08 UTC) the 14 + 3 new strips of cut 11 read full size (in11/): right. NEXT: judge folder judge-e5c4-11 (3 pairs) + final diff re-checked over the tip, words to MAIN; then e4c4
 12:06 judge folder judge-e5c4-11 made (key judge-e5c4-11.key.json one up); Rose's file is now the recipe's own with today's tools/carriage.mjs (ba983316a684, 0.6 degrees of one shin from the one before; the films and official checks ran with it)
 12:14 final/ made (README, diff, bodies, steps 9 to 11). Words to MAIN next, then e4c4
+12:55 (05:18 UTC) MAIN: cut 11's three pairs 3 of 3: ACCEPTED WHOLE, he lays it. Asked: the runners' steps begun apart (tiny diff over cut 11), else on docs/V35.0-E5C4.md's list
+13:10 (05:26) s12 = the runners' steps begun apart {jason -.26, ravi -.2, mala +.05}: 0 new both frames; final/12-step.diff (chapter 30480a3005ce); official asked on card2

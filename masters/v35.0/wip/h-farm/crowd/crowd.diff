@@ -1,0 +1,234 @@
+diff -ruN a/docs/FARM.md b/docs/FARM.md
+--- a/docs/FARM.md	2026-12-25 05:23:16.136161691 +0000
++++ b/docs/FARM.md	2026-12-25 05:23:44.335478833 +0000
+@@ -75,6 +75,9 @@
+ - **ON A RENTED MACHINE A CROWD IS SLOWER THAN A QUEUE.** It is a sandbox, and it is the sandbox's kernel that a crowd wears out. Measured over 190 stretches of ten seconds on the 32-core one, the pages' and the card's real work: 4 to 7 browsers open 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 between 1.3 and 2.0. One browser's share: 0.93 of a core, 0.41, 0.13, 0.08 and less. The same chapter's walk took 200 s in the crowd and 20 s after it; `cine` 684 s and 142. So the machine itself gives out the places (`tools/gpu/seat.sh`), whoever opens the browser.
+ - **What opens no browser of the door's** (plain node: the net, the faces on their lines, every chapter's data; and the motion check, which runs in Lightpanda there, on a phone's frame as well) goes past the second machine's lanes, held by its cores alone. The other tests that draw nothing were tried in Lightpanda too (25 Dec 2026): census, motion, state, sanity, tick and the light chapters' walks pass in it, the heavy chapters' do not (a model's body not read, a page lost), so they stay with Chrome, on GitHub, 13 to 15 s each on a machine of their own.
+ - **Places at the door of the 32-core machine: SIXTEEN** (`/root/seats`; its lanes 17), since 25 Dec 2026, 02:42. Measured that night with 13 to 35 jobs waiting (cores of real work, cores of the sandbox's kernel, real work of one browser): 8 places 7.9, 5.9, 0.77; 12 places 6.8, 9.6, 0.59; 16 places 8.8, 9.9, 0.58; 24 places 6.3, 15.2, 0.27. So at sixteen the machine does the most, each job about a quarter slower than among eight, and at twenty-four everything stands in its own way. Browsers cannot fill its cores (19 of 32 at the best, half of that the kernel); what opens none can, and passes the lanes. Three doors stand one behind another: the merging desks, the finale, the older chapters.
++- **THE CARD THAT DOES NOT ANSWER IS CHOKING ON BROWSERS NOBODY OWNS: `python3 /root/enc/tools/farm/sweep.py`** (ends every browser there; a job in the middle of a page is asked again). 25 Dec 2026, 05:15: 939 processes, a page that did not open in 240 s, 80 ms for the kernel to say what one process does. Since then card.py sees to it itself: a job
++  that ends, or passes its time, takes with it everybody it began, found by their fathers and never by a name; twice a minute a browser whose opener is gone, or anything of a job that is over, is ended; and while the machine is FULL nothing new begins on it, neither a job nor a browser at the door nor a page of plain Node. Full is what the machine says itself, every
++  two seconds: more than 5 ms to read one process's line (0.3 to 2 ms is a machine at work, with eighteen pages and a hundred programs of plain Node; 6 ms at three hundred of them), or a kernel that takes more than 12 cores and over twice the pages' own work. `card.py now` says FULL; `/root/farm/feed.err` when, and why.
+ - **A still is drawn twice before it is taken.** Against one drawn eight or sixteen times 0.1 % of the pixels of a quiet picture differ by more than 8 of 255, 1 to 2 % where something moves (its trail is not quite whole). Both sides are drawn alike, so what differs between them is the change.
+ - **A page costs the same whether it draws or not** (four motion checks at once: 6 cores of work, 7 of kernel), and no setting of the browser tried changed it (its worker threads, its memory's tidying, four cores each: 109 to 119 s all of them).
+ - **GitHub lets all of us together ask 15,000 questions an hour.** At 23:34 that evening thirty waiting programs had used them up and every one of them stopped. Since then one answer serves everybody for twenty seconds, and a refusal is waited out.
+diff -ruN a/tools/farm/card.py b/tools/farm/card.py
+--- a/tools/farm/card.py	2026-12-25 05:23:16.123977448 +0000
++++ b/tools/farm/card.py	2026-12-25 05:23:44.335172712 +0000
+@@ -11,7 +11,7 @@
+    card.py busy                    how many of these jobs run, wait and have ended
+    card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
+ AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
+-import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
++import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading, ctypes
+ CARD = os.environ.get('FARM_CARD') or 'card'      # (the folder its asks lie in: card, the second machine; card1, THE FILMS' LANE ON THE FIRST: three jobs at once at the most, in its places four to six, nothing new while a build is being made or checked, no build's suite)
+ LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or (3 if CARD == 'card1' else 10)), 3.0, 7      # (NOTHING NEW WHILE SEVEN BROWSERS ARE OPEN ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026 over 190 stretches of ten seconds, the real work of all pages together: 4 to 7 browsers 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 1.3 to 2.0, the rest is the sandbox's own kernel; a walk that had taken 200 s in the crowd took 20. `echo 16 > /root/farm/browsers` to try another number)
+ F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = F / 'jobs'; URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
+@@ -51,7 +51,34 @@
+         if r.returncode or not (w / 'dist/index.html').exists(): return 'it does not build: ' + (w / '.build.txt').read_text()[-600:]
+     (w / '.ready').write_text(f'{time.time() - t:.0f}'); return ''
+ 
++def family(top):
++    """whoever descends from these, by their fathers, never by a name"""
++    F_ = {}
++    for p in os.listdir('/proc'):
++        if p.isdigit():
++            try: F_.setdefault(int(open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()[1]), []).append(int(p))
++            except (OSError, ValueError): pass
++    L, K = list(top), []
++    while L: q = F_.get(L.pop(), []); K += q; L += q
++    return K
++
++def clear(p):
++    """A JOB THAT IS OVER, OR PAST ITS TIME, TAKES WITH IT EVERYBODY IT BEGAN (25 Dec 2026, 05:15 UTC: 939 processes on the second machine, a page that did not open in 240 s). A browser stands in a group of its own, given it by the tool that opens it, and stayed behind whenever that tool was stopped.
++    Whoever loses his father comes to this process (the kernel's own rule, asked for as the job begins), so nobody gets away: its own group first, then whoever still descends from here, until there is nobody"""
++    try: os.killpg(p.pid, signal.SIGKILL)
++    except ProcessLookupError: pass
++    for _ in range(40):
++        while True:
++            try:
++                if not os.waitpid(-1, os.WNOHANG)[0]: break
++            except ChildProcessError: return
++        for q in family([os.getpid()]):
++            try: os.kill(q, signal.SIGKILL)
++            except OSError: pass
++        time.sleep(.1)
++
+ def job(id_, n):
++    ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
+     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); j = a['jobs'][n - 1]; o = F / 'out' / id_ / f'{n:02d}'; o.mkdir(parents=True, exist_ok=True); w = F / 'w' / id_; no = F / 'out' / id_ / 'NOT_RUN'; t0 = time.time()
+     with Lock(F / 'w' / (id_ + '.lock')):
+         if not (w / '.ready').exists() and not no.exists():
+@@ -68,8 +95,7 @@
+             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
+             try: x = p.wait(timeout=int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
+             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
+-            try: os.killpg(p.pid, signal.SIGKILL)      # (whatever it left behind: a browser with no father)
+-            except ProcessLookupError: pass
++            clear(p)
+           # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
+           if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
+           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
+@@ -120,27 +146,67 @@
+         (d / 'ask.json').write_text(json.dumps(a)); new.append(id_)
+     return new
+ 
+-SEEN = {}
++SEEN, PULSE, FATHERS = {}, {'ms': 0., 'user': 0., 'kernel': 0., 'bad': 0, 'good': 0, 'full': False}, {}
+ def used(was):
+-    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does)"""
+-    D = {}
++    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does); and how long the kernel takes to say it (PULSE)"""
++    D, t0, n = {}, time.time(), 0; FATHERS.clear()
+     for p in os.listdir('/proc'):
+         if p.isdigit():
+             try:
+-                r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()
++                t1 = time.perf_counter(); r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); n += 1; PULSE['sum'] = PULSE.get('sum', 0.) + time.perf_counter() - t1
+                 if r[0] == 'Z': continue
+-                D[p] = int(r[11]) + int(r[12]); k = SEEN.get(p, [0, False])
++                D[p] = (int(r[11]), int(r[12])); FATHERS[p] = (r[1], int(r[19])); k = SEEN.get(p, [0, False])
+                 if k[0] < 3: k = [k[0] + 1, '--type=gpu-process' in open(f'/proc/{p}/cmdline').read()]      # (a process just born has not yet its own words: looked at three times)
+                 SEEN[p] = k
+             except OSError: pass
+     for p in [p for p in SEEN if p not in D]: del SEEN[p]
+-    t = time.time(); return D, t, sum(c - was[0].get(p, c) for p, c in D.items()) / os.sysconf('SC_CLK_TCK') / max(.1, t - was[1]) if was else 99.0
++    t = time.time(); PULSE['ms'] = 1000 * PULSE.pop('sum', 0.) / max(1, n); hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
++    for i, w in enumerate(('user', 'kernel')): PULSE[w] = sum(c[i] - was[0].get(p, c)[i] for p, c in D.items()) / hz if was else 0.
++    return D, t, PULSE['user'] + PULSE['kernel'] if was else 99.0
++
++def crowded():
++    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, and it shows in two ways, both read every two seconds (25 Dec 2026):
++    how long it takes to say what ONE process does: 0.3 to 2 ms with eighteen pages and a hundred programs of plain Node; 6 ms at 05:16 with fifteen pages and three hundred of them, 80 ms at 05:18, when pages no longer opened; and how many cores it takes for itself: up to twice the pages' own work is a full machine, more is one that stands in its own way"""
++    P = PULSE; bad = P['ms'] > 5 or P['kernel'] > 12 and P['kernel'] > 2.2 * P['user']; good = P['ms'] < 3 and not (P['kernel'] > 10 and P['kernel'] > 1.8 * P['user']); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0
++    if P['bad'] >= 4 and not P['full']: P['full'] = True; say(f"FULL: nothing new begins (the kernel takes {P['ms']:.1f} ms to say what one process does, {P['kernel']:.1f} cores for itself beside {P['user']:.1f} of real work)")
++    elif P['good'] >= 3 and P['full']: P['full'] = False; say(f"room again ({P['ms']:.1f} ms, {P['kernel']:.1f} and {P['user']:.1f} cores)")
++    (F / 'full').touch() if P['full'] else (F / 'full').unlink(missing_ok=True); return P['full']
++
++JUDGED = {}
++def strays(now_):
++    """WHO WORKS FOR NOBODY IS ENDED, twice a minute: a browser whose opener is gone (its father is the machine's first process: nobody can ask it anything any more), and whatever a job of this farm began and outlived it (its surroundings say whose it was, FARM_OUT, and no such job is at work). By father and by what it is, never by a word in its command; twenty seconds old at the least"""
++    real = {x for x in (*(pathlib.Path(f).read_text().strip() for f in ('/root/chrome.path', '/workspace/chrome.path') if os.path.exists(f)), LEAN) if x}; hz = os.sysconf('SC_CLK_TCK'); up = float(open('/proc/uptime').read().split()[0]); K = []
++    for p, (father, born) in list(FATHERS.items()):
++        if father != '1' or up - born / hz < 20: continue
++        if (p, born) not in JUDGED:
++            try: J = 'browser' if os.readlink(f'/proc/{p}/exe') in real else ''
++            except OSError: J = ''
++            if not J:
++                try: m = re.search(r'(?:^|\0)FARM_OUT=' + str(F) + r'/out/([^/\0]+)/(\d+)', open(f'/proc/{p}/environ').read()); J = m[1] + ' ' + str(int(m[2])) if m else ''
++                except (OSError, ValueError): pass
++            JUDGED[p, born] = J
++        J = JUDGED[p, born]
++        if J == 'browser' or J and J not in now_: K.append(int(p))
++    for q in [k for k in JUDGED if k[0] not in FATHERS]: del JUDGED[q]
++    if K:
++        L = K + family(K); say(f'{len(K)} left behind by whoever began them, ended with their own ({len(L)} processes): ' + ', '.join(sorted({JUDGED.get((str(p), FATHERS[str(p)][1]), '?') for p in K}))[:200])
++        for p in L:
++            try: os.kill(p, signal.SIGKILL)
++            except OSError: pass
++
++def words_():
++    """every process's own command, those of this farm's jobs among them"""
++    for p in list(FATHERS):
++        try: c = open(f'/proc/{p}/cmdline').read()
++        except OSError: continue
++        if 'card.py' in c: yield c.replace('\0', ' ').split()
+ 
+ class Old:
+     """a job begun by the feed that stood here before this one"""
+     def __init__(s, p): s.p = p
+     def poll(s): return None if pathlib.Path('/proc/' + s.p).exists() else 0
+ def olds():
++    """the jobs begun by the feed that stood here before this one"""
+     L = []
+     for p in os.listdir('/proc'):
+         try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), (2 if named(*c[c.index('job') + 1:][:2]).startswith('motion check') else 1) if light(*c[c.index('job') + 1:][:2]) else 0, lengthy(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
+@@ -165,9 +231,14 @@
+     return named(id_, i) in SLOW
+ 
+ def lanes():
+-    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
++    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t); looked = 0
+     while True:
+-        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_}')
++        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); full_ = crowded(); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.1f} {"full" if full_ else "open"}')
++        if t - looked > 30:
++            looked = t
++            try: strays({' '.join((c[c.index('job') + 1], str(int(c[c.index('job') + 2])))) for c in words_() if 'job' in c and len(c) > c.index('job') + 2 and any(x.endswith('card.py') for x in c)})
++            except Exception as e: say('strays:', e)
++        if full_: continue
+         on = pathlib.Path('/root/release.on')
+         if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
+         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
+@@ -252,7 +323,7 @@
+     for p in sorted(JOBS.iterdir(), key=lambda p: (F / 'asks' / p.name.split('_')[1] / 'ask.json').stat().st_mtime): _, i, x = p.name.split('_'); A = json.loads((F / 'asks' / i / 'ask.json').read_text()); J.append((A.get('by') or '?', A['jobs'][int(x) - 1]['name'], (time.time() - (F / 'asks' / i / 'ask.json').stat().st_mtime) / 60))
+     who = {}; [who.__setitem__(j[0], who.get(j[0], 0) + 1) for j in J]; q = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip(); done = sum(json.loads(v.read_text()).get('secs', 0) > 5 for v in (F / 'out').glob('*/*/verdict.json') if time.time() - v.stat().st_mtime < 600)      # (what was taken back or left to a newer build ends in a second: not work)
+    
+-    print(f'{"THE FIRST MACHINE, its films lane" if (F / "card1").exists() else "THE SECOND MACHINE"}: {u + k:.1f} of {n} cores busy ({u:.1f} real work, {k:.1f} the sandbox\'s kernel), {w[0] if w else "?"} browsers open, the card {q}; the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else ''))
++    print(f'{"THE FIRST MACHINE, its films lane" if (F / "card1").exists() else "THE SECOND MACHINE"}: {u + k:.1f} of {n} cores busy ({u:.1f} real work, {k:.1f} the sandbox\'s kernel), {w[0] if w else "?"} browsers open, the card {q}{"; FULL: nothing new begins until it has room (the kernel takes " + w[1] + " ms to say what one process does)" if len(w) > 2 and w[2] == "full" else ""}; the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else ''))
+ 
+ def busy():
+     r, u, n, *b = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work' + (f', {b[0]} browsers open on the whole machine' if b else ''))
+diff -ruN a/tools/farm/sweep.py b/tools/farm/sweep.py
+--- a/tools/farm/sweep.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/farm/sweep.py	2026-12-25 05:23:44.335547158 +0000
+@@ -0,0 +1,16 @@
++#!/usr/bin/env python3
++"""sweep.py · EVERY BROWSER ON THIS RENTED MACHINE IS ENDED, AT ONCE (MAIN, 25 Dec 2026, 05:18 UTC: 189 of 659 processes, and /proc went from 80 ms a process to 0.3). For the day the machine does not answer any more: card.py ends by itself whatever nobody owns, so this is needed only where card.py stands still too.
++   python3 /root/enc/tools/farm/sweep.py            the browsers alone; a job in the middle of a page begins it once more by itself, the rest is asked again
++It reads no command and calls no other program: a choking kernel answers one question in seconds."""
++import os, signal, time
++t, n, k, own = time.time(), 0, 0, {os.getpid(), 1}
++for p in sorted((int(x) for x in os.listdir('/proc') if x.isdigit()), reverse=True):
++    if p in own: continue
++    try: c = open(f'/proc/{p}/comm').read().strip()
++    except OSError: continue
++    n += 1
++    if c.startswith(('chrome', 'headless', 'lightpanda')):
++        try: os.kill(p, signal.SIGKILL); k += 1
++        except OSError: pass
++    if n % 100 == 0: print(n, 'read,', k, 'ended,', round(time.time() - t, 1), 's', flush=True)
++print('done:', n, 'read,', k, 'browser processes ended,', round(time.time() - t, 1), 's', flush=True)
+diff -ruN a/tools/filmcheck/plainpage.mjs b/tools/filmcheck/plainpage.mjs
+--- a/tools/filmcheck/plainpage.mjs	2026-12-25 05:23:16.131891734 +0000
++++ b/tools/filmcheck/plainpage.mjs	2026-12-25 05:23:44.335394163 +0000
+@@ -1,8 +1,12 @@
+ /* tools/filmcheck/plainpage.mjs · THE CHECK'S PAGE WITH NO BROWSER AT ALL (25 Dec 2026, v35.0; PLAN-B's find: page.js stepped in plain Node, on the net's own page): PLAIN=1 before filmcheck.mjs, plant.mjs or see.mjs.
+    A page is one process of Node that opens the built game on tools/net's stand-in for a page (jsdom for the words on it, a graphics chip and a sound that only answer yes, a clock of ours): the engine, the chapter, three.js, every body, take and lens are the real ones, and what the check reads is all in their numbers.
+    Proved on the finale and the tree chapter, both frames: the same answers as Chrome, film by film, fault by fault, to the last digit; and every planted fault found. It stands here for a browser with one page, in the few words filmcheck.mjs says to one */
+-import { fork } from 'node:child_process'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url'; import path from 'node:path'; import vm from 'node:vm'; const ME = fileURLToPath(import.meta.url); let SHELF = null;
++import { fork, spawn } from 'node:child_process'; import { existsSync } from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url'; import path from 'node:path'; import vm from 'node:vm'; const ME = fileURLToPath(import.meta.url); let SHELF = null;
++/* (25 Dec 2026, H-FARM) ON A RENTED MACHINE A PAGE WAITS UNTIL THE MACHINE CARRIES IT: three let themselves in a second, and none while its cores are taken or the sandbox's kernel is slow to answer (tools/farm/card.py writes both down every two seconds). Three hundred of them stood beside fifteen browsers at 05:16 and nothing
++   moved any more. It holds no place while it works (a check opens eight at once and begins with the last of them: two checks with four places each would wait for ever). The release's own check waits for nobody; after a quarter of an hour one goes in all the same */
++const letIn = () => process.env.ENC_FIRST || !existsSync('/root/farm/state') ? null : new Promise(ok => { const q = spawn('flock', ['-w', '900', '/dev/shm/enc-plain', 'bash', '-c', 'F=/root/farm; while [ $SECONDS -lt 900 ] && [ -n "$(find $F/state -mmin -1 2> /dev/null)" ]; do read j u n x < $F/state; [ -e $F/full ] || [ "${u%.*}" -gt $((n - 3)) ] || break; sleep 1; done; sleep 0.33'], { stdio: 'ignore' }); q.on('exit', ok); q.on('error', ok); });
+ export async function plainBrowser({ dist, ch, phone, hooked }) {
++  await letIn();
+   if (!SHELF) SHELF = (await import('../net/net.mjs')).shelf(); const q = fork(ME, ['--page'], { env: { ...process.env, ENC_DIST: path.resolve(dist), NET_PAGE: SHELF }, execArgv: ['--max-old-space-size=4000'], serialization: 'advanced', stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }), end = () => q.kill('SIGKILL'); process.on('exit', end);
+   let n = 0, gone = '', said = ''; const asked = new Map(), heard = { pageerror: [], console: [] }, first = []; q.stderr.on('data', d => { said = (said + d).slice(-800); }); q.on('error', () => {});
+   q.on('exit', (c, s) => { process.off('exit', end); gone = 'its process closed (' + (s || c) + ') ' + (said.trim().split('\n').find(l => /rror/.test(l)) || '').slice(0, 200); for (const a of asked.values()) a.no(new Error(gone)); asked.clear(); });
+@@ -14,6 +18,7 @@
+ if (process.argv[2] === '--page') {
+   const z = createRequire(import.meta.url)('node:zlib'); if (!z.createZstdDecompress) z.createZstdDecompress = () => { throw new Error('this Node knows no zstd'); };      // (what jsdom fetches with asks for it by name as it is loaded; nothing here is packed so)
+   const clock = performance.now.bind(performance), say = (m) => process.send(m), landing = () => { try { return globalThis.__enc.loads().pending || 0; } catch { return 0; } }; let P = null, last = 0, e0 = 0, l0 = 0;
++  process.on('disconnect', () => process.exit(0));      // (whoever opened this page is gone: it works for nobody)
+   const words = () => { if (!P) return; while (e0 < P.errs.length) say({ on: 'pageerror', text: P.errs[e0++] }); while (l0 < P.log.length) { const t = P.log[l0++], i = t.indexOf(' '); say({ on: 'console', type: t.slice(0, i) === 'error' ? 'error' : 'warning', text: t.slice(i + 1) }); } };
+   /* the page's clock runs only while something is asked of it: a frame's length at a time, and no faster than the real one while a file is still landing */
+   const turn = async () => { const n = clock(), d = n - last; last = n; await P.step(landing() ? Math.max(1, d) : Math.max(33, d), 1); }, settled = async (v) => { if (!v || typeof v.then !== 'function') return v; let how = 0, r; v.then(x => { how = 1; r = x; }, x => { how = 2; r = x; }); while (!how) await turn(); if (how === 2) throw r; return r; };
+diff -ruN a/tools/gpu/seat.sh b/tools/gpu/seat.sh
+--- a/tools/gpu/seat.sh	2026-12-25 05:23:16.127942248 +0000
++++ b/tools/gpu/seat.sh	2026-12-25 05:23:44.335331149 +0000
+@@ -3,7 +3,7 @@
+ #   WHY: these machines are sandboxes with a kernel of their own, and it is that kernel a crowd wears out. Measured on the 32-core one over 190 stretches of ten seconds, the real work of all pages together: 4 to 7 browsers open 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 between 1.3 and 2.0; the same chapter's walk took 200 s in the crowd and 20 s after it.
+ #   A PLACE IS A LOCK the browser itself holds (file handle 9), so it is given back the moment the browser ends, is stopped or dies: nothing to clear, nothing left behind. EIGHT places on 32 cores, six on 20 (`echo 10 > /root/seats` for another number, in force at once). One waits at the door at a time, the others behind it. (ENC_SEAT_FROM=4: only the places from the fourth on, the films' lane of the first machine, card.py: three of its six at the most.)
+ #   NOBODY WAITS WHO: is the release's own check (ENC_FIRST=1, all.sh), or a page of the pool (pool.mjs: it stands still until it is lent; whoever borrows it takes a place then, open.mjs: `seat.sh --hold`). While a release is on (/root/release.on, eight minutes at the most) nobody else is let in. After 25 minutes at the door one goes in all the
+-#   same: a crowd is slow, two scripts that wait for each other are dead. /dev/shm/enc-seats/log says who waited, and how long.
++#   same: a crowd is slow, two scripts that wait for each other are dead. While the machine is FULL (/root/farm/full, written by card.py while the sandbox's kernel is slow to answer) nobody but the merging desks is let in, free place or not (25 Dec 2026). /dev/shm/enc-seats/log says who waited, and how long.
+ #   WHO GOES FIRST (MAIN, 25 Dec 2026: "a finale's piece before an older chapter's, always"; "a merging desk's asks belong at the very front of that door"): three doors, one behind another. 0: the desks that merge the finale (desk-a, desk-b, h-body, h-lens). 1: whatever else is the finale's. 2: whoever works for the older
+ #   chapters, and any command that names an older chapter and not e5c5. Whoever stands at a door goes in only while nobody stands at a better one. Told by the farm's rank (ENC_RANK: 0.x, 1 to 2, the rest), or else by the folder one stands in and the words of one's command. In half an hour hunt-gone's seventeen had held 39 minutes of
+ #   the first machine's places while the finale's last pieces waited 80; and a desk's test of the bag stood ten minutes behind older chapters' pictures.
+@@ -17,5 +17,5 @@
+ better() { [ $W -ge 1 ] && { flock -n 6 || return 0; flock -u 6; }; [ $W -ge 2 ] && { flock -n 8 || return 0; flock -u 8; }; return 1; }      # (somebody stands at a better door)
+ mkdir -p $D; exec 6>> $D/door0 7>> $D/door2 8>> $D/door; case $W in 0) flock 6;; 1) flock 8;; 2) flock 7;; esac; while :; do
+   if better && [ $SECONDS -le 1500 ]; then sleep 0.4; continue; fi
+-  if [ -z "$(find /root/release.on -mmin -8 2> /dev/null)" ]; then for (( i = ${ENC_SEAT_FROM:-1}; i <= N; i++ )); do exec 9>> $D/$i; if flock -n 9; then exec 6>&- 7>&- 8>&-; [ $SECONDS -gt 1 ] && echo "$(date -u +%H:%M:%S) $$ place $i after $SECONDS s: $(tr '\0' ' ' < /proc/$PPID/cmdline | cut -c1-140)" >> $D/log; go "$@"; fi; done; fi
++  if [ -z "$(find /root/release.on -mmin -8 2> /dev/null)" ] && { [ $W = 0 ] || [ ! -e /root/farm/full ] || [ -n "$(find /root/farm/full -mmin +1 2> /dev/null)" ]; }; then for (( i = ${ENC_SEAT_FROM:-1}; i <= N; i++ )); do exec 9>> $D/$i; if flock -n 9; then exec 6>&- 7>&- 8>&-; [ $SECONDS -gt 1 ] && echo "$(date -u +%H:%M:%S) $$ place $i after $SECONDS s: $(tr '\0' ' ' < /proc/$PPID/cmdline | cut -c1-140)" >> $D/log; go "$@"; fi; done; fi
+   if [ $SECONDS -gt 1500 ]; then exec 6>&- 7>&- 8>&- 9>&-; echo "$(date -u +%H:%M:%S) $$ no place in 25 minutes: in all the same" >> $D/log; go "$@"; fi; sleep 0.4; done

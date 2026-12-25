@@ -1,0 +1,12 @@
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2580,7 +2580,8 @@
+             WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS });
+             if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', exMarks(now));
+             exRoom(now, t, true, false); }
+-          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link ? 0.35 : 0, t, -1, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
++          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link - 0.05 ? 0.35 : 0, t, -1, 0);      // (it stops with the cut, 0.05 s before the link: the still shot of the glass began with two pictures of the last shaking, and the city in it sprang 25 points as it stopped)
++            if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
+             exRoom(performance.now() / 1000, t, false, Number.isFinite(T.quiet) && t >= T.quiet); }
+         } else if (t < T.after) {
+           clerkAt(t);

@@ -1,0 +1,361 @@
+diff --git a/masters/v33.0/parts/a_head.js b/masters/v33.0/parts/a_head.js
+index aec9c1e..13bf785 100644
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -210,7 +210,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true, curtainRest: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, frontFirst: true, restHidden: true, onlySeen: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true, curtainRest: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index dcd683b..c0cecb0 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -2065,13 +2065,13 @@
+         const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
+         const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
+         if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
+-        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)
++        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)
+         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
+         cam.encSeen = S;
+-        try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
++        try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; MIR.px = null; cam.encSeen = null; rt.scissorTest = false; }
+         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+@@ -4433,6 +4433,44 @@
+        thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
+     const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
+     for (const g of [g9, g12, gL, gLin]) rests(g);
++    /* ================================================================ WHAT A LENS ON A FLOOR CAN SEE (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing, nine drawings in ten in the two rooms showed not one point: the street, the houses
++       behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door. A floor is three places, its two rooms and the corridor, with walls between them that let nothing through but a door that stands open and each room's own window (R49: rays
++       from inside every room found no other way out). So, for the lens a drawing is made for (a mirror's own eye too, which looks into the place its glass hangs in): what is outside is seen through this room's window, or another's through doors that stand open; what stands in another place, through the open door; and what no
++       opening of this lens's picture leads to is not sent at all. A lens in a doorway, in the lift or outside every place: everything, as ever.
++       A thing belongs to a place when its whole box stands inside that place's walls (worked out again if it is moved): a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
++    const CELL55 = { off: !ctx.seeThrough, F: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
++    function cellsMake(F) {
++      const P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, nos = F === 9 ? ['914', '916'] : ['1203', '1205'], pad = 0.02;
++      const rooms = nos.map(no => { const R = ROOMS['r' + no], D = FLOORS[F].doors[no], q = (e, y, d) => new THREE.Vector3(R.X(e), y, R.Z(d)), a = 0.45 - pad, b = R.W - 0.45 + pad, xs = [R.X(0), R.X(R.D)], zs = [R.Z(0), R.Z(R.W)], h = DOOR_W / 2 + pad;
++        return { no, D, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), h: RIN.h,
++          win: [q(R.D + 0.05, 0.55 - pad, a), q(R.D + 0.05, 0.55 - pad, b), q(R.D + 0.05, 2.42 + pad, b), q(R.D + 0.05, 2.42 + pad, a)],
++          door: [new THREE.Vector3(D.mid, -0.01, D.zc - h), new THREE.Vector3(D.mid, -0.01, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc - h)] }; });
++      const cor = { no: 'c', x0: P.x + COR.x0, x1: P.x + COR.x1, z0: P.z + COR.ze, z1: P.z + COR.zl, h: COR.h };
++      return CELL55.F[F] = { G, rooms, cor, all: [...rooms, cor], out: [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean), of: new WeakMap() };
++    }
++    /* the place a point stands in (`m`: so far inside its walls), or null */
++    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.all) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
++    /* the place a thing belongs to: its whole box inside that place's walls (their middle), or null */
++    function cellOfThing(K, o) {
++      let q = K.of.get(o); const e = o.matrixWorld.elements; if (q && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2] && q.c === e[5]) return q.cell;
++      const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005; let cell = null, card = false; o.traverse(q => { if (q.isSprite || q.isPoints) card = true; });      // (a card of light turns to whoever looks: it may stand out through a wall)
++      if (!card && !B.isEmpty() && Number.isFinite(B.min.x + B.max.x + B.min.z + B.max.z)) for (const c of K.all) if (B.min.x > c.x0 - w && B.max.x < c.x1 + w && B.min.z > c.z0 - w && B.max.z < c.z1 + w) { cell = c; break; }
++      K.of.set(o, { x: e[12], y: e[13], z: e[14], a: e[0], b: e[2], c: e[5], cell }); return cell;
++    }
++    /* laid for this drawing's lens before three goes through the scene; `at`: the floor, or 'L' */
++    function cellTick(cam, at) {
++      const none = CELL55.off || at === 'L'; if (none) { for (const P of people) if (P.group && P.group.encPart !== null) P.group.encPart = null; return; }
++      const F = +at, K = CELL55.F[F] || cellsMake(F), g = MIR.busy && MIR.px ? MIR.px : null, E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), me = g ? cellAt(K, g.x, g.y, g.z) : cellAt(K, E.x, E.y, E.z); CELL55.n++;
++      if (me === null) { for (const o of K.out) o.encPart = null; for (const o of K.G.children) if (o.encPart !== null) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; return; }
++      /* through my own door, if it stands open (from the corridor: each room's own) */
++      const wide = (c) => c.D.k > 0, mine = me === K.cor ? null : wide(me) ? ctx.seeThrough(cam, me.door) : 0, list = (t) => t === null ? null : t === 0 ? 0 : [t];
++      const part = new Map(); for (const c of K.all) part.set(c, c === me ? null : c === K.cor ? list(mine) : !wide(c) ? 0 : list(me === K.cor ? ctx.seeThrough(cam, c.door) : mine));
++      /* and what is outside: through my window, or through a room's that I see into */
++      let out = []; for (const c of K.rooms) { const p = part.get(c); if (c !== me && p === 0) continue; const t = ctx.seeThrough(cam, c.win); if (t === null) { out = null; break; } if (t !== 0) out.push(t); }
++      const o1 = out === null ? null : out.length ? out : 0; for (const o of K.out) o.encPart = o1;
++      for (const o of K.G.children) { if (K.out.includes(o)) continue; const c = cellOfThing(K, o); o.encPart = c === null ? null : part.get(c); }
++      for (const P of people) if (P.group) { const p = P.group.position, c = cellAt(K, p.x, p.y, p.z, 0.55); P.group.encPart = c === null || P.group.parent !== world ? null : part.get(c); }
++    }
+     function worldTick(cam, r) {
+       cityTick();
+       cam.getWorldPosition(_camW);
+@@ -4457,6 +4495,7 @@
+       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+          there or gone by the order two things happened to be drawn in) */
++      cellTick(cam, at);                                                   // (seam 118: what this lens can see)
+       if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
+       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
+@@ -4480,7 +4519,7 @@
+     /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
+        scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
+        city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
+-    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }
++    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cellTick(cam, _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9'); cutTick(r, cam, _camW); }
+     const prevBR = scene.onBeforeRender;
+     const worldBR = function (r, s, cam, rt) {
+       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+diff --git a/src/main.js b/src/main.js
+index c40f12a..2c1c2cf 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -898,9 +898,18 @@ function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; retur
+    chapter that declares it proves by the net (tools/net) that nobody does. `?opt=restHidden:0` goes through everything; `?opt=restAll:1` asks it of every chapter that has not said `restHidden: false`. `restFor` is a pure function the fixture proves */
+ let restHid = null, resting = false, restDeep = 0, restBones = null;
+ function restFor(ch) { const r = ch && ch.render ? ch.render.restHidden : null; return r === true || r === false ? r : null; }
++/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-eighteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
++   one point: the street and the city under the hotel, drawn behind the walls whatever way he looked; the two leads, up to 640,000 triangles, drawn while they stood behind the lens; long flat things whose ball touched the picture and whose box did not. Each costs a phone a tenth of a millisecond, seen or not. A chapter that declares it has
++   three more things asked of whatever three itself would draw (tools/patchthree.mjs, `see` below):
++   ITS OWN BOX, not the ball round it, against the picture's cone. A body: every bone of it, with `encReach` metres of skin round each (0.5 unless the skin says; -1: never asked). And THROUGH WHICH OPENINGS it is seen: a chapter that knows its walls lays `encPart` on a group before each drawing (its scene.onBeforeRender, for that
++   drawing's own lens, a mirror's too): null, as ever; 0, through none; or the cones `ctx.seeThrough(lens, corners)` gives, one for each window or open door the lens can see it through.
++   NEVER ASKED, and so always drawn: what says it must not be left out (frustumCulled off, a body apart), what draws or asks something of its own as it is drawn (its own onBeforeRender), what moves its own points in a shader of its own or on the page. Only in a frame of a film or of play: everything drawn under a curtain, to be made ready,
++   is drawn whole. A group given 0 holds no light. What is left out shows not one point: the chapter that declares it proves it (tools/gpu/unseen.mjs PROVE=1, then hsame.mjs whole). `?opt=onlySeen:0` sends everything. Absent, nothing is asked. `seeFor` is a pure function the fixture proves */
++let seeing = false;
++function seeFor(ch) { return !!(ch && ch.render && ch.render.onlySeen === true); }
+ function restFrame() { resting = OPT.restHidden && (restHid === true || (OPT.restAll && restHid === null)) && (state === 'play' || state === 'cine'); restDeep = 0; }
+ function applyRender() {
+-  renderer.encFront = frontFor(CH); restHid = restFor(CH);
++  renderer.encFront = frontFor(CH); restHid = restFor(CH); seeing = seeFor(CH);
+   const r = pixelRatioFor(CH);
+   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
+   const far = farFor(CH);
+@@ -910,7 +919,7 @@ const canvas = document.getElementById('scene');
+ /* (v26.1: smooth edges on a phone too, Chad's pick of 12 Nov 2026: a phone had no anti-aliasing, so every edge of a body,
+    a roof or a pole stood in steps; a phone's graphics chip resolves it on the chip, where it costs least) */
+ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+-renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH);
++renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH); seeing = seeFor(CH);
+ renderer.setSize(innerWidth, innerHeight);
+ renderer.shadowMap.enabled = true;
+ renderer.shadowMap.type = THREE.PCFShadowMap;
+@@ -1389,7 +1398,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -2166,6 +2175,62 @@ function cullSpheres(cam, shadowFrame, frustum) {
+     }
+   }
+ }
++/* v35.0 (seam 118, `onlySeen`, above) */
++THREE.Object3D.prototype.encPart = null;
++const see = (() => {
++  const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0 };
++  /* wholly on the far side of one of these planes? a box; or every bone of a body and its reach */
++  const boxOut = (A, q) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2]; if (a * q.x + b * q.y + d * q.z + A[i + 3] + Math.abs(a) * q.hx + Math.abs(b) * q.hy + Math.abs(d) * q.hz < 0) return true; } return false; };
++  const bodyOut = (A, B, r) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2], k = A[i + 3] + r; let all = true; for (let j = 0; j < B.length; j++) { if (!B[j]) continue; const e = B[j].matrixWorld.elements; if (a * e[12] + b * e[13] + d * e[14] + k >= 0) { all = false; break; } } if (all) return true; } return false; };
++  const moved = (g) => { const p = g.attributes.position; return p === undefined ? -1 : p.isInterleavedBufferAttribute ? p.data.version : p.version; };
++  /* the box round a thing in the world, kept while it stands still. `box`: its own; else the box round its ball, which three has asked already (what a shader moves, or a ball laid by hand round more than the points) */
++  const boxOf = (o) => {
++    const g = o.geometry, m = o.matrixWorld.elements; let q = o.__see;
++    if (q !== undefined && q.g === g && q.m[12] === m[12] && q.m[13] === m[13] && q.m[14] === m[14] && q.m[0] === m[0] && q.m[1] === m[1] && q.m[2] === m[2] && q.m[4] === m[4] && q.m[5] === m[5] && q.m[6] === m[6] && q.m[8] === m[8] && q.m[9] === m[9] && q.m[10] === m[10] && q.v === moved(g)) return q;
++    if (q === undefined) q = o.__see = { g: null, m: new Float64Array(16), v: -1, box: false, none: false, x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0 };
++    const again = q.g === g && q.v !== moved(g); q.g = g; q.v = moved(g); q.m.set(m);
++    const ball = o.isInstancedMesh || o.isBatchedMesh ? o.boundingSphere : (g.boundingSphere === null && g.attributes.position !== undefined ? (g.computeBoundingSphere(), g.boundingSphere) : g.boundingSphere);
++    if (again || !ball || !(ball.radius >= 0) || !Number.isFinite(ball.radius)) { q.none = true; return q; } q.none = false;      // (points laid anew on the page: nobody can say)
++    let plain = !(o.isInstancedMesh || o.isBatchedMesh) && !o.morphTargetInfluences && g.attributes.position !== undefined; for (const t of Array.isArray(o.material) ? o.material : [o.material]) if (!t || t.isShaderMaterial) plain = false;
++    if (plain) { if (g.boundingBox === null) g.computeBoundingBox(); const b = g.boundingBox, hx = (b.max.x - b.min.x) / 2, hy = (b.max.y - b.min.y) / 2, hz = (b.max.z - b.min.z) / 2, x = b.min.x + hx, y = b.min.y + hy, z = b.min.z + hz, w = Math.sqrt(hx * hx + hy * hy + hz * hz);
++      plain = Number.isFinite(w) && ball.radius <= w * 1.0005 + 1e-5 && Math.abs(ball.center.x - x) + Math.abs(ball.center.y - y) + Math.abs(ball.center.z - z) <= w * 0.002 + 1e-4;
++      if (plain) { c.set(x, y, z).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = Math.abs(m[0]) * hx + Math.abs(m[4]) * hy + Math.abs(m[8]) * hz + 0.002; q.hy = Math.abs(m[1]) * hx + Math.abs(m[5]) * hy + Math.abs(m[9]) * hz + 0.002; q.hz = Math.abs(m[2]) * hx + Math.abs(m[6]) * hy + Math.abs(m[10]) * hz + 0.002; } }
++    if (!plain) { c.copy(ball.center).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = q.hy = q.hz = ball.radius * o.matrixWorld.getMaxScaleOnAxis() + 0.002; }
++    q.box = plain; return q;
++  };
++  /* the picture's four sides and its near one (a mirror's lens is cut off at its glass; its far side says nothing) */
++  S.begin = (cam, fr) => { S.turn++; const P = fr.planes; for (let i = 0; i < 5; i++) { const p = P[i < 4 ? i : cam.reversedDepth ? 4 : 5]; F[i * 4] = p.normal.x; F[i * 4 + 1] = p.normal.y; F[i * 4 + 2] = p.normal.z; F[i * 4 + 3] = p.constant; } };
++  S.may = (o, part) => {
++    S.asked++;
++    if (o.isSkinnedMesh) {
++      const sk = o.skeleton, r = o.encReach === undefined ? REACH : o.encReach; if (!(r >= 0) || !sk || o.bindMode === 'detached') return true;
++      let s = sk.__see; if (s === undefined) s = sk.__see = { turn: -1, part: null, r: 0, on: true };
++      if (s.turn !== S.turn || s.part !== part || s.r !== r) { if (resting) restBones(sk); s.turn = S.turn; s.part = part; s.r = r; s.on = !bodyOut(F, sk.bones, r); if (s.on && part !== null) { s.on = false; for (const p of part) if (!bodyOut(p, sk.bones, r)) { s.on = true; break; } } }
++      if (!s.on) S.left++; return s.on;
++    }
++    if (o.frustumCulled !== true || !o.isMesh || has.call(o, 'onBeforeRender')) return true;
++    const q = boxOf(o); if (q.none) return true;
++    if (q.box && boxOut(F, q)) { S.left++; return false; }
++    if (part !== null) { for (const p of part) if (!boxOut(p, q)) return true; S.left++; return false; }
++    return true;
++  };
++  /* every box worked out under the curtain, not at the first look toward a thing */
++  S.ready = (root) => root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry && o.frustumCulled === true && !has.call(o, 'onBeforeRender')) boxOf(o); });
++  S.boxOf = boxOf;
++  return S;
++})();
++/* WHAT A LENS SEES THROUGH A FLAT OPENING, its corners in the world, in order (a window, an open door): the cone from the lens through it, as planes (Float64Array, four numbers each, the seen side positive). 0: the opening itself is not in this lens's picture. null: the lens stands in the opening, or in its plane, and nothing can be said */
++const _svM = new THREE.Matrix4(), _svE = new THREE.Vector3(), _svA = new THREE.Vector3(), _svB = new THREE.Vector3(), _svC = new THREE.Vector3();
++function seeThrough(cam, C, near = 0.04) {
++  _svE.setFromMatrixPosition(cam.matrixWorld); _svC.set(0, 0, 0); for (const p of C) _svC.add(p); _svC.divideScalar(C.length);
++  _svA.subVectors(C[1], C[0]); _svB.subVectors(C[2], C[0]); _svA.cross(_svB).normalize(); if (Math.abs(_svB.subVectors(_svE, C[0]).dot(_svA)) < near) return null;
++  _svM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const e = _svM.elements; let L = 0, R = 0, T = 0, D = 0, N = 0; const n = C.length;
++  for (const p of C) { const x = e[0] * p.x + e[4] * p.y + e[8] * p.z + e[12], y = e[1] * p.x + e[5] * p.y + e[9] * p.z + e[13], w = e[3] * p.x + e[7] * p.y + e[11] * p.z + e[15]; if (x < -w) L++; if (x > w) R++; if (y < -w) D++; if (y > w) T++; if (w <= 0.001) N++; }
++  if (L === n || R === n || T === n || D === n || N === n) return 0;
++  const A = new Float64Array(n * 4);
++  for (let i = 0; i < n; i++) { _svA.subVectors(C[i], _svE); _svB.subVectors(C[(i + 1) % n], _svE); _svA.cross(_svB).normalize(); let k = -_svA.dot(_svE); if (_svA.dot(_svC) + k < 0) { _svA.negate(); k = -k; } A[i * 4] = _svA.x; A[i * 4 + 1] = _svA.y; A[i * 4 + 2] = _svA.z; A[i * 4 + 3] = k + 0.01; }
++  return A;
++}
+ /* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
+    lookup (PCF: nine compares) into the shader of every material that
+    receives them, for every lit pixel on screen, and redraws its map whenever
+@@ -12559,6 +12624,7 @@ function kitWarm(o = {}) {
+   const tw = o.word === false ? 0 : setTimeout(() => { shown = true; worldWord(true); }, 450);
+   try { shadowCasterSync(); } catch {}
+   return warmWorld([]).catch(() => {}).then(() => {
++    if (seeing) try { see.ready(scene); } catch {}
+     try { picsFree(); } catch {}                 // v26.11: and the page's copy of each picture now on the chip let go
+     clearTimeout(tw); if (shown) worldWord(false);
+     return performance.now() - t0;
+@@ -14761,7 +14827,7 @@ const CHCTX = {
+   /* v15: SPHERE CULLING — a root whose meshes three cannot cull (a skinned
+      clone posed from a skeleton elsewhere), culled by a generous sphere in
+      the root's own space: (root, cx, cy, cz, radius) */
+-  cullBySphere,
++  cullBySphere, seeThrough,           // (v35.0, seam 118: what this drawing's lens sees through a window or a door)
+   loadFail,                           // v15.1: a model landed but its placement threw
+   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
+      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
+@@ -24535,7 +24601,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
+       warming = true;
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
++      warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+     }
+     /* v15.3 (Chad: "The loading text should always appear and be present
+@@ -26268,7 +26334,7 @@ function tick(now = 0) {
+     return;
+   }
+   const sD = performance.now();            // v33.0 (R109): the drawing's own time
+-  if (forceDraw > 0) forceDraw--;
++  const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;
+   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
+   if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
+   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
+@@ -26283,6 +26349,7 @@ function tick(now = 0) {
+   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
+   /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
+   if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
++  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 118): a frame of the game itself; whatever is drawn to be made ready is drawn whole
+   try {
+   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
+   if (visGo) {
+@@ -26330,7 +26397,7 @@ function tick(now = 0) {
+   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
+   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
+-  } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
++  } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+   if (PEOPLE.laid) PEOPLE.off();
+ }
+ /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
+@@ -26827,7 +26894,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  get renderer() { return renderer; }, get scene() { return scene; },
+                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
+                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
+-                 farFor, frontFor, restFor, resting: () => resting,
++                 farFor, frontFor, restFor, seeFor, seeThrough, see, seeing: () => seeing, resting: () => resting,
+                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
+                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
+diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
+new file mode 100644
+index 0000000..18bcd5c
+--- /dev/null
++++ b/tools/gpu/unseen.mjs
+@@ -0,0 +1,54 @@
++/* unseen.mjs · WHAT IS DRAWN, OR GONE THROUGH, THAT NOBODY SEES (H-SPEED, 25 Dec 2026; R157). At a moment of a film, or in play in eight directions, the frame is drawn once and then drawn again over its own depth, every single drawing asked of the card whether one point of it stands in the finished picture
++   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
++     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
++   A phase of play without seconds is looked round in from where it puts him.
++     PROVE=10 ... <chapter> [<what> ...]      IS ANYTHING LEFT OUT THAT WOULD HAVE BEEN SEEN? For a chapter that declares `render: { onlySeen: true }` (main.js, seam 118): each film whole, ten times a second (or as many as said), each phase of play from 160 places he can stand in (WALK=<how many>), every way he can look: the one instant is drawn with the rule
++   and without it, and the two pictures are held point for point, and so is every picture a drawing makes on its way (a mirror's). Its exit: 0 the same, 1 something seen was left out (where, how much, the first of its kind named), 3 not proved. */
++import fs from 'node:fs'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END } from '../net/ways.mjs';
++const [KEY = 'e5c5', ...ASK] = process.argv.slice(2), TOP = +(process.env.TOP || 14), T0 = Date.now(), say = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), out = {};
++const b = await chromium.launch(LAUNCH), ctx = await b.newContext(process.env.DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.setDefaultTimeout(240000); p.on('pageerror', e => say('PAGEERROR', e.message.slice(0, 200)));
++await hold(p, KEY, say); await begin(p, KEY); await start(p, say);
++await p.evaluate(() => {
++  const E = window.__enc, R = E.renderer, gl = R.getContext(), S = E.scene, C = E.camera, rest = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
++  const drawable = (o) => o.isMesh || o.isSprite || o.isPoints || o.isLine, path = (o) => { const L = []; for (let q = o; q && q !== S; q = q.parent) L.unshift(q.name || q.type); return L; }, set = (o) => { const L = path(o); return L.slice(0, 3).join(' > ').slice(0, 96); };
++  /* the proof */
++  const read = (t) => { const w = t ? t.width : gl.drawingBufferWidth, h = t ? t.height : gl.drawingBufferHeight; if (!t) { const a = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; } const y = t.texture.type, a = y === 1016 ? new Uint16Array(w * h * 4) : y === 1015 ? new Float32Array(w * h * 4) : new Uint8Array(w * h * 4); R.readRenderTargetPixels(t, 0, 0, w, h, a); return a; };
++  const differ = (a, b) => { let n = 0, m = 0, at = -1; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { const d = Math.abs(a[i] - b[i]); n++; if (d > m) { m = d; at = i >> 2; } } return { n, m, at }; };
++  window.__prove = () => { const put = R.renderBufferDirect, res = []; let things = 0, T = null;
++    const draw = (on) => { T = new Set(); things = 0; R.encSee = on ? E.see : null; R.setRenderTarget(null); R.autoClear = true; R.renderBufferDirect = function (cam) { things++; const t = R.getRenderTarget(); if (t) T.add(t); return put.apply(this, arguments); }; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = null; } const q = new Map(); q.set('the picture', read(null)); let i = 0; for (const t of T) q.set('a picture in it ' + (++i) + ' (' + t.width + 'x' + t.height + ')', read(t)); return { q, things }; };
++    const a = draw(true), b = draw(false); let bad = null; for (const [k, v] of b.q) { const w = a.q.get(k); if (!w || w.length !== v.length) { bad = (bad || '') + k + ': not made with the rule; '; continue; } const d = differ(w, v); if (d.n) { const c = draw(false), e = c.q.get(k) ? differ(c.q.get(k), v) : { n: -1 }; bad = (bad || '') + k + ': ' + d.n + ' numbers, by ' + d.m + ' at the most, round ' + (d.at % (k === 'the picture' ? gl.drawingBufferWidth : 1e9)) + ',' + (k === 'the picture' ? gl.drawingBufferHeight - 1 - Math.floor(d.at / gl.drawingBufferWidth) : '') + (e.n ? ' (by itself ' + e.n + ')' : '') + '; '; if (e.n && e.n >= d.n) bad = null; } }
++    return { bad, on: a.things, off: b.things }; };
++  /* why a thing shows nothing: 'box' its own box stands outside this lens (its ball does not); 'body', 'many' an instanced lot, 'loose' never asked (frustumCulled off); 'behind' it stands in the picture's cone with something solid before it */
++  const M4 = S.matrixWorld.constructor, V3 = S.position.constructor, v = new V3(), pm = new M4();
++  const outside = (L) => { for (let k = 0; k < 6; k++) { let all = true; for (const [x, y, z, w] of L) { const d = k === 0 ? w + x : k === 1 ? w - x : k === 2 ? w + y : k === 3 ? w - y : k === 4 ? w + z : w - z; if (d >= 0) { all = false; break; } } if (all) return true; } return false; };
++  const clip = (m, x, y, z) => { const e = m.elements; return [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14], e[3] * x + e[7] * y + e[11] * z + e[15]]; };
++  const why = (o) => { if (o.isSkinnedMesh) return 'body'; if (o.frustumCulled === false) return 'loose'; if (o.isInstancedMesh) return 'many'; if (!o.isMesh) return o.isSprite ? 'sprite' : 'points'; pm.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, L = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { v.set(x, y, z).applyMatrix4(o.matrixWorld); L.push(clip(pm, v.x, v.y, v.z)); } return outside(L) ? 'box' : 'behind'; };
++  const RULE = () => { R.encSee = E.see && E.seeing && E.seeing() ? E.see : null; };
++  window.__unseen = async () => {
++    const put = R.renderBufferDirect, ac = R.autoClear, rec = []; R.setRenderTarget(null); R.autoClear = true; RULE(); R.render(S, C); R.autoClear = false;
++    R.renderBufferDirect = function (cam, sc, geo, mat, ob) { if (cam !== C || R.getRenderTarget() !== null) return put.apply(this, arguments); const q = gl.createQuery(), t0 = R.info.render.triangles; gl.beginQuery(gl.ANY_SAMPLES_PASSED, q); try { put.apply(this, arguments); } finally { gl.endQuery(gl.ANY_SAMPLES_PASSED); } rec.push([ob, mat, q, R.info.render.triangles - t0]); };
++    try { R.render(S, C); } finally { R.renderBufferDirect = put; R.autoClear = ac; R.encSee = null; } gl.flush();
++    const G = {}, of = (o) => { const k = set(o); return G[k] || (G[k] = { gone: 0, bones: 0, can: 0, drawn: 0, not: 0, tris: 0, ntris: 0, names: {} }); };
++    const see = (o) => { if (!o.visible) return; const g = of(o); g.gone++; if (o.isBone) g.bones++; if (drawable(o)) g.can++; for (const c of o.children) see(c); }; for (const c of S.children) see(c);
++    for (const [ob, mat, q, t] of rec) { for (let k = 0; k < 40000 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); k++) await rest(); const on = gl.getQueryParameter(q, gl.QUERY_RESULT); gl.deleteQuery(q); const g = of(ob); g.drawn++; g.tris += t; if (!on) { g.not++; g.ntris += t; { const w = why(ob), W = G['~'] || (G['~'] = {}), a = W[w] || (W[w] = [0, 0]); a[0]++; a[1] += t; } const n = path(ob).slice(3, 6).join(' > ').slice(0, 60) || ob.name || ob.type; g.names[n] = (g.names[n] || 0) + 1; } }
++    return G; };
++});
++const state = () => p.evaluate(() => window.__enc.getState()), roll = (n) => p.evaluate(n => window.__roll(n), n), until = (js, secs) => p.evaluate(([js, n]) => window.__until(js, n), [js, Math.round(secs * 60)]); let hour = 1e6; const first = await state(), films = await p.evaluate(() => Object.keys(window.__enc.chapter.films || {}));
++const toPlay = async () => { for (let i = 0; i < 40 && await state() !== 'play'; i++) { if (await state() === 'cine') await p.evaluate(() => { try { window.__enc.cine.resume(); window.__enc.cine.skip(); } catch { /* */ } }); await roll(20); } if (await state() !== 'play') { await p.evaluate(() => window.__enc.restart()); await roll(20); } }, fresh = async () => { await toPlay(); await p.evaluate(h => { window.__at(h); window.__even(); window.__seed(h | 0); window.__enc.restart(); }, hour += 1e5); await roll(110); }, phase = (ph) => p.evaluate(ph => { const S = window.__enc.stage; if (ph != null && S && S.applyPhase) S.applyPhase(ph); }, ph ?? null);
++const tell = (what, L) => { const A = {}; const Y = {}; for (const G of L) { for (const w in G['~'] || {}) { const a = Y[w] || (Y[w] = [0, 0]); a[0] += G['~'][w][0] / L.length; a[1] += G['~'][w][1] / L.length; } delete G['~']; } for (const G of L) for (const k in G) { const g = G[k], a = A[k] || (A[k] = { gone: 0, bones: 0, can: 0, drawn: 0, not: 0, tris: 0, ntris: 0, names: {} }); for (const q of ['gone', 'bones', 'can', 'drawn', 'not', 'tris', 'ntris']) a[q] += g[q] / L.length; for (const n in g.names) a.names[n] = (a.names[n] || 0) + g.names[n] / L.length; } out[what] = A;
++  const s = (q) => Math.round(Object.values(A).reduce((a, g) => a + g[q], 0)); console.log(`\n${what}: ${s('gone')} things gone through (${s('bones')} bones), ${s('can')} of them can be drawn, ${s('drawn')} drawings of ${s('tris')} triangles; NOT ONE POINT SEEN of ${s('not')} (${s('ntris')} triangles)   why: ${Object.entries(Y).sort((a, b) => b[1][0] - a[1][0]).map(([w, a]) => w + ' ' + a[0].toFixed(0) + ' (' + Math.round(a[1] / 1000) + 'k)').join(', ')}`);
++  for (const [k, g] of Object.entries(A).sort((a, b) => b[1].not - a[1].not || b[1].gone - a[1].gone).slice(0, TOP)) console.log(`   ${g.not.toFixed(0).padStart(4)} unseen of ${g.drawn.toFixed(0).padStart(4)} drawn · ${g.gone.toFixed(0).padStart(5)} gone through (${g.bones.toFixed(0)} bones) · ${Math.round(g.ntris)} of ${Math.round(g.tris)} triangles · ${k}  [${Object.entries(g.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + (c > 1.05 ? ' x' + c.toFixed(1) : '')).join('; ')}]`); };
++const PROVE = +(process.env.PROVE || 0), WALK = +(process.env.WALK || 160); let proofs = 0, bads = 0, sumOn = 0, sumOff = 0; const told = (what, r) => { proofs++; sumOn += r.on; sumOff += r.off; if (r.bad) { bads++; if (bads < 40) say(what, 'SEEN AND LEFT OUT:', r.bad); } };
++for (const [w, ts] of (ASK.length ? ASK : ['opening=6,20,40', 'play']).map(a => { const i = a.lastIndexOf('='); return i < 0 ? [a, null] : [a.slice(0, i), a.slice(i + 1).split(',').map(Number)]; })) try {
++  if (w === 'opening') { if (first !== 'cine') { say(w, 'has no film here'); continue; } } else { await fresh(); if (films.includes(w)) { await phase((WAY[KEY] || {})[w]); let ok = await p.evaluate(k => window.__enc.kit.film(k), w); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), w); } }
++    else if (/^[A-F]$/.test(w)) { await phase(END[KEY]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), 'ABCDEF'.indexOf(w)); }
++    else { if (w !== 'play') await phase(w); for (let i = 0, s0 = await state(), q; i < 10; i++) { await roll(30); q = await state(); if (q === s0 && i > 2) break; s0 = q; } }
++    if ((films.includes(w) || /^[A-F]$/.test(w)) && !(await until('E.cine.active()', 8))) { say(w, 'DID NOT BEGIN'); continue; } }
++  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE))); if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
++    else { const at = await p.evaluate(([n, s]) => { const E = window.__enc, B = E.stage.bounds || null, y = E.yaw.position; let q = s; const rnd = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return q / 0x7fffffff; }, L = [[y.x, y.z]]; for (let i = 0; i < 60000 && L.length < n; i++) { const [px, pz] = L[Math.floor(rnd() * L.length)], a = rnd() * 6.2832, x = px + Math.cos(a) * 0.35, z = pz + Math.sin(a) * 0.35; let hit = true; try { hit = !!E.collideAt(x, z); } catch { hit = true; } if (!hit && !L.some(o => Math.hypot(o[0] - x, o[1] - z) < 0.2)) L.push([x, z]); } return L; }, [WALK, 77 + w.length]);
++      for (let i = 0; i < at.length; i++) { if (await state() !== 'play') break; await p.evaluate(([x, z, a, u]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = a; E.pitch.rotation.x = u; }, [at[i][0], at[i][1], i * 2.399, 0.5 * Math.sin(i * 1.7)]); await roll(2); told(w + ' at ' + at[i].map(v => v.toFixed(2)).join(','), await p.evaluate(() => window.__prove())); } }
++    say(w + ':', proofs - n0, 'instants,', bads - b0, 'where something seen was left out;', ((sumOff - f0) / Math.max(1, proofs - n0)).toFixed(0), 'drawings each without the rule,', ((sumOn - o0) / Math.max(1, proofs - n0)).toFixed(0), 'with it'); continue; }
++  if (!ts) { const L = []; for (let i = 0; i < 8; i++) { await p.evaluate(i => { const y = window.__enc.yaw; if (window.__y0 == null || i === 0) window.__y0 = y.rotation.y; y.rotation.y = window.__y0 + i * Math.PI / 4; }, i); await roll(3); L.push(await p.evaluate(() => window.__unseen())); } tell(w + ', looked round', L); }
++  else for (const t of ts) { if (await state() === 'cine') { await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, Math.max(0, t - 0.4)); await roll(24); } else await roll(Math.round(t * 60)); tell(w + ' ' + t + ' s', [await p.evaluate(() => window.__unseen())]); }
++} catch (e) { say(w, 'BROKE OFF:', String(e.message).slice(0, 300)); }
++if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out)); await b.close(); if (PROVE) { say(proofs ? `${proofs} instants: ${bads ? bads + ' of them NOT THE SAME' : 'nothing that was left out would have shown a point'}; ${(sumOff / Math.max(1, proofs)).toFixed(0)} drawings an instant without the rule, ${(sumOn / Math.max(1, proofs)).toFixed(0)} with it` : 'NOT PROVED: no instant was drawn'); process.exit(!proofs ? 3 : bads ? 1 : 0); } process.exit(0);
+diff --git a/tools/patchthree.mjs b/tools/patchthree.mjs
+index d879a67..39b6d16 100644
+--- a/tools/patchthree.mjs
++++ b/tools/patchthree.mjs
+@@ -33,6 +33,10 @@
+    v35.0 (25 Dec 2026, H-SPEED) · WHAT RESTED IS WALKED THE MOMENT IT IS DRAWN. In a chapter that declares `render: { restHidden: true }` the frame's walk over every thing's place leaves hidden things out and marks them (`encRest`, main.js). A thing shown after that walk, in the drawing itself, is met here still marked: its place, and all that
+      hangs on it, is worked out before the renderer asks whether it stands in the picture. In any other chapter nothing is ever marked, and this asks one question of each thing and goes on.
+ 
++   v35.0 (25 Dec 2026, H-SPEED) · WHAT CANNOT BE SEEN IS NOT SENT. three asks of each thing whether the ball round it touches the picture's cone, and that is all it asks: a street under a hotel room is drawn whatever way one looks in the room, behind its walls. Where the engine gives it one (`renderer.encSee`, main.js; a chapter's
++     word, `render: { onlySeen: true }`), every thing that passes three's question is asked a second: `begin( lens, its cone )` once a drawing, then `may( thing, part )` of each. `encPart` on a group says through which openings the lens of THIS drawing sees it: null, as ever; 0, through none: nothing under it is gone through or drawn;
++     a list of cones: only what stands in one of them. No `encSee`, and nothing is asked.
++
+    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
+    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
+    dropped in silence (proven at v24.29 on a copy with the line changed).
+@@ -48,6 +52,24 @@ const PATCHES = [
+   { what: 'a thing that rested, hidden, is walked as it is met shown',
+     orig: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n',
+     ours: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n\t\t\tif ( object.encRest === true ) object.updateMatrixWorld();      // encounters v35.0 (tools/patchthree.mjs)\n' },
++  { what: 'what cannot be seen is not sent: whom to ask, and through what this part of the scene is seen',
++    orig: '\t\tconst _projScreenMatrix = new Matrix4();\n',
++    ours: '\t\tconst _projScreenMatrix = new Matrix4();\n\t\tlet _encSee = null, _encPart = null;      // encounters v35.0 (tools/patchthree.mjs)\n' },
++  { what: 'asked anew as each drawing begins',
++    orig: '\t\t\tprojectObject( scene, camera, 0, _this.sortObjects );\n',
++    ours: '\t\t\t_encSee = _this.encSee || null; _encPart = null; if ( _encSee !== null ) _encSee.begin( camera, _frustum );      // encounters v35.0 (tools/patchthree.mjs)\n\t\t\tprojectObject( scene, camera, 0, _this.sortObjects );\n' },
++  { what: 'a group seen through no opening is passed by, one seen through some says which',
++    orig: '\t\t\tconst visible = object.layers.test( camera.layers );\n\n\t\t\tif ( visible ) {\n\n\t\t\t\tif ( object.isGroup ) {\n\n\t\t\t\t\tgroupOrder = object.renderOrder;\n',
++    ours: '\t\t\tconst encPart0 = _encPart;      // encounters v35.0 (tools/patchthree.mjs)\n\t\t\tif ( _encSee !== null && object.encPart !== null && object.encPart !== undefined ) { if ( object.encPart === 0 ) return; _encPart = object.encPart; }\n\n\t\t\tconst visible = object.layers.test( camera.layers );\n\n\t\t\tif ( visible ) {\n\n\t\t\t\tif ( object.isGroup ) {\n\n\t\t\t\t\tgroupOrder = object.renderOrder;\n' },
++  { what: 'a card of light, asked',
++    orig: '\t\t\t\t\tif ( ! object.frustumCulled || _frustum.intersectsSprite( object ) ) {\n',
++    ours: '\t\t\t\t\tif ( ( ! object.frustumCulled || _frustum.intersectsSprite( object ) ) && ( _encSee === null || _encSee.may( object, _encPart ) ) ) {      // encounters v35.0 (tools/patchthree.mjs)\n' },
++  { what: 'and every other thing',
++    orig: '\t\t\t\t\tif ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) {\n',
++    ours: '\t\t\t\t\tif ( ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) && ( _encSee === null || _encSee.may( object, _encPart ) ) ) {      // encounters v35.0 (tools/patchthree.mjs)\n' },
++  { what: 'and the group\'s own openings given back as it is left',
++    orig: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t}\n',
++    ours: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t\t_encPart = encPart0;      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t}\n' },
+   { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
+     orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
+     ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',

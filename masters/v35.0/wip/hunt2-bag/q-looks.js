@@ -1,0 +1,4 @@
+const o = []; for (const k of ['knock', 'knockH', 'knockB', 'mirror', 'mirrorB', 'open', 'endA', 'endB', 'endC', 'endD', 'glimpse1', 'glimpse2', 'glimpse3', 'close']) { const [X, T] = FILM(k), len = T.end || T.len || 0, C = (F1.keysOf[X.nameOf || F1.film] || F1.keysOf[k] || F1.keysOf[k.replace(/H$/, '')] || []).filter(q => q.cut).map(q => q.t); let was = null; const L = [];
+  for (let t = 0; t <= len; t += 1 / 60) { X.frame(t); const n = String(F1.lit); if (was !== null && n !== was) { const c = C.slice().sort((a, b) => Math.abs(a - t) - Math.abs(b - t))[0]; L.push(was + ' > ' + n + ' at ' + t.toFixed(3) + (c === undefined ? ' (no cuts known)' : Math.abs(c - t) <= 0.0171 ? ' on the cut ' + c.toFixed(3) : '   NOT ON A CUT: the nearest is ' + c.toFixed(3))); } was = n; }
+  o.push('== ' + k + ' (' + F1.film + ', ' + C.length + ' cuts)'); for (const l of L) o.push('   ' + l); if (X.end) try { X.end(); } catch (e) {} }
+return o.join('\n');
