@@ -286,7 +286,7 @@ A = {
  280: [('The bar for hair written down and met before anything goes in', 'doing', '')],
  281: [("Zavier's and Cheryl's hair right, in the game", 'doing', '')],
  282: [('Hair not called right before it has won in the game', 'rule', '')],
- 283: [('My eye passes nothing: a judge who does not know which is new decides', 'rule', '')],
+ 283: [('My eye passes nothing: a judge who does not know which is new decides', 'said', 'The blind judge (25 Dec, 23:20 UTC) refused the new hair, 4 of 5 and a tie: no strands left. Thrown away; begun again from the strands')],
  284: [('Every fault on that list gone', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
