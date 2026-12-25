@@ -1,0 +1,15 @@
+{
+ "id": "25033326-HSPEED",
+ "by": "H-SPEED",
+ "commit": "bf633730a0c1e2e7a1a923ef579f16d1e2f1a1c8",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the parcel over 229, carried",
+   "run": "git apply --check farm-with/PC.diff && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25033326-HSPEED.patch"
+}
