@@ -1,7 +1,7 @@
 {
- "id": "25071457-E5MOVE",
+ "id": "25073147-E5MOVE",
  "by": "E5-MOVE",
- "commit": "c29537b5c09ef9abec6123feec427da186bc4467",
+ "commit": "9c742c1881240f7dd0b2dbad8d1aff6438899cc9",
  "rank": 4,
  "jobs": [
   {
@@ -17,11 +17,11 @@
    "want": "build browser"
   },
   {
-   "name": "net seen e4c2",
-   "run": "node tools/net/seen.mjs e4c2 --new src/chapters/e4/e4c2.js",
+   "name": "chapter e4c2 data",
+   "run": "node chaptertest.mjs && python3 -I tools/assemble.py --same e4c2 && node tools/clashscan.mjs",
    "mins": 40,
    "want": "build browser"
   }
  ],
- "patch": "25071457-E5MOVE.patch"
+ "patch": "25073147-E5MOVE.patch"
 }
