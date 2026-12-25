@@ -88,11 +88,15 @@ def wait(p, secs):
             if r.si_pid == p.pid: return p.wait()
             try: os.waitpid(r.si_pid, os.WNOHANG)
             except ChildProcessError: pass
+        if TOLD.get('why'): raise Told()
         if time.time() > end: raise subprocess.TimeoutExpired(p.args, secs)
         time.sleep(.5)
 
+class Told(Exception): pass
+TOLD = {}      # (a job that is told to end, SIGTERM, ends as one past its time does: it takes everybody it began with it and says why. NOBODY ELSE ENDS IT: 25 Dec 2026, 07:43:42, the first trial of back() ended a job and its children from outside, by SIGKILL, and in that second the whole rented machine was gone, "runtime_failed", with everybody's work on it. Whether that was the cause is not known; it is not done again)
+
 def job(id_, n):
-    ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
+    signal.signal(signal.SIGTERM, lambda *a: TOLD.update(why='its build never went out')); ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); j = a['jobs'][n - 1]; o = F / 'out' / id_ / f'{n:02d}'; o.mkdir(parents=True, exist_ok=True); w = F / 'w' / id_; no = F / 'out' / id_ / 'NOT_RUN'; t0 = time.time()
     with Lock(F / 'w' / (id_ + '.lock')):
         if not (w / '.ready').exists() and not no.exists():
@@ -109,13 +113,14 @@ def job(id_, n):
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
             try: x = wait(p, int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
+            except Told: V['verdict'] = 'left: ' + TOLD['why']
             clear(p)
           # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
-          if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
+          if V['verdict'] == 'ok' or TOLD or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
         V['secs'] = round(time.time() - t1)
         # A RELEASE'S OWN SUITE SAYS NO RED FOR THE CROWD (MAIN, 25 Dec 2026: build 242's `hud realpage`, read as a mark at the page's corner, was an answer that had lived and gone between two frames; alone, 30 of 30): what opens a browser and is red, or late, is asked once more when the machine is quiet, nothing beside it but what is at work already, and only that second answer counts. The first one's words stay (words-first.txt, first.json)
-        if id_.startswith('build-') and V['verdict'] != 'ok' and not light(id_, n):
+        if id_.startswith('build-') and V['verdict'] != 'ok' and not TOLD and not light(id_, n):
             if not (o / 'first.json').exists(): (o / 'first.json').write_text(json.dumps(dict(V, name=j['name']))); shutil.copy(o / 'words.txt', o / 'words-first.txt'); (JOBS / f'0.050000000_{id_}_{n:02d}').write_text(''); print(V['verdict'], V['secs'], j['name'], '· asked once more, in a quiet machine'); return
             V['verdict'] += ', twice: the second time in a quiet machine'
         elif (o / 'first.json').exists(): V['crowd'] = json.loads((o / 'first.json').read_text())['verdict']
@@ -332,7 +337,7 @@ def lanes():
 
 def suite(h, n):
     """a new build's own tests: what is drawn on the second machine, what looks at no picture on the first. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
-    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all && if grep -q '^half\\|^parted' tools/farm/card/on; then echo HALF; python3 -I tools/farm/farm.py list free; fi", R)
+    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all && if grep -q '^half\\|^parted\\|^alone' tools/farm/card/on; then echo HALF; python3 -I tools/farm/farm.py list free; fi", R)
     if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
     at = set()
     for d in (F / 'asks').glob('build-*'):
@@ -341,8 +346,9 @@ def suite(h, n):
             w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
             if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
+    alone = CARD == 'card1' and 'alone' in (R / 'tools/farm/card/on').read_text()      # (there is no second machine: tools/farm/card/on says so, and the first does a build's whole suite)
     out, _, half = r.stdout.partition('HALF\n'); FREE_ = {j['name'] for l in half.split('\n') if l.startswith('[') for j in json.loads(l)}      # (what looks at no picture: tools/farm/card/on says "parted", and the first machine does it, two to four minutes behind the release; "half", and GitHub does)
-    A_ = [j for l in out.strip().split('\n') if l.startswith('[') for j in json.loads(l) if (j['name'] in FREE_) == (CARD == 'card1')]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
+    A_ = [j for l in out.strip().split('\n') if l.startswith('[') for j in json.loads(l) if alone or (j['name'] in FREE_) == (CARD == 'card1')]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
     was = {}
     for v in (F / 'out').glob('build-*/*/verdict.json'): V = json.loads(v.read_text()); was[V['name']] = max(was.get(V['name'], 0), int(v.parent.parent.name[6:]) if V.get('secs', 0) > 5 else 0)
     J.sort(key=lambda j: was.get(j['name'], 0))      # (builds come faster than a whole suite ends: the one that has waited longest for an answer goes first, or the last of the list would never be asked at all)
@@ -369,13 +375,12 @@ def back(t):
         drop(id_); look(); k = 0
         for w in list(words_()):
             if 'job' not in w or 'bash' in w[0] or w[w.index('job') + 1:][:1] != [id_]: continue
-            k += 1; i = int(w[w.index('job') + 2]); o = F / 'out' / id_ / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); L = pids(id_, i); L += family(L)
-            for q in L:
-                try: os.kill(q, signal.SIGKILL)
+            for p in pids(id_, w[w.index('job') + 2]):
+                try: os.kill(p, signal.SIGTERM); k += 1
                 except OSError: pass
-            (o / 'verdict.json').write_text(json.dumps({'verdict': 'left: its build never went out', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work')
 def pids(id_, i):
+    """the process of this very job, by its own exact words"""
     L = []
     for p in list(FATHERS):
         try: w = open(f'/proc/{p}/cmdline').read().split('\0')
@@ -392,7 +397,7 @@ def feed():
             try:
                 for id_ in fetch(h, 'tools/farm/' + CARD): queue(id_)
                 b = re.search(r'^BUILD = "(\d+)"', sh(f'git show {h}:build.py', F / 'repo').stdout, re.M); b = b[1] if b else ''
-                if b and last_b and b != last_b and (CARD == 'card' or 'parted' in sh(f'git show {h}:tools/farm/card/on', F / 'repo').stdout): suite(h, b)
+                if b and last_b and b != last_b and (CARD == 'card' or re.search('parted|alone', sh(f'git show {h}:tools/farm/card/on', F / 'repo').stdout)): suite(h, b)
                 last_b = b or last_b; no = F / 'out' / f'build-{b}' / 'NOT_RUN'
                 if b and no.exists() and sh(f'git diff --quiet {json.loads((F / "asks" / f"build-{b}" / "ask.json").read_text())["commit"]} {h} -- . ":!tools/farm" ":!docs"', F / 'repo').returncode == 1:      # (a build whose first push could not be built is made again under the same number: it is this one that has to be told. 242, 25 Dec 2026)
                     say(f'build {b} was not built as first pushed: asked again as it is now'); [shutil.rmtree(F / x / f'build-{b}', ignore_errors=True) for x in ('asks', 'out', 'w')]; [p.unlink(missing_ok=True) for p in JOBS.glob(f'*_build-{b}_*')]; suite(h, b)
