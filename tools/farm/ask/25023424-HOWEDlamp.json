@@ -1,0 +1,147 @@
+{
+ "id": "25023424-HOWEDlamp",
+ "by": "H-OWED-lamp",
+ "commit": "28012cf04b3c272057b8b41a1f607a3bb20470f7",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "lamp: ch2, phone",
+   "run": "SORT=1 node waystest.mjs ch2 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: ch3, phone",
+   "run": "SORT=1 node waystest.mjs ch3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: ch4, phone",
+   "run": "SORT=1 node waystest.mjs ch4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: ch5, phone",
+   "run": "SORT=1 node waystest.mjs ch5 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e2c1, phone",
+   "run": "SORT=1 node waystest.mjs e2c1 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e2c2, phone",
+   "run": "SORT=1 node waystest.mjs e2c2 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e2c3, phone",
+   "run": "SORT=1 node waystest.mjs e2c3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e2c4, phone",
+   "run": "SORT=1 node waystest.mjs e2c4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e2c5, phone",
+   "run": "SORT=1 node waystest.mjs e2c5 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e3c1, phone",
+   "run": "SORT=1 node waystest.mjs e3c1 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e3c2, phone",
+   "run": "SORT=1 node waystest.mjs e3c2 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e3c3, phone",
+   "run": "SORT=1 node waystest.mjs e3c3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e3c4, phone",
+   "run": "SORT=1 node waystest.mjs e3c4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e3c5, phone",
+   "run": "SORT=1 node waystest.mjs e3c5 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e4c1, phone",
+   "run": "SORT=1 node waystest.mjs e4c1 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e4c2, phone",
+   "run": "SORT=1 node waystest.mjs e4c2 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e4c3, phone",
+   "run": "SORT=1 node waystest.mjs e4c3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e4c4, phone",
+   "run": "SORT=1 node waystest.mjs e4c4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e4c5, phone",
+   "run": "SORT=1 node waystest.mjs e4c5 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c1, phone",
+   "run": "SORT=1 node waystest.mjs e5c1 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c2, phone",
+   "run": "SORT=1 node waystest.mjs e5c2 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c3, phone",
+   "run": "SORT=1 node waystest.mjs e5c3 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c4, phone",
+   "run": "SORT=1 node waystest.mjs e5c4 --lamp  --out $FARM_OUT/lamp",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25023424-HOWEDlamp.patch"
+}
