@@ -1,7 +1,7 @@
 {
- "id": "25074804-HBODY",
+ "id": "25080405-HBODY",
  "by": "H-BODY",
- "commit": "18dbe52fa4d4b04f58eac4c22d190392804c82cb",
+ "commit": "109ae8d1daa2d91b5ce29f33b6af0b10268280e6",
  "rank": 1.0,
  "stay": 1,
  "parts": [
@@ -19,5 +19,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25074804-HBODY.patch"
+ "patch": "25080405-HBODY.patch"
 }
