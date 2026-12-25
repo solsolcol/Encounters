@@ -1,0 +1,28 @@
+{
+ "id": "25070355-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "ff497b7057c886444b11f9302236e53dded65a52",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25070355-HLIGHT.patch"
+}
