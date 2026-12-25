@@ -1,0 +1,45 @@
+{
+ "id": "25033358-PLANB",
+ "by": "PLAN-B",
+ "commit": "bf633730a0c1e2e7a1a923ef579f16d1e2f1a1c8",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "lost e5c3",
+   "run": "bash farm-with/lost2.sh e5c3 lift=7.6 endA=3",
+   "mins": 80,
+   "want": "build browser"
+  },
+  {
+   "name": "lost e4c5",
+   "run": "bash farm-with/lost2.sh e4c5 collector=5.6",
+   "mins": 80,
+   "want": "build browser"
+  },
+  {
+   "name": "lost e4c3",
+   "run": "bash farm-with/lost2.sh e4c3 endB=120",
+   "mins": 80,
+   "want": "build browser"
+  },
+  {
+   "name": "lost e4c1",
+   "run": "bash farm-with/lost2.sh e4c1 endA=60",
+   "mins": 80,
+   "want": "build browser"
+  },
+  {
+   "name": "lost e4c4",
+   "run": "bash farm-with/lost2.sh e4c4 endA=21",
+   "mins": 80,
+   "want": "build browser"
+  },
+  {
+   "name": "lost e5c1",
+   "run": "bash farm-with/lost2.sh e5c1 endA=40 keepsake=8",
+   "mins": 80,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25033358-PLANB.patch"
+}
