@@ -153,7 +153,7 @@ def named(id_, i):
     return KNOWN[id_, i]
 def light(id_, i):
     """one that opens no browser of the door's: plain node, or the motion check in Lightpanda (MAIN, 25 Dec 2026: "let those run past the seven-browser rule, held only by the cores")"""
-    return named(id_, i) in ('faces on the lines', 'every chapter', 'chapter') or named(id_, i).startswith('inventory') or bool(LEAN) and named(id_, i).startswith('motion check')
+    return named(id_, i) in ('faces on the lines', 'every chapter', 'chapter') or named(id_, i).startswith(('inventory', 'net ')) or bool(LEAN) and named(id_, i).startswith('motion check')
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
