@@ -4280,7 +4280,7 @@
        its side. On top of them the street's own lamps, going over one after another: their light comes in through the shapes of
        the windows themselves (`win`, the panes' own outlines), so its patches slide back over the seats, the roof and the faces.
        The people in it are lit by the very same (CABGLSL, c_cast.js cabSkin): each lamp's light six ways where they sit, and the same moving patches */
-    const CAB = { bead: { value: 1 }, z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.165, 0.965], him: [0.39, 1.247, 0.895], drv: [0.4, 1.23, -0.04],
+    const CAB = { bead: { value: 1 }, z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.2, 0.9], him: [0.39, 1.24, 0.9], drv: [0.4, 1.23, -0.04],
                   inv: { value: new THREE.Matrix4() }, C: { value: [] }, W: { value: [] }, LP: { value: [new THREE.Vector3(0, 6, -9), new THREE.Vector3(0, 6, 9)] }, LC: { value: [new THREE.Vector3(), new THREE.Vector3()] },
                   win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0, lampK: 1,
       /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
@@ -4306,7 +4306,7 @@
          into the seat back: as a body presses a seat, hidden by himself); nothing hard is touched (the wheel, the door, the console, the floor, the roof) */
       /* (24 Dec 2026: THE TWO OF THEM LEAN BACK IN THEIR SEATS, 8 degrees, as people do after a flight. The judge: "she sits bolt upright, off the seat back", "he sits to attention, chest out". Their takes hold a back 6 degrees back (his) and 2 forward (hers); a taxi's seat back leans twenty-odd. Each is tipped about the hips' own
          line and moved toward the front by as much as their head would have gone back, so every face stands where the taxi's shots were made for it) */
-      seats: { cheryl: [-0.39, 0.1090, 0.8384, 8 * Math.PI / 180], zavier: [0.39, 0.0250, 0.7601, 8 * Math.PI / 180], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
+      seats: { cheryl: [-0.39, 0.1395, 0.8277, 8 * Math.PI / 180], zavier: [0.39, 0.0216, 0.7414, 8 * Math.PI / 180], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
       /* (R235, 24 Dec 2026: "Look at how strange zavier's body pose is in the taxi", both his elbows ringed) HE SITS AS A MAN SITS IN THE BACK OF A CAR. The lift that keeps a seated body's hands on its legs (c_yfilm.js seatLift) had
          read the hem of his cardigan on his lap as his leg, and raised both his elbows by its very limit, 16 cm: his upper arms stood 60 degrees up from hanging, the elbows 11 and 13 cm out from his shoulders, the cardigan's
          hem floating in the hoop between. Now his arms have places of their own, as the driver's have: each wrist over its own thigh, the left further to the knee than the right, no two alike; each elbow by his side (5 and 3 cm
@@ -4400,6 +4400,10 @@
           if (nm === 'glass') { o.material = mWet; o.renderOrder = 3; return; }
           if (nm === 'skin') { o.material = mCabSkin; CAB.skin = o; o.visible = false; return; }
           if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; madeTex.push(s.map); } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; madeTex.push(s.normalMap); } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
+        /* (R267, 25 Dec 2026, a judge of her at the taxi's window: "a strip of what looks like her striped blouse shows through the door below the window seal") The model's rubber seal stands two millimetres clear of the door's own panel, and seen a little from above one looked in between them. A black strip closes it from behind, four millimetres in, along the seal's own line
+           (found by looking along the door from the film's lens: at 0.84 m from the middle it lies 1.0852 m up by the wheel's side of the front seat and rises 24.7 mm a metre toward the back); a child of the door's skin, so his side, its mirror, has it too */
+        if (CAB.skin) { const o = CAB.skin; cabG.updateMatrixWorld(true); const M = new THREE.Matrix4().copy(o.matrixWorld).invert().multiply(cabG.matrixWorld), v = new THREE.Vector3(), P = [], at = (y, z) => { v.set(-0.836, y + 1.0852 + 0.0247 * z, z).applyMatrix4(M); return [v.x, v.y, v.z]; }, A = at(-0.007, -0.72), B2 = at(-0.007, 1.06), C2 = at(0.007, 1.06), D = at(0.007, -0.72); P.push(...A, ...B2, ...C2, ...A, ...C2, ...D);
+          const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); const q = new THREE.Mesh(g2, B({ color: 0x050505, side: THREE.DoubleSide })); q.name = "the door's seal, closed behind"; q.frustumCulled = false; o.add(q); }
         if (CAB.skin) { const o = CAB.skin, r = CAB.skinR = o.clone(); r.name = o.name + ' (his side)'; r.material = mCabSkinR; r.position.x = -o.position.x; r.scale.x = -o.scale.x; r.frustumCulled = false; r.visible = false; o.parent.add(r); }
         if (d) { CAB.scale = d.scale; CAB.cube = d.cube; if (CAB.garland && d.garland) { const h = new THREE.Group(); h.position.fromArray(d.garland); const p = CAB.garland.parent; p.add(h); h.add(CAB.garland); CAB.garland.position.set(0, 0, 0); CAB.garland = h; } }
         CAB.ready = true; } }); void g; }
