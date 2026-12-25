@@ -77,6 +77,20 @@ def clear(p):
             except OSError: pass
         time.sleep(.1)
 
+def wait(p, secs):
+    """until it ends or its time is up, and meanwhile whoever lost his father and came to this process is let go as he ends (648 of the 1,343 processes of 25 Dec 2026, 06:28, were dead ones nobody had taken leave of: each is counted and asked with the rest)"""
+    end = time.time() + secs
+    while True:
+        while True:
+            try: r = os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+            except ChildProcessError: break
+            if r is None: break
+            if r.si_pid == p.pid: return p.wait()
+            try: os.waitpid(r.si_pid, os.WNOHANG)
+            except ChildProcessError: pass
+        if time.time() > end: raise subprocess.TimeoutExpired(p.args, secs)
+        time.sleep(.5)
+
 def job(id_, n):
     ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); j = a['jobs'][n - 1]; o = F / 'out' / id_ / f'{n:02d}'; o.mkdir(parents=True, exist_ok=True); w = F / 'w' / id_; no = F / 'out' / id_ / 'NOT_RUN'; t0 = time.time()
@@ -93,7 +107,7 @@ def job(id_, n):
         for go in (1, 2):
           with open(o / 'words.txt', 'wb') as q:
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
-            try: x = p.wait(timeout=int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
+            try: x = wait(p, int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
             clear(p)
           # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
@@ -148,28 +162,39 @@ def fetch(push, folder, names=None):
 
 SEEN, PULSE, FATHERS = {}, {'ms': 0., 'user': 0., 'kernel': 0., 'bad': 0, 'good': 0, 'full': False}, {}
 def used(was):
-    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does); and how long the kernel takes to say it (PULSE)"""
-    D, t0, n = {}, time.time(), 0; FATHERS.clear()
+    """the cores at work since it was last asked, from the machine's own clock of all its work (one line; this machine's load reads 0 whatever it does), how many threads there are and how many of them want to run, how long the kernel takes to say what one process does, and how long a plain sum takes (SUM).
+    ONE LINE, AND NOT EVERY PROCESS'S: until 25 Dec 2026, 06:30, every two seconds each process was asked by name, and with 1,340 of them that alone was five to seven seconds of the kernel's time a round: the measure was a good part of what it measured"""
+    t = time.time(); D = [int(l.split()[1]) for l in open('/sys/fs/cgroup/cpuacct/cpuacct.stat')]; PULSE['wants'], PULSE['threads'] = (int(x) for x in open('/proc/loadavg').read().split()[3].split('/')); a = time.perf_counter()
+    for _ in range(20): open('/proc/self/stat').read()
+    b = time.perf_counter(); q = 0.
+    for _ in range(8):
+        time.sleep(.01); c = time.perf_counter(); x = 0
+        for i in range(60000): x += i * i % 7
+        q += time.perf_counter() - c
+    PULSE['ms'] = 50 * (b - a); PULSE['last'] = (PULSE.get('last') or [])[-2:] + [1000 * q]; PULSE['sum'] = sum(PULSE['last']) / len(PULSE['last']); PULSE['rest'] = min(PULSE.get('rest') or 999, 1000 * q); hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
+    for i, w in enumerate(('user', 'kernel')): PULSE[w] = (D[i] - was[0][i]) / hz if was else 0.
+    return D, t, PULSE['user'] + PULSE['kernel'] if was else 99.0
+
+def look():
+    """every process by name, twice a minute and no oftener: who is whose child (strays), and how many browsers are open"""
+    FATHERS.clear()
     for p in os.listdir('/proc'):
         if p.isdigit():
             try:
-                t1 = time.perf_counter(); r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); n += 1; PULSE['sum'] = PULSE.get('sum', 0.) + time.perf_counter() - t1
+                r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()
                 if r[0] == 'Z': continue
-                D[p] = (int(r[11]), int(r[12])); FATHERS[p] = (r[1], int(r[19])); k = SEEN.get(p, [0, False])
+                FATHERS[p] = (r[1], int(r[19])); k = SEEN.get(p, [0, False])
                 if k[0] < 3: k = [k[0] + 1, '--type=gpu-process' in open(f'/proc/{p}/cmdline').read()]      # (a process just born has not yet its own words: looked at three times)
                 SEEN[p] = k
             except OSError: pass
-    for p in [p for p in SEEN if p not in D]: del SEEN[p]
-    t = time.time(); PULSE['ms'] = 1000 * PULSE.pop('sum', 0.) / max(1, n); hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
-    for i, w in enumerate(('user', 'kernel')): PULSE[w] = sum(c[i] - was[0].get(p, c)[i] for p, c in D.items()) / hz if was else 0.
-    return D, t, PULSE['user'] + PULSE['kernel'] if was else 99.0
+    for p in [p for p in SEEN if p not in FATHERS]: del SEEN[p]
 
 def crowded():
-    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, and it shows in two ways, both read every two seconds (25 Dec 2026):
-    how long it takes to say what ONE process does: 0.3 to 2 ms with eighteen pages and a hundred programs of plain Node; 6 ms at 05:16 with fifteen pages and three hundred of them, 80 ms at 05:18, when pages no longer opened; and how many cores it takes for itself: up to twice the pages' own work is a full machine, more is one that stands in its own way"""
-    P = PULSE; bad = P['ms'] > 5 or P['kernel'] > 12 and P['kernel'] > 2.2 * P['user']; good = P['ms'] < 3 and not (P['kernel'] > 10 and P['kernel'] > 1.8 * P['user']); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0
-    if P['bad'] >= 4 and not P['full']: P['full'] = True; say(f"FULL: nothing new begins (the kernel takes {P['ms']:.1f} ms to say what one process does, {P['kernel']:.1f} cores for itself beside {P['user']:.1f} of real work)")
-    elif P['good'] >= 3 and P['full']: P['full'] = False; say(f"room again ({P['ms']:.1f} ms, {P['kernel']:.1f} and {P['user']:.1f} cores)")
+    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, AND ITS OWN CLOCK DOES NOT SAY SO: 25 Dec 2026, 06:30, the second machine: "8 of 20 cores busy", and a plain
+    sum that takes 160 ms on it took 711: the other twelve were the sandbox's own, sorting 7,550 threads of which 400 wanted to run. So it is asked in the three ways a job feels it: how long a plain sum takes beside its time at rest, how long the kernel takes to say what one process does (0.02 ms at rest, 0.1 with seventeen jobs on the first machine, 3 to 9 where nothing got on any more), and how many threads want to run at once"""
+    P = PULSE; r = P['sum'] / max(.01, P['rest']); bad = P['ms'] > 1.5 or r > 2.2 or P['wants'] > 9 * os.cpu_count(); good = P['ms'] < .8 and r < 1.8 and P['wants'] < 6 * os.cpu_count(); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0; w = f"a plain sum takes {r:.1f} times its time, the kernel {P['ms']:.2f} ms to say what one process does, {P['wants']} of {P['threads']} threads want to run"
+    if P['bad'] >= 4 and not P['full']: P['full'] = True; say('FULL: nothing new begins: ' + w)
+    elif P['good'] >= 3 and P['full']: P['full'] = False; say('room again: ' + w)
     (F / 'full').touch() if P['full'] else (F / 'full').unlink(missing_ok=True); return P['full']
 
 JUDGED = {}
@@ -253,24 +278,28 @@ def slow(id_, i):
     return named(id_, i) in SLOW
 
 def lanes():
-    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t); looked = 0
+    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t); looked = 0; B_ = 0
     for q in family([int(r[0].p) for r in run]):      # (whatever the feed before this one had stopped for a release)
         try: os.kill(q, signal.SIGCONT)
         except OSError: pass
     while True:
-        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); full_ = crowded(); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.1f} {"full" if full_ else "open"}')
+        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); full_ = crowded()
         if t - looked > 30:
-            looked = t
+            looked = t; look(); B_ = sum(k[1] for k in SEEN.values())
+            with open(F / 'pulse.log', 'a') as q: q.write(f'{time.strftime("%H:%M:%S", time.gmtime())} jobs {len(run)} wait {len(list(JOBS.iterdir()))} browsers {B_} threads {PULSE["threads"]} want {PULSE["wants"]} real {PULSE["user"]:.1f} kernel {PULSE["kernel"]:.1f} ms {PULSE["ms"]:.2f} sum {PULSE["sum"]:.0f} of {PULSE["rest"]:.0f} done {sum(time.time() - v.stat().st_mtime < 600 for v in (F / "out").glob("*/*/verdict.json"))}\n')      # (what this machine carries, half a minute a line: the only way to know how many are too many)
             try: strays({' '.join((c[c.index('job') + 1], str(int(c[c.index('job') + 2])))) for c in words_() if 'job' in c and len(c) > c.index('job') + 2 and any(x.endswith('card.py') for x in c)})
             except Exception as e: say('strays:', e)
+        (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.2f} {"full" if full_ else "open"}')
         if full_: continue
         on = pathlib.Path('/root/release.on'); rel = on.exists() and time.time() - on.stat().st_mtime < 480
         if CARD == 'card1': hush(rel and u > (.6 if HUSHED.get('who') else .9) * n, run)
         if rel and (CARD != 'card1' or u > .5 * n) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
+        feel = PULSE['sum'] / max(.01, PULSE['rest'])
         for at in J:
-            if n - u - 2 * young <= FREE: break      # (one just begun has not yet taken what it will: it is counted as two cores)
+            # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
+            if feel > 1.5 or PULSE['ms'] > .3 or n - u - 2 * young <= FREE or young >= (6 if feel < 1.2 else 3): break
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)

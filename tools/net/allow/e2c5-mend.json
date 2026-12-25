@@ -1,0 +1,8 @@
+[
+  {"chapter": "e2c5", "seg": "*", "kind": "thing", "sign": "new", "why": "the birds over the camp: tapered wings and a body between them, where two bent strips stood"},
+  {"chapter": "e2c5", "seg": "*", "kind": "thing", "sign": "gone", "why": "the birds over the camp: tapered wings and a body between them, where two bent strips stood"},
+  {"chapter": "e2c5", "seg": "*", "kind": "mover", "sign": "new", "why": "the birds' wings beat up and down: the new wings move where the two strips did"},
+  {"chapter": "e2c5", "seg": "*", "kind": "mover", "sign": "gone", "why": "the birds' wings beat up and down: the new wings move where the two strips did"},
+  {"chapter": "e2c5", "seg": "*", "kind": "body", "who": "botak*", "why": "the two men who walk the apron: each comes to a stop at his end, turns on his own feet toward the other and sets off again (they went round at full stride in nine tenths of a second), and his take no longer stands still for two pictures a round; the same way, the same pace, the same place as play begins; a way there and back is 3.8 s longer, so later on they are elsewhere along it"},
+  {"chapter": "e2c5", "seg": "*", "kind": "mover|thing", "who": "group #24|*target_character", "why": "the two men who walk the apron: each comes to a stop at his end, turns on his own feet toward the other and sets off again (they went round at full stride in nine tenths of a second), and his take no longer stands still for two pictures a round; the same way, the same pace, the same place as play begins; a way there and back is 3.8 s longer, so later on they are elsewhere along it"}
+]
