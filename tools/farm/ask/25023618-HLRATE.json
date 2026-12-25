@@ -1,0 +1,21 @@
+{
+ "id": "25023618-HLRATE",
+ "by": "HL-RATE",
+ "commit": "f07fa4a8365a8114b91e10f3e1e257dc2b09e638",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "true rate one",
+   "run": "node farm-with/truerate.mjs",
+   "mins": 10,
+   "want": ""
+  },
+  {
+   "name": "true rate two",
+   "run": "node farm-with/truerate.mjs",
+   "mins": 10,
+   "want": ""
+  }
+ ],
+ "patch": "25023618-HLRATE.patch"
+}
