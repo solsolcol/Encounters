@@ -76,7 +76,9 @@ export function said(key, signs = null) {
   return out; }
 
 /* ================================================================ THE BEFORE AGAINST THE NOW */
-const HIS = (() => { let s = null; return () => { if (!s) { s = new Map(); try { for (const p of JSON.parse(read(path.join(ROOT, 'masters/v34.0/faces/cast/CAST.json'))).people) if (/^Chad's own/.test(p.whose || '')) for (const f of p.files) s.set(f, p.name); } catch { /* the list is not here: nobody is marked his */ } } return s; }; })();
+/* a file of the project, laid out here or not: the machine that makes the releases keeps some folders of it and no others (tools/gpu/up.sh), and until 25 Dec 2026 "HIS OWN FILE CHANGED" was never said there, without a word, for the list of his models lay in one it did not have */
+const ofProject = (rel) => { const p = path.join(ROOT, rel); if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8'); const r = spawnSync('git', ['-C', ROOT, 'show', 'HEAD:' + rel], { encoding: 'utf8', maxBuffer: 1e8 }); if (r.status !== 0) throw new Error((r.stderr || 'no git here').trim()); return r.stdout; };
+const HIS = (() => { let s = null; return () => { if (!s) { s = new Map(); try { for (const p of JSON.parse(ofProject('masters/v34.0/faces/cast/CAST.json')).people) if (/^Chad's own/.test(p.whose || '')) for (const f of p.files) s.set(f, p.name); } catch (e) { console.log('THE INVENTORY: the list of his own models could not be read (masters/v34.0/faces/cast/CAST.json): a file of his that changed would not be said: ' + String(e.message).slice(0, 120)); process.exitCode = 1; } } return s; }; })();
 const near = (a, b, d) => Math.abs(a - b) <= d, few = (L, n = 5) => L.slice(0, n).join(', ') + (L.length > n ? ` and ${L.length - n} more` : '');
 export function against(was, now, room) {
   const stop = [], note = [], plus = {}, add = (what, a, b) => { const n = Object.keys(b || {}).filter(k => !(k in (a || {}))).length; if (n) plus[what] = n; }, S = (m) => stop.push(m), N = (m) => note.push(m);
