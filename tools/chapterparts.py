@@ -87,7 +87,8 @@ def take(key, sure=False):
     """a change made in the chapter's file, laid on its parts"""
     C = A.config(key); folder = os.path.join(C['here'], C.get('parts', 'parts')); name = C['out']; there = open(os.path.join(A.ROOT, name), 'rb').read(); trace = []; H = C.get('ahead')
     have = A.assemble(C, folder, tests=False, trace=trace)[0].encode('utf-8'); was = A.versions(name)
-    if have == there or (H and A.sha(there) == H['file']): print('%s: nothing to take: %s is %s' % (key, name, 'what its parts make' if have == there else 'as it is held while its parts are ahead of it')); return
+    if have == there or (H and A.sha(there) == H['file']): print('%s: nothing to take: %s is %s' % (key, name, 'what its parts make' if have == there else 'as it is held while its parts are ahead of it' + ('' if A.sha(have) == H.get('made', A.sha(have)) else '; its PARTS were changed: python3 -I tools/assemble.py --chapter %s lays that change on it' % key))); return
+    if sure and H: A.die('%s: --sure makes the parts what the file is, and what is set aside in them (%s) would be gone. If both were changed by hand and both are right: python3 -I tools/assemble.py --hold %s' % (key, H['why'], key))
     if sure: want = there
     elif not was: A.die('%s: git cannot say here whether its parts were changed too: if %s is the one that is right: take %s --sure' % (key, name, key))
     elif not H and A.changed(C, have, there) == 'parts': A.die('%s: only its parts were changed: python3 -I tools/assemble.py --chapter %s' % (key, key))
@@ -131,7 +132,7 @@ def take(key, sure=False):
     finally: shutil.rmtree(d, ignore_errors=True)
     print('\n'.join(said + ['%s: %d changes laid on %d of its parts' % (key, len(said), len(lay))]))
     if H:      # (the file stays as it is live, with its change; what the parts are ahead by still waits)
-        t = open(C['told'], encoding='utf-8').read(); assert t.count(H['file']) == 1, C['told']; open(C['told'] + '.tmp', 'w', encoding='utf-8').write(t.replace(H['file'], A.sha(there))); os.replace(C['told'] + '.tmp', C['told']); print('  %s is held at %s now; its parts are still ahead of it' % (name, A.sha(there)[:12]))
+        A.hold(C, file=A.sha(there), made=A.sha(want)); print('  %s is held at %s now; its parts are still ahead of it' % (name, A.sha(there)[:12]))
     elif want == there: A.wrote(name, there); print('  put together they are %s to the byte (sha1 %s)' % (name, A.sha(there)[:12]))
     else: A.write(A.config(key), over=True)
 
