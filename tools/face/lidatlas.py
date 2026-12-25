@@ -147,17 +147,17 @@ def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line
     v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; on = float(b > 0.004)
     t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]
     r0 = 1 + (sh_(np.maximum(-v, 0) * hm) - 1) * near; r1 = (1 + (sh_((b - v) * hm * (1 + b)) - 1) * near) ** (1 - 0.45 * b)          # (the shade the sheet has at this place, taken off; and the shade the lid's edge, come down, has there: at b 0 the same number)
-    wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); tn = (t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)) * wc + smo((b - 0.62) / 0.38) * (1 - wc)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
-    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev * (wc + (1 - wc) * smo((b - 0.80) / 0.20)))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
+    wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); tn = (t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)) * wc + smo((b - 0.30) / 0.45) * (1 - wc)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
+    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev * (wc + (1 - wc) * smo((b - 0.40) / 0.35)))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
     over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
     wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
     sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; out = out * (1 - (sh * inl)[..., None])
     # a shut eye's line, fold and colour (24 Dec 2026, lids.mjs SHUTGLSL, term for term; the game lays them on light, this on the paint as it is stored: so each share to the power of 1 / 2.2)
-    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v - 0.25) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
-    out = out * (1 + (np.array([0.97, 0.90, 0.88], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
-    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.17 * np.exp(-(fo * fo) / 5.0e-7) + 0.07 * np.exp(-np.maximum(-fo, 0) / 0.0016) * (fo <= 0))) ** (1 / 2.2))[..., None]
+    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v + 0.10) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
+    out = out * (1 + (np.array([0.92, 0.925, 0.91], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
+    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.13 * np.exp(-(fo * fo) / 7.0e-7) + 0.05 * np.exp(-np.maximum(-fo, 0) / 0.0022) * (fo <= 0))) ** (1 / 2.2))[..., None]
     return out * (1 + (np.array([0.24, 0.18, 0.17], np.float32) - 1) * (0.82 * ln)[..., None]) ** (1 / 2.2)
 if __name__ == '__main__':
     D = dict(np.load(sys.argv[1], allow_pickle=True)); T = np.asarray(Image.open(sys.argv[2]).convert('RGB'), np.float32) / 255; S = build(D, T); P8, D8 = sheets(S)

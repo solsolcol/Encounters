@@ -2,6 +2,8 @@
 import sys, os, re, json, glob
 src = sys.argv[1]; S = json.load(open(sys.argv[2]))['moving']; J = '\n'.join(open(f, encoding='utf-8').read() for f in (sorted(glob.glob(src + '/*.js')) if os.path.isdir(src) else [src])); bare = re.sub(r'/\*.*?\*/', '', J, flags=re.S); bare = re.sub(r'(^|[\s;{}])//[^\n]*', r'\1', bare); num = lambda p: (lambda m: float(m.group(1)) if m else None)(re.search(p, bare)); rows = []
 def row(what, ok, got): rows.append(bool(ok)); print('%s %s: %s' % ('  ok ' if ok else ' BAD ', what, got))
+# (25 Dec 2026) a chapter that lights its people by a shade traced a point (with the eyes open: the eye's points lie in the crevice under the lid) lays a lid's own shade where there is lid now: without it a dark line stood round every shut eye
+if 'vSky' in bare: row('a shade traced with the eyes open gives way to a lid', 'FC_LIDS' in bare and 'fcLidS' in bare and 'fcShut' in bare, 'yes' if 'fcLidS' in bare else 'the shade traced for the open eye is laid on the shut lid')
 # (R170, 24 Dec 2026) a chapter whose faces are the expression engine's (src/faces, handed over as ctx.faces) holds only its own half: how a face is laid on its bodies, where the eyes go. The blink and the voice's lips are the engine's,
 # read there, held to the same limits
 ENG = 'ctx.faces' in bare; EJ = re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/faces/mix.mjs'), encoding='utf-8').read(), flags=re.S) if ENG else ''
@@ -21,7 +23,7 @@ row('and then they hold it in the room while the head moves under them', 'G.x = 
 one = [q for q in re.findall(r'v\[FM\.lookX\]\s*=([^;]{0,60})', bare)]; one = re.findall(r'(?<!function )eyesGo\(', bare) if ENG else one; row('one place lays them', len(one) == 1, '%d' % len(one)); row('no random darts', 'dartAt' not in bare and not re.search(r'look[XY][^;\n]{0,80}(hash1|Math\.random)', bare), 'none' if 'dartAt' not in bare else 'dartAt is here')
 m = re.search(r'a = ([\d.]+) \* \(v\[8\] \|\| 0\)', bare); row('the point of light goes half as far as the iris', m and abs(float(m.group(1)) - S['glint_share_of_the_look']) < 0.01, m.group(1) if m else 'not read')
 v = num(r'FACEFAR = ([\d.]+)'); row('the full face is drawn within %g m of the lens' % S['full_face_within_m'], v and v >= S['full_face_within_m'], '%s m' % v)
-row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC * fFl' in bare, 'yes' if '0.0 * uFlRC * fFl' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
+row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC *' in bare, 'yes' if '0.0 * uFlRC *' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
 i = J.find('LIP55'); a = J.find('{', i) if i >= 0 else -1
 if a >= 0:
     t = re.findall(r"""['"]?([A-Za-z0-9_]+)['"]?\s*:\s*['"]([0-9a-f]+)['"]""", J[a:J.find('}', a)]); fast = 0; who = ''

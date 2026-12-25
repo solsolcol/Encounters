@@ -272,6 +272,7 @@
    "most": 1.2,
    "from": "a pale patch"
   },
+  "lid_red": {"what": "the shut lid redder than the skin right over it", "unit": "times", "most": 1.07, "from": "25 Dec 2026, a judge of her asleep: pale ovals laid on the eyes, pinker than the skin round them"},
   "lid_rough": {
    "what": "the shut lid's shape, crumpled",
    "unit": "of 100",
@@ -371,7 +372,7 @@
   "glint_share_of_the_look": 0.5,
   "full_face_within_m": 7.0,
   "lips_most_a_second": 12.2,
-  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open again in 0.2 and the rest slowly by 0.52; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: one place lays them, no look nobody asked for, never past the mark, set at once only on a cut or a seek, NO random darts, ever; HOW they go: since build 178, for R186 and R197 (`extremely rigid and stiff looking`, `barely animation at all`): the wait of 0.3 s and the slow spring of build 169 brought them to the thing a second after they were asked, behind the head; now they go the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, and then hold the thing in the room while the head comes round (docs/research/V34.0-HIGGSFIELD-FACES.md section 6); full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
+  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open 0.08 later and then a slow last third; ours since 25 Dec 2026, held against them picture by picture: down in 0.075, shut a thirtieth, two thirds open again in 0.18, the rest by 0.40; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: one place lays them, no look nobody asked for, never past the mark, set at once only on a cut or a seek, NO random darts, ever; HOW they go: since build 178, for R186 and R197 (`extremely rigid and stiff looking`, `barely animation at all`): the wait of 0.3 s and the slow spring of build 169 brought them to the thing a second after they were asked, behind the head; now they go the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, and then hold the thing in the room while the head comes round (docs/research/V34.0-HIGGSFIELD-FACES.md section 6); full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
   "gaze_deg_a_second_most": 110,
   "gaze_go_s": 0.12,
   "gaze_go_s_a_degree": 0.014,

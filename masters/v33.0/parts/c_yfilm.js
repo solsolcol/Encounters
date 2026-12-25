@@ -765,7 +765,7 @@
              segments are either side of a cut, however near their eyes stand: filmpace read the knock's cut of 0.87 m as a
              glide and its lens change as a jump) */
           let seg = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t && keys[j].cut) seg = j;
-          F1.seg = seg;
+          F1.seg = seg; F1.segAt = keys.length ? keys[seg].t : 0;      // (and since when: a face does not carry a blink over a cut, src/faces/mix.mjs blinkAt)
           filmLife(name, t, keys);
           if (post) post(t);
           f1Levels(); stepsSound();
