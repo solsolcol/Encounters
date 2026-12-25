@@ -190,9 +190,10 @@ def look():
     for p in [p for p in SEEN if p not in FATHERS]: del SEEN[p]
 
 def crowded():
-    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, AND ITS OWN CLOCK DOES NOT SAY SO: 25 Dec 2026, 06:30, the second machine: "8 of 20 cores busy", and a plain
-    sum that takes 160 ms on it took 711: the other twelve were the sandbox's own, sorting 7,550 threads of which 400 wanted to run. So it is asked in the three ways a job feels it: how long a plain sum takes beside its time at rest, how long the kernel takes to say what one process does (0.02 ms at rest, 0.1 with seventeen jobs on the first machine, 3 to 9 where nothing got on any more), and how many threads want to run at once"""
-    P = PULSE; r = P['sum'] / max(.01, P['rest']); bad = P['ms'] > 1.5 or r > 4 or P['w'] > 7 * os.cpu_count(); good = P['ms'] < .8 and r < 2.8 and P['w'] < 5 * os.cpu_count(); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0; w = f"a plain sum takes {r:.1f} times its time, the kernel {P['ms']:.2f} ms to say what one process does, {P['wants']} of {P['threads']} threads want to run"
+    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is asked as a job feels it: how long a plain sum takes beside its time on an empty machine, and how long the kernel takes to say what one process does (0.02 ms at
+    rest, 0.1 with seventeen jobs on the first machine, 3 to 9 where nothing got on any more). ITS OWN CLOCK IS NO MEASURE: IT STANDS STILL AT EIGHT TO ELEVEN "CORES BUSY" WHATEVER IS LAID ON TOP (25 Dec 2026, 06:38, the first machine: twenty plain sums begun at once beside its work, eight and a half cores of it by their own speed, and the clock went from 10.7 to 8.6). "31 % busy" on the second machine was a full one: a sum took
+    2.7 to 5 times its time. These twenty cores are ten with two threads each: with all of them at work a sum takes 1.6 times its time at rest, and more than that is a queue"""
+    P = PULSE; r = P['sum'] / max(.01, P['rest']); bad = P['ms'] > 1.5 or r > 3.6; good = P['ms'] < .8 and r < 2.6; P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0; w = f"a plain sum takes {r:.1f} times its time, the kernel {P['ms']:.2f} ms to say what one process does, {P['wants']} of {P['threads']} threads want to run"
     if P['bad'] >= 4 and not P['full']: P['full'] = True; say('FULL: nothing new begins: ' + w)
     elif P['good'] >= 3 and P['full']: P['full'] = False; say('room again: ' + w)
     (F / 'full').touch() if P['full'] else (F / 'full').unlink(missing_ok=True); return P['full']
@@ -299,7 +300,7 @@ def lanes():
         feel = PULSE['sum'] / max(.01, PULSE['rest'])
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
-            if feel > 2 or PULSE['ms'] > .3 or PULSE['w'] > 3 * n or n - u - 2 * young <= FREE or young >= (6 if feel < 1.4 else 3): break
+            if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2): break
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
