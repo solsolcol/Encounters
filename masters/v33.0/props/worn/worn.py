@@ -118,10 +118,11 @@ def lean(q): q=np.asarray(q,float); return np.stack([q[...,0],q[...,1]*np.cos(_a
 def wdir(p): return lean(np.array([-p[0],p[1],-p[2]]))
 def wear(p): return lean(np.c_[-p[:,0],BASE+p[:,1]-TY,ZW-p[:,2]-TZ])+[0,TY,TZ]     # the bag's own place -> on his back (turned to face away from him)
 PADEND=((0.296,0.350),(0.342,0.376)); BUCK=(0.388,0.422)       # [the model's length, his]: where the pad begins to round off, its end, the buckle's end. The model's pad narrows over 46 mm, which drawn out with the rest was a leaf's point: here in 26, a round end; the buckle is not drawn out. (The pad ends 21 cm below the top of his shoulder: lower, his chest turns its face away and from the other side its end ran out behind the collar's fold like a knife's point)
-KU=[(0,1.02),(0.05,1.05),(0.138,1.10),(0.268,1.10),(0.300,1.12),(0.312,1.16),(0.324,1.17),(0.331,1.12),(0.338,1.0),(0.388,0.90),(0.398,0.74),(0.54,0.74)]; KV=[(0,0.50),(0.308,0.48),(0.330,0.46),(0.338,0.50),(0.350,0.62),(0.383,0.62),(0.398,0.55),(0.54,0.55)]
+KU=[(0,1.02),(0.05,1.05),(0.138,1.10),(0.268,1.10),(0.300,1.12),(0.312,1.16),(0.324,1.17),(0.331,1.12),(0.338,1.0),(0.346,0.84),(0.360,0.74),(0.388,0.74),(0.398,0.74),(0.54,0.74)]; KV=[(0,0.50),(0.308,0.48),(0.330,0.46),(0.338,0.50),(0.350,0.62),(0.383,0.62),(0.398,0.55),(0.54,0.55)]
 def lp(T,x): return np.interp(x,[a for a,_ in T],[b for _,b in T])
 def norm(v): return v/np.maximum(1e-12,np.linalg.norm(v,axis=-1,keepdims=True))
-ROADEND=10.3      # (from this place of the road on it is drawn taut to the bag's corner)
+ROADEND=9.0       # (from this place of the road on it is drawn taut to the bag's corner: inside the pad's last centimetres, so that the pad itself turns toward the bag, as a strap that carries does, and the webbing leaves it straight)
+TURN=7.0          # (how softly it turns there, in steps of DS)
 sm=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1))
 class Skin:
     """his coat as one even surface: any place near it brought onto it, and which way it faces there, by the planes of the coat's own points round it (the knit's bumps evened out; a fold's other side is not asked)"""
@@ -148,6 +149,8 @@ class Lay:
             m=np.zeros_like(P); m[1:-1]=(P[:-2]+P[2:])/2-P[1:-1]; m[fix]=0; P=P+0.5*m
             if it%2==0:
                 k=K.t.query(P,k=6); x=1/(k[0]+1e-4); x/=x.sum(1,keepdims=True); h=np.einsum('ij,ijk,ijk->i',x,P[:,None]-K.V[k[1]],K.n[k[1]]); nn=norm((x[:,:,None]*K.n[k[1]]).sum(1)); g=(h<eps)&(h>-0.05)&~fix&(k[0].min(1)<0.05); P[g]+=((eps-h[g])[:,None]*nn[g])
+        # the turn eased, on the coat
+        i0,i1=max(3,b-26),min(len(P)-3,b+26); e=np.stack([gaussian_filter1d(P[:,i],TURN,mode='nearest') for i in range(3)],1); k=np.zeros(len(P)); k[i0:i1]=np.hanning(i1-i0)**0.5; P=P*(1-k[:,None])+e*k[:,None]; r,n,_,_=K.on(P[i0:i1],d[i0:i1]); h=np.einsum('ij,ij->i',P[i0:i1]-r,n); near=h<0.012; P[i0:i1]+=n*((np.maximum(eps,np.minimum(h,eps+0.0*h))-h)*near*(k[i0:i1]**0.5))[:,None]
         q,P,d,_=even(P,d,road); L=s.L=q[-1]; s.q=q; P0,N0,_,_=K.on(P,d,sig=0.010); gap=np.einsum('ij,ij->i',P-P0,N0); s.gap=gap; T=norm(np.gradient(gaussian_filter1d(P,2.5,axis=0,mode='nearest'),axis=0)); N=norm(gaussian_filter1d(N0,3.0,axis=0,mode='nearest')); k0=sm((q-0.004)/0.045)[:,None]; N=norm(F[1]*(1-k0)+N*k0)
         # which way it lies across at the bag's seam and at its corner is the model's own there, turned with the bag
         o=np.array([side,0,0]); Ne,Xe=wdir(E1[3]),wdir(E1[2]); Xe=Xe*np.sign(Xe@o); s.Ne,s.Xe=Ne,Xe; ke=sm((q-(L-0.095))/0.088)[:,None]; N=norm(N*(1-ke)+Ne*ke); N=norm(N-T*np.einsum('ij,ij->i',N,T)[:,None]); X=np.cross(T,N); X*=np.sign(X[len(P)//3]@o)
@@ -189,7 +192,7 @@ def put(C,lays,B,P):
     """the model's straps laid on the coat: new places for their points; which triangles are strap, which bag"""
     Q=wear(P); st=np.zeros(len(P),int); info={}
     for ms in (1,-1):          # the model's +x strap goes over his right shoulder: he wears the bag turned round
-        side=-ms; Y=lays[side]; idx,s,u,v,LL=param(P,ms); x,k,half,vh=section(B,P,idx,s,u,v,LL); sq=np.interp(s,[0,0.05,PADEND[0][0],PADEND[1][0],BUCK[0],LL],[0,0.055,PADEND[0][1],PADEND[1][1],BUCK[1],Y.L]); uw=x*half*lp(KU,s); b=sm((s-0.316)/0.020); h=pad(x,k,THICK+0.0080*(1-sm(s/0.075)))*(1-b)+(vh*lp(KV,s)+0.0009)*b; p,N,X,T=Y.at(sq,uw,h); kk=(sm((s-0.001)/0.014)*(1-sm((s-(LL-0.016))/0.015)))[:,None]; Q[idx]=Q[idx]*(1-kk)+p*kk; st[idx]=ms; info[side]=(idx,s,sq,uw,h); put.k[idx]=kk[:,0]
+        side=-ms; Y=lays[side]; idx,s,u,v,LL=param(P,ms); x,k,half,vh=section(B,P,idx,s,u,v,LL); sq=np.interp(s,[0,0.05,PADEND[0][0],PADEND[1][0],BUCK[0],LL],[0,0.055,PADEND[0][1],PADEND[1][1],BUCK[1],Y.L]); uw=x*half*lp(KU,s); b=sm((s-0.316)/0.020); h=pad(x,k,THICK+0.0080*(1-sm(s/0.075)))*(1-b)+(vh*lp(KV,s)+0.0009)*b; h=np.minimum(h,np.interp(s,[0.322,0.334,0.342,CUT],[0.0095,0.0056,0.0014,0.0003])); p,N,X,T=Y.at(sq,uw,h); kk=(sm((s-0.001)/0.014)*(1-sm((s-(LL-0.016))/0.015)))[:,None]; Q[idx]=Q[idx]*(1-kk)+p*kk; st[idx]=ms; info[side]=(idx,s,sq,uw,h); put.k[idx]=kk[:,0]
     # which way it faces now: read from the laid shape itself (points of one place share one answer), given over to the model's own at the bag
     key=np.unique(np.round(P/1e-5).astype(np.int64),axis=0,return_inverse=True)[1].ravel(); n=np.zeros((key.max()+1,3)); f=np.cross(Q[B.I[:,1]]-Q[B.I[:,0]],Q[B.I[:,2]]-Q[B.I[:,0]])
     for a in range(3): np.add.at(n,key[B.I[:,a]],f)
@@ -213,7 +216,12 @@ def weights(C,lays,info,P,st):
         _,_,j,w=Y.K.on(Y.G.reshape(-1,3),Y.M.reshape(-1,3),sig=0.0045,rounds=1); o=lambda A:np.einsum('ij,ijk->ik',w,A[Y.K.v][j]).reshape(len(Y.P),len(Y.uu),-1); G=o(D); GT=o(DT); GT[GT.sum(2)<1e-6]=np.eye(len(BN))[2]; GT/=GT.sum(2,keepdims=True); GT=np.stack([gaussian_filter(GT[:,:,j],(WSM,13.0),mode='nearest') for j in range(GT.shape[2])],2); wk=np.clip((Y.q-0.433)/0.09,0,1); wk=(wk*wk*(3-2*wk))[:,None,None]
         G/=np.maximum(1e-9,G.sum(2,keepdims=True)); G=np.stack([gaussian_filter(G[:,:,j],(SM,1.0),mode='nearest') for j in range(G.shape[2])],2); G/=G.sum(2,keepdims=True); G=G*(1-wk)+GT*wk; idx,s,sq,uw,vv=info[side]; i=np.clip(sq/Y.q[-1]*(len(Y.q)-1),0,len(Y.q)-1.001); a=i.astype(int); f=(i-a)[:,None]; j=np.clip((uw-Y.uu[0])/(Y.uu[1]-Y.uu[0]),0,len(Y.uu)-1.001); b=j.astype(int); r=(j-b)[:,None]
         S=(G[a,b]*(1-r)+G[a,b+1]*r)*(1-f)+(G[a+1,b]*(1-r)+G[a+1,b+1]*r)*f; sm=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1)); kk=(sm((sq-0.0)/TOPB)*(1-sm((sq-(Y.L-LOWB))/LOWB)))[:,None]; W[idx]=W[idx]*(1-kk)+S*kk
-    W/=W.sum(1,keepdims=True); o=np.argsort(-W,axis=1)[:,:4]; w4=np.take_along_axis(W,o,1); w4/=w4.sum(1,keepdims=True); return np.array(bi)[o],w4
+    W/=W.sum(1,keepdims=True)
+    for idx,s,sq,uw,vv in info.values(): W[idx]=four(W[idx],sq)
+    o=np.argsort(-W,axis=1)[:,:4]; w4=np.take_along_axis(W,o,1); w4/=w4.sum(1,keepdims=True); return np.array(bi)[o],w4
+def four(W,sq):
+    """a point holds four bones and no more: past the pad's end the fifth one's share is taken off all of them, so that a bone leaves a row only when its share is nothing. Cut off at four, the band stepped aside wherever one of the four changed: 1.9 mm at his left side, 3.6 at his right"""
+    r=np.clip((sq-PADEND[1][1]-0.004)/0.016,0,1); r=r*r*(3-2*r); return np.maximum(0,W-np.sort(W,1)[:,-5:-4]*r[:,None])
 SM=1.2; WSM=9.0; TOPB=0.050; LOWB=0.16      # (the webbing under the arm is drawn taut between his chest and the bag: it never goes with the sleeve)
 def unbind(C,Q,ji,jw):
     M=np.einsum('nij,njk->nik',C.W,C.B.ibm); A=np.einsum('ni,nijk->njk',jw,M[ji]); return np.einsum('nij,nj->ni',np.linalg.inv(A),np.c_[Q,np.ones(len(Q))])[:,:3]
@@ -272,7 +280,7 @@ def taut(W4,info,lays,fitd,nm):
     """the fitted shares laid on the band's points: from the buckle's end on, handed over to the bag's own at the tab"""
     ji,jw=W4; bi=np.array([nm.index(n) for n in BN]); sm=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1)); d=np.zeros((len(ji),len(nm))); np.add.at(d,(np.arange(len(ji))[:,None],ji),jw)
     for side,(q,Wn) in ((a,b) for a,b in fitd.items() if a!='off'):
-        idx,s,sq,uw,vv=info[side]; L=lays[side].L; w=np.stack([np.interp(sq,q,Wn[:,j]) for j in range(len(bi))],1); k=(sm((sq-Q0-0.005)/0.05)*(1-sm((sq-(L-0.030))/0.025)))[:,None]; f=np.zeros((len(idx),len(nm))); f[:,bi]=w; d[idx]=d[idx]*(1-k)+f*k
+        idx,s,sq,uw,vv=info[side]; L=lays[side].L; Wn=gaussian_filter1d(Wn,0.010/np.median(np.diff(q)),axis=0,mode='nearest'); w=np.stack([np.interp(sq,q,Wn[:,j]) for j in range(len(bi))],1); k=(sm((sq-Q0-0.005)/0.05)*(1-sm((sq-(L-0.030))/0.025)))[:,None]; f=np.zeros((len(idx),len(nm))); f[:,bi]=w; d[idx]=four(d[idx]*(1-k)+f*k,sq)
     o=np.argsort(-d,axis=1)[:,:4]; w4=np.take_along_axis(d,o,1); return o,w4/w4.sum(1,keepdims=True)
 def push(Q,info,lays,fitd):
     for side,(q,of) in fitd['off'].items():
@@ -280,6 +288,34 @@ def push(Q,info,lays,fitd):
     return Q
 
 """WHERE A STRAP PRESSES: a dark line on the knit along both its edges, darkest where they meet and gone within a centimetre, lying on the coat and riding it (its own weights there); it goes into the same piece as the soft shade"""
+CUT=0.354      # [the model's length]: the pad's end goes down under the webbing here; past it its webbing and its buckle (thin loops, lumps) give way to the two pieces made below
+def web(lays):
+    """THE WEBBING AND ITS BUCKLE, made here: a flat nylon band 25 mm wide out of the middle of the pad's round end, over the end bars of one ladder-lock and under its middle one, and on, taut, to the bag's corner. Each point: which strap, along, across, over the coat; each facet its own points, so its edges take the light"""
+    A={k:[] for k in ('side','q','u','h','uv')}; I=[]; O=[]; n=0; Q1=PADEND[1][1]; lock=Q1+0.010
+    def grid(side,q,u,h,uv,out,close=False):      # a sheet of (rows, columns) points
+        nonlocal n; r,c=q.shape; 
+        for k,v in (('side',np.full(q.shape,side)),('q',q),('u',u),('h',h)): A[k].append(v.reshape(-1))
+        A['uv'].append(uv.reshape(-1,2)); O.append(out.reshape(-1,3)); a=np.arange(r*c).reshape(r,c)+n; n+=r*c; t=np.r_[np.c_[a[:-1,:-1].ravel(),a[1:,:-1].ravel(),a[1:,1:].ravel()],np.c_[a[:-1,:-1].ravel(),a[1:,1:].ravel(),a[:-1,1:].ravel()]]; I.append(t)
+    def prism(side,path,sect,along):      # an eight-sided bar: its section's corners, facet by facet, along its length
+        m=len(sect)
+        for i in range(m):
+            p,r=np.array(sect[i]),np.array(sect[(i+1)%m]); e=r-p; o=np.array([e[1],-e[0]])/np.hypot(*e); L_=len(path); a=np.repeat(np.array(path)[:,None],2,1); b=np.repeat(np.array([p[0],r[0]])[None],L_,0); h=np.repeat(np.array([p[1],r[1]])[None],L_,0); uv=np.full((L_,2,2),0.5/64); z=np.zeros((L_,2,3)); z[:,:,2]=o[1]
+            if along: z[:,:,1]=o[0]; grid(side,a,b,h,uv,z)
+            else: z[:,:,0]=o[0]; grid(side,b,a,h,uv,z)
+    oct_=lambda c,w,lo,hi,b:[(c-w/2+b,lo),(c-w/2,lo+b),(c-w/2,hi-b),(c-w/2+b,hi),(c+w/2-b,hi),(c+w/2,hi-b),(c+w/2,lo+b),(c+w/2-b,lo)][::-1]
+    for side,Y in lays.items():
+        q=np.r_[np.arange(Q1-0.016,lock+0.034,0.0015),np.arange(lock+0.034,Y.L-0.002,0.004)]; bars=(lock+0.0025,lock+0.0125,lock+0.0225); top=np.interp(q,[Q1-0.016,Q1,lock-0.004,bars[0]-0.002,bars[0]+0.002,bars[1]-0.004,bars[1]+0.004,bars[2]-0.002,bars[2]+0.002,bars[2]+0.009],[0.0026,0.0026,0.0024,0.0058,0.0058,0.0016,0.0016,0.0058,0.0058,0.0022]); top=gaussian_filter1d(top,1.2,mode='nearest')+np.interp(q,[lock+0.034,lock+0.062,lock+0.130,lock+0.190],[0,0.0042,0.0042,0.0015])      # (over the hollow of his side it is drawn a little off the knit: there the coat moves most, and bit into its edge)
+        half=0.0125; th=0.0015; T_=[(-half,.35),(-half+.0009,.92),(-.0062,1.0),(0,1.0),(.0062,1.0),(half-.0009,.92),(half,.35)]; w=np.arange(len(T_)); u=np.repeat(np.array([a for a,_ in T_])[None],len(q),0); h=(top-th)[:,None]+th*np.array([b for _,b in T_])[None]; uv=np.stack([u/0.0084,np.repeat((q/0.0084)[:,None],len(T_),1)],2); o=np.zeros(u.shape+(3,)); o[:,:,1]=np.array([-.9,-.5,0,0,0,.5,.9]); o[:,:,2]=np.array([.3,.85,1,1,1,.85,.3]); grid(side,np.repeat(q[:,None],len(T_),1),u,h,uv,o)
+        ub=np.array([half,.0062,0,-.0062,-half]); u=np.repeat(ub[None],len(q),0); o=np.zeros(u.shape+(3,)); o[:,:,2]=-1; grid(side,np.repeat(q[:,None],5,1),u,np.repeat((top-th)[:,None],5,1),np.stack([u/0.0084,np.repeat((q/0.0084)[:,None],5,1)],2),o)
+        r=np.linspace(lock-0.0005,lock+0.0255,5)
+        for c in (-.0152,.0152): prism(side,r,oct_(c,.0044,.0006,.0056,.0011),True)
+        for b_,hi in ((bars[0],.0040),(bars[1],.0050),(bars[2],.0040)): prism(side,np.linspace(-.0140,.0140,6),oct_(b_,.0046,.0008,hi,.0010),False)
+        for e_,sg in ((r[0],-1),(r[-1],1)):      # (the rails' two ends)
+            for c in (-.0152,.0152): s8=np.array(oct_(c,.0044,.0006,.0056,.0011)); 
+            for c in (-.0152,.0152):
+                s8=np.array(oct_(c,.0044,.0006,.0056,.0011)); a=np.full((2,4),e_); u=np.array([s8[[7,6,5,4],0],s8[[0,1,2,3],0]]); h=np.array([s8[[7,6,5,4],1],s8[[0,1,2,3],1]]); o=np.zeros((2,4,3)); o[:,:,0]=sg; grid(side,a,u,h,np.full((2,4,2),0.5/64),o)
+    A={k:np.concatenate(v) for k,v in A.items()}; return A,np.concatenate(I),np.concatenate(O)
+
 SKIRT=((-0.0035,0.0),(0.0002,0.48),(0.0035,0.24),(0.0100,0.0))      # (how far out from the strap's edge, how dark. Nothing at its inner side: the game draws the shade a little nearer the lens, and from behind, over the top of his shoulder, a dark inner side stood as a line on the strap's own rim)
 def skirt(C,lays,info):
     B=C.B; nm=B.names; P=[];J=[];W=[];A=[];I=[]; n=0
@@ -319,6 +355,7 @@ def shade():
     sky=even(sky,I,Z['Q'],1); sky[:,:3]=norm(sky[:,:3]); lit=even(lit[:,None],L.I,L.skin(),1)[:,0]
     print('the bag: open %.2f on average (its outside %.2f)'%(sky[:,3].mean(),np.percentile(sky[:,3],90))); np.savez(H+'shade.npz',sky=sky,lit=lit); a=1-lit; keep=(a[L.I]>0.05).any(1); print('his coat shaded by it: %d triangles of %d, the darkest %.2f'%(keep.sum(),len(L.I),a.max()))
 
+OPEN=0.72; RIM=0.75
 def put_(name,**a):
     for k,(v,t) in a.items(): np.asarray(v).astype(t).tofile(H+name+'.'+k)
 def out():
@@ -327,11 +364,21 @@ def out():
     lw=np.where(L.jw[v]>0.004,L.jw[v],0); lw/=lw.sum(1,keepdims=True); used=[]; [used.append(n) for n in [nmB[i] for i in sorted(set(ji[jw>1e-6].ravel().tolist()))]+[nmL[i] for i in sorted(set(L.ji[v][lw>0].ravel().tolist()))] if n not in used]; m={n:i for i,n in enumerate(used)}
     mp=lambda J,W,nm:np.vectorize(lambda x:m.get(nm[x],0))(J)
     w=np.where(jw>1e-6,jw,0); w/=w.sum(1,keepdims=True); kj,kw=Z['KJ'],np.where(Z['KW']>0.004,Z['KW'],0); kw/=kw.sum(1,keepdims=True); [used.append(n) for n in [nmB[i] for i in sorted(set(kj[kw>0].ravel().tolist()))] if n not in used]; m.update({n:i for i,n in enumerate(used)}); sky=np.c_[np.rint(S['sky'][:,:3]*15),np.rint(np.clip(S['sky'][:,3],0,1)*31)]
-    put_('worn',p=(Z['R'],np.float32),n=(Z['Nb'],np.float32),t=(Z['UV'],np.float32),i=(Z['I'],np.uint32),j=(mp(ji,w,nmB),np.uint8),w=(w,np.float32),s=(sky,np.int8))
+    n0=int(Z['n0']); XI=Z['I']; wq=Z['sq2'][n0:]; w3=np.maximum(sky[n0:,3],np.rint(31*np.clip(OPEN-(wq-PADEND[1][1]-0.05)*2.2,0.25,OPEN))); fall=np.where(Z['st'][n0:]==1,np.interp(wq-PADEND[1][1],[0.002,0.008,0.0115,0.0145,0.0175],[0.30,0.40,0.52,0.72,1.0]),1.0); sky[n0:,3]=np.minimum(w3,np.rint(31*fall))      # (the webbing beside its buckle is in the open: never the black of the arm's shade. On his right the lamp stands behind his arm, and what rises there from under the pad's end to the buckle comes out of the pad's shade by degrees: without it that was a pale fleck, and all of it in the dark a black square)
+    mB,mP=bag()      # the pad's two rims take a hair more light: from far off his coat and his straps are nearly one grey, and an edge is what tells them apart
+    for ms in (1,-1): i_,s_,u_,v_,LL_=param(mP,ms); x_,k_,_,_=section(mB,mP,i_,s_,u_,v_,LL_); r=i_[(np.abs(x_)>0.70)&(k_>0.35)&(s_>0.06)&(s_<0.330)]; sky[r,3]=np.maximum(sky[r,3],np.rint(31*RIM))
+    for name,t in (('worn',XI[(XI<n0).all(1)]),('web',XI[(XI>=n0).all(1)])): v2=np.unique(t); r2=np.full(len(Z['R']),-1); r2[v2]=np.arange(len(v2)); put_(name,p=(Z['R'][v2],np.float32),n=(Z['Nb'][v2],np.float32),t=(Z['UV'][v2],np.float32),i=(r2[t],np.uint32),j=(mp(ji,w,nmB)[v2],np.uint8),w=(w[v2],np.float32),s=(sky[v2],np.int8)); print(name,len(v2),'points',len(t),'triangles')
     o=np.argsort(-lw,axis=1); lw=np.take_along_axis(lw,o,1); lj=np.take_along_axis(L.ji[v],o,1); al=np.r_[a[v],Z['KA']]; put_('wshade',p=(np.r_[L.P[v],Z['KP']],np.float32),c=(np.c_[np.zeros((len(al),3)),np.rint(np.clip(al,0,1)*255)],np.uint8),i=(np.r_[re[T],Z['KI']+len(v)],np.uint32),j=(np.r_[mp(lj,lw,nmL),mp(kj,kw,nmB)],np.uint8),w=(np.r_[lw,kw],np.float32))
     I2=[nmB.index(n) for n in used]; json.dump({'bones':used,'ibm':[hb.ibm[u].T.ravel().tolist() for u in I2],'n':len(Z['R'])},open(H+'worn.meta.json','w')); print('bones',used); print('the bag',len(Z['R']),'points; the shade',len(v),'points',len(T),'triangles, and',len(Z['KP']),'points',len(Z['KI']),'triangles beside the straps'); d=max(abs(hb.ibm[nmB.index(n)]-L.ibm[nmL.index(n)]).max() for n in used); print('inverse binds of his two bodies differ by',d)
 
 def make():
-    C=Coat(); lays={sd:Lay(C,sd) for sd in (1,-1)}; B,P=bag(); Q,st,info=put(C,lays,B,P); ji,jw=weights(C,lays,info,P,st); fd=fit(C,lays,info,ji,jw,verbose='-v' in sys.argv); Q=push(Q,info,lays,fd); ji,jw=taut((ji,jw),info,lays,fd,C.B.names); R=unbind(C,Q,ji,jw); Nb=unturn(C,put.N,ji,jw)
-    KP,KJ,KW,KA,KI=skirt(C,lays,info); np.savez(H+'bound.npz',KP=KP,KJ=KJ,KW=KW,KA=KA,KI=KI,Nn=put.N,Nb=Nb,R=R,ji=ji,jw=jw,Q=Q,st=st,sq=np.concatenate([info[1][2],info[-1][2]]),I=B.I,UV=B.UV,N=B.N,P=P); print('laid and bound: straps %.3f and %.3f m'%(lays[1].L,lays[-1].L))
+    C=Coat(); lays={sd:Lay(C,sd) for sd in (1,-1)}; B,P=bag(); n0=len(P); cut=np.zeros(n0,bool); tab={}
+    for ms in (1,-1): idx,s,_,_,_=param(P,ms); cut[idx[s>CUT]]=True; tab[-ms]=param.ends[1][0]
+    Q,st,info=put(C,lays,B,P); B.I=B.I[~cut[B.I].any(1)]      # (the model's own webbing and buckle are out: web() makes them)
+    X,XI,XO=web(lays); m=len(X['side']); Q=np.r_[Q,np.zeros((m,3))]; XN=np.zeros((m,3)); o=np.zeros((m,3)); st[cut]=0; st=np.r_[st,-X['side'].astype(int)]; P=np.r_[P,np.array([tab[sd] for sd in X['side']])]
+    for sd,Y in lays.items():
+        w=np.where(X['side']==sd)[0]; p,N,Xv,T=Y.at(X['q'][w],X['u'][w],X['h'][w]); Q[n0+w]=p; o[w]=T*XO[w,:1]+Xv*XO[w,1:2]+N*XO[w,2:]; idx,s,sq,uw,h=info[sd]; ok=~cut[idx]; info[sd]=(np.r_[idx[ok],n0+w],np.r_[s[ok],X['q'][w]],np.r_[sq[ok],X['q'][w]],np.r_[uw[ok],X['u'][w]],np.r_[h[ok],X['h'][w]])
+    q=Q[n0:]; f=np.cross(q[XI[:,1]]-q[XI[:,0]],q[XI[:,2]]-q[XI[:,0]]); back=(f*o[XI].sum(1)).sum(1)<0; XI[back]=XI[back][:,::-1]; f[back]*=-1; [np.add.at(XN,XI[:,k],f) for k in range(3)]; put.N=np.r_[put.N,norm(XN)]; B.I=np.r_[B.I,XI+n0]; B.UV=np.r_[B.UV,X['uv']]; B.N=np.r_[B.N,np.zeros((m,3))]; print('the webbing and its two buckles: %d points, %d triangles'%(m,len(XI)))
+    ji,jw=weights(C,lays,info,P,st); fd=fit(C,lays,info,ji,jw,verbose='-v' in sys.argv); Q=push(Q,info,lays,fd); ji,jw=taut((ji,jw),info,lays,fd,C.B.names); R=unbind(C,Q,ji,jw); Nb=unturn(C,put.N,ji,jw)
+    KP,KJ,KW,KA,KI=skirt(C,lays,info); sq2=np.zeros(len(P)); [sq2.__setitem__(info[sd][0],info[sd][2]) for sd in (1,-1)]; np.savez(H+'bound.npz',KP=KP,KJ=KJ,KW=KW,KA=KA,KI=KI,Nn=put.N,Nb=Nb,R=R,ji=ji,jw=jw,Q=Q,st=st,sq=np.concatenate([info[1][2],info[-1][2]]),sq2=sq2,I=B.I,UV=B.UV,N=B.N,P=P,n0=n0); print('laid and bound: straps %.3f and %.3f m'%(lays[1].L,lays[-1].L))
 if __name__=='__main__': make(); shade(); out()

@@ -714,7 +714,7 @@
       go();
     }
     /* THE SOUNDS PLAY ASKS FOR, warmed so the first of each is heard (CP13 of chapter 1: nothing warmed is silence) */
-    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet'];
+    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet', 'x2shutter'];      // (x2shutter: in the black at the shop's end, asked for once)
     const WARM_NIGHT = ['q2flowers', 'q2note', 'x2switch', 'x2rustle', 'x2breath', 'x2ledhum', 'x2breathslow'];
     const WARM_CLEAR = ['lc2sit', 'lc2tell', 'q2tA', 'lc2tA', 'lc2w1', 'pg2w1', 'x2kneel', 'x2bow'];
     if (warmSounds) warmSounds(WARM_SHOP.concat(WARM_NIGHT));

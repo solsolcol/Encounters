@@ -9552,7 +9552,7 @@
     }
     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
+    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^((zv|ry|js|ly|ds|bn|rs|ml)54b|zv54u)\d+$/, tree: /^((zv|ry|ly)54t|zv54u)\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));

@@ -6,7 +6,8 @@ def read():
     a=np.fromfile(H+'edges.h',np.int32); nf,ns=a[:2]; sv=a[2:2+ns]; fr=a[2+ns:]; o=np.fromfile(H+'edges.o',np.float32).reshape(nf,ns,11).astype(np.float64); return sv,fr,o
 def params():
     """each strap point's place on the model's own strap (along, across as a share of its half width, through) and how far along his"""
-    Z=np.load(H+'bound.npz'); _,P=bag(); s=np.full(len(P),np.nan); x=s.copy(); v=s.copy(); q=s.copy(); q[np.r_[np.where(Z['st']==-1)[0],np.where(Z['st']==1)[0]]]=Z['sq']
+    Z=dict(np.load(H+'bound.npz')); n0=int(Z['n0']); q=np.full(len(Z['st']),np.nan); q[np.r_[np.where(Z['st']==-1)[0],np.where(Z['st']==1)[0]]]=Z['sq']; q=q[:n0]; [Z.__setitem__(k,Z[k][:n0]) for k in ('st','R','ji','jw')]; Z['I']=Z['I'][(Z['I']<n0).all(1)]      # (its webbing and buckles are flat pieces of ours: contact.py reads them)
+    _,P=bag(); s=np.full(len(P),np.nan); x=s.copy(); v=s.copy()
     for ms in (1,-1):
         i,ss,u,vv,LL=param(P,ms); e=np.arange(0,LL+0.004,0.004); lo=np.array([np.nanmin(u[np.abs(ss-a)<0.006]) if (np.abs(ss-a)<0.006).any() else np.nan for a in e]); hi=np.array([np.nanmax(u[np.abs(ss-a)<0.006]) if (np.abs(ss-a)<0.006).any() else np.nan for a in e]); L=np.interp(ss,e,lo); R=np.interp(ss,e,hi); s[i]=ss; x[i]=(u-(L+R)/2)/((R-L)/2); v[i]=vv
     return Z,s,x,v,q
@@ -37,5 +38,5 @@ def shown(o,fr):
     c=np.fromfile(H+'mats.cam',np.float32).reshape(-1,7)[fr]; g=np.fromfile(H+'mats.grp',np.float32).reshape(-1,5)[fr]; k,s=np.cos(g[:,3])[:,None],np.sin(g[:,3])[:,None]; x,y,z=o[:,:,0],o[:,:,1],o[:,:,2]; P=np.stack([k*x+s*z+g[:,0:1],y+g[:,1:2],-s*x+k*z+g[:,2:3]],2)-c[:,None,:3]; f=norm(c[:,3:6].astype(float)); r=norm(np.stack([-f[:,2],0*f[:,0],f[:,0]],1)); u=np.cross(r,f); d=np.einsum('nij,nj->ni',P,f); t=np.tan(np.radians(c[:,6:7])/2)*np.maximum(d,1e-3)
     return ((d>0.05)&(np.abs(np.einsum('nij,nj->ni',P,r))<t*1.78)&(np.abs(np.einsum('nij,nj->ni',P,u))<t)).mean(1)>0.05
 if __name__=='__main__':
-    warnings.filterwarnings('ignore'); step=sys.argv[2] if len(sys.argv)>2 and sys.argv[2].isdigit() else '1'; contact.pack(); subprocess.run([H+'edges',H,step],check=True); sv,fr,o=read(); Z,s,x,v,q=params(); at=np.fromfile(H+'mats.at',np.float32)[fr]; S=shown(o,fr)
+    warnings.filterwarnings('ignore'); step=sys.argv[2] if len(sys.argv)>2 and sys.argv[2].isdigit() else '1'; contact.pack(); subprocess.run([H+'edges',H,step],check=True); sv,fr,o=read(); Z,s,x,v,q=params(); k=sv<len(q); sv,o=sv[k],o[:,k]; at=np.fromfile(H+'mats.at',np.float32)[fr]; S=shown(o,fr)
     for sd,n in ((1,'HIS LEFT STRAP'),(-1,'HIS RIGHT STRAP')): R=rows(o,sv,x,q,Z['st'],-1 if sd==1 else 1); ('-v' in sys.argv) and table(R,at,n); verdict(R,n); verdict(R[S],n.replace('HIS','his').lower()+', in the %d moments of %d the film shows him:'%(S.sum(),len(S)))

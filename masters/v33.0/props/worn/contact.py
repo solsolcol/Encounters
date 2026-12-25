@@ -13,7 +13,8 @@ def pack():
     S=np.zeros((len(at),len(nm),12),np.float32)
     for i in range(len(at)): S[i]=np.einsum('nij,njk->nik',pose(C,D['bones'],W[i]),b0.ibm)[:,:3,:].reshape(len(nm),12)
     np.array([len(at),len(nm)],np.int32).tofile(H+'mats.h'); S.tofile(H+'mats.m'); np.array(D['cam'],np.float32).tofile(H+'mats.cam'); np.array(D['grp'],np.float32).tofile(H+'mats.grp'); at.astype(np.float32).tofile(H+'mats.at')
-    Z=np.load(H+'bound.npz'); st=Z['st']; sq=np.zeros(len(st)); sq[np.r_[np.where(st==-1)[0],np.where(st==1)[0]]]=Z['sq']; wr('bag',Z['R'],Z['ji'],Z['jw'],Z['I'],np.where(st==-1,1,np.where(st==1,2,0)),sq)
+    Z=dict(np.load(H+'bound.npz')); st=Z['st']; sq=np.zeros(len(st)); sq[np.r_[np.where(st==-1)[0],np.where(st==1)[0]]]=Z['sq']; u=np.zeros(len(st),bool); u[Z['I']]=True; f=np.where(u&(st!=0))[0][0]; st=st.copy(); st[~u]=st[f]; sq[~u]=sq[f]; [Z[k].__setitem__(~u,Z[k][f]) for k in ('R','ji','jw')];      # (points no triangle uses are nowhere)
+    wr('bag',Z['R'],Z['ji'],Z['jw'],Z['I'],np.where(st==-1,1,np.where(st==1,2,0)),sq)
 def read(f):
     F=[];S=[]
     for l in open(f).read().split('\n'):

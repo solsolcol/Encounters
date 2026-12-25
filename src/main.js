@@ -11947,14 +11947,14 @@ function ledgerOpen(mode, id, opts) {
   ledgerPaint(performance.now() / 1000);
   led.root.visible = true;
   ledgerHint(true);
-  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) snd('uiclick', 0.5);
+  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) { if (sn) sndLateDrop(sn); snd('uiclick', 0.5); }
   haptic(12);
 }
 function ledgerChoose(i) {
   if (!led.open || led.mode !== 'write' || led.chosen >= 0 || i < 0 || i > 1) return false;
   if (performance.now() - led.t0 < UNLOCK_GUARD) return false;
   led.chosen = i; led.inkT0 = performance.now() / 1000;
-  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) snd('uiconfirm', 0.55);
+  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) { if (sn) sndLateDrop(sn); snd('uiconfirm', 0.55); }
   haptic([10, 30, 10, 30, 14]);
   return true;
 }
@@ -14615,7 +14615,7 @@ const CHCTX = {
      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
      Chapter 4's haunting is never seen, so this is the whole haunting. */
   /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
-  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
+  worldSfx: (name, vol, rate, pan, offset) => { const s = snd(name, vol, rate, pan, offset); if (!s && sndLate.has(name)) sndLate.get(name).world = true; return worldSfxKeep(s); },
   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
      people on their lines holds a line whose sample has not decoded yet (the
      v8.0 law) — and a muted game plays nothing, so every line was held, then
@@ -17187,10 +17187,32 @@ function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
   /* a view into a binary pack is COPIED (decodeAudioData detaches what it is
      given — v14.16's law), a base64 string decoded, as before */
   actx.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer)
-    .then(buf => { if (packPending[name] === tok) packBufs[name] = buf; })
+    .then(buf => { if (packPending[name] === tok) { packBufs[name] = buf; sndLateLand(name); } })
     .catch(() => { if (packPending[name] === tok) delete packPending[name]; });
   return null;
 }
+/* v34.0 · A ONE-SHOT ASKED FOR BEFORE IT IS UNPACKED IS HEARD A MOMENT LATE, NOT NEVER (24 Dec 2026, found by the exam in
+   every older chapter it has played: his groans at the first two blows in episode 5 chapter 3, the first train at Aljunied,
+   the first sounds of the yard at the Wai Kru: each was first unpacked at the moment it was asked for, so the first of its
+   kind in every sitting was silence, unless a list had named it). A short sound (three seconds at the most: a longer one is
+   held by whoever began it) that nobody asks for again while it is being unpacked, and that lands within a third of a
+   second with the game in the same state and the same film, is played then, just as it was asked for. One asked again, as a
+   line is held and asked for on every frame, stays its asker's: two frames are let pass after it lands, for him to come */
+const SND_LATE = 350, sndLate = new Map();
+function sndLateAsk(name, a) { const q = sndLate.get(name), now = performance.now(); if (q && now - q.at < SND_LATE) q.n++; else sndLate.set(name, { a, n: 1, at: now, st: state, film: cine, world: false }); }
+function sndLateLand(name) {
+  const q = sndLate.get(name); if (!q) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (sndLate.get(name) !== q) return;            // (asked again since, and played, or asked anew)
+    sndLate.delete(name);
+    if (q.n > 1 || state !== q.st || cine !== q.film || performance.now() - q.at > SND_LATE || !packBufs[name] || packBufs[name].duration > 3) return;
+    if (isVoice(name) && liveVoices.size) return;      // (one voice at a time: somebody has begun to speak since)
+    const s = snd(name, ...q.a); if (!s) return; if (q.world) worldSfxKeep(s); if (q.kind) { s.__kind = q.kind; if (cine) cineVoices.push(s); }      // (a film's cue is the film's: a skip or a fade ends it as it ends the others)
+    q.src = s; q.begun = performance.now(); sndLate.set(name, q); setTimeout(() => { if (sndLate.get(name) === q) sndLate.delete(name); }, 200);
+  }));
+}
+/* (whoever had another answer for a sound that was not there, a synthetic one or a plainer one, has given it: the late one is let go, or both would be heard) */
+const sndLateDrop = (name) => { sndLate.delete(name); };
 /* v14.16: a warm list is never a reason to decode ANOTHER chapter's own
    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
    and without this each entry would re-decode what releaseChapterSounds let go */
@@ -17252,7 +17274,8 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
   if (muted) return null;
   const buf = sndBuf(name);
-  if (!buf || !actx || actx.state !== 'running') return null;
+  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running' && (cine || !isVoice(name))) sndLateAsk(name, [vol, rate, pan, offset]); return null; }      // (a line in play is not one of them: every chapter asks for its line again after 0.2 s by its own clock, sayLine, and with a late one begun meanwhile it was said twice: H-OWED heard it on a real clock)
+  if (sndLate.size) { const q = sndLate.get(name); sndLate.delete(name); if (q && q.src && performance.now() - q.begun < 160) return q.src; }   // (one that asks again by the clock, every tenth of a second, is handed the one that has just begun: never a second. Asked later than that it is another blow, another step, and sounds)
   const s = actx.createBufferSource();
   s.buffer = buf;
   s.playbackRate.value = rate;
@@ -19709,7 +19732,7 @@ function chooseSeal() {
   el?.classList.add('sealing');
   let played = false;
   for (const [name, vol] of (cho.sound || [])) if (snd(name, vol == null ? 1 : vol)) played = true;
-  if (!played) snd('uiconfirm', 0.7);
+  if (!played) { for (const [name] of (cho.sound || [])) sndLateDrop(name); snd('uiconfirm', 0.7); }
   haptic([30, 50, 90, 40, 140]);
   const t0 = performance.now(); let frames = 0;
   const tick = () => {
@@ -19902,7 +19925,7 @@ function galSnd(k, rate = 1, pan = 0, volK = 1) {
   const s = gal.sounds && gal.sounds[k];
   if (Array.isArray(s) && s[0] && snd(s[0], (s[1] == null ? 1 : s[1]) * volK, rate, pan)) return;
   const fb = { open: ['itemunlock', 0.5], flip: ['uiclick', 0.45], read: null, done: ['uiconfirm', 0.8], close: ['uiconfirm', 0.4] }[k];
-  if (fb) snd(fb[0], fb[1] * volK, rate, pan);
+  if (fb) { if (Array.isArray(s) && s[0]) sndLateDrop(s[0]); snd(fb[0], fb[1] * volK, rate, pan); }
 }
 function kitGallery(opts = {}) {
   const pages = (Array.isArray(opts.pages) ? opts.pages : []).filter(p => p && p.name);
@@ -23146,6 +23169,7 @@ function sting(kind, vol = 1) {
     const src = snd(smp[0], smp[1] * vol);
     if (src) { src.__kind = kind; if (cine) cineVoices.push(src); rec.how = 'sample'; return; }   // v15.3: named, for sfxFade
     rec.how = packBufs[smp[0]] ? 'ctx-' + (actx ? actx.state : 'none') : (packJson && packJson[smp[0]] ? 'decoding' : 'no-pack');
+    if (STING_SYNTH.has(kind)) sndLateDrop(smp[0]); else if (sndLate.has(smp[0])) sndLate.get(smp[0]).kind = kind;
   }
   if (!STING_SYNTH.has(kind)) { if (!rec.how) rec.how = 'no-sample'; return; }
   rec.how = rec.how ? rec.how + '+synth' : 'synth';

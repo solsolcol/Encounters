@@ -13837,7 +13837,8 @@
                             /* (R75's debug, V12: and the four endings' music, each the ending's one music cue at 0.2 s: left to the
                                decision's own warming, among sixty others, a quick answer could begin its ending before its music
                                had decoded, and a cue never comes again) */
-                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD'] };
+                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD',
+                            'co5t7'] };      // (his "Take your time.", thirty seconds into the question: asked for once, and silent the first time)
     function warm5(p) { if (warmSounds && WARM5[p]) warmSounds(WARM5[p]); }
     function soundReset5() { for (const k of BED5_NAMES) BED5.mix[k] = 0; BED5.film = null; ambSeed5 = 0x2805; ambAt5 = 0; ambLast5 = ''; sniffN5 = 0;
       kettleAt5 = 0; kettleDone5 = false;
