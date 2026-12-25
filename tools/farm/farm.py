@@ -250,12 +250,20 @@ def together(jobs, o):
     if o.get('suite') or o.get('light') or not 2 <= len(jobs) <= 6 or not all(n.startswith(TOGETHER) for n, _, _ in jobs) or sum(secs_of(n, 0) for n, _, _ in jobs) > 480: return None
     run = 'd=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c "$2" > $d/$1.txt 2>&1; echo "$? $(( $(date +%s) - t ))" > $d/$1.end; }; ' + ' '.join(f'part {i} {shlex.quote(str(r))} &' for i, (_, r, _) in enumerate(jobs, 1)) + f' wait; x=0; for i in $(seq {len(jobs)}); do read e s < $d/$i.end; [ "$e" = 0 ] || x=1; echo "=== part $i $e $s"; cat $d/$i.txt; echo; done; exit $x'
     return [(' + '.join(n for n, _, _ in jobs), run, max(int(m or o['mins']) for _, _, m in jobs))]
-def parts_of(id_, a, j, V):
-    """the parts of such a job, each as if it had been one: its words and verdict in the ask's folder, and its line"""
-    d = HOME / id_; t = (d / (re.sub(r'[^\w.-]', '_', j['name']) + '.txt')).read_text(); S = re.split(r'(?m)^=== part (\d+) (\d+) (\d+)$\n', t); out = []
-    for i, e, s, w in zip(S[1::4], S[2::4], S[3::4], S[4::4]):
-        n = a['parts'][int(i) - 1]; f = re.sub(r'[^\w.-]', '_', n); v = dict(verdict='ok' if e == '0' else f'RED: exit {e}', secs=int(s), all=V['all'], last='\n'.join(w.rstrip().split('\n')[-12:])[-2400:]); (d / (f + '.txt')).write_text(w); (d / (f + '.json')).write_text(json.dumps(v)); out.append((n, v))
-    return out or [(j['name'], V)]      # (it never came to its parts: not built, late, taken back)
+def parts_of(id_, a, j, V, run):
+    """the parts of such a job, each as if it had been one: its whole words and its verdict, out of the job's own files (a note on GitHub is cut at 4,096 letters), and its line. A PART THAT CANNOT BE READ IS NEVER OK"""
+    d = HOME / id_; out = []; z = None
+    x = next((x for x in api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts'] if x['name'] == f'{a["id"]}-01'), None)
+    if x: z = zipfile.ZipFile(io.BytesIO(api(f'actions/artifacts/{x["id"]}/zip', raw=True)))
+    N = set(z.namelist()) if z else set()
+    for i, n in enumerate(a['parts'], 1):
+        f = re.sub(r'[^\w.-]', '_', n)
+        if f'parts/{i}.end' in N:
+            e, t = z.read(f'parts/{i}.end').decode().split(); w = z.read(f'parts/{i}.txt').decode(errors='replace') if f'parts/{i}.txt' in N else ''
+            v = dict(verdict='ok' if e == '0' else f'RED: exit {e}', secs=int(t), all=V['all'], last='\n'.join(w.rstrip().split('\n')[-12:])[-2400:])
+        else: w = V.get('last', ''); v = dict(V, verdict=V['verdict'] if V['verdict'] != 'ok' and not V['verdict'].startswith('RED') else 'NOT READ: its words did not come home')      # (not built, late, taken back: the same for every part)
+        (d / (f + '.txt')).write_text(w); (d / (f + '.json')).write_text(json.dumps(v)); out.append((n, v))
+    return out
 
 def ask(jobs, o):
     at = place(o, jobs); ASK = R / 'tools/farm' / ROOMS[at]; on2 = at != 'github'
@@ -341,11 +349,11 @@ def wait(id_):
             try: V = words_of(id_, j)
             except RuntimeError: continue
             seen.add(j['id'])
-            for m, V in parts_of(id_, a, j, V) if a.get('parts') else [(j['name'], V)]:
+            for m, V in parts_of(id_, a, j, V, run) if a.get('parts') else [(j['name'], V)]:
                 done += 1; ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
                 say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {m} · {((last[-1] if last else "") if ok else why(id_, dict(name=m), V))[:200]}')
         if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run, a=a)) else 40)      # (while all of it only waits for a machine it is looked at less often)
-    done = max(done, whole if len(seen) == n else done); say(f'{done - bad} ok, {bad} not, {whole - done} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
+    say(f'{done - bad} ok, {bad} not, {whole - done} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
 def files(id_, name=None):
     a, run = run_of(id_); d = HOME / id_ / 'files'; ids = {j.get('art') or f'{a["id"]}-{i + 1:02d}': j['name'] for i, j in enumerate(a['jobs'])}
