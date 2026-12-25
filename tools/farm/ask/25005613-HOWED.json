@@ -1,0 +1,33 @@
+{
+ "id": "25005613-HOWED",
+ "by": "H-OWED",
+ "commit": "d57825aa6f9eaa16b66529cf38dc81454ea2c0a8",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "older e2c3 e4c1",
+   "run": "for k in e2c3 e4c1; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "older e3c5 e3c3",
+   "run": "for k in e3c5 e3c3; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "older e4c5",
+   "run": "for k in e4c5; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "older ch1 ch4",
+   "run": "for k in ch1 ch4; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25005613-HOWED.patch"
+}
