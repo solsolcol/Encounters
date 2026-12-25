@@ -1,0 +1,15 @@
+{
+ "id": "25064232-PLANCMV4",
+ "by": "PLAN-C-MV4",
+ "commit": "b1c501c4a4af17740c051043c448434ffb6eae93",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "third before",
+   "run": "FPS=30 OUTW=0 SHOT=999 node farm-with/filmpart.mjs $FARM_OUT 'ch3:endC=8-20#1' 'ch1:endB=0-9#1' 'ch1:endC=0-7#1'; DESK=1 FPS=30 OUTW=0 SHOT=999 node farm-with/filmpart.mjs $FARM_OUT 'e2c4:endD=1-13#1' 'ch3:endC=8-20#1'",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25064232-PLANCMV4.patch"
+}
