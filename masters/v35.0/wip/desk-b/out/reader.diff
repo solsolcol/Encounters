@@ -169,17 +169,17 @@ index efe444c..c4cf6cb 100644
  const extra = process.env.EVAL ? await p.evaluate(new Function('const E = window.__enc; return (' + fs.readFileSync(process.env.EVAL, 'utf8') + ');')).catch(e => 'THREW ' + e.message) : null;
 diff --git a/tools/probes/loadtrace.mjs b/tools/probes/loadtrace.mjs
 new file mode 100644
-index 0000000..48751a6
+index 0000000..0eb655d
 --- /dev/null
 +++ b/tools/probes/loadtrace.mjs
 @@ -0,0 +1,24 @@
 +/* loadtrace.mjs · WHAT THE BROWSER ITSELF DOES IN A CHAPTER'S WAIT (25 Dec 2026, DESK B; the older chapters' wait, Chad's R238). loadprof.mjs tells the wait by OUR functions; 1 to 3.4 s of every 5 to 12 stood there as "(program)", work of the browser's own with no words of ours on it. Here the browser's own record of its main
 +   thread (what DevTools' Performance page shows), from the press that goes on to the first picture: each kind of work, its own time alone, how often, its longest; and the longest single tasks with what they were made of.
-+     CH=e4c3 FROM=e4c2 ENC_DIST=<a build> [TOP=30] [RAW=<file.json.gz> the whole record kept] node tools/probes/loadtrace.mjs */
++     CH=e4c3 FROM=e4c2 ENC_DIST=<a build> [QS='&opt=readAside:0'] [TOP=30] [RAW=<file.json.gz> the whole record kept] node tools/probes/loadtrace.mjs */
 +import { chromium } from 'playwright'; import fs from 'node:fs'; import zlib from 'node:zlib'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 +const E = process.env, CH = E.CH || 'e4c3', FROM = E.FROM || 'e4c2', TOP = +(E.TOP || 30), b = await chromium.launch({ ...LAUNCH, timeout: 1700000 }), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
 +await p.addInitScript(() => { try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); } catch { /* no store */ } });
-+await p.goto(PAGE + '?ch=' + FROM, { waitUntil: 'load', timeout: 600000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 600000 }); await p.evaluate(() => document.getElementById('startBtn').click()); await toPlay(p, 1800000);
++await p.goto(PAGE + '?ch=' + FROM + (E.QS || ''), { waitUntil: 'load', timeout: 600000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 600000 }); await p.evaluate(() => document.getElementById('startBtn').click()); await toPlay(p, 1800000);
 +await p.waitForFunction((c) => { const X = window.__enc; return X.getState() === 'play' && X.chapterKey() === c && (!X.stage.ready || X.stage.ready()); }, FROM, { timeout: 600000, polling: 200 }); await p.waitForTimeout(6000);
 +await b.startTracing(p, { categories: ['toplevel', 'devtools.timeline', 'disabled-by-default-devtools.timeline', 'v8', 'v8.execute', 'blink', 'cc', 'loading', 'gpu', 'media', 'webaudio', 'disabled-by-default-v8.gc'] });
 +const t0 = Date.now(); if (!await p.evaluate((c) => { window.__enc.setMuted(true); return window.__enc.startChapter(c); }, CH)) throw new Error('startChapter refused ' + CH);

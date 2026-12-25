@@ -19,3 +19,4 @@ NEXT: lift.py for several chapters at once (ch1,ch2,...); waystest.mjs and inven
 EXACTNESS: ex/make.sh -> ex/exact.diff (8 files); ex/final.sh = the job that lays the lists from the live file; waiting for 25055609-LTOOLSfive (LOOKED lines -> ex/must.json).
 07:20 MAIN waits for this one first (every older parcel); page.js has H-BAG's reading of a head thrown round (05:56): in my tree. Lists: 25060642-LTOOLSfinal on 59cdb0b7 (the second machine's new id)
 07:50 lists: 25060642-LTOOLSfinal on 59cdb0b7 (e2c5 there was the mended file: NOT used); e2c5 from the live site's own file: 25062025-LTOOLSlive; plant e3c2 asked. Then ex/collect.py <folder> -> ex/lists, ex/must.json; ex/make.sh; hand ex/exact.diff to MAIN
+08:20 v2 of the check (ex/edit3b.py: one count of pictures, a row of chances a picture; ch1's ghost and e3c2's crowd now exact at EARLY 0/97/300). LISTS asked: see ex/lists.log. MAIN waits for ONE diff: check + lists. Then the five-run proof.

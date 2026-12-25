@@ -12,7 +12,7 @@ def out():
                 _, i = h.draw(k, yaw, C, 45, 8, pitch=pit, asp=1.0, mode='shape', ss=1, lash=False); lab, n = ndi.label(i['ident'] == 3); H, W = lab.shape
                 for j in range(1, n + 1):
                     ys, xs = np.nonzero(lab == j); y = (H / 2 - ys.mean()) / 8 - 50
-                    if y > (lipy - ey) * 1000 + 9 and len(ys) / 64 > a: a, w = len(ys) / 64, 'jaw %.1f, from %d and %d degrees, %.0f mm over the lips' % (k.get('jaw', 0), yaw, pit, y - (lipy - ey) * 1000)
+                    if y > (lipy - ey) * 1000 + 14 and len(ys) / 64 > a: a, w = len(ys) / 64, 'jaw %.1f, from %d and %d degrees, %.0f mm over the lips' % (k.get('jaw', 0), yaw, pit, y - (lipy - ey) * 1000)
     return a, w
 b = out(); print('seen outside the lips before: %.2f sq mm %s' % b)
 PX = 8; _, inf = h.draw({}, 0, C, 45, PX, asp=1.0, mode='shape', ss=1, lash=False, pieces=('face', 'body')); Z = inf['Z']; H, W = Z.shape

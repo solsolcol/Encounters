@@ -1,0 +1,1 @@
+What the farm is asked (tools/farm/farm.py writes here; .github/workflows/farm.yml reads it, once, from the push that laid it). An ask older than a quarter of an hour is taken away with the next one. docs/WORKFLOW.md, "The farm".

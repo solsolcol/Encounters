@@ -111,7 +111,7 @@ index d524bf5..a27cdb5 100644
  if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
  const clean = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !PLANT && !process.env.CHFILE && !process.env.TRY, ok = clean && !ASKED;
 diff --git a/tools/filmcheck/films/README.md b/tools/filmcheck/films/README.md
-index 5272f53..6683e7f 100644
+index 5272f53..df09387 100644
 --- a/tools/filmcheck/films/README.md
 +++ b/tools/filmcheck/films/README.md
 @@ -40,7 +40,10 @@ its clocks and its builders are all in reach). A chapter without a table is refu
@@ -119,13 +119,265 @@ index 5272f53..6683e7f 100644
  
  Their films are written in the engine's own words (`camTo`, `yawTo`, `step`), and only the engine's own player plays them. So the game plays them here too, nothing of a chapter changed: `play.js` takes the page's clock, its frames, its timers and its chances, moves them a thirtieth of a second at a time, and reads everybody IN THE VERY MOMENT A PICTURE WOULD BE DRAWN, with whatever the engine
 -lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), the clock set to one hour, chances and every take begun from one place as the film's page is ready: the same run twice says the same faults to the last digit.
-+lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), and THE SAME RUN SAYS THE SAME FAULTS TO THE LAST DIGIT, here and in a browser, and in every file of the chapter alike (25 Dec 2026, L-TOOLS): the clock is the check's own from the page's first line, every file lands in the order it was asked for with nothing drawn in between, chances are dealt file by file, and UNDER THE CURTAIN THE STAGE STANDS STILL: a film begins from
-+one state however long the curtain hung before it (`EARLY=300`: ten seconds more of it, and not a row moves). Until then a corporal who paces had come as far as the page had played, and stood in another place in every run.
++lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), and THE SAME RUN SAYS THE SAME FAULTS TO THE LAST DIGIT, here and in a browser, however long the curtain hung (`EARLY=300`: ten seconds more of it, and not a row moves; 25 Dec 2026, L-TOOLS): the clock is the check's own from the page's first line; every file lands in the order it was asked for, with nothing drawn in between; under the curtain the stage
++stands still and is asked one number of times; the pictures are made up to one count (a phone draws half a crowd at every other one); every picture has a row of chances of its own. Until then a corporal who paces had come as far as the page had played, and stood in another place in every run.
 +
 +**The same man has the same name.** Men of one body are told apart by where they stood as the chapter began, west to east (`cg_man2`, `cg_man2 2`, ...), never by who landed first; the known list keeps that place (`who`, laid by `--rebase`), and in every later run and every later file of the chapter each name is the man nearest it.
  
      films: { intro: {}, trance: { from: 'bless' }, red: { from: 'open1', hand: 'tap' }, endA: { from: 'kept' } }        from: the phase, as a save writes it (episode 1 has none); hand: 'hold' (left out), 'tap', 'round'
  
+diff --git a/tools/filmcheck/films/ch1.js b/tools/filmcheck/films/ch1.js
+index 3372dba..8701439 100644
+--- a/tools/filmcheck/films/ch1.js
++++ b/tools/filmcheck/films/ch1.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
+     own: (n) => n === 'intro' ? null : true      // (the prologue is the one film of episode 1 that shows him from outside)
+diff --git a/tools/filmcheck/films/ch2.js b/tools/filmcheck/films/ch2.js
+index 9750650..c9071d0 100644
+--- a/tools/filmcheck/films/ch2.js
++++ b/tools/filmcheck/films/ch2.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
+     doors: () => [['the bedroom door', K.door(door)]]
+diff --git a/tools/filmcheck/films/ch3.js b/tools/filmcheck/films/ch3.js
+index 8465741..aa794f7 100644
+--- a/tools/filmcheck/films/ch3.js
++++ b/tools/filmcheck/films/ch3.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
+     moves: /idle3/i      // (the tang-ki's own stance in his trance, low on both knees)
+diff --git a/tools/filmcheck/films/ch5.js b/tools/filmcheck/films/ch5.js
+index 95e2a2c..5bfa2cb 100644
+--- a/tools/filmcheck/films/ch5.js
++++ b/tools/filmcheck/films/ch5.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
+     doors: () => [['his bedroom door', K.door(bedDoor)], ['the front door', K.door(doorMain)]]
+diff --git a/tools/filmcheck/films/e2c1.js b/tools/filmcheck/films/e2c1.js
+index 49e0d6e..7c90750 100644
+--- a/tools/filmcheck/films/e2c1.js
++++ b/tools/filmcheck/films/e2c1.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
+     doors: () => [['the bunk\'s door', K.door(doorPivot)]]
+diff --git a/tools/filmcheck/films/e2c2.js b/tools/filmcheck/films/e2c2.js
+index 078f548..ca61b8b 100644
+--- a/tools/filmcheck/films/e2c2.js
++++ b/tools/filmcheck/films/e2c2.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('encik'), endB: from('encik'), endC: from('encik'), endD: from('encik') },
+     doors: () => [['the bunk\'s door', K.door(doorPivot)]]
+diff --git a/tools/filmcheck/films/e2c3.js b/tools/filmcheck/films/e2c3.js
+index ef15a6e..06a39e6 100644
+--- a/tools/filmcheck/films/e2c3.js
++++ b/tools/filmcheck/films/e2c3.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
+     rides: K.riders(() => truck)      // (the tonner to the exercise)
+diff --git a/tools/filmcheck/films/e2c4.js b/tools/filmcheck/films/e2c4.js
+index d2ea8e3..e581e1f 100644
+--- a/tools/filmcheck/films/e2c4.js
++++ b/tools/filmcheck/films/e2c4.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e2c5.js b/tools/filmcheck/films/e2c5.js
+index 42b50ec..a4b36ac 100644
+--- a/tools/filmcheck/films/e2c5.js
++++ b/tools/filmcheck/films/e2c5.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e3c1.js b/tools/filmcheck/films/e3c1.js
+index 24a6ada..ee9979f 100644
+--- a/tools/filmcheck/films/e3c1.js
++++ b/tools/filmcheck/films/e3c1.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e3c3.js b/tools/filmcheck/films/e3c3.js
+index ce55163..3f91bb1 100644
+--- a/tools/filmcheck/films/e3c3.js
++++ b/tools/filmcheck/films/e3c3.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, trance: from('trance'), roar: from('called'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e3c4.js b/tools/filmcheck/films/e3c4.js
+index a4ac4e2..8fb9ab6 100644
+--- a/tools/filmcheck/films/e3c4.js
++++ b/tools/filmcheck/films/e3c4.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, merit: from('yinDone'), runout: from('hanHold:done'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
+     doors: () => H.doorLeaves.map(l => [l.s < 0 ? "the shop door's left leaf" : "the shop door's right leaf", K.door(l.hinge)])
+diff --git a/tools/filmcheck/films/e3c5.js b/tools/filmcheck/films/e3c5.js
+index 39fb295..3b282d1 100644
+--- a/tools/filmcheck/films/e3c5.js
++++ b/tools/filmcheck/films/e3c5.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, made: from('counter'), card: from('counter:yin,m.red,m.shy,m.little,give'), home: from('counter:yin,m.red,m.shy,m.little,give,card,vow'), red: { from: 'open1', hand: 'tap' }, shy: from('open2'), little: from('open3'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
+     doors: () => SH.doorLeaves.map(l => [l.s < 0 ? "the shop door's left leaf" : "the shop door's right leaf", K.door(l.hinge)])
+diff --git a/tools/filmcheck/films/e4c1.js b/tools/filmcheck/films/e4c1.js
+index 977bfd4..68c9300 100644
+--- a/tools/filmcheck/films/e4c1.js
++++ b/tools/filmcheck/films/e4c1.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, storm: from('storm'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
+     /* (Pong at the wheel of his pickup, and he beside him: measured in the car, whatever the car does) */
+diff --git a/tools/filmcheck/films/e4c2.js b/tools/filmcheck/films/e4c2.js
+index a4bccba..818cd90 100644
+--- a/tools/filmcheck/films/e4c2.js
++++ b/tools/filmcheck/films/e4c2.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, call: from('night'), visit: from('visit'), exam: from('clearing:k,b,tA'), clear: from('clearing:k,b,tA,x'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e4c3.js b/tools/filmcheck/films/e4c3.js
+index 93c69bc..424c427 100644
+--- a/tools/filmcheck/films/e4c3.js
++++ b/tools/filmcheck/films/e4c3.js
+@@ -3,6 +3,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, festival: from('place'), between: from('check'), tell: from('knelt'), answers: from('knelt'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
+   };
+diff --git a/tools/filmcheck/films/e4c4.js b/tools/filmcheck/films/e4c4.js
+index 14fafbe..57cdd2f 100644
+--- a/tools/filmcheck/films/e4c4.js
++++ b/tools/filmcheck/films/e4c4.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, trance: from('bless'), lost: from('bless'), endA: from('kept'), endB: from('kept'), endC: from('kept'), endD: from('kept') },
+     doors: () => doorLeaves.map((d, i) => [['her front door', 'the master bedroom', 'bedroom 2', 'the bathroom', 'the store', 'bedroom 3'][i] || "a neighbour's door " + (i - 5), K.door(d.pivot)]),
+diff --git a/tools/filmcheck/films/e4c5.js b/tools/filmcheck/films/e4c5.js
+index 79024ca..2e7bd1c 100644
+--- a/tools/filmcheck/films/e4c5.js
++++ b/tools/filmcheck/films/e4c5.js
+@@ -2,6 +2,7 @@
+ (K) => {
+   const from = (p) => ({ from: p });
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     by: 'game',
+     films: { intro: {}, devotee: from('walk'), prepare: from('hunt'), together: from('fight'), bagtied: from('fight'), collector: from('table'), endA: from('ask'), endB: from('ask'), endC: from('ask'), endD: from('ask') },
+     people: () => K.everyone(cast, people),
+diff --git a/tools/filmcheck/films/e5c1.js b/tools/filmcheck/films/e5c1.js
+index 9bc7ed9..da5536e 100644
+--- a/tools/filmcheck/films/e5c1.js
++++ b/tools/filmcheck/films/e5c1.js
+@@ -9,6 +9,7 @@
+   /* an ending's clock waits on his hand at the circle (y_endings.js: eventWait, CLOSE THE CIRCLE): stepped past it as the film goes on once it is closed. Nobody but him is there */
+   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => { const E = EN2[k]; let went = false; return [{ begin: (a, s) => E2.begin(k, a, s, E), frame: (t) => { if (!went && t >= E.bar.circle) { went = true; E2.circleDone({}); } E2.frame(t); }, end: () => E2.end() }, { end: E.end }]; };
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     films: FILMS,
+     api: () => ({ duck() {}, handPose() {}, handsRoot: new THREE.Group(), kit }),      // (its opening keeps no word of the engine's verbs: what its endings ask of them, answered here with nothing)
+     view: (n, s) => /^end/.test(n) ? Object.assign({}, s, { yawPos: null }) : s,      // (an ending begins from where the question left him: with no view of play, its own place at his table)
+diff --git a/tools/filmcheck/films/e5c2.js b/tools/filmcheck/films/e5c2.js
+index 59265ec..3197fd4 100644
+--- a/tools/filmcheck/films/e5c2.js
++++ b/tools/filmcheck/films/e5c2.js
+@@ -6,6 +6,7 @@
+   const FILMS = { open: () => [FM.open, OP52], turn: () => [FM.turn, TN52], call: () => [FM.call, CL52], teach: () => [FM.teach, TC52] };
+   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => [FILMSAPI.end(k, END52[k]), END52[k]];
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     films: FILMS,
+     played: (n) => ({ turn: 'close', call: 'tug', teach: 'tug' }[n] || (/^end/.test(n) ? 'ask' : null)),
+     seg: () => window.__fcCut.n,
+diff --git a/tools/filmcheck/films/e5c3.js b/tools/filmcheck/films/e5c3.js
+index 9a5064e..945e388 100644
+--- a/tools/filmcheck/films/e5c3.js
++++ b/tools/filmcheck/films/e5c3.js
+@@ -6,6 +6,7 @@
+   const FILMS = { open: () => [FM.open(OP53), OP53], door: () => [FM.door(DR53), DR53], lift: () => [FM.lift(LF53), LF53] };
+   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => [FILMSAPI.end(k, END53[k]), END53[k]];
+   return {
++    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
+     films: FILMS,
+     played: (n) => ({ door: 'fifth', lift: 'retreat' }[n] || (/^end/.test(n) ? 'lift' : null)),
+     seg: () => window.__fcCut.n,
 diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
 index e0e07cb..7eff9ed 100644
 --- a/tools/filmcheck/page.js
@@ -140,7 +392,7 @@ index e0e07cb..7eff9ed 100644
    if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
    for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
 diff --git a/tools/filmcheck/play.js b/tools/filmcheck/play.js
-index f5f6765..570e426 100644
+index f5f6765..c1e96ee 100644
 --- a/tools/filmcheck/play.js
 +++ b/tools/filmcheck/play.js
 @@ -8,16 +8,21 @@
@@ -172,12 +424,13 @@ index f5f6765..570e426 100644
    const landed = async (ms = 300000) => { const t = now0(); let q = 0; while (now0() - t < ms) { if (pending()) q = 0; else if (++q > 3) return true; await wait0(20); } say(pending() + ' files still landing after five minutes'); };      // (never a film read without its people: on a full machine the master of episode 4 chapter 3 took over a minute)
    /* his hand, in a film that waits on it: START after a second and a half, then a finger held, tapping, or going round */
    const hand = { how: 'hold', st: null, waits: 0 }, press = () => { const G = E(), v = G && G.evState && G.evState(), H = hand; if (!v || v.done === true) { if (H.st && H.st.down) { try { G.evRelease(); } catch { /* it is gone */ } } H.st = null; return; } if (!H.st) { H.st = { t: C.vt, down: false, a: 0, n: 0 }; H.waits++; }
-@@ -26,11 +31,20 @@
+@@ -26,11 +31,22 @@
      if (secs < 0.5) return; if (H.how === 'tap') { if (secs > 0.5 + S.n * 0.35) { G.evPress(); G.evRelease(); S.n++; } return; }
      if (H.how === 'round') { const x = innerWidth / 2, y = innerHeight * 0.56, R = Math.min(innerWidth, innerHeight) * 0.24; if (!S.down) { S.down = true; G.evPress(x + R, y); return; } S.a += 2 * Math.PI / 3 / 30; pe('pointermove', x + R * Math.cos(S.a), y + R * Math.sin(S.a)); return; } if (!S.down) { S.down = true; G.evPress(); } };
    /* one step of the clock: the timers that fall due, each at its own moment, then the frames */
 -  const go = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
-+  const go = (ms) => { turning = true; try { turn(ms); } finally { turning = false; } }, turn = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
++  /* a row of chances of its own for every picture from the first one after the curtain: what drew one more of them a picture ago (a cry, a spark) moves nobody in this one */
++  let pics = 0, since = 0; const go = (ms) => { pics++; if (!hold) chance = Math.imul(++since, 0x9E3779B1) ^ 7; turning = true; try { turn(ms); } finally { turning = false; } }, turn = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
 +  /* the clock stands at one second in every run: every timer still waiting is as far off as it was */
 +  const second = (v) => { const d = v - C.vt; C.vt = v; for (const e of T.values()) e.due += d; chance = 7; };
    const fast = async (secs, until, by = 1 / 30) => { for (let t = 0, i = 0; t < secs; t += by, i++) { if (until && until()) return true; go(by * 1000); await tick(); if (pending()) await landed(); } return !!(until && until()); };
@@ -186,17 +439,18 @@ index f5f6765..570e426 100644
 +  let K = null, L = null, READ = null, BAD = null; const HOME = new Map();
 +  /* UNDER THE CURTAIN THE STAGE STANDS STILL (25 Dec 2026: how far a corporal pacing in chapter 5 of episode 2 had come by a film's first picture hung on how long the page had played before it). The engine's own waiting goes by the clock as ever; what it hands the stage, picture by picture, is no time at all, and what the stage reads off the clock by itself stands
 +     still too, until the opening's first picture: from there everybody goes on from the one place, in every run and in every file of the chapter */
-+  let hold = true, t1 = null; const HELD = [];
-+  /* what goes by a count of pictures (half a crowd drawn at every other one, on a phone) begins a film at the same count: the still pictures of the curtain are made up to a whole sixty, the moment as still as they were */
-+  const whole = () => { for (let more = true; more;) { more = false; for (const n of HELD) if (n.c % 60) { more = true; n.s[n.k](...(n.i ? [1e-6, 3600] : [3600])); } } };
-+  const held_ = (S) => { for (const [k, i] of [['updateNotes', 1], ['updatePile', 0], ['updateFire', 0], ['updateSlow', 1]]) { const u = S && S[k]; if (typeof u !== 'function') continue; const n = { k, i, u, s: S, c: 0 }; HELD.push(n); S[k] = function (...a) { n.c++; if (hold) { if (i) a[0] = 1e-6; a[i] = 3600; } else { if (t1 === null) t1 = a[i]; a[i] = 3600 + a[i] - t1; } const w = C.still; C.still = hold; try { return u.apply(this, a); } finally { C.still = w; } }; } }; const MIX = new Map(), KEY = new WeakMap(), SHN = new WeakMap(), WHO = new WeakMap(), TRI = new Map(), ROOTS = new Set();
++  let hold = true, t1 = null, filling = false; const HELD = [];
++  /* and it is asked ONE NUMBER OF TIMES: twelve pictures under the title, and the rest of sixty when all has landed and the film stands ready (what drifts a step a picture, what is drawn at every other one, begins from the same step in every run); the pictures themselves are made up to a whole sixty for what the engine does at every other one, each a millionth of
++     a millisecond long */
++  const whole = () => { chance = 7; filling = true; for (let more = true; more;) { more = false; for (const n of HELD) if (n.c < 60) { more = true; n.s[n.k](...(n.i ? [1e-6, 3600] : [3600])); } } filling = false; };
++  const held_ = (S) => { for (const [k, i] of [['updateNotes', 1], ['updatePile', 0], ['updateFire', 0], ['updateSlow', 1]]) { const u = S && S[k]; if (typeof u !== 'function') continue; const n = { k, i, s: S, c: 0 }; HELD.push(n); S[k] = function (...a) { if (hold) { if (n.c >= 12 && !filling) return; n.c++; if (i) a[0] = 1e-6; a[i] = 3600; } else { if (t1 === null) t1 = a[i]; a[i] = 3600 + a[i] - t1; } const w = C.still; C.still = hold; try { return u.apply(this, a); } finally { C.still = w; } }; } }; const MIX = new Map(), KEY = new WeakMap(), SHN = new WeakMap(), WHO = new WeakMap(), TRI = new Map(), ROOTS = new Set();
    const say = (x) => { throw new Error(x); };
 +  /* where everybody stood as the chapter began (its opening's first picture, everybody landed): by this, and by nothing else, men of one body are told apart */
 +  const homes = () => { for (const b of Y.bodies()) { const p = b.group.position; HOME.set(b.root, [+p.x.toFixed(3), +p.z.toFixed(3)]); } };
    /* the picture that is being drawn. A CUT, by the engine's own rule (src/films/over.mjs): the lens further on than it could have gone by itself in a thirtieth of a second; and what comes up out of the black is another shot */
    const picture = () => { if (!E().cine.active()) return; const f = document.getElementById('cineFade'), o = f ? +(f.style.opacity || 0) : 0; if (o >= 0.92) { Y.drawn = false; return; } const w = Y.lens, l = L, v = E().evState && E().evState(); Y.t = E().cine.t(); Y.wait = !!(v && v.done !== true); Y.zoom = 0;
      if (w && !Y.drawn) Y.seg++; else if (w) { const dp = Math.hypot(l[0] - w[0], l[1] - w[1], l[2] - w[2]), da = Math.acos(Math.max(-1, Math.min(1, l[3] * w[3] + l[4] * w[4] + l[5] * w[5]))) * 57.2958, df = Math.abs(l[6] - w[6]), g = 1 / FPS; if (dp > 0.12 + 9 * g || da > 4 + 200 * g || df > 2 + 60 * g) { Y.seg++; Y.cuts.push(+Y.t.toFixed(3)); if (dp < 0.06 && da < 2) Y.zoom = df; } }
-@@ -39,12 +53,13 @@
+@@ -39,12 +55,13 @@
      n: 0, put: null, drawn: false, wait: false, lens: null, seg: 0, cuts: [], name: '', dur: 0, hand, now: now0, tried: [],
      hook(ctx) { if (K === ctx) return; K = ctx; const A = ctx.THREE.AnimationMixer.prototype, u = A.update; A.update = function (d) { MIX.set(this.getRoot(), this); return u.call(this, d); };
        const get = ctx.assetBytes; ctx.assetBytes = (k, ...r) => Promise.resolve(get(k, ...r)).then(b => { try { KEY.set(b, k); } catch { /* no buffer: nothing to remember */ } return b; });      // (whose file: told by the bytes it was read from, and carried by every clone in its userData)
@@ -207,12 +461,12 @@ index f5f6765..570e426 100644
      /* somebody as that library takes them: the chapter's own person, or the highest thing over a found body that holds nobody else, with its mixer */
      raw(Q) { if (!Q.root) return Object.getPrototypeOf(Q); const n = (o) => { let k = 0; o.traverse(m => { if (m.isSkinnedMesh) k++; }); return k; }, k = n(Q.root); let g = Q.root; while (g.parent && g.parent !== K.scene && n(g.parent) === k) g = g.parent; return { key: Q.key, group: g, mixer: Q.mixer }; },
 -    async open() { gate = true; if (E().setMuted) E().setMuted(true); document.getElementById('startBtn').click(); const ok = await real(240000, () => E().cine.active() || E().getState() === 'play'); const n = now0(); C.vt = Math.max(n, 6e5); C.base = date0() - C.vt; for (const e of T.values()) { ct0(e.real); e.due += C.vt - n; } C.on = true; await landed(); chance = 7; for (const m of MIX.values()) m.setTime(0);      /* (whatever a page took to open: the clock stands at ten minutes, chances fall, and every body's take begins, from the same place each time, or the same film read twice would say two things) */
-+    async open() { if (E().setMuted) E().setMuted(true); held_(E().stage); await landed(); for (let i = 0; i < 12 + (window.__EARLY || 0) || i % 60; i++) { go(1000 / 30); await tick(); if (pending()) await landed(); } second(12e5); document.getElementById('startBtn').click(); const ok = await fast(240, () => E().cine.active() || E().getState() === 'play'); await landed(); whole(); second(36e5); hold = false; chance = 7; for (const m of MIX.values()) m.setTime(0); homes();
++    async open() { if (E().setMuted) E().setMuted(true); held_(E().stage); await landed(); for (let i = 0; i < 12 + (window.__EARLY || 0); i++) { go(1000 / 30); await tick(); if (pending()) await landed(); } second(12e5); document.getElementById('startBtn').click(); const ok = await fast(240, () => E().cine.active() || E().getState() === 'play'); await landed(); while (pics % 60) { go(1e-6); await tick(); } whole(); second(36e5); hold = false; for (const m of MIX.values()) m.setTime(0); homes();
 +      /* (however long a page took to open, the clock stood at the same second, the same pictures had gone by and the same chances had fallen as its first film began: no part of it is the machine's) */
  
        /* the picture itself is not drawn: only where the lens stood as it would have been */
        const R = E().renderer; R.render = (s, c) => { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); if (K && s === K.scene && c === K.camera && !L) { const m = c.matrixWorld.elements; L = [m[12], m[13], m[14], -m[8], -m[9], -m[10], c.fov, Math.atan2(m[1], m[5]) * 57.2958]; if (READ) picture(); } };
-@@ -83,6 +98,11 @@
+@@ -83,6 +100,11 @@
      /* every body in the picture's own scene that nobody named: each once, by the root of the mixer that moves it, else by the highest thing over it that holds no other body */
      bodies(had = []) { const own = new Set(), out = [], skins = [], hb = new Set(); for (const h of had) { const g = h && h.group && (h.group.real || h.group); if (g && g.traverse) g.traverse(o => { if (o.isBone) hb.add(o); }); } for (const h of had) if (h && h.group) (h.group.real || h.group).traverse && (h.group.real || h.group).traverse(o => { if (o.isSkinnedMesh) own.add(o); }); K.scene.traverse(o => { if (o.isSkinnedMesh && !own.has(o)) skins.push(o); }); const roots = new Set();
        for (const s of skins) { let r = null; for (let o = s; o; o = o.parent) if (MIX.has(o)) { r = o; break; } if (!r) { const b = s.skeleton && s.skeleton.bones[0]; for (let o = s.parent; o && !r; o = o.parent) { let in_ = false; for (let q = b; q; q = q.parent) if (q === o) { in_ = true; break; } if (in_) r = o; } } if (r) roots.add(r); } const at = new Map(); for (const r of roots) { const b = Y.body(r); if (!b || !b.hips || hb.has(b.hips)) continue; const w = at.get(b.hips); if (w == null) { at.set(b.hips, out.length); out.push(b); } else if (out[w].key === 'somebody') out[w] = b; } return out; },      // (two sets of skins on one skeleton are one person: chapter 3's scolding woman)
@@ -224,7 +478,7 @@ index f5f6765..570e426 100644
      /* WHAT IS DRAWN IN A WALL. The box that keeps the player's feet off a wheelchair or out from behind a counter is mostly air: somebody is in the thing only where the thing is (Amma's nurse stood 15 cm inside her chair's box and touched nothing; a shopkeeper stands all day in the box that shuts his counter). Its triangles are found the first time somebody is said to be in it.
         touch(s, box, at(i) => [x, y, z], n, r): how many of n points lie within r of something drawn in it; stands(s, box, x, y, z, r): how far within r of that upright line, from knee to chest, something drawn in it comes; 0: nothing does */
      trisIn(s, box) { let D = TRI.get(s); if (D) return D; const TH = K.THREE, bb = box.clone().expandByScalar(0.05), t = new TH.Triangle(), a = new TH.Matrix4(), b = new TH.Box3(); D = []; K.scene.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || !m.geometry || !m.geometry.attributes.position) return; for (let o = m; o; o = o.parent) if (!o.visible || ROOTS.has(o)) return;      /* (what somebody wears or holds is no wall) */
-@@ -99,7 +119,7 @@
+@@ -99,7 +121,7 @@
        return list.filter(s => { bb.setFromObject(s); bb.expandByScalar(-0.02); if (bb.isEmpty()) bb.setFromObject(s); for (const [m, w, b] of M) { if (!b.intersectsBox(bb)) continue; const p = m.geometry.attributes.position, x = m.geometry.index, N = x ? x.count : p.count, st = 3 * Math.max(1, Math.floor(N / 3 / 40000)); for (let i = 0; i + 2 < N; i += st) { t.a.fromBufferAttribute(p, x ? x.getX(i) : i).applyMatrix4(w); t.b.fromBufferAttribute(p, x ? x.getX(i + 1) : i + 1).applyMatrix4(w); t.c.fromBufferAttribute(p, x ? x.getX(i + 2) : i + 2).applyMatrix4(w); if (bb.intersectsTriangle(t)) return true; } } return false; }); },
      /* what a table says nothing of, as twenty chapters have it: everybody of `cast` and `people` and every body nobody named; the walls of `walls` and `solids` with something drawn in them; the ground where each stands; every shot his own eyes */
      table(Q, K1, H) { const from = Q.films; Q.from = from; Q.films = {}; for (const n of Object.keys(from)) Q.films[n] = () => [{ begin() {}, frame() {}, end() {}, step: () => Y.step() }, { end: Y.dur }];

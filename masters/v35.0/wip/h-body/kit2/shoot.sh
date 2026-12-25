@@ -1,5 +1,0 @@
-#!/bin/bash
-# shoot.sh <name> <SWAP or -> <film=second> ... : one picture of each moment as the film shows it, then four of each person (WHO) alone from in front, left, right, behind (view.js), in one page: s/<name>/<film>-<second>-<0..>.jpg ; DESK=1 a desktop's
-source /root/env.sh; cd /root/enc; N=$1; shift; SW=$1; shift; export ENC_DIST=/root/h-body/${DISTOF:-t222}/enc/dist; [ "$SW" != "-" ] && export SWAP="$SW"; WHO=${WHO-cheryl zavier}; NW=$(echo $WHO | wc -w); O=/root/h-body/s/$N; rm -rf $O; mkdir -p $O; W=""; AT=""; for m in "$@"; do f=${m%=*}; t=${m#*=}; W="$W $f=$t-$(python3 -c "print(round($t+(1+4*$NW)/30.0+0.002,3))")"; AT="$AT$t,"; done
-L=""; for w in $WHO; do L="$L'$w',"; done; { echo "window.__AT=[$AT]; window.__WHO=[$L];"; cat /root/h-body/view.js; echo "1"; } > $O/pre.js
-PRE=$O/pre.js node tools/gpu/rec.mjs $O $W > $O/log.txt 2>&1; for q in $O/*.mp4; do ffmpeg -loglevel error -y -i $q -q:v 2 -start_number 0 $O/$(basename $q .mp4 | sed 's/-[0-9_]*$//')-%d.jpg; rm -f ${q%.mp4}.rgb; done; tail -n 1 $O/log.txt | cut -c1-120; ls $O/*.jpg | wc -l; echo SHOT $N

@@ -1,4 +1,0 @@
-cd /root/h-body; rm -rf st1; mkdir -p st1; P=/root/mp/bin/python; n=0
-for q in endA:155.6 endB:14 endB:41 endC:21 endD:112.4 knock:4.6 endB:95.2; do n=$((n+1)); f=${q%%:*}; t=${q##*:}; for z in live z2 z3 z4; do $P stills.py n-$z phone $f $t 0.6 1 st1/$n-$f-$t-$z.jpg > /dev/null || echo "no $q $z"; done; done
-$P stills.py w207 desk endD 167 0.9 3 st1/walk-desk-1.jpg; $P stills.py w207 desk endD 169.7 0.9 3 st1/walk-desk-2.jpg; $P stills.py w207 desk endD 172.4 0.8 3 st1/walk-desk-3.jpg; $P stills.py w207 phone endD 167 0.6 6 st1/walk-phone-1.jpg; $P stills.py w207 phone endD 171 0.55 6 st1/walk-phone-2.jpg
-ls st1 | wc -l; tar cf st1.tar st1 && curl -sS -o /dev/null -w "stills %{http_code}\n" -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" --data-binary @st1.tar "$(cat r4)"; rm -f r4 st1.tar
