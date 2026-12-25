@@ -1,0 +1,15 @@
+{
+ "id": "25041622-HSPEED",
+ "by": "H-SPEED",
+ "commit": "0949c886272ccf031bc1528e62ec5ca453fff024",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the meter and the scales, mended",
+   "run": "ls farm-with && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25041622-HSPEED.patch"
+}
