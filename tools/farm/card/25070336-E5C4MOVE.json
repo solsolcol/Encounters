@@ -1,0 +1,33 @@
+{
+ "id": "25070336-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "ab9d5d865888cd3ad35755d6ea9a9d69d5f90202",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e4c4 cut 15: motion, desktop",
+   "run": "OUT=$FARM_OUT/m.json LIST=1 CH=e4c4 PLAIN=1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 cut 15: motion, phone",
+   "run": "OUT=$FARM_OUT/m-phone.json LIST=1 FRAME=phone CH=e4c4 PLAIN=1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 cut 15: the net",
+   "run": "node tools/net/net.mjs check e4c4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c4 cut 15: words, names, inventory",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/inventory.mjs e4c4 --run --brief",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25070336-E5C4MOVE.patch"
+}
