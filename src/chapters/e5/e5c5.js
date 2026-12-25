@@ -617,7 +617,7 @@
        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 1a18d50e9d7a, p55cherylh 3058e61a64be, p55clerk 0be2b44b6945, p55drv 6593cf0f4a0c, p55zav 14f53b27cb97, p55zavh b41bd8cf4bfc, w55worn 8f25da394e40 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl c750b73dff3d, p55cherylh 3058e61a64be, p55clerk 0be2b44b6945, p55drv 6593cf0f4a0c, p55zav 14f53b27cb97, p55zavh b41bd8cf4bfc, w55worn 8f25da394e40 */
     const TWINS55 = {
       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
@@ -11425,7 +11425,8 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
          the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
       /* (R263, 25 Dec 2026: "cheryl's fidgeting anxious animation during the 2 decisions outside zavier's room is way too fidgety that she looks crazy, slow it down and ease it more") Its three and a half seconds came round again and again, her head flung at up to 42 cm a second and her elbow at 58 (somebody who stands
          and waits: 11 to 13). Now those same moves once in ten seconds, the tremble smoothed out of them, on her calm stand, which breathes: 13 and 12 (tools/takesoft.mjs, read by tools/fidget.mjs; people/calm.sh) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Flee', loops: { Walk_Even: [0, 4.32432, 0], Walk_Flee: [0, 3.26531, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0, 9.967, 0] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* (`Shaken` on the legs she stands on, 25 Dec 2026: drawn from the side the frightened stand bent both knees 25 and 28 degrees and crouched, half sitting, under a frightened back: the thing he saw in Zavier's, R271; only the back, the arms and the head are frightened) */
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0], ['Shaken', 'Shaken', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Flee', loops: { Walk_Even: [0, 4.32432, 0], Walk_Flee: [0, 3.26531, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0, 9.967, 0] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig; and Desk_Stand, 25 Dec 2026: his Idle_3 with both forearms at rest on the desk's top, for he spoke with both arms hanging dead behind it:
          tools/handsrest.mjs, clerk.sh; made for the place he stands at, b_world.js STATION.lobby), standing behind the desk in his rest and speaking in it (no
@@ -13599,7 +13600,9 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
     /* a walk as a function of the film's clock alone: where the body is, which way it faces, which moment of the take and how much of it. `lead`: how long before the first step the turn to the way may begin (a film that asks for the walk from
        before `t0` on gives it; one that stands them there itself till then cannot) */
     function walkOf(P, pts, t0, t1, ryEnd, ry0, take, lead) {
-      const L = lenPts(pts), h0 = alongSoft(pts, 0.001)[2], h1 = alongSoft(pts, 0.999)[2], a0 = ry0 != null ? angTo(ry0, h0) : 0, a1 = ryEnd != null ? angTo(h1, ryEnd) : 0;
+      const L = lenPts(pts), h0 = alongSoft(pts, 0.001)[2], h1 = alongSoft(pts, 0.999)[2], a0 = ry0 != null ? angTo(ry0, h0) : 0; let a1 = ryEnd != null ? angTo(h1, ryEnd) : 0;
+      /* (R268, 25 Dec 2026) WHO WALKS SOMEWHERE AND TURNS RIGHT ROUND THERE stops first and then turns as people do, by the recorded turn (TURN55, stepPose): more than a third of the way round, the walk's own feet at a third of their strength went round under a body on a turntable. Less than that is still a last step coming round */
+      const own = P.ready && Math.abs(a1) > 1.15 ? turnFor(P, a1) : null, oT = own ? { k: own, a: a1, ry: h1, t0: t1, secs: TURN55[nameOf(P)][own].secs, at: pts[pts.length - 1] } : null; if (oT) { a1 = 0; ryEnd = null; }
       /* (a turn takes what a body takes to turn that far, about 95 degrees a second (a quarter turn in 0.95 s, measured: weightLay), never a fixed half second: at her door she spun round at 440) */
       const Ts = Math.max(0.5, Math.abs(a0) / 1.65), Te = Math.max(0.6, Math.abs(a1) / 1.65), ld = Math.abs(a0) > 1 ? Math.min(lead, Math.max(0, Ts - 0.35)) : 0, tb = t0 - ld, le = Math.abs(a1) > 1 ? Math.max(0, Math.min(0.3, t1 - (ry0 != null ? tb + Ts : t0))) : 0, te = t1 - le + Te, GG = GAIT55[nameOf(P)];      // (`le`: the turn a walk ends in begins in its last step, as people's does)
       const V = L / Math.max(0.2, t1 - t0 - 0.65); if (V > 1.45 && GG && P.acts) { const h = GG.Walk_Flee ? 'Walk_Flee' : 'Walk_Hurry'; if (P.acts[h]) take = h; }      // (hers is a frightened one: tools/fleewalk.mjs)
@@ -13607,7 +13610,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
       const step = (t) => { const c = stepClock(t, t0, t1, L, pace, G); if (!G) return c; let w = c.w, ph = c.ph;
         if (n0) { const u = c01((t - tb) / (ld + 0.3)); ph += n0 * G[1] * (smo(u) - 1); w = 1 - (1 - w) * (1 - TSTEP * Math.sin(Math.PI * u)); } if (n1 && t > t1) { const u = c01((t - t1) / (te - t1)); ph += n1 * G[1] * smo(u); w = 1 - (1 - w) * (1 - TSTEP * Math.sin(Math.PI * u)); } return { ph, w }; };
       const at = (t) => { const [x, z, hd] = alongSoft(pts, walkProf(t, t0, t1).u); return { x, z, ry: t <= tb ? (ry0 != null ? ry0 : hd) : t >= t1 - le ? hd + (ryEnd != null ? angTo(hd, ryEnd) : 0) * smo(c01((t - t1 + le) / Te)) : ry0 != null && t < tb + Ts ? ry0 + (a0 + angTo(h0, hd)) * smo(c01((t - tb) / Ts)) : hd }; };
-      return { take, G, pace, tb, te, t0, t1, V, n0, nw: n0 + n, N: n0 + n + n1, step, at };
+      return { take, G, pace, tb, te, t0, t1, V, n0, nw: n0 + n, N: n0 + n + n1, step, at, own: oT };
     }
     /* THE FEET STAY WHERE THEY ARE PUT DOWN (R207). A take planted on its own pace holds its feet in the middle of a walk (under 2 cm); as a walk begins, ends or turns, the body speeds up, slows and comes round over feet that were made for an even pace, and
        they slid 5 to 30 cm. So a walk has its footprints: where each foot stands before it, under the body at the middle of each of its steps, and where it stands at the end; between two prints the foot goes as the take's own foot goes (`q`, how much
@@ -13688,15 +13691,15 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
       H.hips.parent.getWorldQuaternion(_wtP); H.hips.parent.getWorldScale(_wtS); H.hips.position.add(_wtA.set(c * x + s * z, y, c * z - s * x).applyQuaternion(_wtP.invert()).divide(_wtS));
       H.sp.forEach((b, i) => { const k = WSHARE[i]; _wtT.setFromAxisAngle(WTUP, y0 * k); _wtT.multiply(_wtQ.setFromAxisAngle(_wtA.set(c, 0, -s), p * k)).multiply(_wtQ.setFromAxisAngle(_wtA.set(s, 0, c), -r * k)); b.parent.getWorldQuaternion(_wtP); _wtQ.copy(_wtP).invert().multiply(_wtT).multiply(_wtP); b.quaternion.premultiply(_wtQ); });
     }
-    function weightLay(P, W, t) {
-      const T = P.ft && P.ft.T[W.take]; if (!T || !(W.N > 0)) return; const B = W.at(t), K = (W.step(t).ph - W.G[0]) / W.G[1] + W.n0, env = smo(c01((t - W.tb) / 0.26)) * smo(c01((W.te - t) / 0.4)), side = (W.n0 % 2 ? 1 - T.st : T.st) ? -1 : 1, A = P === cast.zavier ? 0.034 : 0.030, n1 = W.nw === undefined ? W.N : W.nw;
+    function weightLay(P, W, t, ry = null) {
+      const T = P.ft && P.ft.T[W.take]; if (!T || !(W.N > 0)) return; const B = W.at(t); if (ry !== null) B.ry = ry; const K = (W.step(t).ph - W.G[0]) / W.G[1] + W.n0, env = smo(c01((t - W.tb) / 0.26)) * smo(c01((W.te - t) / 0.4)), side = (W.n0 % 2 ? 1 - T.st : T.st) ? -1 : 1, A = P === cast.zavier ? 0.034 : 0.030, n1 = W.nw === undefined ? W.N : W.nw;
       /* (over the standing leg at each step of a start, a stop or a turn; in the middle of a walk the take has its own sway) */
       const mid = W.turn ? 1 : Math.max(K < W.n0 ? 1 : 1 - smo(c01((K - W.n0 - 0.55) / 0.6)), smo(c01((K - n1 + 1.1) / 0.7))), x = side * Math.cos(Math.PI * K) * A * mid * env;
       let y = 0, z = 0, p = 0; if (W.turn) y = -0.008 * Math.sin(Math.PI * c01((t - W.tb) / (W.te - W.tb)));
       else { const u0 = t - W.t0, u1 = t - W.t1, a = bell55(u0, -0.02, 0.28, 0.85), b = bell55(u1, -0.5, -0.14, 0.2), c = bell55(u1, -0.02, 0.24, Math.min(0.6, W.te - W.t1));
         p = (0.038 + 0.038 * W.V) * a - (0.022 + 0.022 * W.V) * b + 0.020 * c; z = 0.016 * a - 0.008 * b + 0.012 * c; y = -0.010 * a - 0.012 * bell55(u1, -0.32, 0.02, 0.6); }
       /* (the chest ahead of the hips where a body comes round on the spot; along a bend it walks whole: led there too it swung from side to side at every corner of a way) */
-      const lead = Math.max(-0.17, Math.min(0.17, angTo(B.ry, W.at(t + 0.1).ry))) * env * (1 - smo(c01((W.step(t).w - TSTEP) / 0.35))), g = glanceOf(P, W, t, B);
+      const lead = (ry !== null ? 0 : Math.max(-0.17, Math.min(0.17, angTo(B.ry, W.at(t + 0.1).ry)))) * env * (1 - smo(c01((W.step(t).w - TSTEP) / 0.35))), g = glanceOf(P, W, t, B);
       weightPut(P, B.ry, x, y * env, z * env, p * env, -0.9 * x, lead + g);
     }
     /* ONE LOOK BACK OVER THE SHOULDER (the same judge: "not one glance back"): `P.gl55` { t, at }: from that moment, for a second and a quarter, the chest comes round by twenty-odd degrees toward the place, the head as far again as a neck goes, the eyes the rest, and the legs go on
@@ -13726,9 +13729,18 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
          complained of whenever a film's clock asked more than 0.98 m/s of her, and nine of her eleven walks after the opening did. It is gone: every film gives each walk its time) */
       stepPose(P, walkOf(P, pts, t0, t1, ryEnd, ry0, take, lead), t, rest, t + (Number.isFinite(P.rOff) ? P.rOff : 0));
     }
+    /* whatever `f` does to a standing body, its feet stay where they were: read before it, the legs laid to them after it (taken off with the rest of it: feetBack) */
+    const _fkP = [new THREE.Vector3(), new THREE.Vector3()], _fkQ = [new THREE.Quaternion(), new THREE.Quaternion()];
+    function feetKeep(P, f) {
+      const F = P.ft, ry = P.group.rotation.y; P.group.updateWorldMatrix(true, true); F.R.forEach((r, i) => { r.foot.getWorldPosition(_fkP[i]); r.foot.getWorldQuaternion(_fkQ[i]); }); f(); P.group.updateWorldMatrix(true, true);
+      F.R.forEach((r, i) => { r.sUp.copy(r.up.quaternion); r.sFore.copy(r.fore.quaternion); r.sFoot.copy(r.foot.quaternion); r.fore.getWorldPosition(_ftA); _ftA.x += Math.sin(ry) * 0.6; _ftA.z += Math.cos(ry) * 0.6; armTo({ up: r.up, fore: r.fore, hand: r.foot }, _fkP[i], _ftA);
+        r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_fkQ[i])); r.foot.updateWorldMatrix(false, true); }); F.on = true;
+    }
     /* one moment of a walk, or of a turn on the spot, laid on a body: its place and heading, so much of the take, its feet on their prints. (The rest it slows into is its rest as it will stand in it: its own moment of the film's clock, wrapped as a
        standing pose wraps it; given the bare clock it stood at its last frame, and her hands went 5 cm in the frame she stopped) */
     function stepPose(P, W, t, rest, tr) {
+      if (W.own && t >= W.own.t0 && P.acts && P.acts[rest]) { const O = W.own, legs = W.G && P.ready && t < W.te ? feetOf(P, W.take, rest, W.G) : null; turnLaid(P, O.k, O.at, O.at, O.ry, O.a, O.t0, O.secs * (W.V > 1.45 ? 0.86 : 1), t, tr, rest);
+        if (legs) feetKeep(P, () => weightLay(P, W, t, P.group.rotation.y)); return; }      // (the weight of the stop settles as the turn begins, over feet that stay where they are)
       const B = W.at(t), { ph, w } = W.step(t), dR = P.acts && P.acts[rest] ? P.acts[rest].getClip().duration : 1, legs = W.G && P.ready && t > W.tb && t < W.te && P.acts[rest] ? feetOf(P, W.take, rest, W.G) : null;
       P.hidden = false; put(P, B.x, B.z, B.ry, 0); if (P.ready) P.group.visible = true;
       if (P.acts && P.acts[W.take] && P.acts[rest] && w > 0.001) pose(P, W.take, ph, true, rest, 1 - w, ((tr % dR) + dR) % dR);
@@ -13741,16 +13753,22 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
     /* (R273, 25 Dec 2026: "When he is in cheryl's room after cheryl left the room, he rotates in place to face the mirror but that animation of him rotating is so stiff awkward and robotic") HIS TURNS ARE A MAN'S OWN: somebody recorded turning where he stands (CMU 69_17), laid on him at each of the angles the films ask for
        (tools/manturn.mjs): the foot on the side he turns to opens first, the hips and the chest come round over it, the other foot lifts and closes, and past a hundred degrees twice over. `y`: how far round his hips are at each twenty-fourth of it (the film turns the body, the take does the rest: a foot that is down stands still
        on the floor only when both go by the same numbers), `down`: when each foot is set down */
-    const TURN55 = {
-      Turn_132: { a: 132, secs: 2.1, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .505, .564, .635, .712, .788, .857, .916, .956, .977, .992, 1, 1] },
-      Turn_157: { a: 157, secs: 2.3, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .506, .564, .635, .712, .788, .857, .916, .956, .977, .992, 1, 1] },
-      Turn_123: { a: 123, secs: 2, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .506, .564, .635, .712, .788, .857, .916, .957, .977, .992, 1, 1] },
-      Turn_70: { a: 70, secs: 1.3, down: [.417, .867], y: [0, .012, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
-      Turn_88R: { a: -88, secs: 1.45, down: [.417, .867], y: [0, .011, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
-      Turn_29R: { a: -28.6, secs: 0.9, down: [.417, .867], y: [0, .011, .034, .064, .102, .153, .217, .286, .356, .427, .493, .555, .61, .665, .719, .768, .81, .849, .887, .918, .942, .961, .98, .993, 1] } };
-    const turnFor = (P, a) => { if (P !== cast.zavier || !P.acts) return null; let q = null, m = 0.22; for (const k in TURN55) { const w = TURN55[k].a * Math.PI / 180, d = w * a > 0 ? Math.abs(Math.log(a / w)) : 9; if (d < m && P.acts[k]) { m = d; q = k; } } return q; };
+    const TURN55 = { zavier: {
+        Turn_132: { a: 132, secs: 2.1, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .505, .564, .635, .712, .788, .857, .916, .956, .977, .992, 1, 1] },
+        Turn_157: { a: 157, secs: 2.3, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .506, .564, .635, .712, .788, .857, .916, .956, .977, .992, 1, 1] },
+        Turn_123: { a: 123, secs: 2, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .506, .564, .635, .712, .788, .857, .916, .957, .977, .992, 1, 1] },
+        Turn_70: { a: 70, secs: 1.3, down: [.417, .867], y: [0, .012, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
+        Turn_88R: { a: -88, secs: 1.45, down: [.417, .867], y: [0, .011, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
+        Turn_29R: { a: -28.6, secs: 0.9, down: [.417, .867], y: [0, .011, .034, .064, .102, .153, .217, .286, .356, .427, .493, .555, .61, .665, .719, .768, .81, .849, .887, .918, .942, .961, .98, .993, 1] } },
+      /* (R268, 25 Dec 2026) hers the same, on her own stand (masters/v33.0/people/woman.sh): she turned as he had, a third of a walk on a turntable */
+      cheryl: {
+        Turn_83: { a: 83.1, secs: 1.2, down: [.417, .867], y: [0, .011, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
+        Turn_45R: { a: -44.8, secs: 0.95, down: [.417, .867], y: [0, .011, .033, .063, .101, .152, .216, .286, .356, .427, .494, .555, .61, .664, .72, .768, .81, .849, .887, .918, .943, .96, .98, .993, 1] },
+        Turn_162R: { a: -161.7, secs: 2.1, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .505, .564, .635, .712, .788, .857, .916, .957, .977, .992, 1, 1] },
+        Turn_178: { a: 178.2, secs: 2.3, down: [.247, .514, .736, .954], y: [0, .013, .038, .078, .134, .194, .251, .3, .346, .388, .422, .452, .474, .505, .564, .635, .712, .788, .857, .916, .957, .977, .992, 1, 1] } } };
+    const turnFor = (P, a) => { const L = TURN55[nameOf(P)]; if (!L || !P.acts) return null; let q = null, m = 0.22; for (const k in L) { const w = L[k].a * Math.PI / 180, d = w * a > 0 ? Math.abs(Math.log(a / w)) : 9; if (d < m && P.acts[k]) { m = d; q = k; } } return q; };
     function turnLaid(P, k, from, b, ra, a, t0, secs, t, tt, rest) {
-      const R = TURN55[k], u = c01((t - t0) / secs), i = Math.min(23, Math.floor(u * 24)), y = lp(R.y[i], R.y[i + 1], u * 24 - i), s = smo(u), dR = P.acts[rest].getClip().duration, e = smo(c01((t - t0) / 0.2)) * smo(c01((t0 + secs - t) / 0.26));
+      const R = TURN55[nameOf(P)][k], u = c01((t - t0) / secs), i = Math.min(23, Math.floor(u * 24)), y = lp(R.y[i], R.y[i + 1], u * 24 - i), s = smo(u), dR = P.acts[rest].getClip().duration, e = smo(c01((t - t0) / 0.2)) * smo(c01((t0 + secs - t) / 0.26));
       feetBack(P); seatLiftOff(P); P.hidden = false; put(P, lp(from[0], b[0], s), lp(from[1], b[1], s), ra + a * y, 0); P.group.visible = true; pose(P, k, u * R.secs, true, rest, 1 - e, ((tt % dR) + dR) % dR);
       const p = heardAt(P, k, t, u); if (p !== null) for (const d of R.down) if (d > p && d <= u) STEPV.due.push([P, d, 0.55]);
     }
@@ -14281,7 +14299,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         const tn = smo(c01((t - T.turn + 0.22) / 0.75));
-        if (t < h0) turnF(C, [HX, HZ], null, D.cheryl.ry, Math.PI - 0.12, T.turn - 0.22, 0.95, t, t);
+        if (t < h0) turnF(C, [HX, HZ], null, D.cheryl.ry, Math.PI - 0.12, T.turn - 0.22, 1.2, t, t);
         else if (t < in6) walkP(C, HERK, h0, h0 + walkSecs(HERK, vh6), t, null, Math.PI - 0.12);
         else walkP(C, HERI, h6, h6 + walkSecs(HERI, vh6), t, HS.cheryl.ry, null);
         const z0 = T.follow + 1.6, zr = KNK.ry - 0.5 * tn;      // (R115 everywhere: he set off 0.45 s after her and walked 0.84 to 1.12 m from her; now two metres behind)

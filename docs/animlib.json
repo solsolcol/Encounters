@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2746648,
+  "bytes": 2852272,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3832,13 +3832,37 @@
     "take": "Walk_Even",
     "secs": 4.32,
     "kind": "walk",
-    "note": ""
+    "note": "HER WALK from build 253 (25 Dec 2026): a woman's own, recorded (CMU 113_25, its steady part only), laid on her whole by tools/manwalk.mjs (masters/v33.0/people/woman.sh). 1.13 m/s, four strides no two alike, 4.32 s; shoulders 7 degrees, hips 2.3 cm, elbows 29, steps even to 4 in a hundred, the head calm (a quarter of hers, who looked about her)."
    },
    {
     "take": "Walk_Flee",
     "secs": 3.27,
     "kind": "walk",
-    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
+    "note": "HER HURRY from build 253: the same woman's walk made quick and short, elbows bent, every swing small, 1.62 m/s (masters/v33.0/people/woman.sh; tools/fleewalk.mjs for the sources of a frightened walk)."
+   },
+   {
+    "take": "Turn_83",
+    "secs": 1.2,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Turn_45R",
+    "secs": 0.95,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Turn_162R",
+    "secs": 2.1,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Turn_178",
+    "secs": 2.3,
+    "kind": "other",
+    "note": ""
    }
   ]
  },

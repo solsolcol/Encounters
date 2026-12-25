@@ -1,0 +1,15 @@
+/* tools/mixtake.mjs · A TAKE MADE FROM TWO, WRITTEN INTO A BODY'S FILE, or a take taken out of it (25 Dec 2026).
+     node tools/mixtake.mjs <body.glb> <out.glb> <New take>=<Upper>/<Lower>@<secs> ...      the upper body of one take on the hips and legs of another, held at that moment: what a chapter's `mix` makes as a person lands (c_cast.js), as a take a tool can stand on (tools/manturn.mjs `rest=`)
+     node tools/mixtake.mjs <body.glb> <out.glb> drop=<Take>[,<Take>]
+   The upper take's own numbers are shared, not copied: it costs the file nothing but the held legs */
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'; await MeshoptDecoder.ready; await MeshoptEncoder.ready;
+const [IN, OUT, ...ASK] = process.argv.slice(2), io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder }), doc = await io.read(IN), R = doc.getRoot(), buf = R.listBuffers()[0];
+const bare = (s) => s.replace(/^.*\|/, ''), take = (n) => { const a = R.listAnimations().find(x => bare(x.getName()) === n); if (!a) { console.error('no take ' + n + ' in ' + IN); process.exit(1); } return a; }, LOW = /^(mixamorig[:_]?)?(Hips|(Left|Right)(UpLeg|Leg|Foot|Toe\w*))$/;
+for (const q of ASK) { const [k, v] = q.split('=');
+  if (k === 'drop') { for (const n of v.split(',')) { const a = take(n); for (const c of a.listChannels()) c.dispose(); for (const s of a.listSamplers()) { const i = s.getInput(), o = s.getOutput(); s.dispose(); for (const x of [i, o]) if (x && !x.listParents().some(p => p.propertyType !== 'Root')) x.dispose(); } a.dispose(); console.log('out: ' + n); } continue; }
+  const [up, lo] = v.split('/'), [low, at] = lo.split('@'), U = take(up), L = take(low), T = Math.max(...U.listSamplers().map(s => { const t = s.getInput(); return t.getElement(t.getCount() - 1, [])[0]; })), N = doc.createAnimation(k), TI = doc.createAccessor().setType('SCALAR').setArray(new Float32Array([0, T])).setBuffer(buf);
+  const put = (c, s) => { N.addSampler(s); N.addChannel(doc.createAnimationChannel().setTargetNode(c.getTargetNode()).setTargetPath(c.getTargetPath()).setSampler(s)); }; let n = 0;
+  for (const c of U.listChannels()) if (!LOW.test(c.getTargetNode().getName())) { const s = c.getSampler(); put(c, doc.createAnimationSampler().setInterpolation(s.getInterpolation()).setInput(s.getInput()).setOutput(s.getOutput())); n++; }
+  for (const c of L.listChannels()) if (LOW.test(c.getTargetNode().getName())) { const s = c.getSampler(), t = s.getInput(), o = s.getOutput(); let i = 0; while (i < t.getCount() - 1 && t.getElement(i + 1, [])[0] <= +(at || 0)) i++; const e = o.getElement(i, []); put(c, doc.createAnimationSampler().setInterpolation('LINEAR').setInput(TI).setOutput(doc.createAccessor().setType(o.getType()).setArray(new Float32Array([...e, ...e])).setBuffer(buf))); n++; }
+  console.log(k + ': ' + up + ' over the legs of ' + low + ' at ' + (at || 0) + ' s, ' + T.toFixed(2) + ' s, ' + n + ' tracks'); }
+await io.write(OUT, doc);
