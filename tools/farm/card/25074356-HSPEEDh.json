@@ -1,0 +1,27 @@
+{
+ "id": "25074356-HSPEEDh",
+ "by": "H-SPEED-h",
+ "commit": "a0b4248a62aa9ac893b22c158800fde8494ed25a",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25074356-HSPEEDh.patch"
+}
