@@ -429,6 +429,10 @@ the list that fits it, with its version.
   Meshy's take made them. LAID AGAIN IN EPISODE 5 CHAPTER 5 at his R21 there (20 Dec 2026: three pictures of Cheryl's
   borrowed seated takes, her forearms sunk to the wrist in her thighs, ringed, no words), the same code copied into its films
   (masters/v33.0/parts/c_yfilm.js, her two seated takes, a lift read a take). Every other chapter as the rule says.
+- HOW A PERSON WALKS, STANDS AND TURNS IS SOMEBODY'S OWN, RECORDED, NEVER A TAKE BENT BY CODE ("Zavier's walking animation is still robotic, stiff, and his hips still sway too much like he is catwalking"; "he stands bent as though his butt is poking out"; "It looks like a female body"; "he rotates in place ... so stiff awkward
+  and robotic", 25 Dec 2026, R270 to R273 of docs/V33.0-E5C5-PLAN.md): the CMU library (free, credited; 2,500 recordings of people) is read before any motion is made; a walk is laid whole (tools/manwalk.mjs), a turn where somebody stands too (tools/manturn.mjs), a stand is made on the body as it was modelled and looked at FROM THE SIDE; a walk passes
+  tools/walkread.mjs (`jut`, the hips from under the shoulders, 1.5 cm or less; the standing knee about 14 degrees) and tools/gaitsym.mjs; a body passes tools/breadths.mjs (shoulders to hips: a man about 1.42 or more, a woman about 1.25). (v33.0, R270 to R273)
+- A FACE IS A LITTLE BEFORE ITS VOICE ("There always seem to be a slight delay between what was spoken and the facial animations", 25 Dec 2026, R274): drawn ahead by the time a picture takes to the screen and 45 ms (cast.mjs AHEAD); measured by tools/face/voice/lag.mjs. (v33.0, R274)
 - AN ANIMATION LIBRARY IS KEPT, AND READ BEFORE ANY MOTION IS MADE ("Why keep wasting credits generating new animations when
   you could have just reused old ones"; "You were supposed to maintain an internal animations library so you can easily
   reuse things", 20 Dec 2026, R16 and R17 of docs/V33.0-E5C5-PLAN.md, after the finale's Cheryl was given seated takes
@@ -1883,7 +1887,7 @@ never the chapter file. Each has a tracker, read first, and a plan whose section
 
 THE FINALE NOW: the night played as a horror drama (choices with a moth, quick moments, DON'T MOVE, ANSWER IT, glimpses); its people lit by the place they stand in, acted by a real performer's
 recorded face and body on every line, walking evenly, shot with an operator's hand; the bridge into Season 2 after the season's last card.
-   LIVE NOW: build 251, deploy `6b2eae4eb6f46d87e412cd47`, 896 files identical; snapshot /home/user/e55-s251a; chapter sha1 2cd65d2d3a94; from b39a7816 (25 Dec 2026, 17:57 UTC). THE FINALE IS CLOSED (his R267): every ask on it live, the last exam passed on a phone and a computer.
+   LIVE NOW: build 252, deploy `6b2ec1c57fa891587ad47609`, 896 files identical; snapshot /home/user/e55-s252a; chapter sha1 34c053a507bd; from 32bf6967 (25 Dec 2026, 19:20 UTC). ZAVIER WALKS, STANDS, TURNS AND IS BUILT AS A MAN, every face a little before its voice (his R270 to R274). NOT DONE (his R268, R269: "actual work, improvements and code"): docs/V35.0-RESUME.md's list, then docs/V33.0-E5C5-BUILD.md section 13.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
    HIS ASKS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there: tools/rec.py).
 
