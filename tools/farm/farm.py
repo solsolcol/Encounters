@@ -127,14 +127,18 @@ LANE = {'card2': 14, 'card1': 14}      # (how many of the farm's own jobs hold a
 def lanes_of(name):
     """how many of a machine's lanes a job really holds: a motion check is four pages of plain Node at work beside each other (card.py weight). Until 25 Dec 2026, 07:15, they were counted as holding none, for they open no browser: so the second machine was said to be empty with 72 jobs waiting there, and every ask went to it while the first stood idle"""
     return 3. if re.match(r'(\d+ · )?(motion|lists|proof|five|plant|final (e\d|ch)|chapter (e\d|ch)|cam nets|ways|lift)', name) else 1.
+def release():
+    """(when the last build was pushed, how many older chapters its films are of: the line `Films: e3c2, e5c4` of its commit, tools/gpu/named.sh)"""
+    t, _, m = sh('git', 'log', '-1', '--format=%ct%n%B', '-G', '^BUILD = ', '@{u}', '--', 'build.py').stdout.partition('\n'); L = re.findall(r'^Films:(.*)$', m, re.M)
+    return int(t.strip() or 0), len({k for l in L for k in re.findall(r'\b(?:ch\d|e\dc\d)\b', l)} - {'e5c5'})
 def on_card(at, k=1):
     """how long an ask of now and of this rank waits there before it begins, in seconds, by that machine's own lanes: each job asked of it that goes before this one holds one for as long as such a one takes there (the machine cannot answer us: `card.py now`). And the first machine makes the builds: for three minutes after a push with a new number it begins little else"""
     import heapq
     with Ledger() as L: J = sorted((x['t'], x['secs'] * lanes_of(x['name'])) for x in L if x['at'] == at and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000)
-    H = [0.] * LANE[at]
+    b, older = release() if at == 'card1' else (0, 0); H = [0.] * (6 if time.time() - b < 200 + 240 * older else LANE[at])      # (the older chapters a release brought are filmed there behind it, twelve recorders at once, about four minutes a chapter: meanwhile the farm's own jobs go to the other machine. MAIN, 25 Dec 2026)
     for t, s in J: heapq.heappush(H, max(heapq.heappop(H), t) + s)
     w = max(0, H[0] - time.time())
-    if at == 'card1': b = int((sh('git', 'log', '-1', '--format=%ct', '-G', '^BUILD = ', '@{u}', '--', 'build.py').stdout.strip() or '0')); w = max(w, 200 - (time.time() - b))
+    if at == 'card1': w = max(w, 200 - (time.time() - b))
     return w
 def when(k=1):
     """(at GitHub, at the second machine): seconds until an ask of now and of this rank begins"""
