@@ -628,6 +628,7 @@ SINCE BUILD 170 (23 Dec 2026, R125's debug, docs/V33.0-E5C5-CODEREVIEW.md). LIST
 15. WITH "REDUCE MOTION" ON, every minigame's looping picture flickers instead of standing still (every chapter; one line).
 16. THE MOTH'S BANNER keeps its full size on a page squeezed by a phone browser's two bars, where the rest of the HUD is drawn smaller.
 17. THE WET ROAD'S MIRROR draws the opening's street lamps at half their size (the rooms' mirrors had the same fault, mended); the opening's pictures were judged with it so, and mending it would double them.
+18. HIS AND THE CLERK'S HANDS ARE PAINTED REDDER THAN THEIR FACES (measured on their own sheets, 25 Dec 2026: his 14.6 degrees of hue against 21.2, the clerk's 15.0 against 21.6, hers 18.0 against 20.6). The light no longer adds to it (build 222); the paint itself is the models' own and is left as it is until his word.
 
 ## D. Not built yet
 
