@@ -1,0 +1,39 @@
+{
+ "id": "25031150-HLSET20",
+ "by": "HL-SET20",
+ "commit": "cd15b66a25499a0f280a9ce9957abfcc1a94b33c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "menu",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs menu",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "title",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs title",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25031150-HLSET20.patch"
+}
