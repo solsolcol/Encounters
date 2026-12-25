@@ -1,0 +1,33 @@
+{
+ "id": "25024922-HOWEDwinbefo",
+ "by": "H-OWED-winbefore",
+ "commit": "0ff9d4faf39dfa58b7b97cb60c10d01ec9de37be",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "windows before: phone 320x553 on",
+   "run": "CTX=phone SIZES=320x553,360x650,384x650,375x553 OUT=$FARM_OUT/win node tools/hud/winsweep.mjs > /dev/null 2>&1; ls -la $FARM_OUT/win | tail -3; python3 -I tools/hud/winreport.py $FARM_OUT/win/*.jsonl",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "windows before: phone 384x704 on",
+   "run": "CTX=phone SIZES=384x704,360x780,390x844,412x785 OUT=$FARM_OUT/win node tools/hud/winsweep.mjs > /dev/null 2>&1; ls -la $FARM_OUT/win | tail -3; python3 -I tools/hud/winreport.py $FARM_OUT/win/*.jsonl",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "windows before: phone 430x932 on",
+   "run": "CTX=phone SIZES=430x932,568x320,740x340,852x393 OUT=$FARM_OUT/win node tools/hud/winsweep.mjs > /dev/null 2>&1; ls -la $FARM_OUT/win | tail -3; python3 -I tools/hud/winreport.py $FARM_OUT/win/*.jsonl",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "windows before: desk 640x480 on",
+   "run": "CTX=desk SIZES=640x480,800x600,1024x640,1280x720,1920x1080 OUT=$FARM_OUT/win node tools/hud/winsweep.mjs > /dev/null 2>&1; ls -la $FARM_OUT/win | tail -3; python3 -I tools/hud/winreport.py $FARM_OUT/win/*.jsonl",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25024922-HOWEDwinbefo.patch"
+}
