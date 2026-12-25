@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '219'
+NOW = '221'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -233,7 +233,7 @@ A = {
  227: [('Say what is used on the rented machine', 'said', 'Google’s own Chrome driven by Playwright, drawing on the card through Vulkan'), ('Make it better still, by measure', 'live', 'moved to Vulkan (the other way dropped a wall or a face from 1 picture in 100); next: pages kept open, ready')],
  228: [('Say how else the workflow gets faster', 'said', 'the slow part left is opening the game’s page, 12 to 25 seconds each time'), ('Each of those improvements made', 'live', 'done: a push is built, checked, sent live and filmed by itself, laid beside the build before it for a judge; and pages of the game stand open, ready')],
  229: [('Can the rented machine have more cores and memory', 'said', 'yes, when renting, not on a machine that runs. Memory is not needed (30 of 902 GB used); cores are what runs out first (10 to 17 of 20 busy)')],
- 230: [("Say what happened to the corridor's light", 'live', ''), ('Mend what is wrong with it', 'live', '')],
+ 230: [("Say what happened to the corridor's light", 'live', 'its true cause was found on 25 December: the orange lamp of chapter 1 was never put out, so everybody who came in from the title screen had it burning behind the corridor wall. All my own checks opened the chapter another way and never saw it'), ('Mend what is wrong with it', 'live', 'since build 221: gone, however you come in')],
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
@@ -250,7 +250,7 @@ A = {
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
 }
-LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), never the bed behind the two of them. Judged and coming next: endings A and D the same way (12 of 12)", 'open'),
+LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "live in the corridors, the bedrooms, the lobby and the taxi; her white shirt no longer outshines her face since build 204. Being made: the last of it, room by room", 'open'),
         ("Bodies that act", "live: they stand and walk like people since 212 (both soles on the floor, shoulders down, arms by their sides, feet pointing where they face), shoulders and chest turn with the head, both sit back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers", 'open'),
         ("Small things seen on the way", "live since 210: her shut eyes are eyes (they were two pale smooth discs) and the corners of her mouth no longer hang; since 208 every shoe’s shade lies under its sole; since 207 her shirt’s hem, collar, hair and ears end cleanly; since 206 the windows across the road are lit again. Since 213 two taps in the bag put on the thing you tapped, and a finger can drag it on every phone. Being judged: many more houses in the night view, so that no empty band is left before the towers", 'open'),
