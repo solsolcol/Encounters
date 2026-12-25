@@ -143,7 +143,7 @@ class Old:
 def olds():
     L = []
     for p in os.listdir('/proc'):
-        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), (2 if named(*c[c.index('job') + 1:][:2]).startswith('motion check') else 1) if light(*c[c.index('job') + 1:][:2]) else 0)] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
+        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), (2 if named(*c[c.index('job') + 1:][:2]).startswith('motion check') else 1) if light(*c[c.index('job') + 1:][:2]) else 0, lengthy(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
         except (OSError, ValueError, TypeError): pass
     return L
 SLOW, KNOWN = {'fixture', 'leak', 'hud motion', 'hud states'}, {}
@@ -156,6 +156,10 @@ def named(id_, i):
 def light(id_, i):
     """one that opens no browser of the door's: plain node, or the motion check in Lightpanda (MAIN, 25 Dec 2026: "let those run past the seven-browser rule, held only by the cores")"""
     return named(id_, i) in ('faces on the lines', 'every chapter', 'chapter') or named(id_, i).startswith(('inventory', 'net ')) or bool(LEAN) and named(id_, i).startswith('motion check')
+QUICK = {'text', 'csp', 'ghost', 'perf', 'hosted', 'title', 'menu', 'state', 'walk', 'sound', 'step', 'census', 'motion', 'pile', 'tick', 'sanity', 'inv', 'final', 'restart', 'bodies'}
+def lengthy(id_, i):
+    """one that holds its place for more than five minutes, or nobody knows how long: seven lanes are always kept for the short ones (25 Dec 2026, 03:12: a phone's HUD, a whole play of the finale and the ways in held every place for twenty to forty minutes, and a check of half a minute stood ten behind them)"""
+    return not light(id_, i) and (re.sub(r'^\d+ · ', '', named(id_, i)).split() or [''])[0] not in QUICK
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
@@ -171,13 +175,13 @@ def lanes():
         for at in J:
             if n - u - 2 * young <= FREE: break      # (one just begun has not yet taken what it will: it is counted as two cores)
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
-            if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 2: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
+            if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
             new = sum(t - r[1] < 14 for r in W)      # (a job still being laid out has no browser yet: it is counted all the same)
-            if not lt and (len(W) >= most or max(B_ + new, len(W)) >= full or (slow(id_, i) and sum(r[2] for r in W) >= 3)): continue
+            if not lt and (len(W) >= most or max(B_ + new, len(W)) >= full or (slow(id_, i) and sum(r[2] for r in W) >= 3) or (most > 10 and lengthy(id_, i) and sum(r[4] for r in W) >= most - 7)): continue
             try: (JOBS / at).unlink()
             except FileNotFoundError: continue
             young += 1
-            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; {"export ENC_SEAT_FROM=4; " if CARD == "card1" else ""}exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i), 2 if lt and named(id_, i).startswith('motion check') else lt))
+            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; {"export ENC_SEAT_FROM=4; " if CARD == "card1" else ""}exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i), 2 if lt and named(id_, i).startswith('motion check') else lt, lengthy(id_, i)))
 
 def suite(h, n):
     """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
