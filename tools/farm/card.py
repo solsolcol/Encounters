@@ -60,7 +60,7 @@ def job(id_, n):
     t1 = time.time(); V = {}
     if no.exists(): V = {'verdict': 'NOT RUN: ' + no.read_text(), 'secs': 0}; (o / 'words.txt').write_text(no.read_text())
     else:
-        env = dict(os.environ, FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'])
+        env = dict(os.environ, FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'], **({'LEAN': LEAN} if LEAN and 'BARE1 && PHONE' in (w / 'tools/filmcheck/filmcheck.mjs').read_text(encoding='utf-8') else {}))      # (a tree whose check knows how to tell the lean browser a phone's page)
         for go in (1, 2):
           with open(o / 'words.txt', 'wb') as q:
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
@@ -90,7 +90,7 @@ def since_when(id_, j):
 
 def queue(id_, take=None):
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); a['take'] = take or list(range(1, len(a['jobs']) + 1)); (F / 'asks' / id_ / 'ask.json').write_text(json.dumps(a)); JOBS.mkdir(exist_ok=True)
-    k = 2.5 if id_.startswith('build-') else a.get('rank', 4)      # (farm.py rank: 0 the finale's judge folders, 1 its checks, 2 the net, 3 older chapters' stills, 4 their checks; the newest build's own suite after the net)
+    k = 5 if id_.startswith('build-') else a.get('rank', 4)      # (farm.py rank: 0 the finale's judge folders, 1 its checks, 2 the net, 3 older chapters' stills, 4 their checks; the newest build's own suite last of all: it answers after the build is live, and nobody waits for it. MAIN, 25 Dec 2026)
     for n in a['take']: (JOBS / f'{k:.1f}{1 if len(a["take"]) <= 6 else 2}_{id_}_{n:02d}').write_text('')      # (within a rank a short ask goes before a long one)
     say(f'{id_}: {len(a["take"])} jobs queued ({a.get("by")})')
 
@@ -141,16 +141,22 @@ class Old:
 def olds():
     L = []
     for p in os.listdir('/proc'):
-        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
+        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), light(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
         except (OSError, ValueError, TypeError): pass
     return L
 SLOW, KNOWN = {'fixture', 'leak', 'hud motion', 'hud states'}, {}
+LEAN = '/workspace/lp/lightpanda' if os.access('/workspace/lp/lightpanda', os.X_OK) else ''
+def named(id_, i):
+    if (id_, i) not in KNOWN:
+        try: KNOWN[id_, i] = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]['name']
+        except (OSError, ValueError, IndexError): KNOWN[id_, i] = ''
+    return KNOWN[id_, i]
+def light(id_, i):
+    """one that opens no browser of the door's: plain node, or the motion check in Lightpanda (MAIN, 25 Dec 2026: "let those run past the seven-browser rule, held only by the cores")"""
+    return named(id_, i) in ('faces on the lines', 'every chapter', 'chapter') or named(id_, i).startswith('inventory') or bool(LEAN) and named(id_, i).startswith('motion check')
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
-    if (id_, i) not in KNOWN:
-        try: KNOWN[id_, i] = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]['name'] in SLOW
-        except (OSError, ValueError, IndexError): KNOWN[id_, i] = False
-    return KNOWN[id_, i]
+    return named(id_, i) in SLOW
 
 def lanes():
     run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
@@ -160,12 +166,14 @@ def lanes():
         if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
-        while J and len(run) < most and n - u - 2 * young > FREE and max(B_ + young, len(run)) < full:      # (a job still being laid out has no browser yet: it is counted all the same)
-                 # (one just begun has not yet taken what it will: it is counted as two cores)
-            at = next((x for x in J if sum(r[2] for r in run) < 3 or not slow(*x.split('_')[1:])), None)
-            if not at: break
-            J.remove(at); k, id_, i = at.split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
-            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i)))
+        for at in J:
+            if n - u - 2 * young <= FREE: break      # (one just begun has not yet taken what it will: it is counted as two cores)
+            k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]; new = sum(t - r[1] < 14 for r in W)      # (a job still being laid out has no browser yet: it is counted all the same)
+            if not lt and (len(W) >= most or max(B_ + new, len(W)) >= full or (slow(id_, i) and sum(r[2] for r in W) >= 3)): continue
+            try: (JOBS / at).unlink()
+            except FileNotFoundError: continue
+            young += 1
+            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i), lt))
 
 def suite(h, n):
     """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
@@ -178,7 +186,10 @@ def suite(h, n):
             w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
             if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
-    A_ = [j for l in r.stdout.strip().split('\n') if l.startswith('[') for j in json.loads(l)]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]];      # (those that need the card first, then all the others)
+    A_ = [j for l in r.stdout.strip().split('\n') if l.startswith('[') for j in json.loads(l)]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
+    was = {}
+    for v in (F / 'out').glob('build-*/*/verdict.json'): V = json.loads(v.read_text()); was[V['name']] = max(was.get(V['name'], 0), int(v.parent.parent.name[6:]) if V.get('secs', 0) > 5 else 0)
+    J.sort(key=lambda j: was.get(j['name'], 0))      # (builds come faster than a whole suite ends: the one that has waited longest for an answer goes first, or the last of the list would never be asked at all)
     d = F / 'asks' / f'build-{n}'
     if not J or d.exists(): return
     d.mkdir(parents=True); (d / 'ask.json').write_text(json.dumps({'id': d.name, 'by': 'the build itself', 'commit': h, 'jobs': [dict(j, want='build browser') for j in J]})); queue(d.name)

@@ -112,7 +112,6 @@ def when(k=1):
     try: W = waiting(); g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in W if not j['on']) / 20
     except RuntimeError: g = 0
     with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k)
-    if k > 2.5: J = sorted(J + [(float(git('log', '-1', '--format=%ct', '--grep=^v[0-9.]* build [0-9]*:', '@{u}') or 0) + 60, 5700)])      # (the newest build's own suite goes before an older chapter's checks: 52 jobs)
     f = 0
     for t, s in J: f = max(f, t) + (s * 1.3 + 8) / 6      # (eight places at its door, some of them other people's: about six for these)
     return g, max(0, f - time.time())
