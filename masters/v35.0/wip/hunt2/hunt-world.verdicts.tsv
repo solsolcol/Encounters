@@ -48,8 +48,8 @@
 181	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
 182	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
 183	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
-184	mine	the backpack's: H-FARM reads it
-185	mine	its packPaint half is the backpack's (H-FARM); caseRoll's q and k read by me: sound
+184	sound	the worn backpack: its own file, and the rack's bag in its place if that never lands (read by H-FARM: H-BAG made it)
+185	sound	its skeleton and its materials given back in dispose (read by H-FARM: H-BAG made it)
 186	sound	the road's asker answers true only where it drew; MGLASS by day only
 187	sound	the road's asker answers true only where it drew; MGLASS by day only
 188	sound	the road's asker answers true only where it drew; MGLASS by day only
@@ -70,7 +70,7 @@
 203	sound	read; the shade under the crowd is laid for the picture's own eye alone
 204	sound	read; the shade under the crowd is laid for the picture's own eye alone
 205	sound	read; the shade under the crowd is laid for the picture's own eye alone
-206	mine	packPaint's export is the backpack's (H-FARM); morn's export read by me: sound
+206	sound	hung on the bones by the posed skin; read (read by H-FARM: H-BAG made it)
 207	sound	read; the shade under the crowd is laid for the picture's own eye alone
 208	sound	read; the shade under the crowd is laid for the picture's own eye alone
 209	sound	read; the shade under the crowd is laid for the picture's own eye alone
@@ -106,7 +106,7 @@
 239	sound	read; her takes' names are in her file (chaptertest)
 240	sound	read; her takes' names are in her file (chaptertest)
 241	sound	read; her takes' names are in her file (chaptertest)
-242	mine	WORN55 is the backpack's: H-FARM reads it
+242	sound	read with the place that calls it (read by H-FARM: H-BAG made it)
 243	sound	read
 244	sound	read
 245	sound	read

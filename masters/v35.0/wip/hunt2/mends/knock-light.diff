@@ -1,0 +1,23 @@
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -754,8 +754,8 @@
+              at 60, for the rest of the sitting, play and every later film alike; live since build 121. A film's own offset is laid after this, each frame, from nothing) */
+           camera.position.set(0, 0, 0);
+           noHands();
+-          let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
+-          f1Look(typeof lk === 'function' ? lk(t) : lk);
++          let lk = looks[0][1], ls = 0; for (const [t0, n, w] of looks) if (t >= t0) { lk = n; ls = w && t < t0 + w ? w : 0; }      // (a look's third number: the seconds it comes over, for one laid where the picture is not cut)
++          if (F1.litS && !ls) F1.lit = ''; F1.litS = ls; f1Look(typeof lk === 'function' ? lk(t) : lk, ls);      // (its seconds over, it is whole, by the film's own clock)
+           for (const P of people) { blendBack(P); P.carried = false; }
+           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
+           if (onFrame) onFrame(t);
+@@ -1520,7 +1520,8 @@
+       const LKH = [[-9, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
+       const LKZ = [[-9, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
+       FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
+-      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
++      /* (25 Dec 2026, the second hunt) the corridor's light comes in WITH the door as it opens, and is whole at her first sight, where it was. There was a cut there once; since the film is one take it was laid in one picture in the middle of it, and the wall, she and her face all grew a fifth brighter at once */
++      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - 1.25, 'HALL', 1.25]], (t) => {
+         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
+         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
+         bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)

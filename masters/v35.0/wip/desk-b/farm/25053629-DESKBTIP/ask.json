@@ -1,0 +1,1 @@
+{"id": "25053629-DESKBTIP", "by": "DESK-B-TIP", "commit": "90be7d4e7fe6021eb4bef77555826a90976c165a", "rank": 0.5, "jobs": [{"name": "inventory e5c4, the tip as it is", "run": "node tools/inventory.mjs e5c4 --run --brief", "mins": 20, "want": "build browser"}], "tip": "541a19e6c7cc64f509f5e763e61f85645717ed7d", "t": 1798177001.8774915}

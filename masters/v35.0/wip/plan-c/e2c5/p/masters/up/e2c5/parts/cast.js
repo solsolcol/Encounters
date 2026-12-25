@@ -197,6 +197,17 @@
         r.way[0].time = ((p.r + w.foot) % 1) * T; r.way[0].setEffectiveWeight(p.m); r.way[1].setEffectiveWeight(1 - p.m); r.mixer.update(0);
       }
     }
+    /* (v35.0) A SHADOW GOES WITH THE MAN WHO CASTS IT. The shadow maps are drawn on demand (v15.0, when nothing that casts one moved), and nobody asked for them as these men walk: on a desktop the encik strolled off
+       and his stood where he had been, 2.7 m behind him in every ending, and the two who pace the apron left theirs 5.5 m behind in the opening. Whenever one who stands has moved, comes or goes, they are drawn again;
+       for the two who pace, only while a film has them in its picture. A phone draws no shadow map and never comes here. */
+    const SHADES = [encik, storeman, corporal, extras[0], ...pushers, ...walkers.map(w => w.rig)].filter(Boolean).map(r => ({ r, pace: walkers.some(w => w.rig === r), x: 99, z: 99 })), _shV = new THREE.Vector3();
+    function shadesGo(film) {
+      for (const a of SHADES) {
+        const g = a.r.group, x = g.visible ? g.position.x : 99, z = g.visible ? g.position.z : 99; if (Math.abs(x - a.x) + Math.abs(z - a.z) < 0.02) continue;
+        if (a.pace) { if (!film || !g.visible) continue; g.getWorldPosition(_shV).project(camera); if (_shV.z > 1 || Math.abs(_shV.x) > 1.15 || Math.abs(_shV.y) > 2) continue; }
+        a.x = x; a.z = z; redoShadows();
+      }
+    }
     function walkReset() {
       for (const w of walkers) {
         w.u = BEGIN;

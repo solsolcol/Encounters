@@ -12,7 +12,7 @@ index aec9c1e..13bf785 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index dcd683b..c0cecb0 100644
+index dcd683b..3a34b0e 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
 @@ -2065,13 +2065,13 @@
@@ -31,60 +31,67 @@ index dcd683b..c0cecb0 100644
          filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
          renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
          renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
-@@ -4433,6 +4433,44 @@
+@@ -4433,6 +4433,51 @@
         thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
      const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
      for (const g of [g9, g12, gL, gLin]) rests(g);
-+    /* ================================================================ WHAT A LENS ON A FLOOR CAN SEE (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing, nine drawings in ten in the two rooms showed not one point: the street, the houses
-+       behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door. A floor is three places, its two rooms and the corridor, with walls between them that let nothing through but a door that stands open and each room's own window (R49: rays
-+       from inside every room found no other way out). So, for the lens a drawing is made for (a mirror's own eye too, which looks into the place its glass hangs in): what is outside is seen through this room's window, or another's through doors that stand open; what stands in another place, through the open door; and what no
-+       opening of this lens's picture leads to is not sent at all. A lens in a doorway, in the lift or outside every place: everything, as ever.
-+       A thing belongs to a place when its whole box stands inside that place's walls (worked out again if it is moved): a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
-+    const CELL55 = { off: !ctx.seeThrough, F: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
-+    function cellsMake(F) {
-+      const P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, nos = F === 9 ? ['914', '916'] : ['1203', '1205'], pad = 0.02;
-+      const rooms = nos.map(no => { const R = ROOMS['r' + no], D = FLOORS[F].doors[no], q = (e, y, d) => new THREE.Vector3(R.X(e), y, R.Z(d)), a = 0.45 - pad, b = R.W - 0.45 + pad, xs = [R.X(0), R.X(R.D)], zs = [R.Z(0), R.Z(R.W)], h = DOOR_W / 2 + pad;
-+        return { no, D, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), h: RIN.h,
-+          win: [q(R.D + 0.05, 0.55 - pad, a), q(R.D + 0.05, 0.55 - pad, b), q(R.D + 0.05, 2.42 + pad, b), q(R.D + 0.05, 2.42 + pad, a)],
-+          door: [new THREE.Vector3(D.mid, -0.01, D.zc - h), new THREE.Vector3(D.mid, -0.01, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc - h)] }; });
-+      const cor = { no: 'c', x0: P.x + COR.x0, x1: P.x + COR.x1, z0: P.z + COR.ze, z1: P.z + COR.zl, h: COR.h };
-+      return CELL55.F[F] = { G, rooms, cor, all: [...rooms, cor], out: [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean), of: new WeakMap() };
++    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
++       point: the street, the houses behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door; the street outside while the lens looked at the lobby's desk. A floor is four places, its two rooms, the corridor and the lift's car; the ground
++       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
++       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
++       A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
++    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
++    function cellsMake(at) {
++      const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
++      const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
++      if (at === 'L') {
++        const lob = cell('lobby', LB.x0, LB.x1, LB.z0, LB.z1, LB.h), caf = cell('cafe', BR.x0, BR.x1, BR.z0, BR.z1, LB.h), car = cell('lift', LOB.x + CAR.x0, LOB.x + CAR.x1, LB.z0 - 0.12 - 1.6, LB.z0 - 0.12, CAR.h);
++        doors.push({ a: lob, b: OUT, open, q: wZ(LB.z1, LB.x0, LB.x1, 0, LB.h) }, { a: caf, b: OUT, open, q: wZ(LB.z1 - 0.06, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1) }, { a: lob, b: car, open: () => FLOORS.L.lift.k > 0, q: wZ(LB.z0 - 0.06, LOB.x - 0.46, LOB.x + 0.46, 0, DOOR_H) });
++        return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
++      }
++      const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
++      doors.push({ a: cor, b: car, open: () => FLOORS[F].lift.k > 0, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });
++      for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
++        doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
++      const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);
++      return CELL55.K[at] = { cells, doors, OUT, front: Infinity, lens: Infinity, out, kids: [G], pass: new Set(out) };
 +    }
 +    /* the place a point stands in (`m`: so far inside its walls), or null */
-+    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.all) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
-+    /* the place a thing belongs to: its whole box inside that place's walls (their middle), or null */
++    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.cells) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
++    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null. Worked out again when it is moved, by how far it reaches from its own middle */
 +    function cellOfThing(K, o) {
-+      let q = K.of.get(o); const e = o.matrixWorld.elements; if (q && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2] && q.c === e[5]) return q.cell;
-+      const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005; let cell = null, card = false; o.traverse(q => { if (q.isSprite || q.isPoints) card = true; });      // (a card of light turns to whoever looks: it may stand out through a wall)
-+      if (!card && !B.isEmpty() && Number.isFinite(B.min.x + B.max.x + B.min.z + B.max.z)) for (const c of K.all) if (B.min.x > c.x0 - w && B.max.x < c.x1 + w && B.min.z > c.z0 - w && B.max.z < c.z1 + w) { cell = c; break; }
-+      K.of.set(o, { x: e[12], y: e[13], z: e[14], a: e[0], b: e[2], c: e[5], cell }); return cell;
++      let q = o.__c55; const e = o.matrixWorld.elements; if (q !== undefined && q.K === K && q.x === e[12] && q.z === e[14] && q.a === e[0] && q.b === e[2] && q.n === o.children.length) return q.c;
++      const w = COR.wall / 2 - 0.005; let x0, x1, z0, z1, no = false;
++      if (q === undefined || q.K !== K || q.n !== o.children.length) { const B = CELL55.b.setFromObject(o); no = B.isEmpty() || !Number.isFinite(B.min.x + B.max.x + B.min.z + B.max.z); o.traverse(s => { if (s.isSprite || s.isPoints) no = true; });      // (a card of light turns to whoever looks: it may stand out through a wall)
++        x0 = B.min.x; x1 = B.max.x; z0 = B.min.z; z1 = B.max.z; q = o.__c55 = { K, n: o.children.length, no, r: no ? 0 : Math.hypot(Math.max(Math.abs(x0 - e[12]), Math.abs(x1 - e[12])), Math.max(Math.abs(z0 - e[14]), Math.abs(z1 - e[14]))) + 0.05, x: 0, z: 0, a: 0, b: 0, c: null }; }
++      else { x0 = e[12] - q.r; x1 = e[12] + q.r; z0 = e[14] - q.r; z1 = e[14] + q.r; }
++      q.x = e[12]; q.z = e[14]; q.a = e[0]; q.b = e[2]; q.c = null; if (q.no) return null;
++      if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
 +    }
 +    /* laid for this drawing's lens before three goes through the scene; `at`: the floor, or 'L' */
 +    function cellTick(cam, at) {
-+      const none = CELL55.off || at === 'L'; if (none) { for (const P of people) if (P.group && P.group.encPart !== null) P.group.encPart = null; return; }
-+      const F = +at, K = CELL55.F[F] || cellsMake(F), g = MIR.busy && MIR.px ? MIR.px : null, E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), me = g ? cellAt(K, g.x, g.y, g.z) : cellAt(K, E.x, E.y, E.z); CELL55.n++;
-+      if (me === null) { for (const o of K.out) o.encPart = null; for (const o of K.G.children) if (o.encPart !== null) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; return; }
-+      /* through my own door, if it stands open (from the corridor: each room's own) */
-+      const wide = (c) => c.D.k > 0, mine = me === K.cor ? null : wide(me) ? ctx.seeThrough(cam, me.door) : 0, list = (t) => t === null ? null : t === 0 ? 0 : [t];
-+      const part = new Map(); for (const c of K.all) part.set(c, c === me ? null : c === K.cor ? list(mine) : !wide(c) ? 0 : list(me === K.cor ? ctx.seeThrough(cam, c.door) : mine));
-+      /* and what is outside: through my window, or through a room's that I see into */
-+      let out = []; for (const c of K.rooms) { const p = part.get(c); if (c !== me && p === 0) continue; const t = ctx.seeThrough(cam, c.win); if (t === null) { out = null; break; } if (t !== 0) out.push(t); }
-+      const o1 = out === null ? null : out.length ? out : 0; for (const o of K.out) o.encPart = o1;
-+      for (const o of K.G.children) { if (K.out.includes(o)) continue; const c = cellOfThing(K, o); o.encPart = c === null ? null : part.get(c); }
-+      for (const P of people) if (P.group) { const p = P.group.position, c = cellAt(K, p.x, p.y, p.z, 0.55); P.group.encPart = c === null || P.group.parent !== world ? null : part.get(c); }
++      if (CELL55.off || waiting.size) return; const K = CELL55.K[at] || cellsMake(at), E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E; CELL55.n++;
++      const me = !g ? null : cellAt(K, g.x, g.y, g.z) || (g.z > K.lens ? K.OUT : null), part = new Map(), all = me === null;      // (the wet road's own eye stands under the road: everything)
++      if (!all) { part.set(me, null); const next = [[me, undefined]]; while (next.length) { const [c, by] = next.pop(); if (c === K.OUT && c !== me) continue;
++        for (const d of K.doors) { const to = d.a === c ? d.b : d.b === c ? d.a : null; if (to === null || to === me || !d.open()) continue; const t = by === undefined || to === K.OUT ? ctx.seeThrough(cam, d.q) : by; if (t === 0) continue;
++          const had = part.get(to); if (had === null || (had !== undefined && had.includes(t))) continue; if (t === null) part.set(to, null); else if (had === undefined) part.set(to, [t]); else had.push(t); next.push([to, t]); } } }
++      const of = (c) => { if (all || c === null) return null; const p = part.get(c); return p === undefined ? 0 : p; };
++      { const p = of(K.OUT); for (const o of K.out) o.encPart = p; }
++      for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) o.encPart = all ? null : of(cellOfThing(K, o));
++      for (const P of people) if (P.group) { const p = P.group.position; P.group.encPart = all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null)); }
 +    }
      function worldTick(cam, r) {
        cityTick();
        cam.getWorldPosition(_camW);
-@@ -4457,6 +4495,7 @@
+@@ -4457,6 +4502,7 @@
        /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
-+      cellTick(cam, at);                                                   // (seam 118: what this lens can see)
++      cellTick(cam, at);                                                   // (seam 118: what this lens can see from where it stands)
        if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
        rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
        filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
-@@ -4480,7 +4519,7 @@
+@@ -4480,7 +4526,7 @@
      /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
         scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
         city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
@@ -261,10 +268,10 @@ index c40f12a..2c1c2cf 100644
                   /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
 diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
 new file mode 100644
-index 0000000..18bcd5c
+index 0000000..cd3a38d
 --- /dev/null
 +++ b/tools/gpu/unseen.mjs
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,59 @@
 +/* unseen.mjs · WHAT IS DRAWN, OR GONE THROUGH, THAT NOBODY SEES (H-SPEED, 25 Dec 2026; R157). At a moment of a film, or in play in eight directions, the frame is drawn once and then drawn again over its own depth, every single drawing asked of the card whether one point of it stands in the finished picture
 +   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
 +     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
@@ -285,6 +292,11 @@ index 0000000..18bcd5c
 +    const draw = (on) => { T = new Set(); things = 0; R.encSee = on ? E.see : null; R.setRenderTarget(null); R.autoClear = true; R.renderBufferDirect = function (cam) { things++; const t = R.getRenderTarget(); if (t) T.add(t); return put.apply(this, arguments); }; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = null; } const q = new Map(); q.set('the picture', read(null)); let i = 0; for (const t of T) q.set('a picture in it ' + (++i) + ' (' + t.width + 'x' + t.height + ')', read(t)); return { q, things }; };
 +    const a = draw(true), b = draw(false); let bad = null; for (const [k, v] of b.q) { const w = a.q.get(k); if (!w || w.length !== v.length) { bad = (bad || '') + k + ': not made with the rule; '; continue; } const d = differ(w, v); if (d.n) { const c = draw(false), e = c.q.get(k) ? differ(c.q.get(k), v) : { n: -1 }; bad = (bad || '') + k + ': ' + d.n + ' numbers, by ' + d.m + ' at the most, round ' + (d.at % (k === 'the picture' ? gl.drawingBufferWidth : 1e9)) + ',' + (k === 'the picture' ? gl.drawingBufferHeight - 1 - Math.floor(d.at / gl.drawingBufferWidth) : '') + (e.n ? ' (by itself ' + e.n + ')' : '') + '; '; if (e.n && e.n >= d.n) bad = null; } }
 +    return { bad, on: a.things, off: b.things }; };
++  /* and who it was: whatever the rule left out of the picture's own drawing, asked of the card over the finished depth */
++  window.__whom = async () => { const put = R.renderBufferDirect, had = new Set(), rec = [], mine = (cam) => cam === C && R.getRenderTarget() === null; R.setRenderTarget(null); R.autoClear = true;
++    R.renderBufferDirect = function (cam, sc, geo, mat, ob, gr) { if (mine(cam)) had.add(ob.id + '|' + mat.id); return put.apply(this, arguments); }; R.encSee = E.see; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = null; }
++    R.render(S, C); R.autoClear = false; R.renderBufferDirect = function (cam, sc, geo, mat, ob) { if (!mine(cam) || had.has(ob.id + '|' + mat.id)) return put.apply(this, arguments); const q = gl.createQuery(); gl.beginQuery(gl.ANY_SAMPLES_PASSED, q); try { put.apply(this, arguments); } finally { gl.endQuery(gl.ANY_SAMPLES_PASSED); } rec.push([ob, q]); }; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.autoClear = true; } gl.flush();
++    const L = []; for (const [ob, q] of rec) { for (let k = 0; k < 40000 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); k++) await rest(); if (gl.getQueryParameter(q, gl.QUERY_RESULT)) { const e = ob.matrixWorld.elements; L.push(path(ob).slice(1).join(' > ').slice(-110) + ' @' + [e[12], e[13], e[14]].map(v => v.toFixed(1)).join(',')); } gl.deleteQuery(q); } const c = C.matrixWorld.elements; return 'the lens at ' + [c[12], c[13], c[14]].map(v => v.toFixed(2)).join(',') + ' looking ' + [-c[8], -c[9], -c[10]].map(v => v.toFixed(2)).join(',') + ': ' + L.slice(0, 8).join(' ; '); };
 +  /* why a thing shows nothing: 'box' its own box stands outside this lens (its ball does not); 'body', 'many' an instanced lot, 'loose' never asked (frustumCulled off); 'behind' it stands in the picture's cone with something solid before it */
 +  const M4 = S.matrixWorld.constructor, V3 = S.position.constructor, v = new V3(), pm = new M4();
 +  const outside = (L) => { for (let k = 0; k < 6; k++) { let all = true; for (const [x, y, z, w] of L) { const d = k === 0 ? w + x : k === 1 ? w - x : k === 2 ? w + y : k === 3 ? w - y : k === 4 ? w + z : w - z; if (d >= 0) { all = false; break; } } if (all) return true; } return false; };
@@ -305,15 +317,15 @@ index 0000000..18bcd5c
 +const tell = (what, L) => { const A = {}; const Y = {}; for (const G of L) { for (const w in G['~'] || {}) { const a = Y[w] || (Y[w] = [0, 0]); a[0] += G['~'][w][0] / L.length; a[1] += G['~'][w][1] / L.length; } delete G['~']; } for (const G of L) for (const k in G) { const g = G[k], a = A[k] || (A[k] = { gone: 0, bones: 0, can: 0, drawn: 0, not: 0, tris: 0, ntris: 0, names: {} }); for (const q of ['gone', 'bones', 'can', 'drawn', 'not', 'tris', 'ntris']) a[q] += g[q] / L.length; for (const n in g.names) a.names[n] = (a.names[n] || 0) + g.names[n] / L.length; } out[what] = A;
 +  const s = (q) => Math.round(Object.values(A).reduce((a, g) => a + g[q], 0)); console.log(`\n${what}: ${s('gone')} things gone through (${s('bones')} bones), ${s('can')} of them can be drawn, ${s('drawn')} drawings of ${s('tris')} triangles; NOT ONE POINT SEEN of ${s('not')} (${s('ntris')} triangles)   why: ${Object.entries(Y).sort((a, b) => b[1][0] - a[1][0]).map(([w, a]) => w + ' ' + a[0].toFixed(0) + ' (' + Math.round(a[1] / 1000) + 'k)').join(', ')}`);
 +  for (const [k, g] of Object.entries(A).sort((a, b) => b[1].not - a[1].not || b[1].gone - a[1].gone).slice(0, TOP)) console.log(`   ${g.not.toFixed(0).padStart(4)} unseen of ${g.drawn.toFixed(0).padStart(4)} drawn · ${g.gone.toFixed(0).padStart(5)} gone through (${g.bones.toFixed(0)} bones) · ${Math.round(g.ntris)} of ${Math.round(g.tris)} triangles · ${k}  [${Object.entries(g.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + (c > 1.05 ? ' x' + c.toFixed(1) : '')).join('; ')}]`); };
-+const PROVE = +(process.env.PROVE || 0), WALK = +(process.env.WALK || 160); let proofs = 0, bads = 0, sumOn = 0, sumOff = 0; const told = (what, r) => { proofs++; sumOn += r.on; sumOff += r.off; if (r.bad) { bads++; if (bads < 40) say(what, 'SEEN AND LEFT OUT:', r.bad); } };
++const PROVE = +(process.env.PROVE || 0), WALK = +(process.env.WALK || 160); let proofs = 0, bads = 0, sumOn = 0, sumOff = 0; const told = async (what, r) => { proofs++; sumOn += r.on; sumOff += r.off; if (r.bad) { bads++; if (bads < 60) say(what, 'SEEN AND LEFT OUT:', r.bad, bads < 30 && !/a picture in it/.test(r.bad.split(';')[0]) ? '\n        ' + await p.evaluate(() => window.__whom()) : ''); } };
 +for (const [w, ts] of (ASK.length ? ASK : ['opening=6,20,40', 'play']).map(a => { const i = a.lastIndexOf('='); return i < 0 ? [a, null] : [a.slice(0, i), a.slice(i + 1).split(',').map(Number)]; })) try {
 +  if (w === 'opening') { if (first !== 'cine') { say(w, 'has no film here'); continue; } } else { await fresh(); if (films.includes(w)) { await phase((WAY[KEY] || {})[w]); let ok = await p.evaluate(k => window.__enc.kit.film(k), w); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), w); } }
 +    else if (/^[A-F]$/.test(w)) { await phase(END[KEY]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), 'ABCDEF'.indexOf(w)); }
 +    else { if (w !== 'play') await phase(w); for (let i = 0, s0 = await state(), q; i < 10; i++) { await roll(30); q = await state(); if (q === s0 && i > 2) break; s0 = q; } }
 +    if ((films.includes(w) || /^[A-F]$/.test(w)) && !(await until('E.cine.active()', 8))) { say(w, 'DID NOT BEGIN'); continue; } }
-+  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE))); if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
++  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE))); if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); await told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
 +    else { const at = await p.evaluate(([n, s]) => { const E = window.__enc, B = E.stage.bounds || null, y = E.yaw.position; let q = s; const rnd = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return q / 0x7fffffff; }, L = [[y.x, y.z]]; for (let i = 0; i < 60000 && L.length < n; i++) { const [px, pz] = L[Math.floor(rnd() * L.length)], a = rnd() * 6.2832, x = px + Math.cos(a) * 0.35, z = pz + Math.sin(a) * 0.35; let hit = true; try { hit = !!E.collideAt(x, z); } catch { hit = true; } if (!hit && !L.some(o => Math.hypot(o[0] - x, o[1] - z) < 0.2)) L.push([x, z]); } return L; }, [WALK, 77 + w.length]);
-+      for (let i = 0; i < at.length; i++) { if (await state() !== 'play') break; await p.evaluate(([x, z, a, u]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = a; E.pitch.rotation.x = u; }, [at[i][0], at[i][1], i * 2.399, 0.5 * Math.sin(i * 1.7)]); await roll(2); told(w + ' at ' + at[i].map(v => v.toFixed(2)).join(','), await p.evaluate(() => window.__prove())); } }
++      for (let i = 0; i < at.length; i++) { if (await state() !== 'play') break; await p.evaluate(([x, z, a, u]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = a; E.pitch.rotation.x = u; }, [at[i][0], at[i][1], i * 2.399, 0.5 * Math.sin(i * 1.7)]); await roll(2); await told(w + ' at ' + at[i].map(v => v.toFixed(2)).join(','), await p.evaluate(() => window.__prove())); } }
 +    say(w + ':', proofs - n0, 'instants,', bads - b0, 'where something seen was left out;', ((sumOff - f0) / Math.max(1, proofs - n0)).toFixed(0), 'drawings each without the rule,', ((sumOn - o0) / Math.max(1, proofs - n0)).toFixed(0), 'with it'); continue; }
 +  if (!ts) { const L = []; for (let i = 0; i < 8; i++) { await p.evaluate(i => { const y = window.__enc.yaw; if (window.__y0 == null || i === 0) window.__y0 = y.rotation.y; y.rotation.y = window.__y0 + i * Math.PI / 4; }, i); await roll(3); L.push(await p.evaluate(() => window.__unseen())); } tell(w + ', looked round', L); }
 +  else for (const t of ts) { if (await state() === 'cine') { await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, Math.max(0, t - 0.4)); await roll(24); } else await roll(Math.round(t * 60)); tell(w + ' ' + t + ' s', [await p.evaluate(() => window.__unseen())]); }

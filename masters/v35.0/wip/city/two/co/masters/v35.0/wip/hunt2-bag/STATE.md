@@ -6,3 +6,4 @@
 - 05:17: hunt-world: every change has its verdict. hunt-faces: all eight files of src/faces and c_zface.js read whole; verdicts to be written. FAULT 1 (found): ending C's and D's first picture of the morning stands in the old day's light (#195 and #421: WORLD.morn() is asked before the look is laid, so it does nothing until the next picture): mend to be made: mends/195.diff.
 - cutflash.py (fr/): every cut of every film of 234 looked at for a first picture that is not of its shot (running in the background).
 - lightjerk now counts only who is in the picture and larger than 7 % of its height (LEAST): the 8 jobs asked last are the last run of it.
+- 05:25: TWO MENDS WRITTEN: hunt2/mends/195.diff (the morning's light with the cut, C and D), hunt2/mends/link-shake.diff (the mirror's last shaking 0.05 s into the still shot at the link, A, C, D). new.js = build 234's chapter with both; to be proved by q-morn.js, then farm.py check --patch, then two stills on the card.

@@ -1,4 +1,4 @@
-# m2.py <tree>/ : the finale says what a lens on a floor can see (H-SPEED, 25 Dec 2026)
+# m2.py <tree>/ : the finale says what a lens in one of its places can see (H-SPEED, 25 Dec 2026)
 import sys
 R=sys.argv[1]
 def edit(p,pairs):
@@ -8,47 +8,54 @@ def edit(p,pairs):
     open(R+p,'w',encoding='utf-8').write(s); print('edited',p,len(pairs))
 edit('masters/v33.0/parts/b_world.js',[
 ("    function worldTick(cam, r) {\n",
-"""    /* ================================================================ WHAT A LENS ON A FLOOR CAN SEE (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing, nine drawings in ten in the two rooms showed not one point: the street, the houses
-       behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door. A floor is three places, its two rooms and the corridor, with walls between them that let nothing through but a door that stands open and each room's own window (R49: rays
-       from inside every room found no other way out). So, for the lens a drawing is made for (a mirror's own eye too, which looks into the place its glass hangs in): what is outside is seen through this room's window, or another's through doors that stand open; what stands in another place, through the open door; and what no
-       opening of this lens's picture leads to is not sent at all. A lens in a doorway, in the lift or outside every place: everything, as ever.
-       A thing belongs to a place when its whole box stands inside that place's walls (worked out again if it is moved): a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
-    const CELL55 = { off: !ctx.seeThrough, F: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
-    function cellsMake(F) {
-      const P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, nos = F === 9 ? ['914', '916'] : ['1203', '1205'], pad = 0.02;
-      const rooms = nos.map(no => { const R = ROOMS['r' + no], D = FLOORS[F].doors[no], q = (e, y, d) => new THREE.Vector3(R.X(e), y, R.Z(d)), a = 0.45 - pad, b = R.W - 0.45 + pad, xs = [R.X(0), R.X(R.D)], zs = [R.Z(0), R.Z(R.W)], h = DOOR_W / 2 + pad;
-        return { no, D, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), h: RIN.h,
-          win: [q(R.D + 0.05, 0.55 - pad, a), q(R.D + 0.05, 0.55 - pad, b), q(R.D + 0.05, 2.42 + pad, b), q(R.D + 0.05, 2.42 + pad, a)],
-          door: [new THREE.Vector3(D.mid, -0.01, D.zc - h), new THREE.Vector3(D.mid, -0.01, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc + h), new THREE.Vector3(D.mid, DOOR_H + pad, D.zc - h)] }; });
-      const cor = { no: 'c', x0: P.x + COR.x0, x1: P.x + COR.x1, z0: P.z + COR.ze, z1: P.z + COR.zl, h: COR.h };
-      return CELL55.F[F] = { G, rooms, cor, all: [...rooms, cor], out: [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean), of: new WeakMap() };
+"""    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 118). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
+       point: the street, the houses behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door; the street outside while the lens looked at the lobby's desk. A floor is four places, its two rooms, the corridor and the lift's car; the ground
+       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
+       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
+       A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
+    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
+    function cellsMake(at) {
+      const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
+      const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
+      if (at === 'L') {
+        const lob = cell('lobby', LB.x0, LB.x1, LB.z0, LB.z1, LB.h), caf = cell('cafe', BR.x0, BR.x1, BR.z0, BR.z1, LB.h), car = cell('lift', LOB.x + CAR.x0, LOB.x + CAR.x1, LB.z0 - 0.12 - 1.6, LB.z0 - 0.12, CAR.h);
+        doors.push({ a: lob, b: OUT, open, q: wZ(LB.z1, LB.x0, LB.x1, 0, LB.h) }, { a: caf, b: OUT, open, q: wZ(LB.z1 - 0.06, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1) }, { a: lob, b: car, open: () => FLOORS.L.lift.k > 0, q: wZ(LB.z0 - 0.06, LOB.x - 0.46, LOB.x + 0.46, 0, DOOR_H) });
+        return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
+      }
+      const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
+      doors.push({ a: cor, b: car, open: () => FLOORS[F].lift.k > 0, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });
+      for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
+        doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
+      const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);
+      return CELL55.K[at] = { cells, doors, OUT, front: Infinity, lens: Infinity, out, kids: [G], pass: new Set(out) };
     }
     /* the place a point stands in (`m`: so far inside its walls), or null */
-    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.all) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
-    /* the place a thing belongs to: its whole box inside that place's walls (their middle), or null */
+    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.cells) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
+    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null. Worked out again when it is moved, by how far it reaches from its own middle */
     function cellOfThing(K, o) {
-      let q = K.of.get(o); const e = o.matrixWorld.elements; if (q && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2] && q.c === e[5]) return q.cell;
-      const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005; let cell = null, card = false; o.traverse(q => { if (q.isSprite || q.isPoints) card = true; });      // (a card of light turns to whoever looks: it may stand out through a wall)
-      if (!card && !B.isEmpty() && Number.isFinite(B.min.x + B.max.x + B.min.z + B.max.z)) for (const c of K.all) if (B.min.x > c.x0 - w && B.max.x < c.x1 + w && B.min.z > c.z0 - w && B.max.z < c.z1 + w) { cell = c; break; }
-      K.of.set(o, { x: e[12], y: e[13], z: e[14], a: e[0], b: e[2], c: e[5], cell }); return cell;
+      let q = o.__c55; const e = o.matrixWorld.elements; if (q !== undefined && q.K === K && q.x === e[12] && q.z === e[14] && q.a === e[0] && q.b === e[2] && q.n === o.children.length) return q.c;
+      const w = COR.wall / 2 - 0.005; let x0, x1, z0, z1, no = false;
+      if (q === undefined || q.K !== K || q.n !== o.children.length) { const B = CELL55.b.setFromObject(o); no = B.isEmpty() || !Number.isFinite(B.min.x + B.max.x + B.min.z + B.max.z); o.traverse(s => { if (s.isSprite || s.isPoints) no = true; });      // (a card of light turns to whoever looks: it may stand out through a wall)
+        x0 = B.min.x; x1 = B.max.x; z0 = B.min.z; z1 = B.max.z; q = o.__c55 = { K, n: o.children.length, no, r: no ? 0 : Math.hypot(Math.max(Math.abs(x0 - e[12]), Math.abs(x1 - e[12])), Math.max(Math.abs(z0 - e[14]), Math.abs(z1 - e[14]))) + 0.05, x: 0, z: 0, a: 0, b: 0, c: null }; }
+      else { x0 = e[12] - q.r; x1 = e[12] + q.r; z0 = e[14] - q.r; z1 = e[14] + q.r; }
+      q.x = e[12]; q.z = e[14]; q.a = e[0]; q.b = e[2]; q.c = null; if (q.no) return null;
+      if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
     }
     /* laid for this drawing's lens before three goes through the scene; `at`: the floor, or 'L' */
     function cellTick(cam, at) {
-      const none = CELL55.off || at === 'L'; if (none) { for (const P of people) if (P.group && P.group.encPart !== null) P.group.encPart = null; return; }
-      const F = +at, K = CELL55.F[F] || cellsMake(F), g = MIR.busy && MIR.px ? MIR.px : null, E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), me = g ? cellAt(K, g.x, g.y, g.z) : cellAt(K, E.x, E.y, E.z); CELL55.n++;
-      if (me === null) { for (const o of K.out) o.encPart = null; for (const o of K.G.children) if (o.encPart !== null) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; return; }
-      /* through my own door, if it stands open (from the corridor: each room's own) */
-      const wide = (c) => c.D.k > 0, mine = me === K.cor ? null : wide(me) ? ctx.seeThrough(cam, me.door) : 0, list = (t) => t === null ? null : t === 0 ? 0 : [t];
-      const part = new Map(); for (const c of K.all) part.set(c, c === me ? null : c === K.cor ? list(mine) : !wide(c) ? 0 : list(me === K.cor ? ctx.seeThrough(cam, c.door) : mine));
-      /* and what is outside: through my window, or through a room's that I see into */
-      let out = []; for (const c of K.rooms) { const p = part.get(c); if (c !== me && p === 0) continue; const t = ctx.seeThrough(cam, c.win); if (t === null) { out = null; break; } if (t !== 0) out.push(t); }
-      const o1 = out === null ? null : out.length ? out : 0; for (const o of K.out) o.encPart = o1;
-      for (const o of K.G.children) { if (K.out.includes(o)) continue; const c = cellOfThing(K, o); o.encPart = c === null ? null : part.get(c); }
-      for (const P of people) if (P.group) { const p = P.group.position, c = cellAt(K, p.x, p.y, p.z, 0.55); P.group.encPart = c === null || P.group.parent !== world ? null : part.get(c); }
+      if (CELL55.off || waiting.size) return; const K = CELL55.K[at] || cellsMake(at), E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E; CELL55.n++;
+      const me = !g ? null : cellAt(K, g.x, g.y, g.z) || (g.z > K.lens ? K.OUT : null), part = new Map(), all = me === null;      // (the wet road's own eye stands under the road: everything)
+      if (!all) { part.set(me, null); const next = [[me, undefined]]; while (next.length) { const [c, by] = next.pop(); if (c === K.OUT && c !== me) continue;
+        for (const d of K.doors) { const to = d.a === c ? d.b : d.b === c ? d.a : null; if (to === null || to === me || !d.open()) continue; const t = by === undefined || to === K.OUT ? ctx.seeThrough(cam, d.q) : by; if (t === 0) continue;
+          const had = part.get(to); if (had === null || (had !== undefined && had.includes(t))) continue; if (t === null) part.set(to, null); else if (had === undefined) part.set(to, [t]); else had.push(t); next.push([to, t]); } } }
+      const of = (c) => { if (all || c === null) return null; const p = part.get(c); return p === undefined ? 0 : p; };
+      { const p = of(K.OUT); for (const o of K.out) o.encPart = p; }
+      for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) o.encPart = all ? null : of(cellOfThing(K, o));
+      for (const P of people) if (P.group) { const p = P.group.position; P.group.encPart = all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null)); }
     }
     function worldTick(cam, r) {
 """),
-("      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);","      cellTick(cam, at);                                                   // (seam 118: what this lens can see)\n      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);"),
+("      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);","      cellTick(cam, at);                                                   // (seam 118: what this lens can see from where it stands)\n      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW);"),
 ("fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }\n","fg.updateMatrixWorld(true); } cellTick(cam, _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9'); cutTick(r, cam, _camW); }\n"),
 ("        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)\n",
  "        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)\n"),

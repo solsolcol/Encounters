@@ -1,0 +1,52 @@
+{
+ "1": {
+  "still": "endA-phone-012.0.jpg",
+  "new": "Y",
+  "changed": 13.44
+ },
+ "2": {
+  "still": "endA-desk-024.0.jpg",
+  "new": "X",
+  "changed": 35.27
+ },
+ "3": {
+  "still": "endA-phone-024.0.jpg",
+  "new": "X",
+  "changed": 38.71
+ },
+ "4": {
+  "still": "endB-desk-012.0.jpg",
+  "new": "Y",
+  "changed": 14.6
+ },
+ "5": {
+  "still": "endB-phone-012.0.jpg",
+  "new": "Y",
+  "changed": 10.3
+ },
+ "6": {
+  "still": "endB-desk-024.0.jpg",
+  "new": "Y",
+  "changed": 37.25
+ },
+ "7": {
+  "still": "endB-phone-024.0.jpg",
+  "new": "Y",
+  "changed": 40.39
+ },
+ "8": {
+  "still": "endC-desk-006.0.jpg",
+  "new": "Y",
+  "changed": 9.45
+ },
+ "9": {
+  "still": "endD-desk-018.0.jpg",
+  "new": "Y",
+  "changed": 37.89
+ },
+ "10": {
+  "still": "endD-phone-018.0.jpg",
+  "new": "Y",
+  "changed": 41.46
+ }
+}

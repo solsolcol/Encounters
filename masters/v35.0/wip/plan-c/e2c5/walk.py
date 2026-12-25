@@ -1,7 +1,13 @@
 R='/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-c/e2c5/p/'
 p=R+'masters/up/e2c5/parts/cast.js'; s=open(p,encoding='utf-8').read()
 def ed(s,a,b): assert s.count(a)==1,(s.count(a),a[:80]); return s.replace(a,b)
-i=s.index("    const WALK = { x0: -3.8, x1: 6.4, spd: 1.15, turn: 0.9 };\n"); j=s.index("    /* v14.5: HE TURNS TO YOU. Chad:"); assert i<j and j-i<2900
+i=s.index("    const WALK = { x0: -3.8, x1: 6.4, spd: 1.15, turn: 0.9 };\n"); e="""        r.acts.Walking.setEffectiveTimeScale(WALK.spd / 1.39);
+      }
+    }
+"""; assert s.count(e)==1; j=s.index(e)+len(e); assert i<j and s[i:j].count('function ')==1      # (the walkers' own numbers and their tick, and nothing that stands after them)
+r0="""        w.x = 1.2; w.dir = 1; w.t = 0;
+        w.rig.group.position.set(w.x, 0, w.z); w.rig.group.rotation.y = Math.PI / 2;
+"""; assert s.count(r0)==1 and s.index(r0)>j
 new='''    /* (v35.0, 25 Dec 2026: the motion check stopped the build on them, at another moment every run) EACH COMES TO A STOP, TURNS ON HIS OWN FEET AND SETS OFF AGAIN. He went round at full stride in nine tenths of a second, three hundred degrees a second in the middle of it, his feet dragged under him; and his take stands
        still for a fifteenth of a second at the end of every round (its first key is two pictures late and its last does not come back to it), so his head and hips were thrown on once a second. Now the whole way is ONE FUNCTION OF HIS OWN CLOCK: he gathers his pace, walks at the one he always had, spends it, steps
        round toward the man beside him, and goes back. How far his legs swing goes with how fast he goes, over the frame this body stands in (0.117 of the take, e2c1's). He is where he was, and as fast, when play begins */
@@ -39,15 +45,8 @@ new='''    /* (v35.0, 25 Dec 2026: the motion check stopped the build on them, a
         r.way[0].time = ((p.r + w.foot) % 1) * T; r.way[0].setEffectiveWeight(p.m); r.way[1].setEffectiveWeight(1 - p.m); r.mixer.update(0);
       }
     }
-    function walkReset() {
-      for (const w of walkers) {
-        w.u = BEGIN;
-        w.rig.group.position.set(1.2, 0, w.z); w.rig.group.rotation.y = Math.PI / 2;
-      }
-    }
-
 '''
-s=s[:i]+new+s[j:]; open(p,'w',encoding='utf-8').write(s)
+s=s[:i]+new+s[j:]; s=ed(s,r0,"        w.u = BEGIN;\n        w.rig.group.position.set(1.2, 0, w.z); w.rig.group.rotation.y = Math.PI / 2;\n"); open(p,'w',encoding='utf-8').write(s)
 p=R+'masters/up/e2c5/parts/play.js'; s=open(p,encoding='utf-8').read()
 s=ed(s,"      for (const e of extras) if (e.mixer && e.group.visible) e.mixer.update(dt);\n","      for (const e of extras) if (e.mixer && e.group.visible && e !== extras[1]) e.mixer.update(dt);\n")
 s=ed(s,"      for (const w of walkers) if (w.rig.mixer && w.rig !== extras[1]) w.rig.mixer.update(dt);\n","")

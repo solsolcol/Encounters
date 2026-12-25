@@ -1,8 +1,8 @@
 diff --git a/masters/up/e2c5/parts/cast.js b/masters/up/e2c5/parts/cast.js
-index 639e195..ae957fb 100644
+index 639e195..0bf0743 100644
 --- a/masters/up/e2c5/parts/cast.js
 +++ b/masters/up/e2c5/parts/cast.js
-@@ -160,34 +160,47 @@
+@@ -160,34 +160,58 @@
        then: (r) => { r.play('push_up', 0.9 + i * 0.17, 0); r.acts.push_up.time = i * 0.6; } }));
      const CORP = { x: 8.35, z: -5.1 };
      const corporal = LOW ? null : mkRig('admintee', { x: CORP.x, z: CORP.z, ry: Math.PI / 2, height: 1.72, idle: 'Talk_with_Hands_Open' });
@@ -60,6 +60,17 @@ index 639e195..ae957fb 100644
 +        w.u += dt; const p = wayAt(w.u, w.side), T = r.way[0].getClip().duration;
 +        r.group.position.x = p.x; r.group.rotation.y = p.ry;
 +        r.way[0].time = ((p.r + w.foot) % 1) * T; r.way[0].setEffectiveWeight(p.m); r.way[1].setEffectiveWeight(1 - p.m); r.mixer.update(0);
++      }
++    }
++    /* (v35.0) A SHADOW GOES WITH THE MAN WHO CASTS IT. The shadow maps are drawn on demand (v15.0, when nothing that casts one moved), and nobody asked for them as these men walk: on a desktop the encik strolled off
++       and his stood where he had been, 2.7 m behind him in every ending, and the two who pace the apron left theirs 5.5 m behind in the opening. Whenever one who stands has moved, comes or goes, they are drawn again;
++       for the two who pace, only while a film has them in its picture. A phone draws no shadow map and never comes here. */
++    const SHADES = [encik, storeman, corporal, extras[0], ...pushers, ...walkers.map(w => w.rig)].filter(Boolean).map(r => ({ r, pace: walkers.some(w => w.rig === r), x: 99, z: 99 })), _shV = new THREE.Vector3();
++    function shadesGo(film) {
++      for (const a of SHADES) {
++        const g = a.r.group, x = g.visible ? g.position.x : 99, z = g.visible ? g.position.z : 99; if (Math.abs(x - a.x) + Math.abs(z - a.z) < 0.02) continue;
++        if (a.pace) { if (!film || !g.visible) continue; g.getWorldPosition(_shV).project(camera); if (_shV.z > 1 || Math.abs(_shV.x) > 1.15 || Math.abs(_shV.y) > 2) continue; }
++        a.x = x; a.z = z; redoShadows();
        }
      }
      function walkReset() {
@@ -118,7 +129,7 @@ index 74f4c23..9175f34 100644
                       rad: 9 + hash(i, 71) * 9, y: 16 + hash(i, 73) * 10,
                       sp: (0.16 + hash(i, 79) * 0.1) * (i % 2 ? 1 : -1), ph: hash(i, 83) * 6.3 });
 diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
-index 99e33cc..9134bd2 100644
+index 99e33cc..99147b5 100644
 --- a/src/chapters/e2/e2c5.js
 +++ b/src/chapters/e2/e2c5.js
 @@ -639,12 +639,16 @@
@@ -141,7 +152,7 @@ index 99e33cc..9134bd2 100644
          birds.push({ g, l, r, cx: -6 + hash(i, 61) * 18, cz: -4 + hash(i, 67) * 10,
                       rad: 9 + hash(i, 71) * 9, y: 16 + hash(i, 73) * 10,
                       sp: (0.16 + hash(i, 79) * 0.1) * (i % 2 ? 1 : -1), ph: hash(i, 83) * 6.3 });
-@@ -831,34 +835,47 @@
+@@ -831,34 +835,58 @@
        then: (r) => { r.play('push_up', 0.9 + i * 0.17, 0); r.acts.push_up.time = i * 0.6; } }));
      const CORP = { x: 8.35, z: -5.1 };
      const corporal = LOW ? null : mkRig('admintee', { x: CORP.x, z: CORP.z, ry: Math.PI / 2, height: 1.72, idle: 'Talk_with_Hands_Open' });
@@ -199,6 +210,17 @@ index 99e33cc..9134bd2 100644
 +        w.u += dt; const p = wayAt(w.u, w.side), T = r.way[0].getClip().duration;
 +        r.group.position.x = p.x; r.group.rotation.y = p.ry;
 +        r.way[0].time = ((p.r + w.foot) % 1) * T; r.way[0].setEffectiveWeight(p.m); r.way[1].setEffectiveWeight(1 - p.m); r.mixer.update(0);
++      }
++    }
++    /* (v35.0) A SHADOW GOES WITH THE MAN WHO CASTS IT. The shadow maps are drawn on demand (v15.0, when nothing that casts one moved), and nobody asked for them as these men walk: on a desktop the encik strolled off
++       and his stood where he had been, 2.7 m behind him in every ending, and the two who pace the apron left theirs 5.5 m behind in the opening. Whenever one who stands has moved, comes or goes, they are drawn again;
++       for the two who pace, only while a film has them in its picture. A phone draws no shadow map and never comes here. */
++    const SHADES = [encik, storeman, corporal, extras[0], ...pushers, ...walkers.map(w => w.rig)].filter(Boolean).map(r => ({ r, pace: walkers.some(w => w.rig === r), x: 99, z: 99 })), _shV = new THREE.Vector3();
++    function shadesGo(film) {
++      for (const a of SHADES) {
++        const g = a.r.group, x = g.visible ? g.position.x : 99, z = g.visible ? g.position.z : 99; if (Math.abs(x - a.x) + Math.abs(z - a.z) < 0.02) continue;
++        if (a.pace) { if (!film || !g.visible) continue; g.getWorldPosition(_shV).project(camera); if (_shV.z > 1 || Math.abs(_shV.x) > 1.15 || Math.abs(_shV.y) > 2) continue; }
++        a.x = x; a.z = z; redoShadows();
        }
      }
      function walkReset() {
@@ -210,7 +232,7 @@ index 99e33cc..9134bd2 100644
        }
      }
  
-@@ -1206,14 +1223,14 @@
+@@ -1206,14 +1234,14 @@
        // the mixers run in every state (v5.19): a cutscene owns the poses, never the clocks
        if (encik.mixer && encik.group.visible) encik.mixer.update(dt);
        if (storeman.mixer && storeman.group.visible) storeman.mixer.update(dt);
@@ -230,14 +252,13 @@ index 99e33cc..9134bd2 100644
        /* a card or a scene arriving mid-turn must not leave him stepping on
 diff --git a/tools/net/allow/e2c5-mend.json b/tools/net/allow/e2c5-mend.json
 new file mode 100644
-index 0000000..82b73ae
+index 0000000..936e616
 --- /dev/null
 +++ b/tools/net/allow/e2c5-mend.json
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,6 @@
 +[
 +  {"chapter": "e2c5", "seg": "*", "kind": "thing", "sign": "new", "why": "the birds over the camp: tapered wings and a body between them, where two bent strips stood"},
 +  {"chapter": "e2c5", "seg": "*", "kind": "thing", "sign": "gone", "why": "the birds over the camp: tapered wings and a body between them, where two bent strips stood"},
 +  {"chapter": "e2c5", "seg": "*", "kind": "mover", "sign": "new", "why": "the birds' wings beat up and down: the new wings move where the two strips did"},
-+  {"chapter": "e2c5", "seg": "*", "kind": "mover", "sign": "gone", "why": "the birds' wings beat up and down: the new wings move where the two strips did"},
-+  {"chapter": "e2c5", "seg": "*", "kind": "body|mover", "who": "botak*", "why": "the two men who walk the apron: each comes to a stop at his end, turns on his own feet toward the other and sets off again (they went round at full stride in nine tenths of a second), and his take no longer stands still for two pictures a round; the same way, the same pace, the same place as play begins"}
++  {"chapter": "e2c5", "seg": "*", "kind": "mover", "sign": "gone", "why": "the birds' wings beat up and down: the new wings move where the two strips did"}
 +]

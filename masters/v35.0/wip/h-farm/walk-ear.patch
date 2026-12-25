@@ -1,0 +1,12 @@
+--- a/walktest.mjs
++++ b/walktest.mjs
+@@ -26,6 +26,9 @@
+ let where = 'boot';
+ const errs = [];
+ p.on('pageerror', e => errs.push(where + ': ' + e.message));
++/* 24 Dec 2026: a shader that does not compile throws nothing: it says so on the console, the thing it paints is simply not there, and of the twenty-five harnesses not one listened. This is the one that draws every chapter on every build
++   (a run with nothing drawn, tools/farm/nodraw.mjs, cannot hear it: the build's own suite is drawn) */
++p.on('console', m => { const t = m.text(); if (m.type() === 'error' && /Shader Error|WebGLProgram|VALIDATE_STATUS|could not compile/i.test(t)) errs.push(where + ': ' + t.replace(/\s+/g, ' ').slice(0, 300)); });
+ 
+ /* v14.7: and episode 1 chapter 3, the first base-game chapter with a HOTSPOT
+    (the amulet on the auntie's table, which must be reached before the altar

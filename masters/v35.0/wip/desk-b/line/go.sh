@@ -1,3 +1,0 @@
-cd /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/desk-b; export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3
-python3 -I partb.py line old:masters/v33.0/voices/chain.py old:masters/v33.0/voices/CHAIN.txt old:masters/v33.0/voices/heard.json old:masters/v33.0/voices/ADULT_TAKES.txt old:masters/v33.0/script/registry.py old:masters/v34.0/faces/chapter.sh old:masters/v34.0/faces/README.md old:masters/v34.0/faces/notes/e5c5.txt old:masters/v34.0/faces/act/make.sh old:masters/v34.0/faces/chapters/e5c5.json bin:assets/audio/ch55b7.mp3 bin:assets/audio-opus/ch55b7.ogg bin:assets/faces-e5c5.json py:$PWD/line/line.py "$@"
-echo GO_EXIT $?

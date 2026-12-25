@@ -243,16 +243,7 @@
          K.push({ t: E.lie + 0.5, e: [lie[0] + 0.35, 1.05, lie[2] + 0.25], a: [lie[0] - 0.3, 1.4, lie[2] + 0.6], fp: 64, fd: 56, n: 'C:sit' });
          /* (his head on the sofa's arm, turned a little toward his glass: under the cushion the picture's lowest fifth is the top of
             his glass doors and the city's night through them; looking straight up, it was his ceiling, as dark as the cushion,
-@@ -1481,6 +1502,8 @@
-            40 degrees in 0.4 s, measured as a move) */
-         K.push({ t: E.vis - 0.55, e: [tb.x, EYE - 0.02, tb.z], a: [tb.x - 0.25, 0.0, tb.z + 0.15], fp: 64, fd: 56, n: 'D:look' });
-         K.push({ t: E.walk, e: [tb.x, EYE - 0.02, tb.z], a: [tb.x - 0.6, 0.35, tb.z + 1.6], fp: 64, fd: 56, n: 'D:turn' });
-+        /* (v35.0: the glass itself ahead of him half his way there, the leaf he is about to slide; gone round by the angle alone, the look was past it in half a second) */
-+        K.push({ t: E.walk + 1.05, e: [lp(tb.x, bl.x - 0.2, 0.55), EYE - 0.02, lp(tb.z, LIV.z1 - 0.95, 0.55)], a: [bl.x - 0.02, 0.86, LIV.z1], fp: 64, fd: 56, n: 'D:glass' });
-         /* (a step back from the glass, its sliding leaf's edge and handle before him as he draws it aside: from half a metre,
-            looking down through it, the picture was the floor and his hand, the door never in it, photographed) */
-         K.push({ t: E.door, e: [bl.x - 0.2, EYE - 0.02, LIV.z1 - 0.95], a: [bl.x + 0.2, 1.0, LIV.z1], fp: 64, fd: 56, n: 'D:door', stop: true });
-@@ -1502,7 +1525,7 @@
+@@ -1502,7 +1523,7 @@
  
      /* THE CALL AT THREE, WHAT HE SEES (v35.0; docs/V35.0-E5C1.md): from the moment his eyes are on his glass to the instant before "Get the white thread" the blocks across go out (WORLD.cityOut); as the last go, the glass turns to a mirror (WORLD.nightGlass) with somebody standing in it, further back in his room, and is let go as he
         turns away for the thread. The city stays dark through the barrier. After "It's gone. Breathe." one window across the road is lit. In D he is on his knees, his back to the glass: there it is the city's light that goes out of his room. Every shot, word and second of the four endings is as it was */
