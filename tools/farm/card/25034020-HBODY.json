@@ -1,8 +1,8 @@
 {
- "id": "25032509-LCAM",
- "by": "L-CAM",
- "commit": "78f9f33c62f34c7f5df55384075eb7fc56486e7e",
- "rank": 1.0,
+ "id": "25034020-HBODY",
+ "by": "H-BODY",
+ "commit": "73981dd063b1a9be25e236af527a18a1120cd62b",
+ "rank": 0.5,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25032509-LCAM.patch"
+ "patch": "25034020-HBODY.patch"
 }
