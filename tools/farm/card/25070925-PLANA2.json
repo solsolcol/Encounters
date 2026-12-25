@@ -1,0 +1,15 @@
+{
+ "id": "25070925-PLANA2",
+ "by": "PLAN-A-2",
+ "commit": "d7b24b95fb0be2dbbb26bc5b0cd9e666d8eba928",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "fixture proofs planted",
+   "run": "node fixturetest.mjs",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25070925-PLANA2.patch"
+}
