@@ -1,0 +1,33 @@
+{
+ "id": "25005331-HOWED",
+ "by": "H-OWED",
+ "commit": "1a15b96ab920d4b84b025f84c2fae6ddd7c74448",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "endings A B",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --only again-phone- --pairs BA,AB --lanes 2 --out $FARM_OUT",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "endings C D",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --only again-phone- --pairs DC,CD --lanes 2 --out $FARM_OUT",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "endings B C",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --only again-phone- --pairs CB,BC --lanes 2 --out $FARM_OUT",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "endings A D",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --only again-phone- --pairs DA,AD --lanes 2 --out $FARM_OUT",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25005331-HOWED.patch"
+}
