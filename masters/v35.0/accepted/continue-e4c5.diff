@@ -1,0 +1,114 @@
+diff --git a/masters/v28.0/parts/c_story.js b/masters/v28.0/parts/c_story.js
+--- a/masters/v28.0/parts/c_story.js
++++ b/masters/v28.0/parts/c_story.js
+@@ -123,7 +123,7 @@
+        hand off to them: v21.21; COMPLETE only for what he did: v8.7; a count going up is not a completion). Each is
+        derived on the frame from what is found (v11.6), and the next place is marked once it is the goal (v14.8) */
+     function objectiveFor(opts = { complete: false }) {
+-      if (!kit || play.busy) return;
++      if (!kit || play.busy || UC.on) return;
+       let o = null, wp = null;
+       if (phase === 'walk') {
+         if (!asked()) o = W.objAsk;
+@@ -370,6 +370,7 @@
+       castPhase('fight');
+       if (!fightOpen()) { lookAt0(LOOK_OF.fight); objectiveFor({ complete: false }); return; }
+       /* (R153: a Continue after the surge was reached is taken up there, at the TOGETHER button: c_fightstage.js fightResume5) */
++      if (UC.on) return;                                       // (under Continue's card: the court stands, the brief waits for play)
+       if (resume && fightResume5()) return;
+       fightBrief();
+     }
+@@ -549,6 +550,19 @@
+        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
+        covered, and anything else is the walkway) */
+     function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'walk'); saveMark(); }
++    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE PLACE AS IT WILL BE PLAYED. The saved phase was laid on play's first frame alone, and play begins only when the card has
++       gone: for the nine tenths of a second of its going he saw the place from the spot he had saved at, in another phase's light, and was then thrown to where the phase puts him. The phase is laid while the card is still black
++       (UC.on: no order is given there and no window opens; its lines and timers, which play alone runs, are let go; the save's own words are left as they were), again if a body lands meanwhile, and play's first frame lays it once
++       more, the same, and begins it. (Before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's) */
++    const UC = { key: '', on: false };
++    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };
++    function underCard() {
++      if (!cardUp()) return;
++      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
++      if (k === UC.key) return; UC.key = k; UC.on = true;
++      try { applyPhase(p); } finally { UC.on = false; }
++      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
++    }
+     function applyPhase(saved) {
+       const R = readMark(saved);
+       fightReset();                                            // (a fight left open is left: its mode, its brief, its loops)
+diff --git a/masters/v28.0/parts/d_play.js b/masters/v28.0/parts/d_play.js
+--- a/masters/v28.0/parts/d_play.js
++++ b/masters/v28.0/parts/d_play.js
+@@ -31,12 +31,13 @@
+       playFrame(wdt, st);                                      // (the play's: SMELL's threads, the walkers, the strain: c_play.js)
+       carryTick(st);                                           // (what Ton and Jun carry, laid after the play's frame and its settle: c_play.js)
+       if (st === 'decide') askPatience(wdt);                   // (the collector's patience runs on wall time under the window)
++      if (st === 'chapter' && !booted) underCard();             // (a Continue: beside applyPhase)
+       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
+       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
+         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); UC.key = ''; }
+       runTodo(); runSpeak(); runQueue();
+       if (booted) storyTick(wdt);
+     }
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index bf0e12b..cacedf9 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -13968,7 +13968,7 @@
+        hand off to them: v21.21; COMPLETE only for what he did: v8.7; a count going up is not a completion). Each is
+        derived on the frame from what is found (v11.6), and the next place is marked once it is the goal (v14.8) */
+     function objectiveFor(opts = { complete: false }) {
+-      if (!kit || play.busy) return;
++      if (!kit || play.busy || UC.on) return;
+       let o = null, wp = null;
+       if (phase === 'walk') {
+         if (!asked()) o = W.objAsk;
+@@ -14215,6 +14215,7 @@
+       castPhase('fight');
+       if (!fightOpen()) { lookAt0(LOOK_OF.fight); objectiveFor({ complete: false }); return; }
+       /* (R153: a Continue after the surge was reached is taken up there, at the TOGETHER button: c_fightstage.js fightResume5) */
++      if (UC.on) return;                                       // (under Continue's card: the court stands, the brief waits for play)
+       if (resume && fightResume5()) return;
+       fightBrief();
+     }
+@@ -14394,6 +14395,19 @@
+        test's later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is
+        covered, and anything else is the walkway) */
+     function setPhase(p) { applyPhase(PHASES.includes(p) ? p : 'walk'); saveMark(); }
++    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE PLACE AS IT WILL BE PLAYED. The saved phase was laid on play's first frame alone, and play begins only when the card has
++       gone: for the nine tenths of a second of its going he saw the place from the spot he had saved at, in another phase's light, and was then thrown to where the phase puts him. The phase is laid while the card is still black
++       (UC.on: no order is given there and no window opens; its lines and timers, which play alone runs, are let go; the save's own words are left as they were), again if a body lands meanwhile, and play's first frame lays it once
++       more, the same, and begins it. (Before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's) */
++    const UC = { key: '', on: false };
++    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };
++    function underCard() {
++      if (!cardUp()) return;
++      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
++      if (k === UC.key) return; UC.key = k; UC.on = true;
++      try { applyPhase(p); } finally { UC.on = false; }
++      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
++    }
+     function applyPhase(saved) {
+       const R = readMark(saved);
+       fightReset();                                            // (a fight left open is left: its mode, its brief, its loops)
+@@ -18003,12 +18017,13 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+       playFrame(wdt, st);                                      // (the play's: SMELL's threads, the walkers, the strain: c_play.js)
+       carryTick(st);                                           // (what Ton and Jun carry, laid after the play's frame and its settle: c_play.js)
+       if (st === 'decide') askPatience(wdt);                   // (the collector's patience runs on wall time under the window)
++      if (st === 'chapter' && !booted) underCard();             // (a Continue: beside applyPhase)
+       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
+       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
+         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); UC.key = ''; }
+       runTodo(); runSpeak(); runQueue();
+       if (booted) storyTick(wdt);
+     }

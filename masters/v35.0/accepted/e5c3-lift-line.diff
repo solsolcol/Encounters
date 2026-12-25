@@ -1,0 +1,24 @@
+diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
+index 8bbf86e..c3c0f11 100644
+--- a/masters/v31.0/parts/c_play.js
++++ b/masters/v31.0/parts/c_play.js
+@@ -853,6 +853,7 @@
+       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
+       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
+       backStop();
++      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
+       film('lift', () => { liftBegin(); });
+       return true;
+     }
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index ae40339..e668e11 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -7678,6 +7678,7 @@
+       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
+       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
+       backStop();
++      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
+       film('lift', () => { liftBegin(); });
+       return true;
+     }

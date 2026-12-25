@@ -1,0 +1,62 @@
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+index 1151569..d648dad 100644
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -2428,6 +2428,26 @@
+             /* (v24.28) its own maps now: filtered at a slant as the yard's cars are (v24.26) */
+             carSharp(o); });
+           pk.add(m); yard.pickupModel = m;
++          /* THE SKY IN THE GLASS ROOF (v35.0, R240). Chad's truck has a roof of dark glass from the sun visors to the back seats; its file gives it as a black shell with a thin clear pane 3 cm under it, so in every shot of Pong at the wheel (the opening, endings A, B and C) nearly half of a phone's picture was a pure
++             black hole over a golden evening. His file is not touched: a pane of our own is laid 4 mm under that clear one, on its own curve (read off the file, point by point), and shows what such a glass shows from inside: the yard's own sky where the eye looks through it, the same photograph and the
++             same tint as the dome's, taken down as tinted glass takes it, a little of the cab's light on it where it is seen aslant, and the black band baked round its edge, breaking into dots. Shown from inside alone (cabSync); no light is added */
++          { const nx = 12, nz = 14, x0 = -0.565, x1 = 0.565, z0 = -0.375, z1 = 0.885, g = new THREE.PlaneGeometry(1, 1, nx, nz), p = g.attributes.position;
++            for (let i = 0; i <= nz; i++) for (let j = 0; j <= nx; j++) { const x = x0 + (x1 - x0) * j / nx, z = z0 + (z1 - z0) * i / nz; p.setXYZ(i * (nx + 1) + j, x, Math.max(1.830, 1.8445 - 0.0173 * z - 0.030 * Math.abs(x)) - 0.004, z); }
++            const rm = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, toneMapped: false, uniforms: { tS: { value: null }, uT: { value: domeLive.tint }, uR: { value: new THREE.Vector4(x0, x1, z0, z1) } },
++              vertexShader: 'varying vec3 vP; varying vec3 vD;\nvoid main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vD = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; }',
++              fragmentShader: ['uniform sampler2D tS; uniform vec3 uT; uniform vec4 uR; varying vec3 vP; varying vec3 vD;',
++                'void main() {',
++                '  vec3 d = normalize(vD); float th = acos(clamp(d.y, -1.0, 1.0)) / ' + DOME_THETA.toFixed(6) + ';',
++                '  vec3 sky = textureLod(tS, vec2(fract(atan(d.z, -d.x) / 6.2831853 + 1.0), clamp(th, 0.0, 1.0)), 1.0).rgb * uT;',
++                '  float f = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);',
++                '  vec3 c = sky * vec3(0.40, 0.44, 0.47) * (1.0 - 0.55 * f) + vec3(0.040, 0.037, 0.034) * f;',
++                '  vec2 q = min(vP.xz - uR.xz, uR.yw - vP.xz) - vec2(0.045, 0.035); float e = min(q.x, q.y);',      // (metres in from the black band's edge)
++                '  vec2 h = fract(vP.xz * 90.0) - 0.5; float dot_ = smoothstep(0.0, 0.10, length(h) - 0.42 * clamp(1.0 - (e - 0.012) / 0.045, 0.0, 1.0));',
++                '  c *= smoothstep(0.004, 0.014, e) * mix(1.0, 0.25 + 0.75 * dot_, step(e, 0.057));',
++                '  gl_FragColor = vec4(c + vec3(0.0035), 1.0);',
++                '  #include <colorspace_fragment>',
++                '}'].join('\n') });
++            mats.push(rm); const rp = yard.roofPane = new THREE.Mesh(g, rm); rp.visible = false; rp.castShadow = rp.receiveShadow = false; rp.onBeforeRender = () => { rm.uniforms.tS.value = domeLive.mat && domeLive.mat.map; }; m.add(rp); }
+           /* the story's two things in the model's cab: the garland under ITS mirror (measured off the file: the mirror's
+              middle at x 0.06, y 1.66, z −0.61, angled to the driver), the rain on ITS windscreen (the glass from y 1.25 at
+              z −1.38 to y 1.78 at z −0.55: 57° back, its middle 1 cm inside the glass) */
+@@ -4433,7 +4453,7 @@
+       /* (v24.18) the model is the pickup outside AND in: from inside its own tinted glass clears (the rain glass is the
+          windscreen) and the drawn cab never shows; the drawn body and cab stand in only without the model */
+       if (M) { M.visible = true; for (const o of pk.children) if (o !== M && o !== cab.root && !o.userData.rider) o.visible = false;
+-        for (const g of yard.pickupGlass || []) g.visible = !on;
++        for (const g of yard.pickupGlass || []) g.visible = !on; if (yard.roofPane) yard.roofPane.visible = on && !!(domeLive.mat && domeLive.mat.map);
+         for (const o of cab.drawn || []) o.visible = false; }
+       else { for (const g of gl) g.visible = !on; for (const o of cab.drawn || []) o.visible = true; }
+     }
+@@ -5061,11 +5081,11 @@
+        centimetres back from the rim toward the driver and a little down (a Mixamo hand bone is the wrist; the palm wraps
+        the rim in front of it). PK_WHEEL is the Rivian's own wheel, found in its file: the rim's ring of vertices in
+        front of the driver's seat, its top 12 cm further forward than its foot */
+-    const PK_WHEEL = { x: 0.385, y: 1.275, z: -0.66, r: 0.18, tilt: -0.37 };
++    const PK_WHEEL = { x: 0.385, y: 1.275, z: -0.66, r: 0.18, tilt: -0.37, low: true };      // (v35.0: low: at eight and four, where a man's hands lie on a long road)
+     function wheelGrip(parent, Wh) {
+       const out = {};
+       for (const [sd, sx] of [['Left', -1], ['Right', 1]]) {
+-        const o3 = new THREE.Object3D(), ux = sx * Wh.r * 0.87, uy = Wh.r * 0.5;
++        const o3 = new THREE.Object3D(), ux = sx * Wh.r * 0.87, uy = Wh.r * (Wh.low ? -0.5 : 0.5);
+         o3.position.set(Wh.x + ux + sx * 0.02, Wh.y + uy * Math.cos(Wh.tilt) - 0.025, Wh.z + uy * Math.sin(Wh.tilt) + 0.06);
+         o3.userData.rider = true; parent.add(o3); out[sd] = o3;
+       }
+@@ -5175,6 +5195,7 @@
+            stretch still lifts his chin; the absolute look holds his face level on the road) */
+         grip: { pole: [0.35, -0.6, -0.15] },
+         then: (P) => { const ahead = new THREE.Object3D(); ahead.position.set(CAB_SEAT.x, 1.6, -3.2); ahead.userData.rider = true; yard.pickup.add(ahead); P.lookAt = ahead; P.lookHome = ahead;
++          P.group.rotation.x = -0.1;      // (v35.0: up to the wheel, six degrees off the backrest: from it the rim lay beyond his arms' reach, and he drove with both of them stiff as a sleepwalker's, his fingers short of the rim)
+           P.grip = wheelGrip(yard.pickup, PK_WHEEL); driverSync(); } });
+       cast.pongCab.group.userData.rider = true;
+       /* (v24.21) THE TAXI UNCLE at the wheel (Chad, 30 Oct: "The taxi scene has no driver in front"): front right, as
