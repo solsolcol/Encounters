@@ -1,0 +1,9 @@
+[
+  {"chapter": "e4c3", "seg": "ending A", "kind": "lens", "from": 50, "to": 73, "why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"},
+  {"chapter": "e4c3", "seg": "ending B", "kind": "lens", "from": 68, "to": 91.5, "why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"},
+  {"chapter": "e4c3", "seg": "ending C", "kind": "lens", "from": 57, "to": 80.5, "why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"},
+  {"chapter": "e4c3", "seg": "ending D", "kind": "lens", "from": 80, "to": 102.5, "why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"},
+  {"chapter": "e4c3", "seg": "ending A|ending B|ending C|ending D", "kind": "body", "who": "hands*", "why": "his own hand as a hand is: fingers together, straight, the thumb beside them, a palm's lines (R17, R20)"},
+  {"chapter": "e4c3", "seg": "ending D", "kind": "seen", "who": "arms_mesh 6730*", "from": 36, "to": 51, "why": "his own hand as a hand is: fingers together, straight, the thumb beside them, a palm's lines (R17, R20); ending D's still hand is that hand"},
+  {"chapter": "e4c3", "seg": "ending A|ending B|ending C|ending D", "kind": "seen", "who": "Plane 4*", "from": 96, "to": 137, "why": "the soft shade under the petal on his palm"}
+]

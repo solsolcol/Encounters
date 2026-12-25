@@ -1,0 +1,3 @@
+# H-OWED · where it stands (the lane taken over 25 Dec 2026, 05:00 UTC, after the restart)
+Folder: this one. `w7/five.py` + `w7/whole.sh` + `w7/e5c2.py` make the five Continue mends; `w8/seam.py` the seam playUnder (hand/30); `ways/waystest.mjs` the check (hand/24 by w6/mkways.sh); `exam/src` the exam (exam/exam-tools.patch by exam/mkpatch.py).
+1. FIVE CONTINUE MENDS, first proof 25044153-HOWEDfive (farm/five-github.log): e5c1, e5c2, e5c3, e5c4 6 of 6 saves, phone and desktop; e4c5 5 of 6 (the glow behind Grandmaster Pho 0.55 and then 0.19; the fight's own light). THE PLAYS' OWN SAVES FOUND TWO MORE: e5c4 `back:st1..4` (thrown 17 to 102 m: the rails open in play only), e4c5 `fight:tg` (the nine seen in the court, then gone).

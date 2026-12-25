@@ -1,0 +1,3 @@
+const out = {}; const [X, T] = FILM('mirror'); for (let t = 0; t < 1; t += 1/30) { X.frame(t); yaw.updateMatrixWorld(true); scene.updateMatrixWorld(); worldTick(camera); }
+for (const P of people) { const S = P.face && P.face.q ? P.face.q.skeleton : null; out[P.key] = { plHi: P.plHi, now: S ? S.bones.indexOf(P.hips) : null, bones: S ? S.bones.length : null, lv0: !!(P.lv && P.lv[0]), ms: !!(P.face && P.face.ms) }; }
+return JSON.stringify(out, null, 1);

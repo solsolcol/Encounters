@@ -1,0 +1,3 @@
+#!/bin/bash
+# run.sh <chapter file> <tag> [film ...] : the official check in plain Node on this file; FRAME=phone; words in out/<tag>.log, in short on the screen
+E=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/e5c4-move/e4c4; cd /home/user/Encounters; c=$1; t=$2; shift 2; PLAIN=1 LIST=1 CH=e4c4 ENC_DIST=${ENC_DIST:-/home/user/e55-s234a} CHFILE=$c OUT=$E/out/$t.json timeout ${SECS:-280} node tools/filmcheck/filmcheck.mjs "$@" > $E/out/$t.log 2>&1; grep -v " NEW " $E/out/$t.log | cut -c1-220 | tail -n ${TAIL:-6}; python3 -I $E/sum.py $E/out/$t.log ${WHO:-} | grep -v "${NOT:-p4oppress\|p4wander\|his own eyes}" | cut -c1-${W:-330}

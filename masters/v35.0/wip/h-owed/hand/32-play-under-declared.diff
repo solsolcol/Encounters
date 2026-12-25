@@ -1,0 +1,157 @@
+diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
+--- a/masters/v32.0/parts/a_head.js
++++ b/masters/v32.0/parts/a_head.js
+@@ -98,6 +98,7 @@
+   const DATA = {
+     id: 4,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Thing In The Tree',
+     cardLabel: 'Chapter 4',
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -631,6 +631,7 @@
+   const DATA = {
+     id: 4,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Thing In The Tree',
+     cardLabel: 'Chapter 4',
+diff --git a/masters/v31.0/parts/a_head.js b/masters/v31.0/parts/a_head.js
+--- a/masters/v31.0/parts/a_head.js
++++ b/masters/v31.0/parts/a_head.js
+@@ -125,6 +125,7 @@
+   const DATA = {
+     id: 3,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Room That Didn’t Want Us There',
+     cardLabel: 'Chapter 3',
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -268,6 +268,7 @@
+   const DATA = {
+     id: 3,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Room That Didn’t Want Us There',
+     cardLabel: 'Chapter 3',
+diff --git a/masters/v30.0/parts/a_head.js b/masters/v30.0/parts/a_head.js
+--- a/masters/v30.0/parts/a_head.js
++++ b/masters/v30.0/parts/a_head.js
+@@ -114,6 +114,7 @@
+   const DATA = {
+     id: 2,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Language I Couldn’t Understand',
+     cardLabel: 'Chapter 2',
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -259,6 +259,7 @@
+   const DATA = {
+     id: 2,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Language I Couldn’t Understand',
+     cardLabel: 'Chapter 2',
+@@ -9007,11 +9008,11 @@
+               'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
+       safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
++      tug: ['u52mrtin', 'u52mrtout', 'u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
+-      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
+-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
++      sit: ['u52mrtin', 'u52mrtout', 'u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
++      ask: ['u52mrtin', 'u52mrtout', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
+     };
+     function warm(p) {
+       if (!warmSounds) return;
+diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -939,11 +939,11 @@
+               'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
+       safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
++      tug: ['u52mrtin', 'u52mrtout', 'u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
+-      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
+-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
++      sit: ['u52mrtin', 'u52mrtout', 'u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
++      ask: ['u52mrtin', 'u52mrtout', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
+     };
+     function warm(p) {
+       if (!warmSounds) return;
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -4,8 +4,8 @@
+  "old": "masters/v30.0/assemble.py",
+  "ahead": {
+   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "0a0817283a32059ece9d7c305ec6776d1f2eebd6",
+-  "made": "77198edc6bdf1f9ab6db73b1ac6e374e6d1ec633"
++  "file": "6148bcf09b3fa91c890ffe8a97de6c13811bbe45",
++  "made": "2c2293fdae3b550f538a771aa5ed980d8a2a8334"
+  },
+  "script": {
+   "file": "script/lines.json",
+diff --git a/masters/v29.0/parts/a_head.js b/masters/v29.0/parts/a_head.js
+--- a/masters/v29.0/parts/a_head.js
++++ b/masters/v29.0/parts/a_head.js
+@@ -107,6 +107,7 @@
+   const DATA = {
+     id: 1,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Love Spell That Followed Me Home',
+     cardLabel: 'Chapter 1',
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -263,6 +263,7 @@
+   const DATA = {
+     id: 1,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Love Spell That Followed Me Home',
+     cardLabel: 'Chapter 1',
+diff --git a/masters/v28.0/parts/a_head.js b/masters/v28.0/parts/a_head.js
+--- a/masters/v28.0/parts/a_head.js
++++ b/masters/v28.0/parts/a_head.js
+@@ -93,6 +93,7 @@
+   const DATA = {
+     id: 5,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title until Chad names one: v23.3) */
+     title: 'The House With Nine Prai',
+     cardLabel: 'Chapter 5',
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -347,6 +347,7 @@
+   const DATA = {
+     id: 5,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title until Chad names one: v23.3) */
+     title: 'The House With Nine Prai',
+     cardLabel: 'Chapter 5',

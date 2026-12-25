@@ -1,0 +1,8 @@
+// code swallowed by a comment on its own line: a line comment that ends in what reads as a statement
+import fs from 'node:fs'; import { execSync } from 'node:child_process'; import * as acorn from 'acorn'; process.chdir('/home/user/Encounters');
+const F = execSync("git ls-files 'src/**/*.js' 'src/*.js' 'src/**/*.mjs' 'masters/*/parts/*.js' 'masters/up/*/parts/*.js' 'tools/**/*.mjs' 'tools/**/*.js' '*.mjs' 'masters/**/*.mjs'").toString().trim().split('\n').filter(f => !/node_modules|pinned\//.test(f));
+const CODE = /[;)}\]]\s*(?:(?:const|let|var)\s+[\w${[]|[A-Za-z_$][\w$.\[\]]*\s*(?:[-+*]?=(?!=)|\([^)]*\)\s*;)|if \(|for \(|return\b[^.]*;)/; let n = 0, bad = 0;
+for (const f of F) { const s = fs.readFileSync(f, 'utf8'); const C = []; let ok = false; for (const t of ['module', 'script']) try { C.length = 0; acorn.parse(s, { ecmaVersion: 'latest', sourceType: t, allowReturnOutsideFunction: true, allowHashBang: true, onComment: C }); ok = true; break; } catch { /* a part of a closure */ }
+  let L = ok ? C.filter(c => c.type === 'Line').map(c => [c.start, c.value]) : null; if (!L) { L = []; let i = 0; for (const l of s.split('\n')) { const m = /(?:^|[\s;{}(),])\/\/(?!#)(.*)$/.exec(l); if (m && !/https?:$/.test(l.slice(0, m.index + 1))) L.push([i + m.index, m[1]]); i += l.length + 1; } }
+  for (const [at, v] of L) { n++; const m = CODE.exec(v); if (!m) continue; const before = s.slice(s.lastIndexOf('\n', at) + 1, at); if (!before.trim()) continue; bad++; console.log(f + ':' + s.slice(0, at).split('\n').length + '  ...' + v.slice(Math.max(0, m.index - 60), m.index + 110).trim()); } }
+console.log(F.length, 'files,', n, 'line comments,', bad, 'to read');

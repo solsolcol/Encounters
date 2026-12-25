@@ -49,7 +49,7 @@ def plant(name, h):
     elif name == 'a black outline on the closing lid': s8[rows(120, 132), :, :3] *= 0.35
     elif name == 'a shut lid as dark as a bruise': s8[:320, :, :3] *= 0.70
     elif name == 'a shut lid like a pale patch': s8[:320, :, :3] = np.clip(s8[:320, :, :3] * 1.45, 0, 255)
-    elif name == 'a shut lid pinker than the skin over it': s8[:320, :, :3] *= np.array([1.02, 0.955, 0.93], np.float32)
+    elif name == 'a shut lid pinker than the skin over it': k = (d8[((np.arange(320) + .5) / 320 * d8.shape[0]).astype(int)][:, ((np.arange(s8.shape[1]) + .5) / s8.shape[1] * d8.shape[1]).astype(int), 0] * 4 - 1) > 0; s8[:320, :, :3][k] *= np.array([1.02, 0.955, 0.93], np.float32)      # (the lid alone: the sheet paints the skin over it as well)
     elif name == 'a crumpled lid':
         from scipy.ndimage import gaussian_filter; g = gaussian_filter(rs.randn(400, 400), 3.0); g /= np.abs(g).max();
         for e in (0, 1): x, y = rel(h, e); i = np.clip((x * 5 + 200).astype(int), 0, 399); j = np.clip((y * 5 + 200).astype(int), 0, 399); near_ = (np.abs(x) < 14) & (np.abs(y) < 9); n = np.stack([g[j, np.clip(i + 2, 0, 399)] - g[j, np.clip(i - 2, 0, 399)], g[np.clip(j + 2, 0, 399), i] - g[np.clip(j - 2, 0, 399), i], 0 * x], 1); f['mn'] = f['mn'] + n * near_[:, None] * 0.5

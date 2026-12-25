@@ -1,0 +1,5 @@
+#!/bin/bash
+# walk.sh : the walk's mend as one patch on the tip: the two people's files, the tool, the recipe
+set -e; H=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-body; R=/home/user/Encounters; T=$H/walkenc; rm -rf $T; mkdir -p $T/a/assets $T/a/tools $T/a/masters/v33.0/people $T/b; cd $R; HD=$(git rev-parse --short=8 HEAD)
+for f in assets/p55cheryl.glb assets/p55zav.glb tools/carriage.mjs masters/v33.0/people/calm.sh; do git show HEAD:$f > $T/a/$f; done; cp -r $T/a/. $T/b/; cp $H/stand/w3/p55cheryl.glb $H/stand/w3/p55zav.glb $T/b/assets/; cp $H/tools/carriage.mjs $T/b/tools/; cp $H/stand/calm3.sh $T/b/masters/v33.0/people/calm.sh
+cd $T; git init -q . 2>/dev/null; cp -r a/. .; git add assets tools masters; git -c user.name=x -c user.email=x@x commit -qm a; cp -r b/. .; git diff --binary > $H/give/walk.diff; cd $R; git apply --check $H/give/walk.diff && echo "applies to $HD"; git apply --stat $H/give/walk.diff | tail -n 6; ls -la $H/give/walk.diff | awk '{print $5}'; sha1sum $H/give/walk.diff | cut -c1-12; rm -rf $T

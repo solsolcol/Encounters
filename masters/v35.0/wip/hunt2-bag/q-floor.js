@@ -1,0 +1,5 @@
+let now = performance.now() + 100; Object.defineProperty(performance, 'now', { value: () => now, configurable: true, writable: true });
+const [X, T] = FILM('endA'), o = []; const Z = cast.zavier, lum = (v) => v.x * .2126 + v.y * .7152 + v.z * .0722;
+for (let t = 124; t <= 128.3; t += 1 / 30) { now += 1000 / 30; X.frame(t); yaw.updateMatrixWorld(true); scene.updateMatrixWorld(); worldTick(camera); if (t < 127.8) continue; const U = Z.plU, F = Z.plF; if (!F || !F.u) continue; const v = F.u.uL.value, d = U.d.value;
+  o.push(t.toFixed(3) + ' depth ' + v.w.toFixed(3) + '  lamp ' + lum(U.sl).toFixed(4) + ' (raw ' + [U.sl.x, U.sl.y, U.sl.z].map(x => x.toFixed(3)).join(',') + ')  up at the floor ' + U.su.toFixed(4) + '  way ' + [d.x, d.y, d.z].map(x => x.toFixed(2)).join(',') + '  drawn way ' + [v.x, v.y, v.z].map(x => x.toFixed(2)).join(',') + '  face ' + [U.fw.x, U.fw.z].map(x => x.toFixed(2)).join(',') + ' at ' + Z.group.position.x.toFixed(2) + ',' + Z.group.position.z.toFixed(2)); }
+return o.join('\n');

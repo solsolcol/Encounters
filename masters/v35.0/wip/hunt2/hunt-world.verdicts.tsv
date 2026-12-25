@@ -10,11 +10,14 @@
 143	sound	read
 144	sound	read
 145	sound	precedence, the bulge's hull, the bars and nothing-seen read
+146	sound	read; its sharpness is chosen one picture after a cut (it reads the last picture's eye): one picture softer, not seen
 147	sound	read with today's code round it
+148	sound	read with 146
 149	sound	read with today's code round it
 150	sound	read with today's code round it
 151	sound	read with today's code round it
 152	sound	read with today's code round it
+153	sound	read with three.js's own order: the glass asked for ahead is not drawn twice, a second glass draws its own
 154	sound	read with today's code round it
 155	sound	read with today's code round it
 156	sound	read with today's code round it
@@ -61,6 +64,7 @@
 197	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 198	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
 199	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+200	sound	read: what is hidden is gone through as it is shown; panels and cards go the old way
 201	sound	read; the shade under the crowd is laid for the picture's own eye alone
 202	sound	read; the shade under the crowd is laid for the picture's own eye alone
 203	sound	read; the shade under the crowd is laid for the picture's own eye alone
@@ -76,4 +80,44 @@
 213	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
 214	sound	read; the shade under the crowd is laid for the picture's own eye alone
 215	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
+216	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+217	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+218	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+219	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+220	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+221	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+222	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+223	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+224	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+225	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+226	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+227	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+228	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+229	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+230	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+231	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+232	sound	the whole file read as it stands today with what each took out; the light on everybody measured picture by picture through all 16 films (lightjerk), every jump looked at in the films
+233	sound	the lamps one sees: read whole; plBody's hips are looked up once for good, and a full body that lands after the first tick leaves it by the group's own turn: no picture shows it
+234	sound	read
+235	sound	read
+236	sound	read; the shine's number steps at the doorways of 1203 and of the lift on nine, looked for in three films and not to be seen
+237	sound	read; the shine's number steps at the doorways of 1203 and of the lift on nine, looked for in three films and not to be seen
+238	sound	read; the shine's number steps at the doorways of 1203 and of the lift on nine, looked for in three films and not to be seen
+239	sound	read; her takes' names are in her file (chaptertest)
+240	sound	read; her takes' names are in her file (chaptertest)
+241	sound	read; her takes' names are in her file (chaptertest)
 242	mine	WORN55 is the backpack's: H-FARM reads it
+243	sound	read
+244	sound	read
+245	sound	read
+246	sound	read
+247	sound	read
+248	sound	read
+249	sound	read
+250	sound	read
+251	sound	read
+252	sound	read
+253	sound	read
+254	sound	read
+255	sound	read
+256	sound	read

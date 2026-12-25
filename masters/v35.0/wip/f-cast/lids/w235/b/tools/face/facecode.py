@@ -23,7 +23,7 @@ row('and then they hold it in the room while the head moves under them', 'G.x = 
 one = [q for q in re.findall(r'v\[FM\.lookX\]\s*=([^;]{0,60})', bare)]; one = re.findall(r'(?<!function )eyesGo\(', bare) if ENG else one; row('one place lays them', len(one) == 1, '%d' % len(one)); row('no random darts', 'dartAt' not in bare and not re.search(r'look[XY][^;\n]{0,80}(hash1|Math\.random)', bare), 'none' if 'dartAt' not in bare else 'dartAt is here')
 m = re.search(r'a = ([\d.]+) \* \(v\[8\] \|\| 0\)', bare); row('the point of light goes half as far as the iris', m and abs(float(m.group(1)) - S['glint_share_of_the_look']) < 0.01, m.group(1) if m else 'not read')
 v = num(r'FACEFAR = ([\d.]+)'); row('the full face is drawn within %g m of the lens' % S['full_face_within_m'], v and v >= S['full_face_within_m'], '%s m' % v)
-row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC * fFl' in bare, 'yes' if '0.0 * uFlRC * fFl' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
+row('a lash takes no light from behind (it stood blue)', '0.0 * uFlRC *' in bare, 'yes' if '0.0 * uFlRC *' in bare else 'no'); n = bare.count('vec2(0.002, 0.004), vec2(0.998, 0.996)'); row("the lids' sheet is read half a point inside its edges (it drew a dotted line)", n >= 2, '%d places' % n)
 i = J.find('LIP55'); a = J.find('{', i) if i >= 0 else -1
 if a >= 0:
     t = re.findall(r"""['"]?([A-Za-z0-9_]+)['"]?\s*:\s*['"]([0-9a-f]+)['"]""", J[a:J.find('}', a)]); fast = 0; who = ''

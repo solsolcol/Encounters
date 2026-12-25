@@ -1,0 +1,9 @@
+(() => { /* the look's error on a slow phone, as it is and with the mend; and on a phone drawing 60, 30, 15 pictures a second: not a hair different */
+  const out = [], src = frameFace.toString(), OLD = '/ 0.11;', NEW = '/ Math.max(0.11, dt);'; if (!src.includes(OLD)) return 'the line is not there'; const was = frameFace, mended = eval('(' + src.replace(OLD, NEW) + ')');
+  const yp = (l) => [Math.atan2(-l[3], -l[5]) * 57.2958, Math.asin(l[4]) * 57.2958, l[6]];
+  const run = (n, d) => { const L = []; H.run(n, { dt: d, each: (t) => { const l = yp(H.lens()); L.push([t, l[0], l[1], l[2], F1.seg]); } }); return L; };
+  for (const n of ['endC', 'endA', 'knockH', 'mirror']) { frameFace = was; const A = run(n, 1 / 30);
+    const err = (L) => { let w = 0, wt = 0, shake = 0, pr = null; for (const x of L) { let q = A[Math.min(A.length - 1, Math.round(x[0] * 30))]; if (!q || q[4] !== x[4]) { pr = null; continue; } const a = Math.hypot(x[1] - q[1], x[2] - q[2]); if (a < 40 && a > w) { w = a; wt = x[0]; } const e = x[1] - q[1]; if (pr != null && Math.abs(e) < 40 && Math.sign(e) !== Math.sign(pr) && Math.min(Math.abs(e), Math.abs(pr)) > 0.8) shake++; pr = e; } return w.toFixed(2) + ' deg at ' + wt.toFixed(1) + ' s, ' + shake + ' swings'; };
+    const o = []; for (const d of [0.2, 0.25, 0.3]) { frameFace = was; const a = err(run(n, d)); frameFace = mended; const b = err(run(n, d)); o.push(d + ' s a picture: ' + a + ' -> ' + b); }
+    let far = 0; for (const d of [1 / 60, 1 / 30, 1 / 15]) { frameFace = was; const a = run(n, d); frameFace = mended; const b = run(n, d); for (let i = 0; i < a.length; i++) for (const j of [1, 2, 3]) far = Math.max(far, Math.abs(a[i][j] - b[i][j])); } o.push('at 60, 30 and 15 pictures a second the two differ by ' + far); out.push(n + ': ' + o.join(' | ')); }
+  frameFace = was; return out.join('\n'); })()

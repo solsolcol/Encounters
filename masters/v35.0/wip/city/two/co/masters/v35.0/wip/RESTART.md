@@ -1,0 +1,8 @@
+# After the container's restart of 25 Dec 2026, 04:52 UTC: how a new helper takes a lane over (MAIN)
+The machine restarted by itself. Nineteen helpers' memories are gone; every file of theirs is here, and what each said and did can be read.
+1. TAKE OVER IN A FEW STEPS: `python3 -I /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/lastwords.py <the old helper's id> 60 700` (its last sixty words and deeds; more: 150), then its folder's STATE.md, then its newest files. What is written there as done, judged or accepted is NOT done again.
+2. JOBS ASKED BEFORE 04:52 ARE STILL RUNNING on GitHub and on both cards (none restarted): read their words (`farm.py words <id>`, `card.py show <id>`), never ask them a second time.
+3. THIS MACHINE HAS 1.8 GB OF DISK LEFT: no build here, no dist copy, no film home that is not needed; let go of your own scratch by its literal path. Work goes to the second card (97b6a02f..., 32 cores, billed anyway), the first behind the releases, GitHub for what draws nothing.
+4. THE FEWEST STEPS THAT DO IT WELL: Chad's week of usage is two thirds gone. One check sized to its question, no measure twice, no study of what is already written. STATE.md of your folder is written at EVERY step from now on (what is done, what is next, the exact command), so that a restart costs a minute.
+5. ONE DIFF over the newest tip per parcel, with its lines for the commit (Chapters:, Films:, Gone, meant:), what a player sees change in a line each, its checks. Only MAIN reads it whole, commits, pushes and deploys.
+6. A message to "main" only when a parcel is whole or something is only mine to settle: ten plain lines at most.

@@ -1,0 +1,2 @@
+# names.sh · the merge gate on all thirteen as MAIN will have it: laid, committed in this throw-away folder with the commit's own lines, held against what is live; then e3c1's own gate
+git add -A >/dev/null 2>&1; git -c user.name=farm -c user.email=farm@localhost commit -q -F farm-with/COMMIT.txt && python3 -I tools/mergegate.py HEAD~1 > /tmp/mg.txt 2>&1; r=$?; grep -v "^ok" /tmp/mg.txt | cut -c1-260; echo "MERGEGATE: exit $r · $(tail -n 1 /tmp/mg.txt | cut -c1-160)"; exit $r

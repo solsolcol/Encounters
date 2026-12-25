@@ -26,9 +26,9 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
 ```
 
 It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
-the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 41 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
+the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 42 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
 pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
-`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 37 faults, each to be caught
+`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 38 faults, each to be caught
 by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
 
 ## 3 · What a face is brought to (mm on the person's own scale)
@@ -53,6 +53,7 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 | no lashes (R138), cut off short (R147), blue, pale | 8 sq mm; to 0.08 of both corners; brown and dark |
 | a black outline or dots on a closing lid (R130) | 0.4 and 0.05 sq mm |
 | a shut eye crumpled (R128), bruised, pale (R132) | roughness 2.5; 0.55 to 1.2 of the cheek |
+| a shut eye like a pale coin laid on the face: pinker than the skin over it, a dark ring round it, a comb of lashes (a judge of her asleep, 25 Dec 2026) | `lid_red`: at most 1.07 times redder than the skin right over it. The ring was the shade traced a point with the eyes OPEN, the comb a lash thinner than a point: both cured in the engine for every face whose `shut` is 1 (src/faces/lids.mjs; in a person's own row 0 keeps a lid that Chad picked, to the point: Zavier's); `--code` refuses a chapter whose traced shade does not give way to a lid |
 | dark over or under the eyes (R132, R165); a crack on the white | 0.60 and 0.70 of the cheek; 0.03 |
 | the world or the skin's inside seen through the lids | 0.05 and 0.6 sq mm |
 | a nostril painted as skin; brows far out (R152) | 0.45 of the cheek; 1.0 short of the inner corner |
@@ -64,6 +65,7 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 | red threads across an open mouth | `threads`: no triangle of skin joining the open lips |
 | a row of bright dots across both brows at more than arm's length (24 Dec 2026) | no limit of the file: the lids' two sheets end where they end (src/faces/cast.mjs: never left to repeat) |
 | eyes that twitch (R169), a blink that snaps, lips too fast (R74) | `--code`; and as it plays, on every build, the motion check's kind `face` |
+| eyes shut too long and too often; a shot that opens on shut eyes (29 of the finale's 271 did, 25 Dec 2026) | no limit of the file: the blink stands within 0.02 of the 270 real ones (src/faces/mix.mjs `lid`; over half shut 5 of every 100 readable moments, real 3 to 6), and none is carried over a cut or begins in its first quarter of a second (`blinkAt`: a chapter says since when its shot stands, `film().shot`) |
 
 ## 5 · What a new chapter carries
 
