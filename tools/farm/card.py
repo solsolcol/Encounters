@@ -298,13 +298,12 @@ def lanes():
             try: strays({' '.join((c[c.index('job') + 1], str(int(c[c.index('job') + 2])))) for c in words_() if 'job' in c and len(c) > c.index('job') + 2 and any(x.endswith('card.py') for x in c)})
             except Exception as e: say('strays:', e)
         (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.2f} {"full" if full_ else "open"}')
-        if full_: continue
+        feel = PULSE['sum'] / max(.01, PULSE['rest'])
         on = pathlib.Path('/root/release.on'); rel = on.exists() and time.time() - on.stat().st_mtime < 480
-        if CARD == 'card1': hush(rel and u > (.6 if HUSHED.get('who') else .9) * n, run)
-        if rel and (CARD != 'card1' or u > .5 * n) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
+        if CARD == 'card1': hush(rel and feel > (1.25 if HUSHED.get('who') else 1.6), run)      # (by what a job feels: its clock never says more than eleven of twenty cores, and until 07:00 of 25 Dec 2026 a release had the farm at its elbow)
+        if full_ or rel and (CARD != 'card1' or feel > 1.25) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
-        feel = PULSE['sum'] / max(.01, PULSE['rest'])
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
             if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2): break
