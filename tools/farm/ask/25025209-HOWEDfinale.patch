@@ -386,7 +386,7 @@ new file mode 100644
 +    if (STUB) await this.ctx.addInitScript(STUB); await this.ctx.addInitScript(PAGEJS); if (this.seed) await this.ctx.addInitScript((S) => { if (!localStorage.getItem('exam.seeded')) { localStorage.setItem('exam.seeded', '1'); for (const k in S) if (S[k] != null) localStorage.setItem(k, S[k]); } }, this.seed);
 +    const p = this.p = this.ctx.pages()[0] || await this.ctx.newPage(); this.pageErrs = []; p.on('pageerror', e => this.pageErrs.push(String(e.message).slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(q => q.trim().slice(0, 110)).join(' < '))); p.on('crash', () => { this.crashed = true; }); p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) this.pageErrs.push('HTTP ' + r.status() + ' ' + r.url().split('/').pop()); });
 +    this.cdp = await this.ctx.newCDPSession(p); await p.goto(PAGE, { waitUntil: 'domcontentloaded', timeout: 120000 });
-+    for (let i = 0; i < 80; i++) { const ok = await this.ev(() => window.__x.go(1.5, 'E && E.getState && E.getState() === "title"')); if (ok) break; if (i === 79) throw new Over('the title never came'); } if (process.env.EVERY || NODRAW) await this.ev((n) => { window.__x.every = n; }, +process.env.EVERY || 1e12);
++    for (let i = 0; i < 80; i++) { const ok = await this.ev(() => window.__x.go(1.5, 'E && E.getState && E.getState() === "title"')); if (ok) break; if (i === 79) throw new Over('the title never came'); } /* (build 226: the title's buttons are there only when they can hear) */ for (let i = 0; i < 80 && !(await this.ev(() => { const t = document.getElementById('title'); return !document.getElementById('titleWait') || !!(t && t.classList.contains('hears')); })); i++) await this.ev(() => window.__x.go(0.5)); if (process.env.EVERY || NODRAW) await this.ev((n) => { window.__x.every = n; }, +process.env.EVERY || 1e12);
 +    /* the desktop's mouse and keys: the browser's own; where nothing is drawn a machine's browser may never hand a mouse's events on (GitHub's: they wait for a picture that never comes): tried once, and then given to the page itself, at the thing under the pointer, as the browser would */
 +    this.mouse = p.mouse; this.keys = p.keyboard; if (this.desk && NODRAW) { await this.ev(() => { window.__x.md = [0, 0]; addEventListener('pointerdown', () => { window.__x.md[0]++; }, true); addEventListener('keydown', () => { window.__x.md[1]++; }, true); }); const tried = (async () => { await p.keyboard.press('ShiftLeft'); await p.mouse.move(3, 3); await p.mouse.down(); await p.mouse.up(); })().catch(() => {}); await Promise.race([tried, sleep(1500)]); await sleep(250); const md = await this.ev(() => window.__x.md); if (!md[0]) { let at = [0, 0]; const say = (t) => this.ev(([t, x, y]) => window.__x.mouse(t, x, y), [t, ...at]); this.mouse = { move: async (x, y) => { at = [x, y]; await say('move'); }, down: () => say('down'), up: () => say('up'), click: async (x, y) => { at = [x, y]; await say('move'); await say('down'); await say('up'); }, wheel: (dx, dy) => this.ev(([x, y, d]) => window.__x.wheel(x, y, d), [...at, dy]) }; } if (!md[1]) { const say = (t, k) => this.ev(([t, k]) => window.__x.key(t, k), [t, k]); this.keys = { down: (k) => say('keydown', k), up: (k) => say('keyup', k), press: async (k) => { await say('keydown', k); await say('keyup', k); } }; } this.log('the mouse', md[0] ? 'the browser\'s own' : 'given to the page', '· the keys', md[1] ? 'the browser\'s own' : 'given to the page'); } await this.ev(() => window.__x.go(3)); await this.see(); this.log('title', this.name); return this; }
 +  async close() { try { await this.ctx.close(); } catch { /* gone */ } fs.rmSync(this.prof, { recursive: true, force: true }); }
@@ -565,27 +565,3 @@ new file mode 100644
 +  await P.close(); const M = {}; for (const r of rows) for (const t of r.things) { const m = M[t.id] || (M[t.id] = { on: [], off: [] }); (t.on ? m.on : m.off).push({ ...t, ph: r.ph || 'start', order: r.order }); }
 +  const L = Object.entries(M).map(([id, m]) => { const on = m.on.length > 0, S = (on ? m.on : m.off).sort((a, b) => (on ? a.m2 - b.m2 : b.m2 - a.m2))[0]; return { id, live: on, ...S }; }).sort((a, b) => a.found - b.found || (b.secs || 0) - (a.secs || 0) || a.m2 - b.m2);
 +  console.log(`== ${key}  ${rows.length} phases, ${L.length} things, ${((Date.now() - T0) / 1000).toFixed(0)} s`); for (const t of L) if (t.m2 < 0.4 || !t.straight || t.found < 1) console.log(`   ${t.found < 0.9 ? 'HARD  ' : t.m2 < 0.4 ? 'little' : '      '} ${t.id.padEnd(16)} ${String(Math.round(t.found * 100)).padStart(3)} of 100 come to it, the middle one in ${t.secs} s;  ${String(t.m2).padStart(7)} m2 within ${t.r} m  ${t.live ? '' : '(never on in these phases) '}${t.straight ? '' : 'not straight: comes to ' + t.comes + ' m; '}the way ${t.way} m for ${t.line} m; nearest floor ${t.nearest} m  [${t.ph}] ${(t.order || '').slice(0, 60)}`); }
-diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
-index 8bbf86e..c3c0f11 100644
---- a/masters/v31.0/parts/c_play.js
-+++ b/masters/v31.0/parts/c_play.js
-@@ -853,6 +853,7 @@
-       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
-       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
-       backStop();
-+      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
-       film('lift', () => { liftBegin(); });
-       return true;
-     }
-diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index ae40339..e668e11 100644
---- a/src/chapters/e5/e5c3.js
-+++ b/src/chapters/e5/e5c3.js
-@@ -7678,6 +7678,7 @@
-       /* what it pays: Awareness for reaching the lift without once stepping toward the room (never Wisdom: v7.0) */
-       if (!back.stepped && kit && kit.award) kit.award('awareness', BK.awareness);
-       backStop();
-+      back.want = null; lineQ.length = 0; cutLine();      // (25 Dec 2026, played by real taps: in the lift within a second of the third blow, his "..." of play ran on for a second under this film's first line, which is his too: the engine's own law, v6.6, a film ends what play was saying)
-       film('lift', () => { liftBegin(); });
-       return true;
-     }
