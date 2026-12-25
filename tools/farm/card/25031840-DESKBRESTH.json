@@ -1,0 +1,21 @@
+{
+ "id": "25031840-DESKBRESTH",
+ "by": "DESK-B-RESTH",
+ "commit": "1d343c9b02311a336d1b82abc0a3788a6bb9356f",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25031840-DESKBRESTH.patch"
+}
