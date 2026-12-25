@@ -11,6 +11,7 @@ SKIP = {'node_modules', '.git', 'dist', 'tree', 'wt', 'site', 'base', 'files', '
 SECRET = re.compile(r'X-Amz-|netlify-mcp\.netlify\.app/proxy|eyJhbGciOi|Bearer [A-Za-z0-9]|api[_-]?key["\' ]*[:=]|BEGIN [A-Z ]*PRIVATE', re.I); ID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b')
 def lane(d):
     got, day = [], time.time() - 36 * 3600
+    hand = (d / 'HANDOVER.md').read_text(encoding='utf-8', errors='replace') if (d / 'HANDOVER.md').is_file() else ''      # (a patch that carries a model is kept where its hand-over names it: not its twenty older cuts)
     for p, ds, fs in os.walk(d):
         ds[:] = [x for x in ds if x not in SKIP and not os.path.islink(os.path.join(p, x))]
         for f in fs:
@@ -18,18 +19,18 @@ def lane(d):
             try: st = q.lstat()
             except OSError: continue
             if q.is_symlink(): continue
-            if e == '.md' and st.st_size < 300_000 or e in ('.diff', '.patch') and st.st_size < (25_000_000 if WHOLE else 1_500_000) or e in ('.py', '.mjs', '.js', '.sh', '.tsv', '.json') and st.st_size < 60_000 and st.st_mtime > day: got.append((e == '.md', st.st_mtime, q, st.st_size))
+            if e == '.md' and st.st_size < 300_000 or e in ('.diff', '.patch') and st.st_size < (25_000_000 if WHOLE else 1_500_000) or e in ('.py', '.mjs', '.js', '.sh', '.tsv', '.json') and st.st_size < 60_000 and st.st_mtime > day or WHOLE and q.name in hand and q.name != 'fixturetest.mjs' and e and st.st_size < 2_000_000: got.append((e == '.md', st.st_mtime, q, st.st_size))
     got.sort(reverse=True); keep, room = {}, 60_000_000 if WHOLE else 1_000_000
     for _, _, q, n in got:
         if n > room: continue
         try: t = q.read_text(encoding='utf-8')
         except (UnicodeDecodeError, OSError): continue
-        if 'GIT binary patch' in t and not WHOLE or SECRET.search(t): continue
+        if 'GIT binary patch' in t and not (WHOLE and q.name in hand) or SECRET.search(t): continue
         keep[str(q.relative_to(d))] = ID.sub('<id>', t); room -= n
     return keep
 def save():
     n = 0
-    for d in sorted({S / 'ag' / v['folder'] for v in json.loads((S / 'ag/LANES.json').read_text()).values()}) + [S / 'hunt2']:
+    for d in sorted({S / 'ag' / v['folder'] for v in json.loads((S / 'ag/LANES.json').read_text()).values()} | {p.parent for p in (S / 'ag').glob('*/HANDOVER.md')}) + [S / 'hunt2']:
         if not d.is_dir(): continue
         k = lane(d); w = W / d.name
         if not k: continue

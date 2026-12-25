@@ -1,5 +1,7 @@
 # Master Z's Encounters — The Game
 
+**PAUSED AT CHAD'S WORD, 25 Dec 2026 (R260: 93 % of his week used, reset on Monday): docs/V35.0-RESUME.md SAYS WHERE EVERY PIECE STANDS AND WHAT COMES NEXT. READ IT FIRST** (this line goes out when all of it is taken up again).
+
 A 3D first-person horror-education game from Master Z's Spiritual Encounters (encounters.triplegem.asia, Triple Gem
 Affiliation Consultancy, Singapore). Multi-chapter; each chapter: one small dense location, one supernatural encounter, one decision with
 consequences, one Buddhist teaching. Twenty chapters are live: four complete episodes of five. Episode 1, all at one
