@@ -256,7 +256,7 @@ A = {
  250: [('Say whether work was lost by the stop', 'said', 'Nothing finished was lost; six minutes each, the tests under way on the machine switched off, two sets of small test scripts')],
  251: [('Never stop work he did not ask to stop', 'rule', '')],
  252: [('Say what is left in the latest chapter', 'doing', '')],
- 253: [('Unfinished work safe off this machine every five minutes', 'doing', ''), ('One command after a restart', 'doing', '')],
+ 253: [('Unfinished work safe off this machine every five minutes', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts'), ('One command after a restart', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts')],
  254: [("Every helper's lane taken up from its last step", 'doing', ''), ('What was made and left behind, found and brought in', 'live', "905 patches since yesterday held against today's game line by line, 35 helpers' last reports and 38 judges' lists read: nothing finished for the finale was lost; three things were brought in")],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
