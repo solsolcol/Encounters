@@ -1,6 +1,0 @@
-# mkn.sh : b = the newest tip my parcels are made over; h = with hers; n = hers and the nine; each built
-source /root/env.sh; cd /root/fcast; T=dfb2baf3; cd /root/enc; git fetch -q --depth 1 origin $1 2>&1 | tail -n 1; cd /root/fcast
-for r in b h n; do rm -rf $r; cp -al /root/enc $r; cd $r; rm -rf dist; for q in index HEAD FETCH_HEAD shallow; do [ -e .git/$q ] && cp --remove-destination .git/$q .git/.$q.n && mv .git/.$q.n .git/$q; done; git checkout -q -f --detach $1 2>&1 | tail -n 2; [ $r = b ] || git apply --whitespace=nowarn --exclude='docs/*' --exclude='masters/v34.0/light/*' --exclude='masters/v33.0/light/*' ../up7/parcel.diff 2>&1 | tail -n 3
-  if [ $r = n ]; then git apply --whitespace=nowarn --exclude='docs/FACE-STANDARD.md' ../up7/nine-over-hers.diff 2>&1 | tail -n 5; for f in ../heads/*.glb; do cp $f assets/.x && mv assets/.x assets/$(basename $f); done; cp ../heads/faces-e5c4.json assets/.x && mv assets/.x assets/faces-e5c4.json; fi
-  git log -1 --format='%h %s' | cut -c1-90; git status --short | wc -l; cd ..; done
-for r in n h b; do cd /root/fcast/$r; for c in e5c4 e5c5; do python3 -I tools/assemble.py --chapter $c | tail -n 1 | cut -c1-160; done; (ENC_DISTLINK=1 ENC_NOZIP=1 timeout 1200 npm run build > ../build-$r.log 2>&1; echo BUILD_EXIT $? >> ../build-$r.log) & done; wait; echo MKN_DONE

@@ -1,0 +1,3 @@
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; cd $S/ag/f-state/meas
+O=$(ls npz | grep "^o-ch\|^o-za" | sed 's/.npz//' | paste -sd,); CALM=i05-jess.a,i05-jess.b,i07-sam.a,i07-sam.b,i07-sam.c,i12-sam.a,i12-sam.b; UPS=i01-chris,i02-ashley,i03-emily,i08-ashley.a,i08-ashley.b; ALL=$(ls npz | grep "^i" | sed 's/.npz//' | paste -sd,); L=$(ls npz | grep "^l" | sed 's/.npz//' | paste -sd,)
+L=l01-matt,l02-ashley,l03-ashley,l04-ashley.a,l04-ashley.b,l05-ashley,l07-ashley; nice -n 15 /home/user/mpenv/bin/python table.py "UD=$ALL" "calm=$CALM" "upset=$UPS" "wait=$L" "ours=$O" "idle=l10-chrisidle.a,l10-chrisidle.b,l11-joshidle.a,l11-joshidle.b,l11-joshidle.c" > lineup.txt 2>&1; cp table.json lineup.json

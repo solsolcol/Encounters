@@ -51,5 +51,5 @@ export const CH = {
   e5c3: { plan: () => ({ over: ['zv53g'] }) },      // (his four groans in BACK AWAY)
   e5c4: { plan: () => ({ own: (P) => (P.s.st === 'play' && !P.s.ev ? road(P) : false) }) },
   /* THE FINALE: two choices with a moth on the way to each answer, all four pairs of them; DON'T MOVE, ANSWER IT and the quick moments by the general hands */
-  e5c5: { plan: (end) => { const P = { A: [0, 1], B: [1, 0], C: [0, 0], D: [1, 1] }[end]; let n = 0; return { pick: () => P[Math.min(n++, 1)] }; } },
+  e5c5: { plan: (end) => { const P = { A: [0, 1], B: [1, 0], C: [0, 0], D: [1, 1] }[end]; let n = 0; return { places: { 'Find where the banging is coming from.': '[E.kitDebug().waypoint.x, E.kitDebug().waypoint.z, E.kitDebug().waypoint.x, 1.5, E.kitDebug().waypoint.z, 1.4]' }, pick: () => P[Math.min(n++, 1)] }; } },      // (the banging is found from 1.45 m of it, more as the blows go on: c_play.js BANG)
 };

@@ -156,3 +156,6 @@
 - 07:50 glass.py (his image speaks) = steps/G1.diff over Y4, checks asked; sent to the machine
 - 08:05 e4c3 pictures (pk6/w1p w2p w1d w2d): right: Ton over the mat, her hands, the step back, the nearest at Tomorrow we begin; small steps made (phone lift 1.60, the flowers' focus stronger). LEFT: sheet 3 (answers, endC, between, tell), judge's folder, checks, diff
 - 08:20 new addresses: r170 to r181 at the machine (/root/da/u), homes in slots170.txt; indexes 13 to 19 of toolu_01Vvub32Sj28QcZ4omAazMeV.txt for up.py. judge-G made on the machine (6 pairs, seed 41)
+- 08:35 THE GLASS whole: out/GLASS.diff (over TAXI2), G1 checks 4 ok, judge-G home and proved. Send to MAIN; then e4c3
+- 08:50 GLASS reported. e4c3: my piece's ending C HANGS in the browser (walk ran clean): one.sh films it alone (f/tryc); the tip's e4c3 (build 243, 08f71133) has PLAN-B's mends, only a_head differs from my base: lay2.sh makes mine2.js on it
+- 09:00 MAIN: judge-U: TAXI2 LOST ALL FOUR: the taxi is CLOSED (241's stays). GLASS goes in ALONE if its judge says so: G2 = glass.py over the newest tip, its checks asked

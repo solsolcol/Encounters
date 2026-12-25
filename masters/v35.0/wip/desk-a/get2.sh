@@ -1,0 +1,2 @@
+# get2.sh <rNNN> <folder> : fetch what the machine sent to that address and unpack it there
+D=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/desk-a; U=$(grep "^$1 " $D/slots170.txt | sed 's/.*from //'); mkdir -p $2; for i in $(seq 1 ${3:-12}); do curl -sSf -m 60 -o $2/v.tar $U 2>/dev/null && break; sleep 4; done; [ -f $2/v.tar ] || { echo "not there yet"; exit 1; }; tar xf $2/v.tar -C $2 && rm $2/v.tar && echo got $1

@@ -1,10 +1,10 @@
 # cutB.sh : the seat's own diff, over the newest commit WITH parcel A laid on it -> B/patch.diff
-S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; H=$S/ag/h-body; cd /home/user/Encounters; rm -rf $H/B/files; mkdir -p $H/B/files/masters/v33.0/people $H/B/files/assets; cp -r $H/A/files/masters/v33.0/parts $H/B/files/masters/v33.0/; cp $H/A/files/masters/v33.0/people/calm.sh $H/B/files/masters/v33.0/people/; python3 -I $H/kit2/seat3.py $H/B/files || exit 1
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; H=$S/ag/h-body; cd /home/user/Encounters; rm -rf $H/B/files; mkdir -p $H/B/files/masters/v33.0/people $H/B/files/assets; cp -r $H/A/files/masters/v33.0/parts $H/B/files/masters/v33.0/; cp $H/A/files/masters/v33.0/people/calm.sh $H/B/files/masters/v33.0/people/; python3 -I $H/kit2/seat4.py $H/B/files || exit 1
 cp $H/stand/s3/p55cheryl.glb $H/stand/s3/p55zav.glb $H/B/files/assets/; cp $H/w1/sky.m2.glb $H/B/files/assets/p55sky.glb; for k in p55cheryl p55zav; do o=$(sha1sum $H/A/files/assets/$k.glb | cut -c1-12); n=$(sha1sum $H/B/files/assets/$k.glb | cut -c1-12); grep -q "$k $o" $H/B/files/masters/v33.0/parts/a_twins.js || echo "$k $o not in a_twins"; sed -i "s/$k $o/$k $n/" $H/B/files/masters/v33.0/parts/a_twins.js; done
 cat >> $H/B/files/masters/v33.0/people/calm.sh <<'EOS'
 # THE TAXI'S SEAT (25 Dec 2026; measured in the cabin itself, whose backrest leans 23.8 degrees): both sat up from it like people on a stool. Hers: hips to neck 10 degrees back, her shoulder blades 13 to 18 cm off the backrest, her trousers 1 to 5 cm OVER the cushion; his: 17, 11 to 15 off it, 3 to 6 cm in it, his neck bent back 40 to hold his
 # head up. People in a car's seat that leans 23 degrees (Reed and Ebert 2018, UMTRI-2018-2, 24 of them): pelvis 53, low back 21, chest 6.5, neck 1, a C, hips to neck about 18. The pelvis cannot turn so far on a skirtless rig without opening the trousers: 36 and 34, the rest of the C over it, hips to neck 21 and 20; their backs 1.5 cm in the
-# backrest and their trousers 4 in the cushion (b_world.js CAB.seats, found by contact), and every lens of the taxi gone with their heads. Legs, arms and hands: Meshy's own
+# backrest, her trousers 2 in the cushion and his 5 (b_world.js CAB.seats, found by contact), and every lens of the taxi gone with their heads. Legs, arms and hands: Meshy's own
 node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Chair_Sit_Idle_M=sit=36,16,9,5,2,8@10"
 node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Chair_Sit_Idle_M=sit=34,15,10,8,0,8@10"
 EOS

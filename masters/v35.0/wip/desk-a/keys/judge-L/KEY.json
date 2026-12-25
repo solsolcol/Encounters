@@ -1,0 +1,56 @@
+{
+ "01-phone.jpg": {
+  "moment": "endD:2.4-12.6",
+  "new": "Y",
+  "what": "D: singles on a phone",
+  "screen": "phone"
+ },
+ "02-phone.jpg": {
+  "moment": "endA:202.4-208.8",
+  "new": "Y",
+  "what": "A: still mirror",
+  "screen": "phone"
+ },
+ "03-desktop.jpg": {
+  "moment": "endD:13.2-17.4",
+  "new": "X",
+  "what": "D: his key card, desktop",
+  "screen": "desktop"
+ },
+ "04-desktop.jpg": {
+  "moment": "knock:4.2-7.6",
+  "new": "X",
+  "what": "knock: the same, desktop",
+  "screen": "desktop"
+ },
+ "05-desktop.jpg": {
+  "moment": "endA:202.4-208.6",
+  "new": "X",
+  "what": "A: still mirror, desktop",
+  "screen": "desktop"
+ },
+ "06-phone.jpg": {
+  "moment": "endB:183.4-189.6",
+  "new": "Y",
+  "what": "B: still mirror",
+  "screen": "phone"
+ },
+ "07-phone.jpg": {
+  "moment": "knock:4.2-7.8",
+  "new": "Y",
+  "what": "knock: they glance down the corridor",
+  "screen": "phone"
+ },
+ "08-desktop.jpg": {
+  "moment": "endB:183.4-189.6",
+  "new": "X",
+  "what": "B: still mirror, desktop",
+  "screen": "desktop"
+ },
+ "09-phone.jpg": {
+  "moment": "endD:13.2-19.6",
+  "new": "X",
+  "what": "D: his key card, phone",
+  "screen": "phone"
+ }
+}

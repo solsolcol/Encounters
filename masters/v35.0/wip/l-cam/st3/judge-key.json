@@ -1,0 +1,32 @@
+{
+ "1": {
+  "still": "lift-phone-005.4.jpg",
+  "new": "X",
+  "changed": 72.12
+ },
+ "2": {
+  "still": "lift-phone-007.2.jpg",
+  "new": "X",
+  "changed": 73.48
+ },
+ "3": {
+  "still": "lift-desk-008.1.jpg",
+  "new": "X",
+  "changed": 54.68
+ },
+ "4": {
+  "still": "lift-phone-009.0.jpg",
+  "new": "Y",
+  "changed": 73.55
+ },
+ "5": {
+  "still": "lift-phone-011.7.jpg",
+  "new": "X",
+  "changed": 73.46
+ },
+ "6": {
+  "still": "lift-phone-013.5.jpg",
+  "new": "X",
+  "changed": 74.14
+ }
+}
