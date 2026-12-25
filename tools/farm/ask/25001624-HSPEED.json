@@ -1,0 +1,21 @@
+{
+ "id": "25001624-HSPEED",
+ "by": "H-SPEED",
+ "commit": "8d5988611bad42eed1b59537c3b6dea9f0972a25",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "finale frames x4",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; bash farm-with/frames.sh time 4",
+   "mins": 95,
+   "want": "build browser"
+  },
+  {
+   "name": "finale frames x1",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; bash farm-with/frames.sh time 1",
+   "mins": 95,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25001624-HSPEED.patch"
+}
