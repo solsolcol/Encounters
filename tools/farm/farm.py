@@ -107,11 +107,12 @@ def secs_of(name, on2):
     """about how long a job takes there, by its name (seconds)"""
     n = re.sub(r'^\d+ · ', '', name); T = {'fixture': (4700, 900), 'hud': (1000, 400), 'hud motion': (1500, 480), 'leak': (900, 330), 'step': (400, 105), 'cine': (500, 150), 'resume': (340, 90), 'inv': (300, 90), 'restart': (260, 90), 'menu': (190, 60), 'sound': (200, 110), 'motion check': (100, 60), 'every chapter': (60, 40), 'text': (30, 20)}
     return T.get(n, (240, 45) if n.startswith('walk') else (260, 120))[1 if on2 else 0]
-def when():
-    """how long an ask of now would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it over seven lanes (it cannot answer us from there: farm.py now)"""
+def when(k=1):
+    """how long an ask of now and of this rank would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it and goes before this one, over its lanes (it cannot answer us from there: farm.py now)"""
     try: W = waiting(); g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in W if not j['on']) / 20
     except RuntimeError: g = 0
-    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone'))
+    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k)
+    if k > 2.5: J = sorted(J + [(float(git('log', '-1', '--format=%ct', '--grep=^v[0-9.]* build [0-9]*:', '@{u}') or 0) + 60, 5700)])      # (the newest build's own suite goes before an older chapter's checks: 52 jobs)
     f = 0
     for t, s in J: f = max(f, t) + (s * 1.3 + 8) / 6      # (eight places at its door, some of them other people's: about six for these)
     return g, max(0, f - time.time())
@@ -124,7 +125,7 @@ def place(o, jobs=()):
         if o.get('on') == 'card2' and not CARD2.exists(): sys.exit('the second rented machine is not on (no /tmp/enc-farm/card2.json): ask without --on')
         return o.get('on') or 'github'
     if 'at' not in o:
-        g, c = when(); n = sum(secs_of(j[0], 1) * 1.3 for j in jobs) / 6; m = sum(secs_of(j[0], 0) + 35 for j in jobs) / 20; o['at'] = 'card2' if c + n < g + m else 'github'; say(f'about {(c + n) / 60:.0f} minutes on the second rented machine, {(g + m) / 60:.0f} on GitHub: it goes to the {"rented one" if o["at"] == "card2" else "GitHub ones"} (--on github | card2 to have it otherwise)')
+        g, c = when(rank(jobs, o)); n = sum(secs_of(j[0], 1) * 1.3 for j in jobs) / 6; m = sum(secs_of(j[0], 0) + 35 for j in jobs) / 20; o['at'] = 'card2' if c + n < g + m else 'github'; say(f'about {(c + n) / 60:.0f} minutes on the second rented machine, {(g + m) / 60:.0f} on GitHub: it goes to the {"rented one" if o["at"] == "card2" else "GitHub ones"} (--on github | card2 to have it otherwise)')
     return o['at']
 
 def commit_of(o):
@@ -163,10 +164,12 @@ OLDER = {'PLAN-A', 'PLAN-B', 'PLAN-C', 'E5-MOVE', 'E5C4-MOVE', 'L-CAM', 'L-NET',
 def rank(jobs, o):
     """0 to 4, by who asks and for what (--rank 0 to 4: said by hand)"""
     if o.get('rank') is not None: return int(o['rank'])
-    film = all('filmjob.sh' in r for _, r, _ in jobs); net = all('tools/net/' in r for _, r, _ in jobs); old = o['by'] in OLDER or (film and not o['by'] and not any(' e5c5 ' in r for _, r, _ in jobs))
+    film = all('filmjob.sh' in r for _, r, _ in jobs); net = all('tools/net/' in r for _, r, _ in jobs); C = set(re.findall(r'\b(ch[1-5]|e[2-5]c[1-5])\b', ' '.join(f'{n} {r}' for n, r, _ in jobs)))
+    old = o['by'] in OLDER or bool(C) and 'e5c5' not in C      # (who works for the older chapters, and whatever is about older chapters alone, whoever asks it)
     return 2 if net else (3 if film else 4) if old else 0 if film else 1
-def line_up(k, n):
-    """GitHub gives its machines in the order things were pushed, whoever's they are: so what is not the finale's waits HERE until fewer than six jobs wait there, and in the order of the ranks; the finale's is pushed at once. (A place in the line is a file with the number of this program: it is gone with it)"""
+def line_up(k, jobs, o):
+    """GitHub gives its machines in the order things were pushed, whoever's they are: so what is not the finale's waits HERE until fewer than six jobs wait there, and in the order of the ranks; the finale's is pushed at once. When the second machine would answer it sooner, it goes there ('card2'). (A place in the line is a file with the number of this program: it is gone with it)"""
+    n = len(jobs); free = not o.get('on') and CARD2.exists() and not json.loads(CARD2.read_text()).get('held'); looked = time.time()
     D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; me.write_text(''); told = 0
     try:
         while k > 1:
@@ -177,6 +180,9 @@ def line_up(k, n):
             try: w = sum(not j['on'] for j in waiting(20))
             except RuntimeError: w = 99
             if L and L[0] == me.name and w < 6: return
+            if free and time.time() - looked > 45:
+                looked = time.time(); g, c = when(k); A = sum(int(q.split('-')[3]) for q in L[:L.index(me.name)]) if me.name in L else 0; there = c + sum(secs_of(j[0], 1) * 1.3 for j in jobs) / 6; here = g + (A * 155 + sum(secs_of(j[0], 0) + 35 for j in jobs)) / 20
+                if there < here: say(f'the second rented machine would answer it sooner now (about {there / 60:.0f} minutes, {here / 60:.0f} on GitHub): it goes there'); return 'card2'
             if not told: told = 1; say(f'in the line at home: {RANKS[k]}, {L.index(me.name) if me.name in L else 0} asks before it, {w} jobs wait on GitHub; it is pushed by itself when its turn comes')
             time.sleep(15)
     finally: me.unlink(missing_ok=True)
@@ -195,9 +201,10 @@ def ask(jobs, o):
     c = commit_of(o); t = sent(o); KEYS = keys_of(jobs, o, c, t)
     twin = None if o.get('twice') else already(KEYS, on2, o)
     if twin: return twin
-    k = rank(jobs, o)
+    k = o['rk'] = rank(jobs, o)
     if not on2 and not o.get('no-wait') and not o.get('suite'):
-        line_up(k, len(jobs)); twin = None if o.get('twice') else already(KEYS, on2, o)      # (somebody may have asked the same while this one stood in the line)
+        if line_up(k, jobs, o) == 'card2': o['at'] = 'card2'; return ask(jobs, o)
+        twin = None if o.get('twice') else already(KEYS, on2, o)      # (somebody may have asked the same while this one stood in the line)
         if twin: return twin
     id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
@@ -211,7 +218,7 @@ def ask(jobs, o):
     r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *(['tools/farm/dropped.txt'] if over else []), *[str(p.relative_to(R)) for p in paths + old])
     if r.returncode: sys.exit('the ask was not pushed: ' + (r.stderr or r.stdout).strip()[:300])
     d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
-    with Ledger() as L: L += [dict(key=k, ask=id_, n=i + 1, name=jb[0], by=o['by'], at='card2' if on2 else 'github', t=time.time(), secs=secs_of(jb[0], on2), home=str(HOME), patched=bool(o.get('patch'))) for i, (k, jb) in enumerate(zip(KEYS, jobs))]
+    with Ledger() as L: L += [dict(key=k, ask=id_, n=i + 1, name=jb[0], by=o['by'], at='card2' if on2 else 'github', rank=o['rk'], t=time.time(), secs=secs_of(jb[0], on2), home=str(HOME), patched=bool(o.get('patch'))) for i, (k, jb) in enumerate(zip(KEYS, jobs))]
     (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if on2 else ""}')
     if on2: say(f'its words, a line a job, waiting up to 40 s for news: mcp__Higgsfield__gpu_rental_exec, session_id {json.loads(CARD2.read_text())["session"]}, timeout_s 55, command: python3 -I /root/farm/card.py show {id_}\n(a job\'s whole words: ... show {id_} "<its name>"; what it left: /root/farm/out/{id_}/<nn>/)'); sys.exit(3)
     return id_
