@@ -1,0 +1,15 @@
+{
+ "id": "25042500-PLANC",
+ "by": "PLAN-C",
+ "commit": "9604d67ca03b53a1b733ab037ef54e12bd098ef1",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "final e3c1",
+   "run": "for k in e3c1; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 32,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25042500-PLANC.patch"
+}
