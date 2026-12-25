@@ -513,8 +513,9 @@ def touched(paths):
     """the chapters whose folder holds one of these paths, in the chapters' order; and those whose file alone is among them"""
     out, alone = [], []
     for k, f in sorted(configs().items()):
-        home = rel(os.path.dirname(f)) + '/'; J = json.load(open(f, encoding='utf-8')); has = os.path.isdir(os.path.join(os.path.dirname(f), J.get('parts', 'parts')))
-        if has and any(p.startswith(home) and re.match(r'(parts|script|pinned|sound/breath)/|chapter\.json$|assemble\.py$', p[len(home):]) for p in paths): out.append(k)
+        home = rel(os.path.dirname(f)) + '/'; J = json.load(open(f, encoding='utf-8')); parts = os.path.join(os.path.dirname(f), J.get('parts', 'parts')); has = os.path.isdir(parts); seams = os.path.join(parts, 'a_twins.js')
+        worn = open(seams, encoding='utf-8').read() if os.path.isfile(seams) and any(p.endswith('.glb') for p in paths) else ''        # (a body's new file alone changes the table of its seams too: build 216's walk said nothing here, 25 Dec 2026)
+        if has and (any(p.startswith(home) and re.match(r'(parts|script|pinned|sound/breath)/|chapter\.json$|assemble\.py$', p[len(home):]) for p in paths) or (worn and any(p.endswith('.glb') and re.search(r'\b%s\b' % re.escape(os.path.basename(p)[:-4]), worn) for p in paths))): out.append(k)
         elif has and J['out'] in paths: alone.append(k)
     return out, alone
 
@@ -598,6 +599,7 @@ def main():
         put, alone = touched([l.strip().strip('"') for l in sys.stdin.read().split('\n') if l.strip()])
         for k in put: write(config(k), over=over)
         if alone: sys.path.insert(0, os.path.join(ROOT, 'tools')); sys.dont_write_bytecode = True; import chapterparts; [chapterparts.take(k) for k in alone]
+        if not put and not alone: print('no chapter was put together: none of these files is a part of one, or a body whose seams one holds')
         return
     key, out, folder, skip = take('--chapter'), take('--out'), take('--parts'), take('--without', True); check = '--check' in args
     if check: args.remove('--check')

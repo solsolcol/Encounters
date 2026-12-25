@@ -25,8 +25,9 @@ fi
 node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Quick_Walk=Quick_Walk+Idle_Calm@0:hand"
 # HER WALK UPRIGHT, HER ARMS BY HER SIDES (24 Dec 2026, a judge of ending D: "holds both arms out from her sides at once", "her knees stay deep-bent as she walks away"). The knee that bears her bent 23 to 25 degrees long after the heel (people's: 17 at most, 4 to 8 by the
 # middle of the step); both upper arms hung 12 degrees out and 13 behind her the whole stride and swung through 42 (people's at her pace: about 34), 24 and 27 in the hurry, where her elbows stood bent 71 degrees and a hand at her belly (a runner's; 50 now: more than her walk's 21, as fear bends them, tools/fleewalk.mjs); and her neck was bent back 30 degrees from the line she was modelled with, her head behind her shoulders
-# until she stood. The feet go exactly where they went. Read left against right again by tools/gaitsym.mjs: even; no picture of it held twice
-node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Quick_Walk=tall=14;swing=32;neck=4;fore=5;arms=8.5,-7" "Walk_Flee=tall=14;neck=4;elbow=50;arms=12,-16"
+# until she stood. Read left against right again by tools/gaitsym.mjs: even; no picture of it held twice
+# HER FEET A PERSON'S WIDTH APART (25 Dec 2026, a judge of ending A: "her trailing shin swings out sideways across the other leg"): Meshy's walk was one along a line, each foot standing 2 cm past her middle, on the other foot's side, and swung round it 13 cm out. 2 cm to its own side now as it stands, 7.5 as it passes (people's: 8 to 10 cm from ankle to ankle)
+node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Quick_Walk=tall=14;track=2,7.5;swing=32;neck=4;fore=5;arms=8.5,-7" "Walk_Flee=tall=14;track=2,7.5;neck=4;elbow=50;arms=12,-16"
 # HER FEAR ON HER FEET (24 Dec 2026): Meshy's Tremble crouches below the waist from 2.45 to 4.2 s (both knees 46 to 50 degrees, her head 18 cm before her hips: tools/stance.mjs), and a film held it for two seconds. Its upper body on the hips and legs of her own
 # calm stand: knees 2 and 9. A take that stands is read by tools/stance.mjs before it is cast, as a walk is by tools/gaitsym.mjs
 node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Shaken=Tremble+Idle@0:lower"
