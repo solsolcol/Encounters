@@ -30,6 +30,9 @@
      AND THE NEAR BEFORE THE FAR (`renderer.encFront` is how far, in metres): the things that end nearer than that are drawn by how deep they reach, the furthest point of their own sphere from the lens, those of one paint together:
      a cup before its table, the table before the floor and the wall it stands by; whatever reaches further keeps three's order after them. Of seven rules tried over twelve chapters this was the cheapest everywhere (1.47 paintings for each point seen, people first; 1.14 so)
 
+   v35.0 (25 Dec 2026, H-SPEED) · WHAT RESTED IS WALKED THE MOMENT IT IS DRAWN. In a chapter that declares `render: { restHidden: true }` the frame's walk over every thing's place leaves hidden things out and marks them (`encRest`, main.js). A thing shown after that walk, in the drawing itself, is met here still marked: its place, and all that
+     hangs on it, is worked out before the renderer asks whether it stands in the picture. In any other chapter nothing is ever marked, and this asks one question of each thing and goes on.
+
    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
    dropped in silence (proven at v24.29 on a copy with the line changed).
@@ -42,6 +45,9 @@ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta
 const T = '\t';
 /* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
 const PATCHES = [
+  { what: 'a thing that rested, hidden, is walked as it is met shown',
+    orig: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n',
+    ours: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n\t\t\tif ( object.encRest === true ) object.updateMatrixWorld();      // encounters v35.0 (tools/patchthree.mjs)\n' },
   { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
     orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
     ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',
