@@ -168,11 +168,11 @@ def rank(jobs, o):
     old = o['by'] in OLDER or bool(C) and 'e5c5' not in C      # (who works for the older chapters, and whatever is about older chapters alone, whoever asks it)
     return 2 if net else (3 if film else 4) if old else 0 if film else 1
 def line_up(k, jobs, o):
-    """GitHub gives its machines in the order things were pushed, whoever's they are: so what is not the finale's waits HERE until fewer than six jobs wait there, and in the order of the ranks; the finale's is pushed at once. When the second machine would answer it sooner, it goes there ('card2'). (A place in the line is a file with the number of this program: it is gone with it)"""
+    """GitHub gives its machines in the order things were pushed, whoever's they are: so an ask waits HERE, in the order of the ranks, until few enough jobs wait there (the finale's checks: under fourteen, whatever is older: under six); only a judge's folder of the finale's is pushed at once, and never stands behind more than those few. When the second machine would answer it sooner, it goes there ('card2'). (A place in the line is a file with the number of this program: it is gone with it)"""
     n = len(jobs); free = not o.get('on') and CARD2.exists() and not json.loads(CARD2.read_text()).get('held'); looked = time.time()
     D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; mine = json.dumps([o['by'], sorted(j[0] for j in jobs)]); me.write_text(mine); told = 0
     try:
-        while k > 1:
+        while k > 0:
             L = []
             for p in sorted(D.iterdir()):
                 if pathlib.Path('/proc/' + p.name.split('-')[2]).exists(): L.append(p.name)
@@ -180,7 +180,7 @@ def line_up(k, jobs, o):
             try: w = sum(not j['on'] and not j['gone'] for j in waiting(20))
             except RuntimeError: w = 99
             if o['by'] and not o.get('keep') and any(float(q.split('-')[1]) > float(me.name.split('-')[1]) and (D / q).exists() and (D / q).read_text() == mine for q in L): say('a newer ask of yours for the same jobs stands in the line: this one leaves it, and nothing of it is pushed'); sys.exit(4)
-            if L and L[0] == me.name and w < 6: return
+            if L and L[0] == me.name and w < (14 if k <= 1 else 6): return
             if free and time.time() - looked > 45:
                 looked = time.time(); g, c = when(k); A = sum(int(q.split('-')[3]) for q in L[:L.index(me.name)]) if me.name in L else 0; there = c + sum(secs_of(j[0], 1) * 1.3 for j in jobs) / 6; here = g + (A * 155 + sum(secs_of(j[0], 0) + 35 for j in jobs)) / 20
                 if there < here: say(f'the second rented machine would answer it sooner now (about {there / 60:.0f} minutes, {here / 60:.0f} on GitHub): it goes there'); return 'card2'
@@ -351,7 +351,7 @@ def now():
         d = json.loads(CARD2.read_text()); say(f'THE SECOND MACHINE: about {c / 60:.0f} min for a new one by what was asked of it' + (f'; HELD: {d["held"]}' if d.get('held') else '') + f'. Its own words, measured: mcp__Higgsfield__gpu_rental_exec, session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
     else: say('THE SECOND MACHINE: off')
     D = pathlib.Path('/tmp/enc-farm/line'); Q = [p.name.split('-') for p in sorted(D.iterdir()) if pathlib.Path('/proc/' + p.name.split('-')[2]).exists()] if D.exists() else []
-    if Q: say(f'IN THE LINE AT HOME (pushed when fewer than six wait on GitHub): {sum(int(q[3]) for q in Q)} jobs of {len(Q)} asks: ' + ', '.join(f'{RANKS[int(k)]} {sum(int(q[3]) for q in Q if q[0] == k)}' for k in sorted({q[0] for q in Q})))
+    if Q: say(f'IN THE LINE AT HOME (pushed when few enough wait on GitHub): {sum(int(q[3]) for q in Q)} jobs of {len(Q)} asks: ' + ', '.join(f'{RANKS[int(k)]} {sum(int(q[3]) for q in Q if q[0] == k)}' for k in sorted({q[0] for q in Q})))
     with Ledger() as L: h = [x for x in L if time.time() - x['t'] < 3600]; say(f'asked in the last hour: {len(h)} jobs by {len({x["by"] for x in h})} agents, {sum(x["at"] == "card2" for x in h)} of them to the second machine')
 
 def busy():
