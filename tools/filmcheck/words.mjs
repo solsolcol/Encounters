@@ -58,10 +58,11 @@ export function judge(seen, { CH, ran, raw = ran, may } = {}) {
 }
 
 /* the finale's own page (its closure's door open): every body's near skin asked for and its hooks laid, whoever is in the picture; then the look */
-const OWNER = '(o) => { for (let q = o; q; q = q.parent) { const Q = people.find(Q => Q.group === q); if (Q) return Q.key; } return ""; }';
+/* (an older chapter may keep no list of its people: then nobody owns a thing by name) */
+const ALL = '(typeof people === "undefined" ? [] : people)', OWNER = '(o) => { for (let q = o; q; q = q.parent) { const Q = ' + ALL + '.find(Q => Q.group === q); if (Q) return Q.key; } return ""; }';
 export async function seenIn(p) { const go = (js) => p.evaluate(js => window.__labEval(js), js);
-  await go('(() => { for (const Q of people) if (Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0] && typeof fullOn === "function") fullOn(Q); })()'); for (let i = 0; i < 100 && await go('people.some(Q => Q.ready && Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0])'); i++) await new Promise(r => setTimeout(r, 60));
-  return go(`(() => { if (typeof filmLightHook === "function") for (const Q of people) if (Q.ready && Q.group) filmLightHook(Q); return (${look})(THREE, [scene], ${OWNER}); })()`); }
+  await go('(() => { for (const Q of ' + ALL + ') if (Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0] && typeof fullOn === "function") fullOn(Q); })()'); for (let i = 0; i < 100 && await go(ALL + '.some(Q => Q.ready && Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0])'); i++) await new Promise(r => setTimeout(r, 60));
+  return go(`(() => { if (typeof filmLightHook === "function") for (const Q of ${ALL}) if (Q.ready && Q.group) filmLightHook(Q); return (${look})(THREE, [scene], ${OWNER}); })()`); }
 
 /* BY HAND, ANY CHAPTER */
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

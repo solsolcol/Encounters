@@ -6,7 +6,7 @@ its clocks and its builders are all in reach). A chapter without a table is refu
     CH=e5c4 QUICK=1 PAGES=8 ENC_DIST=<a build> node tools/filmcheck/filmcheck.mjs [film ...] [--rebase]        its lists: tools/filmcheck/e5c4/ (the finale's stand in tools/filmcheck itself)
     FRAME=phone CH=e5c4 ...                                                                                     the same films as an upright phone frames them: baseline-phone.json, pass-phone.json
     STANCE=1 CH=e5c4 ...                                                                                        and how everybody who stands, stands (kind `stoop`)
-    AT=8 QUICK=1 ENC_DIST=<a build> node tools/filmcheck/plant.mjs e5c4                                         twelve faults put into its films on purpose: each must be found ("nobody there to try it on": the opening has nobody it could be done to)
+    AT=8 QUICK=1 ENC_DIST=<a build> node tools/filmcheck/plant.mjs e5c4                                         fifteen faults put into its films on purpose: each must be found ("nobody there to try it on": the opening has nobody it could be done to; FILM=devotee tries another film)
 
 | word | what it says | when absent |
 |---|---|---|
@@ -34,6 +34,33 @@ its clocks and its builders are all in reach). A chapter without a table is refu
 | `moves` | more names of takes in which somebody rightly bends their knees (a pattern), beside the walks, falls, kneels, seats and dances the check knows by name: kind `stoop` | none |
 | `snap` | other limits for a thrown head, hips, hand or foot (mm in a picture) | 16, 14, 46, 75 |
 | `seen` | every finding of a person says on how many of its pictures they stood in the frame, and by which take | not said |
+| `rides` | `(who, person, film) => a car or null`: one person carried by a car while others stand in the street, and `eyes` for his own: measured in the car's own frame. `K.riders(() => car)`: whoever sits in its group, and a lens inside its body | nobody |
+
+## The chapters of episodes 1 to 4: `by: 'game'`
+
+Their films are written in the engine's own words (`camTo`, `yawTo`, `step`), and only the engine's own player plays them. So the game plays them here too, nothing of a chapter changed: `play.js` takes the page's clock, its frames, its timers and its chances, moves them a thirtieth of a second at a time, and reads everybody IN THE VERY MOMENT A PICTURE WOULD BE DRAWN, with whatever the engine
+lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes in the lean browser (`LEAN=<lightpanda>`), five pages a chapter, three chapters side by side.
+
+    films: { intro: {}, trance: { from: 'bless' }, red: { from: 'open1', hand: 'tap' }, endA: { from: 'kept' } }        from: the phase, as a save writes it (episode 1 has none); hand: 'hold' (left out), 'tap', 'round'
+
+What such a table says nothing of is taken as these chapters have it, so most of them are ten lines:
+
+| word | what it says | when absent |
+|---|---|---|
+| `people` | as above | the chapter's `cast` and `people`, and EVERY BODY NOBODY NAMED: each skeleton in the scene, under the name of the file it came from (`botak`, `botak 2`; the game's ghost is `her`) |
+| `names` | `{ 'botak 2': 'the sweeper' }` | the file's |
+| `solids` | as above; `window.__play.real(list)` leaves out what only keeps the player away (nothing drawn in it), `window.__play.boxes(boxes, grown)` makes walls of a chapter's boxes | what is drawn in `walls` and `solids` |
+| `solidOn(s)` | whether that wall stands just now (a gate, a lift's doors) | always |
+| `near` | metres: how near the lens somebody must be to be read against walls, doors and one another | 15 |
+| `own(film)` | when the lens is HIS OWN EYES: true, null, or `[[from, to]]` in the film's seconds. Then it is a body: `still` (two seconds and more without a breath), `slide` (over the ground and no step in it), `pace` (faster than `ownPace`, 1.9 m/s) | true: every shot |
+| `spirit` | a pattern: who walks through walls, stands in others and floats by right (kinds glide, pace, wall, apart, stoop) | `her` |
+| `floor`, `seen`, `crowd`, `seated`, `pace`, `moves` | as above | where each stands; yes; 0.4 m; by posture; 1.7 m/s; kneeling, giving, lying and crawling |
+
+ONE MOMENT, PICTURE BY PICTURE, before anything is mended and again after it: `ENC_DIST=<a build> [LEAN=<lightpanda>] node tools/filmcheck/see.mjs e3c3 trance 33.2 33.4 owner` (the take on him, where his hips are, which way he faces, how fast he goes, the shot and the lens).
+WHAT THE FINALE'S SHARED LIBRARIES WOULD DO TO A CHAPTER, before a line of it is written: `TRY=people`, `TRY=camera` or `TRY=people,camera` before the check: everybody given to `ctx.lib.people`, a hand, a breath, steps and soft beginnings under every film. What is left is what the chapter's own lane has to mend. Never a pass.
+
+WHOM IT READ is written with every film (`read` in OUT: each name and on how many pictures it was in sight), and who never landed is said in its line: a film with no fault and nobody read is no clean film. Somebody is where their hips are over the ground, whatever takes them there.
+The chapter's own names win over the check's in a table (`door` is its door), and a name it does not have stops the run.
 
 THE KNOWN LIST. `--rebase` writes what is found into `baseline.json`: known, each to be mended, never a thing to live with. It may only shrink. What is meant goes to `allow.json`, one moment at a time, with the words of the plan or of Chad that make it so.
 
