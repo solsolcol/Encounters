@@ -1,0 +1,81 @@
+{
+ "id": "25023611-HOWED",
+ "by": "H-OWED",
+ "commit": "39630864d60353de2a7a22fa0421649d3d59c028",
+ "rank": 2.0,
+ "jobs": [
+  {
+   "name": "ends: ch1 ch2",
+   "run": "NODRAW=1 node waystest.mjs ch1 ch2 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: ch3 ch4",
+   "run": "NODRAW=1 node waystest.mjs ch3 ch4 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: ch5 e2c1",
+   "run": "NODRAW=1 node waystest.mjs ch5 e2c1 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e2c2 e2c3",
+   "run": "NODRAW=1 node waystest.mjs e2c2 e2c3 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e2c4 e2c5",
+   "run": "NODRAW=1 node waystest.mjs e2c4 e2c5 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e3c1 e3c2",
+   "run": "NODRAW=1 node waystest.mjs e3c1 e3c2 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e3c3 e3c4",
+   "run": "NODRAW=1 node waystest.mjs e3c3 e3c4 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e3c5 e4c1",
+   "run": "NODRAW=1 node waystest.mjs e3c5 e4c1 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e4c2 e4c3",
+   "run": "NODRAW=1 node waystest.mjs e4c2 e4c3 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e4c4 e4c5",
+   "run": "NODRAW=1 node waystest.mjs e4c4 e4c5 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e5c1 e5c2",
+   "run": "NODRAW=1 node waystest.mjs e5c1 e5c2 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ends: e5c3 e5c4",
+   "run": "NODRAW=1 node waystest.mjs e5c3 e5c4 --endings ABCD --out exam-out/ends",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25023611-HOWED.patch"
+}
