@@ -1,0 +1,22 @@
+{
+ "id": "25030834-HFARMturn",
+ "by": "H-FARMturn",
+ "commit": "c090829be5d77dce827834d0e24ca976a3c85393",
+ "rank": 0.9,
+ "parts": [
+  "motion check e5c4",
+  "inventory e5c4",
+  "every chapter",
+  "text"
+ ],
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "motion check e5c4 + inventory e5c4 + every chapter + text",
+   "run": "d=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c \"$2\" > $d/$1.txt 2>&1; echo \"$? $(( $(date +%s) - t ))\" > $d/$1.end; }; part 1 'CH=e5c4 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e5c4 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))' & part 2 'grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e5c4 --run --brief' & part 3 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3' & part 4 'node runtests.mjs text' & wait; x=0; for i in $(seq 4); do read e s < $d/$i.end; [ \"$e\" = 0 ] || x=1; echo \"=== part $i $e $s\"; cat $d/$i.txt; echo; done; exit $x",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25030834-HFARMturn.patch"
+}
