@@ -1,0 +1,22 @@
+{
+ "id": "25053336-HBAG",
+ "by": "H-BAG",
+ "commit": "d4774375272964c9880946e3c3994e058d0a51d9",
+ "rank": 0,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c5 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 0.0333333 endD=175.75-175.87#1 knock=2.25-3#2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 new, phone 2",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 0.0333333 endA=31.2166-31.34#1 endC=144.717-144.84#1 knock=1.51667-2.25#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25053336-HBAG.patch"
+}
