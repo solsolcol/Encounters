@@ -1,7 +1,7 @@
 {
- "id": "25030148-HBODY",
- "by": "H-BODY",
- "commit": "d682121d06c7c0ab9b967858b5a19b09bf5b75f3",
+ "id": "25031834-DESKBREST",
+ "by": "DESK-B-REST",
+ "commit": "270273588ac29dfee3ec4d56aa03c4d5897760d6",
  "rank": 0.5,
  "jobs": [
   {
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25030148-HBODY.patch"
+ "patch": "25031834-DESKBREST.patch"
 }
