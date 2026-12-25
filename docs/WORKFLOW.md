@@ -164,6 +164,8 @@ The rented machine was no bottleneck (middle wait 80 s, a job under two minutes)
 
 Two or three pieces go into one build when they are ready together; nothing waits for a third.
 
+**THE LIFT DESK (v35.0): AN OLDER CHAPTER'S PIECES, LAID AND ASKED ALL AT ONCE.** `sh tools/lift.sh <chapter>[,<chapter> ...] <piece> [<piece> ...]`: the pieces in their order (a `.diff`; or a recipe, `'run:bash masters/v32.0/people/stand.sh'`, for bodies made again; `<piece>.said` beside a diff holds what its commit must say, `Gone, meant: ...`) on the branch's last pushed commit, in a copy of its own on a farm's machine, NEVER ON THE WORKING ONE: one job on the second rented machine while it takes asks (3 to 7 minutes), else on GitHub (15 to 30; its page comes home by itself). Put together, built once, and asked everything side by side, each chapter for itself: the build's nine, the merge gate, chaptertest, askscan, the seams' table, the faces, the motion check on both frames, the net with the chapter's allow files, the inventory as it runs, the words on the page, the ways in (`--only a,b`, `--skip a,b`: what somebody has asked already is not asked again). ONE PAGE comes back, GREEN or RED: every finding names the piece that brought it, and what was there before any piece is told apart as today's own. It merges nothing. Whoever read the pieces lays the same ones by the same code, `sh tools/lift.sh --lay <chapter> <the pieces> --sha1 <the page's>`, and is told whether the chapter is the one that was asked.
+
 ---
 
 ## 7. Finding what is wrong
