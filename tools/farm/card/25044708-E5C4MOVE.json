@@ -1,0 +1,15 @@
+{
+ "id": "25044708-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "89617c861120e082ed1984af8362e02471898fa8",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "tree 11: the net",
+   "run": "bash farm-with/two.sh node tools/net/net.mjs check e5c4",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25044708-E5C4MOVE.patch"
+}
