@@ -1,0 +1,15 @@
+{
+ "id": "25053045-LIFT",
+ "by": "LIFT",
+ "commit": "7cc9737177ff5c2747ffc0098d877e0ec9ba06be",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c4",
+   "run": "PIECES_ARE=502ba1fda02f python3 -I farm-with/lift.py e5c4 farm-with/0-desk-tools.diff farm-with/e5c4-move.11.diff 'run:bash masters/v32.0/people/stand.sh' farm-with/e5c4-camera.diff farm-with/e5c4-continue.diff farm-with/e5c4-own-lamps.diff --only 'ways in,merge gate'",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "25053045-LIFT.patch"
+}
