@@ -133,7 +133,12 @@
        lift's car); the street's own heights for a film's lens and its people (the porch's drive a step down from the
        lobby's floor, the road a kerb below it) */
     const GY_DRIVE = -0.15, GY_ROAD = -0.3;
+    /* THE RAMP BEFORE THE DOORS (25 Dec 2026, a judge of the walk in: "the man walks in the air above his own shadow"; measured: his standing foot 15 cm over the paving. The lobby's floor lies 15 cm over the porch's, no step or ramp was ever drawn between them, and whoever came in was raised over the
+       last half metre). It is there now, 2.4 m long under a dark mat, as such doors have one for the porter's trolley, and people, their shades and her case go by its own height: `porchY`, its two ends rounded over 25 cm for whoever walks it */
+    const RAMP55 = { z0: LOB.z + 3.05, z1: LOB.z + 5.45, hw: 1.12 };
+    function porchY(z) { const L = RAMP55.z1 - RAMP55.z0, r = 0.125, q = (d) => d <= -r ? 0 : d >= r ? d : (d + r) * (d + r) / (4 * r); return GY_DRIVE * Math.max(0, Math.min(1, (q(z - RAMP55.z0) - q(z - RAMP55.z1)) / L)); }
     function flatGround(x, z) {
+      if (z > LOB.z + 2.9 && z < LOB.z + 5.6 && Math.abs(x - LOB.x) < RAMP55.hw + 0.4) return porchY(z);
       if (z > LOB.z + 4.0 && z < LOB.z + 13.0 && Math.abs(x - LOB.x) < 60) return GY_DRIVE;   // the porch's drive
       if (z >= LOB.z + 13.0 && z < LOB.z + 34.0 && Math.abs(x - LOB.x) < 120) return GY_ROAD;  // the road under the railway
       return 0;
@@ -3432,7 +3437,7 @@
     const h1c = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
     /* THE HANGING SIGNS (R72, 22 Dec 2026): sixteen of them on one sheet (props/neon.py: light boxes and neon, Thai over English), each hung out over the
        pavement on its brackets so it reads along the street, both its faces drawn, its light in the wet road and on whoever rides past under it */
-    const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
+    const BULB55 = [], STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
     const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
     if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
     function hangSign(x, zf, f, y0, i, k) { if (i === 13 && f < 0 && Math.abs(x - LOB.x + 43.7) < 0.4) i = 4;      // (25 Dec 2026: seen from the lobby past a neighbour's awning, PHOTO, its letters lying on their sides, read back to front: this one is the laundry's)
@@ -3527,6 +3532,8 @@
     /* THE POLES AND THEIR CABLES: a square concrete pole on each kerb every 25 m between the lamps, a crossarm, a
        transformer on every fourth, a coil of spare cable on every other; ten cables sagging pole to pole in a loose bundle,
        and three down from each pole to the houses */
+    /* (25 Dec 2026, the same judge: "a grey barrel, a cross-bar and three cables that stop short hang in the sky, with hardly any pole to be seen") A LAMP STANDS HALF WAY TO EACH NEXT POLE: its two faces along the street take their orange, and it is no longer as dark as the sky behind it */
+    { const prev = mPole.onBeforeCompile, was = mPole.customProgramCacheKey(); mPole.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); sh.uniforms.uPkN = NIGHT55; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uPkN;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vec3(0.075, 0.045, 0.022) * uPkN * (0.15 + 0.85 * abs(inverseTransformDirection(normal, viewMatrix).x));'); }; mPole.customProgramCacheKey = () => 'pole55|' + was; }
     { const R = rng(55343);
       for (const [pz, base, fz, side] of [[ST.road[1] + 0.7, GY_DRIVE, SHOPH.far, -1], [ST.drive[1] - 0.6, GY_DRIVE, SHOPH.near, 1]]) {
         const poles = []; for (let px = -SHOPH.end + 25; px < SHOPH.end; px += 25) { if (side > 0 && Math.abs(px) < 20) continue; poles.push(LOB.x + px); }
@@ -3632,7 +3639,7 @@
       rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
       solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
       { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
-        trolley(bx, by, bz);
+        trolley(bx, by, bz); porchRamp();
         solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
       if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });
       if (have(WK.plant)) potShades(gL, GY_DRIVE + 0.006, [[LOB.x - 1.75, ST.porch + 0.75], [LOB.x + 1.75, ST.porch + 0.75]]); }
@@ -3644,9 +3651,9 @@
       /* (R153: people sit on some of them now: a stool as high as its own sitter's seat comes to with both feet on the ground, worked out per body and take) */
       const LIFESTOOL = { 1: [0.483, 0.367, 0.412], 2: [0.477, 0.367], 3: [0.477, 0.455, 0.455, 0.421] };
       const stool = (m, x, z, r, H = 0.455) => { const y = GY_DRIVE; boxW(m, x, y + H - 0.01, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + H - 0.04, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + H - 0.035, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
-      const z0 = ST.drive[1] - 1.05, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, z0, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
-        lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, z0 + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
-        pool(x, GY_DRIVE + 0.008, z0, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] });
+      const z0 = ST.drive[1] - 1.05, zc = z0 - 0.22, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, zc, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
+        lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, zc + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, zc + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, zc + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
+        pool(x, GY_DRIVE + 0.008, zc, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] }); BULB55.push([x - 0.1, GY_DRIVE + 1.64, zc + 0.12]);      // (25 Dec 2026, a judge: "the stallholder's hand goes into the cart": his take reaches 73 cm out, measured, and he stood 39 from its glass case. The cart is 22 cm nearer the shops, he 14 nearer the kerb)
         const tx = x + dir * 1.95, tz = z0 - 0.45; boxW(mTin, tx, GY_DRIVE + 0.72, tz, 0.86, 0.025, 0.58, 63); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(mTin, [tx + a * 0.38, GY_DRIVE + 0.71, tz + b * 0.24], [tx - a * 0.36, GY_DRIVE, tz + b * 0.24], 0.012, 5);
         [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0, (LIFESTOOL[i] || [])[k])); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
       stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
@@ -3664,7 +3671,7 @@
     { const zFar = ST.road[1], zNear = ST.drive[1], bulb = (x, y, z) => { glow(x, y, z, 1.4, 0xffdca0, 0.8, 'street', gL); glow(x, y, z, 4.6, 0xffb060, 0.14, 'street', gL); };
       const stall = (name, key, h, px, z, ry, dzBulb) => { if (!have(key)) return; const x = LOB.x + px;
         place(name, key, x, GY_DRIVE, z, ry, { parent: gLs, h }); solidBox(1.5, 1.2, 1.0, x, GY_DRIVE + 0.6, z, ry);
-        bulb(x, GY_DRIVE + 1.72, z + dzBulb); pool(x, GY_DRIVE + 0.008, z + dzBulb, 4.6, 3.6, 0xffc070, 0.5, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.7, z + dzBulb * 2, 0.9, 0xffce8a, 0.45); };
+        bulb(x, GY_DRIVE + 1.72, z + dzBulb); BULB55.push([x, GY_DRIVE + 1.72, z + dzBulb]); pool(x, GY_DRIVE + 0.008, z + dzBulb, 4.6, 3.6, 0xffc070, 0.5, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.7, z + dzBulb * 2, 0.9, 0xffce8a, 0.45); };
       [[-168.7, 0.05], [-43.7, -0.06], [56.2, 0.04]].forEach(([px, a], i) => stall('grillFar' + i, 'w55grill', 2.55, px, zFar + 1.0, Math.PI + a, -0.25));
       [[6.2, -0.05], [68.7, 0.06]].forEach(([px, a], i) => stall('fruitFar' + i, 'w55fruit', 2.45, px, zFar + 1.0, Math.PI + a, -0.25));
       stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
@@ -3675,10 +3682,10 @@
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
     /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
-    if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762 });
+    if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762, done: (m) => taxiDress(m, taxiG) });
     /* (R85, 22 Dec 2026, its first wide pictures: under the porch's lamps it stood on nothing) the dark under it, deepest between its wheels */
     { const [sc, sx] = wCanvas(256, 128); sx.shadowColor = 'rgba(0,0,0,1)'; sx.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[26, 30, 26, 196, 76, 0.75], [12, 38, 30, 180, 68, 0.7]]) { sx.shadowBlur = bl; sx.globalAlpha = a; sx.fillStyle = '#000'; sx.fillRect(x0 - 600, y0, w, h); }
-      const g = new THREE.PlaneGeometry(5.4, 2.5); owned.push(g); const q = new THREE.Mesh(g, B({ map: tex(done(THREE, sc, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); q.rotation.x = -Math.PI / 2; q.position.y = 0.012; q.renderOrder = 1; q.name = 'the dark under the taxi'; taxiG.add(q); }
+      const g = new THREE.PlaneGeometry(5.4, 2.5); owned.push(g); const q = new THREE.Mesh(g, B({ map: tex(done(THREE, sc, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); q.rotation.x = -Math.PI / 2; q.position.y = 0.012; q.renderOrder = 3; q.name = 'the dark under the taxi'; taxiG.add(q); }      // (25 Dec 2026: drawn after the wet road's picture and its streaks, which are laid on in light: under them it had darkened nothing they lit)
     /* (R72, 22 Dec 2026) its number plate over the model's own, which came out of the generator as marks that are no letters: the film's first shot is a metre from it */
     { const g = new THREE.PlaneGeometry(0.408, 0.162); { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); } owned.push(g); const m = M({ roughness: 0.45, emissive: 0x3a3a3a }); m.visible = false; const q = new THREE.Mesh(g, m); q.position.set(-2.214, 0.856, 0); q.rotation.order = 'YXZ'; q.rotation.set(-0.165, -Math.PI / 2, 0); q.name = 'the taxi\'s number plate'; taxiG.add(q);
       /* (and on its nose, where the model's was a blank white board: the same plate, upright, a hair proud of it. Both places read from the model's own file: where its paint is a plate's) */
@@ -3717,7 +3724,7 @@
     /* (R33, the AAA pass's A4) its lamps lit as it comes in off the wet road: the heads at its nose (+x of its group), the
        tails at its back, brighter as it brakes to its stop (taxiAt's `brake`), its beam on the road ahead of it; the four laid
        in the wet road (WET.taxi) */
-    const TAXILAMP = { head: 2.22, tail: -2.27, side: 0.66, hy: 0.72, ty: 0.88 };
+    const TAXILAMP = { u: { value: new THREE.Vector2(1, 0) }, head: 2.22, tail: -2.27, side: 0.66, hy: 0.72, ty: 0.88 };
     const mTaxiHead = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.4, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const mTaxiTail = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.8, sizeAttenuation: true, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending });
     const mTaxiBeam = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -3733,7 +3740,7 @@
       if (x == null) { taxiG.visible = false; return; }
       taxiG.visible = true; taxiG.position.set(x, y != null ? y : GY_ROAD, z); taxiG.rotation.y = -(th || 0);
       const b = Math.max(0, Math.min(1, brake || 0)), c = Math.cos(th || 0), sn = Math.sin(th || 0), y0 = y != null ? y : GY_ROAD;
-      TAXILAMP.b = b; TAXILAMP.f = [c, sn]; TAXILAMP.at = [x, z];
+      TAXILAMP.b = b; TAXILAMP.f = [c, sn]; TAXILAMP.u.value.set(c, sn); TAXILAMP.at = [x, z];
       mTaxiTail.size = 0.8 + 0.45 * b;
       for (const sd of [-TAXILAMP.side, TAXILAMP.side]) {
         const at = (lx) => [x + lx * c - sd * sn, z + lx * sn + sd * c];
@@ -3820,19 +3827,22 @@
          beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */
       if (ONEPASS) m.forceSinglePass = true; mats.push(m);
       const zr = new THREE.Vector4(ST.road[0] + 0.25, STX.medZ[0] - 0.05, STX.medZ[1] + 0.05, ST.road[1] - 0.25);
+      /* (25 Dec 2026, a judge of the street at night: "the taxi does not sit on the road": the shops' gold lay on the asphalt between its wheels, as if no car stood there) WHAT STANDS BETWEEN A LIGHT AND THE LENS HIDES IT IN THE WET TOO: from the point of the road where the light's own line down
+         to it just clears the car's roof, to the car's far side, its streak is out (wetHide works out from where to where, and how much of the streak's width the car covers; they ride in the card's own matrix, in the column a flat card has no use for) */
       m.onBeforeCompile = (sh) => {
         sh.uniforms.uWetZ = { value: zr }; sh.uniforms.uPud = { value: pud };
-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vWetXZ;')
-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWetXZ = (modelMatrix * wq).xz; }');
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vWetXZ;\nuniform vec4 uWetZ;\nuniform sampler2D uPud;')
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vWetXZ; varying vec4 vWetB;')
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vWetB = vec4(0.0);\n#ifdef USE_INSTANCING\n vWetB = vec4(instanceMatrix[1].xyz, position.z + 0.5); wq = vec4((instanceMatrix * vec4(position.x, 0.0, position.z, 1.0)).xyz, 1.0);\n#endif\n vWetXZ = (modelMatrix * wq).xz; }');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vWetXZ; varying vec4 vWetB;\nuniform vec4 uWetZ;\nuniform sampler2D uPud;')
           .replace('void main() {', 'void main() {\n if (vWetXZ.y < uWetZ.x || vWetXZ.y > uWetZ.w || (vWetXZ.y > uWetZ.y && vWetXZ.y < uWetZ.z)) discard;')
-          .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.a *= 0.5 + 1.1 * texture2D(uPud, vWetXZ * 0.075).r;');
+          .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.a *= (0.5 + 1.1 * texture2D(uPud, vWetXZ * 0.075).r) * (1.0 - vWetB.z * smoothstep(vWetB.x - 0.035, vWetB.x + 0.02, vWetB.w) * (1.0 - smoothstep(vWetB.y - 0.01, vWetB.y + 0.03, vWetB.w)));');
       };
       m.customProgramCacheKey = () => 'wet55';
       const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
       const im = new THREE.InstancedMesh(g, m, WET.max); im.name = "the wet road's streaks"; im.frustumCulled = false; im.renderOrder = 2;
       const blk = new THREE.Color(0, 0, 0); for (let i = 0; i < WET.max; i++) im.setColorAt(i, blk);
       im.count = 0; gL.add(im); owned.push(im); WET.mesh = im; }
+    const WETCAR = { car: [0.82, 1.42], e4suvfar: [0.92, 1.75], w55bus: [1.25, 3.0], w55tuk: [0.62, 1.8], e4moto: [0.3, 1.1] };      // (half as wide, as high: metres)
     const _wm = new THREE.Matrix4(), _wp = new THREE.Vector3(), _wq = new THREE.Quaternion(), _ws = new THREE.Vector3(), _wy = new THREE.Vector3(0, 1, 0), _wc = new THREE.Color();
     /* THE WET ROAD'S TRUE MIRROR (R72, 22 Dec 2026: the film's first picture, the lens a hand off the asphalt, where the streaks above, made for a lens
        metres up, piled into one white sheet). The street drawn again from under the road (the hotel mirrors' way: the lens reflected in the road's plane, the picture
@@ -3890,8 +3900,21 @@
           '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n') });
       mats.push(m); const q = new THREE.Mesh(g, m); q.name = "the morning in the lobby's floor"; q.position.set(LOB.x, 0.006, (zb + LB.z1 - 0.05) / 2); q.renderOrder = 2; q.visible = false; gLin.add(q); MGLASS.mesh = q; }
     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+    /* (25 Dec 2026) the cars a light's streak may be hidden by: each as the lens has it, how far aside its corners stand off the way to its middle (a0 to a1) */
+    const WCAR = { n: 0, L: [] };
+    function wetCar(E, x, z, c, s, hl, hw, h) { const ox = x - E.x, oz = z - E.z, d = Math.hypot(ox, oz); if (d < 0.6 || d > 45) return; const ux = ox / d, uz = oz / d; let a0 = 9, a1 = -9;
+      for (let i = 0; i < 4; i++) { const lx = i & 1 ? hl : -hl, lz = i & 2 ? hw : -hw, px = ox + lx * c - lz * s, pz = oz + lx * s + lz * c, n = Math.hypot(px, pz); if (px * ux + pz * uz < 0.2 * n) return; const a = (ux * pz - uz * px) / n; if (a < a0) a0 = a; if (a > a1) a1 = a; }
+      const q = WCAR.L[WCAR.n] || (WCAR.L[WCAR.n] = {}); WCAR.n++; q.ox = ox; q.oz = oz; q.d = d; q.ux = ux; q.uz = uz; q.a0 = a0; q.a1 = a1; q.c = c; q.s = s; q.hl = hl; q.hw = hw; q.h = h; }
+    /* of a light at `h` over the road, `D` off along (ux, uz), its streak `w` wide and from `dn` on: from where to where the cars keep it off the road (the light's own line down to a point of the road, met by the car), in shares of the streak's length, and how much of its width */
+    const wetHid = [2, 2, 0];
+    function wetHide(ux, uz, D, h, w, dn) { let b0 = 1e9, b1 = -1e9, bk = 0;
+      for (let i = 0; i < WCAR.n; i++) { const q = WCAR.L[i]; if (q.ux * ux + q.uz * uz < 0.2) continue; const a = q.ux * uz - q.uz * ux, u = Math.max(0.008, 0.85 * w / q.d), k = c01((a - q.a0) / u + 0.5) * c01((q.a1 - a) / u + 0.5); if (k < 0.02) continue;
+        const m = Math.max(q.a0 + 0.002, Math.min(q.a1 - 0.002, a)), n = Math.sqrt(1 - m * m), vx = q.ux * n - q.uz * m, vz = q.uz * n + q.ux * m, dx = vx * q.c + vz * q.s || 1e-6, dz = vz * q.c - vx * q.s || 1e-6, px = -(q.ox * q.c + q.oz * q.s), pz = q.ox * q.s - q.oz * q.c;
+        const x0 = (-q.hl - px) / dx, x1 = (q.hl - px) / dx, z0 = (-q.hw - pz) / dz, z1 = (q.hw - pz) / dz, t0 = Math.max(Math.min(x0, x1), Math.min(z0, z1)), t1 = Math.min(Math.max(x0, x1), Math.max(z0, z1)); if (t1 <= t0 || D < t0 + 0.6) continue;
+        b0 = Math.min(b0, h > q.h + 0.05 ? (t0 * h - q.h * D) / (h - q.h) : 0); b1 = Math.max(b1, t1); bk = Math.max(bk, k); }
+      const L = Math.max(0.5, D - dn); wetHid[0] = bk ? Math.max(-1, (b0 - dn) / L) : 2; wetHid[1] = bk ? (b1 - dn) / L : 2; wetHid[2] = bk; }
     function wetTick(E) {
-      const im = WET.mesh; if (!im) return;
+      const im = WET.mesh; if (!im) return; WCAR.n = 0; if (taxiG.visible && TAXILAMP.f) wetCar(E, taxiG.position.x, taxiG.position.z, TAXILAMP.f[0], TAXILAMP.f[1], 2.2, 0.86, 1.45); for (const R of TRAF55) if (R.g.visible) wetCar(E, R.g.position.x, R.g.position.z, R.dir, 0, R.half, ...(WETCAR[R.key] || WETCAR.car));
       const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
       let n = 0;
       const lay = (s) => {
@@ -3905,7 +3928,8 @@
         const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
         _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
         _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
-        im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
+        _wm.compose(_wp, _wq, _ws); wetHide(ux, uz, D, h, _ws.x, dn); _wm.elements[4] = wetHid[0]; _wm.elements[5] = wetHid[1]; _wm.elements[6] = wetHid[2];
+        im.setMatrixAt(n, _wm); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
       };
       if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
       im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
@@ -4622,7 +4646,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, morn, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, porchY, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, morn, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

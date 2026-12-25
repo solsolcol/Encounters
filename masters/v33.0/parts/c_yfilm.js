@@ -1431,14 +1431,14 @@
             if (t < zi0) standF(Z, D4[0], D4[1], Math.PI - 0.30, t + 1.3); else if (t < zw1 + 0.1) walkP(Z, ZIN, zi0, zw1, t, null, Math.PI - 0.30, walkZ, restZ); else hideF(Z);
           }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
-          /* (the drive lies 15 cm under the lobby's floor) */
-          for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
+          /* (the drive lies 15 cm under the lobby's floor: up the ramp before the doors, by its own height) */
+          for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = WORLD.porchY(P.group.position.z);
           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
           const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0 - 0.5) / 0.75)) : t < hi0 ? 0 : 1;
           const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
           /* (25 Dec 2026, the second hunt: as she set off from the lift the case jumped 66 cm in one picture, from where it stood at her left to its place behind the hand that pulls it, and that place was still in the car's walls) out of the car it stands until she has gone her arm's length, then swings round behind her: no leap, and in no wall */
           const QS = t < T.in ? QO : t >= T.ride && t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : null;
-          if (C && C.group.visible && wk > (QS ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, QS);
+          if (C && C.group.visible && wk > (QS ? 1e-4 : 0.02)) pullCase(C, wk, t < T.desk ? WORLD.porchY(C.group.position.z + 0.62) : C.group.position.y, QS);
           else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
           else WORLD.caseRoll(null);
           packOn(Z, Z && Z.group.visible);

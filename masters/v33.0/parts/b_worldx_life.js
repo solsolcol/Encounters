@@ -16,8 +16,8 @@
          picture) within a third of the picture of each other: 0 of 176 moments, where the first cast had 67. Thirty-seven people, thirty-seven different pairs of shirt and trousers, nobody in the crowd's
          temple white, no two like shirts side by side. A change of who stands where is dealt again by that tool */
       /* the noodle carts: each seller between his cart and the kerb, turned to the pavement; people at three of the four tin tables, on its own stools */
-      add('deve', -144.3, N - 0.36, Math.PI, C, navy, denim); add('devg', -143.6, N - 2.25, 0.15, I, black, grey);
-      add('devg', -109.6, N - 0.36, Math.PI, C, cream, black); add('deve', -71.1, N - 0.36, Math.PI, C, black, brown); add('devf', -47.6, N - 0.36, Math.PI, C, olive, ink);
+      add('deve', -144.3, N - 0.22, Math.PI, C, navy, denim); add('devg', -143.6, N - 2.25, 0.15, I, black, grey);
+      add('devg', -109.6, N - 0.22, Math.PI, C, cream, black); add('deve', -71.1, N - 0.22, Math.PI, C, black, brown); add('devf', -47.6, N - 0.22, Math.PI, C, olive, ink);
       eat('deva', -111.45, -0.2, -0.62, 0.0, E, olive, grey); eat('devf', -111.45, 0.62, 0.16, -Math.PI / 2, H, navy, black); eat('devd', -111.45, 0.32, -0.66, -0.12, H, mustard, ink);
       eat('devc', -69.05, -0.2, -0.62, 0.05, E, plum, grey); eat('devd', -69.05, 0.32, -0.66, -0.1, H, grey, khaki);
       eat('devb', -49.45, -0.2, -0.62, 0.0, E, mustard, black); eat('deva', -49.45, -0.18, 0.62, Math.PI, H, sky, black);
@@ -39,15 +39,19 @@
     /* A STREET PERSON'S CLOTHES AND SHOES, on the crowd's white cloth (its file untouched, v12.4). `aH` is the height on the body as it was made, 0 at the sole and 1 at the crown (these bodies'
        skins are stored between -1 and 1 up): under the chin, whatever has no warmth of colour and is not dark is cloth, above `w` the shirt, under it the trousers; under the ankle, shoes. The
        faces, arms and hair are as they were made. One program for all; each person's own numbers */
+    const NIGHT55 = { value: 1 };      // (the street's bulbs and lamps on people and poles: out by day, nearDay)
     function pplDress(m, who, s, t, shoe) {
-      const q = m.clone(); mats.push(q); const u = { uPpS: { value: new THREE.Vector3(...(s || [1, 1, 1])) }, uPpT: { value: new THREE.Vector3(...(t || [1, 1, 1])) }, uPpK: { value: new THREE.Vector4(lifeW2(who), 0.826, 0.046, 0) }, uPpF: { value: new THREE.Vector3(...(shoe || [0.03, 0.027, 0.025])) } };
+      const q = m.clone(); mats.push(q); const u = { uPpS: { value: new THREE.Vector3(...(s || [1, 1, 1])) }, uPpT: { value: new THREE.Vector3(...(t || [1, 1, 1])) }, uPpK: { value: new THREE.Vector4(lifeW2(who), 0.826, 0.046, 0) }, uPpF: { value: new THREE.Vector3(...(shoe || [0.03, 0.027, 0.025])) }, uPpB: { value: new THREE.Vector4(0, 0, 0, 0) }, uPpN: NIGHT55 }; q.bulb = u.uPpB.value;
       const prev = q.onBeforeCompile, key = q.customProgramCacheKey();
       q.onBeforeCompile = function (sh, r) { prev.call(this, sh, r); Object.assign(sh.uniforms, u);
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vPpH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPpH = position.y * 0.5 + 0.5;');
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vPpH; uniform vec3 uPpS; uniform vec3 uPpT; uniform vec3 uPpF; uniform vec4 uPpK;')
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vPpH; uniform vec3 uPpS; uniform vec3 uPpT; uniform vec3 uPpF; uniform vec4 uPpK; uniform vec4 uPpB; uniform float uPpN;')
+          /* (25 Dec 2026, a judge of the jam: "the woman by the food cart has a black face beside a pale neck": the cart's bulb lit the pavement and the road, and nobody who stood half a metre from it) the bulb she stands at, as a lamp of its own on her: none by day, none for whoever stands at no bulb */
+          .replace('#include <opaque_fragment>', 'if (uPpB.w * uPpN > 0.0) { vec3 bl = (viewMatrix * vec4(uPpB.xyz, 1.0)).xyz + vViewPosition; float b2 = dot(bl, bl); outgoingLight += diffuseColor.rgb * vec3(1.0, 0.72, 0.42) * uPpB.w * uPpN * max(0.0, (dot(normal, bl) / sqrt(b2) + 0.3) / 1.3) / (0.15 + b2); }\n#include <opaque_fragment>')
           .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec3 c0 = diffuseColor.rgb; float mx = max(c0.r, max(c0.g, c0.b)), warm = (c0.r - c0.b) / max(mx, 1e-3);\n'
             + ' float cl = smoothstep(0.07, 0.2, mx) * (1.0 - smoothstep(0.2, 0.34, warm)) * step(vPpH, uPpK.y);\n'
-            + ' diffuseColor.rgb = mix(mix(c0, c0 * mix(uPpT, uPpS, smoothstep(uPpK.x - 0.004, uPpK.x + 0.004, vPpH)), cl), uPpF, 1.0 - smoothstep(uPpK.z, uPpK.z + 0.01, vPpH)); }'); };
+            + ' float tr = smoothstep(0.78, 0.86, warm) * smoothstep(0.08, 0.16, mx) * step(vPpH, 0.88);\n'      // (the collar and the cuffs of devb and devg are painted a pure orange no skin has, 0.85 and over by their own pictures: they go with the shirt)
+            + ' diffuseColor.rgb = mix(mix(mix(c0, vec3(mx * 0.62) * uPpS, tr), c0 * mix(uPpT, uPpS, smoothstep(uPpK.x - 0.004, uPpK.x + 0.004, vPpH)), cl), uPpF, 1.0 - smoothstep(uPpK.z, uPpK.z + 0.01, vPpH)); }'); };
       q.customProgramCacheKey = () => 'ppl55|' + key; q.needsUpdate = true; return q;
     }
     function lifeW2(who) { return { deva: 0.45, devb: 0.475, devc: 0.46, devd: 0.42, deve: 0.42, devf: 0.48, devg: 0.485 }[who] || 0.46; }
@@ -101,6 +105,7 @@
         if (R.sit) { const f = []; for (let i = 0; i < 6; i++) { pose(clip.duration * (i + 0.5) / 6); f.push(lifeSkin(X, 'feet').lo); } f.sort((p, q) => p - q); X.dy = -f[2]; } else X.dy = -ys[2]; X.fit = { lo: ys.map(v => +v.toFixed(3)), hx: +hx.toFixed(3), hz: +hz.toFixed(3), top: R.sit ? +(ys[2] + X.dy).toFixed(3) : null };
         if (R.sit) { const c = Math.cos(R.ry), s = Math.sin(R.ry); X.x = R.sit[0] - (hx * c + hz * s); X.z = R.sit[1] - (-hx * s + hz * c); }
         if (!R.path) { g.position.set(X.x, X.y + X.dy, X.z); g.rotation.y = X.ry; X.dirty = true; g.updateMatrixWorld(true); }
+        if (!R.path) { let b = null, d = 2.4; for (const q of BULB55) { const r = Math.hypot(q[0] - X.x, q[2] - X.z); if (r < d) { d = r; b = q; } } if (b) for (const q of [...X.near, ...X.far]) if (q.material.bulb) q.material.bulb.set(b[0], b[1], b[2], 0.34); }
         X.ready = true; if (PPL55.t != null) streetPeople(PPL55.t);
       }).catch(err => { console.warn('e5c5 street: ' + takes + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
       return X;
@@ -184,7 +189,8 @@
     function lifeHelmet(color) { if (!PPL55.hg) PPL55.hg = lifeHelmetGeo(); const q = new THREE.Mesh(PPL55.hg, M({ color, vertexColors: true, roughness: 0.28, metalness: 0.05, emissive: new THREE.Color(color).multiplyScalar(0.03) })); q.name = 'a rider\'s helmet'; return q; }
     function lifeBoxGeo() { const w = 0.44, r = 0.03, sh = new THREE.Shape(), a = w / 2 - r; sh.moveTo(-a, -a); sh.lineTo(a, -a); sh.lineTo(a, a); sh.lineTo(-a, a); sh.lineTo(-a, -a); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.38, bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 3, curveSegments: 4 }); g.translate(0, 0, -0.19); owned.push(g); return g; }
     /* A TAXI FOR HIRE: the lit sign on its roof, the red "vacant" light low behind its windscreen, on the game's far sedan in a Bangkok taxi's colour (its roof 1.39 m up, 40 cm behind its middle, its nose down -z) */
-    function lifeCab(g) { if (!lifeCab.sg) { const [c, x] = wCanvas(256, 64); x.fillStyle = '#ffe9a0'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#b01818'; x.font = 'bold 40px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI-METER', 128, 34); lifeCab.sg = B({ map: tex(done(THREE, c, false)) });
+    function cabSign() { if (lifeCab.sg) return lifeCab.sg; const [c, x] = wCanvas(256, 64); x.fillStyle = '#ffe9a0'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#b01818'; x.font = 'bold 40px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI-METER', 128, 34); x.strokeStyle = '#a01414'; x.lineWidth = 2.4; x.strokeText('TAXI-METER', 128, 34); return (lifeCab.sg = B({ map: tex(done(THREE, c, false)) })); }
+    function lifeCab(g) { cabSign(); if (!lifeCab.vg) {
         const [c2, x2] = wCanvas(128, 48); x2.fillStyle = '#2a0202'; x2.fillRect(0, 0, 128, 48); x2.fillStyle = '#ff2a1c'; x2.fillRect(6, 6, 116, 36); x2.fillStyle = '#ffd9d0'; x2.fillRect(14, 20, 100, 8); lifeCab.vg = B({ map: tex(done(THREE, c2, false)) }); }
       const base = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.03, 0.24), M({ color: 0x202226, roughness: 0.5 })); owned.push(base.geometry); base.position.set(0, 1.402, 0.4); g.add(base);
       const sg = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.15, 0.17), lifeCab.sg); owned.push(sg.geometry); { const uv = sg.geometry.attributes.uv; for (let i = 0; i < 16; i++) uv.setXY(i, 0.012, 0.94); }      // (its words on its two faces, front and back; its ends plain)
