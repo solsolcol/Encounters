@@ -1,0 +1,21 @@
+{
+ "id": "25023648-HOWED",
+ "by": "H-OWED",
+ "commit": "620cadac986640209c01d93115a3c3a2954afa9b",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "third: e4c5",
+   "run": "NODRAW=1 timeout 1500 node tools/exam/exam.mjs e4c5 --screens phone --only play-phone-A --out $FARM_OUT; grep \"late \\|silent\\|two lines\" $FARM_OUT/e4c5/play-phone-A/log.txt | cut -c1-160",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "third: e5c3",
+   "run": "NODRAW=1 timeout 1500 node tools/exam/exam.mjs e5c3 --screens phone --only play-phone-A --out $FARM_OUT; grep \"late \\|silent\\|two lines\" $FARM_OUT/e5c3/play-phone-A/log.txt | cut -c1-160",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25023648-HOWED.patch"
+}
