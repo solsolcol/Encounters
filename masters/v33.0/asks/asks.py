@@ -251,6 +251,7 @@ A = {
  245: [('Every core of both machines at work', 'doing', '')],
  246: [("Zavier's shoulders open while he walks, as when he stands", 'doing', ''), ('No neck flashes between bright and dark, on anybody', 'doing', '')],
  247: [('Say what was done in these hours and where the usage went', 'doing', ''), ('Stop spending it', 'doing', '')],
+ 248: [('Start the agents again', 'doing', ''), ('Answer what was done in these hours', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "live everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost)", 'live'),
