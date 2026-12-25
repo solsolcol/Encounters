@@ -1,0 +1,51 @@
+{
+ "id": "25062547-PLANB",
+ "by": "PLAN-B",
+ "commit": "9ef72bb8efa86546a92206f85b86990926bfcbca",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "k1 e5c1 A desk",
+   "run": "bash farm-with/farmpic.sh e5c1 k1 kA.json desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c1 B desk",
+   "run": "bash farm-with/farmpic.sh e5c1 k1 kB.json desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c1 C desk",
+   "run": "bash farm-with/farmpic.sh e5c1 k1 kC.json desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e4c5 D desk",
+   "run": "bash farm-with/farmpic.sh e4c5 k1 kD.json desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e4c5 E desk",
+   "run": "bash farm-with/farmpic.sh e4c5 k1 kE.json desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e4c5 D phone",
+   "run": "bash farm-with/farmpic.sh e4c5 k1 kD.json phone",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e4c5 E phone",
+   "run": "bash farm-with/farmpic.sh e4c5 k1 kE.json phone",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25062547-PLANB.patch"
+}
