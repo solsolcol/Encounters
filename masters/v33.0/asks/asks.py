@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '235'
+NOW = '238'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -258,7 +258,7 @@ A = {
  252: [('Say what is left in the latest chapter', 'doing', '')],
  253: [('Unfinished work safe off this machine every five minutes', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts'), ('One command after a restart', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts')],
  254: [("Every helper's lane taken up from its last step", 'doing', ''), ('What was made and left behind, found and brought in', 'live', "905 patches since yesterday held against today's game line by line, 35 helpers' last reports and 38 judges' lists read: nothing finished for the finale was lost; three things were brought in")],
- 255: [('Say how much of the machines is used', 'doing', ''), ('Fill what stands idle', 'doing', '')],
+ 255: [('Say how much of the machines is used', 'said', '05:38 UTC: the first machine 62 % of its processors, its card about 36 %; the second 59 %, its card about 5 %; GitHub 17 of 20, 212 jobs waiting'), ('Fill what stands idle', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "live everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost)", 'live'),
