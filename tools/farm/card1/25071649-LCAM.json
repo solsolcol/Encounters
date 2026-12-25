@@ -1,0 +1,15 @@
+{
+ "id": "25071649-LCAM",
+ "by": "L-CAM",
+ "commit": "2466fa82557016e5f8c61d8a289f2f84a715b54b",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "why2 e5c1 cord desk",
+   "run": "node farm-with/shotwhy.mjs e5c1 cord breaking desk '[[13.7,null,\"a137\"],[14.3,null,\"a143\"],[14.3,{\"on\":\"grace\",\"size\":0.32,\"side\":-55,\"up\":0.15,\"at\":\"left\"},\"m55\"],[24.7,null,\"as2\"]]'",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071649-LCAM.patch"
+}
