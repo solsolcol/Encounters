@@ -229,12 +229,12 @@
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
       'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
-      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
-      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
-      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
-      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
-      'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
-      'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
+      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
+      'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
+      'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
+      'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin',
+      'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi', 'w55handset', 'w55ltr914', 'w55ltr916',
+      'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */

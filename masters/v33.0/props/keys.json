@@ -27,7 +27,7 @@
   "group": "the rooms' things, made his way (18 Dec 2026)",
   "key": "w55worn",
   "file": "w55worn.glb",
-  "note": "his backpack worn (R234): w55bag itself, its own straps laid over his coat and bound to his bones by name (props/worn); no picture of its own, it wears w55bag's paint"
+  "note": "the same backpack WORN (R234): its own straps laid over his coat and bound to his bones by name (masters/v33.0/props/worn); it wears w55bag's paint, so no picture of its own"
  },
  {
   "group": "the rooms' things, made his way (18 Dec 2026)",
@@ -235,12 +235,6 @@
  },
  {
   "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
-  "key": "w55dish",
-  "file": "w55dish.glb",
-  "note": "e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256"
- },
- {
-  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
   "key": "w55saucer",
   "file": "w55saucer.glb",
   "note": "e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256"
@@ -250,12 +244,6 @@
   "key": "w55kopi",
   "file": "w55kopi.glb",
   "note": "e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256"
- },
- {
-  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
-  "key": "w55napkin",
-  "file": "w55napkin.glb",
-  "note": "e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256"
  },
  {
   "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",

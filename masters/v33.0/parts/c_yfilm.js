@@ -1239,9 +1239,9 @@
       /* WHERE EACH OF THEM LOOKS in the cab, from when: a turn of the head eased over most of a second, its eyes there first */
       /* (R76, 22 Dec 2026: "They dont really have to look directly at each other, just make it more pensive") each keeps to their own window, tired, thinking; they talk
          without turning to one another: her eyes from her phone to the shops going by, ahead for the hotel; his out at the road, up to the viaduct as he names the train */
-      const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.42, -2.6]), road: CW([0.34, 1.12, -6.0]), drv: CW([0.3, 1.2, -0.5]) };
-      const HERL55 = [[-9, 'phone'], [T.ch55o7 - 1.3, 'win'], [T.ch55o8 - 0.9, 'far'], [T.zv55o8 + 1.9, 'win'], [T.porch + 1.4, 'glass']];
-      const HISL55 = [[-9, 'hisWin'], [T.zv55o7 - 0.5, 'low'], [T.zv55o7 + 1.9, 'hisWin'], [T.zv55o8 - 0.3, 'up'], [T.porch + 0.4, 'road'], [T.zv55o10 - 0.4, 'drv']];
+      const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.42, -2.6]), road: CW([0.34, 1.12, -6.0]), drv: CW([0.3, 1.2, -0.5]), line: CW([2.4, 1.75, -5.3]) };
+      const HERL55 = [[-9, 'phone'], [T.ch55o7 - 1.3, 'win'], [T.ch55o8 - 0.9, 'far'], [T.zv55o8 + 1.9, 'win'], [T.zv55o8 + 4.0, 'line'], [T.porch + 1.4, 'glass']];      // ("right next to it": she looks out ahead for it)
+      const HISL55 = [[-9, 'hisWin'], [T.zv55o7 - 0.5, 'low'], [T.zv55o7 + 1.9, 'hisWin'], [T.zv55o8 - 0.3, 'up'], [T.zv55o8 + 2.0, 'road'], [T.zv55o8 + 3.5, 'up'], [T.porch + 0.4, 'road'], [T.zv55o10 - 0.4, 'drv']];
       /* the taxi off the road and into the porch, and away again. (R112, 22 Dec 2026: "the pillar still clips through the entire taxi": it was never one of the porch's columns, the only
          things I had measured it against: the street lamp's post on the kerb, 12.5 m before the doors, stood in its way and passed through the whole cab from the windscreen to the rear
          glass; and going, it drove through the parked motorbikes.) Its way is a driver's now: along the lane, the wheel turned over a car's own turning circle (5.2 m) to 55 degrees,
@@ -1296,6 +1296,8 @@
       const ACR = (deg, most = 66) => { const a = camera.aspect; return a >= 0.591 ? deg : Math.min(most, 2 * Math.atan(Math.tan(deg * Math.PI / 360) * 0.591 / a) * 180 / Math.PI); };
       const c1 = T.ch55o7 + 3.72, tr0 = T.zv55o8 + 1.62, tr1 = T.zv55o8 + 3.62, EXT = (t) => t < T_IN || (t >= tr0 && t < tr1);
       const SH = shotF, dT = T.desk;
+      /* (`near`: a phone's second picture of him, close, for the nod; its first is wide enough for his garland and "You have arrived") */
+      const drvF = (t0, t1, near) => SH(t0, t1, 'driver', CW([-0.32, 1.32, 0.34]), CW([0.36, 1.20, -0.49]), [near ? 60 : 79, 35.5], CW([-0.31, 1.32, 0.32]), CW([0.36, 1.20, -0.49]), [near ? 59 : 78, 35], { focus: false, p: near ? [CW([-0.30, 1.34, 0.54]), CW([0.40, 1.14, -0.185]), CW([-0.29, 1.34, 0.515]), CW([0.40, 1.14, -0.185])] : [CW([-0.33, 1.33, 0.64]), CW([0.133, 1.195, -0.131]), CW([-0.32, 1.33, 0.615]), CW([0.14, 1.195, -0.145])] });
       const keys = [].concat(
         SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
         /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
@@ -1309,12 +1311,15 @@
         /* 4 · his: "Not far now.", his eyes going up; and what he sees, from the road: the train over them, the taxi small in the jam under it */
         heldF(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CWF('zavier', [0.45, 1.255, 0.76]), [63, 35]),
         SH(tr0, tr1, 'train', [LX0, 0.72, CAB.z - 2.9], [LX0 - 17, 7.2, CAB.z + 5.1], [76, 65], [LX0 + 0.25, 0.78, CAB.z - 2.9], [LX0 - 17, 7.7, CAB.z + 5.1], [75, 64], { focus: false }),
-        heldF(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CWF('zavier', [0.453, 1.258, 0.767]), [64, 34]),
+        /* (25 Dec 2026, the last look at the whole film: he had one same picture three times in the taxi) "The hotel is right next to it.": down from the train to the road beside the car, and through HIS wet window: he glances out at it, and she, at her own
+           window beyond him, looks for it too (the opening's first look at her, from the other side of the car). A phone's narrow picture has him alone in his window */
+        SH(tr1, T.porch, 'window', CW([1.62, 1.29, 0.155]), CW([0.02, 1.215, 1.02]), [46, 26.5], CW([1.50, 1.29, 0.235]), CW([0.04, 1.215, 1.04]), [45, 25.5], { eyes: ['zavier'], lift: 0.6, p: [CW([1.40, 1.25, -0.08]), CW([0.45, 1.235, 0.83]), CW([1.30, 1.25, -0.02]), CW([0.45, 1.235, 0.83])], focus: { blur: 3.0 }, rack: [[-9, CW([0.45, 1.255, 0.80])]] }),
         /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging; the cab turns in, the lobby's lit glass swinging into the windscreen */
         SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.13]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 0.95]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false, p: [CW([0.0, 1.25, 1.46]), null, CW([0.0, 1.27, 1.06]), null] }),      // (a desktop: from between the two of them: from behind them the half of her head stood black at the picture's edge)
         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
-        SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [56, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [55, 38.5], { focus: false, p: [CW([0.26, 1.33, 0.60]), CW([-1.25, 1.06, 1.26]), CW([0.23, 1.33, 0.62]), CW([-1.25, 1.06, 1.26])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
-        heldF(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [64, 37]),
+        SH(T.dr55o1 - 0.2, T.dr55o1 + 1.22, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [56, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [55, 38.5], { focus: false, p: [CW([0.26, 1.33, 0.60]), CW([-1.25, 1.06, 1.26]), CW([0.23, 1.33, 0.62]), CW([-1.25, 1.06, 1.26])] }),      // (a phone: her whole head, from above his bag on the seat between them: its strap stood in the picture like a steering wheel)
+        /* (25 Dec 2026) THE DRIVER, from the back seat: his garland, the hotel's lights in the rain on the windscreen, "You have arrived" on his map: as he says "This is your hotel."; and again on "Have a good night.", said to him: he nods. Between the two, "Thank you." on the face that says it */
+        drvF(T.dr55o1 + 1.22, T.zv55o10 - 0.12), heldF(T.zv55o10 - 0.12, T.zv55o10 + 0.86, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [64, 37]), drvF(T.zv55o10 + 0.86, T.out, true),
         /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
            some way after him with her case; the lens climbs the tower over them */
         [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
@@ -1384,11 +1389,11 @@
         } else if (t < T.out) {
           WORLD.caseRoll(null); packOn(null, false);
           WORLD.roadMirror(false);
-          CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
+          CAB.lampK = (1 - 0.72 * jamK(t)) * (t >= tr1 && t < T.porch ? 0.5 : 1);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
           CAB.navK.value = t < T.porch - 0.3 ? 0 : t < T.dr55o1 - 1.3 ? 1 : 2;
           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
-          CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
+          CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8))) * (t >= tr1 ? 0.35 : 1);      // (from outside the wet glass every bead burnt white under them)
           /* (after what lights it is said, 24 Dec 2026, H-REVIEW: laid before, the first picture of every shot in the cab had the light of the last one: coming back from the train, both faces at more than twice their light for one picture) */
           if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
           else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
@@ -1399,8 +1404,11 @@
           phoneLight(C, 0);                                                                  // (since R69 the cabin's own lamps light her: cabPeople)
           /* (R155) the driver breathes through 0.25 s to 0.79 s of his sitting take (it was 0.25 to 1.25): from 1.0 s on the take's own hands begin to turn at the wrist, toward the
              chin they go to at 1.5 s, and the hand's skin came down to 2 mm off his thigh (read through the ride: 1.0 to 1.5 cm in this stretch) */
-          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 0.52 + 0.27 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
+          /* (25 Dec 2026: he turns his head a little to the back seat as he says it, and nods to "Have a good night.": six degrees down and back) */
+          { const bk = smo(c01((t - T.dr55o1 - 0.55) / 0.7)) * (1 - smo(c01((t - T.dr55o1 - 2.1) / 0.8))), nu = c01((t - T.zv55o10 - 1.45) / 0.75), nd = Math.pow(Math.sin(Math.PI * nu), 2), ah = WORLD.cabWorld([CAB.drv[0] - 1.35 * bk, 1.2 - 0.85 * nd, -6.0]); cabSeat(cast.driver, 'driver', 0.52 + 0.27 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
           filmLightSet(CABDARK); cabPeople({ cheryl: 'her', zavier: 'him', driver: 'drv' });
+          if (CAB.bead) CAB.bead.value = t >= tr1 && t < T.porch ? 0.55 : 1;      // (as many beads before his face as before hers)
+          if (CAB.bag) CAB.bag.visible = !(t >= tr1 && t < T.porch);      // (his bag on the seat between them: from outside his window its strap alone was seen, a black hoop before her arm)
         } else {
           WORLD.cabAt(null); phoneLight(C, 0); hideF(cast.driver); cabPeople(null); filmLightSet(null); WORLD.roadMirror(t < T.in);
           for (const P of [C, Z]) if (P) P.force = NEARF.has(S0) ? 0 : null;
@@ -1452,7 +1460,7 @@
         WORLD.doorLed(9, 914, t >= T.shut - 1.35 && t < T.shut + 3.0);
         /* (the lamp by that wall dips once, as if something had leaned on it, before the black) */
         { const L9 = WORLD.FLOORS['9'].lamps; if (LAMPW.i == null) LAMPW.i = lampBy(L9, FL9.z + ZSHARE0); if (LAMPW.i >= 0) { const d = t - (T.end - 3.1); WORLD.lampK(9, LAMPW.i, d > 0 && d < 0.9 ? 1 - 0.75 * Math.pow(Math.sin(Math.PI * d / 0.9), 2) * (0.6 + 0.4 * Math.sin(d * 46)) : 1); } }
-      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); packOn(null, false); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); });
+      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); packOn(null, false); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); if (CAB.bag) CAB.bag.visible = true; if (CAB.bead) CAB.bead.value = 1; });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door

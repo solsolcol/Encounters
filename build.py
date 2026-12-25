@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "240"
+BUILD = "241"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1216,10 +1216,8 @@ ASSETS = {
     'w55motoup':    ('assets/w55motoup.glb', True, False),     # the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)
     # e5c5 (props): the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)
     'w55bistro':    ('assets/w55bistro.glb', True, False),     # e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512
-    'w55dish':      ('assets/w55dish.glb', True, False),     # e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256
     'w55saucer':    ('assets/w55saucer.glb', True, False),     # e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256
     'w55kopi':      ('assets/w55kopi.glb', True, False),     # e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256
-    'w55napkin':    ('assets/w55napkin.glb', True, False),     # e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256
     'w55handset':   ('assets/w55handset.glb', True, False),     # e4c2's phone, his own (e4phone, v25.5), face up on his table; its shine at 256
     # e5c5 (props): the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)
     'w55ltr914':    ('assets/w55ltr914.glb', True, False),     # his room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
@@ -1436,11 +1434,11 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
            'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky',
-           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
-           'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
-           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
-           'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
-           'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
+           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
+           'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi',
+           'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill',
+           'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road',
+           'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi',
            'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env',
            'w55season',
            # <<< e5c5 keys <<<

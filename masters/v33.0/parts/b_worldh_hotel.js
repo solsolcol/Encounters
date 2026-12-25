@@ -200,18 +200,17 @@
     /* THE NEIGHBOURS' BARE SIDES on the hotel's forecourt (each a party wall left open when the hotel was set back): what such a wall carries: the electricity meters and their conduits, a
        second pipe, a compressor to each floor with its stain, and on the noodle shop's side its kitchen's duct climbing past the roof; a caged lamp over the forecourt */
     function forecourtWalls(sides) {
-      const K = hvKit(), L = K.L, mDial = M({ color: 0xefece0, roughness: 0.55, emissive: 0x151411 });
+      const K = hvKit(), L = K.L;
       { for (const [sx, o] of sides) { const X = LOB.x + sx * STX.hw, f = -sx, xo = (d) => X + f * d, top = GY_DRIVE + SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95), fs = f > 0 ? 4 : 8;
           const ac = (y, z) => { rbox(mACBody, xo(0.2), y, z, 0.28, 0.52, 0.78, 0.02); hvX(mACFront, xo(0.341), z - 0.37, z + 0.37, y - 0.24, y + 0.24, f); for (const bz of [z - 0.3, z + 0.3]) { bar(mBracket, [X, y - 0.27, bz], [xo(0.36), y - 0.27, bz], 0.012, 4); bar(mBracket, [xo(0.34), y - 0.27, bz], [X, y - 0.6, bz], 0.01, 4); }
             hvX(mStreak, xo(0.02), z - 0.14, z + 0.14, y - 1.9, y - 0.27, f); bar(mACBody, [xo(0.03), y + 0.1, z + 0.36], [xo(0.03), Math.min(top - 0.3, y + 2.4), z + 0.36], 0.016, 5); };
           for (let s = 1; s < o.storeys; s++) { const y = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st; ac(y + 2.5, ST.porch + 4.7 - (s % 2) * 0.35); if (s % 2 === 0) ac(y + 0.62, ST.porch + 1.9); }
           for (let s = 1; s < o.storeys; s++) boxW(PAINTS[o.paint], xo(0.05), GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 0.06, ST.porch + 3.25, 0.1, 0.16, 6.5, fs | 16 | 32);
           /* the meters: two rows on their board, a conduit up from each three */
-          boxW(mBracket, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 63); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
-            rbox(mACBody, xo(0.095), y - 0.02, z, 0.07, 0.34, 0.2, 0.012); latheX(mBracket, [[0.0, 0], [0.086, 0], [0.086, 0.03], [0.078, 0.046], [0.0, 0.046]], xo(0.13), y + 0.035, z, f, 18);
-            latheX(mDial, [[0.0, 0], [0.068, 0], [0.066, 0.006], [0.0, 0.008]], xo(0.176), y + 0.035, z, f, 18); boxW(mSteelDark, xo(0.186), y + 0.058, z, 0.004, 0.02, 0.072, fs); boxW(mSteelDark, xo(0.186), y + 0.008, z, 0.004, 0.006, 0.05, fs); boxW(mSteelDark, xo(0.134), y - 0.13, z, 0.006, 0.05, 0.12, fs); }
+          rbox(meterFaces().board, xo(0.03), 1.72, ST.porch + 2.05, 0.06, 1.05, 1.5, 0.008); for (let r = 0; r < 2; r++) for (let c = 0; c < (sx < 0 ? 5 : 5 - 2 * r); c++) { const z = ST.porch + 1.47 + c * 0.29, y = 1.5 + r * 0.46;
+            wallMeter(xo, y, z, f, c * 3 + r * 2 + (sx > 0 ? 1 : 0)); }
           for (let c = 0; c < 4; c++) { const z = ST.porch + 1.55 + c * 0.32, y2 = 3.3 + c * 0.16; bar(mBracket, [xo(0.05), 2.24, z], [xo(0.05), y2, z], 0.018, 5); bar(mBracket, [xo(0.05), y2, z], [xo(0.05), y2, ST.porch + 6.5], 0.018, 5); }
-          bar(mACBody, [xo(0.09), GY_DRIVE + 0.1, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 8); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
+          bar(mACBody, [xo(0.09), GY_DRIVE, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 10); drainFoot(xo(0.09), GY_DRIVE, ST.porch + 6.1, 0.055); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
           if (sx < 0) { const z = ST.porch + 3.55; boxW(mGalv, xo(0.26), (2.7 + top + 1.3) / 2, z, 0.42, top + 1.3 - 2.7, 0.46, 63); boxW(mGalv, xo(0.12), 2.9, z, 0.24, 0.5, 0.46, 63); for (let y = 3.4; y < top + 1; y += 1.15) boxW(mSteelDark, xo(0.265), y, z, 0.47, 0.05, 0.51, 63); lathe(mGalv, [[0.0, 0], [0.24, 0], [0.24, 0.3], [0.36, 0.34], [0.05, 0.62], [0.0, 0.62]], xo(0.26), top + 1.3, z, 12); }
           { const y = 3.55, z = ST.porch + 5.55; rbox(mSteelDark, xo(0.1), y, z, 0.2, 0.16, 0.26, 0.02); boxW(mSodiumWarm, xo(0.13), y - 0.09, z, 0.13, 0.02, 0.18, 63); L.push([xo(0.03), y - 1.15, z, 0, 0, 1.5, 0, 1.5, 0, 0.24, 0.18, 0.10], [xo(1.0), GY_DRIVE + 0.007, z, 0, 0, 1.6, 1.5, 0, 0, 0.13, 0.095, 0.05]); } }
       }
