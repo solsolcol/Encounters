@@ -1,0 +1,23 @@
+{
+ "id": "25064203-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "587ce45784c68cc3325530e87560eae6ba475595",
+ "rank": 0.0,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 3 endA=184.5-189#1 endB=157.5-169#1 endC=139.5-156#1 endD=157.5-173#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 endA=184.5-189#1 endB=157.5-169#1 endC=139.5-156#1 endD=157.5-173#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25064203-HLIGHT.patch"
+}
