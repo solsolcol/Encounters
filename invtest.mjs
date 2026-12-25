@@ -101,7 +101,7 @@ const gear = k => `#invGear .slot[data-key="${k}"]`;
 await hit(bag(0)); await p.waitForTimeout(300);
 out.liftedShowsHeld = (await st()).held === 'torch';
 ck(label + ':a tap lifts', out.liftedShowsHeld);
-await hit(gear('hand')); await p.waitForTimeout(400);
+await hit(gear('hand')); await p.waitForTimeout(700);      // (longer than a mouse's double click, 500 ms: the next press is on this very box, and two within the time are a double click now however the browser counts them; at 400 it was one or not by the machine's speed)
 out.equipped = (await st()).gear.hand === 'torch';
 ck(label + ':it goes where it fits', out.equipped);
 
