@@ -1,0 +1,15 @@
+{
+ "id": "25022746-HSPEED",
+ "by": "H-SPEED",
+ "commit": "018c2cb72e527395324d73e5359168b3584893f6",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the comparing tool reads, with its eyes",
+   "run": "node --check tools/gpu/whole.mjs && node --check tools/gpu/hsame.mjs && node --check tools/gpu/still.mjs && node --check tools/gpu/q/eyes.js && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25022746-HSPEED.patch"
+}
