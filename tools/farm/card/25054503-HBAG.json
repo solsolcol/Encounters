@@ -1,0 +1,81 @@
+{
+ "id": "25054503-HBAG",
+ "by": "H-BAG",
+ "commit": "0a54669b1ed5a35a53f4fa384da57b2e97e0da8d",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "turns 1",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt1.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 2",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt2.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 3",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt3.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 4",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt4.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 5",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt5.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 6",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt6.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 7",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt7.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 8",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt8.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt1.js",
+   "run": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt2.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt3.js",
+   "run": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt4.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt5.js",
+   "run": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt6.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt7.js",
+   "run": "/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/hunt2-bag/qt8.js",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25054503-HBAG.patch"
+}
