@@ -1,11 +1,13 @@
-# L-CAM, the second helper of this lane (since 25 Dec 2026, 04:58 UTC): where everything stands
-MY OWN: ch/<key>/mine.py = my layer (exact replacements) over ch/<key>/base; `bash ch/mk2.sh <key>` puts it together (mine.js); `python3 ch/mkbase.py <key>` makes base again from the pushed tip + PLAN-B's newest final diff (`none` as a second word: the tip alone); `LIFE_=.. bash ch/walkhere.sh <key> <file> <name>` steps both screens here (no browser); run/shots.py, who.py, edges.py read a walk.
-PICTURES: machine 2 (97b6a02f..), /root/cam/s13: goq.sh A|B|C = a standing browser on filesA (before), filesB (new), filesC (what is live); questions by q.py n(q,name,ch,scr,film,[t..],reload=); answers outA|B|C; pairs.py <names> -> pr/; homeq.sh <put> <folder>. All its browsers wait at the machine's door (W 2, the last): up to 25 min. Old stands must be ended by in<q>/stop before new ones are begun (they eat the questions).
-ADDRESSES: puts/lc4 is the only one left (id in puts/lc4.id); more: media_upload, then run/puts.py <first id> names.
-e5c4 (the tree): the movement is LIVE since build 237 and is my base to the byte. hand7/e5c4-life.diff (5 files) lies on the tip, chapter d66b99936233; hand7/e5c4-all.diff = the same + allow list. Walks of both screens read: right. Checks asked of GitHub 05:29 (hand7/ask-e5c4.log). LEFT: pictures (e01..f06 asked of A and B), a judge's folder, the allow list level with the net's word.
-e5c3 (the room): camera accepted and on the shelf (over PLAN-B's); pr3/ holds before|new pairs; JUDGE'S FOLDER MADE 05:55 (judge-e5c3-cam, key judge-e5c3-cam.key.json outside), told to MAIN; hm1/ holds live|new pairs.
-e5c2 (the language): mine.py written 05:27 (LIFE52: nothing moves while IT has him), walks both screens right (IT dead centre: 3 cm of the aim). LEFT: pictures, D's "inside" on a phone (he stands at the left: -0.35), the net, a judge.
-e5c1 (the love spell): mine.py written 05:35 (LIFE51: no colour where Pho stands; two close pictures of Grace added to the cord), walk running. LEFT: the same.
-e4c5, e4c4: not begun.
-THE SEAM, one mend (seam2/, 05:41): whoever sits in a chair or a sofa has their eyes inside its solid block, so no added picture was ever taken of them: src/films/over.mjs K.solid(V, E) + src/main.js solid: (v, e) => ... !b.containsPoint(e). e5c4's opening unchanged with it (compared second by second). Goes with e5c1's diff (its two pictures of Grace need it), and every later chapter's seated people.
-e5c4's pictures of both screens are home: hm1/e01.. (phone) f01.. (desktop), live|new.
+# L-CAM · where it stands (25 Dec 2026, 06:50 UTC)
+
+READ FIRST after a restart: RESTART.md, then this. Build trees are OUTSIDE the watched folder: /root/lcam (as-<key>, seam2, engine.sh, walk2.sh, walkbase.sh).
+ONE COMMAND cuts every accepted camera again over what is pushed: `bash ch/relay.sh [keys]` -> shelf/<key>-camera.diff (ACCEPTED holds the keys).
+The seam's mends stand in ch/seat.py (edits on the newest engine, never a copy of an older main.js).
+
+- e5c3 judged 6 of 6, ACCEPTED; three mends made after (the leaf, the counter, the gold buttons): stepped, pictures asked (hand7/st3b.log -> st3), then motion check + net of hand7/e5c3-all.diff, then main.
+- e5c4 judged 6 of 6, ACCEPTED, checked green; shelf/e5c4-camera.diff.
+- e5c2 written, stills home (st2, joined st2/j); OPEN: the pressed edges (kit.press) gone under a film look in GitHub's software drawing, there on a real card: asked (hand7/press.log). Then list, four checks, judge's folder.
+- e5c1 written, two added pictures of Grace; bowl in them mended (seat.py 2): new stills st1b. Then list, checks, judge.
+- e4c5 written (24,083 bytes on the shelf), stepped: read w5/mine-{p,d}; the fight's own camera is Chad's to the last cut (main, 06:4x). Then stills, list, checks, judge.
+- e4c4: base stepped (w5/base-{p,d}); mine.py to write.
+- After PLAN-B's seven are in the tip: relay.sh for all.

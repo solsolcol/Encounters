@@ -72,7 +72,7 @@ index 127c486d..23b95b03 100644
      /* a thing lying in the cabin (her bag on the seat between them), lit there as the people are: by the lap's light of the seat named */
      const cabProps = [];
 diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
-index e9eb57a4..90b68665 100644
+index e9eb57a4..1f316e2f 100644
 --- a/masters/v33.0/parts/c_yfilm.js
 +++ b/masters/v33.0/parts/c_yfilm.js
 @@ -1240,7 +1240,7 @@
@@ -92,8 +92,8 @@ index e9eb57a4..90b68665 100644
 -      const drvF = (t0, t1, near) => SH(t0, t1, 'driver', CW([-0.32, 1.32, 0.34]), CW([0.36, 1.20, -0.49]), [near ? 60 : 79, 35.5], CW([-0.31, 1.32, 0.32]), CW([0.36, 1.20, -0.49]), [near ? 59 : 78, 35], { focus: false, p: near ? [CW([-0.30, 1.34, 0.54]), CW([0.40, 1.14, -0.185]), CW([-0.29, 1.34, 0.515]), CW([0.40, 1.14, -0.185])] : [CW([-0.33, 1.33, 0.64]), CW([0.133, 1.195, -0.131]), CW([-0.32, 1.33, 0.615]), CW([0.14, 1.195, -0.145])] });
 +      /* (25 Dec 2026, from the words of a judge who did not know: "the taxi still rolls, yet no hand can be seen on the wheel ... fingers stick out of his shirt") "This is your hotel.": first what he shows them, over the wheel: his garland, the porch's lights in the rain on the windscreen, "You have arrived" on a
 +         phone's; then, for "Have a good night.", the man himself from the back seat, who nods: his lap and the wheel's lower half in the dark of the cabin (CAB.low) */
-+      const shwF = (t0, t1) => SH(t0, t1, 'shows', CW([-0.05, 1.36, 0.36]), CW([0.07, 1.265, -0.55]), [62, 33], CW([-0.04, 1.355, 0.24]), CW([0.07, 1.265, -0.55]), [60, 32], { focus: false, p: [CW([-0.02, 1.34, 0.44]), CW([0.0, 1.20, -0.55]), CW([-0.015, 1.335, 0.32]), CW([0.0, 1.20, -0.55])] });
-+      const drvF = (t0, t1) => SH(t0, t1, 'driver', CW([-0.33, 1.32, 0.40]), CW([0.34, 1.25, -0.20]), [60, 33], CW([-0.31, 1.32, 0.36]), CW([0.35, 1.25, -0.20]), [58, 32], { focus: false, p: [CW([-0.33, 1.32, 0.64]), CW([0.37, 1.28, -0.10]), CW([-0.32, 1.32, 0.61]), CW([0.38, 1.28, -0.10])] });
++      const shwF = (t0, t1) => SH(t0, t1, 'shows', CW([-0.08, 1.36, 0.36]), CW([-0.06, 1.25, -0.55]), [62, 31], CW([-0.075, 1.355, 0.25]), CW([-0.055, 1.25, -0.55]), [60, 30], { focus: { blur: 3.0 }, rack: [[-9, CW([0, 1.27, -0.52])]], p: [CW([-0.02, 1.34, 0.44]), CW([-0.05, 1.20, -0.55]), CW([-0.015, 1.335, 0.32]), CW([-0.05, 1.20, -0.55])] });
++      const drvF = (t0, t1) => SH(t0, t1, 'driver', CW([-0.33, 1.32, 0.40]), CW([0.26, 1.25, -0.20]), [60, 33], CW([-0.31, 1.32, 0.36]), CW([0.265, 1.25, -0.20]), [58, 32], { focus: false, p: [CW([-0.33, 1.32, 0.64]), CW([0.37, 1.28, -0.10]), CW([-0.32, 1.32, 0.61]), CW([0.38, 1.28, -0.10])] });
        const keys = [].concat(
          SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
          /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
@@ -113,6 +113,15 @@ index e9eb57a4..90b68665 100644
          /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
             some way after him with her case; the lens climbs the tower over them */
          [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
+@@ -1389,7 +1391,7 @@
+         } else if (t < T.out) {
+           WORLD.caseRoll(null); packOn(null, false);
+           WORLD.roadMirror(false);
+-          CAB.lampK = (1 - 0.72 * jamK(t)) * (t >= tr1 && t < T.porch ? 0.5 : 1);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
++          CAB.lampK = (1 - 0.72 * jamK(t)) * (t >= tr1 && t < T.porch ? 0.32 : 1);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
+           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
+           CAB.navK.value = t < T.porch - 0.3 ? 0 : t < T.dr55o1 - 1.3 ? 1 : 2;
+           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
 @@ -1398,7 +1400,8 @@
            if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
            else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
@@ -142,7 +151,7 @@ index e9eb57a4..90b68665 100644
  
      /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
 diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
-index 676de24d..181dd6ab 100644
+index 676de24d..1a75d5ce 100644
 --- a/src/chapters/e5/e5c5.js
 +++ b/src/chapters/e5/e5c5.js
 @@ -7507,7 +7507,7 @@
@@ -227,8 +236,8 @@ index 676de24d..181dd6ab 100644
 -      const drvF = (t0, t1, near) => SH(t0, t1, 'driver', CW([-0.32, 1.32, 0.34]), CW([0.36, 1.20, -0.49]), [near ? 60 : 79, 35.5], CW([-0.31, 1.32, 0.32]), CW([0.36, 1.20, -0.49]), [near ? 59 : 78, 35], { focus: false, p: near ? [CW([-0.30, 1.34, 0.54]), CW([0.40, 1.14, -0.185]), CW([-0.29, 1.34, 0.515]), CW([0.40, 1.14, -0.185])] : [CW([-0.33, 1.33, 0.64]), CW([0.133, 1.195, -0.131]), CW([-0.32, 1.33, 0.615]), CW([0.14, 1.195, -0.145])] });
 +      /* (25 Dec 2026, from the words of a judge who did not know: "the taxi still rolls, yet no hand can be seen on the wheel ... fingers stick out of his shirt") "This is your hotel.": first what he shows them, over the wheel: his garland, the porch's lights in the rain on the windscreen, "You have arrived" on a
 +         phone's; then, for "Have a good night.", the man himself from the back seat, who nods: his lap and the wheel's lower half in the dark of the cabin (CAB.low) */
-+      const shwF = (t0, t1) => SH(t0, t1, 'shows', CW([-0.05, 1.36, 0.36]), CW([0.07, 1.265, -0.55]), [62, 33], CW([-0.04, 1.355, 0.24]), CW([0.07, 1.265, -0.55]), [60, 32], { focus: false, p: [CW([-0.02, 1.34, 0.44]), CW([0.0, 1.20, -0.55]), CW([-0.015, 1.335, 0.32]), CW([0.0, 1.20, -0.55])] });
-+      const drvF = (t0, t1) => SH(t0, t1, 'driver', CW([-0.33, 1.32, 0.40]), CW([0.34, 1.25, -0.20]), [60, 33], CW([-0.31, 1.32, 0.36]), CW([0.35, 1.25, -0.20]), [58, 32], { focus: false, p: [CW([-0.33, 1.32, 0.64]), CW([0.37, 1.28, -0.10]), CW([-0.32, 1.32, 0.61]), CW([0.38, 1.28, -0.10])] });
++      const shwF = (t0, t1) => SH(t0, t1, 'shows', CW([-0.08, 1.36, 0.36]), CW([-0.06, 1.25, -0.55]), [62, 31], CW([-0.075, 1.355, 0.25]), CW([-0.055, 1.25, -0.55]), [60, 30], { focus: { blur: 3.0 }, rack: [[-9, CW([0, 1.27, -0.52])]], p: [CW([-0.02, 1.34, 0.44]), CW([-0.05, 1.20, -0.55]), CW([-0.015, 1.335, 0.32]), CW([-0.05, 1.20, -0.55])] });
++      const drvF = (t0, t1) => SH(t0, t1, 'driver', CW([-0.33, 1.32, 0.40]), CW([0.26, 1.25, -0.20]), [60, 33], CW([-0.31, 1.32, 0.36]), CW([0.265, 1.25, -0.20]), [58, 32], { focus: false, p: [CW([-0.33, 1.32, 0.64]), CW([0.37, 1.28, -0.10]), CW([-0.32, 1.32, 0.61]), CW([0.38, 1.28, -0.10])] });
        const keys = [].concat(
          SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
          /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
@@ -248,6 +257,15 @@ index 676de24d..181dd6ab 100644
          /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
             some way after him with her case; the lens climbs the tower over them */
          [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
+@@ -13866,7 +13869,7 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
+         } else if (t < T.out) {
+           WORLD.caseRoll(null); packOn(null, false);
+           WORLD.roadMirror(false);
+-          CAB.lampK = (1 - 0.72 * jamK(t)) * (t >= tr1 && t < T.porch ? 0.5 : 1);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
++          CAB.lampK = (1 - 0.72 * jamK(t)) * (t >= tr1 && t < T.porch ? 0.32 : 1);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
+           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
+           CAB.navK.value = t < T.porch - 0.3 ? 0 : t < T.dr55o1 - 1.3 ? 1 : 2;
+           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
 @@ -13875,7 +13878,8 @@ float carGl(float mx) { float ax = abs(normalize(vCn).x), v = (vCp.y - uMk.z) *
            if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
            else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }

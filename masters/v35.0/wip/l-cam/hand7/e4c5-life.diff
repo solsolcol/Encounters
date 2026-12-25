@@ -1,0 +1,174 @@
+diff --git a/masters/v28.0/parts/d_play.js b/masters/v28.0/parts/d_play.js
+index 7f8918b..fe587d0 100644
+--- a/masters/v28.0/parts/d_play.js
++++ b/masters/v28.0/parts/d_play.js
+@@ -111,6 +111,8 @@
+       sayLine, queueLine, queueFn, queueGap, dayClock, after,
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID },
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE45) whom the picture added over the long shot in Mr Koh's room is of; and as it is drawn everybody's body is chosen by ITS lens (v26.5: the full one near it) */
++      filmHead: (n) => (cast[n] ? cast[n].group : null), filmCut: (n, how) => { if (how === 'draw') peopleLevels(); },
+       films: FILMS5API,                                          // (the films' pictures and the cast's handles: c_yfilm.js, c_cast.js)
+       hotspots: worldHotspots(hotspots),                         // (the world's: each tagged with the ground the walk test tries it in)
+       updateNotes, updatePile, updateFire, updateSlow,
+diff --git a/masters/v28.0/parts/z_tail.js b/masters/v28.0/parts/z_tail.js
+index 7a0af03..cc114fb 100644
+--- a/masters/v28.0/parts/z_tail.js
++++ b/masters/v28.0/parts/z_tail.js
+@@ -550,10 +550,30 @@
+      refuses in its first sentence; he is already counting twenty more on his fingers */
+   const scHoly = mkEnding5('D');
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C5.md 2): the engine's hundred-and-eleventh
++     seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. NO COLOUR IS LAID WHERE GRANDMASTER PHO STANDS ('plain': the soft focus alone); NOTHING on the crane shot, on the Naga's film, or once the violet has come; and the fight is not a film: never there.
++     THE LENS NOTICES BEFORE ANYBODY SAYS SO: twice, in the middle of somebody's sentence, the focus slips off him, as a man's attention does who has caught a smell and does not want to be rude, and comes back a second later: off Mr Koh as he says he has quarrelled with people, to the dark room behind him; off the collector at "And there is a smell", to what lies on
++     his table. ONE PICTURE IS ADDED to the long shot in Mr Koh's room: "I lie down, I feel a weight, here": his nearest */
++  const LIFE45 = (() => {
++    const O = OP5, V = DV5, R = PR5, B = BT5, C = CO5, none = { hand: 0, float: 0, place: 0, focus: null }, quiet = (hand, o) => Object.assign({ hand, float: 1, focus: true, place: 6, look: 'plain' }, o);
++    const end = (T) => quiet(0.5, { at: [[T.rite, { hand: 0.3, place: 0 }], [T.co5z1, {}], [T.close, { hand: 0.3, place: 0 }]] });
++    return {
++      intro: quiet(0.6, { place: 0, at: [[0, none], [O.estate, { hand: 0.3, float: 0, focus: null }], [O.step, {}], [O.sour, { focus: null }]] }),
++      devotee: quiet(0.8, { cut: [[V.ko5d2 + 8.1, V.ko5d2 + SECS.ko5d2 + 0.3, { on: 'koh', size: [0.3, 0.35] }]],
++        at: [[0, { hand: 0.5, place: 0, focus: null }], [V.cut1, {}], [V.in, { place: 0, focus: null }], [V.room, {}], [V.ko5d4 + 1.5, { focus: [[0, 6.5]] }], [V.ko5d4 + 2.75, {}], [V.turn, { place: 0, focus: null }]] }),
++      prepare: quiet(0.6, { at: [[R.hands, none]] }),
++      together: 0,
++      bagtied: quiet(0.6, { at: [[0, none], [B.eyes + 0.9, { place: 0, focus: null }], [B.room1, { hand: 0.4 }], [B.tn5b1, {}], [B.lift, { hand: 0.3 }], [B.in, { hand: 0.3, place: 0, focus: null }]] }),
++      collector: quiet(0.5, { at: [[0, { place: 0, focus: null }], [C.laid, {}], [C.co5t2 + 3.8, { focus: [[0, 0.7]] }], [C.co5t2 + 5.45, {}]] }),
++      endA: end(EN5.A), endB: end(EN5.B), endC: end(EN5.C), endD: end(EN5.D)
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c5 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { devotee: filmDevotee, prepare: filmPrepare, together: filmTogether, bagtied: filmBagTied, collector: filmCollector },
++    filmLife: LIFE45,
+     scenes: [scNone, scTell, scThree, scHoly]
+   });
+ })();
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index 81ad46a..952c178 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -18235,6 +18235,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+       sayLine, queueLine, queueFn, queueGap, dayClock, after,
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID },
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE45) whom the picture added over the long shot in Mr Koh's room is of; and as it is drawn everybody's body is chosen by ITS lens (v26.5: the full one near it) */
++      filmHead: (n) => (cast[n] ? cast[n].group : null), filmCut: (n, how) => { if (how === 'draw') peopleLevels(); },
+       films: FILMS5API,                                          // (the films' pictures and the cast's handles: c_yfilm.js, c_cast.js)
+       hotspots: worldHotspots(hotspots),                         // (the world's: each tagged with the ground the walk test tries it in)
+       updateNotes, updatePile, updateFire, updateSlow,
+@@ -18793,10 +18795,30 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+      refuses in its first sentence; he is already counting twenty more on his fingers */
+   const scHoly = mkEnding5('D');
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C5.md 2): the engine's hundred-and-eleventh
++     seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. NO COLOUR IS LAID WHERE GRANDMASTER PHO STANDS ('plain': the soft focus alone); NOTHING on the crane shot, on the Naga's film, or once the violet has come; and the fight is not a film: never there.
++     THE LENS NOTICES BEFORE ANYBODY SAYS SO: twice, in the middle of somebody's sentence, the focus slips off him, as a man's attention does who has caught a smell and does not want to be rude, and comes back a second later: off Mr Koh as he says he has quarrelled with people, to the dark room behind him; off the collector at "And there is a smell", to what lies on
++     his table. ONE PICTURE IS ADDED to the long shot in Mr Koh's room: "I lie down, I feel a weight, here": his nearest */
++  const LIFE45 = (() => {
++    const O = OP5, V = DV5, R = PR5, B = BT5, C = CO5, none = { hand: 0, float: 0, place: 0, focus: null }, quiet = (hand, o) => Object.assign({ hand, float: 1, focus: true, place: 6, look: 'plain' }, o);
++    const end = (T) => quiet(0.5, { at: [[T.rite, { hand: 0.3, place: 0 }], [T.co5z1, {}], [T.close, { hand: 0.3, place: 0 }]] });
++    return {
++      intro: quiet(0.6, { place: 0, at: [[0, none], [O.estate, { hand: 0.3, float: 0, focus: null }], [O.step, {}], [O.sour, { focus: null }]] }),
++      devotee: quiet(0.8, { cut: [[V.ko5d2 + 8.1, V.ko5d2 + SECS.ko5d2 + 0.3, { on: 'koh', size: [0.3, 0.35] }]],
++        at: [[0, { hand: 0.5, place: 0, focus: null }], [V.cut1, {}], [V.in, { place: 0, focus: null }], [V.room, {}], [V.ko5d4 + 1.5, { focus: [[0, 6.5]] }], [V.ko5d4 + 2.75, {}], [V.turn, { place: 0, focus: null }]] }),
++      prepare: quiet(0.6, { at: [[R.hands, none]] }),
++      together: 0,
++      bagtied: quiet(0.6, { at: [[0, none], [B.eyes + 0.9, { place: 0, focus: null }], [B.room1, { hand: 0.4 }], [B.tn5b1, {}], [B.lift, { hand: 0.3 }], [B.in, { hand: 0.3, place: 0, focus: null }]] }),
++      collector: quiet(0.5, { at: [[0, { place: 0, focus: null }], [C.laid, {}], [C.co5t2 + 3.8, { focus: [[0, 0.7]] }], [C.co5t2 + 5.45, {}]] }),
++      endA: end(EN5.A), endB: end(EN5.B), endC: end(EN5.C), endD: end(EN5.D)
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c5 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { devotee: filmDevotee, prepare: filmPrepare, together: filmTogether, bagtied: filmBagTied, collector: filmCollector },
++    filmLife: LIFE45,
+     scenes: [scNone, scTell, scThree, scHoly]
+   });
+ })();
+diff --git a/src/films/over.mjs b/src/films/over.mjs
+index 871e4b1..6f134f7 100644
+--- a/src/films/over.mjs
++++ b/src/films/over.mjs
+@@ -15,7 +15,7 @@
+               Whoever stands whole in the picture is left where the film has them, and so is the picture (a blind judge, 24 Dec 2026: placed as the finale places its faces, a shot whose people were whole already gave away the lamp, the tree crowns and the sky for nothing). There at once after a cut, else it is let be until they are well past it, and then
+               corrected at three hundredths of the picture's height a second, which nobody feels, or inside a turn the film is making itself, which hides it; only for a face that is eight hundredths of the picture's height or more and is turned to be seen (not bowed, not from behind); never so far that somebody else's face goes out of the picture, or a head under the bars
+      cut      [[from, to, { on: 'ryan', size: 0.3, side: 'left' }], ...]: A CLOSE PICTURE ADDED OVER THE FILM'S OWN SHOT. For those seconds the picture is taken by a lens of its own, that far from the eyes of whoever is named (a name the stage's filmHead knows, or [x, y, z]: whose eyes are nearest that place; nobody named: whom the film looks at) and as long as makes the face so large (brow to chin, a share of the picture's height; or
+-              [a phone's, a desktop's]); the film runs on underneath, not a word, a turn or a second of it touched. `side`: which side of the person it stands on, 'left' or 'right' of them, or degrees round from straight before them ([a phone's, a desktop's]); nothing said: the side the film's own lens is on. `far` how many metres off (1.3), `up` over their eyes. `at`: which side of the picture they stand on, 'left' or 'right' (nothing said: the side that leaves the room before their face as it begins), and there they stay,
++              [a phone's, a desktop's]); the film runs on underneath, not a word, a turn or a second of it touched. `side`: which side of the person it stands on, 'left' or 'right' of them, or degrees round from straight before them ([a phone's, a desktop's]); nothing said: the side the film's own lens is on. `far` how many metres off (1.3), `up` over their eyes ([a phone's, a desktop's]: from higher up whoever stands behind them is in the picture whole). What he holds up before his own eyes (a bowl, his hands) is not in it: it is not his eyes' picture. `at`: which side of the picture they stand on, 'left' or 'right' (nothing said: the side that leaves the room before their face as it begins), and there they stay,
+               wherever they look afterwards. Where a wall or somebody stands between, or anybody else would be cut by the picture's edge, it goes round to the next of its places; where nothing sees them the film's own picture stays. What light he carries stays in his hand: a torch is never brought near with the lens. If the person goes, or the film goes on to another place, it is over
+               there and then. The stage is told, if it has a filmCut(name, how): 'soon' (0.8 s before), 'on', 'draw' (as each of its pictures is about to be drawn, the engine's camera standing where it is taken from: whoever chooses a body's level of detail by the lens chooses again), 'off'
+      look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
+@@ -79,11 +79,11 @@ export function filmLife(THREE, K) {
+     let H = null; if (C.on != null) { const g = Array.isArray(C.on) ? C.on : K.head ? K.head(C.on) : null; if (!g) return null; H = g.isObject3D ? S.heads.find(h => HD.seen(h) && under(h.bone, g)) : S.heads.filter(h => HD.seen(h)).map(h => [h, HD.eyes(h, h._e || (h._e = {})).p]).map(([h, q]) => [h, Math.hypot(q.x - g[0], q.y - g[1], q.z - g[2])]).filter(q => q[1] < 0.8).sort((a, b) => a[1] - b[1]).map(q => q[0])[0]; } else { const th = Math.tan(camera.fov * Math.PI / 360), a = subject(m, th, th * camera.aspect, 0, true); H = a && a.H; }
+     if (!H) return null; const e = HD.eyes(H, {}), E = e.p.clone(), y = HD.heading(H), far = (C.far || CUTFAR) * H.tall, cs = Array.isArray(C.side) ? C.side[camera.aspect < 1 ? 0 : 1] : C.side, side = cs === 'left' ? 28 : cs === 'right' ? -28 : typeof cs === 'number' ? cs : null;
+     let film = turnTo(y, Math.atan2(m[12] - E.x, m[14] - E.z)) * 180 / Math.PI; const a0 = side != null ? side : (film < 0 ? -1 : 1) * Math.max(12, Math.min(40, Math.abs(film)));
+-    const clear = (x, yy, z) => { const L = Math.hypot(x - E.x, yy - E.y, z - E.z), n = Math.max(2, Math.ceil(L / 0.08)); for (let i = 0; i <= n; i++) { const k = i / n, d = k * L; if (d < 0.22) continue; V.set(E.x + (x - E.x) * k, E.y + (yy - E.y) * k, E.z + (z - E.z) * k); if (K.solid && K.solid(V)) return false; }
++    const clear = (x, yy, z) => { const L = Math.hypot(x - E.x, yy - E.y, z - E.z), n = Math.max(2, Math.ceil(L / 0.08)); for (let i = 0; i <= n; i++) { const k = i / n, d = k * L; if (d < 0.22) continue; V.set(E.x + (x - E.x) * k, E.y + (yy - E.y) * k, E.z + (z - E.z) * k); if (K.solid && K.solid(V, E)) return false; }
+       for (const h of S.heads) { if (h === H || !HD.seen(h)) continue; const o = HD.eyes(h, h._e || (h._e = {})).p, k = c01(((o.x - E.x) * (x - E.x) + (o.z - E.z) * (z - E.z)) / (L * L)), dx = E.x + (x - E.x) * k - o.x, dz = E.z + (z - E.z) * k - o.z; if (Math.hypot(dx, dz) < (k > 0.85 ? 0.42 : 0.24) && E.y + (yy - E.y) * k < o.y + 0.25) return false; } return true; };
+     /* the picture as it will be from there: which way its lens looks, how wide, and which side of it they stand on */
+-    const asp = camera.aspect, nar = asp < 1, seenFrom = (x, yy, z) => { const X = { C, H, x, y: yy, z, E, yaw: Math.atan2(x - E.x, z - E.z), pitch: Math.atan2(E.y - yy, Math.hypot(x - E.x, z - E.z)), pf: placeStart(), t0: t }, h2 = Math.tan(cutFov(X) * Math.PI / 360), L = Math.hypot(x - E.x, yy - E.y, z - E.z);
+-      const G = placeFace(placeStart(), { id: 'at', t, sx: 0, sy: 0, z: L / H.tall, gx: e.f.x * Math.cos(X.yaw) - e.f.z * Math.sin(X.yaw), one: true, stand: false, th: h2, asp, narrow: nar, lift: 1 }); X.sd = X.at = C.at === 'left' || C.at === 'right' ? (C.at === 'left' ? -1 : 1) * (nar ? 0.28 : 0.24) : G ? Math.tan(-G.turn) / (h2 * asp) : 0; X.up0 = G ? -G.tip : 0; X.look = [X.yaw + Math.atan(X.sd * h2 * asp), X.pitch + (G ? G.tip * G.w : 0), h2]; return X; };
++    const asp = camera.aspect, nar = asp < 1, atOf = Array.isArray(C.at) ? C.at[nar ? 0 : 1] : C.at, seenFrom = (x, yy, z) => { const X = { C, H, x, y: yy, z, E, yaw: Math.atan2(x - E.x, z - E.z), pitch: Math.atan2(E.y - yy, Math.hypot(x - E.x, z - E.z)), pf: placeStart(), t0: t }, h2 = Math.tan(cutFov(X) * Math.PI / 360), L = Math.hypot(x - E.x, yy - E.y, z - E.z);
++      const G = placeFace(placeStart(), { id: 'at', t, sx: 0, sy: 0, z: L / H.tall, gx: e.f.x * Math.cos(X.yaw) - e.f.z * Math.sin(X.yaw), one: true, stand: false, th: h2, asp, narrow: nar, lift: 1 }); X.sd = X.at = atOf === 'left' || atOf === 'right' ? (atOf === 'left' ? -1 : 1) * (nar ? 0.28 : 0.24) : G ? Math.tan(-G.turn) / (h2 * asp) : 0; X.up0 = G ? -G.tip : 0; X.look = [X.yaw + Math.atan(X.sd * h2 * asp), X.pitch + (G ? G.tip * G.w : 0), h2]; return X; };
+     /* how much of anybody else the picture's left and right edges cut (shares of its half width, all of them together): a shoulder with no head on it at the side of a face is what an eye goes to first */
+     const cutOthers = (X) => { const [a, p, h2] = X.look, w2 = h2 * asp, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p); let bad = 0;
+       for (const h of S.heads) { if (h === H || !HD.seen(h)) continue; const o = HD.eyes(h, h._e || (h._e = {})).p; let most = 0;
+@@ -93,9 +93,11 @@ export function filmLife(THREE, K) {
+         const T = (v, r) => { const dx = v.x - X.x, dy = v.y + 0.03 - X.y, dz = v.z - X.z, zc = -(dx * sa * cp - dy * sp + dz * ca * cp); return zc > 0.3 ? [(dx * ca - dz * sa) / (zc * h2), (dx * sa * sp + dy * cp + dz * ca * sp) / (zc * h2), r / (zc * h2), zc] : null; }, u = T(E, 0.13 * H.tall), v = T(o, 0.12 * h.tall);
+         /* (nor a face in the picture with the top of its head over the bar) */
+         if (v && v[3] < 9 && Math.abs(v[0]) < asp && Math.abs(v[1]) < BARS) { const top = v[1] + 0.17 * h.tall / (v[3] * h2); if (top > BARS) most = Math.max(most, 0.6 * (top - BARS) / (0.3 * h.tall / (v[3] * h2))); }
++        /* (nor somebody standing behind them with no head at all: their shoulders in the picture and their face over the bar) */
++        else if (v && v[3] < 9 && v[1] >= BARS && Math.abs(v[0]) < asp + 0.12 * h.tall / (v[3] * h2) && v[1] - 0.42 * h.tall / (v[3] * h2) < BARS) most = Math.max(most, 0.5);
+         if (u && v && v[3] > u[3] && v[3] < 9) { const d = Math.hypot(v[0] - u[0], v[1] - u[1]); if (d < u[2] + v[2]) most = Math.max(most, 0.25 * Math.min(1, (u[2] + v[2] - d) / v[2])); }
+         bad += most; } return bad; };
+-    const tried = []; let best = null; for (const q of [1, 0.78]) for (const k of CUTSIDES) { if (Math.abs(a0 * k) > 62) continue; const a = y + a0 * k * Math.PI / 180, x = E.x + Math.sin(a) * far * q, z = E.z + Math.cos(a) * far * q, yy = E.y - 0.02 + (C.up || 0); if (!clear(x, yy, z)) continue;
++    const tried = []; let best = null; for (const q of [1, 0.78]) for (const k of CUTSIDES) { if (Math.abs(a0 * k) > 62) continue; const a = y + a0 * k * Math.PI / 180, x = E.x + Math.sin(a) * far * q, z = E.z + Math.cos(a) * far * q, yy = E.y - 0.02 + ((Array.isArray(C.up) ? C.up[nar ? 0 : 1] : C.up) || 0); if (!clear(x, yy, z)) continue;
+       const X = seenFrom(x, yy, z), bad = cutOthers(X); X.how = [q, k, +a0.toFixed(1), +bad.toFixed(3)]; X.tried = tried; tried.push([q, k, X.how[3]]); if (bad < 0.02) return X; if (!best || bad < best.how[3]) best = X; }
+     return best;
+   }
+@@ -196,7 +198,7 @@ export function filmLife(THREE, K) {
+   const asksLook = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.look || D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && (a[1].look || a[1].focus)))); }), asksFocus = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1].focus))); });
+   /* (under the curtain) does any film ask whom it looks at: then everybody is read there */
+   const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
+-  return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
++  return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
+     report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: S.shot.C.on || null, sd: +S.shot.sd.toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
+ }
+ export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
+diff --git a/src/main.js b/src/main.js
+index fc4b414..22c9cc7 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -3207,7 +3207,8 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
+    A film's look rides the ninety-fourth seam: while the film plays, the chapter is as one that had declared it; it comes in from the picture as it stands (at once where the film begins on black) and goes out when the film is over, and play is never graded and pays nothing. A chapter with a look of its own (`render.grade`) keeps that.
+    ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
+ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
+-  solid: v => BLOCKERS.some(b => b.containsPoint(v)), cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
++  solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)
++  cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
+ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
+ function lifeLay() {
+   const now = performance.now() / 1000, L = CH.filmLife;
+@@ -26292,7 +26293,7 @@ function tick(now = 0) {
+   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
+   if (visGo) {
+     const ledUpV = !!(led.root && led.root.visible);
+-    const drawHands = !tag.on && (handsReady || ledUpV) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUpV);   // (v28.0: never in the tag mode)
++    const drawHands = !tag.on && !LIFE.other && (handsReady || ledUpV) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUpV);   // (v28.0: never in the tag mode)
+     const d = vis.decl, sight = visionActive();
+     try {
+       /* (v27.0, seam 57: with his sight shut the pass draws the world as it is, nothing turned and no spirit, and only the
+@@ -26323,7 +26324,7 @@ function tick(now = 0) {
+   const ledUp = !!(led.root && led.root.visible);
+   /* (v28.0, seam 60: and never while the tag mode is on — his first-person arms over a third-person picture — the test the
+      pass already makes, so `handsRoot.visible`, another owner's switch, is never written for it) */
+-  if (state !== 'title' && !tag.on && (handsReady || ledUp) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUp)) {   // v24.0: and the ledger's book (S43)
++  if (state !== 'title' && !tag.on && !LIFE.other && (handsReady || ledUp) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUp)) {   // v24.0: and the ledger's book (S43)
+     renderer.autoClear = false;
+     renderer.clearDepth();
+     renderer.render(vmScene, vmCam);

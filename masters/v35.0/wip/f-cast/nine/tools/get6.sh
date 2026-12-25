@@ -1,0 +1,2 @@
+# get6.sh <n, 61 on> <folder> : what lies at that address of links4.txt, asked at most eight times
+cd "$(dirname "$0")/.."; mkdir -p "$2"; L=$(sed -n $(($1-60))p links4.txt | awk '{print $NF}'); for i in 1 2 3 4 5 6 7 8; do curl -sSf -m 60 "$L" -o "$2/.t$1.tar" 2>/dev/null && break; sleep 3; done; [ -f "$2/.t$1.tar" ] || { echo "nothing at $1 yet"; exit 1; }; tar xf "$2/.t$1.tar" -C "$2" && tar tf "$2/.t$1.tar" | wc -l; rm -f "$2/.t$1.tar"

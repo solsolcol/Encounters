@@ -43,7 +43,7 @@ edit('src/main.js',[
    ITS OWN BOX, not the ball round it, against the picture's cone. A body: every bone of it, with `encReach` metres of skin round each (0.5 unless the skin says; -1: never asked). And THROUGH WHICH OPENINGS it is seen: a chapter that knows its walls lays `encPart` on a group before each drawing (its scene.onBeforeRender, for that
    drawing's own lens, a mirror's too): null, as ever; 0, through none; or the cones `ctx.seeThrough(lens, corners)` gives, one for each window or open door the lens can see it through.
    NEVER ASKED, and so always drawn: what says it must not be left out (frustumCulled off, a body apart), what draws or asks something of its own as it is drawn (its own onBeforeRender), what moves its own points in a shader of its own or on the page. Only in a frame of a film or of play: everything drawn under a curtain, to be made ready,
-   is drawn whole. A group given 0 holds no light. What is left out shows not one point: the chapter that declares it proves it (tools/gpu/unseen.mjs PROVE=1, then hsame.mjs whole). `?opt=onlySeen:0` sends everything. Absent, nothing is asked. `seeFor` is a pure function the fixture proves */
+   is drawn whole. A group given 0 holds no light. What is left out shows not one point: the chapter that declares it proves it (tools/gpu/unseen.mjs with PROVE=2, whole, both screens). `?opt=onlySeen:0` sends everything. Absent, nothing is asked. `seeFor` is a pure function the fixture proves */
 let seeing = false;
 function seeFor(ch) { return !!(ch && ch.render && ch.render.onlySeen === true); }
 function restFrame() { resting = OPT.restHidden"""),
@@ -63,10 +63,10 @@ const see = (() => {
   const boxOf = (o) => {
     const g = o.geometry, m = o.matrixWorld.elements; let q = o.__see;
     if (q !== undefined && q.g === g && q.m[12] === m[12] && q.m[13] === m[13] && q.m[14] === m[14] && q.m[0] === m[0] && q.m[1] === m[1] && q.m[2] === m[2] && q.m[4] === m[4] && q.m[5] === m[5] && q.m[6] === m[6] && q.m[8] === m[8] && q.m[9] === m[9] && q.m[10] === m[10] && q.v === moved(g)) return q;
-    if (q === undefined) q = o.__see = { g: null, m: new Float64Array(16), v: -1, box: false, none: false, x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0 };
-    const again = q.g === g && q.v !== moved(g); q.g = g; q.v = moved(g); q.m.set(m);
+    if (q === undefined) q = o.__see = { g: null, m: new Float64Array(16), v: -1, anew: false, box: false, none: false, x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0 };
+    if (q.g !== g) q.anew = false; else if (q.v !== moved(g)) q.anew = true; q.g = g; q.v = moved(g); q.m.set(m);
     const ball = o.isInstancedMesh || o.isBatchedMesh ? o.boundingSphere : (g.boundingSphere === null && g.attributes.position !== undefined ? (g.computeBoundingSphere(), g.boundingSphere) : g.boundingSphere);
-    if (again || !ball || !(ball.radius >= 0) || !Number.isFinite(ball.radius)) { q.none = true; return q; } q.none = false;      // (points laid anew on the page: nobody can say)
+    if (q.anew || !ball || !(ball.radius >= 0) || !Number.isFinite(ball.radius)) { q.none = true; return q; } q.none = false;      // (points laid anew on the page, once: nobody can say, then or later)
     let plain = !(o.isInstancedMesh || o.isBatchedMesh) && !o.morphTargetInfluences && g.attributes.position !== undefined; for (const t of Array.isArray(o.material) ? o.material : [o.material]) if (!t || t.isShaderMaterial) plain = false;
     if (plain) { if (g.boundingBox === null) g.computeBoundingBox(); const b = g.boundingBox, hx = (b.max.x - b.min.x) / 2, hy = (b.max.y - b.min.y) / 2, hz = (b.max.z - b.min.z) / 2, x = b.min.x + hx, y = b.min.y + hy, z = b.min.z + hz, w = Math.sqrt(hx * hx + hy * hy + hz * hz);
       plain = Number.isFinite(w) && ball.radius <= w * 1.0005 + 1e-5 && Math.abs(ball.center.x - x) + Math.abs(ball.center.y - y) + Math.abs(ball.center.z - z) <= w * 0.002 + 1e-4;

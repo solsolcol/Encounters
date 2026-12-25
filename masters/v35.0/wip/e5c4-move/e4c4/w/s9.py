@@ -17,3 +17,12 @@ rep(U, "          lookNow(P, t < E.rise ? AMMA_FACE : HER_HEAD(), 1, 0.9); });",
 rep(U, "const h = HER_HEAD(); lookNow(P, c > CL.z1 - 1 ? headOf(cast.ravi, [RAVI_C.x, 1.6, RAVI_C.z]) : [h[0], h[1] - 0.25, h[2]], 0.8, 0.8); });",
 "const h = HER_HEAD(), k = smo(c01((c - CL.z1 + 1.4) / 1.2)); lookNow(P, lp3([h[0], h[1] - 0.25, h[2]], headOf(cast.ravi, [RAVI_C.x, 1.6, RAVI_C.z]), k), 0.8, 0.8); });")
 rep(U, "RAVI_IN = { x: 1.55, z: 1.22 };", "RAVI_IN = { x: AT.ravi.x, z: AT.ravi.z };      // (v35.0: by the fan, where play has him; it was between the sofa and the low table, with no room there for a man's legs)")
+
+# (cut 12) the two who kneel by her look up with her as she rises: their eyes had stayed on the empty chair and were on her face in one picture, 3.6 s later
+rep(U, "{ const k = smo(c01((t - E.kneel) / 0.7)); lookNow(P, lp3(CR_EYE, AMMA_FACE, k), 1, 0.8 + 0.1 * k); } } });", "{ const k = smo(c01((t - E.kneel) / 0.7)); lookNow(P, lp3(CR_EYE, herFace(t, E.rise), k), 1, 0.8 + 0.1 * k); } } });      // (v35.0: and he looks up with her as she rises: his eyes had stayed on the empty chair, and were on her face in one picture)")
+rep(U, """4.2, 0.2)) });
+            lookNow(P, AMMA_FACE, 1, 0.9); } });""", """4.2, 0.2)) });
+            lookNow(P, herFace(t, E.rise), 1, 0.9); } });""")
+rep(U, """4.2, 0.2)) });
+          lookNow(P, AMMA_FACE, 1, 0.9); });""", """4.2, 0.2)) });
+          lookNow(P, herFace(t, E.rise), 1, 0.9); });""")

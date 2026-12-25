@@ -147,3 +147,8 @@
 - 06:27 TAXI is in build 241 (HEAD 9ef72bb8, chapter 8dfcc91c9fda), BEHIND lies on it. Z8 4 ok. TAXI2 = taxi4.py over the tip: step Y1
 - 06:36 machine clock: MAIN: BEHIND SIX OF SIX (into build 242; the first taxi is live in 241). AFTER THE TAXI'S MEND, one idea, one judge: while he speaks the first languages the GLASS must show him at least once, near, lit; and he moves a little as he speaks (a nod on the word); his head from behind has a rim of light (H-LIGHT's rule for hair); the last picture of the lens drawing back: his toes cut, his face tiny (A 124, D 129). (The judge saw only the pictures from behind: LOOK FIRST at what the shots between them show: inGl, prof6, sees 'himself')
 - e4c3 walks read: both added close pictures taken; a desktop's first sight of Pho (42-47 s): heads at the right edge come in with the hand: mend (hand less there)
+- 06:50 taxi4.py: pictures seen (pk6/y1d, y1p): right but for: a desktop's first view (his glasses at the edge, blank wall behind: focus on the garland, a little to the left), garland whole beside the driver, lamps x0.32. Film again, pairs with X7's rows out of judge-T2
+- 06:55 steps/Y3.diff = the taxi's fourth form over the tip, checks asked
+- 07:00 e4c3 pictures: go43.sh on 59cdb0b7 (recany, base/mine x phone/desk -> /root/da/cam/e4c3/f). Taxi's last film: goY3 -> v12 (r151)
+- 07:10 Y4 = Y3 with the phone's first view 2.5 degrees to the left (his knee out of the corner); checks asked; judge-U (4 pairs, taxi live beside fourth form) made, its 01-phone to be made again with Y4
+- 07:18 being filmed: x10 (tp, td: endA 31-104 = the whole scene before the glass, live look; open 34.6-36.2 for judge-U 01) -> v13 (r152); e4c3 mine (go43b.sh)

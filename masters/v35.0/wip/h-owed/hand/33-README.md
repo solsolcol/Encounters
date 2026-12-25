@@ -5,4 +5,5 @@ WHAT A PLAYER SEES CHANGE: only as he presses Continue. Until now the black card
 FOR THE COMMIT
 Chapters: ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4 (one line each: play begins under Continue's card), e5c2 (its trains heard after a Continue)
 Unstepped: ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4 (a declaration; no film's code is touched)
+A planted throw of 60 cm is found (PLANT=1, both chapters tried). Data, names, clashes, the stylesheet, --same: clean over the tip.
 PROOF (25060052-HOWEDparcel, 16 of 16 green): 150 saves of all 24, each on a phone and a desktop: nothing jumps from one frame to the next while the black thins; the five played whole by taps and continued from every save their plays write; resume, state, restart, menu; the fixture (playUnderAbsent, playUnder).

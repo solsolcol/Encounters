@@ -1,8 +1,8 @@
 {
  "chapter": "e5c3",
  "asset": "e5c3.aaaa3b97e2.js",
- "sha1": "e2a455d7514c3dbecc62e00f24cc65633f673a49",
- "at": "2026-12-25T06:36:54.164Z",
+ "sha1": "97a6cc57c19d9f14c7cce49ab6ca698f45ca2c07",
+ "at": "2026-12-25T06:43:55.335Z",
  "films": {
   "open": {
    "secs": 35,
@@ -55,10 +55,46 @@
      "state": "known",
      "kind": "skin",
      "who": "desmond",
-     "t0": 2.8,
-     "t1": 9.8,
-     "n": 71,
-     "worst": 31,
+     "t0": 2.7,
+     "t1": 3.4,
+     "n": 8,
+     "worst": 8,
+     "note": "points of the body inside the solid at x 0.9, z -55.9",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "desmond",
+     "t0": 3.9,
+     "t1": 5.4,
+     "n": 16,
+     "worst": 11,
+     "note": "points of the body inside the solid at x 0.9, z -55.9",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "desmond",
+     "t0": 6.1,
+     "t1": 7.9,
+     "n": 19,
+     "worst": 19,
+     "note": "points of the body inside the solid at x 0.9, z -55.9",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "desmond",
+     "t0": 8.5,
+     "t1": 9.7,
+     "n": 13,
+     "worst": 12,
      "note": "points of the body inside the solid at x 0.9, z -55.9",
      "seen": 0,
      "take": "Idle_3"
@@ -68,11 +104,23 @@
      "kind": "skin",
      "who": "desmond",
      "t0": 12.7,
-     "t1": 16.7,
-     "n": 41,
-     "worst": 31,
+     "t1": 15.4,
+     "n": 25,
+     "worst": 11,
      "note": "points of the body inside the solid at x 0.9, z -55.9",
-     "seen": 32,
+     "seen": 17,
+     "take": "Idle_3"
+    },
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "desmond",
+     "t0": 16,
+     "t1": 16.7,
+     "n": 8,
+     "worst": 19,
+     "note": "points of the body inside the solid at x 0.9, z -55.9",
+     "seen": 8,
      "take": "Idle_3"
     }
    ]
@@ -92,21 +140,9 @@
      "t0": 17.5,
      "t1": 22.6,
      "n": 52,
-     "worst": 36,
+     "worst": 29,
      "note": "points of the body inside the solid at x -3.8, z 56.0",
      "seen": 52,
-     "take": "Idle_3"
-    },
-    {
-     "state": "known",
-     "kind": "skin",
-     "who": "desmond",
-     "t0": 23.1,
-     "t1": 23.2,
-     "n": 2,
-     "worst": 3,
-     "note": "points of the body inside the solid at x 203.4, z -5.3",
-     "seen": 2,
      "take": "Idle_3"
     }
    ]
@@ -431,7 +467,7 @@
   }
  },
  "new": 0,
- "known": 30,
+ "known": 33,
  "meant": 0,
  "dnf": 0,
  "errors": 0

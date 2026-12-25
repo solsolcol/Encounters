@@ -1,0 +1,1907 @@
+{
+ "altarshelf": {
+  "credits": 40,
+  "expires_at": 1795498252677,
+  "image": "masters/v28.0/props/refs/altarshelf-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 64773272
+  }
+ },
+ "bagopen": {
+  "credits": 40,
+  "expires_at": 1795498046467,
+  "image": "masters/v28.0/props/refs/bagopen-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 63568872
+  }
+ },
+ "bagtied": {
+  "credits": 40,
+  "expires_at": 1795497781724,
+  "image": "masters/v28.0/props/refs/bagtied-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 62826856
+  }
+ },
+ "ceilfan": {
+  "credits": 40,
+  "expires_at": 1795498178140,
+  "image": "masters/v28.0/props/refs/ceilfan-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 48341364
+  }
+ },
+ "clothtable": {
+  "credits": 40,
+  "expires_at": 1795497949628,
+  "image": "masters/v28.0/props/refs/clothtable-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 29194684
+  }
+ },
+ "collector": {
+  "credits": 40,
+  "expires_at": 1795497832302,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/collector-a-2k.png",
+  "image_to_3d": "<id>",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.77,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 60407052,
+   "walk": 60559968
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 56828976,
+   "pre": 8123508
+  }
+ },
+ "curtain": {
+  "credits": 40,
+  "expires_at": 1795498175675,
+  "image": "masters/v28.0/props/refs/curtain-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 57310564
+  }
+ },
+ "cushion": {
+  "credits": 40,
+  "expires_at": 1795498220242,
+  "image": "masters/v28.0/props/refs/cushion-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "6000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 56328144
+  }
+ },
+ "dinchair": {
+  "credits": 40,
+  "expires_at": 1795498120079,
+  "image": "masters/v28.0/props/refs/dinchair-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 60653568
+  }
+ },
+ "dintable": {
+  "credits": 40,
+  "expires_at": 1795498211676,
+  "image": "masters/v28.0/props/refs/dintable-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 67847008
+  }
+ },
+ "duffel": {
+  "credits": 40,
+  "expires_at": 1795498210984,
+  "image": "masters/v28.0/props/refs/duffel-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 79289244
+  }
+ },
+ "floorlamp": {
+  "credits": 40,
+  "expires_at": 1795498079455,
+  "image": "masters/v28.0/props/refs/floorlamp-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 48735308
+  }
+ },
+ "frame": {
+  "credits": 40,
+  "expires_at": 1795498154816,
+  "image": "masters/v28.0/props/refs/frame-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "6000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 49483868
+  }
+ },
+ "frontdoor": {
+  "credits": 40,
+  "expires_at": 1795498080949,
+  "image": "masters/v28.0/props/refs/frontdoor-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "8000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 62777444
+  }
+ },
+ "gardenlamp": {
+  "credits": 40,
+  "expires_at": 1795792030853,
+  "image": "masters/v28.0/props/refs/gardenlamp-a-1024.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "2500": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 30506848
+  }
+ },
+ "gate": {
+  "credits": 40,
+  "expires_at": 1795497748166,
+  "image": "masters/v28.0/props/refs/gate-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 74846828
+  }
+ },
+ "gatepost": {
+  "credits": 40,
+  "expires_at": 1795497899975,
+  "image": "masters/v28.0/props/refs/gatepost-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 58961496
+  }
+ },
+ "grating": {
+  "credits": 40,
+  "expires_at": 1795497757733,
+  "image": "masters/v28.0/props/refs/grating-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 80793428
+  }
+ },
+ "hunphayon": {
+  "credits": 40,
+  "expires_at": 1795502428437,
+  "image": "masters/v28.0/props/refs/hunphayon-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 53604604
+  }
+ },
+ "jun": {
+  "credits": 40,
+  "expires_at": 1795497893291,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/jun-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>",
+   "8000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 33257956,
+   "walk": 33499540
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 29867764,
+   "pre": 7105664
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     243,
+     47,
+     56,
+     314
+    ],
+    "credits": 12,
+    "size": 36019176,
+    "task": "<id>"
+   }
+  }
+ },
+ "koh": {
+  "credits": 40,
+  "expires_at": 1795497869837,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/koh-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>",
+   "8000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.68,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 61436248,
+   "walk": 61677716
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 57616492,
+   "pre": 9566388
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     243,
+     47,
+     56,
+     313
+    ],
+    "credits": 12,
+    "size": 64979392,
+    "task": "<id>"
+   }
+  }
+ },
+ "liftpanel": {
+  "credits": 40,
+  "expires_at": 1795498105114,
+  "image": "masters/v28.0/props/refs/liftpanel-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 77138268
+  }
+ },
+ "lowtable": {
+  "credits": 40,
+  "expires_at": 1795497951672,
+  "image": "masters/v28.0/props/refs/lowtable-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71135200
+  }
+ },
+ "naga": {
+  "credits": 40,
+  "expires_at": 1795498221616,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/naga-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "60000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 83541016
+  }
+ },
+ "nagastaff": {
+  "credits": 40,
+  "expires_at": 1795468846080,
+  "image": "masters/v28.0/props/refs/nagastaff-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68103532
+  }
+ },
+ "oldchair": {
+  "credits": 40,
+  "expires_at": 1795497937065,
+  "image": "masters/v28.0/props/refs/oldchair-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 70660192
+  }
+ },
+ "padcase": {
+  "credits": 40,
+  "expires_at": 1795497942601,
+  "image": "masters/v28.0/props/refs/padcase-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 79752616
+  }
+ },
+ "pendant": {
+  "credits": 40,
+  "expires_at": 1795498193468,
+  "image": "masters/v28.0/props/refs/pendant-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "8000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 43437228
+  }
+ },
+ "planter": {
+  "credits": 40,
+  "expires_at": 1795498172771,
+  "image": "masters/v28.0/props/refs/planter-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 97730048
+  }
+ },
+ "planter2": {
+  "credits": 40,
+  "expires_at": 1795498340064,
+  "image": "masters/v28.0/props/refs/planter2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 99723424
+  }
+ },
+ "playground": {
+  "credits": 40,
+  "expires_at": 1795791530528,
+  "image": "masters/v28.0/props/refs/playground-b-1024.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "50000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 120000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 52052096
+  }
+ },
+ "praicome": {
+  "credits": 40,
+  "expires_at": 1795497862016,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/praicome-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 33310728,
+   "walk": 33291372
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 26985156,
+   "pre": 5956980
+  },
+  "takes": {
+   "acts": {
+    "actions": [
+     178,
+     179,
+     172,
+     123
+    ],
+    "credits": 12,
+    "size": 32840856,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     243
+    ],
+    "credits": 3,
+    "size": 33528436,
+    "task": "<id>"
+   }
+  }
+ },
+ "praiheavy": {
+  "credits": 40,
+  "expires_at": 1795497882746,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/praiheavy-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.9,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 30560268,
+   "walk": 30540588
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 24524200,
+   "pre": 4385984
+  },
+  "takes": {
+   "acts": {
+    "actions": [
+     178,
+     179,
+     172,
+     123
+    ],
+    "credits": 12,
+    "size": 31249356,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     243
+    ],
+    "credits": 3,
+    "size": 30777652,
+    "task": "<id>"
+   }
+  }
+ },
+ "praihide": {
+  "credits": 40,
+  "expires_at": 1795497853020,
+  "image": "/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e4c5/cast/refs/praihide-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.42,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 33688340,
+   "walk": 33668864
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 27353500,
+   "pre": 6234228
+  },
+  "takes": {
+   "acts": {
+    "actions": [
+     178,
+     179,
+     172,
+     123
+    ],
+    "credits": 12,
+    "size": 33442016,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     243
+    ],
+    "credits": 3,
+    "size": 33905936,
+    "task": "<id>"
+   }
+  }
+ },
+ "rail": {
+  "credits": 40,
+  "expires_at": 1795498136533,
+  "image": "masters/v28.0/props/refs/rail-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 55683000
+  }
+ },
+ "rakyom": {
+  "credits": 40,
+  "expires_at": 1795502456524,
+  "image": "masters/v28.0/props/refs/rakyom-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 51747852
+  }
+ },
+ "shoecab": {
+  "credits": 40,
+  "expires_at": 1795497920006,
+  "image": "masters/v28.0/props/refs/shoecab-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 69824984
+  }
+ },
+ "shrub": {
+  "hunyuan3d": {
+   "credits": 15,
+   "face_count": 40000,
+   "file": "original-shrub.glb (40,000 triangles, one 4096 PNG sheet)",
+   "image": "masters/v28.0/props/refs/shrub-c-1024.jpg",
+   "job": "<id>",
+   "model": "hunyuan3d_v3_image_to_3d (Higgsfield)"
+  },
+  "image": "masters/v28.0/props/refs/shrub-c-1024.jpg",
+  "image_to_3d": null,
+  "meshy_refused": {
+   "image_to_3d": "<id>",
+   "why": "image_too_complex (and invalid_input on six earlier pictures): Meshy would not make the ixora"
+  },
+  "remesh": {
+   "3000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "sideboard": {
+  "credits": 40,
+  "expires_at": 1795498186796,
+  "image": "masters/v28.0/props/refs/sideboard-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 67502600
+  }
+ },
+ "slippers": {
+  "credits": 40,
+  "expires_at": 1795498245406,
+  "image": "masters/v28.0/props/refs/slippers-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "8000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71662048
+  }
+ },
+ "sofa": {
+  "credits": 40,
+  "expires_at": 1795497935348,
+  "image": "masters/v28.0/props/refs/sofa-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 47866864
+  }
+ },
+ "staffcloth": {
+  "credits": 40,
+  "expires_at": 1795498141490,
+  "image": "masters/v28.0/props/refs/staffcloth-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 56968900
+  }
+ },
+ "staffwrap": {
+  "credits": 40,
+  "expires_at": 1795497815693,
+  "image": "masters/v28.0/props/refs/staffwrap-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 46064552
+  }
+ },
+ "tablelamp": {
+  "credits": 40,
+  "expires_at": 1795498149925,
+  "image": "masters/v28.0/props/refs/tablelamp-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 60182784
+  }
+ },
+ "threadreel": {
+  "credits": 40,
+  "expires_at": 1795498076738,
+  "image": "masters/v28.0/props/refs/threadreel-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 75782124
+  }
+ },
+ "tvconsole": {
+  "credits": 40,
+  "expires_at": 1795498111833,
+  "image": "masters/v28.0/props/refs/tvconsole-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "16000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 50554292
+  }
+ },
+ "walklight": {
+  "credits": 40,
+  "expires_at": 1795498321269,
+  "image": "masters/v28.0/props/refs/walklight-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "4000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 62578772
+  }
+ },
+ "wallclock": {
+  "credits": 40,
+  "expires_at": 1795498173279,
+  "image": "masters/v28.0/props/refs/wallclock-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "8000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 70277588
+  }
+ },
+ "walllamp": {
+  "credits": 40,
+  "expires_at": 1795498181383,
+  "image": "masters/v28.0/props/refs/walllamp-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "8000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 64724664
+  }
+ },
+ "wuathanu": {
+  "credits": 40,
+  "expires_at": 1795502444298,
+  "image": "masters/v28.0/props/refs/wuathanu-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 66874780
+  }
+ },
+ "zavier": {
+  "credits": 40,
+  "expires_at": 1795468859685,
+  "image": "masters/v28.0/ref/zavier-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.74,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 82608944,
+   "walk": 82850596
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 78282680,
+   "pre": 10938280
+  },
+  "takes": {
+   "acts": {
+    "actions": [
+     132,
+     133,
+     135,
+     336,
+     338
+    ],
+    "credits": 15,
+    "size": 86480876,
+    "task": "<id>"
+   },
+   "acts2": {
+    "actions": [
+     2,
+     260,
+     220
+    ],
+    "credits": 9,
+    "size": 85909948,
+    "task": "<id>"
+   },
+   "idle": {
+    "actions": [
+     243
+    ],
+    "credits": 3,
+    "size": 84038452,
+    "task": "<id>"
+   }
+  }
+ },
+ "zavier2": {
+  "credits": 40,
+  "expires_at": 1795473470445,
+  "image": "masters/v28.0/ref/zavier-a2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.74,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 80910552,
+   "walk": 81151544
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 76301460,
+   "pre": 12372376
+  }
+ },
+ "zavier3": {
+  "credits": 40,
+  "expires_at": 1795474505162,
+  "image": "masters/v28.0/ref/zavier-a2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.74,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 72111100,
+   "walk": 72213944
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 67773156,
+   "pre": 11237988
+  }
+ },
+ "zavier3b": {
+  "image": "masters/v28.0/ref/zavier-a2-2k.png",
+  "image_to_3d": "<id>",
+  "note": "the third body rigged a second time: its first rig came back with no finger bones (32 joints for 66)",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.74,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 72111184,
+   "walk": 72214124
+  }
+ },
+ "zavier4": {
+  "credits": 40,
+  "expires_at": 1795475332777,
+  "image": "masters/v28.0/ref/zavier-a2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.74,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 83311132,
+   "walk": 83552200
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 79352556,
+   "pre": 9831780
+  }
+ }
+}
