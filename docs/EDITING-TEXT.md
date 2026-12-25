@@ -11,7 +11,10 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (24 Dec 2026): Master Z's Encounters — GAME TEXT v196 (edit here)**, id
+**THE CURRENT SHEET (25 Dec 2026): Master Z's Encounters — GAME TEXT v197 (edit here)**, id
+`1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI`
+(<https://docs.google.com/spreadsheets/d/1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI/edit>; v196 with three voice rows changed, nothing added or gone: `voice.c1ten`'s
+length, `voice.ch55b7`'s and `voice.ch55c4`'s words as they are heard; every changed row and each tab's end read back). The one before it, v196, id
 `1wPQIr_io5bYPnoOuM_yz4d_jvwrK8aipsWWLsrsEvEQ`
 (<https://docs.google.com/spreadsheets/d/1wPQIr_io5bYPnoOuM_yz4d_jvwrK8aipsWWLsrsEvEQ/edit>; v195 with build 173's six credit lines, UI TEXT 6 added; nothing changed or gone). The one before it, v195, id
 `1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ`

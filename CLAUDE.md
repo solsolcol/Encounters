@@ -1883,16 +1883,16 @@ never the chapter file. Each has a tracker, read first, and a plan whose section
 
 THE FINALE NOW: the night played as a horror drama (choices with a moth, quick moments, DON'T MOVE, ANSWER IT, glimpses); its people lit by the place they stand in, acted by a real performer's
 recorded face and body on every line, walking evenly, shot with an operator's hand; the bridge into Season 2 after the season's last card.
-   LIVE NOW: build 250, deploy `6b2eaac6e297ac851dd14dbc`, 896 files identical; snapshot /home/user/e55-s250a; chapter sha1 5d21c54ec7ce; from a9404c6c (25 Dec 2026, 17:42 UTC).
+   LIVE NOW: build 251, deploy `6b2eae4eb6f46d87e412cd47`, 896 files identical; snapshot /home/user/e55-s251a; chapter sha1 2cd65d2d3a94; from b39a7816 (25 Dec 2026, 17:57 UTC). THE FINALE IS CLOSED (his R267): every ask on it live, the last exam passed on a phone and a computer.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
    HIS ASKS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there: tools/rec.py).
 
 ### Docs every session uses
 
 - **docs/WORKFLOW.md**: how all work runs (the first section above is its law). docs/SEAMS.md: every declaration a chapter may make. docs/v34-notes/: what the agents of 24 Dec 2026 wrote as they worked.
-- **THE SHEET IS v196, PUBLISHED 24 Dec 2026** (`masters/v34.0/masterz-text-v196.xlsx`: build 173's six credit lines, `credits.ict` to `credits.beatLink`; nothing changed or gone; the new rows and each tab's end read
+- **THE SHEET IS v197, PUBLISHED 25 Dec 2026** (`masters/v35.0/masterz-text-v197.xlsx`: three voice rows changed, `voice.c1ten`, `voice.ch55b7`, `voice.ch55c4`; nothing added or gone; the changed rows and each tab's end read
   back). The link to give Chad:
-  https://docs.google.com/spreadsheets/d/1wPQIr_io5bYPnoOuM_yz4d_jvwrK8aipsWWLsrsEvEQ/edit
+  https://docs.google.com/spreadsheets/d/1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI/edit
   Every earlier version, its link and what it changed: docs/HISTORY.md, "The sheet, version by version" (v195 to v177 moved there 24 Dec 2026).
   The base64 ceiling is gone: the Drive connector's `create_file` takes a FILE REFERENCE (`sha256:<hex>:<path>`, filled in
   on his approval), so a workbook goes up whole at any size; read it back tab by tab with the Sheets connector's
