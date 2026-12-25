@@ -1,0 +1,27 @@
+{
+ "id": "25021341-DESKBTWINS2",
+ "by": "DESK-B-TWINS2",
+ "commit": "e5c47f4703bd5aefcda87acc2e1aa9b34e8323da",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "tables words",
+   "run": "node chaptertest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "tables parts",
+   "run": "python3 -I tools/assemble.py --same",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "tables twins",
+   "run": "for k in e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4 e5c5; do node tools/twins.mjs $k; done",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25021341-DESKBTWINS2.patch"
+}
