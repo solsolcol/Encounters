@@ -4,8 +4,8 @@ const SIT = /sit|seat|kneel|squat|crouch|wai\b|pray|prostrat|seiza/i, WALK = /wa
 const KIND = new Map(); export const kindOf = (n) => { let k = KIND.get(n); if (k === undefined) KIND.set(n, k = DOWN.test(n) ? 'down' : SIT.test(n) ? 'sit' : WALK.test(n) ? 'walk' : 'stand'); return k; };
 /* a bone's plain name: 'mixamorigLeftUpLeg_056', 'mixamorig9:LeftUpLeg', 'LeftUpLeg' are one */
 export const plain = (n) => String(n).replace(/^mixamorig\d*[:_]?/i, '').replace(/_\d+$/, '').toLowerCase();
-export function adopt(THREE, X, P) {
-  const group = P.isObject3D ? P : P.group; if (!group || P.ready === false) return false; let main = null; const bones = [], by = new Map();
+export function adopt(THREE, X, P, own) {
+  const group = own || (P.isObject3D ? P : P.group); if (!group || P.ready === false) return false; let main = null; const bones = [], by = new Map();
   group.traverse(o => { if (o.isSkinnedMesh && o.skeleton && (!main || o.skeleton.bones.length > main.skeleton.bones.length)) main = o; }); if (!main) return false;
   for (const b of main.skeleton.bones) if (b && b.isBone && !bones.includes(b)) { bones.push(b); const n = plain(b.name); if (!by.has(n)) by.set(n, b); }
   const b = (n) => by.get(n.toLowerCase()) || null, hips = b('Hips') || b('Pelvis'), head = P.head && P.head.isBone ? P.head : b('Head'); if (!hips || !head) return false;
@@ -13,8 +13,8 @@ export function adopt(THREE, X, P) {
   const spine = []; for (let q = head.parent && head.parent.parent; q && q !== hips; q = q.parent) if (q.isBone) spine.unshift(q);
   const leg = ['Left', 'Right'].map((s, i) => { const up = b(s + 'UpLeg'), fore = b(s + 'Leg'), foot = b(s + 'Foot'), toe = b(s + 'ToeBase'); return up && fore && foot ? { i, up, fore, foot, toe, tip: (toe || foot.children[0] || { position: new THREE.Vector3(0, 1, 0) }).position.clone().normalize() } : null; });
   const arm = ['Left', 'Right'].map((s, i) => { const col = b(s + 'Shoulder'), up = b(s + 'Arm'), fore = b(s + 'ForeArm'), hand = b(s + 'Hand'); return up && fore && hand ? { i, sg: i ? -1 : 1, col, up, fore, hand, thigh: b(s + 'UpLeg'), knee: b(s + 'Leg') } : null; });
-  const mixer = P.mixer && typeof P.mixer.update === 'function' ? P.mixer : null;
-  const L = leg.every(Boolean) ? leg : null, A = arm.every(Boolean) ? arm : null; Object.assign(X, { P, group, bones, head, hips, over, spine: spine.slice(-3), leg: L, arm: A, ends: [hips, head, ...(L || []).map(l => l.foot), ...(A || []).map(q => q.hand)], main, mixer, b,
+  const mixer = P.mixer && typeof P.mixer.update === 'function' ? P.mixer : null, root = mixer && mixer.getRoot ? mixer.getRoot() : null, ups = []; if (root && root.isObject3D && root !== group) for (let o = root.parent; o && o !== group; o = o.parent) ups.unshift(o);      // (what stands between the group given and the body the takes play on: usually nothing)
+  const L = leg.every(Boolean) ? leg : null, A = arm.every(Boolean) ? arm : null; Object.assign(X, { P, group, bones, head, hips, over, spine: spine.slice(-3), leg: L, arm: A, ends: [hips, head, ...(L || []).map(l => l.foot), ...(A || []).map(q => q.hand)], main, mixer, ups, b,
     /* the finale's own words, for what was lifted from it */
     bone: Object.fromEntries(bones.map((q, i) => [i + ':' + q.name, q])), eb: null });
   return true;
