@@ -372,8 +372,18 @@ def back(t):
     for n, c in re.findall(r'^(\d+) ([0-9a-f]{8})', t, re.M):
         id_ = f'build-{n}'; f = F / 'asks' / id_ / 'ask.json'
         if not f.exists() or not (a := json.loads(f.read_text()))['commit'].startswith(c) or (F / 'out' / id_ / 'GIVEN_BACK').exists(): continue
-        look(); k = sum('job' in w and 'bash' not in w[0] and w[w.index('job') + 1:][:1] == [id_] for w in words_()); drop(id_)
-        (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work are ending themselves')
+        k = at_work(id_); drop(id_); (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); t = time.time()
+        while at_work(id_) and time.time() - t < 20: time.sleep(.5)
+        say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work ended themselves in {time.time() - t:.0f} s')
+def at_work(id_):
+    """how many jobs of this ask are at work"""
+    n = 0
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try: w = open(f'/proc/{p}/cmdline').read().split('\0')
+            except OSError: continue
+            n += 'job' in w and 'bash' not in w[0] and any(x.endswith('card.py') for x in w) and w[w.index('job') + 1:][:1] == [id_]
+    return n
 def feed():
     p = F / 'feed.pid'
     if p.exists() and pathlib.Path('/proc/' + p.read_text().strip()).exists() and p.read_text().strip() != str(os.getpid()): sys.exit('one stands by already')
@@ -385,11 +395,10 @@ def feed():
                 for id_ in fetch(h, 'tools/farm/' + CARD): queue(id_)
                 b = re.search(r'^BUILD = "(\d+)"', sh(f'git show {h}:build.py', F / 'repo').stdout, re.M); b = b[1] if b else ''
                 if b and last_b and b != last_b and (CARD == 'card' or re.search('parted|alone', sh(f'git show {h}:tools/farm/card/on', F / 'repo').stdout)): suite(h, b)
-                last_b = b or last_b; no = F / 'out' / f'build-{b}' / 'NOT_RUN'
-                if b and no.exists() and sh(f'git diff --quiet {json.loads((F / "asks" / f"build-{b}" / "ask.json").read_text())["commit"]} {h} -- . ":!tools/farm" ":!docs"', F / 'repo').returncode == 1:      # (a build whose first push could not be built is made again under the same number: it is this one that has to be told. 242, 25 Dec 2026)
-                    say(f'build {b} was not built as first pushed: asked again as it is now'); [shutil.rmtree(F / x / f'build-{b}', ignore_errors=True) for x in ('asks', 'out', 'w')]; [p.unlink(missing_ok=True) for p in JOBS.glob(f'*_build-{b}_*')]; suite(h, b)
+                back(sh(f'git show {h}:tools/gpu/refused.txt', F / 'repo').stdout); last_b = b or last_b; no = F / 'out' / f'build-{b}'
+                if b and ((no / 'NOT_RUN').exists() or (no / 'GIVEN_BACK').exists()) and sh(f'git diff --quiet {json.loads((F / "asks" / f"build-{b}" / "ask.json").read_text())["commit"]} {h} -- . ":!tools/farm" ":!docs"', F / 'repo').returncode == 1:      # (a build whose first push could not be built, or was refused, is made again under the same number: it is this one that has to be told. 242, 25 Dec 2026)
+                    say(f'build {b} is made again under its number: its suite is asked again'); [shutil.rmtree(F / x / f'build-{b}', ignore_errors=True) for x in ('asks', 'out', 'w')]; [p.unlink(missing_ok=True) for p in JOBS.glob(f'*_build-{b}_*')]; suite(h, b)
                 for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
-                back(sh(f'git show {h}:tools/gpu/refused.txt', F / 'repo').stdout)
                 last = h
             except Exception as e: say('the push could not be read:', e)
         time.sleep(3)
