@@ -657,7 +657,7 @@ K.renderSeam = await p.evaluate(() => {
    moved, its direction worked out from its own triangles */
 /* FACES-PROOF */
 { const facesProof = await p.evaluate(async () => {
-    const E = window.__enc, F = E.stage.faces, T = E.stage.three, R = { absent: {}, clock: {}, drawn: {}, light: {} };
+    const E = window.__enc, F = E.stage.faces, T = E.stage.three, R = { absent: {}, clock: {}, drawn: {}, light: {} }; window.__fxKit = { F, T };      // (kept for the film's focus, far below, where the world is another chapter's: focusFace)
     R.absent.given = !!F && ['face', 'ready', 'person', 'load', 'fxLay', 'fxHook', 'fxSet', 'hdOf'].every(k => typeof F[k] === 'function');
     R.absent.asked = !performance.getEntriesByType('resource').some(r => /\/(p\w+faces|faces-)[^/]*\.json/.test(r.name));
     /* the clock */
@@ -5210,6 +5210,19 @@ K.gradeSeam = await (async () => {
   R.depthLodOn = !!dl && !dl.err && dl.a.n >= 2 && dl.a.on === dl.a.n && dl.a.off === dl.a.on;
   R.depthLodAbsent = !!dl && !dl.err && dl.b.drawn > dl.a.drawn && dl.b.n === dl.a.n && dl.b.on === dl.a.on && dl.b.off === dl.a.off;
   if (!(R.depthLodOn && R.depthLodAbsent)) console.log('depthLod', JSON.stringify(dl));
+  /* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110) STANDS IN THE FOCUS'S DEPTH WHERE THE PICTURE HAS IT: a small card before the lens, six metres under its sight at rest, that a shape of its own list lifts into the middle of the picture; the depth's own drawing is read there. Lifted, it stands
+     at its metre and a half; let down, what is behind it does; its own paint is given back each time, and no such face is counted once it is gone. (Without the mend it reads what is behind, lifted or not: every talking mouth stood shut in the depth, and the city showed sharp between the lips) */
+  const fd = await p.evaluate(async () => { const E = window.__enc, { F, T } = window.__fxKit, r = E.renderer, R0 = r.render, cam = E.camera, sc = E.scene, frs = (n) => window.__clk.frames(n); let got = null;
+    const g = new T.PlaneGeometry(0.5, 0.5, 2, 2); g.morphAttributes = { position: [new T.BufferAttribute(Float32Array.from({ length: 27 }, (_, i) => i % 3 === 1 ? 6 : 0), 3)] }; g.morphTargetsRelative = true;
+    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xffffff })); m.updateMorphTargets(); m.morphTargetDictionary = { lift: 0 }; const X = F.fxLay(T, m, { still: 1e-5, blink: ['none', 'none2'] }), own = m.material;
+    own.onBeforeCompile = (sh) => F.fxHook(sh, X, { lids: false }); own.customProgramCacheKey = () => 'focus-face'; m.morphTargetInfluences = undefined; m.frustumCulled = false;
+    m.quaternion.copy(cam.getWorldQuaternion(new T.Quaternion())); m.position.set(0, -6, -1.5).applyQuaternion(m.quaternion).add(cam.getWorldPosition(new T.Vector3())); sc.add(m);
+    r.render = function (s) { const t = this.getRenderTarget(), ov = s.overrideMaterial, x = R0.apply(this, arguments); if (t && ov && ov.isMeshDepthMaterial) { got = new Uint8Array(4); this.readRenderTargetPixels(t, t.width >> 1, t.height >> 1, 1, 1, got); } return x; };
+    const z = () => got ? cam.near * cam.far / (cam.far - (got[0] + got[1] / 256 + got[2] / 65536) / 256 * (cam.far - cam.near)) : null;
+    try { F.fxSet(X, [1]); await frs(3); const on = z(), faces = E.focus().faces, back = m.material === own; F.fxSet(X, [0]); await frs(3); const off = z(); sc.remove(m); await frs(3); return { on, off, faces, back, left: E.focus().faces }; }
+    finally { r.render = R0; sc.remove(m); g.dispose(); own.dispose(); X.dispose(); } }).catch((e) => ({ err: String((e && e.message) || e).slice(0, 400) }));
+  R.focusFace = !fd.err && Math.abs(fd.on - 1.5) < 0.03 && (fd.off > 2 || fd.off < 0) && fd.faces === 1 && fd.back === true && fd.left === 0;
+  if (!R.focusFace) console.log('focusFace', JSON.stringify(fd));
   /* (R109) THE LOOK'S PASS WITHOUT THE WRITE-OUT AND THE LOAD (main.js gradePass, `gradeLean`): the same picture with the switch on, off and on again, counted byte by byte;
      the two pictures taken with it on are what one moment's pictures differ by on their own (nothing, where the film stands still), and the one taken with it off may differ
      from the first by no more */

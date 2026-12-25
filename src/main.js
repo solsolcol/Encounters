@@ -3222,7 +3222,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' || 
    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
 const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
-                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
+                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0, skins: [] };
 const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
 function kitFocus(o, opts = {}) {
   gradeSync();
@@ -3240,7 +3240,14 @@ function kitFocus(o, opts = {}) {
 /* (24 Dec 2026, evening, the opening measured as a phone meets it: since a film lets the focus go between two shots and asks for it again at the next, its small picture was thrown away and made again eight times in the opening, 1.3 MB at a time, in the very
    frame a new shot begins. It is kept now until the chapter's look goes (gradeSync), or the page changes its size) */
 function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1; }
-function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; }
+function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; focus.skins = []; }
+/* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110, src/faces/skin.mjs) STANDS IN THE DEPTH WHERE THE PICTURE HAS IT: the one plain material laid over this drawing knows nothing of the list and drew every talking face with its mouth shut, and the city showed sharp in a strip along
+   the chin and between the lips. Such a face is given its own depth material (fxDepth) while the pass draws, and its paint again after it. No such face in the world: nothing is swapped or made. `focusSkins(true)` returns what `focusSkins(false, that)` puts back. Proven by fixturetest (focusFace) */
+function focusSkins(on, was) {
+  if (!on) { focus.skins.forEach((o, i) => { o.material = was[i]; }); return null; }
+  return focus.skins.map(o => { const m = o.material; o.material = FACES.fxDepth(THREE, o); return m; });
+}
+const focusFace = (o) => o.isMesh && !!o.userData.fx && !!o.userData.fx.U && !Array.isArray(o.material);
 function focusTick() {
   if (!focus.on) return;
   const now = performance.now(), dt = focus.last ? Math.min(0.25, (now - focus.last) / 1000) : 0; focus.last = now;
@@ -3259,10 +3266,10 @@ function focusDepthPass() {
   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
   if (!focus.hide || focus.hideN !== n) {
-    focus.hide = []; focus.hideN = n;
+    focus.hide = []; focus.skins = []; focus.hideN = n;
     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
       const ms = Array.isArray(o.material) ? o.material : [o.material];
-      if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); });
+      if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); else if (focusFace(o)) focus.skins.push(o); });
   }
   /* v33.0 · THE HUNDRED-AND-EIGHTH SEAM, a stage's `depthLod(on)` (R109, 22 Dec 2026). This pass draws the whole world a second time, and with it every body at the detail the
      picture draws it: two people close to the lens are 587,000 triangles drawn twice a frame, for a depth read at half size and used only to say how soft a pixel is. A stage
@@ -3276,11 +3283,14 @@ function focusDepthPass() {
   const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
   scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
   const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
+  let paint = null;
   try {
+    paint = focusSkins(true);
     renderer.setScissorTest(false);
     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
     renderer.render(scene, camera);
   } finally {
+    if (paint) focusSkins(false, paint);
     renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
     scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
@@ -3301,12 +3311,12 @@ function focusWarm() {
   const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
     return o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ||
       ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending)); };
-  const flips = [], culled = [], lods = [];
+  const flips = [], culled = [], lods = [], faces = []; let paint = null;
   const walk = (o, hiddenAbove) => {
     const hidden = hiddenAbove || !o.visible;
     if (o.isLight) { if (hidden && o.visible) { flips.push(o); o.visible = false; } }
     else if (o.isMesh || o.isSprite || o.isPoints || o.isLine) {
-      const want = !left(o);
+      const want = !left(o); if (want && focusFace(o)) faces.push(o);
       if (o.visible !== want) { flips.push(o); o.visible = want; }
       if (want && o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
     } else if (!o.visible) { flips.push(o); o.visible = true; }
@@ -3318,14 +3328,14 @@ function focusWarm() {
   const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
   sphereCullAll(true);
   try {
-    walk(scene, false);
+    walk(scene, false); focus.skins = faces; focus.hide = null; paint = focusSkins(true);      // (a talking face's own depth, made here too)
     scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
     renderer.setScissorTest(false); renderer.setRenderTarget(tgt);
     renderer.render(scene, camera);
     focus.warmed = (focus.warmed || 0) + 1;
   } catch { /* a warm that fails costs a hitch later, never the chapter */ }
   finally {
-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); renderer.setClearColor(cc, ca);
+    if (paint) focusSkins(false, paint); renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); renderer.setClearColor(cc, ca);
     scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
     for (const o of flips) o.visible = !o.visible;
     for (const o of culled) o.frustumCulled = true;
@@ -26661,7 +26671,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
-                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur }),   // v33.0 (seam 95)
+                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),

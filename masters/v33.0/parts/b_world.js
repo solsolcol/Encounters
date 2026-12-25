@@ -2606,7 +2606,7 @@
     const CITYGLSL = [
       'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;',
       'uniform vec4 uCityK; uniform vec4 uCityG;',
-      CITYSKY,
+      CITYSKY, midGLSL(),
       'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
       'float cityV(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(cityH(i), cityH(i + vec2(1.0, 0.0)), f.x), mix(cityH(i + vec2(0.0, 1.0)), cityH(i + vec2(1.0, 1.0)), f.x), f.y); }',
       'float cityX(float v, float a, float b, float e) { return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }',
@@ -2617,20 +2617,24 @@
       'vec3 cityShade() {',
       '  float seed = floor(vCityI.x * 4096.0 + 0.5) / 4096.0, lit = vCityI.y, kind = floor(vCityI.w + 0.5);',
       '  float d = distance(vCityW, cameraPosition);',
-      '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
+      '  float mid = uCityHaze.a * uCityG.z;',                                                                  // (the ninth floor's middle distance: b_worldv_middle.js)
+      '  if (uCityHaze.a > 0.5 && d > 168.0 && mid < 0.5) discard;',
       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
       '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk * (1.0 - 0.24 * uCityHaze.a), 2.0));',
       '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
-      '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
+      '  float up = (uCityHaze.a - mid) * smoothstep(100.0, 165.0, d); fs = max(mix(fs, min(fs, cityMid(d)), mid), up); fl *= 1.0 - up;',
       '  vec3 sky = citySky(vCityW);',
       '  float thing = step(5.5, kind);',
+      '  float farK = mid * smoothstep(108.0, 200.0, d); fs = mix(fs, 1.0, farK * 0.30 * exp(-max(vCityW.y - uCityG.x, 0.0) / 5.0));',
       '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing) * (1.0 - step(0.5, vCityJ.w));',
       '  float wg = uCityG.y;',
-      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg;',
+      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg * (1.0 + farK * (vCityN.y > 0.5 ? 1.1 : (vCityN.x > 0.5 ? 3.6 : (vCityN.x < -0.5 ? 0.7 : 2.3))) * (0.10 + 1.50 * pow(fract(vCityI.x * 57.3), 1.5)));',
       '  if (kind > 4.5 && kind < 5.5) {',
       '    vec3 sc = seed < 0.25 ? vec3(1.0, 0.16, 0.14) : (seed < 0.5 ? vec3(0.25, 0.6, 1.0) : (seed < 0.75 ? vec3(0.25, 1.0, 0.5) : vec3(1.0, 0.9, 0.7)));',
       '    float su = (abs(vCityN.x) > 0.5 ? vCityL.z : vCityL.x) / vCityS.y, sv = vCityL.y / vCityS.y;',
       '    float glyph = step(0.42, cityH(floor(vec2(su * 2.6 + seed * 40.0, sv * 3.0)))) * step(0.18, sv) * step(sv, 0.82) * step(abs(su) * vCityS.y, (abs(vCityN.x) > 0.5 ? vCityS.z : vCityS.x) * 0.5 - 0.5);',
+      '    glyph = mix(glyph, smoothstep(0.40, 0.60, cityV(vec2(su * vCityS.y * 1.5 + seed * 40.0, sv * 3.4))) * cityX(sv, 0.16, 0.84, 0.04), mid);',
+      '    glyph = mix(glyph, 0.22 + 0.14 * smoothstep(0.75, 0.55, sv), mid * step(vCityS.z, 0.2));',                                              // (a lit blind, not a sign: b_worldv_middle.js)
       '    float face = step(abs(vCityN.y), 0.5) * step(0.5, abs(vCityN.z) + abs(vCityN.x) * step(vCityS.x, vCityS.z));',
       '    return mix(vec3(0.012), sky, fs) + sc * (0.16 + 0.84 * glyph) * face * 0.8 * uCityK.w * fl;',
       '  }',
@@ -2699,7 +2703,7 @@
       '  float sty = fract(seed * 9.13);',
       '  vec3 paint = mix(mix(cityPaint(seed), vec3(0.16, 0.19, 0.22), office * 0.7), cityRow(seed), own);',
       '  vec3 alb = mix(paint, paint * 3.8, own);',
-      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + vec3(0.17, 0.105, 0.05) * wg * low * mix(0.45, 1.0, front), vec3(faceK * (0.12 + 0.5 * low)), own);',
+      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + mix(vec3(0.17, 0.105, 0.05), vec3(0.150, 0.110, 0.074), farK) * wg * low * mix(0.45, 1.0, front) * (1.0 + 0.9 * farK), vec3(faceK * (0.12 + 0.5 * low)), own);',
       '  vec3 lit1 = mix(lightW, lightW * 0.26, own);',
       '  float st = 0.6 * cityV(vec2(u * 1.9 + seed * 50.0, y * 0.11)) + 0.4 * cityV(vec2(u * 0.33 + seed * 9.0, y * 0.5));',
       '  float grime = mix(1.0, 0.45 + 0.8 * st, 0.8 - 0.5 * office) * (1.0 - (1.0 - smoothstep(0.0, 2.4, H - y)) * 0.4 * (0.4 + 0.6 * st));',
@@ -2828,18 +2832,18 @@
       '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
       '  emit += vec3(0.30, 0.46, 0.85) * wx * wy * tvw * (1.0 - plant) * 0.20 * (0.62 + 0.38 * cityV(vec2(uCityK.z * 3.1, cell.x * 7.0 + cell.y * 13.0)));',
       '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
-      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl;',
+      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl * (1.0 + 0.65 * farK);',
       '}'].join('\n');
     function cityMat() {
       const m = B({ color: 0xffffff, fog: false });
       m.onBeforeCompile = (sh) => {
         sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = CITYK.skyU; sh.uniforms.uCityHaze = { value: CITYK.hz };
-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }');
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uCityHaze; uniform vec4 uCityG; attribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }' + midCull());
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
           .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
       };
-      m.customProgramCacheKey = () => 'city55f';
+      m.customProgramCacheKey = () => 'city55g';
       return m;
     }
     /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
@@ -2888,7 +2892,7 @@
           '  float hk = mix(1.0, 0.55, clamp((wp.y - uCityG.x) / 180.0, 0.0, 1.0));',
           '  float vis = exp(-pow(d * uCityK.y * hk, 2.0));',
           '  float bl = aL.y > 0.0 ? (fract(uCityK.z / aL.y + aL.z) < 0.42 ? 1.0 : 0.1) : 1.0;',
-          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
+          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * (aL.x > 5.0 ? min(1.0, 900.0 / (core * core)) : 1.0) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
           '}'].join('\n'),
         fragmentShader: ['varying vec3 vC;',
           'void main() {',
@@ -2910,9 +2914,9 @@
       const g = new THREE.PlaneGeometry(size, size, 48, 48); g.rotateX(-Math.PI / 2); owned.push(g);   // in cells: one piece 3.4 km across has no true depth (runX)
       /* (R125) from a room it is gone between 230 and 430 m (seen through: the far picture stands behind it there); from the street whole, as it was */
       const m = new THREE.ShaderMaterial({ fog: false, transparent: true,
-        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
+        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uCityG: { value: CITYK.g }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
         vertexShader: 'varying vec3 vW; varying vec2 vP; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vP = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
-        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec2 uRoad;', CITYSKY,
+        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec4 uCityG; uniform vec2 uRoad;', CITYSKY, midGLSL(),
           'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
           /* a round light of radius r0 at c, seen through this pixel's footprint (dx, dy: what one pixel covers on the ground) */
           'float spot(vec2 q, float r0, vec2 dx, vec2 dy) {',
@@ -2934,14 +2938,14 @@
           '}',
           'void main() {',
           '  float d = distance(vW, cameraPosition);',
-          '  float fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0));',
+          '  float mid = uCityHaze.a * uCityG.z, fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0)); fs = mix(fs, min(fs, cityMid(d)), mid);',
           '  vec2 dx = dFdx(vP), dy = dFdy(vP); float foot = max(length(dx), length(dy));',
           '  vec3 L = lights(vP, vec2(27.0, 92.0), vec2(0.12, 0.03), 0.84, 0.4, 0.0, dx, dy, foot) * 6.7',
           '         + lights(vP, vec2(118.0, 27.0), vec2(0.03, 0.12), 0.84, 0.4, 1.0, dx, dy, foot) * 6.7',
           '         + lights(vP, vec2(13.0, 13.0), vec2(0.6, 0.6), 0.16, 0.45, 2.0, dx, dy, foot) * 1.3;',
           '  L *= step(uRoad.y, abs(vP.y - uRoad.x));',
           '  float lot = 0.6 + 0.8 * h1(floor(vP / 21.0));',                                 // (roofs and yards: each lot its own dark)
-          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * smoothstep(230.0, 430.0, d));',
+          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * mix(smoothstep(230.0, 430.0, d), smoothstep(400.0, 470.0, d), mid));',
           '  #include <tonemapping_fragment>',
           '  #include <colorspace_fragment>',
           '}'].join('\n') });
@@ -4105,6 +4109,7 @@
         const xw = a.X(RIN.D) - dir * 0.1, zw = (a.Z(a.W / 2) + b.Z(b.W / 2)) / 2;
         o[F] = { x: xw - zL, y: -yF, z: zw + ax, ry: Math.PI / 2, haze: CITY[F === 9 ? 'w55city9' : 'w55city12'].haze }; }
       return o; })();
+    middleCity();                                                                                          // (the ninth floor's middle distance: b_worldv_middle.js)
     let upW = null;
 
     /* ================================================================ THE TAXI'S CABIN (R69, 22 Dec 2026: "The car interior is
@@ -4379,7 +4384,7 @@
       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
         if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
           if (up) { gUp.position.set(up.x, up.y, up.z); gUp.rotation.y = up.ry; gUp.add(gLs); } else gL.add(gLs);
-          CITYK.g.x = GY_ROAD + (up ? up.y : 0); if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
+          CITYK.g.x = GY_ROAD + (up ? up.y : 0); CITYK.g.z = at === '9' ? 1 : 0; if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
         upRight(!!up);
         /* the far picture's middle is this drawing's own lens */
         const fg = up ? CITYFAR.g[at === '9' ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } }

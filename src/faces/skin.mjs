@@ -8,6 +8,7 @@
      const X = fxLay(THREE, mesh, { still: 4e-5 })     the mesh's list made and laid (its shapes gone from three.js's hands); X.names, X.at(name)
      fxHook(sh, X, { lids })                           from the material's onBeforeCompile, AFTER every other hook of it (lids: the face's own lid share, c_cast.js lidW, decides how far each point of the blink has come)
      fxSet(X, w)                                       the strengths, 0..1, in X.names' order, every frame
+     fxDepth(THREE, mesh)                              a material that asks only how far off the face is, with the same movements in it (the film's soft focus: main.js focusDepthPass)
    Two of Apple's own faults are kept clear of: no gl_VertexID in a texture read (WebKit bug 244152), no whole number taken from a whole-number vector (283576). */
 export const FXV = 40, FXWIDE = 1024;
 const q = (v, s, b) => { const m = (1 << (b - 1)) - 1, x = Math.round(v / s * m); return (x > m ? m : x < -m ? -m : x) & (b === 32 ? -1 : (1 << b) - 1); };
@@ -72,6 +73,35 @@ export function fxHook(sh, X, { lids = false } = {}) {
      the lid's own skin alone, by the lids' numbers, and only as far as the lid has come down, its roundness is turned seven tenths of the way to straight out of the face, by as much as is this person's (`uLdS`); open, nothing) */
   rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * uLdS * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(objectNormal, vec3(0.0, 0.0, length(objectNormal)), 0.7 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
+}
+/* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
+   point is, and that material knew nothing of the list: every face stood in it at rest. With the jaw down, the shut mouth's chin and lip stood 3 millimetres outside the ones in the picture, and what lay between the two outlines, the city behind him, was taken for his face and left sharp. So a
+   face goes into that drawing by a material of its own that has its movements. IT IS ASKED FOR THE OUTLINE ALONE, AT HALF THE PICTURE'S SIZE, so it reads a shorter list, made once from the face's own: only what moves a point by more than `over` (four tenths of a millimetre: half such a pixel at arm's
+   length), nothing of the blink, which moves no outline, and nothing of the light; one whole number an entry (8, 8 and 8 bits of the way, the shape's number). With the whole list the pass cost two and a half times what it had. One program for every face; `allowOverride` false is three.js's own word for
+   "not by the one material laid over all" */
+export function fxDepth(THREE, mesh, over = 4e-4) {
+  const X = mesh.userData.fx, L = X.L, g = mesh.geometry; if (X.far) { if (!g.attributes.aFf) g.setAttribute('aFf', X.far.userData.off); return X.far; }
+  const off = new Uint32Array(L.n), keep = new Uint32Array(L.tot), o2 = over * over; let c = 0;
+  for (let i = 0; i < L.n; i++) { const c0 = c; for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const a = L.data[e * 2] | 0, k = L.data[e * 2 + 1] >>> 24, q = L.sc[k * 2]; if (k === X.blink[0] || k === X.blink[1]) continue; const x = (a << 21) >> 21, y = (a << 10) >> 21, w = (a >> 22) * (1023 / 511);
+      if ((x * x + y * y + w * w) * q * q < o2) continue; const b = (v) => Math.max(-127, Math.min(127, Math.round(v / 8))) & 255; keep[c++] = (b(x) | (b(y) << 8) | (b(w) << 16) | (k << 24)) >>> 0; } off[i] = ((c0 << 8) | (c - c0)) >>> 0; }
+  const H = Math.max(1, Math.ceil(c / FXWIDE)), data = new Uint32Array(FXWIDE * H); data.set(keep.subarray(0, c)); const t = new THREE.DataTexture(data, FXWIDE, H, THREE.RedIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'R32UI'; t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 4; t.needsUpdate = true;
+  const m = X.far = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.allowOverride = false; m.customProgramCacheKey = () => 'fxDepth'; m.userData = { off: new THREE.BufferAttribute(off, 1), entries: c }; g.setAttribute('aFf', m.userData.off);
+  m.onBeforeCompile = (sh) => { sh.uniforms.uFfT = { value: t }; sh.uniforms.uFxW = X.U.w; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxDepth: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
+    rep('#include <common>', `
+attribute uint aFf;
+uniform highp usampler2D uFfT;
+uniform vec4 uFxW[${FXV}];
+vec3 fxAt() {
+  vec3 q = vec3(0.0); int e = int(aFf >> 8u), n = int(aFf & 255u);
+  for (int i = 0; i < n; i++) {
+    int at = e + i; uint d = texelFetch(uFfT, ivec2(at & ${FXWIDE - 1}, at >> 10), 0).r;
+    int a = int(d), s = int(d >> 24u); vec4 w4 = uFxW[s >> 1];
+    q += vec3(float((a << 24) >> 24), float((a << 16) >> 24), float((a << 8) >> 24)) * (8.0 * ((s & 1) == 0 ? w4.x : w4.z));
+  }
+  return q;
+}`); rep('#include <morphtarget_vertex>', 'transformed += fxAt();'); };
+  X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
+  return m;
 }
 export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
   const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const n = g.attributes.position.count;
