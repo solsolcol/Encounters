@@ -102,7 +102,7 @@ def job(id_, n):
     t1 = time.time(); V = {}
     if no.exists(): V = {'verdict': 'NOT RUN: ' + no.read_text(), 'secs': 0}; (o / 'words.txt').write_text(no.read_text())
     else:
-        env = dict(os.environ, PATH=('/root/mp/bin:' if os.path.isdir('/root/mp/bin') else '') + os.environ['PATH'], FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'],      # (its python3 is the one that reads pictures: cv2, numpy)
+        env = dict(os.environ, PATH=('/root/mp/bin:' if os.path.isdir('/root/mp/bin') else '') + os.environ['PATH'], FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'], PAGES=os.environ.get('PAGES') or '4',      # (its python3 is the one that reads pictures: cv2, numpy)
                    **({'LEAN': LEAN} if LEAN and 'BARE1 && PHONE' in (w / 'tools/filmcheck/filmcheck.mjs').read_text(encoding='utf-8') else {}))      # (a tree whose check knows how to tell the lean browser a phone's page)
         for go in (1, 2):
           with open(o / 'words.txt', 'wb') as q:
@@ -274,6 +274,13 @@ def film(id_, i):
         try: KNOWN[id_, i, 'film'] = CARD == 'card1' and bool(FILM.search(json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]['run']))
         except (OSError, ValueError, IndexError): return False
     return KNOWN[id_, i, 'film']
+HEAVY = re.compile(r'\bPLAIN=1|\bLEAN=node|\bQUICK=1|filmcheck/gate\.sh')
+def weight(id_, i):
+    """how many cores it wants: a motion check is so many pages of plain Node, each a whole chapter stepped as fast as a core goes (four of them each, below: PAGES); anything else a core and a bit. Without it sixteen checks were let in while their pages were still opening, and 132 pages stood on twenty cores (25 Dec 2026, 06:42)"""
+    if (id_, i, 'w') not in KNOWN:
+        try: j = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]; KNOWN[id_, i, 'w'] = 5. if HEAVY.search(j['run']) or re.match(r'motion|lists|final (e\d|ch)|five ', j['name']) else 1.4
+        except (OSError, ValueError, IndexError): return 1.4
+    return KNOWN[id_, i, 'w']
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
@@ -301,6 +308,7 @@ def lanes():
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
             if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2): break
+            if sum(weight(*r[5]) for r in run if r[5]) + weight(*at.split('_')[1:]) > 1.5 * n: continue
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
