@@ -1,0 +1,15 @@
+{
+ "id": "25071954-CITYfirst",
+ "by": "CITY-first",
+ "commit": "19ae24ba7cfdb42ede21d07f447347ebdad244a4",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "first drawn, the opening, a phone",
+   "run": "PHONE=1 COUNT=1 PRECAP=400000 CAP=900 OUT=$FARM_OUT node tools/probes/glstate.mjs && cat $FARM_OUT/summary.txt",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071954-CITYfirst.patch"
+}
