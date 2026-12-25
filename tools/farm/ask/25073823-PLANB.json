@@ -1,0 +1,28 @@
+{
+ "id": "25073823-PLANB",
+ "by": "PLAN-B",
+ "commit": "1f35cd187cec9fe13b02377268657c7bf230c15a",
+ "rank": 3.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "tree fall phone",
+   "run": "bash farm-with/farmpic.sh e5c4 head uD.json phone",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "tree fall desk",
+   "run": "bash farm-with/farmpic.sh e5c4 head uD.json desk",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "tree turn desk",
+   "run": "bash farm-with/farmpic.sh e5c4 head uT.json desk",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073823-PLANB.patch"
+}
