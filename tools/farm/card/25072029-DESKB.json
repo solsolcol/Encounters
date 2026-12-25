@@ -1,0 +1,51 @@
+{
+ "id": "25072029-DESKB",
+ "by": "DESK-B",
+ "commit": "f521774ce21e3a906da6db70ac28324542a4ff7f",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "csp",
+   "run": "node runtests.mjs csp",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "hosted",
+   "run": "node runtests.mjs hosted",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25072029-DESKB.patch"
+}
