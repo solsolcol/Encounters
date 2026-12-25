@@ -1,0 +1,27 @@
+{
+ "id": "25040858-PLANA",
+ "by": "PLAN-A",
+ "commit": "0b0a3c015b8ce05e5b81f9e6e884cb15a26f985a",
+ "rank": 2.0,
+ "jobs": [
+  {
+   "name": "judge2 new phone",
+   "run": "STILL=0.2 BLIND=1 OUTW=0 SHOT=3 DPR=2 node farm-with/filmpart.mjs $FARM_OUT/new \"e2c5:endA=36.6-38.59#1\" \"e2c5:endA=44.0-45.79#2\" \"e2c5:endB=32.0-33.79#3\" \"e2c5:endC=13.9-15.69#4\"",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "judge2 new desk",
+   "run": "STILL=0.2 BLIND=1 OUTW=0 SHOT=3 DESK=1 DPR=1 node farm-with/filmpart.mjs $FARM_OUT/new \"e2c5:endA=42.6-44.59#1\" \"e2c5:endA=44.0-45.79#2\" \"e2c5:endD=27.1-28.89#3\" \"e2c5:endD=29.0-30.79#4\"",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "judge2 new side",
+   "run": "STILL=0.2 BLIND=1 OUTW=0 SHOT=3 DESK=1 DPR=1 EYE=9.1,1.15,0.9,9.1,0.95,4.17,46 node farm-with/filmpart.mjs $FARM_OUT/new \"e2c5:endA=45.9-47.69#1\" \"e2c5:endB=33.6-35.39#2\"",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25040858-PLANA.patch"
+}
