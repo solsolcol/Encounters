@@ -1,8 +1,8 @@
 {
- "id": "25033636-HSPEED",
- "by": "H-SPEED",
- "commit": "c93ceb6cfcfbae838312811eef0a8dccdd93e3bc",
- "rank": 1,
+ "id": "25035346-DESKBH7",
+ "by": "DESK-B-H7",
+ "commit": "4e701a34c7b43e34de07c411a04e0c5c193521f9",
+ "rank": 0.5,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25033636-HSPEED.patch"
+ "patch": "25035346-DESKBH7.patch"
 }
