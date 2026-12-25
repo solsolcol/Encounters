@@ -112,7 +112,7 @@ def keys_of(jobs, o, c, patch):
 def secs_of(name, at):
     """about how long a job takes there, by its name (seconds): on GitHub, on a sandbox that a crowd wears out (the second machine until 25 Dec 2026, 06:05; the next one like it is told by its walks: 330 s where these take 20 to 40), on the two rented machines we have"""
     n = re.sub(r'^\d+ · ', '', name); k = n.count(' '); T = {'fixture': (4700, 1140, 860), 'hud': (1000, 500, 400), 'hud motion': (1500, 720, 500), 'hud phone': (2400, 3200, 900), 'hud realpage': (1000, 1080, 600), 'hud rewrite': (900, 830, 400), 'hud windows': (900, 540, 400), 'hud bars': (600, 500, 300), 'hud planted': (600, 550, 300), 'hud states': (1500, 900, 600), 'leak': (900, 540, 300), 'step': (400, 170, 100), 'cine': (500, 600, 150), 'resume': (320, 300, 105), 'inv': (230, 280, 50), 'restart': (200, 260, 80), 'menu': (190, 250, 40), 'final': (170, 250, 50), 'pile': (170, 250, 70), 'title': (150, 220, 30), 'tick': (200, 260, 90), 'ghost': (50, 510, 60), 'hosted': (70, 300, 60), 'perf': (130, 300, 60), 'sound': (190, 510, 100), 'state': (105, 300, 50), 'sanity': (105, 300, 60), 'census': (105, 200, 20), 'motion': (105, 200, 15), 'motion check': (110, 145, 80), 'every chapter': (30, 38, 25), 'faces on the lines': (15, 20, 15), 'text': (26, 180, 40)}      # (measured: two hours of the night of 24 Dec 2026, the second machine in its crowd; the first, 25 Dec, 05:45, seventeen jobs at once)
-    return T.get(n, (105, 330, 42) if n.startswith('walk') else (45 * k, 45 * k, 35 * k) if n.startswith('inventory') else (75 * k, 75 * k, 80 * k) if n.startswith('net ') else (110, 145, 60) if n.startswith('motion') else (260, 300, 120))[2 if at in CARDS else 0]
+    return T.get(n, (105, 330, 42) if n.startswith('walk') else (45 * k, 45 * k, 35 * k) if n.startswith('inventory') else (75 * k, 75 * k, 80 * k) if n.startswith('net ') else (110, 145, 60) if n.startswith('motion') else (260, 300, 240) if re.match(r'lists|proof|chapter e', n) else (260, 300, 120))[2 if at in CARDS else 0]
 def turn():
     """how long an ask pushed now waits on GitHub before its first job begins (seconds): what the last asks really waited, or the age of one that still waits. An ask stands in GitHub's line twice, its plan and then its jobs, and no sum over what waits there told that (25 Dec 2026: the sum said one minute, the last three asks had waited six)"""
     import calendar; T = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%SZ')); now = time.time(); seen = []; still = [0]
@@ -124,10 +124,13 @@ def turn():
         elif not b and r['status'] != 'completed': still.append(now - a)
     return max(sorted(seen)[len(seen) // 2] if seen else 25, max(still))
 LANE = {'card2': 14, 'card1': 14}      # (how many of the farm's own jobs hold a place there at once: each has eighteen places at its door, shared with whoever works on it by hand)
+def lanes_of(name):
+    """how many of a machine's lanes a job really holds: a motion check is four pages of plain Node at work beside each other (card.py weight). Until 25 Dec 2026, 07:15, they were counted as holding none, for they open no browser: so the second machine was said to be empty with 72 jobs waiting there, and every ask went to it while the first stood idle"""
+    return 3. if re.match(r'(\d+ · )?(motion|lists|proof|five|plant|final (e\d|ch)|chapter (e\d|ch)|cam nets|ways|lift)', name) else 1.
 def on_card(at, k=1):
-    """how long an ask of now and of this rank waits there before it begins, in seconds, by that machine's own lanes: each job asked of it that goes before this one holds one for as long as such a one takes there (the machine cannot answer us: `card.py now`). What opens no browser holds none. And the first machine makes the builds: for three minutes after a push with a new number it begins little else"""
+    """how long an ask of now and of this rank waits there before it begins, in seconds, by that machine's own lanes: each job asked of it that goes before this one holds one for as long as such a one takes there (the machine cannot answer us: `card.py now`). And the first machine makes the builds: for three minutes after a push with a new number it begins little else"""
     import heapq
-    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == at and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000 and not x['name'].startswith(PLAIN))
+    with Ledger() as L: J = sorted((x['t'], x['secs'] * lanes_of(x['name'])) for x in L if x['at'] == at and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000)
     H = [0.] * LANE[at]
     for t, s in J: heapq.heappush(H, max(heapq.heappop(H), t) + s)
     w = max(0, H[0] - time.time())
@@ -164,8 +167,8 @@ def weigh(jobs, k, before=0):
     """(until it is answered on GitHub, until it is answered on each rented machine: seconds; whether GitHub's twenty are all at work). An ask is answered when its longest job is, or when a machine's share of all of it is done, whichever is later. `before`: machine-seconds of asks that stand before it in the line at home"""
     try: g = turn()
     except RuntimeError: g = 0
-    a = [secs_of(j[0], 'github') + 35 for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs); best = {}
-    for at in LANE: b = [secs_of(j[0], at) for j in jobs]; best[at] = (0 if plain else on_card(at, k)) + 25 + max(max(b, default=0), sum(b) / LANE[at])
+    a = [secs_of(j[0], 'github') + 35 for j in jobs]; best = {}
+    for at in LANE: b = [secs_of(j[0], at) for j in jobs]; best[at] = on_card(at, k) + 25 + max(max(b, default=0), sum(x * lanes_of(j[0]) for x, j in zip(b, jobs)) / LANE[at])
     try: W = [j for j in waiting(20) if not j['gone'] and not j['held']]; full = len(W) + min(len(jobs), 4) > 20
     except RuntimeError: full = True
     if not full: g = min(g, 25)      # (there are machines free this moment, whatever the last asks had waited)
@@ -341,7 +344,7 @@ def balance():
     for a, todo, t, sha in in_line():
         J = [a['jobs'][i - 1] for i in todo]
         if a.get('stay') or time.time() - t < 45 or any('filmjob.sh' in j['run'] for j in J): continue
-        plain = all(j['name'].startswith(PLAIN) for j in J); at = min(takes, key=lambda k: (0 if plain else room[k]) + sum(secs_of(j['name'], k) for j in J) / LANE[k])
+        at = min(takes, key=lambda k: room[k] + sum(secs_of(j['name'], k) * lanes_of(j['name']) for j in J) / LANE[k])
         if not plain and room[at] > 90: continue
         b = dict(a, id=a['id'] + 'm', jobs=J); b.pop('solo', None); D = R / 'tools/farm' / ROOMS[at]; D.mkdir(parents=True, exist_ok=True); g = D / (b['id'] + '.json')
         if a.get('patch'):
