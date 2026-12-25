@@ -1,5 +1,5 @@
 /* blinkcheck.mjs [chapter] [<film or phase>=<t>,<t> ...] · NOTHING BUT AN EYE HANGS ON HOW OPEN IT IS (R246, 25 Dec 2026, Chad: "all character models have this problem where suddenly the neck will flash between being bright and being dark intermittently": the shade under the jaw asked how open the eyes were whether there
-   is a face at all, and went out at every blink on everybody, from build 205 to 233). One picture of the game, drawn twice over in the same moment, everybody's eyes open and everybody's eyes shut, nothing else of it touched: what differs further than 5.5 cm from an eye is a fault, told by whose it is and which part of them.
+   is a face at all, and went out at every blink on everybody, from build 222 to 233). One picture of the game, drawn twice over in the same moment, everybody's eyes open and everybody's eyes shut, nothing else of it touched: what differs further than 5.5 cm from an eye is a fault, told by whose it is and which part of them.
      ENC_DIST=<the build> node tools/light/blinkcheck.mjs                     the finale: seven moments of its films, about a minute
      ENC_DIST=<the build> node tools/light/blinkcheck.mjs e5c4 fence=12,27    any chapter whose people have a moving face
      DESK=1 the desktop's page   PLANT=1 the old fault put back on purpose: it must be found
