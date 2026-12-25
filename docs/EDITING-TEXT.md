@@ -11,7 +11,9 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (25 Dec 2026): Master Z's Encounters — GAME TEXT v197 (edit here)**, id
+**THE CURRENT SHEET (25 Dec 2026): Master Z's Encounters — GAME TEXT v198 (edit here)**, id
+`15nuEbeqRG2lPTrTA5GDM1mopLLiBerKo0Ssa-Z0Jx0A`
+(<https://docs.google.com/spreadsheets/d/15nuEbeqRG2lPTrTA5GDM1mopLLiBerKo0Ssa-Z0Jx0A/edit>; v197 with builds 252 and 253's three credit rows, UI TEXT 3 added (`credits.cmu`, `credits.cmuWho`, `credits.cmuLink`: the recorded people Zavier and Cheryl walk by); nothing changed or gone; v197 held no edit of his). The one before it, v197, id
 `1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI`
 (<https://docs.google.com/spreadsheets/d/1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI/edit>; v196 with three voice rows changed, nothing added or gone: `voice.c1ten`'s
 length, `voice.ch55b7`'s and `voice.ch55c4`'s words as they are heard; every changed row and each tab's end read back). The one before it, v196, id
