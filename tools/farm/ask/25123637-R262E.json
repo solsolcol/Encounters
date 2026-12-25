@@ -1,0 +1,57 @@
+{
+ "id": "25123637-R262E",
+ "by": "R262-E",
+ "commit": "213ba29b77b7977a4ac44a66d9f2efbca2970bb1",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "rest knockB1",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 knockB=0-14",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest knockB2",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 knockB=14-90",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest mirrorB1",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 mirrorB=0-14",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest mirrorB2",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 mirrorB=14-90",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest glimpses",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 glimpse1 glimpse2 glimpse3",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest B57",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 B=57-60",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest C47",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 C=47-60",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest C114",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 C=114-120",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
