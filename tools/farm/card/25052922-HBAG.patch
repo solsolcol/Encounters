@@ -1,0 +1,36 @@
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -4377,8 +4377,10 @@
+        day: the light through the glass and its colour; edge: the day along a person; hair: how much of that her hair takes; face: how much more of the place's light a person is given, so that her own face, near, stays as bright as it was; glass: the street in the floor (how strong, how soft a metre away, what of the sun's wall, what of the shade's, what of the porch's ceiling) */
+     const MORN55 = { on: 1, pane: 0.05, self: 0.45, paint: 1.6, high: 1.0, room: 0.16, far: 6.0, sun: [2.5, 2.02, 1.4], shade: [0.68, 0.72, 0.78], line: [5.1, 2.2], pave: 2.9, road: 1.3, soff: 1.6, warm: 0.5, clad: 1.4, stone: 0.16, sill: 0.70, table: 0.74, day: 1.5, sky: [1.0, 1.0, 1.0], edge: 20.0, hair: 0.45, face: 1.3,
+       glass: { k: 1.5, soft: 0.035, sun: [0.33, 0.27, 0.185], shade: [0.15, 0.16, 0.17], soff: [0.06, 0.052, 0.04] } };
+-    let mornNew = false, MORNOWN = null;
+-    function morn() { if (!dayW || mornNew || !MORN55.on) return; dayOut(false); mornNew = true; dayOut(true); }
++    let mornNew = false, mornNext = '', MORNOWN = null;
++    /* (25 Dec 2026, the second hunt) A film asks for it in the very picture it cuts to the morning, when the night's look is still laid: it is taken up WITH the day then (`mornNext`, the film that asked), not a picture after it. The first picture of ending C's morning, and of ending D's, stood in the
++       other day's light: her wall grey, the stone table 25 levels brighter, and right in the next one */
++    function morn() { if (mornNew || !MORN55.on) return; if (!dayW) { mornNext = F1.film; return; } dayOut(false); mornNew = true; dayOut(true); }
+     let NIGHTLIT = null, dayW = false;
+     /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
+        room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
+@@ -4386,7 +4388,7 @@
+       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
+       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), self: !!m.isMeshBasicMaterial })); }
+     function dayOut(on) {
+-      if (on === dayW) return; dayW = on; if (!on) mornNew = false; if (!NIGHTLIT) NIGHTLIT = nightLit(); const M = mornNew ? MORN55 : DAY55;
++      if (on === dayW) return; dayW = on; mornNew = on && (mornNew || (!!mornNext && mornNext === F1.film)); if (on) mornNext = ''; if (!NIGHTLIT) NIGHTLIT = nightLit(); const M = mornNew ? MORN55 : DAY55;
+       for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.self ? M.self : M.paint); }
+       if (!MORNOWN) { const K = hvKit.v || {}; MORNOWN = [[mPave, 'pave'], [mAsphalt, 'road'], [K.soff, 'soff'], [K.clad, 'clad'], [mStone, 'stone'], [mStonePale, 'sill'], [mTableTop, 'table']].filter(([m]) => m).map(([m, k]) => { const q = NIGHTLIT.find(q => q.m === m); return { m, k, c: q ? q.c : m.color.clone() }; }); MORNOWN.pane = mGlass.opacity; }      // (what has a share of its own in the endings' morning, each with the night's colour it goes back to)
+       if (hvKit.v && hvKit.v.soff) hvKit.v.soff.emissiveIntensity = mornNew ? M.warm : 1;
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2580,7 +2580,8 @@
+             WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS });
+             if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', exMarks(now));
+             exRoom(now, t, true, false); }
+-          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link ? 0.35 : 0, t, -1, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
++          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link - 0.05 ? 0.35 : 0, t, -1, 0);      // (it stops with the cut, 0.05 s before the link: the still shot of the glass began with two pictures of the last shaking, and the city in it sprang 25 points as it stopped)
++            if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
+             exRoom(performance.now() / 1000, t, false, Number.isFinite(T.quiet) && t >= T.quiet); }
+         } else if (t < T.after) {
+           clerkAt(t);
