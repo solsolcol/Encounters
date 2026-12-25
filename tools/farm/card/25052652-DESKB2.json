@@ -1,0 +1,27 @@
+{
+ "id": "25052652-DESKB2",
+ "by": "DESK-B-2",
+ "commit": "0a54669b1ed5a35a53f4fa384da57b2e97e0da8d",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "motion check e5c4",
+   "run": "CH=e5c4 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e5c4 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c2 e5c4",
+   "run": "node tools/net/net.mjs check e4c2 e5c4 --moments",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e5c4",
+   "run": "node tools/inventory.mjs e5c4 --run --brief",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25052652-DESKB2.patch"
+}
