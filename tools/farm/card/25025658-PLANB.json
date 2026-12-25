@@ -1,0 +1,81 @@
+{
+ "id": "25025658-PLANB",
+ "by": "PLAN-B",
+ "commit": "98f24140732dfbd155bc5918052459aa27fe6671",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "same e5c5 desk",
+   "run": "bash farm-with/prove.sh e5c5 desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c5 phone",
+   "run": "bash farm-with/prove.sh e5c5 phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c4 desk",
+   "run": "bash farm-with/prove.sh e5c4 desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c4 phone",
+   "run": "bash farm-with/prove.sh e5c4 phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c3 desk",
+   "run": "bash farm-with/prove.sh e5c3 desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c3 phone",
+   "run": "bash farm-with/prove.sh e5c3 phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c2 desk",
+   "run": "bash farm-with/prove.sh e5c2 desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c2 phone",
+   "run": "bash farm-with/prove.sh e5c2 phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c1 desk",
+   "run": "bash farm-with/prove.sh e5c1 desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same e5c1 phone",
+   "run": "bash farm-with/prove.sh e5c1 phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "planted e5c5 in Node",
+   "run": "LEAN=node AT=4 node tools/filmcheck/plant.mjs e5c5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "planted e5c4 in Node",
+   "run": "LEAN=node AT=4 node tools/filmcheck/plant.mjs e5c4",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25025658-PLANB.patch"
+}
