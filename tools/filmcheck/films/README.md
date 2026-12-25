@@ -39,7 +39,7 @@ its clocks and its builders are all in reach). A chapter without a table is refu
 ## The chapters of episodes 1 to 4: `by: 'game'`
 
 Their films are written in the engine's own words (`camTo`, `yawTo`, `step`), and only the engine's own player plays them. So the game plays them here too, nothing of a chapter changed: `play.js` takes the page's clock, its frames, its timers and its chances, moves them a thirtieth of a second at a time, and reads everybody IN THE VERY MOMENT A PICTURE WOULD BE DRAWN, with whatever the engine
-lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes in the lean browser (`LEAN=<lightpanda>`), five pages a chapter, three chapters side by side.
+lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), the clock set to one hour, chances and every take begun from one place as the film's page is ready: the same run twice says the same faults to the last digit.
 
     films: { intro: {}, trance: { from: 'bless' }, red: { from: 'open1', hand: 'tap' }, endA: { from: 'kept' } }        from: the phase, as a save writes it (episode 1 has none); hand: 'hold' (left out), 'tap', 'round'
 

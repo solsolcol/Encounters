@@ -1,18 +1,30 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.e1007538e8.js",
- "sha1": "435712283d43b53f9e1550becf180fafef1aaa06",
- "at": "2026-12-24T23:04:15.313Z",
+ "asset": "e5c5.78c736b068.js",
+ "sha1": "8ab1a8f1a6375b088895cd2dbddcc503b40c75e1",
+ "at": "2026-12-25T03:24:35.366Z",
  "films": {
-  "open": {
-   "secs": 113.6,
-   "frames": 3408,
-   "faults": []
+  "knock": {
+   "secs": 32.4,
+   "frames": 971,
+   "read": {},
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 20.77,
+     "t1": 20.77,
+     "n": 1,
+     "worst": 9.24,
+     "note": "degrees: the eyes there and back"
+    }
+   ]
   }
  },
  "new": 0,
  "known": 0,
- "meant": 0,
+ "meant": 1,
  "dnf": 0,
  "errors": 0
 }
