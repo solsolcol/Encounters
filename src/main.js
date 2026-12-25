@@ -14675,6 +14675,15 @@ const CHCTX = {
 if (typeof CH.build !== 'function') {
   throw new Error('chapter ' + CH_KEY + ' registered no build() — see chapters/ch1.js');
 }
+/* v34.0 (25 Dec 2026; R230: "What happened to the hotel room corridor lighting?"; the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render: { ownLamps: true }`). Chapter 1 lays its burner's light on
+   the scene itself and never took it back: an orange lamp sixteen metres wide burned in every chapter a player came to from the title, on the ceiling of the finale's ninth floor among others, and every check of ours opened
+   its chapter by its address, where that lamp never stood. A chapter that declares this has no lamp at the scene's top but the engine's three and what its own world lays there: whatever another world left is taken out
+   before this one is built, and laid back for the next that does not declare it, so that no chapter is changed by a chapter played before it. Absent: nothing is touched */
+const LAMPS = { engine: new Set(scene.children.filter(o => o.isLight)), aside: [] };
+function ownLamps(ch) {
+  while (LAMPS.aside.length) scene.add(LAMPS.aside.shift());
+  if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
+}
 let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
@@ -23285,6 +23294,7 @@ function rebuildStage(next) {
   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
+  ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
   stage = (PEOPLE.clear(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
@@ -23996,6 +24006,8 @@ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow
   return n;
 }
 const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
+/* (v34.0, the 114th seam: a chapter that says its lamps are its own keeps a list of its own on the device: the one from before was learnt with chapter 1's burner standing in it, and each count on it is the whole scene made again under the curtain, for a light that comes no more) */
+const lightMemMine = () => lightMemKey() + (CH.render && CH.render.ownLamps ? ':own' : '');
 /* (24 Dec 2026, the wait before the finale's opening measured: 4.3 s of its 18.9 went on ONE state, no light of any kind. The finale's play is drawn with every light hidden, and says so (`render: { noLight: true }`); its rooms' own programs are
    made by the mirrors' pass under the same curtain, and asked for by name ahead of it (THE PROGRAMS ASKED FOR AHEAD, below). This list made the WHOLE scene over again in that state besides, everything a film alone shows with it, 36 programs nothing is ever
    drawn with. So a chapter that says it has its state of none from there: its seeds have it no longer, and a device neither remembers it nor asks for one an older visit left. Every other chapter's list is what it always was) */
@@ -24008,7 +24020,7 @@ const NO_LIGHT = '0,0,0,0,0,0,0,0', noLightPlay = () => !!(CH.render && CH.rende
 function lightMemRead() {
   const out = [];
   if (OPT.lightSeeds) { const l = LIGHT_SEEDS[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
-  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
+  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemMine()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
   catch { /* storage blocked: the seeds alone */ }
   return [...new Set(out)];
 }
@@ -24016,10 +24028,10 @@ function lightMemAdd(sigStr) {
   if (sigStr === NO_LIGHT && noLightPlay()) return;
   try {
     const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}');
-    const list = Array.isArray(all[lightMemKey()]) ? all[lightMemKey()] : [];
+    const list = Array.isArray(all[lightMemMine()]) ? all[lightMemMine()] : [];
     if (list.includes(sigStr)) return;
     list.push(sigStr);
-    all[lightMemKey()] = list.slice(-16);
+    all[lightMemMine()] = list.slice(-16);
     localStorage.setItem(LIGHTMEM_KEY, JSON.stringify(all));
   } catch { /* storage blocked: nothing is remembered, nothing breaks */ }
 }

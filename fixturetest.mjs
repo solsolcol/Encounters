@@ -768,7 +768,7 @@ K.prerollAbsent = await p.evaluate(async () => { const E = window.__enc, S = E.s
 /* v34.0 (24 Dec 2026) · A PLAY DRAWN WITH NO LIGHT AT ALL (`render.noLight`) — a device that remembers a state of no light asks for it where a chapter says nothing, as it always did; a chapter that says its play is drawn with none has it asked for ahead
    by name, and passes the memory's over. And the asking ahead itself (THE PROGRAMS ASKED FOR AHEAD): programs were asked for before the curtain wanted them, and not one stand-in is left waiting */
 K.noLightSeam = await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest, KEY = 'mz.encounters.lightsets', N = '0,0,0,0,0,0,0,0', was = localStorage.getItem(KEY);
-  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); const off = E.lightMem().includes(N); C.render.noLight = true; const on = E.lightMem().includes(N); delete C.render.noLight; return off && !on && E.lightMem().includes(N); }
+  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low', 'chtest:own', 'chtest:low:own']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); const off = E.lightMem().includes(N); C.render.noLight = true; const on = E.lightMem().includes(N); delete C.render.noLight; return off && !on && E.lightMem().includes(N); }
   finally { if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); } }).catch(() => false);
 K.askedAhead = await p.evaluate(() => { const a = window.__enc.ahead(); return a.asked > 0 && a.left === 0; }).catch(() => false);
 /* (and the graphics lost on the title and given back: asked for again, from the first) */
@@ -4937,6 +4937,22 @@ out.conductOnCard = await p.evaluate(() => {
 out.fixtureTeaching = await p.waitForFunction(() =>
   (document.getElementById('teach')?.textContent || '').includes('Looking costs nothing'),
   null, { timeout: 60000 }).then(() => true).catch(() => false);
+
+/* v34.0 (25 Dec 2026, the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render.ownLamps`): a lamp another chapter's world left at the scene's top is taken out before the world of a chapter that declares
+   it is built, the engine's own three let be; the next chapter that does not declare it finds the lamp where it was left (absent: as it always was), the fixture without its word and chapter 1 alike */
+const ownLampsProof = await p.evaluate(() => {
+  const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.render, on = (L) => E.scene.children.includes(L), lamp = E.scene.children.find(o => o.isDirectionalLight), three = E.scene.children.filter(o => o.isLight && !o.isPointLight && !o.isSpotLight), R = {};
+  const L = lamp.clone(); L.intensity = 0.001; E.scene.add(L); R.laid = on(L) && three.length === 3;
+  E.rebuildStage(); R.taken = !on(L); R.engineKept = three.every(on);
+  C.render = { phoneRatio: had.phoneRatio }; E.rebuildStage(); R.absentAsItWas = on(L) && three.every(on);
+  C.render = had; E.rebuildStage(); R.takenAgain = !on(L);
+  E.rebuildStage(window.__CHAPTERS__.ch1); R.backForAnother = on(L) && three.every(on); E.scene.remove(L);
+  /* (and the light states a device learnt while that lamp still stood in the chapter are not made again for it) */
+  const KEY = 'mz.encounters.lightsets', N = '2,9,0,0,1,0,0,0', was = localStorage.getItem(KEY);
+  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); R.oldListPassed = !E.lightMem().includes(N); C.render = { phoneRatio: had.phoneRatio }; R.absentKeepsIts = E.lightMem().includes(N); } finally { C.render = had; if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
+  return R;
+}).catch(e => ({ threw: String(e && e.message || e) }));
+K.ownLampsSeam = Object.values(ownLampsProof).every(v => v === true); if (!K.ownLampsSeam) console.log('own lamps proof parts:', JSON.stringify(ownLampsProof));
 
 // and the world survives being swapped back to the real chapter, in place
 out.swapsBack = await p.evaluate(() => {
