@@ -1,0 +1,58 @@
+{
+ "id": "25071121-HOWEDtriedm",
+ "by": "H-OWED-tried",
+ "commit": "84d03ffd1c3e3f8fdc76ecd27da4785472be0a19",
+ "rank": 1.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "tried: slow, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what slow --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: skiplast, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what skiplast --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: nosave, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what nosave --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: int, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what int --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: night, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what night --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: silent, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what silent --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: late, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what late --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "tried: poke, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --what poke --screens desktop --lanes 1 --out $FARM_OUT",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071121-HOWEDtriedm.patch"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "25075355-PLANAoldm",
+ "by": "PLAN-A-old",
+ "commit": "5dd76ee3a7a011abff0c57cc911e232ce3cfa6c6",
+ "rank": 2.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "pics old e2c2",
+   "run": "STILL=0.2 BLIND=1 OUTW=0 SHOT=3 DPR=2 node farm-with/filmpart.mjs $FARM_OUT/old  \"e2c2:endA=14.4-16.6#1\" \"e2c2:endA=18.0-19.4#2\" \"e2c2:endD=11.8-13.6#3\"",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075355-PLANAoldm.patch"
+}
