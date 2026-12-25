@@ -1,0 +1,171 @@
+--- a/resumetest.mjs
++++ b/resumetest.mjs
+@@ -47,6 +47,30 @@
+     ? null : document.getElementById('resumeNote')?.textContent,
+ }));
+ 
++/* --- 0. a button that can be seen can be pressed (25 Dec 2026) --------------
++   The game's script is held back a second and a half, as a slow phone holds it back by its own speed: for all of that time
++   there must be no button on the title, and the loading word in its place. Every frame of the page is asked. */
++await p.addInitScript(() => {
++  const W = window.__deaf = { seen: 0, deaf: 0, waited: 0 };
++  const look = () => {
++    const q = document.getElementById('startBtn'), w = document.getElementById('titleWait');
++    if (q) {
++      const there = q.getBoundingClientRect().width > 0 && getComputedStyle(q).visibility === 'visible' && !document.getElementById('title').classList.contains('hide');
++      if (there) { W.seen++; if (!q.onclick) W.deaf++; }
++      else if (w && getComputedStyle(w).display !== 'none' && w.textContent.trim()) W.waited++;
++    }
++    if (W.seen < 30) requestAnimationFrame(look);
++  };
++  requestAnimationFrame(look);
++});
++{
++  const slow = async (r) => { await new Promise(q => setTimeout(q, 1500)); await r.continue(); }, at = /\/assets\/game\.[0-9a-f]+\.js/;
++  await p.route(at, slow); await boot(); await p.waitForFunction(() => window.__deaf.seen > 0, null, { timeout: 90000 });
++  const d = await p.evaluate(() => window.__deaf); await p.unroute(at, slow);
++  out.startSeenOnlyOnceItHears = d.deaf === 0 && d.seen > 0; out.loadingWordUntilThen = d.waited > 0;
++  if (d.deaf || !d.waited) console.log('the title before its script:', JSON.stringify(d));
++}
++
+ // --- 1. a first-ever boot ---------------------------------------------------
+ await boot();
+ await p.evaluate(() => { window.__enc.clearCheckpoint(); });
+@@ -225,6 +249,29 @@
+     && prev !== null, before);
+ }
+ 
++/* --- 7d. a press is answered before anything is built (25 Dec 2026) --------
++   Continue into another chapter, and a new game from a title that stands in one: the screen is black with the loading word
++   on it before that chapter's world is begun, and the title is never seen again through the covers as they change over. */
++{
++  const away = () => p.goto(PAGE + (PAGE.includes('?') ? '&' : '?') + 'ch=chtest', { waitUntil: 'load' });
++  const watch = (chs) => p.evaluate((chs) => {
++    const W = window.__ans = { built: [], through: 0, frames: 0 }, op = (id) => { const e = document.getElementById(id); return e.classList.contains('hide') ? 0 : +getComputedStyle(e).opacity; };
++    for (const k of chs) { const c = window.__CHAPTERS__[k], was = c.build; c.build = function (...a) { c.build = was; W.built.push([k, op('swapCover'), document.getElementById('swapLoad').textContent.trim().length > 0]); return was.apply(this, a); }; }
++    const look = () => { if (W.built.length) { W.frames++; if (!document.getElementById('title').classList.contains('hide') && Math.max(op('swapCover'), op('chapter'), +getComputedStyle(document.getElementById('cineFade')).opacity) < 0.999) W.through++; } if (window.__enc.getState() !== 'play') requestAnimationFrame(look); };
++    requestAnimationFrame(look);
++  }, chs);
++  const plant = (at) => p.evaluate((at) => { localStorage.removeItem('mz.encounters.booting'); localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({ v: 2, ch: 'ch2', stats: { sanity: 71, awareness: 44, wisdom: 33 }, inv: { gear: {}, bag: [] }, at, done: false, t: 1 })); }, at);
++  const spot = await p.evaluate(() => { const c = window.__CHAPTERS__.ch2.spawn; return { x: c.x, y: c.y, z: c.z, ry: 0 }; });
++  await away(); await plant(spot); await boot(); await watch(['ch2']); await play();                     // (a run in progress: straight to its card, no film)
++  const a = await p.evaluate(() => ({ ...window.__ans, ch: window.__enc.worldState().ch }));
++  await away(); await plant(spot); await boot(); await watch(['ch1']); await p.click('#newGameBtn'); await p.waitForTimeout(300); await p.click('#newYes'); await toPlay(p);
++  const c = await p.evaluate(() => ({ ...window.__ans, ch: window.__enc.worldState().ch }));
++  const dark = (r) => r.built.every(q => q[1] === 1 && q[2]) && r.through === 0;
++  out.continueGoesDarkBeforeTheBuild = a.ch === 'ch2' && dark(a); out.newGameGoesDarkBeforeTheBuild = c.ch === 'ch1' && dark(c); out.oneOfThemBuilt = a.built.length + c.built.length > 0;
++  if (!dark(a) || !dark(c) || !out.oneOfThemBuilt) console.log('a press and the build:', JSON.stringify({ continue: a, newGame: c }));
++  await away();
++}
++
+ // --- 8. a save for a chapter this build no longer has ------------------------
+ await p.evaluate(() => {
+   localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({
+@@ -242,7 +289,7 @@
+   window.__enc.getState() === 'play' && window.__enc.worldState().ch === 'ch1');
+ 
+ console.log(JSON.stringify(out, null, 1));
+-const MUST = ['freshSaysStart', 'freshHidesNewGame', 'freshHidesNote', 'freshHasNoSave',
++const MUST = ['startSeenOnlyOnceItHears', 'loadingWordUntilThen', 'continueGoesDarkBeforeTheBuild', 'newGameGoesDarkBeforeTheBuild', 'oneOfThemBuilt', 'freshSaysStart', 'freshHidesNewGame', 'freshHidesNote', 'freshHasNoSave',
+   'savedOnEnteringPlay', 'saveHasPosition', 'autosaveRunsUnaided',
+   'reloadSaysContinue', 'reloadShowsNewGame', 'reloadNamesChapter',
+   'resumedExactly', 'amuletResumed', 'ghostRearmed', 'confirmAppears', 'cancelKeepsSave',
+--- a/shell.html
++++ b/shell.html
+@@ -3319,6 +3319,12 @@
+    the page: 92.8vh wide is 40vh tall at its own shape, 1300 by 560. A picture may give up more than words may; on an
+    upright phone and on a desktop the other two limits are the smaller, and nothing changes) */
+ #logo{display:block;width:min(100%,600px,calc(92.8 * var(--pvh)));height:auto;margin:0 auto 2px}
++/* THE TITLE COMES UP WHEN IT CAN HEAR (25 Dec 2026, every press on it timed). Its buttons stood on the screen from the page's first frame, while the script was still building the world behind them: 1.4 s on a phone a quarter of this machine's
++   speed, 2.2 s on one a sixth of it, longer in a late chapter. A press in that time was not late but LOST: by the time the page could look, the logo and the words had come and the button had moved 48 px from under the finger. So the card is kept back
++   until its buttons are wired (main.js puts `hears` on the title in the same breath), and the loading word stands where every other wait has it */
++#title:not(.hears)>.card{visibility:hidden}
++#titleWait{position:absolute;left:0;right:0;z-index:2;bottom:max(12vh,calc(env(safe-area-inset-bottom) + 64px));text-align:center;opacity:.6}
++#title.hears>#titleWait{display:none}
+ #title h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+   font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;letter-spacing:-.015em;
+   text-wrap:balance;margin-bottom:8px}
+@@ -5271,6 +5277,7 @@
+   <video id="titleVid" class="titleVid" muted loop playsinline
+          preload="none" aria-hidden="true" tabindex="-1"></video>
+   <div class="titleScrim" aria-hidden="true"></div>
++  <span class="stencil" id="titleWait" data-t="chapter.loading">Loading&hellip;</span>
+   <div class="card">
+     <!-- The logo is painted into this canvas from the JS. `h1` is the fallback
+          and stays hidden unless the paint fails, so the screen is never blank. -->
+--- a/src/main.js
++++ b/src/main.js
+@@ -24416,6 +24416,8 @@
+   gate();
+ }
+ 
++const painted = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 80); });
++
+ /* v33.0 · THE HUNDRED-AND-THIRD SEAM, a chapter's `cardOver: true`: THE CARD OVER THE PICTURE (R67 of episode 5 chapter 5,
+    21 Dec 2026: "The camera does not flow seamless into the title chapter"). After a chapter's opening film the card came up
+    as black over everything: the film stopped, the screen went to black, the title, then the night. A chapter declaring
+@@ -24477,6 +24479,7 @@
+       }, WORLD_CAP, false, afterFilm);
+     }, CARD_HOLD);
+   };
++  if (goingDark) return cover();     // (25 Dec 2026: the screen is black already, under goDark's cover: nothing to fade to, and the title must not be seen through a card half up as that cover goes)
+   el.addEventListener('transitionend', cover, { once: true });
+   setTimeout(cover, CARD_FADE + 1200);
+ }
+@@ -24574,7 +24577,7 @@
+      models, then the film — each capped, so nothing can hold the black
+      forever. */
+   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
+-  packWait.then(() => {
++  packWait.then(painted).then(() => {      // (25 Dec 2026: the black and its word drawn first, then the heavy part: the press used to wait 0.6 to 1.4 s for its first picture on a phone a quarter of this machine's speed)
+     warmIntroSet();
+     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
+     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
+@@ -24721,11 +24724,16 @@
+ 
+ $('startBtn').onclick = () => {
+   if (CH_ASKED) return newGame(false);   // a deep link plays what it names
++  /* (25 Dec 2026, every press on the title timed) CONTINUE INTO ANOTHER CHAPTER IS ANSWERED BEFORE THAT CHAPTER IS BUILT. The whole of its world was built inside the press, with the title standing still on the screen: 4.5 to 7.8 s from the
++     finger to the first change on a phone a quarter of this machine's speed, into episode 5 chapter 5. Dark first, with the loading word, then the change, as a chapter picked in the selector has gone since v15.3 */
++  const s = loadCheckpoint();
++  if (s && s.ch !== CH_KEY) { resumeAudio(); packLoad(s.ch); return goDark(() => { if (!resumeRun()) newGame(); }); }
+   if (!resumeRun()) newGame();
+ };
+ $('newGameBtn').onclick = () => showNewConfirm(true);
+-$('newYes').onclick = () => { showNewConfirm(false); newGame(); };
++$('newYes').onclick = () => { showNewConfirm(false); if (CH_KEY === BOOT_CH) return newGame(); resumeAudio(); packLoad(BOOT_CH); goDark(() => newGame()); };      // (and a new game from a title that stands in a later chapter, which has the first one to build)
+ $('newNo').onclick = () => showNewConfirm(false);
++ui.title.classList.add('hears');     // (25 Dec 2026: and only now is the title's card shown: a button that can be seen can be pressed. shell.html, "THE TITLE COMES UP WHEN IT CAN HEAR")
+ function showNewConfirm(on) { ui.newConfirm?.classList.toggle('hide', !on); }
+ 
+ /* The title screen reads the save and says so: Continue when there is a run
+--- a/tools/probes/pressanswer.mjs
++++ b/tools/probes/pressanswer.mjs
+@@ -0,0 +1,27 @@
++/* pressanswer.mjs · START PRESSED WITH A FINGER IN THE FIRST SECONDS OF THE TITLE: HOW LATE IS IT ANSWERED? (25 Dec 2026)
++   A new page for every press (nothing of the visit before in it), a phone's page slowed SLOW times from its first byte, a real touch through the browser's own input so long after the button could first be seen, whatever the page is busy with. Read of each: when the
++   button could be seen, when the game could hear it at all (a press before that is LOST: nothing answers it), how long the press waited for the page's ear, how long until the picture changed, and whether the run began.
++     ENC_DIST=<a build> [CH=e5c5: ?ch=, else the site as it opens] [SAVE=<phase>: a save in SCH stands in the phone, so the button says Continue] [SCH=e5c5] [SLOW=4] [AT="0,300,1000,..." ms after it is seen] [BASE=<file for the game's own save>] node tools/probes/pressanswer.mjs */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
++const E = process.env, SLOW = +(E.SLOW || 4), CH = E.CH || '', AT = (E.AT || '0,300,700,1200,2000,3000,5000,8000').split(',').map(Number), KEY = 'mz.encounters.checkpoint', SCH = E.SCH || 'e5c5', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', ...a);
++const b = await chromium.launch({ ...LAUNCH, timeout: 1700000 }), size = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, URL_ = PAGE + (CH ? '?ch=' + CH : ''); let base = '';
++if (E.SAVE !== undefined) { const f = E.BASE || '/tmp/pressanswer-base.json'; if (!fs.existsSync(f)) { const c = await b.newContext(size), q = await c.newPage(); await q.goto(PAGE, { waitUntil: 'commit', timeout: 300000 }); await q.waitForFunction(() => !!window.__enc, null, { timeout: 300000 });
++    await q.evaluate(() => document.getElementById('startBtn').click()); await toPlay(q, 600000); await q.evaluate(() => window.__enc.saveCheckpoint()); fs.writeFileSync(f, await q.evaluate((k) => localStorage.getItem(k) || '', KEY)); await c.close(); }
++  const s = JSON.parse(fs.readFileSync(f, 'utf8')); s.ch = SCH; if (E.SAVE) s.phase = E.SAVE; else delete s.phase; base = JSON.stringify(s); }
++/* one visit: `at` null: only looks when the button is seen and heard, and where it stands */
++const visit = async (at, seen, spot) => { const ctx = await b.newContext(size), p = await ctx.newPage(); let errs = 0; p.on('pageerror', () => errs++);
++  await p.addInitScript(([k, sv]) => { try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); localStorage.setItem('mzse3d_muted', '1'); if (sv) localStorage.setItem(k, sv); } catch (e) { /* none */ }
++    const W = window.__pa = { spots: [], seen: 0, ear: 0, ev: [], long: [], turned: 0, after: 0 }; const look = () => { const q = document.getElementById('startBtn'); if (q) { const R = q.getBoundingClientRect(), L = W.spots[W.spots.length - 1], up = document.elementFromPoint(R.left + R.width / 2, R.top + R.height / 2) === q; if (R.width > 20 && up && (!L || Math.abs(L[2] - R.top - R.height / 2) > 1 || Math.abs(L[1] - R.left - R.width / 2) > 1)) W.spots.push([Math.round(performance.now()), Math.round(R.left + R.width / 2), Math.round(R.top + R.height / 2), Math.round(R.height)]); if (!W.ear && q.onclick) W.ear = performance.now(); if (!W.seen) { const r = q.getBoundingClientRect(); if (r.width > 20 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === q) { W.seen = performance.now(); W.spot = [r.left + r.width / 2, r.top + r.height / 2]; } } }
++      if (W.clicked && !W.after) W.after = performance.now(); if (!W.after) requestAnimationFrame(look); }; requestAnimationFrame(look);
++    W.all = []; for (const t of ['pointerdown', 'touchstart', 'touchend', 'touchcancel', 'pointercancel', 'pointerup', 'click', 'contextmenu']) addEventListener(t, (e) => { if (W.all.length < 40) W.all.push([t, Math.round(e.timeStamp), Math.round(performance.now()), (e.target && (e.target.id || e.target.tagName)) || '?']); }, { capture: true, passive: true });
++    addEventListener('click', (e) => { if (!W.clicked && e.target && e.target.id === 'startBtn') { W.clicked = performance.now(); W.stamp = e.timeStamp; W.had = !!e.target.onclick; } }, true);
++    try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (/^(click|pointerup|touchend)$/.test(e.name)) W.ev.push([e.name, +e.startTime.toFixed(0), +e.processingStart.toFixed(0), +e.processingEnd.toFixed(0), +e.duration.toFixed(0)]); }).observe({ type: 'event', durationThreshold: 16, buffered: true }); } catch (e) { /* not on this browser */ }
++    try { new PerformanceObserver(l => { for (const e of l.getEntries()) W.long.push([+e.startTime.toFixed(0), +e.duration.toFixed(0)]); }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* none */ } }, [KEY, base]);
++  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW }); await p.goto(URL_, { waitUntil: 'commit', timeout: 300000 }); const org = await p.evaluate(() => performance.timeOrigin); let sent = 0;
++  if (at !== null) { const due = org + seen + at; while (Date.now() < due) await new Promise(r => setTimeout(r, Math.min(20, Math.max(1, due - Date.now())))); sent = Date.now() - org; const L = spot.filter(q => q[0] <= seen + at - 200), [, x, y] = L[L.length - 1] || spot[0]; if (E.MOUSE) { const m = (type) => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }).catch(() => {}); m('mousePressed'); await new Promise(r => setTimeout(r, 60)); m('mouseReleased'); }
++    else { cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }).catch(() => {}); await new Promise(r => setTimeout(r, 60)); cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }).catch(() => {}); } }
++  await p.waitForFunction(() => !!window.__enc && !!window.__pa.ear, null, { timeout: 300000, polling: 50 }); let begun = null; if (at !== null) { for (let i = 0; i < 240 && begun === null; i++) { const s = await p.evaluate(() => [window.__enc.getState(), document.getElementById('title').classList.contains('hide'), window.__pa.clicked || 0, performance.now()]); if (s[0] !== 'title' || s[1]) begun = s[3]; else if (!s[2] && s[3] > sent + 9000) break; else await p.waitForTimeout(100); } } else await p.waitForTimeout(+(E.WATCH || 9000));
++  const r = await p.evaluate(() => window.__pa); await ctx.close(); return { ...r, sent, begun, errs }; };
++await visit(null); const F = await visit(null); log(`${CH || (base ? 'a save in ' + SCH : 'the site as it opens')} at 1/${SLOW}: the button can be seen at ${(F.seen / 1000).toFixed(2)} s, and the game hears it from ${(F.ear / 1000).toFixed(2)} s; it stands at y ${F.spots.slice(0, 9).map(q => q[2] + ' from ' + (q[0] / 1000).toFixed(2) + ' s').join(', then ')} (it is ${F.spots.length ? F.spots[F.spots.length - 1][3] : '?'} px tall); the longest stretches in which nothing could be answered: ${F.long.filter(q => q[0] + q[1] > F.seen).sort((x, y) => y[1] - x[1]).slice(0, 8).map(q => q[1] + ' at ' + ((q[0] - F.seen) / 1000).toFixed(1)).join(', ')}`);
++for (const at of AT) { const r = await visit(at, F.seen, F.spots); const c = r.ev.find(q => q[0] === 'click'), lost = r.begun === null; log(`pressed ${(at / 1000).toFixed(1)} s after it was seen: ${lost ? 'LOST: nothing ever answered it' + (r.clicked ? ' (the page took the press before the game could hear it' + (r.had ? ', though it had its ear' : '') + ')' : ' (what came: ' + ((r.all || []).map(q => q[0] + ' ' + (q[2] - q[1]) + ' ms late on ' + q[3]).join(', ') || 'nothing') + ')') : `heard ${r.clicked ? ((r.clicked - r.stamp) | 0) : '?'} ms later, the picture changed ${c ? c[4] : r.after ? ((r.after - r.stamp) | 0) : '?'} ms after the finger, the title gone ${r.begun ? ((r.begun - r.stamp) | 0) : '?'} ms after`}${r.errs ? ' · ERRORS ' + r.errs : ''}`); }
++await b.close(); process.exit(0);
