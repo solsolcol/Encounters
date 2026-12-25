@@ -154,7 +154,7 @@ def place(o, jobs=()):
 def weigh(jobs, k, before=0):
     """(until it is answered on GitHub, until it is answered on the second machine: seconds; whether GitHub's twenty are all at work). An ask is answered when its longest job is, or when a machine's share of all of it is done, whichever is later. `before`: machine-seconds of asks that stand before it in the line at home"""
     g, c = when(k); a = [secs_of(j[0], 0) + 35 for j in jobs]; b = [secs_of(j[0], 1) for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs)
-    try: W = [j for j in waiting(20) if not j['gone'] and not j['held']]; full = sum(j['on'] for j in W) + (len(jobs) if len(jobs) < 4 else 4) > 20 or any(not j['on'] for j in W)
+    try: W = [j for j in waiting(20) if not j['gone'] and not j['held']]; full = len(W) + min(len(jobs), 4) > 20
     except RuntimeError: full = True
     return g + before / 20 + max(max(a, default=0), sum(a) / 20), (0 if plain else c) + max(max(b, default=0), sum(b) / 10), full
 
