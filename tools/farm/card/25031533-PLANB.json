@@ -1,0 +1,93 @@
+{
+ "id": "25031533-PLANB",
+ "by": "PLAN-B",
+ "commit": "32ee27c61f59942c6016c419983a84705c64a293",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e4c5 whole",
+   "run": "bash farm-with/whole.sh e4c5",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c5 whole",
+   "run": "bash farm-with/whole2.sh e4c5",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e4c4 whole",
+   "run": "bash farm-with/whole.sh e4c4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c4 whole",
+   "run": "bash farm-with/whole2.sh e4c4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e4c3 whole",
+   "run": "bash farm-with/whole.sh e4c3",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c3 whole",
+   "run": "bash farm-with/whole2.sh e4c3",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e4c1 whole",
+   "run": "bash farm-with/whole.sh e4c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c1 whole",
+   "run": "bash farm-with/whole2.sh e4c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c3 whole",
+   "run": "bash farm-with/whole.sh e5c3",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c3 whole",
+   "run": "bash farm-with/whole2.sh e5c3",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c2 whole",
+   "run": "bash farm-with/whole.sh e5c2",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c2 whole",
+   "run": "bash farm-with/whole2.sh e5c2",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c1 whole",
+   "run": "bash farm-with/whole.sh e5c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c1 whole",
+   "run": "bash farm-with/whole2.sh e5c1",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25031533-PLANB.patch"
+}
