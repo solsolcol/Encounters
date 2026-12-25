@@ -1,7 +1,7 @@
 {
- "id": "24235941-HLTITLEFX",
- "by": "HL-TITLEFX",
- "commit": "124f3f4698b2c724fce41654c2c4b8d20467a539",
+ "id": "25001547-HSPEED",
+ "by": "H-SPEED",
+ "commit": "74cf297142e769f2a6909982d0463664ded02c33",
  "rank": 1,
  "jobs": [
   {
@@ -11,5 +11,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24235941-HLTITLEFX.patch"
+ "patch": "25001547-HSPEED.patch"
 }
