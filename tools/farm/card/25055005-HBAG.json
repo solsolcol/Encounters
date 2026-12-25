@@ -1,0 +1,57 @@
+{
+ "id": "25055005-HBAG",
+ "by": "H-BAG",
+ "commit": "9ee8e7ee559f06c0421029d3ea041c43bc25e5fc",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "turns 1",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt1.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 2",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt2.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 3",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt3.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 4",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt4.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 5",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt5.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 6",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt6.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 7",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt7.js",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "turns 8",
+   "run": "FRAME=phone node farm-with/hq.mjs farm-with/qt8.js",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25055005-HBAG.patch"
+}
