@@ -113,14 +113,25 @@ def secs_of(name, on2):
     """about how long a job takes there, by its name (seconds)"""
     n = re.sub(r'^\d+ · ', '', name); T = {'fixture': (4700, 1140), 'hud': (1000, 500), 'hud motion': (1500, 720), 'hud phone': (2400, 3200), 'hud realpage': (1000, 1080), 'hud rewrite': (900, 830), 'hud windows': (900, 540), 'hud bars': (600, 500), 'hud planted': (600, 550), 'hud states': (1500, 900), 'leak': (900, 540), 'step': (400, 170), 'cine': (500, 600), 'resume': (320, 300), 'inv': (230, 280), 'restart': (200, 260), 'menu': (190, 250), 'final': (170, 250), 'pile': (170, 250), 'title': (150, 220), 'tick': (200, 260), 'ghost': (50, 510), 'hosted': (70, 300), 'perf': (130, 300), 'sound': (190, 510), 'motion check': (110, 145), 'every chapter': (30, 38), 'faces on the lines': (15, 20), 'text': (26, 180)}      # (measured, two hours of the night of 24 Dec 2026, on the second machine in its crowd)
     return T.get(n, (105, 330) if n.startswith('walk') else (45 * n.count(' '),) * 2 if n.startswith('inventory') else (75 * n.count(' '),) * 2 if n.startswith('net ') else (110, 145) if n.startswith('motion') else (260, 300))[1 if on2 else 0]
+def turn():
+    """how long an ask pushed now waits on GitHub before its first job begins (seconds): what the last asks really waited, or the age of one that still waits. An ask stands in GitHub's line twice, its plan and then its jobs, and no sum over what waits there told that (25 Dec 2026: the sum said one minute, the last three asks had waited six)"""
+    import calendar; T = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%SZ')); now = time.time(); seen = []; still = [0]
+    for r in [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=60).get('workflow_runs', []) if re.match(r'farm: \d+ jobs? on ', r['display_title'])][:12]:
+        a = T(r['created_at'])
+        if now - a > 2400: break
+        b = [T(j['started_at']) for j in jobs_of(r['id'], 120) if j.get('started_at') and j['status'] != 'queued' and not re.match(r'\d+ · |build$', j['name'])]
+        if b and now - min(b) < 900: seen.append(min(b) - a)
+        elif not b and r['status'] != 'completed': still.append(now - a)
+    return max(sorted(seen)[len(seen) // 2] if seen else 25, max(still))
 def when(k=1):
-    """how long an ask of now and of this rank would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it and goes before this one, over its lanes (it cannot answer us from there: farm.py now)"""
-    try: g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in waiting() if not j['on'] and not j['held']) / 20
+    """how long an ask of now and of this rank would wait before it begins, in seconds: (at GitHub, at the second machine). The second machine's by its own lanes: ten of its sixteen places for what was asked of it and goes before this one, each job holding one for as long as such a one takes there (it cannot answer us from there: farm.py now). What opens no browser holds none"""
+    import heapq
+    try: g = turn()
     except RuntimeError: g = 0
-    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k)
-    f = 0
-    for t, s in J: f = max(f, t) + (s * 1.3 + 8) / 6      # (eight places at its door, some of them other people's: about six for these)
-    return g, max(0, f - time.time())
+    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000 and not x['name'].startswith(PLAIN))
+    H = [0.] * 10
+    for t, s in J: heapq.heappush(H, max(heapq.heappop(H), t) + s)
+    return g, max(0, H[0] - time.time())
 
 def place(o, jobs=()):
     """where an ask goes, and NOBODY CHOOSES (MAIN, 25 Dec 2026): what makes a moving film or holds pictures to the last digit to the first machine's own lane, three places at the most and every build before it; the five tests that need a card to the second; EVERYTHING ELSE TO GITHUB, and to the second machine only while GitHub's twenty are all at work and it would answer sooner. (A browser's test takes three to six times as long in that machine's crowd: `text` 26 s on GitHub and 181 there, a walk 105 and 336)"""
@@ -142,10 +153,10 @@ def place(o, jobs=()):
 
 def weigh(jobs, k, before=0):
     """(until it is answered on GitHub, until it is answered on the second machine: seconds; whether GitHub's twenty are all at work). An ask is answered when its longest job is, or when a machine's share of all of it is done, whichever is later. `before`: machine-seconds of asks that stand before it in the line at home"""
-    g, c = when(k); a = [secs_of(j[0], 0) + 35 for j in jobs]; b = [secs_of(j[0], 1) * 1.3 for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs)
+    g, c = when(k); a = [secs_of(j[0], 0) + 35 for j in jobs]; b = [secs_of(j[0], 1) for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs)
     try: W = [j for j in waiting(20) if not j['gone'] and not j['held']]; full = sum(j['on'] for j in W) + (len(jobs) if len(jobs) < 4 else 4) > 20 or any(not j['on'] for j in W)
     except RuntimeError: full = True
-    return g + before / 20 + max(max(a, default=0), sum(a) / 20), (0 if plain else c) + max(max(b, default=0), sum(b) / 6), full
+    return g + before / 20 + max(max(a, default=0), sum(a) / 20), (0 if plain else c) + max(max(b, default=0), sum(b) / 10), full
 
 def commit_of(o):
     if o.get('build'):
