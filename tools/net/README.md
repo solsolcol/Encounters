@@ -8,7 +8,7 @@ Chad, 24 Dec 2026 (R240 to R242): *"you need to be very careful not to break any
     node tools/net/net.mjs against [keys]          the same build against the live site (or --from <a folder>): what a change to the engine does, whatever is kept
     node tools/net/net.mjs write e3c2              keeps what it does now (after its upgrade is live, in the same commit)
     node tools/net/net.mjs twice [keys]            steps each twice: they must be the same
-    node tools/net/plant.mjs                       plants twenty faults, one at a time, and says which the net catches
+    node tools/net/plant.mjs                       plants twenty-one faults, one at a time, and says which the net catches
 
 `keys`: `e3c2`, `e3` (an episode), `e1` (ch1 to ch5); none: all twenty-five. `--build <dir>`: another build. `--only "film door,ending A"`: a part, for the minutes in which a film is being worked on. A chapter whose scripts and files are the very ones it was last found the same with (`stamps.json`) is not stepped again; `--all` steps it, `--stamp` writes down that a check found nothing (the kept files themselves are only written again when a chapter was MEANT to change).
 What it costs: about half a minute to two minutes a chapter on one core and 2 GB; on GitHub's machines, all twenty-five side by side: `node tools/net/net.mjs farm --by <you>` (`--patch f.diff`: a piece not in the tree yet).
@@ -30,6 +30,8 @@ Each segment stands alone (the stage put back, its own row of chances, its own h
 | each sound asked for (which, when, how loud, how fast), each line said, each bed's strength | as it happens | a tenth of a second, 2 % |
 | each word on the page | as it changes | the letter |
 | what can be pressed, and how the game stands at the end (phase, order, numbers, where he stands) | at each segment's end | |
+
+**`ITS OWN CODE BREAKS`, the first line whenever the game threw an error it did not throw: read that first, the rest mostly comes of it** (a film whose frame throws stands at its end for twenty seconds and is told as sixty other things). A piece laid by line numbers alone (`patch` on a plain diff) on a chapter that has grown since does this in silence, and `node --check` passes it: lay with `git apply`, which refuses what does not fit, or `git merge-file`.
 
 A difference is told as film, second, who, how much: `film door · the lens 2 cm off (most at 3.1 s)`, `p4mala, 0 to 7 s: L hand, R hand, up to 14.2 cm (R hand, 2 s)`, `the line rv4A2 is not said (3 s)`.
 
