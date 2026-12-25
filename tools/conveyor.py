@@ -72,10 +72,12 @@ def take(u, f=None):
                 elif m.isfile() and m.name.endswith('pairs.key.json'): m.name = 'pairs-' + n + '.key.json'; t.extract(m, D, filter='data')
         tell('FILMS of build', n, 'in', o, '(%d)' % len([x for x in os.listdir(o) if x.endswith('.mp4')]), '· pairs for a judge:', len(os.listdir(os.path.join(D, 'pairs-' + n))) if os.path.isdir(os.path.join(D, 'pairs-' + n)) else 0)
     os.remove(f)
-W = []; threading.Thread(target=farm, daemon=True).start(); busy = lambda: any(w.is_alive() for w in W)
+W = []; TOLD = BAL = 0; free = lambda: (lambda s: s.f_bavail * s.f_frsize // 1048576)(os.statvfs(R)); threading.Thread(target=farm, daemon=True).start(); busy = lambda: any(w.is_alive() for w in W)
 while time.time() - T0 < 27 * 60:
     for u in left()[:8]:      # (they are filled nearly in their order: a build's films are made beside the next builds, so up to three addresses may stand empty before the one that is filled next)
         if there(u): open(LINKS + '.done', 'a').write(u + '\n'); w = threading.Thread(target=take, args=(u,)); w.start(); W.append(w)
+    if free() < 700 and time.time() - TOLD > 300: TOLD = time.time(); threading.Thread(target=lambda: tell('THE DISK IS NEARLY FULL:', subprocess.run(['nice', '-n', '10', sys.executable, '-I', R + '/tools/disk.py', os.path.dirname(D.rstrip('/')) or D], capture_output=True, text=True, timeout=200).stdout.strip()), daemon=True).start()      # (said again every five minutes while it lasts; nothing is ever deleted by itself: whoever holds it is asked)
+    if time.time() - BAL > 60: BAL = time.time(); subprocess.Popen([sys.executable, '-I', R + '/tools/farm/farm.py', 'balance'], cwd=R, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)      # (nothing waits on GitHub while a rented machine has room: looked at every minute whether somebody waits for an ask or not)
     time.sleep(2)
 for w in W: w.join()
 tell('THE CONVEYOR STOPS: start it again with a fresh proxy address;', len(left()), 'addresses still unused')

@@ -45,8 +45,11 @@ if '--back' in sys.argv:
     for o in W.rglob('*'):
         if o.is_file(): q = S / 'ag' / o.relative_to(W); q.parent.mkdir(parents=True, exist_ok=True); shutil.copy(o, q)
     print('back in', S / 'ag'); sys.exit()
+ME = Path(__file__).resolve(); BORN = [p.stat().st_mtime for p in (ME, ME.with_name('disk.py'))]
 while True:
     try: print(time.strftime('%H:%M:%S', time.gmtime()), save(), flush=True)
     except Exception as e: print(time.strftime('%H:%M:%S', time.gmtime()), 'NOT SAVED', repr(e)[:200], flush=True)
     if not EVERY: break
+    r = subprocess.run(['nice', '-n', '15', sys.executable, '-I', str(ME.with_name('disk.py')), str(S)], capture_output=True, text=True, timeout=300); print(time.strftime('%H:%M:%S', time.gmtime()), 'DISK:', (r.stdout or r.stderr).strip()[-900:], flush=True)      # (who holds more than 300 MB of their own: tools/disk.py. It never deletes anything)
     time.sleep(EVERY)
+    if [p.stat().st_mtime for p in (ME, ME.with_name('disk.py'))] != BORN: os.execv(sys.executable, [sys.executable, '-I', str(ME), *sys.argv[1:]])      # (this program was changed: the new one goes on in its place)

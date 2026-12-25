@@ -14,6 +14,6 @@ export ENC_DIST=${ENC_DIST:-/root/dist}
 # and up to 20 seconds of waiting. Twelve gigabytes now, and nobody sweeps it. EVERY process that draws must have these two (one without them sweeps the store back to one gigabyte for all): so they stand here
 export __GL_SHADER_DISK_CACHE_SIZE=12884901888 __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1; [ -d /root/nv/GLCache ] && export __GL_SHADER_DISK_CACHE_PATH=/root/nv      # (never one store for two machines: the network disk keeps whichever wrote last)
 # THE LIBRARY OF A PAGE OF PLAIN NODE STANDS IN MEMORY (25 Dec 2026, H-FARM): home is the network disk here, and as one such page opens, Node reads 1,500 small files of it and looks 60,000 times for one that is not there: 14.6 s a check of one page, 11.3 with it in memory, half the kernel's part. Laid once a machine, by whoever comes first
-L=/dev/shm/enc-net; if [ ! -d $L/node_modules/jsdom ] && [ -d "$HOME/.cache/enc-net/node_modules/jsdom" ]; then cp -r "$HOME/.cache/enc-net" $L.$$ 2> /dev/null && mv -T $L.$$ $L 2> /dev/null || rm -rf /dev/shm/enc-net.$$; fi; [ -d $L/node_modules/jsdom ] && export NET_SHELF=$L; unset L
+L=/dev/shm/enc-net; if [ ! -d $L/node_modules/jsdom ] && [ -d "$HOME/.cache/enc-net/node_modules/jsdom" ] && [ ! -d "$HOME/.cache/enc-net.fetching" ]; then cp -r "$HOME/.cache/enc-net" $L.$$ 2> /dev/null && mv -T $L.$$ $L 2> /dev/null || rm -rf /dev/shm/enc-net.$$; fi; [ -d $L/node_modules/jsdom ] && export NET_SHELF=$L; unset L
 # how many pages may be open at once on this machine (up.sh counts its cores)
 [ -f /root/pages.sh ] && . /root/pages.sh

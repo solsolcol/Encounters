@@ -331,7 +331,7 @@ def in_line():
     return sorted(O, key=lambda x: x[2])
 def balance():
     """NOTHING WAITS ON GITHUB WHILE A RENTED MACHINE HAS ROOM (MAIN, 25 Dec 2026: "what waits for GitHub goes to whichever machine has free cores, by itself"). Whoever stands here waiting for an ask looks to it for all of us, one at a time, twice a minute: an ask that has stood on GitHub for three quarters of a minute, and that a rented machine would begin within a minute and a half by its
-    own lanes, is taken back there and laid in that machine's folder, in one push: what of it has not begun (`<id>m`). Stills stay, and what was asked with --on github"""
+    own lanes, is taken back there and laid in that machine's folder, in one push: what of it has not begun (`<id>m`). WHAT MAKES FILES STAYS (stills, a list made anew: they come home by themselves from GitHub alone). What was asked with --on github and makes none does not: that word was said out of habit, and 26 such jobs had stood there up to 44 minutes beside two machines with room (25 Dec 2026, 07:54)"""
     import fcntl
     MOVED.mkdir(parents=True, exist_ok=True); l = open(MOVED / 'lock', 'w')
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -343,7 +343,7 @@ def balance():
     new, told, gone_ = [], [], []; room = {k: on_card(k, 4) for k in takes}
     for a, todo, t, sha in in_line():
         J = [a['jobs'][i - 1] for i in todo]
-        if a.get('stay') or time.time() - t < 45 or any('filmjob.sh' in j['run'] for j in J): continue
+        if time.time() - t < 45 or any('filmjob.sh' in j['run'] for j in J) or a.get('stay') and (any('FARM_OUT' in j['run'] for j in J) or a.get('patch') and 'FARM_OUT' in sh('git', 'show', f'{sha}:tools/farm/ask/{a["patch"]}').stdout): continue
         at = min(takes, key=lambda k: room[k] + sum(secs_of(j['name'], k) * lanes_of(j['name']) for j in J) / LANE[k])
         if room[at] > 90: continue
         b = dict(a, id=a['id'] + 'm', jobs=J); b.pop('solo', None); D = R / 'tools/farm' / ROOMS[at]; D.mkdir(parents=True, exist_ok=True); g = D / (b['id'] + '.json')
@@ -591,7 +591,10 @@ if __name__ == '__main__':
         elif rest[0] == 'held': p.write_text(json.dumps(dict(d, held=rest[1])))
         else: p.unlink(missing_ok=True)
         say(p.read_text() if p.exists() else 'off')
-    elif do == 'card2':      # (card2 on <session id> | held "<why>" | off | parted: a build's tests that look at no picture run on the first machine, the drawn ones there | half: the former on GitHub | whole: all of them there)
+    elif do == 'card2':
+        if rest[0] in ('on', 'off') and (len(rest) > 1 or rest[0] == 'off'):      # (another machine, or none: what was asked of the one before is nobody's work any more, or the new one would be held for full)
+            with Ledger() as L: [x.update(gone=1) for x in L if x['at'] == 'card2' and not x.get('gone')]
+        # (card2 on <session id> | held "<why>" | off | parted: a build's tests that look at no picture run on the first machine, the drawn ones there | half: the former on GitHub | whole: all of them there)
         M = R / 'tools/farm/card/on'; d = json.loads(CARD2.read_text()) if CARD2.exists() else {}
         if rest[0] in ('half', 'whole', 'parted'):
             M.write_text('while this file is here a build\'s own suite runs on the rented machines (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n' + {'half': 'half: what of it looks at no picture runs on GitHub all the same, eight machines at a time (farm.py list free)\n', 'parted': 'parted: what looks at no picture on the first, behind the release; what is drawn on the second\n'}.get(rest[0], ''))
