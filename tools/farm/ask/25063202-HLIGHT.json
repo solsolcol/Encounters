@@ -1,0 +1,22 @@
+{
+ "id": "25063202-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "df75cfb6513d4f958587ba0a35267d7c2e453e2f",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "lobby lab phone",
+   "run": "CHFILE=$PWD/src/chapters/e5/e5c5.js node farm-with/seelab.mjs e5c5 farm-with/n1lab.json $FARM_OUT/ph",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "lobby lab desk",
+   "run": "DESK=1 CHFILE=$PWD/src/chapters/e5/e5c5.js node farm-with/seelab.mjs e5c5 farm-with/n1lab.json $FARM_OUT/dk",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25063202-HLIGHT.patch"
+}
