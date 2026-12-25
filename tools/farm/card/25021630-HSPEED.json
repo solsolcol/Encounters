@@ -1,0 +1,15 @@
+{
+ "id": "25021630-HSPEED",
+ "by": "H-SPEED",
+ "commit": "bfa97fe8053a9d6d847594c21ba0192672eec102",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e4c3 with the crowd set",
+   "run": "SPLIT=4 node tools/net/net.mjs e4c3 against",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25021630-HSPEED.patch"
+}
