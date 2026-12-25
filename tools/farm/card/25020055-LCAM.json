@@ -1,0 +1,15 @@
+{
+ "id": "25020055-LCAM",
+ "by": "L-CAM",
+ "commit": "7583f48ea51a91c0bcc83cfb5bb727c84b7fee89",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e5c3 whole, the camera",
+   "run": "node tools/net/net.mjs check e5c3 --all --jobs 4",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25020055-LCAM.patch"
+}
