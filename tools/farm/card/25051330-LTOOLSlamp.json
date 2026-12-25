@@ -1,0 +1,26 @@
+{
+ "id": "25051330-LTOOLSlamp",
+ "by": "LTOOLS-lamp",
+ "commit": "a250587ac9ad3ac290cd8c509b6d020b03f820a7",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "lamp: e5c4, desktop",
+   "run": "SORT=1 node waystest.mjs e5c4 --lamp --desk --out $FARM_OUT/lamp",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c3, phone",
+   "run": "SORT=1 node waystest.mjs e5c3 --lamp --out $FARM_OUT/lamp",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lamp: e5c3, desktop",
+   "run": "SORT=1 node waystest.mjs e5c3 --lamp --desk --out $FARM_OUT/lamp",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
