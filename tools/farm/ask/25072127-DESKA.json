@@ -1,0 +1,22 @@
+{
+ "id": "25072127-DESKA",
+ "by": "DESK-A",
+ "commit": "0211d95873b482e1eeb2c58acfd236984896e895",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "walk e4c2 phone",
+   "run": "mkdir -p $FARM_OUT; CHFILE=src/chapters/e4/e4c2.js VW=390 VH=844 timeout 1500 node tools/lens/walk.mjs e4c2 $FARM_OUT/w.json 2>&1 | tail -n 40",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e4c2 desk",
+   "run": "mkdir -p $FARM_OUT; CHFILE=src/chapters/e4/e4c2.js VW=1280 VH=720 timeout 1500 node tools/lens/walk.mjs e4c2 $FARM_OUT/w.json 2>&1 | tail -n 40",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25072127-DESKA.patch"
+}
