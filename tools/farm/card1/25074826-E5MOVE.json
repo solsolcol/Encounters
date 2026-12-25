@@ -1,0 +1,20 @@
+{
+ "id": "25074826-E5MOVE",
+ "by": "E5-MOVE",
+ "commit": "c5cd4b507b702d5a24417e9ef3703de6818ab436",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "film e4c1 old phone",
+   "run": "SHOT=600 OUTW=0 node tools/gpu/recany.mjs $FARM_OUT/o e4c1:intro e4c1:endA e4c1:endB e4c1:endC e4c1:endD ",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "film e4c1 old desk",
+   "run": "DESK=1 SHOT=600 OUTW=0 node tools/gpu/recany.mjs $FARM_OUT/o e4c1:intro e4c1:endA e4c1:endB e4c1:endC e4c1:endD ",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
