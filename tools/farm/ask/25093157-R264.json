@@ -1,0 +1,21 @@
+{
+ "id": "25093157-R264",
+ "by": "R264",
+ "commit": "d0a7715e2757219d78549b6d931398c3f765705c",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "r264 share hers",
+   "run": "N=4 node tools/gpu/share.mjs e5c5 hers",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "r264 share room",
+   "run": "N=4 node tools/gpu/share.mjs e5c5 room",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
