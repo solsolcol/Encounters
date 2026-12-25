@@ -1,0 +1,17 @@
+{
+ "id": "25054059-HBAG",
+ "by": "H-BAG",
+ "commit": "e4fe9d862f4d7447ce112cb97128888971ce5ef4",
+ "rank": 0,
+ "most": 18,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "e5c5 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 0.0666667 open=98.9-99.5#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25054059-HBAG.patch"
+}
