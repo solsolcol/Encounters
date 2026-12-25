@@ -1,0 +1,1 @@
+aaa4c13d08baaf166b5cc75f2890804620c9d1cbe592351d27fd69abac6f4430  opening.patch

@@ -78,3 +78,10 @@ The four nights that show each fault on the engine as it is lie in the farm's wo
 | e2c4 desktop / phone | 0.38 / 0.77 | 0.32 / 0.05 | 0.30 / 0.42 | 0 / 0: OUT WITHOUT A JUDGE |
 | e2c5 desktop / phone | 7.97 / 8.31 | 0.76 / 0.47 | 1.53 / 0.27 | 3 / 2: only its opening goes to the judge |
 Left to measure: e3c1 to e3c5, e4c1 to e4c5, e5c1 to e5c4 (H-FARM measured e3c4's play at 94 % of the points changed). The pictures of the nine are on the second rented machine only; the ask makes all of them again in about twelve minutes.
+
+## ADDED BY MAIN, 08:20 UTC: what came with the last call of this lane (hand/36-as-people-live-whole.diff, 34 and 35 in one, sha1 c5546dae4c81, over dd1c8c5d): DO NOT MERGE IT YET
+1. The fixture had shown no result by 08:17, nor had its control on the unmended engine: the answers to MAIN's two questions are written into code and tests, not proven.
+2. THE SOUND CHECK IS RED ON A DESKTOP on this final cut: from 461 s at least to the end the sound stayed away until he touched the screen, at eight moments or more; clean on the cut before it (34 as MAIN read it), clean on a phone now. Its last change or the crowded machine's sound card: not looked into. First step: `ON=github bash farm/ask72.sh`. If it stays red, take 34 and 35 as they were (both read whole by MAIN) with the other-thumb part of 36.
+3. Two short answers of the farm's check are unread (jobs 09 and 10).
+Green on the final cut: motion (the finale's 26 films and the three older chapters, both screens), faces on their lines, nothing gone from e2c1, ch5, e4c4, no slot left in the four, another window brought up, three hours away, the other thumb. The full words of all these checks: /workspace/howed/answers-36 on the rented store (it outlives the machine).
+Chapter 1's lamp: nine of the 23 chapters are measured (numbers above); e2c4 can lose it without a judge.

@@ -1,0 +1,627 @@
+ 163s ASK opening-004.00 was programs 131
+ryan face 0.737 near 0.936 n 6 bright 0.477 l0 0.441 l1 1.1
+jason face 0.594 near 0.838 n 7 bright 0.477 l0 1.173 l1 0.37
+lily face 0.677 near 0.919 n 6 bright 0.477 l0 0.351 l1 1.182
+benny face 0.405 near 0.816 n 5 bright 0.477 l0 0.226 l1 1.235
+rose face 0.625 near 0.898 n 6 bright 0.477 l0 0.458 l1 1.067
+meiling face 0.436 near 0.843 n 6 bright 0.477 l0 1.362 l1 0.09
+ 165s ASK opening-004.00 new programs 131
+ryan face 0.651 near 0.936 n 6 bright 0.953 l0 0.466 l1 1.161
+jason face 0.492 near 0.833 n 7 bright 0.953 l0 1.193 l1 0.379
+lily face 0.591 near 0.919 n 6 bright 0.953 l0 0.366 l1 1.232
+benny face 0.323 near 0.816 n 5 bright 0.953 l0 0.223 l1 1.199
+rose face 0.552 near 0.901 n 6 bright 0.953 l0 0.476 l1 1.105
+meiling face 0.352 near 0.843 n 6 bright 0.953 l0 1.337 l1 0.088
+ 166s ASK opening-012.00 was programs 131
+ryan face 0.356 near 0.924 n 6 bright 0.953 l0 0.118 l1 1.308
+lily face 0.526 near 0.909 n 6 bright 0.953 l0 0.337 l1 1.227
+benny face 0.434 near 0.93 n 6 bright 0.953 l0 0.102 l1 1.381
+rose face 0.658 near 0.916 n 6 bright 0.953 l0 0.567 l1 1.065
+ 167s ASK opening-012.00 new programs 131
+ryan face 0.356 near 0.924 n 6 bright 0.953 l0 0.118 l1 1.308
+lily face 0.526 near 0.909 n 6 bright 0.953 l0 0.336 l1 1.227
+benny face 0.434 near 0.93 n 6 bright 0.953 l0 0.101 l1 1.382
+rose face 0.664 near 0.916 n 6 bright 0.953 l0 0.702 l1 0.936
+ 168s ASK opening-020.00 was programs 131
+ryan face 0.669 near 0.937 n 6 bright 0.953 l0 0.472 l1 1.163
+jason face 0.701 near 0.885 n 7 bright 0.953 l0 1.267 l1 0.397
+lily face 0.493 near 0.918 n 6 bright 0.953 l0 0.051 l1 1.482
+benny face 0.323 near 0.816 n 5 bright 0.953 l0 0.225 l1 1.197
+rose face 0.398 near 0.853 n 6 bright 0.953 l0 0.433 l1 1.053
+meiling face 0.352 near 0.843 n 6 bright 0.953 l0 1.337 l1 0.088
+ 169s ASK opening-020.00 new programs 131
+ryan face 0.669 near 0.937 n 6 bright 0.953 l0 0.472 l1 1.163
+jason face 0.703 near 0.885 n 7 bright 0.953 l0 1.267 l1 0.397
+lily face 0.493 near 0.918 n 6 bright 0.953 l0 0.051 l1 1.482
+benny face 0.323 near 0.816 n 5 bright 0.953 l0 0.228 l1 1.194
+rose face 0.395 near 0.853 n 6 bright 0.953 l0 0.432 l1 1.052
+meiling face 0.352 near 0.843 n 6 bright 0.953 l0 1.337 l1 0.088
+ 170s ASK opening-027.00 was programs 131
+ryan face 0.663 near 0.936 n 6 bright 0.953 l0 0.478 l1 1.155
+jason face 0.724 near 0.888 n 7 bright 0.953 l0 1.28 l1 0.392
+lily face 0.75 near 0.919 n 6 bright 0.953 l0 0.962 l1 0.717
+benny face 0.315 near 0.817 n 5 bright 0.953 l0 0.27 l1 1.146
+rose face 0.39 near 0.852 n 6 bright 0.953 l0 0.43 l1 1.049
+meiling face 0.351 near 0.839 n 6 bright 0.953 l0 1.337 l1 0.088
+ 170s ASK opening-027.00 new programs 131
+ryan face 0.663 near 0.936 n 6 bright 0.953 l0 0.478 l1 1.155
+jason face 0.73 near 0.889 n 7 bright 0.953 l0 1.281 l1 0.393
+lily face 0.751 near 0.919 n 6 bright 0.953 l0 0.979 l1 0.7
+benny face 0.315 near 0.817 n 5 bright 0.953 l0 0.271 l1 1.145
+rose face 0.382 near 0.85 n 6 bright 0.953 l0 0.425 l1 1.048
+meiling face 0.351 near 0.84 n 6 bright 0.953 l0 1.337 l1 0.088
+ 172s ASK opening-036.00 was programs 131
+ryan face 0.331 near 0.923 n 5 bright 0.953 l0 0.114 l1 1.287
+jason face 0.75 near 0.903 n 7 bright 0.953 l0 1.231 l1 0.447
+lily face 0.305 near 0.868 n 5 bright 0.953 l0 0.27 l1 1.124
+desmond face 0.651 near 0.926 n 7 bright 0.953 l0 1.511 l1 0.112
+meiling face 0.484 near 0.906 n 7 bright 0.953 l0 1.318 l1 0.208
+ravi face 0.376 near 0.813 n 6 bright 0.953 l0 1.335 l1 0.125
+mala face 0.357 near 0.798 n 6 bright 0.953 l0 1.358 l1 0.074
+ 173s ASK opening-036.00 new programs 131
+ryan face 0.331 near 0.923 n 5 bright 0.953 l0 0.114 l1 1.287
+jason face 0.745 near 0.903 n 7 bright 0.953 l0 1.175 l1 0.502
+lily face 0.305 near 0.868 n 5 bright 0.953 l0 0.27 l1 1.124
+desmond face 0.649 near 0.925 n 7 bright 0.953 l0 1.511 l1 0.111
+meiling face 0.485 near 0.906 n 7 bright 0.953 l0 1.319 l1 0.208
+ravi face 0.376 near 0.813 n 6 bright 0.953 l0 1.334 l1 0.127
+mala face 0.357 near 0.798 n 6 bright 0.953 l0 1.357 l1 0.076
+ 174s ASK opening-042.00 was programs 131
+jason face 0.323 near 0.817 n 7 bright 0.953 l0 0.356 l1 1.126
+desmond face 0.563 near 0.929 n 7 bright 0.953 l0 1.454 l1 0.121
+meiling face 0.76 near 0.903 n 7 bright 0.953 l0 1.417 l1 0.257
+ravi face 0.613 near 0.897 n 7 bright 0.953 l0 1.375 l1 0.237
+mala face 0.396 near 0.808 n 7 bright 0.953 l0 1.367 l1 0.107
+ 174s ASK opening-042.00 new programs 131
+jason face 0.325 near 0.816 n 7 bright 0.953 l0 0.355 l1 1.13
+desmond face 0.555 near 0.929 n 7 bright 0.953 l0 1.449 l1 0.12
+meiling face 0.759 near 0.903 n 7 bright 0.953 l0 1.417 l1 0.257
+ravi face 0.614 near 0.897 n 7 bright 0.953 l0 1.375 l1 0.239
+mala face 0.398 near 0.808 n 7 bright 0.953 l0 1.368 l1 0.108
+ 175s ASK opening-054.00 was programs 131
+ryan face 0.663 near 0.936 n 6 bright 0.953 l0 0.476 l1 1.157
+jason face 0.719 near 0.888 n 7 bright 0.953 l0 1.272 l1 0.399
+lily face 0.495 near 0.919 n 6 bright 0.953 l0 0.058 l1 1.477
+benny face 0.314 near 0.818 n 5 bright 0.953 l0 0.19 l1 1.217
+rose face 0.4 near 0.855 n 6 bright 0.953 l0 0.426 l1 1.06
+meiling face 0.352 near 0.838 n 6 bright 0.953 l0 1.339 l1 0.086
+ 176s ASK opening-054.00 new programs 131
+ryan face 0.663 near 0.936 n 6 bright 0.953 l0 0.476 l1 1.157
+jason face 0.723 near 0.889 n 7 bright 0.953 l0 1.273 l1 0.399
+lily face 0.495 near 0.919 n 6 bright 0.953 l0 0.058 l1 1.477
+benny face 0.314 near 0.818 n 5 bright 0.953 l0 0.195 l1 1.212
+rose face 0.394 near 0.853 n 6 bright 0.953 l0 0.425 l1 1.058
+meiling face 0.352 near 0.838 n 6 bright 0.953 l0 1.339 l1 0.086
+ 177s ASK opening-066.00 was programs 131
+ryan face 0.618 near 0.933 n 6 bright 0.953 l0 0.402 l1 1.21
+jason face 0.812 near 0.903 n 7 bright 0.953 l0 1.307 l1 0.392
+lily face 0.436 near 0.877 n 6 bright 0.953 l0 0.649 l1 0.883
+desmond face 0.374 near 0.906 n 7 bright 0.953 l0 1.414 l1 0.023
+rose face 0.318 near 0.829 n 5 bright 0.953 l0 1.131 l1 0.34
+meiling face 0.76 near 0.9 n 7 bright 0.953 l0 1.416 l1 0.258
+ravi face 0.361 near 0.813 n 6 bright 0.953 l0 1.274 l1 0.186
+mala face 0.361 near 0.798 n 6 bright 0.953 l0 1.183 l1 0.305
+ 178s ASK opening-066.00 new programs 131
+ryan face 0.616 near 0.933 n 6 bright 0.953 l0 0.402 l1 1.209
+jason face 0.812 near 0.903 n 7 bright 0.953 l0 1.307 l1 0.392
+lily face 0.437 near 0.877 n 6 bright 0.953 l0 0.649 l1 0.883
+desmond face 0.373 near 0.906 n 7 bright 0.953 l0 1.413 l1 0.022
+rose face 0.318 near 0.829 n 5 bright 0.953 l0 1.13 l1 0.34
+meiling face 0.759 near 0.9 n 7 bright 0.953 l0 1.416 l1 0.258
+ravi face 0.361 near 0.813 n 6 bright 0.953 l0 1.274 l1 0.186
+mala face 0.361 near 0.798 n 6 bright 0.953 l0 1.182 l1 0.305
+ 179s ASK opening-078.00 was programs 131
+ryan face 0.648 near 0.935 n 6 bright 0.953 l0 0.482 l1 1.144
+jason face 0.364 near 0.804 n 7 bright 0.953 l0 1.117 l1 0.367
+lily face 0.544 near 0.918 n 6 bright 0.953 l0 0.254 l1 1.315
+benny face 0.473 near 0.865 n 6 bright 0.953 l0 0.434 l1 1.11
+rose face 0.684 near 0.913 n 6 bright 0.953 l0 1.305 l1 0.355
+ 180s ASK opening-078.00 new programs 131
+ryan face 0.65 near 0.935 n 6 bright 0.953 l0 0.483 l1 1.144
+jason face 0.364 near 0.804 n 7 bright 0.953 l0 1.117 l1 0.367
+lily face 0.533 near 0.918 n 6 bright 0.953 l0 0.218 l1 1.344
+benny face 0.47 near 0.864 n 6 bright 0.953 l0 0.408 l1 1.134
+rose face 0.681 near 0.913 n 6 bright 0.953 l0 1.304 l1 0.355
+ 181s ASK opening-085.00 was programs 131
+ 181s ASK opening-085.00 new programs 131
+ 198s ASK fence-006.00 was programs 133
+ryan face 0.174 near 0.444 n 1 bright 0.812 l0 1.857 l1 0
+jason face 0.176 near 0.238 n 1 bright 0.812 l0 1.863 l1 0
+lily face 0.831 near 0.927 n 2 bright 0.812 l0 1.537 l1 0.287
+desmond face 1.266 near 0.96 n 2 bright 0.812 l0 1.647 l1 0.301
+rose face 2.021 near 0.975 n 2 bright 0.812 l0 1.81 l1 0.244
+meiling face 0.765 near 0.933 n 2 bright 0.812 l0 1.71 l1 0.068
+ravi face 1.143 near 0.953 n 2 bright 0.812 l0 1.667 l1 0.298
+mala face 0.976 near 0.949 n 2 bright 0.812 l0 1.567 l1 0.294
+ 199s ASK fence-006.00 new programs 133
+ryan face 0.274 near 0.677 n 2 bright 0.812 l0 1.468 l1 0.149
+jason face 0.176 near 0.238 n 1 bright 0.812 l0 1.863 l1 0
+lily face 1.135 near 0.949 n 2 bright 0.812 l0 1.607 l1 0.309
+desmond face 1.267 near 0.96 n 2 bright 0.812 l0 1.648 l1 0.3
+rose face 2.047 near 0.975 n 2 bright 0.812 l0 1.814 l1 0.243
+meiling face 1.713 near 0.973 n 2 bright 0.812 l0 1.926 l1 0.081
+ravi face 1.149 near 0.953 n 2 bright 0.812 l0 1.666 l1 0.299
+mala face 0.976 near 0.949 n 2 bright 0.812 l0 1.565 l1 0.296
+ 200s ASK fence-014.00 was programs 133
+ryan face 1.097 near 0.948 n 2 bright 0.812 l0 1.57 l1 0.331
+jason face 2.95 near 0.981 n 2 bright 0.812 l0 1.766 l1 0.344
+lily face 0.247 near 0.647 n 2 bright 0.812 l0 1.64 l1 0.069
+benny face 1.91 near 0.972 n 2 bright 0.812 l0 1.663 l1 0.378
+rose face 0.174 near 0.558 n 1 bright 0.812 l0 1.852 l1 0.005
+meiling face 3.002 near 0.985 n 2 bright 0.812 l0 2.042 l1 0.058
+ 201s ASK fence-014.00 new programs 133
+ryan face 1.088 near 0.947 n 2 bright 0.812 l0 1.57 l1 0.329
+jason face 2.958 near 0.981 n 2 bright 0.812 l0 1.764 l1 0.346
+lily face 0.239 near 0.632 n 2 bright 0.812 l0 1.668 l1 0.058
+benny face 1.909 near 0.972 n 2 bright 0.812 l0 1.663 l1 0.377
+rose face 0.174 near 0.559 n 1 bright 0.812 l0 1.852 l1 0.005
+meiling face 2.925 near 0.985 n 2 bright 0.812 l0 2.04 l1 0.058
+ 202s ASK fence-024.00 was programs 133
+ryan face 1.418 near 0.958 n 2 bright 0.812 l0 1.598 l1 0.375
+jason face 0.202 near 0.467 n 2 bright 0.812 l0 1.4 l1 0.093
+lily face 1.669 near 0.965 n 2 bright 0.812 l0 1.658 l1 0.358
+desmond face 0.873 near 0.939 n 2 bright 0.812 l0 1.581 l1 0.267
+benny face 0.329 near 0.758 n 2 bright 0.812 l0 1.311 l1 0.228
+rose face 1.967 near 0.974 n 2 bright 0.812 l0 1.867 l1 0.181
+meiling face 5.014 near 0.991 n 2 bright 0.812 l0 2.01 l1 0.06
+ravi face 1.117 near 0.951 n 2 bright 0.812 l0 1.63 l1 0.328
+mala face 0.24 near 0.641 n 2 bright 0.812 l0 1.351 l1 0.179
+ 203s ASK fence-024.00 new programs 133
+ryan face 1.418 near 0.958 n 2 bright 0.812 l0 1.598 l1 0.375
+jason face 0.201 near 0.451 n 2 bright 0.812 l0 1.419 l1 0.086
+lily face 1.669 near 0.965 n 2 bright 0.812 l0 1.658 l1 0.358
+desmond face 0.872 near 0.939 n 2 bright 0.812 l0 1.58 l1 0.267
+benny face 0.328 near 0.758 n 2 bright 0.812 l0 1.311 l1 0.227
+rose face 1.964 near 0.974 n 2 bright 0.812 l0 1.867 l1 0.181
+meiling face 5.009 near 0.991 n 2 bright 0.812 l0 2.011 l1 0.06
+ravi face 1.117 near 0.951 n 2 bright 0.812 l0 1.63 l1 0.328
+mala face 0.24 near 0.639 n 2 bright 0.812 l0 1.354 l1 0.177
+ 204s ASK fence-032.00 was programs 133
+ryan face 1.413 near 0.958 n 2 bright 0.812 l0 1.598 l1 0.374
+jason face 0.286 near 0.712 n 2 bright 0.812 l0 1.303 l1 0.185
+lily face 1.663 near 0.966 n 2 bright 0.812 l0 1.69 l1 0.324
+desmond face 0.87 near 0.938 n 2 bright 0.812 l0 1.579 l1 0.267
+benny face 0.331 near 0.761 n 2 bright 0.812 l0 1.311 l1 0.229
+rose face 1.984 near 0.974 n 2 bright 0.812 l0 1.861 l1 0.19
+meiling face 5.01 near 0.991 n 2 bright 0.812 l0 2.011 l1 0.06
+ravi face 1.092 near 0.95 n 2 bright 0.812 l0 1.633 l1 0.322
+mala face 0.205 near 0.525 n 2 bright 0.812 l0 1.418 l1 0.203
+ 205s ASK fence-032.00 new programs 133
+ryan face 1.413 near 0.958 n 2 bright 0.812 l0 1.598 l1 0.374
+jason face 0.286 near 0.713 n 2 bright 0.812 l0 1.304 l1 0.185
+lily face 1.663 near 0.966 n 2 bright 0.812 l0 1.689 l1 0.325
+desmond face 0.869 near 0.938 n 2 bright 0.812 l0 1.579 l1 0.267
+benny face 0.329 near 0.76 n 2 bright 0.812 l0 1.311 l1 0.228
+rose face 1.985 near 0.974 n 2 bright 0.812 l0 1.861 l1 0.19
+meiling face 5.007 near 0.991 n 2 bright 0.812 l0 2.011 l1 0.06
+ravi face 1.091 near 0.95 n 2 bright 0.812 l0 1.632 l1 0.323
+mala face 0.205 near 0.523 n 2 bright 0.812 l0 1.419 l1 0.205
+ 206s ASK fence-040.00 was programs 133
+ryan face 1.404 near 0.958 n 2 bright 0.812 l0 1.606 l1 0.365
+jason face 2.28 near 0.98 n 2 bright 0.812 l0 1.741 l1 0.33
+lily face 1.218 near 0.952 n 2 bright 0.812 l0 1.626 l1 0.309
+desmond face 0.173 near 0.629 n 1 bright 0.812 l0 1.815 l1 0.041
+benny face 1.852 near 0.971 n 2 bright 0.812 l0 1.66 l1 0.374
+rose face 0.173 near 0.551 n 1 bright 0.812 l0 1.849 l1 0.007
+meiling face 5.103 near 0.992 n 2 bright 0.812 l0 2.014 l1 0.053
+ravi face 0.172 near 0.771 n 1 bright 0.812 l0 1.849 l1 0.004
+ 207s ASK fence-040.00 new programs 133
+ryan face 1.4 near 0.958 n 2 bright 0.812 l0 1.605 l1 0.365
+jason face 2.287 near 0.98 n 2 bright 0.812 l0 1.741 l1 0.33
+lily face 1.19 near 0.951 n 2 bright 0.812 l0 1.622 l1 0.308
+desmond face 0.173 near 0.628 n 1 bright 0.812 l0 1.814 l1 0.041
+benny face 1.853 near 0.971 n 2 bright 0.812 l0 1.661 l1 0.373
+rose face 0.173 near 0.551 n 1 bright 0.812 l0 1.849 l1 0.007
+meiling face 5.085 near 0.992 n 2 bright 0.812 l0 2.015 l1 0.053
+ravi face 0.172 near 0.771 n 1 bright 0.812 l0 1.849 l1 0.004
+ 208s ASK fence-052.00 was programs 133
+meiling face 0.174 near 0.143 n 1 bright 0.812 l0 1.858 l1 0
+ 209s ASK fence-052.00 new programs 133
+meiling face 0.174 near 0.143 n 1 bright 0.812 l0 1.858 l1 0
+ 210s ASK fence-060.00 was programs 133
+meiling face 0.174 near 0.143 n 1 bright 0.812 l0 1.858 l1 0
+ 211s ASK fence-060.00 new programs 133
+meiling face 0.174 near 0.143 n 1 bright 0.812 l0 1.858 l1 0
+ 214s ASK turn-003.00 was programs 134
+ryan face 0.14 near 0.933 n 3 bright 1.122 l0 0.585 l1 0.465
+ 214s ASK turn-003.00 new programs 134
+ryan face 0.14 near 0.933 n 3 bright 1.122 l0 0.584 l1 0.467
+ 216s ASK turn-008.00 was programs 134
+ryan face 0.14 near 0.961 n 3 bright 1.122 l0 0.797 l1 0.081
+ 217s ASK turn-008.00 new programs 134
+ryan face 0.14 near 0.961 n 3 bright 1.122 l0 0.797 l1 0.081
+ 218s ASK turn-014.00 was programs 134
+ryan face 0.14 near 0.934 n 3 bright 1.122 l0 0.768 l1 0.289
+ 219s ASK turn-014.00 new programs 134
+ryan face 0.14 near 0.934 n 3 bright 1.122 l0 0.768 l1 0.289
+ 221s ASK phase_in-004.00 was programs 134
+ 222s ASK phase_in-004.00 new programs 134
+ryan face 0.99 near 0.935 n 6 bright 0.956 l0 0.531 l1 1.482
+jason face 0.774 near 0.908 n 6 bright 0.953 l0 0.412 l1 1.543
+lily face 1.323 near 0.948 n 6 bright 0.957 l0 1.114 l1 0.775
+desmond face 0.677 near 0.881 n 6 bright 0.953 l0 0.383 l1 1.544
+benny face 0.602 near 0.857 n 6 bright 0.953 l0 0.439 l1 1.433
+rose face 0.716 near 0.89 n 6 bright 0.953 l0 0.378 l1 1.582
+meiling face 0.821 near 0.911 n 6 bright 0.953 l0 0.362 l1 1.65
+ravi face 0.632 near 0.868 n 6 bright 0.953 l0 0.485 l1 1.398
+mala face 0.551 near 0.836 n 6 bright 0.953 l0 0.513 l1 1.306
+ 226s ASK phase_in-012.00 was programs 134
+ryan face 1.039 near 0.937 n 6 bright 0.957 l0 0.6 l1 1.402
+jason face 0.755 near 0.908 n 6 bright 0.953 l0 0.41 l1 1.542
+lily face 1.253 near 0.946 n 6 bright 0.957 l0 1.084 l1 0.805
+desmond face 0.68 near 0.881 n 6 bright 0.953 l0 0.379 l1 1.555
+benny face 0.604 near 0.857 n 6 bright 0.953 l0 0.435 l1 1.441
+rose face 0.707 near 0.888 n 6 bright 0.953 l0 0.356 l1 1.605
+meiling face 0.822 near 0.912 n 6 bright 0.953 l0 0.365 l1 1.646
+ravi face 0.626 near 0.866 n 6 bright 0.953 l0 0.403 l1 1.497
+mala face 0.546 near 0.836 n 6 bright 0.953 l0 0.521 l1 1.293
+ 227s ASK phase_in-012.00 new programs 134
+ 232s ASK phase_in-020.00 was programs 134
+ 233s ASK phase_in-020.00 new programs 134
+ryan face 1.038 near 0.937 n 6 bright 0.956 l0 0.595 l1 1.408
+jason face 0.694 near 0.908 n 6 bright 0.953 l0 0.494 l1 1.41
+lily face 1.261 near 0.946 n 6 bright 0.957 l0 1.088 l1 0.801
+desmond face 0.67 near 0.881 n 6 bright 0.953 l0 0.388 l1 1.531
+benny face 0.597 near 0.856 n 6 bright 0.953 l0 0.445 l1 1.421
+rose face 0.707 near 0.889 n 6 bright 0.953 l0 0.358 l1 1.603
+meiling face 0.814 near 0.91 n 6 bright 0.953 l0 0.356 l1 1.654
+ravi face 0.626 near 0.866 n 6 bright 0.953 l0 0.406 l1 1.495
+mala face 0.546 near 0.836 n 6 bright 0.953 l0 0.52 l1 1.293
+ 251s ASK endA-008.00 was programs 133
+ryan face 0.143 near 0.981 n 3 bright 0.136 l0 0.249 l1 0.082
+ 252s ASK endA-008.00 new programs 133
+ryan face 0.14 near 0.982 n 3 bright 0.881 l0 0.716 l1 0.233
+ 253s ASK endA-020.00 was programs 133
+jason face 2.95 near 0.978 n 3 bright 0.881 l0 1.631 l1 0.554
+lily face 1.336 near 0.947 n 3 bright 0.881 l0 1.367 l1 0.677
+desmond face 2.214 near 0.972 n 3 bright 0.881 l0 1.601 l1 0.546
+benny face 2.132 near 0.968 n 3 bright 0.881 l0 1.498 l1 0.661
+rose face 1.298 near 0.947 n 3 bright 0.881 l0 1.36 l1 0.686
+meiling face 1.674 near 0.958 n 3 bright 0.881 l0 1.418 l1 0.689
+ravi face 2.061 near 0.968 n 3 bright 0.881 l0 1.535 l1 0.606
+mala face 1.581 near 0.957 n 3 bright 0.881 l0 1.43 l1 0.658
+ 254s ASK endA-020.00 new programs 133
+jason face 2.945 near 0.978 n 3 bright 0.881 l0 1.63 l1 0.555
+lily face 1.336 near 0.947 n 3 bright 0.881 l0 1.367 l1 0.677
+desmond face 2.214 near 0.972 n 3 bright 0.881 l0 1.601 l1 0.546
+benny face 2.135 near 0.968 n 3 bright 0.881 l0 1.498 l1 0.662
+rose face 1.298 near 0.947 n 3 bright 0.881 l0 1.36 l1 0.686
+meiling face 1.674 near 0.958 n 3 bright 0.881 l0 1.418 l1 0.689
+ravi face 2.061 near 0.968 n 3 bright 0.881 l0 1.535 l1 0.606
+mala face 1.58 near 0.957 n 3 bright 0.881 l0 1.43 l1 0.658
+ 255s ASK endA-034.00 was programs 133
+jason face 0.316 near 0.715 n 2 bright 0.981 l0 0.781 l1 0.238
+lily face 0.488 near 0.946 n 3 bright 0.981 l0 0.581 l1 0.609
+desmond face 0.304 near 0.856 n 3 bright 0.981 l0 0.461 l1 0.591
+benny face 0.367 near 0.968 n 3 bright 0.981 l0 0.937 l1 0.263
+rose face 0.443 near 0.942 n 3 bright 0.981 l0 0.633 l1 0.549
+meiling face 0.431 near 0.954 n 3 bright 0.981 l0 0.829 l1 0.387
+ravi face 0.352 near 0.968 n 3 bright 0.981 l0 0.926 l1 0.26
+mala face 0.404 near 0.952 n 3 bright 0.981 l0 0.822 l1 0.379
+ 256s ASK endA-034.00 new programs 133
+jason face 0.317 near 0.715 n 2 bright 0.981 l0 0.78 l1 0.236
+lily face 0.489 near 0.946 n 3 bright 0.981 l0 0.577 l1 0.613
+desmond face 0.305 near 0.82 n 3 bright 0.981 l0 0.29 l1 0.744
+benny face 0.368 near 0.968 n 3 bright 0.981 l0 0.938 l1 0.264
+rose face 0.445 near 0.942 n 3 bright 0.981 l0 0.63 l1 0.552
+meiling face 0.432 near 0.954 n 3 bright 0.981 l0 0.833 l1 0.384
+ravi face 0.353 near 0.968 n 3 bright 0.981 l0 0.926 l1 0.261
+mala face 0.406 near 0.952 n 3 bright 0.981 l0 0.821 l1 0.38
+ 257s ASK endA-048.00 was programs 133
+ryan face 0.952 near 0.946 n 6 bright 1.003 l0 0.407 l1 1.633
+jason face 0.838 near 0.927 n 6 bright 0.962 l0 0.446 l1 1.529
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.564 l1 1.396
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.865 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.57
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 257s ASK endA-048.00 new programs 133
+ryan face 0.952 near 0.946 n 6 bright 1.003 l0 0.407 l1 1.633
+jason face 0.835 near 0.928 n 6 bright 0.962 l0 0.445 l1 1.529
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.565 l1 1.395
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.745 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.46
+rose face 0.865 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.57
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 259s ASK endA-062.00 was programs 147
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 259s ASK endA-062.00 new programs 147
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 260s ASK endA-076.00 was programs 147
+ryan face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+ 260s ASK endA-076.00 new programs 147
+ryan face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+ 261s ASK endA-090.00 was programs 151
+ryan face 0.42 near 0.04 n 2 bright 1.179 l0 0.131 l1 1.328
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.456 l1 0
+ 262s ASK endA-090.00 new programs 151
+ryan face 0.42 near 0.04 n 2 bright 1.179 l0 0.145 l1 1.315
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.456 l1 0
+ 262s ASK endA-104.00 was programs 151
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.462
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.292 l1 0.001
+ 263s ASK endA-104.00 new programs 151
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.462
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.294 l1 0.001
+ 275s ASK endB-003.00 was programs 151
+ryan face 0.141 near 0.95 n 3 bright 0.881 l0 0.666 l1 0.36
+ 275s ASK endB-003.00 new programs 151
+ryan face 0.141 near 0.95 n 3 bright 0.881 l0 0.668 l1 0.358
+ 276s ASK endB-018.00 was programs 151
+ryan face 0.14 near 0.737 n 2 bright 0.881 l0 1.605 l1 0.205
+jason face 0.465 near 0.969 n 2 bright 0.881 l0 1.58 l1 0.063
+benny face 0.152 near 0.785 n 1 bright 0.881 l0 0 l1 1.783
+rose face 3.215 near 0.981 n 3 bright 0.881 l0 1.773 l1 0.378
+ 277s ASK endB-018.00 new programs 151
+ryan face 0.14 near 0.737 n 2 bright 0.881 l0 1.599 l1 0.21
+jason face 0.46 near 0.969 n 2 bright 0.881 l0 1.572 l1 0.066
+benny face 0.151 near 0.784 n 1 bright 0.881 l0 0 l1 1.776
+rose face 3.21 near 0.981 n 3 bright 0.881 l0 1.773 l1 0.378
+ 278s ASK endB-027.00 was programs 151
+ryan face 0.181 near 0.754 n 3 bright 0.881 l0 1.696 l1 0.149
+lily face 1.759 near 0.971 n 2 bright 0.881 l0 1.617 l1 0.447
+desmond face 0.137 near 0.837 n 1 bright 0.881 l0 0 l1 1.771
+ravi face 0.269 near 0.873 n 2 bright 0.881 l0 0.164 l1 1.811
+ 278s ASK endB-027.00 new programs 151
+ryan face 0.177 near 0.752 n 3 bright 0.881 l0 1.699 l1 0.146
+lily face 1.701 near 0.97 n 2 bright 0.881 l0 1.609 l1 0.448
+desmond face 0.137 near 0.837 n 1 bright 0.881 l0 0 l1 1.771
+ravi face 0.251 near 0.871 n 2 bright 0.881 l0 0.12 l1 1.85
+ 279s ASK endB-040.00 was programs 151
+ryan face 0.949 near 0.945 n 6 bright 1.002 l0 0.413 l1 1.623
+jason face 0.827 near 0.928 n 6 bright 0.962 l0 0.542 l1 1.408
+lily face 0.885 near 0.938 n 6 bright 1.005 l0 0.569 l1 1.386
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.863 near 0.916 n 6 bright 0.953 l0 0.364 l1 1.652
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.791 near 0.898 n 6 bright 0.953 l0 0.402 l1 1.573
+mala face 0.687 near 0.874 n 6 bright 0.953 l0 0.515 l1 1.371
+ 280s ASK endB-040.00 new programs 151
+ryan face 0.949 near 0.945 n 6 bright 1.002 l0 0.413 l1 1.623
+jason face 0.825 near 0.928 n 6 bright 0.962 l0 0.541 l1 1.408
+lily face 0.885 near 0.938 n 6 bright 1.005 l0 0.57 l1 1.385
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.863 near 0.916 n 6 bright 0.953 l0 0.364 l1 1.652
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.791 near 0.898 n 6 bright 0.953 l0 0.402 l1 1.573
+mala face 0.687 near 0.874 n 6 bright 0.953 l0 0.515 l1 1.371
+ 280s ASK endB-052.00 was programs 151
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+ 281s ASK endB-052.00 new programs 151
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+ 281s ASK endB-064.00 was programs 151
+ryan face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+ 281s ASK endB-064.00 new programs 151
+ryan face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 282s ASK endB-078.00 was programs 151
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.461
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.31 l1 0.001
+rose face 0.417 near 0.04 n 2 bright 1.179 l0 0 l1 1.456
+ 283s ASK endB-078.00 new programs 151
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.461
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.312 l1 0.001
+rose face 0.417 near 0.04 n 2 bright 1.179 l0 0 l1 1.456
+ 283s ASK endB-090.00 was programs 151
+ryan face 0.42 near 0.04 n 2 bright 1.179 l0 0 l1 1.461
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.332 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 0 l1 1.456
+ 284s ASK endB-090.00 new programs 151
+ryan face 0.42 near 0.04 n 2 bright 1.179 l0 0 l1 1.461
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.333 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 0 l1 1.455
+ 284s ASK endB-104.00 was programs 151
+ 284s ASK endB-104.00 new programs 151
+ 291s ASK phase_back-005.00 was programs 151
+ 292s ASK phase_back-005.00 new programs 151
+ryan face 0.401 near 0.845 n 1 bright 0.981 l0 1.207 l1 0.363
+jason face 2.022 near 0.974 n 2 bright 0.981 l0 1.716 l1 0.334
+lily face 0.46 near 0.871 n 1 bright 0.981 l0 1.25 l1 0.365
+desmond face 1.36 near 0.967 n 2 bright 0.981 l0 1.587 l1 0.364
+benny face 0.677 near 0.92 n 2 bright 0.981 l0 1.389 l1 0.353
+rose face 0.454 near 0.87 n 1 bright 0.981 l0 1.242 l1 0.369
+meiling face 0.538 near 0.894 n 1 bright 0.981 l0 1.303 l1 0.363
+ravi face 0.636 near 0.918 n 2 bright 0.981 l0 1.36 l1 0.362
+mala face 0.526 near 0.894 n 1 bright 0.981 l0 1.289 l1 0.37
+ 302s ASK phase_back-016.00 was programs 151
+ryan face 0.404 near 0.845 n 1 bright 0.981 l0 1.209 l1 0.364
+jason face 1.724 near 0.974 n 2 bright 0.981 l0 1.683 l1 0.329
+lily face 0.462 near 0.871 n 1 bright 0.981 l0 1.252 l1 0.365
+desmond face 1.309 near 0.965 n 2 bright 0.981 l0 1.578 l1 0.363
+benny face 0.672 near 0.92 n 2 bright 0.981 l0 1.387 l1 0.353
+rose face 0.455 near 0.871 n 1 bright 0.981 l0 1.243 l1 0.369
+meiling face 0.535 near 0.894 n 1 bright 0.981 l0 1.301 l1 0.363
+ravi face 0.654 near 0.921 n 2 bright 0.981 l0 1.369 l1 0.363
+mala face 0.527 near 0.895 n 1 bright 0.981 l0 1.291 l1 0.369
+ 304s ASK phase_back-016.00 new programs 151
+ 203s ASK endC-004.00 was programs 133
+ryan face 0.136 near 0.978 n 3 bright 0.136 l0 0.292 l1 0.071
+ 204s ASK endC-004.00 new programs 133
+ryan face 0.141 near 0.978 n 3 bright 0.881 l0 0.796 l1 0.188
+ 205s ASK endC-012.00 was programs 133
+ryan face 0.141 near 0.816 n 2 bright 0.881 l0 0 l1 1.25
+jason face 1.032 near 0.944 n 3 bright 0.881 l0 0.667 l1 1.608
+lily face 0.755 near 0.898 n 3 bright 0.881 l0 0.838 l1 1.215
+desmond face 0.98 near 0.937 n 3 bright 0.881 l0 0.776 l1 1.417
+benny face 0.98 near 0.929 n 3 bright 0.881 l0 0.719 l1 1.504
+rose face 0.732 near 0.896 n 3 bright 0.881 l0 0.871 l1 1.148
+meiling face 0.874 near 0.915 n 3 bright 0.881 l0 0.783 l1 1.358
+ravi face 0.927 near 0.926 n 3 bright 0.881 l0 0.79 l1 1.372
+mala face 0.823 near 0.911 n 3 bright 0.881 l0 0.839 l1 1.245
+ 206s ASK endC-012.00 new programs 133
+ryan face 0.141 near 0.816 n 2 bright 0.881 l0 0 l1 1.25
+jason face 1.036 near 0.944 n 3 bright 0.881 l0 0.662 l1 1.618
+lily face 0.754 near 0.898 n 3 bright 0.881 l0 0.838 l1 1.215
+desmond face 0.98 near 0.937 n 3 bright 0.881 l0 0.776 l1 1.417
+benny face 0.982 near 0.929 n 3 bright 0.881 l0 0.719 l1 1.505
+rose face 0.732 near 0.896 n 3 bright 0.881 l0 0.871 l1 1.148
+meiling face 0.874 near 0.915 n 3 bright 0.881 l0 0.783 l1 1.358
+ravi face 0.928 near 0.926 n 3 bright 0.881 l0 0.79 l1 1.372
+mala face 0.823 near 0.911 n 3 bright 0.881 l0 0.839 l1 1.245
+ 207s ASK endC-020.00 was programs 133
+ryan face 0.141 near 0.991 n 3 bright 0.881 l0 0.78 l1 0.058
+ 208s ASK endC-020.00 new programs 133
+ryan face 0.141 near 0.991 n 3 bright 0.881 l0 0.78 l1 0.059
+ 209s ASK endC-034.00 was programs 133
+ryan face 0.141 near 0.816 n 2 bright 0.881 l0 0 l1 1.246
+ 210s ASK endC-034.00 new programs 133
+ryan face 0.141 near 0.816 n 2 bright 0.881 l0 0 l1 1.246
+ 211s ASK endC-048.00 was programs 133
+ryan face 0.952 near 0.946 n 6 bright 1.003 l0 0.407 l1 1.633
+jason face 0.838 near 0.927 n 6 bright 0.962 l0 0.446 l1 1.529
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.564 l1 1.396
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.865 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.57
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 212s ASK endC-048.00 new programs 133
+ryan face 0.952 near 0.946 n 6 bright 1.003 l0 0.407 l1 1.633
+jason face 0.835 near 0.928 n 6 bright 0.962 l0 0.445 l1 1.529
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.565 l1 1.395
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.745 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.46
+rose face 0.865 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.57
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 214s ASK endC-058.00 was programs 133
+ryan face 0.947 near 0.946 n 6 bright 1.003 l0 0.396 l1 1.647
+jason face 0.87 near 0.928 n 6 bright 0.962 l0 0.449 l1 1.539
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.565 l1 1.395
+desmond face 0.808 near 0.909 n 6 bright 0.953 l0 0.436 l1 1.53
+benny face 0.739 near 0.89 n 6 bright 0.953 l0 0.478 l1 1.445
+rose face 0.865 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.931 near 0.932 n 6 bright 0.96 l0 0.352 l1 1.693
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.57
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 215s ASK endC-058.00 new programs 133
+ryan face 0.946 near 0.946 n 6 bright 1.003 l0 0.395 l1 1.647
+jason face 0.872 near 0.928 n 6 bright 0.962 l0 0.443 l1 1.547
+lily face 0.891 near 0.938 n 6 bright 1.005 l0 0.566 l1 1.393
+desmond face 0.807 near 0.909 n 6 bright 0.953 l0 0.437 l1 1.53
+benny face 0.739 near 0.89 n 6 bright 0.953 l0 0.477 l1 1.446
+rose face 0.864 near 0.917 n 6 bright 0.953 l0 0.363 l1 1.654
+meiling face 0.93 near 0.932 n 6 bright 0.96 l0 0.352 l1 1.693
+ravi face 0.787 near 0.898 n 6 bright 0.953 l0 0.403 l1 1.569
+mala face 0.683 near 0.873 n 6 bright 0.953 l0 0.521 l1 1.361
+ 217s ASK endC-070.00 was programs 147
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 217s ASK endC-070.00 new programs 147
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+lily face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 218s ASK endC-080.00 was programs 148
+ 219s ASK endC-080.00 new programs 148
+ 220s ASK endC-092.00 was programs 149
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0.937 l1 0.53
+ 220s ASK endC-092.00 new programs 149
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0.943 l1 0.524
+ 232s ASK endD-008.00 was programs 149
+ryan face 0.141 near 0.818 n 3 bright 0.881 l0 1.398 l1 0.001
+ 233s ASK endD-008.00 new programs 149
+ryan face 0.141 near 0.817 n 3 bright 0.881 l0 1.4 l1 0.001
+ 234s ASK endD-021.00 was programs 149
+jason face 0.146 near 0.97 n 3 bright 0.881 l0 1.162 l1 0.077
+lily face 0.194 near 0.936 n 3 bright 0.881 l0 0.729 l1 0.366
+desmond face 0.142 near 0.979 n 3 bright 0.881 l0 1.221 l1 0.041
+benny face 0.158 near 0.962 n 3 bright 0.881 l0 0.701 l1 0.349
+rose face 0.196 near 0.936 n 3 bright 0.881 l0 0.679 l1 0.397
+meiling face 0.177 near 0.95 n 3 bright 0.881 l0 0.712 l1 0.363
+ravi face 0.154 near 0.967 n 3 bright 0.881 l0 0.057 l1 1.354
+mala face 0.169 near 0.955 n 3 bright 0.881 l0 0.082 l1 1.219
+ 234s ASK endD-021.00 new programs 149
+jason face 0.145 near 0.969 n 3 bright 0.881 l0 1.058 l1 0.102
+lily face 0.196 near 0.935 n 3 bright 0.881 l0 0.731 l1 0.366
+desmond face 0.143 near 0.978 n 3 bright 0.881 l0 1.215 l1 0.045
+benny face 0.159 near 0.961 n 3 bright 0.881 l0 0.701 l1 0.35
+rose face 0.196 near 0.936 n 3 bright 0.881 l0 0.675 l1 0.4
+meiling face 0.178 near 0.949 n 3 bright 0.881 l0 0.712 l1 0.364
+ravi face 0.154 near 0.967 n 3 bright 0.881 l0 0.059 l1 1.351
+mala face 0.169 near 0.955 n 3 bright 0.881 l0 0.133 l1 1.078
+ 235s ASK endD-030.00 was programs 149
+jason face 0.411 near 0.969 n 3 bright 0.981 l0 1.552 l1 0.046
+lily face 0.192 near 0.977 n 2 bright 0.981 l0 0 l1 1.924
+desmond face 0.202 near 0.735 n 2 bright 0.981 l0 0.019 l1 1.938
+benny face 0.365 near 0.968 n 3 bright 0.981 l0 0.65 l1 0.538
+rose face 0.168 near 0.961 n 1 bright 0.981 l0 0 l1 1.87
+meiling face 0.252 near 0.949 n 3 bright 0.981 l0 0.02 l1 2.023
+ravi face 0.195 near 0.738 n 2 bright 0.981 l0 0.295 l1 1.646
+mala face 0.207 near 0.768 n 2 bright 0.981 l0 0.147 l1 1.815
+ 236s ASK endD-030.00 new programs 149
+jason face 0.413 near 0.969 n 3 bright 0.981 l0 1.554 l1 0.046
+lily face 0.191 near 0.977 n 2 bright 0.981 l0 0 l1 1.921
+desmond face 0.202 near 0.735 n 2 bright 0.981 l0 0.019 l1 1.938
+benny face 0.365 near 0.968 n 3 bright 0.981 l0 0.65 l1 0.538
+rose face 0.168 near 0.961 n 1 bright 0.981 l0 0 l1 1.87
+meiling face 0.249 near 0.949 n 3 bright 0.981 l0 0.019 l1 2.019
+ravi face 0.195 near 0.738 n 2 bright 0.981 l0 0.292 l1 1.649
+mala face 0.207 near 0.768 n 2 bright 0.981 l0 0.148 l1 1.814
+ 237s ASK endD-040.00 was programs 149
+ryan face 0.949 near 0.945 n 6 bright 1.002 l0 0.413 l1 1.623
+jason face 0.827 near 0.928 n 6 bright 0.962 l0 0.542 l1 1.408
+lily face 0.885 near 0.938 n 6 bright 1.005 l0 0.569 l1 1.386
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.863 near 0.916 n 6 bright 0.953 l0 0.364 l1 1.652
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.791 near 0.898 n 6 bright 0.953 l0 0.402 l1 1.573
+mala face 0.687 near 0.874 n 6 bright 0.953 l0 0.515 l1 1.371
+ 238s ASK endD-040.00 new programs 149
+ryan face 0.949 near 0.945 n 6 bright 1.002 l0 0.413 l1 1.623
+jason face 0.825 near 0.928 n 6 bright 0.962 l0 0.541 l1 1.408
+lily face 0.885 near 0.938 n 6 bright 1.005 l0 0.57 l1 1.385
+desmond face 0.818 near 0.91 n 6 bright 0.953 l0 0.423 l1 1.553
+benny face 0.746 near 0.891 n 6 bright 0.953 l0 0.469 l1 1.461
+rose face 0.863 near 0.916 n 6 bright 0.953 l0 0.364 l1 1.652
+meiling face 0.935 near 0.933 n 6 bright 0.96 l0 0.347 l1 1.701
+ravi face 0.791 near 0.898 n 6 bright 0.953 l0 0.402 l1 1.573
+mala face 0.687 near 0.874 n 6 bright 0.953 l0 0.515 l1 1.371
+ 239s ASK endD-052.00 was programs 149
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.456 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+benny face 0.416 near 0.04 n 2 bright 1.179 l0 1.456 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+meiling face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 239s ASK endD-052.00 new programs 149
+ryan face 0.416 near 0.04 n 2 bright 1.179 l0 1.456 l1 0
+lily face 0.417 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+benny face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 1.458 l1 0
+meiling face 0.416 near 0.04 n 2 bright 1.179 l0 1.457 l1 0
+ 240s ASK endD-062.00 was programs 149
+rose face 0.42 near 0.04 n 2 bright 1.179 l0 1.473 l1 0.001
+ 240s ASK endD-062.00 new programs 149
+rose face 0.42 near 0.04 n 2 bright 1.179 l0 1.473 l1 0.001
+ 241s ASK endD-070.00 was programs 149
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.462
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.328 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 0.001 l1 1.455
+meiling face 0.411 near 0.04 n 2 bright 1.179 l0 1.452 l1 0
+ 242s ASK endD-070.00 new programs 149
+ryan face 0.421 near 0.04 n 2 bright 1.179 l0 0 l1 1.462
+lily face 0.415 near 0.04 n 2 bright 1.179 l0 1.33 l1 0
+rose face 0.416 near 0.04 n 2 bright 1.179 l0 0.001 l1 1.455
+meiling face 0.411 near 0.04 n 2 bright 1.179 l0 1.452 l1 0
+ 242s ASK endD-084.00 was programs 150
+ 243s ASK endD-084.00 new programs 150
+ 244s ASK endD-096.00 was programs 150
+ 244s ASK endD-096.00 new programs 150
