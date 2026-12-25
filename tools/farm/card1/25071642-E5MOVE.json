@@ -1,0 +1,21 @@
+{
+ "id": "25071642-E5MOVE",
+ "by": "E5-MOVE",
+ "commit": "4237eb008a1b081d355b51ff15f37181903d1e37",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "chapter e4c3 list, desk",
+   "run": "PLAIN=1 CH=e4c3 node tools/filmcheck/filmcheck.mjs --rebase; cp tools/filmcheck/e4c3/baseline.json $FARM_OUT/",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter e4c3 list, phone",
+   "run": "FRAME=phone PLAIN=1 CH=e4c3 node tools/filmcheck/filmcheck.mjs --rebase; cp tools/filmcheck/e4c3/baseline-phone.json $FARM_OUT/",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071642-E5MOVE.patch"
+}
