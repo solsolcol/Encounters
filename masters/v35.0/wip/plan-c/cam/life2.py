@@ -35,7 +35,7 @@ S['ch4/parts/endings.js']=S['ch4/parts/endings.js'][:j]+"    api.lens(35.0, 42.6
 p='e2c2/parts/endings.js'
 add(p,"    sfx(4.6, 'e2A'); encTalk(stage, step, 4.6, 9.92, stage.ENC_TALK[0]);   // → 14.5\n","    api.lens(4.2, 13.6, api.CAM_FOV, 62, smoothK); api.lens(14.9, 17.4, 62, api.CAM_FOV, smoothK);"+V+"nearer to him while he says it, the hall let back in as he goes\n")
 add(p,"    sfx(3.4, 'e2saw'); encTalk(stage, step, 3.4, 0.88, stage.ENC_TALK[1]);     // → 4.3\n","    api.lens(1.4, 6.4, api.CAM_FOV, 64, smoothK); api.lens(9.8, 12.8, 64, api.CAM_FOV, smoothK);"+V+"\"You saw?\", very quiet: nearer; and the whole hall again as he turns to it\n")
-add(p,"    sfx(7.6, 'e2D2'); encTalk(stage, step, 7.6, 6.24, stage.ENC_TALK[1]);     // → 13.8\n","    api.lens(3.0, 13.4, api.CAM_FOV, 62, smoothK); api.lens(15.6, 15.8, 62, api.CAM_FOV, smoothK);"+V+"the rule, said to the boy's face: nearer while he says it (and back in the black)\n")
+add(p,"    sfx(7.6, 'e2D2'); encTalk(stage, step, 7.6, 6.24, stage.ENC_TALK[1]);     // → 13.8\n","    api.lens(3.0, 13.4, api.CAM_FOV, 62, smoothK); api.lens(15.82, 15.98, 62, api.CAM_FOV, smoothK);"+V+"the rule, said to the boy's face: nearer while he says it (and back in the black)\n")
 # e2c3 C · "Nothing there. Maybe root": nearer to the friend who is not sure
 
 i=rd('e2c3/parts/endings.js').index("    sfx(9.4, 'b3C2');"); j=S['e2c3/parts/endings.js'].index('\n',i)+1
@@ -50,8 +50,6 @@ S['ch3/parts/films.js']=S['ch3/parts/films.js'][:j]+"    api.lens(29.6, 34.3, ap
 ed('ch2/parts/tail.js',"intro: { breath: 0.35, soft: 1, look: { name: 'night', k: 0.4 } }","intro: { breath: 0.35, soft: 1, look: { name: 'night', k: 0.4 }, focus: [[0, null], [11.6, { on: [1.05, 1.0, 2.2], k: 0.9, blur: 2.6 }], [25.6, { on: [-1.8, 0.45, -0.5], k: 0.9, blur: 2.6 }]] }")
 ed('ch3/parts/tail.js',"intro: { hand: 0.5, soft: 1, look: 'film' }","intro: { hand: 0.5, soft: [[0, 34]], look: 'film', focus: [[0, null], [28.0, { on: [-1.8, 0.6, 1.6], k: 0.85, blur: 2.5 }], [34.6, null]], at: [[34.3, { hand: 0.2 }], [37.4, {}]] }")
 ed('ch4/parts/tail.js',"intro: { hand: 0.6, breath: 0.5, walk: 1, soft: 1, look: { name: 'room', k: 0.4 } }","intro: { hand: 0.6, breath: 0.5, walk: 1, soft: 1, look: { name: 'room', k: 0.4 }, focus: [[0, { on: 0.9, k: 1, blur: 2.4 }], [13.3, null]] }")
-# e2c2 B: the shout lands
-ed('e2c2/parts/tail.js',"at: [[9.7, { hand: 0.6, focus: null, place: 0 }]] }","blows: [[6.62, 0.6]], at: [[9.7, { hand: 0.6, focus: null, place: 0 }]] }")
 for p,s in S.items(): open(R+p,'w',encoding='utf-8').write(s)
 import json,os
 T=R[:-len('masters/up/')]+'tools/'

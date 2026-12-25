@@ -13,7 +13,7 @@ edit('masters/v33.0/parts/b_world.js',[
        floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
        place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
        A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
-    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null };
+    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null, n: 0 };
     function cellsMake(at) {
       const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
       const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;

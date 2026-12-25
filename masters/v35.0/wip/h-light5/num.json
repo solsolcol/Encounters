@@ -13,7 +13,9 @@
   "edge": 1.5,
   "cloth": 0.5,
   "satin": 0.25,
-  "beam": 0.55
+  "beam": 0.55,
+  "strand": 5,
+  "gloss": 2.3
  },
  "village": {
   "lit": 2.0,
@@ -28,7 +30,9 @@
   "colour": 0.3,
   "cloth": 0.5,
   "satin": 0.4,
-  "beam": 0.55
+  "beam": 0.55,
+  "strand": 5,
+  "gloss": 2.3
  },
  "flat": {
   "lit": 1.4,
@@ -38,7 +42,9 @@
   "round": 1.4,
   "grey": 0.1,
   "cloth": 0.6,
-  "satin": 0.6
+  "satin": 0.6,
+  "strand": 5,
+  "gloss": 2.3
  },
  "numbers": "{sheen:.12,back:[.2,.1,.2,.4]}"
 }

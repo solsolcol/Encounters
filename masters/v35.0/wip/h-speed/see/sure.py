@@ -11,14 +11,19 @@ edit(sys.argv[1],[
 ])
 edit(sys.argv[2],[
 ("    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null. Worked out again when it is moved, by how far it reaches from its own middle */\n",
- "    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null (a card of light, which turns to whoever looks; a body; a lot whose copies are moved). Worked out again whenever it, or anything shown inside it, is not where it was */\n    let _c55 = 0, _k55 = 0; const cellSum = (o) => { if (!o.visible) return; if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, c = o.children; _k55 = (_k55 + 0.6180339887) % 1; _c55 += (1 + _k55) * (1 + e[12] + e[13] * 1.3 + e[14] * 1.7 + e[0] * 2.3 + e[1] * 2.9 + e[2] * 3.7 + e[5] * 4.3 + e[8] * 5.3 + e[10] * 6.1);      // (each weighed by its turn: two leaves sliding apart do not cancel)\n      for (let i = 0; i < c.length; i++) cellSum(c[i]); };\n"),
+ "    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null (a card of light, which turns to whoever looks; a body; a lot whose copies are moved). Worked out again whenever it, or anything shown inside it that can move by itself, is not where it was */\n    let _c55 = 0, _k55 = 0; const cellSum = (o) => { if (!o.visible) return; if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, c = o.children; _k55 = (_k55 + 0.6180339887) % 1; _c55 += (1 + _k55) * (1 + e[12] + e[13] * 1.3 + e[14] * 1.7 + e[0] * 2.3 + e[1] * 2.9 + e[2] * 3.7 + e[5] * 4.3 + e[8] * 5.3 + e[10] * 6.1);      // (each weighed by its turn: two leaves sliding apart do not cancel)\n      for (let i = 0; i < c.length; i++) cellSum(c[i]); };\n"),
 ])
 s=open(sys.argv[2],encoding='utf-8').read(); i=s.index("    function cellOfThing(K, o) {"); j=s.index("    /* (a floor left: whatever was laid"); 
-s=s[:i]+"""    function cellOfThing(K, o) {
-      if (!o.visible) return null; _c55 = _k55 = 0; cellSum(o); const q = o.__c55 || (o.__c55 = { K: null, at: 0, c: null }); if (q.K === K && q.at === _c55) return q.c;
-      q.K = K; q.at = _c55; q.c = null; let no = false; o.traverse(s => { if (s.isSprite || s.isPoints || s.isSkinnedMesh || (s.isInstancedMesh && s.instanceMatrix.usage === THREE.DynamicDrawUsage)) no = true; }); if (no) return null;
+s=s[:i]+"""    const moves55 = (s) => s.matrixAutoUpdate !== false || s.children.some(moves55);
+    function cellOfThing(K, o) {
+      if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, q = o.__c55 || (o.__c55 = { K: null, c: null, at: 0, still: false, n: -1, x: 0, y: 0, z: 0, a: 0, b: 0 });
+      if (q.K === K && q.still && q.n === o.children.length && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2]) return q.c;
+      _c55 = _k55 = 0; cellSum(o); if (q.K === K && !q.still && q.at === _c55) return q.c;
+      q.K = K; q.at = _c55; q.c = null; q.still = !o.children.some(moves55); q.n = o.children.length; q.x = e[12]; q.y = e[13]; q.z = e[14]; q.a = e[0]; q.b = e[2]; let no = false; o.traverse(s => { if (s.isSprite || s.isPoints || s.isSkinnedMesh || (s.isInstancedMesh && s.instanceMatrix.usage === THREE.DynamicDrawUsage)) no = true; }); if (no) return null;
       const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005, x0 = B.min.x, x1 = B.max.x, z0 = B.min.z, z1 = B.max.z; if (B.isEmpty() || !Number.isFinite(x0 + x1 + z0 + z1)) return null;
       if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
     }
 """+s[j:]
+open(sys.argv[2],'w',encoding='utf-8').write(s); a="      for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) o.encPart = all ? null : of(cellOfThing(K, o));"; s=open(sys.argv[2],encoding='utf-8').read(); assert s.count(a)==1
+s=s.replace(a,"      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; o.encPart = all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o)); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)")
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('cellOfThing written anew')

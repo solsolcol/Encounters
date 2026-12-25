@@ -10,7 +10,9 @@ await b.startTracing(p, { categories: ['toplevel', 'devtools.timeline', 'disable
 const t0 = Date.now(); if (!await p.evaluate((c) => { window.__enc.setMuted(true); return window.__enc.startChapter(c); }, CH)) throw new Error('startChapter refused ' + CH);
 await p.waitForFunction((c) => { const X = window.__enc, s = X.getState(); return X.chapterKey() === c && (s === 'cine' && X.cine && X.cine.t && X.cine.t() > 0.02 || s === 'play'); }, CH, { timeout: 600000, polling: 20 }); const wait = Date.now() - t0;
 const raw = await b.stopTracing(); if (E.RAW) fs.writeFileSync(E.RAW, zlib.gzipSync(raw)); await b.close();
-const T = JSON.parse(raw.toString()).traceEvents, names = new Map(); for (const e of T) if (e.ph === 'M' && e.name === 'thread_name') names.set(e.pid + ':' + e.tid, e.args.name);
+/* (read a line at a time, each an event of its own: a long wait's record is longer than the longest string there may be) */
+const T = []; for (let at = raw.indexOf('[') + 1; at > 0 && at < raw.length;) { let z = raw.indexOf(10, at); if (z < 0) z = raw.length; const l = raw.toString('utf8', at, z).trim().replace(/,$/, ''); at = z + 1; if (!l) continue; let e = null; try { e = JSON.parse(l); } catch { try { e = JSON.parse(l.slice(0, l.lastIndexOf('],'))); } catch { continue; } } if (e.ph === 'X' && e.dur > 0 || e.ph === 'M') T.push(e); }
+const names = new Map(); for (const e of T) if (e.ph === 'M' && e.name === 'thread_name') names.set(e.pid + ':' + e.tid, e.args.name);
 const by = new Map(); for (const e of T) if (e.ph === 'X' && e.dur > 0) { const k = e.pid + ':' + e.tid; if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
 const busy = (L) => { let s = 0, end = 0; for (const e of L.sort((x, y) => x.ts - y.ts || y.dur - x.dur)) { const a = Math.max(e.ts, end), z = e.ts + e.dur; if (z > a) { s += z - a; end = z; } } return s / 1000; };
 console.log(`${CH} from ${FROM}: ${(wait / 1000).toFixed(2)} s from the press to the first picture · page errors ${errs}`);

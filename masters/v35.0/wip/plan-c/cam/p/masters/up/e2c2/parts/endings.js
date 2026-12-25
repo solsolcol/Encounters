@@ -141,7 +141,7 @@
     sfx(0.5, 'n2askD');                          // 1.92 s → 2.4
     sfx(3.0, 'e2D1'); encTalk(stage, step, 3.0, 3.92, stage.ENC_TALK[0]);     // → 6.9
     sfx(7.6, 'e2D2'); encTalk(stage, step, 7.6, 6.24, stage.ENC_TALK[1]);     // → 13.8
-    api.lens(3.0, 13.4, api.CAM_FOV, 62, smoothK); api.lens(15.6, 15.8, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) the rule, said to the boy's face: nearer while he says it (and back in the black)
+    api.lens(3.0, 13.4, api.CAM_FOV, 62, smoothK); api.lens(15.82, 15.98, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) the rule, said to the boy's face: nearer while he says it (and back in the black)
     fade(14.4, 15.8, 0, 1);
     step(16.0, () => { handsRoot.visible = true; });
     c.endFade = 1;

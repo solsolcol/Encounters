@@ -12,7 +12,7 @@ ed('z_tail.js', "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c3 = Obje
     const F = FEST, N = BETW, W = ANSW, C = CLOSE, A = ENDT.A, B = ENDT.B, G = ENDT.C, Q = ENDT.D, none = { hand: 0, float: 0, place: 0, focus: null };
     const hall = (hand) => ({ hand, focus: true, place: 4, look: 'plain' });
     /* the close all four share, on each ending's own clock: on his face; to the flowers between them at "the flowers", back to him on "trust"; near, on the bowl in his hands, while it shakes; his teacher; the petal in his palm */
-    const racks = (z) => [[z, 'face'], [z + C.ph3z1 + 0.7, 0.62], [z + C.ph3z1 + 3.05, 'face'], [z + C.glow - 0.9, 0.5], [z + C.give + 2.4, 'face'], [z + C.palm + 1.0, 0.42]];
+    const racks = (z) => [[z, 'face'], [z + C.ph3z1 + 0.7, { on: 0.62, k: 1, blur: 2.6 }], [z + C.ph3z1 + 3.05, 'face'], [z + C.glow - 0.9, 0.5], [z + C.give + 2.4, 'face'], [z + C.palm + 1.0, 0.42]];
     const end = (T, hand, o) => Object.assign(hall(hand), { focus: [[0, 'face']].concat((o && o.focus) || [], racks(T.close)) }, o && o.cut ? { cut: o.cut } : {},
       { at: ((o && o.at) || []).concat([[T.close, { hand: 0.3, place: 0 }], [T.close + C.glow - 0.9, { hand: 0.45, place: 0 }], [T.close + C.give + 2.4, { hand: 0.15, place: 0 }]]) });
     return {
@@ -39,7 +39,7 @@ ed('y_stage.js', "      look, presets: PRESETS, films, crowdStats, setFormation,
 # "I knew those hands.": the picture goes up to them (it stood at her waist, and her hands were at its top)
 ed('y_stage.js', "          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)); shot(E0, lead, lp(34, 25, k), lp(27, 20, k)); }\n",
 '''          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)), kh = smo(sgk(t, T.q3m0 - 0.3, T.q3m0 + 3.0));      // (v35.0: "I knew those hands.": the look goes up her to them; it stood at her waist, with her hands at the picture's top)
-            shot(E0, [lead[0], lp(lead[1], 1.72, kh), lead[2]], lp(34, 25, k), lp(27, 20, k)); }
+            shot(E0, [lead[0], lp(lead[1], isNarrow() ? 1.60 : 1.70, kh), lead[2]], lp(34, 25, k), lp(27, 20, k)); }
 ''')
 # half a step back as the man cries out
 ed('y_stage.js', "            fitShot(PM, [GO_B[0], lp(0.92, 1.0, k), GO_B[1]], lp(50, 44, k), lp(34, 29, k), [[GO_B[0], 1.7, GO_B[1] - 0.72], [GO_B[0], 1.7, GO_B[1] + 0.72], [GO_B[0], 0.3, GO_B[1]]]);\n",

@@ -355,6 +355,33 @@ EDITS = [
      r'''P.oneW = glideW(P, 'oneW', 1, 4.0, wdt);'''),
     (r'''P.lookW += (want - P.lookW) * (1 - Math.exp(-wdt * 2.4));''',
      r'''P.lookW = glideW(P, 'lookW', want, 2.4, wdt);'''),
+    # (v35.0) A LOOK GOES FROM ONE THING TO THE NEXT, as chapter 1's now does
+    (r'''    const turnGlide = (P, dt) => {''',
+     r'''    /* (v35.0) A LOOK GOES FROM ONE THING TO THE NEXT. A film's look was laid whole on the picture it was asked for in (so that a seek lands on it): his head was thrown
+       round by 10 to 42 degrees in one picture as he turned to speak to the lens. It is laid whole only where the lens itself has just gone somewhere else (a cut, a seek,
+       a film's first picture); else his head goes there, eased at both ends, over the time its angle wants */
+    const LENSW = { p: new THREE.Vector3(1e9, 0, 0), q: new THREE.Quaternion(), cut: true }, _lwp = new THREE.Vector3(), _lwq = new THREE.Quaternion(), _lkd = new THREE.Vector3(), _lka = new THREE.Quaternion(), _lkb = new THREE.Quaternion();
+    function lensWent() { camera.getWorldPosition(_lwp); camera.getWorldQuaternion(_lwq); LENSW.cut = _lwp.distanceTo(LENSW.p) > 0.35 || (getState() !== 'play' && _lwq.angleTo(LENSW.q) > 0.25); LENSW.p.copy(_lwp); LENSW.q.copy(_lwq); }
+    function lookTo(P, x, y, z, dt) {
+      _lkd.set(x, y, z); const G = P.lookGo || (P.lookGo = { on: false, u: 0, secs: 1, from: new THREE.Vector3(), to: new THREE.Vector3() });
+      if (LENSW.cut || !(P.lookW > 0.03)) { G.on = false; G.to.copy(_lkd); P.lookDir.copy(_lkd); return; }
+      if (G.to.lengthSq() > 0.5 && G.to.angleTo(_lkd) > Math.max(0.07, 3.2 * dt)) { G.from.copy(P.lookDir); G.on = true; G.u = 0; G.secs = 0.3 + 0.5 * P.lookDir.angleTo(_lkd); }
+      G.to.copy(_lkd); if (!G.on) { P.lookDir.copy(_lkd); return; }
+      G.u = Math.min(1, G.u + dt / G.secs); _lka.setFromUnitVectors(G.from, _lkd); P.lookDir.copy(G.from).applyQuaternion(_lkb.identity().slerp(_lka, G.u * G.u * (3 - 2 * G.u))); if (G.u >= 1) G.on = false;
+    }
+    const turnGlide = (P, dt) => {'''),
+    (r'''P.lookDir.set(Math.sin(yy) * Math.cos(pp), Math.sin(pp), Math.cos(yy) * Math.cos(pp));''',
+     r'''lookTo(P, Math.sin(yy) * Math.cos(pp), Math.sin(pp), Math.cos(yy) * Math.cos(pp), wdt);'''),
+    (r'''P.lookW = glideW(P, 'lookW', want, 2.4, wdt);''',
+     r'''{ if (P.lookHold && want > 0 && LENSW.cut) P.lookW = 1; else P.lookW = glideW(P, 'lookW', want, P.lookHold ? 5 : 2.4, wdt); }
+          P.lookHold = false;'''),
+    (r'''    function peopleTick(now, wdt) {
+''',
+     r'''    function peopleTick(now, wdt) {
+      lensWent();
+'''),
+    (r'''P.neck = neck; P.lookW = 1;''',
+     r'''P.neck = neck; P.lookHold = true;'''),
     # (v35.0) his own eyes ride his steps at a stroll too (at 0.8 metres a second they rose by half a centimetre: a glide)
     ("ground(a[0], a[1]) + 1.62 + 0.012 * k * (1 - Math.cos(ph)) / 2",
      "ground(a[0], a[1]) + 1.62 + 0.012 * k * (2 - k) * (1 - Math.cos(ph)) / 2"),

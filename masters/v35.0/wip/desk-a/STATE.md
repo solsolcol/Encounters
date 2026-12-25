@@ -152,3 +152,7 @@
 - 07:00 e4c3 pictures: go43.sh on 59cdb0b7 (recany, base/mine x phone/desk -> /root/da/cam/e4c3/f). Taxi's last film: goY3 -> v12 (r151)
 - 07:10 Y4 = Y3 with the phone's first view 2.5 degrees to the left (his knee out of the corner); checks asked; judge-U (4 pairs, taxi live beside fourth form) made, its 01-phone to be made again with Y4
 - 07:18 being filmed: x10 (tp, td: endA 31-104 = the whole scene before the glass, live look; open 34.6-36.2 for judge-U 01) -> v13 (r152); e4c3 mine (go43b.sh)
+- 07:32 the scene before the glass SEEN (pk6/m1p, m2p, m1d): the glass shows him twice already (52-57 s small and dark, in narration; 67-71 s as he speaks), never near and lit as he speaks the first time. IDEA: swap refl and inGl0 at the first answer (48.2-52.2 his image SPEAKS, nearer; then he small in the room under the narration), his image lighter (u.dim) in every 'own' shot; a rim on his hair and a breath/nod from behind while he speaks (96-99); the last back view tighter (no toes)
+- 07:50 glass.py (his image speaks) = steps/G1.diff over Y4, checks asked; sent to the machine
+- 08:05 e4c3 pictures (pk6/w1p w2p w1d w2d): right: Ton over the mat, her hands, the step back, the nearest at Tomorrow we begin; small steps made (phone lift 1.60, the flowers' focus stronger). LEFT: sheet 3 (answers, endC, between, tell), judge's folder, checks, diff
+- 08:20 new addresses: r170 to r181 at the machine (/root/da/u), homes in slots170.txt; indexes 13 to 19 of toolu_01Vvub32Sj28QcZ4omAazMeV.txt for up.py. judge-G made on the machine (6 pairs, seed 41)

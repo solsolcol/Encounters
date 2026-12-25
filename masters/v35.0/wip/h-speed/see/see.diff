@@ -104,7 +104,7 @@ index c008f0b..69eda6e 100644
  | the page itself, for any script of one's own | `import { openChapter } from './tools/gpu/open.mjs'` : a page that stands open is lent by `pool.mjs` (started by up.sh; the same build, screen and flags, else one is opened as before; `POOL=0`: always its own). **One's own cut of the chapter, `CHFILE=<file>`, is laid in the standing page, and `PRE=` runs in one too: neither needs a page of its own any more, so leave `POOL=0` out.** (`AGAIN=1`: a recorder gives its page back for the next recorder. Off until it is proven that nothing of the last film stays in the pictures) | 0.1 s where it was 12 to 25; another cut 4 to 16 s and a quarter of the processor |
  | strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 8e1b76d..06a199d 100644
+index 8e1b76d..cc129be 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -773,6 +773,9 @@ K.farSeam = await p.evaluate(() => {
@@ -126,7 +126,7 @@ index 8e1b76d..06a199d 100644
 +{ const seen = await p.evaluate(() => {
 +  const E = window.__enc, T = E.stage.three, R = E.renderer, S = new T.Scene(), own = [], C = new T.PerspectiveCamera(60, 1, 0.05, 100), t = new T.WebGLRenderTarget(64, 64); C.position.set(0, 0, 5); C.updateMatrixWorld();
 +  const g = (x, y, z) => { const b = new T.BoxGeometry(x, y, z); own.push(b); return b; }, q = new T.MeshBasicMaterial(); own.push(q, t); const mk = (geo, x, y, z, P = S) => { const m = new T.Mesh(geo, q); m.position.set(x, y, z); P.add(m); return m; };
-+  const small = g(0.1, 0.1, 0.1), mid = mk(small, 0, 0, 0), bar = mk(g(0.1, 0.1, 40), 9, 0, -8), side = mk(small, 2, 0, 0), in0 = new T.Group(), inN = new T.Group(), inC = new T.Group(); S.add(in0, inN, inC); const a0 = mk(small, 0.3, 0, 0, in0), aN = mk(small, -0.3, 0, 0, inN), cA = mk(small, 0, 0.3, 0, inC), cB = mk(small, 1.5, 0.3, 0, inC);
++  const small = g(0.1, 0.1, 0.1), mid = mk(small, 0, 0, 0), bar = mk(g(0.1, 40, 0.1), 6, 0, 0), side = mk(small, 2, 0, 0), in0 = new T.Group(), inN = new T.Group(), inC = new T.Group(); S.add(in0, inN, inC); const a0 = mk(small, 0.3, 0, 0, in0), aN = mk(small, -0.3, 0, 0, inN), cA = mk(small, 0, 0.3, 0, inC), cB = mk(small, 1.5, 0.3, 0, inC);
 +  const bone = new T.Bone(), sg = g(0.1, 0.1, 0.1), n = sg.attributes.position.count, w = new Float32Array(n * 4); for (let i = 0; i < n; i++) w[i * 4] = 1; sg.setAttribute('skinIndex', new T.Uint16BufferAttribute(new Uint16Array(n * 4), 4)); sg.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); const body = new T.SkinnedMesh(sg, q); body.frustumCulled = false; const hold = new T.Group(); hold.add(bone); S.add(hold, body); S.updateMatrixWorld(true); body.bind(new T.Skeleton([bone]));
 +  const look = (rule) => { const had = new Set(), put = R.renderBufferDirect, was = R.encSee, rt = R.getRenderTarget(); R.encSee = rule ? E.see : null; R.renderBufferDirect = function (cam, sc, geo, mat, ob) { had.add(ob); return put.apply(this, arguments); }; try { R.setRenderTarget(t); R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = was; R.setRenderTarget(rt); } return had; };
 +  try { const o = { said: E.seeFor(window.__CHAPTERS__.chtest) === false && E.seeFor(null) === false && E.seeFor({ render: {} }) === false && E.seeFor({ render: { onlySeen: 'yes' } }) === false && E.seeFor({ render: { onlySeen: true } }) === true && E.seeing() === false && !R.encSee };
@@ -154,7 +154,7 @@ index 3b06200..443edc9 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index fef7507..7aea083 100644
+index fef7507..49b081b 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
 @@ -1247,7 +1247,7 @@
@@ -220,7 +220,7 @@ index fef7507..7aea083 100644
        ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
        vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
        vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
-@@ -4478,6 +4482,52 @@
+@@ -4478,6 +4482,55 @@
         thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
      const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
      for (const g of [g9, g12, gL, gLin]) rests(g);
@@ -229,7 +229,7 @@ index fef7507..7aea083 100644
 +       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
 +       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
 +       A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
-+    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null };
++    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null, n: 0 };
 +    function cellsMake(at) {
 +      const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
 +      const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
@@ -247,12 +247,15 @@ index fef7507..7aea083 100644
 +    }
 +    /* the place a point stands in (`m`: so far inside its walls), or null */
 +    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.cells) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
-+    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null (a card of light, which turns to whoever looks; a body; a lot whose copies are moved). Worked out again whenever it, or anything shown inside it, is not where it was */
++    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null (a card of light, which turns to whoever looks; a body; a lot whose copies are moved). Worked out again whenever it, or anything shown inside it that can move by itself, is not where it was */
 +    let _c55 = 0, _k55 = 0; const cellSum = (o) => { if (!o.visible) return; if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, c = o.children; _k55 = (_k55 + 0.6180339887) % 1; _c55 += (1 + _k55) * (1 + e[12] + e[13] * 1.3 + e[14] * 1.7 + e[0] * 2.3 + e[1] * 2.9 + e[2] * 3.7 + e[5] * 4.3 + e[8] * 5.3 + e[10] * 6.1);      // (each weighed by its turn: two leaves sliding apart do not cancel)
 +      for (let i = 0; i < c.length; i++) cellSum(c[i]); };
++    const moves55 = (s) => s.matrixAutoUpdate !== false || s.children.some(moves55);
 +    function cellOfThing(K, o) {
-+      if (!o.visible) return null; _c55 = _k55 = 0; cellSum(o); const q = o.__c55 || (o.__c55 = { K: null, at: 0, c: null }); if (q.K === K && q.at === _c55) return q.c;
-+      q.K = K; q.at = _c55; q.c = null; let no = false; o.traverse(s => { if (s.isSprite || s.isPoints || s.isSkinnedMesh || (s.isInstancedMesh && s.instanceMatrix.usage === THREE.DynamicDrawUsage)) no = true; }); if (no) return null;
++      if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, q = o.__c55 || (o.__c55 = { K: null, c: null, at: 0, still: false, n: -1, x: 0, y: 0, z: 0, a: 0, b: 0 });
++      if (q.K === K && q.still && q.n === o.children.length && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2]) return q.c;
++      _c55 = _k55 = 0; cellSum(o); if (q.K === K && !q.still && q.at === _c55) return q.c;
++      q.K = K; q.at = _c55; q.c = null; q.still = !o.children.some(moves55); q.n = o.children.length; q.x = e[12]; q.y = e[13]; q.z = e[14]; q.a = e[0]; q.b = e[2]; let no = false; o.traverse(s => { if (s.isSprite || s.isPoints || s.isSkinnedMesh || (s.isInstancedMesh && s.instanceMatrix.usage === THREE.DynamicDrawUsage)) no = true; }); if (no) return null;
 +      const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005, x0 = B.min.x, x1 = B.max.x, z0 = B.min.z, z1 = B.max.z; if (B.isEmpty() || !Number.isFinite(x0 + x1 + z0 + z1)) return null;
 +      if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
 +    }
@@ -267,13 +270,13 @@ index fef7507..7aea083 100644
 +          const had = part.get(to); if (had === null || (had !== undefined && had.includes(t))) continue; if (t === null) part.set(to, null); else if (had === undefined) part.set(to, [t]); else had.push(t); next.push([to, t]); } } }
 +      const of = (c) => { if (all || c === null) return null; const p = part.get(c); return p === undefined ? 0 : p; };
 +      { const p = of(K.OUT); for (const o of K.out) o.encPart = p; }
-+      for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) o.encPart = all ? null : of(cellOfThing(K, o));
++      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; o.encPart = all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o)); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)
 +      for (const P of people) if (P.group) { const p = P.group.position; P.group.encPart = all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null)); }
 +    }
      function worldTick(cam, r) {
        cityTick();
        cam.getWorldPosition(_camW);
-@@ -4502,6 +4552,7 @@
+@@ -4502,6 +4555,7 @@
        /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
@@ -281,7 +284,7 @@ index fef7507..7aea083 100644
        if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
        rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
        filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
-@@ -4525,7 +4576,7 @@
+@@ -4525,7 +4579,7 @@
      /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
         scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
         city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
@@ -648,10 +651,10 @@ index 14437f1..48f46ad 100644
      for (let i = 0; i < n; i++) { if (!E.cine.active()) { o.over = true; break; } window.__seed(seed + at + i); await window.__roll(k, 1000 / 30); if (!E.cine.active()) { o.over = true; break; } const t = E.cine.t(); if (t - was < 0.01) { if (++still > 5) { E.cine.seek(t + 0.5); E.cine.resume(); still = 0; } } else still = 0; was = t;      /* (a film that waits for his hand is moved on past it) */
 diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
 new file mode 100644
-index 0000000..d53b507
+index 0000000..5aa4d1c
 --- /dev/null
 +++ b/tools/gpu/unseen.mjs
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,74 @@
 +/* unseen.mjs · WHAT IS DRAWN, OR GONE THROUGH, THAT NOBODY SEES (H-SPEED, 25 Dec 2026; R157). At a moment of a film, or in play in eight directions, the frame is drawn once and then drawn again over its own depth, every single drawing asked of the card whether one point of it stands in the finished picture
 +   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
 +     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
@@ -718,6 +721,7 @@ index 0000000..d53b507
 +    if ((films.includes(w) || /^[A-F]$/.test(w)) && !(await until('E.cine.active()', 8))) { say(w, 'DID NOT BEGIN'); continue; } }
 +  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); let was = -1, same = 0, past = 0; for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE)));      // (a film that waits for his answer is moved on past it)
 +         if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); if (t === was) { if (++same > 4) { if (++past > 60) break; await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, t + 0.5); same = 0; continue; } } else { was = t; same = 0; } await told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
++    else if (await state() !== 'play') { const st = await state(); for (let i = 0; i < 4; i++) { await roll(15); await told(w + ' (' + st + ') ' + i, await p.evaluate(() => window.__prove())); } }      // (a question, a card: the world as it stands behind it)
 +    else { const at = await p.evaluate(([n, s]) => { const E = window.__enc, B = E.stage.bounds || null, y = E.yaw.position; let q = s; const rnd = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return q / 0x7fffffff; }, L = [[y.x, y.z]]; for (let i = 0; i < 60000 && L.length < n; i++) { const [px, pz] = L[Math.floor(rnd() * L.length)], a = rnd() * 6.2832, x = px + Math.cos(a) * 0.35, z = pz + Math.sin(a) * 0.35; let hit = true; try { hit = !!E.collideAt(x, z); } catch { hit = true; } if (!hit && !L.some(o => Math.hypot(o[0] - x, o[1] - z) < 0.2)) L.push([x, z]); } return L; }, [WALK, 77 + w.length]);
 +      for (let i = 0; i < at.length; i++) { if (await state() !== 'play') break; await p.evaluate(([x, z, a, u]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = a; E.pitch.rotation.x = u; }, [at[i][0], at[i][1], i * 2.399, 0.5 * Math.sin(i * 1.7)]); await roll(2); await told(w + ' at ' + at[i].map(v => v.toFixed(2)).join(','), await p.evaluate(() => window.__prove())); } }
 +    say(w + ':', proofs - n0, 'instants,', bads - b0, 'where something seen was left out;', ((sumOff - f0) / Math.max(1, proofs - n0)).toFixed(0), 'drawings each without the rule,', ((sumOn - o0) / Math.max(1, proofs - n0)).toFixed(0), 'with it'); continue; }

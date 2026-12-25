@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 89, "all": 116, "commit": "c2e416cc", "last": "to play 35s main thread {\"idle\":13852,\"pictures: upload\":7053,\"other\":4428,\"engine and three\":3339,\"the chapter\":2360,\"shaders\":1904,\"program\":964,\"gc\":945,\"models: parse\":63,\"pictures: decode\":26} long tasks 27 19026ms errs 0", "machine": ""}

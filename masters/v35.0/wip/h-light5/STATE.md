@@ -24,3 +24,7 @@ e5c4 meanwhile: l9 runs on the new card (was, m1, m2); mk_e5c4.sh makes the whol
 06:58 e5c4 numbers near final: road {lit 5.5, follow .22, low .8, round .42, colour .45, soft .16, edge 1.5, floor .14, cloth .5, satin .25, beam .55}, village m1 (lit 2.0 ...) beam .55, flat lit 1.4, turn shots lit 6.6. New words `strand`, `gloss` (lamp behind hair; need lobby2's uPlHb: lifted from flr/e5c5.lob2.js now). Next trial l10: strand/gloss at 3 strengths, then the full set (mkfull.py).
 07:00 lobby2: GitHub check 4 of 4 ok (motion, faces, chapters, text). Pairs still drawn (farmfilm.log).
 07:06 l10 (hair: was,h0,h1,h2) runs on card 2, home: get4.sh n38 l10 ; ids4.txt = 12 fresh addresses for sending up (0 used)
+07:14 e5c4: hair strand 5, gloss 2.3 chosen (l10); num.json holds the numbers, lay_e5c4.py writes them; full set: f1..f3.json (mkfull.py) still to be drawn. lobby2's pairs: card 2 lob2.sh n39 -> get4.sh n39 lob2p
+07:18 full.sh n40 runs on card 2 (e5c4 whole set; home get4.sh n40 ff)
+07:32 lobby2 pairs home (lob2p/pr: rail, pots, hair read, good). Sofas seen only in glimpse2 1.5-6.5, B 170.5, C 123-127 + 141-156, D 159-161.5: lob3.sh on card 2 draws glimpse2 3/5.5, C 125/144, D 160 (way to be given: none left there but n40). e5c4 full set drawn (home n40 -> get4.sh n40 ff)
+ways u05..u12 (ids4 lines 5 to 12) given to card 2 as way/u05..; from here only u04 (line 4) is left
