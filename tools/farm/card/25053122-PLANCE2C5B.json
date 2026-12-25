@@ -1,0 +1,21 @@
+{
+ "id": "25053122-PLANCE2C5B",
+ "by": "PLAN-C-E2C5B",
+ "commit": "bb3e16ab07330cf9335c511f096105aa01bf86ab",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "e2c5 whole, three times",
+   "run": "bash farm-with/three.sh",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "look at the walkers",
+   "run": "node farm-with/look.mjs; DESK=1 node farm-with/look.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25053122-PLANCE2C5B.patch"
+}
