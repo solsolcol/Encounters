@@ -1,0 +1,15 @@
+{
+ "id": "25032614-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "e42610adf1d2053db8e5104977c00d1a0c0d0e31",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e5c4, cut 8",
+   "run": "bash farm-with/two.sh node tools/net/net.mjs check e5c4",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25032614-E5C4MOVE.patch"
+}
