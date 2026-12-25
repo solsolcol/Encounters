@@ -1,0 +1,15 @@
+{
+ "id": "25052439-HFARM",
+ "by": "H-FARM",
+ "commit": "bd88be5671cd2f16aadfb06899ff397136b2549b",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the crowd's rules, laid out",
+   "run": "mkdir -p /root/hf/new && cp tools/farm/card.py tools/farm/sweep.py tools/gpu/seat.sh tools/filmcheck/plainpage.mjs /root/hf/new/ && md5sum /root/hf/new/*",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25052439-HFARM.patch"
+}
