@@ -1,0 +1,46 @@
+{
+ "id": "25163549-R267A",
+ "by": "R267-A",
+ "commit": "06d9302a1c27647866191253cfd5029e2cba9d6d",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "close: fixture",
+   "run": "node fixturetest.mjs",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "close: slots",
+   "run": "NODRAW=1 node tools/exam/slitscan.mjs e5c5,e2c1,ch5,e4c4",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "close: sound taken, a computer",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what int --screens desktop",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "close: sound taken, a phone",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what int --screens phone",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "close: window left",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what away --screens desktop,phone",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "close: other thumb",
+   "run": "WALKING=1 NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what mute,thumb,night --screens phone",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25163549-R267A.patch"
+}
