@@ -72,6 +72,16 @@ fi
 node tools/shoulders.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 24 "Idle_Calm=16,-5.6,-1" "Talk_Calm=16,-5.6,-1" "Quick_Walk=16,-5.6,-1"
 node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Idle=weight=-1,5,3,18.5,13,8,20" "Idle_Calm=on=Idle:0;tilt=2.5,0.5;palm=10,16;arms=3,1,4,3;hang=-0.4,-0.4" "Talk_Calm=on=Idle:0;tilt=2.5,0.5;palm=10,16;arms=3,1,4,3;hang=-0.4,-0.4" "Quick_Walk=palm=12,17;arms=7,-7,7.5,-7"
 node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Shaken=legs=Idle:0;trunk=3;tilt=3,0.5;palm=12,18;arms=7,-4,7,-5"
-# (his arms go in as he walks: a sleeve met the lift's door frame four times when they hung a hand's width wider; the clerk's arms: clerk.sh)
-node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Idle=weight=1,4.5,5.5,21,10,8,14,-1" "Idle_3=on=Idle:0;tilt=-1,-1.5;turn=-6;fold=18,20;elbow=16,12;palm=27,24;arms=8,1,7,1" "Walk_Even=palm=20,24;arms=-3.2,3,-1,2" "Walk_Hurry=palm=20,24;arms=-3.2,3,-1,2"
+# (the clerk's arms: clerk.sh)
+node tools/carriage.mjs assets/p55zav.glb assets/p55zav.glb --cm 40 "Idle=weight=1,4.5,5.5,21,10,8,14,-1" "Idle_3=on=Idle:0;tilt=-1,-1.5;turn=-6;fold=18,20;elbow=16,12;palm=27,24;arms=8,1,7,1"
+# HIS WALK (25 Dec 2026, R246: "Zavier shoulders is still tight and compressed together while walking compared to when he is standing still"). Measured on his skin: the shoulders were as wide walking as standing (50 cm of coat, 36.7 from joint to joint, the same slope); his upper arms were not:
+# 6 to 12 degrees out as he stands, 9 IN to 2 out as he walked, a forearm across his belly, the chest swung 15 degrees each way. And the library's Walking bends the leg it lands on 36 degrees (people 20) and leaves the other straight behind: both knees bent, "as if creeping". So his walk is
+# the one in the game whose knees are people's (Quick_Walk, Meshy's, already hers: 8 16 22 15 9 18 38 55 54 41 degrees through the stride; people 4 18 20 12 7 16 39 63 55 25, Winter 1991), laid on his rig, its steps his pace's (1.26 m a second as made, the hurry 1.49), his own shoulders, his arms as
+# wide as he stands, the chest 8 degrees each way. c_yfilm.js PACE55 and GAIT55 and c_cast.js `loops` hold its numbers. Again from the top it is made again from hers
+T=$(mktemp -d); node tools/retarget.mjs assets/p55cheryl.glb assets/p55zav.glb $T/1.glb Quick_Walk same --align --hips
+node tools/evenwalk.mjs $T/1.glb Quick_Walk $T/2.glb Walk_Even period=1 reach=0.88 sway=0.8
+node tools/evenwalk.mjs $T/2.glb Quick_Walk $T/3.glb Walk_Hurry period=1 reach=1.03 sway=0.8 drop=Quick_Walk
+node tools/shoulders.mjs $T/3.glb $T/4.glb --cm 24.1 "Walk_Even=17.6,-7.0,-1.8" "Walk_Hurry=17.6,-7.0,-1.8"
+node tools/carriage.mjs $T/4.glb assets/p55zav.glb --cm 40 "Walk_Even=trunk=1;twist=9;fold=4,4;palm=22,24;arms=8,-5,7,-5" "Walk_Hurry=trunk=3;twist=9;fold=4,4;palm=22,24;arms=8,-5,7,-5"
+rm -r $T
 # LEFT TO THE LAST BIT AS THEY WERE, for a hand does something in each: Casual_Walk (the arm that pulls the case), Walk_Flee (her hand at door 916), Step_Back, the fall, both seated takes, the doze. Proved: node tools/sametakes.mjs <the file before> <the file now>

@@ -617,7 +617,7 @@
        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl c00c3a9e932b, p55cherylh 9d5dce75419a, p55clerk c54a7d236bc8, p55drv 6593cf0f4a0c, p55zav b4cee0d832a5, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl c00c3a9e932b, p55cherylh 9d5dce75419a, p55clerk c54a7d236bc8, p55drv 6593cf0f4a0c, p55zav 0a61c999c59f, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
     const TWINS55 = {
       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
@@ -11014,7 +11014,7 @@
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes.
          (23 Dec 2026: that fight's fingers came with its two takes, a hand hooked at the knuckles as he walks and a finger bent 20 degrees sideways as he stands: both takes leave his fingers as
          he was modelled now, together and a little bent, and his wrists as he stands: people/calm.sh) */
-      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4.1333, 0], Walk_Hurry: [0, 4.1333, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -13140,7 +13140,7 @@
        that stays where it is, a planted toe goes back at the pace the body would go forward; the ankle, which the cast's own measure reads, rolls forward over the toe and reads
        slow: 1.20 for 1.35). Her Casual_Walk was never measured at all (the cast measures only takes named Walking) and was played as if it went 1.1 m a second: it goes 0.69,
        so over every metre her feet walked 0.63 and slid the rest. Her stroll where she strolls, her brisker walk where she hurries (over 0.98 m/s) */
-    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walk_Flee: 1.41 }, zavier: { Walk_Even: 1.36, Walk_Hurry: 1.52 } };
+    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walk_Flee: 1.41 }, zavier: { Walk_Even: 1.26, Walk_Hurry: 1.49 } };
     const VHER = 1.15, VHURRY = 1.85;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.05)
     const nameOf = (P) => P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : '';
     const paceOf = (P, take) => { const M = PACE55[nameOf(P)]; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
@@ -13149,7 +13149,7 @@
        So (1) every walk begins and ends at the moment of its take when the feet pass each other under the body (GAIT55: that moment, and half a stride); (2) its steps are a whole number: a few shorter ones where the ground asks for a part of one, as
        anybody does, the swing smaller by just as much as the steps are quicker, so the planted foot stays where it is; (3) as a body gathers speed it lengthens its step and quickens it, each by the root of the speed: together they are the speed, and
        nothing slides; (4) faster than 1.45 m a second his is the same walk with a longer stride (Walk_Hurry), and hers a frightened one (Walk_Flee: tools/fleewalk.mjs); (5) a turn where someone stands is stepped, not spun: a foot for every fifty degrees or so */
-    const GAIT55 = { cheryl: { Quick_Walk: [0.183, 0.5], Walk_Flee: [0.183, 0.5] }, zavier: { Walk_Even: [0.017, 0.51667], Walk_Hurry: [0.017, 0.51667] } };
+    const GAIT55 = { cheryl: { Quick_Walk: [0.183, 0.5], Walk_Flee: [0.183, 0.5] }, zavier: { Walk_Even: [0.673, 0.5], Walk_Hurry: [0.673, 0.5] } };      // (his from 25 Dec 2026, R246: the walk whose knees are people's; from the moment his left foot passes, hers from her right: side by side they are never in step)
     function stepClock(t, t0, t1, L, pace, G, ta = 0.55, td = 0.75) {
       const D = Math.max(1e-3, t1 - t0), a = Math.min(ta, D * 0.35), d = Math.min(td, D * 0.4), V = L / (D - a / 2 - d / 2), x = Math.min(D, Math.max(0, t - t0)), A = 2 * a / 3, C = D - a - d, E = 2 * d / 3;
       const F = x < a ? A * Math.pow(x / a, 1.5) : x > D - d ? A + C + E * (1 - Math.pow((D - x) / d, 1.5)) : A + x - a, S = Math.max(1e-4, (A + C + E) * V / pace), n = G ? Math.max(1, Math.ceil(S / G[1] - 0.12)) : 0, s = G ? n * G[1] / S : 1;
@@ -14811,7 +14811,8 @@
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); if (LKC) eyesF('clerk', LKC, PT, t, { lim: 0.7 });
         } else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }
         else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }
-        else { hideF(C); walkP(Z, IN12, w12, e12, t, ryWin, Math.PI / 2 * -1, TAKES.zavier.walk, TAKES.zavier.rest); eyesF('zavier', LKZ, PT, t); if (F1.eyesOn) delete F1.eyesOn.cheryl; }
+        else { hideF(C); if (Z) Z.hold55 = () => ['Idle_3', 1, smo(c01((0.66 - Math.abs(R12.X(0.94) - Z.group.position.x)) / 0.4))];      /* (R246: his arms swing as wide as he stands now, and between the open leaf and the wardrobe's end there is half a metre: he draws them in as he passes, as anybody does) */
+          walkP(Z, IN12, w12, e12, t, ryWin, Math.PI / 2 * -1, TAKES.zavier.walk, TAKES.zavier.rest); eyesF('zavier', LKZ, PT, t); if (F1.eyesOn) delete F1.eyesOn.cheryl; }
         if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);
         { const st = t >= T.lobby && (t < T.after || k === 'C' || k === 'D') ? t : null; if (WORLD.streetTraffic) WORLD.streetTraffic(st, null, 150); if (WORLD.streetPeople) WORLD.streetPeople(t >= T.after ? st : null); }
         if (k === 'A' || isB) { const on12 = t >= T.after + 0.15, d12 = t >= T.after ? smo(c01((t - T.after - 0.55) / 1.0)) * (1 - smo(c01((t - w12 - 2.6) / 1.2))) : 0;

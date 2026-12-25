@@ -80,7 +80,7 @@
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes.
          (23 Dec 2026: that fight's fingers came with its two takes, a hand hooked at the knuckles as he walks and a finger bent 20 degrees sideways as he stands: both takes leave his fingers as
          he was modelled now, together and a little bent, and his wrists as he stands: people/calm.sh) */
-      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4.1333, 0], Walk_Hurry: [0, 4.1333, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4, 0], Walk_Hurry: [0, 4, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
