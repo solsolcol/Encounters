@@ -1,0 +1,4 @@
+KEY='e4c1'; F='/root/da/cam/e4c1/f/'; exec(open('/root/da/m43.py').read()); O='/root/da/out-e4c1/'; os.system(f'rm -rf {O}; mkdir -p {O}')
+sheet(O+'v1.jpg',['oldp','newp'],[('endB',[9.6,17.0,25.2,35.2,41.0,53.5]),('endA',[26.4,28.4,30.6,76.0,78.0,92.0]),('endD',[5.0,16.0,22.0])],235,0.05,0.95,15)
+sheet(O+'v2.jpg',['oldd','newd'],[('endB',[9.6,17.0,25.2,35.2,41.0,53.5]),('endD',[16.0,22.0])],430,0.04,0.96,8)
+judge(O+'judge-41',4101,[('endB','p',[9.6,25.2,35.6,41.0,53.5],'the master each time his eyes come back to him: new: nearer each time'),('endB','d',[25.2,35.6,41.0,53.5],'the same on a desktop'),('endA','p',[14.6,26.4,28.4,30.6],'after the blessing: new: nearer'),('endD','p',[5.0,10.0,16.0,22.0],'"Enough.": new: nearer as he comes back to him'),('endA','p',[74.0,77.6,82.0,88.0,92.6],'the taxi home and his shop: new: the sharpness goes at "sorry, uncle" and does not come back'),('endC','d',[53.0,58.6,64.0,70.0],'the same after another answer, on a desktop')],{})

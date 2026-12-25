@@ -1,5 +1,5 @@
 diff --git a/masters/v26.0/parts/c_cast.js b/masters/v26.0/parts/c_cast.js
-index 617181b..f2263f6 100644
+index 617181b..cf7a6bf 100644
 --- a/masters/v26.0/parts/c_cast.js
 +++ b/masters/v26.0/parts/c_cast.js
 @@ -52,13 +52,27 @@
@@ -8,7 +8,7 @@ index 617181b..f2263f6 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -130,7 +130,7 @@ index 617181b..f2263f6 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/masters/v27.0/assemble.py b/masters/v27.0/assemble.py
-index 1747c14..d76552e 100644
+index 1747c14..2a86834 100644
 --- a/masters/v27.0/assemble.py
 +++ b/masters/v27.0/assemble.py
 @@ -133,6 +133,88 @@ EDITS = [
@@ -142,7 +142,7 @@ index 1747c14..d76552e 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -223,7 +223,7 @@ index 1747c14..d76552e 100644
  
  
 diff --git a/masters/v28.0/assemble.py b/masters/v28.0/assemble.py
-index 9462fec..10adf65 100644
+index 9462fec..bd754b2 100644
 --- a/masters/v28.0/assemble.py
 +++ b/masters/v28.0/assemble.py
 @@ -108,6 +108,88 @@ EDITS = [
@@ -235,7 +235,7 @@ index 9462fec..10adf65 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -316,7 +316,7 @@ index 9462fec..10adf65 100644
  
  AT = ['open', 'walk', 'devotee', 'hunt', 'prepare', 'fight', 'bagtied', 'table', 'endA', 'endB', 'endC', 'endD', 'close', 'card']
 diff --git a/masters/v29.0/assemble.py b/masters/v29.0/assemble.py
-index 4af4254..cef3357 100644
+index 4af4254..c12e620 100644
 --- a/masters/v29.0/assemble.py
 +++ b/masters/v29.0/assemble.py
 @@ -130,6 +130,88 @@ EDITS = [
@@ -328,7 +328,7 @@ index 4af4254..cef3357 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -409,7 +409,7 @@ index 4af4254..cef3357 100644
  
  AT = ['open', 'room', 'keepsake', 'breaking', 'cord', 'home', 'night', 'barrier', 'endA', 'endB', 'endC', 'endD', 'dawn', 'card']
 diff --git a/masters/v30.0/assemble.py b/masters/v30.0/assemble.py
-index 607b708..1fb5fe0 100644
+index 607b708..5c6214a 100644
 --- a/masters/v30.0/assemble.py
 +++ b/masters/v30.0/assemble.py
 @@ -141,6 +141,88 @@ EDITS = [
@@ -421,7 +421,7 @@ index 607b708..1fb5fe0 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -502,7 +502,7 @@ index 607b708..1fb5fe0 100644
  
  AT = ['open', 'close', 'turn', 'safe', 'tug', 'call', 'teach', 'sit', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (build 13: close, turn and ask, the new beats' places)
 diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
-index f312ed6..9302bb9 100644
+index f312ed6..a7b7dae 100644
 --- a/masters/v30.0/chapter.json
 +++ b/masters/v30.0/chapter.json
 @@ -4,8 +4,8 @@
@@ -511,13 +511,13 @@ index f312ed6..9302bb9 100644
    "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
 -  "file": "296b2e09c2a99bdf2e38d6e17ee28fbc5c63389f",
 -  "made": "9bdc7660de527878612f7c45a25051380492ce36"
-+  "file": "07ab834adcdf7fd1c0f830b61ff0302e10d6e0ed",
-+  "made": "6ac971722ed210fad79b0d77efe3daf7742ef6d2"
++  "file": "553fe818442fb775ddc744d924f20126f706798a",
++  "made": "30528c6853cb0bb4ea7fa5f0f283c4dcfebac400"
   },
   "script": {
    "file": "script/lines.json",
 diff --git a/masters/v31.0/assemble.py b/masters/v31.0/assemble.py
-index eaca4dd..aebed00 100644
+index eaca4dd..cb87efc 100644
 --- a/masters/v31.0/assemble.py
 +++ b/masters/v31.0/assemble.py
 @@ -138,6 +138,88 @@ EDITS = [
@@ -529,7 +529,7 @@ index eaca4dd..aebed00 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -610,7 +610,7 @@ index eaca4dd..aebed00 100644
  
  AT = ['open', 'room', 'knock', 'up', 'fifth', 'door', 'back', 'lift', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3)
 diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
-index 9a772e2..c3b5eee 100644
+index 9a772e2..4fdf1dd 100644
 --- a/masters/v32.0/assemble.py
 +++ b/masters/v32.0/assemble.py
 @@ -145,6 +145,88 @@ EDITS = [
@@ -622,7 +622,7 @@ index 9a772e2..c3b5eee 100644
 +    function skinMats(q) {
 +      const S = q.skeleton,""", r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -703,7 +703,7 @@ index 9a772e2..c3b5eee 100644
  
  # (15 Dec 2026, CP5.5) A COPIED LINE CALLS A HELPER BY ITS NAME: where both chapters define that name with OTHER INPUTS, the
 diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
-index 295e262..9e71fcf 100644
+index 295e262..060016e 100644
 --- a/src/chapters/e4/e4c3.js
 +++ b/src/chapters/e4/e4c3.js
 @@ -2910,13 +2910,27 @@
@@ -712,7 +712,7 @@ index 295e262..9e71fcf 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -834,7 +834,7 @@ index 295e262..9e71fcf 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 0fc6163..e29a875 100644
+index 0fc6163..2bfa1e4 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -1725,13 +1725,27 @@
@@ -843,7 +843,7 @@ index 0fc6163..e29a875 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -965,7 +965,7 @@ index 0fc6163..e29a875 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
-index 58451e8..bd81750 100644
+index 58451e8..d92f5ff 100644
 --- a/src/chapters/e4/e4c5.js
 +++ b/src/chapters/e4/e4c5.js
 @@ -2473,13 +2473,27 @@
@@ -974,7 +974,7 @@ index 58451e8..bd81750 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -1096,7 +1096,7 @@ index 58451e8..bd81750 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
-index 6fabe11..11f59ba 100644
+index 6fabe11..5232dbf 100644
 --- a/src/chapters/e5/e5c1.js
 +++ b/src/chapters/e5/e5c1.js
 @@ -1139,13 +1139,27 @@
@@ -1105,7 +1105,7 @@ index 6fabe11..11f59ba 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -1227,7 +1227,7 @@ index 6fabe11..11f59ba 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
-index 548d6be..5b14391 100644
+index 548d6be..edb2a09 100644
 --- a/src/chapters/e5/e5c2.js
 +++ b/src/chapters/e5/e5c2.js
 @@ -1197,13 +1197,27 @@
@@ -1236,7 +1236,7 @@ index 548d6be..5b14391 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -1358,7 +1358,7 @@ index 548d6be..5b14391 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 769055a..1534011 100644
+index 769055a..3084028 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -1114,13 +1114,27 @@
@@ -1367,7 +1367,7 @@ index 769055a..1534011 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;
@@ -1489,7 +1489,7 @@ index 769055a..1534011 100644
        const clearSeg = (A0, B0, r, from, skipC, skipR) => { const p = new THREE.Vector3();
          for (let s = 0; s <= 12; s++) { const u = from + (1 - from) * s / 12; p.lerpVectors(A0, B0, u); if (skipC && p.distanceTo(skipC) < skipR) continue; if (nearBody(p, r)) return false; }
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 6af576e..285fed6 100644
+index 6af576e..7adf2cd 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -1725,13 +1725,27 @@
@@ -1498,7 +1498,7 @@ index 6af576e..285fed6 100644
      const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
 -    function skinMats(q) {
 +    /* (25 Dec 2026, the older chapters' wait: THE POINT'S NUMBERS READ WHERE THEY LIE. Each of a point's eleven was fetched through three calls and written into a vector to be read out of it again: most of what a landing cost. They are read from the file's own lists now, by the library's own rule for each kind of
-+       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/landprint.mjs). A body whose lists are of another kind is asked for as before) */
++       number (skP a point's place, skI its bones, skW their weights), and every sum is the same sum in the same order: the same to the last bit (stage.skinProof; tools/probes/posesame.mjs). A body whose lists are of another kind is asked for as before) */
 +    const _svK = new WeakMap(); let _svQ = null, _svR = null;
 +    const skRow = (a, n) => { const D = a && a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a && a.array; if (!A || a.itemSize < n || a.isFloat16BufferAttribute) return null; const m = !a.normalized || A instanceof Float32Array ? 0 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : -1; return m < 0 ? null : { A, st: D ? D.stride : a.itemSize, at: D ? a.offset : 0, m }; };
 +    function skRows(q) { const g = q.geometry, t = g.attributes, K = _svK.get(q); if (K && K.p === t.position && K.i === t.skinIndex && K.w === t.skinWeight) return K;

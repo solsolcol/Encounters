@@ -1,1 +1,0 @@
-const out = []; for (const k of ['endA', 'endD', 'endB', 'endC']) { const [X, T] = FILM(k), K = X.keys || X.K || []; out.push(k + ' ' + Object.keys(X).join(',') + ' ' + K.length + ' ' + (K.length ? K.filter(q => q.cut).map(q => q.t.toFixed(1) + ' ' + q.name).join(' | ') : '')); } return out.join('\n');

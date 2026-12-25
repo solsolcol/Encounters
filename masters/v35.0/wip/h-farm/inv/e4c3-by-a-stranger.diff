@@ -1,6 +1,0 @@
-diff --git a/masters/v26.0/parts/b_ground.js b/masters/v26.0/parts/b_ground.js
---- a/masters/v26.0/parts/b_ground.js
-+++ b/masters/v26.0/parts/b_ground.js
-@@ -1 +1 @@
--a
-+b

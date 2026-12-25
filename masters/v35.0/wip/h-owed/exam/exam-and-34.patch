@@ -164,6 +164,84 @@ diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
          R.chairRy = Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42));              // (M7: the way a sitter in it faces)
          /* (R12: a lower, shallower armchair, a low hotel club chair: at 0.84 m its cushion stood 0.50 m high and 0.55 deep, and
             every seated take of hers (three made at Meshy on her own rig) left her feet 13 cm off the floor with her back on its
+diff --git a/masters/up/e2c1/parts/play_frame.js b/masters/up/e2c1/parts/play_frame.js
+--- a/masters/up/e2c1/parts/play_frame.js
++++ b/masters/up/e2c1/parts/play_frame.js
+@@ -428,6 +428,9 @@
+       for (const b of beds) solid(b.low.mattress);
+       for (const l of lockers) solid(l);
+       for (const t of tables) solid(t);        // v7.9: the centre table, clear of the gangway and the door
++      /* (v35.0, 25 Dec 2026, H-OWED: TWO BEDS THAT ALL BUT TOUCH ARE ONE THING. Between the walls of two of them stood one centimetre of open floor, two metres long: pressed along the beds' ends he could slip into it, walk between the two mattresses to the
++         strip behind them and find no way out but the same centimetre. Closed wherever two beds stand under ten centimetres apart: tools/exam/slits.js) */
++      { const B = beds.map(b => new THREE.Box3().setFromObject(b.low.mattress).expandByScalar(0.14)); for (const p of B) for (const q of B) { const g = q.min.z - p.max.z; if (g > 0 && g < 0.1 && Math.min(p.max.x, q.max.x) > Math.max(p.min.x, q.min.x)) out.push(new THREE.Box3(new THREE.Vector3(Math.max(p.min.x, q.min.x), 0, p.max.z - 0.01), new THREE.Vector3(Math.min(p.max.x, q.max.x), 1.4, q.min.z + 0.01))); } }
+       return out;
+     }
+ 
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -4761,6 +4761,9 @@
+       for (const b of beds) solid(b.low.mattress);
+       for (const l of lockers) solid(l);
+       for (const t of tables) solid(t);        // v7.9: the centre table, clear of the gangway and the door
++      /* (v35.0, 25 Dec 2026, H-OWED: TWO BEDS THAT ALL BUT TOUCH ARE ONE THING. Between the walls of two of them stood one centimetre of open floor, two metres long: pressed along the beds' ends he could slip into it, walk between the two mattresses to the
++         strip behind them and find no way out but the same centimetre. Closed wherever two beds stand under ten centimetres apart: tools/exam/slits.js) */
++      { const B = beds.map(b => new THREE.Box3().setFromObject(b.low.mattress).expandByScalar(0.14)); for (const p of B) for (const q of B) { const g = q.min.z - p.max.z; if (g > 0 && g < 0.1 && Math.min(p.max.x, q.max.x) > Math.max(p.min.x, q.min.x)) out.push(new THREE.Box3(new THREE.Vector3(Math.max(p.min.x, q.min.x), 0, p.max.z - 0.01), new THREE.Vector3(Math.min(p.max.x, q.max.x), 1.4, q.min.z + 0.01))); } }
+       return out;
+     }
+ 
+diff --git a/masters/up/ch5/parts/play.js b/masters/up/ch5/parts/play.js
+--- a/masters/up/ch5/parts/play.js
++++ b/masters/up/ch5/parts/play.js
+@@ -359,6 +359,8 @@
+       solid(ptTop); solid(shoeRack); box(doorLeaf);
+       box(tangProxy); box(maProxy);              // two people are solid
+       for (const c of chairs) solid(c);          // the whole chair, not the seat slab
++      /* (v35.0, 25 Dec 2026, H-OWED: 1.8 cm of open floor stood between Ma, where she stands, and the wall, 77 cm long: he could slip in behind it. Closed: tools/exam/slits.js) */
++      out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
+       return out;
+     }
+ 
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -1576,6 +1576,8 @@
+       solid(ptTop); solid(shoeRack); box(doorLeaf);
+       box(tangProxy); box(maProxy);              // two people are solid
+       for (const c of chairs) solid(c);          // the whole chair, not the seat slab
++      /* (v35.0, 25 Dec 2026, H-OWED: 1.8 cm of open floor stood between Ma, where she stands, and the wall, 77 cm long: he could slip in behind it. Closed: tools/exam/slits.js) */
++      out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
+       return out;
+     }
+ 
+diff --git a/masters/v27.0/parts/d_play.js b/masters/v27.0/parts/d_play.js
+--- a/masters/v27.0/parts/d_play.js
++++ b/masters/v27.0/parts/d_play.js
+@@ -59,7 +59,9 @@
+     function blockers() {
+       const out = [];
+       const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
+-      for (const s of solids) { solid(s); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
++      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
++         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
++      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
+       for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+       return out;
+     }
+diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
+--- a/src/chapters/e4/e4c4.js
++++ b/src/chapters/e4/e4c4.js
+@@ -8828,7 +8828,9 @@
+     function blockers() {
+       const out = [];
+       const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
+-      for (const s of solids) { solid(s); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
++      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
++         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
++      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
+       for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+       return out;
+     }
 diff --git a/tools/exam/bag.mjs b/tools/exam/bag.mjs
 new file mode 100644
 --- /dev/null
@@ -581,7 +659,7 @@ new file mode 100644
 +    const q = new Int32Array(nx * nz), si = Math.round((me.x - X0) / ST), sj = Math.round((me.z - Z0) / ST), tried = new Uint8Array(nx * nz); let far = null, s = null, most = 0;
 +    const flood = (i0, j0) => { const far = new Float32Array(nx * nz).fill(-1); let head = 0, tail = 0; far[i0 * nz + j0] = 0; q[tail++] = i0 * nz + j0; while (head < tail) { const k = q[head++], i = (k / nz) | 0, j = k % nz; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const p = i + a, r = j + b; if (p < 0 || r < 0 || p >= nx || r >= nz) continue; const m = p * nz + r; if (far[m] >= 0 || tight(p, r)) continue; if (G(X0 + p * ST, Z0 + r * ST) - G(X0 + i * ST, Z0 + j * ST) > 0.4) continue; far[m] = far[k] + (a && b ? 1.414 : 1) * ST; q[tail++] = m; } } return [far, tail]; };
 +    for (let r = 0; r < 14 && most * ST * ST < 1.5; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== r) continue; const i = si + a, j = sj + b; if (i < 0 || j < 0 || i >= nx || j >= nz || tried[i * nz + j] || tight(i, j)) continue; const [f, n] = flood(i, j); for (let k = 0; k < n; k++) tried[q[k]] = 1; if (n > most) { most = n; far = f; s = [i, j]; } }
-+    if (!s) return { stands: 'in a wall', at: [+me.x.toFixed(2), +me.z.toFixed(2)], things: [] };
++    if (!s) return { stands: 'in a wall', at: [+me.x.toFixed(2), +me.z.toFixed(2)], things: [] }; const tail = most;
 +    const hit = (fx, fz, x, z) => { if (x < BN.minX || x > BN.maxX || z < BN.minZ || z > BN.maxZ) return true; const g = G(x, z); if (g - G(fx, fz) > 0.4) return true; const y = 1 + g; for (const b of E.blockers) if (x >= b.min.x && x <= b.max.x && z >= b.min.z && z <= b.max.z && y >= b.min.y && y <= b.max.y) return true; return false; };
 +    const straight = (tx, tz, R) => { let x = me.x, z = me.z, best = Math.hypot(x - tx, z - tz), idle = 0; for (let n = 0; n < 6000 && idle < 90; n++) { const d = Math.hypot(tx - x, tz - z); if (d < R) return [true, +d.toFixed(2)]; const mx = (tx - x) / d * 0.04, mz = (tz - z) / d * 0.04; if (!hit(x, z, x + mx, z)) x += mx; if (!hit(x, z, x, z + mz)) z += mz; const e = Math.hypot(tx - x, tz - z); if (e < best - 0.005) { best = e; idle = 0; } else idle++; } return [false, +best.toFixed(2)]; };
 +    /* and FORTY WHO WANDER, their thumb up to 80 degrees off either side, a new heading every half to two seconds, slid along what they meet as the game slides them. They SEE the way (each makes for the farthest point of it he can see, as a person makes for a doorway); where there is no way ten centimetres wide they can only make straight for the thing, and a thin slot is found or not. How many are there in time (half a minute, or three times a straight walk), and how long the middle one takes */
@@ -858,11 +936,11 @@ new file mode 100644
 +  /* which floor a point gives on to: the nearest wide cell it can go to in a straight line; 0 if there is none (narrower than a hand all round) */
 +  const floorOf = (x, z) => { const ci = Math.round((x - BN.minX) / ST), cj = Math.round((z - BN.minZ) / ST), L = []; for (let a = -8; a <= 8; a++) for (let b = -8; b <= 8; b++) { const i = ci + a, j = cj + b; if (i < 0 || j < 0 || i >= nx || j >= nz) continue; L.push([Math.hypot(BN.minX + i * ST - x, BN.minZ + j * ST - z), i, j]); } L.sort((a, b) => a[0] - b[0]); for (const [, i, j] of L) { if (tight(i, j) || !free(x, z, BN.minX + i * ST, BN.minZ + j * ST)) continue; return lab[i * nz + j] || flood(i, j); } return 0; };
 +  const home = floorOf(me.x, me.z), out = [], N = B.length;
-+  const ask = (ax, az, bx, bz, xc, zc, g, len, kind) => { if (hit(ax, az) || hit(bx, bz) || hit(xc, zc) || !free(ax, az, xc, zc) || !free(xc, zc, bx, bz)) return; const a = floorOf(ax, az), b = floorOf(bx, bz); if (a === b) return; if (out.some(o => Math.hypot(o.x - xc, o.z - zc) < 0.02)) return; const inn = a === home ? b : b === home ? a : -1; out.push({ x: +xc.toFixed(3), z: +zc.toFixed(3), wide: +(g * 100).toFixed(1), long: +(len * 100).toFixed(0), kind, from: inn < 0 ? 'another place' : 'the floor he is on', into: inn > 0 ? +area[inn].toFixed(3) : inn === 0 ? 'a place narrower than a hand' : [a, b].map(q => +area[q].toFixed(3)) }); };
++  const f3 = (q) => q.map(v => +v.toFixed(3)), ask = (ax, az, bx, bz, xc, zc, g, len, kind, gap, two) => { if (hit(ax, az) || hit(bx, bz) || hit(xc, zc) || !free(ax, az, xc, zc) || !free(xc, zc, bx, bz)) return; const a = floorOf(ax, az), b = floorOf(bx, bz); if (a === b) return; if (out.some(o => Math.hypot(o.x - xc, o.z - zc) < 0.02)) return; const inn = a === home ? b : b === home ? a : -1; out.push({ x: +xc.toFixed(3), z: +zc.toFixed(3), wide: +(g * 100).toFixed(1), long: +(len * 100).toFixed(0), kind, from: inn < 0 ? 'another place' : 'the floor he is on', into: inn > 0 ? +area[inn].toFixed(3) : inn === 0 ? 'a place narrower than a hand' : [a, b].map(q => +area[q].toFixed(3)), gap: f3(gap), walls: two.map(f3) }); };
 +  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (i === j) continue; const p = B[i], r = B[j];
 +    for (const [a0, a1, b0, b1, turned] of [[0, 1, 2, 3, false], [2, 3, 0, 1, true]]) { const g = r[a0] - p[a1]; if (!(g > 1e-4 && g < W)) continue; const lo = Math.max(p[b0], r[b0]), hi = Math.min(p[b1], r[b1]), c = p[a1] + g / 2, at = (u, v) => (turned ? [v, u] : [u, v]);
-+      if (hi > lo) { if (hi - lo > 40) continue; const [xc, zc] = at(c, (lo + hi) / 2), y = 1 + G(xc, zc); if (!(y >= p[4] && y <= p[5] && y >= r[4] && y <= r[5])) continue; ask(...at(c, lo - 0.03), ...at(c, hi + 0.03), xc, zc, g, hi - lo, 'between two'); }
-+      else if (lo - hi < W) { const m = (lo + hi) / 2, low = p[b1] <= r[b0] ? 1 : -1, [xc, zc] = at(c, m), y = 1 + G(xc, zc); if (!(y >= p[4] && y <= p[5] && y >= r[4] && y <= r[5])) continue; ask(...at(c + 0.05, m - 0.05 * low), ...at(c - 0.05, m + 0.05 * low), xc, zc, Math.max(g, lo - hi), 0, 'past two corners'); } } }
++      if (hi > lo) { if (hi - lo > 40) continue; const [xc, zc] = at(c, (lo + hi) / 2), y = 1 + G(xc, zc); if (!(y >= p[4] && y <= p[5] && y >= r[4] && y <= r[5])) continue; ask(...at(c, lo - 0.03), ...at(c, hi + 0.03), xc, zc, g, hi - lo, 'between two', turned ? [lo, hi, p[a1], r[a0]] : [p[a1], r[a0], lo, hi], [p, r]); }
++      else if (lo - hi < W) { const m = (lo + hi) / 2, low = p[b1] <= r[b0] ? 1 : -1, [xc, zc] = at(c, m), y = 1 + G(xc, zc); if (!(y >= p[4] && y <= p[5] && y >= r[4] && y <= r[5])) continue; ask(...at(c + 0.05, m - 0.05 * low), ...at(c - 0.05, m + 0.05 * low), xc, zc, Math.max(g, lo - hi), 0, 'past two corners', turned ? [hi, lo, p[a1], r[a0]] : [p[a1], r[a0], hi, lo], [p, r]); } } }
 +  return { on: +area[home].toFixed(1), at: [+me.x.toFixed(2), +me.z.toFixed(2)], walls: N - 4, slots: out.sort((a, b) => (a.from === 'the floor he is on' ? 0 : 1) - (b.from === 'the floor he is on' ? 0 : 1)) }; };
 diff --git a/tools/exam/slitscan.mjs b/tools/exam/slitscan.mjs
 new file mode 100644
@@ -880,5 +958,5 @@ new file mode 100644
 +    const play = async () => { for (let i = 0; i < 40 && P.s.st !== 'play'; i++) { if (P.s.st === 'cine') { await P.go(0.3); await P.ev(() => { const c = window.__enc.cine; if (c.active()) c.skip(); }); } await P.go(3, 'E.getState() === "play"'); } return P.s.st === 'play'; };
 +    for (const ph of [...new Set([null, ...(PLAY[key] || []), ...(END[key] ? [END[key]] : []), ...(SAVES[key] || [])])]) { if (!await play()) { console.log(key, ph, 'did not come to play'); continue; } if (ph !== null) { const ok = await P.ev((ph) => { const E = window.__enc, s = E.stage; try { if (E.kit.abortEvent) E.kit.abortEvent(); } catch { /* none open */ } if (!s.applyPhase) return false; s.applyPhase(ph); return true; }, ph); if (!ok) continue; await P.go(0.5); } else await P.go(0.5);
 +      const r = await P.ev(() => window.__slits(window.__enc)); asked++; for (const s of r.slots) if (s.from === 'the floor he is on') { const k = `${s.x} ${s.z}`; if (!told.has(k)) told.set(k, { ...s, phase: ph === null ? 'its start' : ph, on: r.on, at: r.at }); } } } catch (e) { console.log(key, 'BROKE OFF', String(e.message).slice(0, 200)); bad++; } await P.close(); fs.rmSync(dir, { recursive: true, force: true }); n += told.size;
-+  console.log(`${key}: ${asked} floors asked, ${told.size ? told.size + ' slots' : 'no slot'}`); for (const s of told.values()) console.log(`   ${s.phase}: at ${s.x} ${s.z}, ${s.wide} cm wide, ${s.long} cm long (${s.kind}), from a floor of ${s.on} m2 into ${typeof s.into === 'number' ? s.into + ' m2' : JSON.stringify(s.into)}; he stands at ${s.at.join(' ')}`); }
++  console.log(`${key}: ${asked} floors asked, ${told.size ? told.size + ' slots' : 'no slot'}`); for (const s of told.values()) console.log(`   ${s.phase}: at ${s.x} ${s.z}, ${s.wide} cm wide, ${s.long} cm long (${s.kind}), from a floor of ${s.on} m2 into ${typeof s.into === 'number' ? s.into + ' m2' : JSON.stringify(s.into)}; he stands at ${s.at.join(' ')}\n      its open floor x ${s.gap[0]} to ${s.gap[1]}, z ${s.gap[2]} to ${s.gap[3]}; between x ${s.walls[0][0]} to ${s.walls[0][1]}, z ${s.walls[0][2]} to ${s.walls[0][3]}, up to ${s.walls[0][5]} and x ${s.walls[1][0]} to ${s.walls[1][1]}, z ${s.walls[1][2]} to ${s.walls[1][3]}, up to ${s.walls[1][5]}`); }
 +const Q = [...KEYS]; await Promise.all(Array.from({ length: LANES }, async () => { while (Q.length) await one(Q.shift()); })); console.log('errors:', n || bad ? [`${n} slots, ${bad} broke off`] : 'none'); process.exit(n || bad ? 1 : 0);

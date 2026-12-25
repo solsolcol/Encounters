@@ -1,0 +1,338 @@
+diff --git a/masters/up/ch5/parts/endings.js b/masters/up/ch5/parts/endings.js
+index 60d1f18..5ad1972 100644
+--- a/masters/up/ch5/parts/endings.js
++++ b/masters/up/ch5/parts/endings.js
+@@ -134,22 +134,24 @@
+     sfx(7.0, 'hallsteps', 1.2);
+     sfx(10.0, 'chair', 1.0);
+     sfx(12.5, 'hallsteps', 1.1);
+-    tr(7.0, 15.5, (k, t2) => {
+-      camera.rotation.z = (Math.sin(t2 * 8.5) * 0.022 + Math.sin(t2 * 23.0) * 0.006) * k;
+-    }, rawK);
++    /* (v35.0) as strong as before and as quick, and never twice the same: it went from side to side like a clock, once every three quarters of a second */
++    const shake = (t) => Math.sin(t * 8.5 + 1.5 * Math.sin(t * 1.7) + 0.9 * Math.sin(t * 3.3 + 1.1)) * (0.021 + 0.008 * Math.sin(t * 2.3 + 0.6)) + Math.sin(t * 23.0 + 2.0 * Math.sin(t * 2.9)) * 0.006;
++    tr(7.0, 15.5, (k, t2) => { camera.rotation.z = shake(t2) * k; }, rawK);
+     sfx(15.3, 'boom', 0.6);
+ 
+     /* 16.5-23.0 his voice cuts through (6.53 s since v5.15). The first
+        half lands in the fear; at 19.5 EVERYTHING releases at once and the
+        second half lands in a bright, still, unchanged room.             */
+     sfx(16.5, 't5fearB');
+-    step(19.5, () => {
+-      duck('v5room', 1); duck('clock', 1);
+-      stage.setFogDensity(0.008);
+-      stage.duskFill.intensity = 0.15;
+-      stage.altLight.intensity = 0.9;
+-      camera.rotation.z = 0;
+-    });
++    /* (v35.0) a TRACK, half a second long: as a step it let go for one frame (the window flashed) and the drain and the shake above, which a film applies again on
++       every frame, wrote themselves back on the next, so the bright, still, unchanged room never came, nor its clock */
++    tr(19.5, 20.0, (k, t2) => {
++      duck('v5room', 0.05 + 0.95 * k); duck('clock', k);
++      stage.setFogDensity(0.05 - 0.042 * k);
++      stage.duskFill.intensity = 0.04 + 0.11 * k;
++      stage.altLight.intensity = 0.15 + 0.75 * k;
++      camera.rotation.z = shake(t2) * (1 - k);
++    }, smoothK);
+     pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
+ 
+     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue
+diff --git a/masters/up/e2c1/parts/endings.js b/masters/up/e2c1/parts/endings.js
+index db6147b..f3a373d 100644
+--- a/masters/up/e2c1/parts/endings.js
++++ b/masters/up/e2c1/parts/endings.js
+@@ -151,11 +151,12 @@
+     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
+     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
+        animation, and only change to the groaning or moving one when he starts
+-       speaking." The take changes on the same frame the line does — a hard
+-       cut, because a sleeping man shifting has no blend to make — so the
+-       groan is his ANSWER rather than a thing he was doing anyway.
++       speaking." The take changes on the same frame the line does, so the
++       groan is his ANSWER rather than a thing he was doing anyway. (v35.0)
++       He stirs into it, nine tenths of a second: as a hard cut his arm was
++       somewhere else in one picture, with the lens on him.
+        `restore()` puts him back on his own take when the scene ends. */
+-    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
++    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85, 0.9); });
+     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
+     sfx(8.8, 'blanket', 0.5);
+     tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
+diff --git a/masters/up/e2c1/parts/play_frame.js b/masters/up/e2c1/parts/play_frame.js
+index 96954cb..6b6f3bb 100644
+--- a/masters/up/e2c1/parts/play_frame.js
++++ b/masters/up/e2c1/parts/play_frame.js
+@@ -50,15 +50,17 @@
+     /* v9.6: a scene may hand one sleeper a different take. `at` is a hard cut
+        (a sleeping man changing posture has no blend to make), and the rate is
+        the man's own unless one is named. */
+-    function sleepTake(rig, name, rate) {
++    function sleepTake(rig, name, rate, ease) {      // (v35.0) `ease`: seconds he takes to stir into it, on a man the film is looking at
+       if (!rig || !rig.acts) return false;
+       const nx = rig.acts[name];
+       if (!nx) return false;
+       propOff(rig);
+-      for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
++      const was = ease ? Object.values(rig.acts).find(a => a !== nx && a.isRunning()) : null;
++      for (const k in rig.acts) if (rig.acts[k] !== nx && rig.acts[k] !== was) rig.acts[k].stop();
+       nx.reset();
+       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
+       nx.play();
++      if (was) nx.crossFadeFrom(was, ease, false);
+       rig.mixer.update(0.001);
+       propUp(rig);
+       return true;
+diff --git a/masters/up/e2c3/parts/cast.js b/masters/up/e2c3/parts/cast.js
+index 4703410..370a117 100644
+--- a/masters/up/e2c3/parts/cast.js
++++ b/masters/up/e2c3/parts/cast.js
+@@ -255,6 +255,8 @@
+     function talkReset() { for (const r of [...talkers]) talkEnd(r); }
+     const _lookP = new THREE.Vector3(), _lookH = new THREE.Vector3();
+     const kneelLook = { x: 0, y: 0, w: 0, want: 0, saved: new THREE.Quaternion(), hasSaved: false };
++    const buddyLook = { x: 0, y: 0, w: 0, low: 0, saved: new THREE.Quaternion(), hasSaved: false };      // (v35.0) his head in ending C, set by the film: `w` how much of it, `low` how far under the eyes he looks, in metres (the leg)
++    function buddyHome() { buddyLook.w = buddyLook.low = buddyLook.x = buddyLook.y = 0; headUndo(buddy, buddyLook); buddyLook.hasSaved = false; buddy.group.rotation.y = BUDDY.ry; }
+     /* v11.4 fix (Chad: "spins his head when talking"): the look is laid on
+        AFTER the mixer, and three.js's PropertyMixer only writes a bone whose
+        interpolated value differs from the ORIGINAL it saved — so on a frame
+@@ -269,7 +271,7 @@
+       const head = rig.head; if (!head) return;
+       st.saved.copy(head.quaternion); st.hasSaved = true;
+       const w = st.w;
+-      camera.getWorldPosition(_lookP); head.getWorldPosition(_lookH);
++      camera.getWorldPosition(_lookP); head.getWorldPosition(_lookH); _lookP.y -= st.low || 0;
+       const dx = _lookP.x - _lookH.x, dz = _lookP.z - _lookH.z, flat = Math.hypot(dx, dz);
+       let dy = Math.atan2(dx, dz) - rig.group.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+       const YAW = 0.8, PIT = 0.34, EYE_UP = 0.11, DOWN_BIAS = 0.10;
+diff --git a/masters/up/e2c3/parts/endings.js b/masters/up/e2c3/parts/endings.js
+index a7ccd2e..97fd157 100644
+--- a/masters/up/e2c3/parts/endings.js
++++ b/masters/up/e2c3/parts/endings.js
+@@ -92,12 +92,21 @@
+      scrape; "Feel what?"; the pressure lifts while he is talking,
+      unremarked; two beams facing out into the same dark. */
+   function scAsk(c, s, api) {
+-    const { step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK, stage, handsRoot, kit } = api;
++    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK, stage, handsRoot, kit } = api;
+     const P0 = P(s), BD = stage.BUDDY;
+     const Y_B = faceFrom(P0.x, P0.z, BD.x, BD.z);
+     step(0, () => { handsRoot.visible = false; if (kit && kit.hurt) { kit.hurt(null); kit.root(false); } });
+     yawTo(0, 1.2, s.yawRot, Y_B, smoothK);
+     pitchTo(0, 1.2, s.pitchX, -0.06, smoothK);
++    /* (v35.0) HE TURNS TO THE ONE WHO WHISPERS, as a man does, and it was his ear that answered: his head first, then the rest of him, most of the way round; when the
++       leg is spoken of he looks down at it, so his "Nothing there" has something to say it of; and at "Face the front. I face mine" he does. */
++    const BY = BD.ry, IN = Math.atan2(Math.sin(Y_B - BY), Math.cos(Y_B - BY)) * 0.8, look = stage.buddyLook;
++    tr(2.4, 3.6, k => { look.w = k; }, smoothK);
++    tr(2.7, 4.3, k => { stage.buddy.group.rotation.y = BY + IN * k; }, smoothK);
++    tr(7.3, 8.2, k => { look.low = 1.35 * k; }, smoothK);
++    tr(10.4, 11.4, k => { look.low = 1.35 * (1 - k); }, smoothK);
++    tr(15.4, 16.5, k => { look.w = 1 - k; }, smoothK);
++    tr(15.6, 17.4, k => { stage.buddy.group.rotation.y = BY + IN * (1 - k); }, smoothK);
+     sfx(1.4, 'n3C1');                            // "Eh. You feel that?"
+     sfx(3.8, 'b3C1');                            // "Feel what?" 2.43 s → 6.2
+     /* v11.4 (Chad: "that soldier should have a talking animation"): the
+diff --git a/masters/up/e2c3/parts/play.js b/masters/up/e2c3/parts/play.js
+index 86756df..82c0940 100644
+--- a/masters/up/e2c3/parts/play.js
++++ b/masters/up/e2c3/parts/play.js
+@@ -313,10 +313,12 @@
+     /* ---------------------------------------------------------- per frame */
+     function updateNotes(dt, t) {
+       headUndo(kneel1, kneelLook);   // v11.4: the clip's head back before the mixer writes (or does not)
++      headUndo(buddy, buddyLook);
+       for (const r of rigs) if (r.mixer && r.group.visible && (r.group.parent !== truck && r.group.parent !== pocket || pocket.visible)) r.mixer.update(dt);
+       /* v11.4: the kneeling man's head, laid on AFTER his mixer wrote the pose */
+       kneelLook.w += (kneelLook.want - kneelLook.w) * Math.min(1, dt * 2.2);
+       if (kneelLook.w > 0.002 || Math.abs(kneelLook.y) > 0.002 || Math.abs(kneelLook.x) > 0.002) headLook(kneel1, kneelLook, dt); else kneelLook.hasSaved = false;
++      if (buddyLook.w > 0.002) headLook(buddy, buddyLook, dt); else buddyLook.hasSaved = false;
+       if (farRun && getState() !== 'play') farEnd();   // v11.4: never a ghost frozen at half alpha behind a panel
+       if (pocket.visible) {
+         truck.rotation.z = Math.sin(t * 3.1) * 0.006 * roadK; truck.position.y = truckBaseY + Math.sin(t * 5.3) * 0.012 * roadK;
+@@ -378,6 +380,7 @@
+       fileHome(); for (const r of file) if (r.acts) r.play('Idle_3', 1, 0);
+       if (kit) kit.daylight(null, 0);
+       talkReset(); if (buddy.acts) buddy.play('Idle_3', 1, 0);   // v11.4: a scene's talking take ends with the scene
++      buddyHome();
+       if (farRun) farEnd();
+     }
+     function reset() {
+@@ -391,6 +394,7 @@
+       bushAt = 0; callAt = 0; bushSeed = 13; bushN = 0; callN = 0;   // v11.3: the bushes are stated in dayClock too
+       if (farRun) farEnd(); farAt = 0; farN = 0; farSeed = 29;          // v11.4: and the far runs
+       talkReset(); kneelSaid = false; kneelLook.want = 0; kneelLook.w = 0; kneelLook.x = 0; kneelLook.y = 0;
++      buddyHome();
+       /* v12.5: the accumulated LOOK is run state, the v8.1 law again — and
+          visible now that the mark draws it, so a replay would open on a
+          half-filled ring. e2c4 has cleared it since v12.3; this chapter,
+@@ -446,7 +450,7 @@
+       set noteStorm(v) {},
+       // the chapter's own
+       HIS, CENTRE, BUDDY, KNEEL1, KNEEL2, LIE1, CMD, FIG, LOG, GAP, PK, TB, RUN_HOME, FOREST, ROAD, DRIVE, DROP, roadLen,
+-      cmd, buddy, kneel1, kneel2, lie, runner, cmdFilm, file, riders, ghostAlpha, patch,
++      cmd, buddy, buddyLook, kneel1, kneel2, lie, runner, cmdFilm, file, riders, ghostAlpha, patch,
+       pocket, truck, tailPivot, forest, chem, roadAt, driveTo, rideCam, walkIn, fileHome,
+       setRoad: (k) => { roadK = k; }, setSky: (k) => { skyK = k; }, setJungle: (k) => { jungleK = k; mixBeds(); },
+       sayLine, seen, after, dayClock,
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+index 659cf3a..670601d 100644
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -2448,22 +2448,24 @@
+     sfx(7.0, 'hallsteps', 1.2);
+     sfx(10.0, 'chair', 1.0);
+     sfx(12.5, 'hallsteps', 1.1);
+-    tr(7.0, 15.5, (k, t2) => {
+-      camera.rotation.z = (Math.sin(t2 * 8.5) * 0.022 + Math.sin(t2 * 23.0) * 0.006) * k;
+-    }, rawK);
++    /* (v35.0) as strong as before and as quick, and never twice the same: it went from side to side like a clock, once every three quarters of a second */
++    const shake = (t) => Math.sin(t * 8.5 + 1.5 * Math.sin(t * 1.7) + 0.9 * Math.sin(t * 3.3 + 1.1)) * (0.021 + 0.008 * Math.sin(t * 2.3 + 0.6)) + Math.sin(t * 23.0 + 2.0 * Math.sin(t * 2.9)) * 0.006;
++    tr(7.0, 15.5, (k, t2) => { camera.rotation.z = shake(t2) * k; }, rawK);
+     sfx(15.3, 'boom', 0.6);
+ 
+     /* 16.5-23.0 his voice cuts through (6.53 s since v5.15). The first
+        half lands in the fear; at 19.5 EVERYTHING releases at once and the
+        second half lands in a bright, still, unchanged room.             */
+     sfx(16.5, 't5fearB');
+-    step(19.5, () => {
+-      duck('v5room', 1); duck('clock', 1);
+-      stage.setFogDensity(0.008);
+-      stage.duskFill.intensity = 0.15;
+-      stage.altLight.intensity = 0.9;
+-      camera.rotation.z = 0;
+-    });
++    /* (v35.0) a TRACK, half a second long: as a step it let go for one frame (the window flashed) and the drain and the shake above, which a film applies again on
++       every frame, wrote themselves back on the next, so the bright, still, unchanged room never came, nor its clock */
++    tr(19.5, 20.0, (k, t2) => {
++      duck('v5room', 0.05 + 0.95 * k); duck('clock', k);
++      stage.setFogDensity(0.05 - 0.042 * k);
++      stage.duskFill.intensity = 0.04 + 0.11 * k;
++      stage.altLight.intensity = 0.15 + 0.75 * k;
++      camera.rotation.z = shake(t2) * (1 - k);
++    }, smoothK);
+     pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
+ 
+     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index df484fb..79c4671 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -4383,15 +4383,17 @@
+     /* v9.6: a scene may hand one sleeper a different take. `at` is a hard cut
+        (a sleeping man changing posture has no blend to make), and the rate is
+        the man's own unless one is named. */
+-    function sleepTake(rig, name, rate) {
++    function sleepTake(rig, name, rate, ease) {      // (v35.0) `ease`: seconds he takes to stir into it, on a man the film is looking at
+       if (!rig || !rig.acts) return false;
+       const nx = rig.acts[name];
+       if (!nx) return false;
+       propOff(rig);
+-      for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
++      const was = ease ? Object.values(rig.acts).find(a => a !== nx && a.isRunning()) : null;
++      for (const k in rig.acts) if (rig.acts[k] !== nx && rig.acts[k] !== was) rig.acts[k].stop();
+       nx.reset();
+       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
+       nx.play();
++      if (was) nx.crossFadeFrom(was, ease, false);
+       rig.mixer.update(0.001);
+       propUp(rig);
+       return true;
+@@ -5580,11 +5582,12 @@
+     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
+     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
+        animation, and only change to the groaning or moving one when he starts
+-       speaking." The take changes on the same frame the line does — a hard
+-       cut, because a sleeping man shifting has no blend to make — so the
+-       groan is his ANSWER rather than a thing he was doing anyway.
++       speaking." The take changes on the same frame the line does, so the
++       groan is his ANSWER rather than a thing he was doing anyway. (v35.0)
++       He stirs into it, nine tenths of a second: as a hard cut his arm was
++       somewhere else in one picture, with the lens on him.
+        `restore()` puts him back on his own take when the scene ends. */
+-    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
++    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85, 0.9); });
+     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
+     sfx(8.8, 'blanket', 0.5);
+     tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
+diff --git a/src/chapters/e2/e2c3.js b/src/chapters/e2/e2c3.js
+index 71b4950..8c482be 100644
+--- a/src/chapters/e2/e2c3.js
++++ b/src/chapters/e2/e2c3.js
+@@ -603,6 +603,8 @@
+     function talkReset() { for (const r of [...talkers]) talkEnd(r); }
+     const _lookP = new THREE.Vector3(), _lookH = new THREE.Vector3();
+     const kneelLook = { x: 0, y: 0, w: 0, want: 0, saved: new THREE.Quaternion(), hasSaved: false };
++    const buddyLook = { x: 0, y: 0, w: 0, low: 0, saved: new THREE.Quaternion(), hasSaved: false };      // (v35.0) his head in ending C, set by the film: `w` how much of it, `low` how far under the eyes he looks, in metres (the leg)
++    function buddyHome() { buddyLook.w = buddyLook.low = buddyLook.x = buddyLook.y = 0; headUndo(buddy, buddyLook); buddyLook.hasSaved = false; buddy.group.rotation.y = BUDDY.ry; }
+     /* v11.4 fix (Chad: "spins his head when talking"): the look is laid on
+        AFTER the mixer, and three.js's PropertyMixer only writes a bone whose
+        interpolated value differs from the ORIGINAL it saved — so on a frame
+@@ -617,7 +619,7 @@
+       const head = rig.head; if (!head) return;
+       st.saved.copy(head.quaternion); st.hasSaved = true;
+       const w = st.w;
+-      camera.getWorldPosition(_lookP); head.getWorldPosition(_lookH);
++      camera.getWorldPosition(_lookP); head.getWorldPosition(_lookH); _lookP.y -= st.low || 0;
+       const dx = _lookP.x - _lookH.x, dz = _lookP.z - _lookH.z, flat = Math.hypot(dx, dz);
+       let dy = Math.atan2(dx, dz) - rig.group.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+       const YAW = 0.8, PIT = 0.34, EYE_UP = 0.11, DOWN_BIAS = 0.10;
+@@ -1147,10 +1149,12 @@
+     /* ---------------------------------------------------------- per frame */
+     function updateNotes(dt, t) {
+       headUndo(kneel1, kneelLook);   // v11.4: the clip's head back before the mixer writes (or does not)
++      headUndo(buddy, buddyLook);
+       for (const r of rigs) if (r.mixer && r.group.visible && (r.group.parent !== truck && r.group.parent !== pocket || pocket.visible)) r.mixer.update(dt);
+       /* v11.4: the kneeling man's head, laid on AFTER his mixer wrote the pose */
+       kneelLook.w += (kneelLook.want - kneelLook.w) * Math.min(1, dt * 2.2);
+       if (kneelLook.w > 0.002 || Math.abs(kneelLook.y) > 0.002 || Math.abs(kneelLook.x) > 0.002) headLook(kneel1, kneelLook, dt); else kneelLook.hasSaved = false;
++      if (buddyLook.w > 0.002) headLook(buddy, buddyLook, dt); else buddyLook.hasSaved = false;
+       if (farRun && getState() !== 'play') farEnd();   // v11.4: never a ghost frozen at half alpha behind a panel
+       if (pocket.visible) {
+         truck.rotation.z = Math.sin(t * 3.1) * 0.006 * roadK; truck.position.y = truckBaseY + Math.sin(t * 5.3) * 0.012 * roadK;
+@@ -1212,6 +1216,7 @@
+       fileHome(); for (const r of file) if (r.acts) r.play('Idle_3', 1, 0);
+       if (kit) kit.daylight(null, 0);
+       talkReset(); if (buddy.acts) buddy.play('Idle_3', 1, 0);   // v11.4: a scene's talking take ends with the scene
++      buddyHome();
+       if (farRun) farEnd();
+     }
+     function reset() {
+@@ -1225,6 +1230,7 @@
+       bushAt = 0; callAt = 0; bushSeed = 13; bushN = 0; callN = 0;   // v11.3: the bushes are stated in dayClock too
+       if (farRun) farEnd(); farAt = 0; farN = 0; farSeed = 29;          // v11.4: and the far runs
+       talkReset(); kneelSaid = false; kneelLook.want = 0; kneelLook.w = 0; kneelLook.x = 0; kneelLook.y = 0;
++      buddyHome();
+       /* v12.5: the accumulated LOOK is run state, the v8.1 law again — and
+          visible now that the mark draws it, so a replay would open on a
+          half-filled ring. e2c4 has cleared it since v12.3; this chapter,
+@@ -1280,7 +1286,7 @@
+       set noteStorm(v) {},
+       // the chapter's own
+       HIS, CENTRE, BUDDY, KNEEL1, KNEEL2, LIE1, CMD, FIG, LOG, GAP, PK, TB, RUN_HOME, FOREST, ROAD, DRIVE, DROP, roadLen,
+-      cmd, buddy, kneel1, kneel2, lie, runner, cmdFilm, file, riders, ghostAlpha, patch,
++      cmd, buddy, buddyLook, kneel1, kneel2, lie, runner, cmdFilm, file, riders, ghostAlpha, patch,
+       pocket, truck, tailPivot, forest, chem, roadAt, driveTo, rideCam, walkIn, fileHome,
+       setRoad: (k) => { roadK = k; }, setSky: (k) => { skyK = k; }, setJungle: (k) => { jungleK = k; mixBeds(); },
+       sayLine, seen, after, dayClock,
+@@ -1485,12 +1491,21 @@
+      scrape; "Feel what?"; the pressure lifts while he is talking,
+      unremarked; two beams facing out into the same dark. */
+   function scAsk(c, s, api) {
+-    const { step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK, stage, handsRoot, kit } = api;
++    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK, stage, handsRoot, kit } = api;
+     const P0 = P(s), BD = stage.BUDDY;
+     const Y_B = faceFrom(P0.x, P0.z, BD.x, BD.z);
+     step(0, () => { handsRoot.visible = false; if (kit && kit.hurt) { kit.hurt(null); kit.root(false); } });
+     yawTo(0, 1.2, s.yawRot, Y_B, smoothK);
+     pitchTo(0, 1.2, s.pitchX, -0.06, smoothK);
++    /* (v35.0) HE TURNS TO THE ONE WHO WHISPERS, as a man does, and it was his ear that answered: his head first, then the rest of him, most of the way round; when the
++       leg is spoken of he looks down at it, so his "Nothing there" has something to say it of; and at "Face the front. I face mine" he does. */
++    const BY = BD.ry, IN = Math.atan2(Math.sin(Y_B - BY), Math.cos(Y_B - BY)) * 0.8, look = stage.buddyLook;
++    tr(2.4, 3.6, k => { look.w = k; }, smoothK);
++    tr(2.7, 4.3, k => { stage.buddy.group.rotation.y = BY + IN * k; }, smoothK);
++    tr(7.3, 8.2, k => { look.low = 1.35 * k; }, smoothK);
++    tr(10.4, 11.4, k => { look.low = 1.35 * (1 - k); }, smoothK);
++    tr(15.4, 16.5, k => { look.w = 1 - k; }, smoothK);
++    tr(15.6, 17.4, k => { stage.buddy.group.rotation.y = BY + IN * (1 - k); }, smoothK);
+     sfx(1.4, 'n3C1');                            // "Eh. You feel that?"
+     sfx(3.8, 'b3C1');                            // "Feel what?" 2.43 s → 6.2
+     /* v11.4 (Chad: "that soldier should have a talking animation"): the

@@ -1,0 +1,78 @@
+diff --git a/masters/up/e2c1/parts/play_frame.js b/masters/up/e2c1/parts/play_frame.js
+--- a/masters/up/e2c1/parts/play_frame.js
++++ b/masters/up/e2c1/parts/play_frame.js
+@@ -428,6 +428,9 @@
+       for (const b of beds) solid(b.low.mattress);
+       for (const l of lockers) solid(l);
+       for (const t of tables) solid(t);        // v7.9: the centre table, clear of the gangway and the door
++      /* (v35.0, 25 Dec 2026, H-OWED: TWO BEDS THAT ALL BUT TOUCH ARE ONE THING. Between the walls of two of them stood one centimetre of open floor, two metres long: pressed along the beds' ends he could slip into it, walk between the two mattresses to the
++         strip behind them and find no way out but the same centimetre. Closed wherever two beds stand under ten centimetres apart: tools/exam/slits.js) */
++      { const B = beds.map(b => new THREE.Box3().setFromObject(b.low.mattress).expandByScalar(0.14)); for (const p of B) for (const q of B) { const g = q.min.z - p.max.z; if (g > 0 && g < 0.1 && Math.min(p.max.x, q.max.x) > Math.max(p.min.x, q.min.x)) out.push(new THREE.Box3(new THREE.Vector3(Math.max(p.min.x, q.min.x), 0, p.max.z - 0.01), new THREE.Vector3(Math.min(p.max.x, q.max.x), 1.4, q.min.z + 0.01))); } }
+       return out;
+     }
+ 
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -4761,6 +4761,9 @@
+       for (const b of beds) solid(b.low.mattress);
+       for (const l of lockers) solid(l);
+       for (const t of tables) solid(t);        // v7.9: the centre table, clear of the gangway and the door
++      /* (v35.0, 25 Dec 2026, H-OWED: TWO BEDS THAT ALL BUT TOUCH ARE ONE THING. Between the walls of two of them stood one centimetre of open floor, two metres long: pressed along the beds' ends he could slip into it, walk between the two mattresses to the
++         strip behind them and find no way out but the same centimetre. Closed wherever two beds stand under ten centimetres apart: tools/exam/slits.js) */
++      { const B = beds.map(b => new THREE.Box3().setFromObject(b.low.mattress).expandByScalar(0.14)); for (const p of B) for (const q of B) { const g = q.min.z - p.max.z; if (g > 0 && g < 0.1 && Math.min(p.max.x, q.max.x) > Math.max(p.min.x, q.min.x)) out.push(new THREE.Box3(new THREE.Vector3(Math.max(p.min.x, q.min.x), 0, p.max.z - 0.01), new THREE.Vector3(Math.min(p.max.x, q.max.x), 1.4, q.min.z + 0.01))); } }
+       return out;
+     }
+ 
+diff --git a/masters/up/ch5/parts/play.js b/masters/up/ch5/parts/play.js
+--- a/masters/up/ch5/parts/play.js
++++ b/masters/up/ch5/parts/play.js
+@@ -359,6 +359,8 @@
+       solid(ptTop); solid(shoeRack); box(doorLeaf);
+       box(tangProxy); box(maProxy);              // two people are solid
+       for (const c of chairs) solid(c);          // the whole chair, not the seat slab
++      /* (v35.0, 25 Dec 2026, H-OWED: 1.8 cm of open floor stood between Ma, where she stands, and the wall, 77 cm long: he could slip in behind it. Closed: tools/exam/slits.js) */
++      out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
+       return out;
+     }
+ 
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -1576,6 +1576,8 @@
+       solid(ptTop); solid(shoeRack); box(doorLeaf);
+       box(tangProxy); box(maProxy);              // two people are solid
+       for (const c of chairs) solid(c);          // the whole chair, not the seat slab
++      /* (v35.0, 25 Dec 2026, H-OWED: 1.8 cm of open floor stood between Ma, where she stands, and the wall, 77 cm long: he could slip in behind it. Closed: tools/exam/slits.js) */
++      out.push(new THREE.Box3(new THREE.Vector3(-3.02, 0, -1.12), new THREE.Vector3(-2.96, 1.4, -0.325)));
+       return out;
+     }
+ 
+diff --git a/masters/v27.0/parts/d_play.js b/masters/v27.0/parts/d_play.js
+--- a/masters/v27.0/parts/d_play.js
++++ b/masters/v27.0/parts/d_play.js
+@@ -59,7 +59,9 @@
+     function blockers() {
+       const out = [];
+       const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
+-      for (const s of solids) { solid(s); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
++      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
++         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
++      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
+       for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+       return out;
+     }
+diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
+--- a/src/chapters/e4/e4c4.js
++++ b/src/chapters/e4/e4c4.js
+@@ -8828,7 +8828,9 @@
+     function blockers() {
+       const out = [];
+       const solid = (o, pad = 0.14) => { o.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(o); bb.expandByScalar(pad); bb.min.y = 0; bb.max.y = Math.max(bb.max.y, 1.40); out.push(bb); };
+-      for (const s of solids) { solid(s); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
++      /* (v35.0, 25 Dec 2026, H-OWED: HE WAS SHUT IN AS PLAY BEGINS. Between Mala, who stands by the sofa's end, and the brass bowl on the floor the walls left two and a half centimetres: he had 2.3 square metres to walk in, and the photograph, Appa's place and the folder were on the other 23; of a hundred
++         who made for the folder seventy were there in half a minute, the middle one after 24 seconds of pressing on. The bowl is knee low: it stops him at its own edge now, not fourteen centimetres before it: 25.3 square metres, 90 of a hundred, 13 seconds: tools/exam/slits.js) */
++      for (const s of solids) { solid(s, s === bigBowlSolid ? 0 : 0.14); if (s === bigBowlSolid) { bigBowlBox = out[out.length - 1]; bigBowlBox0 = bigBowlBox.clone(); } }
+       for (const k in castBlock) out.push(castBlock[k]);            // (moved in place by castSolid: never replaced)
+       return out;
+     }

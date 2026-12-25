@@ -1,3 +1,21 @@
+diff --git a/docs/V35.0-E4C2.md b/docs/V35.0-E4C2.md
+index 8bed39e..044b0b0 100644
+--- a/docs/V35.0-E4C2.md
++++ b/docs/V35.0-E4C2.md
+@@ -45,3 +45,13 @@ The survey's 8.3, whole: the story in his shop; Pong's own words; his third answ
+ 
+ - [x] Filmed as it is, phone and desktop (machine 2, /workspace/base/e4c2; sheets in the scratchpad ag/h-base/e4c2) · [x] his picks listed · [x] read by me with the script: the opening, the examination, endings A and C; [ ] the call, the visit, the clearing, B and D full size before they are touched
+ - [x] Its inventory (docs/inventory/e4c2.json) · [ ] its fingerprint (tools/net) · [ ] this page read cold by somebody who has not seen the plan
++
++## 6. THE MOVEMENT (E5-MOVE, 25 Dec 2026)
++
++- **Everybody's weights go on a spring**: as each line began and ended the speaker's head was thrown 2 to 3 cm and his hands 5 or 6 (the weight of a take set off at its greatest pace). A turn gathers its pace and is never faster than 180 degrees a second.
++- **A look goes from one thing to the next**: Pong's head was thrown round by 11 to 42 degrees in one picture as he turned to speak to the lens; laid whole only on a cut or a seek.
++- **On a cut's own picture the heads are laid before the lens reads them**: after every cut to a face it stood a degree or two aside for one picture and sprang.
++- **She turns from the counter** (the opening) over a second and two thirds, her last of it with her first step: it was 170 degrees in nine tenths of a second and the rest in one picture. **Pong at the shutter** (endings B, C, D) takes the time a man takes.
++- **The looks**: from his altar round and down to the phone (the call), over his counter; to Pong and back to the master (the visit), each from where the last one ended; his eyes down at his own "Yes"; down to the piece and up again (ending D).
++- **His own steps** behind the two of them (ending D): at a stroll his eyes rode no step at all.
++- Left, and why: Lersi Chin's hands under the picture's edge as the bowl changes places (nobody sees it).
 diff --git a/masters/v25.0/assemble.py b/masters/v25.0/assemble.py
 index e411fd8..2e8573b 100644
 --- a/masters/v25.0/assemble.py

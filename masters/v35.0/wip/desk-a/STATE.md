@@ -168,3 +168,8 @@
 - 11:25 e4c3's checks asked again of GitHub on 9fb874ce (the tip's finale is not put together)
 - 11:45 e4c2 final numbers (lens 22 cm lower, 24 nearer, 24 aside; lower showed his hand holding nothing): out/E4C2-CAM.diff; checks asked of GitHub; exam films go4 -> judge-42 (seed 4219)
 - 12:05 e4c2: judge-42 home (seed 4219, 7 pairs, brief), coda hand 0.28 (motion check: 2.07 s without a breath); checks again 25073647 (e4c2) 25073700 (e4c3, its inventory red was npm's). NEXT: report both; then e4c1
+- 12:20 new addresses r200 to r212 at the machine (homes in slots170.txt: get2.sh reads it); indexes 14 to 19 of toolu_01Rw72xBPvVDH2odgyNGWCXJ.txt for up.py
+- 12:45 e4c3 and e4c2 REPORTED (4 ok each, judge-43, judge-42). NOW e4c1: parts in masters/up/e4c1/parts; LIFE41: the room 0 always, the road 1.0, the yard .5, C 1.6 from said, coda .3 with the focus gone at q1K1; the master a hand's breadth nearer each time he comes back
+- 13:10 e4c1: mine41.py (LIFE41, NEARER) = out/E4C1-CAM.diff; checks asked of GitHub; films next (endA endB endD, old and new)
+- 13:25 THE SECOND MACHINE 59cdb0b7 HAS ENDED (runtime_failed): /root/da is gone there. e4c1's films: by GitHub's stills (farm.py film) instead
+- 13:45 a NEW second machine stands (session fe51861a..., being laid out); GitHub crowded; two film asks of mine (25074612/25074618) of the same second may clash: read with care

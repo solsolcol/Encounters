@@ -1,2 +1,0 @@
-import json; W='/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/city/two/'
-s=open('/root/.claude/projects/-home-user-Encounters/<id>/tool-results/toolu_01PPyqnFF9pQRseq3SY1Z3fe.txt').read(); d=json.loads(s[s.index('{'):s.rindex('}')+1]); U=d['uploads']; open(W+'inup.txt','w').write('\n'.join(u['upload_url'] for u in U)+'\n'); base=U[0]['url'].rsplit('/',1)[0]; print(base); print(' '.join(u['url'].rsplit('/',1)[1].split('.')[0] for u in U))
