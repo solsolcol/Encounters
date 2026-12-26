@@ -10314,4 +10314,4 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - A test that wraps a material's hook puts the hook back at its end, or at the next moment it wraps the wrapper, and every "version" on the sheet is the last one.
 - A shader that does not compile is silent in a picture test that looks elsewhere: `renderer.info.programs` with `.diagnostics` is asked after every shader change (tools/face/hairset/look.js).
 - Three python jobs over a head's four hundred thousand texels do not fit beside two browsers: the machine killed one without a word. One at a time, and its last line is read.
-
+- Long smooth hair and short spikes do not take the same soft light: three in a hundred is right on her bob and grey clay on his locks; two is right on his and a flat slab on hers (`HR_LONG`).
