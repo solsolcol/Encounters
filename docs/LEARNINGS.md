@@ -10305,3 +10305,13 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - A NEW NAME IS SEARCHED IN THE ENGINE, THE FACES AND THE PARTS BEFORE IT IS WRITTEN: `aLw` was already the lips' weights (src/faces). Harmless there, and one step from R24.
 - THE NUMBERS PASSED AND THE JUDGE REFUSED IT: the first hair that met every measure lost four pairs of five to the hair it was meant to replace ("matt clay, a felt helmet, no strands"). A measure answers only what it asks: it asked how bright, never whether one can see a strand. The judge, who does not know which is new, comes before the build, and what loses is thrown away.
 - A level band laid by height across a forehead is a straight line, whatever the fringe does. A shade has the edge of what throws it, or it is not laid.
+
+**26 Dec 2026, the hair's second day (builds 254 and 255).**
+- THE SIMPLE ANSWER IS TRIED FIRST. "Why does it look plastic and reflective?" was answered with a night of better reflection: a band, a cap, a strength for every room, four judges, and each cut brought a new grey patch. Chad: "You could have just made it non reflective." It took ten minutes, beat every cut, and took ten thousand letters of shader away. When a thing is wrong because of X, the first try is without X.
+- A judge's "better of the two" is not "good": eight of nine pairs won, and the picture he was sent still had a grey smear along her hair line that one look at full size showed. A picture is looked at by me before it is called ready, whatever the judges said; and what he will see is shown to him early.
+- An iris is as dark as black hair. Any rule that finds hair by its darkness finds eyes too: leave the ball of an eye out by its own mark (`plEw`).
+- `tool ... | head -n 1` on a tool that WRITES a file kills it at its second line: the hairs' file went out empty. Its output goes to a file and is read from there.
+- A test that wraps a material's hook puts the hook back at its end, or at the next moment it wraps the wrapper, and every "version" on the sheet is the last one.
+- A shader that does not compile is silent in a picture test that looks elsewhere: `renderer.info.programs` with `.diagnostics` is asked after every shader change (tools/face/hairset/look.js).
+- Three python jobs over a head's four hundred thousand texels do not fit beside two browsers: the machine killed one without a word. One at a time, and its last line is read.
+
