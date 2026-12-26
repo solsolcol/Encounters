@@ -887,7 +887,7 @@
     const SIGN55 = { plan9: [0.0, 0.0, 0.58594, 0.27865], plan12: [0.0, 0.27995, 0.58594, 0.55859], hose: [0.58789, 0.0, 0.99805, 0.35156],
                      ext: [0.58789, 0.35286, 0.99805, 0.53516], dnd: [0.0, 0.5599, 0.17578, 0.8724], lift: [0.17969, 0.5599, 0.58984, 0.69661],
                      hotel: [0.17969, 0.70312, 0.99609, 0.89844],
-                     faces: [[0.06934, 0.90495, 0.19043, 0.98568], [0.31738, 0.90495, 0.43848, 0.98568], [0.56543, 0.90495, 0.68652, 0.98568], [0.81348, 0.90495, 0.93457, 0.98568]],
+                     faces: [[0.06934, 0.90495, 0.19043, 0.98308], [0.31738, 0.90495, 0.43848, 0.98308], [0.56543, 0.90495, 0.68652, 0.98308], [0.81348, 0.90495, 0.93457, 0.98308]],      // (their feet four points short of signs.py's boxes, 0.98568: the gilt plaques begin on that very line, and stood under each clock as a row of dashes, 26 Dec 2026)
                      plaques: [[0.04688, 0.98568, 0.21289, 0.9987], [0.29492, 0.98568, 0.46094, 0.9987], [0.54297, 0.98568, 0.70898, 0.9987], [0.79102, 0.98568, 0.95703, 0.9987]],
                      reception: [0.58984, 0.53776, 0.99805, 0.70052] };   // (signs.py's clock0..3, plaque0..3 as two lists)
     const mSigns = M({ color: 0x2a2a2a, roughness: 0.55, alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x0e0e0e });
@@ -2407,7 +2407,7 @@
             bar(mBrass, [X0 + 0.01, ky + 0.012, cz], [kx + 0.006, ky + 0.012, cz], 0.0016, 5); quadPart(mPost, [kx, ky - 0.078, cz + 0.02], [kx, ky - 0.078, cz - 0.02], [kx, ky + 0.012, cz - 0.02], [kx, ky + 0.012, cz + 0.02], [0.508, 0.63, 0.72, 0.995]); }
         } }
       for (let i = 0; i < 4; i++) { const cz = LOB.z - 6.0 + i * 1.2, fx = wx + 0.012;
-        quadPart(mSigns, [fx, 2.33, cz + 0.155], [fx, 2.33, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], SIGN55.faces[i]);
+        quadPart(mSigns, [fx, 2.34, cz + 0.155], [fx, 2.34, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], SIGN55.faces[i]);
         quadPart(mSigns, [fx, 2.24, cz + 0.17], [fx, 2.24, cz - 0.17], [fx, 2.28, cz - 0.17], [fx, 2.28, cz + 0.17], SIGN55.plaques[i]); }
       quadPart(mSigns, [wx + 0.006, 2.74, kz + 0.42], [wx + 0.006, 2.74, kz - 0.42], [wx + 0.006, 3.24, kz - 0.42], [wx + 0.006, 3.24, kz + 0.42], SIGN55.reception);
       for (let k = 0; k < 5; k++) { const pz = DESK.z0 + 0.55 + k * ((DESK.z1 - DESK.z0 - 1.1) / 4);
