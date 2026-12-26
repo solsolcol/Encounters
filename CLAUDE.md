@@ -1887,7 +1887,7 @@ never the chapter file. Each has a tracker, read first, and a plan whose section
 
 THE FINALE NOW: the night played as a horror drama (choices with a moth, quick moments, DON'T MOVE, ANSWER IT, glimpses); its people lit by the place they stand in, acted by a real performer's
 recorded face and body on every line, walking evenly, shot with an operator's hand; the bridge into Season 2 after the season's last card.
-   LIVE NOW: build 253, deploy `6b2ecf3c6ad73a5466da2ba2`, 896 files identical; snapshot /home/user/e55-w253; chapter sha1 c555dfc8addf; from 3a3d5ae8 (25 Dec 2026, 20:18 UTC). ZAVIER (252) AND CHERYL (253) WALK AS RECORDED PEOPLE; the wait after Start a fifth shorter; no dots along outlines. NOT DONE (his R268, R269: "actual work, improvements and code"): docs/V35.0-RESUME.md's list, then docs/V33.0-E5C5-BUILD.md section 13.
+   LIVE NOW: build 254, deploy `6b2f1241f29f6ca4afd479c1`, 896 files identical; chapter sha1 276a28c2d895; from 9ae52eb2 (26 Dec 2026, 01:04 UTC). THE HAIR (his R275 to R284): no straight shade, no skin-coloured tips, no wet streaks, no blue (seven blind pairs of eight, one tie); CHERYL'S TWO TROUSER LEGS CUT APART (R276); both people's turns recorded ones. NOT DONE (his R268, R269: "actual work, improvements and code"): docs/V35.0-RESUME.md's list, then docs/V33.0-E5C5-BUILD.md section 13.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
    HIS ASKS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there: tools/rec.py).
 
