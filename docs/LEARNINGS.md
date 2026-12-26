@@ -10315,3 +10315,12 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - A shader that does not compile is silent in a picture test that looks elsewhere: `renderer.info.programs` with `.diagnostics` is asked after every shader change (tools/face/hairset/look.js).
 - Three python jobs over a head's four hundred thousand texels do not fit beside two browsers: the machine killed one without a word. One at a time, and its last line is read.
 - Long smooth hair and short spikes do not take the same soft light: three in a hundred is right on her bob and grey clay on his locks; two is right on his and a flat slab on hers (`HR_LONG`).
+
+**26 Dec 2026, build 256 (what one careful look at full size found).**
+- WHAT A JUDGE NAMES IS WHAT IT LOOKS LIKE, NOT WHAT IT IS. "A flap of skin", "a twisted hand", "a hard fold at the wrist" were all one thing: hard edges in the shade traced over her arms. Before a body is touched, the light on it is taken apart (its uniforms put to nothing one at a time at one frozen moment).
+- A shade traced in one pose is that pose's: on whatever moves (arms, hands, legs) it is the mean of many and soft (skysoft.mjs). On whatever does not (a nostril, a shirt's fold) it stays as traced.
+- A soft field in coarse steps shows each step as an edge: x 31 levels stood as clouds on a forearm; twice as many and a grain under the step did not. Spread by nearness it leaks through cloth to what lies under: along the skin, from point to point, it does not.
+- A guess is tried where the fault is: the teeth "too dark" were made lighter and nothing changed; they were hidden, by the mouth's own lining. And a check that refuses (`teeth`, 0.66 of 0.6) held an old complaint of Chad's ("a white line"): the change was fitted to it, not it to the change.
+- A test that changes a number three pieces share changes it three times (a uniform object is one for the whole person); and "the further one" may be the driver: say who, by something only he has.
+- Two pictures of one second are not the same second if the list before them was another: compare like with like, or say it is not.
+- A cut that mends one edge may flatten another: the clocks lost their dashes and their round feet in one stroke. The mended thing is looked at again before it ships.
