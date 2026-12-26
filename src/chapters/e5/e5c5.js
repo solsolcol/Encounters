@@ -5697,7 +5697,8 @@
             bar(mBrass, [X0 + 0.01, ky + 0.012, cz], [kx + 0.006, ky + 0.012, cz], 0.0016, 5); quadPart(mPost, [kx, ky - 0.078, cz + 0.02], [kx, ky - 0.078, cz - 0.02], [kx, ky + 0.012, cz - 0.02], [kx, ky + 0.012, cz + 0.02], [0.508, 0.63, 0.72, 0.995]); }
         } }
       for (let i = 0; i < 4; i++) { const cz = LOB.z - 6.0 + i * 1.2, fx = wx + 0.012;
-        quadPart(mSigns, [fx, 2.34, cz + 0.155], [fx, 2.34, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], SIGN55.faces[i]);
+        { const F = SIGN55.faces[i], um = (F[0] + F[2]) / 2, uh = (F[2] - F[0]) / 2 * 0.40; quadPart(mSigns, [fx, 2.34, cz + 0.155], [fx, 2.34, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], F);
+          quadPart(mSigns, [fx, 2.3318, cz + 0.062], [fx, 2.3318, cz - 0.062], [fx, 2.34, cz - 0.062], [fx, 2.34, cz + 0.062], [um - uh, F[3], um + uh, 0.98521]); }      // (and the last of its round foot, no wider than the foot is)
         quadPart(mSigns, [fx, 2.24, cz + 0.17], [fx, 2.24, cz - 0.17], [fx, 2.28, cz - 0.17], [fx, 2.28, cz + 0.17], SIGN55.plaques[i]); }
       quadPart(mSigns, [wx + 0.006, 2.74, kz + 0.42], [wx + 0.006, 2.74, kz - 0.42], [wx + 0.006, 3.24, kz - 0.42], [wx + 0.006, 3.24, kz + 0.42], SIGN55.reception);
       for (let k = 0; k < 5; k++) { const pz = DESK.z0 + 0.55 + k * ((DESK.z1 - DESK.z0 - 1.1) / 4);
