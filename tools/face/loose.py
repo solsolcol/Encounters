@@ -41,13 +41,13 @@ def outside(p):      # how far a point stands out of the surface (+) or in it (-
 thr = np.quantile(tip, 0.90 if WHO == 'her' else 0.86); E = np.nonzero(tip > thr)[0]
 if WHO == 'her': E = E[(out[E][:, 1] / tip[E] < -0.35) & (X[E][:, 1] < EY + 1.5)]
 else: E = E[(X[E][:, 1] > EY + 2.2) | (np.abs(X[E][:, 0] - nose[0]) > 6.0)]
-want = {'her': 330, 'him': 300, 'clerk': 150}[WHO]; E = rng.permutation(E); used = []; kept = 0
+want = {'her': 520, 'him': 430, 'clerk': 210}[WHO]; E = rng.permutation(E); used = []; kept = 0
 for i in E:
     if kept >= want: break
-    if used and np.min(np.linalg.norm(np.array(used) - X[i], axis=1)) < (0.10 if WHO == 'her' else 0.13): continue
-    used.append(X[i]); ax = unit(out[i]); ax = unit(ax * 0.75 + F[i] * 0.55 + (np.array([0, -0.25, 0]) if WHO == 'her' else 0) + rng.normal(0, 0.16, 3)); LN = float(np.clip(rng.lognormal(np.log(0.62 if WHO == 'her' else 0.42), 0.5), 0.18, 1.7 if WHO == 'her' else 1.05)); m = 6; p = X[i] - unit(out[i]) * 0.30 - SN[i] * 0.05; pts = [p.copy()]; d = ax.copy(); bend = rng.normal(0, 0.10, 3)
+    if used and np.min(np.linalg.norm(np.array(used) - X[i], axis=1)) < (0.07 if WHO == 'her' else 0.10): continue
+    used.append(X[i]); ax = unit(out[i]); ax = unit(ax * 0.75 + F[i] * 0.55 + (np.array([0, -0.25, 0]) if WHO == 'her' else 0) + rng.normal(0, 0.16, 3)); LN = float(np.clip(rng.lognormal(np.log(0.80 if WHO == 'her' else 0.58), 0.5), 0.22, 2.1 if WHO == 'her' else 1.4)); m = 6; p = X[i] - unit(out[i]) * 0.30 - SN[i] * 0.05; pts = [p.copy()]; d = ax.copy(); bend = rng.normal(0, 0.10, 3)
     for k in range(m): d = unit(d + bend * 0.5 + (np.array([0, -0.05, 0]) if WHO == 'her' else np.array([0, -0.03, 0]))); p = p + d * (LN + 0.30) / m; pts.append(p.copy())
-    add(np.array(pts), unit(SN[i] * 0.7 + rng.normal(0, 0.25, 3)), rng.uniform(0.0048, 0.0088), lumOf(), 1); kept += 1
+    add(np.array(pts), unit(SN[i] * 0.7 + rng.normal(0, 0.25, 3)), rng.uniform(0.0070, 0.0130), lumOf(), 1); kept += 1
 print('ends:', kept)
 # (2) OVER THE HAIR: along the strands, a little off the surface
 def walk(i, LN, lift, free, kind):
@@ -59,9 +59,9 @@ def walk(i, LN, lift, free, kind):
     pts = np.array(pts); 
     if not free: pts[-1] = pts[-1] - nr[-1] * 0.05
     return pts, np.mean(nr, 0)
-want = {'her': 260, 'him': 90, 'clerk': 90}[WHO]; W_ = np.where(tip > thr, 0.0, 1.0) * (1.0 + 1.2 * ease((X[:, 1] - EY - 5) / 4)) * (0.4 + 0.6 * ease((nose[2] - 2 - X[:, 2]) / 4)); W_ /= W_.sum()
+want = {'her': 430, 'him': 190, 'clerk': 150}[WHO]; W_ = np.where(tip > thr, 0.0, 1.0) * (1.0 + 1.2 * ease((X[:, 1] - EY - 5) / 4)) * (0.4 + 0.6 * ease((nose[2] - 2 - X[:, 2]) / 4)); W_ /= W_.sum()
 for i in rng.choice(len(X), want, replace=False, p=W_):
-    free = rng.random() < 0.38; LN = float(np.clip(rng.lognormal(np.log(4.2 if WHO == 'her' else 2.0), 0.4), 1.2, 8.5 if WHO == 'her' else 3.8)); lift = float(np.clip(rng.lognormal(np.log(0.14 if not free else 0.32), 0.55), 0.05, 0.45 if not free else 0.95)); pts, nr = walk(i, LN, lift, free, 2); add(pts, nr, rng.uniform(0.0042, 0.0075), lumOf(), 2)
+    free = rng.random() < 0.38; LN = float(np.clip(rng.lognormal(np.log(4.2 if WHO == 'her' else 2.0), 0.4), 1.2, 8.5 if WHO == 'her' else 3.8)); lift = float(np.clip(rng.lognormal(np.log(0.18 if not free else 0.42), 0.55), 0.06, 0.55 if not free else 1.15)); pts, nr = walk(i, LN, lift, free, 2); add(pts, nr, rng.uniform(0.0060, 0.0110), lumOf(), 2)
 # (3) AT THE EDGE ON A FOREHEAD: from in the hair, out over the skin and nearly along the edge
 sk = (~hair) & (L > 95) & (warm > 0.25); st_ = cKDTree(Q[sk]); dS, _ = st_.query(X, workers=-1); R = np.nonzero((dS < 0.35) & (X[:, 2] > nose[2] - 13) & (X[:, 1] > EY + (0.5 if WHO == 'her' else 2.6)) & (SN[:, 2] > -0.2))[0]; want = {'her': 170, 'him': 0, 'clerk': 90}[WHO]; kept = 0
 for i in rng.permutation(R):
@@ -69,6 +69,6 @@ for i in rng.permutation(R):
     _, j = st_.query(X[i], k=30); o2 = Q[sk][j].mean(0) - X[i]; o2 = unit(o2 - SN[i] * (o2 @ SN[i])); f = F[i] if F[i] @ o2 >= -0.2 else -F[i]; d = unit(f * 0.85 + o2 * rng.uniform(0.20, 0.65)); LN = float(np.clip(rng.lognormal(np.log(0.9), 0.5), 0.35, 2.4)); m = 6; p = X[i] - o2 * 0.18; pts = [p - SN[i] * 0.03]; nr = [SN[i]]; bend = rng.normal(0, 0.05, 3)
     for k in range(m):
         d = unit(d + bend * 0.4); p = p + d * LN / m; o_, s_, n_ = outside(p); p = p - n_ * (o_ - 0.035); d = unit(d - n_ * (d @ n_)); pts.append(p.copy()); nr.append(n_)
-    add(np.array(pts), np.mean(nr, 0), rng.uniform(0.0030, 0.0052), lumOf() * 1.3, 3); kept += 1
+    add(np.array(pts), np.mean(nr, 0), rng.uniform(0.0042, 0.0072), lumOf() * 1.3, 3); kept += 1
 print('over the hair: %d; on the forehead: %d' % (sum(l['k'] == 2 for l in lines), kept)); al = np.array([np.linalg.norm(np.diff(np.array(l['p']), axis=0), axis=1).sum() for l in lines]); off = np.array([max(outside(np.array(p))[0] for p in l['p']) for l in lines]); print('all: %d hairs, %d points; long %.1f to %.1f cm (middle %.1f); off the surface at most: middle %.2f, nine in ten under %.2f, the furthest %.2f cm' % (len(lines), sum(len(l['p']) for l in lines), al.min(), al.max(), np.median(al), np.median(off), np.quantile(off, 0.9), off.max()))
 json.dump(dict(who=WHO, hairs=lines), open(OUT, 'w'))
