@@ -106,5 +106,11 @@
   "key": "p55sky",
   "file": "p55sky.glb",
   "note": "everybody's own soft shade: at each point of the six bodies how open the air over it is and which way (four small numbers a point, beside the shipped files, which stay byte for byte as they are), traced once by masters/v34.0/light/make.sh; laid on their geometry by b_worldz_people.js"
+ },
+ {
+  "group": "people",
+  "key": "p55hairs",
+  "file": "p55hairs.glb",
+  "note": "single loose hairs for the three heads (hers, his, the night clerk's), on each body's own bones: grown from their own hair by tools/face/loose.py and packed by loosepack.mjs; drawn as ribbons that face the lens (b_worldz_people.js LOOSE)"
  }
 ]

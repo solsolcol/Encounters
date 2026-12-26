@@ -445,13 +445,13 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
-      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
-      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
-      'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
-      'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
-      'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin',
-      'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi', 'w55handset', 'w55ltr914', 'w55ltr916',
-      'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
+      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'p55hairs',
+      'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
+      'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi',
+      'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit',
+      'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
+      'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55saucer', 'w55kopi', 'w55handset', 'w55ltr914',
+      'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env', 'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -9534,6 +9534,22 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
       const g = mesh.geometry, n = g.attributes.position.count; if (g.attributes.aSky) return;
       for (const k in PLSKY.by || {}) if (k.startsWith(key) && PLSKY.by[k].count === n) { g.setAttribute('aSky', PLSKY.by[k]); return; }
       const z = new Int8Array(n * 4); for (let i = 3; i < z.length; i += 4) z[i] = 31; g.setAttribute('aSky', new THREE.BufferAttribute(z, 4)); }
+    /* SINGLE LOOSE HAIRS (26 Dec 2026; a blind judge of build 254, of her hair: "a moulded shell: hard outline, no loose hairs, thick comb-like ends"; of his: "top spikes are rubbery clumps"). A head made whole is one closed lump of shape; what a real one has and it lacks is a few hundred single hairs that run on out of its locks, or leave its
+       surface by a millimetre and come back: grown from each head's own hair (tools/face/loose.py), one small file for the three (`p55hairs`), on their own bones, lit by the hair's own light (PLHAIR, as filmLightHook lays it on every piece of a person). A hair is a tenth of a millimetre and a dot of the picture three to ten times that: each is a ribbon turned across
+       the lens as it is drawn, never thinner than a dot and as much fainter instead (`vHa`), so it thins out with distance and never breaks into dots. It writes no depth and casts nothing; past six metres it is not drawn */
+    const LOOSE = { by: null, ready: !have('p55hairs'), far: 6 }, _lsv = new THREE.Vector4(), LSU = { vp: { value: new THREE.Vector2(390, 844) } };
+    if (!LOOSE.ready) parseOnce('p55hairs').then(({ scene: sc }) => { if (!alive) return; LOOSE.by = {}; sc.traverse(o => { const g = o.geometry; if (!g || !g.attributes._w) return; o.updateMatrix(); g.setAttribute('aLw', g.attributes._w); g.setAttribute('aLt', g.attributes._t); g.deleteAttribute('_w'); g.deleteAttribute('_t'); owned.push(g); LOOSE.by[o.name] = { g, m: o.matrix.clone() }; }); LOOSE.ready = true; }).catch(e => { LOOSE.ready = true; console.warn('p55hairs failed to load', e); });
+    const looseHook = function (sh) {
+      sh.uniforms.uLsV = LSU.vp;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aLw;\nattribute vec3 aLt;\nuniform vec2 uLsV;\nvarying vec2 vLs;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\n{ vec3 t9 = aLt;\n#ifdef USE_SKINNING\nt9 = (skinMatrix * vec4(t9, 0.0)).xyz;\n#endif\nvec4 n9 = projectionMatrix * (modelViewMatrix * vec4(transformed + normalize(t9) * 0.002, 1.0)); vec2 d9 = (n9.xy / n9.w - gl_Position.xy / gl_Position.w) * uLsV; float l9 = length(d9); d9 = l9 > 1e-5 ? d9 / l9 : vec2(0.0, 1.0);\n'
+          + 'float p9 = aLw.y * 0.000127 * projectionMatrix[1][1] * uLsV.y / gl_Position.w, w9 = max(p9, 0.62); vLs = vec2(clamp(p9 / w9, 0.0, 1.0) * aLw.z, aLw.w); gl_Position.xy += vec2(-d9.y, d9.x) * sign(aLw.x) * w9 / uLsV * gl_Position.w; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLs;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vLs.y; diffuseColor.a *= vLs.x;'); };
+    function looseOn(P) {
+      if (P.loose === undefined) { if (!LOOSE.ready || !P.lv[1] || !P.lv[1].length) return; const L = LOOSE.by && LOOSE.by[P.key]; if (!L) { P.loose = null; return; }
+        const body = P.lv[1].reduce((a, b) => b.geometry.attributes.position.count > a.geometry.attributes.position.count ? b : a), m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.0318, 0.0249, 0.0183), roughness: 0.8, metalness: 0, transparent: true, depthWrite: false }); m.name = 'loose hairs'; m.onBeforeCompile = looseHook; mats.push(m);
+        const q = new THREE.SkinnedMesh(L.g, m); q.bind(body.skeleton, L.m); q.name = P.key + ' loose hairs'; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.raycast = () => {}; q.userData.loose = true; q.onBeforeRender = (r) => { r.getCurrentViewport(_lsv); LSU.vp.value.set(Math.max(1, _lsv.z / 2), Math.max(1, _lsv.w / 2)); q.userData.drawn = true; }; P.model.add(q); P.loose = q; }
+      if (P.loose && P.head) { const e = P.head.matrixWorld.elements, d = Math.hypot(e[12] - _flP.x, e[13] - _flP.y, e[14] - _flP.z); P.loose.visible = d < LOOSE.far || !P.loose.userData.drawn; } }      // (drawn once wherever its person first stands, so its program is made under the curtain with theirs)
     /* EACH PLACE'S OWN REFLECTION (masters/v34.0/light: env.py draws the place all round from its middle with Blender's path tracer, every triangle the game has of it, each paint's own colour, its lamps as they burn; filter.py lays by what a surface of four roughnesses gives back of it). One small file for all of them, one
        table on the graphics chip (96 x 48 ways, 32 slices, 1.2 MB), read once a point by the hotel's polished things (rlHook) and by its people (plEnv). By day the lobby has its own */
     const EV = { by: {}, W: 96, H: 48 };
@@ -11692,7 +11708,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0, 0.80, 0.42) * 0.95, tB);
     /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
        the lens from the main person in sight, its key from beside the lens and above */
     function filmLightTick(cam) {
-      for (const P of people) if (P.ready && P.group && P.group.visible) filmLightHook(P);   // (a body landing later, her full one within 2.2 m, is hooked the frame it is first drawn)
+      for (const P of people) if (P.ready && P.group && P.group.visible) { looseOn(P); filmLightHook(P); }   // (a body landing later, her full one within 2.2 m, is hooked the frame it is first drawn)
       const now = performance.now() / 1000, dt = flLast ? Math.min(0.25, now - flLast) : 1; flLast = now;
       const L = flShot || FILMLIGHT[WORLD.lookName ? WORLD.lookName() : 'ROOM'] || FILMLIGHT.ROOM, e = 1 - Math.exp(-dt / 0.6);
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
