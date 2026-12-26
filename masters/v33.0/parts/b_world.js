@@ -1720,6 +1720,9 @@
       lathe(mPadded, [[0.0, 0], [0.19, 0], [0.19, 0.06], [0.0, 0.07]], X(te), 0.4, Z(0.85), 20);
       for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) rb(mWood, te + a * 0.13, 0.2, 0.85 + b * 0.13, 0.03, 0.4, 0.03, 0.006);
       sol(te - 0.2, 0.65, te + 0.2, 1.05, 0.5);
+      /* (26 Dec 2026, a judge of ending A at 44.5 s: "the stool's legs with no shade where they meet the floor") ITS OWN SHADE on the carpet: under the seat, a hand past it and gone; and a small dark foot to each leg */
+      { const mSt = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.55, depthWrite: false }), st = (x, z, w, k) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mSt); owned.push(q.geometry); q.position.set(X(x), 0.0062 + k * 0.0004, Z(z)); q.rotation.x = -Math.PI / 2; q.renderOrder = 1; q.name = name + "'s stool's shade"; G.add(q); };
+        st(te, 0.85, 0.62, 0); for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) st(te + a * 0.13, 0.85 + b * 0.13, 0.085, 1); }
       flush(G);
       { const mg = new THREE.Group(); mg.name = name + "'s mirror"; mg.position.set(X(te), 1.55, Z(0.02)); G.add(mg);
         const fw = 0.96, fh = 1.12, ft = 0.045;
