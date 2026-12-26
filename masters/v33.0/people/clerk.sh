@@ -49,3 +49,5 @@ node tools/retarget.mjs assets/p51marcus.glb assets/p55clerk.glb $D/rest.glb Sit
 node tools/handsrest.mjs assets/p55clerk.glb assets/p55clerk.glb "Desk_Stand=Idle_3;arms=Sit_Rest@2;hands=Idle_3@2;still=0.35;collar=1;top=1.017;edge=0.1947;slant=12.6;L=0.115,0.06,45,0;R=0.155,0.035,38,0" --armsfile $D/rest.glb --find
 # (and the white between his ring finger and his little one, the generator's own bare paper, never seen before his hands lay on the desk)
 node tools/handfleck.mjs assets/p55clerk.glb assets/p55clerk.glb
+# his yellow collar's own edge (26 Dec 2026: ragged strips of yellow on the blue shirt, a brown fringe, red in the fold against his neck; a judge: "the collar's tips torn"): each dot of paint near the yellow takes the colour most of its own sheet has. Then his face's check again
+${PY:-python3} tools/face/clothedge.py assets/p55clerk.glb assets/.tmp.p55clerk.glb; mv assets/.tmp.p55clerk.glb assets/p55clerk.glb; sh tools/face/facecheck assets/p55clerk.glb

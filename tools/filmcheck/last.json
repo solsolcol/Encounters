@@ -1,8 +1,8 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.fe285b6fdb.js",
- "sha1": "107e5dad0a00d6a18f9da7dad53d30162ec0e017",
- "at": "2026-12-26T05:10:10.375Z",
+ "asset": "e5c5.d464c46b3a.js",
+ "sha1": "24b46577f317f82ae174e14dd6a2505067cf316e",
+ "at": "2026-12-26T06:10:03.504Z",
  "films": {
   "open": {
    "secs": 113.6,
@@ -309,11 +309,11 @@
  },
  "looked": {
   "doors": 8747,
-  "walls": 75396,
+  "walls": 75384,
   "seats": 870,
-  "car": 18407,
-  "faces": 82188,
-  "stoop": 121747
+  "car": 18410,
+  "faces": 82193,
+  "stoop": 121812
  },
  "new": 0,
  "known": 0,

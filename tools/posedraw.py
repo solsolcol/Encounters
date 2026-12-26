@@ -6,7 +6,8 @@ rng=np.random.default_rng(1); ims=[]
 for fi,f in enumerate(F):
     d,_,v=f.partition(':'); vs=[float(x) for x in (v or '0').split(',')]; P=np.fromfile(d+'/pts.f32',np.float32).reshape(-1,3); U=np.fromfile(d+'/uv.f32',np.float32).reshape(-1,2); T=np.fromfile(d+'/tri.u32',np.uint32).reshape(-1,3); pr=json.load(open(d+'/prims.json'))
     a,b,c=P[T[:,0]],P[T[:,1]],P[T[:,2]]; n=np.cross(b-a,c-a); ar=np.linalg.norm(n,axis=1)/2; n/=np.maximum(1e-9,2*ar)[:,None]; vn=np.zeros_like(P); [np.add.at(vn,T[:,k],n*ar[:,None]) for k in range(3)]; vn/=np.maximum(1e-9,np.linalg.norm(vn,axis=1))[:,None]
-    cnt=np.ceil(ar*K*K*2.2+1).astype(int); ti=np.repeat(np.arange(len(T)),cnt); r=rng.random((len(ti),2)); s=np.sqrt(r[:,0]); w=np.stack([1-s,s*(1-r[:,1]),s*r[:,1]],1); g=lambda X: (X[T[ti]]*w[:,:,None]).sum(1); Q,N,uv=g(P),g(vn),g(U); N/=np.maximum(1e-9,np.linalg.norm(N,axis=1))[:,None]; C=np.zeros((len(ti),3),np.float32)
+    lo,hi=np.minimum(np.minimum(a[:,1],b[:,1]),c[:,1]),np.maximum(np.maximum(a[:,1],b[:,1]),c[:,1]); ar=np.where((hi>YL-1)&(lo<YH+1)&(np.abs(a[:,0])<WD),ar,0)      # (only what the picture holds: a whole body of 400,000 pieces at a face's size filled the machine)
+    cnt=np.where(ar>0,np.ceil(ar*K*K*2.2+1),0).astype(int); ti=np.repeat(np.arange(len(T)),cnt); r=rng.random((len(ti),2)); s=np.sqrt(r[:,0]); w=np.stack([1-s,s*(1-r[:,1]),s*r[:,1]],1); g=lambda X: (X[T[ti]]*w[:,:,None]).sum(1); Q,N,uv=g(P),g(vn),g(U); N/=np.maximum(1e-9,np.linalg.norm(N,axis=1))[:,None]; C=np.zeros((len(ti),3),np.float32)
     for p in pr:
         m=(ti>=p['from'])&(ti<p['to']); col=np.array(p['color'][:3][::-1],np.float32)*255
         if p['tex']:

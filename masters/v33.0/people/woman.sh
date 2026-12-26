@@ -13,6 +13,7 @@ node tools/mixtake.mjs $T/2.glb $T/3.glb Rest=Idle_Calm/Idle@0; node tools/mantu
 # her two trouser legs, made as one down to mid thigh (R276: "And you dont see the fucking problem with cheryl's walk?"), cut apart in both her bodies, a plain place of each one's own cloth on their inner sides
 node tools/legcut.mjs $T/5.glb $T/6.glb uv=0.29718,0.57436; node tools/legcut.mjs $A/p55cherylh.glb $T/h.glb uv=0.25985,0.48397; # her hair line and her parting (R275): the grey the generator mixed there made the skin's own colour, and the hair's shade on her forehead along the line itself. PY: a python with numpy, scipy and OpenCV
 for b in 6 h; do ${PY:-python3} tools/face/locktips.py $T/$b.glb $T/$b.p.glb --tips 0 --shade 0.32 --parting 9.3:2.65:0.06,9.5:3.0:0.13,9.7:3.2:0.16,10.0:3.38:0.16,10.3:3.45:0.15,10.7:3.56:0.14,11.1:3.5:0.13,11.6:3.42:0.11,12.1:3.39:0.09,12.6:3.36:0.05 --mouth 1.2:8.78,2.1:8.88,3.0:8.92,3.9:8.86,4.8:8.68; mv $T/$b.p.glb $T/$b.glb; done
+${PY:-python3} tools/face/lonemarks.py $T/h.glb $T/h.p.glb --mouth; mv $T/h.p.glb $T/h.glb      # (26 Dec 2026: the dark creases a finger's breadth past the ends of her lips, as his)
 cp $T/h.glb assets/.tmp.p55cherylh.glb; mv assets/.tmp.p55cherylh.glb assets/p55cherylh.glb
 cp $T/6.glb assets/.tmp.p55cheryl.glb; mv assets/.tmp.p55cheryl.glb assets/p55cheryl.glb; rm -r "$T"
 # then: the light on her traced again (sh tools/light/shade.sh e5c5 <a folder>), and c_yfilm.js PACE55 and GAIT55 set by what the walks printed

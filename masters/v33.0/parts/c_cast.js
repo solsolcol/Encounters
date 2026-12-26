@@ -126,7 +126,7 @@
       const w = new THREE.MeshStandardMaterial({ map: wt, roughness: 0.5, metalness: 0 }); w.envMapIntensity = m.envMapIntensity; w.onBeforeCompile = m.onBeforeCompile; w.customProgramCacheKey = m.customProgramCacheKey;
       mats.push(m, k, w);
       for (const [n, mt] of [['worn', m], ['wornshade', k], ['wornweb', w]]) { const s = S[n], bones = s ? s.skeleton.bones.map(b => P.bone[b.name]) : [null]; if (bones.some(b => !b)) { console.warn('w55worn: a bone of ' + n + ' is not on ' + P.key); return; }
-        const sky = s.geometry.attributes._sky; if (sky) { s.geometry.setAttribute('aSky', sky); s.geometry.deleteAttribute('_sky'); }
+        const sky = s.geometry.attributes._sky; if (sky) { const a = new Int8Array(sky.count * 4); for (let i = 0; i < a.length; i++) a[i] = Math.round(sky.getComponent(i >> 2, i & 3) * ((i & 3) === 3 ? 63 / 31 : 31 / 15)); s.geometry.setAttribute('aSky', new THREE.BufferAttribute(a, 4)); s.geometry.deleteAttribute('_sky'); }      // (the bag's own shade was written in the older, wider steps)
         const q = new THREE.SkinnedMesh(s.geometry, mt); q.name = n === 'worn' ? 'his backpack, worn' : n === 'wornweb' ? 'its webbing and buckles' : 'its shade on his coat'; q.castShadow = q.receiveShadow = false; q.frustumCulled = false; q.visible = false; P.model.add(q); Q.push(q); q.bind(new THREE.Skeleton(bones, s.skeleton.boneInverses), s.bindMatrix); }
       WORN55.q = Q; }))).catch(e => { console.warn('w55worn failed to load', e); if (ctx.loadFail) ctx.loadFail('w55worn', e); });
 
