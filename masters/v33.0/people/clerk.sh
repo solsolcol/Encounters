@@ -50,4 +50,6 @@ node tools/handsrest.mjs assets/p55clerk.glb assets/p55clerk.glb "Desk_Stand=Idl
 # (and the white between his ring finger and his little one, the generator's own bare paper, never seen before his hands lay on the desk)
 node tools/handfleck.mjs assets/p55clerk.glb assets/p55clerk.glb
 # his yellow collar's own edge (26 Dec 2026: ragged strips of yellow on the blue shirt, a brown fringe, red in the fold against his neck; a judge: "the collar's tips torn"): each dot of paint near the yellow takes the colour most of its own sheet has. Then his face's check again
-${PY:-python3} tools/face/clothedge.py assets/p55clerk.glb assets/.tmp.p55clerk.glb; mv assets/.tmp.p55clerk.glb assets/p55clerk.glb; sh tools/face/facecheck assets/p55clerk.glb
+${PY:-python3} tools/face/clothedge.py assets/p55clerk.glb assets/.tmp.p55clerk.glb; mv assets/.tmp.p55clerk.glb assets/p55clerk.glb
+# (26 Dec 2026: his sleeves' yellow bands with one even line and the seam they are sewn on by, and the pale frill at the foot of his open collar)
+${PY:-python3} tools/face/bandline.py assets/p55clerk.glb assets/.tmp.p55clerk.glb; mv assets/.tmp.p55clerk.glb assets/p55clerk.glb; sh tools/face/facecheck assets/p55clerk.glb

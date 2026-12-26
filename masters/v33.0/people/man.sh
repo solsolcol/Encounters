@@ -22,6 +22,6 @@ node tools/manwalk.mjs "$D/43_01.bvh" $T/2.glb $T/3.glb Walk_Hurry fps=60 own=2 
 # his turns where he stands, one for each angle the films ask of him (c_yfilm.js TURN55 holds the numbers the last line prints)
 node tools/manturn.mjs "$D/69_17.bvh" $T/3.glb $T/4.glb fps=60 Turn_132=132:2.1 Turn_157=157:2.3 Turn_123=123:2.0 Turn_70=70:1.3 Turn_88R=-88:1.45 Turn_29R=-28.6:0.9
 # his fringe (R275, R277, R278): every lock the colour of the rest of his hair to its own tip (their ends were painted as his forehead), and their shade on his skin with their own edge, in the paint of both his bodies. PY: a python with numpy, scipy and OpenCV
-for b in 4 h; do ${PY:-python3} tools/face/locktips.py $T/$b.glb $T/$b.p.glb; ${PY:-python3} tools/face/lonemarks.py $T/$b.p.glb $T/$b.glb --mouth; done
+for b in 4 h; do ${PY:-python3} tools/face/locktips.py $T/$b.glb $T/$b.p.glb; ${PY:-python3} tools/face/lonemarks.py $T/$b.p.glb $T/$b.glb --mouth; ${PY:-python3} tools/face/sidelocks.py $T/$b.glb $T/$b.p.glb; mv $T/$b.p.glb $T/$b.glb; done      # (and the two locks beside each ear, hair to their tips: 26 Dec 2026)
 for f in "4 p55zav" "h p55zavh" "w w55worn"; do set -- $f; cp $T/$1.glb assets/.tmp.$2.glb; mv assets/.tmp.$2.glb assets/$2.glb; done; rm -r "$T"
 # then: the light on him traced again (sh tools/light/shade.sh e5c5 <a folder>), the cuts (assemble.py does them), and c_yfilm.js PACE55 and GAIT55 set by what the walks printed

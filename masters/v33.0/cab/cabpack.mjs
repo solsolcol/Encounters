@@ -1,4 +1,5 @@
 /* v33.0 (R69) · THE TAXI'S CABIN, step 5: the game's file. cabpack.mjs <dir of cabpack.py> <dir of cab2 (base.png, nr.png)> <out .glb>
+   (Then, since 26 Dec 2026: node tools/cabblind.mjs <that file> <that file>: the roof's blind brought in front of its opening's ragged lip.)
    Four pieces: the cabin and the garland (their light in two attributes, _L0 and _L1, four lamps each, a square root of each lamp's share),
    the panes (their uv in metres), and a card carrying the windows' mask. What the shader needs besides rides in the scene's extras. */
 import fs from 'node:fs'; import path from 'node:path'; import sharp from 'sharp';
