@@ -10324,3 +10324,12 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - A test that changes a number three pieces share changes it three times (a uniform object is one for the whole person); and "the further one" may be the driver: say who, by something only he has.
 - Two pictures of one second are not the same second if the list before them was another: compare like with like, or say it is not.
 - A cut that mends one edge may flatten another: the clocks lost their dashes and their round feet in one stroke. The mended thing is looked at again before it ships.
+
+**26 Dec 2026, build 257 (one look over the whole finale).**
+- THE LAB'S OWN DRAWING HAS FAULTS NO PHONE HAS: SwiftShader sets corners on sixteenths of a point, a real card on two hundred and fifty-sixths. A thin dotted line, a black dot where two skins meet, a mirror's window cut in triangles is asked again of `tools/lab/fine.sh` before a line of the game is touched. It also opens a page in a sixth of the time. (Three such faults had been chased as the game's.)
+- A CAUSE IS SAID ONLY WHEN IT IS PROVED. Three times this night a cause was named to Chad or to myself and was not it (lighter walls in the mirror, new teeth, gaps in the car's shell). Each took one small test to refute, and that test comes first.
+- What stands through a wall was baked in the open air: its light is the sky's. Anything seen through a slit is asked what light it was given (`above.py`'s question: how much sky has a thing that faces up under a roof).
+- An edge that is torn in the paint is often torn in the shape: draw both, unrolled, one under the other, and lay the line on the shape's own step. A straight patch laid by its corners looks stuck on; hair is thinned out to its edge.
+- A tool that fails and is followed by a copy ships the last good file's mistake: the copy hangs on the tool's own success (`if tool; then cp`), never on the next line.
+- A glow that faces the lens under a ceiling is cut by it the flatter one looks: its depth is read nearer by a share of the way (a seventh), not by a fixed hand.
+- Blue laid beside yellow in a webp comes back with a grey and a black dot (colour is kept at half the fineness): a dark seam between them, and sharp's `smartSubsample`.
