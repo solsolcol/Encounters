@@ -1,0 +1,22 @@
+{
+ "id": "28175008-HOTELX",
+ "by": "HOTEL-X",
+ "commit": "efb8e81b445b0c9e837cc27fbc962c2bbd72e161",
+ "rank": 2,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "g3 net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 400 > $FARM_OUT/net.txt 2>&1; R=$?; cat $FARM_OUT/net.txt; exit $R",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "g3 net others",
+   "run": "node tools/net/net.mjs check ch3 e4c2 e5c1 --words 60 > $FARM_OUT/net.txt 2>&1; R=$?; cat $FARM_OUT/net.txt; exit $R",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28175008-HOTELX.patch"
+}
