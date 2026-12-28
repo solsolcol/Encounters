@@ -1,0 +1,16 @@
+{
+ "id": "28175541-HOTELZ",
+ "by": "HOTEL-Z",
+ "commit": "fde49f6583110014be473f5b9273dfa19157260d",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "tip others",
+   "run": "node tools/net/net.mjs check ch3 e4c2 --words 60 > $FARM_OUT/net.txt 2>&1; R=$?; cat $FARM_OUT/net.txt; exit $R",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
