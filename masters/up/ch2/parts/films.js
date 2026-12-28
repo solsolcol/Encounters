@@ -94,6 +94,7 @@
 
     // 22–25  "...Ma?" — and nothing answers
     sfx(21.6, 'v2wake2', 0.95);
+    api.lens(14.4, 24.6, api.CAM_FOV, 65, smoothK); api.lens(24.9, 27.4, 65, api.CAM_FOV, smoothK);   // (v35.0, R244) THE ROOM COMES NEARER while he lies still: seven degrees in ten seconds, which nobody sees happen; its own size again as he looks away
     tr(22.0, 25.0, () => {}, rawK);               // a held beat with nothing in it
 
     // 25–29  something moves in the gap. It is not seen. It is heard.

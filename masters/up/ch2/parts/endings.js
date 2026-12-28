@@ -152,6 +152,7 @@
     step(10.6, () => { stage.mumPlay('idle', 1, 0.5); });   // settled, breathing
     // "What is it? Go back to sleep." — said to his face, five seconds of it
     sfx(10.6, 'v2ma', 0.95);
+    api.lens(10.8, 15.4, api.CAM_FOV, 61, smoothK); api.lens(17.2, 20.8, 61, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to her while she says it; the room again as the door goes to
     /* v4.8 nodded her head procedurally; v5.02 gives her the real talking
        take, which moves her shoulders and hands too. mumTalk stays set so
        that a session where the clips never downloaded still gets the nod. */

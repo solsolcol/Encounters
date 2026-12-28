@@ -207,6 +207,7 @@
 
     // 3–8 the shout, thrown at the whole flat
     sfx(2.6, 'v4taunt');
+    api.lens(5.6, 13.2, api.CAM_FOV, 60, smoothK); api.lens(13.6, 15.0, 60, api.CAM_FOV, smoothK);   // (v35.0, R244) the long nothing before it answers: the dark comes nearer, and is thrown off as he whips round
     tr(2.6, 3.4, k => { camera.rotation.z = 0.02 * Math.sin(k * Math.PI); }, rawK);
 
     // 8–11 the answer is silence: everything ducks to nothing at once
@@ -390,6 +391,7 @@
 
     // 39.2–43.3 lock the door. Leave the light on. I'm coming home. (4.05 s)
     sfx(39.2, 'v4ma3', 1);
+    api.lens(35.0, 42.6, api.CAM_FOV, 58, smoothK); api.lens(43.3, 44.6, 58, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer to the lit window while she promises, until there is nothing else in it
     tr(39.2, 43.2, () => {}, rawK);
 
     // 43.3–49.5 hang up; the exhale; the lamp comes up a shade warmer

@@ -108,6 +108,7 @@
     step(5.0, () => { if (bd().acts) bd().play('Idle_3', 1, 0.3); });
     sfx(6.5, 'n3C2');                            // "...my leg. Something pressed on it." 2.51 s → 9.0
     sfx(9.4, 'b3C2');                            // "Nothing there. Maybe root. Or you fell asleep sitting." 4.36 s → 13.8
+    api.lens(6.6, 13.6, api.CAM_FOV, 60, smoothK); api.lens(15.0, 18.6, 60, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to a friend who is not sure, and the night let back in as the lens leaves them
     step(9.4, () => { if (bd().acts) bd().play(TK, 1, 0.25); });
     step(13.7, () => { if (bd().acts) bd().play('Idle_3', 1, 0.3); });
     step(10.5, () => { if (kit) kit.presence(0); });

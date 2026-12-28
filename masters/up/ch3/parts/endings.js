@@ -73,6 +73,7 @@
        whose eyes the distance keeps him from seeing — and the shot just
        HOLDS, with one slow push-in, which is the scene. */
     camTo(8.4, 12.6, WATCH, { x: WATCH.x, y: EYE, z: WATCH.z - 0.55 }, smoothK);
+    api.lens(8.2, 12.6, api.CAM_FOV, 50, smoothK); api.lens(12.8, 16.4, 50, api.CAM_FOV, smoothK);   // (v35.0, R244) and with it the tent goes away round the one man who is looking: slowly nearer by the lens, and let go as his head goes back
     tr(8.4, 12.6, k => { camera.rotation.z = 0.014 * Math.sin(k * Math.PI); }, rawK);
     sfx(8.8, 'trancehum', 0.6);
     sfx(9.6, 'v3seen');       // "He looked at me. Out of all of them... he looked at me."
@@ -420,11 +421,14 @@
 
     // and he does look, because she told him to — and the hands she told
     // him to watch are mid-gesture when he does (v5.07)
-    step(8.7, () => { stage.medPlay('magic'); });
-    step(12.2, () => { stage.medPlay('idle3'); });
-    yawTo(9.1, 10.5, TO_AUNT, TO_MED, smoothK);
-    pitchTo(9.1, 10.5, -0.05, -0.03, smoothK);
-    yawTo(10.5, 11.9, TO_MED, TO_AUNT, smoothK);
+    /* (v35.0, R244) AND HE GOES ON LOOKING: it was there and back in 2.8 s, too quick to see anything (a stranger, 25 Dec 2026). He looks as she says it, the hands come nearer by the lens, he asks his question without taking his eyes off them, and turns to her for the answer */
+    step(9.2, () => { stage.medPlay('magic'); });
+    step(17.6, () => { stage.medPlay('idle3'); });
+    yawTo(10.2, 11.7, TO_AUNT, TO_MED, smoothK);
+    pitchTo(10.2, 11.7, -0.05, -0.06, smoothK);
+    api.lens(11.0, 14.8, api.CAM_FOV, 36, smoothK); api.lens(15.6, 17.2, 36, api.CAM_FOV, smoothK);
+    yawTo(15.7, 17.2, TO_MED, TO_AUNT, smoothK);
+    pitchTo(15.7, 17.2, -0.06, -0.05, smoothK);
     sfx(9.8, 'drum', 0.45);
 
     sfx(13.9, 'v3ask');    // "Is it real, auntie?"
@@ -434,10 +438,13 @@
 
     /* 22.6  and then she stops folding. Half a second, and the whole scene
        changes register without a single sound effect in it. */
-    step(23.3, () => { stage.auntie.rotation.y = TO_AUNT + 0.62; });
+    /* (v35.0) a TRACK, and a little of it: as a step it threw her round for one picture (thirty-five degrees), and her turn to him above, which a film lays
+       again on every picture, had her back on the next. She stirs, and stays with him: it is him she warns */
+    tr(23.3, 24.3, k => { stage.auntie.rotation.y = TO_AUNT + 0.2 * k; }, smoothK);
     sfx(23.4, 'trancehum', 0.45);
     tr(23.3, 23.8, () => {}, rawK);
     sfx(23.8, 'v3aunt4');  // "Listen to me, boy. Do not sit in the back row tonight."
+    api.lens(17.8, 23.2, api.CAM_FOV, 63, smoothK); api.lens(25.1, 27.3, 63, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to her as she stops folding, and let go as he looks round to the back row
 
     /* 24.4-26.6  the camera turns, slowly, all the way round to the back of
        the tent — away from the ritual, which is where it has been pointing

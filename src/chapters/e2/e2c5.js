@@ -1757,6 +1757,7 @@
     sfx(18.50, 'e5A3'); encTalk(stage, step, 18.50, 8.75, stage.ENC_TALK[0]); // → 27.25
     // and wider again for the attachment line, so the camp is around it
     camTo(27.0, 37.6, shot(P0, E, IN), shot(P0, E, WIDE, 1.66), smoothK);
+    api.lens(12.4, 27.0, api.CAM_FOV, 61, smoothK); api.lens(27.0, 37.0, 61, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer by the lens alone while he tells it: the boy looks at the man and not at the rank; and back as the shot itself widens
     sfx(27.90, 'e5A4'); encTalk(stage, step, 27.90, 9.40, stage.ENC_TALK[1]); // → 37.30  · the teaching
     /* v14.1: THE CLOSING THEME IS 44 SECONDS LONG AND IT WAS CUED 0.2 s
        BEFORE THE FADE. Every cue a scene fires joins `cineVoices`, and
@@ -1796,6 +1797,7 @@
     sfx(5.20, 'e5B2'); encTalk(stage, step, 5.20, 12.36, stage.ENC_TALK[1]);  // → 17.56
     sfx(18.20, 'e5B3'); encTalk(stage, step, 18.20, 7.71, stage.ENC_TALK[0]); // → 25.91
     camTo(25.8, 32.6, shot(P0, E, IN), shot(P0, E, WIDE, 1.66), smoothK);
+    api.lens(5.2, 25.6, api.CAM_FOV, 61, smoothK); api.lens(25.8, 32.2, 61, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer by the lens alone while he tells it: the boy looks at the man and not at the rank; and back as the shot itself widens
     sfx(24.00, 'e5theme', 1.0);                                 // the close, under his last answer
     sfx(26.60, 'e5B4'); encTalk(stage, step, 26.60, 4.52, stage.ENC_TALK[1]); // → 31.12  · quiet, first time in years
     encGo(stage, api, 31.9, P0.x, RY, 8.6, 7.5);
@@ -1822,6 +1824,7 @@
     sfx(0.55, 'n5askC');                                        // 1.96 → 2.51
     // a beat of nothing: he does not answer that straight away
     camTo(2.6, 12.4, P0, shot(P0, E, 1.75), smoothK);
+    api.lens(3.6, 11.4, api.CAM_FOV, 66, smoothK); api.lens(11.5, 12.7, 66, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer by the lens alone while he tells it: the boy looks at the man and not at the rank; and back as the shot itself widens
     sfx(3.60, 'e5C'); encTalk(stage, step, 3.60, 8.12, stage.ENC_TALK[0]);    // → 11.72
     /* v14.1: and THIS scene had no `e5theme` at all — a player who picks the
        worst option was the one player who reached the end of the episode
@@ -1852,6 +1855,7 @@
     camTo(3.10, 14.2, P0, shot(P0, E, IN), smoothK);
     sfx(14.30, 'e5D2'); encTalk(stage, step, 14.30, 4.52, stage.ENC_TALK[0]); // → 18.82
     camTo(19.0, 27.4, shot(P0, E, IN), shot(P0, E, WIDE, 1.66), smoothK);
+    api.lens(4.0, 18.8, api.CAM_FOV, 61, smoothK); api.lens(19.0, 27.0, 61, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer by the lens alone while he tells it: the boy looks at the man and not at the rank; and back as the shot itself widens
     sfx(18.00, 'e5theme', 1.0);                                 // the close, under his last answer
     sfx(19.50, 'e5D3'); encTalk(stage, step, 19.50, 7.00, stage.ENC_TALK[1]); // → 26.50
     encGo(stage, api, 27.2, P0.x, RY, 8.6, 7.5);
@@ -1863,9 +1867,20 @@
     c.endFade = 1;
   }
 
+  /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E2C5.md part 2, its "Strength of the hand"). The engine's
+     hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. A steady hand on a parade ground, less while the encik talks, none once the lens leaves the boy and rises. */
+  const LIFE = {
+    intro: { hand: 0.5, breath: 0.4, float: 1, soft: 1, look: 'film', focus: [[0, null], [21.6, { on: [7.0, 1.62, 4.2], k: 0.55 }], [29.2, null]] },      // the camp sharp until he sees who is standing by the stores
+    endA: { hand: 0.35, float: 1, soft: 1, focus: [[0, null], [9.5, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: 'film', at: [[44.4, { hand: 0, float: 0, focus: null, place: 0 }]] },
+    endB: { hand: 0.35, float: 1, soft: 1, focus: [[0, null], [10.5, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: 'film', at: [[32.5, { hand: 0, float: 0, focus: null, place: 0 }]] },
+    endC: { hand: 0.35, float: 1, soft: 1, focus: [[0, null], [8.0, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: 'film', at: [[12.7, { hand: 0, float: 0, focus: null, place: 0 }]] },
+    endD: { hand: 0.35, float: 1, soft: 1, focus: [[0, null], [9.0, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: 'film', at: [[27.3, { hand: 0, float: 0, focus: null, place: 0 }]] }
+  };
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c5 = Object.assign(DATA, {
     build,
     intro,
+    filmLife: LIFE,
     scenes: [scStory, scLetGo, scStress, scWhy]
   });
 })();

@@ -134,22 +134,24 @@
     sfx(7.0, 'hallsteps', 1.2);
     sfx(10.0, 'chair', 1.0);
     sfx(12.5, 'hallsteps', 1.1);
-    tr(7.0, 15.5, (k, t2) => {
-      camera.rotation.z = (Math.sin(t2 * 8.5) * 0.022 + Math.sin(t2 * 23.0) * 0.006) * k;
-    }, rawK);
+    /* (v35.0) as strong as before and as quick, and never twice the same: it went from side to side like a clock, once every three quarters of a second */
+    const shake = (t) => Math.sin(t * 8.5 + 1.5 * Math.sin(t * 1.7) + 0.9 * Math.sin(t * 3.3 + 1.1)) * (0.021 + 0.008 * Math.sin(t * 2.3 + 0.6)) + Math.sin(t * 23.0 + 2.0 * Math.sin(t * 2.9)) * 0.006;
+    tr(7.0, 15.5, (k, t2) => { camera.rotation.z = shake(t2) * k; }, rawK);
     sfx(15.3, 'boom', 0.6);
 
     /* 16.5-23.0 his voice cuts through (6.53 s since v5.15). The first
        half lands in the fear; at 19.5 EVERYTHING releases at once and the
        second half lands in a bright, still, unchanged room.             */
     sfx(16.5, 't5fearB');
-    step(19.5, () => {
-      duck('v5room', 1); duck('clock', 1);
-      stage.setFogDensity(0.008);
-      stage.duskFill.intensity = 0.15;
-      stage.altLight.intensity = 0.9;
-      camera.rotation.z = 0;
-    });
+    /* (v35.0) a TRACK, half a second long: as a step it let go for one frame (the window flashed) and the drain and the shake above, which a film applies again on
+       every frame, wrote themselves back on the next, so the bright, still, unchanged room never came, nor its clock */
+    tr(19.5, 20.0, (k, t2) => {
+      duck('v5room', 0.05 + 0.95 * k); duck('clock', k);
+      stage.setFogDensity(0.05 - 0.042 * k);
+      stage.duskFill.intensity = 0.04 + 0.11 * k;
+      stage.altLight.intensity = 0.15 + 0.75 * k;
+      camera.rotation.z = shake(t2) * (1 - k);
+    }, smoothK);
     pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
 
     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue

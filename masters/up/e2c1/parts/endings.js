@@ -147,15 +147,17 @@
     yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
     pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
+    api.lens(2.6, 8.4, api.CAM_FOV, 62, smoothK); api.lens(10.0, 12.2, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to the sleeper, whispering
     sfx(5.6, 'blanket', 0.7);
     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
        animation, and only change to the groaning or moving one when he starts
-       speaking." The take changes on the same frame the line does — a hard
-       cut, because a sleeping man shifting has no blend to make — so the
-       groan is his ANSWER rather than a thing he was doing anyway.
+       speaking." The take changes on the same frame the line does, so the
+       groan is his ANSWER rather than a thing he was doing anyway. (v35.0)
+       He stirs into it, nine tenths of a second: as a hard cut his arm was
+       somewhere else in one picture, with the lens on him.
        `restore()` puts him back on his own take when the scene ends. */
-    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
+    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85, 0.9); });
     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
     sfx(8.8, 'blanket', 0.5);
     tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);

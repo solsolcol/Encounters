@@ -50,15 +50,17 @@
     /* v9.6: a scene may hand one sleeper a different take. `at` is a hard cut
        (a sleeping man changing posture has no blend to make), and the rate is
        the man's own unless one is named. */
-    function sleepTake(rig, name, rate) {
+    function sleepTake(rig, name, rate, ease) {      // (v35.0) `ease`: seconds he takes to stir into it, on a man the film is looking at
       if (!rig || !rig.acts) return false;
       const nx = rig.acts[name];
       if (!nx) return false;
       propOff(rig);
-      for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
+      const was = ease ? Object.values(rig.acts).find(a => a !== nx && a.isRunning()) : null;
+      for (const k in rig.acts) if (rig.acts[k] !== nx && rig.acts[k] !== was) rig.acts[k].stop();
       nx.reset();
       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
       nx.play();
+      if (was) nx.crossFadeFrom(was, ease, false);
       rig.mixer.update(0.001);
       propUp(rig);
       return true;

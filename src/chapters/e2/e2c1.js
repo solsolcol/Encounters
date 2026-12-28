@@ -4383,15 +4383,17 @@
     /* v9.6: a scene may hand one sleeper a different take. `at` is a hard cut
        (a sleeping man changing posture has no blend to make), and the rate is
        the man's own unless one is named. */
-    function sleepTake(rig, name, rate) {
+    function sleepTake(rig, name, rate, ease) {      // (v35.0) `ease`: seconds he takes to stir into it, on a man the film is looking at
       if (!rig || !rig.acts) return false;
       const nx = rig.acts[name];
       if (!nx) return false;
       propOff(rig);
-      for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
+      const was = ease ? Object.values(rig.acts).find(a => a !== nx && a.isRunning()) : null;
+      for (const k in rig.acts) if (rig.acts[k] !== nx && rig.acts[k] !== was) rig.acts[k].stop();
       nx.reset();
       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
       nx.play();
+      if (was) nx.crossFadeFrom(was, ease, false);
       rig.mixer.update(0.001);
       propUp(rig);
       return true;
@@ -5579,15 +5581,17 @@
     yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
     pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
+    api.lens(2.6, 8.4, api.CAM_FOV, 62, smoothK); api.lens(10.0, 12.2, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to the sleeper, whispering
     sfx(5.6, 'blanket', 0.7);
     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
        animation, and only change to the groaning or moving one when he starts
-       speaking." The take changes on the same frame the line does — a hard
-       cut, because a sleeping man shifting has no blend to make — so the
-       groan is his ANSWER rather than a thing he was doing anyway.
+       speaking." The take changes on the same frame the line does, so the
+       groan is his ANSWER rather than a thing he was doing anyway. (v35.0)
+       He stirs into it, nine tenths of a second: as a hard cut his arm was
+       somewhere else in one picture, with the lens on him.
        `restore()` puts him back on his own take when the scene ends. */
-    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
+    step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85, 0.9); });
     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
     sfx(8.8, 'blanket', 0.5);
     tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
@@ -5623,9 +5627,20 @@
     c.endFade = 1;
   }
 
+  /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E2C1.md part 2, its "Strength of the hand"). The engine's
+     hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. EYES FRONT: the sea moves the lens, the parade square does not let it move at all; at night nobody gives an order and it is his own, loose, breathing. Ending D is his black. */
+  const LIFE = {
+    intro: { hand: 0.5, breath: 0.5, soft: 1, look: 'film', at: [[20.8, { hand: 0.15, breath: 0, walk: 1 }], [28.2, { hand: 0, breath: 0, soft: 0 }], [37.0, { hand: 0.15, breath: 0, walk: 1 }], [71.4, { hand: 0, breath: 0.8 }]] },
+    endA: { hand: 0.9, breath: 0.8, walk: 1, soft: 1, look: { name: 'night', k: 0.4 }, at: [[18.4, { hand: 1.7 }], [20.9, { hand: 0.5 }]] },
+    endB: { hand: 0.15, breath: 0.8, soft: 1, look: { name: 'night', k: 0.4 } },
+    endC: { hand: 0.3, breath: 0.6, soft: 1, focus: true, place: 6, look: { name: 'night', k: 0.4 } },
+    endD: 0
+  };
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c1 = Object.assign(DATA, {
     build,
     intro,
+    filmLife: LIFE,
     scenes: [scOpen, scListen, scWhisper, scBlanket]
   });
 })();
