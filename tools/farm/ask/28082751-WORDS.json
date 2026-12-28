@@ -1,7 +1,7 @@
 {
- "id": "28080717-WORDS",
+ "id": "28082751-WORDS",
  "by": "WORDS",
- "commit": "28f54ba5c9683584428bacc829bfae200c5c8365",
+ "commit": "474f405f42cab4434fb1efb0f7b49520b570eae7",
  "rank": 1,
  "stay": 1,
  "jobs": [
@@ -150,5 +150,5 @@
    "want": "build browser"
   }
  ],
- "patch": "28080717-WORDS.patch"
+ "patch": "28082751-WORDS.patch"
 }
