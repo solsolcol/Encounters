@@ -1,0 +1,17 @@
+{
+ "id": "28152113-ROAD",
+ "by": "ROAD",
+ "commit": "169847cf53b2625c777fe0d8e0db3768f25ff2da",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net e5c3 e5c4",
+   "run": "node tools/net/net.mjs check e5c3 e5c4 --build dist --words 80 --jobs 3",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28152113-ROAD.patch"
+}
