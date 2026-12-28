@@ -1,0 +1,58 @@
+{
+ "id": "28172713-DIR",
+ "by": "DIR",
+ "commit": "20c42a6915be2bc179fcd238383224da5e0d4248",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "f2-phone-1-7",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=1-7 one=phone",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-phone-8-13",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=8-13 one=phone",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-phone-14-19",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=14-19 one=phone",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-phone-20-25",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=20-25 one=phone",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-desk-1-7",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=1-7 one=desk",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-desk-8-13",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=8-13 one=desk",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-desk-14-19",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=14-19 one=desk",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "f2-desk-20-25",
+   "run": "base64 -d farm-with/e5c4look.txt | gunzip > /tmp/c.js && cp /tmp/c.js $(ls dist/assets/e5c4.*.js | head -1) && ENC_DIST=dist bash tools/films/board.sh e5c4 fence shots=20-25 one=desk",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28172713-DIR.patch"
+}
