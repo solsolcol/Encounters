@@ -1,0 +1,15 @@
+{
+ "id": "28114953-LENS",
+ "by": "LENS",
+ "commit": "cd1cff67a935e1bbef953dc5897cd505938706b4",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the soft one in front, alone 2",
+   "run": "bash farm-with/fts.sh",
+   "mins": 10,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28114953-LENS.patch"
+}
