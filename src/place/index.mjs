@@ -47,7 +47,7 @@ const LAMPSOF = (c) => c.replace('getDirectionalLightInfo( directionalLight, dir
 /* (the even light from all round, that came through every wall, gives way to the place's own) */
 const EVEN = `
 #if defined( RE_IndirectDiffuse )
-  /* (and nothing he could see sinks into the dark: never less than a share of the even light that was there, for a person most of it: `floor`) */
+  /* (and nothing he could see sinks into the dark: never less than a share of the even light that was there, for a person most of it: looks.json, floor) */
   if ( plGw > 0.0 ) irradiance = mix( irradiance, max( irradiance * plGk.y + plLight( inverseTransformDirection( normal, viewMatrix ) ) * plGk.x * plPw * mix( 1.0, plWs, 0.8 ), irradiance * plFl * mix( 1.0, plWs, 0.5 ) ), plGw );
   irradiance *= mix( 1.0, plWs, 0.55 * ( 1.0 - plGw ) );
 #ifdef STANDARD
