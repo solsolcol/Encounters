@@ -1,0 +1,15 @@
+{
+ "id": "28103246-BODY",
+ "by": "BODY",
+ "commit": "e39cac10a88cd406954ed420e39a6325ffc6a97f",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "base64 -d farm-with/c6.b64 | tar xz -C /root/body/x && echo laid",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28103246-BODY.patch"
+}
