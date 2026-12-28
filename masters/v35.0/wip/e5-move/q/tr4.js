@@ -1,0 +1,4 @@
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], D = 180 / Math.PI, d = new THREE.Vector3(), e = new THREE.Vector3(); const Q = { endC: [[2.8, 5.2, 0.1], [7.8, 10.6, 0.1]], open: [[22, 24.4, 0.1]] };
+for (const n in Q) { const [X, T] = FM_(n); const tr = (t) => { X.frame(t); camera.updateMatrixWorld(true); camera.getWorldDirection(d); camera.getWorldPosition(e); return [Math.atan2(-d.x, -d.z) * D, Math.asin(d.y) * D, e.x, e.y, e.z, n === 'open' ? F1.shot : F2.shot, camera.fov]; };
+  for (const [a, b, st] of Q[n]) { let q = tr(a), line = []; for (let t = a; t <= b + 1e-6; t += st) { const p = tr(t); line.push(t.toFixed(2) + ': ' + p[0].toFixed(0) + '/' + p[1].toFixed(0) + ' @' + p[2].toFixed(2) + ',' + p[4].toFixed(2) + ' ' + p[5] + ' ' + p[6].toFixed(1)); q = p; } R.push(n + ' ' + line.join('  ')); } }
+return R.join('\n');

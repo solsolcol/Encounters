@@ -1,0 +1,11 @@
+/* cardprogs.mjs : which programs are made after the title's own work, and in what they differ from the nearest one there was (ENC_DIST, CH, WAIT=done|0) */
+import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
+const CH = process.env.CH || 'e5c5', b = await chromium.launch({ ...LAUNCH, timeout: 1700000 }), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+const keys = () => p.evaluate(() => ({ P: window.__enc.renderer.info.programs.map(q => ({ n: q.name, t: q.type, k: q.cacheKey })), w: window.__enc.warm ? window.__enc.warm() : null, s: window.__enc.getState() }));
+await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 300000 });
+if (process.env.WAIT !== '0') await p.waitForFunction(() => window.__enc.warm && window.__enc.warm().done, null, { timeout: 400000, polling: 300 }); await p.waitForTimeout(3000); const A = await keys(); console.log('title', A.P.length, JSON.stringify(A.w));
+await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 300000, polling: 30 }); await p.waitForTimeout(800); const B = await keys(); console.log('film', B.P.length, JSON.stringify(B.w));
+await p.waitForTimeout(3500); await p.evaluate(() => document.getElementById('skipBtn') && document.getElementById('skipBtn').click());
+await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 300000, polling: 30 }); await p.waitForTimeout(3500); const C = await keys(); console.log('card', C.s, C.P.length, JSON.stringify(C.w));
+const seen = new Set(B.P.map(q => q.k)); for (const q of C.P) if (!seen.has(q.k)) { const x = q.k.split(','); let best = null, bd = 1e9; for (const r of B.P) { const y = r.k.split(','); if (y.length !== x.length) continue; let d = 0; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) d++; if (d < bd) { bd = d; best = y; } } console.log('NEW', q.n, q.t, q.k.length, 'nearest differs in', bd, best ? x.map((v, i) => v !== best[i] ? `[${i} of ${x.length}] ${best[i].slice(0, 60)} -> ${v.slice(0, 60)}` : '').filter(Boolean).slice(0, 12).join(' ; ') : ''); }
+await b.close();

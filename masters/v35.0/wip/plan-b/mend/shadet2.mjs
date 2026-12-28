@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+const cut = (f) => { const s = fs.readFileSync(f, 'utf8'), i = s.indexOf("      const R = ROOM, K = 0.004,"), j = s.indexOf("\n    }\n", i); return s.slice(i, j); };
+const src = fs.readFileSync('final/e4c5.js', 'utf8'); const rm = /function rng\([^)]*\) \{[^\n]*\n/.exec(src);
+const run = (code) => { code = code.replace('for (let j = 0; j < h; j++) { R1', 'const t9 = performance.now(); for (let j = 0; j < h; j++) { R1').replace('x.putImageData(I, 0, 0);', 'globalThis.TT.push(+(performance.now() - t9).toFixed(1)); x.putImageData(I, 0, 0);'); const pics = []; const env = `const ROOM = { x0: -2.0, x1: 2.0, z0: 237.5, z1: 242.5, ceil: 2.80, cx: 0, cz: 240.0 };\n${rm ? rm[0] : ''}\nconst canvas = (w, h) => [{ w, h }, { createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData: (I) => pics.push(I.data) }], tex = (x) => x, done = (a, b) => b, mats = [], owned = [], world = { add() {} };
+  class G { setAttribute() {} setIndex() {} } const THREE = { MeshBasicMaterial: class {}, BufferGeometry: G, Float32BufferAttribute: class {}, Mesh: class {}, DoubleSide: 2, AdditiveBlending: 2, NormalBlending: 1 };\n`;
+  const t0 = performance.now(); new Function('pics', 'performance', env + code)(pics, performance); return [pics, performance.now() - t0]; };
+globalThis.TT = []; const t0 = performance.now(); run(cut('final/e4c5.js')); console.log('whole', (performance.now() - t0).toFixed(1), 'each sheet', TT.join(' '));
+TT.length = 0; const t1 = performance.now(); run(cut('final/e4c5.js')); console.log('again', (performance.now() - t1).toFixed(1), TT.join(' '));

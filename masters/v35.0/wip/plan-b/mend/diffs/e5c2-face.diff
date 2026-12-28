@@ -1,0 +1,49 @@
+--- a/masters/v30.0/parts/c_yfilm.js
++++ b/masters/v30.0/parts/c_yfilm.js
+@@ -649,6 +649,12 @@
+     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 8; their clocks END52,
+        y_endings.js). Each a whole story (v21.30), every person posed by the clock, every thing where the story has put it */
+     const TABLE_EYE = [HIS_CHAIR.x - 0.02, 1.18, HIS_CHAIR.z];                    // his eyes in his chair, across the table
++    /* A FACE STOOD WHERE A FILM STANDS IT (v35.0, R240; docs/research/V34.0-LENS.md, 306 pictures of Until Dawn's: the eyes a third of the way down, off the middle, room on the other side). The aim that puts `eyes` (a place in the room) `u` of the half-width across and `v` of the half-height up, for the
++       lens the shot has on a phone and on a desktop ([phone, desktop] each), whatever the page's shape. The good ending's shots across this table were aimed at his phone and the table's edge: a desktop's top bar cut Darren's head off for up to fourteen seconds, a phone's took his eyes. Nothing else of
++       them is changed: the same place in his chair, the same lens, the same phone held up at the frame's foot */
++    const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++      return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++    const DEYES = [DARREN_SIT.x + 0.02, 1.265, DARREN_SIT.z + 0.065];               // Darren's eyes as he sits and listens (read from his head, second by second, through both endings: it moves 1 cm)
+     const DHEAD = [DARREN_SIT.x - 0.06, 1.18, DARREN_SIT.z - 0.04];                // Darren's head where he sits (R28's checks: 4 cm toward where his talk leans it, -z, the middle of its travel, and 5 cm up, 1.13 before, his crown clear of a desktop's top bar: HOLDHEAD)
+     /* (R28: his talk on ONE clock through each stretch of his speaking, so a new line inside it never jumps the take back:
+        each line's window from its start - 0.15 s to its end + 0.5 s, the blend's own, and windows that overlap one stretch;
+@@ -718,17 +724,17 @@
+         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
+         { t: T.msg, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
+         /* his message, his phone before him at the table; Pho's voice note */
+-        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
++        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [49, 41], [-0.10, -0.15], [0.26, 0.26]), fp: 49, fd: 41 },
+         /* Pho's voice note playing; Darren listening across the table */
+         /* (his eyes lift from the phone to Darren, the phone lowered out of the frame as they do: build 9's film measure found
+            the cut here moved a desktop's lens 16 cm and 8 degrees with Darren where he was, a jolt) */
+-        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
+-        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
++        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], DEYES, [46, 38], [-0.08, -0.13], [0.25, 0.26]), fp: 46, fd: 38 },
++        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], DEYES, [43, 34], [-0.06, -0.12], [0.24, 0.25]), fp: 43, fd: 34 },
+         /* Darren: "Three years I just pretended it wasn't there." ... his own: "Don't be sorry. Go and sleep." */
+         { t: T.dr52ea1, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 35, cut: true },   // (R28's checks: fp 38 and 35 before, fd 32 and 30; HOLDHEAD)
+         { t: T.zv52ea1, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 33 },
+-        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
++        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [0.08, 0.14], [0.25, 0.26]), fp: 50, fd: 42, cut: true },
+         /* asleep on the bench */
+         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+         { t: T.window, name: 'sleep2', eye: [0.5, 1.5, -0.65], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 44, fd: 37 },
+@@ -780,8 +786,8 @@
+         { t: T.dial, name: 'speaker', eye: [TABLE.x - 0.35, 1.08, TABLE.z + 0.12], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 36, fd: 30, cut: true },
+         { t: T.pho, name: 'speaker2', eye: [TABLE.x - 0.33, 1.06, TABLE.z + 0.1], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 34, fd: 28 },
+         /* his own phone: Pho */
+-        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.95, TABLE.z], fp: 48, fd: 40 },
++        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [48, 39], [-0.09, -0.14], [0.26, 0.26]), fp: 48, fd: 39 },
+         /* Darren calls the maker back */
+         { t: T.back, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 36, cut: true },   // (R28's checks: fp 40 and 37 before, fd 33 and 31; HOLDHEAD)
+         { t: T.after, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 34 },

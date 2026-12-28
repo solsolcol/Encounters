@@ -1,0 +1,140 @@
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -14666,6 +14666,15 @@
+ };
+ if (typeof CH.build !== 'function') {
+   throw new Error('chapter ' + CH_KEY + ' registered no build() — see chapters/ch1.js');
++}
++/* v34.0 (25 Dec 2026; R230: "What happened to the hotel room corridor lighting?"; the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render: { ownLamps: true }`). Chapter 1 lays its burner's light on
++   the scene itself and never took it back: an orange lamp sixteen metres wide burned in every chapter a player came to from the title, on the ceiling of the finale's ninth floor among others, and every check of ours opened
++   its chapter by its address, where that lamp never stood. A chapter that declares this has no lamp at the scene's top but the engine's three and what its own world lays there: whatever another world left is taken out
++   before this one is built, and laid back for the next that does not declare it, so that no chapter is changed by a chapter played before it. Absent: nothing is touched */
++const LAMPS = { engine: new Set(scene.children.filter(o => o.isLight)), aside: [] };
++function ownLamps(ch) {
++  while (LAMPS.aside.length) scene.add(LAMPS.aside.shift());
++  if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
+ }
+ let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+ let titleVideo = null;               // the title screen's backdrop, if it loads
+@@ -23277,6 +23286,7 @@
+   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
+   stage.dispose();
+   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
++  ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
+   stage = (PEOPLE.clear(), ch.build(CHCTX));
+   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
+   stage.world.add(ghost);            // she is the engine's, but rides the world
+@@ -23988,6 +23998,8 @@
+   return n;
+ }
+ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
++/* (v34.0, the 114th seam: a chapter that says its lamps are its own keeps a list of its own on the device: the one from before was learnt with chapter 1's burner standing in it, and each count on it is the whole scene made again under the curtain, for a light that comes no more) */
++const lightMemMine = () => lightMemKey() + (CH.render && CH.render.ownLamps ? ':own' : '');
+ /* (24 Dec 2026, the wait before the finale's opening measured: 4.3 s of its 18.9 went on ONE state, no light of any kind. The finale's play is drawn with every light hidden, and says so (`render: { noLight: true }`); its rooms' own programs are
+    made by the mirrors' pass under the same curtain, and asked for by name ahead of it (THE PROGRAMS ASKED FOR AHEAD, below). This list made the WHOLE scene over again in that state besides, everything a film alone shows with it, 36 programs nothing is ever
+    drawn with. So a chapter that says it has its state of none from there: its seeds have it no longer, and a device neither remembers it nor asks for one an older visit left. Every other chapter's list is what it always was) */
+@@ -24000,7 +24012,7 @@
+ function lightMemRead() {
+   const out = [];
+   if (OPT.lightSeeds) { const l = LIGHT_SEEDS[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
+-  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
++  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemMine()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
+   catch { /* storage blocked: the seeds alone */ }
+   return [...new Set(out)];
+ }
+@@ -24008,10 +24020,10 @@
+   if (sigStr === NO_LIGHT && noLightPlay()) return;
+   try {
+     const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}');
+-    const list = Array.isArray(all[lightMemKey()]) ? all[lightMemKey()] : [];
++    const list = Array.isArray(all[lightMemMine()]) ? all[lightMemMine()] : [];
+     if (list.includes(sigStr)) return;
+     list.push(sigStr);
+-    all[lightMemKey()] = list.slice(-16);
++    all[lightMemMine()] = list.slice(-16);
+     localStorage.setItem(LIGHTMEM_KEY, JSON.stringify(all));
+   } catch { /* storage blocked: nothing is remembered, nothing breaks */ }
+ }
+diff --git a/src/chapters/chtest.js b/src/chapters/chtest.js
+--- a/src/chapters/chtest.js
++++ b/src/chapters/chtest.js
+@@ -62,7 +62,7 @@
+     torch: { on: false, angle: 0.5 },
+     /* v26.1: the forty-ninth seam, a chapter's own drawing budget on a phone (fixturetest K.renderSeam): declared here at
+        a number no real chapter uses, so the proof cannot pass on a default */
+-    render: { phoneRatio: 1.9 },
++    render: { phoneRatio: 1.9, ownLamps: true },      // (v34.0, the hundred-and-fourteenth seam: fixturetest K.ownLampsSeam)
+     /* v12.0: RIFLE MODE, declared with NO model — the seam (out while the
+        item is in the hand slot, fire spends a round, the ray reaches the
+        chapter's target, reload costs a magazine) is proved without the
+diff --git a/masters/v33.0/parts/a_head.js b/masters/v33.0/parts/a_head.js
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -210,7 +210,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -427,7 +427,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -753,7 +753,7 @@
+ /* v34.0 (24 Dec 2026) · A PLAY DRAWN WITH NO LIGHT AT ALL (`render.noLight`) — a device that remembers a state of no light asks for it where a chapter says nothing, as it always did; a chapter that says its play is drawn with none has it asked for ahead
+    by name, and passes the memory's over. And the asking ahead itself (THE PROGRAMS ASKED FOR AHEAD): programs were asked for before the curtain wanted them, and not one stand-in is left waiting */
+ K.noLightSeam = await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest, KEY = 'mz.encounters.lightsets', N = '0,0,0,0,0,0,0,0', was = localStorage.getItem(KEY);
+-  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); const off = E.lightMem().includes(N); C.render.noLight = true; const on = E.lightMem().includes(N); delete C.render.noLight; return off && !on && E.lightMem().includes(N); }
++  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low', 'chtest:own', 'chtest:low:own']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); const off = E.lightMem().includes(N); C.render.noLight = true; const on = E.lightMem().includes(N); delete C.render.noLight; return off && !on && E.lightMem().includes(N); }
+   finally { if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); } }).catch(() => false);
+ K.askedAhead = await p.evaluate(() => { const a = window.__enc.ahead(); return a.asked > 0 && a.left === 0; }).catch(() => false);
+ /* (and the graphics lost on the title and given back: asked for again, from the first) */
+@@ -4922,6 +4922,22 @@
+ out.fixtureTeaching = await p.waitForFunction(() =>
+   (document.getElementById('teach')?.textContent || '').includes('Looking costs nothing'),
+   null, { timeout: 60000 }).then(() => true).catch(() => false);
++
++/* v34.0 (25 Dec 2026, the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render.ownLamps`): a lamp another chapter's world left at the scene's top is taken out before the world of a chapter that declares
++   it is built, the engine's own three let be; the next chapter that does not declare it finds the lamp where it was left (absent: as it always was), the fixture without its word and chapter 1 alike */
++const ownLampsProof = await p.evaluate(() => {
++  const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.render, on = (L) => E.scene.children.includes(L), lamp = E.scene.children.find(o => o.isDirectionalLight), three = E.scene.children.filter(o => o.isLight && !o.isPointLight && !o.isSpotLight), R = {};
++  const L = lamp.clone(); L.intensity = 0.001; E.scene.add(L); R.laid = on(L) && three.length === 3;
++  E.rebuildStage(); R.taken = !on(L); R.engineKept = three.every(on);
++  C.render = { phoneRatio: had.phoneRatio }; E.rebuildStage(); R.absentAsItWas = on(L) && three.every(on);
++  C.render = had; E.rebuildStage(); R.takenAgain = !on(L);
++  E.rebuildStage(window.__CHAPTERS__.ch1); R.backForAnother = on(L) && three.every(on); E.scene.remove(L);
++  /* (and the light states a device learnt while that lamp still stood in the chapter are not made again for it) */
++  const KEY = 'mz.encounters.lightsets', N = '2,9,0,0,1,0,0,0', was = localStorage.getItem(KEY);
++  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); R.oldListPassed = !E.lightMem().includes(N); C.render = { phoneRatio: had.phoneRatio }; R.absentKeepsIts = E.lightMem().includes(N); } finally { C.render = had; if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
++  return R;
++}).catch(e => ({ threw: String(e && e.message || e) }));
++K.ownLampsSeam = Object.values(ownLampsProof).every(v => v === true); if (!K.ownLampsSeam) console.log('own lamps proof parts:', JSON.stringify(ownLampsProof));
+ 
+ // and the world survives being swapped back to the real chapter, in place
+ out.swapsBack = await p.evaluate(() => {
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -79,6 +79,7 @@
+ | `kit.rails({ pose, onFrame, onTap, hold })` / `kit.railsMarks` / `kit.railsSlow` / `kit.railsState` | v32.0 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md: "this on rails shooter"; "The game must be on rails and always moving forward ... the camera guides the entire sequence"; the 89th seam): THE RAILS, a mode of play as the tag mode is one, in which THE CHAPTER CARRIES HIS EYES: `pose(t, dt)` asked every live frame for `{ x, y, z, yaw, pitch, roll, fov }` (his own walk and look dead); `onFrame(t, dt)` the chapter's step on THE MODE'S CLOCK (wall time only while live: still under a menu, a window, a minigame, a film, a faint, a hidden tab; `kit.railsSlow(k, { secs })` slows it); `onTap(r)` a finger come DOWN on the picture or a click told at once as a ray from the lens through that point (`origin`, `dir`, `nx`, `ny`, `by`, `held`), whichever finger made it while another holds, never a stick, a look, a lock, a hotspot, the torch or the eye; `hold: { label, key, onChange }` a button of the mode's own at the screen's foot (#railsHold; Space unless named), let go for him the moment the mode is not live; `kit.railsMarks(list)` rings on one canvas over the picture (#railsFx) at a place in the world (followed; `rm` metres there) or a share of the screen; `kit.rails(null)` leaves him where the rails put him with the roll and the lens given back, `{ back: true }` exactly as he was. Refused outside play and a film and in the tag mode; kitReset leaves it; a film never inherits its roll or lens (railsCamZero). Its save is the chapter's (`kit.losePoint`). Registry: `#railsHold` in `roots` and `fixed`, `#railsFx` in `world`. fixturetest railsAbsent, railsOn, railsWalkDead, railsTapRay, railsHoldKey, railsTapUnderHold, railsHoldUp, railsHoldPress, railsHoldRelease, railsMarks, railsSlow, railsUnderMenu, railsLeft (green 14 Dec 2026). e5c4's way back | — (first person, as always) |
+ | `render.far` | v32.0 (R68 of docs/V32.0-E5C4-PLAN.md: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?"; the ninetieth seam): HOW FAR THE LENS DRAWS. The camera's far plane is 160 m (v8.9: a set fits inside it); a chapter whose world is longer (e5c4's road, 305 m end to end) declares `render: { far }` and the lens draws that far, so a long band of trees or a building past 160 m is never cut by a far plane moving with him. Applied as the camera is made and on every change of chapter (main.js `farFor`, `applyRender`); a pocket world past it must still be hidden by the chapter (e5c4's worldTick shows one place at a time). e5c4 declares 400; fixturetest farSeam (absent 160, declared 400, the fixture's own 160) | — (160, as always) |
+ | `render.noLight` | v34.0 (24 Dec 2026; the wait before the finale's opening measured part by part): A CHAPTER WHOSE PLAY IS DRAWN WITH EVERY LIGHT HIDDEN SAYS SO. How many lights are drawn is part of every lit thing's program; the finale's rooms are drawn with none (its light is laid in their paint), its films with theirs. Declared (`render: { noLight: true }`), the programs its play needs are asked for ahead of time in that state as well as the settled one (main.js `aheadStep`), and the list of light states learnt or shipped (`lightMemRead`) passes the state of none over: it used to make the whole scene again in it, 4.3 s of a fast machine's 18.9 before the first picture | — (the settled lights alone are asked for ahead; the list is what it always was) |
++| `render.ownLamps` | v34.0 (25 Dec 2026; R230 of docs/V33.0-E5C5-PLAN.md: "What happened to the hotel room corridor lighting?"; the 114th seam): NO LAMP OF ANOTHER CHAPTER'S. Chapter 1 lays its burner's light on the scene itself and never took it back, so an orange lamp 16 m wide burned in every chapter begun from the title after it, on the ceiling of the finale's ninth floor among others; every check opened its chapter by its address (`?ch=`), where it never stood, and saw nothing. Declared (`render: { ownLamps: true }`), whatever lamp another world left at the scene's top is taken out before this chapter's is built (main.js `ownLamps`, from `rebuildStage`), the engine's three let be, and laid back for the next chapter that does not declare it, so the older chapters are to the pixel what they were. e5c5 declares it; fixturetest ownLampsSeam (declared, absent, and back for another) | — (whatever a chapter before it left burns on, as it always did) |
+ | event kind `pick` | v33.0 (the ninety-first seam; e5c5's night, Chad's tap R6 "Until Dawn horror drama"): THE CHOICE: two answers low in the middle (`options`), a ring of time between them emptying over `secs`; a tap or a click on one takes it, A ← 1 the left and D → 2 the right (Space, E and Enter take nothing); time takes the `quiet` one, drawn dashed from the start; the chosen card held `hold` s, then `{ pick, timed }`; in a film through `eventWait`; picture `pick`; #evPick. docs/V33.0-E5C5-SEAMS.md; fixturetest pickDemo, pickAbsent, pickTap, pickKey, pickTimesOut, pickGoneAfter, pickInFilm | — |
+ | the hold kind's `ring` | v33.0 (e5c5's DON'T MOVE): `ring: true` draws a ring round the resting finger (#evStill), tightening and reddening as it drifts toward the limit (`drift` px, `lookTol` under the lock), a dot where the finger is; the hold's rules decide it; absent, exactly as before; fixturetest stillAbsent, stillShown, stillHeld, stillFlinch, stillGoneAfter | — |
+ | the timed kind's `ring` | v33.0 (e5c5's quick moments): `ring: true` hides the timed kind's panel and button and stands a mark at `at` (a world point followed, or a share of the screen) with a ring closing on it over the window and the chapter's `word` under it (#evQuick, picture `quick`); the timed rules decide it and a press ANYWHERE counts (the mark says where the thing is, never where to tap); absent, exactly as before; fixturetest quickDemo, ringAbsent, ringShown, ringInTime, ringMissed, ringGoneAfter | — (the button) |

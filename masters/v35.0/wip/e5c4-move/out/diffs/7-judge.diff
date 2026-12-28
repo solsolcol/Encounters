@@ -1,0 +1,92 @@
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -961,7 +961,7 @@
+       if (mesh.geometry === DBM.long) { const s = Math.min(2.8, Math.max(0.6, Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) / 9)), w = Math.min(s, 1.4); mesh.scale.set(w, s, w); }
+     }
+     function beamsOff() { for (const m of DBM.list) m.visible = false; for (const L of DBM.lens) L.visible = false; for (const P of DBM.pool) P.visible = false; if (DBM.puddle) DBM.puddle.visible = false; }
+-    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); S.scale.set(1.15, 1, 2.05); S.material.opacity = op; }
++    function fallShadow(at, ry, op) { const S = DBM.shadow; if (!S) return; S.visible = op > 0.002; if (!S.visible) return; S.position.set(at[0], 0.012, at[1]); S.rotation.set(0, ry, 0); if (DBM.print) S.scale.set(DBM.print.M, 1, DBM.print.M); else S.scale.set(1.15, 1, 2.05); S.material.opacity = op; }
+     /* A FALL SET DOWN ON THE GROUND MOMENT BY MOMENT (R86's pictures, 16 Dec 2026: Uncle Benny, down after his fall, lay a hand's width
+        above the footway. The machinery sets a take down by one height for the whole of it (groundTakes: its lowest contact over all its
+        moments), and a fall's lowest is somewhere on its way down, so lying still he hung over where that was. Read as a rise from a seat
+@@ -1011,7 +1011,22 @@
+         rx.push(x); rz.push(z); }
+       if (T >= 0) { const X = soft(fill(rx)), Z = soft(fill(rz)), q = new THREE.Quaternion(), out = []; for (let i = 0; i <= N; i++) { turn(X[i], Z[i]); q.copy(Q[2 * i]).invert().multiply(w).multiply(Q[2 * i]).multiply(Q[2 * i + 1]); const n = out.length, m = n && out[n - 4] * q.x + out[n - 3] * q.y + out[n - 2] * q.z + out[n - 1] * q.w < 0 ? -1 : 1; out.push(m * q.x, m * q.y, m * q.z, m * q.w); }
+         const tr = clip.tracks.slice(); tr[T] = new tr[T].constructor(tr[T].name, Float32Array.from({ length: N + 1 }, (_, i) => d * i / N), Float32Array.from(out)); A.stop(); P.mixer.uncacheAction(clip); const B = P.mixer.clipAction(new THREE.AnimationClip(name, d, tr)); B.enabled = true; B.play(); P.acts[name] = B; }
+-      fallCurve(P, name); for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0);
++      fallCurve(P, name); shadeOwn(P, o, P.acts[name], d, only); for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0);
++    }
++    /* HE LIES IN HIS OWN SHADOW (v35.0). A judge of the pictures, who was not told which game was which, wrote of both: "he hangs in the air, belly clear of the ground, a dark blob under him". By measure his hips and
++       back lie on the footway to a centimetre and a half: it was the blob, a round one, a hand nearer the lens than he is. The ground under him is darkened by himself as he lies there: black where he touches it, softer
++       and fainter as a part of him leaves it. Made once, with the fall */
++    function shadeOwn(P, o, A, d, only) {
++      const S = DBM.shadow; if (!S || !A) return; only(); A.time = d - 1e-3; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
++      const W = 128, M = 2.6, v = new THREE.Vector3(), c = P.group.getWorldPosition(new THREE.Vector3()), q = P.group.getWorldQuaternion(new THREE.Quaternion()).invert(), n = o.geometry.attributes.position.count, by = Math.max(1, Math.floor(n / 4000)), L = [], D = new Float32Array(W * W); let low = Infinity;
++      for (let j = 0; j < n; j += by) { o.getVertexPosition(j, v); v.applyMatrix4(o.matrixWorld).sub(c).applyQuaternion(q); L.push([v.x, v.y, v.z]); if (v.y < low) low = v.y; }
++      let cx = 0, cz = 0, m = 0; for (const p of L) if (p[1] - low < 0.4) { cx += p[0]; cz += p[2]; m++; } if (!m) return; cx /= m; cz /= m;       // (the middle of him: he lies a metre from where his run left him)
++      /* (each point of the ground as dark as the nearest part of him makes it, by how high that is and how far to the side: not by how many of his points lie there, which are ten times closer in a hand than in a back) */
++      const R = 0.3, cell = M / W, k = Math.ceil(R / cell), f = (s) => 0.92 * Math.exp(-s / 0.06) + 0.3 * Math.exp(-s / 0.22);
++      for (const [x, y, z] of L) { const h = y - low; if (h > 0.4) continue; const u = (0.5 + (x - cx) / M) * W - 0.5, w = (0.5 - (z - cz) / M) * W - 0.5, i0 = Math.round(u), j0 = Math.round(w);
++        for (let j = Math.max(0, j0 - k); j <= Math.min(W - 1, j0 + k); j++) for (let i = Math.max(0, i0 - k); i <= Math.min(W - 1, i0 + k); i++) { const e = h + Math.hypot(i - u, j - w) * cell; if (e < R + h && e < 0.62) { const a = f(e); if (a > D[j * W + i]) D[j * W + i] = a; } } }
++      const px = new Uint8Array(W * W * 4); for (let i = 0; i < W * W; i++) px[i * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, D[i] - 0.05) / 0.95));
++      const tx = new THREE.DataTexture(px, W, W); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; owned.push(tx); S.material.map = tx; S.material.needsUpdate = true; DBM.print = { M, x: cx, z: cz };
+     }
+     function picEndD(T) {
+       WLK.ft = 0; beamsMake(); laidDown(cast.benny, 'Fall_Down', 1.0, 1.5);
+@@ -1053,7 +1068,7 @@
+       const rest = picEnd('D', T, true);
+       for (const K of rest.keys) if (K.t >= T.village) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
+-      const tRun = T.rs54D1 + 0.35, tFall = T.js54D2 - 0.9;
++      const tRun = T.rs54D1 + 0.18, tFall = T.js54D2 - 0.9;       // (0.35 until v35.0: at 0.35 the half turn, which takes a body most of a second, was over only after the cut to the road)
+       /* (R86's pictures, 16 Dec 2026: Uncle Benny vanished on the frame he went down, in plain sight ahead of the lens, and Jason turned
+          back to call to the empty road. Where he goes down is worked out once: where his run has him at tFall, in his lane; where he comes
+          to rest is his fall's own travel read from its keys (out-p54benny-fall.glb: at its end the hips 0.70 m behind him and 0.49 m to his
+@@ -1072,13 +1087,13 @@
+                       benny: { v: 3.4, j: 0, A: 0.9 }, mala: { v: 3.5, j: 0.26, A: 0.85, r: 0.7, D: 1.0 }, meiling: { v: 3.55, j: 0.1, A: 0.75, r: 0.6, D: 1.05 },
+                       rose: { v: 3.85, j: 0, A: 0.75, r: 0.95, D: 1.25 }, lily: { v: 3.75, j: 0.18, A: 0.8, r: 0.85, D: 1.05 } };
+       const RUN0 = { v: 3.5, j: 0, A: 0.6, r: 0.6, D: 0.9 }, runOf = (n) => RUN54[n] || RUN0;
+-      const nrB = Math.ceil(others.length / 2) - 1, startOf = (n) => { const i = others.indexOf(n); return tRun + 0.15 * (nrB - Math.floor(i / 2)) + (i % 2) * 0.07 + runOf(n).j; };
++      const nrB = Math.ceil(others.length / 2) - 1, startOf = (n) => { const i = others.indexOf(n); return tRun + 0.1 * (nrB - Math.floor(i / 2)) + (i % 2) * 0.07 + runOf(n).j; };
+       /* (v35.0, the motion check, 167 faults in this film's ten seconds of running: everybody spun round in 0.4 s (672 degrees a second, Auntie Rose 2,707), ran on a run played at three quarters of its
+          beat or snapped from one pose into the next, and stopped, turned and set off again each with a jolt. Every way here is a journey now (c_yfilm.js, "A WAY GONE ON FOOT"): the half turn at the
+          scream takes a second, as quick as a frightened body turns; the legs run as fast as the ground asks; and Uncle Benny, going down, slides on a little as a running man does, his legs still
+          running into the fall) */
+       const laneOf = (q) => q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, RJ = {}, SLIDE = 0.75;
+-      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: tRun - 0.1, to: T.village + 0.1, off: i * 0.41, beat: 0.1 + (i % 3) * 0.3, side: i % 2 ? 1 : -1, quick: 222, acts });
++      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: tRun - 0.1, to: T.village + 0.1, off: i * 0.41, beat: 0.1 + (i % 3) * 0.3, side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts });       // (not everybody round by the middle of the footway: two by the outside)
+       const iB = others.indexOf('benny'), qB = spot('benny');
+       RJ.benny = runWay('benny', iB, qB, [{ t: startOf('benny'), go: roadWay(qB.s, qB.s - 45, qB.d, laneOf(qB)), v: runOf('benny').v, up: runOf('benny').A }, { t: tFall, stop: SLIDE }]);
+       const sB = qB.s - journeyAt(RJ.benny, T.village)[7], dB = laneOf(qB);
+@@ -1113,7 +1128,8 @@
+         RJ.ryan = journey('ryan', { at: [R.x, R.z], ry: R.ry, from: tRun - 0.4, to: T.village + 0.1, off: 0, beat: 0.1, quick: 222,
+           acts: [{ t: tRy, go: roadWay(sR, benAt.s - 2.6, STATION.turn.ryan.d, -1.15, 6), v: 3.9, up: 0.6 }, { t: tR, stop: 0.9 }, { t: seesAt.ryan, face: benXZ }] }); }
+       const ways = others.concat(['ryan']);
+-      return stubFilm('endD', keys, rest.looks, (t) => {
++      /* (v35.0: the road's light came at Uncle Benny's fall, in the middle of the shot: the whole picture grew lighter in one frame, as if a haze were switched off. It comes with the cut to the road, where the eye is on the road already) */
++      return stubFilm('endD', keys, rest.looks.map(q => q[1] === 'ROAD' ? [T.zv54D2, q[1]] : q), (t) => {
+         WLK.ft = t;
+         if (t >= T.village) { rest.onFrame(t); beamsOff(); fallShadow(null, 0, 0); return; }
+         if (t <= tFall) fallShadow(null, 0, 0);
+@@ -1123,7 +1139,7 @@
+           if (n === 'benny' && t > tFall && P.acts && P.acts.Fall_Down) { const [x, z, ry, ph, mv, b] = journeyAt(J, t), G = GAIT54.benny, c = ph - Math.floor(ph), k = 1 - smo(c01((t - tFall) / 0.4));
+             P.hidden = false; put(P, x, z, ry, 0); if (P.ready) { P.group.visible = true; fallCurve(P, 'Fall_Down'); }
+             pose(P, 'Fall_Down', Math.min(FALL_END, t - tFall), false, k > 0.001 ? 'Running' : null, k * b, (G.r.str + c * G.r.cyc) % G.r.dur, k > 0.001 ? 'Walking' : null, k * (1 - b), (G.w.str + c * G.w.cyc) % G.w.dur);
+-            fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), 0.8 * smo(c01((t - tFall - 0.6) / 0.4))); return; }
++            const O = DBM.print; if (O) fallShadow([x + O.x * Math.cos(ry) + O.z * Math.sin(ry), z - O.x * Math.sin(ry) + O.z * Math.cos(ry)], ry, 0.94 * smo(c01((t - tFall - 0.75) / 0.5))); else fallShadow(roadPos(benAt.s + 0.3, benAt.d), faceOut(sB), 0.8 * smo(c01((t - tFall - 0.6) / 0.4))); return; }
+           /* (Jason, a row behind him in his column, runs to him, comes to a stop at his side and turns to him, and as he calls to him goes
+              down on one knee beside him: Meshy's own kneel on his own rig (Kneel_on_One_Knee_and_Stand, library 365), its rising played
+              back from its standing to its knee over 1.25 s, then held; his hands as the take holds them, touching nobody) */
+diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
+--- a/masters/v32.0/parts/c_ymorning.js
++++ b/masters/v32.0/parts/c_ymorning.js
+@@ -260,7 +260,7 @@
+     function morningFrame(k, T, t) {
+       morningTorch(true);
+       /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
+-      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony - 0.05;
++      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony;       // (until the cut itself: a twentieth of a second before it, it was gone from the altar for the shot's last picture)
+       MRN.flame.visible = true; MRN.flame.position.set(MRN.FLAME[0] + 0.0012 * Math.sin(t * 23.0), MRN.FLAME[1], MRN.FLAME[2]);
+       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
+       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;

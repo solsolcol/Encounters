@@ -1,0 +1,4 @@
+#!/bin/bash
+# the new measure broken on purpose: he is thrown 60 cm a third of a second into the card's going: it must be red, in both; and the inventory and the names of the parcel
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; K=$S/ag/h-owed; export FARMDIR=$S/ag/h-farm/farm; cd /home/user/Encounters
+python3 -I tools/farm/farm.py ask "planted: a throw under the card" "export NODRAW=1; PLANT=1 node waystest.mjs ch5 ch4 --card --out \$FARM_OUT/p && exit 1; echo 'the planted throw was found'; exit 0" "parcel: data, names, same" "node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 2; node tools/clashscan.mjs | tail -n 2; python3 -I tools/assemble.py --same --brief | tail -n 2; python3 -I tools/hud/cssscan.py | tail -n 1" --patch $K/hand/33-continue-over-play.diff --mins 30 --rank 1 --by H-OWED-planted

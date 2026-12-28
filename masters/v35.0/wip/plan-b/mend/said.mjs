@@ -1,0 +1,2 @@
+/* said.mjs <chapter> <film> <from> <to> : the lines a film speaks between two seconds, from the inventory */
+import fs from 'node:fs'; const [k, f, a, b] = process.argv.slice(2); const d = JSON.parse(fs.readFileSync('docs/inventory/' + k + '.json', 'utf8')); console.log(Object.keys(d).join(' ')); const F = d.films || d; const x = F[f] || Object.entries(F).find(([n]) => n.includes(f))?.[1]; if (!x) { console.log('films:', Object.keys(F).join(' ')); process.exit(); } console.log(JSON.stringify(x).slice(0, 1500));

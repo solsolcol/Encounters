@@ -1,0 +1,1 @@
+{"id": "build-9999", "by": "a test", "commit": "deadbeef00", "jobs": [{"name": "hud a test that stands", "run": "sleep 300 & sleep 301; true", "want": ""}, {"name": "text", "run": "true", "want": ""}, {"name": "hud a red one", "run": "echo reading; exit 1", "want": ""}, {"name": "inventory ch1", "run": "exit 1", "want": ""}], "take": [1, 3, 4]}

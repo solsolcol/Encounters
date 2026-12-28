@@ -1,0 +1,299 @@
+diff --git a/masters/v30.0/parts/c_cast.js b/masters/v30.0/parts/c_cast.js
+index b896846..2d291da 100644
+--- a/masters/v30.0/parts/c_cast.js
++++ b/masters/v30.0/parts/c_cast.js
+@@ -80,6 +80,9 @@
+            films can blend his talk with its own quiet start: his hands stay on the table's top as the take has them, never
+            carried up through it from his thighs. c_yfilm.js darrenSits) */
+         mix: [['TalkRest', 'Sitting_Answering_Questions', 'Sitting_Answering_Questions', DTALK_FROM]],
++        /* (v35.0, docs/V35.0-MOTION-FIRST.md) two of his takes did not close: his Idle ended with his hips 23 mm from where it begins and put them back in one picture, every six seconds he stood; his Walking begins with the same picture twice, so once a cycle he
++           stood dead still for a thirtieth of a second. The Idle's last 0.4 s are eased onto its start, the walk's cycle is cut from its second picture to its last, which is its first again */
++        loops: { Idle: [0, 179 / 30, 0.4], Walking: [1 / 30, 32 / 30, 0] },
+         /* (hipOver 0.18, not the monks' 0.11: this body's trousers hang 19 cm under his hip joints, and set 11 cm over the
+            seat they went 8 to 10 cm into the cushion; at 0.18 his talking hands rest on the table's top, not 2 cm into it: R20,
+            measured) */
+diff --git a/masters/v30.0/parts/c_yfilm.js b/masters/v30.0/parts/c_yfilm.js
+index dd3dd87..83768a5 100644
+--- a/masters/v30.0/parts/c_yfilm.js
++++ b/masters/v30.0/parts/c_yfilm.js
+@@ -86,6 +86,17 @@
+         acc += L; }
+       return { x: path[0][0], z: path[0][1], ry: 0 };
+     }
++    /* ROUND A CORNER AS A MAN GOES ROUND IT (v35.0, docs/V35.0-MOTION-FIRST.md). His way in is straight lines, and at each corner his whole body was turned to the next one in one picture (48 degrees by t3: 1,450 a second, his hands thrown 30 cm). His middle is now the mean of the way over
++       16 cm either side of him (a corner is cut by 3 cm at the most: the clearances measured above stand), and he turns into the next stretch over 45 cm of the way, as eyes and shoulders go before the feet */
++    function walkRound(path, d) {
++      const r = Math.min(0.16, d), R = 0.45, h = d + 0.12, S = (s) => { const q = Math.max(-R, Math.min(R, s)); return q - q * q * q / (3 * R * R); };      // (both read off the way exactly, stretch by stretch: a mean of so many points went round in little steps)
++      let a = 0, x = 0, z = 0, sx = 0, sz = 0;
++      for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1e-6, dx = (B[0] - A[0]) / L, dz = (B[1] - A[1]) / L, last = i === path.length - 2;
++        const p = Math.max(a, d - r), q = last ? d + r : Math.min(a + L, d + r); if (q > p) { const m = Math.min(L, (p + q) / 2 - a); x += (A[0] + dx * m) * (q - p); z += (A[1] + dz * m) * (q - p); }
++        const k = S(last ? R : a + L - h) - S(i ? a - h : -R); if (k > 0) { sx += dx * k; sz += dz * k; }
++        a += L; }
++      const at = r > 1e-4 ? null : walkAt(path, d); return { x: at ? at.x : x / (2 * r), z: at ? at.z : z / (2 * r), ry: Math.atan2(sx, sz) };
++    }
+     function opDarren(t) {
+       const P = cast.darren; if (!P || !P.ready) return;
+       const T = OP52, D = OPWALK[0];
+@@ -94,7 +105,7 @@
+          from standing to 1.15 m a second between two rows of the film's measure, a slide before his legs took it up. The take's
+          clock follows the ground covered, so his feet keep their hold as he gathers pace: v7.1) */
+       const w = t - T.walk, wu = Math.max(0, w - 0.3), RAMP = 0.5, wd = wu < RAMP ? wu * wu / (2 * RAMP) : wu - RAMP / 2;
+-      const at = walkAt(OPWALK, wd * 1.15), turn = smo(c01(w / 0.6));
++      const at = walkRound(OPWALK, wd * 1.15), turn = smo(c01(w / 1.05));       // (v35.0: round the corners; and he turns about in a second, not in 0.6)
+       put(P, at.x, at.z, angTo(0, at.ry) * turn, 0); f1Show(P, true); lieTilt(P, false); darrenEyes(false);
+       const kIdle = 1 - smo(c01(w / 0.4)), dI = P.acts.Idle ? P.acts.Idle.getClip().duration : 1;
+       pose(P, 'Walking', w < 0.3 ? w : 0.3 + wd, true, 'Idle', kIdle, ((t % dI) + dI) % dI);
+@@ -651,6 +662,12 @@
+     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 8; their clocks END52,
+        y_endings.js). Each a whole story (v21.30), every person posed by the clock, every thing where the story has put it */
+     const TABLE_EYE = [HIS_CHAIR.x - 0.02, 1.18, HIS_CHAIR.z];                    // his eyes in his chair, across the table
++    /* A FACE STOOD WHERE A FILM STANDS IT (v35.0, R240; docs/research/V34.0-LENS.md, 306 pictures of Until Dawn's: the eyes a third of the way down, off the middle, room on the other side). The aim that puts `eyes` (a place in the room) `u` of the half-width across and `v` of the half-height up, for the
++       lens the shot has on a phone and on a desktop ([phone, desktop] each), whatever the page's shape. The good ending's shots across this table were aimed at his phone and the table's edge: a desktop's top bar cut Darren's head off for up to fourteen seconds, a phone's took his eyes. Nothing else of
++       them is changed: the same place in his chair, the same lens, the same phone held up at the frame's foot */
++    const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++      return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++    const DEYES = [DARREN_SIT.x + 0.02, 1.265, DARREN_SIT.z + 0.065];               // Darren's eyes as he sits and listens (read from his head, second by second, through both endings: it moves 1 cm)
+     const DHEAD = [DARREN_SIT.x - 0.06, 1.18, DARREN_SIT.z - 0.04];                // Darren's head where he sits (R28's checks: 4 cm toward where his talk leans it, -z, the middle of its travel, and 5 cm up, 1.13 before, his crown clear of a desktop's top bar: HOLDHEAD)
+     /* (R28: his talk on ONE clock through each stretch of his speaking, so a new line inside it never jumps the take back:
+        each line's window from its start - 0.15 s to its end + 0.5 s, the blend's own, and windows that overlap one stretch;
+@@ -683,11 +700,13 @@
+        his hands on the table's top as the take has them), so a line begun or ended never moves his hands through it. Asleep,
+        the doze is taken on a cut (each caller's step), never eased in front of the lens: it holds them on his thighs) */
+     const TALK_REST_WIN = [DTALK_FROM, 0.25, 7.0];
+-    function darrenSits(t, lines = [], asleep = 0) {
++    /* (v35.0) his sleep runs on from the moment the film finds him asleep (`from`): it was read off the film's own clock every twelve seconds, and at the thirty-sixth and the forty-eighth his head was thrown back 7 cm in one picture */
++    const DOZE_AT = (t, from) => 2.0 + (from % 12) + (t - from);
++    function darrenSits(t, lines = [], asleep = 0, from = 0) {
+       const P = cast.darren; if (!P || !P.ready) return;
+       put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false); if (asleep > 0.5) P.faceDoze = true;
+       const rT = winT(REST_WIN, t), tab = !!P.acts.TalkRest, restN = tab ? 'TalkRest' : DARREN_REST, restT = tab ? winT(TALK_REST_WIN, t) : rT;
+-      if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
++      if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', DOZE_AT(t, from), true, DARREN_REST, 1 - asleep, rT); return; }
+       let W = 0;
+       for (const [t0, secs] of lines) { const w = smo(c01((t - t0 + 0.15) / 0.35)) * (1 - smo(c01((t - t0 - secs) / 0.5))); if (w > W) W = w; }
+       if (W > 0.001) pose(P, 'Sitting_Answering_Questions', talkClock(t, lines), true, restN, 1 - W, restT);
+@@ -720,17 +739,17 @@
+         { t: T.shelf, name: 'shelf', eye: [-1.35, 1.55, -3.95], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 30, fd: 25, cut: true },
+         { t: T.msg, name: 'shelf2', eye: [-1.4, 1.57, -4.02], at: [SHELF.x + 0.02, 1.83, -4.81], fp: 27, fd: 23 },
+         /* his message, his phone before him at the table; Pho's voice note */
+-        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
++        { t: T.msg, name: 'msg', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [49, 41], [-0.10, -0.15], [0.26, 0.26]), fp: 49, fd: 41 },
+         /* Pho's voice note playing; Darren listening across the table */
+         /* (his eyes lift from the phone to Darren, the phone lowered out of the frame as they do: build 9's film measure found
+            the cut here moved a desktop's lens 16 cm and 8 degrees with Darren where he was, a jolt) */
+-        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
+-        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
++        { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], DEYES, [46, 38], [-0.08, -0.13], [0.25, 0.26]), fp: 46, fd: 38 },
++        { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], DEYES, [43, 34], [-0.06, -0.12], [0.24, 0.25]), fp: 43, fd: 34 },
+         /* Darren: "Three years I just pretended it wasn't there." ... his own: "Don't be sorry. Go and sleep." */
+         { t: T.dr52ea1, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 35, cut: true },   // (R28's checks: fp 38 and 35 before, fd 32 and 30; HOLDHEAD)
+         { t: T.zv52ea1, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 33 },
+-        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
++        { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [0.08, 0.14], [0.25, 0.26]), fp: 50, fd: 42, cut: true },
+         /* asleep on the bench */
+         { t: T.sleep, name: 'sleep', eye: [0.45, 1.5, -0.6], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 46, fd: 38, cut: true },
+         { t: T.window, name: 'sleep2', eye: [0.5, 1.5, -0.65], at: [DARREN_SIT.x - 0.1, 0.85, DARREN_SIT.z], fp: 44, fd: 37 },
+@@ -758,7 +777,7 @@
+           { const tt = dawn ? 26 + (t - T.window - 7) : null; if (WORLD.trainFilm) { WORLD.trainFilm(tt); WORLD.trainsAt(tt); } }
+           /* the amulet, then the parcel on the table, then the parcel up on the top shelf */
+           if (t < T.wrap + 1.3) { WORLD.parcelAt('none'); WORLD.amuletAt('table'); } else WORLD.parcelAt(t < T.shelf ? 'table' : 'top');
+-          darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], t >= T.sleep ? 1 : 0);   // (R74: asleep on the cut to him asleep)
++          darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], t >= T.sleep ? 1 : 0, T.sleep);   // (R74: asleep on the cut to him asleep)
+           f1Track(t, keys);
+           /* his phone: the message typed and sent, Pho's voice note under it */
+           /* (R62, 7 Dec 2026: typed over 2.45 s, the keyboard's taps under it (y_endings.js u52ptype): the last letter lands on
+@@ -782,8 +801,8 @@
+         { t: T.dial, name: 'speaker', eye: [TABLE.x - 0.35, 1.08, TABLE.z + 0.12], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 36, fd: 30, cut: true },
+         { t: T.pho, name: 'speaker2', eye: [TABLE.x - 0.33, 1.06, TABLE.z + 0.1], at: [TABLE.x + 0.1, 0.76, TABLE.z - 0.12], fp: 34, fd: 28 },
+         /* his own phone: Pho */
+-        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
+-        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.95, TABLE.z], fp: 48, fd: 40 },
++        { t: T.pho, name: 'pho', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++        { t: T.back, name: 'pho2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [48, 39], [-0.09, -0.14], [0.26, 0.26]), fp: 48, fd: 39 },
+         /* Darren calls the maker back */
+         { t: T.back, name: 'darren', eye: [TABLE_EYE[0] + 0.1, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 50, fd: 36, cut: true },   // (R28's checks: fp 40 and 37 before, fd 33 and 31; HOLDHEAD)
+         { t: T.after, name: 'darren2', eye: [TABLE_EYE[0] + 0.14, 1.17, TABLE_EYE[2] + 0.05], at: DHEAD, fp: 48, fd: 34 },
+@@ -883,7 +902,7 @@
+           else {
+             /* (R115) awake on the bench and still shaking, saying so (a tremor of millimetres on his whole body, never a bone
+                bent: the hands' rule), then asleep from the dip to black on */
+-            darrenSits(t, [], t >= T.sleep - 0.05 ? 1 : 0);                    // (his rest as he says it, weak: no talking take's hands)
++            darrenSits(t, [], t >= T.sleep ? 1 : 0, T.sleep);                    // (his rest as he says it, weak: no talking take's hands; v35.0: asleep ON the cut: two pictures before it his hands were thrown 30 cm in front of the lens)
+             const P = cast.darren;
+             if (P && P.ready && t >= T.bench - 0.3 && t < T.sleep) { P.group.position.x += 0.0028 * Math.sin(t * 43.0); P.group.position.z += 0.0022 * Math.sin(t * 37.0 + 1.3); }
+           }
+diff --git a/tools/filmcheck/e5c2/allow.json b/tools/filmcheck/e5c2/allow.json
+index c35b5a9..82aa52b 100644
+--- a/tools/filmcheck/e5c2/allow.json
++++ b/tools/filmcheck/e5c2/allow.json
+@@ -78,5 +78,25 @@
+   "t1": 36.3,
+   "worst": 40,
+   "why": "Chad (R116 of docs/V30.0-E5C2-PLAN.md): \"when player runs back to the shop, it should have a more natural camera shake and bob that looks like running\": his eyes as he runs"
++ },
++ {
++  "film": "endC",
++  "kind": "buzz",
++  "who": "darren",
++  "note": "head",
++  "t0": 38.6,
++  "t1": 43.5,
++  "worst": 3.9,
++  "why": "his own line there is \"My hands still cannot stop shaking.\" (Chad, R115 of docs/V30.0-E5C2-PLAN.md, asked for his sickness to be heard and seen): awake on the bench he shakes, 3 to 4 mm, by the chapter's own hand, until he sleeps"
++ },
++ {
++  "film": "endC",
++  "kind": "buzz",
++  "who": "darren",
++  "note": "hips",
++  "t0": 38.6,
++  "t1": 43.5,
++  "worst": 3.9,
++  "why": "his own line there is \"My hands still cannot stop shaking.\" (Chad, R115 of docs/V30.0-E5C2-PLAN.md, asked for his sickness to be heard and seen): awake on the bench he shakes, 3 to 4 mm, by the chapter's own hand, until he sleeps"
+  }
+ ]
+diff --git a/tools/filmcheck/e5c2/baseline-phone.json b/tools/filmcheck/e5c2/baseline-phone.json
+index 7748c5c..77e4af2 100644
+--- a/tools/filmcheck/e5c2/baseline-phone.json
++++ b/tools/filmcheck/e5c2/baseline-phone.json
+@@ -1,44 +1,11 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-24T22:15:39.552Z",
+- "sha1": "b7959566d620beb85267c8b7bfdd33609107e589",
++ "at": "2026-12-25T00:23:06.068Z",
++ "sha1": "60961857ac78f704a13410069828cd1c6714bab9",
+  "faults": [
+-  {"film":"endA","kind":"snap","who":"darren","t0":36,"t1":36.03,"n":2,"worst":72.22,"note":"head","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":105.34,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":48.03,"t1":48.07,"n":2,"worst":69.8,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"head","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"head","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":23.9,"t1":23.93,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":29.87,"t1":29.9,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"hips","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"hips","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":173.93,"note":"handL","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":317.42,"note":"handR","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":33.7,"note":"head","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":30.93,"note":"head","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":31.05,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.9,"t1":21.9,"n":1,"worst":24.21,"note":"hips","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":162.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":246.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":165.27,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":301.44,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":176.04,"note":"footL","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.07,"t1":20.07,"n":1,"worst":168.48,"note":"footR","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":18.43,"t1":18.8,"n":12,"worst":382.04,"note":"","seen":12,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":20.03,"t1":20.03,"n":1,"worst":780.95,"note":"","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":1453.37,"note":"","seen":1,"take":"Walking"}
++
+  ],
+  "other": [
+-  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, e#c#.js:#)"
++  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+  ]
+ }
+diff --git a/tools/filmcheck/e5c2/baseline.json b/tools/filmcheck/e5c2/baseline.json
+index 4577e7c..b5e9871 100644
+--- a/tools/filmcheck/e5c2/baseline.json
++++ b/tools/filmcheck/e5c2/baseline.json
+@@ -1,44 +1,11 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-24T22:14:31.486Z",
+- "sha1": "b7959566d620beb85267c8b7bfdd33609107e589",
++ "at": "2026-12-25T00:22:13.138Z",
++ "sha1": "60961857ac78f704a13410069828cd1c6714bab9",
+  "faults": [
+-  {"film":"endA","kind":"snap","who":"darren","t0":36,"t1":36.03,"n":2,"worst":72.22,"note":"head","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":105.34,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":48.03,"t1":48.07,"n":2,"worst":69.8,"note":"head","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"head","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"head","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"head","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":0,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":23.9,"t1":23.93,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":29.87,"t1":29.9,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":38.63,"t1":39.17,"n":16,"worst":3.89,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":39.87,"t1":40.4,"n":16,"worst":3.9,"note":"hips","seen":16,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":41.4,"t1":41.87,"n":14,"worst":3.87,"note":"hips","seen":14,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"buzz","who":"darren","t0":42.8,"t1":43.4,"n":18,"worst":3.89,"note":"hips","seen":18,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":173.93,"note":"handL","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"endC","kind":"snap","who":"darren","t0":43.83,"t1":43.87,"n":2,"worst":317.42,"note":"handR","seen":2,"take":"Sit_and_Doze_Off"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":33.7,"note":"head","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":30.93,"note":"head","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":6,"t1":6.03,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":11.97,"t1":12,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":17.93,"t1":17.97,"n":2,"worst":23.16,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":31.05,"note":"hips","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.9,"t1":21.9,"n":1,"worst":24.21,"note":"hips","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":162.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":246.46,"note":"handL","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.03,"t1":20.07,"n":2,"worst":165.27,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.9,"n":2,"worst":301.44,"note":"handR","seen":2,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":176.04,"note":"footL","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"snap","who":"darren","t0":20.07,"t1":20.07,"n":1,"worst":168.48,"note":"footR","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":18.43,"t1":18.8,"n":12,"worst":382.04,"note":"","seen":12,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":20.03,"t1":20.03,"n":1,"worst":780.95,"note":"","seen":1,"take":"Walking"},
+-  {"film":"open","kind":"spin","who":"darren","t0":21.87,"t1":21.87,"n":1,"worst":1453.37,"note":"","seen":1,"take":"Walking"}
++
+  ],
+  "other": [
+-  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, e#c#.js:#)"
++  "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
+  ]
+ }
+diff --git a/tools/net/allow/e5c2-1.json b/tools/net/allow/e5c2-1.json
+new file mode 100644
+index 0000000..a7c98a8
+--- /dev/null
++++ b/tools/net/allow/e5c2-1.json
+@@ -0,0 +1,31 @@
++[
++ {
++  "chapter": "e5c2",
++  "seg": "opening",
++  "kind": "body",
++  "who": "*p52darren*",
++  "from": 0,
++  "to": 24,
++  "most": 19,
++  "why": "Darren in the opening: his walk's cycle closes (it began with the same picture twice: he stood dead still once a step pair), his standing take closes, and he comes round the pillar and turns from the door along a round way (his body went round 60 and 90 degrees in one or two pictures at each corner)"
++ },
++ {
++  "chapter": "e5c2",
++  "seg": "opening",
++  "kind": "mover",
++  "from": 18,
++  "to": 22,
++  "most": 61,
++  "why": "the same: his facing round the corner and at the about-turn, 2 cm off the old way"
++ },
++ {
++  "chapter": "e5c2",
++  "seg": "ending A|ending C",
++  "kind": "body",
++  "who": "*p52darren*",
++  "from": 0,
++  "to": 53,
++  "most": 14,
++  "why": "Darren asleep and awake: his standing and sleeping takes close (each jumped once a round, his head by up to 14 cm), so from the first round on they are at another moment of the same take"
++ }
++]

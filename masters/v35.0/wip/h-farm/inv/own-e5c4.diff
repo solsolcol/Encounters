@@ -1,0 +1,12 @@
+diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
+--- a/masters/v32.0/parts/b_xroad.js
++++ b/masters/v32.0/parts/b_xroad.js
+@@ -1 +1 @@
+-a
++b
+diff --git a/docs/x.md b/docs/x.md
+--- a/docs/x.md
++++ b/docs/x.md
+@@ -1 +1 @@
+-a
++b

@@ -1,0 +1,269 @@
+[
+{
+"chapter": "e4c1",
+"seg": "opening|ending A|ending B|ending C",
+"kind": "seen",
+"who": "Plane 195*",
+"why": "the pickup's glass roof shows the sky from inside; it was a black lid"
+},
+{
+"chapter": "e4c1",
+"seg": "opening",
+"kind": "paint",
+"who": "Plane 195*",
+"from": 62,
+"to": 64.5,
+"why": "it fades with the film's own fade"
+},
+{
+"chapter": "e4c3",
+"seg": "ending A",
+"kind": "lens",
+"from": 50,
+"to": 73,
+"why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"
+},
+{
+"chapter": "e4c3",
+"seg": "ending B",
+"kind": "lens",
+"from": 68,
+"to": 91.5,
+"why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"
+},
+{
+"chapter": "e4c3",
+"seg": "ending C",
+"kind": "lens",
+"from": 57,
+"to": 80.5,
+"why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"
+},
+{
+"chapter": "e4c3",
+"seg": "ending D",
+"kind": "lens",
+"from": 80,
+"to": 102.5,
+"why": "his teacher's face beside the flowers, not behind them: the lens leans 17 cm"
+},
+{
+"chapter": "e4c3",
+"seg": "ending A|ending B|ending C|ending D",
+"kind": "body",
+"who": "hands*",
+"why": "his own hand as a hand is: fingers together, straight, the thumb beside them, a palm's lines (R17, R20)"
+},
+{
+"chapter": "e4c3",
+"seg": "ending D",
+"kind": "seen",
+"who": "arms_mesh 6730*",
+"from": 36,
+"to": 51,
+"why": "his own hand as a hand is: fingers together, straight, the thumb beside them, a palm's lines (R17, R20); ending D's still hand is that hand"
+},
+{
+"chapter": "e4c4",
+"seg": "*",
+"kind": "seen",
+"who": "Buffer 215127*|Buffer 216875*|Buffer 236667*|Buffer 45594*|Buffer 45025*|Buffer 46099*",
+"why": "the family from their full bodies where a film's lens is near, as in play (v26.5)"
+},
+{
+"chapter": "e4c4",
+"seg": "opening",
+"kind": "thing",
+"who": "Buffer 236667*",
+"sign": "gone",
+"why": "the family from their full bodies where a film's lens is near, as in play (v26.5): Mala's full body stood hidden here, her lighter one stands for it"
+},
+{
+"chapter": "e4c4",
+"seg": "opening",
+"kind": "thing",
+"who": "Buffer 46099*",
+"sign": "new",
+"why": "the family from their full bodies where a film's lens is near, as in play (v26.5)"
+},
+{
+"chapter": "e4c5",
+"seg": "*",
+"kind": "thing",
+"who": "the case's shade*|the receiving room's light*|the pieces' shade*",
+"sign": "new",
+"why": "the receiving room's own light and shade: still sheets laid on its walls, the table, the case and the pieces (R240)"
+},
+{
+"chapter": "e4c5",
+"seg": "*",
+"kind": "mover",
+"who": "the case's shade*",
+"why": "it goes with the case"
+},
+{
+"chapter": "e4c5",
+"seg": "*",
+"kind": "seen",
+"who": "the pieces' shade*",
+"why": "it comes and goes with the pieces"
+},
+{
+"chapter": "e4c5",
+"seg": "film bagtied",
+"kind": "lens",
+"from": 36,
+"to": 79,
+"why": "Pho's and Mr Koh's faces on their lines; the long shot from behind stays beneath"
+},
+{
+"chapter": "e4c5",
+"seg": "film bagtied",
+"kind": "body",
+"who": "p5koh|pho",
+"from": 40,
+"to": 80,
+"most": 2,
+"why": "a full body drawn where the lens is near: joints within a centimetre or two"
+},
+{
+"chapter": "e4c5",
+"seg": "film bagtied",
+"kind": "mover",
+"who": "group #*",
+"why": "the lens's pivot"
+},
+{
+"chapter": "e4c5",
+"seg": "film collector",
+"kind": "lens",
+"from": 0,
+"to": 24,
+"why": "the first shot from the doorway (it began inside Jun's neck); his face, then the look down to the case"
+},
+{
+"chapter": "e4c5",
+"seg": "film collector",
+"kind": "body",
+"who": "p5collector",
+"from": 14,
+"to": 25,
+"most": 2,
+"why": "his nearer body as the lens is nearer"
+},
+{
+"chapter": "e4c5",
+"seg": "film collector",
+"kind": "mover",
+"who": "group #*",
+"why": "the lens's pivot"
+},
+{
+"chapter": "e4c5",
+"seg": "film collector",
+"kind": "seen",
+"who": "Buffer 33970*|Buffer 177705*",
+"from": 0,
+"to": 5,
+"why": "the collector's two bodies, far and near, change places a little later: he is seen from the door first"
+},
+{
+"chapter": "e4c5",
+"seg": "ending A|ending B|ending C|ending D",
+"kind": "lens",
+"why": "the faces where a face belongs as they speak (R240, R25)"
+},
+{
+"chapter": "e4c5",
+"seg": "ending A|ending B|ending C|ending D",
+"kind": "mover",
+"who": "group #*",
+"why": "the lens's pivot"
+},
+{
+"chapter": "e5c1",
+"seg": "film keepsake",
+"kind": "paint",
+"who": "Plane 759*|Buffer 4*|Plane 4 *|candle 2210*|output_unwrapped 1442*|output_unwrapped 17246*",
+"from": 5.5,
+"to": 10.2,
+"why": "the packet's shot stopped down so that cloth, cord and flame are seen; given back as it ends"
+},
+{
+"chapter": "e5c2",
+"seg": "ending A",
+"kind": "lens",
+"from": 6,
+"to": 30.5,
+"why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down"
+},
+{
+"chapter": "e5c2",
+"seg": "ending B",
+"kind": "lens",
+"from": 14,
+"to": 28,
+"why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down"
+},
+{
+"chapter": "e5c2",
+"seg": "ending A",
+"kind": "mover",
+"who": "group #*|his phone*",
+"from": 0,
+"to": 46,
+"why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down; the phone held up in the player's hand stays at the picture's foot"
+},
+{
+"chapter": "e5c2",
+"seg": "ending B",
+"kind": "mover",
+"who": "group #*|his phone*",
+"from": 8,
+"to": 29,
+"why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down; the phone in his hand stays at the picture's foot"
+},
+{
+"chapter": "e5c3",
+"seg": "film lift",
+"kind": "lens",
+"from": 0,
+"to": 17,
+"why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240)"
+},
+{
+"chapter": "e5c3",
+"seg": "film lift",
+"kind": "mover",
+"who": "group*",
+"from": 2,
+"to": 17,
+"why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240): the pivots, the hand light and the badge that go with the lens"
+},
+{
+"chapter": "e5c3",
+"seg": "film lift",
+"kind": "seen",
+"who": "Plane 4*",
+"from": 1,
+"to": 17,
+"why": "the reflection in the shut doors comes and goes"
+},
+{
+"chapter": "e5c3",
+"seg": "ending C",
+"kind": "lens",
+"from": 45,
+"to": 65,
+"why": "the 5 whole at the end, not cut by the bar (R10 of e5c3)"
+},
+{
+"chapter": "e5c3",
+"seg": "ending C",
+"kind": "mover",
+"who": "group #*",
+"from": 14,
+"to": 65,
+"why": "the lens's pivot"
+}
+]

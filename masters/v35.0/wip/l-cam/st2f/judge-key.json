@@ -1,0 +1,42 @@
+{
+ "1": {
+  "still": "turn-phone-027.0.jpg",
+  "new": "Y",
+  "changed": 18.38
+ },
+ "2": {
+  "still": "turn-phone-033.0.jpg",
+  "new": "X",
+  "changed": 30.46
+ },
+ "3": {
+  "still": "call-phone-042.0.jpg",
+  "new": "X",
+  "changed": 30.38
+ },
+ "4": {
+  "still": "endC-desk-033.0.jpg",
+  "new": "X",
+  "changed": 17.22
+ },
+ "5": {
+  "still": "endD-phone-030.0.jpg",
+  "new": "X",
+  "changed": 18.58
+ },
+ "6": {
+  "still": "endD-phone-048.0.jpg",
+  "new": "X",
+  "changed": 21.36
+ },
+ "7": {
+  "still": "endD-phone-054.0.jpg",
+  "new": "X",
+  "changed": 24.71
+ },
+ "8": {
+  "still": "endD-phone-060.0.jpg",
+  "new": "X",
+  "changed": 26.77
+ }
+}

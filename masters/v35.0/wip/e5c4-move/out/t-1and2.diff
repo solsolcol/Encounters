@@ -1,0 +1,61 @@
+diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
+--- a/masters/v32.0/parts/c_cast.js
++++ b/masters/v32.0/parts/c_cast.js
+@@ -28,12 +28,57 @@
+     /* ---------------------------------------------------------------- THE CAST */
+     const cast = {};
+     /* (the roles, who wears each until its body lands, and what is declared: a_roles.js, read before build()) */
++    /* A STANDING TAKE THAT DOES NOT END WHERE IT BEGAN (v35.0, the motion check: 332 of this chapter's 756 known faults). Every eight
++       seconds, in every film and all through play, Uncle Benny, Desmond and Mei Ling jumped: their stand (`Hands_Pockets`) ends with the left hand 69 to 73 mm, the left
++       foot 31 mm and the hips 21 mm from where it starts. Every other take they stand, sit, listen or walk in closes to a millimetre (measured in all nine files). Its last 1.6 s are
++       eased onto its first moment, as a person comes to rest (mkPerson's own loopOf); its length, and all of it before that, as it was */
++    const LOOPS54 = { Hands_Pockets: [0, 239 / 30, 1.6] };
++    /* A STAND STOOD UP (v35.0, the motion check's `stoop`: Jason, in every film, on knees bent by 25 to 44 degrees, his trunk 16 degrees further forward than anybody who stands at ease: Meshy's
++       Long_Breathe_and_Look_Around is a runner getting his breath back). No other take of the game looks about as it does, so it stays his, and all of it above the hips with it: his looks, his
++       breath, his arms. The hips are lifted and brought over the feet, and each leg reaches down again to the ankle just where the take has it: the knee at its straightest `lo` degrees, `keep` of the
++       take's own give left in it. Worked out once from the take's own keys as his file lands and written as the same take, so every film, blend and phase plays it as before */
++    const EASY54 = { jason: { lo: 7, keep: 0.4, fwd: 0.038, trunk: -11, neck: 6, nod: 5 } };
++    function standEasy(P, name, E) {
++      const A0 = P.acts && P.acts[name]; if (!A0 || !P.hips) { console.warn(P.key + ' has no take ' + name + ' to stand up'); return; }
++      const S = ['Left', 'Right'].map(q => ({ up: slipperBone(P, q + 'UpLeg'), leg: slipperBone(P, q + 'Leg'), foot: slipperBone(P, q + 'Foot'), R: [] }));
++      if (S.some(s => !s.up || !s.leg || !s.foot)) { console.warn(P.key + ': its legs are not all there to stand up on'); return; }
++      const clip = A0.getClip(), d = clip.duration, N = Math.round(d * 30), V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), H = [], bones = [P.hips].concat(...S.map(s => [s.up, s.leg, s.foot]));
++      const was = Object.keys(P.acts).map(k => [P.acts[k], P.acts[k].getEffectiveWeight(), P.acts[k].time]);
++      for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
++      for (let i = 0; i <= N; i++) { A0.time = Math.min(d - 1e-4, d * i / N); P.mixer.update(0); P.group.updateWorldMatrix(true, true);
++        H.push({ p: P.hips.getWorldPosition(V()), q: P.hips.getWorldQuaternion(Q()) });
++        for (const s of S) s.R.push({ U: s.up.getWorldPosition(V()), K: s.leg.getWorldPosition(V()), A: s.foot.getWorldPosition(V()), qU: s.up.getWorldQuaternion(Q()), qL: s.leg.getWorldQuaternion(Q()), qF: s.foot.getWorldQuaternion(Q()) }); }
++      /* how far each leg is bent at each moment, and the lift that leaves it bent by `w` once the hips are brought forward */
++      const DEG = Math.PI / 180, F = V().set(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(Q())); F.y = 0; F.normalize().multiplyScalar(E.fwd || 0);
++      const bendOf = (r) => { const a = r.U.distanceTo(r.K), b = r.K.distanceTo(r.A), c = r.U.distanceTo(r.A); return Math.PI - Math.acos(Math.max(-1, Math.min(1, (a * a + b * b - c * c) / (2 * a * b)))); };
++      const liftTo = (r, w) => { const a = r.U.distanceTo(r.K), b = r.K.distanceTo(r.A), c2 = a * a + b * b + 2 * a * b * Math.cos(w), x = r.U.x + F.x - r.A.x, z = r.U.z + F.z - r.A.z; return Math.sqrt(Math.max(0, c2 - x * x - z * z)) - (r.U.y - r.A.y); };
++      const least = H.map((_, i) => Math.min(bendOf(S[0].R[i]), bendOf(S[1].R[i]))), low = Math.min(...least);
++      const top = H.map((_, i) => Math.min(liftTo(S[0].R[i], 3 * DEG), liftTo(S[1].R[i], 3 * DEG))), raw = H.map((_, i) => { const w = E.lo * DEG + E.keep * (least[i] - low); return Math.min(top[i], liftTo(S[0].R[i], w), liftTo(S[1].R[i], w)); });
++      /* (read over a fifth of a second either side, round the take's end: which leg is the straighter changes from one moment to the next) */
++      const M = 6, lift = raw.map((_, i) => { let s = 0, n = 0; for (let k = -M; k <= M; k++) { const g = 1 + Math.cos(Math.PI * k / (M + 1)); s += g * raw[(((i + k) % N) + N) % N]; n += g; } return Math.min(s / n, top[i]); });
++      if (!lift.every(Number.isFinite)) { console.warn(P.key + ': ' + name + ' cannot be stood up: left as it is'); for (const [a, w, t] of was) { a.setEffectiveWeight(w); a.time = t; } P.mixer.update(0); return; }
++      const par = P.hips.parent, qp = par.getWorldQuaternion(Q()).invert(), T = new Map(bones.map(b => [b, []])), v = V(), v2 = V(), v3 = V(), q = Q(), put4 = (b, x) => { const L = T.get(b), n = L.length; if (n && L[n - 4] * x.x + L[n - 3] * x.y + L[n - 2] * x.z + L[n - 1] * x.w < 0) L.push(-x.x, -x.y, -x.z, -x.w); else L.push(x.x, x.y, x.z, x.w); };
++      const hp = []; H.forEach((h, i) => { v.copy(h.p).add(F); v.y += lift[i]; par.worldToLocal(v); hp.push(v.x, v.y, v.z);
++        for (const s of S) { const r = s.R[i], U = v2.copy(r.U).add(F); U.y += lift[i]; const a = r.U.distanceTo(r.K), b = r.K.distanceTo(r.A), c = U.distanceTo(r.A), ax = v.copy(r.A).sub(U).divideScalar(c);
++          const along = (a * a + c * c - b * b) / (2 * c), out = Math.sqrt(Math.max(0, a * a - along * along)); v3.copy(r.K).sub(U); v3.addScaledVector(ax, -v3.dot(ax)).normalize();
++          const K = v3.multiplyScalar(out).addScaledVector(ax, along).add(U), qU = Q().setFromUnitVectors(r.K.clone().sub(r.U).normalize(), K.clone().sub(U).normalize()).multiply(r.qU), qL = Q().setFromUnitVectors(r.A.clone().sub(r.K).normalize(), r.A.clone().sub(K).normalize()).multiply(r.qL);
++          put4(s.up, q.copy(h.q).invert().multiply(qU)); put4(s.leg, q.copy(qU).invert().multiply(qL)); put4(s.foot, q.copy(qL).invert().multiply(r.qF)); } });
++      const times = Float32Array.from(H, (_, i) => d * i / N), mine = new Map([[P.hips.name + '.position', hp]]); for (const s of S) for (const b of [s.up, s.leg, s.foot]) mine.set(b.name + '.quaternion', T.get(b));
++      let laid = 0; const tracks = clip.tracks.map(t => { const m = mine.get(t.name); if (!m) return t; laid++; return new t.constructor(t.name, times, Float32Array.from(m)); });
++      if (laid !== 7) console.warn(P.key + ': ' + name + ' stood up by ' + laid + ' of its 7 joints');
++      A0.stop(); P.mixer.uncacheAction(clip); const A = P.mixer.clipAction(new THREE.AnimationClip(name, d, tracks)); A.enabled = true; A.play(); P.acts[name] = A;
++      for (const [a, w, t] of was) { const b = a === A0 ? A : a; b.setEffectiveWeight(w); b.time = t; } P.mixer.update(0);
++      P.easy54 = { name, bend: least.map(x => +(x / DEG).toFixed(1)), lift: lift.map(x => +(x * 100).toFixed(2)) };
++    }
+     function castOne(name) {
+       const R = ROLES[name].use, sk = {}; if (R.full) sk[0] = R.full; if (R.mid) sk[2] = R.mid;
+       const o = { y: 0, take: R.rest, talk: R.talk || null, skins: sk, blobW: 0.75, blobD: 0.55, pace: true };
+       if (R.meshy) { o.hdBones = ['Spine', 'neck', 'Head']; if (R.talk) o.headDamp = { [R.talk]: [0.5] }; }
++      o.loops = LOOPS54;
++      const E = EASY54[name]; if (E && E.trunk) o.upright = { [R.rest]: { trunk: E.trunk, head: E.neck || 0, nod: E.nod || 0, arms: 1 } };
+       const P = mkPerson(R.key, 0, 0, 0, o);
+       P.name54 = name; P.takes54 = R;
++      if (E) P.then.push(() => standEasy(P, R.rest, E));
+       P.ht = null;                                                 // (R45 to R55 of episode 5 chapter 1: no code pass on a hand made here)
+       /* (R7 of the last chapter: in PLAY a person can be seen from anywhere, so one speaks there without the talking take's
+          gesture, which presses an elbow or a hand into its own body on some of these rigs; the films show the gesture only

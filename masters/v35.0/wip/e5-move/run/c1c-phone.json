@@ -1,0 +1,248 @@
+{
+ "chapter": "e5c1",
+ "frame": "phone",
+ "asset": "e5c1.10467ae834.js",
+ "sha1": "9c9c7c742740a033c08a46715e426c817947e1c9",
+ "at": "2026-12-25T00:30:58.516Z",
+ "films": {
+  "open": {
+   "secs": 62.7,
+   "frames": 1881,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "phoStand",
+     "t0": 33.6,
+     "t1": 42.3,
+     "n": 88,
+     "worst": 149,
+     "note": "points of the body inside the solid at x -4.2, z -1.7",
+     "seen": 0,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "grace",
+     "t0": 55.8,
+     "t1": 55.8,
+     "n": 1,
+     "worst": 4,
+     "note": "points of the body inside the solid at x 0.5, z -0.3",
+     "seen": 0,
+     "take": "Walking"
+    },
+    {
+     "state": "known",
+     "kind": "wall",
+     "who": "grace",
+     "t0": 57.8,
+     "t1": 58.5,
+     "n": 8,
+     "worst": 17,
+     "note": "cm into the solid at x 0.5, z -0.3",
+     "seen": 0,
+     "take": "rise"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "grace",
+     "t0": 55.1,
+     "t1": 55.1,
+     "n": 1,
+     "worst": 33.93,
+     "note": "head",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "grace",
+     "t0": 55.1,
+     "t1": 55.1,
+     "n": 1,
+     "worst": 33.36,
+     "note": "hips",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.83,
+     "t1": 15.87,
+     "n": 2,
+     "worst": 29.56,
+     "note": "head",
+     "seen": 2,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.87,
+     "t1": 15.87,
+     "n": 1,
+     "worst": 21.02,
+     "note": "hips",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.87,
+     "t1": 15.87,
+     "n": 1,
+     "worst": 66.21,
+     "note": "handL",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.83,
+     "t1": 15.87,
+     "n": 2,
+     "worst": 132.33,
+     "note": "handR",
+     "seen": 2,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.83,
+     "t1": 15.87,
+     "n": 2,
+     "worst": 204.5,
+     "note": "footL",
+     "seen": 2,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoStand",
+     "t0": 15.87,
+     "t1": 15.87,
+     "n": 1,
+     "worst": 92.97,
+     "note": "footR",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58,
+     "t1": 58,
+     "n": 1,
+     "worst": 0.37,
+     "note": "metres gone in a second, the feet 0.14 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "known",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.2,
+     "t1": 58.2,
+     "n": 1,
+     "worst": 0.37,
+     "note": "metres gone in a second, the feet 0.07 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "known",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.4,
+     "t1": 58.6,
+     "n": 2,
+     "worst": 0.36,
+     "note": "metres gone in a second, the feet 0.04 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    }
+   ]
+  },
+  "keepsake": {
+   "secs": 17.6,
+   "frames": 529,
+   "faults": []
+  },
+  "cord": {
+   "secs": 52.4,
+   "frames": 1571,
+   "faults": []
+  },
+  "home": {
+   "secs": 58.4,
+   "frames": 1752,
+   "faults": []
+  },
+  "endA": {
+   "secs": 148.4,
+   "frames": 4451,
+   "faults": []
+  },
+  "endB": {
+   "secs": 169,
+   "frames": 5071,
+   "faults": []
+  },
+  "endC": {
+   "secs": 164.1,
+   "frames": 4923,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 3.93,
+     "t1": 4,
+     "n": 3,
+     "worst": 13.88,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 9.33,
+     "t1": 9.5,
+     "n": 6,
+     "worst": 15.85,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 6,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 161.3,
+   "frames": 4839,
+   "faults": []
+  }
+ },
+ "new": 2,
+ "known": 15,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

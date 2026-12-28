@@ -1,0 +1,7 @@
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; L=$S/ag/l-cam; cd /home/user/Encounters
+C1='{"on":"amma","size":[0.27,0.26],"eye":[0.6,1.1,4.8],"at":"right"}'; C2='{"on":"amma","size":[0.3,0.3],"eye":[0.3,1.0,4.95],"at":"left"}'
+JC="[[15.9,null,\"as\"],[15.9,$C1,\"side\"],[15.9,$C2,\"near\"],[15.4,$C1,\"side0\"]]"; JA='[[21.6,null,"as"],[21.6,{"on":"ravi","size":[0.32,0.36],"eye":[[-0.18,1.5,4.94],[0.12,1.5,4.96]],"at":"left"},"left"]]'; JB='[[18.6,null,"as"],[20.4,{"on":"ravi","size":0.26,"eye":[0.62,0.5,4.55]},"wide"]]'
+python3 -I tools/farm/farm.py ask "e4c4 C phone" "node farm-with/shotwhy.mjs e4c4 endC - phone '$JC'" "e4c4 C desk" "node farm-with/shotwhy.mjs e4c4 endC - desk '$JC'" "e4c4 A phone" "node farm-with/shotwhy.mjs e4c4 endA - phone '$JA'" "e4c4 A desk" "node farm-with/shotwhy.mjs e4c4 endA - desk '$JA'" "e4c4 B phone" "node farm-with/shotwhy.mjs e4c4 endB - phone '$JB'" --patch $L/hand7/e4c4-all.diff --with /root/lcam/with/shotwhy.mjs --by L-CAM --mins 30 --out $L/why4 > $L/hand7/why4.log 2>&1 &
+J='[[13.7,null,"a137"],[14.3,null,"a143"],[14.3,{"on":"grace","size":0.32,"side":-55,"up":0.15,"at":"left"},"m55"],[24.7,null,"as2"]]'
+python3 -I tools/farm/farm.py ask "why2 e5c1 cord desk" "node farm-with/shotwhy.mjs e5c1 cord breaking desk '$J'" "why2 e5c1 cord phone" "node farm-with/shotwhy.mjs e5c1 cord breaking phone '$J'" --patch $L/hand7/e5c1-all.diff --with /root/lcam/with/shotwhy.mjs --by L-CAM --mins 30 --out $L/why2 > $L/hand7/why2.log 2>&1 &
+wait

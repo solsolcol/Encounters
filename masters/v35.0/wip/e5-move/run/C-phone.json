@@ -1,0 +1,136 @@
+{
+ "chapter": "e5c1",
+ "frame": "phone",
+ "asset": "e5c1.ea138547b2.js",
+ "sha1": "0b05ce3880202fdabb38d7e2fa25a984945b79c2",
+ "at": "2026-12-25T03:38:11.645Z",
+ "films": {
+  "open": {
+   "secs": 62.7,
+   "frames": 1881,
+   "read": {
+    "pho": 41,
+    "grace": 173,
+    "marcus": 938,
+    "phoStand": 330
+   },
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "skin",
+     "who": "phoStand",
+     "t0": 33.6,
+     "t1": 42.3,
+     "n": 88,
+     "worst": 149,
+     "note": "points of the body inside the solid at x -4.2, z -1.7",
+     "seen": 0,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "meant",
+     "kind": "wall",
+     "who": "grace",
+     "t0": 57.8,
+     "t1": 58.5,
+     "n": 8,
+     "worst": 17,
+     "note": "cm into the solid at x 0.5, z -0.3",
+     "seen": 0,
+     "take": "rise"
+    },
+    {
+     "state": "meant",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.2,
+     "t1": 58.2,
+     "n": 1,
+     "worst": 0.37,
+     "note": "metres gone in a second, the feet 0.07 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "meant",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.4,
+     "t1": 58.6,
+     "n": 2,
+     "worst": 0.36,
+     "note": "metres gone in a second, the feet 0.04 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    }
+   ]
+  },
+  "keepsake": {
+   "secs": 17.6,
+   "frames": 529,
+   "read": {
+    "pho": 163,
+    "grace": 168,
+    "marcus": 168
+   },
+   "faults": []
+  },
+  "cord": {
+   "secs": 52.4,
+   "frames": 1571,
+   "read": {
+    "pho": 333,
+    "grace": 990,
+    "marcus": 990
+   },
+   "faults": []
+  },
+  "home": {
+   "secs": 58.4,
+   "frames": 1752,
+   "read": {},
+   "faults": []
+  },
+  "endA": {
+   "secs": 148.4,
+   "frames": 4451,
+   "read": {
+    "pho": 150,
+    "phoStand": 1096
+   },
+   "faults": []
+  },
+  "endB": {
+   "secs": 169,
+   "frames": 5071,
+   "read": {
+    "pho": 150,
+    "phoStand": 1035
+   },
+   "faults": []
+  },
+  "endC": {
+   "secs": 164.1,
+   "frames": 4923,
+   "read": {
+    "pho": 150,
+    "phoStand": 1107
+   },
+   "faults": []
+  },
+  "endD": {
+   "secs": 161.3,
+   "frames": 4839,
+   "read": {
+    "pho": 150,
+    "phoStand": 1128
+   },
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 1,
+ "meant": 4,
+ "dnf": 0,
+ "errors": 0
+}

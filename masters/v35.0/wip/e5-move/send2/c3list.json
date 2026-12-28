@@ -1,0 +1,15 @@
+{"old": "/workspace/base", "new": "/root/e5-move/new3", "seed": 3, "pairs": [
+["C tube", "e5c3", "endC", "phone", "strip", 14.2, 0.2, 6, 2], ["C tube", "e5c3", "endC", "desk", "strip", 14.2, 0.2, 4, 3],
+["C throw", "e5c3", "endC", "phone", "strip", 32.0, 0.0667, 6, 2], ["C throw", "e5c3", "endC", "desk", "strip", 32.0, 0.0667, 4, 3],
+["C slide", "e5c3", "endC", "phone", "strip", 32.6, 0.1334, 6, 2], ["C slide", "e5c3", "endC", "desk", "strip", 32.6, 0.1334, 4, 3],
+["D bag", "e5c3", "endD", "phone", "strip", 22.5, 0.1334, 6, 2], ["D bag", "e5c3", "endD", "desk", "strip", 22.5, 0.1334, 4, 3],
+["D television", "e5c3", "endD", "phone", "strip", 25.6, 0.0667, 6, 2], ["D television", "e5c3", "endD", "desk", "strip", 25.6, 0.0667, 4, 3],
+["D whisper", "e5c3", "endD", "phone", "strip", 31.4, 0.0667, 6, 2], ["D whisper", "e5c3", "endD", "desk", "strip", 31.4, 0.0667, 4, 3],
+["D turned back", "e5c3", "endD", "phone", "strip", 32.3, 0.0667, 6, 2], ["D turned back", "e5c3", "endD", "desk", "strip", 32.3, 0.0667, 4, 3],
+["D throw", "e5c3", "endD", "phone", "strip", 33.3, 0.0667, 6, 2], ["D throw", "e5c3", "endD", "desk", "strip", 33.3, 0.0667, 4, 3],
+["D slide and fall", "e5c3", "endD", "phone", "strip", 34.1, 0.1667, 6, 2], ["D slide and fall", "e5c3", "endD", "desk", "strip", 34.1, 0.1667, 4, 3],
+["A counter", "e5c3", "endA", "phone", "still", 19.0, 1, 1, 1], ["A counter", "e5c3", "endA", "desk", "still", 19.0, 1, 1, 1],
+["A 214", "e5c3", "endA", "phone", "still", 24.5, 1, 1, 1], ["A 214", "e5c3", "endA", "desk", "still", 24.5, 1, 1, 1],
+["D counter", "e5c3", "endD", "phone", "still", 43.0, 1, 1, 1], ["D counter", "e5c3", "endD", "desk", "still", 43.0, 1, 1, 1],
+["C lobby lift", "e5c3", "endC", "phone", "still", 1.5, 1, 1, 1], ["C lobby lift", "e5c3", "endC", "desk", "still", 1.5, 1, 1, 1]
+]}

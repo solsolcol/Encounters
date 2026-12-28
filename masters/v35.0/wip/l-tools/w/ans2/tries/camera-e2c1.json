@@ -1,0 +1,308 @@
+{
+ "chapter": "e2c1",
+ "asset": "e2c1.c4b74ef073.js",
+ "sha1": "33906b80f92e8191c5c2f28d481050d15ecf6a0d",
+ "at": "2026-12-25T01:48:04.203Z",
+ "films": {
+  "intro": {
+   "secs": 83.6,
+   "frames": 2424,
+   "cuts": [
+    42.807
+   ],
+   "read": {
+    "botak": 331,
+    "botak 2": 131,
+    "botak 3": 174,
+    "botak 4": 341,
+    "botak 5": 294,
+    "botak 6": 330,
+    "botak 7": 314,
+    "botak 8": 338,
+    "botak 11": 204,
+    "botak 12": 204,
+    "botak 13": 204,
+    "botak 14": 204,
+    "botak 15": 204,
+    "botak 16": 204,
+    "botak 17": 183,
+    "botak 18": 177,
+    "botak 19": 182,
+    "botak 20": 204,
+    "botak 21": 252,
+    "botak 22": 252,
+    "botak 23": 252,
+    "botak 24": 252,
+    "botak 25": 252,
+    "botak 26": 252,
+    "botak 27": 252,
+    "botak 28": 252,
+    "botak 29": 252,
+    "botak 30": 252,
+    "botak 31": 252,
+    "botak 32": 252,
+    "botak 33": 252,
+    "botak 34": 252,
+    "botak 35": 252,
+    "botak 36": 252,
+    "botak 37": 252,
+    "botak 38": 252,
+    "botak 39": 252,
+    "botak 40": 252,
+    "botak 41": 252,
+    "botak 42": 252,
+    "botak 43": 252,
+    "botak 44": 252,
+    "botak 45": 252,
+    "botak 46": 252,
+    "botak 47": 252,
+    "botak 48": 252,
+    "encik2": 252,
+    "fbosling": 683,
+    "admintee": 544,
+    "admintee 2": 671,
+    "encik2 2": 711,
+    "fbosling 4": 196,
+    "admintee 3": 722,
+    "admintee 4": 613,
+    "admintee 5": 543,
+    "admintee 6": 654,
+    "admintee 7": 733,
+    "admintee 8": 721
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 30.77,
+     "t1": 34.71,
+     "n": 49,
+     "worst": 0.35,
+     "note": "its way, m/s changed in a frame",
+     "seen": 49,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 74.51,
+     "t1": 75.31,
+     "n": 5,
+     "worst": 0.54,
+     "note": "m/s over the ground and no step in it",
+     "seen": 5,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 75.91,
+     "t1": 75.91,
+     "n": 1,
+     "worst": 0.5,
+     "note": "m/s over the ground and no step in it",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 30.44,
+     "t1": 36.04,
+     "n": 29,
+     "worst": 3.51,
+     "note": "m/s, faster than he walks",
+     "seen": 29,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling",
+     "t0": 52.31,
+     "t1": 52.34,
+     "n": 2,
+     "worst": 41.35,
+     "note": "head",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling",
+     "t0": 52.31,
+     "t1": 52.34,
+     "n": 2,
+     "worst": 24.24,
+     "note": "hips",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling",
+     "t0": 52.31,
+     "t1": 52.34,
+     "n": 2,
+     "worst": 176.92,
+     "note": "handL",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling",
+     "t0": 53.21,
+     "t1": 53.21,
+     "n": 1,
+     "worst": 68.12,
+     "note": "handL",
+     "seen": 1,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endA": {
+   "secs": 25.3,
+   "frames": 690,
+   "cuts": [],
+   "read": {
+    "fbosling 2": 34,
+    "sleepanim 2": 80,
+    "sleepanim 3": 36,
+    "sleepanim 4": 53
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 12.43,
+     "t1": 12.43,
+     "n": 1,
+     "worst": 0.56,
+     "note": "m/s over the ground and no step in it",
+     "seen": 1,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 20.67,
+     "t1": 21.63,
+     "n": 10,
+     "worst": 33.04,
+     "note": "head",
+     "seen": 10,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 20.67,
+     "t1": 21.7,
+     "n": 8,
+     "worst": 33.37,
+     "note": "hips",
+     "seen": 8,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "fbosling 2",
+     "t0": 21.6,
+     "t1": 21.7,
+     "n": 4,
+     "worst": 2.36,
+     "note": "m/s, faster than their own walk",
+     "seen": 4,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endB": {
+   "secs": 22.6,
+   "frames": 667,
+   "cuts": [],
+   "read": {
+    "sleepanim 3": 56,
+    "sleepanim 4": 57
+   },
+   "faults": []
+  },
+  "endC": {
+   "secs": 18.2,
+   "frames": 535,
+   "cuts": [],
+   "read": {
+    "sleepanim": 380,
+    "sleepanim 2": 378,
+    "sleepanim 3": 80,
+    "sleepanim 4": 55
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "sleepanim 2",
+     "t0": 7.23,
+     "t1": 7.27,
+     "n": 2,
+     "worst": 21.56,
+     "note": "head",
+     "seen": 2,
+     "take": "Sleep_Normally"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "sleepanim 2",
+     "t0": 7.27,
+     "t1": 7.27,
+     "n": 1,
+     "worst": 59.72,
+     "note": "handL",
+     "seen": 1,
+     "take": "Sleep_Normally"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "sleepanim 2",
+     "t0": 7.23,
+     "t1": 7.27,
+     "n": 2,
+     "worst": 109.78,
+     "note": "footL",
+     "seen": 2,
+     "take": "Sleep_Normally"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 14,
+   "frames": 68,
+   "cuts": [],
+   "read": {
+    "sleepanim 3": 68,
+    "sleepanim 4": 68
+   },
+   "faults": []
+  }
+ },
+ "new": 15,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

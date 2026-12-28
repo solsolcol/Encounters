@@ -1,0 +1,207 @@
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 9a9d934..c9efeb5 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -122,13 +122,17 @@ const watchObj = () => p.evaluate(() => {
+   window.__sawBanner = false; window.__sawDone = false;
+   const box = document.querySelector('#objective .obox');
+   const txt = document.getElementById('objTxt');
+-  window.__objTick = setInterval(() => {
++  const look = () => {
+     if (!box.classList.contains('done')) return;
+     window.__sawDone = true;
+     if (txt.textContent.toUpperCase().includes('COMPLETE')) window.__sawBanner = true;
+-  }, 40);
++  };
++  window.__objTick = setInterval(look, 40);
++  /* (25 Dec 2026, DESK B: missed once at GitHub, where a picture takes longer than the beat: the words' own timer and the next paint, which takes the class away, stood side by side with no tick between them. An observer looks too now, the moment the words are written; either has
++     only to have seen what stood there) */
++  if (window.__objOb) window.__objOb.disconnect(); (window.__objOb = new MutationObserver(look)).observe(box, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true });
+ });
+-const stopObj = () => p.evaluate(() => clearInterval(window.__objTick));
++const stopObj = () => p.evaluate(() => { clearInterval(window.__objTick); if (window.__objOb) window.__objOb.disconnect(); });
+ await watchObj();
+ await p.evaluate(() => window.__enc.kit.objective('Second order'));
+ K.objNextLands = await until(() => {
+@@ -1055,16 +1059,17 @@ K.stakesShowcase = await p.evaluate(async () => {
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const label0 = el.querySelector('.unLabel').textContent, sub0 = 'Added to your bag';
+   let told = 0;
++  /* (25 Dec 2026, DESK B: the look is read as the showing opens and at every change of it after, never only after three frames, which on a machine without a graphics card may take longer than the showing) */
++  const lookNow = () => E.getState() === 'unlock' && el.classList.contains('gold') && el.querySelector('.unLabel').textContent === 'L1'
++    && document.getElementById('unName').textContent === 'N1' && el.querySelector('.unSub').textContent === 'S1'
++    && getComputedStyle(document.getElementById('unClose')).visibility === 'hidden';
++  let look = false; const ob = new MutationObserver(() => { look = look || lookNow(); }); ob.observe(el, { attributes: true, subtree: true, childList: true, characterData: true });
+   /* (auto 6 s, not 1.2: on a box drawing a frame a second, the three frames waited for before the look is read outlast a
+      1.2 s showing, and build 20's run read a splash already gone: the game was right, the wait was the fault) */
+   /* (18 Nov: auto 20 s. With two software renderers on the box three frames took longer than 6 s, and the look was read
+      after the showing had gone: the same fault as build 20's, one step further) */
+-  const shown = E.kit.unlock('amulet', { gold: true, auto: 20, label: 'L1', name: 'N1', sub: 'S1', sound: 'itemunlock', onClose: () => { told++; } });
+-  await frames(3);
+-  const look = E.getState() === 'unlock' && el.classList.contains('gold') && el.querySelector('.unLabel').textContent === 'L1'
+-    && document.getElementById('unName').textContent === 'N1' && el.querySelector('.unSub').textContent === 'S1'
+-    && getComputedStyle(document.getElementById('unClose')).visibility === 'hidden';
+-  const t0 = performance.now();
++  const t0 = performance.now(), shown = E.kit.unlock('amulet', { gold: true, auto: 20, label: 'L1', name: 'N1', sub: 'S1', sound: 'itemunlock', onClose: () => { told++; } });
++  look = look || lookNow(); for (let k = 0; k < 3 && E.getState() === 'unlock'; k++) { await frames(1); look = look || lookNow(); } ob.disconnect();
+   const gone = await until(() => E.getState() === 'play', 60000) && told === 1 && performance.now() - t0 > 600 && E.unlockState().id === null;
+   await until(() => el.classList.contains('hide'), 5000);
+   const plain = E.kit.unlock('amulet'); await frames(3);
+@@ -1072,9 +1077,8 @@ K.stakesShowcase = await p.evaluate(async () => {
+     && getComputedStyle(document.getElementById('unClose')).visibility !== 'hidden';
+   await new Promise(r => setTimeout(r, 900)); E.unlockClose('key');
+   const closed = await until(() => E.getState() === 'play', 20000);
+-  console.log('stakesShowcase', JSON.stringify({ shown, look, gone, told, plain, back, closed, label0 }));
+-  return shown && look && gone && plain && back && closed;
+-}).catch(e => { console.log('stakesShowcase threw', e.message); return false; });
++  return { shown, look, gone, told, plain, back, closed, label0 };
++}).then(R => { const ok = !!(R.shown && R.look && R.gone && R.plain && R.back && R.closed); if (!ok) console.log('stakesShowcase parts:', JSON.stringify(R)); return ok; }, e => { console.log('stakesShowcase threw', e.message); return false; });
+ await settle();
+ /* v27.0 (seam 55, Chad 18 Nov: "no need for text at the top and bottom ... different from the 'item unlocked' effect. It
+    should not totally obscure the whole screen"): `showcase` draws its own layer, not the splash: no word in it, nothing
+@@ -1085,26 +1089,29 @@ K.stakesShowcaseOwn = await p.evaluate(async () => {
+   const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   let told = 0;
++  /* (25 Dec 2026, DESK B: red once at GitHub, green everywhere else: the flare is 1.2 s long, its timer and the end's are the wall's, and what was asked is what the page looked like in the frames that machine drew. Every change of the layer's classes is kept now, with its millisecond) */
++  const trace = [], T0 = performance.now(), ob = new MutationObserver(() => trace.push([Math.round(performance.now() - T0), sc.className, E.getState()])); ob.observe(sc, { attributes: true, attributeFilter: ['class'] });
++  const had = (c, from = 0) => trace.slice(from).some(q => q[1].split(' ').includes(c));
+   /* (auto 6 s, as the splash's check above: three frames on a slow box outlasted 1.6 s) */
+   const shown = E.kit.unlock('amulet', { showcase: true, auto: 6, sound: 'itemunlock', onClose: () => { told++; } });
+   await frames(3);
+   const look = E.getState() === 'unlock' && !sc.classList.contains('hide') && un.classList.contains('hide') && sc.textContent.trim() === ''
+     && getComputedStyle(sc).backgroundColor === 'rgba(0, 0, 0, 0)' && E.stakes().show === 'amulet' && !!document.getElementById('scCv')
+     && !sc.classList.contains('sw') && getComputedStyle(sc.querySelector('.scShaft')).display !== 'none';
+-  const flared = await until(() => sc.classList.contains('flare') || E.getState() === 'play', 20000) && sc.classList.contains('flare');
++  const flared = await until(() => had('flare') || E.getState() === 'play', 20000) && had('flare');
+   const gone = await until(() => E.getState() === 'play', 20000) && told === 1 && E.unlockState().id === null && E.stakes().show === null;
+   const hidden = await until(() => sc.classList.contains('hide'), 5000);
+   /* (R122) the same showcase asked to gather the Castlevania way (`gather: 'swirl'`): its own class on the layer (its shaft
+      hidden, its birth held back: shell.html), and it flares, goes by itself and says so once, as the plain one does; the
+      plain one above wore none of it */
+-  let told2 = 0;
+-  const swirl = E.kit.unlock('amulet', { showcase: true, gather: 'swirl', auto: 7, sound: 'itemunlock', onClose: () => { told2++; } });
++  let told2 = 0; const at = trace.length;
++  const swirl = E.kit.unlock('amulet', { showcase: true, gather: 'swirl', auto: 7, sound: 'itemunlock', onClose: () => { told2++; } }), opened = E.getState();
+   await frames(3);
+-  const swLook = E.getState() === 'unlock' && sc.classList.contains('sw') && getComputedStyle(sc.querySelector('.scShaft')).display === 'none';
+-  const swFlared = await until(() => sc.classList.contains('flare') || E.getState() === 'play', 30000) && sc.classList.contains('flare');
++  const swLook = opened === 'unlock' && had('sw', at) && getComputedStyle(sc.querySelector('.scShaft')).display === 'none';
++  const swFlared = await until(() => had('flare', at) || E.getState() === 'play', 30000) && had('flare', at);
+   const swGone = await until(() => E.getState() === 'play', 30000) && told2 === 1 && E.unlockState().id === null;
+-  return { shown, look, flared, gone, told: told === 1, hidden, swirl, swLook, swFlared, swGone };
+-}).then(R => { const ok = Object.values(R).every(v => v === true); if (!ok) console.log('stakesShowcaseOwn parts:', JSON.stringify(R)); return ok; }, e => { console.log('stakesShowcaseOwn threw', e.message); return false; });      // (24 Dec 2026: what failed is said here, not in the page's own console, where nobody reads it)
++  ob.disconnect(); return [{ shown, look, flared, gone, told: told === 1, hidden, swirl, swLook, swFlared, swGone }, trace];
++}).then(([R, trace]) => { const ok = Object.values(R).every(v => v === true); if (!ok) console.log('stakesShowcaseOwn parts:', JSON.stringify(R), 'the layer, ms and state:', JSON.stringify(trace)); return ok; }, e => { console.log('stakesShowcaseOwn threw', e.message); return false; });      // (24 Dec 2026: what failed is said here, not in the page's own console, where nobody reads it)
+ await settle();
+ /* v27.0 (seam 57, Chad 18 Nov: "empowers with a golden glow that spreads throughout the scene, tracing every item and
+    silhouette similar to how the spirit vision works"): kit.wave goes out from him on wall time with his sight SHUT, drawn
+@@ -1321,22 +1328,23 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+      (10.57 against a limit of 10.56), with nothing beside it. The second pair now waits as long on the wall as the
+      first took, and the ghost is stood down for the three readings, so what moves in the middle is the fire's smoke
+      and embers alone) */
++  /* (24 Dec 2026, DESK B: AND NOW THE CLOCK STANDS STILL FOR ALL THREE. Red again on H-SPEED's cut, on a machine with eight browsers open: smoke and embers do not drift by the same amount in two equal waits. With the page's clock held nothing in the middle moves at all, so pressed and
++     not pressed are one picture, or the pass has touched the middle: no pairs, no medians, no luck) */
+   const ghost0 = await p.evaluate(() => { const E = window.__enc; if (!E.ghostOff) return null; E.ghostOff(true); return true; });
+-  const on2 = [], same2 = [];
++  const on2 = [], same2 = [], hf = (n) => p.evaluate((n) => window.__clk.frames(n), n);
++  await hf(2); await p.evaluate(() => window.__clk.hold()); await hf(3);
+   for (let i = 0; i < 3; i++) {
+     await p.evaluate(() => window.__enc.kit.press(1, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const X = await mid(), tX = Date.now();
++    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const X = await mid();
+     await p.evaluate(() => window.__enc.kit.press(0, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const Y = await mid(), tY = Date.now(); await fr(3);
+-    while (Date.now() - tY < tY - tX) await fr(1);
+-    const Z = await mid();
++    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const Y = await mid(); await hf(3); const Z = await mid();
+     on2.push(diff(X, Y)); same2.push(diff(Y, Z));
+   }
++  await p.evaluate(() => window.__clk.go());
+   if (ghost0 !== null) await p.evaluate(() => window.__enc.ghostOff(false));
+-  const med = (a) => [...a].sort((x, y) => x - y)[1];
+-  R.middleKept = med(on2) <= Math.max(1.5, 2 * med(same2) + 1);
++  R.middleKept = Math.max(...on2) <= 1.5 && Math.max(...same2) <= 1;
+   console.log('press: the middle, pressed against not', on2.map(v => v.toFixed(2)).join(' '), '| not against not', same2.map(v => v.toFixed(2)).join(' '));
+   console.log('press: edges pressed', dE.toFixed(2), '(mean', mA.toFixed(1), '->', mB.toFixed(1) + ') | middle on/off once', dM.toFixed(2),
+               '| noise edges', nE.toFixed(2), 'middle', nM.toFixed(2), '| warmed', diff(A2.e, W.e).toFixed(2),
+diff --git a/leaktest.mjs b/leaktest.mjs
+index 86ee796..526463b 100644
+--- a/leaktest.mjs
++++ b/leaktest.mjs
+@@ -36,6 +36,8 @@ const errs = [];
+ const b = await chromium.launch(LAUNCH);
+ const p = await b.newPage({ viewport: { width: 800, height: 520 } });
+ p.on('pageerror', e => errs.push('pageerror: ' + e.message));
++/* 25 Dec 2026: a shader that does not compile throws nothing: it says so on the console, the thing it paints is simply not there, and of the twenty-five harnesses not one listened. This is the one that builds and DRAWS every chapter, on the card, on every build */
++p.on('console', m => { const t = m.text(); if (m.type() === 'error' && /Shader Error|WebGLProgram|VALIDATE_STATUS|could not compile/i.test(t)) errs.push('a shader that does not compile: ' + t.replace(/\s+/g, ' ').slice(0, 300)); });
+ /* v27.0: a 'Failed to fetch' page error names no address: the requests that failed are kept beside it and listed
+    when anything failed (an abort of a disposed chapter's download is listed too, but is no error by itself) */
+ const failedReq = [];
+diff --git a/tools/farm/filmpart.mjs b/tools/farm/filmpart.mjs
+index 06ff741..a3369cc 100644
+--- a/tools/farm/filmpart.mjs
++++ b/tools/farm/filmpart.mjs
+@@ -37,7 +37,8 @@ const DRIVE = () => {
+   const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
+   window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } return f.apply(this, arguments); }; };
+   /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
+-  window.__virtual = () => { if (C.on) return; const n = now0(); C.base = date0() - n; C.vt = n; C.on = true; for (const e of T.values()) ct0(e.real); };
++  /* (25 Dec 2026, PLAN-B: it begins at one and the same hour in every run, an hour and the film's own second, not wherever the machine's stood: whoever breathes, sways or flickers by the page's clock stood at another point of it each time, and two recordings of one build were not the same picture) */
++  window.__virtual = (at) => { if (C.on) return; const n = now0(), B = 3600000 + (at || 0) * 1000; C.base = 1.79e12 - 3600000; C.vt = B; C.on = true; for (const e of T.values()) { ct0(e.real); e.due += B - n; } };
+   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
+   const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
+   /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
+@@ -110,7 +111,7 @@ async function opened(key, box) {
+   const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
+   if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
+   await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
+-  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); window.__virtual(); return ok && E.getState(); });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); const f = E.cine.active() ? E.cine.t() : 0, k = Math.ceil(f * 30 + 0.5) / 30; window.__virtual(f); if (E.cine.active()) { E.cine.resume(); await window.__fast(k - f, null, k - f); } return ok && E.getState(); });
+   if (!got) throw new Error('it did not begin'); return p;
+ }
+ /* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"
+diff --git a/tools/filmcheck/words.json b/tools/filmcheck/words.json
+index 17c3e45..94f7fec 100644
+--- a/tools/filmcheck/words.json
++++ b/tools/filmcheck/words.json
+@@ -2,5 +2,12 @@
+  { "ch": "e5c5", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (one soda bottle in three colours, episode 4 chapter 2): the finale turns no picture's hue" },
+  { "ch": "e5c5", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in the finale" },
+  { "ch": "e5c5", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in the finale" },
++ { "ch": "e5c2", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c3", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c3", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c3", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c4", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c4", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c4", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
+  { "ch": "e4c5", "words": "vec3 unl = diffuseColor.rgb * uLevel;", "some": true, "why": "the fight's four lights are laid on every lit paint, and these words stand in Grandmaster Pho's own look alone, whose skin takes them too" }
+ ]
+diff --git a/tools/gpu/recany.mjs b/tools/gpu/recany.mjs
+index 688d65f..24eb0f0 100644
+--- a/tools/gpu/recany.mjs
++++ b/tools/gpu/recany.mjs
+@@ -45,7 +45,8 @@ const DRIVE = () => {
+   const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
+   window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function () { if (!this.getRenderTarget()) screen++; return f.apply(this, arguments); }; };
+   /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
+-  window.__virtual = () => { if (C.on) return; const n = now0(); C.base = date0() - n; C.vt = n; C.on = true; for (const e of T.values()) ct0(e.real); };
++  /* (25 Dec 2026, PLAN-B: it begins at one and the same hour in every run, an hour and the film's own second, not wherever the machine's stood: whoever breathes, sways or flickers by the page's clock stood at another point of it each time, and two recordings of one build were not the same picture) */
++  window.__virtual = (at) => { if (C.on) return; const n = now0(), B = 3600000 + (at || 0) * 1000; C.base = 1.79e12 - 3600000; C.vt = B; C.on = true; for (const e of T.values()) { ct0(e.real); e.due += B - n; } };
+   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
+   const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
+   /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
+@@ -115,7 +116,7 @@ async function opened(key, box) {
+   const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
+   if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
+   await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
+-  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); window.__virtual(); return ok && E.getState(); });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); const f = E.cine.active() ? E.cine.t() : 0, k = Math.ceil(f * 30 + 0.5) / 30; window.__virtual(f); if (E.cine.active()) { E.cine.resume(); await window.__fast(k - f, null, k - f); } return ok && E.getState(); });
+   if (!got) throw new Error('it did not begin'); return p;
+ }
+ /* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"

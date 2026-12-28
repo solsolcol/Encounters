@@ -1,0 +1,31 @@
+diff --git a/docs/V35.0-ALL-CHAPTERS-PLAN.md b/docs/V35.0-ALL-CHAPTERS-PLAN.md
+index 610523f..20d1c08 100644
+--- a/docs/V35.0-ALL-CHAPTERS-PLAN.md
++++ b/docs/V35.0-ALL-CHAPTERS-PLAN.md
+@@ -23,7 +23,7 @@ always music, and heard (R56, R58); episode 1's feel is the base game's referenc
+ 3. **EVERY FILM GETS ONE OF THREE VERDICTS**: LEAVE (it is right), LIFT (named things of the finale's are added, or a thing that stays is shown better), ADD (a new moment or shot beside what is there). There is no verdict that removes.
+ 4. **OPT-IN, PER FILM**: an engine default never changes; a film that declares nothing is drawn bit for bit as before, and that is proved.
+ 5. **CLEARLY BETTER OR NOT AT ALL**: the same moment before and after, phone and desktop, to a judge who does not know which is new. It goes in when the new one wins with sureness 3 or more on both screens; a tie, a doubt or a loss on either keeps the old one.
+-6. **NOTHING BROKEN**: the inventory says nothing is missing; the motion check steps the chapter's films (its table in tools/filmcheck/page.js is written with it); chaptertest, walktest and the chapter's own probes; Continue from every phase; played through by real taps to every ending; the cost of a frame and of its download beside what it was.
++6. **NOTHING BROKEN**: the inventory says nothing is missing; the net (tools/net) says that only what the parcel's own list declared has changed, a reason a row, everything else refused; the motion check steps the chapter's films (its table in tools/filmcheck/page.js is written with it); chaptertest, walktest and the chapter's own probes; Continue from every phase; played through by real taps to every ending; the cost of a frame and of its download beside what it was.
+ 7. **LIVE AT ONCE** when it has passed (R171), chapter by chapter, its own build number, its two-tap way back on Netlify.
+ 
+ ## 2. The order
+diff --git a/docs/V35.0-STANDARD.md b/docs/V35.0-STANDARD.md
+index 81996f0..503cf4a 100644
+--- a/docs/V35.0-STANDARD.md
++++ b/docs/V35.0-STANDARD.md
+@@ -29,11 +29,11 @@ How better is SHOWN (codes used in section 1):
+ 
+ What could break, and what PROVES it did not (codes used in section 1):
+ - **K0** the inventory: `node tools/inventory.mjs <chapter> --run`: nothing gone, nothing shorter, no space empty that was full (10 s a small chapter, a minute and a half the largest). Its half without the stage is in every build.
+-- **K1** the net of all 25 chapters (tools/net, being made by L-NET: `node tools/net/net.mjs check <chapters>`, which runs K0 first): every film played on a fixed clock, ten times a second the lens, every body's joints, what moves, each light, each sound and caption; each phase, each thing pressed and what answers. Only the declared may differ.
++- **K1** the net of all 25 chapters (tools/net, its README: `node tools/net/net.mjs check <chapters>`, which runs K0 first; every build's own suite holds it by itself): every film played on a fixed clock, ten times a second the lens, every body's joints, what moves, each light, each sound and caption; each phase, each thing pressed and what answers. ONLY THE DECLARED MAY DIFFER: before its first line is changed a parcel lays its list, `tools/net/allow/<chapter>-<n>.json`: what it means to change, in which film or phase, who, in which seconds, by how much at the most, and WHY, a row each. Everything not on it is refused; what is GONE passes only by a row that names it (`"sign": "gone"`), beside the better thing that stands in its place. When it is live `write <chapter>` lays the lists by, with the build's number: the record of what was meant.
+ - **K2** the motion check on this chapter, on a phone's frame and a desktop's, its known list only shrinking.
+ - **K3** the chapter by real taps, entered from the chapter before it, to every ending, sound on, both screens; a Continue at every save; played twice in one sitting.
+ - **K4** chaptertest and the build's own scans (names, words, faces, cues, his files' sha256).
+-- **K5** the same picture to the pixel wherever nothing was declared: the other 24 chapters and this one's untouched films.
++- **K5** the same picture to the pixel wherever nothing was declared: the other 24 chapters and this one's untouched films (tools/net/README.md, "The same picture": `SMALL=3` hsame.mjs and changed.py say which seconds of which films a change touches, in 15 to 90 s a chapter; sweep.mjs the page itself).
+ - **K6** the price: seconds to the first film, triangles, graphics memory, the longest frame, against the chapter's own before.
+ - **K7** the chapter's harnesses: walk, resume, restart, sound, sanity; the HUD's net where a window was touched.
+ 

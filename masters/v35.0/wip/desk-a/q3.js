@@ -1,0 +1,18 @@
+const V3 = THREE.Vector3, out = []; const [X, T] = FILM('open'); for (let t = 32.8; t < 34.3; t += 0.1) X.frame(t); X.frame(34.3); scene.updateMatrixWorld(true);
+const CW0 = cabG.matrixWorld.clone(), CI = CW0.clone().invert(); const cab = (v) => v.applyMatrix4(CI);
+const bagP = [], q = new V3(); CAB.bag.traverse(o => { if (o.isMesh) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 3) { q.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); bagP.push(cab(q).clone()); } } });
+const headP = [], P = cast.cheryl, hb = P.head; P.group.traverse(o => { if (o.isSkinnedMesh && o.visible) { const p = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight, bi = o.skeleton.bones.indexOf(hb); if (bi < 0) return; for (let i = 0; i < p.count; i += 9) { let w = 0; for (let k = 0; k < 4; k++) if (si.getComponent(i, k) === bi) w += sw.getComponent(i, k); if (w > 0.6) { o.getVertexPosition(i, q); q.applyMatrix4(o.matrixWorld); headP.push(cab(q).clone()); } } } });
+const box = (A) => { const b = new THREE.Box3().setFromPoints(A); return [b.min, b.max].map(v => [v.x, v.y, v.z].map(x => +x.toFixed(3)).join(',')).join(' .. '); };
+out.push('bag ' + bagP.length + ' ' + box(bagP), 'her head ' + headP.length + ' ' + box(headP)); const zh = cab(cast.zavier.head.getWorldPosition(new V3())); out.push('his head ' + [zh.x, zh.y, zh.z].map(x => x.toFixed(3)).join(',') + ' shown ' + cast.zavier.group.visible);
+const EB = EYEHB.cheryl, ey = new V3((EB[0][0] + EB[1][0]) / 2, (EB[0][1] + EB[1][1]) / 2, (EB[0][2] + EB[1][2]) / 2); hb.localToWorld(ey); cab(ey); out.push('her eyes ' + [ey.x, ey.y, ey.z].map(x => x.toFixed(3)).join(','));
+const cam = new THREE.PerspectiveCamera(50, 390 / 844, 0.05, 50), R = [], pr = new V3(); const asp = 390 / 844;
+for (let ex = 0.14; ex <= 0.62; ex += 0.06) for (let eyy = 1.12; eyy <= 1.42; eyy += 0.05) for (let ez = 0.30; ez <= 0.86; ez += 0.08) for (const fv of [34, 38, 42, 46, 50, 56]) {
+  cam.position.set(ex, eyy, ez); cam.fov = fv; const th = Math.tan(fv * Math.PI / 360);
+  /* the eyes at 0.36 from the top; her hair's back 5 % inside the left edge */
+  cam.lookAt(ey.x, ey.y, ey.z); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+  for (let it = 0; it < 4; it++) { let lo = 9, hi = -9; for (const h of headP) { pr.copy(h).project(cam); lo = Math.min(lo, pr.x); hi = Math.max(hi, pr.x); } pr.copy(ey).project(cam); const dy = Math.atan(pr.y * th) - Math.atan(0.28 * th), dx = Math.atan(lo * th * asp) - Math.atan(-0.9 * th * asp); cam.rotation.order = 'YXZ'; cam.rotation.setFromQuaternion(cam.quaternion, 'YXZ'); cam.rotation.x += dy; cam.rotation.y -= dx; cam.updateMatrixWorld(true); }
+  let lo = 9, hi = -9, ty = -9, by = 9; for (const h of headP) { pr.copy(h).project(cam); lo = Math.min(lo, pr.x); hi = Math.max(hi, pr.x); ty = Math.max(ty, pr.y); by = Math.min(by, pr.y); } let bag = -9; for (const b of bagP) { pr.copy(b).project(cam); if (pr.z > -1 && pr.z < 1 && Math.abs(pr.x) < 1) bag = Math.max(bag, pr.y); }
+  if (hi > 0.86 || ty > 0.93) continue; const d = new V3(0, 0, -1).applyQuaternion(cam.quaternion); R.push({ ex, eyy, ez, fv, lo, hi, ty, by, bag, size: (ty - by) / 2, aim: [ex + d.x * 1.7, eyy + d.y * 1.7, ez + d.z * 1.7] }); }
+R.sort((a, b) => (a.bag > -0.98 ? 1 : 0) - (b.bag > -0.98 ? 1 : 0) || b.size - a.size); const g = (x) => +x.toFixed(3);
+for (const r of R.slice(0, 14)) out.push(`eye ${g(r.ex)},${g(r.eyy)},${g(r.ez)} fov ${r.fv} aim ${r.aim.map(g)} head x ${g(r.lo)}..${g(r.hi)} y ${g(r.by)}..${g(r.ty)} (${g(r.size)}) bag top ${g(r.bag)}`); out.push(R.length + ' that hold her head; free of the bag ' + R.filter(r => r.bag <= -0.98).length);
+return out.join('\n');

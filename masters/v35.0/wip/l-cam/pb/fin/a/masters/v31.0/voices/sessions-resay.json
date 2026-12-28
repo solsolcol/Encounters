@@ -1,0 +1,49 @@
+{
+ "lines": {
+  "zv53g5": {
+   "prompt": "[in pain] Aaagh... ngh...",
+   "model": "eleven_v3",
+   "takes": "cd"
+  },
+  "zv53D6": {
+   "prompt": "[reflective] There was no reason to challenge... whatever was in there.",
+   "model": "eleven_v3",
+   "takes": "cd",
+   "sessions": [
+    "8FlI74xYliYqQwacN4mg",
+    "XWuae8zB0ZojaKgBN7ih"
+   ],
+   "why": "R52: takes a and b read at 3.7 words a second, rushed for a thought (his others 2.5): said again with one added ellipsis"
+  },
+  "zv53D8": {
+   "prompt": "[regretful] Last night... I learnt that the hard way.",
+   "model": "eleven_v3",
+   "takes": "cd",
+   "sessions": [
+    "45tP2JhLdMeBWVgGbrwV",
+    "XxUufHmdUQXD9igkHyOW"
+   ],
+   "why": "R52: a and b at 3.5 words a second: said again, one added ellipsis"
+  },
+  "zv53C7": {
+   "prompt": "[regretful] I should have just... walked away.",
+   "model": "eleven_v3",
+   "takes": "cd",
+   "sessions": [
+    "6i8FCyEQWXBUJSJIFIJf",
+    "m2OOpsmqkaFQ6d3saTJh"
+   ],
+   "why": "R55: a and b at 3.1 words a second: said again, one added ellipsis"
+  },
+  "zv53D7": {
+   "prompt": "[reflective] It is about developing the wisdom and the control... to know when an ability should, and should not, be used.",
+   "model": "eleven_v3",
+   "takes": "cd",
+   "sessions": [
+    "HeCThnLyjFJSdgEuhSgD",
+    "5K5WmbYUG0C5vDLow8d4"
+   ],
+   "why": "R52: a and b at 3.0 words a second: said again, one added ellipsis"
+  }
+ }
+}

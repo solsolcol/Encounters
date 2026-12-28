@@ -1,0 +1,37 @@
+{
+ "key": "ch4",
+ "out": "src/chapters/ch4.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "world.js",
+  "light.js",
+  "world_things.js",
+  "world_memory.js",
+  "play.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "world.js": [
+   "  /* ====================================================================== */",
+   "  /* THE WORLD                                                              */"
+  ],
+  "light.js": "    /* ------------------------------------------------------------ lighting */",
+  "world_things.js": "    /* ------------------------------------------------------ dining set --- */",
+  "world_memory.js": [
+   "    /* ================================================================== */",
+   "    /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */"
+  ],
+  "play.js": "    /* ------------------------------------------------------- dust and motes */",
+  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
+  "films.js": [
+   "  /* ====================================================================== */",
+   "  /* THE SCENES                                                             */"
+  ],
+  "endings.js": "  /* ----------------------------------------------- A · CONNECT THE LOCATIONS",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch4 = Object.assign(DATA, {"
+ }
+}

@@ -1,0 +1,1 @@
+globalThis.__ft = []; const T = []; await PLAY('intro', (t, W) => { T.push(t.toFixed(2) + ' ' + (globalThis.__ft.filter(x => x.startsWith('tangki')).slice(-1)[0] || '-')); globalThis.__ft.length = 0; }, 25.68, 25.9); return T.join('\n');

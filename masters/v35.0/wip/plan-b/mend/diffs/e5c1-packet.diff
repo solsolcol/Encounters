@@ -1,0 +1,41 @@
+--- a/masters/v29.0/parts/c_yfilm.js
++++ b/masters/v29.0/parts/c_yfilm.js
+@@ -1455,6 +1455,20 @@
+        and hold it before him, the water catching the candlelight; the wax: three drops, the ripples, the chant begins; into
+        the breaking's brief, the lens looking down into the bowl in his hands */
+     const KEEP1 = { mkStand: { x: 0.12, z: -1.12, ry: 0.12 } };   // behind the sofa at her right shoulder (27 Nov, limbclip: at z -1.02 his left hand went 25 cm into the sofa's back as he talked)
++    /* THE PACKET CAN BE SEEN (v35.0, R240). In the one shot that shows it, from over the plate, the candle's light lay twice on a white cloth already as bright as a cloth can be drawn: a third of a phone's picture was plain white, the plate had no rim and the thing the chapter turns on no edge. For that shot
++       alone, from its cut to the next, the lens is stopped down as a camera's is before a flame: the cloth, the plate, the candles and the packet take less of the room's light (each its own paint, taken down and given back), and the flame's own halo is held; the candle's warmth is then what is seen on
++       them. No light is touched, nothing else in the room, no other shot */
++    const KDIM = { cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75 };
++    let kdimL = null, kdimOn = false;
++    function keepDim1(on) {
++      if (on === kdimOn) return; kdimOn = on;
++      if (on) { kdimL = []; const got = new Set(), take = (g, k) => { if (g) g.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m && m.color && !m.isShaderMaterial && !got.has(m)) { got.add(m); kdimL.push([m.color, m.color.clone(), k]); } }); };
++        take(things.keepsake, KDIM.packet); take(things.plate, KDIM.plate); take(things.candle1, KDIM.candle); take(things.candle2, KDIM.candle); take(clothG, KDIM.cloth);
++        for (const n of ['candle1', 'candle2']) for (const [w, k] of [['Glow', KDIM.glow], ['Pool', KDIM.pool]]) { const p = pools.find(q => q === things[n + w] || q.q === things[n + w] || (things[n + w] && q.q === things[n + w].q)); if (p) kdimL.push([p, p.o0, k]); }
++        for (const [a, b, k] of kdimL) if (a.isColor) a.copy(b).multiplyScalar(k); else a.o0 = b * k; }
++      else if (kdimL) { for (const [a, b] of kdimL) if (a.isColor) a.copy(b); else a.o0 = b; kdimL = null; }
++      WORLD.candleLit('candle1', F1.film === 'keepsake' ? true : null);        // (the halo and the pool laid again at their strength of now)
++    }
+     FILMS1.keepsake = {
+       begin(api, s) { F1.s = s; F1.lit = ''; F1.film = 'keepsake'; F1.api = api; F1.hands = false;
+         if (api && api.handsRoot) api.handsRoot.visible = false;
+@@ -1463,7 +1477,7 @@
+         const T = KS51, api = F1.api; F1.t = t;
+         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
+         f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
+-        WORLD.cloth(1); WORLD.candleLit('candle1', true);
++        WORLD.cloth(1); WORLD.candleLit('candle1', true); keepDim1(t >= T.place - 0.1 && t < T.turn);
+         keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
+         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
+            with them (kit.hold, the left hand under it; the engine's `bowl` pose); its water catching the candle */
+@@ -1472,7 +1486,7 @@
+         f1FlatAll();                                   // (R20: every resting finger straight, nothing curled)
+         f1Levels();
+       },
+-      end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
++      end() { keepDim1(false); f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
+         f1HandsHold(F1.api, null, 0); glintMat1.opacity = 0; ringMat1.opacity = 0; waxMat1.opacity = 0; f1LeanBack(cast.pho); f1LeanBack(cast.grace); f1LeanBack(cast.marcus); F1.api = null; }
+     };
+     function keepPho1(t, T) {

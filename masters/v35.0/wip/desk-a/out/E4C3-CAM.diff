@@ -1,0 +1,150 @@
+diff --git a/masters/v26.0/parts/y_stage.js b/masters/v26.0/parts/y_stage.js
+index e2d8f062..3cdeac2e 100644
+--- a/masters/v26.0/parts/y_stage.js
++++ b/masters/v26.0/parts/y_stage.js
+@@ -86,7 +86,8 @@
+           const dc = [DANCE.c[0], 1.3, DANCE.c[1]], lead = [dancers.at[1][0], 1.36, dancers.at[1][1]];
+           if (t < T.tn3d1 - 0.45) fitShot(E0, lp3([0.4, 1.3, -9.5], dc, smo(sgk(t, 0.1, 1.9))), 66, 56, dancers.at.map(p => [p[0], 1.65, p[1]]));
+           else if (t < T.q3m0 - 0.75) shot(E0T, [TON_PLACE.x, 0.98, TON_PLACE.z], 52, 42);
+-          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)); shot(E0, lead, lp(34, 25, k), lp(27, 20, k)); }
++          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)), kh = isNarrow() ? 0 : smo(sgk(t, T.q3m0 - 0.3, T.q3m0 + 3.0));      // (v35.0: "I knew those hands.": the look goes up her to them; it stood at her waist, with her hands at the picture's top; a phone's tall picture held them whole already, and keeps the look it had)
++            shot(E0, [lead[0], lp(lead[1], 1.70, kh), lead[2]], lp(34, 25, k), lp(27, 20, k)); }
+           auraAt(0, t);
+         } else {
+           const A = cast.goA, Bm = cast.goB, H = cast.hermitA, R = cast.red, HB = cast.hermitB, Ph = cast.pho, tm = t - T.masters;
+@@ -707,8 +708,8 @@
+       /* (what this stretch must hold is TALL, not wide: his face over his two hands on the bowl, from 1.3 m. So a desktop is
+          given nearly a phone's lens: at 50 it cut his brow at the top and his hands at the foot: photographed. And at 33
+          and 30 his face from 1.3 m was brow to lip) */
+-      const [fP, fD] = lensAt(tc, [[0, 58, 46], [T.take + 3.3, 66, 64], [T.glow, 66, 64], [T.q3z1 + SECS['q3z1'], 60, 58], [T.give + 3.2, 60, 58], [T.ph3z2, 44, 40],
+-                                   [T.ph3z2 + SECS['ph3z2'] + 0.9, 40, 36], [T.q3K1 + 3.5, 48, 44], [T.palm + 0.999, 48, 44], [T.palm + 1.0, 60, 50], [T.black + 1.8, 54, 45]]);
++      const [fP, fD] = lensAt(tc, [[0, 58, 46], [T.take + 3.3, 66, 64], [T.glow, 66, 64], [T.q3z1 + SECS['q3z1'], 60, 58], [T.give + 3.2, 60, 58], [T.ph3z2, 37, 34],      // (v35.0: "Tomorrow we begin." is the nearest picture of him in the chapter: 44 and 40, 40 and 36, as near as any of the answers)
++                                   [T.ph3z2 + SECS['ph3z2'] + 0.9, 30, 28], [T.q3K1 + 3.5, 48, 44], [T.palm + 0.999, 48, 44], [T.palm + 1.0, 60, 50], [T.black + 1.8, 54, 45]]);
+       /* (v26.12: no longer widened to the whole of it at the last: held on his open hand, and drawn in on it a little as the
+          line ends and the black comes. Wide enough that a phone holds the whole hand: at 46 its fingers ran out of the
+          frame's side, photographed. Its lens is the new shot's, from the cut: T.palm + 1.0) */
+@@ -1217,6 +1218,9 @@
+       get phase() { return phase; },
+       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
+       look, presets: PRESETS, films, crowdStats, setFormation,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE43) whom a picture laid over a film is of, by name; and as each is drawn everybody's body is chosen by ITS lens (the full one near it: v26.5) */
++      filmHead: (n) => { const P = n === 'pho' ? (cast.phoH.ready && cast.phoH.group.visible ? cast.phoH : cast.pho) : cast[n]; return P && P.ready ? P.group : null; },
++      filmCut: (n, how) => { if (how === 'draw') { peopleLevels(); lodTick(); } },
+       /* for the probes (tools/probes/e4c3drive.mjs): the play's own state and its beats by name */
+       dbg: { hallShow, hallGlass, hin, hallIn, hallAtV, myGrip: GRIP, hold: HOLD, myArms: MYARMS, viewfinder(v) { FL.vf = v || null; }, clocks: { A: ENDT.A, B: ENDT.B, C: ENDT.C, D: ENDT.D, CLOSE, FEST, BETW, TELL, ANSW, OPEN: OPENT }, armsOf, handTo, handsTo, restHands, baiGrip, baiPut, play, open, cast, bursts, BAI, handBai, myBai, ymBai, petalBurst, auraAt, baiHands, baiRaise, lineBegin, dawnBegin, breathBegin, places: { PLACE, LINE_AT, KNEEL2, DAWN_AT, TABLES_AT }, dancers, dancersDir, danceBlock, dancerSpot, kids, kidsDir, kidPath, taper, extrasHeard, people, crowd, headDampLay,
+         /* (v26.16: the stage's own black over the picture, 0 to 1: ending D's shut lays a black of its own before the lens,
+diff --git a/masters/v26.0/parts/z_tail.js b/masters/v26.0/parts/z_tail.js
+index bdae5b68..6a3fac75 100644
+--- a/masters/v26.0/parts/z_tail.js
++++ b/masters/v26.0/parts/z_tail.js
+@@ -362,10 +362,36 @@
+     step(T.end, () => stage.films.end());
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C3.md 2): the engine's hundred-and-eleventh seam
++     (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. TRUST, GIVEN SLOWLY. Most of a hand in the festival, where he is pushed about, and a jolt as the man cries out; hardly any on the first sight of Grandmaster Pho;
++     in the hall little, less by the end, none in the quiet of ending D. NO COLOUR ANYWHERE ('plain': the soft focus alone): the ground and the hall are his own photographs, and his teacher's look is his own.
++     THE FOCUS TELLS ONE THING: "It is not the flowers you give a teacher": the flowers; "It is your trust": him.
++     ONE PICTURE IS ADDED: Ton over the mat he hands on, in ending A, as he speaks (he was seen from far off). The first of those who wait was tried near in ending C, and is as it was: his is a body made for the back of a crowd */
++  const LIFE43 = (() => {
++    const F = FEST, N = BETW, W = ANSW, C = CLOSE, A = ENDT.A, B = ENDT.B, G = ENDT.C, Q = ENDT.D, none = { hand: 0, float: 0, place: 0, focus: null };
++    const hall = (hand) => ({ hand, focus: true, place: 4, look: 'plain' });
++    /* the close all four share, on each ending's own clock: on his face; to the flowers between them at "the flowers", back to him on "trust"; near, on the bowl in his hands, while it shakes; his teacher; the petal in his palm */
++    const racks = (z) => [[z, 'face'], [z + C.ph3z1 + 0.7, { on: 0.62, k: 1, blur: 2.6 }], [z + C.ph3z1 + 3.05, 'face'], [z + C.glow - 0.9, 0.5], [z + C.give + 2.4, 'face'], [z + C.palm + 1.0, 0.42]];
++    const end = (T, hand, o) => Object.assign(hall(hand), { focus: [[0, 'face']].concat((o && o.focus) || [], racks(T.close)) }, o && o.cut ? { cut: o.cut } : {},
++      { at: ((o && o.at) || []).concat([[T.close, { hand: 0.3, place: 0 }], [T.close + C.glow - 0.9, { hand: 0.45, place: 0 }], [T.close + C.give + 2.4, { hand: 0.15, place: 0 }]]) });
++    return {
++      intro: { breath: 0.8, look: 'plain' },
++      festival: { hand: 1, focus: true, place: 9, look: 'plain', blows: [[F.cry, 0.3]], at: [[F.sweep, { hand: 0.8, place: 0, focus: null }], [F.pho, { hand: 0.2, place: 0, focus: null }]] },
++      between: { hand: 0.5, look: 'plain', focus: [[0, null], [N.n5, 'face']], at: [[N.n4, { hand: 0.3 }]] },
++      tell: hall(0.3),
++      answers: Object.assign(hall(0.3), { at: [[W.ph3n2 - 0.1, { hand: 0.25 }], [W.ph3n3 - 0.1, { hand: 0.2 }], [W.blink + 0.3, { hand: 0.15 }]] }),
++      endA: end(A, 0.3, { cut: [[A.tn3A1 - 0.15, A.tn3A1 + SECS['tn3A1'] + 0.3, { on: 'ton', size: [0.275, 0.315] }]], at: [[A.mats, { hand: 0.7, place: 6 }], [A.q3A3 + 3.3, { hand: 0.25, place: 0 }]] }),
++      endB: end(B, 0.35, { at: [[B.silence, { hand: 0.3, place: 0 }], [B.edge, { hand: 0.3, float: 1, place: 0 }], [B.back, { hand: 0.2 }]] }),
++      endC: end(G, 0.4, { at: [[G.ph3C1 - 0.2, { hand: 0.3 }], [G.backto, { hand: 0.2 }]] }),
++      endD: end(Q, 0.35, { at: [[Q.ph3D1 - 0.2, { hand: 0.25 }], [Q.shut, none], [Q.back, { hand: 0.2 }]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c3 = Object.assign(DATA, {
+     build,
+     intro: introFilm,
+     scenes: [scAccept, scChallenge, scWhy, scStop],
+-    films: { festival: festivalFilm, between: betweenFilm, tell: tellFilm, answers: answersFilm }
++    films: { festival: festivalFilm, between: betweenFilm, tell: tellFilm, answers: answersFilm },
++    filmLife: LIFE43
+   });
+ })();
+diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
+index 295e262e..d1b2717f 100644
+--- a/src/chapters/e4/e4c3.js
++++ b/src/chapters/e4/e4c3.js
+@@ -7991,7 +7991,8 @@
+           const dc = [DANCE.c[0], 1.3, DANCE.c[1]], lead = [dancers.at[1][0], 1.36, dancers.at[1][1]];
+           if (t < T.tn3d1 - 0.45) fitShot(E0, lp3([0.4, 1.3, -9.5], dc, smo(sgk(t, 0.1, 1.9))), 66, 56, dancers.at.map(p => [p[0], 1.65, p[1]]));
+           else if (t < T.q3m0 - 0.75) shot(E0T, [TON_PLACE.x, 0.98, TON_PLACE.z], 52, 42);
+-          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)); shot(E0, lead, lp(34, 25, k), lp(27, 20, k)); }
++          else { const k = smo(sgk(t, T.q3m0 - 0.75, T.cut)), kh = isNarrow() ? 0 : smo(sgk(t, T.q3m0 - 0.3, T.q3m0 + 3.0));      // (v35.0: "I knew those hands.": the look goes up her to them; it stood at her waist, with her hands at the picture's top; a phone's tall picture held them whole already, and keeps the look it had)
++            shot(E0, [lead[0], lp(lead[1], 1.70, kh), lead[2]], lp(34, 25, k), lp(27, 20, k)); }
+           auraAt(0, t);
+         } else {
+           const A = cast.goA, Bm = cast.goB, H = cast.hermitA, R = cast.red, HB = cast.hermitB, Ph = cast.pho, tm = t - T.masters;
+@@ -8612,8 +8613,8 @@
+       /* (what this stretch must hold is TALL, not wide: his face over his two hands on the bowl, from 1.3 m. So a desktop is
+          given nearly a phone's lens: at 50 it cut his brow at the top and his hands at the foot: photographed. And at 33
+          and 30 his face from 1.3 m was brow to lip) */
+-      const [fP, fD] = lensAt(tc, [[0, 58, 46], [T.take + 3.3, 66, 64], [T.glow, 66, 64], [T.q3z1 + SECS['q3z1'], 60, 58], [T.give + 3.2, 60, 58], [T.ph3z2, 44, 40],
+-                                   [T.ph3z2 + SECS['ph3z2'] + 0.9, 40, 36], [T.q3K1 + 3.5, 48, 44], [T.palm + 0.999, 48, 44], [T.palm + 1.0, 60, 50], [T.black + 1.8, 54, 45]]);
++      const [fP, fD] = lensAt(tc, [[0, 58, 46], [T.take + 3.3, 66, 64], [T.glow, 66, 64], [T.q3z1 + SECS['q3z1'], 60, 58], [T.give + 3.2, 60, 58], [T.ph3z2, 37, 34],      // (v35.0: "Tomorrow we begin." is the nearest picture of him in the chapter: 44 and 40, 40 and 36, as near as any of the answers)
++                                   [T.ph3z2 + SECS['ph3z2'] + 0.9, 30, 28], [T.q3K1 + 3.5, 48, 44], [T.palm + 0.999, 48, 44], [T.palm + 1.0, 60, 50], [T.black + 1.8, 54, 45]]);
+       /* (v26.12: no longer widened to the whole of it at the last: held on his open hand, and drawn in on it a little as the
+          line ends and the black comes. Wide enough that a phone holds the whole hand: at 46 its fingers ran out of the
+          frame's side, photographed. Its lens is the new shot's, from the cut: T.palm + 1.0) */
+@@ -9122,6 +9123,9 @@
+       get phase() { return phase; },
+       setPhase, applyPhase, after, dayClock, sayLine, queueLine, queueFn, queueGap,
+       look, presets: PRESETS, films, crowdStats, setFormation,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE43) whom a picture laid over a film is of, by name; and as each is drawn everybody's body is chosen by ITS lens (the full one near it: v26.5) */
++      filmHead: (n) => { const P = n === 'pho' ? (cast.phoH.ready && cast.phoH.group.visible ? cast.phoH : cast.pho) : cast[n]; return P && P.ready ? P.group : null; },
++      filmCut: (n, how) => { if (how === 'draw') { peopleLevels(); lodTick(); } },
+       /* for the probes (tools/probes/e4c3drive.mjs): the play's own state and its beats by name */
+       dbg: { hallShow, hallGlass, hin, hallIn, hallAtV, myGrip: GRIP, hold: HOLD, myArms: MYARMS, viewfinder(v) { FL.vf = v || null; }, clocks: { A: ENDT.A, B: ENDT.B, C: ENDT.C, D: ENDT.D, CLOSE, FEST, BETW, TELL, ANSW, OPEN: OPENT }, armsOf, handTo, handsTo, restHands, baiGrip, baiPut, play, open, cast, bursts, BAI, handBai, myBai, ymBai, petalBurst, auraAt, baiHands, baiRaise, lineBegin, dawnBegin, breathBegin, places: { PLACE, LINE_AT, KNEEL2, DAWN_AT, TABLES_AT }, dancers, dancersDir, danceBlock, dancerSpot, kids, kidsDir, kidPath, taper, extrasHeard, people, crowd, headDampLay,
+         /* (v26.16: the stage's own black over the picture, 0 to 1: ending D's shut lays a black of its own before the lens,
+@@ -9757,10 +9761,36 @@
+     step(T.end, () => stage.films.end());
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E4C3.md 2): the engine's hundred-and-eleventh seam
++     (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. TRUST, GIVEN SLOWLY. Most of a hand in the festival, where he is pushed about, and a jolt as the man cries out; hardly any on the first sight of Grandmaster Pho;
++     in the hall little, less by the end, none in the quiet of ending D. NO COLOUR ANYWHERE ('plain': the soft focus alone): the ground and the hall are his own photographs, and his teacher's look is his own.
++     THE FOCUS TELLS ONE THING: "It is not the flowers you give a teacher": the flowers; "It is your trust": him.
++     ONE PICTURE IS ADDED: Ton over the mat he hands on, in ending A, as he speaks (he was seen from far off). The first of those who wait was tried near in ending C, and is as it was: his is a body made for the back of a crowd */
++  const LIFE43 = (() => {
++    const F = FEST, N = BETW, W = ANSW, C = CLOSE, A = ENDT.A, B = ENDT.B, G = ENDT.C, Q = ENDT.D, none = { hand: 0, float: 0, place: 0, focus: null };
++    const hall = (hand) => ({ hand, focus: true, place: 4, look: 'plain' });
++    /* the close all four share, on each ending's own clock: on his face; to the flowers between them at "the flowers", back to him on "trust"; near, on the bowl in his hands, while it shakes; his teacher; the petal in his palm */
++    const racks = (z) => [[z, 'face'], [z + C.ph3z1 + 0.7, { on: 0.62, k: 1, blur: 2.6 }], [z + C.ph3z1 + 3.05, 'face'], [z + C.glow - 0.9, 0.5], [z + C.give + 2.4, 'face'], [z + C.palm + 1.0, 0.42]];
++    const end = (T, hand, o) => Object.assign(hall(hand), { focus: [[0, 'face']].concat((o && o.focus) || [], racks(T.close)) }, o && o.cut ? { cut: o.cut } : {},
++      { at: ((o && o.at) || []).concat([[T.close, { hand: 0.3, place: 0 }], [T.close + C.glow - 0.9, { hand: 0.45, place: 0 }], [T.close + C.give + 2.4, { hand: 0.15, place: 0 }]]) });
++    return {
++      intro: { breath: 0.8, look: 'plain' },
++      festival: { hand: 1, focus: true, place: 9, look: 'plain', blows: [[F.cry, 0.3]], at: [[F.sweep, { hand: 0.8, place: 0, focus: null }], [F.pho, { hand: 0.2, place: 0, focus: null }]] },
++      between: { hand: 0.5, look: 'plain', focus: [[0, null], [N.n5, 'face']], at: [[N.n4, { hand: 0.3 }]] },
++      tell: hall(0.3),
++      answers: Object.assign(hall(0.3), { at: [[W.ph3n2 - 0.1, { hand: 0.25 }], [W.ph3n3 - 0.1, { hand: 0.2 }], [W.blink + 0.3, { hand: 0.15 }]] }),
++      endA: end(A, 0.3, { cut: [[A.tn3A1 - 0.15, A.tn3A1 + SECS['tn3A1'] + 0.3, { on: 'ton', size: [0.275, 0.315] }]], at: [[A.mats, { hand: 0.7, place: 6 }], [A.q3A3 + 3.3, { hand: 0.25, place: 0 }]] }),
++      endB: end(B, 0.35, { at: [[B.silence, { hand: 0.3, place: 0 }], [B.edge, { hand: 0.3, float: 1, place: 0 }], [B.back, { hand: 0.2 }]] }),
++      endC: end(G, 0.4, { at: [[G.ph3C1 - 0.2, { hand: 0.3 }], [G.backto, { hand: 0.2 }]] }),
++      endD: end(Q, 0.35, { at: [[Q.ph3D1 - 0.2, { hand: 0.25 }], [Q.shut, none], [Q.back, { hand: 0.2 }]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c3 = Object.assign(DATA, {
+     build,
+     intro: introFilm,
+     scenes: [scAccept, scChallenge, scWhy, scStop],
+-    films: { festival: festivalFilm, between: betweenFilm, tell: tellFilm, answers: answersFilm }
++    films: { festival: festivalFilm, between: betweenFilm, tell: tellFilm, answers: answersFilm },
++    filmLife: LIFE43
+   });
+ })();

@@ -1,0 +1,280 @@
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index bbe42e1..7dfeb27 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -380,13 +380,14 @@ await p.evaluate(() => { window.__lostWatch = setInterval(() => { if (!window.__
+   /* (24 Dec 2026, the first runs on a real graphics card: this test was written for a box that draws a frame a second, whose clamped clock lets the ghost take little; at sixty frames a second she drains him in real time, and a run was lost between two pins. From here on he is never let near a faint: under 25 he is put
+      back to full, as the tug of war's own keeper does under 50; `__noPin` stands both aside, and nothing here waits for a faint that way) */
+   setInterval(() => { const E = window.__enc, s = E.stats.sanity; if (!window.__noPin && s > 0 && s < 25 && E.getState() !== 'lost') E.stats.sanity = 100; }, 250); });
++/* (A WAIT OF A FEW FRAMES IS A FEW FRAMES AND A THIRD OF A SECOND, here and in every wait below: `frames(4)` was four seconds on the box this was written for, and on a real card it is 66 ms, in the middle of a button's own slide back to its place: six checks of the party's tiles read a thing still on its way) */
+ /* (and where the run stops short, WHERE and in what state, instead of a bare timeout) */
+ process.on('uncaughtException', async (e) => { console.log('STOPPED:', String(e && e.message).split('\n')[0], '|', (String(e && e.stack).match(/fixturetest\.mjs:\d+/) || [''])[0]);
+   try { console.log('AS IT STOPPED', await Promise.race([p.evaluate(() => JSON.stringify({ label: window.__lbl, state: window.__enc.getState(), lostAt: window.__lostAt || null, sanity: Math.round(window.__enc.stats.sanity), last: (window.__sanTrace || []).slice(-8) })), new Promise(r => setTimeout(() => r('the page does not answer'), 5000))])); } catch (x) { console.log('AS IT STOPPED: the page is gone', String(x.message).split('\n')[0]); }
+   console.log('FALSE SO FAR', JSON.stringify(Object.entries(K).filter(([k, v]) => v !== true).map(([k]) => k))); process.exit(1); });
+ K.ownSeam = await p.evaluate(async () => {
+   const E = window.__enc, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const rifle = window.__CHAPTERS__.chtest.weapon;
+   R.declared = E.weaponDeclare({ hands: 'own', pose: 'bowl', rounds: 3, endless: true, fireGap: 0.05, spray: { count: 6 },
+@@ -487,7 +488,7 @@ K.groundSeam = await p.evaluate(async () => {
+   const E = window.__enc, near = (a, b, e = 0.03) => Math.abs(a - b) < e;
+   const read = E.groundAt(9.3, 0) === 0.9 && near(E.groundAt(7.1, 0), 0.45) && E.groundAt(0, 9) === 0;
+   E.yaw.position.set(9.3, 1.62, 0);
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(4);
+   const rides = near(E.yaw.position.y, 0.9 + 1.62, 0.06);
+   E.yaw.position.set(7.9, 1.62, 0);   await frames(2);
+@@ -504,7 +505,7 @@ await settle();
+ await lbl('pray');
+ K.praySeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(2);
+   const rest = E.prayDebug();
+   /* v19.3: the left hand is a copy of the right, and the right's root is the
+@@ -554,7 +555,7 @@ await settle();
+    chapter that never calls it draws what it always drew */
+ K.trembleSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const still0 = E.tremble();
+   E.kit.tremble(1, { secs: 0 });
+   await frames(3);
+@@ -572,7 +573,7 @@ await settle();
+    the world's); a film takes the lens at its start, and the chapter's borrowed one is let go there */
+ K.lensSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const a = E.lens();
+   E.kit.lens(40, { secs: 0 }); await frames(3);
+   const b = E.lens();
+@@ -595,7 +596,7 @@ K.lensEases = await p.evaluate(async () => {
+    asks never has the node made */
+ K.hushSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const a = E.hush();
+   E.kit.hush(1, { secs: 0 }); await frames(3);
+   const b = E.hush();
+@@ -704,7 +705,7 @@ await settle();
+ await lbl('vision');
+ K.visionSeam = await p.evaluate(async () => {
+   const E = window.__enc, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const s0 = E.vision();
+   R.declared = s0.decl === true && s0.on === false && s0.r === 0 && s0.drawn === 0;
+@@ -762,7 +763,7 @@ await settle();
+    press, never a second; a mouse's pointerdown is left, its click presses as it always did. Read by the switch count */
+ K.visionDownOnce = await p.evaluate(async () => {
+   const E = window.__enc, R = {}, vb = document.getElementById('visionBtn');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   if (E.vision().on) { vb.click(); await poll(() => E.vision().r === 0 && E.vision().dir === 0, 90000); }
+   await new Promise(r => setTimeout(r, 950));
+@@ -797,7 +798,7 @@ await lbl('vision-hands');
+     return (await sharp(b).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data; };
+   const corner = async () => { let m = null; for (let k = 0; k < 6; k++) { const d = await one(); if (!m) m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] += d[i] / 6; await fr(3); } return m; };
+   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   /* (26 Nov, build 116: on a box building two versions and deploying a third the first picture was taken before the vision
+      had drawn the hold: two shown pictures differed by 19.38, the hands' change 23.98, and the check failed on a picture of
+      the world without the vision; run alone it read 1.37 and 6.25. Each picture now also waits for the vision's own pass to
+@@ -851,7 +852,7 @@ await settle();
+ await lbl('stakes');
+ K.stakesHealth = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('lifeBar');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const off0 = !el.classList.contains('on') && E.stakes().life.on === false;
+   E.camera.updateMatrixWorld();
+   const V = E.camera.position.constructor, eye = new V().setFromMatrixPosition(E.camera.matrixWorld), fw = E.camera.getWorldDirection(new V());
+@@ -870,7 +871,7 @@ K.stakesHealth = await p.evaluate(async () => {
+ }).catch(e => { console.log('stakesHealth threw', e.message); return false; });
+ K.stakesEdge = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('edgeGlow');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const off0 = el.classList.contains('hide') && E.stakes().edge.k === 0;
+   E.kit.edge({ color: [255, 200, 90], k: 0.8, secs: 0.05 });
+@@ -889,7 +890,7 @@ K.stakesSpray = await p.evaluate(() => {
+ }).catch(() => false);
+ K.stakesUrge = await p.evaluate(async () => {
+   const E = window.__enc, b = document.getElementById('visionBtn');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const shut0 = E.vision().on === false;
+   /* (v30.0, build 43: the two words under the eye are a real piece of the button since build 41, `.vAsk`, written from the
+@@ -917,7 +918,7 @@ K.stakesUrge = await p.evaluate(async () => {
+    mark `warn`, beating only once full; null takes it off, and kitReset would too */
+ K.stakesStrain = await p.evaluate(async () => {
+   const E = window.__enc, b = document.getElementById('visionBtn'), ring = b && b.querySelector('.strainRing'), fill = ring && ring.querySelector('.srFill');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const C = 2 * Math.PI * 21.5, off = () => parseFloat(fill.style.strokeDashoffset);
+   const shown = () => b.classList.contains('strain') && getComputedStyle(ring).display !== 'none';
+   const off0 = !!ring && !!fill && !b.classList.contains('strain') && getComputedStyle(ring).display === 'none' && E.stakes().strain === null;
+@@ -947,7 +948,7 @@ K.buzzSeam = await p.evaluate(async () => {
+ }).catch(e => { console.log('buzzSeam threw', e.message); return false; });
+ K.stakesShowcase = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('unlock');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const label0 = el.querySelector('.unLabel').textContent, sub0 = 'Added to your bag';
+   let told = 0;
+@@ -978,7 +979,7 @@ await settle();
+    by itself, says so once, and hands play back */
+ K.stakesShowcaseOwn = await p.evaluate(async () => {
+   const E = window.__enc, sc = document.getElementById('showcase'), un = document.getElementById('unlock');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   let told = 0;
+   /* (auto 6 s, as the splash's check above: three frames on a slow box outlasted 1.6 s) */
+@@ -1008,7 +1009,7 @@ await settle();
+    by the vision's pass (its frame count rises while the sight is shut), and ends by itself; null stops one at once */
+ K.stakesWave = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const v0 = E.vision(), w0 = E.stakes().wave;
+   const off0 = !v0.on && v0.r === 0 && w0.on === false;
+@@ -1092,7 +1093,7 @@ await lbl('cold');
+ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinned again; on a loaded box the ghost's drain fainted the run in the press checks, twice: see the note at 'own')
+ K.coldSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const c0 = E.cold();
+   const clean0 = !c0.chill.shown && c0.chill.filter === '' && !c0.pulse && !c0.smear.tex;
+@@ -1148,7 +1149,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   const pics = async () => ({ e: await edges(), m: await mid() });
+   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+   const mean = (a) => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i]; return t / a.length; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   const st = () => p.evaluate(() => window.__enc.press());
+   const R = {};
+   /* (the pictures are of the world alone: every layer over the canvas hidden while they are taken, since the HUD's own
+@@ -1242,7 +1243,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   /* a film that has not asked: nothing painted while it plays; a film that asks: painted, and given back at its end */
+   const filmRun = (key, before) => p.evaluate(async ([key, before]) => {
+     const E = window.__enc;
+-    const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     if (before) E.kit.press(before, { secs: 0 });
+     await frames(2);
+     const o = { first: null, last: null, liveSeen: false, cineSeen: false };
+@@ -1317,7 +1318,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   R.absent = await p.evaluate(() => { const q = window.__enc.shove(); return q.on === false && q.n === 0; });
+   const open = await p.evaluate(async () => {
+     const E = window.__enc, k = E.kit, wait = (ms) => new Promise(r => setTimeout(r, ms));
+-    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let i = 0; const t = performance.now(), f = () => (++i >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     E.yaw.position.set(0, 1.62, 2); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; await frames(2);
+     const asked = k.shove({ x: 0, z: 1 }, { m: 1.5, secs: 0.4 });
+     await frames(2); const mid = { z: E.yaw.position.z, pitch: E.pitch.rotation.x };
+@@ -1331,7 +1332,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   R.over = (await sv()).on === false;
+   const wall = await p.evaluate(async () => {
+     const E = window.__enc, wait = (ms) => new Promise(r => setTimeout(r, ms));
+-    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let i = 0; const t = performance.now(), f = () => (++i >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     E.yaw.position.set(2, 1.62, 10.2); await frames(2);
+     E.kit.shove({ x: 2, z: 9.2 }, { m: 3, secs: 0.3 }); await wait(800); await frames(3);
+     return { z: E.yaw.position.z, blocked: E.collideAt(2, 11.4) };
+@@ -1402,7 +1403,7 @@ await settle();
+    roll level, the left arm hidden */
+ K.handsSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(2);
+   const rest = E.prayDebug();
+   E.kit.hands(1, { secs: 0.05 });
+@@ -1819,6 +1820,7 @@ r = await runEvent({ kind: 'match', pairs: [{ id: 'a', label: 'a' }, { id: 'b',
+     window.__enc.stats.awareness === a0 - 3
+     && window.__enc.kitDebug().event.wrong === 1
+     && window.__enc.kitDebug().event.done === 0, awM);
++  await p.waitForTimeout(150);      // (`slow` really past: on a real card both drops came inside its 0.05 s and were paid for their speed)
+   await p.evaluate(() => { window.__enc.evDrop('a', 'a'); window.__enc.evDrop('b', 'b'); });
+ });
+ /* `slow` 0.05 s is past before the first drop, so the score floors at 0 and
+@@ -2050,7 +2052,7 @@ K.wardBleedsFirst = await p.evaluate(() => {
+ /* v29.0 (R105): a bleed asked with `frame: false` takes sanity as any bleed does and lays no red frame of its own (the
+    panic frame never 'hurt'); asked without it, the frame as always; and cleared, nothing left */
+ K.hurtNoFrame = await p.evaluate(async () => {
+-  const e = window.__enc, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const e = window.__enc, frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const st = e.worldState(); st.stats.sanity = Math.max(st.stats.sanity, 80); st.ward = { charge: 0, ep: st.ward.ep, enter: 0 }; e.applyState(st);
+   const el = document.getElementById('panic');
+   e.kit.hurt({ perSec: 4, frame: false });
+@@ -3929,7 +3931,7 @@ await p.evaluate(() => { const E = window.__enc; window.__tagTrace = []; let las
+ const tagParts = {};
+ const TAG_HELP = `
+   const E = window.__enc, kit = E.kit, st = E.stage, F = st.fight;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const near = (a, b, e = 1e-6) => Math.abs(a - b) < e;
+   const logSince = (n) => E.tag().log.slice(n);
+@@ -5007,7 +5009,7 @@ K.gradeSeam = await (async () => {
+   const grab = async () => sharp(await p.screenshot({ clip: { x: Math.round(vp.width / 2 - 160), y: Math.round(vp.height / 2 - 100), width: 320, height: 200 } })).removeAlpha().raw().toBuffer();
+   const hf = (b) => { let t = 0, n = 0; for (let i = 3; i < b.length; i++) { if (i % 960 < 3) continue; t += Math.abs(b[i] - b[i - 3]); n++; } return t / n; };
+   const spread = (b) => { let t = 0, n = 0; for (let i = 0; i + 2 < b.length; i += 3) { t += Math.abs(b[i] - b[i + 1]) + Math.abs(b[i + 1] - b[i + 2]); n++; } return t / n; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   const gs = () => p.evaluate(() => window.__enc.grade());
+   const R = {};
+   R.play = await p.evaluate(() => window.__enc.getState() === 'play');
+@@ -5064,7 +5066,7 @@ K.gradeSeam = await (async () => {
+   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
+   /* (seam 108, R109) THE DEPTH PASS'S LIGHTER BODIES: a stage with a depthLod(on) is told on before every depth pass draws and off after it; with it taken away the pass
+      draws on and tells nobody */
+-  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     /* (24 Dec 2026, read at last on build 175's run alone: by here the world is chapter 1's, swapped in on purpose a while above, and it has no counter of the fixture's. The seam is ANY stage's: one that has none is given its own for this step, and gives it back) */
+     const c = S.dlodCount || { on: 0, off: 0 }, n0 = own ? E.depthLod() : 0; if (own) { S.depthLod = (on) => { if (on) c.on++; else c.off++; }; await frs(4); }
+     const a = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn };
+@@ -5112,7 +5114,7 @@ K.gradeSeam = await (async () => {
+    decision as it was */
+ K.decideSceneOn = await p.evaluate(async () => {
+   const E = window.__enc, C = window.__CHAPTERS__.chtest, R = {};
+-  const fr = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const fr = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   if (E.getState() !== 'play') return false;
+   C.decideScene = true; E.decide(); await fr(3);
+   const d = document.getElementById('decide'), pn = d.querySelector('.panel'), cs = getComputedStyle(pn);
+@@ -5146,7 +5148,7 @@ K.decideSceneOn = await p.evaluate(async () => {
+    lens given back, and the chapter's own step never called again (here, among the resets in play) */
+ K.railsResetClears = await p.evaluate(async () => {
+   const E = window.__enc, kit = E.kit, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const near = (a, b) => Math.abs(a - b) < 1e-6;
+   R.inPlay = E.getState() === 'play';
+   const b = E.rails(); let n = 0;
+@@ -5172,7 +5174,7 @@ K.railsResetClears = await p.evaluate(async () => {
+    for the bodies here: the stage is chapter 1's since the swap above */
+ K.tagResetClears = await p.evaluate(async () => {
+   const E = window.__enc, kit = E.kit;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const O = E.yaw.constructor, a = new O(), b = new O();
+   a.position.set(E.yaw.position.x, 0, E.yaw.position.z); b.position.set(E.yaw.position.x + 1.5, 0, E.yaw.position.z + 0.4);
+   E.scene.add(a); E.scene.add(b);

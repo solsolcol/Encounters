@@ -1,0 +1,698 @@
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -66,7 +66,10 @@
+   }
+  ],
+  "e2c5": [
+-  {"what": "space empty now: 0.5 x 1.9 x 0.5 m round*", "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"},
++  {
++   "what": "space empty now: 0.5 x 1.9 x 0.5 m round*",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"
++  },
+   {
+    "what": "prop gone: Plane 4 -: 50 -> 40",
+    "his": "R242 (\"improve, enhance, refine, upgrade\"): the same five birds: their ten strips of wing made again in a wing's shape, a body and a tail between them: fifteen shapes in the place of ten (the strips beat about their own face and stood on the lens as bent black sticks)"
+@@ -89,5 +92,43 @@
+    "what": "prop gone: Buffer 576 the road<e5c4: 2 -> 0",
+    "his": "R242 (\"add more things or new things or improve\"): nothing is gone: the two brown banks of earth on the verge (x 9.8 to 14.4, z -19.2 to -3.6 and x 5.0 to 11.8, z 10.9 to 26.6) stand where they stood, point for point. This list names a thing after a file whose part has as many points; the chapter now says the word `seat` (its two who sit), which is also the name of chapter 3's chair, one part of which has 576 points too, so it now calls the two banks `file seat 576`, and counts them there as added. No file more is fetched (build.py reads the chapter's own `assets` list)"
+   }
++ ],
++ "e4c4": [
++  {
++   "what": "shots gone from trance: 2 -> 1",
++   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: his eyes were thrown round to her son in a tenth of a second, which this list took for one; they turn there now"
++  },
++  {
++   "what": "shots gone from ending B: 6 -> 5",
++   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: his eyes were thrown from the floor to the thing on her back in a tenth of a second, which this list took for one; they turn there now"
++  },
++  {
++   "what": "space empty now: 1.2 x 0.8 x 1.1 m round 4.3, 0.6, 4.95, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 1.3 x 0.7 x 1.3 m round 4.85, 0.55, 8.55, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 0.2 x 0.6 x 0.4 m round 4.3, 0.5, 8.8, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 0.3 x 0.1 x 0.4 m round 4.85, 0.95, 6.6, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 0.3 x 0.3 x 0.2 m round 4.85, 0.35, 7, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 0.2 x 0.3 x 0.2 m round 5.6, 0.45, 9.3, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  },
++  {
++   "what": "space empty now: 0.2 x 0.3 x 0.1 m round 4.8, 0.35, 6.65, painted #ffffff",
++   "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
++  }
+  ]
+ }
+diff --git a/masters/v27.0/assemble.py b/masters/v27.0/assemble.py
+--- a/masters/v27.0/assemble.py
++++ b/masters/v27.0/assemble.py
+@@ -91,6 +91,14 @@
+      "if (qb) S.push({ cl, up, qb, scl: new THREE.Quaternion(), sup: new THREE.Quaternion(), M: {}, fol: cl.children.filter(c => c.isBone && c !== up && /^Drape/.test(c.name)).map(b => ({ b, sv: new THREE.Quaternion() })) }); }"),
+     ("        R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);\n",
+      "        R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);\n        for (const F of R.fol || []) { F.sv.copy(F.b.quaternion); F.b.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(F.sv); }\n"),
++    # v35.0: while two takes are worn at once (one gone into the other), the middle the shoulders and the head are held to is both takes', each by its share: it was the greater one's alone, so in the picture in which the one passed the other an arm and its hand jumped (5 to 19 cm, every blend of every person who has it)
++    ("if (w > 0 && H.S[0].M[n]) { k += w * H.take[n]; if (w > bw) { bw = w; best = n; } } }",
++     "if (w > 0 && H.S[0].M[n]) { k += w * H.take[n]; many++; if (w > bw) { bw = w; best = n; } } }"),
++    ("      let best = null, bw = 0, k = 0;\n      for (const n in H.take) { const w = P.w[n] || 0; if (w > 0 && H.S[0].M[n])", "      let best = null, bw = 0, k = 0, many = 0;\n      for (const n in H.take) { const w = P.w[n] || 0; if (w > 0 && H.S[0].M[n])"),
++    ("        _sdq.copy(R.M[best]).invert().premultiply(R.cl.quaternion);", "        _sdq.copy(many > 1 ? midShare(P, H.take, (n) => R.M[n], R.M[best]) : R.M[best]).invert().premultiply(R.cl.quaternion);"),
++    ("    function shouldersLay(P) {\n", "    const _mdq = new THREE.Quaternion();\n    /* the middle of the takes worn now, each by its share (v35.0) */\n    function midShare(P, T, of, B) { let x = 0, y = 0, z = 0, w = 0; for (const n in T) { const s = P.w[n] || 0, M = s > 0 ? of(n) : null; if (!M) continue; const g = M.x * B.x + M.y * B.y + M.z * B.z + M.w * B.w < 0 ? -s : s; x += M.x * g; y += M.y * g; z += M.z * g; w += M.w * g; } return _mdq.set(x, y, z, w).normalize(); }\n    function shouldersLay(P) {\n"),
++    ("for (const n in H.take) { const w = P.w[n] || 0; if (w > 0) { cut += w * (1 - H.take[n].k); if (w > bw) { bw = w; best = n; } } }", "let many = 0; for (const n in H.take) { const w = P.w[n] || 0; if (w > 0) { cut += w * (1 - H.take[n].k); many++; if (w > bw) { bw = w; best = n; } } }"),
++    ("      const M = H.take[best].M, kk = 1 - Math.min(1, cut);", "      const M = many > 1 ? H.bones.map((b, j) => midShare(P, H.take, (n) => H.take[n].M[j], H.take[best].M[j]).clone()) : H.take[best].M, kk = 1 - Math.min(1, cut);"),
+     ("if (o.shoulders !== null) shouldersInit(P);", "if (o.shoulders !== null) shouldersInit(P);\n        if (o.upright) uprightInit(P);\n        if (o.armRest) armRestInit(P);\n        if (o.knees) kneesInit(P);\n        if (o.armOut) armOutInit(P);"),
+     # R88 (19 Nov): the arms left hanging where the take hung them while the back is straightened (c_scast.js
+     # uprightArmsLay): laid after the arm's hold and before the knees, and taken off after the knees and before the
+diff --git a/masters/v27.0/parts/c_scast.js b/masters/v27.0/parts/c_scast.js
+--- a/masters/v27.0/parts/c_scast.js
++++ b/masters/v27.0/parts/c_scast.js
+@@ -388,6 +388,9 @@
+       cast.phoB.home = { x: AT.phoB.x, z: AT.phoB.z, ry: phoBRy };
+     }
+     buildCast();
++    /* HER SON AND HER DAUGHTER, IN THE FILMS, MOVE AS PEOPLE DO (v35.0, R238 to R242; src/people/index.mjs): one take, one turn, one place is gone into the next, never snapped to; they come round no faster than a body does, the head first; a foot that is down stays down. Laid over the takes and the ways of c_ufilm.js for the
++       one picture and taken off again, and never in play */
++    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false }; ctx.lib.people(THREE, { who: { ravi: { ...OWN, P: () => cast.ravi }, mala: { ...OWN, P: () => cast.mala } } }); }
+     /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
+        whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
+        the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
+@@ -619,7 +622,8 @@
+       whenReady(spirits.appa, (P) => { put(P, AT.appa.x, AT.appa.z, faceTo(AT.appa.x, AT.appa.z, CHAIR.x, CHAIR.z)); P.group.visible = true; P.alpha = 1; if (P.fx) P.fx.set('uAlpha', 1); rest(P, 0); });
+       spirits.wander.forEach((P, i) => whenReady(P, (Q) => {
+         const C = CORNERS[i]; Q.alpha = 1; if (Q.fx) Q.fx.set('uAlpha', 1);
+-        if (C) { put(Q, C.x, C.z, C.ry); Q.group.visible = true; take(Q, 'crawl', 0); } else Q.group.visible = false; }));
++        /* (v35.0: the two that wait rock where they crouch, on a stretch of the crawl (P.win), until the fight wakes them (c_story.js shapeOf): their crawl went two metres across the floor and began again where it began, in one picture, every six seconds) */
++        if (C) { put(Q, C.x, C.z, C.ry); Q.group.visible = true; Q.win = { crawl: [0.6 + 1.1 * i, 0.9, 3.4 - 0.5 * i] }; take(Q, 'crawl', 0); } else { Q.win = null; Q.group.visible = false; } }));
+       whenReady(spirits.large, (P) => { P.group.visible = false; });
+     }
+     spiritsHome();
+diff --git a/masters/v27.0/parts/c_story.js b/masters/v27.0/parts/c_story.js
+--- a/masters/v27.0/parts/c_story.js
++++ b/masters/v27.0/parts/c_story.js
+@@ -657,6 +657,7 @@
+     function shapeOf(i, large) {
+       const P = large ? spirits.large : spirits.wander[i]; if (!P || !P.ready) return null;
+       P.group.visible = true; P.gone = false; P.alpha = 1; if (P.fx) { P.fx.set('uAlpha', 1); P.fx.set('uFill', large ? SPIRIT.large.fill : SPIRIT.wander.fill); }
++      if (P.win) { P.win = null; for (const k in P.acts) P.acts[k].timeScale = 1; }      // (v35.0: awake: it crawls again)
+       return P;
+     }
+     let wanderNext = 2;
+@@ -1501,9 +1502,10 @@
+       const B = P.bow; if (!B) return 0;
+       P.group.updateWorldMatrix(true, false); _bwp.set(h[0], h[1] + 0.012, h[2]);
+       const y = B.sh.y - B.piv.y, z = B.sh.z - B.piv.z;
++      let was = 0;      // (v35.0: the bow between two of these half degrees, by how far short each falls: it went from one to the next, and as she bent forward his head went after her half a centimetre at a time, a tremble)
+       for (let d = 0; d <= B.max; d += 0.5) { const th = d * Math.PI / 180;
+         _bws.set(B.sh.x, B.piv.y + y * Math.cos(th) - z * Math.sin(th), B.piv.z + y * Math.sin(th) + z * Math.cos(th)).applyMatrix4(P.group.matrixWorld);
+-        if (_bws.distanceTo(_bwp) <= B.reach * 0.9) return d; }
++        const far = _bws.distanceTo(_bwp) - B.reach * 0.9; if (far <= 0) return d > 0 ? d - 0.5 + 0.5 * was / (was - far) : 0; was = far; }
+       return B.max;
+     }
+     function bowSet(P, deg) { const B = P.bow; if (!B) return; B.a.setEffectiveWeight(Math.max(0, Math.min(1, deg / B.max))); }
+@@ -1595,7 +1597,7 @@
+       shadesOff();
+       play.fanK = 1; play.fanTo = 1; play.scareSeed = SCARE_SEED; play.scareAt = 0; play.scared = new Set(); play.doorTo = -0.12; play.doorK = -0.12;
+       play.fogged = false; play.fogAt = 0; fogK = 0; fogTo = 0; lampK = 0; lampTo = 0; crownK = 0; crownTo = 0; oppLooked = ''; wanderNext = 2;
+-      decOpen = false; bowlOnFloor.visible = true; chantNow = null; bowlsOnStool(false); waterLast = null; hitFxReset();
++      decOpen = false; bowlOnFloor.visible = true; chantNow = null; stoolTo(0); bowlsOnStool(false); waterLast = null; hitFxReset();
+       DEC.on = false; DEC.p1 = null; DEC.at = null; DEC.eye = null;
+       for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
+       if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
+diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
+--- a/masters/v27.0/parts/c_ufilm.js
++++ b/masters/v27.0/parts/c_ufilm.js
+@@ -38,16 +38,23 @@
+       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+       const A = K[i], B = K[i + 1];
+       if (!B || B.cut) { shot(v3(A.eye), v3(A.at), A.fp, A.fd, A.roll || 0); FM.shot = A.name || ''; return; }
+-      const u = smo(c01((t - A.t) / Math.max(1e-3, B.t - A.t)));
++      const v = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.turn === 'quick' ? (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v)) : smo(v);      // (v35.0: 'quick': a head thrown round, gathering as evenly as it is spent: the most of a turn that a head makes in the time)
+       const fl = lp(isNarrow() ? A.fp : A.fd, isNarrow() ? B.fp : B.fd, u);
+       const e = lp3(v3(A.eye), v3(B.eye), u); if (B.steps && Array.isArray(e)) e[1] -= 0.018 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * B.steps * u)) * Math.sin(Math.PI * u);      // (v35.0: `steps`: he walks this stretch, so many steps of it: a dip of his eyes with each, none at its two ends)
+-      fLens(fl); camAt(e, lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
++      fLens(fl); camAt(e, B.turn ? turnAim(v3(A.eye), v3(A.at), v3(B.eye), v3(B.at), e, u) : lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
+       FM.shot = (A.name || '') + '>' + (B.name || '');
+     }
++    /* (v35.0) a key marked `turn` is come to by the ANGLE his eyes go round, even from end to end: between two keys the point looked at goes in a straight line, and where the two lie on either side of him it passes his face, and the picture was thrown round at the last (the opening's turn from the estate to her corridor, and to Ravi as he runs in) */
++    function turnAim(ea, a, eb, b, e, u) {
++      const ang = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], h = Math.hypot(x, z); return [Math.atan2(x, z), Math.atan2(y, h), Math.hypot(h, y)]; }, A = ang(ea, a), B = ang(eb, b);
++      const w = lpA(A[0], B[0], u), v = lp(A[1], B[1], u), r = lp(A[2], B[2], u), c = Math.cos(v) * r; return [e[0] + Math.sin(w) * c, e[1] + Math.sin(v) * r, e[2] + Math.cos(w) * c];
++    }
+     /* a take run between two of its own moments over a stretch of the film's clock (eased at both ends) */
+     const runOf = (t, t0, t1, a, b) => lp(a, b, smo(c01((t - t0) / (t1 - t0))));
+     /* a take held on a small stretch of itself, there and back on the film's clock (a stillness that breathes) */
+     const pingOf = (t, from, len, secs) => from + len * (0.5 - 0.5 * Math.cos(Math.PI * 2 * t / secs));
++    /* (v35.0) a take running at its own pace until `t0` (its moment then `a`), slowed to a stand at `top`, and from there held on the stretch between `from` and `top`, there and back in `secs` */
++    const heldAt = (t, t0, a, top, from, secs) => { const T = 2 * (top - a), u = (t - t0) / T; return u <= 0 ? a + (t - t0) : u < 1 ? a + T * (u - u * u / 2) : pingOf(t - t0 - T + secs / 2, from, top - from, secs); };
+ 
+     /* WHERE EVERYONE IS AT THE TURNING POINT (the trance's last frame is where every ending begins) */
+     /* (18 Nov: from 1.12, 4.45 her face was a profile in every close shot of the trance; here she is three quarters to him,
+@@ -68,6 +75,12 @@
+        sofa's end to R1 while the take travelled too, so his body ran five metres and through the wall, and the armchair
+        stood across that line; every hold of the take's end at R1 put him three metres past it) */
+     const RS = { x: 3.70, z: 4.00, ry: -1.621 }, R1 = { x: 0.82, z: 3.42 };
++    /* THE STOOL SET ASIDE FOR HIM (v35.0, read in the pictures and measured on his skin): his rush ends where his teacher's stool stands, with the blessed bowl on it since the blessing (R53): he stood through its seat with his hand in the bowl all the time the question waited and all through ending B, and walked
++       through both to his mother in C and D. It has stood back between him and his teacher since the trance (moved while the lens is on her daughter: neither place is in the picture from 2.6 to 7.4 s), and each ending begins with it there and sets it, while no lens sees it go or come, where nobody's skin comes over it for the rest of that ending (every body's, five pictures a second, 4 cm of floor by 4 cm):
++       A at the wall (its bowl is in no picture of A after the first second); B before her son's knees, where he sees its bowl from the floor at the picture's right as ever; D, once her son is down beside her, a hand to the altar's side of its own place; C the same, and at the wall till then: that lens goes round by it after him while his sight is open, and holy things shine through a body in it. Back at her left with the history (storyReset) */
++    const STOOL_AT = [STOOL, { x: 0.46, z: 3.12 }, { x: 1.45, z: 4.85 }, { x: 0.62, z: 3.80 }, { x: 0.80, z: 3.28 }];
++    function stoolTo(k) { const g = (things.w4stool || [])[0], b = (things.w4bigbowl || [])[0], q = STOOL_AT[k]; if (!g || g.position.x === q.x) return; g.position.x = q.x; g.position.z = q.z;
++      if (b && b.position.y > 0.2) { b.position.x = q.x; b.position.z = q.z; bowlOnFloor.position.x = q.x + BOWLS_UP.small.dx; bowlOnFloor.position.z = q.z + BOWLS_UP.small.dz; } }
+     /* ENDING C'S LENSES (18 Nov, re-staged from its photographs: aimed at R1, his face came to a phone's edge; and once
+        he knelt, from over his shoulder, his head hid her face through the cry, the light and her eyes opening). His head
+        where the decision holds him, measured (tools/probes/e4c4who.mjs: 0.88, 1.44, 3.45); the eye he speaks to him from;
+@@ -77,7 +90,7 @@
+     /* where Ravi kneels at her side in C and D: a little behind her left hand, so from her front left (C's two-shot) and
+        from where he keeps his place (D) the kneeling son's head stands clear of her face (it hid it when he knelt level
+        with her); and Grandmaster Pho's head as he bows over her with his hand on her head (measured: e4c4who.mjs) */
+-    const KNEEL_R = { x: CHAIR.x + 0.45, z: CHAIR.z - 0.05 }, PHO_BOW = [-0.13, 1.40, 3.51];
++    const KNEEL_R = { x: CHAIR.x + 0.45, z: CHAIR.z - 0.05 }, CLEAR_R = 0.12, PHO_BOW = [-0.13, 1.40, 3.51];
+     /* (R80, Chad, 18 Nov: "in some outcome ending cutscenes, ravi's head blocks grandmaster pho when the camera tries to
+        show pho talking with his voicelines". Stood where he had knelt, KNEEL_R, Ravi's head was 0.02 m from the line from
+        ending D's lens to his teacher's face and 0.07 m from ending C's: mine, from builds 21p and 21q. Build 21t moved HIM
+@@ -114,15 +127,17 @@
+        take runs from its start; `kt(td)` the kneel take's moment once down (its first 4.2 s by default). `from` is the
+        take and moment he stands in before he goes, so the walk begins out of it */
+     function walkKneel(P, t, t0, A, B, ryEnd, from, o = {}) {
+-      const L = Math.hypot(B.x - A.x, B.z - A.z), T = L > 0.02 ? Math.max(0.5, L / 0.62) : 0;
++      const L = Math.hypot(B.x - A.x, B.z - A.z), T = L > 0.02 ? Math.max(0.9, L / 0.62) : 0;
+       const h = L > 0.02 ? faceTo(A.x, A.z, B.x, B.z) : ryEnd, tw = t - t0, down = o.down || 1.1;
+-      const kAt = o.kneelAt != null ? Math.max(o.kneelAt, t0 + T) : t0 + T, idleT = (q) => 3 + q * 0.4;
++      const kAt = o.kneelAt != null ? Math.max(o.kneelAt, t0 + T) : t0 + T, stood = from[0] === 'Idle_3', idleT = (q) => (stood ? from[1] : 3) + q * 0.4;
+       if (tw < T) {
+         const s = L * smo(c01(tw / T)), u = s / L, a0 = o.ry0 != null ? o.ry0 : h;
+         put(P, lp(A.x, B.x, u), lp(A.z, B.z, u), lpA(lpA(a0, h, smo(c01(tw / 0.35))), ryEnd, smo(c01((tw - T + 0.35) / 0.35))));
+         const into = smo(c01(tw / 0.4)), outOf = smo(c01((tw - T + 0.4) / 0.4));
+         if (outOf <= 0) pose(P, 'Walking', s / 1.29, true, from[0], 1 - into, from[1]);
+-        else pose(P, 'Idle_3', idleT(tw), true, 'Walking', 1 - outOf, s / 1.29);
++        /* (v35.0: a way of a step or two is still being gone into as it ends, so all three are worn, each by its share: what he had stood in was let go of in the one picture in which the stand began to come in, and a hand jumped 20 cm. And no step is made in less than 0.9 s) */
++        else if (stood) pose(P, 'Idle_3', idleT(tw), true, 'Walking', (1 - outOf) * into, s / 1.29);
++        else pose(P, 'Idle_3', idleT(tw), true, 'Walking', (1 - outOf) * into, s / 1.29, from[0], (1 - outOf) * (1 - into), from[1]);
+         return;
+       }
+       put(P, B.x, B.z, ryEnd);
+@@ -130,10 +145,23 @@
+       const td = t - kAt, k = smo(c01(td / down));
+       pose(P, 'kneelhold', o.kt ? o.kt(td) : Math.min(4.2, td), false, 'Idle_3', 1 - k, idleT(kAt - t0));
+     }
++    /* A WAY ROUND ITS CORNERS (v35.0): the line through `pts` with each corner of it rounded within `r` metres; `at(s)`: the place `s` metres along it, and the way it goes there */
++    function wayOf(pts, r) {
++      const Q = [pts[0]], S = [0];
++      for (let i = 1; i < pts.length - 1; i++) { const A = pts[i - 1], B = pts[i], C = pts[i + 1], a = Math.hypot(A[0] - B[0], A[1] - B[1]), c = Math.hypot(C[0] - B[0], C[1] - B[1]), ka = Math.min(r, a * 0.5) / a, kc = Math.min(r, c * 0.5) / c;
++        const p = [lp(B[0], A[0], ka), lp(B[1], A[1], ka)], q = [lp(B[0], C[0], kc), lp(B[1], C[1], kc)];
++        for (let k = 0; k <= 16; k++) { const u = k / 16, v = 1 - u; Q.push([v * v * p[0] + 2 * v * u * B[0] + u * u * q[0], v * v * p[1] + 2 * v * u * B[1] + u * u * q[1]]); } }
++      Q.push(pts[pts.length - 1]); for (let i = 1; i < Q.length; i++) S.push(S[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]));
++      const L = S[S.length - 1], on = (s) => { s = Math.max(0, Math.min(L, s)); let i = 1; while (i < S.length - 1 && S[i] < s) i++; const u = (s - S[i - 1]) / Math.max(1e-6, S[i] - S[i - 1]); return [lp(Q[i - 1][0], Q[i][0], u), lp(Q[i - 1][1], Q[i][1], u)]; };
++      return { L, at: (s) => { const p = on(s), a = on(s - 0.06), b = on(s + 0.06); return [p[0], p[1], faceTo(a[0], a[1], b[0], b[1])]; } };
++    }
+     const MALA_T = { x: -0.55, z: 4.42 };                                     // Mala at her mother's right hand, before her
++    const MALA_RY = faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z);             // (v35.0: and how she stands there, as the trance and the question have her: endings A and B began with her turned to the wall, in one picture)
+     const MALA_TO_HER = faceTo(MALA_LAMP.x, MALA_LAMP.z, CHAIR.x, CHAIR.z);   // (R46: from her lamp, turned to her mother)
+     const AMMA_FACE = [CHAIR.x, 1.02, CHAIR.z + 0.08];
+     const RAVI_RY = RS.ry;
++    /* (v35.0) her face to whoever looks at her: where she sits, and from the moment she rises her live head, the look going from the one to the other as a look does (it was on the other in one picture, 9 degrees) */
++    const herFace = (t, rise) => { const k = smo(c01((t - rise) / 0.8)); return k <= 0 ? AMMA_FACE : k >= 1 ? HER_HEAD() : lp3(AMMA_FACE, HER_HEAD(), k); };
+     /* the picture the decision opens over (the trance's last, every ending's first). A phone's frame is a third of a desk's
+        width: from where he stands, Ravi at R1 is 67 degrees round from her face and cannot share it, so a phone holds
+        her, the thing on her back and his teacher's bowed head over her (what he must choose about); a desk holds them all */
+@@ -186,29 +214,30 @@
+         filmBed.on = true; for (const k in filmBed) if (k !== 'on') filmBed[k] = 0; filmBed.dark = BED.dark;      // the dark room under every silence
+       },
+       frame(t) {
+-        fLook('DARK');
++        fLook('DARK'); stoolTo(t > 4.5 ? 1 : 0);
+         /* her: the breath, the back straightening, the hands lifting; held trembling on the take's last stretch */
+-        whenReady(cast.amma, (P) => pose(P, 'trance', t < 9.9 ? t : pingOf(t - 9.9, 8.2, 1.5, 3.2)));
++        /* (v35.0: a take slowed into the stretch it is held on, `heldAt`: it had jumped back 1.7 s in one picture) */
++        whenReady(cast.amma, (P) => pose(P, 'trance', heldAt(t, 8.9, 8.9, 9.7, 8.2, 3.2)));
+         phoBless(t, 1);
+         /* Mala: still, watching her mother; at her second line her palms meet before her chest (the end of her lamp's
+            take: its own pressing of the palms and the small bow) */
+-        whenReady(cast.mala, (P) => { if (t < TR.ml2 - 0.4) { pose(P, 'Idle_3', 2 + t * 0.4, true); }
+-          else pose(P, 'lightlamp', runOf(t, TR.ml2 - 0.4, TR.ml2 + 1.4, 4.4, 5.6));
++        whenReady(cast.mala, (P) => { const k = smo(c01((t - TR.ml2 + 0.6) / 0.8));      // (v35.0: her hands come up from her sides to it, over 0.8 s: they were there in one picture)
++          if (k <= 0) pose(P, 'Idle_3', 2 + t * 0.4, true); else pose(P, 'lightlamp', runOf(t, TR.ml2 - 0.4, TR.ml2 + 1.4, 4.4, 5.6), false, 'Idle_3', 1 - k, 2 + t * 0.4);
+           lookNow(P, AMMA_FACE, 1, 0.9); });
+         /* Ravi: still at the room's edge until the cry, then his rush (the take carries him, from its standing start, eased
+            out of his rest over its first 0.3 s): three quick steps to a step from her chair; his eyes to him at his
+            shout, and back to her */
+         whenReady(cast.ravi, (P) => {
+           if (t < TR.rush) { rushAt(P, 0); pose(P, 'Idle_3', 3 + t * 0.35, true); lookNow(P, AMMA_FACE, 1, 0.9); }
+-          else { const b = smo(c01((t - TR.rush) / 0.3)), kL = smo(c01((t - TR.rv + 0.15) / 0.35)) * (1 - smo(c01((t - TR.back) / 0.9))), tk = Math.min(2.6, (t - TR.rush) * 1.05);
++          else { const b = smo(c01((t - TR.rush) / 0.3)), kL = smo(c01((t - TR.rush - 0.2) / 0.35)) * (1 - smo(c01((t - TR.back) / 0.9))), tk = Math.min(2.6, (t - TR.rush) * 1.05);
+             rushAt(P, tk); pose(P, 'rush', tk, false, 'Idle_3', 1 - b, 3 + TR.rush * 0.35);
+             lookNow(P, lp3(AMMA_FACE, S_EYE, kL), 1, 0.9); }
+         });
+         /* the one on her back: its cling, its claws at her shoulders as the light rises in her, then its cry */
+         whenReady(spirits.oppress, (P) => { oppRide(P);
+           if (t < TR.claw) pose(P, 'cling', 2 + t * 0.3);
+-          else if (t < TR.cry) pose(P, 'claw', (t - TR.claw) * 0.9);
+-          else pose(P, 'cry', t - TR.cry < 4.4 ? t - TR.cry : pingOf(t - TR.cry - 4.4, 2.6, 1.6, 2.4)); });
++          else if (t < TR.cry - 0.15) pose(P, 'claw', (t - TR.claw) * 0.9);
++          else pose(P, 'cry', Math.max(0, heldAt(t - TR.cry, 3.6, 3.6, 4.2, 2.6, 2.4)), false, 'claw', 1 - smo(c01((t - TR.cry + 0.15) / 0.3)), (t - TR.claw) * 0.9); });
+         visionAt(t, TR.open, 1.6);
+         goddess(smo(c01((t - TR.open - 0.6) / 6)));
+         /* THE LENS: her face (three quarters, a pace off); a turn to Mala for her two lines; back to her as the vision
+@@ -218,17 +247,18 @@
+         const RV = (tk, y) => { const h = RUSH_AT(tk); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], y, RS.z + 0.9987 * h[0] - 0.05 * h[1]]; };
+         track(t, [
+           { t: 0, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.01, 0.99, CHAIR.z - 0.05], fp: 46, fd: 40 },
+-          { t: TR.ml1 - 0.5, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
+-          { t: TR.ml1 + 0.3, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42 },
+-          { t: TR.ml2 + 1.6, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
+-          { t: TR.open + 0.3, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48 },
++          /* (v35.0: his head goes round no faster than a head does: each turn is given the time its angle asks, begun a little sooner and ended a little later. To Ravi it was 126 degrees in half a second, a smear: his eyes leave her now as the shout begins, are on him while he runs, and come back with him) */
++          { t: TR.ml1 - 0.7, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
++          { t: TR.ml1 + 0.5, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42, turn: true },
++          { t: TR.ml2 + 1.25, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
++          { t: TR.open + 0.55, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48, turn: true },
+           { t: TR.cry + 0.4, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.06, CHAIR.z + 0.11], fp: 58, fd: 50 },
+-          { t: TR.cry + 1.8, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+-          { t: TR.rv - 0.1, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.34, CHAIR.z - 0.13], fp: 66, fd: 56 },
+-          { t: TR.rv + 0.55, name: 'ravi', eye: S_EYE, at: RV(0.95, 1.32), fp: 60, fd: 54 },
+-          { t: TR.rush + 1.6, name: 'ravi', eye: S_EYE, at: RV(1.68, 1.25), fp: 60, fd: 54 },
+-          { t: TR.back, name: 'ravi', eye: S_EYE, at: [R1.x, 1.32, R1.z], fp: 60, fd: 56 },
+-          { t: TR.back + 1.0, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58 },
++          { t: TR.cry + 1.7, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
++          { t: TR.cry + 1.78, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
++          { t: TR.rush + 0.85, name: 'ravi', eye: S_EYE, at: RV(0.8, 1.3), fp: 60, fd: 54, turn: 'quick' },
++          { t: TR.rush + 1.95, name: 'ravi', eye: S_EYE, at: RV(2.05, 1.27), fp: 60, fd: 54, turn: true },
++          { t: TR.back + 0.1, name: 'ravi', eye: S_EYE, at: [R1.x, 1.32, R1.z], fp: 60, fd: 56 },
++          { t: TR.back + 1.45, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58, turn: true },
+           { t: TR.end, name: 'end', eye: S_EYE, at: END_AIM, fp: PLAY_FOV, fd: PLAY_FOV }
+         ]);
+       },
+@@ -252,7 +282,7 @@
+        head, his chant already broken off; Mala's gasp at the lamp; Ravi's "Amma..."; her eyes turned to him; his sight shut,
+        the wave home; the dark room; black. Every place a function of the film's clock (seven of them round her chair, each
+        a fixed spot by its slot: v6.4) */
+-    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.52, -0.42], [0.02, 0.90]];
++    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [0.02, 0.90]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door)
+     FILMS.lost = {
+       begin(api) {
+         FM.whole = false;
+@@ -277,7 +307,9 @@
+         whenReady(cast.mala, (P) => { pose(P, 'kneelhold', pingOf(t, 2.5, 1.0, 6.0)); lookNow(P, AMMA_FACE, 1, 0.9); });
+         whenReady(cast.ravi, (P) => { pose(P, 'Idle_3', 3 + t * 0.35, true); lookNow(P, AMMA_FACE, 1, 0.9); });
+         whenReady(spirits.oppress, (P) => { oppRide(P); pose(P, 'cling', 2 + t * 0.3); });
+-        spirits.wander.forEach((P, i) => { if (LOST_RING[i]) whenReady(P, (Q) => pose(Q, i % 2 ? 'creep' : 'crawl', 0.37 * i + t * 0.9, true)); });
++        /* (v35.0: each held to its spot round her, hauling itself in to her and back over a stretch of its own take, its knees and hands on the floor both ways: the take carried it two metres off, and in one picture it was back) */
++        spirits.wander.forEach((P, i) => { const R = LOST_RING[i]; if (R) whenReady(P, (Q) => { const nm = i % 2 ? 'creep' : 'crawl', a = 0.5 + 0.55 * i, x = CHAIR.x + R[0], z = CHAIR.z + R[1], ry = faceTo(x, z, CHAIR.x, CHAIR.z), h = hipsTravel(Q, nm, a + 0.45), c = Math.cos(ry), sn = Math.sin(ry);
++          put(Q, x - h[0] * c - h[1] * sn, z + h[0] * sn - h[1] * c, ry); pose(Q, nm, pingOf(t + 0.7 * i, a, 0.9, 2.6 + 0.2 * (i % 3))); }); });
+         goddess(0);
+         visionAt(t, 0.05, 0.9, LO.shut, 1.0);
+         /* (18 Nov, photographed on build 19: from S_EYE, 0.9 m off, the lens looked 10 to 17 cm past her face and a phone
+@@ -354,8 +386,10 @@
+        wide: D's lens widened through the rise to hold it, C's a little; both within 0.81 now) */
+     const RISE_OFF = { B: [0.20, -0.20, 0.15], C: [0.05, -0.10, 0.10], D: [0.15, 0.10, 0.10] };
+     function riseAim(tau, off) {
+-      const f = Math.max(0, Math.min(RISE_HEAD.length - 1.001, tau / 0.25)), i = Math.floor(f), u = f - i, A = RISE_HEAD[i], B = RISE_HEAD[i + 1];
+-      return [CHAIR.x + lp(A[0], B[0], u) + off[0], lp(A[1], B[1], u) + off[1], CHAIR.z + lp(A[2], B[2], u) + off[2]];
++      const n = RISE_HEAD.length - 1, f = Math.max(0, Math.min(n - 0.001, tau / 0.25)), i = Math.floor(f), u = f - i, A = RISE_HEAD[i], B = RISE_HEAD[i + 1], A0 = RISE_HEAD[Math.max(0, i - 1)], B1 = RISE_HEAD[Math.min(n, i + 2)];
++      /* (v35.0: a curve through her head's measured places: straight lines from one to the next turned the lens at each of them, four times a second) */
++      const go = (k) => A[k] + 0.5 * u * (B[k] - A0[k] + u * (2 * A0[k] - 5 * A[k] + 4 * B[k] - B1[k] + u * (3 * (A[k] - B[k]) + B1[k] - A0[k])));
++      return [CHAIR.x + go(0) + off[0], go(1) + off[1], CHAIR.z + go(2) + off[2]];
+     }
+     function ammaRise(t, t0) { whenReady(cast.amma, (P) => { put(P, CHAIR.x, CHAIR.z, CHAIR.ry);
+       pose(P, 'rise', t - t0 < 4.9 ? Math.max(0, t - t0) : pingOf(t - t0 - 4.9, 4.6, 0.3, 3.0), false, 'trance', 1 - smo(c01((t - t0) / 0.4)), pingOf(t, 8.2, 1.5, 3.2)); }); }
+@@ -375,12 +409,14 @@
+       whenReady(spirits.oppress, (P) => {
+         if (t >= torn + 1.2) { P.group.visible = false; return; }
+         P.group.visible = true; oppRide(P);
+-        if (t < cry) pose(P, 'cry', pingOf(t, 2.6, 1.6, 2.4));
+-        else if (t < torn) pose(P, 'cry', Math.min(4.4, 0.4 + (t - cry) * 1.1));
++        /* (v35.0: its new cry, and the tearing, are come to through its claws at her shoulders, four tenths of a second each way: it had been at another moment of the same take from one picture to the next, its head 70 cm off; and its cry goes on until it is torn, where it had stood still for a second and a half) */
++        const kc = t < torn - 0.35 ? (t < cry ? smo(c01((t - cry + 0.4) / 0.4)) : 1 - smo(c01((t - cry) / 0.4))) : t < torn ? smo(c01((t - torn + 0.35) / 0.35)) : 1 - smo(c01((t - torn) / 0.35)), tc = pingOf(t, 0.4, 1.0, 3.0);
++        if (t < cry) pose(P, 'cry', pingOf(t, 2.6, 1.6, 2.4), false, 'claw', kc, tc);
++        else if (t < torn) pose(P, 'cry', heldAt(0.4 + (t - cry) * 1.1, 3.6, 3.6, 4.2, 2.6, 2.4), false, 'claw', kc, tc);
+         /* (torn away: its cry's own arch, the head thrown back and the arms flung wide, thrown back off her and up, and
+            gone in the light. Its written `torn` begins three metres in the air and falls to the floor: measured 18 Nov,
+            tools/probes/takepath.mjs, and not used) */
+-        else { const k = smo(c01((t - torn) / 1.1)); pose(P, 'cry', lp(1.0, 1.9, k)); P.group.position.z -= 0.6 * k; P.group.position.y += 0.25 * k; }
++        else { const k = smo(c01((t - torn) / 1.1)); pose(P, 'cry', lp(1.0, 1.9, k), false, 'claw', kc, tc); P.group.position.z -= 0.6 * k; P.group.position.y += 0.25 * k; }
+         if (P.fx) P.fx.set('uAlpha', t < torn ? 1 : 1 - smo(c01((t - torn - 0.3) / 0.9))); });
+     }
+     /* the green shapes still in the room ease and go as the merit is dedicated */
+@@ -394,7 +430,7 @@
+         whenReady(cast.pho, (P) => { P.group.visible = false; });
+         whenReady(cast.mala, (P) => { put(P, MALA_T.x, MALA_T.z, faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z)); });
+         whenReady(cast.ravi, (P) => { put(P, R1.x, R1.z, RAVI_RY); });
+-        spiritsHome(); castSolid(); goHide();
++        spiritsHome(); castSolid(); goHide(); stoolTo(1);
+         filmBed.on = true; for (const q in filmBed) if (q !== 'on') filmBed[q] = 0; filmBed.dark = BED.dark;      // the dark room under every silence
+       },
+       frame(k, t, api) {
+@@ -524,7 +560,8 @@
+     function malaCall(P, t, at, L, take, under, underT) {
+       const into = smo(c01((t - at + 0.15) / 0.35)), out = smo(c01((t - at - L - 0.15) / 0.9)), k = into * (1 - out);
+       if (k <= 0.001) return false;
+-      pose(P, take, Math.max(0, t - at + 0.15) * 1.05, true, under, 1 - k, underT);
++      const uA = P.acts && P.acts[under], uD = uA ? uA.getClip().duration : 0;
++      pose(P, take, Math.max(0, t - at + 0.15) * 1.05, true, under, 1 - k, uD > 0 ? underT % uD : underT);      // (v35.0: the stand under it goes round as it does alone: past its own length it stood still, and was somewhere else in one picture as the words ended)
+       return true;
+     }
+ 
+@@ -535,6 +572,7 @@
+          His teacher, after; his own thought */
+       A(t, E) {
+         const RG = { x: R1.x + 0.05, z: R1.z - 0.05 };                       // Ravi, held
++        stoolTo(t < 1.4 ? 1 : 2);
+         ammaRise(t, E.rise); if (t < E.rise) ammaTrance(t);
+         /* standing, she looks back over her shoulder for her son: held back, behind her (her face turned to him and to
+            us; a neck's reach, the rest of the turn is his to see), and calls him ("Ravi?" at E.call: 18 Nov, photographed,
+@@ -558,11 +596,10 @@
+           if (t < E.still) { put(P, RG.x, RG.z, RAVI_RY); pose(P, 'struggle', Math.min(5.9, t * 5.9 / E.still)); }
+           else if (t < E.go) { const w = smo(c01((t - E.still) / 0.6)); put(P, RG.x + DS[0] * w, RG.z + DS[1] * w, RAVI_RY);
+             pose(P, 'Idle_3', 3 + (t - E.still) * 0.4, true, 'struggle', 1 - w, 5.9); }
+-          else { const W1 = A_WALK[0], W2 = A_WALK[1], L1 = Math.hypot(W1.x - B0.x, W1.z - B0.z), L2 = Math.hypot(W2.x - W1.x, W2.z - W1.z), L = L1 + L2, T = L / 0.62;
+-            const sA = L * smo(c01((t - E.go) / T)), on1 = sA < L1, k1 = sA / Math.max(1e-3, L1), k2 = (sA - L1) / Math.max(1e-3, L2);
+-            const h1 = faceTo(B0.x, B0.z, W1.x, W1.z), h2 = faceTo(W1.x, W1.z, W2.x, W2.z), h3 = faceTo(W2.x, W2.z, CHAIR.x, CHAIR.z);
+-            const ry = sA < 0.25 ? lp(RAVI_RY, h1, smo(sA / 0.25)) : sA < L1 - 0.12 ? h1 : sA < L1 + 0.12 ? lp(h1, h2, smo((sA - L1 + 0.12) / 0.24)) : lp(h2, h3, smo(c01((sA - L + 0.25) / 0.25)));
+-            put(P, on1 ? lp(B0.x, W1.x, k1) : lp(W1.x, W2.x, k2), on1 ? lp(B0.z, W1.z, k1) : lp(W1.z, W2.z, k2), ry);
++          else { const W1 = A_WALK[0], W2 = A_WALK[1], WY = P.wayA44 || (P.wayA44 = wayOf([[B0.x, B0.z], [W1.x, W1.z], [W2.x, W2.z]], 0.3)), L = WY.L, T = L / 0.62;
++            /* (v35.0: the corner is walked round, not turned at: `wayOf`; his front along the way he goes, coming out of his stand as he sets off and to his mother as he arrives, never faster than a man turns) */
++            const sA = L * smo(c01((t - E.go) / T)), q = WY.at(sA), h3 = faceTo(W2.x, W2.z, CHAIR.x, CHAIR.z);
++            put(P, q[0], q[1], lpA(lpA(RAVI_RY, q[2], smo(c01((t - E.go) / 0.9))), h3, smo(c01((t - E.go - T + 0.8) / 1.0))));
+             const into = smo(c01((t - E.go) / 0.4)), outOf = smo(c01((t - E.go - T + 0.3) / 0.5));
+             if (outOf <= 0) pose(P, 'Walking', sA / 1.29, true, 'Idle_3', 1 - into, 3 + (E.go - E.still) * 0.4);
+             else pose(P, 'Idle_3', 3 + (t - E.go) * 0.4, true, 'Walking', 1 - outOf, sA / 1.29);
+@@ -573,20 +610,20 @@
+         /* (R66: at her lamp, breathing; on her cry turned to the two men, calling to them with her talking take, its right hand
+            opened to them, for the line's length; then into her stand, turned back to her mother, her eyes on her as she rises) */
+         whenReady(cast.mala, (P) => {
+-          const L = SECS.ml4A1 || 2.3, s1 = E.scream + L + 0.15, back = smo(c01((t - s1) / 1.2)), turn = smo(c01((t - E.scream + 0.15) / 0.45));
++          const L = SECS.ml4A1 || 2.3, s1 = E.scream + L + 0.15, back = smo(c01((t - s1) / 1.2)), turn = smo(c01((t - E.scream + 0.25) / 0.9));
+           const stand = smo(c01((t - E.scream + 0.15) / 0.35));
+           if (!malaCall(P, t, E.scream, L, 'Talk_with_Right_Hand_Open', t < s1 ? 'lightlamp' : 'Idle_3', t < s1 ? MALA_LAMPT(t) : 2 + (t - s1) * 0.35)
+               && !malaCall(P, t, E.Rm, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', 2 + Math.max(0, t - s1) * 0.35)) {
+             if (stand <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', 2 + Math.max(0, t - s1) * 0.35, true); }
+-          P.group.rotation.y = lpA(lpA(0, faceTo(MALA_T.x, MALA_T.z, RG.x, RG.z), turn), MALA_TO_HER, back);
+-          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.12 * w; P.group.position.z = MALA_T.z + 0.18 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
+-          lookNow(P, t < s1 ? [RG.x, 1.5, RG.z] : (t < E.rise ? AMMA_FACE : HER_HEAD()), t < s1 ? 0.8 : 0.9, 0.9); });
++          P.group.rotation.y = lpA(lpA(MALA_RY, faceTo(MALA_T.x, MALA_T.z, RG.x, RG.z), turn), MALA_TO_HER, back);
++          { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.167 * w; P.group.position.z = MALA_T.z + 0.143 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white; and 6 cm nearer the lens along its own line, the same picture: her shoulder and her hair stood 5 cm in the end of her mother's altar)
++          { const k = smo(c01((t - s1) / 1.0)), men = [RG.x, 1.5, RG.z]; lookNow(P, k <= 0 ? men : lp3(men, herFace(t, E.rise), k), 0.8 + 0.1 * k, 0.9); } });
+         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
+         /* THE LENS: in on Ravi's shoulder as he is caught (his mother beyond him); held through the cry; the light; out
+            to her standing; on his teacher for his word */
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 0.55, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56 },
++          { t: 1.5, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56, turn: true },
+           { t: E.open, name: 'held', eye: A_EYE[1], at: [CHAIR.x + 0.08, 1.1, CHAIR.z], fp: 62, fd: 56 },
+           { t: E.rise + 1.9, name: 'her', eye: A_EYE[1], at: [CHAIR.x + 0.02, 1.28, CHAIR.z + 0.24], fp: 58, fd: 53 },
+           /* (v35.0: her daughter leans to her as she says it, and from where he had stood the two faces were laid one on the other. He steps round as she begins, has them face to face with a hand between (on a phone from above her wrist up, for her own take rests that hand in the folds of her sari; on a desktop the empty chair beside them and his teacher beyond it, whole), and is behind her brother again as their mother looks round for him) */
+@@ -610,6 +647,7 @@
+          teacher; his own thought */
+       B(t, E) {
+         const B_FLOOR = [S_EYE[0] + 0.1, 0.42, S_EYE[2] + 0.2];        // his eyes, on the floor
++        stoolTo(t < 1.6 ? 1 : 3);
+         /* where it is when it is struck (over him on the floor), and where it is flung to: straight up from there and a
+            little back, out through the ceiling, clear of her, of his teacher and of her son */
+         /* (R112, build 50: build 49, photographed on a phone, held his teacher while the thing at her side sat 27 to 36
+@@ -638,7 +676,7 @@
+           if (f > 0.001) whenReady(cast.amma, (P) => { put(P, CHAIR.x, CHAIR.z, CHAIR.ry); pose(P, 'trance', pingOf(t, 8.2, 1.5, 3.2), false, 'wsit', 0.7 * f, 2.8); });
+           else ammaTrance(t); }
+         const off = t >= E.push && t < E.back;
+-        phoBless(t, off ? 1 - smo(c01((t - E.push) / 0.25)) : (t < E.push ? 1 : smo(c01((t - E.back) / 0.4))) * (1 - smo(c01((t - E.rise + 0.4) / 0.8))));
++        phoBless(t, off ? 1 - smo(c01((t - E.push) / 0.5)) : (t < E.push ? 1 : smo(c01((t - E.back) / 0.8))) * (1 - smo(c01((t - E.rise + 0.4) / 0.8))));
+         sprayB(t, E, B_SPRAY0);
+         whenReady(spirits.oppress, (P) => {
+           if (t >= E.hit + 1.35) { P.group.visible = false; P.group.scale.setScalar(1); return; }
+@@ -678,7 +716,7 @@
+           if (P.fx) P.fx.set('uAlpha', t < E.hit + 0.25 ? 1 : 1 - smo(c01((t - E.hit - 0.25) / 1.0)));
+           bFlash(P, t, E); });
+         goddess(t < E.falter ? 1 : t < E.back ? 0.35 : lp(0.35, 1, smo(c01((t - E.back) / 1.2))) * (1 - smo(c01((t - E.open + 1.6) / 1.5))));
+-        whenReady(cast.ravi, (P) => { rushHeld(P, t); lookNow(P, t < E.rise ? AMMA_FACE : HER_HEAD(), 1, 0.9); });
++        whenReady(cast.ravi, (P) => { rushHeld(P, t); lookNow(P, herFace(t, E.rise), 1, 0.9); });
+         /* Mala: crying out as the water goes at her mother ("What are you doing?"), and at the falter ("Amma!"); her scream
+            let go once her mother is up, and her eyes down to him on the floor ("Are you alright?") */
+         /* (R68's law here too: her three lines each her talking take for its length, over her stand between them, alive;
+@@ -690,8 +728,8 @@
+               && !malaCall(P, t, E.Rm, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', idle)
+               && !malaCall(P, t, E.ok, SECS.ml4B3 || 1.6, 'Stand_and_Chat', 'Idle_3', idle)) {
+             if (st <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', idle, true); }
+-          P.group.rotation.y = lpA(0, MALA_TO_HER, smo(c01((t - E.ml1 + 0.1) / 0.5)));           // (R46: to her mother, not into the altar)
+-          lookNow(P, lp3(t < E.rise ? AMMA_FACE : HER_HEAD(), B_FLOOR, smo(c01((t - E.ok + 0.5) / 0.6))), 0.8, 0.9); });
++          P.group.rotation.y = lpA(MALA_RY, MALA_TO_HER, smo(c01((t - E.ml1 + 0.1) / 1.0)));           // (R46: to her mother, not into the altar)
++          lookNow(P, lp3(herFace(t, E.rise), B_FLOOR, smo(c01((t - E.ok + 0.5) / 0.6))), 0.8, 0.9); });
+         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
+         /* THE LENS: the throw (a lurch at her), on the thing as the water strikes it; held on it as it tears up and wails;
+            it fills his eyes; down on the floor, looking up at it over him with his teacher beyond; up after it as it is
+@@ -699,14 +737,14 @@
+         const B_AB = lp3(B_HOVER, [cast.phoB.home.x, 1.5, cast.phoB.home.z], 0.4);   // the thing over him, and his teacher beyond
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: E.throw + 0.2, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54 },
+-          { t: E.splash + 0.2, name: 'burn', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.76, B_SPC[2]], fp: 60, fd: 54 },
+-          { t: E.wail, name: 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.splash + 0.4, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54, turn: true },
++          /* (v35.0: up after it in one move as it burns and tears itself off her: there was a stop on the way, half a second in) */
++          { t: E.wail + 0.1, name: t < E.splash + 0.6 ? 'burn' : 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
+           { t: E.comes + 0.55, name: 'it', eye: [S_EYE[0] - B_DIR[0] * 0.06, 1.62, S_EYE[2] - B_DIR[1] * 0.06], at: [B_LUNGE[0], B_LUNGE[1] - 0.15, B_LUNGE[2]], fp: 72, fd: 66 },
+-          { t: E.floor + 0.4, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12 },
++          { t: E.floor + 0.65, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12, turn: true },
+           { t: E.hit + 0.1, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.1 },
+           { t: E.hit + 1.1, name: 'fly', eye: B_FLOOR, at: lp3(B_HOVER, B_FLYH, 0.7), fp: 66, fd: 58, roll: 0.08 },
+-          { t: E.back + 0.6, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1 },
++          { t: E.back + 1.1, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1, turn: true },
+           /* (19 Nov: her rise followed, RISE_HEAD: from the floor her head went off a phone's left edge as she leaned) */
+           { t: E.rise, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.14, 1.10, CHAIR.z + 0.06], fp: 66, fd: 58, roll: 0.08 },
+           { t: E.rise + 0.8, name: 'rise', eye: B_FLOOR, at: () => riseAim(t - E.rise, RISE_OFF.B), fp: 66, fd: 58, roll: 0.07 },
+@@ -722,21 +760,23 @@
+            threw his head back behind its own raised robe, and from the floor he read headless; this cast's thrust keeps his
+            head up and forward, 1.34 m, over his hands: tools/probes/takepath.mjs) */
+         if (t >= E.push - 0.05 && t < E.back) whenReady(cast.phoB, (P) => {
+-          const w = smo(c01((t - E.push) / 0.3)) * (1 - smo(c01((t - E.back + 0.45) / 0.45)));
++          const w = smo(c01((t - E.push) / 0.5)) * (1 - smo(c01((t - E.back + 0.75) / 0.75)));      // (v35.0: half a second to turn from her, three quarters back: it was three tenths)
+           const d0 = faceTo(P.home.x, P.home.z, S_EYE[0], S_EYE[2]) - P.home.ry, d = Math.atan2(Math.sin(d0), Math.cos(d0));
+           P.group.rotation.y = P.home.ry + d * w;
+           /* (held at the take's 0.95: from 1.0 on it crosses both arms over his face, and from the floor, at its 1.32, he read
+              headless again: build 13, photographed at 4.0) */
+-          const ready = (q) => pingOf(q, 0.46, 0.05, 1.1), t1 = E.fire - 0.35;
+-          const ph = t < t1 ? ready(t) : runOf(t, t1, E.fire + 0.05, ready(t1), 0.95);
+-          pose(P, 'mage_soell_cast_3', ph, false, 'Sit_to_Stand_Transition_M', 1 - w, pingOf(t, 5.85, 0.25, PHO_BREATH)); });
++          const ready = (q) => pingOf(q, 0.46, 0.05, 1.1), t1 = E.fire - 0.6;
++          const ph = t < t1 ? ready(t) : runOf(t, t1, E.fire + 0.2, ready(t1), 0.95);
++          pose(P, 'mage_soell_cast_3', ph, false, 'Sit_to_Stand_Transition_M', 1 - w, pingOf(t, 5.85, 0.25, PHO_BREATH));
++          /* (v35.0: his palm was off her crown and at his side in the picture before he moved, 83 cm in a thirtieth of a second: the cast's pose was laid over the hand's. It is lifted from her now while his body turns) */
++          const off = 1 - smo(c01((t - E.push) / 0.5)); if (off > 0.01) crownHand(P, HER_CROWN(), off); });
+         goBlast(t, E); goShake(t, E);                                     // (R67: his light at the thing, and the hit felt)
+       },
+       /* C · HE GOES TO HIM (best). Between Ravi and the chair, his hands open, low: "She's not being hurt. It's leaving
+          her. Stay with her. Hold her hand." Ravi kneels by the chair and takes her hand; Mala comes to the other side.
+          The cry; the thing forced from her back; she opens her eyes, looks at her son, and stands, holding his hand */
+       C(t, E) {
+-        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 };
++        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 }; stoolTo(t < 2 ? 1 : t < E.kneel + 1.0 ? 2 : 4);
+         if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
+         phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
+         oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
+@@ -744,14 +784,14 @@
+            kneels, his eyes turning from him to her; Mala comes round to her other side and kneels too: walkKneel) */
+         whenReady(cast.ravi, (P) => {
+           if (t < E.kneel) { rushHeld(P, t); lookNow(P, CR_EYE, smo(c01((t - 0.5) / 0.8)), 0.8); }
+-          else if (t > E.rise + 3.6) { put(P, KR.x, KR.z, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2));        // (R68: stood again, alive)
++          else if (t > E.rise + 3.6) { put(P, KR.x + CLEAR_R * smo(c01((t - E.rise - 3.6) / 0.9)), KR.z, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2));        // (R68: stood again, alive; v35.0: a hand's breadth clear of the wheel he knelt at)
+             const it = 2 + (t - E.rise - 3.6) * 0.35;
+             if (!malaCall(P, t, E.Rv, SECS.rv4R1 || 4.6, 'Stand_and_Chat', 'Idle_3', it))
+               pose(P, 'Idle_3', it, true, 'kneelhold', 1 - smo(c01((t - E.rise - 3.6) / 0.8)), 0.2);
+             lookNow(P, HER_HEAD(), 1, 0.9); }
+           else { walkKneel(P, t, E.kneel, rushXZ(P, 2.5), KR, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2), ['rush', pingOf(E.kneel, 2.45, 0.12, 1.4)],
+               { ry0: RAVI_RY, kt: (td) => (t < E.rise ? (td < 4.2 ? td : pingOf(td - 4.2, 4.05, 0.15, 3.4)) : runOf(t, E.rise + 0.6, E.rise + 3.6, 4.2, 0.2)) });
+-            lookNow(P, lp3(CR_EYE, AMMA_FACE, smo(c01((t - E.kneel) / 0.5))), 1, 0.9); } });
++            { const k = smo(c01((t - E.kneel) / 0.7)); lookNow(P, lp3(CR_EYE, herFace(t, E.rise), k), 1, 0.8 + 0.1 * k); } } });      // (v35.0: and he looks up with her as she rises: his eyes had stayed on the empty chair, and were on her face in one picture)
+         whenReady(cast.mala, (P) => {
+           if (t < E.mala) { pose(P, 'lightlamp', MALA_LAMPT(t)); lookNow(P, AMMA_FACE, 1, 0.9); }
+           else if (t > E.rise + 3.8) { put(P, KM.x, KM.z, faceTo(KM.x, KM.z, CHAIR.x, CHAIR.z + 0.2));        // (R68: stood again, alive)
+@@ -761,7 +801,7 @@
+             lookNow(P, HER_HEAD(), 1, 0.9); }
+           else { walkKneel(P, t, E.mala, MALA_T, KM, faceTo(KM.x, KM.z, CHAIR.x, CHAIR.z + 0.2), ['lightlamp', 5.4],
+               { ry0: faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z), kt: (td) => (t < E.rise ? (td < 4.2 ? td : pingOf(td - 4.2, 4.05, 0.15, 3.4)) : runOf(t, E.rise + 0.8, E.rise + 3.8, 4.2, 0.2)) });
+-            lookNow(P, AMMA_FACE, 1, 0.9); } });
++            lookNow(P, herFace(t, E.rise), 1, 0.9); } });
+         /* she looks at her son before she stands */
+         /* (19 Nov, photographed on build 28 at 17.0 s: held on her kneeling son's head through her rise, the look turned
+            her head down and sideways into her lap as she leaned forward to stand, a neck's reach on a body bent double.
+@@ -772,7 +812,7 @@
+         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 0.65, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50 },
++          { t: 1.3, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50, turn: true },
+           /* (19 Nov, build 29 at 5.8 s: followed, his head was 0.72 m from the lens as he set off, the edge of his face past a
+              phone's: his eyes now step back from half a second before he moves, over 1.6 s, so he passes at 0.91 m. The eye
+              is the same function of the clock in both keys it spans, so the look's timing is the walk's and the step's its own) */
+@@ -800,7 +840,7 @@
+          his teacher, without looking up: "Ravi. Hold her hand." He does. The cry is heard; the light; she opens her eyes
+          and stands. His teacher; his own thought */
+       D(t, E) {
+-        const KR = KNEEL_R;
++        const KR = KNEEL_R; stoolTo(t < 5.4 ? 1 : 4);
+         if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
+         phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
+         oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
+@@ -808,7 +848,7 @@
+            "Hold her hand" round to her side and down onto his knees: walkKneel, its two legs) */
+         whenReady(cast.ravi, (P) => {
+           const RX = rushXZ(P, 2.5), R2 = { x: RX.x - 0.12, z: RX.z + 0.18 }, r2 = faceTo(R2.x, R2.z, CHAIR.x, CHAIR.z);
+-          if (t > E.rise + 3.6) { put(P, KR.x, KR.z, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2));
++          if (t > E.rise + 3.6) { put(P, KR.x + CLEAR_R * smo(c01((t - E.rise - 3.6) / 0.9)), KR.z, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2));
+             const it = 2 + (t - E.rise - 3.6) * 0.35;
+             if (!malaCall(P, t, E.Rv, SECS.rv4R1 || 4.6, 'Stand_and_Chat', 'Idle_3', it))
+               pose(P, 'Idle_3', it, true, 'kneelhold', 1 - smo(c01((t - E.rise - 3.6) / 0.8)), 0.2);
+@@ -817,7 +857,7 @@
+           else if (t < E.kneel) walkKneel(P, t, E.reach, RX, R2, r2, ['rush', pingOf(E.reach, 2.45, 0.12, 1.4)], { ry0: RAVI_RY, kneelAt: Infinity });
+           else walkKneel(P, t, E.kneel, R2, KR, faceTo(KR.x, KR.z, CHAIR.x, CHAIR.z + 0.2), ['Idle_3', 3 + (E.kneel - E.reach) * 0.4],
+             { ry0: r2, kt: (td) => (t < E.rise ? Math.min(4.2, td) : runOf(t, E.rise + 0.6, E.rise + 3.6, 4.2, 0.2)) });
+-          lookNow(P, AMMA_FACE, 1, 0.9); });
++          lookNow(P, herFace(t, E.rise), 1, 0.9); });
+         /* (R68: at her lamp, breathing, through the cry and the light; as her mother's eyes open, into her stand and turned to
+            her; her "Unbelievable... Amma, you're on your feet!" (R55) her talking take for its length; her eyes on her mother's face as it rises) */
+         whenReady(cast.mala, (P) => {
+@@ -825,7 +865,7 @@
+           if (!malaCall(P, t, E.ml, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', idle)) {
+             if (k <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', idle, true, 'lightlamp', 1 - k, MALA_LAMPT(E.open)); }
+           if (k > 0) P.group.rotation.y = lpA(faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z), MALA_TO_HER, k);
+-          lookNow(P, t < E.rise ? AMMA_FACE : HER_HEAD(), 1, 0.9); });
++          lookNow(P, herFace(t, E.rise), 1, 0.9); });
+         /* his sight held open through the cry and the light, as in every ending (R59, Chad, 18 Nov evening: "i think
+            option D outcome cutscene turns off spirit vision prematurely?": it closed at 0.2 s, and the thing torn from her
+            back and the light were never seen), and home to him before she stands (R55, R65: "when auntie is about to stand
+@@ -954,7 +994,7 @@
+       phoTalk(c, CL.z1, 'ph4z1');
+       /* (his dedication said with his eyes on her and a little lowered; his word to the family to her son. 18 Nov: every
+          look in the close went to AMMA_FACE, her face SEATED, a chest's height once she stands) */
+-      whenReady(cast.phoB, (P) => { const h = HER_HEAD(); lookNow(P, c > CL.z1 - 1 ? headOf(cast.ravi, [RAVI_C.x, 1.6, RAVI_C.z]) : [h[0], h[1] - 0.25, h[2]], 0.8, 0.8); });
++      whenReady(cast.phoB, (P) => { const h = HER_HEAD(), k = smo(c01((c - CL.z1 + 1.4) / 1.2)); lookNow(P, lp3([h[0], h[1] - 0.25, h[2]], headOf(cast.ravi, [RAVI_C.x, 1.6, RAVI_C.z]), k), 0.8, 0.8); });
+       /* the family about her: Mala at her right hand (the ash), Ravi at her left */
+       whenReady(cast.mala, (P) => { put(P, MALA_C.x, MALA_C.z, faceTo(MALA_C.x, MALA_C.z, STAND.x, STAND.z));
+         pose(P, 'Idle_3', 3 + c * 0.3, true); lookNow(P, HER_HEAD(), 1, 0.9);
+@@ -1064,7 +1104,7 @@
+       return me;
+     })();
+     void KOLAM;
+-    const PHO_GATE = { x: -0.42, z: -0.74 }, RAVI_DOOR = { x: 0.06, z: 0.26 }, PHO_IN = { x: 0.3, z: 4.18 }, RAVI_IN = { x: 1.55, z: 1.22 };
++    const PHO_GATE = { x: -0.42, z: -0.74 }, RAVI_DOOR = { x: 0.06, z: 0.26 }, PHO_IN = { x: 0.3, z: 4.18 }, RAVI_IN = { x: AT.ravi.x, z: AT.ravi.z };      // (v35.0: by the fan, where play has him; it was between the sofa and the low table, with no room there for a man's legs)
+     const O_EYE = [0.98, 1.62, 3.32];                                         // where he stops, at her left side
+     FILMS.open = {
+       begin(api) {
+@@ -1092,10 +1132,10 @@
+         /* Ravi: behind the grille, then in her doorway, his welcome; then aside, in the room */
+         whenReady(cast.ravi, (P) => {
+           if (!inside) { put(P, RAVI_DOOR.x, t < T.blk1 ? RAVI_DOOR.z + 0.25 : RAVI_DOOR.z, Math.PI);
+-            if (t >= T.rv && t < T.rv + 2.7) pose(P, 'Talk_with_Hands_Open', (t - T.rv) * 1.0); else pose(P, 'Idle_3', 2 + t * 0.35, true);
++            { const it = (2 + t * 0.35) % 9.97; if (!malaCall(P, t, T.rv, 2.7, 'Talk_with_Hands_Open', 'Idle_3', it)) pose(P, 'Idle_3', it, true); }      // (v35.0: gone into and out of; it was there, and gone, in one picture)
+             lookNow(P, t < T.blk1 ? [PHO_GATE.x, 1.7, PHO_GATE.z] : 'lens', 1, 0.8); }
+           else { put(P, RAVI_IN.x, RAVI_IN.z, faceTo(RAVI_IN.x, RAVI_IN.z, CHAIR.x, CHAIR.z)); pose(P, 'Idle_3', 4 + t * 0.35, true); lookNow(P, AMMA_FACE, 1, 0.8); } });
+-        whenReady(cast.mala, (P) => { put(P, MALA_T.x, MALA_T.z, faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z)); pose(P, 'Idle_3', 1 + t * 0.35, true); lookNow(P, inside && t > T.inside ? 'lens' : AMMA_FACE, inside && t > T.inside ? smo(c01((t - T.inside) / 1.2)) * 0.6 : 1, 0.8); });
++        whenReady(cast.mala, (P) => { put(P, MALA_T.x, MALA_T.z, faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z)); pose(P, 'Idle_3', 1 + t * 0.35, true); const k = inside ? smo(c01((t - T.inside) / 1.2)) : 0; lookNow(P, k > 0 ? lp3(AMMA_FACE, [yaw.position.x, yaw.position.y, yaw.position.z], k) : AMMA_FACE, 1 - 0.4 * k, 0.8); });      // (v35.0: from her mother to him, gone over: her look had fallen away and come up again from nothing)
+         /* her: in her chair before her goddess; her head turning to him (past his teacher) as the room's sound drops */
+         whenReady(cast.amma, (P) => { pose(P, 'wsit', pingOf(t, 2.0, 3.6, 12)); if (t > T.look) lookNow(P, 'lens', smo(c01((t - T.look) / 2.0)), 0.85, 0.05); });   // (R82: a neck's reach)
+         /* the one on her back, seen only in the flicker; its face turned to him with hers */
+@@ -1115,8 +1155,8 @@
+              while he speaks, to its middle, before he turns to the corridor) */
+           { t: 0, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+           { t: T.est + 0.4, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+-          { t: T.turn, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
+-          { t: T.walk, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54 },
++          { t: T.turn - 0.3, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
++          { t: T.walk + 0.5, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54, turn: true },
+           /* (18 Nov, photographed on build 19: from behind his teacher's shoulder the gate and Ravi behind it were his
+              back; from here, nearer the parapet and further back, his teacher stands at the right in profile and Ravi's
+              face is behind the grille in the middle) */
+diff --git a/masters/v27.0/parts/z_tail.js b/masters/v27.0/parts/z_tail.js
+--- a/masters/v27.0/parts/z_tail.js
++++ b/masters/v27.0/parts/z_tail.js
+@@ -4,7 +4,7 @@
+ //@@COPY 9097-9097 :: function noMip(THREE, t)
+ 
+   /* THE FILMS' CLOCKS (c_ufilm.js draws to them): the trance's, each ending's, and the close's, every one from its start */
+-  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.7, rv: 13.05, back: 15.2, end: 17.6 };
++  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.95, rv: 12.8, back: 15.4, end: 17.8 };      // (v35.0: he shouts and then he runs, so the turn of the head to him has a reason and is there before he is half way)
+   /* the loss's (her life run out: c_ufilm.js FILMS.lost): her cry, his teacher's hand lifted, Mala's gasp, Ravi's word, her
+      eyes to him, his sight shut, black */
+   const LO = { cry: 0.35, lift: 1.4, gasp: 2.2, rv: 3.0, turn: 3.1, shut: 5.0, black: 6.1, end: 7.0 };
+@@ -21,7 +21,7 @@
+     A: { grab: 0.0, rv: 0.3, cry: 0.9, scream: 2.95, torn: 6.1, white: 6.3, open: 7.6, sight: 7.75, sightFor: 1.0, rise: 9.0, R1: 9.7, Rm: 12.2, call: 16.05, still: 13.2, go: 17.85, rv2: 18.15, ph: 23.25, q: 30.41, close: 34.41 },
+     /* (R112, Chad, 19 Nov: ending B told plainly: the water seen striking the thing; its frenzy and its wail; his teacher's
+        "Go away, now!" BEFORE his light strikes it; it flung away and gone. No white-out, no second tearing: 2.5 s shorter) */
+-    B: { throw: 0.15, ml1: 0.25, splash: 0.62, wild: 0.65, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
++    B: { throw: 0.35, ml1: 0.25, splash: 0.82, wild: 0.85, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
+     C: { step: 0.0, say: 0.7, kneel: 5.4, mala: 6.4, rv: 7.3, cry: 8.6, torn: 12.2, white: 12.4, open: 13.8, look: 14.6, my: 14.9, sight: 14.1, sightFor: 1.0, rise: 15.4, R1: 16.45, Rv: 20.0, Rm: 24.9, ph: 28.75, q: 34.55, close: 38.65 },
+     D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
+   };
+diff --git a/tools/filmcheck/e4c4/allow.json b/tools/filmcheck/e4c4/allow.json
+new file mode 100644
+--- /dev/null
++++ b/tools/filmcheck/e4c4/allow.json
+@@ -0,0 +1,16 @@
++[
++    {"film": "endC", "kind": "skin", "who": "ravi", "note": "points of the body inside the solid at x -0.2, z 3.8", "t0": 23.77, "t1": 23.87, "worst": 4, "why": "he stands a hand's breadth clear of the wheel he knelt at, and as he shifts his weight his trouser leg comes within 3 cm of it, not into it"},
++    {"film": "endD", "kind": "skin", "who": "ravi", "note": "points of the body inside the solid at x -0.2, z 3.8", "t0": 21.97, "t1": 22.07, "worst": 4, "why": "he stands a hand's breadth clear of the wheel he knelt at, and as he shifts his weight his trouser leg comes within 3 cm of it, not into it"},
++    {"film": "endB", "kind": "skin", "who": "phoB", "note": "points of the body inside the solid at x -0.2, z 3.8", "t0": 6.17, "t1": 6.33, "worst": 10, "why": "his teacher's arm comes back to her head from the push, past the handle of her chair he stands behind: two pictures"},
++    {"film": "endB", "kind": "skin", "who": "mala", "note": "points of the body inside the solid at x -0.9, z 4.0", "t0": 13.33, "t1": 14.03, "worst": 30, "why": "she opens her hand as she speaks (Meshy's own take), her sleeve within 3 cm of the corner of the wall she stands beside. Measured on 25 Dec 2026 inside the closed shape of what is drawn: nothing of her in it at 13.7 s"},
++    {"film": "endA", "kind": "stoop", "who": "ravi", "note": "degrees of a bent knee, standing", "t0": 19.77, "t1": 20.5, "worst": 53, "why": "he comes to a stand before his mother: his last step is a long one round the corner of the chair, and his weight goes onto the bent leg and up off it in seven tenths of a second. Looked at full size at 19.9 and 20.4 s: he is seen from behind, from the waist up"},
++    {"film": "endA", "kind": "skin", "who": "phoB", "note": "points of the body inside the solid at x 0.3, z 3.0", "t0": 23.17, "t1": 30.17, "worst": 32, "why": "nobody is in anything here: the check keeps what was drawn in a box from the first time it asks (tools/filmcheck/play.js, trisIn), and the stool with the bowl, which stood there as the ending began, has gone to its own place since (A: 1.4 s, C: 2 s, D: 5.4 s). Measured on 25 Dec 2026 inside the closed shape of what is drawn: nothing of him in the stool"},
++    {"film": "endC", "kind": "skin", "who": "phoB", "note": "points of the body inside the solid at x 0.3, z 3.0", "t0": 29.27, "t1": 29.37, "worst": 12, "why": "nobody is in anything here: the check keeps what was drawn in a box from the first time it asks (tools/filmcheck/play.js, trisIn), and the stool with the bowl, which stood there as the ending began, has gone to its own place since (A: 1.4 s, C: 2 s, D: 5.4 s). Measured on 25 Dec 2026 inside the closed shape of what is drawn: nothing of him in the stool"},
++    {"film": "endD", "kind": "skin", "who": "phoB", "note": "points of the body inside the solid at x 0.3, z 3.0", "t0": 27.47, "t1": 27.57, "worst": 12, "why": "nobody is in anything here: the check keeps what was drawn in a box from the first time it asks (tools/filmcheck/play.js, trisIn), and the stool with the bowl, which stood there as the ending began, has gone to its own place since (A: 1.4 s, C: 2 s, D: 5.4 s). Measured on 25 Dec 2026 inside the closed shape of what is drawn: nothing of him in the stool"},
++    {"film": "endB", "kind": "snap", "who": "p4oppress 1", "note": "footL", "t0": 1.07, "t1": 2.5, "worst": 338, "why": "the thing on her back is struck by the blessed water and flung off her: Meshy's own cry, its foot kicked out; it was so before at 0.67 to 2.5 s (303), two tenths sooner"},
++    {"film": "endA", "kind": "snap", "who": "p4oppress 1", "note": "head", "t0": 5.4, "t1": 6.43, "worst": 117, "why": "torn from her back: it was so before at 6.1 s in one single picture, three times as hard and more (hands 899 and 1031, head 706, hips 84): it takes a second now"},
++    {"film": "endA", "kind": "snap", "who": "p4oppress 1", "note": "hips", "t0": 5.4, "t1": 6.43, "worst": 27, "why": "torn from her back: it was so before at 6.1 s in one single picture, three times as hard and more (hands 899 and 1031, head 706, hips 84): it takes a second now"},
++    {"film": "endA", "kind": "snap", "who": "p4oppress 1", "note": "handL", "t0": 5.4, "t1": 6.43, "worst": 140, "why": "torn from her back: it was so before at 6.1 s in one single picture, three times as hard and more (hands 899 and 1031, head 706, hips 84): it takes a second now"},
++    {"film": "endA", "kind": "snap", "who": "p4oppress 1", "note": "handR", "t0": 5.4, "t1": 6.43, "worst": 293, "why": "torn from her back: it was so before at 6.1 s in one single picture, three times as hard and more (hands 899 and 1031, head 706, hips 84): it takes a second now"},
++    {"film": "endD", "kind": "snap", "who": "p4oppress 1", "note": "hips", "t0": 7.47, "t1": 8.5, "worst": 22, "why": "torn from her back: it was so before at 7.63 to 8.5 s, seven times as hard (140)"}
++]
+diff --git a/tools/net/allow/e4c4-2.json b/tools/net/allow/e4c4-2.json
+new file mode 100644
+--- /dev/null
++++ b/tools/net/allow/e4c4-2.json
+@@ -0,0 +1,37 @@
++[
++  {"chapter": "e4c4", "seg": "*", "kind": "body|mover|thing", "who": "p4wander*|hit:p4wander*", "why": "the lost green spirits stay on their own spots: their take slid them up to two metres over the floor and threw them back at every turn of it"},
++  {"chapter": "e4c4", "seg": "*", "kind": "body|mover", "who": "p4oppress*|p4appa*|hit:p4oppress*|hit:p4appa*", "why": "the thing on her back claws and cries at its takes' own pace, one giving way to the next in a third of a second"},
++  {"chapter": "e4c4", "seg": "film trance|ending *", "kind": "thing|mover", "who": "output_unwrapped*|group #*", "why": "his teacher's stool with the two bowls on it stands where nobody's skin comes over it (her son stood in it all the time the question waited)"},
++  {"chapter": "e4c4", "seg": "phase *|press *|play begins", "kind": "body", "who": "p4ravi|p4mala|p4amma", "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "opening", "kind": "lens", "from": 4.2, "to": 20.0, "why": "his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later"},
++  {"chapter": "e4c4", "seg": "opening", "kind": "body", "who": "p4ravi", "from": 22.0, "to": 35.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "opening", "kind": "body", "who": "p4mala", "from": 27.0, "to": 29.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "length", "from": 0.0, "to": 18.3, "why": "the trance lasts 0.2 s longer"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "lens", "from": 0.3, "to": 17.7, "why": "his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "body", "who": "p4amma", "from": 9.0, "to": 19.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "body", "who": "p4ravi", "from": 12.0, "to": 19.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "body", "who": "p4mala", "from": 5.0, "to": 19.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "light", "from": 0.0, "to": 18.1, "why": "the trance lasts 0.2 s longer: the same flicker, later"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "look", "from": 17.6, "to": 17.6, "why": "the trance lasts 0.2 s longer"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "sound", "from": 12.9, "to": 17.9, "why": "with the picture it belongs to, a fifth to a third of a second sooner or later"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "line", "from": 13.05, "to": 17.85, "why": "with the picture it belongs to, a fifth to a third of a second sooner or later"},
++  {"chapter": "e4c4", "seg": "film trance", "kind": "words", "from": 17.6, "to": 17.6, "why": "the trance lasts 0.2 s longer"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "lens", "from": 0.1, "to": 13.1, "why": "his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "body", "who": "p4ravi", "from": 9.0, "to": 11.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "body", "who": "p4mala", "from": 0.0, "to": 24.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "body", "who": "pho #2", "from": 3.0, "to": 60.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "mover", "from": 0.0, "to": 2.0, "why": "the water of ending B is thrown 0.2 s later; what hangs on his eyes goes with them"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "seen", "from": 0.2, "to": 1.3, "why": "the water of ending B is thrown 0.2 s later"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "paint", "from": 0.9, "to": 0.9, "why": "the water of ending B is thrown 0.2 s later"},
++  {"chapter": "e4c4", "seg": "ending B", "kind": "sound", "from": 0.2, "to": 0.7, "why": "with the picture it belongs to, a fifth to a third of a second sooner or later"},
++  {"chapter": "e4c4", "seg": "ending A", "kind": "lens", "from": 0.1, "to": 6.8, "why": "his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later"},
++  {"chapter": "e4c4", "seg": "ending A", "kind": "body", "who": "p4amma", "from": 18.0, "to": 20.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending A", "kind": "body", "who": "p4ravi", "from": 17.0, "to": 20.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending A", "kind": "body", "who": "p4mala", "from": 0.0, "to": 35.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending D", "kind": "body", "who": "p4ravi", "from": 1.0, "to": 44.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending D", "kind": "body", "who": "p4mala", "from": 13.0, "to": 28.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending C", "kind": "lens", "from": 0.1, "to": 18.8, "why": "his look goes from one thing to the next as a head turns, eased at both ends, by angle (R78); the throw in B and the trance's end a fifth of a second later"},
++  {"chapter": "e4c4", "seg": "ending C", "kind": "body", "who": "p4amma", "from": 15.0, "to": 39.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending C", "kind": "body", "who": "p4ravi", "from": 5.0, "to": 39.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"},
++  {"chapter": "e4c4", "seg": "ending C", "kind": "body", "who": "p4mala", "from": 6.0, "to": 30.0, "why": "people's shoulders, heads and feet by the people's library; a take gives way to the next in a third of a second, never in one picture; nobody kneels, walks or stands in the chair or the stool"}
++]

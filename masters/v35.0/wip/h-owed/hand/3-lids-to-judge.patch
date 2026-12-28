@@ -1,0 +1,15 @@
+diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
+index 1df7aa3..68b8b34 100644
+--- a/src/faces/skin.mjs
++++ b/src/faces/skin.mjs
+@@ -68,7 +68,9 @@ void fxSum() {
+ export function fxHook(sh, X, { lids = false } = {}) {
+   sh.uniforms.uFxT = X.U.t; sh.uniforms.uFxW = X.U.w; sh.uniforms.uFxB = X.U.b; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxHook: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
+   rep('#include <common>', DECL(lids, X.area));                       // (a hook laid before this one put its own words after the same line: they now stand after these, and lidW with them)
+-  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy);' : 'fxSum(); objectNormal += fxN + fxBN;');
++  /* (A SHUT LID IS LESS ROUND THAN THE BALL UNDER IT. Its paint is even, but the light on its own roundness made a pale bead of it in a dark ring: the lid's middle as bright as her cheek, the crease over it a third of that (ending C, second 144.8 to 149.7: asleep, her head down). On
++     the lid's own skin alone, by the lids' numbers, and only as far as the lid has come down, its roundness is turned seven tenths of the way to straight out of the face; open, nothing) */
++  rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy); { vec2 qN = position.xy * uLdR.xy + uLdR.zw; vec4 dN = texture2D(uLdD, clamp(qN, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vN = dN.r * 4.0 - 1.0, wN = uLdB * step(0.0, qN.x) * step(qN.x, 1.0) * step(0.0, qN.y) * step(qN.y, 1.0) * smoothstep(-1.0, -0.35, vN) * smoothstep(vN - 0.05, vN + 0.05, uLdB) * smoothstep(0.0, 0.18, dN.b) * smoothstep(0.0, 0.18, 1.0 - dN.b) * smoothstep(0.003, 0.0062, dN.g * 0.016); objectNormal = mix(normalize(objectNormal), vec3(0.0, 0.0, 1.0), 0.7 * wN); }' : 'fxSum(); objectNormal += fxN + fxBN;');
+   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
+ }
+ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {

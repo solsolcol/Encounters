@@ -1,0 +1,1 @@
+[["    for (const n of NINE) cast[n] = castOne(n);\n", "    for (const n of NINE) cast[n] = castOne(n);\n    if (ctx.lib) { const LIB = ctx.lib.people(THREE, { who: { ryan: { P: () => cast.ryan, seat: true, seed: 11, leg: 1 }, lily: { P: () => cast.lily, seed: 23, leg: 0 } } }); window.__X = { ryan: () => LIB.of('ryan'), lily: () => LIB.of('lily') }; }\n"]]

@@ -1,0 +1,2 @@
+F1.s = Object.assign({}, F1.s, { yawPos: null }); const R = [], e = new THREE.Euler(), D = 180 / Math.PI; const [X, T] = FM_('open'); let h = null; cast.grace.group.traverse(o => { if (o.isBone && !h && /head$/i.test(o.name)) h = o; }); const q = new THREE.Quaternion();
+for (let t = 36; t <= 42; t += 0.5) { X.frame(t); h.updateWorldMatrix(true, false); h.getWorldQuaternion(q); R.push('t' + t.toFixed(1) + ' ' + [q.x, q.y, q.z, q.w].map(x => x.toFixed(4)).join(',')); } const g = []; cast.grace.group.traverse(o => { if (o.isBone) g.push(o.name); }); return R.join('\n');

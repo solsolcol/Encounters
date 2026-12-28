@@ -1,0 +1,1 @@
+[["    const ENC_TALK = ['Talk_with_Left_Hand_on_Hip', 'Talk_with_Left_Hand_Raised'];", "    const ENC_TALK = ['Talk_with_Left_Hand_on_Hip', 'Talk_with_Left_Hand_Raised'];\n    if (ctx.lib) { const LIB = ctx.lib.people(THREE, { who: { encik: { P: () => encik, not: ['play'], rock: true } } }); window.__X = { encik: () => LIB.of('encik') }; }"]]

@@ -1,0 +1,11 @@
+cd /root/pla; . env.sh; cat > walkscan.sh <<'E'
+#!/bin/bash
+# walkscan.sh <tag> <TRY words or -> <chapter ...>: every body of every film, picture by picture, for its walks -> out/wk-<tag>-<chapter>-<film>.txt
+. /root/pla/env.sh; T=$1; W=$2; shift 2; cd /root/pla/tip; export LEAN=/workspace/lp/lightpanda ENC_DIST=${D:-/root/pla/distt}; [ "$W" = - ] || export TRY=$W
+cat > /root/pla/out/wk.js <<'J'
+(() => { const M = window.__wkb || (window.__wkb = new Map()), o = {}; for (const n in W) { const L = W[n]; if (!L || !L.group || L.ready === false || !G.shows(L)) continue; let B = M.get(L.group); if (!B) { B = {}; L.group.traverse(q => { if (!q.isBone) return; const k = q.name.replace(/^mixamorig\d*:?/, ''); if (/^hips$/i.test(k)) B.h = q; if (/^left(toe_?base|toebase)$/i.test(k)) B.l = q; if (/^right(toe_?base|toebase)$/i.test(k)) B.r = q; if (/^leftfoot$/i.test(k)) B.lf = q; if (/^rightfoot$/i.test(k)) B.rf = q; if (/^head$/i.test(k)) B.d = q; }); M.set(L.group, B); } if (!B.h || !(B.l || B.lf)) continue; const p = (b) => { const e = b.matrixWorld.elements; return [e[12], e[13], e[14]].map(v => Math.round(v * 1000) / 1000); }; o[n] = [p(B.h), p(B.l || B.lf), p(B.r || B.rf), B.d ? p(B.d)[1] : 0]; } return JSON.stringify([G.seg, o]); })()
+J
+X=$(cat /root/pla/out/wk.js); export X T; for c in "$@"; do e=$(ls tools/filmcheck/films/$c.js); node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8"); const i=s.indexOf("films:"); let d=0,j=s.indexOf("{",i),k=j; for(;k<s.length;k++){ if(s[k]=="{")d++; if(s[k]=="}"&&!--d)break; } const b=s.slice(j+1,k); const o=[]; let lev=0,w=""; for(const ch of b){ if(/[{([]/.test(ch))lev++; if(/[})\]]/.test(ch))lev--; if(lev==0){ if(ch==","){w="";} else if(ch==":"){o.push(w.trim().replace(/[\x27"]/g,"").split(/\s/).pop()); w="";} else w+=ch; } } console.log([...new Set(o)].filter(x=>/^\w+$/.test(x)).map(x=>process.argv[2]+" "+x).join("\n"))' $e $c; done > /root/pla/out/wk-list-$T.txt
+xargs -P ${AT:-8} -L1 bash -c 'timeout 400 node tools/filmcheck/see.mjs $0 $1 0 999 "$X" 1 > /root/pla/out/wk-$T-$0-$1.txt 2>&1' < /root/pla/out/wk-list-$T.txt; echo WALKSCAN-DONE
+E
+chmod +x walkscan.sh; tail -n 1 out/tpg.log | cut -c1-30; ls -t out/tp-n13* 2>/dev/null | head -3; python3 tpread.py was3 n13 e4c4 e4c5 e4c3 | grep -v "not yet" | cut -c1-240

@@ -1,0 +1,4 @@
+#!/bin/sh
+# make.sh · ex2/next.diff: edit5 and the lists (ex2/lists) over the newest tip
+D=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-tools/ex2; R=/home/user/Encounters; cd $D; rm -rf x; mkdir -p x/a x/b; cd $R; for f in $(git ls-files tools/filmcheck | grep -v "/last\|/pass"); do mkdir -p $D/x/a/$(dirname $f); git show HEAD:$f > $D/x/a/$f; done; cd $D/x; cp -r a/. b/
+python3 -I $D/edit5.py b/tools/filmcheck/ || exit 1; [ -d $D/lists ] && cp -r $D/lists/. b/tools/filmcheck/; node --check b/tools/filmcheck/filmcheck.mjs && git diff --no-index a b | sed 's#^diff --git a/a/#diff --git a/#; s#^diff --git a/b/#diff --git a/#; s# b/b/# b/#; s#^--- a/a/#--- a/#; s#^+++ b/b/#+++ b/#' > $D/next.diff; cd $R; git apply --check $D/next.diff && echo "lies on $(git log -1 --format=%h): $(grep -c '^+++ ' $D/next.diff) files, $(wc -c < $D/next.diff) bytes"

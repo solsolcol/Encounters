@@ -1,0 +1,11 @@
+{"old": "/root/e5-move/pb", "new": "/root/e5-move/new2", "seed": 11, "pairs": [
+["open corner", "e5c2", "intro", "phone", "strip", 17.6, 0.1334, 6, 2], ["open corner", "e5c2", "intro", "desk", "strip", 17.6, 0.1334, 4, 3],
+["open walk", "e5c2", "intro", "phone", "strip", 19.0, 0.1334, 6, 2], ["open walk", "e5c2", "intro", "desk", "strip", 19.0, 0.1334, 4, 3],
+["open about turn", "e5c2", "intro", "phone", "strip", 20.4, 0.1, 6, 2], ["open about turn", "e5c2", "intro", "desk", "strip", 20.4, 0.1, 4, 3],
+["open walks off", "e5c2", "intro", "phone", "strip", 21.6, 0.1334, 6, 2], ["open walks off", "e5c2", "intro", "desk", "strip", 21.6, 0.1334, 4, 3],
+["C doze", "e5c2", "endC", "phone", "strip", 47.0, 0.4, 6, 2], ["C doze", "e5c2", "endC", "desk", "strip", 47.0, 0.4, 4, 3],
+["C standing", "e5c2", "endC", "phone", "strip", 5.0, 0.4, 6, 2], ["C standing", "e5c2", "endC", "desk", "strip", 5.0, 0.4, 4, 3],
+["A doze", "e5c2", "endA", "phone", "strip", 38.0, 0.6, 6, 2], ["A doze", "e5c2", "endA", "desk", "strip", 38.0, 0.6, 4, 3],
+["walk still", "e5c2", "intro", "phone", "still", 18.6, 1, 1, 1], ["walk still", "e5c2", "intro", "desk", "still", 18.6, 1, 1, 1],
+["turn still", "e5c2", "intro", "phone", "still", 21.0, 1, 1, 1], ["turn still", "e5c2", "intro", "desk", "still", 21.0, 1, 1, 1]
+]}

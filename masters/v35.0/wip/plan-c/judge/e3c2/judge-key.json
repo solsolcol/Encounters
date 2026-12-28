@@ -1,0 +1,32 @@
+{
+ "1": {
+  "still": "intro-desk-034.0.jpg",
+  "new": "Y",
+  "changed": 1.4
+ },
+ "2": {
+  "still": "intro-phone-022.0.jpg",
+  "new": "X",
+  "changed": 12.76
+ },
+ "3": {
+  "still": "intro-phone-030.0.jpg",
+  "new": "Y",
+  "changed": 1.14
+ },
+ "4": {
+  "still": "intro-desk-024.0.jpg",
+  "new": "Y",
+  "changed": 10.91
+ },
+ "5": {
+  "still": "intro-desk-028.0.jpg",
+  "new": "X",
+  "changed": 5.23
+ },
+ "6": {
+  "still": "intro-phone-026.0.jpg",
+  "new": "Y",
+  "changed": 13.5
+ }
+}

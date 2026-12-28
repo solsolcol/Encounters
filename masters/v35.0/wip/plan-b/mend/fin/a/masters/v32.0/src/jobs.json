@@ -1,0 +1,1072 @@
+{
+ "_motions": {
+  "behindback": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634617298,
+   "prompt": "A man stands still and relaxed with both hands held loosely together behind his lower back, one hand resting over the other wrist, arms straight down behind him, shoulders relaxed and down, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17202380,
+   "task": "<id>"
+  },
+  "crossarms": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634621394,
+   "prompt": "A woman stands still and relaxed with her arms loosely folded high across her chest, each hand resting flat on the opposite upper arm, elbows close to the body, shoulders relaxed, breathing calmly, now and then shifting her weight a little from one foot to the other, looking ahead and listening to friends talk.",
+   "size": 17199484,
+   "task": "<id>"
+  },
+  "gclaw": {
+   "credits": 10,
+   "duration": 2.5,
+   "expires_at": 1797535895281,
+   "prompt": "A woman lunges forward and slashes down hard with her right hand like a claw, then slashes across with her left hand, leaning in aggressively, feet staying close together.",
+   "size": 16989116,
+   "task": "<id>"
+  },
+  "gfloat": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535908864,
+   "prompt": "A woman floats in the air, body leaning forward, legs hanging down still and close together, both arms stretched straight out in front of her reaching forward with open clawed hands, swaying slightly as she glides.",
+   "size": 17068252,
+   "task": "<id>"
+  },
+  "ggrab": {
+   "credits": 10,
+   "duration": 3.0,
+   "expires_at": 1797535890375,
+   "prompt": "A man standing upright suddenly lunges one big step forward and thrusts both arms straight out in front of him at shoulder height to seize someone, hands open, holds for a moment, then pulls his arms back.",
+   "size": 17014844,
+   "task": "<id>"
+  },
+  "gmarch": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1797535910744,
+   "prompt": "A soldier marches forward in a stiff military parade march. Back straight and upright, chin level, arms swinging straight from the shoulders, knees lifting, even steady steps in a straight line.",
+   "size": 17073484,
+   "task": "<id>"
+  },
+  "pockets": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797634613575,
+   "prompt": "A young man stands still and relaxed with both hands in the front pockets of his shorts, elbows bent a little and out to the sides, shoulders relaxed, breathing calmly, now and then shifting his weight a little from one foot to the other, looking ahead, listening and nodding to friends.",
+   "size": 17203740,
+   "task": "<id>"
+  },
+  "relaxopen": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797632451869,
+   "prompt": "A person stands relaxed and still, chatting after dinner. Both arms hang loosely straight down with a clear gap of about ten centimetres between each arm and the side of the body, hands relaxed and open just outside the thighs, never touching the body or the pockets. Gentle breathing, a small shift of weight, the head turns slightly now and then. Feet planted.",
+   "size": 17198012,
+   "task": "<id>"
+  },
+  "relaxstand": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1797630895400,
+   "prompt": "A person stands in a relaxed, natural way, chatting with friends on a pavement after dinner. Weight shifts gently from one leg to the other, arms hang loosely down at the sides close to the body, elbows slightly bent, hands relaxed beside the thighs. Slow breathing, the head turns a little now and then as if listening. Feet stay in place.",
+   "size": 17199900,
+   "task": "<id>"
+  }
+ },
+ "angsana": {
+  "credits": 35,
+  "expires_at": 1797550297897,
+  "image": "masters/v32.0/src/trees/refs/ang-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>",
+   "60000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 89401716,
+   "pre": 190460608
+  }
+ },
+ "bush": {
+  "credits": 35,
+  "expires_at": 1797740980563,
+  "image": "masters/v32.0/src/trees/refs/bush-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "4000": "<id>",
+   "6000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 75449428,
+   "pre": 157487104
+  }
+ },
+ "desmond53": {
+  "note": "episode 5 chapter 3's Desmond: his rig of 10 Dec, tried for a motion",
+  "rig": "<id>",
+  "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 73505352,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 73505360,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 73505328,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 73505344,
+    "task": "<id>"
+   }
+  }
+ },
+ "desmond54": {
+  "model_file": "masters/v31.0/src/people/original-desmond.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.7,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73253976,
+   "run": 73224144,
+   "walk": 73234768
+  },
+  "takes": {
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 73286984,
+    "task": "<id>"
+   }
+  }
+ },
+ "jason": {
+  "credits": 40,
+  "expires_at": 1797510619589,
+  "image": "masters/v32.0/src/people/refs/jason-a2.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.69,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 79953524,
+   "run": 79922948,
+   "walk": 79933588
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 73485936,
+   "pre": 29949608
+  },
+  "takes": {
+   "kneel": {
+    "actions": [
+     365
+    ],
+    "credits": 3,
+    "size": 79973404,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     336,
+     313,
+     47
+    ],
+    "credits": 9,
+    "size": 80184540,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 80203512,
+    "task": "<id>"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 79985828,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 80203496,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 80203512,
+    "task": "<id>"
+   }
+  }
+ },
+ "lily53": {
+  "note": "episode 5 chapter 3's Lily: her rig of 10 Dec (masters/v31.0/src/jobs.json), tried for a motion",
+  "rig": "<id>",
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81992076,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81992072,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81992076,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81992068,
+    "task": "<id>"
+   }
+  }
+ },
+ "lily54": {
+  "model_file": "masters/v31.0/src/people/original-lily.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.53,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 81741936,
+   "run": 81711428,
+   "walk": 81722052
+  },
+  "takes": {
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 81774296,
+    "task": "<id>"
+   }
+  }
+ },
+ "mala54": {
+  "model_file": "../../../tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e54/srcget/v27/original-mala.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.58,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 62840884,
+   "run": 63028796,
+   "walk": 63081872
+  }
+ },
+ "p54benny": {
+  "model_file": "masters/v32.0/src/people/static-e4devd.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.66,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 3046584,
+   "walk": 3026788
+  }
+ },
+ "p54benny2": {
+  "credits": 40,
+  "expires_at": 1797618885643,
+  "image": "masters/v32.0/src/people/refs/benny-a2.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.66,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75797604,
+   "run": 75767100,
+   "walk": 75777728
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 69505252,
+   "pre": 33373740
+  },
+  "takes": {
+   "behindback": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 76047484,
+    "task": "<id>"
+   },
+   "fall": {
+    "actions": [
+     366
+    ],
+    "credits": 3,
+    "size": 75810456,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     313
+    ],
+    "credits": 15,
+    "size": 75797096,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 76047476,
+    "task": "<id>"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 75829932,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 76047480,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 76047488,
+    "task": "<id>"
+   }
+  }
+ },
+ "p54meiling": {
+  "model_file": "masters/v32.0/src/people/static-e4deva.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 3361280,
+   "walk": 3341452
+  }
+ },
+ "p54meiling2": {
+  "credits": 40,
+  "expires_at": 1797618879898,
+  "image": "masters/v32.0/src/people/refs/meiling-a2.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75226652,
+   "run": 75195812,
+   "walk": 75206436
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68864128,
+   "pre": 27385500
+  },
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 75476840,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 75071968,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 75476848,
+    "task": "<id>"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 75258680,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 75476824,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 75476844,
+    "task": "<id>"
+   }
+  }
+ },
+ "p54rose": {
+  "model_file": "masters/v32.0/src/people/static-e4deve.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.55,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 4098212,
+   "walk": 4078452
+  }
+ },
+ "p54rose2": {
+  "credits": 40,
+  "expires_at": 1797618903926,
+  "image": "masters/v32.0/src/people/refs/rose-a2.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.55,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 77473628,
+   "run": 77442828,
+   "walk": 77453444
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71168700,
+   "pre": 31903932
+  },
+  "takes": {
+   "crossarms": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 77723788,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     0,
+     243,
+     11,
+     12,
+     314
+    ],
+    "credits": 15,
+    "size": 77356524,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 77723812,
+    "task": "<id>"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 77505672,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 77723788,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 77723800,
+    "task": "<id>"
+   }
+  }
+ },
+ "pocong": {
+  "credits": 40,
+  "expires_at": 1797534952788,
+  "image": "masters/v32.0/src/ghosts/refs/pocong-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "24000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 77666408,
+   "pre": 32598588
+  }
+ },
+ "pontianak": {
+  "credits": 40,
+  "expires_at": 1797534945163,
+  "image": "masters/v32.0/src/ghosts/refs/pontianak-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.75,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 71546240,
+   "run": 71515976,
+   "walk": 71526596
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 64206800,
+   "pre": 52009312
+  },
+  "takes": {
+   "gclaw": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 71636640,
+    "task": "<id>"
+   },
+   "gfloat": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 71680168,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     386,
+     125,
+     97,
+     178,
+     7
+    ],
+    "credits": 15,
+    "size": 71983376,
+    "task": "<id>"
+   }
+  }
+ },
+ "raintree": {
+  "credits": 35,
+  "expires_at": 1797549052593,
+  "image": "masters/v32.0/src/trees/refs/rain-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "20000": "<id>",
+   "60000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 92449924,
+   "pre": 188359264
+  }
+ },
+ "ravi54": {
+  "model_file": "../../../tmp/claude-0/-home-user-Encounters/<id>/scratchpad/e54/srcget/v27/original-ravi.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.7,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 63398400,
+   "run": 63586460,
+   "walk": 63639504
+  }
+ },
+ "redlady": {
+  "credits": 40,
+  "expires_at": 1797534947618,
+  "image": "masters/v32.0/src/ghosts/refs/redlady-a1p.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "30000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.65,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 60353692,
+   "walk": 60333684
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 53282416,
+   "pre": 38682780
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     0,
+     386,
+     178,
+     7
+    ],
+    "credits": 12,
+    "size": 60529012,
+    "task": "<id>"
+   }
+  }
+ },
+ "ryan": {
+  "credits": 40,
+  "expires_at": 1797510600801,
+  "image": "masters/v32.0/src/people/refs/ryan-a1L.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.73,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 53832688,
+   "run": 53802368,
+   "walk": 53812968
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 47388728,
+   "pre": 27477372
+  },
+  "takes": {
+   "doze": {
+    "actions": [
+     268
+    ],
+    "credits": 3,
+    "size": 54244524,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     244,
+     56,
+     47,
+     33
+    ],
+    "credits": 12,
+    "size": 53917228,
+    "task": "<id>"
+   },
+   "pockets": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 54082464,
+    "task": "<id>"
+   },
+   "quick": {
+    "actions": [
+     115
+    ],
+    "credits": 3,
+    "size": 53865220,
+    "task": "<id>"
+   },
+   "relax": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 54082448,
+    "task": "<id>"
+   },
+   "relaxopen": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 54082452,
+    "task": "<id>"
+   }
+  }
+ },
+ "soldier": {
+  "credits": 40,
+  "expires_at": 1797534945703,
+  "image": "masters/v32.0/src/ghosts/refs/soldier-a1h.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "12000": "<id>",
+   "30000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 80962016,
+   "run": 80931428,
+   "walk": 80942064
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 74281928,
+   "pre": 34463052
+  },
+  "takes": {
+   "ggrab": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81067276,
+    "task": "<id>"
+   },
+   "gmarch": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 81096324,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     4,
+     240,
+     183,
+     178,
+     89
+    ],
+    "credits": 15,
+    "size": 81060724,
+    "task": "<id>"
+   }
+  }
+ },
+ "tree": {
+  "credits": 35,
+  "expires_at": 1797546734902,
+  "image": "masters/v32.0/src/trees/refs/fig-a1.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "120000": "<id>"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "symmetry_mode": "off",
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 93434068,
+   "pre": 185416192
+  }
+ }
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+# bt.sh <commit> <dist out> [patch address on GitHub] [edit.py ...] : that commit, a patch and edits laid, put together, built
+source /root/env.sh; D=/root/da/enc.$$; rm -rf $D; cp -al /root/enc $D; cd $D || exit 3; rm -rf dist .git/index.lock; RAW=https://raw.githubusercontent.com/solsolcol/encounters; C=$1; T=$2; P=$3; shift 3
+git sparse-checkout add docs/inventory masters/v33.0/parts masters/v33.0/pinned masters/v33.0/script > /dev/null 2>&1; git checkout -q -f . ; git clean -fdq tools 2>/dev/null; git fetch -q --depth 1 origin "$C" && git checkout -q -f "$C" || { echo "NO SUCH COMMIT"; exit 3; }
+mkdir -p masters/v33.0/sound/breath; [ -f masters/v33.0/sound/breath/MADE.json ] || curl -sSf $RAW/$C/masters/v33.0/sound/breath/MADE.json -o masters/v33.0/sound/breath/MADE.json
+[ -n "$P" ] && { curl -sSf $RAW/$P -o /root/da/p.$$ && git apply /root/da/p.$$ || { echo "THE PATCH DOES NOT LIE"; exit 3; }; }; for e in "$@"; do python3 -I $e $D || exit 3; done
+cp src/chapters/e5/e5c5.js x.t && mv x.t src/chapters/e5/e5c5.js; python3 -I masters/v33.0/assemble.py | tail -n 1 | cut -c1-90; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /root/da/build.$$.txt 2>&1; echo "BUILD_EXIT $?"; [ -f dist/index.html ] || { tail -n 8 /root/da/build.$$.txt; exit 3; }; rm -rf "$T"; mv dist "$T"; [ -d "$T.tools" ] || cp -r tools/gpu "$T.tools"; rm -rf $D; ls "$T/assets" | grep "^e5c5\.\|^game" | tr '\n' ' '; echo DONE

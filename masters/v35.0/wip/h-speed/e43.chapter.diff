@@ -1,0 +1,64 @@
+--- src/chapters/e4/e4c3.js
++++ src/chapters/e4/e4c3.js
+@@ -3505,6 +3505,7 @@
+       if (!P) return false;
+       if (!P.ready) { P.cur = name; P.then.push(() => take(P, name, 0, restart)); return true; }
+       if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return false; }
++      if (P.owed > 0) poseOwed(P);                                              // (time still owed to a crowd's driver belongs to the takes as they were: poseOwed)
+       if (restart || P.cur !== name) { if (restart || P.w[name] < 0.01) P.acts[name].time = 0; }
+       if (P.span && P.span.name !== name) P.span = null;
+       if (!(P.win && P.win[name]) && !(P.span && P.span.name === name)) P.acts[name].timeScale = 1;       // (a take once windowed runs again when its window is gone)
+@@ -3524,6 +3525,7 @@
+     function pose(P, name, t, loop = false, name2 = null, k2 = 0, t2 = 0, name3 = null, k3 = 0, t3 = 0) {
+       if (!P || !P.ready) return;
+       if (!P.acts[name]) { noTake(P, name); return; }
++      if (P.owed > 0) poseOwed(P);
+       if (name2 && !P.acts[name2]) noTake(P, name2);
+       if (name3 && !P.acts[name3]) noTake(P, name3);
+       for (const k in P.acts) { const w = k === name ? 1 - (name2 ? k2 : 0) - (name3 ? k3 : 0) : (k === name2 ? k2 : (k === name3 ? k3 : 0)); P.w[k] = w; P.acts[k].setEffectiveWeight(w); }
+@@ -3554,6 +3556,15 @@
+         P.clock += wdt * P.rate; windowTime(P);
+         if (P.span) spanTick(P, wdt);
+         if (P.rise) personSettle(P);
++        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
++           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
++        if (P.lazy) { P.owed += wdt; continue; }
++        poseNow(P, wdt);
++      }
++    }
++    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
++    /* a body laid for this moment, `wdt` seconds after it was last */
++    function poseNow(P, wdt) {
+         armsBack(P);
+         P.mixer.update(wdt * P.rate);
+         if (P.hd) headDampLay(P);
+@@ -3563,7 +3574,6 @@
+         if (P.restLegs) seatLegsLay(P);
+         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
+         if (!P.htLate) handsTrue(P);
+-      }
+     }
+     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
+        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
+@@ -4546,7 +4556,7 @@
+       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
+         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
+       M0.lvNow = -1;
+-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
++      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
+     }
+ 
+     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing
+@@ -5039,9 +5049,9 @@
+     function buildCrowd() {
+       planCrowd();
+       for (const key of DEVOTEES) crowdDrivers[key] = {
+-        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
+-        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
+-        S: mkDriver(key, { take: 'Idle_3', centre: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
++        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
++        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
++        S: mkDriver(key, { take: 'Idle_3', centre: true, lazy: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
+       for (const s of crowdSeats) { const D = crowdDrivers[DEVOTEES[s.body]][s.kind === 'stand' ? 'S' : s.half], p = s.at.arrive;
+         s.member = mkMember(D, p.x, p.z, p.ry, { s: s.s, mirror: s.mirror, parent: dayOne, blobW: s.kind === 'stand' ? 0.8 : 0.95, blobD: s.kind === 'stand' ? 0.7 : 1.0 });
+         /* a person is a thing he walks round: a column from the ground (collide() samples at a metre). (v26.2 debug: 0.3 m

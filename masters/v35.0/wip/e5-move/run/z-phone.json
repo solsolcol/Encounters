@@ -1,0 +1,103 @@
+{
+ "chapter": "e5c1",
+ "frame": "phone",
+ "asset": "e5c1.ea138547b2.js",
+ "sha1": "50df2df9fd4a11a60e6569adf9a935f0881faf2d",
+ "at": "2026-12-25T03:21:55.969Z",
+ "films": {
+  "open": {
+   "secs": 62.7,
+   "frames": 1881,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "skin",
+     "who": "phoStand",
+     "t0": 33.6,
+     "t1": 42.3,
+     "n": 88,
+     "worst": 149,
+     "note": "points of the body inside the solid at x -4.2, z -1.7",
+     "seen": 0,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "meant",
+     "kind": "wall",
+     "who": "grace",
+     "t0": 57.8,
+     "t1": 58.5,
+     "n": 8,
+     "worst": 17,
+     "note": "cm into the solid at x 0.5, z -0.3",
+     "seen": 0,
+     "take": "rise"
+    },
+    {
+     "state": "meant",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.2,
+     "t1": 58.2,
+     "n": 1,
+     "worst": 0.37,
+     "note": "metres gone in a second, the feet 0.07 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "meant",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.4,
+     "t1": 58.6,
+     "n": 2,
+     "worst": 0.36,
+     "note": "metres gone in a second, the feet 0.04 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    }
+   ]
+  },
+  "keepsake": {
+   "secs": 17.6,
+   "frames": 529,
+   "faults": []
+  },
+  "cord": {
+   "secs": 52.4,
+   "frames": 1571,
+   "faults": []
+  },
+  "home": {
+   "secs": 58.4,
+   "frames": 1752,
+   "faults": []
+  },
+  "endA": {
+   "secs": 148.4,
+   "frames": 4451,
+   "faults": []
+  },
+  "endB": {
+   "secs": 169,
+   "frames": 5071,
+   "faults": []
+  },
+  "endC": {
+   "secs": 164.1,
+   "frames": 4923,
+   "faults": []
+  },
+  "endD": {
+   "secs": 161.3,
+   "frames": 4839,
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 1,
+ "meant": 4,
+ "dnf": 0,
+ "errors": 0
+}

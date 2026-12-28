@@ -1,0 +1,573 @@
+diff --git a/docs/OPEN-ITEMS.md b/docs/OPEN-ITEMS.md
+index 83cc4ca..de9c5c0 100644
+--- a/docs/OPEN-ITEMS.md
++++ b/docs/OPEN-ITEMS.md
+@@ -470,6 +470,8 @@ LISTED, NOT TOUCHED:
+    but old timing checks still flip from run to run here (the screen-press effect's middle reading, a 0.2 s tap sequence)
+    and in two runs of nine its test game still fainted where no pin held: a watch now names the section (9b0a943).
+    Mine to finish; it is the harness, not the game.
++7. (24 Dec 2026) DARREN'S SHOES GO THROUGH THE TABLE'S FOOT while the thing has him ("Keep him safe"): a black shoe stands inside one arm of the
++   foot, seen only by a player who walks round and looks down beside the table. Cost: the foot turned an eighth of a turn, no credits, one build.
+ 
+ ### C18 · His own look at build 40 on his Samsung phone (9 Dec 2026, R102)
+ 
+@@ -574,6 +576,13 @@ LISTED, NOT TOUCHED:
+ 7. (build 100) THE SHEET'S VOICE LINES carry one old length: "I know." (`voice.zv54A10`) is 1.02 s since build 100 (0.15 s
+    of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it. DONE 16 Dec 2026: sheet v178 carries it (1.02 s), with
+    build 101's shorter game instructions (`e5c4.words.rgBrief`); 16,416 cells read back, 0 mismatched.
++SINCE 24 DEC 2026 (the road looked at every 20 m, four ways, on a phone and a computer; no fault in play, and his hands on it: nothing touched):
++8. SMALL VIOLET HOLES IN THE GROUND at both ends of the open drain beside the footway (18, 127, 138 and 268 m along the road). Cost: one line, one build.
++9. THE BLACK WALL OF FOREST behind the bank begins with a bare straight edge at 46 m, and by the hospital's steps (263 to 283 m) its ends stand like
++   black boards. Cost: three more clumps of trees, no credits, one build.
++10. ACROSS THE ROAD, from 143 m on, the far trees' tops are smooth round humps with straight cut sides. Cost: that one picture painted again, one build.
++11. HIS TORCH LIGHTS THE BUSHES ON THE BANK BUT HARDLY THE SLOPE UNDER THEM, so they look as if they float, and the grass stays black where a lamp lights
++   the ground round it. Cost: the bank's own light set again and the whole road photographed again, the largest of these.
+ 
+ ### C22 · Episode 5 chapter 5 (S1·20, the season finale), what stands on a default until his word (18 Dec 2026, build 121)
+ 
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index fe85775..7dfeb27 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -376,10 +376,18 @@ await lbl('own');
+ /* (build 10: where a loss comes, named: the section's label and the page's second, read by the tag button's parts; the
+    fixture's ghost drains sanity by the clock, and on this box two runs of six fainted somewhere no pin held) */
+ await p.evaluate(() => { window.__lostWatch = setInterval(() => { if (!window.__lostAt && window.__enc.getState() === 'lost')
+-  window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s'; }, 250); });
++  window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s'; }, 250);
++  /* (24 Dec 2026, the first runs on a real graphics card: this test was written for a box that draws a frame a second, whose clamped clock lets the ghost take little; at sixty frames a second she drains him in real time, and a run was lost between two pins. From here on he is never let near a faint: under 25 he is put
++     back to full, as the tug of war's own keeper does under 50; `__noPin` stands both aside, and nothing here waits for a faint that way) */
++  setInterval(() => { const E = window.__enc, s = E.stats.sanity; if (!window.__noPin && s > 0 && s < 25 && E.getState() !== 'lost') E.stats.sanity = 100; }, 250); });
++/* (A WAIT OF A FEW FRAMES IS A FEW FRAMES AND A THIRD OF A SECOND, here and in every wait below: `frames(4)` was four seconds on the box this was written for, and on a real card it is 66 ms, in the middle of a button's own slide back to its place: six checks of the party's tiles read a thing still on its way) */
++/* (and where the run stops short, WHERE and in what state, instead of a bare timeout) */
++process.on('uncaughtException', async (e) => { console.log('STOPPED:', String(e && e.message).split('\n')[0], '|', (String(e && e.stack).match(/fixturetest\.mjs:\d+/) || [''])[0]);
++  try { console.log('AS IT STOPPED', await Promise.race([p.evaluate(() => JSON.stringify({ label: window.__lbl, state: window.__enc.getState(), lostAt: window.__lostAt || null, sanity: Math.round(window.__enc.stats.sanity), last: (window.__sanTrace || []).slice(-8) })), new Promise(r => setTimeout(() => r('the page does not answer'), 5000))])); } catch (x) { console.log('AS IT STOPPED: the page is gone', String(x.message).split('\n')[0]); }
++  console.log('FALSE SO FAR', JSON.stringify(Object.entries(K).filter(([k, v]) => v !== true).map(([k]) => k))); process.exit(1); });
+ K.ownSeam = await p.evaluate(async () => {
+   const E = window.__enc, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const rifle = window.__CHAPTERS__.chtest.weapon;
+   R.declared = E.weaponDeclare({ hands: 'own', pose: 'bowl', rounds: 3, endless: true, fireGap: 0.05, spray: { count: 6 },
+@@ -422,6 +430,7 @@ K.ownSeam = await p.evaluate(async () => {
+   const hadHits = st.reloadHits;
+   st.reloadHits = (x, y) => Math.hypot(x - 40, y - 40) < 12;
+   R.noHitsBefore = typeof hadHits !== 'function';
++  await new Promise(r => setTimeout(r, 80));      // (its shots are 0.05 s apart at the least: on a real card the last one was nearer than that)
+   R.tapSpent = E.kit.fire() === true && E.ownState().rounds === 2;
+   R.tapMisses = E.weaponReloadTap(300, 300) === false && E.ownState().rounds === 2;
+   R.tapReloads = E.weaponReloadTap(40, 40) === true && E.ownState().rounds === 3;
+@@ -433,8 +442,8 @@ K.ownSeam = await p.evaluate(async () => {
+     && await poll(() => E.ownState().busy === null, 60000) && E.kit.reload() === true && E.ownState().rounds === 3; })();
+   /* dry: the mouse's words (this page has no touch), never the touch screen's */
+   await poll(() => E.ownState().busy === null, 60000);
+-  for (let i = 0; i < 3; i++) { E.kit.fire(); await new Promise(r => setTimeout(r, 80)); }
+-  E.kit.fire();
++  for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 80)); E.kit.fire(); }      // (80 ms BEFORE each, the first too: refused as too soon, one round was left and the bowl never read dry)
++  await new Promise(r => setTimeout(r, 80)); E.kit.fire();
+   R.dryWords = (document.getElementById('nofire').textContent || '') === 'Press R to reload.';
+   E.pitch.rotation.x = px0;   // (five flicks' kicks, 0.06 rad, carried into the bed's test and lifted the bed out of view)
+   /* put away */
+@@ -479,7 +488,7 @@ K.groundSeam = await p.evaluate(async () => {
+   const E = window.__enc, near = (a, b, e = 0.03) => Math.abs(a - b) < e;
+   const read = E.groundAt(9.3, 0) === 0.9 && near(E.groundAt(7.1, 0), 0.45) && E.groundAt(0, 9) === 0;
+   E.yaw.position.set(9.3, 1.62, 0);
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(4);
+   const rides = near(E.yaw.position.y, 0.9 + 1.62, 0.06);
+   E.yaw.position.set(7.9, 1.62, 0);   await frames(2);
+@@ -496,7 +505,7 @@ await settle();
+ await lbl('pray');
+ K.praySeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(2);
+   const rest = E.prayDebug();
+   /* v19.3: the left hand is a copy of the right, and the right's root is the
+@@ -546,7 +555,7 @@ await settle();
+    chapter that never calls it draws what it always drew */
+ K.trembleSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const still0 = E.tremble();
+   E.kit.tremble(1, { secs: 0 });
+   await frames(3);
+@@ -564,7 +573,7 @@ await settle();
+    the world's); a film takes the lens at its start, and the chapter's borrowed one is let go there */
+ K.lensSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const a = E.lens();
+   E.kit.lens(40, { secs: 0 }); await frames(3);
+   const b = E.lens();
+@@ -587,7 +596,7 @@ K.lensEases = await p.evaluate(async () => {
+    asks never has the node made */
+ K.hushSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const a = E.hush();
+   E.kit.hush(1, { secs: 0 }); await frames(3);
+   const b = E.hush();
+@@ -696,7 +705,7 @@ await settle();
+ await lbl('vision');
+ K.visionSeam = await p.evaluate(async () => {
+   const E = window.__enc, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const s0 = E.vision();
+   R.declared = s0.decl === true && s0.on === false && s0.r === 0 && s0.drawn === 0;
+@@ -754,7 +763,7 @@ await settle();
+    press, never a second; a mouse's pointerdown is left, its click presses as it always did. Read by the switch count */
+ K.visionDownOnce = await p.evaluate(async () => {
+   const E = window.__enc, R = {}, vb = document.getElementById('visionBtn');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   if (E.vision().on) { vb.click(); await poll(() => E.vision().r === 0 && E.vision().dir === 0, 90000); }
+   await new Promise(r => setTimeout(r, 950));
+@@ -783,11 +792,13 @@ await settle();
+    way (it must look as the shown one did: so the check is seen to catch the fault in the same run) */
+ await lbl('vision-hands');
+ {
+-  const corner = async () => { const vp = p.viewportSize();
++  /* (24 Dec 2026: THE MEAN OF SIX PICTURES, NOT ONE. The scene is never still (the hands breathe, a spirit flickers, the film grain moves), and one picture against one read 1.5 to 18.6 with nothing changed (docs/OPEN-ITEMS.md C22, 10); what moves averages out, what is hidden stays hidden) */
++  const one = async () => { const vp = p.viewportSize();
+     const b = await p.screenshot({ clip: { x: Math.round(vp.width * 0.5), y: Math.round(vp.height * 0.55), width: Math.round(vp.width * 0.45), height: Math.round(vp.height * 0.4) } });
+-    return (await sharp(b).raw().toBuffer({ resolveWithObject: true })).data; };
++    return (await sharp(b).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data; };
++  const corner = async () => { let m = null; for (let k = 0; k < 6; k++) { const d = await one(); if (!m) m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] += d[i] / 6; await fr(3); } return m; };
+   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   /* (26 Nov, build 116: on a box building two versions and deploying a third the first picture was taken before the vision
+      had drawn the hold: two shown pictures differed by 19.38, the hands' change 23.98, and the check failed on a picture of
+      the world without the vision; run alone it read 1.37 and 6.25. Each picture now also waits for the vision's own pass to
+@@ -841,7 +852,7 @@ await settle();
+ await lbl('stakes');
+ K.stakesHealth = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('lifeBar');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const off0 = !el.classList.contains('on') && E.stakes().life.on === false;
+   E.camera.updateMatrixWorld();
+   const V = E.camera.position.constructor, eye = new V().setFromMatrixPosition(E.camera.matrixWorld), fw = E.camera.getWorldDirection(new V());
+@@ -860,7 +871,7 @@ K.stakesHealth = await p.evaluate(async () => {
+ }).catch(e => { console.log('stakesHealth threw', e.message); return false; });
+ K.stakesEdge = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('edgeGlow');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const off0 = el.classList.contains('hide') && E.stakes().edge.k === 0;
+   E.kit.edge({ color: [255, 200, 90], k: 0.8, secs: 0.05 });
+@@ -879,7 +890,7 @@ K.stakesSpray = await p.evaluate(() => {
+ }).catch(() => false);
+ K.stakesUrge = await p.evaluate(async () => {
+   const E = window.__enc, b = document.getElementById('visionBtn');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const shut0 = E.vision().on === false;
+   /* (v30.0, build 43: the two words under the eye are a real piece of the button since build 41, `.vAsk`, written from the
+@@ -907,7 +918,7 @@ K.stakesUrge = await p.evaluate(async () => {
+    mark `warn`, beating only once full; null takes it off, and kitReset would too */
+ K.stakesStrain = await p.evaluate(async () => {
+   const E = window.__enc, b = document.getElementById('visionBtn'), ring = b && b.querySelector('.strainRing'), fill = ring && ring.querySelector('.srFill');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const C = 2 * Math.PI * 21.5, off = () => parseFloat(fill.style.strokeDashoffset);
+   const shown = () => b.classList.contains('strain') && getComputedStyle(ring).display !== 'none';
+   const off0 = !!ring && !!fill && !b.classList.contains('strain') && getComputedStyle(ring).display === 'none' && E.stakes().strain === null;
+@@ -937,7 +948,7 @@ K.buzzSeam = await p.evaluate(async () => {
+ }).catch(e => { console.log('buzzSeam threw', e.message); return false; });
+ K.stakesShowcase = await p.evaluate(async () => {
+   const E = window.__enc, el = document.getElementById('unlock');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const label0 = el.querySelector('.unLabel').textContent, sub0 = 'Added to your bag';
+   let told = 0;
+@@ -968,7 +979,7 @@ await settle();
+    by itself, says so once, and hands play back */
+ K.stakesShowcaseOwn = await p.evaluate(async () => {
+   const E = window.__enc, sc = document.getElementById('showcase'), un = document.getElementById('unlock');
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   let told = 0;
+   /* (auto 6 s, as the splash's check above: three frames on a slow box outlasted 1.6 s) */
+@@ -998,7 +1009,7 @@ await settle();
+    by the vision's pass (its frame count rises while the sight is shut), and ends by itself; null stops one at once */
+ K.stakesWave = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const v0 = E.vision(), w0 = E.stakes().wave;
+   const off0 = !v0.on && v0.r === 0 && w0.on === false;
+@@ -1082,7 +1093,7 @@ await lbl('cold');
+ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinned again; on a loaded box the ghost's drain fainted the run in the press checks, twice: see the note at 'own')
+ K.coldSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   const c0 = E.cold();
+   const clean0 = !c0.chill.shown && c0.chill.filter === '' && !c0.pulse && !c0.smear.tex;
+@@ -1138,7 +1149,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   const pics = async () => ({ e: await edges(), m: await mid() });
+   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+   const mean = (a) => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i]; return t / a.length; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   const st = () => p.evaluate(() => window.__enc.press());
+   const R = {};
+   /* (the pictures are of the world alone: every layer over the canvas hidden while they are taken, since the HUD's own
+@@ -1232,7 +1243,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   /* a film that has not asked: nothing painted while it plays; a film that asks: painted, and given back at its end */
+   const filmRun = (key, before) => p.evaluate(async ([key, before]) => {
+     const E = window.__enc;
+-    const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     if (before) E.kit.press(before, { secs: 0 });
+     await frames(2);
+     const o = { first: null, last: null, liveSeen: false, cineSeen: false };
+@@ -1307,7 +1318,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   R.absent = await p.evaluate(() => { const q = window.__enc.shove(); return q.on === false && q.n === 0; });
+   const open = await p.evaluate(async () => {
+     const E = window.__enc, k = E.kit, wait = (ms) => new Promise(r => setTimeout(r, ms));
+-    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let i = 0; const t = performance.now(), f = () => (++i >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     E.yaw.position.set(0, 1.62, 2); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; await frames(2);
+     const asked = k.shove({ x: 0, z: 1 }, { m: 1.5, secs: 0.4 });
+     await frames(2); const mid = { z: E.yaw.position.z, pitch: E.pitch.rotation.x };
+@@ -1321,7 +1332,7 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   R.over = (await sv()).on === false;
+   const wall = await p.evaluate(async () => {
+     const E = window.__enc, wait = (ms) => new Promise(r => setTimeout(r, ms));
+-    const frames = (n) => new Promise(r => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++    const frames = (n) => new Promise(r => { let i = 0; const t = performance.now(), f = () => (++i >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     E.yaw.position.set(2, 1.62, 10.2); await frames(2);
+     E.kit.shove({ x: 2, z: 9.2 }, { m: 3, secs: 0.3 }); await wait(800); await frames(3);
+     return { z: E.yaw.position.z, blocked: E.collideAt(2, 11.4) };
+@@ -1392,7 +1403,7 @@ await settle();
+    roll level, the left arm hidden */
+ K.handsSeam = await p.evaluate(async () => {
+   const E = window.__enc;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   await frames(2);
+   const rest = E.prayDebug();
+   E.kit.hands(1, { secs: 0.05 });
+@@ -1809,6 +1820,7 @@ r = await runEvent({ kind: 'match', pairs: [{ id: 'a', label: 'a' }, { id: 'b',
+     window.__enc.stats.awareness === a0 - 3
+     && window.__enc.kitDebug().event.wrong === 1
+     && window.__enc.kitDebug().event.done === 0, awM);
++  await p.waitForTimeout(150);      // (`slow` really past: on a real card both drops came inside its 0.05 s and were paid for their speed)
+   await p.evaluate(() => { window.__enc.evDrop('a', 'a'); window.__enc.evDrop('b', 'b'); });
+ });
+ /* `slow` 0.05 s is past before the first drop, so the score floors at 0 and
+@@ -2040,7 +2052,7 @@ K.wardBleedsFirst = await p.evaluate(() => {
+ /* v29.0 (R105): a bleed asked with `frame: false` takes sanity as any bleed does and lays no red frame of its own (the
+    panic frame never 'hurt'); asked without it, the frame as always; and cleared, nothing left */
+ K.hurtNoFrame = await p.evaluate(async () => {
+-  const e = window.__enc, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const e = window.__enc, frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const st = e.worldState(); st.stats.sanity = Math.max(st.stats.sanity, 80); st.ward = { charge: 0, ep: st.ward.ep, enter: 0 }; e.applyState(st);
+   const el = document.getElementById('panic');
+   e.kit.hurt({ perSec: 4, frame: false });
+@@ -3919,7 +3931,7 @@ await p.evaluate(() => { const E = window.__enc; window.__tagTrace = []; let las
+ const tagParts = {};
+ const TAG_HELP = `
+   const E = window.__enc, kit = E.kit, st = E.stage, F = st.fight;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const poll = async (fn, ms) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await frames(1); } return true; };
+   const near = (a, b, e = 1e-6) => Math.abs(a - b) < e;
+   const logSince = (n) => E.tag().log.slice(n);
+@@ -4997,7 +5009,7 @@ K.gradeSeam = await (async () => {
+   const grab = async () => sharp(await p.screenshot({ clip: { x: Math.round(vp.width / 2 - 160), y: Math.round(vp.height / 2 - 100), width: 320, height: 200 } })).removeAlpha().raw().toBuffer();
+   const hf = (b) => { let t = 0, n = 0; for (let i = 3; i < b.length; i++) { if (i % 960 < 3) continue; t += Math.abs(b[i] - b[i - 3]); n++; } return t / n; };
+   const spread = (b) => { let t = 0, n = 0; for (let i = 0; i + 2 < b.length; i += 3) { t += Math.abs(b[i] - b[i + 1]) + Math.abs(b[i + 1] - b[i + 2]); n++; } return t / n; };
+-  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
++  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   const gs = () => p.evaluate(() => window.__enc.grade());
+   const R = {};
+   R.play = await p.evaluate(() => window.__enc.getState() === 'play');
+@@ -5054,7 +5066,7 @@ K.gradeSeam = await (async () => {
+   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
+   /* (seam 108, R109) THE DEPTH PASS'S LIGHTER BODIES: a stage with a depthLod(on) is told on before every depth pass draws and off after it; with it taken away the pass
+      draws on and tells nobody */
+-  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+     /* (24 Dec 2026, read at last on build 175's run alone: by here the world is chapter 1's, swapped in on purpose a while above, and it has no counter of the fixture's. The seam is ANY stage's: one that has none is given its own for this step, and gives it back) */
+     const c = S.dlodCount || { on: 0, off: 0 }, n0 = own ? E.depthLod() : 0; if (own) { S.depthLod = (on) => { if (on) c.on++; else c.off++; }; await frs(4); }
+     const a = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn };
+@@ -5102,7 +5114,7 @@ K.gradeSeam = await (async () => {
+    decision as it was */
+ K.decideSceneOn = await p.evaluate(async () => {
+   const E = window.__enc, C = window.__CHAPTERS__.chtest, R = {};
+-  const fr = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const fr = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   if (E.getState() !== 'play') return false;
+   C.decideScene = true; E.decide(); await fr(3);
+   const d = document.getElementById('decide'), pn = d.querySelector('.panel'), cs = getComputedStyle(pn);
+@@ -5136,7 +5148,7 @@ K.decideSceneOn = await p.evaluate(async () => {
+    lens given back, and the chapter's own step never called again (here, among the resets in play) */
+ K.railsResetClears = await p.evaluate(async () => {
+   const E = window.__enc, kit = E.kit, R = {};
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const near = (a, b) => Math.abs(a - b) < 1e-6;
+   R.inPlay = E.getState() === 'play';
+   const b = E.rails(); let n = 0;
+@@ -5162,7 +5174,7 @@ K.railsResetClears = await p.evaluate(async () => {
+    for the bodies here: the stage is chapter 1's since the swap above */
+ K.tagResetClears = await p.evaluate(async () => {
+   const E = window.__enc, kit = E.kit;
+-  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const O = E.yaw.constructor, a = new O(), b = new O();
+   a.position.set(E.yaw.position.x, 0, E.yaw.position.z); b.position.set(E.yaw.position.x + 1.5, 0, E.yaw.position.z + 0.4);
+   E.scene.add(a); E.scene.add(b);
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 55c372d..c402314 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -845,10 +845,11 @@
+     const REC0 = () => ({ clean: 0, held: 0, missed: 0, hits: 0, taps: 0, beats: 0, best: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
+     const REC = REC0();
+     function recReset() { Object.assign(REC, REC0()); }
+-    /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
+-       door's handle (A, with the pipes) */
+-    const _hk = new THREE.Vector3();
+-    const hookAt = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); M.g.localToWorld(_hk.set(-0.36, 0.5, 0.06)); return { x: _hk.x, y: _hk.y, z: _hk.z }; };
++    /* where the exchange's quick moments are marked: the middle of the falling mirror, and her door's handle (A, with the pipes). (It was the hook that gives, the mirror's upper corner: the lens goes slowly in on the glass as it drops, and that corner left the page
++       at once, on a phone and a computer both. To keep it the lens would stand 0.8 m further back on a phone, half as far again, and on a phone turned sideways no distance does. The glass's middle is what the lens looks at, so the ring is whole on every page and on the
++       thing he must catch; read where the glass IS, so it goes down with it) */
++    const _hk = new THREE.Vector3(), hkOn = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); return M.g.localToWorld(_hk.set(0, 0.05, 0.06)); };
++    const hookAt = () => ({ get x() { return hkOn().x; }, get y() { return hkOn().y; }, get z() { return hkOn().z; } });
+     const doorAt = () => ({ x: FL9.x + RIN.x0 + 0.3, y: 1.05, z: FL9.z + doorZ(B916) });
+     /* (M7) THE NIGHT CLERK in a film: behind his desk (STATION.lobby), in his rest; and where she stands at it, on the guests'
+        side, a step from the counter (the opening's draft and the endings' stood her behind it, out of sight, and he was never
+diff --git a/shell.html b/shell.html
+index 69d2fdc..6c2758f 100644
+--- a/shell.html
++++ b/shell.html
+@@ -3091,11 +3091,18 @@ body.invopen .soundBtn{display:none}
+ /* (24 Dec 2026, HUNT-OLD: the mend above, made for a phone turned sideways, reached every computer whose window is under about 800 px tall: a clicked item's picture 62 px instead of 108, and no hint, though there was room for both) WHERE THE PAGE HAS THE
+    ROOM (a computer's window), the bag's wide form is taller, and a clicked item keeps its big picture and the hint under it */
+ @media (min-height:560px){
+-  #inv .invPanel.winCompact{height:min(calc(94 * var(--pvh)),540px)}
++  #inv .invPanel.winCompact{height:min(calc(94 * var(--pvh)),560px)}      /* (540 cut the last line of the longest words, the Yant Hah Taew's, through the middle in a window 600 px tall) */
+   .invPanel.winCompact .invInfo.has ~ .invHint{display:block}
+   .invPanel.winCompact .invInfo .ivPane{width:108px;height:108px}
+   .invPanel.winCompact .invInfo .ivZoom{width:30px;height:30px;right:4px;bottom:4px} .invPanel.winCompact .invInfo .ivZoom svg{width:17px;height:17px}
+ }
++/* (24 Dec 2026, the bag tapped item by item on a phone turned sideways) THERE a picked item's words stand 8 px nearer the slots above them, which is a whole line more of them in sight: the torch's two lines were cut through the second. And where the browser
++   keeps its thickest bars (a page 304 px tall) the item's picture is drawn small enough to stand whole over the fold, its glass at the top, where it was half under it */
++@media (max-height:559.98px){ .invPanel.winCompact .invInfo{margin-top:4px;padding-top:4px} }
++@media (max-height:330px){
++  .invPanel.winCompact .invInfo .ivPane{width:50px;height:50px}
++  .invPanel.winCompact .invInfo .ivZoom{top:2px;bottom:auto}
++}
+ .invClose{background:none;border:1px solid var(--line);color:#9AA1B0;
+   font-family:var(--ui);font-size:.92rem;padding:7px 13px;cursor:pointer;
+   border-radius:4px}
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index eb6c628..3ce11db 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -12752,10 +12752,11 @@
+     const REC0 = () => ({ clean: 0, held: 0, missed: 0, hits: 0, taps: 0, beats: 0, best: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
+     const REC = REC0();
+     function recReset() { Object.assign(REC, REC0()); }
+-    /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
+-       door's handle (A, with the pipes) */
+-    const _hk = new THREE.Vector3();
+-    const hookAt = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); M.g.localToWorld(_hk.set(-0.36, 0.5, 0.06)); return { x: _hk.x, y: _hk.y, z: _hk.z }; };
++    /* where the exchange's quick moments are marked: the middle of the falling mirror, and her door's handle (A, with the pipes). (It was the hook that gives, the mirror's upper corner: the lens goes slowly in on the glass as it drops, and that corner left the page
++       at once, on a phone and a computer both. To keep it the lens would stand 0.8 m further back on a phone, half as far again, and on a phone turned sideways no distance does. The glass's middle is what the lens looks at, so the ring is whole on every page and on the
++       thing he must catch; read where the glass IS, so it goes down with it) */
++    const _hk = new THREE.Vector3(), hkOn = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); return M.g.localToWorld(_hk.set(0, 0.05, 0.06)); };
++    const hookAt = () => ({ get x() { return hkOn().x; }, get y() { return hkOn().y; }, get z() { return hkOn().z; } });
+     const doorAt = () => ({ x: FL9.x + RIN.x0 + 0.3, y: 1.05, z: FL9.z + doorZ(B916) });
+     /* (M7) THE NIGHT CLERK in a film: behind his desk (STATION.lobby), in his rest; and where she stands at it, on the guests'
+        side, a step from the counter (the opening's draft and the endings' stood her behind it, out of sight, and he was never
+diff --git a/src/main.js b/src/main.js
+index 8fc8935..f7856e1 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -8156,6 +8156,13 @@ function winHold(layer) {
+    layer); the mark is laid over that box's foot, on the page, by measure: it belongs to the layer, so it is in no
+    window's own layout, and a press goes through it. Only a box that SCROLLS is ever given one: the first cut hung it on
+    the episode card, which hides what overflows it (its turning rays), and it lay across the card's own button */
++/* (how far the lowest letters in a box that scrolls by design end under its fold; nothing for any other box) */
++function winWordsCut(sc) {
++  if (getComputedStyle(sc).getPropertyValue('--winOwn').trim() !== '1') return 0;
++  let low = -Infinity; const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT), r = document.createRange();
++  for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width > 0 && q.height > 0) low = Math.max(low, q.bottom); }      // (words not laid out have no boxes)
++  return low - sc.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(sc).borderBottomWidth) || 0);
++}
+ function winMoreSet(sc, panel) {
+   if (!sc) return;
+   const layer = sc.closest('.layer') || sc;
+@@ -8178,7 +8185,10 @@ function winMoreSet(sc, panel) {
+        it went live. A thing's margin is air whatever the thing is) */
+     if (last) { const lc = getComputedStyle(last), box = last.childElementCount > 0 && !last.matches('button, a[href], [role="button"], input, select, textarea, img, canvas, svg'); air += (box ? (parseFloat(lc.paddingBottom) || 0) : 0) + (parseFloat(lc.marginBottom) || 0); } }
+   /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
+-  const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8;
++  const open = !layer.classList.contains('hide') && sc.clientHeight > 0;
++  /* (24 Dec 2026: A LINE OF WORDS HALF SEEN IS SOMETHING. Where a box scrolls by design (--winOwn: a picked item's words in the bag's short form, the choice's long words beside its cards) what is under its fold is words, and "more than a line" let the LAST
++     line be cut through its letters with nothing to say so: 7 px of the torch's on a page turned sideways, 14 of the Yant Hah Taew's in an 800 x 600 window. There the words themselves are asked: letters that end more than 3 px under the fold are more) */
++  const more = open && ((sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8) || (sc !== layer && winWordsCut(sc) > 3));
+   let c = winFitS.cues.get(sc);
+   if (more && !c) { c = document.createElement('div'); c.className = 'winCue'; c.setAttribute('aria-hidden', 'true'); layer.appendChild(c); winFitS.cues.set(sc, c); }
+   if (c) {
+@@ -9609,9 +9619,11 @@ function evQuickBuild(e) {
+   evQuickFrame(e, o);
+ }
+ /* v33.0 (24 Dec 2026, the finale's whole night played on build 170: its first quick moment stood half off a phone's bottom corner, its words cut) THE MARK
+-   AND ITS WORDS STAND WHOLE ON THEIR PAGE, wherever the thing is: a place in the world past the screen's edge is held inside it by the closed ring's own
+-   size, and the words under the mark stand aside by as much as their length needs (`x` the mark's place, `w` their width, `W` the page's: --qw) */
+-const QMARK_R = 38;
++   AND ITS WORDS STAND WHOLE ON THEIR PAGE, wherever the thing is: a place in the world past the screen's edge is held inside it by the ring's own size AS IT
++   OPENS (30 px drawn 2.8 times over, and its edge; the closed ring's 38 was the first cut, and the falling mirror's mark stood in a phone's corner with half
++   of its open ring off the page, seen in the whole nights of 24 Dec 2026), and the words under the mark stand aside by as much as their length needs (`x` the
++   mark's place, `w` their width, `W` the page's: --qw) */
++const QMARK_R = 86;
+ const evQuickWord = (x, w, W) => (w + 16 >= W ? W / 2 - x : Math.max(w / 2 + 8 - x, Math.min(0, W - w / 2 - 8 - x))).toFixed(1) + 'px';
+ /* v33.0 · A QUICK MOMENT ANSWERED (R99, above). The mark goes with its event the instant it is pressed or missed, so the answer is a layer of its own
+    (#evQuickFx, left where the mark stood) that outlives it by under a second. IN TIME: the ring snaps shut on the mark and bursts, two rings of light run
+@@ -9641,8 +9653,8 @@ function evQuickFrame(e, o) {
+   else if (at && Number.isFinite(at.x)) {
+     camera.updateMatrixWorld();
+     _qv.set(at.x, at.y || 0, at.z || 0).project(camera);
+-    const mx = Math.min(0.5, Math.max(0.06, QMARK_R / Math.max(1, innerWidth)));
+-    if (_qv.z < 1) { sx = Math.max(mx, Math.min(1 - mx, _qv.x * 0.5 + 0.5)); sy = Math.max(0.08, Math.min(0.9, -_qv.y * 0.5 + 0.5)); }
++    const mx = Math.min(0.5, Math.max(0.06, QMARK_R / Math.max(1, innerWidth))), my = Math.min(0.5, Math.max(0.08, QMARK_R / Math.max(1, innerHeight)));
++    if (_qv.z < 1) { sx = Math.max(mx, Math.min(1 - mx, _qv.x * 0.5 + 0.5)); sy = Math.max(my, Math.min(1 - Math.max(0.1, my), -_qv.y * 0.5 + 0.5)); }
+   }
+   const k = Math.max(0, Math.min(1, (e.t - (o.open || 0)) / Math.max(0.1, (o.close || 1.2) - (o.open || 0))));
+   el.style.setProperty('--qx', (sx * 100).toFixed(2) + 'vw');
+@@ -18505,13 +18517,26 @@ function ivModel(id) {
+     const b2 = new THREE.Box3().setFromObject(pivot);
+     const s2 = b2.getSize(new THREE.Vector3());
+     pivot.userData.r = Math.max(Math.hypot(s2.x, s2.z) / 2, s2.y / 2, 0.1);
++    pivot.userData.low = ivLow(pivot);
+     iv.models[id] = pivot; iv.state[id] = 'ready';
+     if (inv.open) invPaint();
+   }, () => { iv.state[id] = 'none'; })).catch(() => { iv.state[id] = 'none'; });
+   return null;
+ }
+-/* one frame of one item into the offscreen canvas; false when it cannot */
+-function ivRender(id, W, H, yawA, pitchA, k) {
++/* (24 Dec 2026: THE WHOLE OF IT IN ITS SMALL PICTURE, THE FOOT TOO. These views look at a thing from a little above (IV_TILT), which hangs the near edge of a wide foot lower than half the thing's height, all that the radius above knows of: the Phra Ngan's foot stood
++   cut by the foot of its picture in every window. Its own points, tilted and turned all the way round, say how far up and down it reaches as the lens sees it (a point's two ends of a turn are the most and the least it ever reads). A thing that was whole
++   already keeps its place to the last bit (null); a cut one is looked at from the middle of that reach, and from no further off than the reach needs) */
++const IV_TILT = 0.34;
++function ivLow(pivot) {
++  const T = Math.tan(THREE.MathUtils.degToRad(IV_FOV / 2)), c = Math.cos(IV_TILT), s = Math.sin(IV_TILT), v = new THREE.Vector3(); let up = 0, dn = 0;
++  pivot.traverse(o => { const P = o.isMesh && o.geometry && o.geometry.attributes.position; if (!P) return;
++    for (let i = 0, st = Math.max(1, Math.floor(P.count / 40000)); i < P.count; i += st) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); const q = Math.hypot(v.x, v.z);
++      for (const e of [q, -q]) { const Y = v.y * c - e * s, Z = v.y * s + e * c; up = Math.max(up, Y + Z * T); dn = Math.max(dn, Z * T - Y); } } });
++  const stands = pivot.userData.r / Math.sin(THREE.MathUtils.degToRad(IV_FOV / 2)) * 1.02 * T;
++  return Math.max(up, dn) <= stands ? null : { y: (up - dn) / 2, d: (up + dn) / 2 / T };
++}
++/* one frame of one item into the offscreen canvas; false when it cannot. `whole`: the small views and the bigger one's opening place, whose tilt ivLow answers for (the splash of a new item looks at it nearly level, and stays as it was) */
++function ivRender(id, W, H, yawA, pitchA, k, whole) {
+   const pivot = ivModel(id); if (!pivot) return false;
+   for (const [key, g] of Object.entries(iv.models)) g.visible = key === id;
+   if (OPT.ivSharp) {
+@@ -18535,8 +18560,8 @@ function ivRender(id, W, H, yawA, pitchA, k) {
+   const half = THREE.MathUtils.degToRad(IV_FOV / 2);
+   const fitH = pivot.userData.r / Math.sin(half);
+   const fitW = pivot.userData.r / Math.sin(Math.atan(Math.tan(half) * iv.cam.aspect));
+-  const d = Math.max(fitH, fitW) * 1.02 * k;
+-  iv.cam.position.set(0, 0, d); iv.cam.lookAt(0, 0, 0);
++  const L = whole ? pivot.userData.low : null, d = Math.max(fitH, fitW, L ? L.d : 0) * 1.02 * k, ly = L ? L.y : 0;
++  iv.cam.position.set(0, ly, d); iv.cam.lookAt(0, ly, 0);
+   iv.cam.near = d / 50; iv.cam.far = d * 4; iv.cam.updateProjectionMatrix();
+   try { iv.r.render(iv.scene, iv.cam); } catch { return false; }
+   return true;
+@@ -18871,7 +18896,7 @@ function showYaw(s) {
+   const u = Math.min(1, s / 1.5), e = 1 - Math.pow(1 - u, 3), w = Math.min(1, Math.max(0, (s - 1.1) / 0.6));
+   return Math.PI * 2 * (1 - e) + 0.32 * Math.sin((s - 1.1) * 1.7) * w * w * (3 - 2 * w);
+ }
+-function ivBlit(cv, id, yawA, pitchA, k, renderPx) {
++function ivBlit(cv, id, yawA, pitchA, k, renderPx, whole) {
+   const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+   const dpr = ivDpr();
+   const W = Math.round(w * dpr), H = Math.round(h * dpr);
+@@ -18887,7 +18912,7 @@ function ivBlit(cv, id, yawA, pitchA, k, renderPx) {
+   } else {
+     RW = renderPx ? Math.min(renderPx, W) : W; RH = renderPx ? Math.round(RW * H / W) : H;
+   }
+-  if (ivRender(id, RW, RH, yawA, pitchA, k)) {
++  if (ivRender(id, RW, RH, yawA, pitchA, k, whole)) {
+     g.clearRect(0, 0, W, H);
+     g.imageSmoothingEnabled = true;
+     g.imageSmoothingQuality = 'high';
+@@ -18924,14 +18949,14 @@ function ivFrame(now) {
+   if (z.id) {
+     const cv = $('ivZoomCv');
+     if (z.auto) { z.ramp = Math.min(1, z.ramp + 1 / 20); z.yaw += 0.006 * z.ramp; }
+-    if (cv) ivBlit(cv, z.id, z.yaw, z.pitch, z.k, 0);
++    if (cv) ivBlit(cv, z.id, z.yaw, z.pitch, z.k, 0, true);
+     return;
+   }
+   /* the small views: the worn box and the description, all at one drawing
+      size so the renderer's buffer is set once, not per box */
+   for (const cv of invEl().querySelectorAll('canvas[data-iv]')) {
+     const spin = t * 0.55 + (cv.dataset.phase ? +cv.dataset.phase : 0);
+-    ivBlit(cv, cv.dataset.iv, spin, 0.34, 1, 256);
++    ivBlit(cv, cv.dataset.iv, spin, IV_TILT, 1, 256, true);
+   }
+ }
+ function ivStart() { if (!iv.raf) iv.raf = requestAnimationFrame(ivFrame); }
+@@ -26516,7 +26541,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  pictureClose: how => pictureClose(how || 'click'),
+                  /* v24.29: an item's close-up drawn at a fixed angle, and the close-ups' own scene, for probes only — the shine's
+                     before-and-after (tools/probes/shine.mjs). ivShot answers null until the item's model has landed */
+-                 ivShot: (id, W, H, yawA, pitchA) => (ivRender(id, W, H, yawA, pitchA, 1)
++                 ivShot: (id, W, H, yawA, pitchA, whole) => (ivRender(id, W, H, yawA, pitchA, 1, whole)
+                    ? { url: iv.r.domElement.toDataURL('image/png'), bw: iv.r.domElement.width, bh: iv.r.domElement.height } : null),
+                  ivScene: () => iv.scene,
+                  chooseState: () => ({ ids: cho.ids, sel: cho.sel, sealing: cho.sealing, state }),        // v17.6
+diff --git a/tools/hud/wincheck.js b/tools/hud/wincheck.js
+index f4b22b9..f098e48 100644
+--- a/tools/hud/wincheck.js
++++ b/tools/hud/wincheck.js
+@@ -185,11 +185,16 @@
+       const inside = texts.concat(press.filter((x) => !x.out), pics).filter((x) => x.el !== el && el.contains(x.el));
+       return inside.length ? Math.max.apply(null, inside.map((x) => x.b - foot)) : el.scrollHeight - el.clientHeight - el.scrollTop;
+     };
++    const own = (el) => getComputedStyle(el).getPropertyValue('--winOwn').trim() === '1';
++    const lettersUnder = (el, foot) => { let low = -Infinity; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(); for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.width > 0 && b.height > 0) low = Math.max(low, b.bottom); } return low - foot; };
+     for (const sc of scrolls) {
+       if (sc.hidden || !sc.el) continue;
+       const q = sc.el.getBoundingClientRect(), foot = Math.min(q.bottom, H);
+       sc.cue = cues.some((c) => Math.abs(c.bottom - foot) < 6 && c.left < q.right - 4 && c.right > q.left + 4);
+       sc.below = Math.round(belowOf(sc.el, foot));
++      /* (24 Dec 2026: A LINE CUT THROUGH ITS LETTERS IS OUT OF SIGHT TOO. In a box that scrolls by design (--winOwn) what lies under the fold is words, and up to 20 px of them could be cut with nothing said and nothing found: 7 px of the torch's line on a sideways page, 14 of the Yant Hah Taew's at 800 x 600, seen in
++         pictures. There the letters themselves are read, and 4 px is a fault) */
++      if (own(sc.el) && !sc.cue && sc.below <= 20 && lettersUnder(sc.el, foot) > 4) faults.push({ kind: 'nocue', what: 'a line of words cut at the foot of a box that does not say so', by: Math.round(lettersUnder(sc.el, foot)), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
+       if (sc.below > 20 && !sc.cue && sc.el.scrollTop + sc.el.clientHeight < sc.el.scrollHeight - 8) faults.push({ kind: 'nocue', what: 'a box that scrolls and does not say so', by: Math.round(sc.more), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
+       delete sc.el;
+     }
+@@ -224,7 +229,7 @@
+     for (const c of cues) {
+       const mine = canScroll.filter((b) => Math.abs(c.bottom - b.foot) < 6 && c.left < b.r - 4 && c.right > b.l + 4);
+       if (!mine.length) continue;
+-      const real = mine.some((b) => belowOf(b.el, b.foot) > 8);
++      const real = mine.some((b) => belowOf(b.el, b.foot) > 8 || (own(b.el) && lettersUnder(b.el, b.foot) > 2));
+       if (!real) faults.push({ kind: 'falsecue', what: 'a mark that says there is more, over a box with nothing more', by: Math.round(c.height), where: path(mine[0].el), box: R({ l: c.left, t: c.top, r: c.right, b: c.bottom }) });
+     }
+     /* words over words, words over a button that is not theirs */

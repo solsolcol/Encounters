@@ -1,0 +1,1 @@
+{"name":"rock4 new desk · 25054927-PLANA","verdict":"ok","secs":71,"all":102,"commit":"5c55acafe52ab5cf18e6b66dc8197e1bb4f033f2","run":"STILL=0.5 BLIND=1 OUTW=0 SHOT=3 DESK=1 DPR=1 node farm-with/filmpart.mjs $FARM_OUT/new \"e5c3:endA=5.6-10.1#1\" \"e5c3:endC=0.4-4.6#2\" \"e5c3:endD=0.6-5.1#3\""}

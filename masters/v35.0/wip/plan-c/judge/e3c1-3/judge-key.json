@@ -1,0 +1,38 @@
+{
+ "01": {
+  "film": "endB",
+  "screen": "phone",
+  "second": 8,
+  "mine": "Y"
+ },
+ "02": {
+  "film": "endA",
+  "screen": "phone",
+  "second": 3,
+  "mine": "Y"
+ },
+ "03": {
+  "film": "endB",
+  "screen": "phone",
+  "second": 6,
+  "mine": "Y"
+ },
+ "04": {
+  "film": "endA",
+  "screen": "phone",
+  "second": 8,
+  "mine": "Y"
+ },
+ "05": {
+  "film": "endA",
+  "screen": "desk",
+  "second": 8,
+  "mine": "X"
+ },
+ "06": {
+  "film": "endA",
+  "screen": "desk",
+  "second": 3,
+  "mine": "X"
+ }
+}

@@ -1,0 +1,12 @@
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -5255,6 +5255,9 @@
+     sfx(38.6, 'n1pro2');                      // "Nine of us to a bunk…" — 6.84 s → 45.4 (v7.9: the Hawk Coy half of it is the parade square's line now; v10.3: nine, not twenty)
+     tr(37.6, 40, k => { duck('bunkday', 0.55 * k); duck('fanloop', 0.4 * k); duck('e2dread', 0.2 + 0.8 * k); }, rawK);   // v10.4: the eerie music arrives with the bunk
+     camTo(37.6, 42.8, BAL, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, smoothK);
++    /* (v35.0) out over the square, from the black on: nothing said where this shot looks since the parade was put in before it, so it kept the parade's own look and
++       held a bare wall for five seconds, then jumped to the square as it began to turn away from it */
++    yawTo(37.0, 37.6, Y_SQUARE, Y_SQUARE); pitchTo(37.0, 37.6, -0.12, -0.12);
+     camTo(42.8, 46, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, OPENING, smoothK);
+     yawTo(42.8, 46, Y_SQUARE, Y_IN, smoothK);
+     pitchTo(42.8, 46, -0.12, 0.0, smoothK);

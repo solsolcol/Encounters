@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 667, "all": 695, "commit": "cb502991", "last": "  61s e5c1 endA done in 60 s \n 667s e5c1 endB DID NOT FINISH: page.evaluate: Target page, context or browser has been closed \n 667s e5c1 endC DID NOT FINISH: browserContext.newPage: Target page, context or browser has been closed \n 667s ALL DONE\n1 pictures of e5c1 head desk", "machine": ""}

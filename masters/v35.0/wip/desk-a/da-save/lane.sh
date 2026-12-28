@@ -1,0 +1,3 @@
+#!/bin/bash
+# lane.sh : DESK A's own lane beside the queue (24 Dec 2026, 22:13): the queue's lanes stand still while H-BASE's twenty pages live, and this machine is half idle; it takes DESK A's own jobs alone, never anybody else's, and ends when none is left
+source /root/env.sh; while true; do n=$(flock /root/q.lock bash -c 'for j in $(ls /root/jobs/03-da-*.sh 2>/dev/null); do b=$(basename $j .sh); mv $j /root/done/$b.sh; echo $b; break; done'); [ -n "$n" ] || exit 0; echo "== $n lane da $(date -u +%H:%M:%S)" >> /root/runner.log; bash /root/done/$n.sh > /root/done/$n.log 2>&1; echo "== $n ended $? $(date -u +%H:%M:%S)" >> /root/runner.log; done

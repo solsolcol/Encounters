@@ -1,0 +1,259 @@
+3388a3389,3390
+>     /* (v35.0: 2.4 m of it across and 3.2 m up, floor to over the ceiling, at the same 320 dots a metre. It was 80 cm by 160 laid over and over: the same ten marks stood side by side along a wall and again under the ceiling, where no hand comes, and a step ran down the metal at every edge. The marks are where hands are, each once in a
+>        wall's width; the sheen comes and goes and ends as it began) */
+3390,3395c3392,3398
+<       const [c, x] = wCanvas(256, 512), r = rng(seed);
+<       x.fillStyle = `rgb(${base},${base + 2},${base + 6})`; x.fillRect(0, 0, 256, 512);
+<       for (let i = 0; i < 900; i++) { const v = base - 30 + r() * 60; x.fillStyle = `rgba(${v},${v + 2},${v + 6},${0.12 + r() * 0.2})`; x.fillRect(r() * 256, r() * 512, 1, 20 + r() * 160); }
+<       const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.06)');
+<       x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+<       for (let i = 0; i < 10; i++) { x.fillStyle = `rgba(90,90,90,${0.04 + r() * 0.05})`; x.beginPath(); x.ellipse(r() * 256, 180 + r() * 140, 6 + r() * 8, 9 + r() * 8, r() * 3, 0, Math.PI * 2); x.fill(); }
+---
+>       const W = 768, H = 1024, [c, x] = wCanvas(W, H), r = rng(seed);
+>       x.fillStyle = `rgb(${base},${base + 2},${base + 6})`; x.fillRect(0, 0, W, H);
+>       for (let i = 0; i < 5400; i++) { const v = base - 30 + r() * 60; x.fillStyle = `rgba(${v},${v + 2},${v + 6},${0.12 + r() * 0.2})`; x.fillRect(r() * W, r() * (H + 160) - 160, 1, 20 + r() * 160); }
+>       const g = x.createLinearGradient(0, 0, W, 0); [[0, 255, 0], [0.16, 255, 0.09], [0.33, 0, 0.05], [0.47, 255, 0.03], [0.62, 255, 0.10], [0.85, 0, 0.06], [1, 255, 0]].forEach(([at, v, a]) => g.addColorStop(at, `rgba(${v},${v},${v},${a})`));
+>       x.fillStyle = g; x.fillRect(0, 0, W, H);
+>       for (let i = 0; i < 17; i++) { const px = (i + 0.15 + 0.7 * r()) / 17 * W, py = 560 + r() * 190;      // (1.45 m down to 0.86 m)
+>         for (const o of [0, -W, W]) { x.fillStyle = `rgba(90,90,90,${0.035 + ((i * 7) % 5) * 0.011})`; x.beginPath(); x.ellipse(px + o, py, 5 + (i * 5) % 9, 8 + (i * 3) % 9, i * 1.9, 0, Math.PI * 2); x.fill(); } }
+3492c3495
+<     const mSteel = M({ map: wPic(wBrushed(53007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
+---
+>     const mSteel = M({ map: wPic(wBrushed(53007), 2.4, 3.2), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
+4878c4881
+<       lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.42, z: LB.z0 - 1.05, ry: 0 }, pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
+---
+>       lift:    { at: { x: LOB.x - 0.2, z: LB.z0 - 0.95, ry: Math.PI }, desmond: { x: LOB.x + 0.35, z: LB.z0 - 1.05, ry: 0 }, pim: { x: PIM_AT, z: (COUNTER.z0 + COUNTER.z1) / 2 + 0.4, ry: Math.PI / 2 }, lily: null },
+6783c6786,6788
+<         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true });
+---
+>         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true,
+>         /* (v35.0) Meshy's Walking begins with the same picture twice: once a cycle the whole body stood dead still for a thirtieth of a second. The cycle is cut from its second picture to its last, which is its first again */
+>         loops: { Walking: [1 / 30, 32 / 30, 0] } });
+6793a6799,6813
+>     /* (v35.0) THE HOLLOWS OF HIS NOSE ARE DARK. The model's own nostrils are painted the colour of his cheeks to their very back, so near him in the lift each held a pale bead, like a stud. The points that lie in the two hollows (along two lines into each, measured on his near body's file from the tip of his nose at `k`,
+>        in the file's own units: a unit is 0.85 m) are darkened, 380 of its 196,000, and nothing else of him; a file made again with its nostrils dark (the faces' own tool darkens them) needs none of it */
+>     function noseDark(q, k) {
+>       const g = q.geometry, p = g.attributes.position, n = g.attributes.normal; if (!p || !n || g.attributes.color) return;
+>       const N = p.count, c = new Uint8Array(N * 3).fill(255), P = new THREE.Vector3(), U = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), D = new THREE.Vector3(), cl = (v) => Math.max(0, Math.min(1, v)); let did = 0;
+>       for (let i = 0; i < N; i++) { P.fromBufferAttribute(p, i); P.x -= k[0]; P.y -= k[1]; P.z -= k[2]; if (Math.abs(P.x) > 0.024 || P.y > 0.016 || P.y < -0.023 || P.z > -0.008 || P.z < -0.052) continue;
+>         const s = P.x < 0 ? -1 : 1; let w = 0; U.fromBufferAttribute(n, i).normalize(); A.set(s * 0.014, -0.012, -0.0185);
+>         for (const back of [false, true]) { if (back) B.set(s * 0.0134, -0.0092, -0.037); else B.set(s * 0.0122, 0.006, -0.04);
+>           B.sub(A); const t = cl(D.copy(P).sub(A).dot(B) / B.lengthSq()); D.copy(A).addScaledVector(B, t).sub(P); const r = D.length(), f = U.dot(D) / (r + 1e-9);
+>           w = Math.max(w, back ? cl((0.0066 - r) / 0.0018) * cl((-0.0215 - P.z) / 0.004) : Math.max(cl((0.0088 - r) / 0.003) * cl((f - 0.15) / 0.35), cl((0.006 - r) / 0.0016))); }
+>         if (w > 0.004) { did++; c[i * 3] = 255 * (1 - 0.895 * w); c[i * 3 + 1] = 255 * (1 - 0.934 * w); c[i * 3 + 2] = 255 * (1 - 0.944 * w); } }
+>       if (did < 100 || did > 2000) { console.warn('p53desmondh: his nostrils are not where they were measured (' + did + ' points): left as they are'); return; }
+>       g.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); for (const m of [].concat(q.material)) { m.vertexColors = true; m.needsUpdate = true; }
+>     }
+>     if (have('p53desmondh')) parseOnce('p53desmondh').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) noseDark(q, [-0.000244, 0.796625, 0.143437]); }); }).catch(() => {});      // (its own failure is told where the body is landed)
+8293c8313
+<       const x0 = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.ease === 'in' ? x0 * x0 : B.ease === 'lin' ? x0 : smo(x0);
+---
+>       const x0 = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.ease === 'in' ? x0 * x0 : B.ease === 'lin' ? x0 : B.ease === 'turn' ? x0 * x0 * x0 * (10 - 15 * x0 + 6 * x0 * x0) : B.ease === 'drop' ? (x0 < 0.82 ? x0 * x0 / 0.82 : 1 - (1 - x0) * (1 - x0) / 0.18) : smo(x0);
+8534a8555,8598
+>     /* A FACE STOOD WHERE A FILM STANDS IT (v35.0; docs/research/V34.0-LENS.md): the aim that puts `eyes` (a place in the world) `u` of the half-width across and `v` of the half-height up, for the lens a shot has on a phone and on a desktop ([phone, desktop] each) */
+>     const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
+>       return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
+>     /* THE CAR'S SHUT DOORS GIVE BACK WHO STANDS BEFORE THEM (v35.0, R240 to R242). The ride down was 13.6 s of a bare steel door while Desmond, beside him, was heard and never seen. The doors are brushed steel, and brushed steel is a poor mirror: what stands before it is there, drawn
+>        out sideways across the grain, a shape with no face. So once they have shut, Desmond stands in them, faint, as he talks (Master Zavier does not: he is never seen, v24.56). A true reflection: the car drawn once more from behind the doors' own plane into a small picture (three's own
+>        mirror's way: its Reflector; the café's phone does the same), read through a soft sideways blur; drawn only while this film shows the doors, given back with the chapter */
+>     const STEEL = { z: FL5.z + COR.zl + COR.wall / 2 + 0.019, k: 0, busy: false, mesh: null, cam: null, rt: null };
+>     const _stE = new THREE.Vector3(), _stF = new THREE.Vector3(), _stU = new THREE.Vector3(), _stC = new THREE.Vector4(), _stQ = new THREE.Vector4(), _stN = new THREE.Plane(), _stB = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+>     { const rt = STEEL.rt = new THREE.WebGLRenderTarget(384, 384, { type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); rt.texture.colorSpace = THREE.LinearSRGBColorSpace; madeTex.push(rt);
+>       STEEL.cam = new THREE.PerspectiveCamera(60, 1, 0.05, 14);
+>       const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: true, uniforms: { tR: { value: rt.texture }, uM: { value: new THREE.Matrix4() }, uK: { value: 0 }, uS: { value: 0.03 }, uX: { value: FL5.x } },
+>         vertexShader: 'uniform mat4 uM; varying vec4 vR; varying vec2 vP;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vR = uM * w; vP = w.xy; gl_Position = projectionMatrix * viewMatrix * w; }',
+>         fragmentShader: ['uniform sampler2D tR; uniform float uK, uS, uX; varying vec4 vR; varying vec2 vP;',
+>           'void main() {',
+>           '  vec2 u = vR.xy / vR.w; vec3 c = vec3(0.0); float n = 0.0;',
+>           '  for (int i = -7; i <= 7; i++) { float a = float(i) / 7.0, g = exp(-2.4 * a * a); c += g * textureLod(tR, u + vec2(a * uS, 0.0), 1.7).rgb; n += g; }',
+>           '  c /= n;',
+>           '#ifdef TONE_MAPPING',
+>           '  c = toneMapping(c);',
+>           '#endif',
+>           '  float x = abs(vP.x - uX), s = fract(sin(floor(vP.x * 620.0) * 12.9898) * 43758.5453);',
+>           '  gl_FragColor = vec4(c * (0.90 + 0.20 * s), uK * smoothstep(0.448, 0.430, x) * smoothstep(0.002, 0.010, x) * smoothstep(0.05, 0.5, vP.y));',
+>           '  #include <colorspace_fragment>',
+>           '}'].join('\n') });
+>       mats.push(m); const q = STEEL.mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.08), m); q.position.set(FL5.x, 1.045, STEEL.z); q.frustumCulled = false; q.visible = false; q.renderOrder = 2; world.add(q);
+>       q.onBeforeRender = (r, sc, cam) => {
+>         if (!(STEEL.k > 0) || STEEL.busy || cam === STEEL.cam || !cam.isPerspectiveCamera) return;
+>         cam.getWorldPosition(_stE); if (_stE.z <= STEEL.z + 0.05) return; STEEL.busy = true;
+>         const V = STEEL.cam, prevT = r.getRenderTarget(), ar = r.info.autoReset, su = r.shadowMap.autoUpdate, sn = r.shadowMap.needsUpdate, mwa = sc.matrixWorldAutoUpdate, two = 2 * STEEL.z, D = cast.desmond && cast.desmond.group && cast.desmond.group.userData.__sc;
+>         cam.getWorldDirection(_stF); _stU.set(0, 1, 0).transformDirection(cam.matrixWorld);
+>         V.position.set(_stE.x, _stE.y, two - _stE.z); V.up.set(_stU.x, _stU.y, -_stU.z); V.lookAt(_stE.x + _stF.x, _stE.y + _stF.y, two - _stE.z - _stF.z); V.projectionMatrix.copy(cam.projectionMatrix); V.updateMatrixWorld(true);
+>         m.uniforms.uM.value.copy(_stB).multiply(V.projectionMatrix).multiply(V.matrixWorldInverse); m.uniforms.uK.value = STEEL.k; m.uniforms.uS.value = 0.055 / (3.9 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect);
+>         /* (nothing behind the doors is in it: the near plane laid along the doors, as three's Reflector lays it) */
+>         _stN.normal.set(0, 0, 1); _stN.constant = -(STEEL.z + 0.03); _stN.applyMatrix4(V.matrixWorldInverse); _stC.set(_stN.normal.x, _stN.normal.y, _stN.normal.z, _stN.constant);
+>         const e = V.projectionMatrix.elements; _stQ.set((Math.sign(_stC.x) + e[8]) / e[0], (Math.sign(_stC.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); _stC.multiplyScalar(2 / _stC.dot(_stQ)); e[2] = _stC.x; e[6] = _stC.y; e[10] = _stC.z + 1; e[14] = _stC.w;
+>         try {
+>           if (D && D.out && D.meshes && D.masks) D.meshes.forEach((w, i) => { w.layers.mask = D.masks[i]; });      // (he stands beside the lens, out of its picture, where the engine draws nobody: he is in this one)
+>           q.visible = false; r.info.autoReset = false; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false; sc.matrixWorldAutoUpdate = false;
+>           r.setRenderTarget(STEEL.rt); r.clear(); r.render(sc, V);
+>         } catch (x) { console.warn('e5c3: the car\'s doors', x); }
+>         finally { r.setRenderTarget(prevT); q.visible = true; r.info.autoReset = ar; r.shadowMap.autoUpdate = su; r.shadowMap.needsUpdate = sn; sc.matrixWorldAutoUpdate = mwa; if (D && D.out && D.meshes) D.meshes.forEach((w) => { w.layers.mask = 0; }); STEEL.busy = false; }
+>       }; }
+>     function steelAt(k) { STEEL.k = k; if (STEEL.mesh) STEEL.mesh.visible = k > 0.002; }
+> 
+8535a8600,8603
+>       /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
+>          has turned back to the doors and the number falls, floor by floor, over the two of them) */
+>       const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
+>       const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
+8541,8543c8609,8616
+<         keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] - 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
+<         keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
+<         keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { fp: 64, fd: 50, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
+---
+>         keyAt(1.2, 'car5', [FP.car5.eye[0] + 0.01, FP.car5.eye[1], FP.car5.eye[2] + 0.01], [FP.car5.at[0] - 0.34, 1.51, FP.car5.at[2]], { fp: 66, fd: 56 }),
+>         keyAt(FACE - 0.01, 'car5', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2] + 0.03], [FL5.x - 0.117, 1.818, DZ - 0.03], { fp: 65, fd: 55, atP: [FL5.x + 0.047, 1.79, DZ - 0.01] }),
+>         /* (R17: from the chest up, no hand) */
+>         keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [46, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 46, fd: 36 }),
+>         keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [44, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 44, fd: 34 }),
+>         /* (from behind his shoulder: the number counting down over the doors, his shape in them; a phone's narrow frame holds the number and the shape) */
+>         keyAt(T.down, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
+>         keyAt(T.lobby - 0.01, 'carDown', [EC[0] + 0.03, EC[1], EC[2] - 0.05], [FL5.x + 0.19, 1.80, DZ + 0.392], { fp: 65, fd: 55, atP: [FL5.x - 0.03, 1.77, DZ + 0.304] }),
+8548c8621,8623
+<         if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.42, FL5.z + CAR.z0 + 0.65, Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
+---
+>         if (t >= FACE && t < T.down) { talkF(cast.desmond, DB.x, DB.z, RB, t, T, ['ds53l1'], { talk: null }); hideF(cast.pim); WORLD.liftDoors(5, 0); }
+>         /* (v35.0: 7 cm nearer the car's middle, where he stands in it on the ride up: his elbow was 6 cm through its wall as he breathed; until his face is shown, beside the lens and clear of its picture) */
+>         else if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.35, FL5.z + CAR.z0 + (t < FACE ? 0.87 : 0.65), Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
+8552c8627
+<         hideF(cast.lily);
+---
+>         hideF(cast.lily); steelAt(t < T.lobby ? 0.46 * smo(c01((t - 1.15) / 0.9)) : 0);
+8556c8631
+<       });
+---
+>       }, null, () => steelAt(0));
+8853,8854c8928,8929
+<       const DS = { x: X - 3.12, z: Z - 4.32 };
+<       const R = R214, D214 = { x: R.x + 4.22, z: R.z - 4.6 }, E214 = [R.x + 5.35, EYE, R.z - 2.95];
+---
+>       const DS = { x: X - 3.0, z: Z - 4.32 }, ZD = [ZA[0] + 0.12, ZA[1], ZA[2]];      // (v35.0: he stands 12 cm further from the counter, his elbow was 5 cm inside it, and the eyes that see him with him: the same picture; here and in D)
+>       const R = R214, D214 = { x: R.x + 4.25, z: R.z - 4.55 }, E214 = [R.x + 5.35, EYE, R.z - 2.95];
+8856c8931
+<       const PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSry = faceTo(DS.x, DS.z, ZA[0], ZA[2]), D214ry = faceTo(D214.x, D214.z, E214[0], E214[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
+---
+>       const PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSry = faceTo(DS.x, DS.z, ZD[0], ZD[2]), D214ry = faceTo(D214.x, D214.z, E214[0], E214[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
+8862c8937
+<         keyAt(T.ds53A1, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+---
+>         keyAt(T.ds53A1, 'desmond', ZD, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+8881c8956
+<           talkF(cast.desmond, DS.x, DS.z, t < T.ds53A1 ? -Math.PI / 2 : faceTo(DS.x, DS.z, ZA[0], ZA[2]), t, T, ['ds53A1'], { talk: null });
+---
+>           talkF(cast.desmond, DS.x, DS.z, t < T.ds53A1 ? -Math.PI / 2 : faceTo(DS.x, DS.z, ZD[0], ZD[2]), t, T, ['ds53A1'], { talk: null });
+8951c9026,9028
+<         keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], headAt('lily', LYd.x, LYd.z, -0.02), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
+---
+>         /* (v35.0: a desktop's wide frame took in Desmond beside her without his head: it holds the two of them now, both whole; a phone's holds her alone, as it was) */
+>         keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], [X + 1.222, 1.339, Z + 4.337], { cut: true, fp: 36, fd: 36, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15), headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]))],
+>           atP: headAt('lily', LYd.x, LYd.z, -0.02), holdP: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
+8997a9075,9093
+>     /* (v35.0, docs/V35.0-MOTION-FIRST.md) the bob had an edge at the bottom of every step: the lens fell at 0.15 m a second and rose at 0.15 in the next picture, a knock at each footfall down the whole corridor. A head on a walking body goes
+>        round the bottom of its step: the same height, the same pace, the edge rounded */
+>     const BOB0 = 0.3, bobOf = (s) => (Math.hypot(s, BOB0) - BOB0) / (Math.hypot(1, BOB0) - BOB0);
+>     /* A HEAD TURNED (v35.0): a key that is reached by turning, by its angle, from rest to rest. Between two aims the lens went along the line that joins them: where that line passes close to his eye (a sound behind him) the whole turn went by in two pictures,
+>        700 degrees a second and more. `yaw` and `pitch` are worked out from the same eye and the same aim: it ends looking exactly where it did */
+>     const turnTo = (t, name, eye, at, o = {}) => { const [yw, pt] = f1KeyYP({ eye, at }); return Object.assign({ t, name, eye, yaw: yw, pitch: pt, fp: 62, fd: 52, cut: false, ease: 'turn' }, o); };
+>     /* A BODY THROWN (v35.0). Each throw was two straight legs, begun at full speed or from rest: the lens left at five metres a second inside one picture, stopped dead half way through the doorway and set off again. A person struck has the blow on him for a tenth of
+>        a second, then flies as fast as it sent him until the wall stops him: one movement, along a way that bends (`via`) round whatever stands there. `P` where his eyes leave from, `via`, where they land; `at0`, `at1` what they are on as he is struck and as he lands;
+>        `f` [phone, desktop] the lens as he is struck, as wide as it is thrown, as he lands. A key every sixtieth of a second, up to the landing's own (written after it, with ease 'lin') */
+>     function flung(name, t0, t1, P0, via, P1, at0, at1, f) {
+>       const d = t1 - t0, push = 0.1, V = 1 / (d - push / 2), n = Math.ceil(d * 60), K = [], L = [0], N = 48;
+>       const on = (u) => [0, 1, 2].map(k => (1 - u) * (1 - u) * P0[k] + 2 * u * (1 - u) * via[k] + u * u * P1[k]);
+>       for (let i = 1, p = on(0); i <= N; i++) { const q = on(i / N); L.push(L[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])); p = q; }
+>       const along = (w) => { const s = w * L[N]; let i = 1; while (i < N && L[i] < s) i++; return on((i - 1 + (s - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1])) / N); };      // (even going along the bent way)
+>       const [y0, p0] = f1KeyYP({ eye: P0, at: at0 }), [y1, p1] = f1KeyYP({ eye: P1, at: at1 }), dy = angTo(y0, y1), wide = (g, s) => lp(g[0], g[2], smo(s)) + (g[1] - (g[0] + g[2]) / 2) * Math.sin(Math.PI * s) * Math.sin(Math.PI * s);
+>       for (let i = 1; i < n; i++) { const s = d * i / n, w = s < push ? 0.5 * V * s * s / push : V * (s - push / 2), k = smo(s / d);
+>         K.push({ t: t0 + s, name, eye: along(w), yaw: y0 + dy * k, pitch: lp(p0, p1, k), fp: wide(f.map(q => q[0]), s / d), fd: wide(f.map(q => q[1]), s / d), cut: false, ease: 'lin' }); }
+>       return K;
+>     }
+9003c9099
+<         o.y += e * 0.024 * (Math.abs(Math.sin(ph)) - 0.637);
+---
+>         o.y += e * 0.024 * (bobOf(Math.sin(ph)) - 0.571);
+9045c9141
+<       const CARe = [CAR.x, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };
+---
+>       const CARe = [CAR.x - 0.07, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };      // (v35.0: his eyes go the 7 cm with Desmond, who is out of the car's wall: the same picture of him; here and in D)
+9064c9160,9161
+<       const FROM = [FL5.x + 5.4, 1.4, D.z + 1.0], TUBE = [FL5.x + 0.3, 2.45, D.z + 2.0];
+---
+>       const FROM = [FL5.x + 5.4, 1.4, D.z + 1.0], TUBE = [FL5.x + 0.3, 2.45, D.z + 2.0], NM2 = [NM[0] + 0.02, NM[1], NM[2] - 0.06];
+>       const farOn = (e, a, m) => { const k = m / Math.hypot(a[0] - e[0], a[1] - e[1], a[2] - e[2]); return [0, 1, 2].map(i => e[i] + (a[i] - e[i]) * k); };
+9082,9083c9179,9181
+<         keyAt(T.near + 1.2, 'walk5', NM, TUBE, { fp: 60, fd: 50, flow: true, stop: true }),
+<         keyAt(T.near + 2.1, 'walk5', [NM[0] + 0.02, NM[1], NM[2] - 0.06], [TUBE[0] + 0.1, 2.2, TUBE[2] - 1.0], { fp: 60, fd: 50, flow: true, stop: true }),
+---
+>         /* (v35.0: the same two looks, each aimed further along its own line: aimed at the tube itself, a metre and a half from him, his eyes went up in the last moment of the step) */
+>         keyAt(T.near + 1.2, 'walk5', NM, farOn(NM, TUBE, 8), { fp: 60, fd: 50, flow: true, stop: true }),
+>         keyAt(T.near + 2.1, 'walk5', NM2, farOn(NM2, [TUBE[0] + 0.1, 2.2, TUBE[2] - 1.0], 7), { fp: 60, fd: 50, flow: true, stop: true }),
+9097,9098c9195,9197
+<         keyAt(T.hit + 0.22, 'thrownC', MIDC, [D.x + 2.4, 1.35, D.z + 0.45], { fp: 76, fd: 64, ease: 'lin' }),
+<         keyAt(T.wall, 'thrownC', WALLC, [D.x + 1.2, 1.1, D.z], { fp: 62, fd: 52, ease: 'out' }),
+---
+>         /* (v35.0: one movement, the blow, the flight, the wall: `flung`; MIDC is the doorway it goes through) */
+>         ...flung('thrownC', T.hit - 0.02, T.wall, [IN3[0] - 0.08, IN3[1], IN3[2]], MIDC, WALLC, FROM, [D.x + 1.2, 1.1, D.z], [[58, 48], [76, 64], [62, 52]]),
+>         keyAt(T.wall, 'thrownC', WALLC, [D.x + 1.2, 1.1, D.z], { fp: 62, fd: 52, ease: 'lin' }),
+9100c9199
+<         keyAt(T.sit, 'floorC', SITC, [D.x + 0.5, 0.25, D.z + 0.15], { fp: 62, fd: 52, ease: 'in' }),
+---
+>         keyAt(T.sit, 'floorC', SITC, [D.x + 0.5, 0.25, D.z + 0.15], { fp: 62, fd: 52, ease: 'drop' }),
+9107c9206,9207
+<         keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], LIFTAT, { fp: 52, fd: 44, flow: true })
+---
+>         /* (v35.0: his eyes go up with the number as it climbs: level to the end, a desktop's top bar cut the 5 the whole ending goes to, a phone's its top: Chad's R10 of the car's own, "the floor number display is clipped") */
+>         keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], [LIFTAT[0] + 0.12, 1.86, LIFTAT[2]], { fp: 52, fd: 44, flow: true })
+9196,9197c9296,9297
+<       const CARe = [CAR.x, EYE, CAR.z], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
+<       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.12, z: Z - 4.32 };
+---
+>       const CARe = [CAR.x - 0.07, EYE, CAR.z], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
+>       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.0, z: Z - 4.32 }, ZD = [ZA[0] + 0.12, ZA[1], ZA[2]];
+9226c9326
+<       const DSry = faceTo(DS.x, DS.z, ZA[0], ZA[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
+---
+>       const DSry = faceTo(DS.x, DS.z, ZD[0], ZD[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
+9248,9249c9348,9350
+<         keyAt(T.lit + 0.6, 'look508', [S3[0] + 0.03, S3[1], S3[2]], [BAG.x, 0.45, BAG.z], { fp: 58, fd: 48, flow: true }),
+<         keyAt(T.zv53D2 - 0.2, 'look508', [S3[0] + 0.06, S3[1], S3[2] - 0.02], WIN, { fp: 60, fd: 50, flow: true }),
+---
+>         /* (v35.0: a head's turn takes its time: to the bag a little slower, and up to the window where it comes to rest; back from the set a little slower; to the set and back to the window by the angle, no faster than a frightened man's neck goes) */
+>         keyAt(T.lit + 0.72, 'look508', [S3[0] + 0.03, S3[1], S3[2]], [BAG.x, 0.62, BAG.z], { fp: 58, fd: 48, flow: true }),
+>         keyAt(T.zv53D2 - 0.03, 'look508', [S3[0] + 0.06, S3[1], S3[2] - 0.02], WIN, { fp: 60, fd: 50, flow: true, stop: true }),
+9252c9353,9354
+<         keyAt(T.tv + 0.42, 'look508', S4, TV, { fp: 56, fd: 46, flow: true, stop: true }),
+---
+>         turnTo(T.tv + 0.52, 'look508', S4, TV, { fp: 56, fd: 46 }),
+>         keyAt(T.tv + 0.52, 'look508', S4, TV, { fp: 56, fd: 46, flow: true, stop: true }),
+9256,9257c9358,9359
+<         keyAt(T.zv53D9 - 0.1, 'look508', S5, MID, { fp: 58, fd: 48, flow: true }),
+<         keyAt(T.zv53D9 + 0.55, 'look508', [S5[0] + 0.08, S5[1] + 0.01, S5[2]], MID, { fp: 56, fd: 46, flow: true }),
+---
+>         keyAt(T.zv53D9 + 0.15, 'look508', S5, MID, { fp: 58, fd: 48, flow: true }),
+>         keyAt(T.zv53D9 + 0.8, 'look508', [S5[0] + 0.08, S5[1] + 0.01, S5[2]], MID, { fp: 56, fd: 46, flow: true }),
+9263c9365
+<         keyAt(T.strike - 0.02, 'look508', [S5[0] + 0.05, S5[1], S5[2]], FROM, { fp: 60, fd: 50, flow: true }),
+---
+>         turnTo(T.strike + 0.16, 'look508', [S5[0] + 0.05, S5[1], S5[2]], FROM, { fp: 60, fd: 50 }),
+9266,9267c9368,9370
+<         keyAt(T.thrown + 0.22, 'thrown', MIDW, [WIN[0], 1.6, WIN[2] - 0.2], { fp: 82, fd: 70, ease: 'lin' }),
+<         keyAt(T.wall, 'thrown', WALL, [FL5.x + 4.5, 1.7, DZ + 0.3], { fp: 64, fd: 54 }),
+---
+>         /* (v35.0: one movement, the blow, the flight round through the doorway, the wall: `flung`) */
+>         ...flung('thrown', T.thrown, T.wall, [S5[0] + 0.1, S5[1], S5[2] - 0.03], MIDW, WALL, FROM, [FL5.x + 4.5, 1.7, DZ + 0.3], [[58, 48], [82, 70], [64, 54]]),
+>         keyAt(T.wall, 'thrown', WALL, [FL5.x + 4.5, 1.7, DZ + 0.3], { fp: 64, fd: 54, ease: 'lin', flow: true, stop: true }),
+9269,9270c9372,9374
+<         keyAt(T.wall + 0.55, 'slide', [WALL[0] + 0.02, 0.95, WALL[2] + 0.02], [FL5.x + 3.2, 0.95, DZ + 0.25], { fp: 63, fd: 53, ease: 'in' }),
+<         keyAt(T.floor, 'slide', SLUMP, [FL5.x + 2.2, 0.3, DZ + 0.1], { fp: 63, fd: 53, ease: 'in' }),
+---
+>         /* (v35.0: one slide: it stopped dead half way down and began again) */
+>         keyAt(T.wall + 0.55, 'slide', [WALL[0] + 0.02, 0.95, WALL[2] + 0.02], [FL5.x + 3.2, 0.95, DZ + 0.25], { fp: 63, fd: 53, flow: true }),
+>         keyAt(T.floor, 'slide', SLUMP, [FL5.x + 2.2, 0.3, DZ + 0.1], { fp: 63, fd: 53, flow: true }),
+9274c9378
+<         keyAt(T.lobby, 'desmond', ZA, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+---
+>         keyAt(T.lobby, 'desmond', ZD, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),

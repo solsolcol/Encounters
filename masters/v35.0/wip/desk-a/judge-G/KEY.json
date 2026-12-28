@@ -1,0 +1,38 @@
+{
+ "01-desktop.jpg": {
+  "moment": "endA:123.9-125.1",
+  "new": "Y",
+  "what": "the same on a desktop",
+  "screen": "desktop"
+ },
+ "02-phone.jpg": {
+  "moment": "endD:51.0-55.4",
+  "new": "Y",
+  "what": "ending D's first strange words",
+  "screen": "phone"
+ },
+ "03-phone.jpg": {
+  "moment": "endA:47.4-56.0",
+  "new": "Y",
+  "what": "the first strange words: old his body in the room then his image small and dark; new his image near, speaking, then he small in the room",
+  "screen": "phone"
+ },
+ "04-desktop.jpg": {
+  "moment": "endA:48.7-56.0",
+  "new": "X",
+  "what": "the same on a desktop",
+  "screen": "desktop"
+ },
+ "05-phone.jpg": {
+  "moment": "endA:67.2-70.9",
+  "new": "Y",
+  "what": "the third answer: his image nearer and lighter",
+  "screen": "phone"
+ },
+ "06-phone.jpg": {
+  "moment": "endA:123.4-125.0",
+  "new": "Y",
+  "what": "it is over: the last of him before the glass, nearer, no toes cut",
+  "screen": "phone"
+ }
+}

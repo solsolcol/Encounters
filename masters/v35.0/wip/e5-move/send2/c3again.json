@@ -1,0 +1,7 @@
+{"old": "/workspace/base", "new": "/root/e5-move/new3f", "seed": 21, "pairs": [
+["D whisper", "e5c3", "endD", "phone", "strip", 31.4, 0.0667, 6, 2], ["C lobby lift", "e5c3", "endC", "phone", "still", 1.5, 1, 1, 1],
+["D bag", "e5c3", "endD", "phone", "strip", 22.5, 0.1334, 6, 2], ["D bag", "e5c3", "endD", "desk", "strip", 22.5, 0.1334, 4, 3],
+["D whisper", "e5c3", "endD", "desk", "strip", 31.4, 0.0667, 4, 3], ["C lobby lift", "e5c3", "endC", "desk", "still", 1.5, 1, 1, 1],
+["D turned back", "e5c3", "endD", "phone", "strip", 32.3, 0.0667, 6, 2], ["D turned back", "e5c3", "endD", "desk", "strip", 32.3, 0.0667, 4, 3],
+["D lobby lift", "e5c3", "endD", "phone", "still", 1.5, 1, 1, 1]
+]}

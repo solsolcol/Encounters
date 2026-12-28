@@ -1,0 +1,66 @@
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index e1ff4a41..4c11472f 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -2030,7 +2030,7 @@
+         rot.extractRotation(camera.matrixWorld); look.set(0, 0, -1).applyMatrix4(rot).add(eye);
+         tgt.subVectors(at, look).reflect(nrm).negate().add(at);
+         cam.position.copy(view); cam.up.set(0, 1, 0).applyMatrix4(rot).reflect(nrm); cam.lookAt(tgt);
+-        cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);
++        cam.fov = camera.fov; cam.aspect = camera.aspect; cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);      // (25 Dec 2026, H-SPEED: how wide it sees was never said, and stood at the library's 50 degrees and a square: how fine a thing is drawn in the glass (cutTick) was worked out by that, whatever the lens)
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); tm.multiply(cam.projectionMatrix); tm.multiply(cam.matrixWorldInverse); tm.multiply(glass.matrixWorld);
+         pl.setFromNormalAndCoplanarPoint(nrm, at); pl.applyMatrix4(cam.matrixWorldInverse);
+         clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant);
+@@ -3780,7 +3780,7 @@
+       mats.push(mat); const m = new THREE.Mesh(g, mat); m.name = "the wet road's mirror"; m.position.set(LOB.x, GY_ROAD + 0.009, (ST.road[0] + ST.road[1]) / 2); m.renderOrder = 2; m.visible = false; m.frustumCulled = false; gL.add(m); RMIR.mesh = m;
+       const draw = (renderer, sc, camera) => { if (MIR.busy || !camera.isPerspectiveCamera) return; renderer.getDrawingBufferSize(RMIR.sz); const w = Math.max(64, Math.round(RMIR.sz.x * 0.5)), h = Math.max(64, Math.round(RMIR.sz.y * 0.5)); if (RMIR.rt.width !== w || RMIR.rt.height !== h) RMIR.rt.setSize(w, h);
+         at.set(0, GY_ROAD, 0); eye.setFromMatrixPosition(camera.matrixWorld); if (eye.y <= GY_ROAD + 0.02) return; rot.extractRotation(camera.matrixWorld); lookP.set(0, 0, -1).applyMatrix4(rot).add(eye); up.set(0, 1, 0).applyMatrix4(rot).reflect(N);
+-        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
++        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.fov = camera.fov; cam.aspect = camera.aspect; cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+         const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+diff --git a/masters/v33.0/parts/b_worldx_life.js b/masters/v33.0/parts/b_worldx_life.js
+index fb97167b..8146a2a7 100644
+--- a/masters/v33.0/parts/b_worldx_life.js
++++ b/masters/v33.0/parts/b_worldx_life.js
+@@ -109,7 +109,7 @@
+     function lifeInPic(E, f, fov, aspect) { const h = Math.hypot(f.x, f.z) || 1, ux = f.x / h, uz = f.z / h, p = Math.abs(f.y), k = Math.tan((fov || 50) * Math.PI / 360) * (aspect || 1) * 1.08, up = p * (Math.abs(E.y) + 1.5);
+       return (dx, dz) => { const fw = dx * ux + dz * uz; return p > 0.35 ? fw > -3 - Math.hypot(dx, dz) * 0.2 : fw > -1.5 && Math.abs(dz * ux - dx * uz) - 1.5 < (Math.max(0, fw) + up) * k; }; }
+     function pplShow(cam) {
+-      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = PPL55.shade; let n = 0;
++      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = MIR.busy ? null : PPL55.shade; let n = 0;      // (25 Dec 2026, H-SPEED: the dark under them is laid for the picture's own eye alone. The card is handed a crowd's places as a drawing begins; from build 219 the wet road's picture is made inside the frame's, after that, and it laid the places of whoever ITS eye saw: for the first eight seconds of the opening one had none under their feet, and one lay where nobody stood. From under the road it is never seen)
+       const inPic = lifeInPic(E, f, cam.fov, cam.aspect);
+       for (const X of PPL55.list) {
+         if (!X.on) { if (X.g.visible) X.g.visible = false; continue; }
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index a70ce126..2eb2da92 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -5320,7 +5320,7 @@
+         rot.extractRotation(camera.matrixWorld); look.set(0, 0, -1).applyMatrix4(rot).add(eye);
+         tgt.subVectors(at, look).reflect(nrm).negate().add(at);
+         cam.position.copy(view); cam.up.set(0, 1, 0).applyMatrix4(rot).reflect(nrm); cam.lookAt(tgt);
+-        cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);
++        cam.fov = camera.fov; cam.aspect = camera.aspect; cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);      // (25 Dec 2026, H-SPEED: how wide it sees was never said, and stood at the library's 50 degrees and a square: how fine a thing is drawn in the glass (cutTick) was worked out by that, whatever the lens)
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); tm.multiply(cam.projectionMatrix); tm.multiply(cam.matrixWorldInverse); tm.multiply(glass.matrixWorld);
+         pl.setFromNormalAndCoplanarPoint(nrm, at); pl.applyMatrix4(cam.matrixWorldInverse);
+         clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant);
+@@ -7070,7 +7070,7 @@
+       mats.push(mat); const m = new THREE.Mesh(g, mat); m.name = "the wet road's mirror"; m.position.set(LOB.x, GY_ROAD + 0.009, (ST.road[0] + ST.road[1]) / 2); m.renderOrder = 2; m.visible = false; m.frustumCulled = false; gL.add(m); RMIR.mesh = m;
+       const draw = (renderer, sc, camera) => { if (MIR.busy || !camera.isPerspectiveCamera) return; renderer.getDrawingBufferSize(RMIR.sz); const w = Math.max(64, Math.round(RMIR.sz.x * 0.5)), h = Math.max(64, Math.round(RMIR.sz.y * 0.5)); if (RMIR.rt.width !== w || RMIR.rt.height !== h) RMIR.rt.setSize(w, h);
+         at.set(0, GY_ROAD, 0); eye.setFromMatrixPosition(camera.matrixWorld); if (eye.y <= GY_ROAD + 0.02) return; rot.extractRotation(camera.matrixWorld); lookP.set(0, 0, -1).applyMatrix4(rot).add(eye); up.set(0, 1, 0).applyMatrix4(rot).reflect(N);
+-        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
++        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.fov = camera.fov; cam.aspect = camera.aspect; cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+         const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+@@ -8666,7 +8666,7 @@
+     function lifeInPic(E, f, fov, aspect) { const h = Math.hypot(f.x, f.z) || 1, ux = f.x / h, uz = f.z / h, p = Math.abs(f.y), k = Math.tan((fov || 50) * Math.PI / 360) * (aspect || 1) * 1.08, up = p * (Math.abs(E.y) + 1.5);
+       return (dx, dz) => { const fw = dx * ux + dz * uz; return p > 0.35 ? fw > -3 - Math.hypot(dx, dz) * 0.2 : fw > -1.5 && Math.abs(dz * ux - dx * uz) - 1.5 < (Math.max(0, fw) + up) * k; }; }
+     function pplShow(cam) {
+-      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = PPL55.shade; let n = 0;
++      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = MIR.busy ? null : PPL55.shade; let n = 0;      // (25 Dec 2026, H-SPEED: the dark under them is laid for the picture's own eye alone. The card is handed a crowd's places as a drawing begins; from build 219 the wet road's picture is made inside the frame's, after that, and it laid the places of whoever ITS eye saw: for the first eight seconds of the opening one had none under their feet, and one lay where nobody stood. From under the road it is never seen)
+       const inPic = lifeInPic(E, f, cam.fov, cam.aspect);
+       for (const X of PPL55.list) {
+         if (!X.on) { if (X.g.visible) X.g.visible = false; continue; }

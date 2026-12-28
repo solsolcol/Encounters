@@ -1,0 +1,410 @@
+{
+ "chapter": "e2c3",
+ "asset": "e2c3.6225f418d9.js",
+ "sha1": "d28131f3004d5ad4077670807bbbf20d3dfe3ecf",
+ "at": "2026-12-25T02:07:22.963Z",
+ "films": {
+  "intro": {
+   "secs": 48.8,
+   "frames": 1399,
+   "cuts": [],
+   "read": {
+    "fbosling": 485,
+    "fbosling 2": 576,
+    "fbosling 3": 572,
+    "fbosling 4": 506,
+    "fbosling 5": 525,
+    "fbosling 7": 733,
+    "fbosling 8": 733,
+    "fbosling 9": 254,
+    "fbosling 10": 733,
+    "fbosling 11": 733,
+    "fbosling 12": 733,
+    "fbosling 13": 254,
+    "fbosling 14": 504,
+    "fbosling 15": 504,
+    "fbosling 16": 504,
+    "fbosling 17": 504,
+    "fbosling 18": 504
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 46.4,
+     "t1": 48.4,
+     "n": 11,
+     "worst": 2.1,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 38.5,
+     "t1": 41.5,
+     "n": 16,
+     "worst": 2.08,
+     "note": "m/s over the ground and no step in it",
+     "seen": 16,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "his own eyes",
+     "t0": 38.5,
+     "t1": 41.1,
+     "n": 14,
+     "worst": 2.08,
+     "note": "m/s, faster than he walks",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 15",
+     "t0": 26.2,
+     "t1": 26.2,
+     "n": 1,
+     "worst": 17.09,
+     "note": "head",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 16",
+     "t0": 32.37,
+     "t1": 32.37,
+     "n": 1,
+     "worst": 14.54,
+     "note": "hips",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 17",
+     "t0": 33.7,
+     "t1": 33.7,
+     "n": 1,
+     "worst": 15.3,
+     "note": "hips",
+     "seen": 1,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endA": {
+   "secs": 12.2,
+   "frames": 351,
+   "cuts": [],
+   "read": {
+    "fbosling": 323,
+    "fbosling 2": 18,
+    "fbosling 4": 328,
+    "fbosling 5": 317,
+    "fbosling 6": 40
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.3,
+     "t1": 1.37,
+     "n": 33,
+     "worst": 34.78,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 33,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1.37,
+     "t1": 11.57,
+     "n": 52,
+     "worst": 10.33,
+     "note": "seconds without a breath",
+     "seen": 52,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 6",
+     "t0": 0.67,
+     "t1": 1.9,
+     "n": 12,
+     "worst": 70.77,
+     "note": "head",
+     "seen": 9,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 6",
+     "t0": 0.67,
+     "t1": 1.7,
+     "n": 8,
+     "worst": 33.84,
+     "note": "hips",
+     "seen": 5,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "fbosling 6",
+     "t0": 1.6,
+     "t1": 2.23,
+     "n": 20,
+     "worst": 3.29,
+     "note": "m/s, faster than their own walk",
+     "seen": 20,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endB": {
+   "secs": 12,
+   "frames": 345,
+   "cuts": [],
+   "read": {},
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 3.47,
+     "t1": 3.53,
+     "n": 3,
+     "worst": 11.49,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.13,
+     "t1": 4.2,
+     "n": 3,
+     "worst": 11.49,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 4.2,
+     "t1": 11.4,
+     "n": 37,
+     "worst": 7.3,
+     "note": "seconds without a breath",
+     "seen": 37,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 21.4,
+   "frames": 627,
+   "cuts": [],
+   "read": {
+    "fbosling 2": 609,
+    "fbosling 4": 511
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 0.1,
+     "t1": 1.2,
+     "n": 34,
+     "worst": 14.7,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 34,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 1.2,
+     "t1": 15,
+     "n": 70,
+     "worst": 13.8,
+     "note": "seconds without a breath",
+     "seen": 70,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "slide",
+     "who": "his own eyes",
+     "t0": 18.23,
+     "t1": 18.63,
+     "n": 3,
+     "worst": 0.76,
+     "note": "m/s over the ground and no step in it",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 18.93,
+     "t1": 18.97,
+     "n": 2,
+     "worst": 41.45,
+     "note": "head",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 18.93,
+     "t1": 18.97,
+     "n": 2,
+     "worst": 24.3,
+     "note": "hips",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 5.03,
+     "t1": 5.03,
+     "n": 1,
+     "worst": 51.91,
+     "note": "handL",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 2",
+     "t0": 18.93,
+     "t1": 18.97,
+     "n": 2,
+     "worst": 177.33,
+     "note": "handL",
+     "seen": 2,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 12.5,
+   "frames": 360,
+   "cuts": [],
+   "read": {
+    "fbosling": 166,
+    "fbosling 2": 20,
+    "fbosling 4": 172,
+    "fbosling 5": 159,
+    "fbosling 6": 34
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 5.67,
+     "t1": 7,
+     "n": 41,
+     "worst": 21.34,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 41,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 0.8,
+     "t1": 5.6,
+     "n": 25,
+     "worst": 4.8,
+     "note": "seconds without a breath",
+     "seen": 25,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 7,
+     "t1": 12,
+     "n": 26,
+     "worst": 5,
+     "note": "seconds without a breath",
+     "seen": 26,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 6",
+     "t0": 6,
+     "t1": 7.27,
+     "n": 13,
+     "worst": 70.77,
+     "note": "head",
+     "seen": 7,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "fbosling 6",
+     "t0": 6.03,
+     "t1": 7.07,
+     "n": 8,
+     "worst": 33.84,
+     "note": "hips",
+     "seen": 4,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "fbosling 6",
+     "t0": 6.93,
+     "t1": 7.57,
+     "n": 20,
+     "worst": 3.29,
+     "note": "m/s, faster than their own walk",
+     "seen": 20,
+     "take": "Idle_3"
+    }
+   ]
+  }
+ },
+ "new": 27,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

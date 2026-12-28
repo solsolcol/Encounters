@@ -1,0 +1,127 @@
+{
+ "chapter": "e5c1",
+ "asset": "e5c1.10467ae834.js",
+ "sha1": "93ba8e4aa081dc6c7aa4a85aced69bbdcc6d5591",
+ "at": "2026-12-25T00:36:58.010Z",
+ "films": {
+  "open": {
+   "secs": 62.7,
+   "frames": 1881,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "phoStand",
+     "t0": 33.6,
+     "t1": 42.3,
+     "n": 88,
+     "worst": 149,
+     "note": "points of the body inside the solid at x -4.2, z -1.7",
+     "seen": 88,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "known",
+     "kind": "wall",
+     "who": "grace",
+     "t0": 57.8,
+     "t1": 58.5,
+     "n": 8,
+     "worst": 17,
+     "note": "cm into the solid at x 0.5, z -0.3",
+     "seen": 0,
+     "take": "rise"
+    },
+    {
+     "state": "known",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.2,
+     "t1": 58.2,
+     "n": 1,
+     "worst": 0.37,
+     "note": "metres gone in a second, the feet 0.07 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    },
+    {
+     "state": "known",
+     "kind": "glide",
+     "who": "grace",
+     "t0": 58.4,
+     "t1": 58.6,
+     "n": 2,
+     "worst": 0.36,
+     "note": "metres gone in a second, the feet 0.04 m apart at most",
+     "seen": 0,
+     "take": "gsofa"
+    }
+   ]
+  },
+  "keepsake": {
+   "secs": 17.6,
+   "frames": 529,
+   "faults": []
+  },
+  "cord": {
+   "secs": 52.4,
+   "frames": 1571,
+   "faults": []
+  },
+  "home": {
+   "secs": 58.4,
+   "frames": 1752,
+   "faults": []
+  },
+  "endA": {
+   "secs": 148.4,
+   "frames": 4451,
+   "faults": []
+  },
+  "endB": {
+   "secs": 169,
+   "frames": 5071,
+   "faults": []
+  },
+  "endC": {
+   "secs": 164.1,
+   "frames": 4923,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 3.97,
+     "t1": 4,
+     "n": 2,
+     "worst": 11.9,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 9.37,
+     "t1": 9.4,
+     "n": 2,
+     "worst": 10.17,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 161.3,
+   "frames": 4839,
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 7,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

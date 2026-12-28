@@ -1,0 +1,7 @@
+#!/bin/bash
+# mk4.sh <name> <full sha> [set folders...] : a fresh tree of that commit, the sets laid on it in their order, assembled and built as the project itself builds
+source /root/enc/tools/gpu/env.sh; N=$1; C=$2; shift 2; D=/root/h-speed/$N; rm -rf $D; mkdir -p $D; cp -al /root/enc $D/enc; cd $D/enc || exit 3; rm -rf dist .git/index.lock bundle.js hellnote.html wrapped.html
+git fetch -q --depth 1 origin $C && git checkout -q -f $C; echo "$N tree: $(git log -1 --format='%h %s' | cut -c1-90)"; rm -rf node_modules/three node_modules/.cache; cp -r /root/enc/node_modules/three node_modules/three
+for f in tools/patchthree.mjs tools/cutlists.mjs build.py src/main.js masters/v33.0/props/cuts.json assets/w55cuts.glb src/chapters/e5/e5c5.js masters/v33.0/parts/b_world.js docs/WORKFLOW.md docs/OPEN-ITEMS.md src/faces/*.mjs masters/v33.0/parts/*.js; do cp $f $f.own && mv -f $f.own $f; done      # (never written through a hard link)
+for s in "$@"; do python3 -I $s/lay.py $PWD > $D/lay.txt || { echo "$N: $s could not be laid"; tail -n 2 $D/lay.txt; exit 4; }; done; [ $# -gt 0 ] && python3 -I masters/v33.0/assemble.py | tail -n 1 | cut -c1-80
+ENC_FRESH=1 ENC_DISTLINK=1 node tools/build.mjs > $D/build.txt 2>&1; echo "$N BUILD_EXIT $?"; grep -i "refused\|failed\|patchthree" $D/build.txt | head -5 | cut -c1-200; tail -n 1 $D/build.txt | cut -c1-160; ls -la dist/assets/game.*.js dist/assets/e5c5.*.js | awk '{print $5,$9}'; sha1sum src/chapters/e5/e5c5.js | cut -c1-12

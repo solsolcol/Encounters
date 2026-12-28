@@ -1,0 +1,13 @@
+--- a/masters/v33.0/parts/c_play.js
++++ b/masters/v33.0/parts/c_play.js
+@@ -225,7 +225,9 @@
+        quiet, and then the first blow inside the wall. The banging comes again as he walks, panned truly, loudest at the
+        mirror's left side; within a metre of it it stops. Three knocks at his door, small and human */
+     const room = { banging: false, next: 0, blows: 0, knockAt: 0, blowAt: 0, shakeAt: 0 };
+-    const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.1 };
++    /* (`near`, H-OWED's exam, 24 Dec 2026: 1.1 until then, and of all the floor in his room only a slot two centimetres wide, between the stool and the curtains, lay within it: who walked straight up to the mirror was stopped by the stool 1.19 to
++       1.30 m from its left side, and the banging went on with nothing left to do. Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not) */
++    const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45 };
+     function roomBegin(found) {
+       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
+       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);

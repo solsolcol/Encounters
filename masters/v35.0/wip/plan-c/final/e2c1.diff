@@ -1,0 +1,796 @@
+diff --git a/masters/up/e2c1/parts/cast.js b/masters/up/e2c1/parts/cast.js
+index 7c45684..dae58b0 100644
+--- a/masters/up/e2c1/parts/cast.js
++++ b/masters/up/e2c1/parts/cast.js
+@@ -830,7 +830,7 @@
+         m.rotation.y = long === 'z' ? -b.head * Math.PI / 2 : (b.head > 0 ? Math.PI : 0);
+         m.position.set(b.x, 0, b.z);
+         sleeperRoot.add(m);
+-        restOnDeck(b, m, -box.min.y * sc - SLEEP_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
++        lieOn(b, m, -box.min.y * sc - LIE_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
+         sleepShade(sleeperRoot, m, b);           // v9.3: the contact the phone's shadows cannot draw
+         sleepers.push({ bed: b, obj: m });
+       });
+@@ -848,7 +848,7 @@
+       g.position.set(b.x, 0, b.z);
+       g.rotation.y = (b.head < 0 ? Math.PI : 0);
+       sleeperRoot.add(g);
+-      restOnDeck(b, g, -SLEEP_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
++      lieOn(b, g, -LIE_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
+       const rig = { bed: b, group: g, mixer: null, acts: null, ready: false,
+                     take: SLEEP_TAKE[i] || REST_TAKE, rate: SLEEP_RATE[i] || 0.85 };
+       sleepRigs.push(rig);
+@@ -932,6 +932,7 @@
+         const boxC = skinBox(m, g), cC = boxC.getCenter(new THREE.Vector3());
+         m.position.x -= cC.x; m.position.z -= cC.z;
+         m.position.y -= boxC.min.y;             // g's own origin IS the mattress top
++        m.position.x -= LIE_DOWN;
+         sleepShade(sleeperRoot, m, b);  // v9.3: the contact the phone's shadows cannot draw
+         rig.ready = true;
+         sleepers.push({ bed: b, obj: m, rig });
+diff --git a/masters/up/e2c1/parts/endings.js b/masters/up/e2c1/parts/endings.js
+index 701ba33..db6147b 100644
+--- a/masters/up/e2c1/parts/endings.js
++++ b/masters/up/e2c1/parts/endings.js
+@@ -120,18 +120,35 @@
+      the whisper; a beat; his blanket shifts; "Huh? ...what? Go sleep lah."
+      He rolls over. The shower runs on. Back to the ceiling. */
+   function scWhisper(c, s, api) {
+-    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
++    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot, THREE } = api;
+     const P0 = P(s);
+     const nb = stage.sleepers.find(o => o.bed.x < 0 && Math.abs(o.bed.z - 1.5) < 0.01) || null;
+-    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x, 1.5);
++    /* (v35.0) a phone looks at his head and chest: aimed at the middle of his bed it saw his shorts, and his face was off its edge as he answered */
++    const upright = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35));
++    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x + (nb ? nb.bed.head * 0.45 * upright : 0), 1.5);
+     const ry0 = nb ? nb.obj.rotation.y : 0, rz0 = nb ? nb.obj.rotation.z : 0;
++    /* (v35.0) HE TURNS OVER, ABOUT HIMSELF AND TOWARD THE WHISPER. The turn was written for a statue; since v9.1 the neighbour is a body that breathes, whose own origin is not
++       under his back: turned about it he went the other way, his head off the far side of the pillow and his shoulder out in the air, and stayed there to the end of the shot. In
++       his own frame (the mattress its floor, the pillow at +x) he rolls about his length: his middle stays where it lay and his back on the mattress (half as high as 17 cm and
++       half as wide as 29, measured on the take). */
++    const lie = nb && nb.rig ? nb.obj.parent : null, mid = new THREE.Vector3(0, 0.17, 0), q0 = nb ? nb.obj.quaternion.clone() : null, arm = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), AX = new THREE.Vector3(1, 0, 0);
++    if (lie) { lie.updateWorldMatrix(true, false); arm.copy(mid).sub(nb.obj.position).applyQuaternion(q0.clone().invert()); }
++    const side = lie && lie.worldToLocal(new THREE.Vector3(P0.x, 0, P0.z)).z < 0 ? -1 : 1;
++    const turn = (yaw, roll) => {
++      if (!nb) return;
++      if (!lie) { nb.obj.rotation.y = ry0 + yaw; nb.obj.rotation.z = rz0 + roll; return; }
++      nb.rig.turned = roll * 1.4 * side;
++      nb.obj.quaternion.copy(_q.setFromAxisAngle(AX, roll * 1.4 * side).multiply(q0));
++      nb.obj.position.copy(mid).sub(_v.copy(arm).applyQuaternion(_q));
++      nb.obj.position.y += Math.hypot(0.17 * Math.cos(roll * 1.4), 0.29 * Math.sin(roll * 1.4)) - 0.17;
++    };
+     step(0, () => { handsRoot.visible = false; });
+     tr(0.5, 2.4, k => { stage.nbLight.intensity = 2.8 * k; }, smoothK);     // v7.2: so the man he whispers to can be seen
+-    yawTo(0.5, 2.0, s.yawRot, Y_NEXT, smoothK);
+-    pitchTo(0.5, 2.0, s.pitchX, -0.06, smoothK);
++    yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
++    pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
+     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
+     sfx(5.6, 'blanket', 0.7);
+-    tr(5.6, 7.2, k => { if (nb) nb.obj.rotation.z = rz0 + 0.22 * Math.sin(k * Math.PI); }, smoothK);
++    tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
+     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
+        animation, and only change to the groaning or moving one when he starts
+        speaking." The take changes on the same frame the line does — a hard
+@@ -141,7 +158,7 @@
+     step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
+     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
+     sfx(8.8, 'blanket', 0.5);
+-    tr(8.8, 10.8, k => { if (nb) { nb.obj.rotation.y = ry0 + 0.35 * k; nb.obj.rotation.z = rz0 + 0.30 * k; } }, smoothK);
++    tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
+     yawTo(12.0, 15.0, Y_NEXT, stage.LIE_YAW, smoothK);
+     pitchTo(12.0, 15.0, -0.06, 0.95, smoothK);
+     fade(16.2, 18.0, 0, 1);
+diff --git a/masters/up/e2c1/parts/films.js b/masters/up/e2c1/parts/films.js
+index 6212fcd..bc020a4 100644
+--- a/masters/up/e2c1/parts/films.js
++++ b/masters/up/e2c1/parts/films.js
+@@ -149,6 +149,9 @@
+     sfx(38.6, 'n1pro2');                      // "Nine of us to a bunk…" — 6.84 s → 45.4 (v7.9: the Hawk Coy half of it is the parade square's line now; v10.3: nine, not twenty)
+     tr(37.6, 40, k => { duck('bunkday', 0.55 * k); duck('fanloop', 0.4 * k); duck('e2dread', 0.2 + 0.8 * k); }, rawK);   // v10.4: the eerie music arrives with the bunk
+     camTo(37.6, 42.8, BAL, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, smoothK);
++    /* (v35.0) out over the square, from the black on: nothing said where this shot looks since the parade was put in before it, so it kept the parade's own look and
++       held a bare wall for five seconds, then jumped to the square as it began to turn away from it */
++    yawTo(37.0, 37.6, Y_SQUARE, Y_SQUARE); pitchTo(37.0, 37.6, -0.12, -0.12);
+     camTo(42.8, 46, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, OPENING, smoothK);
+     yawTo(42.8, 46, Y_SQUARE, Y_IN, smoothK);
+     pitchTo(42.8, 46, -0.12, 0.0, smoothK);
+diff --git a/masters/up/e2c1/parts/play_frame.js b/masters/up/e2c1/parts/play_frame.js
+index 501892d..96954cb 100644
+--- a/masters/up/e2c1/parts/play_frame.js
++++ b/masters/up/e2c1/parts/play_frame.js
+@@ -54,11 +54,13 @@
+       if (!rig || !rig.acts) return false;
+       const nx = rig.acts[name];
+       if (!nx) return false;
++      propOff(rig);
+       for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
+       nx.reset();
+       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
+       nx.play();
+       rig.mixer.update(0.001);
++      propUp(rig);
+       return true;
+     }
+     /* and every man back on the take he was declared with — called by
+@@ -208,17 +210,20 @@
+       /* the CLOCKS run in every state (v5.19): a cutscene owns the poses,
+          never the mixers */
+       for (const r of [sergeant, buddy, bunkmate, encik, ghostFig, ghostLine, ghostWC]) if (r.mixer && r.group.visible) r.mixer.update(dt);
+-      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) r.mixer.update(dt);
++      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) { propOff(r); r.mixer.update(dt); if (r.ready) propUp(r); }
+       for (const f of fans) f.rotation.y += dt * 7.5 * fanSpeed;
+       sqFurnitureTick(t, nightK);      // v9.3: the square's lamps and its flags
+-      if (showerOn) {
++      if (showerOn || showerTail > 0) {
++        if (!showerOn) { showerTail = Math.max(0, showerTail - dt); streak.material.opacity = 0.7 * showerTail / 0.55; if (!showerTail) water.visible = streak.visible = puddle.visible = splash.visible = false; }
+         streakTex.offset.y -= dt * 1.6;
+         const a = waterGeo.attributes.position.array;
+         for (let i = 0; i < WATER_N; i++) {
+-          a[i * 3 + 1] -= dt * (2.6 + (i % 5) * 0.3);
+-          if (a[i * 3 + 1] < 0.02) a[i * 3 + 1] = 2.1;
++          let y = a[i * 3 + 1] - dt * (3.6 + (i % 5) * 0.35);
++          if (y < 0.02) y = showerOn ? 2.1 - Math.random() * 0.1 : showerTail > 0 ? -1 : Math.random() * 2.1;
++          waterPut(i, y);
+         }
+         waterGeo.attributes.position.needsUpdate = true;
++        splashT += dt; splashPut(); splashGeo.attributes.position.needsUpdate = true;
+       }
+       if (ferryRoot.visible) ferryTick(dt);
+       if (jettyRoot.visible) jettyWalk(dt);
+@@ -331,7 +336,7 @@
+                clockGlow: clockGlow.intensity, balc: balcLight.intensity,
+                water: water.material.opacity, blanketHis: hisBed.low.on.visible,
+                nightL: nightLight.intensity, blockL: blockLight.intensity, showerL: showerLight.intensity,
+-               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]),
++               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]), sleepAt: sleepers.map(o => o.obj.position.toArray()),
+                winK, blockBase, blockFlicker, nbL: nbLight.intensity };
+     }
+     function restore(s) {
+@@ -346,6 +351,7 @@
+       nbLight.intensity = s.nbL || 0;
+       if (s.blockBase !== undefined) { blockBase = s.blockBase; blockFlicker = !!s.blockFlicker; blockLight.intensity = blockBase; blockTube.material.emissiveIntensity = 1.6; }
+       if (s.sleepRot) sleepers.forEach((o, i) => { const r = s.sleepRot[i]; if (r) o.obj.rotation.set(r[0], r[1], r[2]); });
++      if (s.sleepAt) sleepers.forEach((o, i) => { const p = s.sleepAt[i]; if (p) o.obj.position.fromArray(p); if (o.rig) o.rig.turned = 0; });      // (v35.0: ending C turns one of them over about himself, which moves him)
+       sergeant.group.visible = buddy.group.visible = bunkmate.group.visible = !s.night;
+       encik.group.visible = !s.night;  // v8.2
+       bunkCrowdShow(!s.night);
+@@ -525,7 +531,7 @@
+         o.obj.updateWorldMatrix(true, true);
+         const box = new THREE.Box3().setFromObject(o.obj);
+         return { i, bedZ: +o.bed.z.toFixed(2), take: run || null,
+-                 sinkCm: +((o.bed.deckTop - box.min.y) * 100).toFixed(1) };
++                 sinkCm: +(((o.bed.lieTop || o.bed.deckTop) - box.min.y) * 100).toFixed(1) };
+       }),
+       countInfo: () => ({ left: countQ.length, at: +countAt.toFixed(2),
+                           until: +speak.until.toFixed(2),
+diff --git a/masters/up/e2c1/parts/world.js b/masters/up/e2c1/parts/world.js
+index 6e29510..99fff1d 100644
+--- a/masters/up/e2c1/parts/world.js
++++ b/masters/up/e2c1/parts/world.js
+@@ -286,7 +286,30 @@
+        the order of those two is whatever the network gives, which is exactly
+        why the offset is stored rather than baked into a position. */
+     function restOnDeck(b, obj, dy) { b.restOn.push({ obj, dy }); obj.position.y = b.deckTop + dy; }
+-    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = b.deckTop + r.dy; }
++    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = (r.lie && b.lieTop || b.deckTop) + r.dy; }
++    /* (v35.0) WHERE A BACK LIES. Chad, three times: "the bunkmates are still floating on top of the bed". He was right and the measure was wrong: the box of the bunk's lower
++       deck tops out at its own PILLOW, 17 cm above the mattress, so every man, and the shade painted under him, was laid at the pillow's height. The mattress is read by a ray
++       down its middle now; a man sinks 3 cm into it, as v9.3 meant, lies LIE_DOWN further down the bed, so that the pillow is under his head and not in his shoulder, and his back
++       bends up to it, a little at each joint. */
++    const LIE_SINK = 0.03, LIE_DOWN = 0.09;
++    let lieDeck = 0;
++    function lieOn(b, obj, dy) { b.restOn.push({ obj, dy, lie: true }); obj.position.y = (b.lieTop || b.deckTop) + dy; }
++    function lieMeasure(b, m) {
++      if (!lieDeck) { const at = b.group.getWorldPosition(new THREE.Vector3()); at.y = 1.1; const hit = new THREE.Raycaster(at, new THREE.Vector3(0, -1, 0)).intersectObject(m, true)[0]; lieDeck = hit && hit.point.y > 0.2 && hit.point.y <= b.deckTop ? hit.point.y : b.deckTop - 0.168; }
++      b.lieTop = lieDeck;
++    }
++    const PROP = [[/Spine$/, 3.5], [/Spine1$/, 4], [/Spine2$/, 5], [/Neck$/, 7], [/Head$/, -5], [/UpLeg$/, 0]].map(([re, d]) => [re, d * Math.PI / 180]);
++    const _pa = new THREE.Vector3(), _pz = new THREE.Vector3(), _px = new THREE.Vector3(), _pq = new THREE.Quaternion(), _pr = new THREE.Quaternion();
++    /* after his take has moved him; and the joints put back as the take left them before it moves him again (an unchanged joint is not written, and the bend would add up) */
++    function propOff(rig) { if (rig.prop) for (const p of rig.prop) p.b.quaternion.copy(p.q); }
++    function propUp(rig) {
++      if (!rig.prop) { rig.prop = []; rig.group.traverse(o => { if (o.isBone) for (const [re, a] of PROP) if (re.test(o.name)) rig.prop.push({ b: o, a, q: new THREE.Quaternion() }); }); }
++      _pz.set(0, 0, 1).applyQuaternion(rig.group.getWorldQuaternion(_pq)); _px.set(1, 0, 0).applyQuaternion(_pq);   // across him, and along him; his head is toward the group's own +x
++      for (const p of rig.prop) {
++        p.q.copy(p.b.quaternion); const a = p.a || -(rig.turned || 0); if (!a) continue;     // `turned`: how far a scene has rolled him over; his legs stay down on the mattress
++        p.b.parent.getWorldQuaternion(_pq).invert(); p.b.quaternion.premultiply(_pr.setFromAxisAngle(_pa.copy(p.a ? _pz : _px).applyQuaternion(_pq), a));
++      }
++    }
+ 
+     /* ---- WHY A SLEEPER MEASURES PERFECT AND STILL LOOKS LIKE HE FLOATS
+ 
+@@ -361,7 +384,7 @@
+          rests on that deck. A shadow left at the old deckTop would hang in
+          the air the moment the real mattress landed — the v9.2 trap, one
+          object later. */
+-      restOnDeck(bed, sh, 0.004);
++      lieOn(bed, sh, 0.004);
+       return sh;
+     }
+ 
+diff --git a/masters/up/e2c1/parts/world_beds.js b/masters/up/e2c1/parts/world_beds.js
+index 918b3e3..ee015d5 100644
+--- a/masters/up/e2c1/parts/world_beds.js
++++ b/masters/up/e2c1/parts/world_beds.js
+@@ -83,6 +83,7 @@
+             if (ob.max.y < 1.0 && ob.max.y > 0.3) bb.union(ob);   // the LOWER mattress: the only part topping out between the floor and the top deck
+           });
+           if (!bb.isEmpty()) b.deckTop = bb.max.y;
++          lieMeasure(b, m);
+           settleBed(b);
+         }
+         /* v9.0 moved the primitive WIRE BASE down to 1.260 here, to sit just
+diff --git a/masters/up/e2c1/parts/world_camp.js b/masters/up/e2c1/parts/world_camp.js
+index 273e395..4a4988b 100644
+--- a/masters/up/e2c1/parts/world_camp.js
++++ b/masters/up/e2c1/parts/world_camp.js
+@@ -70,6 +70,29 @@
+         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.06, 10), matMetal);
+         head.position.set(hx, 2.15, BLOCK.z1 - 0.14); head.rotation.x = 0.9; world.add(head);
+       }
++      /* (v35.0) THE PIPE COMES OUT OF A TAP. It ended in the middle of the wall with nothing on it, under a man who has just said "a timer tap": the push button every
++         barracks shower has, its rose on the tile, the arm that carries the head, two clips, and a drain where the water goes. */
++      {
++        const matTap = new THREE.MeshStandardMaterial({ color: 0x9aa3aa, roughness: 0.34, metalness: 0.5 }), wall = BLOCK.z1, pz = wall - 0.06;
++        const [gc, gx] = cnv(128); gx.fillStyle = '#6d757b'; gx.fillRect(0, 0, 128, 128); gx.fillStyle = '#0b0d0f';
++        for (let r = 0; r < 7; r++) for (let k = 0; k < 2; k++) gx.fillRect(16 + k * 50, 15 + r * 15, 44, 7);
++        gx.strokeStyle = '#3a4046'; gx.lineWidth = 5; gx.strokeRect(3, 3, 122, 122);
++        const grate = new THREE.CanvasTexture(gc); grate.colorSpace = THREE.SRGBColorSpace; const matGrate = new THREE.MeshStandardMaterial({ map: grate, roughness: 0.42, metalness: 0.35 });
++        const taps = new THREE.Group(); world.add(taps); const bit = (geo, x, y, z, m = matTap) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); taps.add(o); return o; };
++        for (let i = 0; i < 4; i++) {
++          const hx = BLOCK.x0 + 0.65 + 1.35 * i, along = (r0, r1, l, y, z, n = 18) => { const o = bit(new THREE.CylinderGeometry(r0, r1, l, n), hx, y, z); o.rotation.x = Math.PI / 2; return o; };
++          bit(new THREE.SphereGeometry(0.019, 12, 9), hx, 2.15, pz, matMetal);                                    // the bend, and the arm out to the head
++          { const arm = bit(new THREE.CylinderGeometry(0.012, 0.012, 0.08, 8), hx, 2.152, pz - 0.04, matMetal); arm.rotation.x = Math.PI / 2; }
++          for (const y of [1.52, 1.94]) { bit(new THREE.BoxGeometry(0.052, 0.018, 0.012), hx, y, wall - 0.006, matMetal); bit(new THREE.BoxGeometry(0.034, 0.018, 0.056), hx, y, wall - 0.036, matMetal); }
++          bit(new THREE.CylinderGeometry(0.021, 0.021, 0.022, 6), hx, 1.255, pz);                                 // the nut the pipe goes into
++          bit(new THREE.CylinderGeometry(0.025, 0.025, 0.078, 18), hx, 1.206, pz); bit(new THREE.SphereGeometry(0.025, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), hx, 1.167, pz).scale.y = 0.45;
++          along(0.044, 0.047, 0.012, 1.206, wall - 0.006, 26); along(0.015, 0.015, 0.05, 1.206, wall - 0.035);     // the rose on the tile, and the stub behind it
++          along(0.018, 0.02, 0.026, 1.206, pz - 0.034); along(0.027, 0.03, 0.014, 1.206, pz - 0.053, 26);          // the button's neck, and the button
++          { const cap = bit(new THREE.SphereGeometry(0.027, 26, 8, 0, Math.PI * 2, 0, Math.PI / 2), hx, 1.206, pz - 0.06); cap.rotation.x = -Math.PI / 2; cap.scale.y = 0.24; }
++          const dr = bit(new THREE.PlaneGeometry(0.15, 0.15), hx, 0.010, wall - 0.42, matGrate); dr.rotation.x = -Math.PI / 2; dr.receiveShadow = true;
++        }
++        fuse(THREE, taps);
++      }
+       // a drain in the corridor, a timer tap on the partition
+       const drain = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), matDrain);
+       drain.rotation.x = -Math.PI / 2; drain.position.set(-3.2, 0.004, 5.2); world.add(drain);
+@@ -81,17 +104,29 @@
+     const WATER_N = LOW ? 60 : 140;
+     const WATER_AT = { x: BLOCK.x0 + 0.65 + 1.35 * 3, z: BLOCK.z1 - 0.18 };
+     const waterGeo = new THREE.BufferGeometry();
+-    const waterPos = new Float32Array(WATER_N * 3);
++    const waterPos = new Float32Array(WATER_N * 3), waterOff = [];
++    /* (v35.0) THE WATER FALLS IN LINES. Each drop was a soft ball as wide as a hand; each is a thin line now, longer than it is wide by thirty, and they spread from the
++       head's own width to the width they had at the floor, where they break: small drops jump off the tile. */
++    const waterPut = (i, y) => { const w = 0.34 + 0.66 * Math.min(1, Math.max(0, 1 - y / 2.1)); waterPos[i * 3] = WATER_AT.x + waterOff[i][0] * w; waterPos[i * 3 + 1] = y; waterPos[i * 3 + 2] = WATER_AT.z + waterOff[i][1] * w; };
+     for (let i = 0; i < WATER_N; i++) {
+-      waterPos[i * 3] = WATER_AT.x + (Math.random() - 0.5) * 0.22;
+-      waterPos[i * 3 + 1] = Math.random() * 2.1;
+-      waterPos[i * 3 + 2] = WATER_AT.z + (Math.random() - 0.5) * 0.18;
++      waterOff.push([(Math.random() - 0.5) * 0.24, (Math.random() - 0.5) * 0.20]);
++      waterPut(i, Math.random() * 2.1);
+     }
+     waterGeo.setAttribute('position', new THREE.BufferAttribute(waterPos, 3));
++    const lineTex = makeWaterLine(THREE, cnv);
+     const water = new THREE.Points(waterGeo, new THREE.PointsMaterial({
+-      map: dotTex, color: 0xdde8ff, size: 0.085, transparent: true, opacity: 0.8, depthWrite: false }));
++      map: lineTex, color: 0xdde8ff, size: 0.20, transparent: true, opacity: 0.8, depthWrite: false }));
+     water.visible = false;
+     world.add(water);
++    const SPLASH_N = LOW ? 26 : 46, splashGeo = new THREE.BufferGeometry(), splashPos = new Float32Array(SPLASH_N * 3), splashOf = [];
++    for (let i = 0; i < SPLASH_N; i++) splashOf.push([Math.random() * Math.PI * 2, 0.35 + Math.random() * 0.65, Math.random(), (Math.random() - 0.5) * 0.18, (Math.random() - 0.5) * 0.14]);
++    splashGeo.setAttribute('position', new THREE.BufferAttribute(splashPos, 3));
++    let splashT = 0, showerTail = 0;
++    const splashPut = () => { splashOf.forEach(([a, k, ph, ox, oz], i) => { const u = (splashT * (2.2 + 1.3 * (1 - k)) + ph) % 1; splashPos[i * 3] = WATER_AT.x + ox + Math.sin(a) * 0.16 * k * u; splashPos[i * 3 + 1] = 0.015 + 0.17 * k * k * 4 * u * (1 - u); splashPos[i * 3 + 2] = WATER_AT.z + oz - Math.abs(Math.cos(a)) * 0.15 * k * u; }); };
++    splashPut();
++    const splash = new THREE.Points(splashGeo, new THREE.PointsMaterial({ map: dotTex, color: 0xdde8ff, size: 0.022, transparent: true, opacity: 0.85, depthWrite: false }));
++    splash.visible = false; splash.frustumCulled = false;
++    world.add(splash);
+     /* and a falling SHEET behind the drops — white drops vanish against
+        white tile (the scene frames showed a dry cubicle with the loop
+        running), a scrolling streak plane does not */
+@@ -111,7 +146,8 @@
+     showerLight.position.set(WATER_AT.x, 1.6, WATER_AT.z - 0.4);
+     scene.add(showerLight); owned.push(showerLight);
+     let showerOn = false;
+-    function setShower(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
++    /* (v35.0) shut, it falls out: what has left the head still reaches the floor, half a second of it */
++    function setShower(on) { showerTail = !on && showerOn ? 0.55 : 0; showerOn = !!on; streak.material.opacity = 0.7; water.visible = streak.visible = puddle.visible = splash.visible = showerOn || showerTail > 0; showerLight.intensity = showerOn ? 2.4 : 0; }
+ 
+     /* ----------------------------------------------------- the balcony --- */
+     {
+diff --git a/masters/up/e2c1/parts/world_paint.js b/masters/up/e2c1/parts/world_paint.js
+index 1c570d0..be480c9 100644
+--- a/masters/up/e2c1/parts/world_paint.js
++++ b/masters/up/e2c1/parts/world_paint.js
+@@ -132,6 +132,25 @@
+     (shapes[label] || (() => { ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.arc(48, 48, 30, 0, 7); ctx.fill(); }))();
+     return c;
+   }
++  /* ALL OF A THING'S PIECES OF ONE MATERIAL BECOME ONE: the four taps are sixty small shapes to make and three draws to show. What is hidden, instanced or named in `keep` is left as it is */
++  function fuse(THREE, g, keep = []) {
++    g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), by = new Map(), v = new THREE.Vector3(), N = new THREE.Matrix3(), gone = [];
++    const walk = (o) => { if (keep.includes(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material)) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(o); gone.push(o); } for (const c of o.children) walk(c); }; for (const c of g.children) walk(c);
++    for (const [mat, list] of by) { let nv = 0, ni = 0; for (const o of list) { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }
++      const P = new Float32Array(nv * 3), M = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
++      for (const o of list) { const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), q = o.geometry, p = q.attributes.position, n = q.attributes.normal, u = q.attributes.uv, x = q.index, flip = m.determinant() < 0; N.getNormalMatrix(m);
++        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(P, (a + i) * 3); v.fromBufferAttribute(n, i).applyMatrix3(N).normalize().toArray(M, (a + i) * 3); if (u) { U[(a + i) * 2] = u.getX(i); U[(a + i) * 2 + 1] = u.getY(i); } }
++        const c = x ? x.count : p.count; for (let i = 0; i < c; i += 3) { const e = [i, flip ? i + 2 : i + 1, flip ? i + 1 : i + 2]; for (let k = 0; k < 3; k++) I[b + i + k] = a + (x ? x.getX(e[k]) : e[k]); } a += p.count; b += c; }
++      const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(M, 3)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.setIndex(new THREE.BufferAttribute(I, 1)); const one = new THREE.Mesh(G, mat); one.castShadow = list[0].castShadow; one.receiveShadow = list[0].receiveShadow; g.add(one); }
++    for (const o of gone) { o.parent.remove(o); } for (const o of new Set(gone.map(o => o.geometry))) o.dispose(); return g;
++  }
++  /* (v35.0) one line of falling water: thin, clear at its foot, gone at its head */
++  function makeWaterLine(THREE, cnv) {
++    const [c, x] = cnv(64), g = x.createLinearGradient(0, 2, 0, 62); x.clearRect(0, 0, 64, 64);
++    g.addColorStop(0, 'rgba(235,243,255,0)'); g.addColorStop(0.55, 'rgba(235,243,255,0.35)'); g.addColorStop(0.92, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
++    x.fillStyle = g; x.fillRect(31, 2, 2, 60); x.globalAlpha = 0.35; x.fillRect(30, 20, 4, 40);
++    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
++  }
+   function makeStreaks(THREE, cnv) {
+     const s = 128, [c, ctx] = cnv(s);
+     ctx.clearRect(0, 0, s, s);
+@@ -140,7 +159,7 @@
+       const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
+       g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+       ctx.fillStyle = g; ctx.fillRect(x, y0, 2, len);
+-      if (y0 + len > s) ctx.fillRect(x, y0 - s, 2, len);     // wraps, so the scroll is seamless
++      if (y0 + len > s) { ctx.save(); ctx.translate(0, -s); ctx.fillRect(x, y0, 2, len); ctx.restore(); }     // wraps, so the scroll is seamless (v35.0: with its own shade: it was drawn in the clear end of it, and every such streak was cut off flat)
+     }
+     const tex = new THREE.CanvasTexture(c);
+     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index c2bbe87..d4e77eb 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -494,7 +494,30 @@
+        the order of those two is whatever the network gives, which is exactly
+        why the offset is stored rather than baked into a position. */
+     function restOnDeck(b, obj, dy) { b.restOn.push({ obj, dy }); obj.position.y = b.deckTop + dy; }
+-    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = b.deckTop + r.dy; }
++    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = (r.lie && b.lieTop || b.deckTop) + r.dy; }
++    /* (v35.0) WHERE A BACK LIES. Chad, three times: "the bunkmates are still floating on top of the bed". He was right and the measure was wrong: the box of the bunk's lower
++       deck tops out at its own PILLOW, 17 cm above the mattress, so every man, and the shade painted under him, was laid at the pillow's height. The mattress is read by a ray
++       down its middle now; a man sinks 3 cm into it, as v9.3 meant, lies LIE_DOWN further down the bed, so that the pillow is under his head and not in his shoulder, and his back
++       bends up to it, a little at each joint. */
++    const LIE_SINK = 0.03, LIE_DOWN = 0.09;
++    let lieDeck = 0;
++    function lieOn(b, obj, dy) { b.restOn.push({ obj, dy, lie: true }); obj.position.y = (b.lieTop || b.deckTop) + dy; }
++    function lieMeasure(b, m) {
++      if (!lieDeck) { const at = b.group.getWorldPosition(new THREE.Vector3()); at.y = 1.1; const hit = new THREE.Raycaster(at, new THREE.Vector3(0, -1, 0)).intersectObject(m, true)[0]; lieDeck = hit && hit.point.y > 0.2 && hit.point.y <= b.deckTop ? hit.point.y : b.deckTop - 0.168; }
++      b.lieTop = lieDeck;
++    }
++    const PROP = [[/Spine$/, 3.5], [/Spine1$/, 4], [/Spine2$/, 5], [/Neck$/, 7], [/Head$/, -5], [/UpLeg$/, 0]].map(([re, d]) => [re, d * Math.PI / 180]);
++    const _pa = new THREE.Vector3(), _pz = new THREE.Vector3(), _px = new THREE.Vector3(), _pq = new THREE.Quaternion(), _pr = new THREE.Quaternion();
++    /* after his take has moved him; and the joints put back as the take left them before it moves him again (an unchanged joint is not written, and the bend would add up) */
++    function propOff(rig) { if (rig.prop) for (const p of rig.prop) p.b.quaternion.copy(p.q); }
++    function propUp(rig) {
++      if (!rig.prop) { rig.prop = []; rig.group.traverse(o => { if (o.isBone) for (const [re, a] of PROP) if (re.test(o.name)) rig.prop.push({ b: o, a, q: new THREE.Quaternion() }); }); }
++      _pz.set(0, 0, 1).applyQuaternion(rig.group.getWorldQuaternion(_pq)); _px.set(1, 0, 0).applyQuaternion(_pq);   // across him, and along him; his head is toward the group's own +x
++      for (const p of rig.prop) {
++        p.q.copy(p.b.quaternion); const a = p.a || -(rig.turned || 0); if (!a) continue;     // `turned`: how far a scene has rolled him over; his legs stay down on the mattress
++        p.b.parent.getWorldQuaternion(_pq).invert(); p.b.quaternion.premultiply(_pr.setFromAxisAngle(_pa.copy(p.a ? _pz : _px).applyQuaternion(_pq), a));
++      }
++    }
+ 
+     /* ---- WHY A SLEEPER MEASURES PERFECT AND STILL LOOKS LIKE HE FLOATS
+ 
+@@ -569,7 +592,7 @@
+          rests on that deck. A shadow left at the old deckTop would hang in
+          the air the moment the real mattress landed — the v9.2 trap, one
+          object later. */
+-      restOnDeck(bed, sh, 0.004);
++      lieOn(bed, sh, 0.004);
+       return sh;
+     }
+ 
+@@ -658,6 +681,7 @@
+             if (ob.max.y < 1.0 && ob.max.y > 0.3) bb.union(ob);   // the LOWER mattress: the only part topping out between the floor and the top deck
+           });
+           if (!bb.isEmpty()) b.deckTop = bb.max.y;
++          lieMeasure(b, m);
+           settleBed(b);
+         }
+         /* v9.0 moved the primitive WIRE BASE down to 1.260 here, to sit just
+@@ -988,6 +1012,29 @@
+         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.06, 10), matMetal);
+         head.position.set(hx, 2.15, BLOCK.z1 - 0.14); head.rotation.x = 0.9; world.add(head);
+       }
++      /* (v35.0) THE PIPE COMES OUT OF A TAP. It ended in the middle of the wall with nothing on it, under a man who has just said "a timer tap": the push button every
++         barracks shower has, its rose on the tile, the arm that carries the head, two clips, and a drain where the water goes. */
++      {
++        const matTap = new THREE.MeshStandardMaterial({ color: 0x9aa3aa, roughness: 0.34, metalness: 0.5 }), wall = BLOCK.z1, pz = wall - 0.06;
++        const [gc, gx] = cnv(128); gx.fillStyle = '#6d757b'; gx.fillRect(0, 0, 128, 128); gx.fillStyle = '#0b0d0f';
++        for (let r = 0; r < 7; r++) for (let k = 0; k < 2; k++) gx.fillRect(16 + k * 50, 15 + r * 15, 44, 7);
++        gx.strokeStyle = '#3a4046'; gx.lineWidth = 5; gx.strokeRect(3, 3, 122, 122);
++        const grate = new THREE.CanvasTexture(gc); grate.colorSpace = THREE.SRGBColorSpace; const matGrate = new THREE.MeshStandardMaterial({ map: grate, roughness: 0.42, metalness: 0.35 });
++        const taps = new THREE.Group(); world.add(taps); const bit = (geo, x, y, z, m = matTap) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); taps.add(o); return o; };
++        for (let i = 0; i < 4; i++) {
++          const hx = BLOCK.x0 + 0.65 + 1.35 * i, along = (r0, r1, l, y, z, n = 18) => { const o = bit(new THREE.CylinderGeometry(r0, r1, l, n), hx, y, z); o.rotation.x = Math.PI / 2; return o; };
++          bit(new THREE.SphereGeometry(0.019, 12, 9), hx, 2.15, pz, matMetal);                                    // the bend, and the arm out to the head
++          { const arm = bit(new THREE.CylinderGeometry(0.012, 0.012, 0.08, 8), hx, 2.152, pz - 0.04, matMetal); arm.rotation.x = Math.PI / 2; }
++          for (const y of [1.52, 1.94]) { bit(new THREE.BoxGeometry(0.052, 0.018, 0.012), hx, y, wall - 0.006, matMetal); bit(new THREE.BoxGeometry(0.034, 0.018, 0.056), hx, y, wall - 0.036, matMetal); }
++          bit(new THREE.CylinderGeometry(0.021, 0.021, 0.022, 6), hx, 1.255, pz);                                 // the nut the pipe goes into
++          bit(new THREE.CylinderGeometry(0.025, 0.025, 0.078, 18), hx, 1.206, pz); bit(new THREE.SphereGeometry(0.025, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), hx, 1.167, pz).scale.y = 0.45;
++          along(0.044, 0.047, 0.012, 1.206, wall - 0.006, 26); along(0.015, 0.015, 0.05, 1.206, wall - 0.035);     // the rose on the tile, and the stub behind it
++          along(0.018, 0.02, 0.026, 1.206, pz - 0.034); along(0.027, 0.03, 0.014, 1.206, pz - 0.053, 26);          // the button's neck, and the button
++          { const cap = bit(new THREE.SphereGeometry(0.027, 26, 8, 0, Math.PI * 2, 0, Math.PI / 2), hx, 1.206, pz - 0.06); cap.rotation.x = -Math.PI / 2; cap.scale.y = 0.24; }
++          const dr = bit(new THREE.PlaneGeometry(0.15, 0.15), hx, 0.010, wall - 0.42, matGrate); dr.rotation.x = -Math.PI / 2; dr.receiveShadow = true;
++        }
++        fuse(THREE, taps);
++      }
+       // a drain in the corridor, a timer tap on the partition
+       const drain = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), matDrain);
+       drain.rotation.x = -Math.PI / 2; drain.position.set(-3.2, 0.004, 5.2); world.add(drain);
+@@ -999,17 +1046,29 @@
+     const WATER_N = LOW ? 60 : 140;
+     const WATER_AT = { x: BLOCK.x0 + 0.65 + 1.35 * 3, z: BLOCK.z1 - 0.18 };
+     const waterGeo = new THREE.BufferGeometry();
+-    const waterPos = new Float32Array(WATER_N * 3);
++    const waterPos = new Float32Array(WATER_N * 3), waterOff = [];
++    /* (v35.0) THE WATER FALLS IN LINES. Each drop was a soft ball as wide as a hand; each is a thin line now, longer than it is wide by thirty, and they spread from the
++       head's own width to the width they had at the floor, where they break: small drops jump off the tile. */
++    const waterPut = (i, y) => { const w = 0.34 + 0.66 * Math.min(1, Math.max(0, 1 - y / 2.1)); waterPos[i * 3] = WATER_AT.x + waterOff[i][0] * w; waterPos[i * 3 + 1] = y; waterPos[i * 3 + 2] = WATER_AT.z + waterOff[i][1] * w; };
+     for (let i = 0; i < WATER_N; i++) {
+-      waterPos[i * 3] = WATER_AT.x + (Math.random() - 0.5) * 0.22;
+-      waterPos[i * 3 + 1] = Math.random() * 2.1;
+-      waterPos[i * 3 + 2] = WATER_AT.z + (Math.random() - 0.5) * 0.18;
++      waterOff.push([(Math.random() - 0.5) * 0.24, (Math.random() - 0.5) * 0.20]);
++      waterPut(i, Math.random() * 2.1);
+     }
+     waterGeo.setAttribute('position', new THREE.BufferAttribute(waterPos, 3));
++    const lineTex = makeWaterLine(THREE, cnv);
+     const water = new THREE.Points(waterGeo, new THREE.PointsMaterial({
+-      map: dotTex, color: 0xdde8ff, size: 0.085, transparent: true, opacity: 0.8, depthWrite: false }));
++      map: lineTex, color: 0xdde8ff, size: 0.20, transparent: true, opacity: 0.8, depthWrite: false }));
+     water.visible = false;
+     world.add(water);
++    const SPLASH_N = LOW ? 26 : 46, splashGeo = new THREE.BufferGeometry(), splashPos = new Float32Array(SPLASH_N * 3), splashOf = [];
++    for (let i = 0; i < SPLASH_N; i++) splashOf.push([Math.random() * Math.PI * 2, 0.35 + Math.random() * 0.65, Math.random(), (Math.random() - 0.5) * 0.18, (Math.random() - 0.5) * 0.14]);
++    splashGeo.setAttribute('position', new THREE.BufferAttribute(splashPos, 3));
++    let splashT = 0, showerTail = 0;
++    const splashPut = () => { splashOf.forEach(([a, k, ph, ox, oz], i) => { const u = (splashT * (2.2 + 1.3 * (1 - k)) + ph) % 1; splashPos[i * 3] = WATER_AT.x + ox + Math.sin(a) * 0.16 * k * u; splashPos[i * 3 + 1] = 0.015 + 0.17 * k * k * 4 * u * (1 - u); splashPos[i * 3 + 2] = WATER_AT.z + oz - Math.abs(Math.cos(a)) * 0.15 * k * u; }); };
++    splashPut();
++    const splash = new THREE.Points(splashGeo, new THREE.PointsMaterial({ map: dotTex, color: 0xdde8ff, size: 0.022, transparent: true, opacity: 0.85, depthWrite: false }));
++    splash.visible = false; splash.frustumCulled = false;
++    world.add(splash);
+     /* and a falling SHEET behind the drops — white drops vanish against
+        white tile (the scene frames showed a dry cubicle with the loop
+        running), a scrolling streak plane does not */
+@@ -1029,7 +1088,8 @@
+     showerLight.position.set(WATER_AT.x, 1.6, WATER_AT.z - 0.4);
+     scene.add(showerLight); owned.push(showerLight);
+     let showerOn = false;
+-    function setShower(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
++    /* (v35.0) shut, it falls out: what has left the head still reaches the floor, half a second of it */
++    function setShower(on) { showerTail = !on && showerOn ? 0.55 : 0; showerOn = !!on; streak.material.opacity = 0.7; water.visible = streak.visible = puddle.visible = splash.visible = showerOn || showerTail > 0; showerLight.intensity = showerOn ? 2.4 : 0; }
+ 
+     /* ----------------------------------------------------- the balcony --- */
+     {
+@@ -2910,7 +2970,7 @@
+         m.rotation.y = long === 'z' ? -b.head * Math.PI / 2 : (b.head > 0 ? Math.PI : 0);
+         m.position.set(b.x, 0, b.z);
+         sleeperRoot.add(m);
+-        restOnDeck(b, m, -box.min.y * sc - SLEEP_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
++        lieOn(b, m, -box.min.y * sc - LIE_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
+         sleepShade(sleeperRoot, m, b);           // v9.3: the contact the phone's shadows cannot draw
+         sleepers.push({ bed: b, obj: m });
+       });
+@@ -2928,7 +2988,7 @@
+       g.position.set(b.x, 0, b.z);
+       g.rotation.y = (b.head < 0 ? Math.PI : 0);
+       sleeperRoot.add(g);
+-      restOnDeck(b, g, -SLEEP_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
++      lieOn(b, g, -LIE_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
+       const rig = { bed: b, group: g, mixer: null, acts: null, ready: false,
+                     take: SLEEP_TAKE[i] || REST_TAKE, rate: SLEEP_RATE[i] || 0.85 };
+       sleepRigs.push(rig);
+@@ -3012,6 +3072,7 @@
+         const boxC = skinBox(m, g), cC = boxC.getCenter(new THREE.Vector3());
+         m.position.x -= cC.x; m.position.z -= cC.z;
+         m.position.y -= boxC.min.y;             // g's own origin IS the mattress top
++        m.position.x -= LIE_DOWN;
+         sleepShade(sleeperRoot, m, b);  // v9.3: the contact the phone's shadows cannot draw
+         rig.ready = true;
+         sleepers.push({ bed: b, obj: m, rig });
+@@ -4325,11 +4386,13 @@
+       if (!rig || !rig.acts) return false;
+       const nx = rig.acts[name];
+       if (!nx) return false;
++      propOff(rig);
+       for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
+       nx.reset();
+       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
+       nx.play();
+       rig.mixer.update(0.001);
++      propUp(rig);
+       return true;
+     }
+     /* and every man back on the take he was declared with — called by
+@@ -4479,17 +4542,20 @@
+       /* the CLOCKS run in every state (v5.19): a cutscene owns the poses,
+          never the mixers */
+       for (const r of [sergeant, buddy, bunkmate, encik, ghostFig, ghostLine, ghostWC]) if (r.mixer && r.group.visible) r.mixer.update(dt);
+-      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) r.mixer.update(dt);
++      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) { propOff(r); r.mixer.update(dt); if (r.ready) propUp(r); }
+       for (const f of fans) f.rotation.y += dt * 7.5 * fanSpeed;
+       sqFurnitureTick(t, nightK);      // v9.3: the square's lamps and its flags
+-      if (showerOn) {
++      if (showerOn || showerTail > 0) {
++        if (!showerOn) { showerTail = Math.max(0, showerTail - dt); streak.material.opacity = 0.7 * showerTail / 0.55; if (!showerTail) water.visible = streak.visible = puddle.visible = splash.visible = false; }
+         streakTex.offset.y -= dt * 1.6;
+         const a = waterGeo.attributes.position.array;
+         for (let i = 0; i < WATER_N; i++) {
+-          a[i * 3 + 1] -= dt * (2.6 + (i % 5) * 0.3);
+-          if (a[i * 3 + 1] < 0.02) a[i * 3 + 1] = 2.1;
++          let y = a[i * 3 + 1] - dt * (3.6 + (i % 5) * 0.35);
++          if (y < 0.02) y = showerOn ? 2.1 - Math.random() * 0.1 : showerTail > 0 ? -1 : Math.random() * 2.1;
++          waterPut(i, y);
+         }
+         waterGeo.attributes.position.needsUpdate = true;
++        splashT += dt; splashPut(); splashGeo.attributes.position.needsUpdate = true;
+       }
+       if (ferryRoot.visible) ferryTick(dt);
+       if (jettyRoot.visible) jettyWalk(dt);
+@@ -4602,7 +4668,7 @@
+                clockGlow: clockGlow.intensity, balc: balcLight.intensity,
+                water: water.material.opacity, blanketHis: hisBed.low.on.visible,
+                nightL: nightLight.intensity, blockL: blockLight.intensity, showerL: showerLight.intensity,
+-               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]),
++               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]), sleepAt: sleepers.map(o => o.obj.position.toArray()),
+                winK, blockBase, blockFlicker, nbL: nbLight.intensity };
+     }
+     function restore(s) {
+@@ -4617,6 +4683,7 @@
+       nbLight.intensity = s.nbL || 0;
+       if (s.blockBase !== undefined) { blockBase = s.blockBase; blockFlicker = !!s.blockFlicker; blockLight.intensity = blockBase; blockTube.material.emissiveIntensity = 1.6; }
+       if (s.sleepRot) sleepers.forEach((o, i) => { const r = s.sleepRot[i]; if (r) o.obj.rotation.set(r[0], r[1], r[2]); });
++      if (s.sleepAt) sleepers.forEach((o, i) => { const p = s.sleepAt[i]; if (p) o.obj.position.fromArray(p); if (o.rig) o.rig.turned = 0; });      // (v35.0: ending C turns one of them over about himself, which moves him)
+       sergeant.group.visible = buddy.group.visible = bunkmate.group.visible = !s.night;
+       encik.group.visible = !s.night;  // v8.2
+       bunkCrowdShow(!s.night);
+@@ -4796,7 +4863,7 @@
+         o.obj.updateWorldMatrix(true, true);
+         const box = new THREE.Box3().setFromObject(o.obj);
+         return { i, bedZ: +o.bed.z.toFixed(2), take: run || null,
+-                 sinkCm: +((o.bed.deckTop - box.min.y) * 100).toFixed(1) };
++                 sinkCm: +(((o.bed.lieTop || o.bed.deckTop) - box.min.y) * 100).toFixed(1) };
+       }),
+       countInfo: () => ({ left: countQ.length, at: +countAt.toFixed(2),
+                           until: +speak.until.toFixed(2),
+@@ -4953,6 +5020,25 @@
+     (shapes[label] || (() => { ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.arc(48, 48, 30, 0, 7); ctx.fill(); }))();
+     return c;
+   }
++  /* ALL OF A THING'S PIECES OF ONE MATERIAL BECOME ONE: the four taps are sixty small shapes to make and three draws to show. What is hidden, instanced or named in `keep` is left as it is */
++  function fuse(THREE, g, keep = []) {
++    g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), by = new Map(), v = new THREE.Vector3(), N = new THREE.Matrix3(), gone = [];
++    const walk = (o) => { if (keep.includes(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material)) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(o); gone.push(o); } for (const c of o.children) walk(c); }; for (const c of g.children) walk(c);
++    for (const [mat, list] of by) { let nv = 0, ni = 0; for (const o of list) { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }
++      const P = new Float32Array(nv * 3), M = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
++      for (const o of list) { const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), q = o.geometry, p = q.attributes.position, n = q.attributes.normal, u = q.attributes.uv, x = q.index, flip = m.determinant() < 0; N.getNormalMatrix(m);
++        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(P, (a + i) * 3); v.fromBufferAttribute(n, i).applyMatrix3(N).normalize().toArray(M, (a + i) * 3); if (u) { U[(a + i) * 2] = u.getX(i); U[(a + i) * 2 + 1] = u.getY(i); } }
++        const c = x ? x.count : p.count; for (let i = 0; i < c; i += 3) { const e = [i, flip ? i + 2 : i + 1, flip ? i + 1 : i + 2]; for (let k = 0; k < 3; k++) I[b + i + k] = a + (x ? x.getX(e[k]) : e[k]); } a += p.count; b += c; }
++      const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(M, 3)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.setIndex(new THREE.BufferAttribute(I, 1)); const one = new THREE.Mesh(G, mat); one.castShadow = list[0].castShadow; one.receiveShadow = list[0].receiveShadow; g.add(one); }
++    for (const o of gone) { o.parent.remove(o); } for (const o of new Set(gone.map(o => o.geometry))) o.dispose(); return g;
++  }
++  /* (v35.0) one line of falling water: thin, clear at its foot, gone at its head */
++  function makeWaterLine(THREE, cnv) {
++    const [c, x] = cnv(64), g = x.createLinearGradient(0, 2, 0, 62); x.clearRect(0, 0, 64, 64);
++    g.addColorStop(0, 'rgba(235,243,255,0)'); g.addColorStop(0.55, 'rgba(235,243,255,0.35)'); g.addColorStop(0.92, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
++    x.fillStyle = g; x.fillRect(31, 2, 2, 60); x.globalAlpha = 0.35; x.fillRect(30, 20, 4, 40);
++    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
++  }
+   function makeStreaks(THREE, cnv) {
+     const s = 128, [c, ctx] = cnv(s);
+     ctx.clearRect(0, 0, s, s);
+@@ -4961,7 +5047,7 @@
+       const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
+       g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+       ctx.fillStyle = g; ctx.fillRect(x, y0, 2, len);
+-      if (y0 + len > s) ctx.fillRect(x, y0 - s, 2, len);     // wraps, so the scroll is seamless
++      if (y0 + len > s) { ctx.save(); ctx.translate(0, -s); ctx.fillRect(x, y0, 2, len); ctx.restore(); }     // wraps, so the scroll is seamless (v35.0: with its own shade: it was drawn in the clear end of it, and every such streak was cut off flat)
+     }
+     const tex = new THREE.CanvasTexture(c);
+     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);
+@@ -5255,6 +5341,9 @@
+     sfx(38.6, 'n1pro2');                      // "Nine of us to a bunk…" — 6.84 s → 45.4 (v7.9: the Hawk Coy half of it is the parade square's line now; v10.3: nine, not twenty)
+     tr(37.6, 40, k => { duck('bunkday', 0.55 * k); duck('fanloop', 0.4 * k); duck('e2dread', 0.2 + 0.8 * k); }, rawK);   // v10.4: the eerie music arrives with the bunk
+     camTo(37.6, 42.8, BAL, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, smoothK);
++    /* (v35.0) out over the square, from the black on: nothing said where this shot looks since the parade was put in before it, so it kept the parade's own look and
++       held a bare wall for five seconds, then jumped to the square as it began to turn away from it */
++    yawTo(37.0, 37.6, Y_SQUARE, Y_SQUARE); pitchTo(37.0, 37.6, -0.12, -0.12);
+     camTo(42.8, 46, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, OPENING, smoothK);
+     yawTo(42.8, 46, Y_SQUARE, Y_IN, smoothK);
+     pitchTo(42.8, 46, -0.12, 0.0, smoothK);
+@@ -5459,18 +5548,35 @@
+      the whisper; a beat; his blanket shifts; "Huh? ...what? Go sleep lah."
+      He rolls over. The shower runs on. Back to the ceiling. */
+   function scWhisper(c, s, api) {
+-    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
++    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot, THREE } = api;
+     const P0 = P(s);
+     const nb = stage.sleepers.find(o => o.bed.x < 0 && Math.abs(o.bed.z - 1.5) < 0.01) || null;
+-    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x, 1.5);
++    /* (v35.0) a phone looks at his head and chest: aimed at the middle of his bed it saw his shorts, and his face was off its edge as he answered */
++    const upright = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35));
++    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x + (nb ? nb.bed.head * 0.45 * upright : 0), 1.5);
+     const ry0 = nb ? nb.obj.rotation.y : 0, rz0 = nb ? nb.obj.rotation.z : 0;
++    /* (v35.0) HE TURNS OVER, ABOUT HIMSELF AND TOWARD THE WHISPER. The turn was written for a statue; since v9.1 the neighbour is a body that breathes, whose own origin is not
++       under his back: turned about it he went the other way, his head off the far side of the pillow and his shoulder out in the air, and stayed there to the end of the shot. In
++       his own frame (the mattress its floor, the pillow at +x) he rolls about his length: his middle stays where it lay and his back on the mattress (half as high as 17 cm and
++       half as wide as 29, measured on the take). */
++    const lie = nb && nb.rig ? nb.obj.parent : null, mid = new THREE.Vector3(0, 0.17, 0), q0 = nb ? nb.obj.quaternion.clone() : null, arm = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), AX = new THREE.Vector3(1, 0, 0);
++    if (lie) { lie.updateWorldMatrix(true, false); arm.copy(mid).sub(nb.obj.position).applyQuaternion(q0.clone().invert()); }
++    const side = lie && lie.worldToLocal(new THREE.Vector3(P0.x, 0, P0.z)).z < 0 ? -1 : 1;
++    const turn = (yaw, roll) => {
++      if (!nb) return;
++      if (!lie) { nb.obj.rotation.y = ry0 + yaw; nb.obj.rotation.z = rz0 + roll; return; }
++      nb.rig.turned = roll * 1.4 * side;
++      nb.obj.quaternion.copy(_q.setFromAxisAngle(AX, roll * 1.4 * side).multiply(q0));
++      nb.obj.position.copy(mid).sub(_v.copy(arm).applyQuaternion(_q));
++      nb.obj.position.y += Math.hypot(0.17 * Math.cos(roll * 1.4), 0.29 * Math.sin(roll * 1.4)) - 0.17;
++    };
+     step(0, () => { handsRoot.visible = false; });
+     tr(0.5, 2.4, k => { stage.nbLight.intensity = 2.8 * k; }, smoothK);     // v7.2: so the man he whispers to can be seen
+-    yawTo(0.5, 2.0, s.yawRot, Y_NEXT, smoothK);
+-    pitchTo(0.5, 2.0, s.pitchX, -0.06, smoothK);
++    yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
++    pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
+     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
+     sfx(5.6, 'blanket', 0.7);
+-    tr(5.6, 7.2, k => { if (nb) nb.obj.rotation.z = rz0 + 0.22 * Math.sin(k * Math.PI); }, smoothK);
++    tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
+     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
+        animation, and only change to the groaning or moving one when he starts
+        speaking." The take changes on the same frame the line does — a hard
+@@ -5480,7 +5586,7 @@
+     step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
+     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
+     sfx(8.8, 'blanket', 0.5);
+-    tr(8.8, 10.8, k => { if (nb) { nb.obj.rotation.y = ry0 + 0.35 * k; nb.obj.rotation.z = rz0 + 0.30 * k; } }, smoothK);
++    tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
+     yawTo(12.0, 15.0, Y_NEXT, stage.LIE_YAW, smoothK);
+     pitchTo(12.0, 15.0, -0.06, 0.95, smoothK);
+     fade(16.2, 18.0, 0, 1);
+diff --git a/tools/filmcheck/e2c1/baseline-phone.json b/tools/filmcheck/e2c1/baseline-phone.json
+new file mode 100644
+index 0000000..4ab50f4
+--- /dev/null
++++ b/tools/filmcheck/e2c1/baseline-phone.json
+@@ -0,0 +1,34 @@
++{
++ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
++ "at": "2026-12-25T04:53:19.729Z",
++ "sha1": "fe457e5a8e9a8f46e8acebcb588f063ec6e1ac6e",
++ "faults": [
++  {"film":"endC","kind":"still","who":"his own eyes","t0":2.2,"t1":12,"n":50,"worst":9.8,"note":"seconds without a breath","seen":50,"take":""},
++  {"film":"endC","kind":"still","who":"his own eyes","t0":15,"t1":17.8,"n":15,"worst":2.83,"note":"seconds without a breath","seen":15,"take":""},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.2,"t1":7.23,"n":2,"worst":21.79,"note":"head","seen":2,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.23,"t1":7.23,"n":1,"worst":60.07,"note":"handL","seen":1,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.2,"t1":7.23,"n":2,"worst":109.78,"note":"footL","seen":2,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"endB","kind":"still","who":"his own eyes","t0":3,"t1":22.2,"n":97,"worst":19.23,"note":"seconds without a breath","seen":97,"take":""},
++  {"film":"endA","kind":"still","who":"his own eyes","t0":15,"t1":18.6,"n":19,"worst":3.6,"note":"seconds without a breath","seen":19,"take":""},
++  {"film":"endA","kind":"still","who":"his own eyes","t0":20.8,"t1":23,"n":12,"worst":2.2,"note":"seconds without a breath","seen":12,"take":""},
++  {"film":"endA","kind":"slide","who":"his own eyes","t0":8.63,"t1":10.23,"n":9,"worst":0.78,"note":"m/s over the ground and no step in it","seen":9,"take":""},
++  {"film":"endA","kind":"slide","who":"his own eyes","t0":12.23,"t1":14.43,"n":12,"worst":0.67,"note":"m/s over the ground and no step in it","seen":12,"take":""},
++  {"film":"endA","kind":"snap","who":"fbosling 2","t0":20.67,"t1":21.63,"n":10,"worst":33.04,"note":"head","seen":10,"take":"Running"},
++  {"film":"endA","kind":"snap","who":"fbosling 2","t0":20.67,"t1":21.7,"n":8,"worst":33.37,"note":"hips","seen":8,"take":"Running"},
++  {"film":"endA","kind":"pace","who":"fbosling 2","t0":21.6,"t1":21.7,"n":4,"worst":2.36,"note":"m/s, faster than their own walk","seen":4,"take":"Running"},
++  {"film":"intro","kind":"still","who":"his own eyes","t0":69.57,"t1":71.57,"n":11,"worst":2.03,"note":"seconds without a breath","seen":11,"take":""},
++  {"film":"intro","kind":"still","who":"his own eyes","t0":77.6,"t1":83.2,"n":29,"worst":5.67,"note":"seconds without a breath","seen":29,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":23.3,"t1":26.9,"n":19,"worst":0.72,"note":"m/s over the ground and no step in it","seen":19,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":29.9,"t1":32.5,"n":14,"worst":3.38,"note":"m/s over the ground and no step in it","seen":14,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":34.1,"t1":36.9,"n":15,"worst":3.38,"note":"m/s over the ground and no step in it","seen":15,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":44.37,"t1":45.77,"n":8,"worst":0.69,"note":"m/s over the ground and no step in it","seen":8,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":46.77,"t1":49.17,"n":13,"worst":1.52,"note":"m/s over the ground and no step in it","seen":13,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":57.77,"t1":58.57,"n":5,"worst":1.16,"note":"m/s over the ground and no step in it","seen":5,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":74.57,"t1":75.77,"n":7,"worst":0.53,"note":"m/s over the ground and no step in it","seen":7,"take":""},
++  {"film":"intro","kind":"pace","who":"his own eyes","t0":30.3,"t1":36.1,"n":30,"worst":3.51,"note":"m/s, faster than he walks","seen":30,"take":""},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":41.35,"note":"head","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":24.24,"note":"hips","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":176.92,"note":"handL","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":53.2,"t1":53.2,"n":1,"worst":68.13,"note":"handL","seen":1,"take":"Talk_with_Left_Hand_Raised"}
++ ]
++}
+diff --git a/tools/filmcheck/e2c1/baseline.json b/tools/filmcheck/e2c1/baseline.json
+new file mode 100644
+index 0000000..814bdee
+--- /dev/null
++++ b/tools/filmcheck/e2c1/baseline.json
+@@ -0,0 +1,34 @@
++{
++ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
++ "at": "2026-12-25T04:52:33.647Z",
++ "sha1": "fe457e5a8e9a8f46e8acebcb588f063ec6e1ac6e",
++ "faults": [
++  {"film":"endA","kind":"still","who":"his own eyes","t0":15,"t1":18.6,"n":19,"worst":3.6,"note":"seconds without a breath","seen":19,"take":""},
++  {"film":"endA","kind":"still","who":"his own eyes","t0":20.8,"t1":23,"n":12,"worst":2.2,"note":"seconds without a breath","seen":12,"take":""},
++  {"film":"endA","kind":"slide","who":"his own eyes","t0":8.63,"t1":10.23,"n":9,"worst":0.78,"note":"m/s over the ground and no step in it","seen":9,"take":""},
++  {"film":"endA","kind":"slide","who":"his own eyes","t0":12.23,"t1":14.43,"n":12,"worst":0.67,"note":"m/s over the ground and no step in it","seen":12,"take":""},
++  {"film":"endA","kind":"snap","who":"fbosling 2","t0":20.67,"t1":21.63,"n":10,"worst":33.04,"note":"head","seen":10,"take":"Running"},
++  {"film":"endA","kind":"snap","who":"fbosling 2","t0":20.67,"t1":21.7,"n":8,"worst":33.37,"note":"hips","seen":8,"take":"Running"},
++  {"film":"endA","kind":"pace","who":"fbosling 2","t0":21.6,"t1":21.7,"n":4,"worst":2.36,"note":"m/s, faster than their own walk","seen":4,"take":"Running"},
++  {"film":"endB","kind":"still","who":"his own eyes","t0":3,"t1":22.2,"n":97,"worst":19.23,"note":"seconds without a breath","seen":97,"take":""},
++  {"film":"endC","kind":"still","who":"his own eyes","t0":2,"t1":12,"n":51,"worst":10,"note":"seconds without a breath","seen":51,"take":""},
++  {"film":"endC","kind":"still","who":"his own eyes","t0":15,"t1":17.8,"n":15,"worst":2.83,"note":"seconds without a breath","seen":15,"take":""},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.2,"t1":7.23,"n":2,"worst":21.79,"note":"head","seen":2,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.23,"t1":7.23,"n":1,"worst":60.07,"note":"handL","seen":1,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"endC","kind":"snap","who":"sleepanim 2","t0":7.2,"t1":7.23,"n":2,"worst":109.78,"note":"footL","seen":2,"take":"Groan_Holding_Stomach_in_Sleep"},
++  {"film":"intro","kind":"still","who":"his own eyes","t0":69.57,"t1":71.57,"n":11,"worst":2.03,"note":"seconds without a breath","seen":11,"take":""},
++  {"film":"intro","kind":"still","who":"his own eyes","t0":77.6,"t1":83.2,"n":29,"worst":5.67,"note":"seconds without a breath","seen":29,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":23.3,"t1":26.9,"n":19,"worst":0.72,"note":"m/s over the ground and no step in it","seen":19,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":29.9,"t1":32.5,"n":14,"worst":3.38,"note":"m/s over the ground and no step in it","seen":14,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":34.1,"t1":36.9,"n":15,"worst":3.38,"note":"m/s over the ground and no step in it","seen":15,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":44.37,"t1":45.77,"n":8,"worst":0.69,"note":"m/s over the ground and no step in it","seen":8,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":46.77,"t1":49.17,"n":13,"worst":1.52,"note":"m/s over the ground and no step in it","seen":13,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":57.77,"t1":58.57,"n":5,"worst":1.16,"note":"m/s over the ground and no step in it","seen":5,"take":""},
++  {"film":"intro","kind":"slide","who":"his own eyes","t0":74.57,"t1":75.77,"n":7,"worst":0.53,"note":"m/s over the ground and no step in it","seen":7,"take":""},
++  {"film":"intro","kind":"pace","who":"his own eyes","t0":30.3,"t1":36.1,"n":30,"worst":3.51,"note":"m/s, faster than he walks","seen":30,"take":""},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":41.35,"note":"head","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":24.24,"note":"hips","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":52.3,"t1":52.33,"n":2,"worst":176.92,"note":"handL","seen":2,"take":"Talk_with_Left_Hand_Raised"},
++  {"film":"intro","kind":"snap","who":"fbosling","t0":53.2,"t1":53.2,"n":1,"worst":68.13,"note":"handL","seen":1,"take":"Talk_with_Left_Hand_Raised"}
++ ]
++}
+diff --git a/tools/net/allow/e2c1-mend.json b/tools/net/allow/e2c1-mend.json
+new file mode 100644
+index 0000000..c64a098
+--- /dev/null
++++ b/tools/net/allow/e2c1-mend.json
+@@ -0,0 +1,53 @@
++[
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "thing",
++  "sign": "changed",
++  "why": "the shower's taps, arms and drains (new); the men asleep on their own mattresses, heads on their pillows, their shadows with them; each drop of the shower a thin line, not a ball"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "thing",
++  "sign": "new",
++  "why": "the shower's taps, arms and drains (new); the men asleep on their own mattresses, heads on their pillows, their shadows with them; each drop of the shower a thin line, not a ball"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "opening",
++  "kind": "lens",
++  "why": "37 to 43 s: he looks out over the parade square, as the shot was written, not at a wall"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "ending C",
++  "kind": "lens",
++  "why": "the sleeper he whispers to is in a phone's picture as he answers"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "body",
++  "who": "sleepanim*",
++  "why": "the men asleep lie on their mattresses, heads on their pillows; the one he whispers to turns over on his own"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "mover",
++  "why": "what moves with his eyes, with the sleeper who turns over, and the water's own lines"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "paint",
++  "why": "the water's own lines, and the drops that jump off the tile"
++ },
++ {
++  "chapter": "e2c1",
++  "seg": "*",
++  "kind": "seen",
++  "why": "the drops that jump off the tile come and go with the water; what has left the head still falls when it is shut"
++ }
++]
+\ No newline at end of file

@@ -1,0 +1,12 @@
+/* the drop's lens stood further back: how far the ring of the mark at the mirror's upper corner is past the page, for each distance; and what holding the mark in by the OPEN ring moves it by */
+const W = innerWidth, H = innerHeight, out = { page: [W, H], slow: FILMSAPI.QUICKSLOW }, v = new THREE.Vector3(), cam = new THREE.PerspectiveCamera(), dir = new THREE.Vector3(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), S = +FILMSAPI.QUICKSLOW || 1;
+for (const k of ['endB', 'endC', 'endD']) { const [X, T] = FILM(k), tc = k === 'endC' ? T.dm + 2.9 : T.catch; X.frame(Math.max(0.1, (Number.isFinite(T.hook) ? T.hook : T.dm) - 3)); const at = FILMSAPI.films.hookAt(), MA = WORLD.ROOMS.r916 ? WORLD.ROOMS.r916.mirror.at : null, res = {};
+  for (let q = 0; q <= 16; q++) { const back = q * 0.05; let worst = 0, first = null, held = 0, heldPast = 0; for (let i = 0; i <= 23; i++) { const e = i / 20, t = tc + e * S, R = 30 * (1 + (1 - Math.min(1, e / 1.15)) * 1.8) + 0; X.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(eye); camera.getWorldDirection(dir);
+      /* the same point looked at, from `back` metres further off along the floor */
+      const d = MA ? Math.hypot(MA[0] - eye.x, MA[2] - eye.z) : 1; aim.copy(eye).addScaledVector(dir, d / Math.max(0.2, Math.hypot(dir.x, dir.z))); const h = Math.hypot(dir.x, dir.z); cam.fov = camera.fov; cam.aspect = camera.aspect; cam.near = 0.05; cam.far = 50; cam.position.set(eye.x - dir.x / h * back, eye.y, eye.z - dir.z / h * back); cam.lookAt(aim); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      v.set(at.x, at.y, at.z).project(cam); const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H, past = Math.max(0, R - x, x + R - W, R - y, y + R - H); worst = Math.max(worst, past); if (i === 0) first = [Math.round(x), Math.round(y)];
+      const mx = Math.min(W / 2, 86), my = Math.min(H / 2, 86), hx = Math.max(mx, Math.min(W - mx, x)), hy = Math.max(my, Math.min(H - my, y)); held = Math.max(held, Math.hypot(hx - x, hy - y)); heldPast = Math.max(heldPast, R - hx, hx + R - W, R - hy, hy + R - H); }
+    if (q === 0) res.now = { at: first, ringPast: +worst.toFixed(0), heldByOpenRingMovesIt: +held.toFixed(0), thenPast: +Math.max(0, heldPast).toFixed(1), lens: +camera.fov.toFixed(1), eyeToMirror: MA ? +Math.hypot(MA[0] - eye.x, MA[2] - eye.z).toFixed(2) : null };
+    if (worst <= 0 && res.back == null) { res.back = +back.toFixed(2); res.atThen = first; } }
+  if (res.back == null) res.back = 'more than 0.8'; out[k] = res; }
+return out;

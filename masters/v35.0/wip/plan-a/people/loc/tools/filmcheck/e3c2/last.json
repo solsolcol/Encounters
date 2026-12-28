@@ -1,0 +1,87 @@
+{
+ "chapter": "e3c2",
+ "asset": "e3c2.218052663d.js",
+ "sha1": "98308b422e188cc97785a29631141e905a18430a",
+ "at": "2026-12-25T05:29:52.815Z",
+ "films": {
+  "endC": {
+   "secs": 38.1,
+   "frames": 1133,
+   "cuts": [],
+   "read": {
+    "cg_woman2": 1133,
+    "cg_man2": 1133,
+    "cg_woman2 2": 1133,
+    "cg_man2 2": 1039,
+    "cg_woman2 3": 1015,
+    "cg_man2 3": 856,
+    "cg_man2hd": 1133,
+    "cg_woman2hd": 1133,
+    "cg_man2hd 2": 1061,
+    "cg_woman2 4": 347,
+    "cg_man2 4": 299,
+    "cg_woman2 5": 266,
+    "cg_woman2hd 2": 480,
+    "cg_man2 5": 211,
+    "cg_woman2 6": 162,
+    "cg_man2 6": 117,
+    "cg_woman2 7": 116,
+    "cg_man2 8": 93,
+    "cg_woman2 10": 97,
+    "cg_man2 9": 100,
+    "monkrow": 1088,
+    "monkrow 2": 1060,
+    "monkrow 3": 1030,
+    "monkrow 4": 933,
+    "monkrow 5": 330,
+    "monkrow 6": 259,
+    "monkrow 7": 174,
+    "monkrow 8": 108,
+    "monkrow 9": 97
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 6.27,
+     "t1": 6.3,
+     "n": 2,
+     "worst": 10.14,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 7.03,
+     "t1": 7.1,
+     "n": 3,
+     "worst": 13.57,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 3.4,
+     "t1": 6.2,
+     "n": 15,
+     "worst": 2.8,
+     "note": "seconds without a breath",
+     "seen": 15,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 3,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

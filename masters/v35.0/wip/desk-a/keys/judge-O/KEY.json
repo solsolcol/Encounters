@@ -1,0 +1,38 @@
+{
+ "01-phone.jpg": {
+  "moment": "endD:13.2-19.6",
+  "new": "Y",
+  "what": "D: his key card, phone",
+  "screen": "phone"
+ },
+ "02-phone.jpg": {
+  "moment": "endB:183.4-189.6",
+  "new": "X",
+  "what": "B: still mirror, lighter",
+  "screen": "phone"
+ },
+ "03-desktop.jpg": {
+  "moment": "knock:4.2-7.6",
+  "new": "X",
+  "what": "knock: nearer, a desktop",
+  "screen": "desktop"
+ },
+ "04-phone.jpg": {
+  "moment": "endD:1.0-12.8",
+  "new": "X",
+  "what": "D: the first two-shot and the singles on a phone",
+  "screen": "phone"
+ },
+ "05-desktop.jpg": {
+  "moment": "endA:202.4-208.6",
+  "new": "X",
+  "what": "A: still mirror, desktop",
+  "screen": "desktop"
+ },
+ "06-phone.jpg": {
+  "moment": "endA:202.4-208.8",
+  "new": "Y",
+  "what": "A: still mirror, lighter",
+  "screen": "phone"
+ }
+}

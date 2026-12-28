@@ -1,0 +1,107 @@
+--- a/resumetest.mjs
++++ b/resumetest.mjs
+@@ -225,6 +225,25 @@
+     && prev !== null, before);
+ }
+ 
++/* --- 7c. the title stands in the chapter Continue opens (v34.0) ------------
++   A save in another chapter: the page boots in it, Continue goes straight in, and New game still begins at chapter 1.
++   And nobody is locked out by a chapter his phone cannot stand in: a boot that never got as far as a calm title leaves
++   its mark, and the next one stands in chapter 1, from where Continue goes there the old way. */
++{
++  const plant = (mark) => p.evaluate((mark) => {
++    localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({ v: 2, ch: 'ch2', stats: { sanity: 71, awareness: 44, wisdom: 33 }, inv: { gear: {}, bag: [] }, at: null, done: false, t: 1 }));
++    if (mark) localStorage.setItem('mz.encounters.booting', mark); else localStorage.removeItem('mz.encounters.booting');
++  }, mark);
++  const where = () => p.evaluate(() => ({ ch: window.__enc.worldState().ch, boot: window.__enc.bootSaved(), btn: document.getElementById('startBtn').textContent.trim() }));
++  await plant(''); await boot(); const a = await where();
++  out.bootsInTheSavesChapter = a.ch === 'ch2' && a.boot.ch === 'ch2' && a.btn === 'Continue';
++  await p.click('#newGameBtn'); await p.waitForTimeout(300); await p.click('#newYes'); await toPlay(p);
++  out.newGameStillBeginsAtOne = await p.evaluate(() => window.__enc.worldState().ch === 'ch1');
++  await plant('ch2'); await boot(); const b2 = await where();
++  out.fallenBootStandsInOne = b2.ch === 'ch1' && b2.boot.ch === null && b2.btn === 'Continue' && await p.evaluate(() => localStorage.getItem('mz.encounters.booting') === null);
++  await play(); out.andContinueStillGoesThere = await p.evaluate(() => window.__enc.worldState().ch === 'ch2');
++}
++
+ // --- 8. a save for a chapter this build no longer has ------------------------
+ await p.evaluate(() => {
+   localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({
+@@ -248,6 +267,7 @@
+   'resumedExactly', 'amuletResumed', 'ghostRearmed', 'confirmAppears', 'cancelKeepsSave',
+   'newGameResets', 'newGameBackAtSpawn', 'faintSavesChapterStart',
+   'deepLinkIgnoresSave', 'deepLinkPlaysItsChapter', 'deepLinkKeptTheSave',
++  'bootsInTheSavesChapter', 'newGameStillBeginsAtOne', 'fallenBootStandsInOne', 'andContinueStillGoesThere',
+   'goneChapterFallsBack', 'stillPlayableAfterGoneChapter'];
+ for (const k of MUST) if (out[k] !== true) errs.push(`ERR resume promise broken: ${k}`);
+ console.log('errors:', errs.length ? errs : 'none');
+--- a/src/main.js
++++ b/src/main.js
+@@ -203,10 +203,26 @@
+   // them, making ?ch=constructor a dead boot instead of a fallback
+   return chapterExists(want) ? want : null;
+ })();
+-let CH_KEY = CH_ASKED || 'ch1';
++/* v34.0 · A SAVE'S OWN CHAPTER IS BUILT AT THE BOOT (24 Dec 2026, the wait before the first picture measured). The page always stood in chapter 1, whatever the save said: a player on his way into another chapter waited for chapter 1's world to be
++   built, its models read and thrown away again, and only once he had pressed CONTINUE was his own begun. Now the title stands in the chapter Continue opens, as a ?ch= link's title always stood in the chapter it names: what is loaded, unpacked and asked for
++   while he reads the title is his. New game still goes back to chapter 1 (BOOT_CH), and a finished run whose chapter has one after it now is moved there at the title as before (paintTitle's line above it).
++   NEVER A WAY TO BE LOCKED OUT: a phone that cannot stand in that chapter at all would fall over at the title, before there was anything to press. So the chapter is written down as the boot begins and struck out once the title stands calm or a run is entered
++   (bootStood, below); a boot that finds the last one never got that far stands in chapter 1, as every boot did before. `?opt=bootSaved:0` for the old way */
++const SAVE_KEY = 'mz.encounters.checkpoint', BOOT_KEY = 'mz.encounters.booting';
++const SAVE_V = 2;                  // v1 (v3.5) still loads: no `at`, no `done`
++const BOOT_SAVED = (() => {
++  if (CH_ASKED || /[?&]opt=[^&]*\bbootSaved:0/.test(location.search)) return null;
++  try {
++    const fell = localStorage.getItem(BOOT_KEY); if (fell !== null) localStorage.removeItem(BOOT_KEY);
++    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
++    if (!s || typeof s !== 'object' || (s.v !== 1 && s.v !== SAVE_V) || !chapterExists(s.ch) || s.ch === 'ch1' || window.__CHAPTERS__[s.ch].preview || fell === s.ch) return null;
++    localStorage.setItem(BOOT_KEY, s.ch); return s.ch;
++  } catch { return null; }         // absent, unreadable, or half-written: chapter 1, as ever
++})();
++let CH_KEY = CH_ASKED || BOOT_SAVED || 'ch1';
+ let CH = (window.__CHAPTERS__ || {})[CH_KEY];
+ if (!CH) throw new Error('no chapter registered — chapters/ch1.js must load before the engine');
+-const BOOT_CH = CH_KEY;      // where New game goes back to, whatever a save said
++const BOOT_CH = CH_ASKED || 'ch1';      // where New game goes back to, whatever a save said
+ /* v22.3: has the world standing been PLAYED since it was built? A stage that has only been built is exactly what a
+    build leaves, and freshStage() leaves it alone — a deep link's new game keeps what build() set up (the fixture's
+    objective and phase, set from inside build(): v22.2 reset them away and fixturetest said so); one that has been
+@@ -17997,9 +18013,7 @@
+ 
+    Every access is guarded: localStorage THROWS outright in some privacy
+    modes, rather than politely returning null.                             */
+-const SAVE_KEY = 'mz.encounters.checkpoint';
+-
+-const SAVE_V = 2;                  // v1 (v3.5) still loads: no `at`, no `done`
++/* (SAVE_KEY and SAVE_V stand at the top of this file since 24 Dec 2026: the boot reads the save to know which chapter to stand in) */
+ 
+ /* ══ v27.0 · THE SIXTY-SIXTH SEAM: A LOSS THAT BEGINS AGAIN AT THE CHAPTER'S HELD POINT (kit.losePoint) ══════════════════
+    Chad, 21 Nov 2026 (R139): "if the player loses the holy water fight, instead of restarting the entire chapter again,
+@@ -24368,7 +24382,10 @@
+    `place` runs while the screen is already black: everything it moves has
+    to be moved BEFORE the fade out, or the player watches themselves being
+    teleported.                                                            */
++function bootStood() { try { localStorage.removeItem(BOOT_KEY); } catch { /* storage blocked: nothing was written either */ } }
++if (BOOT_SAVED) { let calm = 0; const look = () => { calm = document.hidden || loadPending > 0 || !stage.ready() ? 0 : calm + 1; if (calm >= 3) bootStood(); else setTimeout(look, 1000); }; setTimeout(look, 2000); }
+ function enterWorld(place, opts = {}) {
++  if (BOOT_SAVED) bootStood();
+   /* v12.2: every way into a chapter starts on the chapter's own lens with
+      no aim held and no recoil owed. `weaponUp` itself is DERIVED on the
+      frame (weaponFrame), so there is nothing to sync here — only state to
+@@ -24601,7 +24618,7 @@
+   if (!resumeRun()) newGame();
+ };
+ $('newGameBtn').onclick = () => showNewConfirm(true);
+-$('newYes').onclick = () => { showNewConfirm(false); newGame(); };
++$('newYes').onclick = () => { showNewConfirm(false); if (CH_KEY === BOOT_CH) return newGame(); packLoad(BOOT_CH); goDark(() => newGame()); };      // (v34.0: a title that stands in a later chapter has chapter 1 to build first: dark, then the change, as the selector does it)
+ $('newNo').onclick = () => showNewConfirm(false);
+ function showNewConfirm(on) { ui.newConfirm?.classList.toggle('hide', !on); }
+ 
+@@ -26673,7 +26690,7 @@
+                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
+                  ahead: () => ({ asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
+                  preroll: () => ({ n: pre.n, all: pre.all, same: pre.same, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
+-                 decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
++                 bootSaved: () => ({ ch: BOOT_SAVED, open: (() => { try { return localStorage.getItem(BOOT_KEY); } catch { return null; } })() }), decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
+                  lightMem: () => lightMemRead(),
+                  get shadowDirty() { return shadowDirty; },
+                  letterbox: () => letterbox, vmVisible: () => anyVisibleMesh(handsRoot),

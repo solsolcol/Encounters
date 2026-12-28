@@ -1,0 +1,7 @@
+#!/bin/bash
+# rebase.sh <name> <base commit> : out/<name>.diff, made on <base>, laid on HEAD by a three-way merge file by file; a line that meets stops it and is shown. Leaves out/<name>.new.diff
+S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; D=$S/ag/desk-b; G="git -C /home/user/Encounters"; N=$1; B=$2; R=$D/rb; rm -rf $R; mkdir -p $R/base $R/head; bad=0
+F=$(grep '^+++ b/' $D/out/$N.diff | cut -c7- | cut -f1); for f in $F; do for w in base head; do c=$([ $w = base ] && echo $B || echo HEAD); mkdir -p $R/$w/$(dirname $f); $G cat-file -e $c:$f 2>/dev/null && $G show $c:$f > $R/$w/$f; done; done
+cp -r $R/base $R/new; (cd $R/new && git init -q . && git apply --whitespace=nowarn $D/out/$N.diff; r=$?; rm -rf .git; exit $r) || { echo "it does not lay on its own base"; exit 1; }
+cp -r $R/head $R/out; for f in $F; do if [ -f $R/base/$f ] && [ -f $R/head/$f ]; then git merge-file -p --diff3 -L HEAD -L base -L $N $R/head/$f $R/base/$f $R/new/$f > $R/m 2>/dev/null; c=$?; if [ $c -gt 0 ]; then echo "MEETS: $f, $c places"; grep -n -A 14 '^<<<<<<<' $R/m | cut -c1-260 | head -60; bad=1; fi; cp $R/m $R/out/$f; else mkdir -p $R/out/$(dirname $f); cp $R/new/$f $R/out/$f; fi; done
+[ $bad = 0 ] || exit 1; cd $R; git diff --no-index --no-color --src-prefix=a/ --dst-prefix=b/ head out | sed -E "s#^(diff --git a/)[^ ]*(head|out)/([^ ]+) b/[^ ]*(head|out)/([^ ]+)#\1\3 b/\5#; s#^(---|\+\+\+) (a|b)/(head|out)/#\1 \2/#" > $D/out/$N.new.diff; echo "$N on HEAD: +$(grep -c '^+[^+]' $D/out/$N.new.diff) -$(grep -c '^-[^-]' $D/out/$N.new.diff)"

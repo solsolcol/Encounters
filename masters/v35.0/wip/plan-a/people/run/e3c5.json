@@ -1,0 +1,1 @@
+[["      talk: 'Talk_with_Hands_Open', talkWeight: 0.85, look: 1, armFix: { sh: 6, arm: 7 } });\n", "      talk: 'Talk_with_Hands_Open', talkWeight: 0.85, look: 1, armFix: { sh: 6, arm: 7 } });\n    if (ctx.lib) { const LIB = ctx.lib.people(THREE, { who: { owner: { P: () => cntLive.owner } } }); window.__X = { owner: () => LIB.of('owner') }; }\n"]]

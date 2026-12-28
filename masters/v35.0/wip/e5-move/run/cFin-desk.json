@@ -1,0 +1,22 @@
+{
+ "chapter": "e5c1",
+ "asset": "e5c1.ea138547b2.js",
+ "sha1": "97c1ef436248808e115b807427419a12f7abb53d",
+ "at": "2026-12-25T05:36:01.651Z",
+ "films": {
+  "endD": {
+   "secs": 161.3,
+   "frames": 4839,
+   "read": {
+    "pho": 150,
+    "phoStand": 1214
+   },
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

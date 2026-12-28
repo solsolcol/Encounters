@@ -1,0 +1,5 @@
+#!/bin/bash
+# tryon.sh <ref> : both sets laid on that commit's files, in a folder of its own, and the chapter assembled from them
+set -e; cd /home/user/Encounters; S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-speed; R=$1; rm -rf $S/tip2; mkdir -p $S/tip2
+for f in $(git ls-tree -r --name-only $R -- src/main.js src/faces tools/patchthree.mjs tools/cutlists.mjs build.py docs/WORKFLOW.md docs/OPEN-ITEMS.md docs/SEAMS.md fixturetest.mjs masters/v33.0/parts masters/v33.0/props/cuts.json); do mkdir -p $S/tip2/$(dirname $f); git show $R:$f > $S/tip2/$f; done; mkdir -p $S/tip2/assets
+if ! grep -q answerAgain $S/tip2/tools/patchthree.mjs; then python3 -I $S/setA/lay.py $S/tip2; fi; if ! grep -q restful $S/tip2/masters/v33.0/parts/b_world.js; then python3 -I $S/setB/lay.py $S/tip2; fi; ENC_PARTS=$S/tip2/masters/v33.0/parts python3 -I masters/v33.0/assemble.py --out $S/tip2/e5c5.js 2>&1 | tail -1 | cut -c1-80; node --check $S/tip2/e5c5.js; for f in $S/tip2/src/main.js $S/tip2/src/faces/*.mjs $S/tip2/tools/*.mjs; do cp $f /tmp/hs-chk.mjs; node --check /tmp/hs-chk.mjs; done; rm -f /tmp/hs-chk.mjs; sha1sum $S/tip2/e5c5.js | cut -c1-40

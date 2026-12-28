@@ -1,0 +1,18 @@
+diff --git a/src/main.js b/src/main.js
+index eab0c7d..6ce588a 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -3129,9 +3129,10 @@ void main() {
+     vec4 f0 = texture2D(cocTex, uv); float lone = smoothstep(0.35, 0.65, f0.b), rc = max(max(f0.r, f0.g), lone * f0.a / max(f0.b, 0.01)) * fBlur;
+     if (rc > 0.5) {
+       float L = max(0.0, log2(rc / 3.0)), sp = gh(floor(p), 11.0) * 6.2831853, own = 1.0 - lone, rm = max(rc, 4.0 * lone); bool beyond = f0.r >= f0.g;
+-      vec3 pic = col, acc = textureLod(map, uv, L).rgb * own; float wsum = own;
+-      for (int i = 0; i < 12; i++) {
+-        float fi = float(i), rr = rm * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
++      /* (in the hair's breadth beside an outline most of the twelve places lie on the sharp thing and count for nothing, and each point laid its own few another way: sand, and a spark where a lit window stood. There it is thirty-two, laid the same for every point) */
++      float ns = lone > 0.0 ? 32.0 : 12.0; sp *= own; vec3 pic = col, acc = textureLod(map, uv, L).rgb * own; float wsum = own;
++      for (int i = 0; i < 32; i++) {
++        if (float(i) >= ns) break; float fi = float(i), rr = rm * sqrt((fi + 0.5) / ns), aa = fi * 2.39996323 + sp;
+         vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi), s = texture2D(cocTex, su).rg * fBlur;
+         float w = smoothstep(0.25, 1.0, max(s.r, s.g)) * (beyond && s.g > s.r ? smoothstep(rr - 1.0, rr + 1.0, s.g) : 1.0);
+         acc += textureLod(map, su, L).rgb * w; wsum += w;

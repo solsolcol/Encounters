@@ -1,0 +1,281 @@
+[
+ {
+  "name": "u53bstreet",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "STREET bed: the small Thai town at night (the opening's street, ending A's and D's street beats)"
+ },
+ {
+  "name": "u53broom",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "ROOM bed: his room (play 1, ending A's room 214)"
+ },
+ {
+  "name": "u53bhall",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "CORRIDOR bed: the third and fifth floors (play 2 to 4)"
+ },
+ {
+  "name": "u53blobby",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "LOBBY bed: the lobby after midnight (the opening's glass, the endings' lobby)"
+ },
+ {
+  "name": "u53blift",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "LIFT bed: the car moving (the ride up, the lift film)"
+ },
+ {
+  "name": "u53bdawn",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "DAWN bed: the town at dawn (endings A, B, D)"
+ },
+ {
+  "name": "u53roar",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "THE FORCE: the room's roar pouring out of 508 (the door film, BACK AWAY, ending C)"
+ },
+ {
+  "name": "u53chant",
+  "secs": 21,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "THE CHANT THROUGH HIM (R24: \"a soft whispering murmur that cannot make out the words in a thep language\"): his own voice whispering the Thep language (the door film, BACK AWAY); the old wordless chant's four takes in raw/old",
+  "prompt": "TTS eleven_v4, Brian Nguyen (bP8FJDHmWVEgXJDitdQd), stability 0.6, similarity 0.9: [whispering] Saruem... saruem, sawiang thila. Ruunga nureh... ngarueh tosa, khalim moreh. Iya... saruem, sawiang thila, ruunga, ruunga nureh. Tosa iya... khalim moreh, sawiang... thila. Saruem... saruem, ngarueh tosa... ruunga nureh. (the Thep language of episode 5 chapter 2's whispers)"
+ },
+ {
+  "name": "u53bang",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Desmond banging on his door (play 1)"
+ },
+ {
+  "name": "u53rush",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush leaving the doorway (BACK AWAY)"
+ },
+ {
+  "name": "u53blow",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "BLOW: his breath out (BACK AWAY)"
+ },
+ {
+  "name": "u53push",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush pushed back (BACK AWAY)"
+ },
+ {
+  "name": "u53hit",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a rush that lands (BACK AWAY)"
+ },
+ {
+  "name": "u53btn",
+  "secs": 3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Desmond pressing the call button again and again (BACK AWAY)"
+ },
+ {
+  "name": "u53bell",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the front desk bell (ending A)"
+ },
+ {
+  "name": "u53horn",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the van's horn at dawn (endings A, D)"
+ },
+ {
+  "name": "u53card",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a hotel key card tapped on 508's door reader: one beep, the lock's motor, the bolt (R20: the room key a card)",
+  "prompt": "A hotel room door's key card reader: a plastic key card tapped once against the reader, one short clean electronic beep, then the electronic lock's small motor whirs and the bolt clicks open. Close, dry, quiet corridor, no music, no voice."
+ },
+ {
+  "name": "u53cardput",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a key card handed over or set on the counter (Desmond's to him; Pim's new room in endings A and B) (R20: the room keys cards)",
+  "prompt": "A plastic hotel key card on a small plastic tag set down on a wooden reception counter: one soft plastic tap and a tiny metal ring clink. Close, dry, quiet room, no music, no voice."
+ },
+ {
+  "name": "u53appear",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "BACK AWAY: the force showing itself at a spot in the corridor, heard from there (R22: look, blow, back away)",
+  "prompt": "A dark spirit appearing suddenly in a quiet hotel corridor at night: a short cold breathy rush of air swelling in, a low hollow pressure thump, and a faint airy hiss trailing off. About one second. Close, eerie, no words, no voice, no music."
+ },
+ {
+  "name": "u53wail",
+  "secs": 4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY",
+  "prompt": "A female spirit's long, mournful, ghostly wail in a dark hotel corridor at night: a breathy, wordless, unearthly woman's voice rising and falling, cold and hollow, with a faint airy echo. No words, no music."
+ },
+ {
+  "name": "u53shriek",
+  "secs": 2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the entity blown back (R24: \"It should react with a sound everytime it gets blown back\"), its pitch varied a little each time",
+  "prompt": "A female ghost recoiling as she is driven back: a short, sharp, anguished wordless wail that breaks into a hiss and fades, eerie and close, in a quiet hotel corridor. No words, no music."
+ },
+ {
+  "name": "u53amulet",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his LP Phiboon amulet put on: BLOW appears (R34)",
+  "prompt": "One soft, warm temple bell chime with a gentle golden shimmer and a low hum underneath, like a blessed amulet being put on: it blooms and fades calmly. Quiet room, no music, no voice."
+ },
+ {
+  "name": "u53sknock",
+  "secs": 3.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a sting as the banging on his door starts (R26)",
+  "prompt": "A short horror film sting: a deep, muffled low drum hit with a cold rising string scrape after it, sudden dread, for the moment someone bangs on a hotel room door late at night. No voice."
+ },
+ {
+  "name": "u53ssee",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a sting the first time he sees the thing (R26)",
+  "prompt": "A dissonant orchestral horror sting: a sharp high string stab over a deep sub boom, with a breathy rising whoosh, for the instant a man first sees a shapeless dark presence in a hotel corridor. No voice."
+ },
+ {
+  "name": "u53slam",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "508 slams shut by itself (ending D, R36)",
+  "prompt": "A heavy wooden hotel room door slamming shut by itself in an empty tiled corridor at night: a violent bang, the frame and lock rattling, a short deep echo down the hall. No voice."
+ },
+ {
+  "name": "u53thud",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "thrown against the corridor wall (ending D, R36)",
+  "prompt": "A man’s body thrown hard against a plaster corridor wall: one heavy dull thud with a crack in the plaster, then the scrape of his back sliding down the wall to the tiled floor. No voice, no music."
+ },
+ {
+  "name": "u53ring",
+  "secs": 5.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his ears ringing after the blow (ending D, R36)",
+  "prompt": "The high thin ringing in the ears after a hard blow to the head, slowly fading, with a muffled slow heartbeat underneath and the room sound dulled. No voice, no music."
+ },
+ {
+  "name": "u53tap",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 4,
+  "family": "fx",
+  "flow": "GomYQcGFOQkOiOrgoNR2",
+  "where": "his thumbs typing on his phone (ending B’s message): R31, a phone’s own keyboard, made in place of the copy of u51tap",
+  "prompt": "Close-up of a thumb typing fast on a smartphone’s touchscreen keyboard: a quick run of the phone’s own soft keyboard tick sounds, light high clicks, one per letter, a quiet room at night. No mechanical keyboard, no desk, no music."
+ },
+ {
+  "name": "u53static",
+  "secs": 2.6,
+  "takes": 4,
+  "family": "fx",
+  "where": "508's television switching on by itself to static, and off (endings C and D, R53)",
+  "prompt": "An old hotel room television switching on by itself in a dark, silent room: a sharp click, then a burst of loud hissing white-noise static with a faint electronic whine, then it cuts off abruptly with a click. No music, no voices."
+ },
+ {
+  "name": "u53whisp",
+  "secs": 4.0,
+  "takes": 4,
+  "family": "fx",
+  "where": "a woman's whisper in 508's dark, no words (endings C and D, R53)",
+  "prompt": "A woman's faint, breathy, wordless whispering very close in a dark empty room: unintelligible hushed breaths and soft hisses, slow, eerie and intimate, no words that can be understood, no music."
+ },
+ {
+  "name": "u53dread",
+  "secs": 12,
+  "loop": true,
+  "takes": 4,
+  "family": "bed",
+  "where": "508's dread: the dark room's low drone, held under the endings' scene in it (R53)",
+  "prompt": "A low ominous drone for a horror scene in a dark hotel room at night: a deep sub-bass hum that slowly swells and recedes, a faint dissonant high whine hanging above it, the air thick and still, no melody, no percussion, no voices."
+ },
+ {
+  "name": "u53slide",
+  "secs": 2.2,
+  "takes": 4,
+  "family": "fx",
+  "where": "his body sliding down the corridor's wall and falling onto the tiles (ending D, R52; ending C, R55)",
+  "prompt": "A man's body sliding down a plaster wall after being thrown hard against it: his clothes scraping down the wall, the body slumping, then falling heavily sideways onto a hard tiled floor with a dull thud. No voice, no music."
+ },
+ {
+  "name": "u53creak",
+  "secs": 2.2,
+  "takes": 4,
+  "family": "fx",
+  "where": "a bed in 508 creaking as if someone unseen sat on it (ending C, R53)",
+  "prompt": "An old wooden bed frame creaking slowly in a dark, silent hotel room, as if someone unseen had just sat down on the mattress. No voice, no music."
+ }
+]

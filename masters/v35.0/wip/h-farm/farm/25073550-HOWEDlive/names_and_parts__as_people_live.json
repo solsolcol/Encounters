@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 7, "all": 32, "commit": "2fcbd1b8", "last": "namescan: 31 JS files, shell.html and build.py read; 12 found, 0 not yet read and kept\nthe shared bodies are eased as the finale eases them: true\nerrors: none\npython3: can't open file '/home/runner/enc/tools/relbuild.py': [Errno 2] No such file or directory", "machine": ""}

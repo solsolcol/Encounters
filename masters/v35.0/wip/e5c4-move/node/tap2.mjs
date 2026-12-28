@@ -1,0 +1,6 @@
+/* tap2.mjs: fc.mjs over my own table of films (new/tools/filmcheck/films/e5c4.js), its held-by-a-player film with other holds: HOLDS='[[a,b],...]' */
+import fs from 'node:fs'; const D = '/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/e5c4-move/', R = '/home/user/Encounters/tools/filmcheck/films/e5c4.js';
+let s = fs.readFileSync(D + 'node/fc.mjs', 'utf8'), old = fs.readFileSync(R, 'utf8'), neu = fs.readFileSync(D + 'new/tools/filmcheck/films/e5c4.js', 'utf8'); if (process.env.HOLDS) neu = neu.replace(/H = \[\[0\.4, 1\.5\].*?\]\];/, 'H = ' + process.env.HOLDS + ';'); if (process.env.END) neu = neu.replace('{ end: 21 }]', '{ end: ' + process.env.END + ' }]');
+fs.writeFileSync(D + 'node/tab.new.txt', neu);
+s = s.replace("fn = pageFn(CH, '');", "fn0 = pageFn(CH, ''), fn = (() => { const m = (x) => { const i = x.indexOf('FILMS.endAhold'); return x.slice(i, x.indexOf('\\n  return {', i)); }, o = m(fs.readFileSync(" + JSON.stringify(R) + ", 'utf8')), n = m(fs.readFileSync(" + JSON.stringify(D + 'node/tab.new.txt') + ", 'utf8')); if (fn0.split(o).length !== 2) throw new Error('the table has another shape'); return fn0.replace(o, () => n); })();");
+fs.writeFileSync(D + 'node/fctap.mjs', s);

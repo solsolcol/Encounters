@@ -1,0 +1,37 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -1866,8 +1866,10 @@
+     // 3.5–7 down onto it, on his back, the fan overhead
+     sfx(4.6, 'sofacreak', 0.85);
+     camTo(4.4, 6.4, SOFAPT, LYING, smoothK);
+-    pitchTo(4.4, 6.4, 0, 0.95, smoothK);          // face up
+-    yawTo(4.4, 6.4, Math.PI / 2, Math.PI / 2, smoothK);
++    /* (v35.0) on a phone he lies with his face turned a little into the room: straight up, the lamp was cut by the edge and the fan was not there */
++    const N = narrowOf(api), UP = 0.95 - 0.15 * N, Y_LIE = Math.PI / 2 - 0.65 * N;
++    pitchTo(4.4, 6.4, 0, UP, smoothK);            // face up
++    yawTo(4.4, 6.4, Math.PI / 2, Y_LIE, smoothK);
+ 
+     // 7–12 the lights go, one by one, and the clock walks him down into sleep
+     tr(7.0, 9.0, k => { stage.lampLight.intensity = 1.7 * (1 - k); }, smoothK);
+@@ -1891,8 +1893,8 @@
+     fade(16.5, 18.5, 1, 0);
+     sfx(18.0, 'v4wake3am', 1);
+     camTo(16.5, 21.0, LYING, LYING);
+-    pitchTo(16.5, 21.0, 0.95, 0.95);
+-    yawTo(16.5, 21.0, Math.PI / 2, Math.PI / 2);
++    pitchTo(16.5, 21.0, UP, UP);
++    yawTo(16.5, 21.0, Y_LIE, Y_LIE);
+ 
+     /* 21–29.5 the head turns. The kitchen doorway is a black he can feel —
+        and NOTHING shows in it. What there is instead (v4.91, Chad's call:
+@@ -1900,8 +1902,8 @@
+        and a chair leg dragged one hand-span over terrazzo, in a flat with
+        one person in it. He watches an empty doorway while the sounds move. */
+     const TO_KITCH = faceFrom(LYING.x, LYING.z, -stage.R.x, stage.KDOOR.z);
+-    pitchTo(21.0, 24.5, 0.95, 0.10, smoothK);
+-    yawTo(21.0, 24.5, Math.PI / 2, TO_KITCH, smoothK);
++    pitchTo(21.0, 24.5, UP, 0.10, smoothK);
++    yawTo(21.0, 24.5, Y_LIE, TO_KITCH, smoothK);
+     sfx(24.0, 'heart', 0.55);
+     sfx(24.6, 'hallsteps', 0.75);              // in the kitchen. Slippers. Hers.
+     sfx(27.6, 'chair', 0.8);                   // a chair moves where no one is

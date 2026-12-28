@@ -1,0 +1,43 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -591,6 +591,11 @@
+       l.castShadow = true;
+       table.add(l);
+     }
++    /* (v35.0) THE TABLE, THE CHAIRS, THE TELEVISION AND THE REST ARE MADE (mkTable and the others, below): the same things in the same places and the same sizes, with a grain, rounded
++       edges and their parts. The plain boxes stay where they stood, not drawn: they are what a hand presses and a walk stops at. */
++    const woodM = woodOf(THREE, 0x5d4023, 0.62), woodD = woodOf(THREE, 0x33241a, 0.62, 5), brassM = new THREE.MeshStandardMaterial({ color: 0x9a7a3c, roughness: 0.35, metalness: 0.4 });
++    for (const o of table.children) o.visible = false;
++    mkTable(THREE, table, woodM, woodD);
+     // a teapot and two cups: somebody lives here
+     const pot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), matCream);
+     pot.scale.y = 0.8;
+@@ -622,6 +627,8 @@
+         l.position.set(lx, 0.23, lz);
+         g.add(l);
+       }
++      for (const o of g.children) o.visible = false;
++      mkChair(THREE, g, woodM, woodD);
+       world.add(g);
+       return g;
+     }
+@@ -718,6 +725,9 @@
+     const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.40), matScreen);
+     tvScreen.position.set(0, 0.27, 0.132);
+     tv.add(tvScreen);
++    for (const o of [tvConsole, tvBody, tvScreen]) o.visible = false;
++    const tvSnow = mkTelevision(THREE, tv, matScreen);                 // (its glass is the scenes' own screen, matScreen: snow when it is lit)
++    { const con = new THREE.Group(); con.position.set(-2.85, 0, 0.4); world.add(con); mkConsole(THREE, con, woodM, woodD, brassM); }
+     // the static's own light, so the burst strobes the room; off until C
+     const tvLight = new THREE.PointLight(0xcfd8e8, 0, 5.0, 1.5);
+     tvLight.position.set(-2.4, 0.8, 0.4);
+@@ -736,6 +746,9 @@
+       l.position.set(lx, 0.39, lz);
+       phoneTable.add(l);
+     }
++    for (const o of phoneTable.children) o.visible = false;
++    mkPhoneTable(THREE, phoneTable, woodM, woodD, brassM);
++    { shoeRack.visible = false; const rack = new THREE.Group(); rack.position.set(DOORM.x + 1.0, 0, R.zNear - 0.22); world.add(rack); mkRack(THREE, rack, woodM, woodD); }
+     const phone = new THREE.Group();
+     phone.position.set(0, 0.7975, 0.02);
+     phoneTable.add(phone);

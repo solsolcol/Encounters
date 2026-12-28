@@ -1,0 +1,144 @@
+{
+ "e5c4": {
+  "*": {
+   "hand": 1.1,
+   "float": 1,
+   "focus": true,
+   "place": 9,
+   "look": {
+    "name": "night",
+    "k": 0.5
+   }
+  },
+  "endA": {
+   "hand": 1.1,
+   "float": 1,
+   "focus": true,
+   "place": 9,
+   "look": "film"
+  },
+  "endB": {
+   "hand": 1.1,
+   "float": 1,
+   "focus": true,
+   "place": 9,
+   "look": "film"
+  },
+  "endC": {
+   "hand": 1.1,
+   "float": 1,
+   "focus": true,
+   "place": 9,
+   "look": "film"
+  },
+  "endD": {
+   "hand": 1.1,
+   "float": 1,
+   "focus": true,
+   "place": 9,
+   "look": "film"
+  },
+  "turn": {
+   "hand": 1.5,
+   "focus": true,
+   "look": {
+    "name": "night",
+    "k": 0.5
+   }
+  },
+  "intro": {
+   "hand": 1,
+   "float": 1,
+   "focus": true,
+   "look": {
+    "name": "night",
+    "k": 0.4
+   },
+   "cut": [
+    [
+     20.9,
+     24.0,
+     {
+      "on": "ryan",
+      "size": [
+       0.28,
+       0.34
+      ]
+     }
+    ],
+    [
+     41.7,
+     45.8,
+     {
+      "on": "desmond",
+      "size": [
+       0.27,
+       0.33
+      ]
+     }
+    ],
+    [
+     52.4,
+     57.0,
+     {
+      "on": "lily",
+      "size": [
+       0.27,
+       0.33
+      ]
+     }
+    ],
+    [
+     78.2,
+     80.9,
+     {
+      "on": "ryan",
+      "size": [
+       0.3,
+       0.36
+      ],
+      "side": "left"
+     }
+    ]
+   ]
+  }
+ },
+ "e3c1": {
+  "*": {
+   "hand": 0.8,
+   "breath": 0.7,
+   "walk": 1,
+   "soft": 1,
+   "focus": true,
+   "place": 6,
+   "look": "film"
+  },
+  "intro": {
+   "hand": 0.8,
+   "breath": 0.7,
+   "walk": 1,
+   "soft": 1,
+   "focus": true,
+   "look": "film"
+  }
+ },
+ "e2c4": {
+  "*": {
+   "hand": 1.1,
+   "breath": 0.8,
+   "walk": 1,
+   "soft": 1
+  }
+ },
+ "ch3": {
+  "*": {
+   "hand": 0.8,
+   "breath": 0.7,
+   "walk": 1,
+   "soft": 1,
+   "focus": true,
+   "place": 6,
+   "look": "film"
+  }
+ }
+}

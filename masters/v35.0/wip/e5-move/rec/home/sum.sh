@@ -1,0 +1,3 @@
+#!/bin/bash
+# sum.sh <name> [desk|phone] : what the check still says, a film a line (the Naga's film and `still` left out, counted)
+cd /root/e5n/run; cat $1.log | grep -v "laid\|sum\|CYCLE" | cut -c1-160; cat $1.done | cut -c1-60; for fr in ${2:-desk}; do echo "still $(grep -h NEW $1-$fr.txt | grep -c ' still ') together $(grep -h NEW $1-$fr.txt | grep -c ' together ')"; grep -h "NEW\|page error\|said \[" $1-$fr.txt | grep -v " together \| still \|NOT PASSED" | sed 's/  */ /g; s/ NEW//; s/ worst / w /; s/ its look, degrees\/s changed in a frame/ look/; s/ its way, m\/s changed in a frame/ way/; s/ to / - /' | cut -c1-100 | awk '{k=$1; if (k!=p) {printf "\n== %s: ",k; p=k} $1=""; printf "%s |", $0}' | cut -c1-6000; echo; done

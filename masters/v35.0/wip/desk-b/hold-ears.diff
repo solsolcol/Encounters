@@ -1,0 +1,88 @@
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index af9fe7d..cc4f86f 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -1069,26 +1069,29 @@ K.stakesShowcaseOwn = await p.evaluate(async () => {
+   const frames = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+   const until = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await frames(1); return f(); };
+   let told = 0;
++  /* (25 Dec 2026, DESK B: red once at GitHub, green everywhere else: the flare is 1.2 s long, its timer and the end's are the wall's, and what was asked is what the page looked like in the frames that machine drew. Every change of the layer's classes is kept now, with its millisecond) */
++  const trace = [], T0 = performance.now(), ob = new MutationObserver(() => trace.push([Math.round(performance.now() - T0), sc.className, E.getState()])); ob.observe(sc, { attributes: true, attributeFilter: ['class'] });
++  const had = (c, from = 0) => trace.slice(from).some(q => q[1].split(' ').includes(c));
+   /* (auto 6 s, as the splash's check above: three frames on a slow box outlasted 1.6 s) */
+   const shown = E.kit.unlock('amulet', { showcase: true, auto: 6, sound: 'itemunlock', onClose: () => { told++; } });
+   await frames(3);
+   const look = E.getState() === 'unlock' && !sc.classList.contains('hide') && un.classList.contains('hide') && sc.textContent.trim() === ''
+     && getComputedStyle(sc).backgroundColor === 'rgba(0, 0, 0, 0)' && E.stakes().show === 'amulet' && !!document.getElementById('scCv')
+     && !sc.classList.contains('sw') && getComputedStyle(sc.querySelector('.scShaft')).display !== 'none';
+-  const flared = await until(() => sc.classList.contains('flare') || E.getState() === 'play', 20000) && sc.classList.contains('flare');
++  const flared = await until(() => had('flare') || E.getState() === 'play', 20000) && had('flare');
+   const gone = await until(() => E.getState() === 'play', 20000) && told === 1 && E.unlockState().id === null && E.stakes().show === null;
+   const hidden = await until(() => sc.classList.contains('hide'), 5000);
+   /* (R122) the same showcase asked to gather the Castlevania way (`gather: 'swirl'`): its own class on the layer (its shaft
+      hidden, its birth held back: shell.html), and it flares, goes by itself and says so once, as the plain one does; the
+      plain one above wore none of it */
+-  let told2 = 0;
+-  const swirl = E.kit.unlock('amulet', { showcase: true, gather: 'swirl', auto: 7, sound: 'itemunlock', onClose: () => { told2++; } });
++  let told2 = 0; const at = trace.length;
++  const swirl = E.kit.unlock('amulet', { showcase: true, gather: 'swirl', auto: 7, sound: 'itemunlock', onClose: () => { told2++; } }), opened = E.getState();
+   await frames(3);
+-  const swLook = E.getState() === 'unlock' && sc.classList.contains('sw') && getComputedStyle(sc.querySelector('.scShaft')).display === 'none';
+-  const swFlared = await until(() => sc.classList.contains('flare') || E.getState() === 'play', 30000) && sc.classList.contains('flare');
++  const swLook = opened === 'unlock' && had('sw', at) && getComputedStyle(sc.querySelector('.scShaft')).display === 'none';
++  const swFlared = await until(() => had('flare', at) || E.getState() === 'play', 30000) && had('flare', at);
+   const swGone = await until(() => E.getState() === 'play', 30000) && told2 === 1 && E.unlockState().id === null;
+-  return { shown, look, flared, gone, told: told === 1, hidden, swirl, swLook, swFlared, swGone };
+-}).then(R => { const ok = Object.values(R).every(v => v === true); if (!ok) console.log('stakesShowcaseOwn parts:', JSON.stringify(R)); return ok; }, e => { console.log('stakesShowcaseOwn threw', e.message); return false; });      // (24 Dec 2026: what failed is said here, not in the page's own console, where nobody reads it)
++  ob.disconnect(); return [{ shown, look, flared, gone, told: told === 1, hidden, swirl, swLook, swFlared, swGone }, trace];
++}).then(([R, trace]) => { const ok = Object.values(R).every(v => v === true); if (!ok) console.log('stakesShowcaseOwn parts:', JSON.stringify(R), 'the layer, ms and state:', JSON.stringify(trace)); return ok; }, e => { console.log('stakesShowcaseOwn threw', e.message); return false; });      // (24 Dec 2026: what failed is said here, not in the page's own console, where nobody reads it)
+ await settle();
+ /* v27.0 (seam 57, Chad 18 Nov: "empowers with a golden glow that spreads throughout the scene, tracing every item and
+    silhouette similar to how the spirit vision works"): kit.wave goes out from him on wall time with his sight SHUT, drawn
+@@ -1305,22 +1308,23 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+      (10.57 against a limit of 10.56), with nothing beside it. The second pair now waits as long on the wall as the
+      first took, and the ghost is stood down for the three readings, so what moves in the middle is the fire's smoke
+      and embers alone) */
++  /* (24 Dec 2026, DESK B: AND NOW THE CLOCK STANDS STILL FOR ALL THREE. Red again on H-SPEED's cut, on a machine with eight browsers open: smoke and embers do not drift by the same amount in two equal waits. With the page's clock held nothing in the middle moves at all, so pressed and
++     not pressed are one picture, or the pass has touched the middle: no pairs, no medians, no luck) */
+   const ghost0 = await p.evaluate(() => { const E = window.__enc; if (!E.ghostOff) return null; E.ghostOff(true); return true; });
+-  const on2 = [], same2 = [];
++  const on2 = [], same2 = [], hf = (n) => p.evaluate((n) => window.__clk.frames(n), n);
++  await hf(2); await p.evaluate(() => window.__clk.hold()); await hf(3);
+   for (let i = 0; i < 3; i++) {
+     await p.evaluate(() => window.__enc.kit.press(1, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const X = await mid(), tX = Date.now();
++    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const X = await mid();
+     await p.evaluate(() => window.__enc.kit.press(0, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const Y = await mid(), tY = Date.now(); await fr(3);
+-    while (Date.now() - tY < tY - tX) await fr(1);
+-    const Z = await mid();
++    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const Y = await mid(); await hf(3); const Z = await mid();
+     on2.push(diff(X, Y)); same2.push(diff(Y, Z));
+   }
++  await p.evaluate(() => window.__clk.go());
+   if (ghost0 !== null) await p.evaluate(() => window.__enc.ghostOff(false));
+-  const med = (a) => [...a].sort((x, y) => x - y)[1];
+-  R.middleKept = med(on2) <= Math.max(1.5, 2 * med(same2) + 1);
++  R.middleKept = Math.max(...on2) <= 1.5 && Math.max(...same2) <= 1;
+   console.log('press: the middle, pressed against not', on2.map(v => v.toFixed(2)).join(' '), '| not against not', same2.map(v => v.toFixed(2)).join(' '));
+   console.log('press: edges pressed', dE.toFixed(2), '(mean', mA.toFixed(1), '->', mB.toFixed(1) + ') | middle on/off once', dM.toFixed(2),
+               '| noise edges', nE.toFixed(2), 'middle', nM.toFixed(2), '| warmed', diff(A2.e, W.e).toFixed(2),
+diff --git a/walktest.mjs b/walktest.mjs
+index 7e6c107..d943dc9 100644
+--- a/walktest.mjs
++++ b/walktest.mjs
+@@ -26,6 +26,9 @@ p.setDefaultTimeout(240000);
+ let where = 'boot';
+ const errs = [];
+ p.on('pageerror', e => errs.push(where + ': ' + e.message));
++/* 24 Dec 2026: a shader that does not compile throws nothing: it says so on the console, the thing it paints is simply not there, and of the twenty-five harnesses not one listened. This is the one that draws every chapter on every build
++   (a run with nothing drawn, tools/farm/nodraw.mjs, cannot hear it: the build's own suite is drawn) */
++p.on('console', m => { const t = m.text(); if (m.type() === 'error' && /Shader Error|WebGLProgram|VALIDATE_STATUS|could not compile/i.test(t)) errs.push(where + ': ' + t.replace(/\s+/g, ' ').slice(0, 300)); });
+ 
+ /* v14.7: and episode 1 chapter 3, the first base-game chapter with a HOTSPOT
+    (the amulet on the auntie's table, which must be reached before the altar

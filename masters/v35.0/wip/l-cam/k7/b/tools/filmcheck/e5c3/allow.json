@@ -1,0 +1,142 @@
+[
+ {
+  "film": "door",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its way, m/s changed in a frame",
+  "t0": 4.8,
+  "t1": 5.23,
+  "worst": 1.11,
+  "why": "Chad (R24 of docs/V31.0-E5C3-PLAN.md): \"When player opens the door, the push back effect needs to be more dramatic ... rushing out towards the player and pushing him back ... When player gets pushed back, it should have sanity damage, screen shake\": the thing hits him and he is shoved a step back down the corridor"
+ },
+ {
+  "film": "door",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 4.8,
+  "t1": 5.33,
+  "worst": 68.4,
+  "why": "Chad (R24 of docs/V31.0-E5C3-PLAN.md): \"When player opens the door, the push back effect needs to be more dramatic ... rushing out towards the player and pushing him back ... When player gets pushed back, it should have sanity damage, screen shake\": the thing hits him and he is shoved a step back down the corridor"
+ },
+ {
+  "film": "endC",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its way, m/s changed in a frame",
+  "t0": 32.1,
+  "t1": 32.6,
+  "worst": 3.8,
+  "why": "Chad (R53, R55 of docs/V31.0-E5C3-PLAN.md): \"I thought i said to make it feel creepy and scary?\", \"Option c cutscene also lacks the emotion\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it"
+ },
+ {
+  "film": "endC",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its zoom",
+  "t0": 32.1,
+  "t1": 32.57,
+  "worst": 46.5,
+  "why": "Chad (R53, R55 of docs/V31.0-E5C3-PLAN.md): \"I thought i said to make it feel creepy and scary?\", \"Option c cutscene also lacks the emotion\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it (the lens thrown wide with him)"
+ },
+ {
+  "film": "endC",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 32.13,
+  "t1": 33.87,
+  "worst": 131.3,
+  "why": "Chad (R53, R55 of docs/V31.0-E5C3-PLAN.md): \"I thought i said to make it feel creepy and scary?\", \"Option c cutscene also lacks the emotion\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it"
+ },
+ {
+  "film": "endC",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 37.17,
+  "t1": 37.37,
+  "worst": 32.9,
+  "why": "508's door slams shut by itself across the corridor and the floor he lies on takes the knock (R53: \"creepy and scary\"); it dies in half a second"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 25.67,
+  "t1": 26.13,
+  "worst": 60.2,
+  "why": "its television clicks on by itself in the dark behind him and his head goes round to it (R53: \"make it feel creepy and scary\"): 78 degrees in half a second, a startled man's neck, from rest to rest"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 31.5,
+  "t1": 32.0,
+  "worst": 192,
+  "why": "a whisper close behind him and he turns to it, nothing there: today's own turn, put back whole. Judged twice by fresh eyes, 25 Dec 2026: \"neither version has a real fault of motion; today's lands softer and has no empty moment\" (R240: a doubt keeps his)"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its way, m/s changed in a frame",
+  "t0": 33.37,
+  "t1": 33.83,
+  "worst": 8.8,
+  "why": "Chad (R52 of docs/V31.0-E5C3-PLAN.md): \"the falling down camera can be more dramatic\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its zoom",
+  "t0": 33.37,
+  "t1": 33.83,
+  "worst": 65.9,
+  "why": "Chad (R52 of docs/V31.0-E5C3-PLAN.md): \"the falling down camera can be more dramatic\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it (the lens thrown wide with him)"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 32.45,
+  "t1": 34.67,
+  "worst": 208,
+  "why": "the wail from the window and he turns back as it comes (R54 of docs/V31.0-E5C3-PLAN.md), 111 degrees in half a second: a frightened man's neck; then Chad (R52 of docs/V31.0-E5C3-PLAN.md): \"the falling down camera can be more dramatic\": it strikes him and throws him out through the doorway into the corridor's wall. One movement since v35.0: the blow for a tenth of a second, the flight, the wall that stops him, and the picture shaken by it"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its way, m/s changed in a frame",
+  "t0": 35.47,
+  "t1": 35.5,
+  "worst": 1.17,
+  "why": "he goes over from sitting onto his side and his head meets the tiles (R52: \"the falling down camera can be more dramatic\")"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 35.47,
+  "t1": 35.8,
+  "worst": 107.1,
+  "why": "he goes over from sitting onto his side and his head meets the tiles (R52: \"the falling down camera can be more dramatic\")"
+ },
+ {
+  "film": "endD",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 38.77,
+  "t1": 38.97,
+  "worst": 34.7,
+  "why": "508's door slams shut by itself across the corridor and the floor he lies on takes the knock (R53: \"creepy and scary\"); it dies in half a second"
+ }
+]

@@ -1,0 +1,34 @@
+{
+ "key": "e2c2",
+ "out": "src/chapters/e2/e2c2.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "world.js",
+  "cast.js",
+  "world_outside.js",
+  "world_night.js",
+  "cast_sleepers.js",
+  "sounds_mix.js",
+  "play.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = { r2hear: 5.25, k2three: 4.64, r2siao: 3.2, n2known: 3.0, e2hurry: 2.93 };",
+  "world.js": "  function build(ctx) {",
+  "cast.js": "    /* ----------------------------------------------------------- the encik */",
+  "world_outside.js": "    /* ------------------------------------------------- OUTSIDE (v10.1) ---",
+  "world_night.js": "    /* ------------------------------------------------ THE NIGHT POCKET",
+  "cast_sleepers.js": "    /* ------------------------------------------------ THE SLEEPERS (v10.1)",
+  "sounds_mix.js": "    /* --------------------------------------------------------- the mix ---",
+  "play.js": "    /* ----------------------------------------------------------- the pile",
+  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
+  "films.js": "  /* ------------------------------------------------------------ THE FILM",
+  "endings.js": "  /* ---------------------------------------------------------- the scenes",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c2 = Object.assign(DATA, {"
+ }
+}

@@ -1,0 +1,3 @@
+#!/bin/bash
+# engine.sh: the newest pushed engine with the seam's mends (seat.py), bundled as the build does: /root/lcam/seam2/game.js, to be stepped with GAME=
+L=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-cam; rm -rf /root/lcam/seam2/src; cd /home/user/Encounters && git archive origin/claude/vigilant-maxwell-frsy11 src | tar x -C /root/lcam/seam2 --exclude='src/chapters'; python3 $L/ch/seat.py /root/lcam/seam2 && cd /root/lcam/seam2 && node_modules/.bin/esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=bundle.js 2>&1 | tail -1; D=$(ls -d /home/user/e55-s2* | tail -1); python3 -I $L/mkgame.py bundle.js $D game.js; echo $D

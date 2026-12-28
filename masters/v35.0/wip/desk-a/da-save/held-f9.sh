@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /root/da; for d in "d9 after" "d202 before"; do set -- $d; o=/root/da/f9/$2; bash film.sh /root/da/$1 $o knock=17-23 knockB=0-13 mirror=0-34 mirrorB=4-9 open=52-70 & bash film.sh /root/da/$1 $o endB=0-182 & bash film.sh /root/da/$1 $o endC=0-158 & bash film.sh /root/da/$1 $o endA=30-33 & bash film.sh /root/da/$1 ${o}m endA=144-160 & done; wait
+for d in "d9 afterd" "d202 befored"; do set -- $d; o=/root/da/f9/$2; DESK=1 bash film.sh /root/da/$1 $o endB=0-182 & DESK=1 bash film.sh /root/da/$1 $o endC=0-158 & DESK=1 bash film.sh /root/da/$1 $o mirror=0-34 mirrorB=4-9 knock=17-23 open=52-70 & done; wait; tail -qn 1 /root/da/f9/*.txt

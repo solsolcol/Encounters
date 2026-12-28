@@ -1,0 +1,28 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-25T07:58:44.402Z",
+ "sha1": "412daefd166019307fdb7a9786dd2c51c1f57e66",
+ "who": {"her":[0.003,-2.898]},
+ "faults": [
+  {"film":"call","kind":"still","who":"his own eyes","t0":6.6,"t1":8.8,"n":12,"worst":2.23,"note":"seconds without a breath","seen":12,"take":""},
+  {"film":"call","kind":"still","who":"his own eyes","t0":32.2,"t1":34.2,"n":11,"worst":2.07,"note":"seconds without a breath","seen":11,"take":""},
+  {"film":"call","kind":"still","who":"his own eyes","t0":36.97,"t1":39.37,"n":13,"worst":2.57,"note":"seconds without a breath","seen":13,"take":""},
+  {"film":"clear","kind":"still","who":"his own eyes","t0":0.03,"t1":5.63,"n":29,"worst":5.7,"note":"seconds without a breath","seen":29,"take":""},
+  {"film":"clear","kind":"snap","who":"lersi","t0":30.03,"t1":30.07,"n":2,"worst":167.34,"note":"handL","seen":2,"take":"Sit_Cross_Legged_on_Floor_lower"},
+  {"film":"clear","kind":"snap","who":"lersi","t0":30.03,"t1":30.07,"n":2,"worst":170.15,"note":"handR","seen":2,"take":"Sit_Cross_Legged_on_Floor_lower"},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":4.3,"t1":12.23,"n":41,"worst":4.93,"note":"seconds without a breath","seen":41,"take":""},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":14,"t1":21.2,"n":37,"worst":7.33,"note":"seconds without a breath","seen":37,"take":""},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":24.7,"t1":31.5,"n":35,"worst":6.93,"note":"seconds without a breath","seen":35,"take":""},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":33.2,"t1":50.6,"n":89,"worst":11,"note":"seconds without a breath","seen":89,"take":""},
+  {"film":"endA","kind":"still","who":"his own eyes","t0":52,"t1":70.13,"n":92,"worst":12.33,"note":"seconds without a breath","seen":92,"take":""},
+  {"film":"endB","kind":"still","who":"his own eyes","t0":52.37,"t1":69,"n":85,"worst":11.03,"note":"seconds without a breath","seen":85,"take":""},
+  {"film":"endB","kind":"still","who":"his own eyes","t0":70.4,"t1":88.5,"n":92,"worst":12.33,"note":"seconds without a breath","seen":92,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":34,"t1":40,"n":31,"worst":3,"note":"seconds without a breath","seen":31,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":51.17,"t1":65.6,"n":74,"worst":11,"note":"seconds without a breath","seen":74,"take":""},
+  {"film":"endC","kind":"still","who":"his own eyes","t0":67,"t1":85.13,"n":92,"worst":12.33,"note":"seconds without a breath","seen":92,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":23.7,"t1":29.9,"n":32,"worst":6.27,"note":"seconds without a breath","seen":32,"take":""},
+  {"film":"endD","kind":"lens","who":"the camera","t0":30.53,"t1":30.53,"n":1,"worst":11.29,"note":"its look, degrees/s changed in a frame","seen":1,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":36.37,"t1":50.8,"n":74,"worst":11,"note":"seconds without a breath","seen":74,"take":""},
+  {"film":"endD","kind":"still","who":"his own eyes","t0":52.2,"t1":70.33,"n":92,"worst":12.33,"note":"seconds without a breath","seen":92,"take":""}
+ ]
+}

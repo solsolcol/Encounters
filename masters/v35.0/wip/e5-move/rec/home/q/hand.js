@@ -1,0 +1,3 @@
+const [F, A, Z, WHO, B] = String(window.__TRY).split(' '); const V = new THREE.Vector3(); const f = (v) => v.toFixed(3);
+const R = await PLAY(F, (t, W) => { const P = W[WHO] || cast[WHO]; let b = null; P.group.traverse(o => { if (!b && o.isBone && new RegExp(B + '$', 'i').test(o.name)) b = o; }); b.getWorldPosition(V); const a = Object.entries(P.acts).map(([k, x]) => [k, x.getEffectiveWeight(), x.time]).filter(q => q[1] > 0.004).map(q => q[0].slice(0, 12) + ' ' + q[1].toFixed(2) + '@' + q[2].toFixed(2)).join(' '); return t.toFixed(2) + ' ' + f(V.x) + ' ' + f(V.y) + ' ' + f(V.z) + ' | ' + a + ' | layK ' + (P.layK == null ? '-' : (+P.layK).toFixed(2)) + ' rest ' + (P.restHands ? 1 : 0); }, +A, +Z);
+return R.join('\n');

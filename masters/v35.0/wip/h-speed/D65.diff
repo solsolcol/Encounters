@@ -1,0 +1,68 @@
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index f6882164..e252538c 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -2048,7 +2048,6 @@
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
+         cam.encSeen = S;
+-        filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+         try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
+         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+diff --git a/masters/v33.0/parts/c_cast.js b/masters/v33.0/parts/c_cast.js
+index 0a43b71d..6a366fd7 100644
+--- a/masters/v33.0/parts/c_cast.js
++++ b/masters/v33.0/parts/c_cast.js
+@@ -321,7 +321,7 @@
+         for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); const q = mp[i]; _fpV.x += q[0] * a + q[3] * b; _fpV.y += q[1] * a + q[4] * b; _fpV.z += q[2] * a + q[5] * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); if (P.plU) { const e = P.plU.eb.value[i]; _flV.setFromMatrixColumn(_fpM, 2).normalize(); _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)).applyMatrix4(_fpM).addScaledVector(_flV, -0.0118); e.set(_fpV.x, _fpV.y, _fpV.z, Math.min(1, 1.4 * open)); } } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
+     }
+     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
+-       behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
++       behind by the picture's key, and his reflection spoke out of the dark) */
+     const _flM = new THREE.Matrix4();
+     /* how far a person's head is in this lens's picture: 1 in it, 0 a third of a half-width past its edge (cam's own matrices are fresh: filmLightAim has just read its place) */
+     function flInPic(cam, P, r = 0) {
+@@ -329,8 +329,8 @@
+       _flO.applyMatrix4(_flM.copy(cam.matrixWorld).invert()); const z = -_flO.z; if (z < 0.1) return 0; _flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)
+       return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) * (1 - smo(c01((Math.abs(_flO.y) - 1) / 0.3))) * smo(c01((z - 0.1) / 0.3));
+     }
+-    function filmLightAim(cam, k = 1) {
+-      FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
++    function filmLightAim(cam) {
++      FLU.kc.value.copy(flKey); for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0], flFace.g * f[1], flFace.b * f[2]); }
+       cam.getWorldPosition(_flC);
+       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
+       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; const Z = cast.zavier;
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 9c7a0ab0..038e6229 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -5338,7 +5338,6 @@
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
+         cam.encSeen = S;
+-        filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+         try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
+         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+@@ -11214,7 +11213,7 @@
+         for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); const q = mp[i]; _fpV.x += q[0] * a + q[3] * b; _fpV.y += q[1] * a + q[4] * b; _fpV.z += q[2] * a + q[5] * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); if (P.plU) { const e = P.plU.eb.value[i]; _flV.setFromMatrixColumn(_fpM, 2).normalize(); _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)).applyMatrix4(_fpM).addScaledVector(_flV, -0.0118); e.set(_fpV.x, _fpV.y, _fpV.z, Math.min(1, 1.4 * open)); } } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
+     }
+     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
+-       behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
++       behind by the picture's key, and his reflection spoke out of the dark) */
+     const _flM = new THREE.Matrix4();
+     /* how far a person's head is in this lens's picture: 1 in it, 0 a third of a half-width past its edge (cam's own matrices are fresh: filmLightAim has just read its place) */
+     function flInPic(cam, P, r = 0) {
+@@ -11222,8 +11221,8 @@
+       _flO.applyMatrix4(_flM.copy(cam.matrixWorld).invert()); const z = -_flO.z; if (z < 0.1) return 0; _flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)
+       return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) * (1 - smo(c01((Math.abs(_flO.y) - 1) / 0.3))) * smo(c01((z - 0.1) / 0.3));
+     }
+-    function filmLightAim(cam, k = 1) {
+-      FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
++    function filmLightAim(cam) {
++      FLU.kc.value.copy(flKey); for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0], flFace.g * f[1], flFace.b * f[2]); }
+       cam.getWorldPosition(_flC);
+       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
+       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; const Z = cast.zavier;

@@ -1,0 +1,38 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -2252,14 +2252,17 @@
+   function scLearn(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             duck, stage, ghostOpacity, handsRoot } = api;
+-    const WATCH = { x: 0.35, y: EYE, z: 0.5 };
+-    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27);
+-    const ALTCAM = { x: -1.45, y: EYE, z: -0.55 };
+-    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15);
++    /* (v35.0) on a phone he watches from a step further back, turned between the two of them: from here he stood 39 degrees off the note and a phone sees 18 to a
++       side, so he spoke and took it outside the picture of an empty table. The same at the altar: she gave her thanks as an arm at the edge. */
++    const N = narrowOf(api);
++    const WATCH = { x: 0.35 + 0.10 * N, y: EYE, z: 0.5 + 1.05 * N };
++    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27) + 0.195 * N;
++    const ALTCAM = { x: -1.45 + 0.55 * N, y: EYE, z: -0.55 + 0.60 * N };
++    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15) + 0.078 * N;
+ 
+     const turnTo = mkTurn(api);
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+-    camTo(0, 2.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);
++    camTo(0, 2.4 + 1.1 * N, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);      // (a phone's place is a step further off: at the same walk)
+     yawTo(0, 2.4, s.yawRot, Y_TBL, smoothK);
+     pitchTo(0, 2.4, s.pitchX, -0.18, smoothK);
+ 
+@@ -2351,7 +2354,11 @@
+     // he turns from the altar to the boy — the whole way round, on the take
+     turnTo(27.5, faceFrom(-2.35, -1.75, -2.85, -2.15) + Math.PI,
+            faceFrom(-2.35, -1.75, ALTCAM.x, ALTCAM.z) + Math.PI, 1, 'idle');
+-    camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
++    if (N) {      // (v35.0: a phone's lens stood further back for the two of them: it comes in to him as he turns round to speak, and from there goes on as it always did)
++      const IN = { x: ALTCAM.x + (-1.45 - ALTCAM.x) * N, y: EYE, z: ALTCAM.z + (-0.55 - ALTCAM.z) * N }, Y_HIM = faceFrom(-1.53, -0.64, -2.35, -1.75) + 0.024;
++      camTo(28.0, 31.6, ALTCAM, IN, smoothK); yawTo(28.0, 31.6, Y_ALT, Y_ALT + (Y_HIM - Y_ALT) * N, smoothK);
++      camTo(31.6, 44.5, IN, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
++    } else camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
+     sfx(28.2, 't5learnD2');                       // 5.56 s
+     sfx(35.0, 'v5learnD');                        // 5.15 s
+     sfx(41.0, 'chime', 0.5);

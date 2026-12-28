@@ -1,0 +1,6 @@
+[
+  {"chapter": "e5c2", "seg": "ending A", "kind": "lens", "from": 6, "to": 30.5, "why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down"},
+  {"chapter": "e5c2", "seg": "ending B", "kind": "lens", "from": 14, "to": 28, "why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down"},
+  {"chapter": "e5c2", "seg": "ending A", "kind": "mover", "who": "group #*|his phone*", "from": 0, "to": 46, "why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down; the phone held up in the player's hand stays at the picture's foot"},
+  {"chapter": "e5c2", "seg": "ending B", "kind": "mover", "who": "group #*|his phone*", "from": 8, "to": 29, "why": "Darren has a face across the table (R240): the same chair, the same lens, aimed at his eyes a third down; the phone in his hand stays at the picture's foot"}
+]

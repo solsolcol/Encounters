@@ -1,0 +1,1 @@
+return P.ev(() => { const E = window.__enc; return JSON.stringify(window.__x.reach([], true)).slice(0, 1500) + '\n' + E.blockers.map((b, i) => [i, b]).filter(([, b]) => b.max.x > -1.2 && b.min.x < 1.6 && b.max.z > 0 && b.min.z < 4.6 && b.min.y <= 1 && b.max.y >= 1).map(([i, b]) => [i, b.min.x, b.max.x, b.min.z, b.max.z, b.max.y].map(v => +v.toFixed(2)).join(' ')).join('\n'); });

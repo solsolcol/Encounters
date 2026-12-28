@@ -1,0 +1,5 @@
+#!/bin/bash
+# recheck.sh <PUT url> : THE CHECK ALONE, ON THE BUILD THAT STANDS (24 Dec 2026): when what refused a build was the check's own tool, not the game, the build is not made again: the tools are pulled, the 26 films stepped once more on /root/dist, and the same results go home with the new pass. The build's own commit (commit.txt) and files stay as they are.
+cd /root/enc; touch /root/release.on; trap "rm -f /root/release.on" EXIT; git checkout -q -- .; { BR=$(git rev-parse --abbrev-ref HEAD); git fetch -q origin "+refs/heads/$BR:refs/remotes/origin/$BR" && git reset -q --hard "refs/remotes/origin/$BR"; }; export PATH=/workspace/node/bin:$PATH CHROMIUM_PATH=$(cat /workspace/chrome.path) ENC_DIST=/root/dist
+PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/; tail -n 3 /root/res/filmcheck.txt
+tar cf /root/res.tar -C /root res; curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file /root/res.tar "$1"; echo ALL_DONE

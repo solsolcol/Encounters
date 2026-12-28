@@ -1,0 +1,42 @@
+{
+ "key": "ch1",
+ "out": "src/chapters/ch1.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "world.js",
+  "light.js",
+  "world_offering.js",
+  "play_pile.js",
+  "world_trees.js",
+  "world_prologue.js",
+  "play.js",
+  "endings.js",
+  "films.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "world.js": [
+   "  /* ====================================================================== */",
+   "  /* THE WORLD                                                              */"
+  ],
+  "light.js": "  /* ---------------------------------------------------------- street lamps */",
+  "world_offering.js": "  /* --------------- the offering: the object of the encounter --------------- */",
+  "play_pile.js": "  /* ------------------------------------------- the pile: an interactable ---",
+  "world_trees.js": "  /* ---------------------------------------- parked: cased amulet (.glb) ----",
+  "world_prologue.js": [
+   "    /* ================================================================== */",
+   "    /* THE PROLOGUE SET (v6.4) — chapter 1's opening film lives here.       */"
+  ],
+  "play.js": "    /* ------------------------------------------------------ the frame ---",
+  "endings.js": [
+   "  /* ====================================================================== */",
+   "  /* THE SCENES                                                             */"
+  ],
+  "films.js": [
+   "  /* ====================================================================== */",
+   "  /* THE PROLOGUE (v6.4) — the opening film                                  */"
+  ],
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch1 = Object.assign(DATA, {"
+ }
+}

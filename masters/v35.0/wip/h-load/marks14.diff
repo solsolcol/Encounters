@@ -1,0 +1,153 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -82,6 +82,7 @@
+     const p = picOff(data, v.byteOffset, v.byteLength, d.mimeType, Object.assign({}, loader.options, { colorSpaceConversion: 'none' })).then(b => { const t = new THREE.Texture(b); t.needsUpdate = true; if (d.extras && typeof d.extras === 'object') Object.assign(t.userData, d.extras); t.userData.mimeType = d.mimeType; return t; });
+     p.catch(e => console.error("THREE.GLTFLoader: Couldn't load texture", String(e && e.message || e))); return this.sourceCache[i] = p; };
+ } });
++window.__lp = []; const LP = (n, d) => { window.__lp.push([n, +performance.now().toFixed(1), d === undefined ? '' : d]); };
+ class GLTFLoaderMO extends GLTFLoader {
+   constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
+   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world
+@@ -14667,7 +14668,7 @@
+ if (typeof CH.build !== 'function') {
+   throw new Error('chapter ' + CH_KEY + ' registered no build() — see chapters/ch1.js');
+ }
+-let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
++LP('build0'); let stage = (PEOPLE.clear(), CH.build(CHCTX)); LP('build1');         // reassigned by rebuildStage(), below
+ let titleVideo = null;               // the title screen's backdrop, if it loads
+ 
+ /* The chapter's note ART, as opposed to the note drawn in code. A chapter
+@@ -23277,7 +23278,7 @@
+   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
+   stage.dispose();
+   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
+-  stage = (PEOPLE.clear(), ch.build(CHCTX));
++  LP('build0'); stage = (PEOPLE.clear(), ch.build(CHCTX)); LP('build1');
+   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
+   stage.world.add(ghost);            // she is the engine's, but rides the world
+   BLOCKERS = stage.blockers;
+@@ -24152,13 +24153,13 @@
+       else if (st.mem && !lightMemApply(st.mem, allLights, set, extra)) continue;
+       const k = sig();
+       if (done.has(k)) continue;              // (the finally still restores)
+-      done.add(k);
+-      renderer.compile(scene, camera);
++      done.add(k); LP('ls', k + ' ' + (typeof st === 'string' ? st : st.mem ? 'mem ' + JSON.stringify(st.mem) : 'set'));
++      renderer.compile(scene, camera); LP('ls.c');
+       /* and DRAWN once, into one pixel under the cover: a driver may build a
+          program's pipeline at its first draw rather than at link (ANGLE on
+          Metal does), so a compile alone can leave part of the stall in play */
+-      warmGeometry(renderer, scene, camera, true, true);   // with shadows: a light turned on may have no map yet
+-      focusWarm();                            // v33.0 (R40): the soft focus's programs in this light state too
++      warmGeometry(renderer, scene, camera, true, true); LP('ls.g');   // with shadows: a light turned on may have no map yet
++      focusWarm(); LP('ls.f');                            // v33.0 (R40): the soft focus's programs in this light state too
+     } finally {
+       for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
+       for (const L of added) { scene.remove(L); L.dispose?.(); }
+@@ -24236,7 +24237,7 @@
+      temple-floor shot faded in). Built now, hidden, it is warmed with the
+      rest of the viewmodel under the cover; nothing about it is drawn. */
+   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
+-  try { up(renderer, scene); up(renderer, vmScene); } catch {}
++  LP('w.up0'); try { up(renderer, scene); up(renderer, vmScene); } catch {} LP('w.up1');
+   /* v14.16: compileAsync only where the driver can compile in the
+      background (KHR_parallel_shader_compile); without it three blocks on
+      each program anyway and says so on the console, so the plain compile
+@@ -24294,30 +24295,30 @@
+      visits: the light counts are part of every program's name, the unlit one's too. A chapter with no film look
+      (`render.grade`, which the focus rides) never comes here: every chapter but episode 5 chapter 5 is unchanged by
+      construction */
+-  try { focusWarm(); } catch {}
+-  try { smearWarm(); } catch {}                 // (and the films' motion blur, for the same chapters)
+-  try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
++  LP('w.compiled'); try { focusWarm(); } catch {} LP('w.focus');
++  try { smearWarm(); } catch {} LP('w.smear');                 // (and the films' motion blur, for the same chapters)
++  try { warmLightStates(); } catch {} LP('w.lights');           // v15: the light counts play will reach, compiled now
+   /* v14.16: the geometry of what is hidden, too — v15: into ONE pixel. The
+      warm draw exists to upload buffers and build pipelines, which a draw does
+      whatever it covers; shading the whole canvas under the cover, with
+      everything forced visible, was work nobody saw (the frames drawn under
+      the cover after it still draw the full frame) */
+-  warmGeometry(renderer, scene, camera, OPT.warmTiny, true);
+-  warmGeometry(renderer, vmScene, vmCam, OPT.warmTiny);
++  warmGeometry(renderer, scene, camera, OPT.warmTiny, true); LP('w.geom');
++  warmGeometry(renderer, vmScene, vmCam, OPT.warmTiny); LP('w.vm');
+   redoShadows();                             // v15: and true again on the covered frames below
+-  try { zavWarm(); } catch {}
++  try { zavWarm(); } catch {} LP('w.zav');
+   for (const id of items) {
+     if (iv.state[id] !== 'ready') continue;
+     try { up(iv.r, iv.models[id]); ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
+   }
+   /* v33.0 (seam 107): a stage's coming shots, each drawn once as its film will draw it — a no-op unless the stage has a preroll() */
+-  try { await prerollRun(); } catch (err) { console.warn('preroll', err); }
++  LP('w.items'); try { await prerollRun(); } catch (err) { console.warn('preroll', err); } LP('w.preroll');
+   // two frames drawn under the cover: the first draw of everything (shadow
+   // maps, the render lists) happens here and not in the first visible frame
+   forceDraw = 3;                             // v15: drawn although covered — that is what they are for
+-  await cap(new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), 3000);
++  await cap(new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), 3000); LP('w.frames');
+ }
+-function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) {
++function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) { LP('gate');
+   const t0 = performance.now();
+   /* v14.16: the word goes where the player can see it — on the chapter card
+      when the card is up, and over the black before an opening film, where
+@@ -24347,7 +24348,7 @@
+   aheadRun();                                           // (what the title had no time to ask for, and a chapter just built)
+   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
+   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
+-  const lift = () => {
++  const lift = () => { LP('lift');
+     /* v15.3: the film path keeps the word up through its own last wait (the
+        intro's decodes) and takes it down on the frame the film starts */
+     if (!keepWord) load?.classList.add('hide');
+@@ -24375,9 +24376,9 @@
+     calm = quiet ? calm + 1 : 0;
+     if (calm >= 2 && !warming) {
+       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
+-      warming = true;
++      warming = true; LP('warm0', loadSeq);
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
++      warmWorld(items).then(() => { LP('warm1', loadSeq); try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+     }
+     /* v15.3 (Chad: "The loading text should always appear and be present
+@@ -24475,7 +24476,7 @@
+      no aim held and no recoil owed. `weaponUp` itself is DERIVED on the
+      frame (weaponFrame), so there is nothing to sync here — only state to
+      give back. */
+-  weaponAdsOff(); weaponRecoilReset(); camLens(CAM_FOV);
++  LP('enter'); weaponAdsOff(); weaponRecoilReset(); camLens(CAM_FOV);
+   revealAt = 0;                    // v14.15: covered until the curtain lifts (THE LOAD TRACKER)
+   // the title's backdrop stops when the title does — a hidden video still
+   // decodes every frame, and the deck needs those frames more
+@@ -24554,7 +24555,7 @@
+      models, then the film — each capped, so nothing can hold the black
+      forever. */
+   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
+-  packWait.then(() => {
++  packWait.then(() => { LP('packs');
+     warmIntroSet();
+     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
+     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
+@@ -24571,7 +24572,7 @@
+          everything is already decoded, this is immediate. */
+       warmIntroSet();
+       whenDecoded(introSamples(), () => {
+-        worldWord(false);          // v15.3: the word stays until the film is actually starting
++        LP('film'); worldWord(false);          // v15.3: the word stays until the film is actually starting
+         playCineFn(intro, card, 1);
+         cine.film = true;          // v6.4: a skip by gesture may re-lock the mouse (skipFilmOrScene)
+         cine.name = 'intro';       // (seam 111)
+--- a/tools/build.mjs
++++ b/tools/build.mjs
+@@ -23,6 +23,6 @@
+ const must = async (name, cmd, args) => { const [, x, words] = await run(name, cmd, args); if (words.trim() && (x || !/^(patchthree)$/.test(name))) console.log(words.trimEnd()); console.log(at() + (x ? 'FAILED ' : 'ok ') + name); if (x) { await Promise.all(checks); process.exit(1); } };
+ /* (24 Dec 2026, H-LOAD's catch: these three were written INTO their old files, which a copy of the project made of hard links shares with every other copy: two builds in the same second could put one tree's engine into another's dist) */
+ for (const f of ['bundle.js', 'hellnote.html', 'wrapped.html']) fs.rmSync(f, { force: true });
+-await must('patchthree', process.execPath, ['tools/patchthree.mjs']); await must('esbuild', 'node_modules/.bin/esbuild', ['src/main.js', '--bundle', '--minify', '--format=iife', '--target=es2020', '--outfile=bundle.js']); await must('build.py', 'python3', ['build.py']); await must('wrap.py', 'python3', ['wrap.py']);
++await must('patchthree', process.execPath, ['tools/patchthree.mjs']); await must('esbuild', 'node_modules/.bin/esbuild', ['src/main.js', '--bundle', '--keep-names', '--format=iife', '--target=es2020', '--outfile=bundle.js']); await must('build.py', 'python3', ['build.py']); await must('wrap.py', 'python3', ['wrap.py']);
+ await Promise.all(checks); fs.mkdirSync(path.dirname(STORE), { recursive: true }); fs.writeFileSync(STORE + '.new', JSON.stringify({ ...mem, ...next })); fs.renameSync(STORE + '.new', STORE);
+ if (refused) { fs.rmSync('dist.refused', { recursive: true, force: true }); try { fs.renameSync('dist', 'dist.refused'); } catch { /* none was written */ } console.log(at() + 'REFUSED by ' + refused + ' of the checks: dist/ has been taken away (dist.refused)'); process.exit(1); } console.log(at() + 'built');

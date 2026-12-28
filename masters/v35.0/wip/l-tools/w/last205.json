@@ -1,0 +1,309 @@
+{
+ "chapter": "e5c5",
+ "asset": "e5c5.e313fe8e0e.js",
+ "sha1": "e3c3a7a42771ea160628e5459ac6a9e4e0b07fa8",
+ "at": "2026-12-24T22:25:01.966Z",
+ "films": {
+  "open": {
+   "secs": 113.6,
+   "frames": 3408,
+   "faults": []
+  },
+  "knock": {
+   "secs": 32.4,
+   "frames": 971,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 20.77,
+     "t1": 20.77,
+     "n": 1,
+     "worst": 9.29,
+     "note": "degrees: the eyes there and back"
+    }
+   ]
+  },
+  "knockH": {
+   "secs": 40.1,
+   "frames": 1202,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 28.47,
+     "t1": 28.47,
+     "n": 1,
+     "worst": 9.6,
+     "note": "degrees: the eyes there and back"
+    }
+   ]
+  },
+  "knockB": {
+   "secs": 25.1,
+   "frames": 754,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 11.23,
+     "t1": 11.23,
+     "n": 1,
+     "worst": 9.43,
+     "note": "its look, degrees/s changed in a frame"
+    }
+   ]
+  },
+  "knockBP": {
+   "secs": 24.9,
+   "frames": 746,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "cheryl",
+     "t0": 11.27,
+     "t1": 11.3,
+     "n": 2,
+     "worst": 2.14,
+     "note": "of its whole way a second: browInnerUp thrown, not eased"
+    },
+    {
+     "state": "meant",
+     "kind": "face",
+     "who": "cheryl",
+     "t0": 11.27,
+     "t1": 11.3,
+     "n": 2,
+     "worst": 2.32,
+     "note": "of its whole way a second: browOuterUp thrown, not eased"
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 10.97,
+     "t1": 10.97,
+     "n": 1,
+     "worst": 9.6,
+     "note": "its look, degrees/s changed in a frame"
+    }
+   ]
+  },
+  "glimpse1": {
+   "secs": 6.6,
+   "frames": 196,
+   "faults": []
+  },
+  "glimpse2": {
+   "secs": 6.6,
+   "frames": 196,
+   "faults": []
+  },
+  "glimpse3": {
+   "secs": 6.6,
+   "frames": 196,
+   "faults": []
+  },
+  "mirror": {
+   "secs": 36.4,
+   "frames": 1144,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 13.03,
+     "t1": 13.03,
+     "n": 1,
+     "worst": 12.76,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 14.37,
+     "t1": 14.4,
+     "n": 2,
+     "worst": 9.93,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 15.57,
+     "t1": 15.63,
+     "n": 2,
+     "worst": 16,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "cheryl",
+     "t0": 34.73,
+     "t1": 34.73,
+     "n": 1,
+     "worst": 14.43,
+     "note": "hips"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "cheryl",
+     "t0": 33.9,
+     "t1": 34.03,
+     "n": 4,
+     "worst": 66.03,
+     "note": "handL"
+    }
+   ]
+  },
+  "mirrorHeld": {
+   "secs": 36.4,
+   "frames": 1144,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 13.03,
+     "t1": 13.03,
+     "n": 1,
+     "worst": 12.76,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 14.37,
+     "t1": 14.4,
+     "n": 2,
+     "worst": 9.93,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 15.57,
+     "t1": 15.63,
+     "n": 2,
+     "worst": 16,
+     "note": "its look, degrees/s changed in a frame"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "cheryl",
+     "t0": 34.73,
+     "t1": 34.73,
+     "n": 1,
+     "worst": 14.43,
+     "note": "hips"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "cheryl",
+     "t0": 33.9,
+     "t1": 34.03,
+     "n": 4,
+     "worst": 66.03,
+     "note": "handL"
+    }
+   ]
+  },
+  "mirrorB": {
+   "secs": 31.8,
+   "frames": 954,
+   "faults": []
+  },
+  "mirrorBx": {
+   "secs": 32.1,
+   "frames": 962,
+   "faults": []
+  },
+  "bridge": {
+   "secs": 58.5,
+   "frames": 1755,
+   "faults": []
+  },
+  "close": {
+   "secs": 92.2,
+   "frames": 2765,
+   "faults": []
+  },
+  "endA": {
+   "secs": 215.3,
+   "frames": 6458,
+   "faults": []
+  },
+  "endAx": {
+   "secs": 219,
+   "frames": 6571,
+   "faults": []
+  },
+  "endAp": {
+   "secs": 218.8,
+   "frames": 6564,
+   "faults": []
+  },
+  "endB": {
+   "secs": 198,
+   "frames": 5939,
+   "faults": []
+  },
+  "endBx": {
+   "secs": 201.6,
+   "frames": 6049,
+   "faults": []
+  },
+  "endBp": {
+   "secs": 198,
+   "frames": 5939,
+   "faults": []
+  },
+  "endC": {
+   "secs": 156.3,
+   "frames": 4688,
+   "faults": []
+  },
+  "endCx": {
+   "secs": 156.3,
+   "frames": 4688,
+   "faults": []
+  },
+  "endCp": {
+   "secs": 156.3,
+   "frames": 4688,
+   "faults": []
+  },
+  "endD": {
+   "secs": 187.3,
+   "frames": 5618,
+   "faults": []
+  },
+  "endDx": {
+   "secs": 187.3,
+   "frames": 5618,
+   "faults": []
+  },
+  "endDp": {
+   "secs": 182.5,
+   "frames": 5474,
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 16,
+ "dnf": 0,
+ "errors": 0
+}

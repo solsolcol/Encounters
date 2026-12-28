@@ -1,0 +1,1 @@
+for c in ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c4 e5c5; do [ -f out/$c.json ] && continue; nice -n 15 timeout 1200 node --max-old-space-size=2600 scanch.mjs $c > out/$c.log 2>&1; echo "$c exit $?"; done; echo ALLDONE

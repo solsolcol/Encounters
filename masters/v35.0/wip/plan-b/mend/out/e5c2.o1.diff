@@ -1,0 +1,71 @@
+7806a7807,7809
+>         /* (v35.0, docs/V35.0-MOTION-FIRST.md) two of his takes did not close: his Idle ended with his hips 23 mm from where it begins and put them back in one picture, every six seconds he stood; his Walking begins with the same picture twice, so once a cycle he
+>            stood dead still for a thirtieth of a second. The Idle's last 0.4 s are eased onto its start, the walk's cycle is cut from its second picture to its last, which is its first again */
+>         loops: { Idle: [0, 179 / 30, 0.4], Walking: [1 / 30, 32 / 30, 0] },
+9508a9512,9522
+>     /* ROUND A CORNER AS A MAN GOES ROUND IT (v35.0, docs/V35.0-MOTION-FIRST.md). His way in is straight lines, and at each corner his whole body was turned to the next one in one picture (48 degrees by t3: 1,450 a second, his hands thrown 30 cm). His middle is now the mean of the way over
+>        16 cm either side of him (a corner is cut by 3 cm at the most: the clearances measured above stand), and he turns into the next stretch over 45 cm of the way, as eyes and shoulders go before the feet */
+>     function walkRound(path, d) {
+>       const r = Math.min(0.16, d), R = 0.45, h = d + 0.12, S = (s) => { const q = Math.max(-R, Math.min(R, s)); return q - q * q * q / (3 * R * R); };      // (both read off the way exactly, stretch by stretch: a mean of so many points went round in little steps)
+>       let a = 0, x = 0, z = 0, sx = 0, sz = 0;
+>       for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1e-6, dx = (B[0] - A[0]) / L, dz = (B[1] - A[1]) / L, last = i === path.length - 2;
+>         const p = Math.max(a, d - r), q = last ? d + r : Math.min(a + L, d + r); if (q > p) { const m = Math.min(L, (p + q) / 2 - a); x += (A[0] + dx * m) * (q - p); z += (A[1] + dz * m) * (q - p); }
+>         const k = S(last ? R : a + L - h) - S(i ? a - h : -R); if (k > 0) { sx += dx * k; sz += dz * k; }
+>         a += L; }
+>       const at = r > 1e-4 ? null : walkAt(path, d); return { x: at ? at.x : x / (2 * r), z: at ? at.z : z / (2 * r), ry: Math.atan2(sx, sz) };
+>     }
+9517c9531
+<       const at = walkAt(OPWALK, wd * 1.15), turn = smo(c01(w / 0.6));
+---
+>       const at = walkRound(OPWALK, wd * 1.15), turn = smo(c01(w / 1.05));       // (v35.0: round the corners; and he turns about in a second, not in 0.6)
+9729c9743
+<         if (o.sub) { x.textAlign = 'left'; x.fillStyle = '#2b3a4c'; roundRect2(x, 20, by + bh + 26, w - 90, 58, 16); x.fill(); x.fillStyle = '#dfe8f4'; x.font = '20px sans-serif'; x.fillText(o.sub, 34, by + bh + 62); }
+---
+>         if (o.sub) { x.textAlign = 'left'; x.font = '20px sans-serif'; x.fillStyle = '#2b3a4c'; roundRect2(x, 20, by + bh + 26, Math.min(w - 40, Math.max(w - 90, x.measureText(o.sub).width + 28)), 58, 16); x.fill(); x.fillStyle = '#dfe8f4'; x.fillText(o.sub, 34, by + bh + 62); }      // (v35.0: as wide as what it says: "0:10" ran out of its end)
+10071a10086,10091
+>     /* A FACE STOOD WHERE A FILM STANDS IT (v35.0, R240; docs/research/V34.0-LENS.md, 306 pictures of Until Dawn's: the eyes a third of the way down, off the middle, room on the other side). The aim that puts `eyes` (a place in the room) `u` of the half-width across and `v` of the half-height up, for the
+>        lens the shot has on a phone and on a desktop ([phone, desktop] each), whatever the page's shape. The good ending's shots across this table were aimed at his phone and the table's edge: a desktop's top bar cut Darren's head off for up to fourteen seconds, a phone's took his eyes. Nothing else of
+>        them is changed: the same place in his chair, the same lens, the same phone held up at the frame's foot */
+>     const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
+>       return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
+>     const DEYES = [DARREN_SIT.x + 0.02, 1.265, DARREN_SIT.z + 0.065];               // Darren's eyes as he sits and listens (read from his head, second by second, through both endings: it moves 1 cm)
+10104c10124,10126
+<     function darrenSits(t, lines = [], asleep = 0) {
+---
+>     /* (v35.0) his sleep runs on from the moment the film finds him asleep (`from`): it was read off the film's own clock every twelve seconds, and at the thirty-sixth and the forty-eighth his head was thrown back 7 cm in one picture */
+>     const DOZE_AT = (t, from) => 2.0 + (from % 12) + (t - from);
+>     function darrenSits(t, lines = [], asleep = 0, from = 0) {
+10108c10130
+<       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
+---
+>       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', DOZE_AT(t, from), true, DARREN_REST, 1 - asleep, rT); return; }
+10141,10142c10163,10164
+<         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
+<         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
+---
+>         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
+>         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [49, 41], [-0.10, -0.15], [0.26, 0.26]), fp: 49, fd: 41 },
+10146,10147c10168,10169
+<         { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
+<         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
+---
+>         { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], DEYES, [46, 38], [-0.08, -0.13], [0.25, 0.26]), fp: 46, fd: 38 },
+>         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], DEYES, [43, 34], [-0.06, -0.12], [0.24, 0.25]), fp: 43, fd: 34 },
+10151c10173
+<         { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
+---
+>         { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [0.08, 0.14], [0.25, 0.26]), fp: 50, fd: 42, cut: true },
+10179c10201
+<           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], t >= T.sleep ? 1 : 0);   // (R74: asleep on the cut to him asleep)
+---
+>           darrenSits(t, [[T.dr52ea1, SECS.dr52ea1], [T.dr52ea2, SECS.dr52ea2]], t >= T.sleep ? 1 : 0, T.sleep);   // (R74: asleep on the cut to him asleep)
+10203,10204c10225,10226
+<         { t: T.pho, name: 'pho', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
+<         { t: T.back, name: 'pho2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.95, TABLE.z], fp: 48, fd: 40 },
+---
+>         { t: T.pho, name: 'pho', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
+>         { t: T.back, name: 'pho2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [48, 39], [-0.09, -0.14], [0.26, 0.26]), fp: 48, fd: 39 },
+10304c10326
+<             darrenSits(t, [], t >= T.sleep - 0.05 ? 1 : 0);                    // (his rest as he says it, weak: no talking take's hands)
+---
+>             darrenSits(t, [], t >= T.sleep ? 1 : 0, T.sleep);                    // (his rest as he says it, weak: no talking take's hands; v35.0: asleep ON the cut: two pictures before it his hands were thrown 30 cm in front of the lens)

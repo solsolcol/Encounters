@@ -1,0 +1,4 @@
+#!/bin/bash
+# seen.sh <chapter> : the live file of a chapter read on both frames with the guard and `big`: nothing lacking, nothing new; its answers left as <chapter>-desk.json and -phone.json for known.mjs --from
+k=$1; O=${FARM_OUT:-/tmp/out}; mkdir -p $O; bad=0; L=$(grep -oE "$k\.[0-9a-f]{10}\.js" tools/gpu/list.txt | head -1); N=$(basename $(ls ${ENC_DIST:-dist}/assets/$k.*.js | head -1)); [ "$L" = "$N" ] && echo "LIVE $k: $N, the very file" || { echo "NOT THE LIVE FILE $k: this tree's $N, the live one's $L"; bad=1; }
+for f in desk phone; do unset FRAME; [ $f = phone ] && export FRAME=phone; LANDMS=90000 PLAIN=1 PAGES=4 CH=$k OUT=$O/$k-$f.json timeout 900 node tools/filmcheck/filmcheck.mjs > $O/$k-$f.txt 2>&1 || bad=1; echo "$k $f: $(tail -n 1 $O/$k-$f.txt | cut -c1-190)"; grep "NOT READ\| NEW " $O/$k-$f.txt | cut -c1-220 | sort | uniq -c | head -5; done; exit $bad

@@ -1,0 +1,28 @@
+diff --git a/masters/up/e3c3/parts/people.js b/masters/up/e3c3/parts/people.js
+index 852330eb..a23567d4 100644
+--- a/masters/up/e3c3/parts/people.js
++++ b/masters/up/e3c3/parts/people.js
+@@ -529,6 +529,9 @@
+         if (r.sitting) { r.yTo = r.yOff = -r.seatDrop; r.model.position.y = r.baseY + r.yOff; }
+       } });
+     const staff  = mkRig('staffman', { x: STAFF.x, z: STAFF.z, ry: Math.PI / 2, height: 1.73, idle: 'Idle_9', look: 0.6, armFix: { sh: 6, arm: 7 } });
++    /* v35.0 (R238 to R242): THE OWNER, HIS STAFF MAN, THE MAN WHO PASSES AND THE MEDIUM STAND, WALK AND TURN AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. The owner swung round on the spot in one picture of thirty as he left his counter, and he and the medium went from foot to foot while they spoke */
++    if (ctx.lib) { const OWN = { not: ['play'], rock: true }; ctx.lib.people(THREE, { who: {
++      owner: { ...OWN, P: () => owner, seed: 29, leg: 0.5 }, staff: { ...OWN, P: () => staff, seed: 43, leg: 0.5 }, passer: { ...OWN, P: () => passer, seed: 59 }, medium: { ...OWN, P: () => medium, seed: 71, leg: 0.4 } } }); }
+     /* the girl's two takes root her ~22 cm apart (each retargeted from its own
+        Mixamo file — e3c2's v19.7 finding), so her turn to him at the rise
+        skated her across her mat on her knees: each take's knee midpoint is
+diff --git a/src/chapters/e3/e3c3.js b/src/chapters/e3/e3c3.js
+index 86a1202e..f3c8dcbf 100644
+--- a/src/chapters/e3/e3c3.js
++++ b/src/chapters/e3/e3c3.js
+@@ -2171,6 +2171,9 @@
+         if (r.sitting) { r.yTo = r.yOff = -r.seatDrop; r.model.position.y = r.baseY + r.yOff; }
+       } });
+     const staff  = mkRig('staffman', { x: STAFF.x, z: STAFF.z, ry: Math.PI / 2, height: 1.73, idle: 'Idle_9', look: 0.6, armFix: { sh: 6, arm: 7 } });
++    /* v35.0 (R238 to R242): THE OWNER, HIS STAFF MAN, THE MAN WHO PASSES AND THE MEDIUM STAND, WALK AND TURN AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. The owner swung round on the spot in one picture of thirty as he left his counter, and he and the medium went from foot to foot while they spoke */
++    if (ctx.lib) { const OWN = { not: ['play'], rock: true }; ctx.lib.people(THREE, { who: {
++      owner: { ...OWN, P: () => owner, seed: 29, leg: 0.5 }, staff: { ...OWN, P: () => staff, seed: 43, leg: 0.5 }, passer: { ...OWN, P: () => passer, seed: 59 }, medium: { ...OWN, P: () => medium, seed: 71, leg: 0.4 } } }); }
+     /* the girl's two takes root her ~22 cm apart (each retargeted from its own
+        Mixamo file — e3c2's v19.7 finding), so her turn to him at the rise
+        skated her across her mat on her knees: each take's knee midpoint is

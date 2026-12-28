@@ -1,0 +1,4 @@
+/* hand3.js : any chapter: one joint of one person, picture by picture: where, how fast, and the takes he wears. TRY = film from to who Bone */
+const [F, A0, B0, W0, BN] = String(window.__TRY).split(' '), V = new THREE.Vector3(), R = []; let p = null, b = null;
+await PLAY(F, (t) => { const P = cast[W0] && cast[W0].group ? cast[W0] : cast[W0.replace(/\d+$/, '')][+W0.match(/\d+$/)[0]]; if (!P || !P.ready) return 0; if (!b) P.group.traverse(o => { if (!b && o.isBone && new RegExp(BN + '$', 'i').test(o.name)) b = o; }); b.getWorldPosition(V); const q = [V.x, V.y, V.z], v = p ? Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) * 30 : 0; p = q;
+  R.push(t.toFixed(2) + ' ' + q.map(x => x.toFixed(2)).join(' ') + ' ' + v.toFixed(2) + ' m/s ' + Object.entries(P.w || {}).filter(e => e[1] > 0.004).map(([k, w]) => k.slice(0, 14) + ' ' + w.toFixed(2) + '@' + P.acts[k].time.toFixed(2)).join(' + ')); return 0; }, +A0, +B0); return R.join('\n');

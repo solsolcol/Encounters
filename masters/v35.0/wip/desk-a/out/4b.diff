@@ -1,0 +1,7 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index e938e413..1f9a36bb 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2000 +2000 @@
+-                  ...faceF(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', 'zavier', E6(5.50, 1.45, 2.12), [0.28, 0.35], null, { pe: [E6(5.66, 1.45, 2.18)] }),
++                  ...faceF(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', 'zavier', E6(5.74, 1.47, 1.10), [0.28, 0.35]),

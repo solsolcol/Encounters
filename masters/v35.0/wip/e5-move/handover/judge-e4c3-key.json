@@ -1,0 +1,101 @@
+{
+ "1": {
+  "what": "the petals 2",
+  "film": "endA",
+  "screen": "desk",
+  "t0": 68.4,
+  "step": 0.3,
+  "X": "new",
+  "Y": "old"
+ },
+ "2": {
+  "what": "his own hands",
+  "film": "answers",
+  "screen": "desk",
+  "t0": 21.0,
+  "step": 0.2,
+  "X": "new",
+  "Y": "old"
+ },
+ "3": {
+  "what": "the petals",
+  "film": "festival",
+  "screen": "phone",
+  "t0": 33.9,
+  "step": 0.3,
+  "X": "old",
+  "Y": "new"
+ },
+ "4": {
+  "what": "to his bai sri",
+  "film": "answers",
+  "screen": "phone",
+  "t0": 13.6,
+  "step": 0.25,
+  "X": "old",
+  "Y": "new"
+ },
+ "5": {
+  "what": "to the notebook",
+  "film": "intro",
+  "screen": "desk",
+  "t0": 9.0,
+  "step": 0.25,
+  "X": "new",
+  "Y": "old"
+ },
+ "6": {
+  "what": "to Ton",
+  "film": "endA",
+  "screen": "desk",
+  "t0": 27.0,
+  "step": 0.25,
+  "X": "old",
+  "Y": "new"
+ },
+ "7": {
+  "what": "from Ton to the mats",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 40.6,
+  "step": 0.2,
+  "X": "new",
+  "Y": "old"
+ },
+ "8": {
+  "what": "to the notebook",
+  "film": "intro",
+  "screen": "phone",
+  "t0": 9.0,
+  "step": 0.25,
+  "X": "old",
+  "Y": "new"
+ },
+ "9": {
+  "what": "Ton speaks",
+  "film": "between",
+  "screen": "desk",
+  "t0": 17.7,
+  "step": 0.1,
+  "X": "old",
+  "Y": "new"
+ },
+ "10": {
+  "what": "the bowl taken",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 86.6,
+  "step": 0.2,
+  "X": "old",
+  "Y": "new"
+ },
+ "11": {
+  "what": "to Ton",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 27.0,
+  "step": 0.25,
+  "X": "old",
+  "Y": "new"
+ }
+}

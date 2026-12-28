@@ -1,0 +1,2 @@
+# two.sh: Auntie Lily and Auntie Rose stood up (the patch's own recipe) laid in this job's build, then the command after it
+mkdir -p /tmp/two.$$ && bash masters/v32.0/people/stand.sh /tmp/two.$$ > /dev/null && for k in lily rose; do F=$(ls ${ENC_DIST:-dist}/assets/p54$k.*.glb); cp /tmp/two.$$/p54$k.glb $F.new && mv -f $F.new $F; done; sha1sum /tmp/two.$$/*.glb | cut -c1-12 | tr '\n' ' '; echo; "$@"

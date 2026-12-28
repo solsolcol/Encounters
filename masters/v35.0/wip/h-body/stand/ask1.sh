@@ -1,0 +1,3 @@
+cd /home/user/Encounters; H=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-body
+P='sh masters/v33.0/people/calm.sh > recipe.txt 2>&1 || { tail -n 5 recipe.txt; exit 1; }; for p in p55zav p55cheryl; do cp assets/$p.glb dist/assets/$(ls dist/assets | grep "^$p\.[0-9a-f]*\.glb$"); done; sha1sum assets/p55zav.glb assets/p55cheryl.glb | cut -c1-12;'
+FARMDIR=$H/farm python3 -I tools/farm/farm.py ask "feet, corrected" "$P node tools/gpu/ask.mjs tools/gpu/q/feet.js" "motion check, corrected takes" "$P QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs" --patch $H/stand/piece.diff --by H-BODY > $H/stand/ask1.txt 2>&1; echo "EXIT $?" >> $H/stand/ask1.txt

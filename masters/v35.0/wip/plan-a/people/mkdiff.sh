@@ -1,0 +1,3 @@
+#!/bin/sh
+# mkdiff.sh <folder of new files> <out.diff>: what those files change over the branch's newest, as one patch from the repository's root (an index of its own: the shared one is never touched)
+set -e; cd /home/user/Encounters; N=$1; O=$2; I=$(mktemp -u /tmp/pla-index.XXXXXX); export GIT_INDEX_FILE=$I; git read-tree HEAD; (cd "$N" && find . -type f | cut -c3-) | while read -r f; do h=$(git hash-object -w "$N/$f"); m=$(git ls-tree HEAD -- "$f" | cut -c1-6); git update-index --add --cacheinfo "${m:-100644},$h,$f"; done; git diff --cached --no-color HEAD > "$O"; rm -f "$I"; grep "^+++ " "$O" | cut -c7- | tr '\n' ' '; wc -c < "$O"

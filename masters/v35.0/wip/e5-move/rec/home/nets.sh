@@ -1,0 +1,4 @@
+#!/bin/bash
+# nets.sh <chapter> <old.js> <new.js> <name> : who is seen how long, and every difference the net tells between two versions of a chapter
+. /root/env.sh; C=$1; N=$4; cd /root/e5n; for s in old new; do D=/root/e5n/d-$N-$s; f=$([ $s = old ] && echo $2 || echo $3); rm -rf $D; cp -rs /root/farm/base/dist $D; a=$(ls $D/assets | grep "^$C\.[0-9a-f]*\.js$"); rm $D/assets/$a; cp $f $D/assets/$a; done
+cd tree; (node tools/net/seen.mjs $C --new /root/e5n/$3 --build /root/e5n/d-$N-old --jobs 3 > ../run/$N-seen.txt 2>&1; echo "SEEN $?" >> ../run/$N-seen.txt) & (node tools/net/net.mjs against $C --build /root/e5n/d-$N-new --from /root/e5n/d-$N-old --allow ${ALLOW:-none} --jobs 5 --words 260 > ../run/$N-net.txt 2>&1; echo "NET $?" >> ../run/$N-net.txt) & wait; rm -rf /root/e5n/d-$N-old /root/e5n/d-$N-new

@@ -1,0 +1,20 @@
+diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
+--- a/masters/v32.0/parts/c_cast.js
++++ b/masters/v32.0/parts/c_cast.js
+@@ -28,10 +28,16 @@
+     /* ---------------------------------------------------------------- THE CAST */
+     const cast = {};
+     /* (the roles, who wears each until its body lands, and what is declared: a_roles.js, read before build()) */
++    /* A STANDING TAKE THAT DOES NOT END WHERE IT BEGAN (v35.0, the motion check: 332 of this chapter's 756 known faults). Every eight
++       seconds, in every film and all through play, Uncle Benny, Desmond and Mei Ling jumped: their stand (`Hands_Pockets`) ends with the left hand 69 to 73 mm, the left
++       foot 31 mm and the hips 21 mm from where it starts. Every other take they stand, sit, listen or walk in closes to a millimetre (measured in all nine files). Its last 1.6 s are
++       eased onto its first moment, as a person comes to rest (mkPerson's own loopOf); its length, and all of it before that, as it was */
++    const LOOPS54 = { Hands_Pockets: [0, 239 / 30, 1.6] };
+     function castOne(name) {
+       const R = ROLES[name].use, sk = {}; if (R.full) sk[0] = R.full; if (R.mid) sk[2] = R.mid;
+       const o = { y: 0, take: R.rest, talk: R.talk || null, skins: sk, blobW: 0.75, blobD: 0.55, pace: true };
+       if (R.meshy) { o.hdBones = ['Spine', 'neck', 'Head']; if (R.talk) o.headDamp = { [R.talk]: [0.5] }; }
++      o.loops = LOOPS54;
+       const P = mkPerson(R.key, 0, 0, 0, o);
+       P.name54 = name; P.takes54 = R;
+       P.ht = null;                                                 // (R45 to R55 of episode 5 chapter 1: no code pass on a hand made here)

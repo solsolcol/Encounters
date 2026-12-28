@@ -1,0 +1,1 @@
+{"id": "24222850-PLANB", "by": "PLAN-B", "commit": "ceadc1abda1a576acde3b962b67a81f358f8ae15", "jobs": [{"name": "e4c4 light", "run": "bash farm-with/trial.sh e4c4 lightT jobs-e4c4a.json both", "mins": 12, "want": "browser"}], "patch": "24222850-PLANB.patch", "tip": "0a8e84f8cefebb7eaa60f4f1eca2c2875d8198a3", "t": 1798151335.1419408}

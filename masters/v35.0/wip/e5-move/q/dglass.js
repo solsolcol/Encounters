@@ -1,0 +1,3 @@
+const [X, T] = FM_('endD'); const o = []; const w = (x) => Math.atan2(Math.sin(x), Math.cos(x)); let l = null;
+for (let t = 1.2; t <= 6.6; t += 0.15) { X.frame(t); camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements, y = Math.atan2(e[8], e[10]) * 57.3, p = Math.asin(-e[9]) * 57.3; o.push(t.toFixed(2) + ' yaw ' + y.toFixed(1) + (l == null ? '' : ' (' + (w((y - l) / 57.3) * 57.3).toFixed(1) + ')') + ' down ' + (-p).toFixed(1) + ' at ' + e[12].toFixed(2) + ' ' + e[14].toFixed(2)); l = y; }
+return JSON.stringify(Object.fromEntries(Object.entries(T).filter(([k, v]) => typeof v === 'number' && v < 8).map(([k, v]) => [k, +v.toFixed(2)]))) + '\n' + o.join('\n');

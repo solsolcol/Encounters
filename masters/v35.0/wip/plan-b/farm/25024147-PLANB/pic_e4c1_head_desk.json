@@ -1,0 +1,1 @@
+{"verdict": "ok", "secs": 1010, "all": 1037, "commit": "bdb6e77d", "last": "  92s e4c1 intro DID NOT FINISH: page.screenshot: Timeout 40000ms exceeded. \n 247s e4c1 endA done in 155 s \n1010s e4c1 endB DID NOT FINISH: page.evaluate: Target page, context or browser has been closed \n1010s ALL DONE\n1 pictures of e4c1 head desk", "machine": ""}

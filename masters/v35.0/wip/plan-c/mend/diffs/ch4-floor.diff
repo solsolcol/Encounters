@@ -1,0 +1,88 @@
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -175,6 +175,9 @@
+     const floorTex = makeTerrazzo4(cnv);
+     const matFloor = new THREE.MeshStandardMaterial({
+       map: floorTex, roughness: 0.6, metalness: 0.02 });
++    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
++       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
++    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
+ 
+     const matWood = new THREE.MeshStandardMaterial({ color: 0x5d4023, roughness: 0.7, metalness: 0.03 });
+     const matWoodDark = new THREE.MeshStandardMaterial({ color: 0x33241a, roughness: 0.8 });
+@@ -194,7 +197,7 @@
+ 
+     /* ---------------------------------------------------------- the shell */
+     const floor = new THREE.Mesh(
+-      new THREE.PlaneGeometry(R.x * 2, R.z + R.zNear), matFloor);
++      laid(R.x * 2, R.z + R.zNear), matFloor);
+     floor.rotation.x = -Math.PI / 2;
+     floor.position.z = (R.zNear - R.z) / 2;
+     floor.receiveShadow = true;
+@@ -238,7 +241,7 @@
+     const kit = new THREE.Group();
+     kit.position.set(-R.x - 1.0, 0, KDOOR.z);
+     world.add(kit);
+-    const kitFloor = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.2), matFloor);
++    const kitFloor = new THREE.Mesh(laid(2.0, 2.2), matFloor);
+     kitFloor.rotation.x = -Math.PI / 2;
+     kit.add(kitFloor);
+     const kitBack = new THREE.Mesh(new THREE.PlaneGeometry(2.2, R.h), matWall);
+@@ -295,7 +298,7 @@
+     /* the floor runs 25 cm back INTO the doorway so the wall-thickness strip
+        between the flat's floor and the hall's is covered — without the overlap
+        the skydome shines up through that seam as a pink line at the threshold */
+-    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(CORR.x1 - CORR.x0 + 1.4, 3.25), matFloor);
++    const hallFloor = new THREE.Mesh(laid(CORR.x1 - CORR.x0 + 1.4, 3.25), matFloor);
+     hallFloor.rotation.x = -Math.PI / 2;
+     hallFloor.position.set((CORR.x0 + CORR.x1) / 2, 0.001, hz0 + 1.375);
+     hall.add(hallFloor);
+@@ -376,7 +379,7 @@
+        Only the opening film stands out here. */
+     const outCorr = new THREE.Group();
+     world.add(outCorr);
+-    const ocFloor = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 2.15), matFloor);
++    const ocFloor = new THREE.Mesh(laid(6.0, 2.15), matFloor);
+     ocFloor.rotation.x = -Math.PI / 2;
+     ocFloor.position.set(DOORM.x + 1.0, 0.0005, R.zNear + 0.925);
+     outCorr.add(ocFloor);
+@@ -392,7 +395,7 @@
+     const facadeExt = new THREE.Mesh(new THREE.PlaneGeometry(4.4, R.h), matWall);
+     facadeExt.position.set(-R.x - 2.2, R.h / 2, R.zNear + 0.001);
+     outCorr.add(facadeExt);
+-    const ocFloorW = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.15), matFloor);
++    const ocFloorW = new THREE.Mesh(laid(4.4, 2.15), matFloor);
+     ocFloorW.rotation.x = -Math.PI / 2;
+     ocFloorW.position.set(-R.x - 2.2, 0.0005, R.zNear + 0.925);
+     outCorr.add(ocFloorW);
+@@ -926,7 +929,7 @@
+        pillars: every dimension and colour is chapter 1's own. */
+     const mem1 = new THREE.Group();
+     memRoot.add(mem1);
+-    const m1Floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), matFloor);
++    const m1Floor = new THREE.Mesh(laid(7, 7), matFloor);
+     m1Floor.rotation.x = -Math.PI / 2;
+     mem1.add(m1Floor);
+     const m1Ceil = new THREE.Mesh(new THREE.PlaneGeometry(7, 7),
+@@ -1054,7 +1057,7 @@
+     const m2MatWood = new THREE.MeshStandardMaterial({ color: 0x2e1f13, roughness: 0.8, metalness: 0.03 });
+     const m2MatSheet = new THREE.MeshStandardMaterial({ color: 0xb9b3a4, roughness: 0.94 });
+     const m2MatBlanket = new THREE.MeshStandardMaterial({ color: 0x4a5a6b, roughness: 0.95 });
+-    const m2Floor = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), matFloor);
++    const m2Floor = new THREE.Mesh(laid(5, 5), matFloor);
+     m2Floor.rotation.x = -Math.PI / 2;
+     mem2.add(m2Floor);
+     const m2Wall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.6, 4.2), matWall);
+@@ -1589,10 +1592,10 @@
+ 
+   /* ---------------------------------------------------------- textures ---- */
+   function makeTerrazzo4(cnv) {
+-    const s = 256, [c, ctx] = cnv(s);
++    const s = 512, [c, ctx] = cnv(s);
+     ctx.fillStyle = '#7d766b'; ctx.fillRect(0, 0, s, s);
+     const chips = ['#a49c8e', '#cdc5b4', '#57524a', '#b8a890', '#8d9188'];
+-    for (let i = 0; i < 900; i++) {
++    for (let i = 0; i < 3600; i++) {
+       ctx.fillStyle = chips[(Math.random() * chips.length) | 0];
+       ctx.globalAlpha = 0.5 + Math.random() * 0.5;
+       const r = 1 + Math.random() * 3.4;

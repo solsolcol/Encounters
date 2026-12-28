@@ -1,0 +1,260 @@
+diff --git a/tools/gpu/changed.py b/tools/gpu/changed.py
+index e200f86..6413d10 100644
+--- a/tools/gpu/changed.py
++++ b/tools/gpu/changed.py
+@@ -2,16 +2,17 @@
+ # rec.mjs films on one fixed clock with one row of chances, its light settled before the first picture, and beside each film keeps every picture small (104 wide, each point the middle of 56, never compressed: <film>.rgb). Two recordings of one build then differ by the film grain alone; signed, over a third of
+ # a second, that is under a level of 255. Whatever is more is a change somebody made, whether anybody meant it or looked there.
+ # It prints a line a stretch: the film, its seconds, how much of the picture, how strongly, where. In the out folder: changed.json, the same for a program; moments.txt, the strongest changes as pairs.py wants them (a judge then sees only what changed); a picture of the strongest: before, after, where.
++# ANY CHAPTER, TO THE BIT: hsame.mjs with SMALL=3 plays a chapter's films through and keeps such a small picture of every third of a second (a whole chapter in a quarter of a minute once its page is open). One build played twice is the same there to the last level, so nothing is averaged and one level is asked for.
+ import sys,os,json,subprocess,concurrent.futures as cf,numpy as np
+-A,B=sys.argv[1],sys.argv[2]; OUT=sys.argv[3] if len(sys.argv)>3 else ''; LEVEL=float(os.environ.get('LEVEL','1.5')); CELLS=int(os.environ.get('CELLS','4')); TOP=int(os.environ.get('TOP','18')); K=10
++A,B=sys.argv[1],sys.argv[2]; OUT=sys.argv[3] if len(sys.argv)>3 else ''; LEVEL=float(os.environ.get('LEVEL','1.5')); CELLS=int(os.environ.get('CELLS','4')); TOP=int(os.environ.get('TOP','18')); KA=10
+ meta=lambda d,n: json.load(open(os.path.join(d,n+'.json')))
+ def one(n):
+     a,b=meta(A,n),meta(B,n)
+     if not a.get('clock') or a.get('clock')!=b.get('clock'): return n,None,'not on one clock (the list of films has changed since, or it was filmed before the clock was fixed): not compared',0
+     if any(a.get(k)!=b.get(k) for k in ('small','fps','from')) or not all(os.path.exists(os.path.join(d,n+'.rgb')) for d in (A,B)): return n,None,'not the same seconds or size: not compared',0
+-    w,h=b['small']; X,Y=[np.memmap(os.path.join(d,n+'.rgb'),np.uint8,'r').reshape(-1,h,w,3) for d in (A,B)]; m=min(len(X),len(Y)); R=[]; floor=0.0
++    K,LV=(1,min(LEVEL,0.9)) if b.get('exact') else (KA,LEVEL); w,h=b['small']; X,Y=[np.memmap(os.path.join(d,n+'.rgb'),np.uint8,'r').reshape(-1,h,w,3) for d in (A,B)]; m=min(len(X),len(Y)); R=[]; floor=0.0
+     for i in range(0,m,K):
+-        d=(X[i:i+K].astype(np.int16).sum(axis=0,dtype=np.int32)[...]-Y[i:min(i+K,m)].astype(np.int16).sum(axis=0,dtype=np.int32)).astype(np.float32)/min(K,m-i); c=np.abs((d[:-1,:-1]+d[1:,:-1]+d[:-1,1:]+d[1:,1:])/4).max(axis=2); q=c>LEVEL; k=int(q.sum())
++        d=(X[i:i+K].astype(np.int16).sum(axis=0,dtype=np.int32)[...]-Y[i:min(i+K,m)].astype(np.int16).sum(axis=0,dtype=np.int32)).astype(np.float32)/min(K,m-i); c=np.abs((d[:-1,:-1]+d[1:,:-1]+d[:-1,1:]+d[1:,1:])/4).max(axis=2); q=c>LV; k=int(q.sum())
+         if k>=CELLS: ys,xs=np.nonzero(q); R.append((i,k/q.size,float(c.max()),int(xs.min()),int(xs.max()),int(ys.min()),int(ys.max()),float(c[q].sum())))
+         else: floor=max(floor,float(np.partition(c.ravel(),-CELLS)[-CELLS]))
+     S=[]
+@@ -23,14 +24,14 @@ def one(n):
+         t=max(s,key=lambda r:r[7]); out.append(dict(film=b['film'],piece=n,t0=at(s[0][0]),t1=at(min(m,s[-1][0]+K)),share=round(100*max(r[1] for r in s),1),level=round(max(r[2] for r in s),1),worst=at(t[0]+K//2),where=[round(100*min(r[3] for r in s)/w),round(100*(max(r[4] for r in s)+2)/w),round(100*min(r[5] for r in s)/h),round(100*(max(r[6] for r in s)+2)/h)],peaks=[(at(r[0]+K//2),round(r[7],1)) for r in s]))
+     more='' if len(X)==len(Y) else '; it was %.2f s long and is %.2f'%(len(X)/f,len(Y)/f)
+     return n,out,('nothing changed' if not S else '%.1f of its %.1f seconds changed'%(sum(len(s) for s in S)*K/f,m/f))+more,floor
+-names=sorted(f[:-5] for f in os.listdir(B) if f.endswith('.json') and os.path.exists(os.path.join(A,f)))
++names=sorted(f[:-5] for f in os.listdir(B) if f.endswith('.json') and f!='meta.json' and os.path.exists(os.path.join(A,f)))
+ with cf.ProcessPoolExecutor(max_workers=int(os.environ.get('JOBS','8'))) as ex: res=list(ex.map(one,names))
+ ALL=[s for n,o,w,q in res if o for s in o]
+ for n,o,w,q in res:
+     print(n.ljust(16),w)
+     for s in (o or [])[:30]: print('    %7.2f to %7.2f  %5.1f%% of the picture, up to %5.1f levels, the most at %.2f; across %d-%d%%, down %d-%d%%'%(s['t0'],s['t1'],s['share'],s['level'],s['worst'],*s['where']))
+ for d,o,w in ((A,B,'before only'),(B,A,'now only')):
+-    g=sorted(f[:-5] for f in os.listdir(d) if f.endswith('.json') and not os.path.exists(os.path.join(o,f)))
++    g=sorted(f[:-5] for f in os.listdir(d) if f.endswith('.json') and f!='meta.json' and not os.path.exists(os.path.join(o,f)))
+     if g: print(w+':',' '.join(g))
+ if not res: print('no piece of film is in both folders: not on one clock, nothing compared')
+ # the strongest moments, no two of one film nearer than four seconds
+@@ -45,5 +46,9 @@ if OUT:
+     def pic(q):
+         i,(t,s)=q; m=meta(B,s['piece']); u=max(0,min(t-m['from'],m['n']/m['fps']-0.1)); z='%d:%d'%(468,int(round(m['h']*468/m['w']/2))*2); g="[0:v]split[a][a2];[1:v]split[b][b2];[a2]format=gbrp[a3];[b2]format=gbrp[b3];[a3][b3]blend=all_mode=difference,scale=iw/6:-2:flags=area,lutrgb=r='min(val*8,255)':g='min(val*8,255)':b='min(val*8,255)',scale=%s:flags=neighbor[d];[a]scale=%s[x];[b]scale=%s[y];[x][y][d]hstack=inputs=3"%(z,z,z)
+         subprocess.run(['ffmpeg','-loglevel','error','-y','-ss','%.3f'%u,'-i',os.path.join(A,s['piece']+'.mp4'),'-ss','%.3f'%u,'-i',os.path.join(B,s['piece']+'.mp4'),'-filter_complex',g,'-frames:v','1','-q:v','3','%s/%02d-%s-%s.jpg'%(OUT,i+1,s['film'],str(t).replace('.','_'))])
+-    with cf.ThreadPoolExecutor(6) as ex: list(ex.map(pic,enumerate(best)))
+-print('CHANGED: %d stretches in %d of %d pieces of film (what two recordings of one build differ by: under %.1f of the %.1f levels asked for)'%(len(ALL),sum(1 for n,o,w,q in res if o),len(res),max([q for n,o,w,q in res]+[0])+0.05,LEVEL))
++    with cf.ThreadPoolExecutor(6) as ex: list(ex.map(pic,[(i,q) for i,q in enumerate(best) if all(os.path.exists(os.path.join(d,q[1]['piece']+'.mp4')) for d in (A,B))]))
++print('CHANGED: %d stretches in %d of %d pieces of film (what two recordings of one build differ by: under %.1f of the %.1f levels asked for)'%(len(ALL),sum(1 for n,o,w,q in res if o),len(res),max([q for n,o,w,q in res]+[0])+0.05,min(LEVEL,0.9) if res and all(meta(B,r[0]).get('exact') for r in res) else LEVEL))
++E={}
++for t,s in best:
++    if meta(B,s['piece']).get('exact'): E.setdefault((meta(B,s['piece'])['key'],s['film']),[]).append('%.2f'%t)
++for (k,f),T in E.items(): print('to see them at full size, in either build: node tools/gpu/hsame.mjs %s %s=%s'%(k,f.replace('ending_',''),','.join(sorted(T,key=float))))
+diff --git a/tools/gpu/hsame.mjs b/tools/gpu/hsame.mjs
+new file mode 100644
+index 0000000..6f95bd2
+--- /dev/null
++++ b/tools/gpu/hsame.mjs
+@@ -0,0 +1,28 @@
++/* hsame.mjs · THE SAME PICTURE, AND THE SAME BODIES? OF ANY CHAPTER (H-SPEED wrote it for the finale's speed, 24 Dec 2026; for every chapter under Chad's R240: "you need to be very careful not to break anything").
++     ENC_DIST=<build> OUT=<folder> [DESK=1] [LEAD=24] [N=6] node tools/gpu/hsame.mjs <chapter> [<what>[=<second>,<second>...] ...]
++     then: python3 tools/gpu/hsame.py <folder A> <folder B>        pixel by pixel, bone by bone; nothing lost on the way (PNG, 32 bit)
++   <what>: opening, a film of the chapter's own by its name (door, trance ...), A to D (its endings), a phase of its play (phase:<name>), play (as it begins). None: all of it. Without seconds: N moments spread over the film (N=1: its middle), or 0.5 and 2 seconds into a phase.
++   One clock, moved by this file, and one row of chances, begun again for each picture by the picture's own name: so one build drawn twice is the same to the bit on one kind of graphics card, and what differs between two builds is a change. Before each picture the film is played LEAD frames (a light, a blur, a hand settle).
++   THE SAME FILM, EVERY THIRD OF A SECOND: SMALL=3 (pictures a second) plays each film through once and keeps only small pictures of it (104 wide, <film>-<phone|desk>.rgb, as rec.mjs keeps its own). Then: python3 tools/gpu/changed.py <folder A> <folder B>, and it says which seconds of which films a change touches, and nothing else.
++   [CHFILE=<a chapter's file in its place>] [SWAP=<asset>=<file>,...] [EVAL=<file>: said instead of photographed] [OPTQ=<?opt=...>]
++   From which phase a film is played, and which opens the question: tools/net/ways.mjs. */
++import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END, PLAY } from '../net/ways.mjs';
++const [, , CH, ...ASK] = process.argv, OUT = process.env.OUT || '/tmp/hsame', LEAD = +(process.env.LEAD || 24), N = +(process.env.N || 6), DESK = !!process.env.DESK, T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); if (!CH) { console.log('hsame.mjs <chapter> [<what>=<seconds>] ...'); process.exit(2); } fs.mkdirSync(OUT, { recursive: true });
++const b = await chromium.launch(LAUNCH), ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); let p, errs = 0;
++/* (a card with too much on it takes a page's drawing away, and the game opens that page again by itself: begun again here, twice at the most) */
++for (let k = 0; ; k++) { p = await ctx.newPage(); p.setDefaultTimeout(240000); p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 300)); }); try { await hold(p, CH, log); await begin(p, CH); await start(p, log); break; } catch (e) { if (k > 1) throw e; log('the page broke off as it opened, begun again:', String(e.message).split('\n')[0].slice(0, 160)); await p.close().catch(() => {}); } }
++log(CH, 'open:', await p.evaluate(() => window.__enc.getState()));
++const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }, state = () => p.evaluate(() => window.__enc.getState()), roll = (n, dt) => p.evaluate(([n, dt]) => window.__roll(n, dt), [n, dt]), until = (js, secs) => p.evaluate(([js, n]) => window.__until(js, n), [js, Math.round(secs * 60)]), meta = {}; let hour = 1e6, n = 0;      // (SMALL: play is not a film, it is left out)
++/* a picture: the hour and the chances are its name's own; the film (if one runs) is brought to its second and played LEAD frames before it */
++const take = async (name) => { if (process.env.EVAL) { log(name, '\n' + await p.evaluate(js => String((0, eval)(js)), fs.readFileSync(process.env.EVAL, 'utf8'))); n++; return; } const s = await p.evaluate(() => window.__shot()); fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(s.pic, 'base64')); fs.writeFileSync(path.join(OUT, name + '.bones'), Buffer.from(s.bones, 'base64')); meta[name] = { bones: s.n, cam: s.cam, bars: s.bars, calls: s.calls, tris: s.tris, black: s.black }; n++; };
++const shot = async (name, t, film) => { await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); }, [hour += 1e5, hash(name) | 0]); if (film) { await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, Math.max(0, t - LEAD / 60)); await roll(LEAD); } await take(name); };
++const spread = async (T) => { const d = await p.evaluate(() => window.__enc.cine.dur()); return T || Array.from({ length: N }, (_, i) => +(d * (N < 2 ? 0.5 : 0.06 + 0.88 * i / (N - 1))).toFixed(2)); }, SMALL = +(process.env.SMALL || 0), filmed = async (what) => { const f = what.replace(/[^\w.-]+/g, '_'), nm = f + '-' + (DESK ? 'desk' : 'phone'), k = Math.max(1, Math.round(30 / SMALL)), fd = fs.openSync(path.join(OUT, nm + '.rgb'), 'w'), at = []; let r = null, m = 0; await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(0); window.__enc.cine.resume(); }, [hour += 1e6, hash(nm) | 0]);
++  while (m < 600 * SMALL) { r = await p.evaluate(a => window.__small(...a), [24, k, hash(nm) & 0xffffff, m]); if (r.n) fs.writeSync(fd, Buffer.from(r.b, 'base64')); m += r.n; at.push(...r.t); if (r.over || !r.n) break; } fs.closeSync(fd); n += m; fs.writeFileSync(path.join(OUT, nm + '.json'), JSON.stringify({ film: f, key: CH, fps: 30 / k, from: 0, n: m, small: [r.w, r.h], exact: true, clock: 'hsame ' + k, at })); log(what, m, 'small pictures', errs ? errs + ' errors' : ''); }, shoot = async (what, T) => { if (SMALL) return filmed(what); for (const t of await spread(T)) { if (await state() !== 'cine') { log(what, 'is over before', t); break; } await shot(what.replace(/[^\w.-]+/g, '_') + '-' + t.toFixed(2).padStart(6, '0'), t, true); } log(what, 'photographed', errs ? errs + ' errors' : ''); };
++const toPlay = async () => { for (let i = 0; i < 40 && await state() !== 'play'; i++) { if (await state() === 'cine') await p.evaluate(() => { try { window.__enc.cine.resume(); window.__enc.cine.skip(); } catch { /* it ends by itself */ } }); await roll(20); } if (await state() !== 'play') { await p.evaluate(() => window.__enc.restart()); await roll(20); } return state(); }, fresh = async () => { await toPlay(); await p.evaluate(h => { window.__at(h); window.__even(); window.__seed(h | 0); window.__enc.restart(); }, hour += 1e5); await roll(110); }, phase = (ph) => p.evaluate(ph => { const S = window.__enc.stage; if (ph != null && S && S.applyPhase) S.applyPhase(ph); }, ph ?? null);
++const films = await p.evaluate(() => Object.keys((window.__enc.chapter.films) || {})), ends = await p.evaluate(() => (window.__enc.chapter.scenes || []).length), first = await state(), want = ASK.length ? ASK.map(q => { const [w, t] = q.split('='); return [w, t ? t.split(',').map(Number) : null]; }) : [...(first === 'cine' ? ['opening'] : []), ...(process.env.SMALL ? [] : ['play', ...(PLAY[CH] || []).map(q => 'phase:' + q)]), ...films, ...'ABCDEF'.slice(0, ends)].map(w => [w, null]);
++want.sort((a, b) => (b[0] === 'opening') - (a[0] === 'opening'));      // (the opening runs already: first)
++for (const [w, T] of want) { try { if (w === 'opening') { if (first === 'cine') await shoot(w, T); continue; } await fresh();
++  if (w === 'play' || w.startsWith('phase:')) { if (w !== 'play') await phase(w.slice(6)); let was = 0; for (const t of T || [0.5, 2]) { await roll(Math.round((t - was) * 60)); was = t; await take(w.replace(/[^\w.-]+/g, '_') + '-' + t.toFixed(2).padStart(6, '0')); } log(w, 'photographed'); continue; }
++  if (films.includes(w)) { const ph = (WAY[CH] || {})[w]; await phase(ph); let ok = await p.evaluate(k => window.__enc.kit.film(k), w); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), w); } if (!(await until('E.cine.active()', 8))) { log(w, 'DID NOT BEGIN, the game is in', await state()); continue; } await shoot(w, T); continue; }
++  const i = 'ABCDEF'.indexOf(w); if (i < 0) { log(w, ': no such film, ending or phase of', CH, '(' + films.join(', ') + ')'); continue; } await phase(END[CH]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), i); if (!(await until('E.cine.active()', 8))) { log(w, 'DID NOT BEGIN, the game is in', await state()); continue; } await shoot('ending ' + w, T); } catch (e) { log(w, 'BROKE OFF:', String(e.message).slice(0, 300)); } }
++if (!SMALL) fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta)); log('DONE', n, 'pictures of', CH + ', page errors', errs); await b.close(); process.exit(0);
+diff --git a/tools/gpu/hsame.py b/tools/gpu/hsame.py
+new file mode 100644
+index 0000000..d83c2d8
+--- /dev/null
++++ b/tools/gpu/hsame.py
+@@ -0,0 +1,28 @@
++# hsame.py <folder A> <folder B> [all] : THE SAME PICTURES? pixel by pixel, and bone by bone where hsame.mjs left the bones (H-SPEED, 24 Dec 2026). Any two folders of the same names (hsame.mjs's, sweep.mjs's, one inside another). Exit 1 when one differs.
++# A pixel counts from LEVEL levels of 255 on (0: every bit, as both tools' pictures hold), a picture from CELLS such pixels on. `all` tells the ones that do not differ as well.
++import sys,os,json,cv2,numpy as np,concurrent.futures as cf
++A,B=sys.argv[1:3]; EVERY=len(sys.argv)>3; LEVEL=int(os.environ.get('LEVEL','0')); CELLS=int(os.environ.get('CELLS','1')); BONE=float(os.environ.get('BONE','1e-6'))
++names=lambda d: {os.path.relpath(os.path.join(r,f[:-4]),d) for r,_,F in os.walk(d) for f in F if f.endswith('.png')}
++load=lambda d: json.load(open(os.path.join(d,'meta.json'))) if os.path.exists(os.path.join(d,'meta.json')) else {}
++ma,mb=load(A),load(B); N=sorted(names(A)&names(B)); only=[(d,sorted(x-y)) for d,x,y in (('A',names(A),names(B)),('B',names(B),names(A))) if x-y]
++def one(n):
++    a,b=[cv2.imread(os.path.join(d,n+'.png')) for d in (A,B)]
++    if a is None or b is None or a.shape!=b.shape: return n,True,'another size, or not a picture'
++    d=np.abs(a.astype(np.int16)-b.astype(np.int16)).max(2); u=[m[n].get('bars') for m in (ma,mb) if n in m]
++    if len(u)==2 and all(u): h=d.shape[0]; d[:int(h*min(x[0] for x in u))]=0; d[int(np.ceil(h*max(x[1] for x in u))):]=0      # (what lies under the film's two black bars is never seen, and the game does not always draw it)
++    q=d>LEVEL; k=int(q.sum()); w=''; bones=False
++    if k: ys,xs=np.nonzero(q); w='%7d pixels differ of %d, by up to %d levels, across %d-%d%%, down %d-%d%%'%(k,d.size,int(d.max()),100*xs.min()//d.shape[1],100*xs.max()//d.shape[1],100*ys.min()//d.shape[0],100*ys.max()//d.shape[0])
++    f=[os.path.join(e,n+'.bones') for e in (A,B)]
++    if all(map(os.path.exists,f)):
++        x,y=[np.fromfile(g,'<f4') for g in f]; m=-1 if x.size!=y.size else float(np.abs(x-y).max()) if x.size else 0.0; bones=m<0 or m>BONE      # (a millionth of a metre: under it is how a sum was rounded)
++        if bones: w+=(' · ' if w else '')+('other bones: %d, they were %d'%(y.size//16,x.size//16) if m<0 else 'a bone %.2g off'%m)
++    if n in ma and n in mb:
++        c=float(np.abs(np.array(ma[n]['cam'])-np.array(mb[n]['cam'])).max()); bones=bones or c>BONE
++        if c>BONE: w+=' · the lens %.2g off'%c
++        if ma[n]['calls']!=mb[n]['calls']: w+=' · drawn in %d calls, it was %d'%(mb[n]['calls'],ma[n]['calls'])
++    return n,k>=CELLS or bones,w
++with cf.ThreadPoolExecutor(8) as ex: R=list(ex.map(one,N))
++for n,bad,w in R:
++    if bad or EVERY: print(('DIFFERS ' if bad else 'same    ')+n.ljust(34),w)
++for d,L in only: print('only in '+(A if d=='A' else B)+':',' '.join(L[:30]))
++bad=sum(1 for r in R if r[1]); print('THE SAME: %d pictures'%len(N) if not bad and not only and N else '%d OF %d PICTURES DIFFER%s'%(bad,len(N),'' if not only else ', and the two folders do not hold the same ones')); sys.exit(1 if bad or only or not N else 0)
+diff --git a/tools/gpu/still.mjs b/tools/gpu/still.mjs
+new file mode 100644
+index 0000000..7eb0776
+--- /dev/null
++++ b/tools/gpu/still.mjs
+@@ -0,0 +1,48 @@
++/* still.mjs · A PAGE OF THE GAME HELD BY ONE CLOCK AND ONE ROW OF CHANCES: what hsame.mjs (films and phases, to the bit) and sweep.mjs (the whole page) share. One build drawn twice through it is the same picture on one kind of graphics card, so what differs between two builds is a change.
++     hold(p, key, log): before the page is opened; begin(p, key): opens it (the title); start(p, log): Start is pressed, as far as its opening's first moment, or play.
++   Then, in the page: __at(hour), __seed(n), __even(), __roll(frames, ms), __until(js, frames), __shot(), __small(...), __shown().
++   [CHFILE=<a chapter's file in its place>] [SWAP=<asset>=<file>,...] [OPTQ=<?opt=...>] */
++import fs from 'node:fs'; import path from 'node:path'; import { PAGE } from '../../testlib.mjs';
++/* in the page, before anything of the game's: the clock, the frames and the timers are this file's */
++export const INIT = () => {
++  let s = 1, sF = 1, inF = false; Math.random = () => { let q; if (inF) q = sF = (sF + 0x6D2B79F5) | 0; else q = s = (s + 0x6D2B79F5) | 0; let t = Math.imul(q ^ (q >>> 15), 1 | q); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; window.__seed = (n) => { s = sF = n | 0; };
++  const raf = window.requestAnimationFrame.bind(window), rST = window.setTimeout.bind(window), rCT = window.clearTimeout.bind(window), rSI = window.setInterval.bind(window), rCI = window.clearInterval.bind(window); let vt = 1000, held = [], ids = 0, free = true, tid = 1e6; const T = new Map();
++  /* (HELD: the game's own clock stands still while the page's timers run on, from Start to the first picture: how long the start took moves nobody) */ let gt = vt, held0 = false, soft = false; window.__hold = (on) => { held0 = on; }; performance.now = () => gt; window.requestAnimationFrame = (f) => { const id = ++ids; held.push([id, f]); return id; }; window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); }; const call = (o) => { try { if (typeof o.f === 'function') o.f(...o.a); } catch (e) { rST(() => { throw e; }, 0); } };
++  window.setTimeout = (f, ms, ...a) => { const id = ++tid, o = { f, a, due: vt + Math.max(0, +ms || 0), every: 0, real: 0 }; T.set(id, o); if (free) o.real = rST(() => { if (T.delete(id)) call(o); }, +ms || 0); return id; };
++  window.setInterval = (f, ms, ...a) => { const id = ++tid, o = { f, a, due: vt + Math.max(4, +ms || 0), every: Math.max(4, +ms || 0), real: 0 }; T.set(id, o); if (free) o.real = rSI(() => call(o), o.every); return id; };
++  window.clearTimeout = window.clearInterval = (id) => { const o = T.get(id); if (o) { if (o.real) { rCT(o.real); rCI(o.real); } T.delete(id); } else if (id) rCT(id); };
++  const frame = (dt) => { vt += dt; if (!held0) gt += dt; soft = false; const S = window.__enc && window.__enc.stage; if (S && typeof S.updateSlow === 'function' && !S.updateSlow.__net) { const g = S.updateSlow; S.updateSlow = function (...a) { soft = true; return g.apply(this, a); }; S.updateSlow.__net = true; } if (!free) for (let k = 0; k < 400; k++) { let b = null, bi = 0; for (const [id, o] of T) if (!o.real && o.due <= vt && (!b || o.due < b.due)) { b = o; bi = id; } if (!b) break; if (b.every) b.due = Math.max(b.due + b.every, vt - b.every); else T.delete(bi); call(b); } const h = held; held = []; inF = true; for (const [, f] of h) { try { f(gt); } catch (e) { rST(() => { throw e; }, 0); } } inF = false; };
++  /* (a phone moves its softest things, stars and smoke, in every other frame: each picture begins after one that moved them) */
++  window.__even = () => { for (let i = 0; i < 3 && !soft; i++) frame(0); };
++  /* (until Start is pressed the page draws, but no time passes in it: how long it took to open moves nothing) */
++  const pump = () => { if (free) frame(0); raf(pump); }; raf(pump); window.__gate = (t) => { free = false; if (t > vt) { const d = t - vt; for (const o of T.values()) o.due += d; vt = gt = t; } for (const o of T.values()) if (o.real) { rCT(o.real); rCI(o.real); o.real = 0; } }; window.__at = (t) => { const d = t - vt; for (const o of T.values()) o.due += d; vt = gt = t; };
++  /* THE FILES LAND ONE AT A TIME, IN THE ORDER THEY WERE ASKED FOR, each with a row of chances of its own (its name's): which of two people had landed first dealt them, and everybody after them, another place from one run to the next */
++  { const F0 = window.fetch.bind(window), line = []; let at = 0; const flying = () => { const E = window.__enc; return !!(E && E.loads && E.loads().log.some(r => r.kind === 'parse' && !r.t1)); }, turn = () => { const now = Date.now(); if (line.length && line[0].go && now - at > 6 && !flying()) { const e = line.shift(); at = now; s = e.seed; e.go(); } if (line.length) rST(turn, 3); };
++    window.fetch = (u, ...a) => { const n = String(u && u.url || u).split('?')[0].split('/').pop(); if (!/\.(glb|gltf|bin|jpg|jpeg|png|webp|ktx2)$/i.test(n)) return F0(u, ...a); let h = 2166136261; for (const c of n) h = Math.imul(h ^ c.charCodeAt(0), 16777619); const e = { seed: h | 0, go: null }; line.push(e); if (line.length === 1) rST(turn, 3); return F0(u, ...a).then(r => new Promise(ok => { e.go = () => ok(r); }), x => { e.go = () => {}; throw x; }); }; }
++  const ch = new MessageChannel(), q = []; ch.port1.onmessage = () => { const f = q.shift(); if (f) f(); }; const soon = () => new Promise(r => { q.push(r); ch.port2.postMessage(0); });
++  /* (the clock stands still while a model or a picture is landing; what lands by the frame, or by a timer, gets its frame all the same) */
++  const landed = async () => { const E = window.__enc; for (let i = 1; i < 6000 && E.loads && E.loads().pending; i++) { await new Promise(r => rST(r, 5)); if (i % 8 === 0) { const h = held0; held0 = true; frame(i % 200 === 0 ? 1000 / 60 : 0); held0 = h; } } };
++  /* (of the frames that lead to a picture only the last five are drawn: before them the places of everything are worked out and nothing is painted, a sixth of the time) */
++  let real = null; const dry = (on) => { const R = window.__enc && window.__enc.renderer; if (!R) return; if (!real) real = R.render; R.render = on ? (s, c) => { s.updateMatrixWorld(); if (c && !c.parent) c.updateMatrixWorld(); } : real; if (!on) shade(); };
++  /* (a desktop's shadows are drawn again only every few frames, and a frame that was not painted had let its turn go by: each frame that is painted draws them) */
++  const shade = () => { const R = window.__enc && window.__enc.renderer; if (R && R.shadowMap.enabled) R.shadowMap.needsUpdate = true; };
++  window.__roll = async (n, dt = 1000 / 60) => { for (let k = 0; k < n; k++) { if (k === 0) dry(n > 5); if (k === n - 5) dry(false); if (k > n - 5) shade(); if ((k & 3) === 0) { await landed(); await soon(); } frame(dt); } await landed(); return window.__enc.getState(); }; window.__until = async (js, n) => { const f = new Function('E', 'return ' + js); for (let k = 0; k < n; k++) { if (f(window.__enc)) return true; await window.__roll(1); } return !!f(window.__enc); };
++  /* `n` small pictures of the film that is running, one every `k` of its frames (30 a second), each with chances of its own */
++  let sc = null; window.__small = async (n, k, seed, at) => { const E = window.__enc, C = E.renderer.domElement, w = 104, h = Math.round(w * C.height / C.width / 2) * 2, o = { n: 0, w, h, over: false, t: [], b: '' }; if (!sc) { sc = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); sc.canvas.width = w; sc.canvas.height = h; } const u = new Uint8Array(n * w * h * 3); let still = 0, was = -1;
++    for (let i = 0; i < n; i++) { if (!E.cine.active()) { o.over = true; break; } window.__seed(seed + at + i); await window.__roll(k, 1000 / 30); if (!E.cine.active()) { o.over = true; break; } const t = E.cine.t(); if (t - was < 0.01) { if (++still > 5) { E.cine.seek(t + 0.5); E.cine.resume(); still = 0; } } else still = 0; was = t;      /* (a film that waits for his hand is moved on past it) */
++      const F = document.getElementById('cineFade'), a = F ? +(F.style.opacity || 0) : 0; sc.imageSmoothingEnabled = true; sc.imageSmoothingQuality = 'high'; sc.globalAlpha = 1; shade(); frame(0); sc.drawImage(C, 0, 0, w, h); if (a > 0) { sc.globalAlpha = Math.min(1, a); sc.fillStyle = F.style.background || F.style.backgroundColor || '#000'; sc.fillRect(0, 0, w, h); sc.globalAlpha = 1; }
++      const q = sc.getImageData(0, 0, w, h).data; for (let j = 0, m = o.n * w * h * 3; j < q.length; j += 4) { u[m++] = q[j]; u[m++] = q[j + 1]; u[m++] = q[j + 2]; } o.t.push(+t.toFixed(3)); o.n++; }
++    let z = ''; const v = u.subarray(0, o.n * w * h * 3); for (let i = 0; i < v.length; i += 8192) z += String.fromCharCode.apply(null, v.subarray(i, i + 8192)); o.b = btoa(z); return o; };
++  window.__shot = () => { shade(); frame(1000 / 60); const E = window.__enc, pic = E.renderer.domElement.toDataURL('image/png').slice(22), B = [], M = []; E.scene.traverse(o => { if (o.isSkinnedMesh && o.skeleton && o.skeleton.bones[0]) { const e = o.skeleton.bones[0].matrixWorld.elements; M.push([o.geometry.attributes.position.count, e[12].toFixed(2), e[14].toFixed(2), o.skeleton]); } }); M.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); { const had = new Set(); for (const m of M) for (const o of m[3].bones) if (!had.has(o)) { had.add(o); for (let i = 0; i < 16; i++) B.push(o.matrixWorld.elements[i]); } } const u = new Uint8Array(new Float32Array(B).buffer); let z = ''; for (let i = 0; i < u.length; i += 8192) z += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); const c = E.camera.matrixWorld.elements, F = document.getElementById('cineFade'); const H = innerHeight, bar = (id) => { const e = document.getElementById(id), r = e && e.getBoundingClientRect(); return r && r.height > 0 ? [Math.max(0, r.top / H), Math.min(1, r.bottom / H)] : [0, 0]; }, bars = document.body.classList.contains('cine') ? [bar('barTop')[1], bar('barBot')[1] > 0 ? bar('barBot')[0] : 1] : [0, 1]; return { bars, pic, bones: btoa(z), n: B.length / 16, cam: [...c, E.camera.fov], calls: E.renderer.info.render.calls, tris: E.renderer.info.render.triangles, black: F ? +(F.style.opacity || 0) : 0 }; };
++  /* (nothing of the page is eased by the page's own clock: the bars stand where they stand, a window is open when it opens, a fade is at its end, and a lens that aims past a window's edge aims the same) */
++  window.__shown = () => new Promise(r => raf(() => raf(r))); document.addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = '*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important }'; document.head.appendChild(e); });
++};
++export async function hold(p, key, log = () => {}) { const DIST = process.env.ENC_DIST || 'dist'; await p.addInitScript(INIT);
++  if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); for (const w of (process.env.SWAP || '').split(',').filter(Boolean)) { const [st, f] = w.split('='); await p.route(new RegExp('/assets/' + st + '\\.[0-9a-f]+\\.[a-z0-9]+$'), r => { log('swapped', st); return r.fulfill({ status: 200, contentType: 'application/octet-stream', body: fs.readFileSync(f) }); }); }
++  /* (the film grain is the one thing in the picture that is new each frame: held at one seed) */
++  { const gf = path.join(DIST, 'assets', fs.readdirSync(path.join(DIST, 'assets')).find(f => /^game\.[0-9a-f]+\.js$/.test(f))), g0 = fs.readFileSync(gf, 'utf8'), g1 = g0.replace(/([\w$]+)\.seed\s*=\s*\(\1\.seed\s*\+\s*37\.31\)\s*%\s*(1e3|1000)/, '$1.seed = 137.5'); if (g1 === g0) log('THE GRAIN COULD NOT BE HELD STILL'); await p.route(/\/assets\/game\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: g1 })); }
++}
++export async function begin(p, key) { await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0' + (process.env.OPTQ ? ',' + process.env.OPTQ : ''), { waitUntil: 'load', timeout: 240000 }); for (let i = 0; i < 2400 && !(await p.evaluate(() => !!window.__enc).catch(() => false)); i++) await p.waitForTimeout(100); }      // (asked again and again from here: a wait of the browser's own hangs on the page's frames, and those are this file's)
++/* (its clock is this file's from the press on Start: nothing has run on by itself, for longer in one run than in another, when the first picture is taken. A tenth of a second of its time, then real time for whatever lands on its own: the film begins after the same number of its frames however busy the machine is) */
++export async function start(p, log = () => {}) { await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__gate(1e6); window.__seed(1); window.__hold(true); document.getElementById('startBtn').click(); });
++  for (let i = 0; i < 9000 && !['cine', 'play'].includes(await p.evaluate(() => window.__enc.getState())); i++) { if (i === 90) { await p.evaluate(() => window.__hold(false)); log('no film nine seconds after Start: its clock is let go'); } await p.evaluate(() => window.__roll(6)); await p.waitForTimeout(120); await p.evaluate(() => window.__roll(2, 0)); } await p.evaluate(() => { window.__hold(false); window.__seed(2); }); return p.evaluate(() => window.__enc.getState()); }
+diff --git a/tools/gpu/sweep.mjs b/tools/gpu/sweep.mjs
+new file mode 100644
+index 0000000..52f8a26
+--- /dev/null
++++ b/tools/gpu/sweep.mjs
+@@ -0,0 +1,41 @@
++/* sweep.mjs · THE WHOLE PAGE OF ANY CHAPTER, AS A PLAYER MEETS IT, AT THE SAME INSTANTS EVERY TIME (HUNT-OLD, R224, 24 Dec 2026). The title, the credits, the chapter list; its opening at eight moments; play ahead, behind and from four corners he can walk to; the bag, the menu; the question, its first ending at four moments, the card.
++     ENC_DIST=<build> KEYS=ch1,ch2 VIEW=phone|desk OUT=<folder> [ONLY=<picture,...>] node tools/gpu/sweep.mjs          then: python3 tools/gpu/hsame.py <folder A> <folder B>
++   One clock and one row of chances (still.mjs), and every fade of the page at its end: one build drawn twice is the same picture. The films themselves, every third of a second: hsame.mjs with SMALL=3. */
++import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs';
++const KEYS = process.env.KEYS.split(','), VIEW = process.env.VIEW || 'phone', PH = VIEW !== 'desk', OUT = process.env.OUT, ONLY = (process.env.ONLY || '').split(',').filter(Boolean); fs.mkdirSync(OUT, { recursive: true }); const T0 = Date.now(), say = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);
++async function one(key) {
++  const b = await chromium.launch(LAUNCH), row = { key, view: VIEW, shots: [], errs: [], warns: [], miss: [] }, dir = path.join(OUT, key); fs.mkdirSync(dir, { recursive: true });
++  try {
++    const ctx = await b.newContext(PH ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); p.setDefaultTimeout(120000);
++    p.on('pageerror', e => row.errs.push('PAGEERROR ' + e.message.slice(0, 260))); p.on('console', m => { const t = m.text(); if (m.type() === 'error') row.errs.push('CONSOLE ' + t.slice(0, 260)); else if (m.type() === 'warning') row.warns.push(t.slice(0, 200)); }); p.on('response', r => { if (r.status() >= 400) row.miss.push(r.status() + ' ' + r.url().split('/').slice(3).join('/')); });
++    await hold(p, key, say); const t0 = Date.now(); await begin(p, key); row.boot = Date.now() - t0; let hour = 1e6;
++    const step = (n, dt) => p.evaluate(([n, dt]) => window.__roll(n, dt), [n, dt]), at0 = (s) => p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); }, [hour += 1e5, s]), film = async (t, s) => { await at0(s); await p.evaluate(t => { window.__enc.cine.seek(t); window.__enc.cine.resume(); }, Math.max(0, t - 0.4)); await step(24); }, st = () => p.evaluate(() => window.__enc.getState());
++    const snap = async (name) => { if (ONLY.length && !ONLY.includes(name)) return; row.shots.push(name); await p.evaluate(() => window.__shown()); await p.screenshot({ path: path.join(dir, name + '.png'), animations: 'disabled', caret: 'hide', timeout: 60000 }); };
++    if (key === KEYS[0]) { await p.waitForTimeout(1500); await p.evaluate(async () => { window.__gate(60000); window.__seed(7); for (const v of document.querySelectorAll('video')) { v.pause(); await new Promise(r => { const t = setTimeout(r, 0); v.onseeked = r; v.currentTime = 1; clearTimeout(t); }); } }); await step(6); await snap('title'); await p.evaluate(() => window.__enc.showCredits(true)); await step(20); await snap('credits'); await p.evaluate(() => { const c = document.querySelector('#credits .menuCard, #credits .card, #credits > *'); if (c) c.scrollTop = 1e6; const l = document.getElementById('credits'); l.scrollTop = 1e6; }); await step(3); await snap('credits2'); await p.evaluate(() => { window.__enc.showCredits(false); window.__enc.openChapters(); }); await step(20); await snap('chapters'); await p.evaluate(() => window.__enc.closeChapters());
++      await begin(p, key); }
++    const t1 = Date.now(); row.first = await start(p, say); row.open = Date.now() - t1;
++    if (row.first === 'cine') { const dur = await p.evaluate(() => window.__enc.cine.dur()); row.filmDur = +dur.toFixed(2); let i = 0; for (const f of [0.05, 0.17, 0.29, 0.42, 0.55, 0.67, 0.8, 0.92]) { i++; await film(dur * f, 100 + i); await snap('film' + i); if (await st() !== 'cine') break; } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) c.skip(); }); }
++    for (let k = 0; k < 80 && await st() !== 'play'; k++) await step(15);
++    row.play = await st(); await at0(21); await step(90);
++    if (row.play === 'play') {
++      const at = await p.evaluate(() => { const E = window.__enc, y = E.yaw; return { x: y.position.x, z: y.position.z, r: y.rotation.y }; }); row.at = at; await snap('play_ahead');
++      const look = async (name, x, z, r, px) => { await at0(31); await p.evaluate(([x, z, r, px]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = r; E.pitch.rotation.x = px; }, [x, z, r, px]); await step(24); if (await st() === 'play') await snap(name); };
++      await look('play_behind', at.x, at.z, at.r + Math.PI, -0.05);
++      const spots = await p.evaluate((at) => { const E = window.__enc, o = []; for (let d = 0; d < 4; d++) { const a = at.r + d * Math.PI / 2; let x = at.x, z = at.z; E.yaw.position.x = x; E.yaw.position.z = z; for (let k = 0; k < 40; k++) { const nx = x - Math.sin(a) * 0.12, nz = z - Math.cos(a) * 0.12; let q; try { q = E.collideAt(nx, nz); } catch (e) { break; } const X = q ? (q.x ?? q[0]) : nx, Z = q ? (q.z ?? q[1]) : nz; if (!Number.isFinite(X) || Math.hypot(X - x, Z - z) < 0.02) break; x = X; z = Z; E.yaw.position.x = x; E.yaw.position.z = z; } o.push([+x.toFixed(3), +z.toFixed(3), a]); } E.yaw.position.x = at.x; E.yaw.position.z = at.z; return o; }, at); row.spots = spots;
++      for (let k = 0; k < spots.length; k++) await look('play_p' + (k + 1), spots[k][0], spots[k][1], spots[k][2] + Math.PI * 0.75, -0.08);
++      await look('play_back', at.x, at.z, at.r, 0);
++      if (await st() === 'play') {
++        const opened = await p.evaluate(() => { const E = window.__enc; try { E.invOpen(); } catch (e) { return 'ERR ' + e.message; } return E.getState(); }); if (opened === 'inventory') { await step(40); await snap('bag'); row.item = await p.evaluate(() => { const E = window.__enc, i = E.inv(), id = i.bag.find(x => x) || Object.values(i.gear).find(x => x) || ''; return id; }); if (row.item) { await p.evaluate((id) => { const el = [...document.querySelectorAll('#inv .slot')].find(s => s.querySelector('canvas,img,svg,.it') || s.classList.contains('full') || s.dataset.id === id); if (el) { el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 10, clientY: 10, pointerId: 5 })); el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: 10, clientY: 10, pointerId: 5 })); el.click(); } }, row.item); await step(10); await snap('bag_item'); await p.evaluate((id) => window.__enc.ivZoomOpen(id), row.item); await step(30); await snap('zoom'); await p.evaluate(() => window.__enc.ivZoomClose()); } await p.evaluate(() => window.__enc.invClose()); await step(6); } else row.bag = opened;
++        await p.evaluate(() => { try { window.__enc.menuOpen(); } catch (e) {} }); await step(20); if (await st() === 'menu') { await snap('menu'); await p.evaluate(() => window.__enc.menuClose()); await step(6); }
++        for (let k = 0; k < 10 && await st() !== 'play'; k++) await step(10);
++        await at0(41); await p.evaluate(() => window.__enc.decide()); await step(40); row.dec = await st();
++        if (row.dec === 'decide') { await snap('decide'); await at0(43); await p.evaluate(() => window.__enc.pick(0)); await step(4); for (let k = 0; k < 200 && await st() !== 'cine'; k++) await step(6);
++          if (await st() === 'cine') { const d2 = await p.evaluate(() => window.__enc.cine.dur()); row.endDur = +d2.toFixed(2); let i = 0; for (const f of [0.12, 0.38, 0.62, 0.86]) { i++; await film(d2 * f, 200 + i); await snap('end' + i); if (await st() !== 'cine') break; } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) c.skip(); }); }
++          for (let k = 0; k < 60 && await st() !== 'result'; k++) await step(10, 50); await step(500, 50); row.card = await st(); if (row.card === 'result') { await snap('card'); await p.evaluate(() => { const v = [...document.querySelectorAll('#result button')].find(x => x.offsetWidth > 0); if (v) v.click(); }); await step(300, 50); row.last = await st(); await snap('card2'); } } }
++    }
++    row.sounds = await p.evaluate(() => { const o = {}; for (const r of window.__enc.stings()) { const k = r.kind + ':' + r.how; o[k] = (o[k] || 0) + 1; } return o; }); row.mem = await p.evaluate(() => { const i = window.__enc.renderer.info; return { geo: i.memory.geometries, tex: i.memory.textures, prog: i.programs.length, heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : 0 }; }); row.hud = await p.evaluate(() => ({ scale: window.__enc.hudScale().k })); row.ok = true;
++  } catch (e) { row.error = String(e && e.message || e).slice(0, 400); } finally { await b.close().catch(() => {}); }
++  row.secs = Math.round((Date.now() - T0) / 1000); return row;
++}
++for (const key of KEYS) { let r; for (let k = 0; k < 2 && (!r || r.error); k++) { if (r) say(key, VIEW, 'broke off, begun again:', r.error.split('\n')[0].slice(0, 160)); r = await Promise.race([one(key), new Promise(r => setTimeout(() => r({ key, view: VIEW, error: 'did not finish in 7 minutes' }), 420000))]); } fs.appendFileSync(path.join(OUT, 'rows.jsonl'), JSON.stringify(r) + '\n'); say(key, VIEW, r.error ? 'ERROR ' + r.error : 'ok', (r.shots || []).length, 'pictures; errors', (r.errs || []).length, 'warnings', (r.warns || []).length, 'missing', (r.miss || []).length); }
++process.exit(0);
+diff --git a/tools/net/README.md b/tools/net/README.md
+index 8a6a1d2..c5258d7 100644
+--- a/tools/net/README.md
++++ b/tools/net/README.md
+@@ -33,7 +33,17 @@ Each segment stands alone (the stage put back, its own row of chances, its own h
+ 
+ A difference is told as film, second, who, how much: `film door · the lens 2 cm off (most at 3.1 s)`, `p4mala, 0 to 7 s: L hand, R hand, up to 14.2 cm (R hand, 2 s)`, `the line rv4A2 is not said (3 s)`.
+ 
+-NOT HELD: the picture itself (light as it falls, shaders, what a phone really draws): that is `tools/gpu/hsame.mjs`, `changed.py` and the blind judge. A game's course in play beyond its first seconds. What a chapter was found to do a little differently after another beginning (a flame's phase, the pitch of a footstep) is written in its file as `loose`, by name and by how much, and only that much is let pass; a film or a phase that strayed far is stepped in a page of its own (`alone`), where it always begins the same.
++NOT HELD: the picture itself (light as it falls, shaders, what a phone really draws): that is the three tools below and the blind judge. A game's course in play beyond its first seconds. What a chapter was found to do a little differently after another beginning (a flame's phase, the pitch of a footstep) is written in its file as `loose`, by name and by how much, and only that much is let pass; a film or a phase that strayed far is stepped in a page of its own (`alone`), where it always begins the same.
++
++## THE SAME PICTURE, of any chapter
++
++On a machine with the graphics card (`source /root/env.sh; export REAL_GPU=1`; `DESK=1` for the desktop's page). One build drawn twice is the same to the last level there, so whatever is told is a change:
++
++- **Which seconds of which films?** `SMALL=3 ENC_DIST=<before> OUT=a node tools/gpu/hsame.mjs e2c4`, the same for the new build into `b`, then `python3 tools/gpu/changed.py a b`. Every film and ending played through, a small picture kept of every third of a second: a whole chapter in 40 s. It ends with the very line that shows the strongest moments at full size.
++- **Is this very picture the same?** `ENC_DIST=<build> OUT=<folder> N=6 node tools/gpu/hsame.mjs e2c4 [A=12.3,20.1] [phase:line]`, then `python3 tools/gpu/hsame.py <folder A> <folder B>`: full size, pixel by pixel, bone by bone; films, endings, play as it begins, every phase. Both folders must have been asked for the same things.
++- **The page itself** (title, credits, chapter list, bag, menu, question, card, and play from places he can walk to): `KEYS=e2c4 VIEW=phone OUT=<folder> node tools/gpu/sweep.mjs`, then the same `hsame.py`.
++
++Without a card: `python3 -I tools/farm/farm.py film e2c4 --patch f.diff` (stills of films and endings, before and after, on GitHub's machines).
+ 
+ ## How a chapter's upgrade uses it, when things ARE MEANT to change
+ 
+diff --git a/tools/net/net.mjs b/tools/net/net.mjs
+index 3ec39ec..fb316fe 100644
+--- a/tools/net/net.mjs
++++ b/tools/net/net.mjs
+@@ -66,7 +66,8 @@ export function compare(a, b, part = false) { if (unknown(a) !== unknown(b)) { a
+     const held = (kind, A, B, every, tol, unit, name) => { for (const k of new Set([...A.keys(), ...B.keys()])) { const f = stepAt(A.get(k) || [], 0, null), g = stepAt(B.get(k) || [], 0, null), differ = (i) => { const u = f(i), w = to(i) < T.n && to(i) >= 0 ? g(to(i)) : u; return typeof u === 'number' && typeof w === 'number' ? Math.abs(u - w) > tol : String(u ?? 0) !== String(w ?? 0); }; const N = Math.ceil(S.n / every); for (const [x, y] of runs(N, i => differ(i * every), 1)) { let m = x, D0 = -1; for (let i = x; i <= y; i++) { const u = f(i * every), w = g(to(i * every)), d = typeof u === 'number' && typeof w === 'number' ? Math.abs(u - w) : 0; if (d > D0) { D0 = d; m = i; } } const u = f(m * every), w = g(to(m * every)); put(seg, kind, !A.has(k) ? 'new' : !B.has(k) ? 'gone' : 'changed', k, sec(x * every), sec(y * every), Math.max(0, D0), `${name(k)} ${cut(w ?? (unit ? 0 : 'nothing'), 90)}${unit}, it was ${cut(u ?? (unit ? 0 : 'nothing'), 90)}${unit}`); } } };
+     const by = (Q, f) => { const m = new Map(); for (const r of Q) { const [k, i, v] = f(r); if (!m.has(k)) m.set(k, []); m.get(k).push([i, v]); } return m; }; held('look', by(S.look, r => [r[1], r[0], r[2]]), by(T.look, r => [r[1], r[0], r[2]]), 2, 0.011, '', k => k + ':'); held('bed', by(S.loop, r => [I[r[1]], r[0], r[2]]), by(T.loop, r => [J[r[1]], r[0], r[2]]), 5, 2.1, ' %', k => `the bed ${k} is at`);
+     /* sounds and lines at their second, how loud */
+-    const back = (i) => shift && i >= since + Math.max(0, shift) ? i - shift : i; { const A = S.snd.map(r => [r[0], I[r[1]], r[2], r[3]]), B = T.snd.map(r => [back(r[0]), J[r[1]], r[2], r[3]]), g = events(A, B, e => e[1], e => e[0], 30); for (const [x, y] of g.M) { const w = []; if (Math.abs(x[0] - y[0]) > 1) w.push(`comes at ${sec(y[0])} s, it was ${sec(x[0])} s`); if (Math.abs(x[2] - y[2]) > 2) w.push(y[2] === -2 ? 'is not ready when it is asked for' : `is begun at ${y[2]} %, it was ${x[2]} %`); if (Math.abs(x[3] - y[3]) > 1) w.push(`runs at ${y[3]} % of its speed, it was ${x[3]} %`); if (w.length) put(seg, 'sound', 'changed', x[1], sec(x[0]), sec(x[0]), Math.abs(x[2] - y[2]), `the sound ${x[1]} ${w.join(', ')}`); }
++    const back = (i) => shift && i >= since + Math.max(0, shift) ? i - shift : i; { const beg = (r) => r[2] !== -1, A = S.snd.filter(beg).map(r => [r[0], I[r[1]], r[2], r[3]]), B = T.snd.filter(beg).map(r => [back(r[0]), J[r[1]], r[2], r[3]]),      /* (-1: asked for and there, and none begun: the asker was handed the one that sounds already) */
++      g = events(A, B, e => e[1], e => e[0], 30); for (const [x, y] of g.M) { const w = []; if (Math.abs(x[0] - y[0]) > 1) w.push(`comes at ${sec(y[0])} s, it was ${sec(x[0])} s`); if (Math.abs(x[2] - y[2]) > 2) w.push(y[2] === -2 ? 'is not ready when it is asked for' : `is begun at ${y[2]} %, it was ${x[2]} %`); if (Math.abs(x[3] - y[3]) > 1) w.push(`runs at ${y[3]} % of its speed, it was ${x[3]} %`); if (w.length) put(seg, 'sound', 'changed', x[1], sec(x[0]), sec(x[0]), Math.abs(x[2] - y[2]), `the sound ${x[1]} ${w.join(', ')}`); }
+       for (const x of [...g.gone]) { const j = g.fresh.findIndex(y => Math.abs(y[0] - x[0]) <= 1); if (j >= 0) { const y = g.fresh.splice(j, 1)[0]; put(seg, 'sound', 'gone', x[1], sec(x[0]), sec(x[0]), 0, `the sound ${x[1]} is now ${y[1]} (${sec(x[0])} s)`); } else put(seg, 'sound', 'gone', x[1], sec(x[0]), sec(x[0]), 0, `the sound ${x[1]} is gone (${sec(x[0])} s)`); } for (const y of g.fresh) put(seg, 'sound', 'new', y[1], sec(y[0]), sec(y[0]), 0, `a sound more: ${y[1]} (${sec(y[0])} s)`); }
+     { const cs = (i) => Math.round(i) / 100, A = S.said, B = T.said.map(r => [r[0], shift ? 10 * back(r[1] / 10) : r[1], r[2] == null ? null : shift ? 10 * back(r[2] / 10) : r[2]]), g = events(A, B, e => e[0], e => e[1], 600); for (const [x, y] of g.M) { const w = []; if (Math.abs(x[1] - y[1]) > 11) w.push(`is said at ${cs(y[1])} s, it was ${cs(x[1])} s`); const l = x[2] == null || y[2] == null ? (x[2] == null) !== (y[2] == null) ? 99 : 0 : (y[2] - y[1]) - (x[2] - x[1]); if (Math.abs(l) > 11) w.push(l === 99 ? (x[2] == null ? 'is said to its end now' : 'is cut off at the end of this') : `lasts ${cs(y[2] - y[1])} s, it was ${cs(x[2] - x[1])} s`); if (w.length) put(seg, 'line', 'changed', x[0], cs(x[1]), cs(x[2] ?? x[1]), Math.abs(x[1] - y[1]) / 100, `the line ${x[0]} ${w.join(', ')}`); } for (const x of g.gone) put(seg, 'line', 'gone', x[0], cs(x[1]), cs(x[2] ?? x[1]), 0, `the line ${x[0]} is not said (${cs(x[1])} s)`); for (const y of g.fresh) put(seg, 'line', 'new', y[0], cs(y[1]), cs(y[2] ?? y[1]), 0, `a line more: ${y[0]} (${cs(y[1])} s)`); }
+     /* words */

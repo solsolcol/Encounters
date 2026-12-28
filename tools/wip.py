@@ -30,7 +30,7 @@ def lane(d):
     return keep
 def save():
     n = 0
-    for d in sorted({S / 'ag' / v['folder'] for v in json.loads((S / 'ag/LANES.json').read_text()).values()} | {p.parent for p in (S / 'ag').glob('*/HANDOVER.md')}) + [S / 'hunt2']:
+    for d in sorted({S / 'ag' / v['folder'] for v in json.loads((S / 'ag/LANES.json').read_text()).values()}):      # (the lanes of LANES.json ALONE: on 28 Dec 2026 the first round on a new machine took 9,444 files of the lanes put away on 25 Dec out of the branch, because their folders had come back without --whole; a lane nobody holds now is left exactly as it was kept)
         if not d.is_dir(): continue
         k = lane(d); w = W / d.name
         if not k: continue

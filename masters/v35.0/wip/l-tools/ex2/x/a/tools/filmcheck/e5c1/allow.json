@@ -1,0 +1,42 @@
+[
+ {
+  "film": "open",
+  "kind": "skin",
+  "who": "phoStand",
+  "note": "points of the body inside the solid at x -4.2, z -1.7",
+  "t0": 33.6,
+  "t1": 42.3,
+  "worst": 150,
+  "why": "the landing outside her door is 1.2 m by 1.15 and holds the two of them, her plant and her two pairs of slippers: Grandmaster Pho stands at its far side with the side of him that is turned from the lens in its wall, and no picture shows it (a phone's does not hold him; on a desk his own body hides it). Moved clear of the wall he would stand on her slippers and in her plant, half again as large in the picture, over Marcus"
+ },
+ {
+  "film": "open",
+  "kind": "wall",
+  "who": "grace",
+  "note": "cm into the solid at x 0.5, z -0.3",
+  "t0": 57.8,
+  "t1": 58.5,
+  "worst": 17,
+  "why": "she sits down on her sofa: the solid is the whole of it, seat and back"
+ },
+ {
+  "film": "open",
+  "kind": "glide",
+  "who": "grace",
+  "note": "metres gone in a second, the feet 0.07 m apart at most",
+  "t0": 58.2,
+  "t1": 58.2,
+  "worst": 0.37,
+  "why": "she sits down: her hips go back and down onto the seat over feet that stay where they stand"
+ },
+ {
+  "film": "open",
+  "kind": "glide",
+  "who": "grace",
+  "note": "metres gone in a second, the feet 0.04 m apart at most",
+  "t0": 58.4,
+  "t1": 58.6,
+  "worst": 0.37,
+  "why": "she sits down: her hips go back and down onto the seat over feet that stay where they stand"
+ }
+]

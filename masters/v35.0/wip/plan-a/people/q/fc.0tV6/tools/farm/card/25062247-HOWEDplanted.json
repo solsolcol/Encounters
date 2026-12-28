@@ -1,0 +1,21 @@
+{
+ "id": "25062247-HOWEDplanted",
+ "by": "H-OWED-planted",
+ "commit": "c27d4111cf97aea232cc7adaf1ab45c90a67a1e5",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "planted: a throw under the card",
+   "run": "export NODRAW=1; PLANT=1 node waystest.mjs ch5 ch4 --card --out $FARM_OUT/p && exit 1; echo 'the planted throw was found'; exit 0",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "parcel: data, names, same",
+   "run": "node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 2; node tools/clashscan.mjs | tail -n 2; python3 -I tools/assemble.py --same --brief | tail -n 2; python3 -I tools/hud/cssscan.py | tail -n 1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25062247-HOWEDplanted.patch"
+}

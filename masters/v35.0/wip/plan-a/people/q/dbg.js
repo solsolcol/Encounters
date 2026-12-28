@@ -1,0 +1,1 @@
+globalThis.__ft = []; const T = []; await PLAY('FILM', (t, W) => { T.push(t.toFixed(2) + ' ' + (globalThis.__ft.filter(x => x.startsWith('tangki')).slice(-1)[0] || '-')); globalThis.__ft.length = 0; }, FROM, TO); return T.join('\n');

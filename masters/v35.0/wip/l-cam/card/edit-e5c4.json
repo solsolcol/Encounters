@@ -1,0 +1,1 @@
+[["films: FILMSAPI,", "films: FILMSAPI, filmHead: (n) => cast[n] && cast[n].group, filmCut: (n, how) => { if (how === 'draw') { lodTick(); peopleLevels(); } },"]]

@@ -1,0 +1,72 @@
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -516,7 +516,10 @@
+       let a = 0, c = 1; for (let i = 0; i < 16; i++) { const m = (a + c) / 2; if (f(m) < v) a = m; else c = m; }
+       return [a, (1 - a) * sw + a * sr];
+     }
+-    function journey(n, o) {
++    /* (a way asked for again in the very same words is the one worked out before: filmsKept, below, asks for every ending's under the curtain) */
++    const WAYS54 = new Map();
++    function journey(n, o) { const key = n + JSON.stringify(o); let J = WAYS54.get(key); if (!J) WAYS54.set(key, J = walkedOut(n, o)); return Object.assign({}, J); }
++    function walkedOut(n, o) {
+       const G = GAIT54[n], N = Math.max(2, Math.ceil((o.to - o.from) * JH) + 1), A = new Float32Array(N * JC), acts = o.acts.slice().sort((p, q) => p.t - q.t), own = G.w.pace;
+       let x = o.at[0], z = o.at[1], ry = o.ry, w = 0, ph = o.beat || 0, mv = 0, mw = 0, v = 0, s = 0, way = null, stop = null, face = null, k = 0, arrive = null, still = null;
+       const near = (a, b, most) => a + Math.max(-most, Math.min(most, b - a));
+@@ -985,7 +988,7 @@
+        until his seat is on the ground, the legs reaching to their own feet again (takeAgain), and his back gives at the waist, both ways it has to, until his arms are on it, his back never through
+        it. Every arm, hand and look is the take's own. Once a body, as the film is made */
+     function laidDown(P, name, t0, t1) {
+-      const waist = P && P.hips && P.hips.children.find(b => /Spine/.test(b.name)); if (!P || !P.ready || !P.acts || !P.acts[name] || !waist || P.laid54) return; P.laid54 = name;
++      const waist = P && P.hips && P.hips.children.find(b => /Spine/.test(b.name)); if (!P || !P.ready || !P.acts || !P.acts[name] || !waist || P.laid54) return; P.laid54 = name; const stood = P.model.position.clone();
+       /* (some seven hundred points of his skin, the body a close shot draws: his feet and legs, his seat, his back, each arm) */
+       let o = null; P.model.traverse(q => { if (q.isSkinnedMesh && (!o || q.geometry.attributes.position.count > o.geometry.attributes.position.count)) o = q; }); if (!o) return;
+       const v = new THREE.Vector3(), V = () => new THREE.Vector3(), PART = [['foot', /(Foot|ToeBase|Leg)$/, 160], ['seat', /Hips$|UpLeg$/, 160], ['trunk', /Spine\d*$/, 110], ['armL', /Left(Fore)?(Arm|Hand)$/, 130], ['armR', /Right(Fore)?(Arm|Hand)$/, 130]];
+@@ -1011,7 +1014,7 @@
+         rx.push(x); rz.push(z); }
+       if (T >= 0) { const X = soft(fill(rx)), Z = soft(fill(rz)), q = new THREE.Quaternion(), out = []; for (let i = 0; i <= N; i++) { turn(X[i], Z[i]); q.copy(Q[2 * i]).invert().multiply(w).multiply(Q[2 * i]).multiply(Q[2 * i + 1]); const n = out.length, m = n && out[n - 4] * q.x + out[n - 3] * q.y + out[n - 2] * q.z + out[n - 1] * q.w < 0 ? -1 : 1; out.push(m * q.x, m * q.y, m * q.z, m * q.w); }
+         const tr = clip.tracks.slice(); tr[T] = new tr[T].constructor(tr[T].name, Float32Array.from({ length: N + 1 }, (_, i) => d * i / N), Float32Array.from(out)); A.stop(); P.mixer.uncacheAction(clip); const B = P.mixer.clipAction(new THREE.AnimationClip(name, d, tr)); B.enabled = true; B.play(); P.acts[name] = B; }
+-      fallCurve(P, name); shadeOwn(P, o, P.acts[name], d, only); for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0);
++      fallCurve(P, name); shadeOwn(P, o, P.acts[name], d, only); for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0); P.model.position.copy(stood);
+     }
+     /* HE LIES IN HIS OWN SHADOW (v35.0). A judge of the pictures, who was not told which game was which, wrote of both: "he hangs in the air, belly clear of the ground, a dark blob under him". By measure his hips and
+        back lie on the footway to a centimetre and a half: it was the blob, a round one, a hand nearer the lens than he is. The ground under him is darkened by himself as he lies there: black where he touches it, softer
+@@ -1022,9 +1025,10 @@
+       for (let j = 0; j < n; j += by) { o.getVertexPosition(j, v); v.applyMatrix4(o.matrixWorld).sub(c).applyQuaternion(q); L.push([v.x, v.y, v.z]); if (v.y < low) low = v.y; }
+       let cx = 0, cz = 0, m = 0; for (const p of L) if (p[1] - low < 0.4) { cx += p[0]; cz += p[2]; m++; } if (!m) return; cx /= m; cz /= m;       // (the middle of him: he lies a metre from where his run left him)
+       /* (each point of the ground as dark as the nearest part of him makes it, by how high that is and how far to the side: not by how many of his points lie there, which are ten times closer in a hand than in a back) */
+-      const R = 0.3, cell = M / W, k = Math.ceil(R / cell), f = (s) => 0.92 * Math.exp(-s / 0.06) + 0.3 * Math.exp(-s / 0.22);
+-      for (const [x, y, z] of L) { const h = y - low; if (h > 0.4) continue; const u = (0.5 + (x - cx) / M) * W - 0.5, w = (0.5 - (z - cz) / M) * W - 0.5, i0 = Math.round(u), j0 = Math.round(w);
+-        for (let j = Math.max(0, j0 - k); j <= Math.min(W - 1, j0 + k); j++) for (let i = Math.max(0, i0 - k); i <= Math.min(W - 1, i0 + k); i++) { const e = h + Math.hypot(i - u, j - w) * cell; if (e < R + h && e < 0.62) { const a = f(e); if (a > D[j * W + i]) D[j * W + i] = a; } } }
++      const cell = M / W, k = Math.ceil(0.3 / cell), TAB = Float32Array.from({ length: 311 }, (_, i) => 0.92 * Math.exp(-i / 30) + 0.3 * Math.exp(-i / 110)), OX = [], OY = [], OD = [];      // (its darkness by the way off, every 2 mm; the cells within 30 cm of a point and how far each is, in the same 2 mm)
++      for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const e = Math.hypot(i, j) * cell; if (e < 0.3) { OX.push(i); OY.push(j); OD.push(e * 500); } }
++      for (const [x, y, z] of L) { const h = (y - low) * 500; if (h > 200) continue; const i0 = Math.round((0.5 + (x - cx) / M) * W - 0.5), j0 = Math.round((0.5 - (z - cz) / M) * W - 0.5);
++        for (let q = 0; q < OX.length; q++) { const e = h + OD[q], i = i0 + OX[q], j = j0 + OY[q]; if (e < 310 && i >= 0 && j >= 0 && i < W && j < W) { const a = TAB[e | 0], c = j * W + i; if (a > D[c]) D[c] = a; } } }
+       const px = new Uint8Array(W * W * 4); for (let i = 0; i < W * W; i++) px[i * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, D[i] - 0.05) / 0.95));
+       const tx = new THREE.DataTexture(px, W, W); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; owned.push(tx); S.material.map = tx; S.material.needsUpdate = true; DBM.print = { M, x: cx, z: cz };
+     }
+@@ -1208,6 +1212,12 @@
+       return stubFilm('end' + k, keys, looks, onFrame, (t) => hairFilm(t < W0, c01((t - (W0 - 1.2)) / 1.0), t), () => { hairFilm(false); morningOff(); });
+     }
+ 
++    /* THE ENDINGS' WORK DONE UNDER THE CURTAIN (v35.0; R157 of episode 5 chapter 5, Chad, 23 Dec 2026: "make sure these additional props and objects are preloaded and do not cause sudden stutter, pauses or
++       performance drops"). An ending's film is made at the press on its answer, before its black is on the screen: the ways of nine people, Uncle Benny's fall laid on the ground and his shade were 0.4 s of
++       it here, a second and a half on a phone, with the question standing still on the page. They are asked for once as the chapter's curtain is about to lift; the press finds them kept */
++    let kept54 = false;
++    function filmsKept() { if (!kept54) { kept54 = true; for (const k of ['A', 'B', 'C', 'D']) try { picEnd(k, END54[k]); } catch (err) { console.warn('e5c4: ending ' + k + ' is made at its press', err); } wkReset(); } return true; }
++
+     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
+     const FILMSAPI = {
+       films: { open: picOpen, fence: picFence, turn: picTurn },
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -97,7 +97,7 @@
+       world, noteTex, blockers: blockers(),
+       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
+          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
+-      ready: () => worldReady(),
++      ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,

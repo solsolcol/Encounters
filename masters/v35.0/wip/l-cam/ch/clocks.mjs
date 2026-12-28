@@ -1,0 +1,5 @@
+// clocks.mjs <chapter.js> <name,name>: the films' clocks as the chapter itself works them out
+import fs from 'node:fs'; import vm from 'node:vm';
+let s = fs.readFileSync(process.argv[2], 'utf8'); const names = process.argv[3].split(','); const mark = '(window.__CHAPTERS__ = window.__CHAPTERS__ || {})'; if (s.split(mark).length !== 2) throw new Error('mark');
+s = s.replace(mark, () => 'window.__CLK = {' + names.join(',') + '}; ' + mark); const w = { console, performance, setTimeout, setInterval, clearInterval, Math, document: { createElement: () => ({ getContext: () => null, style: {} }), addEventListener() {} }, navigator: {} }; w.window = w; w.globalThis = w; vm.createContext(w); vm.runInContext(s, w);
+for (const [k, C] of Object.entries(w.__CLK)) { const one = (n, T) => console.log(n + ': ' + Object.entries(T).filter(q => typeof q[1] === 'number').map(([a, b]) => a + ' ' + (+b.toFixed(2))).join('  ')); if (Object.values(C).some(v => v && typeof v === 'object')) for (const [q, T] of Object.entries(C)) one(k + '.' + q, T); else one(k, C); }

@@ -1,0 +1,1 @@
+{"id": "24205728-PLANB", "by": "PLAN-B", "commit": "969ea7f25c6dc06a1bf1c237efe0ce0ce3f67239", "jobs": [{"name": "gaits", "run": "node farm-with/gaits.mjs", "mins": 25, "want": ""}], "patch": "24205728-PLANB.patch", "tip": "0cf779eccf9d2b91e370fdf125bbbb1ecd715694", "t": 1798145854.5783334}

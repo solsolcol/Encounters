@@ -1,0 +1,333 @@
+{
+ "chapter": "e5c2",
+ "asset": "e5c2.4e51f7eb85.js",
+ "sha1": "22b41bc67f9774350f4cce77bdeb07408198b993",
+ "at": "2026-12-24T23:32:12.346Z",
+ "films": {
+  "open": {
+   "secs": 23.8,
+   "frames": 714,
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "darren",
+     "t0": 18.3,
+     "t1": 18.33,
+     "n": 2,
+     "worst": 43.65,
+     "note": "head",
+     "seen": 2,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "darren",
+     "t0": 18.3,
+     "t1": 18.33,
+     "n": 2,
+     "worst": 43.32,
+     "note": "hips",
+     "seen": 2,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 20.07,
+     "t1": 20.53,
+     "n": 15,
+     "worst": 18.28,
+     "note": "handL",
+     "seen": 15,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 21.7,
+     "t1": 22.37,
+     "n": 21,
+     "worst": 30.93,
+     "note": "handL",
+     "seen": 21,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 19.93,
+     "t1": 20.53,
+     "n": 19,
+     "worst": 19.7,
+     "note": "handR",
+     "seen": 19,
+     "take": "Walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 21.7,
+     "t1": 22.4,
+     "n": 22,
+     "worst": 34.57,
+     "note": "handR",
+     "seen": 22,
+     "take": "Walking"
+    },
+    {
+     "state": "known",
+     "kind": "spin",
+     "who": "darren",
+     "t0": 18.7,
+     "t1": 18.87,
+     "n": 6,
+     "worst": 242.11,
+     "note": "",
+     "seen": 6,
+     "take": "Walking"
+    }
+   ]
+  },
+  "turn": {
+   "secs": 42.3,
+   "frames": 1268,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "darren",
+     "t0": 26.67,
+     "t1": 42.03,
+     "n": 285,
+     "worst": 30.7,
+     "note": "head",
+     "seen": 285,
+     "take": "Taken2"
+    },
+    {
+     "state": "meant",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 26.43,
+     "t1": 42.23,
+     "n": 475,
+     "worst": 21.77,
+     "note": "head",
+     "seen": 475,
+     "take": "Taken2"
+    },
+    {
+     "state": "meant",
+     "kind": "snap",
+     "who": "darren",
+     "t0": 26.63,
+     "t1": 42.17,
+     "n": 336,
+     "worst": 30.43,
+     "note": "hips",
+     "seen": 336,
+     "take": "Taken2"
+    },
+    {
+     "state": "meant",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 26.43,
+     "t1": 42.23,
+     "n": 475,
+     "worst": 21.78,
+     "note": "hips",
+     "seen": 475,
+     "take": "Taken2"
+    },
+    {
+     "state": "meant",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 26.5,
+     "t1": 42.23,
+     "n": 473,
+     "worst": 21.77,
+     "note": "handL",
+     "seen": 473,
+     "take": "Taken2"
+    },
+    {
+     "state": "meant",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 26.5,
+     "t1": 42.23,
+     "n": 473,
+     "worst": 21.79,
+     "note": "handR",
+     "seen": 473,
+     "take": "Taken2"
+    }
+   ]
+  },
+  "call": {
+   "secs": 71.5,
+   "frames": 2143,
+   "faults": []
+  },
+  "teach": {
+   "secs": 59.8,
+   "frames": 1794,
+   "faults": []
+  },
+  "endA": {
+   "secs": 46.6,
+   "frames": 1399,
+   "faults": []
+  },
+  "endB": {
+   "secs": 49.9,
+   "frames": 1497,
+   "faults": []
+  },
+  "endC": {
+   "secs": 51.3,
+   "frames": 1538,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 38.63,
+     "t1": 39.17,
+     "n": 16,
+     "worst": 3.89,
+     "note": "head",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 39.87,
+     "t1": 40.4,
+     "n": 16,
+     "worst": 3.9,
+     "note": "head",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 41.4,
+     "t1": 41.87,
+     "n": 14,
+     "worst": 3.87,
+     "note": "head",
+     "seen": 14,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 42.8,
+     "t1": 43.4,
+     "n": 18,
+     "worst": 3.89,
+     "note": "head",
+     "seen": 18,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 38.63,
+     "t1": 39.17,
+     "n": 16,
+     "worst": 3.89,
+     "note": "hips",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 39.87,
+     "t1": 40.4,
+     "n": 16,
+     "worst": 3.9,
+     "note": "hips",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 41.4,
+     "t1": 41.87,
+     "n": 14,
+     "worst": 3.87,
+     "note": "hips",
+     "seen": 14,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 42.8,
+     "t1": 43.4,
+     "n": 18,
+     "worst": 3.89,
+     "note": "hips",
+     "seen": 18,
+     "take": "Sit_and_Doze_Off"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 72.7,
+   "frames": 2182,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.9,
+     "t1": 36.33,
+     "n": 61,
+     "worst": 0.69,
+     "note": "its way, m/s changed in a frame",
+     "seen": 61,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.97,
+     "t1": 36.23,
+     "n": 53,
+     "worst": 39.95,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 53,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 7,
+ "known": 9,
+ "meant": 8,
+ "dnf": 0,
+ "errors": 0
+}

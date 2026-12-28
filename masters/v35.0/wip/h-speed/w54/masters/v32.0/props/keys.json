@@ -1,0 +1,110 @@
+[
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54rainfar",
+  "file": "w54rainfar.glb",
+  "note": "the road's rain trees past about 45 m (and the hill's and the village's far ones): w54rainhd welded, its sheet's colours laid on its points, simplified to 6,280 triangles (tools/farbody.cjs; masters/v32.0/props/make.sh); unit height as the model is, no picture; never drawn near"
+ },
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54angfar",
+  "file": "w54angfar.glb",
+  "note": "the road's angsanas past about 45 m: w54anghd the same way, 5,542 triangles; 11 m as the model is; never drawn near"
+ },
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54rain",
+  "file": "w54rain.glb",
+  "note": "the road's RAIN TREE (NEW, 14 Dec 2026): a checked reference picture, then Meshy's image-to-3D and its remesh at 20,000 (masters/v32.0/props/PROMPTS.txt, make.sh): the wide low umbrella of this road's real trees; unit height (the road sizes each), the bole on the origin; drawn from about 16 to 45 m"
+ },
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54rainhd",
+  "file": "w54rainhd.glb",
+  "note": "the same rain tree, Meshy's remesh at 60,000: drawn for the one he walks beside (within about 16 m)"
+ },
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54ang",
+  "file": "w54ang.glb",
+  "note": "the road's ANGSANA (NEW, 14 Dec 2026), made the same way: a tall rounded dome, its branch tips drooping; Meshy's remesh at 20,000; 11 m as the model is, the bole on the origin"
+ },
+ {
+  "group": "the road's trees (CP5.1b; his R6): this chapter's own, each in three bodies",
+  "key": "w54anghd",
+  "file": "w54anghd.glb",
+  "note": "the same angsana, Meshy's remesh at 60,000: drawn for the one he walks beside"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54stalla",
+  "file": "w54stalla.webp",
+  "note": "the hawker centre's stalls, the row's first four: a picture made for it (masters/v32.0/props/PROMPTS.txt), its four boards' words drawn here (props/stallboards.py): NASI LEMAK, fishball noodle, economy rice, desserts; no real stall's name; 2240 x 960"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54stallb",
+  "file": "w54stallb.webp",
+  "note": "the row's other four stalls, the same way: mixed vegetable rice, wanton mee, NASI PADANG, coffee and tea; 2240 x 960"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54hawkname",
+  "file": "w54hawkname.webp",
+  "note": "the centre's own name on the board over its front, English over Chinese (drawn by props/stallboards.py: a real place keeps its real name, no authority's mark); 2208 x 240"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54poster",
+  "file": "w54poster.webp",
+  "note": "the bus shelter's advert, both faces: a family at a hawker centre, \"Eat together. Talk more.\" (no brand, no crest: v9.3; a picture made for it, masters/v32.0/props/PROMPTS.txt)"
+ },
+ {
+  "group": "the village's edge: its pictures",
+  "key": "w54view",
+  "file": "w54view.webp",
+  "note": "the view from his balcony the next morning: towers, trees, the expressway and the sea in morning sun (a picture made for it, masters/v32.0/props/PROMPTS.txt), its top fifth faded into the sky"
+ },
+ {
+  "group": "the village's edge: the car park's cars",
+  "key": "w54carfar",
+  "file": "w54carfar.glb",
+  "note": "a parked car in the car park's far row, never nearer than 17 m: episode 4 chapter 1's sedan (e4sedanfar, 30,502 triangles) welded, its sheet's colours on its points, 4,194 triangles (tools/farbody.cjs --smooth; props/make.sh)"
+ },
+ {
+  "group": "the village's edge: the car park's cars",
+  "key": "w54suvfar",
+  "file": "w54suvfar.glb",
+  "note": "the same of episode 4 chapter 1's SUV (e4suvfar, 30,363 triangles): 4,186 triangles"
+ },
+ {
+  "group": "the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh)",
+  "key": "w54pocong",
+  "file": "w54pocong.glb",
+  "note": "the pocong (NEW): Meshy's model, its remesh at 24,000, 1.86 m with its tuft; NOT rigged: one bound column, moved whole by the game"
+ },
+ {
+  "group": "the night's sky",
+  "key": "w54sky",
+  "file": "w54sky.webp",
+  "note": "the chapter's night sky (CP5.4): a picture made for it (masters/v32.0/props/PROMPTS.txt: the night over the north-east coast, nothing but sky), toned for the game's night by props/sky.py (the glow at its foot a city's sodium haze); laid twice round a dome, the second time mirrored (b_zzsky.js); 2240 x 960"
+ },
+ {
+  "group": "THE TREE (the tracker's M4)",
+  "key": "w54tree",
+  "file": "w54tree.glb",
+  "note": "THE TREE (NEW): a very old fig, made for this chapter (a checked reference picture, then Meshy's image-to-3D and its remesh at 120,000: masters/v32.0/props/PROMPTS.txt, make.sh). Meshy made it from one side view, so it came 19.5 m wide and 5.8 m deep, a fan; mended here at no credits by tools/treecross.mjs: the model whole, and its own crown again turned 97 degrees about the trunk (212,368 triangles); 19 m tall, the bole on the origin, +x its long low limb"
+ },
+ {
+  "group": "THE TREE (the tracker's M4)",
+  "key": "w54treefar",
+  "file": "w54treefar.glb",
+  "note": "THE TREE past 70 m: w54tree welded, its sheet's colours laid on its points, simplified to 13,795 triangles (tools/farbody.cjs; props/make.sh); never drawn near"
+ },
+ {
+  "group": "the road's bank (his R108)",
+  "key": "w54bush",
+  "file": "w54bush.glb",
+  "note": "the bank's own bush (NEW, 17 Dec 2026): a wild simpoh air, this island's roadside shrub; a checked reference picture, Meshy's image-to-3D and its remesh at 4,000, crossed with its own crown turned 90 degrees (tools/treecross.mjs: a generator given one side view makes a fan), 7,628 triangles, unit height (masters/v32.0/props/make.sh)"
+ }
+]

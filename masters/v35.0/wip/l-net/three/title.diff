@@ -1,0 +1,894 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 223825f..911e907 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -18,6 +18,7 @@ import { readFileSync, readdirSync, existsSync, openSync, readSync, closeSync }
+ import { join } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { DIR } from './testlib.mjs';
++import { homes, tag } from './tools/chapters.mjs';
+ 
+ const errs = [];
+ const bad = (ch, msg) => errs.push(`${ch}: ${msg}`);
+@@ -889,5 +890,18 @@ for (const [k, ch] of Object.entries(chapters)) {
+   }
+   console.log(`no chapter has the six round buttons and a weapon (row 48): ${!errs.some(e => /row 48/.test(e))} (${sets} with a weapon and the eye)`); }
+ 
++/* v34.0 (24 Dec 2026, the wait before the finale's opening): THE TABLE OF SEAMS IS THE VERY FILES' THAT SHIP, of every chapter that has one. The finale does not search its people's skins for the twins of a seam at every loading: what the search found is written once a file (its parts/a_twins.js, tools/twins.mjs).
++   A body made again without the table is searched as it always was, right and slow, and nothing says so: Cheryl's two files and Zavier's new bag were, from build 199 on, a second and more of every phone's loading. The assembling makes a row again by itself; this says when a file was changed and
++   nothing was put together after it: every body with bones that a chapter loads has its row, every row is whole, and each was made from the file that ships */
++for (const H of Object.values(homes())) { const P = join(DIR, H.parts || H.dir, 'a_twins.js'), again = `python3 -I tools/assemble.py --chapter ${H.key} makes it by itself: commit the part and the chapter with the body`;
++  if (existsSync(P)) {
++    const TW = 'TWINS' + tag(H.key), t = readFileSync(P, 'utf8'), T = new Function(t.slice(t.indexOf(`const ${TW} = {`)) + `\nreturn ${TW};`)(), of = Object.fromEntries(((/THE FILES IT WAS MADE FROM[^:\n]*: ([^\n]*?) \*\//.exec(t) || [])[1] || '').split(', ').map(x => x.split(' ')));
++    const file = (k) => join(DIR, 'assets', k + '.glb'), bones = (f) => { const b = readFileSync(f); return b.toString('utf8', 20, 20 + b.readUInt32LE(12)).includes('"skins":['); }, list = (/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(readFileSync(join(DIR, H.out), 'utf8')) || [])[1] || '', was = errs.length; let n = 0;
++    for (const m of list.matchAll(/'([a-z0-9_]+)'/g)) if (existsSync(file(m[1])) && bones(file(m[1])) && !T[m[1]]) errs.push(`twins: assets/${m[1]}.glb has bones and no row in ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`);
++    for (const k in T) { n++; if (!Object.values(T[k]).every(r => Number.isInteger(r[0]) && Array.isArray(r[1]) && r[1].length === 6 && r[1].every(Number.isFinite) && r.length % 2 === 0 && r.slice(2).every(x => Number.isInteger(x) && x >= 0))) errs.push(`twins: ${k}'s row in ${H.key}'s a_twins.js is not a row (a print, its box of six, then points two by two): node tools/twins.mjs ${H.key} --write --all, then ${again}`);
++      if (existsSync(file(k)) && createHash('sha1').update(readFileSync(file(k))).digest('hex').slice(0, 12) !== of[k]) errs.push(`twins: assets/${k}.glb was made again after ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`); }
++    console.log(`${H.key}'s table of seams is its bodies' own: ${errs.length === was} (${n} bodies)`);
++  } }
++
+ console.log('errors:', errs.length ? errs : 'none');
+ if (errs.length) process.exit(1);
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index d631122..96d70de 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -78,6 +78,7 @@ counts the engine's opt-in seams):
+ | `stage.hotspots[].badgeDown` | v32.0 (CP2.3 of e5c4; the 88th seam): THE BADGE PRESSED AS A FINGER COMES DOWN. A tap on a hotspot's THING is taken finger by finger and was always heard while another thumb holds the stick; a tap on its on-screen BADGE is the badge's click, and a browser makes no click of a tap made while another finger is on the glass (measured by real touches, that probe, e5c4presstap.mjs, went out with the game it drove; git keeps it: 2 of 2 badge taps under a held stick did nothing, 4 of 4 on the person pressed). A hotspot declaring `badgeDown: true` has its badge pressed as a finger or a pen comes down on it, the click after it that same press (never a second); a mouse's press is its click, as always. made for e5c4's first way-back game, KEEP THEM WALKING (played walking: the one who lapsed was pressed with the other thumb), which was taken out on 15 Dec 2026 when the on-rails game replaced it; the seam is kept, still proven: fixturetest badgeDownAbsent, badgeDownOn, badgeDownOnce, badgeDownUnderStick | — (the badge's click alone, as before) |
+ | `kit.rails({ pose, onFrame, onTap, hold })` / `kit.railsMarks` / `kit.railsSlow` / `kit.railsState` | v32.0 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md: "this on rails shooter"; "The game must be on rails and always moving forward ... the camera guides the entire sequence"; the 89th seam): THE RAILS, a mode of play as the tag mode is one, in which THE CHAPTER CARRIES HIS EYES: `pose(t, dt)` asked every live frame for `{ x, y, z, yaw, pitch, roll, fov }` (his own walk and look dead); `onFrame(t, dt)` the chapter's step on THE MODE'S CLOCK (wall time only while live: still under a menu, a window, a minigame, a film, a faint, a hidden tab; `kit.railsSlow(k, { secs })` slows it); `onTap(r)` a finger come DOWN on the picture or a click told at once as a ray from the lens through that point (`origin`, `dir`, `nx`, `ny`, `by`, `held`), whichever finger made it while another holds, never a stick, a look, a lock, a hotspot, the torch or the eye; `hold: { label, key, onChange }` a button of the mode's own at the screen's foot (#railsHold; Space unless named), let go for him the moment the mode is not live; `kit.railsMarks(list)` rings on one canvas over the picture (#railsFx) at a place in the world (followed; `rm` metres there) or a share of the screen; `kit.rails(null)` leaves him where the rails put him with the roll and the lens given back, `{ back: true }` exactly as he was. Refused outside play and a film and in the tag mode; kitReset leaves it; a film never inherits its roll or lens (railsCamZero). Its save is the chapter's (`kit.losePoint`). Registry: `#railsHold` in `roots` and `fixed`, `#railsFx` in `world`. fixturetest railsAbsent, railsOn, railsWalkDead, railsTapRay, railsHoldKey, railsTapUnderHold, railsHoldUp, railsHoldPress, railsHoldRelease, railsMarks, railsSlow, railsUnderMenu, railsLeft (green 14 Dec 2026). e5c4's way back | — (first person, as always) |
+ | `render.far` | v32.0 (R68 of docs/V32.0-E5C4-PLAN.md: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?"; the ninetieth seam): HOW FAR THE LENS DRAWS. The camera's far plane is 160 m (v8.9: a set fits inside it); a chapter whose world is longer (e5c4's road, 305 m end to end) declares `render: { far }` and the lens draws that far, so a long band of trees or a building past 160 m is never cut by a far plane moving with him. Applied as the camera is made and on every change of chapter (main.js `farFor`, `applyRender`); a pocket world past it must still be hidden by the chapter (e5c4's worldTick shows one place at a time). e5c4 declares 400; fixturetest farSeam (absent 160, declared 400, the fixture's own 160) | — (160, as always) |
++| `render.noLight` | v34.0 (24 Dec 2026; the wait before the finale's opening measured part by part): A CHAPTER WHOSE PLAY IS DRAWN WITH EVERY LIGHT HIDDEN SAYS SO. How many lights are drawn is part of every lit thing's program; the finale's rooms are drawn with none (its light is laid in their paint), its films with theirs. Declared (`render: { noLight: true }`), the programs its play needs are asked for ahead of time in that state as well as the settled one (main.js `aheadStep`), and the list of light states learnt or shipped (`lightMemRead`) passes the state of none over: it used to make the whole scene again in it, 4.3 s of a fast machine's 18.9 before the first picture | — (the settled lights alone are asked for ahead; the list is what it always was) |
+ | event kind `pick` | v33.0 (the ninety-first seam; e5c5's night, Chad's tap R6 "Until Dawn horror drama"): THE CHOICE: two answers low in the middle (`options`), a ring of time between them emptying over `secs`; a tap or a click on one takes it, A ← 1 the left and D → 2 the right (Space, E and Enter take nothing); time takes the `quiet` one, drawn dashed from the start; the chosen card held `hold` s, then `{ pick, timed }`; in a film through `eventWait`; picture `pick`; #evPick. docs/V33.0-E5C5-SEAMS.md; fixturetest pickDemo, pickAbsent, pickTap, pickKey, pickTimesOut, pickGoneAfter, pickInFilm | — |
+ | the hold kind's `ring` | v33.0 (e5c5's DON'T MOVE): `ring: true` draws a ring round the resting finger (#evStill), tightening and reddening as it drifts toward the limit (`drift` px, `lookTol` under the lock), a dot where the finger is; the hold's rules decide it; absent, exactly as before; fixturetest stillAbsent, stillShown, stillHeld, stillFlinch, stillGoneAfter | — |
+ | the timed kind's `ring` | v33.0 (e5c5's quick moments): `ring: true` hides the timed kind's panel and button and stands a mark at `at` (a world point followed, or a share of the screen) with a ring closing on it over the window and the chapter's `word` under it (#evQuick, picture `quick`); the timed rules decide it and a press ANYWHERE counts (the mark says where the thing is, never where to tap); absent, exactly as before; fixturetest quickDemo, ringAbsent, ringShown, ringInTime, ringMissed, ringGoneAfter | — (the button) |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index acb9763..107f3c1 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -720,6 +720,16 @@ K.prerollPutBack = await p.evaluate(() => { const S = window.__enc.stage; return
+ K.prerollAbsent = await p.evaluate(async () => { const E = window.__enc, S = E.stage, keep = S.preroll, q0 = E.preroll(), c0 = Object.assign({}, S.preCount);
+   delete S.preroll; let q1; try { await E.prerollRun(); q1 = E.preroll(); } finally { S.preroll = keep; }
+   return q1.runs === q0.runs && q1.n === 0 && S.preCount.runs === c0.runs && S.preCount.n === c0.n; }).catch(() => false);
++/* v34.0 (24 Dec 2026) · A PLAY DRAWN WITH NO LIGHT AT ALL (`render.noLight`) — a device that remembers a state of no light asks for it where a chapter says nothing, as it always did; a chapter that says its play is drawn with none has it asked for ahead
++   by name, and passes the memory's over. And the asking ahead itself (THE PROGRAMS ASKED FOR AHEAD): programs were asked for before the curtain wanted them, and not one stand-in is left waiting */
++K.noLightSeam = await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest, KEY = 'mz.encounters.lightsets', N = '0,0,0,0,0,0,0,0', was = localStorage.getItem(KEY);
++  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); const off = E.lightMem().includes(N); C.render.noLight = true; const on = E.lightMem().includes(N); delete C.render.noLight; return off && !on && E.lightMem().includes(N); }
++  finally { if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); } }).catch(() => false);
++K.askedAhead = await p.evaluate(() => { const a = window.__enc.ahead(); return a.asked > 0 && a.left === 0; }).catch(() => false);
++/* (and the graphics lost on the title and given back: asked for again, from the first) */
++{ const q = await b.newPage({ viewport: { width: 900, height: 600 } }); try { await q.goto(PAGE + sep + 'ch=chtest', { waitUntil: 'load' }); const all = () => q.waitForFunction(() => { const a = window.__enc && window.__enc.ahead(); return a && a.asked > 0 && a.left === 0 && window.__enc.loads().pending === 0; }, null, { timeout: 120000, polling: 100 }); await all(); await q.waitForTimeout(600);
++    const n = await q.evaluate(() => { const E = window.__enc, x = E.renderer.getContext().getExtension('WEBGL_lose_context'); window.__lost = x; const n = E.ahead().asked; x.loseContext(); return n; }); await q.waitForTimeout(300); const gone = await q.evaluate(() => window.__enc.ahead().left); await q.evaluate(() => window.__lost.restoreContext());
++    K.askedAgain = gone === 0 && await q.waitForFunction((n) => { const a = window.__enc.ahead(); return a.asked > n && a.left === 0 && window.__enc.renderer.info.programs.length > 0; }, n, { timeout: 60000, polling: 100 }).then(() => true, () => false); } catch (e) { console.log('asked again threw', e && e.message); K.askedAgain = false; } finally { await q.close(); } }
+ if (!(K.prerollOn && K.prerollPutBack && K.prerollAbsent && K.prerollAllPutBack)) console.log('preroll', JSON.stringify(await p.evaluate(() => ({ q: window.__enc.preroll(), c: window.__enc.stage.preCount, y: window.__enc.stage.drum.position.y, y0: window.__enc.stage.drumRestY })).catch(() => null)));
+ /* v31.0 (R58) · A CHAPTER'S OWN MIX (the eighty-seventh seam) — a chapter that declares no `mix` has the game's duck under a
+    voice (0.40) and no limiter laid between the master and the speakers; one that declares `mix: { duck, limit }` has its
+diff --git a/masters/v33.0/assemble.py b/masters/v33.0/assemble.py
+index 8de9f0c..7c692bd 100644
+--- a/masters/v33.0/assemble.py
++++ b/masters/v33.0/assemble.py
+@@ -459,6 +459,20 @@ def node_check(text):
+         os.rmdir(d)
+ 
+ 
++def seams(text, mine):
++    """THE TABLE OF SEAMS WRITES ITSELF (24 Dec 2026). a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again; a body made again needs its row made again, and from build 199 to 207 nobody remembered.
++    So it is done here, before anything is written: tools/twins.mjs holds each file's sha1 against the one its row was made from (a tenth of a second where nothing has changed) and makes the rows of those that differ, with the chapter's own search taken from this very text:
++    in the text, and, when the chapter is put together in its own place, in the part as well (commit both). tools/assemble.py does the same for any chapter with such a table"""
++    if 'THE FILES IT WAS MADE FROM' not in text: return text
++    with tempfile.TemporaryDirectory(prefix=KEY + '-') as d:
++        tmp = os.path.join(d, KEY + '.js'); open(tmp, 'w', encoding='utf-8').write(text)
++        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), KEY, '--write', '--from', tmp, tmp] + ([os.path.join(PARTS_DIR, 'a_twins.js')] if mine else []), capture_output=True, text=True, cwd=ROOT)
++        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
++        new = open(tmp, encoding='utf-8').read()
++    if new != text: print(r.stdout.strip() + (', in the part too' if mine else ' (in the text alone)'))
++    return new
++
++
+ def main():
+     args = sys.argv[1:]
+     skip = set()
+@@ -468,6 +482,7 @@ def main():
+     if '--out' in args:
+         i = args.index('--out'); out = os.path.abspath(args[i + 1]); del args[i:i + 2]
+     text, parts, rows = assemble(skip)
++    text = seams(text, out == OUT and '--check' not in args)
+     node_check(text)
+     # (R159, 23 Dec 2026) no code swallowed by a comment laid in the middle of its line: caught here, the moment it is written, and again by the build
+     r = subprocess.run(['node', os.path.join(ROOT, 'tools/swallowscan.mjs')] + [os.path.join(PARTS_DIR, p) for p in parts], capture_output=True, text=True)
+diff --git a/masters/v33.0/parts/a_head.js b/masters/v33.0/parts/a_head.js
+index f425ff4..689c51c 100644
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -210,7 +210,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+diff --git a/masters/v33.0/parts/a_twins.js b/masters/v33.0/parts/a_twins.js
+index cc516c5..f93967b 100644
+--- a/masters/v33.0/parts/a_twins.js
++++ b/masters/v33.0/parts/a_twins.js
+@@ -3,7 +3,8 @@
+        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+-       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
++       MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 98e9a23b1202, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 1c2ca550fa49, w55worn c2052b6dd444 */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -19,10 +20,11 @@
+       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+-      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
+-      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
++      p55cheryl: { 0: [2872826705, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
++      p55cherylh: { 0: [3835726446, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
+       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
+       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+-      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
++      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
++      w55worn: { 0: [851283230, [-0.7078463087862789, -1, -0.966673787652211, 0.7078463087862789, 1, 0.966673787652211]], 1: [1558929996, [-0.859004486220893, -1, -0.3664967802972503, 0.859004486220893, 1, 0.3664967802972503]] }
+     };
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 44ace1d..1be57a8 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -427,7 +427,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, grade: GRADES.ROOM, far: 1700, noLight: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+@@ -616,7 +616,8 @@
+        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+-       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
++       MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 98e9a23b1202, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 1c2ca550fa49, w55worn c2052b6dd444 */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -632,12 +633,13 @@
+       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+-      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
+-      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
++      p55cheryl: { 0: [2872826705, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
++      p55cherylh: { 0: [3835726446, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
+       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
+       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+-      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
++      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
++      w55worn: { 0: [851283230, [-0.7078463087862789, -1, -0.966673787652211, 0.7078463087862789, 1, 0.966673787652211]], 1: [1558929996, [-0.859004486220893, -1, -0.3664967802972503, 0.859004486220893, 1, 0.3664967802972503]] }
+     };
+   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
+      before build(): the numbers the chapter's data and every other part take from the places. Units metres, y up; a
+diff --git a/src/lightseeds.json b/src/lightseeds.json
+index 9175f8c..1b77ce1 100644
+--- a/src/lightseeds.json
++++ b/src/lightseeds.json
+@@ -63,11 +63,9 @@
+   "2,6,0,0,1,0,0,0"
+  ],
+  "e5c5": [
+-  "2,0,0,0,1,0,0,0",
+-  "0,0,0,0,0,0,0,0"
++  "2,0,0,0,1,0,0,0"
+  ],
+  "e5c5:low": [
+-  "2,0,0,0,1,0,0,0",
+-  "0,0,0,0,0,0,0,0"
++  "2,0,0,0,1,0,0,0"
+  ]
+ }
+\ No newline at end of file
+diff --git a/src/main.js b/src/main.js
+index 7c2dbb3..0c05613 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -56,8 +56,33 @@ function meshoptWorkerTest() {
+     }, () => { meshoptWorkers = 'failed'; try { MeshoptDecoder.useWorkers(0); } catch {} });
+   } catch { meshoptWorkers = 'failed'; }
+ }
++/* v34.0 · A MODEL'S FILE READ WHERE IT LIES (24 Dec 2026, the wait before the finale's opening measured: 67 MB of models copied over again and again on the page's own time, 4 of its 51 seconds at a mid phone's speed). three cuts a file's whole body out as a
++   copy, cuts each picture out of that copy, hands it to the browser as a Blob (another copy), fetches the Blob back and has it unpacked. On the hosted build:
++     - the body is the file itself: its table of contents is read here and every place in it moved by where the body begins, so three reads the very same bytes with nothing copied;
++     - a picture's bytes go straight to a worker, which unpacks them and hands the picture back whole: the same decoder, the same options, the same pixels, off the page. Only where the page's own check of the browser's pictures (THE PICTURES A BROWSER DIMS,
++       below) found nothing to mend and the worker's answer to the same check was as true; anywhere else, and where a worker fails, each goes the way it always went.
++   The single-file build reads its files as it always did. `?opt=glbWhole:0`, `?opt=picOff:0` */
++const GLBW = new WeakMap();      // a file's table of contents, moved: the file
++function glbWhole(data) {
++  if (!HOSTED || !OPT.glbWhole || !(data instanceof ArrayBuffer) || data.byteLength < 28) return null;
++  const dv = new DataView(data); if (dv.getUint32(0, true) !== 0x46546C67 || dv.getUint32(4, true) !== 2 || dv.getUint32(8, true) > data.byteLength) return null;
++  const end = dv.getUint32(8, true); let at = 12, json = null, bin = -1;
++  while (at + 8 <= end) { const n = dv.getUint32(at, true), t = dv.getUint32(at + 4, true); if (at + 8 + n > end) return null; if (t === 0x4E4F534A && !json) json = JSON.parse(new TextDecoder().decode(new Uint8Array(data, at + 8, n))); else if (t === 0x004E4942 && bin < 0) bin = at + 8; at += 8 + n; }
++  if (!json || bin < 0 || !json.buffers || !json.buffers[0] || json.buffers[0].uri !== undefined) return null;
++  for (const v of json.bufferViews || []) { if (v.buffer === 0) v.byteOffset = (v.byteOffset || 0) + bin; for (const k in v.extensions || {}) { const e = v.extensions[k]; if (e && e.buffer === 0) e.byteOffset = (e.byteOffset || 0) + bin; } }
++  GLBW.set(json, data); return json;
++}
++const glbWholePlugin = (parser) => ({ name: 'MZ_whole', _markDefs() {
++  const json = parser.json, data = GLBW.get(json); if (!data) return; parser.extensions.KHR_binary_glTF = { name: 'KHR_binary_glTF', body: data };
++  if (!OPT.picOff) return; const own = parser.loadImageSource;
++  parser.loadImageSource = function (i, loader) {
++    const d = json.images[i], v = d && d.bufferView !== undefined ? json.bufferViews[d.bufferView] : null;
++    if (!v || v.buffer !== 0 || v.extensions || this.sourceCache[i] !== undefined || !loader || loader.isImageBitmapLoader !== true) return own.call(this, i, loader);
++    const p = picOff(data, v.byteOffset, v.byteLength, d.mimeType, Object.assign({}, loader.options, { colorSpaceConversion: 'none' })).then(b => { const t = new THREE.Texture(b); t.needsUpdate = true; if (d.extras && typeof d.extras === 'object') Object.assign(t.userData, d.extras); t.userData.mimeType = d.mimeType; return t; });
++    p.catch(e => console.error("THREE.GLTFLoader: Couldn't load texture", String(e && e.message || e))); return this.sourceCache[i] = p; };
++} });
+ class GLTFLoaderMO extends GLTFLoader {
+-  constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); }
++  constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
+   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world
+      is not shown while one is in flight, and a probe can read what landed
+      when. The chapter's own onLoad runs first — it is what puts the model in
+@@ -88,7 +113,7 @@ class GLTFLoaderMO extends GLTFLoader {
+       } finally { r.cbMs = Math.round(performance.now() - c0); loadEnd(r); }
+     };
+     try {
+-      return super.parse(data, path, g => { try { picsParsed(g); } catch {} done(onLoad, g); }, e => done(onError, e, true));
++      return super.parse(glbWhole(data) || data, path, g => { try { picsParsed(g); } catch {} done(onLoad, g); }, e => done(onError, e, true));
+     } catch (e) {
+       /* v14.16: three's parse can throw SYNCHRONOUSLY (a GLB whose JSON
+          chunk does not parse is not inside its try) and then calls neither
+@@ -247,10 +272,7 @@ const HOSTED = Object.keys(ASSET_MAP).length > 0;
+ /* v14.15: tested once the page has settled — at module time the main thread
+    is busy starting the game and the answer cannot be read in time — and the
+    single-file build keeps the main-thread decode */
+-if (HOSTED) {
+-  const t = () => meshoptWorkerTest();
+-  if (window.requestIdleCallback) requestIdleCallback(t, { timeout: 5000 }); else setTimeout(t, 1500);
+-}
++if (HOSTED) meshoptWorkerTest();      // (24 Dec 2026: at once. It waited for the page to be idle, and the first files, a second's work at a mid phone's speed, were unpacked by the page itself meanwhile; asked now, the workers start while the page builds, and their answer is the first thing it reads after)
+ const EMBED = {
+   hands: '__HANDS_B64__', ghost: '__GHOST_B64__', hdb: '__HDB_B64__',
+   logo: '__LOGO_B64__', music: '__MUSIC_B64__', voice: '__VOICE_B64__',
+@@ -768,6 +790,7 @@ function rescueTextures(gltf, buf, onMap) {   // onMap(material): optional, call
+      cutting them out of the file only when a loader does not expose them. */
+   const parser = gltf && gltf.parser;
+   let json = parser && parser.json, bin = null;
++  if (json && !json.materials) return;      // (24 Dec 2026: a file of plain numbers, no material in it: it went on to the copy below, whole, to find no picture there)
+   if (json && json.materials && parser.associations) {
+     let need = false;
+     for (const [obj, assoc] of parser.associations) {
+@@ -1341,7 +1364,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1452,22 +1475,23 @@ function picrLut(px, truth) {
+     return o;
+   });
+ }
+-const PICW_SRC = 'self.onmessage=function(e){var d=e.data;createImageBitmap.apply(self,d.a).then(function(b){' +
+-  'if(!d.dim){self.postMessage({i:d.i,b:b},[b]);return;}' +   // (?picsim=dimall: his phone's 0.7 here too)
++const PICW_SRC = 'self.onmessage=function(e){var d=e.data;if(d.u)d.a[0]=new Blob([d.u],{type:d.t});createImageBitmap.apply(self,d.a).then(function(b){' +
++  'if(!d.dim){self.postMessage({i:d.i,b:b,k:d.k?d.a[0]:null},[b]);return;}' +   // (?picsim=dimall: his phone's 0.7 here too)
+   'var c=new OffscreenCanvas(b.width,b.height),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(b,0,0);b.close();' +
+   'var im=g.getImageData(0,0,c.width,c.height),a=im.data;for(var i=0;i<a.length;i+=4){a[i]=Math.round(a[i]*.7);a[i+1]=Math.round(a[i+1]*.7);a[i+2]=Math.round(a[i+2]*.7);}' +
+   'return createImageBitmap(im,{premultiplyAlpha:"none",colorSpaceConversion:"none"}).then(function(x){self.postMessage({i:d.i,b:x},[x]);});' +
+   '}).catch(function(x){self.postMessage({i:d.i,e:String(x&&x.message||x)});});};';
+-function picrWorkerDecode(args) {
++function picrWorkerDecode(args, raw = null) {      // (raw: { u: a picture's bytes, handed over whole, t: its kind, k: hand the Blob made of them back too })
+   return new Promise((res, rej) => {
+     if (!PICR.worker) {
+       PICR.url = URL.createObjectURL(new Blob([PICW_SRC], { type: 'text/javascript' }));
+       const w = PICR.worker = new Worker(PICR.url);
+       const free = () => { if (PICR.url) { URL.revokeObjectURL(PICR.url); PICR.url = ''; } };
+-      w.onmessage = (e) => { free(); const d = e.data, p = PICR.wait.get(d.i); if (!p) return; PICR.wait.delete(d.i); if (d.b) p.res(d.b); else p.rej(new Error(d.e || 'decode failed')); };
++      w.onmessage = (e) => { free(); const d = e.data, p = PICR.wait.get(d.i); if (!p) return; PICR.wait.delete(d.i); if (d.b) p.res(p.raw ? d : d.b); else p.rej(new Error(d.e || 'decode failed')); };
+       w.onerror = (e) => { free(); if (e && e.preventDefault) e.preventDefault(); for (const p of PICR.wait.values()) p.rej(new Error('the worker failed')); PICR.wait.clear(); };
+     }
+-    const i = ++PICR.seq; PICR.wait.set(i, { res, rej });
++    const i = ++PICR.seq; PICR.wait.set(i, { res, rej, raw: !!raw });
++    if (raw) PICR.worker.postMessage({ i, a: args, u: raw.u, t: raw.t, k: raw.k, dim: false }, [raw.u]); else
+     PICR.worker.postMessage({ i, a: args, dim: PICR.sim === 'dimall' });
+   });
+ }
+@@ -1491,7 +1515,9 @@ function picrCheck() {
+       const { png, truth } = picrPng(), blob = new Blob([png], { type: 'image/png' }), OP = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+       const read = async (p) => { const b = await p; try { return picrRead(picrGL(), b); } finally { try { b.close(); } catch {} } };
+       const px0 = await read(picrNative(blob, OP)), m0 = PICR.m.native = picrMeasure(px0, truth);
+-      if (m0.max <= 8 && m0.mean <= 1.5) return;   // (as written, give or take a privacy browser's noise: the path it always took)
++      if (m0.max <= 8 && m0.mean <= 1.5) {   // (as written, give or take a privacy browser's noise: the path it always took)
++        if (HOSTED && OPT.picOff && OPT.glbWhole && !PICR.sim) try { const m1 = PICR.m.off = picrMeasure(await read(picrIn(picrWorkerDecode([blob, OP]), 4000)), truth); PICR.off = m1.max <= m0.max && m1.mean <= m0.mean; } catch (e) { PICR.m.off = String(e && e.message || e); }      // (v34.0: and a worker's as true: a model's pictures are unpacked there, glbWhole above)
++        return; }
+       try {
+         const m1 = PICR.m.worker = picrMeasure(await read(picrIn(picrWorkerDecode([blob, OP]), 4000)), truth);
+         if (m1.max <= 1 && m1.mean <= 0.5) { PICR.route = 'worker'; return; }
+@@ -1505,7 +1531,7 @@ function picrCheck() {
+     } catch (e) { PICR.route = 'native'; PICR.lut = null; PICR.why = String(e && e.message || e); }
+     finally {
+       if (PICR.gl && PICR.route !== 'readback' && !PICR.sim) { try { const x = PICR.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch {} PICR.gl = null; }
+-      if (PICR.route !== 'worker' && PICR.worker) { try { PICR.worker.terminate(); } catch {} PICR.worker = null; }
++      if (PICR.route !== 'worker' && !PICR.off && PICR.worker) { try { PICR.worker.terminate(); } catch {} PICR.worker = null; }
+       if (PICR.route !== 'native') console.info('pictures: the browser dims what it decodes; taking the ' + PICR.route + ' way round', JSON.stringify(PICR.m));
+     }
+   })());
+@@ -1564,6 +1590,13 @@ function picsParsed(gltf) {
+     if (!t || !t.isTexture || t.isRenderTargetTexture || !(t.image instanceof ImageBitmap) || !PICS.rec.has(t.image)) continue;
+     let S = PICS.parsed.get(t.source); if (!S) PICS.parsed.set(t.source, S = new Set()); S.add(t); } });
+ }
++/* (a model's picture from its place in the file: by the worker where that was proved, else, and where the worker fails, as a Blob the way every one went) */
++function picOff(data, at, n, type, opts) {
++  const page = () => window.createImageBitmap(new Blob([new Uint8Array(data, at, n)], { type }), opts);
++  if (!OPT.picRoute) return page();
++  return picrCheck().then(() => { if (!PICR.off) return page(); const keep = picsChapter(), u = data.slice(at, at + n);
++    return picrWorkerDecode([null, opts], { u, t: type, k: keep }).then(d => { if (keep && d.k) { try { PICS.rec.set(d.b, { blob: d.k, opts: Object.assign({}, opts) }); } catch {} } return d.b; }, () => page()); });
++}
+ function picsBump(t) { t.version++; t.source.needsUpdate = true; }
+ function picsGuard(src, texs) {
+   if (!PICS.guarded.has(src)) {
+@@ -1613,6 +1646,31 @@ function picsLeave() {
+    later keeps its picture). Made AFTER, it joins it and is guarded like the rest, and the world is not drawn until the
+    picture is decoded again, so the chip is never asked for a copy of it from a closed picture: no chapter does this,
+    and the console says so if one ever does. Anything else: three's own copy, untouched) */
++/* v34.0 · THE SPHERE ROUND A SKINNED BODY, THE SAME NUMBER FOR NUMBER (24 Dec 2026, the wait before the finale's opening measured part by part). three.js sorts what it draws by each thing's sphere, and works a skinned
++   body's out the first time it is drawn, point by point, multiplying each bone's place by its rest again for every point it holds: 2.3 s of the wait at a mid phone's speed, over the finale's bodies of a hundred thousand
++   points and more. Here each bone's product is made once. Every sum is three's own, in its own order, so the sphere is the same to the last bit and nothing is sorted otherwise (tools/probes/skinsphere.mjs holds the two
++   against each other over every body of a chapter). What is not laid out as every file of ours is (a number three reads by a rule of its own, a body without a skeleton) goes three's own way */
++const skinSphere3 = THREE.SkinnedMesh.prototype.computeBoundingSphere;
++const skinRow = (a, w) => { if (!a || a.itemSize < w) return null; const D = a.isInterleavedBufferAttribute ? a.data : null, A = D ? D.array : a.array, st = D ? D.stride : a.itemSize, at = D ? a.offset : 0;
++  if (a.isFloat16BufferAttribute || !A) return null; if (!a.normalized || A instanceof Float32Array) return { A, st, at, m: 0 }; const m = A instanceof Int16Array ? 32767 : A instanceof Int8Array ? 127 : A instanceof Uint8Array ? 255 : A instanceof Uint16Array ? 65535 : 0; return m ? { A, st, at, m } : null; };
++THREE.SkinnedMesh.prototype.computeBoundingSphere = function () {
++  const g = this.geometry, pa = g && g.attributes.position, P = skinRow(pa, 3), I = g && skinRow(g.attributes.skinIndex, 4), W = g && skinRow(g.attributes.skinWeight, 4), sk = this.skeleton;
++  if (!P || !I || !W || I.m || !sk || !sk.bones || sk.bones.length !== sk.boneInverses.length || this.applyBoneTransform !== THREE.SkinnedMesh.prototype.applyBoneTransform || this.getVertexPosition !== THREE.SkinnedMesh.prototype.getVertexPosition) return skinSphere3.call(this);
++  const mo = g.morphAttributes.position, inf = this.morphTargetInfluences, rel = g.morphTargetsRelative, on = []; if (mo && inf) for (let i = 0; i < mo.length; i++) if (inf[i] !== 0) { const r = skinRow(mo[i], 3); if (!r) return skinSphere3.call(this); on.push([r, inf[i]]); }
++  const nb = sk.bones.length, M = new Float64Array(nb * 16), T = new THREE.Matrix4(); for (let b = 0; b < nb; b++) { if (!sk.bones[b]) return skinSphere3.call(this); T.multiplyMatrices(sk.bones[b].matrixWorld, sk.boneInverses[b]); M.set(T.elements, b * 16); }
++  const B = Float64Array.from(this.bindMatrix.elements), V = Float64Array.from(this.bindMatrixInverse.elements), PA = P.A, IA = I.A, WA = W.A, n = pa.count, pm = P.m, wm = W.m, rd = (A, e, m) => { const v = A[e]; if (!m) return v; const q = v / m; return q < -1 ? -1 : q; };
++  let cx = 0, cy = 0, cz = 0, R = -1;
++  for (let i = 0, p = P.at, q = I.at, w = W.at; i < n; i++, p += P.st, q += I.st, w += W.st) {
++    let x = PA[p], y = PA[p + 1], z = PA[p + 2]; if (pm) { x /= pm; y /= pm; z /= pm; if (x < -1) x = -1; if (y < -1) y = -1; if (z < -1) z = -1; }
++    if (on.length) { let u = 0, v = 0, t = 0; for (const [r, k] of on) { const e = r.at + i * r.st, a = rd(r.A, e, r.m), b = rd(r.A, e + 1, r.m), c = rd(r.A, e + 2, r.m); if (rel) { u += a * k; v += b * k; t += c * k; } else { u += (a - x) * k; v += (b - y) * k; t += (c - z) * k; } } x += u; y += v; z += t; }
++    const bx = B[0] * x + B[4] * y + B[8] * z + B[12] * 1, by = B[1] * x + B[5] * y + B[9] * z + B[13] * 1, bz = B[2] * x + B[6] * y + B[10] * z + B[14] * 1, bw = B[3] * x + B[7] * y + B[11] * z + B[15] * 1; let tx = 0, ty = 0, tz = 0;
++    for (let j = 0; j < 4; j++) { let k = WA[w + j]; if (k === 0) continue; if (wm) { k /= wm; if (k < -1) k = -1; } const e = IA[q + j] * 16; tx += (M[e] * bx + M[e + 4] * by + M[e + 8] * bz + M[e + 12] * bw) * k; ty += (M[e + 1] * bx + M[e + 5] * by + M[e + 9] * bz + M[e + 13] * bw) * k; tz += (M[e + 2] * bx + M[e + 6] * by + M[e + 10] * bz + M[e + 14] * bw) * k; }
++    const d = 1 / (V[3] * tx + V[7] * ty + V[11] * tz + V[15]), X = (V[0] * tx + V[4] * ty + V[8] * tz + V[12]) * d, Y = (V[1] * tx + V[5] * ty + V[9] * tz + V[13]) * d, Z = (V[2] * tx + V[6] * ty + V[10] * tz + V[14]) * d;
++    if (R < 0) { cx = X; cy = Y; cz = Z; R = 0; continue; }
++    const dx = X - cx, dy = Y - cy, dz = Z - cz, l2 = dx * dx + dy * dy + dz * dz; if (l2 > R * R) { const l = Math.sqrt(l2), h = (l - R) * 0.5, f = h / l; cx += dx * f; cy += dy * f; cz += dz * f; R += h; }
++  }
++  if (this.boundingSphere === null) this.boundingSphere = new THREE.Sphere(); this.boundingSphere.center.set(cx, cy, cz); this.boundingSphere.radius = R;
++};
+ const picsCopyOf = THREE.Texture.prototype.copy;
+ THREE.Texture.prototype.copy = function (from) {
+   const r = picsCopyOf.call(this, from);
+@@ -2864,7 +2922,7 @@ const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0
+    where nobody sees it and the loading word is up. The iterator's own `finally` puts the world back; the engine closes it whatever happens, waits after each shot until the
+    graphics process has really drawn it (prerollSettle), and stops at PREROLL_CAP (the shots not reached are drawn when the film reaches them, as before). Absent, or with `?opt=preroll:0`, nothing: the curtain warms as it always
+    did. Proven by fixturetest (prerollAbsent, prerollOn, prerollPutBack) */
+-const pre = { on: false, n: 0, all: 0, ms: 0, capped: false, runs: 0, intro: false };
++const pre = { on: false, n: 0, all: 0, same: 0, ms: 0, capped: false, runs: 0, intro: false };
+ /* (a probe on a box with no graphics chip, where one shot takes eight seconds, may lengthen the limit from the address, `?prerollCap=900000`, to draw every shot and read what is
+    then left to be drawn for the first time in the film: tools/probes/glstate.mjs) */
+ const PREROLL_CAP = (m => (m ? Math.max(1000, +m[1]) : 12000))(/[?&]prerollCap=(\d+)/.exec(location.search));
+@@ -2887,17 +2945,53 @@ function prerollSettle() {
+    already been drawn once in this staging, into every target the shot draws to (measured on build 157's first cut, tools/probes/glstate.mjs: a program first drawn into the wet
+    road's reflection 2.7 s into a shot whose start and middle had both been drawn whole; something had come into the mirror between them). The soft focus's depth pass is drawn
+    with it where the shot has its focus on. One pixel: the vertex work of the whole staging and none of its fill */
++/* AN `'all'` STEP DRAWS WHAT IS NEW IN IT, AND NOTHING ELSE (24 Dec 2026, the wait before the finale's opening measured: 122 steps, 3 s on a fast machine, and stopped at its 12 s on a mid phone's speed with the last shots never reached). Such a step is there for
++   what it draws for the FIRST time: a thing not drawn before, or drawn in another state (another geometry, material, picture, blend, depth, side, layer), or in another staging (other lights, another mirror or screen drawing a picture of its own, the soft focus
++   on or off). So what each step has staged is read first. What has been drawn already in the same staging is taken off every lens for the one draw (its layers, as the engine's own culling does it: the world's lens, a mirror's and the focus's depth pass alike
++   pass it by), and what draws a picture of its own, a mirror, is always drawn, so what is new reaches that picture too. A step with nothing new is not drawn at all. The whole pictures at the cuts are all drawn whole, as ever. Held by tools/probes/glstate.mjs:
++   the film still draws nothing for the first time. `?opt=preSkip:0` draws every step whole */
++const prSeen = new Map(), _prSee = [], _prNew = [], _prOld = [], _prMask = [];
++/* (one thing in one paint, as a number: whatever of it is part of how the graphics chip draws it. A see-through paint with two sides is drawn twice by three, back and front, and marked changed at each: its version says nothing) */
++function prerollLook(o, m) {
++  let h = 7; const t = (v) => v && v.isTexture ? v.id : 0, g = o.geometry;
++  h = Math.imul(h ^ (g ? g.id : 0), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ m.id, 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ (m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass ? 0 : m.version), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ o.layers.mask, 0x9E3779B1); h ^= h >>> 15;
++  h = Math.imul(h ^ ((m.transparent ? 1 : 0) | (m.depthTest ? 2 : 0) | (m.depthWrite ? 4 : 0) | (m.colorWrite ? 8 : 0) | (m.alphaToCoverage ? 16 : 0) | (m.polygonOffset ? 32 : 0) | (m.stencilWrite ? 64 : 0) | (m.premultipliedAlpha ? 128 : 0) | (m.wireframe ? 256 : 0) | (m.fog ? 512 : 0) | (m.alphaTest > 0 ? 1024 : 0) | (m.side << 11) | (m.blending << 13) | (m.depthFunc << 16) | (o.castShadow ? 1 << 20 : 0) | (o.receiveShadow ? 1 << 21 : 0)), 0x9E3779B1); h ^= h >>> 15;
++  if (m.blending === THREE.CustomBlending) { h = Math.imul(h ^ (m.blendSrc * 7 + m.blendDst * 131 + m.blendEquation * 17), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ ((m.blendSrcAlpha || 0) * 7 + (m.blendDstAlpha || 0) * 131 + (m.blendEquationAlpha || 0) * 17), 0x9E3779B1); h ^= h >>> 15; }
++  h = Math.imul(h ^ t(m.map), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.alphaMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.normalMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.emissiveMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.roughnessMap), 0x9E3779B1); h ^= h >>> 15;
++  h = Math.imul(h ^ t(m.metalnessMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.aoMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.lightMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.bumpMap), 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h ^ t(m.envMap), 0x9E3779B1); h ^= h >>> 15;
++  if (m.isShaderMaterial) for (const k in m.uniforms) { const u = m.uniforms[k], v = u && u.value; if (v && v.isTexture) { h = Math.imul(h ^ v.id, 0x9E3779B1); h ^= h >>> 15; } }
++  return h;
++}
++const _prFr = new THREE.Frustum(), _prPV = new THREE.Matrix4();
++/* (`whole`: a shot has just been drawn whole, and what its lens saw is written down as drawn in this staging: nothing is, where something draws a picture of its own, a mirror, for that picture sees other things) */
++function prerollFresh(whole = false) {
++  if (whole) _prFr.setFromProjectionMatrix(_prPV.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
++  const see = _prSee; see.length = 0; _prNew.length = 0; _prOld.length = 0; let own = 0, li = 0;
++  scene.traverseVisible(o => { if (o.isLight) { if (!o.isAmbientLight) li = Math.imul(li ^ (o.isDirectionalLight ? 1 : o.isPointLight ? 2 : o.isSpotLight ? 3 : 4) ^ (o.castShadow ? 8 : 0), 0x9E3779B1) + 1 | 0; return; }
++    if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return; see.push(o); if (hasOwn(o, 'onBeforeRender')) { own = Math.imul(own ^ o.id, 0x9E3779B1); own ^= own >>> 15; } });
++  const S = own + '|' + li + '|' + (grade.decl && focusLive() ? 1 : 0) + (visionActive() ? 1 : 0) + '|' + (scene.fog ? (scene.fog.isFogExp2 ? 2 : 1) : 0) + '|' + (scene.environment ? scene.environment.id : 0) + '|' + (scene.background && scene.background.isTexture ? scene.background.id : 0) + '|' + camera.layers.mask;
++  if (whole && own) { see.length = 0; return false; }
++  let row = prSeen.get(S); if (!row) prSeen.set(S, row = new Map());
++  for (let i = 0; i < see.length; i++) { const o = see[i], a = Array.isArray(o.material) ? o.material : null; let fresh = false;
++    if (whole && !(o.layers.test(camera.layers) && (!o.frustumCulled || (o.isSprite ? _prFr.intersectsSprite(o) : _prFr.intersectsObject(o))))) continue;
++    for (let j = 0, n = a ? a.length : 1; j < n; j++) { const m = a ? a[j] : o.material; if (!m || !m.visible) continue; const h = prerollLook(o, m), k = o.id * 16 + j, was = row.get(k);
++      if (was === undefined) { row.set(k, h); fresh = true; } else if (was !== h) { if (typeof was === 'number') row.set(k, [was, h]); else if (was.includes(h)) continue; else was.push(h); fresh = true; } }
++    if (fresh) _prNew.push(o); else if (!hasOwn(o, 'onBeforeRender')) _prOld.push(o); }
++  see.length = 0; return _prNew.length > 0;
++}
+ const _prScis = new THREE.Vector4();
++/* (answers whether anything was drawn) */
+ function prerollDraw(all) {
+   scene.updateMatrixWorld();
+   if (focus.on) focus.k = focus.to;            // (the pull's ease is the frame loop's; under the curtain a shot's focus is simply on)
+-  const sc = renderer.getScissorTest(), un = [], oi = OPT.instCull, os = OPT.sphereCull;
+-  renderer.getScissor(_prScis);
++  const sc = renderer.getScissorTest(), un = [], oi = OPT.instCull, os = OPT.sphereCull, au = scene.matrixWorldAutoUpdate;
++  renderer.getScissor(_prScis); if (OPT.preWhole) scene.matrixWorldAutoUpdate = false;      // (just worked out, two lines up)
+   try {
+     if (all) {
+       OPT.instCull = false; OPT.sphereCull = false;
+-      scene.traverseVisible(o => { if (o.frustumCulled && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) { o.frustumCulled = false; un.push(o); } });
+       cullInstances(camera, false);
++      if (OPT.preSkip) { if (!prerollFresh()) return false; for (const o of _prOld) { _prMask.push(o.layers.mask); o.layers.mask = 0; } }
++      scene.traverseVisible(o => { if (o.frustumCulled && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) { o.frustumCulled = false; un.push(o); } });
+       renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true);
+       renderer.render(scene, camera);
+       if (grade.decl && focusLive()) { const cc = renderer.getClearColor(_grc), ca = renderer.getClearAlpha(); focusDepthPass(); renderer.setClearColor(cc, ca); }
+@@ -2906,30 +3000,37 @@ function prerollDraw(all) {
+       cullInstances(camera, false);
+       renderer.render(scene, camera);
+       if (grade.decl) gradePass(null);
++      if (OPT.preSkip && OPT.preWhole) prerollFresh(true);
+     }
+   } finally {
++    scene.matrixWorldAutoUpdate = au;
+     for (const o of un) o.frustumCulled = true;
++    if (_prMask.length) { _prOld.forEach((o, i) => { o.layers.mask = _prMask[i]; }); _prMask.length = 0; }
++    _prNew.length = 0; _prOld.length = 0;
+     OPT.instCull = oi; OPT.sphereCull = os;
+     renderer.setScissor(_prScis); renderer.setScissorTest(sc);
+   }
++  return true;
+ }
+ async function prerollRun() {
+-  pre.n = 0; pre.all = 0; pre.ms = 0; pre.capped = false;
++  pre.n = 0; pre.all = 0; pre.same = 0; pre.ms = 0; pre.capped = false; prSeen.clear();
+   if (!OPT.preroll || !stage || typeof stage.preroll !== 'function') return;
+   let it = null; try { it = stage.preroll({ intro: pre.intro }); } catch (err) { console.warn('preroll', err); return; }
+   if (!it || typeof it.next !== 'function') return;
+-  const t0 = performance.now();
++  const t0 = performance.now(); let tB = t0;      // (tB: the last time the page was given back: left out one after another, the steps would hold it)
+   pre.on = true; pre.runs++;
+   try {
+     for (;;) {
+       let r = null; try { r = it.next(); } catch (err) { console.warn('preroll', err); break; }
+       if (!r || r.done) break;
+-      try { prerollDraw(r.value === 'all'); } catch (err) { console.warn('preroll: a shot could not be drawn', err); }
+-      pre.n++; if (r.value === 'all') pre.all++;
+-      await prerollSettle();
++      let drawn = true; try { drawn = prerollDraw(r.value === 'all'); } catch (err) { console.warn('preroll: a shot could not be drawn', err); }
++      pre.n++; if (r.value === 'all') { pre.all++; if (!drawn) pre.same++; }
++      if (drawn) { await prerollSettle(); tB = performance.now(); }
++      else if (performance.now() - tB > 50) { await new Promise(res => setTimeout(res, 0)); tB = performance.now(); }
+       if (performance.now() - t0 > PREROLL_CAP) { pre.capped = true; break; }
+     }
+   } finally {
++    prSeen.clear();
+     try { if (typeof it.return === 'function') it.return(); } catch (err) { console.warn('preroll', err); }
+     pre.on = false; pre.ms = performance.now() - t0;
+   }
+@@ -14713,14 +14814,18 @@ assetBytes('ghost').then(GHOST_BUF => new GLTFLoaderMO().parse(GHOST_BUF, '', (g
+   // upload and a fresh shader to compile for every material. Doing that at the
+   // moment she fades in is exactly the stutter you would notice. Force it all
+   // now, while the title card is still up, then put her away.
+-  ghost.visible = true;
+-  for (const m of ghostMats) {
+-    for (const slot of ['map', 'emissiveMap', 'normalMap']) {
+-      if (m[slot]) renderer.initTexture(m[slot]);
++  /* (24 Dec 2026, the wait before the finale's opening measured: this compiles the WHOLE scene, everything in it in the light of a frame with her in, and in the twenty-two chapters she never comes to not one of those programs is ever
++     drawn with: 49 of them in episode 5 chapter 5, made while its curtain is down. There she is warmed with the rest under the curtain, as everything hidden is, and nothing is made for her light) */
++  if (sheMayCome()) {
++    ghost.visible = true;
++    for (const m of ghostMats) {
++      for (const slot of ['map', 'emissiveMap', 'normalMap']) {
++        if (m[slot]) renderer.initTexture(m[slot]);
++      }
+     }
++    renderer.compile(scene, camera);
++    ghost.visible = false;
+   }
+-  renderer.compile(scene, camera);
+-  ghost.visible = false;
+ 
+   ghostReady = true;
+ }, (err) => console.warn('ghost failed to load', err)))
+@@ -23816,6 +23921,8 @@ function warmGeometry(r, root, cam, tiny = false, shadows = false) {
+    A new device pays once, and only where the rules below did not already
+    cover it. */
+ const LIGHTMEM_KEY = 'mz.encounters.lightsets';
++/* does she ever stand in this chapter: she haunts it, or one of its films or scenes shows her */
++function sheMayCome() { return CH.ghost !== null || (OPT.lightSets && chText().includes('ghostOpacity(')); }
+ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow, pointShadow, spotShadow] drawn now
+   const n = [0, 0, 0, 0, 0, 0, 0, 0];
+   scene.traverseVisible(o => {
+@@ -23828,6 +23935,10 @@ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow
+   return n;
+ }
+ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
++/* (24 Dec 2026, the wait before the finale's opening measured: 4.3 s of its 18.9 went on ONE state, no light of any kind. The finale's play is drawn with every light hidden, and says so (`render: { noLight: true }`); its rooms' own programs are
++   made by the mirrors' pass under the same curtain, and asked for by name ahead of it (THE PROGRAMS ASKED FOR AHEAD, below). This list made the WHOLE scene over again in that state besides, everything a film alone shows with it, 36 programs nothing is ever
++   drawn with. So a chapter that says it has its state of none from there: its seeds have it no longer, and a device neither remembers it nor asks for one an older visit left. Every other chapter's list is what it always was) */
++const NO_LIGHT = '0,0,0,0,0,0,0,0', noLightPlay = () => !!(CH.render && CH.render.noLight);
+ /* ... and the counts every film and scene of every chapter reaches, recorded
+    ONCE by tools/probes/seedlights.mjs (desktop and phone) and shipped in
+    src/lightseeds.json, so even a first viewing on a new device is warmed.
+@@ -23836,11 +23947,12 @@ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
+ function lightMemRead() {
+   const out = [];
+   if (OPT.lightSeeds) { const l = LIGHT_SEEDS[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
+-  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
++  try { const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}'); const l = all[lightMemKey()]; if (Array.isArray(l)) out.push(...l.filter(k => k !== NO_LIGHT || !noLightPlay())); }
+   catch { /* storage blocked: the seeds alone */ }
+   return [...new Set(out)];
+ }
+ function lightMemAdd(sigStr) {
++  if (sigStr === NO_LIGHT && noLightPlay()) return;
+   try {
+     const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}');
+     const list = Array.isArray(all[lightMemKey()]) ? all[lightMemKey()] : [];
+@@ -23961,7 +24073,7 @@ function warmLightStates() {
+   }
+   /* her, where she haunts — and where a FILM or a scene shows her in a
+      chapter she cannot haunt (chapter 3's opening: her, out on the tarmac) */
+-  if (CH.ghost !== null || (OPT.lightSets && chText().includes('ghostOpacity('))) states.push('ghost', 'ghostSolid');
++  if (sheMayCome()) states.push('ghost', 'ghostSolid');
+   if (torchDecl && torchLight) states.push('torch');
+   if (weaponDecl && weaponFlash) states.push('flash');
+   if (OPT.lightMem) for (const m of lightMemRead()) states.push({ mem: m });
+@@ -24001,6 +24113,60 @@ function warmLightStates() {
+     }
+   }
+ }
++/* v34.0 · THE PROGRAMS ASKED FOR AHEAD, OF STAND-INS (24 Dec 2026; the wait between Start and the finale's first picture measured part by part: 18.9 s on a fast machine, 51 at a mid phone's speed). The page asks for a program and the GRAPHICS
++   PROCESS makes it, beside the page. It stood idle all the while the files were landing; then, everything landed, the curtain asked for every program at once and stood waiting for them one after another (6.7 s of those 18.9). So each is asked for as soon
++   as what it is for is there: from the title on, and again as each file lands, a few milliseconds at a time.
++   NOTHING OF A MATERIAL ITSELF IS TOUCHED. three is handed a stand-in of it: an object that reads everything from the material and keeps for itself whatever three writes. three finds a program by its whole name, so when the material's own turn comes, under
++   the curtain as ever, everything in its place and its hooks run then as they always were, the program is there already. One asked for too early (its picture not landed yet) has another name, serves nobody, and is let go with the stand-ins once the world
++   is warm. A body with bones is left until the chapter says its world is ready: its paint is hooked then. The lights are as warmLightStates settles them; a chapter whose play hides every one of them says so (`render: { noLight: true }`), and is asked for
++   that too. Only on the title and under a curtain, never while a film or play is on screen. `?opt=askAhead:0` asks for nothing; held by tools/probes/progtext.mjs (the same programs, letter for letter) */
++const ahead = { stage: null, made: new Map(), list: [], i: 0, rt: null, timer: 0, landed: -1, bodies: false, warm: null, asked: 0, ms: 0, wasted: 0 };
++function aheadSig(o, m) {
++  const g = o.geometry, a = (g && g.attributes) || {}, q = (g && g.morphAttributes) || {}, mo = q.position || q.normal || q.color;
++  let s = m.version + (o.isSkinnedMesh ? 's' : o.isInstancedMesh ? (o.instanceColor ? 'I' : 'i') : o.isPoints ? 'p' : o.isLine ? 'l' : o.isSprite ? 'S' : 'm') + (o.receiveShadow ? 'r' : '');
++  for (const k in a) s += ' ' + k + (k === 'color' ? a[k].itemSize : ''); return mo ? s + '|' + mo.length + (q.normal ? 'n' : '') + (q.color ? 'c' : '') : s;
++}
++function aheadLook() {
++  const add = (root, vm) => root.traverse(o => {
++    if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material || (o.isSkinnedMesh && !vm && !ahead.bodies)) return;
++    for (const m of Array.isArray(o.material) ? o.material : [o.material]) { if (!m) continue;
++      const k = aheadSig(o, m); let S = ahead.made.get(m); if (!S) ahead.made.set(m, S = new Map()); if (S.has(k)) continue;
++      const st = Object.create(m), po = Object.create(o); Object.defineProperty(st, '_listeners', { value: {}, writable: true, configurable: true }); Object.defineProperty(po, 'material', { value: st, writable: true, configurable: true });
++      S.set(k, st); ahead.list.push([po, vm]); } });
++  add(scene, false); if (handsReady) add(vmScene, true);
++}
++function aheadStep(ms) {
++  const L = ahead.list, t0 = performance.now(); if (ahead.i >= L.length) return false;
++  const lights = [], off = [], prev = renderer.getRenderTarget(), none = !!(CH.render && CH.render.noLight), n0 = renderer.info.programs.length; if (vis.decl && !ahead.rt) ahead.rt = new THREE.WebGLRenderTarget(1, 1);
++  const hide = (all) => { for (const o of lights) if (o.visible && (all || (!o.isHemisphereLight && o.intensity <= 0.0005))) { off.push(o); o.visible = false; } }, show = () => { for (const o of off) o.visible = true; off.length = 0; };
++  try {
++    shadowCasterSync(); scene.traverse(o => { if (o.isLight && !o.isAmbientLight) lights.push(o); });
++    while (ahead.i < L.length && performance.now() - t0 < ms) {
++      const vm = L[ahead.i][1], some = []; while (ahead.i < L.length && some.length < (state === 'title' ? 1 : 6) && L[ahead.i][1] === vm) some.push(L[ahead.i++][0]);
++      const bag = { traverse(f) { for (const o of some) f(o); }, traverseVisible() {} };      // (three takes what is new from the first and the lights from the second)
++      for (let k = 0; k < (none && !vm ? 2 : 1); k++) { if (!vm) hide(k === 1);
++        for (const t of vis.decl ? [null, ahead.rt] : [null]) { renderer.setRenderTarget(t); try { renderer.compile(bag, vm ? vmCam : camera, vm ? vmScene : scene); } catch (err) { console.warn('programs ahead', err); } }
++        show(); }
++    }
++  } finally { show(); renderer.setRenderTarget(prev); ahead.asked += renderer.info.programs.length - n0; ahead.ms += performance.now() - t0; }
++  return true;
++}
++/* (the stand-ins let go: a program only they were holding goes with them) */
++function aheadDrop() {
++  const n0 = renderer.info.programs.length; for (const S of ahead.made.values()) for (const st of S.values()) st.dispatchEvent({ type: 'dispose' });
++  ahead.wasted = n0 - renderer.info.programs.length; ahead.made.clear(); ahead.list.length = 0; ahead.i = 0; ahead.landed = -1; ahead.bodies = false; if (ahead.rt) { ahead.rt.dispose(); ahead.rt = null; }
++}
++function aheadRun() {
++  clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
++  if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; }
++  const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); }
++  const more = aheadStep(state === 'title' ? 12 : 30); ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 24 : 8) : 250);
++}
++/* (the graphics taken away, as a phone takes them: every program asked for is gone with them. The stand-ins are let go that instant and the asking begins again once they are back; it went on holding the old ones, and START met every program unmade) */
++canvas.addEventListener('webglcontextlost', () => { clearTimeout(ahead.timer); ahead.timer = 0; aheadDrop(); ahead.stage = ahead.warm = null; }, false);
++canvas.addEventListener('webglcontextrestored', () => { aheadRun(); }, false);
++/* (the world stands ready, its bodies dressed: all that is left is asked for at once, and the pictures are sent up while it is made) */
++function aheadAll() { if (!OPT.askAhead || ahead.warm === stage || ahead.stage !== stage || ahead.bodies) return; ahead.bodies = true; aheadLook(); aheadStep(1e9); }
+ async function warmWorld(items) {
+   const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+   const up = (r, root) => {
+@@ -24125,6 +24291,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+      failure too (packLoad forgets a failed fetch and says so by resolving),
+      so this can only wait for bytes that are actually coming. */
+   let packsIn = false;
++  aheadRun();                                           // (what the title had no time to ask for, and a chapter just built)
+   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
+   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
+   const lift = () => {
+@@ -24150,13 +24317,14 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+     const settled = loadPending === 0 && extras;
+     if (settled) { if (quietSince < 0) quietSince = now; } else quietSince = -1;
+     const world = stage.ready() && handsReady && ghostReady;
++    if (world && settled) aheadAll();
+     const quiet = settled && (world || now - quietSince > 6000);
+     calm = quiet ? calm + 1 : 0;
+     if (calm >= 2 && !warming) {
+       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
+       warming = true;
+       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
+-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; setTimeout(gate, 30); });
++      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+       return;
+     }
+     /* v15.3 (Chad: "The loading text should always appear and be present
+@@ -24336,7 +24504,9 @@ function enterWorld(place, opts = {}) {
+   packWait.then(() => {
+     warmIntroSet();
+     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
+-    whenDecoded(introSamples(), () => whenWorldReady(() => {
++    /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
++       stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
++    whenWorldReady(() => {
+       pre.intro = false;
+       /* v14.16: and again once the world is ready. The pack wait above gives
+          up at 12 s, and a chapter's LINES live in its own pack now (the bus
+@@ -24353,7 +24523,7 @@ function enterWorld(place, opts = {}) {
+         cine.film = true;          // v6.4: a skip by gesture may re-lock the mouse (skipFilmOrScene)
+         cine.name = 'intro';       // (seam 111)
+       });
+-    }, WORLD_CAP, true));
++    }, WORLD_CAP, true);
+   });
+ }
+ /* v15.3: the loading word over the black a film waits on — plain until the
+@@ -25569,7 +25739,7 @@ let lastFrame = -1e9, slowFrame = 0, slowDt = 0;
+ function tick(now = 0) {
+   requestAnimationFrame(tick);
+   if (document.hidden) { stallLog.was = false; return; }   // (v33.0: a frame after the page was away is no long frame of a film)
+-  const gap = state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;
++  const gap = pre.on && OPT.preSkip ? 240 : state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;      // (v34.0: under the curtain, while a film's shots are drawn one after another, the frame between two of them has nobody to see it: an eighth of that wait at a mid phone's speed)
+   if (gap && now - lastFrame < gap) return;
+   /* (build 149: the gap since the frame before, for motionLive) */
+   tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));
+@@ -26557,7 +26727,8 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
+                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
+                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
+-                 preroll: () => ({ n: pre.n, all: pre.all, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
++                 ahead: () => ({ asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
++                 preroll: () => ({ n: pre.n, all: pre.all, same: pre.same, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
+                  decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
+                  lightMem: () => lightMemRead(),
+                  get shadowDirty() { return shadowDirty; },
+@@ -26731,6 +26902,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                                 halfRateDrift: SLOW_EVERY_OTHER,
+                                 pixelRatio: renderer.getPixelRatio() }) };
+ tick();
++setTimeout(aheadRun, 80);      // v34.0: and the title is up
+ 
+ addEventListener('resize', () => {
+   camera.aspect = innerWidth / innerHeight;
+diff --git a/tools/assemble.py b/tools/assemble.py
+index 7d31ec7..8072d05 100644
+--- a/tools/assemble.py
++++ b/tools/assemble.py
+@@ -547,8 +547,22 @@ def by_hand(C, text, out):
+                         ' and '.join((['%d lines put in (the first: %s)' % (len(put), put[0].strip()[:100])] if put else []) + (['%d taken out (the first: %s)' % (len(gone), gone[0].strip()[:100])] if gone else [])), C['key']))
+ 
+ 
++def seams(C, text, part):
++    """A CHAPTER'S TABLE OF SEAMS WRITES ITSELF (24 Dec 2026): its a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again at every loading; a body made again needs its row made again. Before anything is written tools/twins.mjs
++    holds each file's sha1 against the one its row was made from, and makes the rows of those that differ with the chapter's own search: in the text, and in the part where the chapter is put together in its own place (commit both)"""
++    if 'THE FILES IT WAS MADE FROM' not in text: return text
++    with tempfile.TemporaryDirectory(prefix=C['key'] + '-') as d:
++        tmp = os.path.join(d, C['key'] + '.js'); open(tmp, 'w', encoding='utf-8').write(text)
++        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), C['key'], '--write', '--from', tmp, tmp] + ([part] if part else []), capture_output=True, text=True, cwd=ROOT)
++        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
++        new = open(tmp, encoding='utf-8').read()
++    if new != text: print(r.stdout.strip() + (', in the part too' if part else ' (in the text alone)'))
++    return new
++
++
+ def write(C, folder=None, skip=(), out=None, check=False, over=False):
+-    text, parts, rows = assemble(C, folder, skip)
++    text, parts, rows = assemble(C, folder, skip); mine = [p for p in parts if os.path.basename(p) == 'a_twins.js'] if out is None and not check else []
++    text = seams(C, text, mine[0] if mine else None)
+     if C.get('node', C['join'] == 'bytes') or C.get('scans'): node_check(C, text, parts)
+     say = summary(C, text, parts, rows)
+     if check: print('ok: ' + say + ' (not written)'); return
+diff --git a/tools/probes/progcensus.mjs b/tools/probes/progcensus.mjs
+new file mode 100644
+index 0000000..5e10b86
+--- /dev/null
++++ b/tools/probes/progcensus.mjs
+@@ -0,0 +1,25 @@
++/* v34.0 · progcensus.mjs · WHICH OF WHAT IS MADE UNDER THE CURTAIN IS EVER DRAWN, AND BY WHICH FILM FIRST (24 Dec 2026): every drawing program and every picture on the card, and the films and rooms that use it. Each film stepped by its own clock and really drawn.
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<dir> node tools/probes/progcensus.mjs [film ...] */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs';
++const OUT = process.env.OUT, DIST = process.env.ENC_DIST || 'dist', DT = +(process.env.DT || 0.5), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
++const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => /^e5c5\.[0-9a-f]+\.js$/.test(f)); let src = openDoor(fs.readFileSync(path.join(DIST, 'assets', asset), 'utf8')); const rec = fs.readFileSync('tools/gpu/rec.mjs', 'utf8'), FILMS = /const FILMS = `([\s\S]*?)`;/.exec(rec)[1];
++const X0 = /src\.replace\(([\s\S]{0,400}?)X00/.exec(rec); const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: +(process.env.DPR || 1), isMobile: true, hasTouch: true })).newPage(); let errs = 0;
++p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
++await p.addInitScript(() => { const G = window.__cs = { lab: 'boot', prog: new Map(), tex: new Map(), size: new Map(), cur: null, unit: 0, bound: new Map(), draws: 0 }, P = WebGL2RenderingContext.prototype, ids = new WeakMap(); let n = 1; const id = G.id = o => { if (!o) return 0; let i = ids.get(o); if (!i) { i = n++; ids.set(o, i); } return i; };
++  const pre = (nm, f) => { const o = P[nm]; if (o) P[nm] = function (...a) { f(a, this); return o.apply(this, a); }; }; const mark = (M, k) => { let s = M.get(k); if (!s) M.set(k, s = {}); s[G.lab] = (s[G.lab] || 0) + 1; };
++  pre('useProgram', a => { G.cur = id(a[0]); }); pre('activeTexture', a => { G.unit = a[0]; }); pre('bindTexture', a => { const i = id(a[1]); G.bound.set(G.unit + ':' + a[0], i); if (i) mark(G.tex, i); }); const cur = t => G.bound.get(G.unit + ':' + t) || 0;
++  pre('texStorage2D', a => { const i = cur(a[0]); if (i) G.size.set(i, [a[3], a[4], a[1], a[2]]); }); pre('texStorage3D', a => { const i = cur(a[0]); if (i) G.size.set(i, [a[3], a[4] * a[5], a[1], a[2]]); }); pre('texImage2D', a => { const i = cur(a[0]); if (i && a[1] === 0 && a.length >= 9) G.size.set(i, [a[3], a[4], 1, a[2]]); });
++  for (const nm of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) pre(nm, () => { G.draws++; if (G.cur) mark(G.prog, G.cur); }); const gx = P.getExtension; P.getExtension = function (n) { const e = gx.call(this, n); if (e && n === 'WEBGL_multi_draw' && !e.__cs) { e.__cs = 1; for (const k of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL']) { const o = e[k]; if (o) e[k] = function (...a) { G.draws++; if (G.cur) mark(G.prog, G.cur); return o.apply(this, a); }; } } return e; }; });
++/* the opening's own film object, held by a name (as the recorder does) */
++if (!src.includes('window.X00')) { const a = "const X = FILMSAPI.films.open(OP55)"; const k = src.split('FILMSAPI.films.open(').length; log('opens', k); }
++await p.route(/\/assets\/e5c5\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src })); await p.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));
++await p.goto(PAGE + '?ch=e5c5' + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
++await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__cs.lab = 'curtain'; document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 300000, polling: 50 }); log('the film begins');
++const ev = js => p.evaluate(js => window.__labEval(js), js), snap = () => p.evaluate(() => { const E = window.__enc, G = window.__cs; return (E.renderer.info.programs || []).map(q => G.id(q.program)); }); const at0 = await snap();
++await ev(`window.X00 = F1.curFilm; 1`); const WANT = process.argv.slice(2).length ? process.argv.slice(2) : ['open', 'knock', 'knockH', 'knockB', 'knockBP', 'glimpse1', 'glimpse2', 'glimpse3', 'mirror', 'mirrorHeld', 'mirrorB', 'mirrorBx', 'endA', 'endAp', 'endB', 'endC', 'endCp', 'endD', 'endDp', 'bridge', 'close'], when = {};
++for (const k of WANT) { try { const n0 = (await snap()).length; await p.evaluate(k => { window.__cs.lab = k; }, k);
++  const END = +await ev(`(() => { const Z = window.RECX; if (Z && Z.end) { try { Z.end(); } catch (e) { /* its own end */ } } const K = ${FILMS}, [X, T] = K.of(${JSON.stringify(k)}); window.RECX = X; window.RECT = 0; try { filmLightSet(null); if (typeof cabPeople === 'function') cabPeople(null); if (${JSON.stringify(k)} !== 'open' && WORLD.cabAt) WORLD.cabAt(null); } catch (e) { /* none */ } if (X.begin) X.begin(F1.api, F1.s); const C = window.X00; C.frame = () => window.RECX.frame(window.RECT); C.begin = null; F1.keysX = 1; flLast = 0; return T.end != null ? T.end : T.stop; })()`);
++  let i = 0; for (let t = 0; t < END; t += DT) { await p.evaluate(([t, i]) => new Promise(r => { window.RECT = t; window.__enc.cine.seek(43 + (i & 1) * 0.0005); requestAnimationFrame(() => requestAnimationFrame(r)); }), [t, i++]); } const n1 = (await snap()).length; when[k] = [END, i, n1 - n0]; log(k, END.toFixed(1), 's', i, 'pictures; programs made in it', n1 - n0); } catch (e) { log(k, 'FAILED', String(e).slice(0, 200)); } }
++const R = await p.evaluate(() => { const E = window.__enc, G = window.__cs, pr = E.renderer.properties, nm = new Map(); const see = root => root.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) { for (const k in m) { const t = m[k]; if (t && t.isTexture) { const w = pr.get(t).__webglTexture; if (w) nm.set(G.id(w), [k, t.name || '', m.name || m.type, (function () { let q = o, s = []; while (q && s.length < 3) { if (q.name) s.push(q.name); q = q.parent; } return s.join('<'); })()]); } } } }); see(E.scene); see(E.vmScene);
++  return { progs: (E.renderer.info.programs || []).map(q => ({ id: G.id(q.program), name: q.name, type: q.type, key: q.cacheKey, used: G.prog.get(G.id(q.program)) || {} })), tex: [...G.size].map(([i, s]) => ({ id: i, size: s, name: nm.get(i) || null, used: G.tex.get(i) || {} })), par: !!E.renderer.extensions.has('KHR_parallel_shader_compile') }; });
++fs.writeFileSync(OUT + '/census.json', JSON.stringify({ at0, when, ...R })); log('programs', R.progs.length, 'at the film', at0.length, 'pictures on the card', R.tex.length, 'parallel compile', R.par, 'errors', errs); await b.close(); process.exit(0);
+diff --git a/tools/probes/progcmp.py b/tools/probes/progcmp.py
+new file mode 100644
+index 0000000..36f359a
+--- /dev/null
++++ b/tools/probes/progcmp.py
+@@ -0,0 +1,7 @@
++# progcmp.py A.json B.json : two builds' drawing programs (progtext.mjs) held against each other by three's whole name for each, and the text each was made of (24 Dec 2026)
++import json,sys
++A=json.load(open(sys.argv[1])); B=json.load(open(sys.argv[2])); a={q[0]:q for q in A}; b={q[0]:q for q in B}
++print('A',len(A),'(%d names)'%len(a),'B',len(B),'(%d names)'%len(b),'in both',len(set(a)&set(b)),'only in A',len(set(a)-set(b)),'only in B',len(set(b)-set(a)))
++d=[k for k in set(a)&set(b) if a[k][1]!=b[k][1]]; print('THE SAME NAME, ANOTHER TEXT:',len(d)); [print('  ',a[k][2],a[k][4][-90:]) for k in d[:20]]
++for n,x,y in (('only in A',a,b),('only in B',b,a)): [print('  ',n,x[k][2],'used',x[k][3],x[k][4][-110:]) for k in list(set(x)-set(y))[:12]]
++sys.exit(1 if d else 0)
+diff --git a/tools/probes/progtext.mjs b/tools/probes/progtext.mjs
+new file mode 100644
+index 0000000..db5ad5c
+--- /dev/null
++++ b/tools/probes/progtext.mjs
+@@ -0,0 +1,11 @@
++/* v34.0 · progtext.mjs · THE SAME PROGRAMS, LETTER FOR LETTER (24 Dec 2026): every drawing program the page holds as the opening film begins, by three's whole name for it, with the text it was made of, written down; two builds are then held against each other (tools/probes/progcmp.py A.json B.json: "the same name, another text" must be 0).
++   Programs asked for ahead of time run their materials' hooks before everything has landed: a hook that writes another text under the same name would hand the picture a wrong program without a word
++   (One line is left out of the text: `#define SHADER_NAME`, the name of whichever paint asked for the program first. It changes from one run to the next and draws nothing)
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<file.json> [CH=e5c5] [PLAY=1: read once play has begun] node tools/probes/progtext.mjs */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); }); p.on('console', m => { if (m.type() === 'error' || /programs ahead/.test(m.text())) { errs++; console.log('CONSOLE', m.text().slice(0, 300)); } });
++await p.addInitScript(() => { const P = WebGL2RenderingContext.prototype, T = window.__pt = { src: new WeakMap(), of: new WeakMap() }, w = (n, f) => { const o = P[n]; P[n] = function (...a) { f(a); return o.apply(this, a); }; }; w('shaderSource', a => T.src.set(a[0], a[1])); w('attachShader', a => { let L = T.of.get(a[0]); if (!L) T.of.set(a[0], L = []); L.push(T.src.get(a[1])); }); });
++const t0 = Date.now(); await p.goto(PAGE + '?ch=' + CH + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.waitForTimeout(+(process.env.WAIT || 0)); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 }); if (process.env.PLAY) await toPlay(p, 400000);
++const r = await p.evaluate(async () => { const E = window.__enc, h = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16); const o = []; for (const q of E.renderer.info.programs) { const L = window.__pt.of.get(q.program) || []; o.push([await h(q.cacheKey), await h(L.join('\n//--\n').replace(/^#define SHADER_NAME.*$/gm, '')), q.type + '/' + q.name, q.usedTimes, q.cacheKey.slice(-160)]); } return { o, ahead: E.ahead ? E.ahead() : null, pre: E.preroll(), loads: E.loads ? E.loads().log?.length : 0 }; });
++fs.writeFileSync(process.env.OUT, JSON.stringify(r.o)); console.log('programs', r.o.length, 'ahead', JSON.stringify(r.ahead), 'preroll', JSON.stringify(r.pre), 'errors', errs, 'in', ((Date.now() - t0) / 1000).toFixed(1), 's'); await b.close(); process.exit(errs ? 1 : 0);
+diff --git a/tools/probes/skinsphere.mjs b/tools/probes/skinsphere.mjs
+new file mode 100644
+index 0000000..03bfacd
+--- /dev/null
++++ b/tools/probes/skinsphere.mjs
+@@ -0,0 +1,9 @@
++/* v34.0 · skinsphere.mjs · THE SPHERE ROUND EVERY SKINNED BODY OF A CHAPTER, THE ENGINE'S QUICK WAY AGAINST THREE'S OWN (24 Dec 2026): each body as it stands posed as the opening begins, its sphere made by the engine (main.js computeBoundingSphere) and again point by point as three
++   makes it (getVertexPosition, expandByPoint): the same four numbers to the last bit, or it fails. The sphere's middle decides in what order three draws what can be seen through
++     source tools/gpu/env.sh; ENC_DIST=<a build> [CH=e5c5] node tools/probes/skinsphere.mjs */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
++await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 });
++const r = await p.evaluate(() => { const E = window.__enc, out = []; let tq = 0, ts = 0; E.scene.updateMatrixWorld(true); E.scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) return; const was = o.boundingSphere; o.boundingSphere = null; let t = performance.now(); o.computeBoundingSphere(); tq += performance.now() - t; const Q = o.boundingSphere, S = new Q.constructor(), v = new Q.center.constructor(); t = performance.now(); S.makeEmpty(); const n = o.geometry.attributes.position.count; for (let i = 0; i < n; i++) { o.getVertexPosition(i, v); S.expandByPoint(v); } ts += performance.now() - t; o.boundingSphere = was;
++  out.push([o.name || o.type, n, Object.is(Q.center.x, S.center.x) && Object.is(Q.center.y, S.center.y) && Object.is(Q.center.z, S.center.z) && Object.is(Q.radius, S.radius), Q.radius, S.radius]); }); return { out, tq, ts }; });
++const bad = r.out.filter(q => !q[2]); console.log(CH + ':', r.out.length, 'skinned pieces,', r.out.reduce((a, q) => a + q[1], 0), 'points;', bad.length, 'DIFFERENT', JSON.stringify(bad.slice(0, 5)), '; three', r.ts.toFixed(0), 'ms, the engine', r.tq.toFixed(0), 'ms; page errors', errs); await b.close(); process.exit(bad.length || errs || !r.out.length ? 1 : 0);
+diff --git a/tools/probes/uploads.mjs b/tools/probes/uploads.mjs
+new file mode 100644
+index 0000000..0e1937c
+--- /dev/null
++++ b/tools/probes/uploads.mjs
+@@ -0,0 +1,10 @@
++/* uploads.mjs · HOW MUCH IS SENT TO THE GRAPHICS CHIP BEFORE THE FILM (24 Dec 2026): every picture and every shape a page sends from its first line to its film's first frame, counted: a change that sends things sooner must not send any of them twice.
++     source tools/gpu/env.sh; ENC_DIST=<a build> [CH=e5c5] [OPT=..] [WAIT=<ms on the title>] node tools/probes/uploads.mjs */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
++const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
++await p.addInitScript(() => { const P = WebGL2RenderingContext.prototype, U = window.__up = { pics: 0, px: 0, bufs: 0, bytes: 0, by: {} }; const w = (n, f) => { const o = P[n]; P[n] = function (...a) { try { f(a); } catch (e) { /* counted no more */ } return o.apply(this, a); }; };
++  const size = (s) => s && s.width ? [s.constructor.name, s.width * s.height] : s && s.byteLength ? ['bytes', 0] : ['none', 0]; w('texSubImage2D', a => { const s = a.length === 7 ? a[6] : a[8], [k, n] = size(s); if (!s) return; const px = n || (a.length > 7 ? a[4] * a[5] : 0); U.pics++; U.px += px; U.by[k] = (U.by[k] || 0) + px; });
++  w('bufferData', a => { const n = typeof a[1] === 'number' ? 0 : a[1] ? a[1].byteLength : 0; if (n) { U.bufs++; U.bytes += n; } }); });
++const q = ['ch=' + (process.env.CH || 'e5c5'), process.env.OPT ? 'opt=' + process.env.OPT : ''].filter(Boolean).join('&'); await p.goto(PAGE + '?' + q, { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.waitForTimeout(+(process.env.WAIT || 0)); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 }); const u = await p.evaluate(() => window.__up);
++console.log('pictures', u.pics, (u.px / 1e6).toFixed(1) + ' Mpx', JSON.stringify(Object.fromEntries(Object.entries(u.by).map(([k, v]) => [k, +(v / 1e6).toFixed(1)]))), 'shapes', u.bufs, (u.bytes / 1e6).toFixed(1) + ' MB', 'errors', errs); await b.close(); process.exit(errs ? 1 : 0);
+diff --git a/tools/probes/worldprint.mjs b/tools/probes/worldprint.mjs
+new file mode 100644
+index 0000000..73432bb
+--- /dev/null
++++ b/tools/probes/worldprint.mjs
+@@ -0,0 +1,26 @@
++/* worldprint.mjs · TWO BUILDS' WORLDS HELD AGAINST EACH OTHER, BYTE FOR BYTE (24 Dec 2026, made for the cuts of the wait before the first picture): every shape the page holds as its film (or its play) begins, each of its numbers, and every picture as it lies on the graphics chip, each written
++   down as one short print beside the name of what wears it. A change that only makes loading quicker leaves every print as it was.
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<file.json> [CH=e5c5] [PLAY=1] [LATER=1500: read so long after] node tools/probes/worldprint.mjs ; then   A=<file> B=<file> node tools/probes/worldprint.mjs   says what differs */
++import fs from 'node:fs';
++if (process.env.A) { const a = JSON.parse(fs.readFileSync(process.env.A)), b = JSON.parse(fs.readFileSync(process.env.B)); let bad = 0;
++  /* (things stand under their parents in the order their files landed: so one thing's print is looked for under its own name wherever it stands, as often as it is there) */
++  const by = (d, pic) => { const M = new Map(); for (const [k, v] of Object.entries(d)) { const n = k.replace(/ #\d+$/, ''), w = n.split(' < ')[0] + (pic ? ' ' + n.split(' ').pop() : ''); if (!M.has(w)) M.set(w, new Map()); const Q = M.get(w); Q.set(v, (Q.get(v) || 0) + 1); } return M; };
++  for (const kind of ['shapes', 'pictures', 'bodies']) { const x = by(a[kind], kind === 'pictures'), y = by(b[kind], kind === 'pictures'), out = []; for (const w of new Set([...x.keys(), ...y.keys()])) { const p = x.get(w) || new Map(), q = y.get(w) || new Map(); let only = 0, more = 0; const eg = []; for (const v of new Set([...p.keys(), ...q.keys()])) { const d = (p.get(v) || 0) - (q.get(v) || 0); if (d > 0) only += d; else more -= d; if (d) eg.push((d > 0 ? 'A ' : 'B ') + v.slice(0, 90)); } if (only || more) out.push([w, Math.max(only, more), eg.slice(0, 2).join(' | ')]); }
++    const n = out.reduce((s, q) => s + q[1], 0); bad += n; console.log(kind, Object.keys(a[kind]).length, 'and', Object.keys(b[kind]).length, '·', n, 'DIFFERENT'); for (const q of out.slice(0, 12)) console.log('   ', q[0].slice(0, 90), '·', q[1], '·', q[2]); }
++  process.exit(bad ? 1 : 0); }
++const { chromium } = await import('playwright'), { LAUNCH, PAGE, toPlay } = await import('../../testlib.mjs');
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
++await p.goto(PAGE + '?ch=' + CH + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 }); if (process.env.PLAY) await toPlay(p, 400000);
++await p.waitForTimeout(+(process.env.LATER || 0));
++const r = await p.evaluate(() => { const E = window.__enc, R = E.renderer, gl = R.getContext(), O = { shapes: {}, pictures: {}, bodies: {} };
++  const h = (u8) => { let a = 0x811C9DC5, b = 0x01000193; const n = u8.length, w = new Uint32Array(u8.buffer.slice(u8.byteOffset, u8.byteOffset + (n & ~3))); for (let i = 0; i < w.length; i++) { a = Math.imul(a ^ w[i], 0x01000193); b = Math.imul(b ^ a ^ (w[i] >>> 13), 0x9E3779B1); a = (a << 5 | a >>> 27) >>> 0; } for (let i = n & ~3; i < n; i++) a = Math.imul(a ^ u8[i], 0x01000193); return n + ':' + (a >>> 0).toString(16) + (b >>> 0).toString(16); };
++  const bytes = (a) => { const x = a.isInterleavedBufferAttribute ? a.data.array : a.array; return new Uint8Array(x.buffer, x.byteOffset, x.byteLength); }, seen = {}, name = (s) => { const k = seen[s] = (seen[s] || 0) + 1; return k > 1 ? s + ' #' + k : s; }, geo = new Map(), tex = new Map();
++  const path = (o) => { const L = []; for (let q = o; q && L.length < 4; q = q.parent) L.push(q.name || q.type); return L.join(' < '); };
++  const fb = gl.createFramebuffer(), pict = (t) => { if (tex.has(t.source)) return tex.get(t.source); let v = 'none'; const P = R.properties.get(t), W = P && P.__webglTexture, im = t.image; if (W && im && (im.width || t.__picsW)) { const w = im.width || t.__picsW, H = im.height || t.__picsH, was = gl.getParameter(gl.FRAMEBUFFER_BINDING); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, W, 0);
++      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { const u = new Uint8Array(w * H * 4); gl.readPixels(0, 0, w, H, gl.RGBA, gl.UNSIGNED_BYTE, u); while (gl.getError()) { /* read out */ } v = w + 'x' + H + ' ' + h(u); } else v = w + 'x' + H + ' unread'; gl.bindFramebuffer(gl.FRAMEBUFFER, was); } tex.set(t.source, v); return v; };
++  E.scene.traverse(o => { if (o.isBone) return; const g = o.geometry; if (g) { let v = geo.get(g); if (!v) { v = Object.keys(g.attributes).sort().map(k => k + ' ' + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : '') + ' ' + h(bytes(g.attributes[k]))).join(' ') + (g.index ? ' i ' + h(bytes(g.index)) : '') + ' g' + g.groups.length + Object.keys(g.morphAttributes).map(k => ' m' + k + g.morphAttributes[k].map(q => h(bytes(q))).join(',')).join(''); geo.set(g, v); } O.shapes[name('S ' + path(o))] = v; }
++    if (o.isSkinnedMesh) O.bodies[name('B ' + path(o))] = o.skeleton.bones.length + ' ' + h(new Uint8Array(new Float32Array(o.skeleton.boneInverses.flatMap(m => m.elements)).buffer));
++    for (const m of o.material ? [].concat(o.material) : []) for (const k in m) { const t = m[k]; if (t && t.isTexture && !t.isRenderTargetTexture && t.image) O.pictures[name('T ' + path(o) + ' ' + k)] = pict(t) + ' ' + [t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.flipY ? 1 : 0, t.premultiplyAlpha ? 1 : 0, t.generateMipmaps ? 1 : 0, t.colorSpace].join(' '); } });
++  gl.deleteFramebuffer(fb); R.resetState(); return O; });
++fs.writeFileSync(process.env.OUT, JSON.stringify(r)); console.log('shapes', Object.keys(r.shapes).length, 'pictures', Object.keys(r.pictures).length, 'bodies', Object.keys(r.bodies).length, 'errors', errs); await b.close(); process.exit(errs ? 1 : 0);
+diff --git a/tools/twins.mjs b/tools/twins.mjs
+index a08c052..3846255 100644
+--- a/tools/twins.mjs
++++ b/tools/twins.mjs
+@@ -1,14 +1,44 @@
+-/* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time.
+-     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs [e5c4]            opens the chapter (the finale unless named) with nothing drawn and says which rows of its table (its own parts/a_twins.js) are not there or not true any more; exit 3 if any
+-     ... node tools/twins.mjs [e5c4] --write                                                  writes the table again: assemble and build after it
+-   A chapter takes it up by the finale's two pieces: `const TWINS<its number> = {}` in a part a_twins.js, and mendTwins with twinFound (src/, or masters/v33.0/parts, b_world.js) in the place of its own
+-   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs'; import { home, isKey, ROOT, tag } from './chapters.mjs';
+-const HERE = path.dirname(fileURLToPath(import.meta.url)), CH = process.argv.slice(2).find(isKey) || 'e5c5', H = home(CH), PART = path.join(ROOT, H.parts || H.dir, 'a_twins.js'), TW = 'TWINS' + tag(CH), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
+-if (!fs.existsSync(PART) || !fs.readFileSync(PART, 'utf8').includes('const ' + TW + ' = {')) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, PART) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
+-const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(HERE, 'filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
+-await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 }); await p.waitForTimeout(3000);
+-const { found, table } = JSON.parse(await p.evaluate((js) => window.__labEval(js), 'JSON.stringify({ found: twinFound, table: ' + TW + ' })')); await b.close(); const names = Object.keys(found); if (!names.length) { console.log('the table holds every body: nothing is searched at a loading'); process.exit(0); }
+-console.log('searched at this loading (no row, or a file made again since):', names.map(k => k + ' (' + Object.values(found[k]).map(r => (r.length - 1) / 2).reduce((x, y) => x + y, 0) + ' points mended)').join(', ')); if (!process.argv.includes('--write')) process.exit(3);
+-for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const ' + TW + ' = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': [' + table[k][m].join(', ') + ']').join(', ') + ' }').join(',\n');
+-fs.writeFileSync(PART, t.slice(0, i) + 'const ' + TW + ' = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);
++/* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time. What it found stands in a table, in the chapter's own parts/a_twins.js.
++     node tools/twins.mjs [e5c4]                         (any chapter with such a table; the finale unless named) is it the files' that ship? A row is made from one file, whose sha1 stands in the line above the table; exit 3 if any is not, 2 where the chapter has no table
++     node tools/twins.mjs [e5c4] --write [<file> ...]    the rows that are not made again, in the part (or in every file named, the assembled chapter's text too). THE ASSEMBLING RUNS THIS BY ITSELF whenever a body's file has changed (tools/assemble.py, masters/v33.0/assemble.py): nobody has to remember it
++         --from <file>     the chapter whose search it is (else its own file under src/chapters)     --all     every row made again, whatever its file's sha1     --json     the rows as they were found
++     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs [e5c4] --page [--json]      asks a browser instead: what did the chapter have to search for at its loading? Nothing, where the table is right. (The proof that this and the game say the same.) Exit 3 if anything
++   A chapter takes it up by the finale's two pieces: a part a_twins.js with `const TWINS<its number> = {}` and the line THE FILES IT WAS MADE FROM above it, and mendTwins with twinPrint, twinsFast and twinFound (masters/v33.0/parts/b_world.js) in the place of its own; the assembling writes its rows
++   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body.
++   NO SECOND SEARCH IS WRITTEN HERE (24 Dec 2026; it wanted a build and a browser until then, and from build 199 to 207 three bodies were made again and one was new, and every phone searched them without a word): a file is read by three's own loader, as the game reads it, and the
++   functions run over it are the chapter's and the engine's own, taken from their sources by their text. (And --write had joined a row's box into the row itself, a table the game would have read as no box and points to mend that were never there; none ever shipped) */
++import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { home, isKey, ROOT, tag } from './chapters.mjs';
++const A = process.argv.slice(2), has = (f) => A.includes(f), after = (f) => has(f) ? A[A.indexOf(f) + 1] : null, CH = A.find((a, i) => isKey(a) && A[i - 1] !== '--from') || 'e5c5', H = home(CH), PART = path.join(ROOT, H.parts || H.dir, 'a_twins.js'), TW = 'TWINS' + tag(CH);
++const from = after('--from') || path.join(ROOT, H.out), files = A.filter((a, i) => !a.startsWith('--') && !isKey(a) && A[i - 1] !== '--from'), HEAD = 'const ' + TW + ' = {', LINE = /(THE FILES IT WAS MADE FROM[^:\n]*: )([^\n]*?)( \*\/)/;
++const tableOf = (t) => { const i = t.indexOf(HEAD), j = t.indexOf('\n    };', i); if (i < 0 || j < 0) throw new Error('no table of twins in it'); return { i, j: j + 7, table: new Function(t.slice(i, j + 7) + '\nreturn ' + TW + ';')() }; };
++const glb = (k) => path.join(ROOT, 'assets', k + '.glb'), sha = (k) => createHash('sha1').update(fs.readFileSync(glb(k))).digest('hex').slice(0, 12), bones = (k) => { const f = fs.openSync(glb(k), 'r'), h = Buffer.alloc(20); fs.readSync(f, h, 0, 20, 0); const b = Buffer.alloc(h.readUInt32LE(12)); fs.readSync(f, b, 0, b.length, 20); fs.closeSync(f); return b.includes('"skins":['); };
++const say = (T) => Object.keys(T).sort().map(k => '      ' + k + ': { ' + Object.keys(T[k]).map(Number).sort((x, y) => x - y).map(m => m + ': ' + JSON.stringify(T[k][m]).replace(/,/g, ', ')).join(', ') + ' }').join(',\n');
++
++if (has('--page')) {
++  const { chromium } = await import('playwright'), { PAGE, LAUNCH } = await import('../testlib.mjs'), { openDoor } = await import('./lab/door.mjs'), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
++  const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(ROOT, 'tools/filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
++  await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000 });
++  const found = JSON.parse(await p.evaluate(() => window.__labEval('JSON.stringify(twinFound)'))); await b.close(); if (has('--json')) console.log(JSON.stringify(found)); const n = Object.keys(found); if (!n.length) { console.log(CH + ': the table holds every body: nothing is searched at a loading'); process.exit(0); }
++  console.log(CH + ': searched at this loading (no row, or a file made again since):', n.join(', ')); process.exit(3);
++}
++
++const chapter = fs.readFileSync(from, 'utf8'), where = files.length ? files : [PART], first = fs.existsSync(where[0]) ? fs.readFileSync(where[0], 'utf8') : ''; if (!first.includes(HEAD)) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, where[0]) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
++const { table } = tableOf(first), line = LINE.exec(first); if (!line) { console.log('the line of the files is gone from', where[0]); process.exit(2); }
++const of = Object.fromEntries(line[2].split(', ').filter(Boolean).map(x => x.split(' '))), list = ((/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(chapter) || [])[1] || '').match(/'[a-z0-9_]+'/g) || [], every = [...new Set([...Object.keys(table), ...list.map(x => x.slice(1, -1)).filter(k => fs.existsSync(glb(k)) && bones(k))])].filter(k => fs.existsSync(glb(k)));
++const old = every.filter(k => has('--all') || !table[k] || of[k] !== sha(k)); if (!old.length) { console.log(`${CH}: the table of seams is its bodies' own: ${every.length} bodies`); process.exit(0); }
++if (!has('--write') && !has('--json')) { console.log(CH + ': made again since the table was, or new to it:', old.join(', '), `· node tools/twins.mjs ${CH} --write (the assembling does it by itself)`); process.exit(3); }
++
++/* the functions, by their text */
++const { parse } = await import('acorn'), THREE = await import('three'), { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'), { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
++const taken = (src, names) => { const out = {}, go = (n) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(go); if (n.type === 'FunctionDeclaration' && n.id && names.includes(n.id.name)) out[n.id.name] = src.slice(n.start, n.end); if (n.type === 'VariableDeclarator' && n.id.name && names.includes(n.id.name) && n.init) out[n.id.name] = 'const ' + src.slice(n.start, n.end) + ';'; for (const k in n) if (k !== 'type' && n[k] && typeof n[k] === 'object') go(n[k]); };
++  go(parse(src, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true })); for (const n of names) if (!out[n]) throw new Error('no ' + n + ' to be found: this tool runs the game\'s own search and nothing else'); return names.map(n => out[n]).join('\n'); };
++const search = new Function('THREE', 'FASTTWINS', TW, `const twinMends = {}, twinFound = {}; let twinLog = null;\n${taken(chapter, ['twinPrint', 'mendTwins', 'twinsFast'])}\nreturn { mendTwins, twinFound };`)(THREE, true, {});
++const unify = new Function('THREE', 'OPT', `${taken(fs.readFileSync(path.join(ROOT, 'src/main.js'), 'utf8'), ['_ibmSame', 'unifySkeletons'])}\nreturn unifySkeletons;`)(THREE, { skelMerge: true });
++globalThis.self = globalThis; if (!globalThis.ProgressEvent) globalThis.ProgressEvent = class {}; await MeshoptDecoder.ready;
++/* (the file as three reads it, but for its pictures, which no search looks at) */
++const land = (k) => { const b = fs.readFileSync(glb(k)), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), dv = new DataView(ab); let at = 12, json, bin; while (at < ab.byteLength) { const n = dv.getUint32(at, true), t = dv.getUint32(at + 4, true); if (t === 0x4E4F534A) json = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, at + 8, n))); else bin = ab.slice(at + 8, at + 8 + n); at += 8 + n; }
++  delete json.images; delete json.textures; json.materials = (json.materials || []).map(m => ({ name: m.name })); const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); l.register(p => ({ name: 'ENC_file', _markDefs() { p.extensions.KHR_binary_glTF = { body: bin }; } })); return new Promise((res, rej) => l.parse(json, '', res, rej)); };
++for (const k of old) { const g = await land(k); unify(g.scene); search.mendTwins(k, g.scene); if (!search.twinFound[k]) throw new Error(k + ': the search found no skin in it'); }
++if (has('--json')) console.log(JSON.stringify(search.twinFound)); if (!has('--write')) process.exit(3);
++for (const f of where) { const t = fs.readFileSync(f, 'utf8'), { i, j, table: T } = tableOf(t); for (const k of old) T[k] = search.twinFound[k]; const made = Object.keys(T).sort().filter(k => fs.existsSync(glb(k))).map(k => k + ' ' + sha(k)).join(', '), u = t.slice(0, i) + HEAD + '\n' + say(T) + '\n    };' + t.slice(j), w = u.replace(LINE, (_, a, b, c) => a + made + c); fs.writeFileSync(f + '.new', w); fs.renameSync(f + '.new', f); }
++console.log(CH + ': the table of seams written again for', old.map(k => { const r = Object.values(search.twinFound[k]), n = r.reduce((x, y) => x + (y.length - 2) / 2, 0); return `${k} (${r.length} skin${r.length > 1 ? 's' : ''}, ${n} point${n === 1 ? '' : 's'} to mend)`; }).join(', '));

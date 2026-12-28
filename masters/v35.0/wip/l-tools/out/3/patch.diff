@@ -1,0 +1,973 @@
+diff --git b/docs/V35.0-TOOLS.md b/docs/V35.0-TOOLS.md
+new file mode 100644
+index 0000000..cb255eb
+--- /dev/null
++++ b/docs/V35.0-TOOLS.md
+@@ -0,0 +1,27 @@
++# Every tool that made the finale good, told the chapter
++
++24 Dec 2026, L-TOOLS (moves M10 and M11 of docs/V35.0-STANDARD.md). Until tonight each of these knew one chapter by name. Now each takes a key (`e5c4`, `ch3`) and reads what is that chapter's own from ONE FILE OF ITS OWN; without a key it does for the finale what it always did, and each was proved to give the finale the very same answer (the last column).
++What a chapter has not told yet, a tool says by name and stops: nothing is skipped in silence. Where a chapter's things lie is asked of `tools/chapters.mjs` (JavaScript) or `tools/assemble.py`'s `configs()` (Python), never written into a tool again.
++
++| to do | the command | what the chapter tells first | proof on the finale |
++|---|---|---|---|
++| put a chapter together from its parts | `python3 -I tools/assemble.py --chapter e5c4` (`--check`: put together and tested, nothing written; `--same`: is every chapter still what its parts make; `--touched`: the chapters whose folders the paths told to it lie in, put together) | its `chapter.json` (all twenty-five have one: masters/v25.0 to v33.0, masters/up/<key>) | all nine generated chapters to the byte |
++| cut a hand-written chapter into parts | `python3 -I tools/chapterparts.py split ch3` (how its parts are then changed: masters/up/README.md) | nothing: its cuts are named already in masters/up/<key>/chapter.json | all sixteen, joined again to the byte |
++| the motion check | `CH=e5c4 QUICK=1 PAGES=8 ENC_DIST=<build> node tools/filmcheck/filmcheck.mjs` (`FRAME=phone`, `STANCE=1`, `--rebase`) | `tools/filmcheck/films/<key>.js` (every word of one: README there); its lists are written in `tools/filmcheck/<key>/` | 26 films, 0 differ |
++| may this build go live | `python3 -I tools/filmcheck/gate.py <build> --ref=<its commit>`; asked by itself at every deploy, its runs made by all.sh and GitHub's build.sh | nothing: the finale and every chapter whose file is new, on both frames. No table yet: `Unstepped: e3c4 (why)` in the commit | build 206, both ways |
++| is the check awake | `QUICK=1 AT=8 ENC_DIST=<build> node tools/filmcheck/plant.mjs e5c4` | the same table | every planted fault found |
++| the acting notes | `node masters/v34.0/faces/notes/notecheck.mjs e5c4` | `notes/<key>.txt`, `<key>-between.txt`; its lines are the registry's | the same words |
++| words and lips of its lines | `python3 tools/face/voice/speak.py @e5c4`, then `rows.py <out.json> @e5c4` (gzip it into `masters/v34.0/faces/data/<key>-rows.json.gz`) | nothing | took a key already |
++| the face file whole | `sh masters/v34.0/faces/chapter.sh e5c4 [folder]` (`MARKS=1` the first time and whenever a head is made again) | `masters/v34.0/faces/chapters/<key>.json`: each person's line letters, head, landmarks; `data/<key>-*.gz`. Beds, acts and held lips may come later: it says which are not there | `assets/faces-e5c5.json` to the last letter |
++| the faces on their lines | `node tools/face/lates.mjs e5c4`; the films' times: `ENC_DIST=<build> node tools/face/lates/times.mjs e5c4` | `tools/face/lates/<key>.mjs` (its heads, its poses, which films) and the motion check's table | the same words; the same times |
++| lighter lists of far things | `node tools/cutlists.mjs e5c4` | `<its masters folder>/props/cuts.json` | the same file to the byte |
++| identical things found once, not at every start | `ENC_DIST=<build> node tools/twins.mjs e5c4 [--write]` | a part `a_twins.js` and the finale's `mendTwins` (or src/'s) in its world | the same answer |
++| its places' light | `sh tools/light/walls.sh e5c4 <folder>`, `people.sh e5c4 <folder> <python with bpy>`; its bodies' shade `shade.sh e5c4 <folder>` | `<its masters folder>/light/light.json` (boxes, lamps' script, files, eyes, bodies; masters/v33.0/light/light.json is the pattern) | the same commands word for word, 124 of them |
++| have its films filmed | a line of its own in the commit that bumps the build: `Films: e5c4` (`Films: e5c4, e5c5`; `Films: none`) | `tools/gpu/films.<key>.txt` (all twenty-four are there: whole films by the engine's names), `pairs.<key>.txt` for chosen moments, four a film where there is none | nobody named: the finale as before |
++
++THE LETTERS OF THE LINES (chapters/<key>.json's `lines`): e5c4 `ry` Ryan, `js` Jason, `ly` Lily, `ds` Desmond, `bn` Benny, `rs` Rose, `ml` Mei Ling. e5c3 `ds` Desmond, `pm` Pim, `ly` Lily. e5c2 `dr` Darren, `am` the maker. e5c1 `mk` Marcus, `gr` Grace. `zv` is Zavier's voice in all of episode 5, `ph` Grandmaster Pho's.
++Two letters are one person inside one chapter (e4c2's `cu`, two customers, is the one exception in episodes 3 to 5).
++
++THE FILMS OF AN OLDER CHAPTER come home beside the finale's (tools/conveyor.py: films-<build>/<key>-<film>-<phone|desk>.mp4) with pairs against WHAT WAS LIVE BEFORE THE CAMPAIGN (/workspace/base/<key>, H-BASE), named <key>-<screen>-pairNN.jpg, their key apart: a judge is shown the pairs alone.
++
++STILL THE FINALE'S OWN, by hand: `masters/v34.0/faces/act/act3.py` (each person's measure of movement stands in it: HEAR, LIFT, OPEN, BEATS, SLOW, CHEST, by name) and `act/listen.py` (who hears whom); a chapter's first performances are chosen with a row there for each of its people.
+diff --git b/masters/v33.0/light/light.json b/masters/v33.0/light/light.json
+new file mode 100644
+index 0000000..9414a1c
+--- /dev/null
++++ b/masters/v33.0/light/light.json
+@@ -0,0 +1,98 @@
++{
++ "about": "the finale's light, for tools/light/*.sh: which places are traced, by whose lamps, into which files; every number as it stood in the three scripts it came from (v35.0)",
++ "boxes": {
++  "r914": [1.0, -0.05, -27.86, 8.05, 2.7, -23.55],
++  "r916": [1.0, -0.05, -32.06, 8.05, 2.7, -27.75],
++  "c9": [-1.1, -0.05, -33.15, 1.12, 2.75, 5.0],
++  "c12": [-1.12, -0.05, -113.15, 1.1, 2.75, -75.0],
++  "lobby": [-6.2, -0.05, 69.9, 6.2, 3.75, 83.4],
++  "r1203": [-8.05, -0.05, -86.86, -1.0, 2.7, -82.55],
++  "lift9": [-1.3, -0.05, 1.0, 1.3, 2.75, 5.2],
++  "front": [-16, -1.2, 79.0, 16, 6.0, 116.0]
++ },
++ "walls": {
++  "lamps": "masters/v33.0/light/places.py",
++  "file": "w55lt",
++  "grain": "1.4",
++  "coarse": "1.7",
++  "places": [
++   "r914",
++   "r916",
++   "c9",
++   "c12",
++   "lobby"
++  ]
++ },
++ "people": {
++  "lamps": "masters/v34.0/light/people.py",
++  "file": "w55ltp",
++  "places": {
++   "lift9": [
++    "0.6",
++    "1"
++   ],
++   "r1203": [
++    "1.0",
++    "1.6"
++   ],
++   "front": [
++    "0.7",
++    "1"
++   ]
++  }
++ },
++ "around": {
++  "file": "w55env",
++  "eyes": {
++   "r914": "3.6,1.35,-25.4",
++   "r916": "3.6,1.35,-30.0",
++   "c9": "0,1.42,-25.4",
++   "c12": "0,1.42,-84.0",
++   "lobby": "0.5,1.5,76.5",
++   "lobbyd": "0.5,1.5,76.5",
++   "lift9": "0,1.45,4.1",
++   "r1203": "-3.9,1.35,-84.5"
++  }
++ },
++ "shade": {
++  "file": "p55sky",
++  "bodies": [
++   [
++    "p55cheryl",
++    "p55cheryl",
++    "Idle_3:1.0",
++    "Casual_Walk:1.0 Casual_Walk:1.52 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
++   ],
++   [
++    "p55cherylh",
++    "p55cheryl",
++    "Idle_3:1.0",
++    "Casual_Walk:1.0 Casual_Walk:1.52 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
++   ],
++   [
++    "p55zav",
++    "p55zav",
++    "Idle_3:1.0",
++    "Walk_Even:1.0 Walk_Even:1.52 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
++   ],
++   [
++    "p55zavh",
++    "p55zav",
++    "Idle_3:1.0",
++    "Walk_Even:1.0 Walk_Even:1.52 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"
++   ],
++   [
++    "p55clerk",
++    "p55clerk",
++    "Idle_3:1.0",
++    "offer:3.5 offer:1.5 sway:3.0 sway:6.5 seiza:3.0"
++   ],
++   [
++    "p55drv",
++    "p55drv",
++    "Chair_Sit_Idle_M:1.0",
++    "Sitting_Answering_Questions:3.0 Sitting_Answering_Questions:6.0 Chair_Sit_Idle_M:6.0"
++   ]
++  ]
++ }
++}
+diff --git a/masters/v33.0/light/make.sh b/masters/v33.0/light/make.sh
+index 3df4a55..f9c0c5a 100644
+--- a/masters/v33.0/light/make.sh
++++ b/masters/v33.0/light/make.sh
+@@ -1,6 +1,3 @@
+ #!/bin/sh
+-# make.sh (v33.0) · the hotel's light, from its exported places to the game's files: sh make.sh <work dir with *.bin> <paths a point> [places]
+-# (24 Dec 2026, build 176: the two corridors and the lobby too, each in its own white: b_world.js RLW; rooms 1203 and 1205 are traced by places.py as well and are better without)
+-# (23 Dec 2026: the two bedrooms of the ninth floor alone are lit by it: b_world.js RLP says why; the grain is taken out and the grid made 1.7 times coarser by smooth.mjs before it is packed)
+-set -e; H=$(cd "$(dirname "$0")" && pwd); W=$1; N=${2:-3000}; P=${3:-"r914 r916 c9 c12 lobby"}; g++ -O3 -march=native -fopenmp "$H/bake.cpp" -o "$W/bake"; python3 -I "$H/places.py" "$W"
+-for p in $P; do (cd "$W" && ./bake $p.bin $p.txt $p.out $N 4 2>&1 | tail -1); n=$(grep '^group' "$W/$p.txt" | cut -d' ' -f2 | paste -sd,); b=$(grep '^grid' "$W/$p.txt" | cut -d' ' -f2-7 | tr ' ' ','); node "$H/smooth.mjs" "$W/$p.out" "$W/$p.sm" 1.4 1.7; node "$H/pack.mjs" "$W/$p.sm" "$n" "$b" "$H/../../../assets/w55lt$p.glb"; done
++# make.sh (v33.0) <work dir with *.bin> <paths a point> [places] · the hotel's light, from its exported places to the game's files. tools/light/walls.sh does it for every chapter now and says how (v35.0); this is the finale's word for it, light.json its table
++exec sh "$(dirname "$0")/../../../tools/light/walls.sh" e5c5 "$@"
+diff --git b/masters/v34.0/faces/chapter.sh b/masters/v34.0/faces/chapter.sh
+new file mode 100644
+index 0000000..6a90e70
+--- /dev/null
++++ b/masters/v34.0/faces/chapter.sh
+@@ -0,0 +1,37 @@
++#!/bin/sh
++# chapter.sh <key> [<work folder>] · A CHAPTER'S FACE FILE, assets/faces-<key>.json, WHOLE, FROM WHAT THE PROJECT KEEPS, AND HELD AGAINST THE ONE THE GAME SHIPS (24 Dec 2026; for the finale alone, as e5c5.sh, until v35.0).
++# WHY IT IS HERE: the file passes through three hands, one after another, and no page said in which order. Made as the README had it (pack.mjs on data/e5c5-rows.json.gz) it comes out with the lips Chad refused (R187: "And the lips
++# dont match and sync the voices": the rows kept are the voice network's, whose words' times the next step needs) and with nobody's performance in it (R196 to R200); and nothing would have said so.
++# WHAT A CHAPTER GIVES, all by its key: chapters/<key>.json (whose faces: the letters their lines begin with, their near body, its landmarks), notes/<key>.txt (and <key>-between.txt), and in data/: <key>-rows.json.gz (needed), <key>-lipmarks.json (needed;
++# MARKS=1 makes it), <key>-beds.json.gz, <key>-acts.json.gz and <key>-rows-held.json.gz (each said aloud where it is not there yet: a chapter's first file has no performance in it, and says so)
++#   1 the lips, from the words    tools/face/voice/lips.py    data/<key>-rows.json.gz (every sound's own moment); how far each head's movements part its lips: data/<key>-lipmarks.json (MARKS=1: measured again off the shipped heads, needed when a
++#                                                             head is made again; it wants their landmarks, chapters/<key>.json says where; the new measures are left in the work folder, to be kept in data/)
++#   2 the file                    engine/pack.mjs             notes/<key>.txt, those lips, a real person's brows under each line (data/<key>-beds.json.gz), the listeners' faces (data/life-rows.json.gz)
++#   3 the performances            act/pack3.mjs               data/<key>-acts.json.gz (one filmed person's unbroken stretch a line, said and heard, with the body of that moment) and data/<key>-rows-held.json.gz (the lips held shut where they
++#                                                             are): both act/act3.py's, which wants the recordings themselves (act/README-body.txt). Numbers only, from BEAT (Liu and others 2022, Apache-2.0), credited in the game
++# A LINE SAID AGAIN: tools/face/voice/speak.py and rows.py (both take @<key>, a chapter's every line) for its words' times, into data/<key>-rows.json.gz; its performance chosen again (act/); both kept in data/; then this.
++#   sh masters/v34.0/faces/chapter.sh e5c5               made in a folder of its own, and whether it is the game's to the last letter is said (a minute; nothing of the game is touched)
++#   sh masters/v34.0/faces/chapter.sh e5c5 <folder>      the same with everything left there: <folder>/faces-e5c5.json goes into the game by a copy beside it and mv (a build's snapshots are hard links)
++set -e; F=$(cd "$(dirname "$0")" && pwd); R=$(cd "$F/../../.." && pwd); P=${PY:-/home/user/mpenv/bin/python}; K=${1:?whose faces: a chapter, e5c5}; C=$F/chapters/$K.json; [ -f "$C" ] || { echo "$K tells nobody's face yet: write masters/v34.0/faces/chapters/$K.json (e5c5.json is the pattern)"; exit 2; }
++if [ -n "$2" ]; then mkdir -p "$2"; W=$(cd "$2" && pwd); else W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; fi; has() { [ -f "$F/data/$K-$1.json.gz" ]; }
++has rows || { echo "$K has no lines yet: data/$K-rows.json.gz (tools/face/voice/speak.py @$K, then rows.py <out> @$K, gzipped)"; exit 2; }
++for q in rows beds acts rows-held; do if has $q; then gzip -dc "$F/data/$K-$q.json.gz" > "$W/$q.json"; else rm -f "$W/$q.json"; echo "no data/$K-$q.json.gz yet"; fi; done; gzip -dc "$F/data/life-rows.json.gz" > "$W/life.json"; mkdir -p "$W/marks" "$W/lipmarks"; L=$F/data/$K-lipmarks.json
++if [ -n "$MARKS" ]; then "$P" -c 'import json, sys
++for w, h in json.load(open(sys.argv[1]))["heads"].items(): print(w, h["glb"], h["marks"], h["mouth"])' "$C" > "$W/heads.txt"; while read -r w g l m; do node "$F/measure/marks.mjs" "$R/assets/$g.glb" "$R/$l" "$m" "$W/marks/$w.json" < /dev/null; done < "$W/heads.txt"
++  "$P" - "$W" "$C" "$K" <<'PY'
++import json, sys
++W = sys.argv[1]; o = {}
++for w in json.load(open(sys.argv[2]))['heads']: d = json.load(open(f'{W}/marks/{w}.json')); o[w] = {n: [d['move'][i][13][1], d['move'][i][14][1]] for i, n in enumerate(d['names'])}
++open(f'{W}/{sys.argv[3]}-lipmarks.json', 'w').write('{\n' + ',\n'.join(json.dumps(w) + ': ' + json.dumps(o[w], separators=(',', ':')) for w in o) + '\n}\n')
++PY
++  L=$W/$K-lipmarks.json; cmp -s "$L" "$F/data/$K-lipmarks.json" && echo "the heads part their lips as they did" || echo "the heads part their lips otherwise than data/$K-lipmarks.json says: keep $L in its place"; fi
++[ -f "$L" ] || { echo "$K's heads were never measured: MARKS=1 sh masters/v34.0/faces/chapter.sh $K <folder>, and keep its $K-lipmarks.json in data/"; exit 2; }
++"$P" - "$L" "$W/lipmarks" "$C" <<'PY'
++import json, sys                      # (lips.py reads two marks of a head's 478: the ones inside the upper and the lower lip, up and down; and who.json: whose head a line is said by, by its first two letters)
++for w, m in json.load(open(sys.argv[1])).items(): json.dump({'names': list(m), 'move': [[[0, 0, 0]] * 13 + [[0, a, 0], [0, b, 0]] for a, b in m.values()]}, open(f'{sys.argv[2]}/{w}.json', 'w'))
++json.dump({h['lines']: w for w, h in json.load(open(sys.argv[3]))['heads'].items()}, open(f'{sys.argv[2]}/who.json', 'w'))
++PY
++LIPMARKS=$W/lipmarks "$P" "$R/tools/face/voice/lips.py" "$W/rows.json" "$W/lips.json"; B=; [ -f "$W/beds.json" ] && B=$W/beds.json
++BEDS=$B LIFEROWS=$W/life.json node "$F/engine/pack.mjs" "$F/notes/$K.txt" "$W/lips.json" "$W/base.json"
++if [ -f "$W/acts.json" ]; then [ -f "$W/rows-held.json" ] || echo '{}' > "$W/rows-held.json"; node "$F/act/pack3.mjs" "$W/acts.json" "$W/rows-held.json" "$W/base.json" "$W/faces-$K.json"; else cp "$W/base.json" "$W/faces-$K.json"; echo "NOBODY'S PERFORMANCE IS IN IT YET (act/README.md)"; fi
++if [ ! -f "$R/assets/faces-$K.json" ]; then echo "the game has no assets/faces-$K.json yet: $(wc -c < "$W/faces-$K.json") bytes made"; elif cmp -s "$W/faces-$K.json" "$R/assets/faces-$K.json"; then echo "THE SAME as assets/faces-$K.json, to the last letter"; else echo "NOT the game's: $(wc -c < "$W/faces-$K.json") bytes made, $(wc -c < "$R/assets/faces-$K.json") in the game"; exit 1; fi
+diff --git b/masters/v34.0/faces/chapters/e5c5.json b/masters/v34.0/faces/chapters/e5c5.json
+new file mode 100644
+index 0000000..bab533a
+--- /dev/null
++++ b/masters/v34.0/faces/chapters/e5c5.json
+@@ -0,0 +1,23 @@
++{
++ "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their near body's file (the head the marks are measured on), its landmarks (tools/face/lm.py's), and how far the mouth's own mark stands from the lip line there",
++ "heads": {
++  "cheryl": {
++   "lines": "ch",
++   "glb": "p55cherylh",
++   "marks": "masters/v33.0/src/people/face-cheryl/lm3d.npy",
++   "mouth": "0.81"
++  },
++  "zavier": {
++   "lines": "zv",
++   "glb": "p55zavh",
++   "marks": "masters/v33.0/src/people/face-zavier/lm3d-tall.npy",
++   "mouth": "0.87"
++  },
++  "clerk": {
++   "lines": "ck",
++   "glb": "p55clerk",
++   "marks": "masters/v34.0/faces/rig/eyes/clerk-lm.npy",
++   "mouth": "0.86"
++  }
++ }
++}
+diff --git a/masters/v34.0/faces/e5c5.sh b/masters/v34.0/faces/e5c5.sh
+index e8bc755..91165c1 100644
+--- a/masters/v34.0/faces/e5c5.sh
++++ b/masters/v34.0/faces/e5c5.sh
+@@ -1,31 +1,3 @@
+ #!/bin/sh
+-# e5c5.sh [<work folder>] · THE FINALE'S FACE FILE, assets/faces-e5c5.json, WHOLE, FROM WHAT THE PROJECT KEEPS, AND HELD AGAINST THE ONE THE GAME SHIPS (24 Dec 2026).
+-# WHY IT IS HERE: the file passes through three hands, one after another, and no page said in which order. Made as the README had it (pack.mjs on data/e5c5-rows.json.gz) it comes out with the lips Chad refused (R187: "And the lips
+-# dont match and sync the voices": the rows kept are the voice network's, whose words' times the next step needs) and with nobody's performance in it (R196 to R200); and nothing would have said so.
+-#   1 the lips, from the words    tools/face/voice/lips.py    data/e5c5-rows.json.gz (every sound's own moment); how far each head's movements part its lips: data/e5c5-lipmarks.json (MARKS=1: measured again off the shipped heads, needed when a
+-#                                                             head is made again; it wants their landmarks, masters/v33.0/src/people/face-*; the new measures are left in the work folder, to be kept in data/)
+-#   2 the file                    engine/pack.mjs             notes/e5c5.txt, those lips, a real person's brows under each line (data/e5c5-beds.json.gz), the listeners' faces (data/life-rows.json.gz)
+-#   3 the performances            act/pack3.mjs               data/e5c5-acts.json.gz (one filmed person's unbroken stretch a line, said and heard, with the body of that moment) and data/e5c5-rows-held.json.gz (the lips held shut where they
+-#                                                             are): both act/act3.py's, which wants the recordings themselves (act/README-body.txt). Numbers only, from BEAT (Liu and others 2022, Apache-2.0), credited in the game
+-# A LINE SAID AGAIN: tools/face/voice/speak.py and rows.py for its words' times, into data/e5c5-rows.json.gz; its performance chosen again (act/); both kept in data/; then this.
+-#   sh masters/v34.0/faces/e5c5.sh               made in a folder of its own, and whether it is the game's to the last letter is said (a minute; nothing of the game is touched)
+-#   sh masters/v34.0/faces/e5c5.sh <folder>      the same with everything left there: <folder>/faces-e5c5.json goes into the game by a copy beside it and mv (a build's snapshots are hard links)
+-set -e; F=$(cd "$(dirname "$0")" && pwd); R=$(cd "$F/../../.." && pwd); P=${PY:-/home/user/mpenv/bin/python}
+-if [ -n "$1" ]; then mkdir -p "$1"; W=$(cd "$1" && pwd); else W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; fi
+-for q in rows beds acts rows-held; do gzip -dc "$F/data/e5c5-$q.json.gz" > "$W/$q.json"; done; gzip -dc "$F/data/life-rows.json.gz" > "$W/life.json"; mkdir -p "$W/marks" "$W/lipmarks"; L=$F/data/e5c5-lipmarks.json
+-if [ -n "$MARKS" ]; then S=$R/masters/v33.0/src/people; for q in "cheryl p55cherylh lm3d.npy 0.81" "zavier p55zavh lm3d-tall.npy 0.87" "clerk p55clerk - 0.86"; do set -- $q; if [ $3 = - ]; then l=$F/rig/eyes/$1-lm.npy; else l=$S/face-$1/$3; fi; node "$F/measure/marks.mjs" "$R/assets/$2.glb" "$l" $4 "$W/marks/$1.json"; done
+-  "$P" - "$W" <<'PY'
+-import json, sys
+-W = sys.argv[1]; o = {}
+-for w in ('cheryl', 'zavier', 'clerk'): d = json.load(open(f'{W}/marks/{w}.json')); o[w] = {n: [d['move'][i][13][1], d['move'][i][14][1]] for i, n in enumerate(d['names'])}
+-open(W + '/e5c5-lipmarks.json', 'w').write('{\n' + ',\n'.join(json.dumps(w) + ': ' + json.dumps(o[w], separators=(',', ':')) for w in o) + '\n}\n')
+-PY
+-  L=$W/e5c5-lipmarks.json; cmp -s "$L" "$F/data/e5c5-lipmarks.json" && echo "the heads part their lips as they did" || echo "the heads part their lips otherwise than data/e5c5-lipmarks.json says: keep $L in its place"; fi
+-"$P" - "$L" "$W/lipmarks" <<'PY'
+-import json, sys                      # (lips.py reads two marks of a head's 478: the ones inside the upper and the lower lip, up and down)
+-for w, m in json.load(open(sys.argv[1])).items(): json.dump({'names': list(m), 'move': [[[0, 0, 0]] * 13 + [[0, a, 0], [0, b, 0]] for a, b in m.values()]}, open(f'{sys.argv[2]}/{w}.json', 'w'))
+-PY
+-LIPMARKS=$W/lipmarks "$P" "$R/tools/face/voice/lips.py" "$W/rows.json" "$W/lips.json"
+-BEDS=$W/beds.json LIFEROWS=$W/life.json node "$F/engine/pack.mjs" "$F/notes/e5c5.txt" "$W/lips.json" "$W/base.json"
+-node "$F/act/pack3.mjs" "$W/acts.json" "$W/rows-held.json" "$W/base.json" "$W/faces-e5c5.json"
+-if cmp -s "$W/faces-e5c5.json" "$R/assets/faces-e5c5.json"; then echo "THE SAME as assets/faces-e5c5.json, to the last letter"; else echo "NOT the game's: $(wc -c < "$W/faces-e5c5.json") bytes made, $(wc -c < "$R/assets/faces-e5c5.json") in the game"; exit 1; fi
++# e5c5.sh [<work folder>] · the finale's face file: chapter.sh (beside this) does it for every chapter now, and says how (v35.0). Kept because half a dozen pages name it
++exec sh "$(dirname "$0")/chapter.sh" e5c5 "$@"
+diff --git a/masters/v34.0/faces/notes/notecheck.mjs b/masters/v34.0/faces/notes/notecheck.mjs
+index 2f7160b..cf67a4a 100644
+--- a/masters/v34.0/faces/notes/notecheck.mjs
++++ b/masters/v34.0/faces/notes/notecheck.mjs
+@@ -1,11 +1,12 @@
+-/* notecheck.mjs [<notes.txt> <lines.json>] · IS EVERY ACTING NOTE READABLE AND ABOUT ITS OWN LINE? node masters/v34.0/faces/notes/notecheck.mjs (the finale's by default). Its words are read by the ENGINE'S OWN READER (../engine/score.mjs),
++/* notecheck.mjs [<chapter> | <notes.txt> <lines.json>] · IS EVERY ACTING NOTE READABLE AND ABOUT ITS OWN LINE? node masters/v34.0/faces/notes/notecheck.mjs (the finale's by default); ... notecheck.mjs e5c4 (its notes e5c4.txt here, its lines the registry's, src/voicelines.js). Its words are read by the ENGINE'S OWN READER (../engine/score.mjs),
+    never by a list kept here: the list in notecheck.py knew sixteen feelings and sixteen acts, the reader learnt some thirty more for R180, and it called 390 good words wrong for a day. Beside that: a word a note leans on stands in its line, as many times
+    as the note says; no line without its note, no note without its line; and the moments between the lines hang on a line that exists. */
+-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { notes, between } from '../engine/score.mjs';
+-const H = path.dirname(fileURLToPath(import.meta.url)), [NF = H + '/e5c5.txt', LF = H + '/../../../v33.0/script/lines.json'] = process.argv.slice(2), T = Object.fromEntries(JSON.parse(fs.readFileSync(LF, 'utf8')).lines.map(r => [r.key, r.text])), bad = [], say = (...a) => bad.push(a.join(' '));
++import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { notes, between } from '../engine/score.mjs'; import vm from 'node:vm';
++const H = path.dirname(fileURLToPath(import.meta.url)), A = process.argv.slice(2), KEY = /^(ch|e\d+c)\d+$/.test(A[0] || '') ? A[0] : '', said = () => { const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(H + '/../../../../src/voicelines.js', 'utf8'), c); return c.window.__VOICE__.LINES.filter(r => r.ch === KEY && r.who).map(r => [r.id, r.text]); },
++  [NF = H + '/e5c5.txt', LF = H + '/../../../v33.0/script/lines.json'] = KEY ? [H + '/' + KEY + '.txt'] : A, T = Object.fromEntries(KEY ? said() : JSON.parse(fs.readFileSync(LF, 'utf8')).lines.map(r => [r.key, r.text])), bad = [], say = (...a) => bad.push(a.join(' '));
+ let N = {}, B = []; try { N = notes(NF); } catch (e) { say('a word the reader does not know:', e.message); } const BF = NF.replace(/(-now)?\.txt$/, '-between.txt'); try { if (fs.existsSync(BF)) B = between(BF); } catch (e) { say('between the lines, a word the reader does not know:', e.message); }
+ const plain = (s) => s.toLowerCase().replace(/\u2019/g, "'").replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+ for (const k in N) { if (T[k] === undefined) { say('no such line:', k); continue; } const n = N[k].note, W = plain(T[k]); for (const q of [...n.on, ...n.feels.map(f => f.at), ...n.looks.map(l => l.from), ...n.hear.map(h => h.from), ...n.hear.flatMap(h => h.does.map(d => d.at))]) { if (!q || !q.w) continue;
+   const w = plain(q.w); let c = 0; for (let i = 0; i + w.length <= W.length; i++) if (w.every((x, j) => W[i + j] === x)) c++; if (c < (q.nth || 1)) say('no such word:', k, `"${q.w}"${q.nth > 1 ? ` (${q.nth})` : ''}`, 'in:', T[k].slice(0, 90)); } }
+-if (Object.keys(N).length) for (const k in T) if (!N[k]) say('no note:', k); for (const b of B) if (/^(zv|ch|ck)55/.test(b.at) && T[b.at] === undefined) say('between the lines, hung on no line:', b.film, b.at);
++if (Object.keys(N).length) for (const k in T) if (!N[k]) say('no note:', k); for (const b of B) if (/^[a-z]{2}\d\d/.test(b.at) && T[b.at] === undefined) say('between the lines, hung on no line:', b.film, b.at);
+ for (const l of bad) console.log('  ' + l); console.log(`${Object.keys(N).length} notes for ${Object.keys(T).length} lines, ${B.length} moments between them: ${bad.length ? bad.length + ' WRONG' : 'every word read, every word in its line'}`); process.exit(bad.length ? 1 : 0);
+diff --git a/masters/v34.0/light/make.sh b/masters/v34.0/light/make.sh
+index 84dc130..96ddd43 100644
+--- a/masters/v34.0/light/make.sh
++++ b/masters/v34.0/light/make.sh
+@@ -1,16 +1,3 @@
+ #!/bin/sh
+-# make.sh (v34.0, 24 Dec 2026): THE BODIES' OWN SOFT SHADE, assets/p55sky.glb, made again from the shipped bodies (read, never written). Run from the repo root, about six minutes on two cores: sh masters/v34.0/light/make.sh <a scratch folder>
+-# Run it again when a body's file is made again (its points counted or ordered anew): a body whose count of points no longer matches is drawn as wholly open, never wrong.
+-# EACH BODY IS TRACED IN THE TAKE IT STANDS IN, THEN AGAIN KNOWING OF LAYERS (`under`), THEN IN FIVE MORE POSES IT MOVES THROUGH; skymend.mjs, the last step, lays them together (HUNT-WORLD, 24 Dec 2026: build 179 went live with the first trace alone, and whatever an arm, a hand or a leg touched in that one pose
+-# was black for good, and whatever dipped a hair under another layer: wounds on the night clerk's neck, a hole in his shirt, the insides of Zavier's sleeves). A new body here gets poses of its own, its arms and its legs away from it in some of them.
+-#   OUT=<file> writes another file than the game's; MEND=0 leaves the last step out (to see what it does)
+-W=${1:?a scratch folder}; mkdir -p "$W"; L=masters/v34.0/light; set -e
+-g++ -O3 -march=native -ffast-math -fopenmp -o "$W/sky" $L/sky.cpp
+-Z="Walk_Even:1.0 Walk_Even:1.52 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"; C="Casual_Walk:1.0 Casual_Walk:1.52 Talk_with_Hands_Open:2.0 Catching_Breath:3.0 Step_Back:0.4"
+-K="offer:3.5 offer:1.5 sway:3.0 sway:6.5 seiza:3.0"; D="Sitting_Answering_Questions:3.0 Sitting_Answering_Questions:6.0 Chair_Sit_Idle_M:6.0"; P=
+-pose() { node $L/dump.mjs assets/$1.glb assets/$2.glb ${3%:*} ${3#*:} "$4"; }
+-for j in "p55cheryl p55cheryl Idle_3:1.0 $C" "p55cherylh p55cheryl Idle_3:1.0 $C" "p55zav p55zav Idle_3:1.0 $Z" "p55zavh p55zav Idle_3:1.0 $Z" "p55clerk p55clerk Idle_3:1.0 $K" "p55drv p55drv Chair_Sit_Idle_M:1.0 $D"; do set -- $j
+-  b=$1; f=$2; t=$3; shift 3; o="$W/$b"; P="$P $b=$o"; pose $b $f $t "$o"; nice -n 10 "$W/sky" "$o.bin" "$o.sky" 256; [ "${MEND:-1}" = 0 ] && continue
+-  nice -n 10 "$W/sky" "$o.bin" "$o.u.sky" 256 under; i=0; M=; for t in "$@"; do i=$((i + 1)); pose $b $f $t "$o.$i"; nice -n 10 "$W/sky" "$o.$i.bin" "$o.$i.sky" 128 under; rm -f "$o.$i.bin"; M="$M $o.$i"; done
+-  node $L/skymend.mjs assets/$b.glb "$o" "$o.u" $M; done
+-node $L/packsky.mjs "${OUT:-assets/p55sky.glb}" $P
++# make.sh (v34.0) <a scratch folder> · THE BODIES' OWN SOFT SHADE, assets/p55sky.glb, made again from the shipped bodies. tools/light/shade.sh does it for every chapter now and says how (v35.0); this is the finale's word for it, masters/v33.0/light/light.json its table
++exec sh "$(dirname "$0")/../../../tools/light/shade.sh" e5c5 "$@"
+diff --git a/masters/v34.0/light/places.sh b/masters/v34.0/light/places.sh
+index f12d252..a63f2d3 100644
+--- a/masters/v34.0/light/places.sh
++++ b/masters/v34.0/light/places.sh
+@@ -1,11 +1,3 @@
+ #!/bin/sh
+-# places.sh (v34.0, 24 Dec 2026): THE TWO SMALL FILES OF THE PLACES, made again: assets/w55ltp.glb (the light that falls on people in the lift, room 1203 and under the porch, whose walls keep their own look) and assets/w55env.glb (what each of eight places gives back to whatever shines in it).
+-#   sh masters/v34.0/light/places.sh <a folder with the places' .bin and .names> <python with bpy>        from the repo root; two minutes on four cores
+-# The .bin and .names of a place come out of the running game (masters/v33.0/light/export.js, in the lab): r914 r916 c9 c12 lobby lift9 r1203 front, their boxes in this folder's README. Run it again when a room, the lobby or the lift is built differently or a lamp of theirs moves.
+-W=${1:?the places}; PY=${2:-python3}; L=masters/v34.0/light; O=masters/v33.0/light; set -e
+-g++ -O3 -march=native -fopenmp "$O/bake.cpp" -o "$W/bake"; python3 -I "$O/places.py" "$W"; python3 -I "$L/people.py" "$W"
+-A=""; for q in lift9:0.6:1 r1203:1.0:1.6 front:0.7:1; do n=${q%%:*}; r=${q#*:}; (cd "$W" && ./bake $n.bin $n.txt $n.out 2500 4 2>&1 | tail -1); node "$O/smooth.mjs" "$W/$n.out" "$W/$n.sm" ${r%%:*} ${r##*:}; A="$A $n=$W/$n.sm=$(grep '^grid' "$W/$n.txt" | cut -d' ' -f2-7 | tr ' ' ',')=$(grep '^group' "$W/$n.txt" | cut -d' ' -f2 | paste -sd,)"; done
+-node "$L/packppl.mjs" assets/w55ltp.glb $A
+-at() { case $1 in r914) echo 3.6,1.35,-25.4;; r916) echo 3.6,1.35,-30.0;; c9) echo 0,1.42,-25.4;; c12) echo 0,1.42,-84.0;; lift9) echo 0,1.45,4.1;; r1203) echo -3.9,1.35,-84.5;; *) echo 0.5,1.5,76.5;; esac; }
+-F=""; T=""; for n in r914 r916 c9 c12 lobby lobbyd lift9 r1203; do nice -n 10 "$PY" "$L/env.py" "$W" $n $(at $n) "$W/env-$n" 2>&1 | grep '^ENV'; F="$F $n=$W/env-$n.npy"; T="$T $n=$(at $n)"; done
+-"$PY" "$L/filter.py" "$W/envs" $F; node "$L/packenv.mjs" "$W/envs" assets/w55env.glb $T
++# places.sh (v34.0) <a folder with the places' .bin and .names> <python with bpy> · THE TWO SMALL FILES OF THE PLACES, assets/w55ltp.glb and assets/w55env.glb. tools/light/people.sh does it for every chapter now and says how (v35.0); this is the finale's word for it, masters/v33.0/light/light.json its table
++exec sh "$(dirname "$0")/../../../tools/light/people.sh" e5c5 "$@"
+diff --git b/tools/chapters.mjs b/tools/chapters.mjs
+new file mode 100644
+index 0000000..6ff07c7
+--- /dev/null
++++ b/tools/chapters.mjs
+@@ -0,0 +1,10 @@
++/* tools/chapters.mjs · WHERE A CHAPTER IS KEPT, for any tool in JavaScript (tools/assemble.py's configs() for the Python ones; v35.0): read from the chapter.json files, so no tool holds a folder's name of its own.
++     home('e5c4')   { key, out: 'src/chapters/e5/e5c4.js', dir: 'masters/v32.0', parts: 'masters/v32.0/parts' (null where it is not cut into parts yet) }
++     tag('e5c4')    '54': what its own things are numbered by (w54bush, u54chant); 'ch3' is 13
++     key('e5c4')    says no, by name, to what is no chapter */
++import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
++export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); let all = null;
++export function homes() { if (all) return all; all = {}; const M = path.join(ROOT, 'masters'), put = (d) => { const f = path.join(ROOT, d, 'chapter.json'); if (!fs.existsSync(f)) return; const J = JSON.parse(fs.readFileSync(f, 'utf8')), p = path.join(d, J.parts || 'parts'); all[J.key] = { key: J.key, out: J.out, dir: d, parts: fs.existsSync(path.join(ROOT, p)) ? p : null }; };
++  for (const v of fs.readdirSync(M)) put('masters/' + v); if (fs.existsSync(path.join(M, 'up'))) for (const k of fs.readdirSync(path.join(M, 'up'))) put('masters/up/' + k); return all; }
++export function home(k) { const h = homes()[k]; if (!h) throw new Error(`no chapter.json tells of ${k} (there are ${Object.keys(homes()).sort().join(', ')})`); return h; }
++export const isKey = (k) => /^(ch|e\d+c)\d+$/.test(String(k)), tag = (k) => { const m = /^(?:ch|e(\d+)c)(\d+)$/.exec(k); if (!m) throw new Error(k + ' is no chapter'); return (m[1] || '1') + m[2]; };
+diff --git a/tools/cutlists.mjs b/tools/cutlists.mjs
+index 8d0451f..0ef1d48 100644
+--- a/tools/cutlists.mjs
++++ b/tools/cutlists.mjs
+@@ -5,6 +5,7 @@
+    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
+    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
+    (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
++     node tools/cutlists.mjs e5c5                       a chapter's own: its spec is <its masters folder>/props/cuts.json, its file assets/w<its number>cuts.glb
+      node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
+    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
+    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
+@@ -12,7 +13,8 @@ import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core
+ import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+ await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+-const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
++const { home, isKey, tag } = await import('./chapters.mjs'), A = process.argv.slice(2), [SPEC, OUT] = isKey(A[0]) ? [home(A[0]).dir + '/props/cuts.json', A[1] || 'assets/w' + tag(A[0]) + 'cuts.glb'] : A; if (!SPEC || !OUT || !fs.existsSync(SPEC)) { console.log('no such spec: ' + SPEC); process.exit(2); }
++const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
+ for (const S of spec) { const d = await io.read(S.file), rep = [];
+   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
+   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }
+diff --git a/tools/face/lates/e5c5.mjs b/tools/face/lates/e5c5.mjs
+index 623e5fc..b97752b 100644
+--- a/tools/face/lates/e5c5.mjs
++++ b/tools/face/lates/e5c5.mjs
+@@ -1,5 +1,7 @@
+ /* what lates.mjs has to be told of episode 5 chapter 5: where its people's heads, its lines and its own words about its faces are. Its films' times are e5c5.json (lates/times.mjs) */
+ export const source = 'src/chapters/e5/e5c5.js', lines = 'assets/faces-e5c5.json', heads = { cheryl: 'p55cherylh.glb', zavier: 'p55zavh.glb', clerk: 'p55clerk.glb' }, key = (w) => ({ cheryl: 'p55cheryl', zavier: 'p55zav', clerk: 'p55clerk' })[w];
++/* the films whose times are read (times.mjs): a vision, an ending's other way of going, only where somebody's face is another in it */
++export const timed = ['open', 'knock', 'knockH', 'knockB', 'knockBP', 'glimpse1', 'mirror', 'mirrorHeld', 'mirrorB', 'mirrorBx', 'endA', 'endAp', 'endAx', 'endB', 'endBp', 'endBx', 'endC', 'endCx', 'endD', 'endDx'];
+ /* a film by the motion check's name for it, and the name the chapter's faces know it by */
+ export const film = (id) => /^mirrorB/.test(id) ? 'mirrorB' : /^mirror/.test(id) ? 'mirror' : /^knockB/.test(id) ? 'knockB' : /^knock/.test(id) ? 'knock' : /^end/.test(id) ? id[3] : /^glimpse/.test(id) ? 'glimpse' : id;
+ /* what the chapter hands the engine (its FACE.cast call), taken from its own text and run with what stands round it here: a change of a mood, a person or a mute there is a change here */
+diff --git a/tools/face/lates/times.mjs b/tools/face/lates/times.mjs
+index cca42a7..6909a7a 100644
+--- a/tools/face/lates/times.mjs
++++ b/tools/face/lates/times.mjs
+@@ -1,13 +1,13 @@
+ /* times.mjs · THE FILMS' OWN TIMES, READ OFF A BUILD, for tools/face/lates.mjs: every film's marks (when each line is said, when a blow falls), who is in the picture when, whom each looks at, what startles them, where a cut falls. Run it when films are cut anew:
+-     ENC_DIST=<build> CHROMIUM_PATH=... node tools/face/lates/times.mjs [out: tools/face/lates/e5c5.json]       half a minute; the finale's films by the motion check's names (tools/gpu/rec.mjs FILMS) */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../../testlib.mjs'; import { openDoor } from '../../lab/door.mjs';
+-const OUT = process.argv[2] || new URL('./e5c5.json', import.meta.url).pathname, CH = 'e5c5', DIST = process.env.ENC_DIST || 'dist', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a), FILMS = fs.readFileSync(new URL('../../gpu/rec.mjs', import.meta.url), 'utf8').match(/const FILMS = `([\s\S]*?)`;/)[1];
++     ENC_DIST=<build> CHROMIUM_PATH=... node tools/face/lates/times.mjs [chapter: e5c5] [out: tools/face/lates/<chapter>.json]       half a minute. Its films as tools/filmcheck/films/<chapter>.js builds them; which of them, and whose faces, <chapter>.mjs here says (`timed`: every film, where it does not) */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../../testlib.mjs'; import { openDoor } from '../../lab/door.mjs'; import { filmFn, pageFn } from '../../filmcheck/chapter.mjs'; import { isKey } from '../../chapters.mjs';
++const A = process.argv.slice(2), CH = isKey(A[0]) ? A.shift() : 'e5c5', OUT = A[0] || new URL('./' + CH + '.json', import.meta.url).pathname, SAID = await import('./' + CH + '.mjs'), DIST = process.env.ENC_DIST || 'dist', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a), FILM = filmFn(CH);
+ const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8')), b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.on('pageerror', e => log('PAGEERROR', e.message.slice(0, 240)));
+ await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src })); await p.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));
+ await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 900000, polling: 200 });
+-const res = {}; let bad = 0; for (const k of ['open', 'knock', 'knockH', 'knockB', 'knockBP', 'glimpse1', 'mirror', 'mirrorHeld', 'mirrorB', 'mirrorBx', 'endA', 'endAp', 'endAx', 'endB', 'endBp', 'endBx', 'endC', 'endCx', 'endD', 'endDx']) {
++const res = {}; let bad = 0; for (const k of SAID.timed || JSON.parse(await p.evaluate((js) => window.__labEval(js), '(' + pageFn(CH) + ')("", {})'))) {
+   try { res[k] = JSON.parse(await p.evaluate((js) => window.__labEval(js), `(() => { const N = ${JSON.stringify(k)}; try { filmLightSet(null); if (typeof cabPeople === 'function') cabPeople(null); if (N !== 'open' && WORLD.cabAt) WORLD.cabAt(null); } catch (e) { /* a chapter without a taxi */ }
+-    const K = ${FILMS}, R = K.of(N), X = R[0], T = R[1]; if (X.begin) X.begin(F1.api, F1.s); const t = {}; for (const n in T) if (Number.isFinite(T[n])) t[n] = +T[n].toFixed(4); const end = T.end != null ? T.end : T.stop, segs = [], starts = [], vis = { cheryl: [], zavier: [], clerk: [] }, looks = {}; let sg = null; t.end = end;
++    const R = (${FILM})(N), X = R[0], T = R[1]; if (X.begin) X.begin(F1.api, F1.s); const t = {}; for (const n in T) if (Number.isFinite(T[n])) t[n] = +T[n].toFixed(4); const end = T.end != null ? T.end : T.stop, segs = [], starts = [], vis = ${JSON.stringify(Object.fromEntries(Object.keys(SAID.heads).map(w => [w, []])))}, looks = {}; let sg = null; t.end = end;
+     for (let u = 0; u < end; u += 0.1) { X.frame(u); if (F1.seg !== sg) { sg = F1.seg; segs.push([+u.toFixed(2), sg]); } const st = JSON.stringify(F1.starts || null); if (!starts.length || starts[starts.length - 1][1] !== st) starts.push([+u.toFixed(2), st]);
+       for (const w in vis) { const P = cast[w], on = !!(P && P.ready && !P.hidden && P.group.visible), v = vis[w]; if (!v.length || v[v.length - 1][1] !== on) v.push([+u.toFixed(2), on]); if (!on) continue; const L = F1.eyesOn && F1.eyesOn[w] && F1.looks && F1.looks[w] || null, s = JSON.stringify(L ? L.seq.map(a => [+(+a[0]).toFixed(3), a[1]]) : null), z = looks[w] || (looks[w] = []); if (!z.length || z[z.length - 1][1] !== s) z.push([+u.toFixed(2), s]); } }
+     if (X.end) { try { X.end(); } catch (e) { /* its own end */ } } return JSON.stringify({ T: t, end, segs, starts, vis, looks }); })()`)); log(k, Object.keys(res[k].T).length, 'marks,', res[k].end.toFixed(1), 's'); } catch (e) { bad++; log(k, 'FAILED', String(e).slice(0, 300)); } }
+diff --git a/tools/face/lates.mjs b/tools/face/lates.mjs
+index 0552581..3187e1c 100644
+--- a/tools/face/lates.mjs
++++ b/tools/face/lates.mjs
+@@ -3,10 +3,11 @@
+    recorded film run with the sound off, by the film's clock alone. On a phone the sound comes a tenth of a second late, on earphones a quarter; the sound's clock goes in coarse steps; in play nobody knows of a line before
+    it is said; a film stands still for a choice; the chapter is played again. That day build 179 threw the brows at the first word of up to every second line on every device, and all our checks said it was clean.
+      node tools/face/lates.mjs [chapter: e5c5] [only: late play still again story round lips]        about half a minute, no browser; exit 1 at the first limit passed
+-   It is the engine itself (src/faces), the heads' own files (assets), the lines (assets/faces-<chapter>.json) and the films' times (lates/<chapter>.json: read again off a build by lates/times.mjs when films are cut anew;
+-   a time a little old does no harm). What a chapter has of its own is lates/<chapter>.mjs. The limits are the motion check's (tools/filmcheck/page.js, kind `face`). */
+-import { rig, FACES } from './lates/rig.mjs';
+-const CH = process.argv[2] || 'e5c5', ONLY = new Set(process.argv.slice(3)), want = (k) => !ONLY.size || ONLY.has(k), { NAMES, I, M, ready, face } = FACES, T0 = Date.now(), R = await rig(CH), { BOOK, films, heads, people, setup } = R; let bad = 0;
++   It is the engine itself (src/faces), the heads' own files (assets), the lines (assets/faces-<chapter>.json) and the films' times (lates/<chapter>.json: read again off a build by `lates/times.mjs <chapter>` when films are cut anew;
++   a time a little old does no harm). What a chapter has of its own is lates/<chapter>.mjs (e5c5.mjs is the pattern). The limits are the motion check's (tools/filmcheck/page.js, kind `face`). */
++import fs from 'node:fs'; import { rig, FACES } from './lates/rig.mjs';
++const CH = process.argv[2] || 'e5c5'; if (!fs.existsSync(new URL('./lates/' + CH + '.mjs', import.meta.url))) { console.log(CH + ' has told this test nothing of its faces yet: write tools/face/lates/' + CH + '.mjs (e5c5.mjs is the pattern), then node tools/face/lates/times.mjs ' + CH); process.exit(2); }
++const ONLY = new Set(process.argv.slice(3)), want = (k) => !ONLY.size || ONLY.has(k), { NAMES, I, M, ready, face } = FACES, T0 = Date.now(), R = await rig(CH), { BOOK, films, heads, people, setup } = R; let bad = 0;
+ const BROW = 1.7, CORNER = 2.4, FELT = NAMES.map((n, i) => /^(brow|cheekSquint|noseSneer|eyeSquint)/.test(n) ? [i, BROW] : /^mouth(Smile|Frown|Dimple)/.test(n) ? [i, CORNER] : null).filter(Boolean), say = (ok, what) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'FAULT ') + what); };
+ const line = (k) => BOOK.line(k), ear = (T, lat, step = 0) => { const at = new Map(); return { now: 0, get voiceAt() { return (k) => { const t0 = T[k]; if (t0 === undefined || this.now < t0) return null; if (!at.has(k)) at.set(k, Math.min(this.now, t0 + 1 / 60)); const L = line(k); let a = this.now - at.get(k); if (step) a = Math.floor(a / step) * step; return a > (L ? L.secs : 2.5) ? null : a - lat; }; } }; };
+ 
+diff --git a/tools/face/voice/lips.py b/tools/face/voice/lips.py
+index 2fe727f..3ed025b 100644
+--- a/tools/face/voice/lips.py
++++ b/tools/face/voice/lips.py
+@@ -62,7 +62,8 @@ def line(k, P, dur, D):
+     return q, sh, te, talk
+ if __name__ == '__main__':
+     src, out = sys.argv[1:3]; J = json.load(open(src)); only = sys.argv[3:]; M = {}
+-    for w, f in (('ch', 'cheryl'), ('zv', 'zavier'), ('ck', 'clerk')):          # what each movement parts THESE lips by, in mm (marks.mjs' own measures, handed in LIPMARKS)
++    who = os.path.join(os.environ['LIPMARKS'], 'who.json'); WHO = list(json.load(open(who)).items()) if os.path.exists(who) else [('ch', 'cheryl'), ('zv', 'zavier'), ('ck', 'clerk')]      # whose head a line is said by, by its first two letters (chapter.sh; the finale's where nobody says)
++    for w, f in WHO:          # what each movement parts THESE lips by, in mm (marks.mjs' own measures, handed in LIPMARKS)
+         d = json.load(open(os.path.join(os.environ['LIPMARKS'], f + '.json'))); M[w] = {n: d['move'][i][13][1] - d['move'][i][14][1] for i, n in enumerate(d['names'])}
+     n = 0
+     for k, r in J.items():
+@@ -71,7 +72,7 @@ if __name__ == '__main__':
+         if not P or x is None: continue
+         dur = len(x) / 16000; q, sh, te, talk = line(k, P, dur, loud(x)); N = r['names']; m = int(np.ceil(dur * 30)) + 1; at = np.arange(m) / 30; tt = np.arange(len(sh)) / HZ; w = np.zeros((m, len(N)))
+         for c, v in q.items(): w[:, N.index(c)] = np.interp(at, tt, v, right=0)
+-        g = np.zeros(m); G = M.get(k[:2], M['zv'])
++        g = np.zeros(m); G = M.get(k[:2]) or M.get('zv') or next(iter(M.values()))
+         for i, c in enumerate(N):
+             if c != 'mouthClose' and c in G: g += w[:, i] * G[c]
+         s2, t2 = np.interp(at, tt, sh, right=0), np.interp(at, tt, te, right=0); g = np.maximum(0, g * (1 - s2)); g = g * (1 - t2) + np.minimum(g, 1.2) * t2; w[0] = w[-1] = 0; g[0] = g[-1] = 0
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+index 7b735c4..b00ef4a 100644
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -65,8 +65,8 @@ const STANCE = !!process.env.STANCE, stances = {};
+ const call = (name, p = P[0], opt = LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : STANCE ? '{ stance: true }' : '{}') => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt });
+ let films = [], LONGP = null; const out = { chapter: CH, ...(PHONE ? { frame: 'phone' } : {}), asset, sha1: sha, at: new Date().toISOString(), films: {} }; let fresh = 0, known = 0, meant = 0, dnf = 0; const now = [];
+ const LONG = ['endAp', 'endAx', 'endA', 'endBx', 'endB', 'endBp', 'endD', 'endDx', 'endDp', 'endC', 'endCx', 'endCp', 'open', 'close', 'bridge'], LAST = J('last' + SUF + '.json', { films: {} }).films || {}, took = (f) => (LAST[f] && LAST[f].frames) || 0, done = {}, inOrder = () => PAGES > 1 ? [...films].sort((x, y) => (took(y) - took(x)) || (LONG.indexOf(x) + 99) % 99 - (LONG.indexOf(y) + 99) % 99) : [...films], list = (p) => LONGP || (LONGP = (async () => { films = ONLY.length ? ONLY : JSON.parse(await call('', p)); order = inOrder(); })()); let order = [];
+-const one = async (f, p) => {
+-  let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in 120 s')), 120000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
++const LIMIT = PLANT ? 400 : 120, one = async (f, p) => {      // (a fault put in on purpose can make every picture a slow one)
++  let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT + ' s')), LIMIT * 1000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
+   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes; for (const [k, n, bad, h, h0, kn, k1, on] of d.stance || []) { const s = stances[k] || (stances[k] = { n: 0, bad: 0, h: [], h0: 9, k: [], k1: 0, o: [], films: [] }); s.o.push([on, n]); s.n += n; s.bad += bad; s.h.push([h, n]); s.h0 = Math.min(s.h0, h0); s.k.push([kn, n]); s.k1 = Math.max(s.k1, k1); if (bad) s.films.push(f + ' ' + bad.toFixed(1)); }
+   done[f] = { secs: d.secs, frames: d.frames, faults: rows, ...(PLANT ? { planted: !!d.planted } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
+diff --git b/tools/gpu/films.ch1.txt b/tools/gpu/films.ch1.txt
+new file mode 100644
+index 0000000..278eb89
+--- /dev/null
++++ b/tools/gpu/films.ch1.txt
+@@ -0,0 +1,6 @@
++# ch1's films, filmed when a push says `Films: ch1` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch1.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.ch2.txt b/tools/gpu/films.ch2.txt
+new file mode 100644
+index 0000000..e8d1af1
+--- /dev/null
++++ b/tools/gpu/films.ch2.txt
+@@ -0,0 +1,6 @@
++# ch2's films, filmed when a push says `Films: ch2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch2.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.ch3.txt b/tools/gpu/films.ch3.txt
+new file mode 100644
+index 0000000..ffa957c
+--- /dev/null
++++ b/tools/gpu/films.ch3.txt
+@@ -0,0 +1,6 @@
++# ch3's films, filmed when a push says `Films: ch3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch3.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.ch4.txt b/tools/gpu/films.ch4.txt
+new file mode 100644
+index 0000000..6cbb5c9
+--- /dev/null
++++ b/tools/gpu/films.ch4.txt
+@@ -0,0 +1,6 @@
++# ch4's films, filmed when a push says `Films: ch4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch4.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.ch5.txt b/tools/gpu/films.ch5.txt
+new file mode 100644
+index 0000000..476b650
+--- /dev/null
++++ b/tools/gpu/films.ch5.txt
+@@ -0,0 +1,6 @@
++# ch5's films, filmed when a push says `Films: ch5` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch5.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e2c1.txt b/tools/gpu/films.e2c1.txt
+new file mode 100644
+index 0000000..fc017a2
+--- /dev/null
++++ b/tools/gpu/films.e2c1.txt
+@@ -0,0 +1,6 @@
++# e2c1's films, filmed when a push says `Films: e2c1` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e2c1.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e2c2.txt b/tools/gpu/films.e2c2.txt
+new file mode 100644
+index 0000000..4501425
+--- /dev/null
++++ b/tools/gpu/films.e2c2.txt
+@@ -0,0 +1,6 @@
++# e2c2's films, filmed when a push says `Films: e2c2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e2c2.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e2c3.txt b/tools/gpu/films.e2c3.txt
+new file mode 100644
+index 0000000..ffc65f5
+--- /dev/null
++++ b/tools/gpu/films.e2c3.txt
+@@ -0,0 +1,6 @@
++# e2c3's films, filmed when a push says `Films: e2c3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e2c3.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e2c4.txt b/tools/gpu/films.e2c4.txt
+new file mode 100644
+index 0000000..3374dfa
+--- /dev/null
++++ b/tools/gpu/films.e2c4.txt
+@@ -0,0 +1,6 @@
++# e2c4's films, filmed when a push says `Films: e2c4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e2c4.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e2c5.txt b/tools/gpu/films.e2c5.txt
+new file mode 100644
+index 0000000..c68d8cb
+--- /dev/null
++++ b/tools/gpu/films.e2c5.txt
+@@ -0,0 +1,6 @@
++# e2c5's films, filmed when a push says `Films: e2c5` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e2c5.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e3c1.txt b/tools/gpu/films.e3c1.txt
+new file mode 100644
+index 0000000..e87b9f8
+--- /dev/null
++++ b/tools/gpu/films.e3c1.txt
+@@ -0,0 +1,6 @@
++# e3c1's films, filmed when a push says `Films: e3c1` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c1.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e3c2.txt b/tools/gpu/films.e3c2.txt
+new file mode 100644
+index 0000000..d0f4f9d
+--- /dev/null
++++ b/tools/gpu/films.e3c2.txt
+@@ -0,0 +1,6 @@
++# e3c2's films, filmed when a push says `Films: e3c2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c2.txt, or four a film where there is none
++intro
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e3c3.txt b/tools/gpu/films.e3c3.txt
+new file mode 100644
+index 0000000..c3e470d
+--- /dev/null
++++ b/tools/gpu/films.e3c3.txt
+@@ -0,0 +1,8 @@
++# e3c3's films, filmed when a push says `Films: e3c3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c3.txt, or four a film where there is none
++intro
++trance
++roar
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e3c4.txt b/tools/gpu/films.e3c4.txt
+new file mode 100644
+index 0000000..958cde3
+--- /dev/null
++++ b/tools/gpu/films.e3c4.txt
+@@ -0,0 +1,8 @@
++# e3c4's films, filmed when a push says `Films: e3c4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c4.txt, or four a film where there is none
++intro
++merit
++runout
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e3c5.txt b/tools/gpu/films.e3c5.txt
+new file mode 100644
+index 0000000..6828dd0
+--- /dev/null
++++ b/tools/gpu/films.e3c5.txt
+@@ -0,0 +1,12 @@
++# e3c5's films, filmed when a push says `Films: e3c5` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c5.txt, or four a film where there is none
++intro
++made
++card
++home
++red
++shy
++little
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e4c1.txt b/tools/gpu/films.e4c1.txt
+new file mode 100644
+index 0000000..6ba592e
+--- /dev/null
++++ b/tools/gpu/films.e4c1.txt
+@@ -0,0 +1,7 @@
++# e4c1's films, filmed when a push says `Films: e4c1` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c1.txt, or four a film where there is none
++intro
++storm
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e4c2.txt b/tools/gpu/films.e4c2.txt
+new file mode 100644
+index 0000000..eed44a8
+--- /dev/null
++++ b/tools/gpu/films.e4c2.txt
+@@ -0,0 +1,10 @@
++# e4c2's films, filmed when a push says `Films: e4c2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c2.txt, or four a film where there is none
++intro
++call
++visit
++exam
++clear
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e4c3.txt b/tools/gpu/films.e4c3.txt
+new file mode 100644
+index 0000000..c094c2b
+--- /dev/null
++++ b/tools/gpu/films.e4c3.txt
+@@ -0,0 +1,10 @@
++# e4c3's films, filmed when a push says `Films: e4c3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c3.txt, or four a film where there is none
++intro
++festival
++between
++tell
++answers
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e4c4.txt b/tools/gpu/films.e4c4.txt
+new file mode 100644
+index 0000000..fabb673
+--- /dev/null
++++ b/tools/gpu/films.e4c4.txt
+@@ -0,0 +1,8 @@
++# e4c4's films, filmed when a push says `Films: e4c4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c4.txt, or four a film where there is none
++intro
++trance
++lost
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e4c5.txt b/tools/gpu/films.e4c5.txt
+new file mode 100644
+index 0000000..ff85a61
+--- /dev/null
++++ b/tools/gpu/films.e4c5.txt
+@@ -0,0 +1,11 @@
++# e4c5's films, filmed when a push says `Films: e4c5` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c5.txt, or four a film where there is none
++intro
++devotee
++prepare
++together
++bagtied
++collector
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e5c1.txt b/tools/gpu/films.e5c1.txt
+new file mode 100644
+index 0000000..8f071ef
+--- /dev/null
++++ b/tools/gpu/films.e5c1.txt
+@@ -0,0 +1,9 @@
++# e5c1's films, filmed when a push says `Films: e5c1` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e5c1.txt, or four a film where there is none
++intro
++keepsake
++cord
++home
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e5c2.txt b/tools/gpu/films.e5c2.txt
+new file mode 100644
+index 0000000..5b029ba
+--- /dev/null
++++ b/tools/gpu/films.e5c2.txt
+@@ -0,0 +1,9 @@
++# e5c2's films, filmed when a push says `Films: e5c2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e5c2.txt, or four a film where there is none
++intro
++turn
++call
++teach
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e5c3.txt b/tools/gpu/films.e5c3.txt
+new file mode 100644
+index 0000000..82d387b
+--- /dev/null
++++ b/tools/gpu/films.e5c3.txt
+@@ -0,0 +1,8 @@
++# e5c3's films, filmed when a push says `Films: e5c3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e5c3.txt, or four a film where there is none
++intro
++door
++lift
++endA
++endB
++endC
++endD
+diff --git b/tools/gpu/films.e5c4.txt b/tools/gpu/films.e5c4.txt
+new file mode 100644
+index 0000000..c29aa77
+--- /dev/null
++++ b/tools/gpu/films.e5c4.txt
+@@ -0,0 +1,8 @@
++# e5c4's films, filmed when a push says `Films: e5c4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e5c4.txt, or four a film where there is none
++intro
++fence
++turn
++endA
++endB
++endC
++endD
+diff --git a/tools/gpu/films.sh b/tools/gpu/films.sh
+index 465f098..742d56c 100644
+--- a/tools/gpu/films.sh
++++ b/tools/gpu/films.sh
+@@ -3,17 +3,20 @@
+ # the tools it was pushed with, and the watcher looks up again at once: the next push is begun while they are made.
+ #   films.sh lay <build> <PUT url for the films> <film[=from-to]> ...     (all.sh, the second a build has passed and is on its way home)
+ #   films.sh make <build>                                                 (the queue)
++# WHICH CHAPTERS (v35.0): the finale, unless the push names others in a line of its commit, `Films: e5c4, e5c5` (named.sh); an older chapter's films are made after the finale's and laid beside what was live before (older.sh).
+ # A NEWER BUILD GOES FIRST: while one is being built and checked (/root/release.on) no page of these takes its next film; and once a newer one is live (/root/live.txt: the watcher reads tools/live.json with every push) the films not begun are let be: nobody would look at them. What was made of them goes home all the same,
+ # so its address never waits.  THE PAIRS ARE LAID AGAINST THE LAST BUILD THAT WAS FILMED WHOLE (/root/films-prev, its number in /root/films-prev.of): a build half filmed is laid against nothing and never becomes the one the next is laid against.
+ F=/root/film; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; N=$2; D=$F/$N; put() { curl -sS -X PUT -H "Content-Type: application/octet-stream" -H "If-None-Match: *" -w " sent %{http_code}\n" --upload-file "$1" "$2"; }
+ case "$1" in
+-lay) U=$3; shift 3; mkdir -p $F /root/jobs; for d in $(ls $F | grep -E '^[0-9]+$' | sort -n | head -n -2); do rm -rf "$F/$d"; done      # (the last two stay: a job may still be at work on them)
++lay) U=$3; shift 3; C=$(bash /root/enc/tools/gpu/named.sh); [ -z "$C" ] || echo "$C" | grep -qx e5c5 || set --; mkdir -p $F /root/jobs; for d in $(ls $F | grep -E '^[0-9]+$' | sort -n | head -n -2); do rm -rf "$F/$d"; done      # (the last two stay: a job may still be at work on them)
+   rm -rf "$D"; mkdir -p "$D/res/films" "$D/enc"; cp -al /root/dist "$D/dist"; cp -r /root/enc/tools /root/enc/testlib.mjs /root/enc/package.json "$D/enc/"; ln -s /root/enc/node_modules "$D/enc/node_modules"; cp /root/res/commit.txt "$D/res/"; printf '%s\n' "$@" | tr ',' '\n' | grep . > "$D/res/films.todo"; wc -l < "$D/res/films.todo" > "$D/want"
+-  (umask 077; echo "$U" > "$D/up"); printf '#!/bin/bash\nexec bash %s/enc/tools/gpu/films.sh make %s\n' "$D" "$N" > "/root/jobs/.02-films-$N.sh"; mv "/root/jobs/.02-films-$N.sh" "/root/jobs/02-films-$N.sh"; say "its $(cat "$D/want") films are in the queue";;
+-make) cd "$D/enc" || exit 1; source tools/gpu/env.sh; export ENC_DIST=$D/dist OUTW=624 FILMS_OF=$N; P=""; for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs "$D/res/films" "@$D/res/films.todo" > "$D/res/rec-$i.txt" 2>&1 & P="$P $!"; done; wait $P; M=$(ls "$D"/res/films/*.json 2>/dev/null | wc -l); W=$(cat "$D/want"); PY=/root/mp/bin/python; cd "$D/res"
+-  if [ "$M" -ge "$W" ]; then say "filmed whole: $M"; if [ -d /root/films-prev ] && [ -x $PY ]; then $PY -I "$D/enc/tools/gpu/changed.py" /root/films-prev "$D/res/films" "$D/res/changed" > changed.txt 2>&1; say "against build $(cat /root/films-prev.of 2>/dev/null || echo before): $(tail -n 1 changed.txt)"; MO=$(cat changed/moments.txt 2>/dev/null); grep -q 'not on one clock' changed.txt && MO="$MO $(grep -v '^#' "$D/enc/tools/gpu/pairs.txt")"
++  for k in $C; do case $k in e5c5|none) ;; *) if [ -f /root/enc/tools/gpu/films.$k.txt ]; then grep -v '^#' /root/enc/tools/gpu/films.$k.txt | grep . | sed "s/^/$k:/"; else echo $k; fi;; esac; done > "$D/older"
++  (umask 077; echo "$U" > "$D/up"); printf '#!/bin/bash\nexec bash %s/enc/tools/gpu/films.sh make %s\n' "$D" "$N" > "/root/jobs/.02-films-$N.sh"; mv "/root/jobs/.02-films-$N.sh" "/root/jobs/02-films-$N.sh"; say "its $(cat "$D/want") films are in the queue$([ -s "$D/older" ] && echo ", and of older chapters, on both screens: $(tr '\n' ' ' < "$D/older")")";;
++make) cd "$D/enc" || exit 1; source tools/gpu/env.sh; export ENC_DIST=$D/dist OUTW=624 FILMS_OF=$N; P=""; W=$(cat "$D/want"); [ "$W" -gt 0 ] && for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs "$D/res/films" "@$D/res/films.todo" > "$D/res/rec-$i.txt" 2>&1 & P="$P $!"; done; wait $P; M=$(ls "$D"/res/films/*.json 2>/dev/null | wc -l); PY=/root/mp/bin/python; cd "$D/res"
++  if [ "$W" -eq 0 ]; then say "no film of the finale was asked for"; elif [ "$M" -ge "$W" ]; then say "filmed whole: $M"; if [ -d /root/films-prev ] && [ -x $PY ]; then $PY -I "$D/enc/tools/gpu/changed.py" /root/films-prev "$D/res/films" "$D/res/changed" > changed.txt 2>&1; say "against build $(cat /root/films-prev.of 2>/dev/null || echo before): $(tail -n 1 changed.txt)"; MO=$(cat changed/moments.txt 2>/dev/null); grep -q 'not on one clock' changed.txt && MO="$MO $(grep -v '^#' "$D/enc/tools/gpu/pairs.txt")"
+       [ -n "$MO" ] && $PY -I "$D/enc/tools/gpu/pairs.py" "$D/res/pairs" "$N" /root/films-prev "$D/res/films" $MO > pairs.txt 2>&1; fi; say "pairs with it: $(ls pairs 2>/dev/null | wc -l)"
+   else echo "$M of $W films: $(grep -h 'let be\|FAILED' rec-*.txt | sort -u | head -3 | tr '\n' ' ')" > films.txt; say "NOT WHOLE: $(cat films.txt)"; fi
+-  tar cf "$D/films.tar" -C "$D" --exclude='*.rgb' res/films res/commit.txt $(cd "$D" && ls -d res/films.txt res/rec-*.txt res/pairs* res/changed* 2>/dev/null); put "$D/films.tar" "$(cat "$D/up")"; rm -f "$D/films.tar"
+-  if [ "$M" -ge "$W" ] && [ "$N" -gt "$(cat /root/films-prev.of 2>/dev/null || echo 0)" ]; then rm -rf /root/films-prev.new; cp -al "$D/res/films" /root/films-prev.new; rm -rf /root/films-prev; mv /root/films-prev.new /root/films-prev; echo "$N" > /root/films-prev.of; say "the next build is laid against $N"; fi; rm -rf "$D/dist"; say FILMS_DONE;;
++  [ -s "$D/older" ] && say "$(bash "$D/enc/tools/gpu/older.sh" "$D" "$N" | tail -n 1)"
++  tar cf "$D/films.tar" -C "$D" --exclude='*.rgb' res/films res/commit.txt $(cd "$D" && ls -d res/films.txt res/rec-*.txt res/pairs* res/changed* res/older 2>/dev/null); put "$D/films.tar" "$(cat "$D/up")"; rm -f "$D/films.tar"
++  if [ "$W" -gt 0 ] && [ "$M" -ge "$W" ] && [ "$N" -gt "$(cat /root/films-prev.of 2>/dev/null || echo 0)" ]; then rm -rf /root/films-prev.new; cp -al "$D/res/films" /root/films-prev.new; rm -rf /root/films-prev; mv /root/films-prev.new /root/films-prev; echo "$N" > /root/films-prev.of; say "the next build is laid against $N"; fi; rm -rf "$D/dist"; say FILMS_DONE;;
+ esac
+diff --git b/tools/gpu/named.sh b/tools/gpu/named.sh
+new file mode 100644
+index 0000000..f68b036
+--- /dev/null
++++ b/tools/gpu/named.sh
+@@ -0,0 +1,4 @@
++#!/bin/bash
++# named.sh · WHICH CHAPTERS A PUSH ASKS TO HAVE FILMED (v35.0): its commit says so in a line of its own, `Films: e5c4, e5c5`. Every commit since build.py was last changed before this one is read, so a note pushed a second after the build loses nothing. Said by nobody: the finale, as it always was (nothing is printed).
++# `Films: none` films nothing. Prints the keys, one a line. The films of the finale are films.txt (rec.mjs: seconds of each), of every other chapter films.<key>.txt (recany.mjs: whole films by the engine's names), or all of them where there is no such file; the moments laid beside the before: pairs.txt, pairs.<key>.txt.
++cd "$(dirname "$0")/../.." || exit 1; P=$(git log -n 2 --format=%H -- build.py 2>/dev/null | sed -n 2p); { if [ -n "$P" ]; then git log --format=%B "$P..HEAD"; else git log -n 5 --format=%B; fi; } 2>/dev/null | sed -n 's/^[Ff]ilms: *//p' | tr ', ' '\n\n' | grep -xE 'ch[1-5]|e[0-9]+c[0-9]+|none' | sort -u
+diff --git b/tools/gpu/older.sh b/tools/gpu/older.sh
+new file mode 100644
+index 0000000..186fd7e
+--- /dev/null
++++ b/tools/gpu/older.sh
+@@ -0,0 +1,12 @@
++#!/bin/bash
++# older.sh <a build's folder on the rented machine> <its number> · THE FILMS OF THE OLDER CHAPTERS A PUSH NAMES (`Films: e5c4`, named.sh), a phone's and a desktop's, each laid beside what was live before the campaign (R240: "clearly superior and better to what currently exists"). films.sh calls it after the finale's own.
++#   In: <folder>/older, a line a film (e5c4:intro) or a whole chapter (e5c4); its build in <folder>/dist, the tools it was pushed with in <folder>/enc.   Filmed by recall.sh and recany.mjs.
++#   THE BEFORE: /workspace/base/<key> (every film of the twenty-four as the live site had them on 24 Dec 2026; the lasting disk, seen by both machines). AGAINST=prev: the last build that filmed that chapter (/root/older-prev/<key>). Where the change is a fine one (grain, softness, a texture) the before is filmed
++#   again by the same hand first, from the build it was taken from: ENC_DIST=/workspace/base/_dist199 bash tools/gpu/recall.sh <folder> e5c4:intro (its films were pressed partly by the card, these are not: H-BASE), then BASE=<folder>.
++#   Out, beside the finale's, so that tools/conveyor.py brings them home with them: res/older/films/<key>-<film>-<phone|desk>.mp4 (the small copies; the whole ones stay in /root/older-prev), res/pairs/<key>-<screen>-pairNN.jpg in an order drawn by lot, their key in res/pairs.key.json
++D=$1; N=$2; O=$D/older-out; PY=${PY:-/root/mp/bin/python}; W=${BASE:-/workspace/base}; L=${PREV:-/root/older-prev}; cd "$D/enc" || exit 1; [ -f tools/gpu/recall.sh ] || { echo "NOT FILMED: there is no recorder for older chapters here (tools/gpu/recall.sh, H-BASE)" | tee "$D/res/pairs-older.txt"; exit 1; }; while [ -n "$(find ${RELEASE:-/root/release.on} -mmin -8 2>/dev/null)" ]; do sleep 1; done      # (a build being made and checked goes first)
++PHONE=${PHONE:-6} DESK=${DESK:-6} bash tools/gpu/recall.sh "$O" $(cat "$D/older") > "$D/res/rec-older.txt" 2>&1; mkdir -p "$D/res/older/films" "$L"; n=0
++for K in $(cut -d: -f1 "$D/older" | sort -u); do for f in "$O/$K"/small/*.mp4; do [ -f "$f" ] && cp "$f" "$D/res/older/films/$K-$(basename "$f")" && n=$((n+1)); done
++  B=$W/$K; [ "$AGAINST" = prev ] && [ -d "$L/$K" ] && B=$L/$K; M=$(grep -v '^#' "tools/gpu/pairs.$K.txt" 2>/dev/null); [ -n "$M" ] || M=$(ls "$O/$K"/*.mp4 2>/dev/null | sed -E 's#.*/##; s#-(phone|desk)\.mp4$##' | sort -u | sed 's#$#:*4#')
++  if [ -d "$B" ] && [ -x "$PY" ]; then for s in phone desk; do SCREEN=$s NAME=$K-$s- "$PY" -I tools/gpu/pairs.py "$D/res/pairs" "$N" "$B" "$O/$K" $M >> "$D/res/pairs-older.txt" 2>&1; done; else echo "$K: nothing to lay it beside ($B)" >> "$D/res/pairs-older.txt"; fi
++  rm -rf "$L/$K.new"; cp -al "$O/$K" "$L/$K.new" 2>/dev/null && { rm -rf "$L/$K"; mv "$L/$K.new" "$L/$K"; }; done; rm -rf "$O"; echo "$n films of $(cut -d: -f1 "$D/older" | sort -u | tr '\n' ' ')and $(ls "$D/res/pairs" 2>/dev/null | grep -c '^[ce][h0-9].*-pair') pairs beside the before"
+diff --git a/tools/gpu/pairs.py b/tools/gpu/pairs.py
+index 874de84..2f3b756 100644
+--- a/tools/gpu/pairs.py
++++ b/tools/gpu/pairs.py
+@@ -1,12 +1,13 @@
+ # pairs.py <out folder> <seed> <folder A> <folder B> film:from:step:n ...   the same moment of two builds, one row over the other in an order drawn by lot; the key stays in key.json (never shown to the judge)
++#   film:*4 : four moments spread over that film by the one of the two that is shorter, seven pictures half a second apart.  SCREEN=phone|desk : of recany.mjs's films (<film>-phone.mp4 beside <film>-desk.mp4) that screen's.  NAME=<words> : before each pair's name, its key added to the key that is there (older.sh)
+ import sys,os,json,random,cv2,numpy as np
+-out,seed,FA,FB=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4]; os.makedirs(out,exist_ok=True); R=random.Random(seed); K={}
++out,seed,FA,FB=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4]; os.makedirs(out,exist_ok=True); R=random.Random(seed); SCR,NAME=os.environ.get('SCREEN',''),os.environ.get('NAME',''); KF=out+'.key.json'; K=json.load(open(KF)) if NAME and os.path.exists(KF) else {}
+ def find(F,film,a,b):
+     for f in sorted(os.listdir(F)):
+         if not f.endswith('.mp4'): continue
+         q=f[:-4].split('-')
+-        if q[0]!=film: continue
+-        s=float(q[1].replace('_','.')) if len(q)>1 else 0.0
++        if q[0]!=film or (SCR and SCR not in q[1:]): continue
++        s=float(q[1].replace('_','.')) if len(q)>1 and q[1][:1].isdigit() else 0.0
+         c=cv2.VideoCapture(F+'/'+f); end=s+c.get(7)/c.get(5)
+         if s<=a and end>=b: return c,s
+     return None,0
+@@ -19,9 +20,16 @@ def row(F,film,a,st,n,w):
+         if not ok: return None
+         h=im.shape[0]; im=im[int(h*.11):int(h*.89)]; P.append(cv2.resize(im,(w,int(w*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA))
+     return np.hstack(P)
+-for j,q in enumerate(sys.argv[5:],1):
++def secs(F,film):
++    c,s=find(F,film,0,0); return c.get(7)/c.get(5) if c is not None else 0.0
++want=[]
++for q in sys.argv[5:]:
++    f,*r=q.split(':')
++    if r and r[0][:1]=='*': n=int(r[0][1:] or 4); L=min(secs(FA,f),secs(FB,f)); want+=['%s:%.1f:0.5:7'%(f,min(max(0,(i+0.5)/n*L-1.5),L-3.2)) for i in range(n)] if L>4 else []
++    else: want.append(q)
++for j,q in enumerate(want,1):
+     film,a,st,n=q.split(':'); a,st,n=float(a),float(st),int(n); w=int(2400/n); A,B=row(FA,film,a,st,n,w),row(FB,film,a,st,n,w)
+     if A is None or B is None: print('no such moment',q); continue
+     h=min(A.shape[0],B.shape[0]); A,B=A[:h],B[:h]; flip=R.random()<0.5; T,L=(B,A) if flip else (A,B); bar=np.full((44,A.shape[1],3),30,np.uint8); b1,b2=bar.copy(),bar.copy(); cv2.putText(b1,'pair %d   X'%j,(14,31),0,0.9,(255,255,255),2,cv2.LINE_AA); cv2.putText(b2,'pair %d   Y'%j,(14,31),0,0.9,(255,255,255),2,cv2.LINE_AA)
+-    cv2.imwrite('%s/pair%02d.jpg'%(out,j),np.vstack([b1,T,b2,L]),[1,90]); K['pair%02d'%j]={'moment':q,'X':'B' if flip else 'A','Y':'A' if flip else 'B'}; print('pair%02d'%j,q,'%dx%d'%(A.shape[1],2*h+88))
+-json.dump(K,open(out+'.key.json','w'),indent=1)
++    cv2.imwrite('%s/%spair%02d.jpg'%(out,NAME,j),np.vstack([b1,T,b2,L]),[1,90]); K['%spair%02d'%(NAME,j)]={'moment':q,'X':'B' if flip else 'A','Y':'A' if flip else 'B'}; print('pair%02d'%j,q,'%dx%d'%(A.shape[1],2*h+88))
++json.dump(K,open(KF,'w'),indent=1)
+diff --git b/tools/light/people.sh b/tools/light/people.sh
+new file mode 100644
+index 0000000..54af337
+--- /dev/null
++++ b/tools/light/people.sh
+@@ -0,0 +1,9 @@
++#!/bin/sh
++# people.sh <key> <a folder with the places' .bin and .names> [python with bpy] · THE TWO SMALL FILES OF A CHAPTER'S PLACES (for the finale alone, as masters/v34.0/light/places.sh, until v35.0): the light that falls on PEOPLE where the walls keep their own look (`people`), and what each place gives back to whatever shines in it
++# (`around`). From anywhere; two minutes on four cores. Which places, their lamps, their files and where each is looked round from: <the chapter's masters folder>/light/light.json. Run it again when a place is built differently or a lamp of it moves. What the files hold: masters/v34.0/light/README.md
++set -e; R=$(cd "$(dirname "$0")/../.." && pwd); L=$R/masters/v34.0/light; O=$R/masters/v33.0/light; K=${1:?whose light: a chapter}; W=${2:?the places}; PY=${3:-python3}; T="python3 -I $R/tools/light/table.py $K"
++set -- $($T people); g++ -O3 -march=native -fopenmp "$O/bake.cpp" -o "$W/bake"; case "$($T walls 2>/dev/null | cut -d' ' -f1)" in '') ;; *) python3 -I "$R/$($T walls | cut -d' ' -f1)" "$W";; esac; python3 -I "$R/$1" "$W"; OUT=$2
++A=""; for q in $($T ppl | tr ' ' ':'); do n=${q%%:*}; r=${q#*:}; (cd "$W" && ./bake $n.bin $n.txt $n.out 2500 4 2>&1 | tail -1); node "$O/smooth.mjs" "$W/$n.out" "$W/$n.sm" ${r%%:*} ${r##*:}; A="$A $n=$W/$n.sm=$(grep '^grid' "$W/$n.txt" | cut -d' ' -f2-7 | tr ' ' ',')=$(grep '^group' "$W/$n.txt" | cut -d' ' -f2 | paste -sd,)"; done
++node "$L/packppl.mjs" "$R/assets/$OUT.glb" $A
++F=""; E=""; for q in $($T eyes | tr ' ' '='); do n=${q%%=*}; at=${q#*=}; nice -n 10 "$PY" "$L/env.py" "$W" $n $at "$W/env-$n" 2>&1 | grep '^ENV'; F="$F $n=$W/env-$n.npy"; E="$E $n=$at"; done
++"$PY" "$L/filter.py" "$W/envs" $F; node "$L/packenv.mjs" "$W/envs" "$R/assets/$($T around).glb" $E
+diff --git b/tools/light/shade.sh b/tools/light/shade.sh
+new file mode 100644
+index 0000000..03f95a6
+--- /dev/null
++++ b/tools/light/shade.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++# shade.sh <key> <a scratch folder> · A CHAPTER'S BODIES' OWN SOFT SHADE (for the finale alone, as masters/v34.0/light/make.sh, until v35.0), made again from the shipped bodies (read, never written). From anywhere; about a minute a body on two cores.
++# Which bodies, each with the file its takes are in, the take it stands in and more poses it moves through: <the chapter's masters folder>/light/light.json, `shade`.
++# Run it again when a body's file is made again (its points counted or ordered anew): a body whose count of points no longer matches is drawn as wholly open, never wrong.
++# EACH BODY IS TRACED IN THE TAKE IT STANDS IN, THEN AGAIN KNOWING OF LAYERS (`under`), THEN IN MORE POSES IT MOVES THROUGH; skymend.mjs, the last step, lays them together (HUNT-WORLD, 24 Dec 2026: build 179 went live with the first trace alone, and whatever an arm, a hand or a leg touched in that one pose
++# was black for good, and whatever dipped a hair under another layer: wounds on the night clerk's neck, a hole in his shirt, the insides of Zavier's sleeves). A new body gets poses of its own, its arms and its legs away from it in some of them.
++#   OUT=<file> writes another file than the game's; MEND=0 leaves the last step out (to see what it does)
++set -e; R=$(cd "$(dirname "$0")/../.." && pwd); cd "$R"; K=${1:?whose light: a chapter}; W=${2:?a scratch folder}; mkdir -p "$W"; L=masters/v34.0/light; T="python3 -I tools/light/table.py $K"; FILE=$($T shade)
++g++ -O3 -march=native -ffast-math -fopenmp -o "$W/sky" $L/sky.cpp; $T bodies > "$W/bodies.txt"; P=
++pose() { node $L/dump.mjs assets/$1.glb assets/$2.glb ${3%:*} ${3#*:} "$4" < /dev/null; }
++while read -r j; do set -- $j
++  b=$1; f=$2; t=$3; shift 3; o="$W/$b"; P="$P $b=$o"; pose $b $f $t "$o"; nice -n 10 "$W/sky" "$o.bin" "$o.sky" 256; [ "${MEND:-1}" = 0 ] && continue
++  nice -n 10 "$W/sky" "$o.bin" "$o.u.sky" 256 under; i=0; M=; for t in "$@"; do i=$((i + 1)); pose $b $f $t "$o.$i"; nice -n 10 "$W/sky" "$o.$i.bin" "$o.$i.sky" 128 under; rm -f "$o.$i.bin"; M="$M $o.$i"; done
++  node $L/skymend.mjs assets/$b.glb "$o" "$o.u" $M < /dev/null; done < "$W/bodies.txt"
++node $L/packsky.mjs "${OUT:-assets/$FILE.glb}" $P
+diff --git b/tools/light/table.py b/tools/light/table.py
+new file mode 100644
+index 0000000..744be53
+--- /dev/null
++++ b/tools/light/table.py
+@@ -0,0 +1,13 @@
++# tools/light/table.py <key> <what> [name] · a chapter's own light, told once (<its masters folder>/light/light.json), in words a shell reads; for walls.sh, people.sh and shade.sh beside this
++#   what: walls -> "<lamps> <file> <grain> <coarse>"    places -> the walls' places    people -> "<lamps> <file>"    ppl -> a line a place "<name> <grain> <coarse>"    around -> the file    eyes -> a line a place "<name> <x,y,z>"
++#         shade -> the file    bodies -> a line a body "<key> <its takes' file> <take:second> <other takes ...>"    boxes -> a line a place "<name> [x0,y0,z0,x1,y1,z1]" (masters/v33.0/light/export.js's BOX)
++import json, os, sys
++sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
++import assemble as A
++K, W = sys.argv[1:3]; where = A.configs(); f = os.path.join(os.path.dirname(where[K]), 'light', 'light.json') if K in where else ''
++if not f or not os.path.isfile(f): sys.exit('%s has told no light of its own yet: write %s (masters/v33.0/light/light.json is the pattern)' % (K, A.rel(f) if f else 'its chapter.json first'))
++T = json.load(open(f, encoding='utf-8')); part = {'places': 'walls', 'ppl': 'people', 'eyes': 'around', 'bodies': 'shade'}.get(W, W)
++if part not in T: sys.exit('%s says nothing of `%s`' % (A.rel(f), part))
++P = T[part]
++print({'walls': lambda: ' '.join([P['lamps'], P['file'], P['grain'], P['coarse']]), 'places': lambda: ' '.join(P['places']), 'people': lambda: P['lamps'] + ' ' + P['file'], 'ppl': lambda: '\n'.join(' '.join([n] + v) for n, v in P['places'].items()), 'around': lambda: P['file'],
++       'eyes': lambda: '\n'.join(n + ' ' + v for n, v in P['eyes'].items()), 'shade': lambda: P['file'], 'bodies': lambda: '\n'.join(' '.join(b) for b in P['bodies']), 'boxes': lambda: '\n'.join(n + ' ' + json.dumps(b, separators=(',', ':')) for n, b in P.items())}[W]())
+diff --git b/tools/light/walls.sh b/tools/light/walls.sh
+new file mode 100644
+index 0000000..c33ebd9
+--- /dev/null
++++ b/tools/light/walls.sh
+@@ -0,0 +1,9 @@
++#!/bin/sh
++# walls.sh <key> <work dir with *.bin> [paths a point: 3000] [places] · A CHAPTER'S PLACES LIT FOR REAL, from what export.js took out of the running game to the game's files (for the finale's hotel alone, as masters/v33.0/light/make.sh, until v35.0). From anywhere; minutes a place on four cores.
++# Which places, their lamps and their files: <the chapter's masters folder>/light/light.json. Its lamps are a script of its own (`walls.lamps`) that writes <work>/<place>.txt, as masters/v33.0/light/places.py does.
++# THE .bin AND .names OF A PLACE: masters/v33.0/light/export.js run in the lab with that place's box (python3 -I tools/light/table.py <key> boxes) and the groups it stands in
++# (24 Dec 2026, build 176: the two corridors and the lobby too, each in its own white: b_world.js RLW; rooms 1203 and 1205 are traced by places.py as well and are better without)
++# (23 Dec 2026: the two bedrooms of the ninth floor alone are lit by it: b_world.js RLP says why; the grain is taken out and the grid made 1.7 times coarser by smooth.mjs before it is packed)
++set -e; R=$(cd "$(dirname "$0")/../.." && pwd); H=$R/masters/v33.0/light; K=${1:?whose light: a chapter}; W=${2:?the places, exported}; N=${3:-3000}; T="python3 -I $R/tools/light/table.py $K"; set -- "${4:-$($T places)}" $($T walls); P=$1; L=$2; F=$3; GR=$4; CO=$5
++g++ -O3 -march=native -fopenmp "$H/bake.cpp" -o "$W/bake"; python3 -I "$R/$L" "$W"
++for p in $P; do (cd "$W" && ./bake $p.bin $p.txt $p.out $N 4 2>&1 | tail -1); n=$(grep '^group' "$W/$p.txt" | cut -d' ' -f2 | paste -sd,); b=$(grep '^grid' "$W/$p.txt" | cut -d' ' -f2-7 | tr ' ' ','); node "$H/smooth.mjs" "$W/$p.out" "$W/$p.sm" $GR $CO; node "$H/pack.mjs" "$W/$p.sm" "$n" "$b" "$R/assets/$F$p.glb"; done
+diff --git a/tools/twins.mjs b/tools/twins.mjs
+index 4123009..a08c052 100644
+--- a/tools/twins.mjs
++++ b/tools/twins.mjs
+@@ -1,12 +1,14 @@
+ /* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time.
+-     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs            opens the chapter with nothing drawn and says which rows of the table (masters/v33.0/parts/a_twins.js) are not there or not true any more; exit 3 if any
+-     ... node tools/twins.mjs --write                                                  writes the table again: assemble and build after it
++     ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs [e5c4]            opens the chapter (the finale unless named) with nothing drawn and says which rows of its table (its own parts/a_twins.js) are not there or not true any more; exit 3 if any
++     ... node tools/twins.mjs [e5c4] --write                                                  writes the table again: assemble and build after it
++   A chapter takes it up by the finale's two pieces: `const TWINS<its number> = {}` in a part a_twins.js, and mendTwins with twinFound (src/, or masters/v33.0/parts, b_world.js) in the place of its own
+    A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs';
+-const HERE = path.dirname(fileURLToPath(import.meta.url)), PART = path.join(HERE, '../masters/v33.0/parts/a_twins.js'), CH = 'e5c5', DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs'; import { home, isKey, ROOT, tag } from './chapters.mjs';
++const HERE = path.dirname(fileURLToPath(import.meta.url)), CH = process.argv.slice(2).find(isKey) || 'e5c5', H = home(CH), PART = path.join(ROOT, H.parts || H.dir, 'a_twins.js'), TW = 'TWINS' + tag(CH), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
++if (!fs.existsSync(PART) || !fs.readFileSync(PART, 'utf8').includes('const ' + TW + ' = {')) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, PART) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
+ const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(HERE, 'filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
+ await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 }); await p.waitForTimeout(3000);
+-const { found, table } = JSON.parse(await p.evaluate(() => window.__labEval('JSON.stringify({ found: twinFound, table: TWINS55 })'))); await b.close(); const names = Object.keys(found); if (!names.length) { console.log('the table holds every body: nothing is searched at a loading'); process.exit(0); }
++const { found, table } = JSON.parse(await p.evaluate((js) => window.__labEval(js), 'JSON.stringify({ found: twinFound, table: ' + TW + ' })')); await b.close(); const names = Object.keys(found); if (!names.length) { console.log('the table holds every body: nothing is searched at a loading'); process.exit(0); }
+ console.log('searched at this loading (no row, or a file made again since):', names.map(k => k + ' (' + Object.values(found[k]).map(r => (r.length - 1) / 2).reduce((x, y) => x + y, 0) + ' points mended)').join(', ')); if (!process.argv.includes('--write')) process.exit(3);
+-for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const TWINS55 = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': [' + table[k][m].join(', ') + ']').join(', ') + ' }').join(',\n');
+-fs.writeFileSync(PART, t.slice(0, i) + 'const TWINS55 = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);
++for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const ' + TW + ' = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': [' + table[k][m].join(', ') + ']').join(', ') + ' }').join(',\n');
++fs.writeFileSync(PART, t.slice(0, i) + 'const ' + TW + ' = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);

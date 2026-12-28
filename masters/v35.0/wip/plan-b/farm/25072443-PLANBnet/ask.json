@@ -1,0 +1,1 @@
+{"id": "25072443-PLANBnet", "by": "PLAN-B-net", "commit": "1f35cd187cec9fe13b02377268657c7bf230c15a", "rank": 2.0, "stay": 1, "solo": 1, "jobs": [{"name": "net e4c5 its row", "run": "node tools/net/net.mjs check e4c5", "mins": 40, "want": "build browser"}], "patch": "25072443-PLANBnet.patch", "tip": "0cdb631dd389400360e64b134172b261129b660e", "t": 1798183490.098017}

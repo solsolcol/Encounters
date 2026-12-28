@@ -1,0 +1,393 @@
+{
+ "chapter": "e4c3",
+ "asset": "e4c3.9861a2ab3b.js",
+ "sha1": "6d21f6a1e36ae93ef5c922cef0ac0477c5448516",
+ "at": "2026-12-25T06:51:31.357Z",
+ "films": {
+  "festival": {
+   "secs": 46.7,
+   "frames": 1380,
+   "cuts": [
+    2.767,
+    6.2,
+    20.067,
+    26.367,
+    33.4
+   ],
+   "read": {
+    "ton": 357,
+    "aunt": 158,
+    "hermitA": 206,
+    "red": 300,
+    "white": 478,
+    "hermitB": 448,
+    "pho": 481,
+    "goA": 206,
+    "goB": 345,
+    "taper": 192,
+    "girl": 82,
+    "e4monkb 1": 89,
+    "monkshop 1": 84,
+    "e4monkc 1": 53
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "stoop",
+     "who": "goB",
+     "t0": 14.87,
+     "t1": 26.33,
+     "n": 332,
+     "worst": 151.97,
+     "note": "degrees of a bent knee, standing",
+     "seen": 332,
+     "take": "armsup"
+    },
+    {
+     "state": "known",
+     "kind": "stoop",
+     "who": "goA",
+     "t0": 26.37,
+     "t1": 28.47,
+     "n": 51,
+     "worst": 161.66,
+     "note": "degrees of a bent knee, standing",
+     "seen": 37,
+     "take": "sway"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 2.77,
+     "t1": 6.17,
+     "n": 18,
+     "worst": 3.4,
+     "note": "seconds without a breath",
+     "seen": 18,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 105.3,
+   "frames": 3120,
+   "cuts": [
+    98.867
+   ],
+   "read": {
+    "ton": 479,
+    "aunt": 162,
+    "phoH": 2510,
+    "e4devh 1": 309,
+    "e4deve 1": 368,
+    "e4devb 1": 386,
+    "e4devc 1": 312
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 88.97,
+     "t1": 89.07,
+     "n": 2,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 2,
+     "take": "give"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 29,
+     "t1": 31.4,
+     "n": 13,
+     "worst": 2.43,
+     "note": "seconds without a breath",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 51.9,
+     "t1": 66.7,
+     "n": 75,
+     "worst": 14.87,
+     "note": "seconds without a breath",
+     "seen": 75,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 68.67,
+     "t1": 70.87,
+     "n": 12,
+     "worst": 2.3,
+     "note": "seconds without a breath",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 83.63,
+     "t1": 85.63,
+     "n": 11,
+     "worst": 2.17,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 123.8,
+   "frames": 3660,
+   "cuts": [
+    117.367
+   ],
+   "read": {
+    "aunt": 421,
+    "phoH": 3419,
+    "e4devh 1": 236
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 107.47,
+     "t1": 107.57,
+     "n": 2,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 2,
+     "take": "give"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 21.7,
+     "t1": 24.5,
+     "n": 15,
+     "worst": 2.9,
+     "note": "seconds without a breath",
+     "seen": 15,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 70.4,
+     "t1": 85.2,
+     "n": 75,
+     "worst": 14.87,
+     "note": "seconds without a breath",
+     "seen": 75,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 87.17,
+     "t1": 89.37,
+     "n": 12,
+     "worst": 2.3,
+     "note": "seconds without a breath",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 102.13,
+     "t1": 104.13,
+     "n": 11,
+     "worst": 2.17,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "endC": {
+   "secs": 112.7,
+   "frames": 3347,
+   "cuts": [
+    106.267
+   ],
+   "read": {
+    "aunt": 123,
+    "phoH": 2932,
+    "e4devh 1": 287,
+    "e4deve 1": 293,
+    "e4devb 1": 298,
+    "e4devc 1": 306
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 96.37,
+     "t1": 96.47,
+     "n": 2,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 2,
+     "take": "give"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 27.3,
+     "t1": 29.3,
+     "n": 11,
+     "worst": 2.13,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 45.77,
+     "t1": 54.77,
+     "n": 46,
+     "worst": 9.13,
+     "note": "seconds without a breath",
+     "seen": 46,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 59.27,
+     "t1": 74.07,
+     "n": 75,
+     "worst": 14.9,
+     "note": "seconds without a breath",
+     "seen": 75,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 76.07,
+     "t1": 78.27,
+     "n": 12,
+     "worst": 2.3,
+     "note": "seconds without a breath",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 91,
+     "t1": 93,
+     "n": 11,
+     "worst": 2.17,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 135,
+   "frames": 4006,
+   "cuts": [
+    25.233,
+    128.633
+   ],
+   "read": {
+    "aunt": 850,
+    "phoH": 3642
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 118.7,
+     "t1": 118.9,
+     "n": 3,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 3,
+     "take": "give"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 20.43,
+     "t1": 25.03,
+     "n": 24,
+     "worst": 4.77,
+     "note": "seconds without a breath",
+     "seen": 24,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 81.67,
+     "t1": 96.47,
+     "n": 75,
+     "worst": 14.87,
+     "note": "seconds without a breath",
+     "seen": 75,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 98.43,
+     "t1": 100.63,
+     "n": 12,
+     "worst": 2.3,
+     "note": "seconds without a breath",
+     "seen": 12,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 113.4,
+     "t1": 115.4,
+     "n": 11,
+     "worst": 2.13,
+     "note": "seconds without a breath",
+     "seen": 11,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 24,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

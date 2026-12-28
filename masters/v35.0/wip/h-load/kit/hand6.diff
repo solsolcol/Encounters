@@ -1,0 +1,237 @@
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -79,7 +79,7 @@
+ | `kit.rails({ pose, onFrame, onTap, hold })` / `kit.railsMarks` / `kit.railsSlow` / `kit.railsState` | v32.0 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md: "this on rails shooter"; "The game must be on rails and always moving forward ... the camera guides the entire sequence"; the 89th seam): THE RAILS, a mode of play as the tag mode is one, in which THE CHAPTER CARRIES HIS EYES: `pose(t, dt)` asked every live frame for `{ x, y, z, yaw, pitch, roll, fov }` (his own walk and look dead); `onFrame(t, dt)` the chapter's step on THE MODE'S CLOCK (wall time only while live: still under a menu, a window, a minigame, a film, a faint, a hidden tab; `kit.railsSlow(k, { secs })` slows it); `onTap(r)` a finger come DOWN on the picture or a click told at once as a ray from the lens through that point (`origin`, `dir`, `nx`, `ny`, `by`, `held`), whichever finger made it while another holds, never a stick, a look, a lock, a hotspot, the torch or the eye; `hold: { label, key, onChange }` a button of the mode's own at the screen's foot (#railsHold; Space unless named), let go for him the moment the mode is not live; `kit.railsMarks(list)` rings on one canvas over the picture (#railsFx) at a place in the world (followed; `rm` metres there) or a share of the screen; `kit.rails(null)` leaves him where the rails put him with the roll and the lens given back, `{ back: true }` exactly as he was. Refused outside play and a film and in the tag mode; kitReset leaves it; a film never inherits its roll or lens (railsCamZero). Its save is the chapter's (`kit.losePoint`). Registry: `#railsHold` in `roots` and `fixed`, `#railsFx` in `world`. fixturetest railsAbsent, railsOn, railsWalkDead, railsTapRay, railsHoldKey, railsTapUnderHold, railsHoldUp, railsHoldPress, railsHoldRelease, railsMarks, railsSlow, railsUnderMenu, railsLeft (green 14 Dec 2026). e5c4's way back | — (first person, as always) |
+ | `render.far` | v32.0 (R68 of docs/V32.0-E5C4-PLAN.md: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?"; the ninetieth seam): HOW FAR THE LENS DRAWS. The camera's far plane is 160 m (v8.9: a set fits inside it); a chapter whose world is longer (e5c4's road, 305 m end to end) declares `render: { far }` and the lens draws that far, so a long band of trees or a building past 160 m is never cut by a far plane moving with him. Applied as the camera is made and on every change of chapter (main.js `farFor`, `applyRender`); a pocket world past it must still be hidden by the chapter (e5c4's worldTick shows one place at a time). e5c4 declares 400; fixturetest farSeam (absent 160, declared 400, the fixture's own 160) | — (160, as always) |
+ | `render.noLight` | v34.0 (24 Dec 2026; the wait before the finale's opening measured part by part): A CHAPTER WHOSE PLAY IS DRAWN WITH EVERY LIGHT HIDDEN SAYS SO. How many lights are drawn is part of every lit thing's program; the finale's rooms are drawn with none (its light is laid in their paint), its films with theirs. Declared (`render: { noLight: true }`), the programs its play needs are asked for ahead of time in that state as well as the settled one (main.js `aheadStep`), and the list of light states learnt or shipped (`lightMemRead`) passes the state of none over: it used to make the whole scene again in it, 4.3 s of a fast machine's 18.9 before the first picture | — (the settled lights alone are asked for ahead; the list is what it always was) |
+-| `stage.more` | v34.0 (24 Dec 2026; the title does the curtain's work): A STAGE THAT HAS MORE TO DO BEFORE IT IS READY. `ready()` answers no and `more` stands true: work of the stage's own on what has landed (the finale's bodies dressed, their faces' paint worked out) is done a slice a call, and it is asked again as soon as the page has drawn, on the title and under a curtain alike, and is never taken for a world that will not come (the six quiet seconds) | — (asked every fifth of a second, as ever) |
++| `stage.more` | v34.0 (24 Dec 2026; the title does the curtain's work): A STAGE THAT HAS MORE TO DO BEFORE IT IS READY. `ready()` answers no and `more` stands true: work of the stage's own on what has landed (the finale's bodies dressed, their faces' paint worked out) is done a slice a call, and it is asked again as soon as the page has drawn, on the title and under a curtain alike, and is never taken for a world that will not come (the six quiet seconds). `more` may be 'wait': all that is left waits for something made beside the page (a worker's answer), and it is asked again in a twenty-fifth of a second | — (asked every fifth of a second, as ever) |
+ | `stage.warmPasses(r, scene, cam)` | v34.0: THE STAGE'S OWN WARM, HANDED OVER A PASS AT A TIME. A stage whose things draw pictures of their own as they are drawn (the finale's mirrors, whose pictures need programs of their own in every light) gives an iterator that draws one pass a step; on the title the engine runs it with the page given back between two steps, before the one whole draw in which the stage's own hook would otherwise do all of it in one breath and now finds it done. Under a curtain it is not called: the whole draw is quicker there | — (nothing is run) |
+ | a stage's `preroll(info)`: `info.from`, `info.of` | v34.0: the opening's shots are drawn on the title now, while it is read, and may be cut short there by START: the iterator is closed that instant (its `finally` puts the world back) and opened again under the curtain with `from`, how many steps are drawn already; a stage that does not read it draws them again. It may write `info.of`, how many steps there are, for the loading line | — (`from` 0; the line reckons by itself) |
+ | event kind `pick` | v33.0 (the ninety-first seam; e5c5's night, Chad's tap R6 "Until Dawn horror drama"): THE CHOICE: two answers low in the middle (`options`), a ring of time between them emptying over `secs`; a tap or a click on one takes it, A ← 1 the left and D → 2 the right (Space, E and Enter take nothing); time takes the `quiet` one, drawn dashed from the start; the chosen card held `hold` s, then `{ pick, timed }`; in a film through `eventWait`; picture `pick`; #evPick. docs/V33.0-E5C5-SEAMS.md; fixturetest pickDemo, pickAbsent, pickTap, pickKey, pickTimesOut, pickGoneAfter, pickInFilm | — |
+--- a/masters/v33.0/parts/b_worldx_life.js
++++ b/masters/v33.0/parts/b_worldx_life.js
+@@ -62,7 +62,9 @@
+     /* what a body's skin says at the pose it stands in: the lowest point of its feet, or of its seat under the hips (in the body's own frame) */
+     function lifeSkin(X, what) {
+       const mesh = X.near[0], P = mesh.geometry.attributes.position, v = lfv(0), h = lfv(1); let lo = Infinity, n = 0; X.g.updateWorldMatrix(true, true); X.hips.getWorldPosition(h); X.g.worldToLocal(h);
+-      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; mesh.getVertexPosition(i, v); mesh.localToWorld(v); X.g.worldToLocal(v);
++      /* (24 Dec 2026, the wait before the opening measured: a second and more of it at a mid phone's speed was here. At every point three's localToWorld and worldToLocal ask every parent up to the world for its place again and turn a matrix over: asked once, for all of them, the same steps by the same numbers) */
++      mesh.updateWorldMatrix(true, false); X.g.updateWorldMatrix(true, false); const MW = mesh.matrixWorld, GI = new THREE.Matrix4().copy(X.g.matrixWorld).invert(), SM = FASTSKIN ? skinMats(mesh) : null;
++      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(MW); v.applyMatrix4(GI);
+         if (what === 'seat' && (Math.abs(v.x - h.x) > 0.17 || Math.abs(v.z - h.z) > 0.12)) continue; if (v.y < lo) lo = v.y; n++; }
+       return { lo: n ? lo : 0, n, hx: h.x, hy: h.y, hz: h.z };
+     }
+@@ -141,7 +143,7 @@
+         for (const [S, sx] of [['Left', 1], ['Right', -1]]) { const fq = b[S + 'Foot'].getWorldQuaternion(new THREE.Quaternion());
+           lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
+           if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
+-        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
++        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
+         if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
+         const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
+         const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
+--- a/masters/v33.0/parts/c_cast.js
++++ b/masters/v33.0/parts/c_cast.js
+@@ -87,6 +87,7 @@
+       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
+         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
+       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
++      if (T.full && have(T.full)) parseOnce(T.full).catch(() => {});      // (24 Dec 2026, the wait before the opening measured: the two heaviest files of the chapter, 8 and 7 MB, were asked for only once their lighter bodies stood, the last two to come, everything else waiting. Asked for with the rest; laid on the bones when those are there, as ever: addLevel, which says so if one never comes)
+       if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
+       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
+       P.stillTalk = true;
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2506,7 +2506,9 @@
+       feetWarm,
+       /* (v34.0: `until`: past that moment on the page's clock the rest of them wait for the next call; answers whether all are dressed) */
+       lampWarm: (until = Infinity) => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+-        for (const P of people) if (P.ready && P.group) { if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return true; },
++        let late = false; for (const P of people) if (P.ready && P.group) { if (until !== Infinity && FC55.waits(P)) { late = true; continue; } if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return late ? 'wait' : true; },
++      /* (v34.0: and the lists of the moving faces, asked of a worker as each body lands: src/faces/skin.mjs fxAsk; `wait` above: all that is left waits for one) */
++      listsAsk: () => { for (const P of people) FC55.ask(P); },
+       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
+       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
+       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
+--- a/masters/v33.0/parts/d_play.js
++++ b/masters/v33.0/parts/d_play.js
+@@ -107,7 +107,7 @@
+          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+          makes them; with the lamp at nothing it draws her exactly as before) */
+-      ready: () => { const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm && !FILMSAPI.lampWarm(performance.now() + 40)) { if (S) S.more = true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
++      ready: () => { if (FILMSAPI && FILMSAPI.listsAsk) FILMSAPI.listsAsk(); const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); const w = FILMSAPI.lampWarm ? FILMSAPI.lampWarm(performance.now() + 40) : true; if (w !== true) { if (S) S.more = w || true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
+       more: false, warmPasses: (r, sc, cam) => WORLD.mirrorPasses(r, sc, cam),
+         // (R157: and the lighter levels laid, before anything is warmed)
+       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -8491,7 +8491,9 @@
+     /* what a body's skin says at the pose it stands in: the lowest point of its feet, or of its seat under the hips (in the body's own frame) */
+     function lifeSkin(X, what) {
+       const mesh = X.near[0], P = mesh.geometry.attributes.position, v = lfv(0), h = lfv(1); let lo = Infinity, n = 0; X.g.updateWorldMatrix(true, true); X.hips.getWorldPosition(h); X.g.worldToLocal(h);
+-      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; mesh.getVertexPosition(i, v); mesh.localToWorld(v); X.g.worldToLocal(v);
++      /* (24 Dec 2026, the wait before the opening measured: a second and more of it at a mid phone's speed was here. At every point three's localToWorld and worldToLocal ask every parent up to the world for its place again and turn a matrix over: asked once, for all of them, the same steps by the same numbers) */
++      mesh.updateWorldMatrix(true, false); X.g.updateWorldMatrix(true, false); const MW = mesh.matrixWorld, GI = new THREE.Matrix4().copy(X.g.matrixWorld).invert(), SM = FASTSKIN ? skinMats(mesh) : null;
++      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(MW); v.applyMatrix4(GI);
+         if (what === 'seat' && (Math.abs(v.x - h.x) > 0.17 || Math.abs(v.z - h.z) > 0.12)) continue; if (v.y < lo) lo = v.y; n++; }
+       return { lo: n ? lo : 0, n, hx: h.x, hy: h.y, hz: h.z };
+     }
+@@ -8570,7 +8572,7 @@
+         for (const [S, sx] of [['Left', 1], ['Right', -1]]) { const fq = b[S + 'Foot'].getWorldQuaternion(new THREE.Quaternion());
+           lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
+           if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
+-        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
++        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
+         if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
+         const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
+         const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
+@@ -10791,6 +10793,7 @@
+       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
+         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
+       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
++      if (T.full && have(T.full)) parseOnce(T.full).catch(() => {});      // (24 Dec 2026, the wait before the opening measured: the two heaviest files of the chapter, 8 and 7 MB, were asked for only once their lighter bodies stood, the last two to come, everything else waiting. Asked for with the rest; laid on the bones when those are there, as ever: addLevel, which says so if one never comes)
+       if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
+       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
+       P.stillTalk = true;
+@@ -14459,7 +14462,9 @@
+       feetWarm,
+       /* (v34.0: `until`: past that moment on the page's clock the rest of them wait for the next call; answers whether all are dressed) */
+       lampWarm: (until = Infinity) => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+-        for (const P of people) if (P.ready && P.group) { if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return true; },
++        let late = false; for (const P of people) if (P.ready && P.group) { if (until !== Infinity && FC55.waits(P)) { late = true; continue; } if (!filmLightHook(P, until)) return false; if (P.plU) plFloor(P, P.plU, false, 0, true); } return late ? 'wait' : true; },
++      /* (v34.0: and the lists of the moving faces, asked of a worker as each body lands: src/faces/skin.mjs fxAsk; `wait` above: all that is left waits for one) */
++      listsAsk: () => { for (const P of people) FC55.ask(P); },
+       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
+       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
+       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
+@@ -15014,7 +15019,7 @@
+          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+          makes them; with the lamp at nothing it draws her exactly as before) */
+-      ready: () => { const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm && !FILMSAPI.lampWarm(performance.now() + 40)) { if (S) S.more = true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
++      ready: () => { if (FILMSAPI && FILMSAPI.listsAsk) FILMSAPI.listsAsk(); const r = worldReady() && cutLay(); if (S) S.more = false; if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); const w = FILMSAPI.lampWarm ? FILMSAPI.lampWarm(performance.now() + 40) : true; if (w !== true) { if (S) S.more = w || true; return false; } } return r; },      // (v34.0: forty milliseconds of it a call: main.js stageReady)
+       more: false, warmPasses: (r, sc, cam) => WORLD.mirrorPasses(r, sc, cam),
+         // (R157: and the lighter levels laid, before anything is warmed)
+       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+--- a/src/faces/cast.mjs
++++ b/src/faces/cast.mjs
+@@ -27,7 +27,7 @@
+    Nothing here decides by chance and nothing but the eyes' own spring and a held breath of the clock is remembered from frame to frame. */
+ import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, chance } from './mix.mjs';
+ import { bodyLay, bodyBack } from './body.mjs';
+-import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
++import { fxLay, fxHook, fxSet, fxAsk, fxWaits, edgeHook, edgeKey } from './skin.mjs';
+ import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+ import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
+ import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
+@@ -89,6 +89,10 @@
+     const part = !lid && !mouth, face = part && !!fx;      // (the skin, the face's own piece and the rest of the body: no dark dots at the edges of its paint: skin.mjs edgeHook)
+     return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
+   }
++  /* the dearest of it asked for ahead (skin.mjs fxAsk): `ask` as soon as a body has landed, `waits` while its list is on its way: who dresses a slice at a time dresses the others first */
++  const listOf = (P) => { const F = P && P.ready && P.lv && P.lv[0] ? of(P) : null, o = F && F.hd ? F.q : null; return o && o.geometry.morphAttributes.position ? o : null; };
++  function ask(P) { if (!P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].asked) return; P.lv[0].asked = true; const o = listOf(P); if (o) fxAsk(o); }
++  const waits = (P) => { const F = P && P.face; return !!(F && F.q && fxWaits(F.q)); };
+   /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
+   function join(P, made) {
+     if (!P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined) return; P.lv[0].joined = true; const G = P.glintU || (P.glintU = glintU(THREE));
+@@ -197,5 +201,5 @@
+     if (!L.q || L.film) { const old = (l) => t - l.t < 14; L.say = L.say.filter(old); L.hear = L.hear.filter(old); L.q = ready({ apart: W.self.apart, say: L.say, hear: L.hear, mood: L.mood || moodOf(B, L.Q || ['calm', 0.4]), looks: K.place ? undefined : false, look: L.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: L.film ? 0.6 : 0.35 } : null }, B.feels(who)); L.film = false; }
+     F.murmur = W.murmur; drive(P, F, L.q, t, 'play', tg === 'lens' ? spot(who, L.q, t) || E : tg, 0.92, seen(L.q, t));
+   }
+-  const API = { of, dress, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), bodyBack, tap: null }; return API;
++  const API = { of, dress, ask, waits, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), bodyBack, tap: null }; return API;
+ }
+--- a/src/faces/skin.mjs
++++ b/src/faces/skin.mjs
+@@ -10,7 +10,6 @@
+      fxSet(X, w)                                       the strengths, 0..1, in X.names' order, every frame
+    Two of Apple's own faults are kept clear of: no gl_VertexID in a texture read (WebKit bug 244152), no whole number taken from a whole-number vector (283576). */
+ export const FXV = 40, FXWIDE = 1024;
+-const q = (v, s, b) => { const m = (1 << (b - 1)) - 1, x = Math.round(v / s * m); return (x > m ? m : x < -m ? -m : x) & (b === 32 ? -1 : (1 << b) - 1); };
+ /* AN ATTRIBUTE'S NUMBERS, ALL AT ONCE, just as three.js's getX, getY and getZ say them one by one (the whole numbers of a pressed file read back by three's own rule; laid in rows with others or alone). (24 Dec 2026, R222: the loading measured. Asked one by
+    one, through a call and a rule looked up each time, the shapes of the finale's three heads were a tenth of the whole of it, and left 200 MB behind them to be cleared away)
+      raw(a, s)            where its numbers lie: A, one point every `st` of them from `at` on, each to be divided by `m` (0: as it is), and then times `s`
+@@ -23,10 +22,11 @@
+   return o;
+ }
+ /* the list itself: `P` and `N` each shape's own [x, y, z] a point (three.js's own attributes, a `raw` one or a plain row of numbers; N may be missing: the light then does not turn, as three.js has it), `n` points. A point is let go of a shape that moves it less than `still` (a unit of the file: metres) and turns its light less than `turn` (a sine) */
+-export function fxList(P, N, n, still = 4e-5, turn = 0.03) {
++const fxMake = function (P, N, n, still, turn) {
++  const FXV = 40, FXWIDE = 1024, q = (v, s, b) => { const m = (1 << (b - 1)) - 1, x = Math.round(v / s * m); return (x > m ? m : x < -m ? -m : x) & (b === 32 ? -1 : (1 << b) - 1); };
+   const M = P.length, cnt = new Uint32Array(n + 1), sc = new Float32Array(M * 2), on = [], F = Math.fround, s2 = still * still, t2 = turn * turn, V = new Float32Array(n * 6), I = new Uint32Array(n); if (M > FXV * 2) throw new Error(`${M} shapes, room for ${FXV * 2}`);
+-  const of = (a) => a.A ? a : raw(a), num = (v, m) => { if (!m) return v; v /= m; return v < -1 ? -1 : F(v); };
+-  for (let k = 0; k < M; k++) { const a = of(P[k]), b = N && N[k] ? of(N[k]) : null, A = a.A, m = a.m, s = a.s, B = b && b.A, bm = b && b.m, bs = b && b.s; let mx = 1e-9, nm = 1e-9, c = 0;      // (first what each shape moves, and the most it moves anything: two points in three it does not touch at all, and those are passed by as they lie)
++  const num = (v, m) => { if (!m) return v; v /= m; return v < -1 ? -1 : F(v); };
++  for (let k = 0; k < M; k++) { const a = P[k], b = N && N[k] ? N[k] : null, A = a.A, m = a.m, s = a.s, B = b && b.A, bm = b && b.m, bs = b && b.s; let mx = 1e-9, nm = 1e-9, c = 0;      // (first what each shape moves, and the most it moves anything: two points in three it does not touch at all, and those are passed by as they lie)
+     for (let i = 0, e = a.at, f = b ? b.at : 0; i < n; i++, e += a.st, f += b ? b.st : 0) { let x = A[e], y = A[e + 1], z = A[e + 2], u = 0, v = 0, w = 0; if (b) { u = B[f]; v = B[f + 1]; w = B[f + 2]; } if (x === 0 && y === 0 && z === 0 && u === 0 && v === 0 && w === 0) continue;
+       x = num(x, m); y = num(y, m); z = num(z, m); if (s !== 1) { x = F(x * s); y = F(y * s); z = F(z * s); } if (b) { u = num(u, bm); v = num(v, bm); w = num(w, bm); if (bs !== 1) { u = F(u * bs); v = F(v * bs); w = F(w * bs); } } if (x * x + y * y + z * z < s2 && !(u * u + v * v + w * w > t2)) continue;
+       const q6 = c * 6; I[c++] = i; V[q6] = x; V[q6 + 1] = y; V[q6 + 2] = z; V[q6 + 3] = u; V[q6 + 4] = v; V[q6 + 5] = w; cnt[i + 1]++;
+@@ -36,7 +36,24 @@
+   for (let i = 0; i < n; i++) off[i] = ((cnt[i] << 8) | (cnt[i + 1] - cnt[i])) >>> 0;
+   for (let k = 0; k < M; k++) { const [id, v, b] = on[k], mx = sc[k * 2], nm = sc[k * 2 + 1]; for (let l = 0, j = 0; l < id.length; l++, j += 6) { const e = at[id[l]]++ * 2; data[e] = (q(v[j], mx, 11) | (q(v[j + 1], mx, 11) << 11) | (q(v[j + 2], mx, 10) << 22)) >>> 0; data[e + 1] = ((b ? q(v[j + 3], nm, 8) | (q(v[j + 4], nm, 8) << 8) | (q(v[j + 5], nm, 8) << 16) : 0) | (k << 24)) >>> 0; } }
+   for (let k = 0; k < M; k++) { sc[k * 2] /= 1023; sc[k * 2 + 1] /= 127; } return { n, M, H, tot, most, data, off, sc };
++};
++export const fxList = (P, N, n, still = 4e-5, turn = 0.03) => { const of = (a) => a.A ? a : raw(a); return fxMake(P.map(of), N ? N.map(a => a ? of(a) : null) : null, n, still, turn); };
++/* THE LIST ASKED FOR AHEAD, OF A WORKER (24 Dec 2026, the wait before the finale's first picture: three faces' lists were half a second each of a mid phone's time, one after another, with everything waiting for them). `fxMake` above is whole in itself, nothing of this
++   file's named in it, so its own text is handed to a worker as it stands and the numbers it makes there are the numbers it makes here. One mesh at a time, the shapes copied (thirty megabytes, let go again); no worker to be had, or no answer in six seconds: fxLay makes it as ever
++     fxAsk(mesh)      once its body has landed;  fxWaits(mesh)      asked, and not back yet */
++const FXQ = { w: null, no: false, line: [], cur: null, timer: 0 };
++const fxArgs = (mesh) => { const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const turn = (mesh.userData && mesh.userData.turn) || {}; return [A.map(a => raw(a)), B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, g.attributes.position.count]; };
++function fxNext(L = null) {
++  clearTimeout(FXQ.timer); const c = FXQ.cur; if (c) { c.L = L; c.back = true; } const q = FXQ.cur = FXQ.line.shift() || null;
++  if (!q) { if (FXQ.w) { FXQ.w.terminate(); FXQ.w = null; } return; }
++  if (q.mesh.userData.fx || !q.mesh.geometry.morphAttributes.position) return fxNext();      // (laid already, or its shapes gone)
++  try { if (!FXQ.w) { const u = URL.createObjectURL(new Blob(['const f=' + fxMake.toString() + ';onmessage=(e)=>{let L=null;try{L=f(...e.data);}catch(x){}postMessage(L,L?[L.data.buffer,L.off.buffer,L.sc.buffer]:[]);}'], { type: 'text/javascript' }));
++      FXQ.w = new Worker(u); FXQ.w.onmessage = (e) => { URL.revokeObjectURL(u); fxNext(e.data && e.data.data ? e.data : null); }; FXQ.w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); FXQ.no = true; FXQ.w = null; for (const k of FXQ.line) k.back = true; FXQ.line.length = 0; fxNext(); }; }
++    FXQ.timer = setTimeout(() => { FXQ.no = true; const w = FXQ.w; FXQ.w = null; if (w) w.terminate(); for (const k of FXQ.line) k.back = true; FXQ.line.length = 0; fxNext(); }, 6000);
++    const [P, N, n] = fxArgs(q.mesh); FXQ.w.postMessage([P, N, n, q.still, 0.03]); } catch (e) { FXQ.no = true; FXQ.w = null; for (const k of FXQ.line) k.back = true; FXQ.line.length = 0; fxNext(); }
+ }
++export function fxAsk(mesh, still = 4e-5) { const U = mesh.userData; if (U.fx || U.fxq || FXQ.no || typeof Worker !== 'function') return; FXQ.line.push(U.fxq = { mesh, still, L: null, back: false }); if (!FXQ.cur) fxNext(); }
++export const fxWaits = (mesh) => { const q = mesh.userData.fxq; return !!q && !q.back; };
+ /* the same sum the shader makes, for a point, on the processor: what a test holds against the shapes themselves, and what finds an iris for the lamp's spark */
+ export function fxRead(L, i, w, out) { out.fill(0); const e0 = L.off[i] >>> 8, m = L.off[i] & 255; for (let j = 0; j < m; j++) { const e = (e0 + j) * 2, a = L.data[e] | 0, b = L.data[e + 1] | 0, k = L.data[e + 1] >>> 24, p = w[k] * L.sc[k * 2], u = w[k] * L.sc[k * 2 + 1]; if (!w[k]) continue; out[0] += ((a << 21) >> 21) * p; out[1] += ((a << 10) >> 21) * p; out[2] += (a >> 22) * (1023 / 511) * p; out[3] += ((b << 24) >> 24) * u; out[4] += ((b << 16) >> 24) * u; out[5] += ((b << 8) >> 24) * u; } return out; }
+ const DECL = (lids, area) => `
+@@ -73,9 +90,9 @@
+ }
+ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
+   const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const n = g.attributes.position.count;
+-  const turn = (mesh.userData && mesh.userData.turn) || {}, area = !!(B && g.attributes._g0), L = fxList(A.map(a => raw(a)), B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, n, still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
++  const area = !!(B && g.attributes._g0), Q = mesh.userData.fxq, L = Q && Q.L && Q.still === still && Q.L.n === n ? Q.L : fxList(...fxArgs(mesh), still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
+   g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
+-  const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; return X;
++  const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; delete mesh.userData.fxq; return X;
+ }
+ /* NO DOTS ON THE SKIN (R180, 24 Dec 2026: rows of black pinholes above her lip and along her jaw). A graphics chip works out a pixel's paint and light once, at its middle, even where only a corner of it is covered: at the rim of a triangle
+    as thin as a hair that middle lies far outside it, and the paint read there is another island's, hair or darkness (four dots in five: masters/v34.0/faces/rig/dots.py). `centroid` has both read where the skin really is. And a sliver that
+--- a/src/main.js
++++ b/src/main.js
+@@ -24243,7 +24243,7 @@
+   const items = curtainItems();
+   if (titleFilm()) sndAhead();
+   if (warm.asked !== stage) { warm.asked = stage; try { zavInit(); zavLoad(); } catch {} for (const id of items) { try { ivModel(id); itemArtGet(id); } catch {} } return again(150); }      // (what the curtain asks for besides the world's own, once that has landed)
+-  if (zav.loading || !items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none') || !(handsReady && ghostReady && stageReady())) { warm.calm = 0; return again(stageMore() ? 8 : 200); }
++  if (zav.loading || !items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none') || !(handsReady && ghostReady && stageReady())) { warm.calm = 0; return again(stageMore() === true ? 8 : stageMore() ? 40 : 200); }
+   if (aheadAll(0)) return again(60);                    // (the programs, the bodies' too, asked for a few at a time: aheadRun)
+   if (++warm.calm < 2) return again(180);
+   if (warmHolds(items)) return;
+@@ -24376,7 +24376,7 @@
+ }
+ /* v34.0 · A STAGE THAT IS NOT READY YET MAY SAY IT HAS MORE TO DO (`stage.more`, a seam): work of its own on what has landed (the finale's bodies dressed, their faces' paint worked out: seconds of a slow phone's time) done a slice a call instead of all in the first one. It is asked
+    again as soon as the page has drawn, and is not taken for a world that will never be ready meanwhile. A stage without it is asked as it always was */
+-const stageReady = () => { const r = !!stage.ready(); return r; }, stageMore = () => stage.more === true;
++const stageReady = () => { const r = !!stage.ready(); return r; }, stageMore = () => stage.more || false;
+ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) {
+   const t0 = performance.now();
+   /* v14.16: the word goes where the player can see it — on the chapter card
+@@ -24468,7 +24468,7 @@
+        half a second in — and with no percentage until there is something
+        counted, where an empty count used to read as 99 % */
+     show();
+-    if (more) pageTurn(gate); else setTimeout(gate, 180);
++    if (more === true) pageTurn(gate); else setTimeout(gate, more ? 40 : 180);
+   };
+   /* (v34.0: the word on the screen first, then the work: the first look at the world may dress every body in it, seconds of a slow phone's time in one breath, and the word used to be drawn only after it) */
+   if (load) { show(); painted().then(gate); } else gate();

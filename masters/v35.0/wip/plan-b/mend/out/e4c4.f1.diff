@@ -1,0 +1,82 @@
+5497a5498
+>     const KINC = { lamp: [2.6, 1.72, 1.02], fill: 0.14, low: [0.25, 1.12] };      // (the altar's lamps on her family, and how much of a lamp the walls give back to the side turned from it: famLit, below)
+5581a5583,5627
+>     /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
+>        whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
+>        the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
+>        room's own light comes and goes), and never in what Spirit Vision has turned (`uFamR`, its wave from his eyes): the negative is his, to the pixel. No light is added to the scene (v15.1): it is laid in the three people's own programs */
+>     const KINL = { k: 0, to: 0, secs: 1.6, on: { value: new THREE.Vector4(-0.10, 1.85, 5.00, 0) }, r: { value: 0 }, lamp: { value: new THREE.Color(KINC.lamp[0], KINC.lamp[1], KINC.lamp[2]) }, fill: { value: KINC.fill }, low: { value: new THREE.Vector2(KINC.low[0], KINC.low[1]) } };
+>     function famLook(name, secs) { KINL.to = name === 'DARK' ? 1 : 0; KINL.secs = secs || 1.6; if (!secs) KINL.k = KINL.to; }
+>     function famTick(wdt) {
+>       const d = KINL.to - KINL.k; if (d) KINL.k += Math.sign(d) * Math.min(Math.abs(d), wdt / KINL.secs);
+>       const v = kit && kit.vision ? kit.vision() : null; KINL.on.value.w = KINL.k; KINL.r.value = v ? v.r : 0;
+>     }
+>     const KINDONE = new Set();
+>     function famLit(mt) {
+>       if (!mt || KINDONE.has(mt)) return; KINDONE.add(mt); const was = mt.onBeforeCompile;
+>       mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+>         sh.uniforms.uFam = KINL.on; sh.uniforms.uFamR = KINL.r; sh.uniforms.uFamL = KINL.lamp; sh.uniforms.uFamF = KINL.fill; sh.uniforms.uFamY = KINL.low;
+>         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+>         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform float uFamF;\nuniform vec2 uFamY;')
+>           .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
+>             + '  if (fo > 0.001) { vec3 fv = uFam.xyz - vFamW, fn = inverseTransformDirection(normal, viewMatrix); float fd = length(fv); fv /= fd; float nl = dot(fn, fv);\n'
+>             + '    directLight.direction = normalize((viewMatrix * vec4(fv, 0.0)).xyz); directLight.color = uFamL * (fo * (0.12 + 0.88 * smoothstep(uFamY.x, uFamY.y, vFamW.y)) / (1.0 + 0.25 * fd * fd)); directLight.visible = true;\n'
+>             + '    vec3 fs = reflectedLight.directSpecular; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);\n'
+>             + '    reflectedLight.directSpecular = fs + min(reflectedLight.directSpecular - fs, vec3(0.09));\n'      // (a lamp's shine on carved hair, never a white speck on one thread of it)
+>             + '    vec3 fw = vec3(0.26, 0.15, 0.10); reflectedLight.directDiffuse += directLight.color * (max(saturate((nl + fw) / (1.0 + fw)) - saturate(nl), vec3(0.0)) + uFamF * (0.75 + 0.25 * fn.y)) * BRDF_Lambert(material.diffuseColor);\n'      // (skin lets a little of a lamp round the edge of its shade, redder there)
+>             + '  } }'); };
+>       mt.customProgramCacheKey = () => 'famLit'; mt.needsUpdate = true;
+>     }
+>     /* AND ON THE ROOM IT BURNS IN (v35.0): a warm light lay on three people and on no wall beside them. The same lamps, by the same measure of how far and how turned away, on the walls, the ceiling and the floor about her altar and in its own cabinet, and gone three steps from it; and the three flames of her brass
+>        lamp, which burned on the floor and lit nothing, their small pool. Only while the room is dark, and never in what his sight has turned; no light is added to the scene */
+>     const ROOML = { a: { value: new THREE.Vector4(-0.15, 1.72, 4.80, 0.42) }, b: { value: new THREE.Vector4(VILAKKU.x, 0.50, VILAKKU.z, 0.10) } };
+>     function roomLit(mt) {
+>       if (!mt || KINDONE.has(mt) || !mt.isMeshStandardMaterial) return; KINDONE.add(mt); const was = mt.onBeforeCompile, key = mt.customProgramCacheKey ? mt.customProgramCacheKey() : '';
+>       mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
+>         sh.uniforms.uFam = KINL.on; sh.uniforms.uFamR = KINL.r; sh.uniforms.uFamL = KINL.lamp; sh.uniforms.uRoA = ROOML.a; sh.uniforms.uRoB = ROOML.b;
+>         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+>         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform vec4 uRoA;\nuniform vec4 uRoB;')
+>           .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
+>             + '  if (fo > 0.001) { vec3 rn = inverseTransformDirection(normal, viewMatrix), rv = uRoA.xyz - vFamW; float rd = length(rv), ra = uRoA.w * saturate((dot(rn, rv / rd) + 0.25) / 1.25) / (0.5 + 1.5 * rd * rd);\n'
+>             + '    rv = uRoB.xyz - vFamW; rd = length(rv); ra += uRoB.w * saturate((dot(rn, rv / rd) + 0.15) / 1.15) / (0.06 + 2.2 * rd * rd);\n'
+>             + '    reflectedLight.directDiffuse += uFamL * (fo * ra) * BRDF_Lambert(material.diffuseColor); } }'); };
+>       mt.customProgramCacheKey = () => key + 'roomLit'; mt.needsUpdate = true;
+>     }
+>     for (const m of [mWall, mCeil, mFloor, mSkirt]) roomLit(m);
+>     if (have('w4prayershelf')) parseOnce('w4prayershelf').then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) roomLit(m); }); }).catch(() => {});
+>     /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
+>     for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
+5928c5974
+<       phoLook.level.value = name === 'DARK' ? 0.55 : 1;
+---
+>       phoLook.level.value = name === 'DARK' ? 0.55 : 1; famLook(name, secs);
+6300a6347
+>       famTick(wdt);
+6319c6366
+<       phoLook.level.value = 0.55;
+---
+>       phoLook.level.value = 0.55; famLook('DARK', now ? 0 : 1.6);
+7537a7585,7589
+>       /* THE PEOPLE'S LEVELS TOO (v35.0): until then every film drew Amma, Mala and Ravi from their lighter bodies, however near the lens came (0.67 m), their full ones loaded and hidden, against Chad's v26.5 ("30k triangles up close should never have been allowed"). Where Spirit Vision's wave has reached them they are the lighter ones as they were:
+>          the negative is drawn from a body's own folds, and the full one's break it into patches */
+>       { const v = kit && kit.vision ? kit.vision() : null, r = v ? v.r : 0, keep = []; camera.getWorldPosition(_ffv);
+>         for (const P of [cast.amma, cast.mala, cast.ravi]) if (P) { keep.push([P, P.force]); if (r > 0.01 && r > Math.hypot(P.group.position.x - _ffv.x, P.group.position.z - _ffv.z) - 0.35) P.force = 1; }
+>         peopleLevels(); for (const [P, f] of keep) P.force = f; }
+7599c7651
+<     const C_PHO_EYE = [1.35, 1.55, 4.25], D_PHO_EYE = [1.01, 1.58, 3.97];
+---
+>     const C_PHO_EYE = [1.35, 1.55, 4.25], D_PHO_EYE = [1.01, 1.58, 3.97], D_ALL = [1.30, 1.58, 3.90];
+8090a8143
+>           { const w = t >= E.white + 0.19 ? 1 : 0; P.group.position.x = MALA_T.x + 0.11 * w; P.group.position.z = MALA_T.z + 0.05 * w; }      // (v35.0: from where he stands her face was behind her mother's ear all through "You're on your feet!": a hand's breadth aside, taken while the light has everything white)
+8337a8391,8392
+>         /* (v35.0: her son says "Amma... you're standing" to her, and she stood with her back to him. She turns to him on his words, on the spot, as she does in ending A (R82: all of the turn but a neck's), and back to her altar as her daughter speaks) */
+>         if (t > E.Rv + 0.25 && t < E.ph) whenReady(cast.amma, (P) => { const k = smo(c01((t - E.Rv - 0.25) / 1.4)) * (1 - smo(c01((t - E.ml + 0.1) / 1.6))); if (!(k > 0.001)) return; const tg = headOf(cast.ravi, [KR.x, 1.4, KR.z]); ammaTurnTo(P, tg, k); lookNow(P, tg, k, AMMA_NECK, 0.04); });
+8347,8348c8402,8406
+<           { t: E.rise + 4.5, name: 'stand', eye: S_EYE, at: [CHAIR.x + 0.04, 1.26, CHAIR.z + 0.26], fp: 58, fd: 52 },
+<           { t: E.ph - 0.4, name: 'stand', eye: S_EYE, at: [CHAIR.x + 0.04, 1.30, CHAIR.z + 0.28], fp: 58, fd: 52 },
+---
+>           /* (v35.0: from S they stood one behind the other: his teacher's arm came out of her son's face, and on a phone both her children spoke to her unseen. He steps back from them as she stands, and has mother and son, the daughter beyond her and his teacher clear at the side; on a phone the three of the family) */
+>           { t: E.rise + 5.4, name: 'stand', eye: D_ALL, at: () => (isNarrow() ? [D_ALL[0] - 1.4, 1.20, D_ALL[2] + 0.07] : [D_ALL[0] - 1.4, 1.31, D_ALL[2] - 0.10]), fp: 58, fd: 50 },
+>           { t: E.ml - 0.5, name: 'stand', eye: [D_ALL[0] - 0.03, D_ALL[1], D_ALL[2] + 0.01], at: () => (isNarrow() ? [D_ALL[0] - 1.4, 1.20, D_ALL[2] + 0.08] : [D_ALL[0] - 1.4, 1.31, D_ALL[2] - 0.08]), fp: 57, fd: 49 },
+>           { t: E.ml + 1.1, name: 'stand', eye: [D_ALL[0] - 0.06, D_ALL[1], D_ALL[2] + 0.02], at: () => (isNarrow() ? [D_ALL[0] - 1.4, 1.20, D_ALL[2] + 0.30] : [D_ALL[0] - 1.4, 1.31, D_ALL[2] + 0.08]), fp: 55, fd: 46 },
+>           { t: E.ph - 0.4, name: 'stand', eye: [D_ALL[0] - 0.10, D_ALL[1], D_ALL[2] + 0.03], at: () => (isNarrow() ? [D_ALL[0] - 1.4, 1.20, D_ALL[2] + 0.31] : [D_ALL[0] - 1.4, 1.31, D_ALL[2] + 0.09]), fp: 54, fd: 45 },

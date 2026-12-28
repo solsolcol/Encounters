@@ -1,0 +1,779 @@
+diff -ruN a/build.py b/build.py
+--- a/build.py	2026-12-24 21:38:27.661065772 +0000
++++ b/build.py	2026-12-24 21:38:27.669325574 +0000
+@@ -1503,6 +1503,23 @@
+     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
+ assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
+ 
++# THE LIGHTER LISTS ARE CUT FROM OTHER MODELS' OWN TRIANGLES (assets/w55cuts.glb: tools/cutlists.mjs). A model made again no longer fits its lists, and the game then draws it whole and says nothing: the two leads' heads were made again in builds
++# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the print of each shape it was cut from (its index's and its points' own stored bytes): one that is another shape now stops the build (24 Dec 2026, H-SPEED)
++def _shape(p, name):
++    b = pathlib.Path(p).read_bytes(); n = int.from_bytes(b[12:16], 'little'); j = json.loads(b[20:20 + n]); h = hashlib.sha1()
++    q = next((j['meshes'][x['mesh']]['primitives'][0] for x in j['nodes'] if 'mesh' in x and x.get('name', '') == name), None)
++    for i in (q['indices'], q['attributes']['POSITION']) if q else ():
++        v = j['bufferViews'][j['accessors'][i]['bufferView']]; v = (v.get('extensions') or {}).get('EXT_meshopt_compression') or v; o = 28 + n + v.get('byteOffset', 0); h.update(b[o:o + v['byteLength']])
++    return h.hexdigest()[:16]
++def _lists_fresh(p='assets/w55cuts.glb'):
++    b = pathlib.Path(p).read_bytes(); made = (json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['scenes'][0].get('extras') or {}).get('made') or {}
++    old = [f'{f} ({m})' for f, L in made.items() for m, h in L.items() if not pathlib.Path(f).exists() or _shape(f, m) != h]
++    assert made and not old, f'{p}: ' + (f'its lists were cut from another {", ".join(old)} than the one here' if old else 'it does not say what its lists were cut from') + ', so those models would be drawn whole a second time in every soft-focus frame. Cut them again: node tools/cutlists.mjs masters/v33.0/props/cuts.json ' + p
++    # (and a model that goes by another name now: the finale's napkin, telephone and café chair were given names of their own on 23 Dec 2026, and nobody saw that their lists still said the old ones)
++    ch = pathlib.Path('src/chapters/e5/e5c5.js').read_text(encoding='utf-8'); gone = [f for f in made if f"'{pathlib.Path(f).stem}'" not in ch]
++    assert not gone, f'{p}: it holds lists for {", ".join(gone)}, which the finale does not load under that name: write its name of today in masters/v33.0/props/cuts.json and cut the lists again'
++_lists_fresh()
++
+ def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
+     assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'
+     return text.replace(old, new)
+diff -ruN a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+--- a/src/chapters/e5/e5c5.js	2026-12-24 21:38:27.741065777 +0000
++++ b/src/chapters/e5/e5c5.js	2026-12-24 21:38:27.747175452 +0000
+@@ -427,7 +427,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, frontFirst: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+@@ -4384,7 +4384,7 @@
+         const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
+         geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
+         world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
+-          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
++          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.userData = { ...s.userData, own: G.at[0].n }; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
+           CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
+         CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
+       return false; }
+@@ -5101,7 +5101,32 @@
+     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+        for one picture, never four) */
+-    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
++    /* (v34.0, H-SPEED) a picture drawn in the middle of the screen's own: every place in the world was worked out as that drawing began, so none is worked out again (the whole scene was gone through once more for every mirror in the picture) */
++    const placedDraw = (r, sc, cam) => { const mu = sc.matrixWorldAutoUpdate; sc.matrixWorldAutoUpdate = false; try { r.render(sc, cam); } finally { sc.matrixWorldAutoUpdate = mu; } };
++    /* (v34.0, 24 Dec 2026, H-SPEED) ONLY THE PART OF A MIRROR'S PICTURE THAT ITS GLASS SHOWS IS DRAWN. Its picture is the whole screen's, and the glass on the wall a quarter of it, the wet road the lower half: the rest was drawn, lit and never looked at, the dearest thing in those shots. `tm` takes a
++       point of the glass to its place in its own picture, 0 to 1 across and up; `C` its corners, four by four; `mx`, `my` how far aside its shader reads at the most. Back: that part, inside a film's bars where there are any; 0 where none of the glass is on the screen; null, all of it, where nothing can be
++       said. The lens and every pixel inside that part are the same to the bit: the rest is shut off, and what stands wholly outside it is not sent (tools/patchthree.mjs, camera.encSeen) */
++    const _sA = new THREE.Vector4(), _sB = new THREE.Vector4(), _sC = new THREE.Vector4(), _sZ = new THREE.Vector2();
++    function seenPart(r, tm, C, mx, my) {
++      let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const E = 0.02, put = (x, y, w) => { x /= w; y /= w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
++      for (let q = 0; q + 3 < C.length; q += 4) for (let i = 0; i < 4; i++) { const a = C[q + i], b = C[q + (i + 1) % 4]; _sA.set(a.x, a.y, a.z, 1).applyMatrix4(tm); _sB.set(b.x, b.y, b.z, 1).applyMatrix4(tm);
++        if (_sA.w > E) put(_sA.x, _sA.y, _sA.w); if (_sA.w > E !== _sB.w > E) { const k = (E - _sA.w) / (_sB.w - _sA.w); put(_sA.x + (_sB.x - _sA.x) * k, _sA.y + (_sB.y - _sA.y) * k, E); } }      // (cut off a little before the lens, where it runs past it)
++      if (!(x1 >= x0) || !Number.isFinite(x0 + x1 + y0 + y1)) return null;
++      if (r.getScissorTest()) { r.getScissor(_sC); r.getSize(_sZ); const h = _sZ.y || 1; if (_sC.w > h * 0.3) { y0 = Math.max(y0, _sC.y / h); y1 = Math.min(y1, (_sC.y + _sC.w) / h); } }      // (a film's bars: nothing under them is shown, and a mirror turns a picture side for side, never up for down)
++      if (x1 <= 0 || x0 >= 1 || y1 <= y0 || y1 <= 0 || y0 >= 1) return 0;
++      return { x0: Math.max(0, x0 - mx), y0: Math.max(0, y0 - my), x1: Math.min(1, x1 + mx), y1: Math.min(1, y1 + my) };
++    }
++    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
++    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
++    /* (24 Dec 2026, H-SPEED) A PICTURE INSIDE THE PICTURE IS MADE BEFORE THE FRAME IS BEGUN. A glass drew its picture when its own turn came, with half the room already on the page; the wet road, see-through, with nearly all of it. A phone's card draws in tiles: turned to another
++       picture half way it puts the whole half-made frame away, four samples a point, and fetches it back after. So a thing of no size, hung on the glass or the road and drawn before every solid thing (encFirst, tools/patchthree.mjs), asks for the picture; the glass keeps its own place in the order */
++    const ASK55 = { a: null, m: null };
++    function askFirst(host, fn) {
++      if (!ASK55.a) { ASK55.a = new THREE.BufferAttribute(new Float32Array(9), 3); ASK55.m = B({ color: 0x000000, fog: false }); } if (!host.geometry.boundingSphere) host.geometry.computeBoundingSphere();
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', ASK55.a); g.boundingSphere = host.geometry.boundingSphere; owned.push(g);      // (in the picture exactly when the glass is: a glass outside it draws nothing, and sets nothing for an eye of its own)
++      const q = new THREE.Mesh(g, ASK55.m); q.name = 'asks for the picture in it, before the frame'; q.frustumCulled = host.frustumCulled; q.castShadow = q.receiveShadow = false; q.encFirst = -3; q.onBeforeRender = (r, sc, cam) => { if (!MIR.busy) fn(r, sc, cam); }; host.add(q); return q;
++    }
++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+@@ -5177,7 +5202,7 @@
+       const K = 0.62;
+       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+-            clip = new THREE.Vector4(), q = new THREE.Vector4();
++            clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
+       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+@@ -5300,13 +5325,18 @@
+         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
+         clip.multiplyScalar(2.0 / clip.dot(q));
+         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        /* (v34.0) the part of it the glass shows; the shader's own reach aside: the ripple's 0.012, a crack's 0.03, what presses out of it 0.03 */
++        const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
++        if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
+         MIR.busy = true; glass.visible = false;
+         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+-        if (renderer.autoClear === false) renderer.clear();
++        if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
++        cam.encSeen = S;
+         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
+-        renderer.render(sc, cam);
++        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
+         filmLightAim(camera);
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+@@ -5314,7 +5344,7 @@
+         glass.visible = true; MIR.busy = false; MIR.n++;
+         if (glass.material !== mat) glass.material = mat;
+       };
+-      glass.onBeforeRender = draw;
++      glass.onBeforeRender = () => {}; askFirst(glass, draw);      // (its own hook stays, empty: whatever has one is left out of the soft focus's depth)
+       /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
+          the black lifts (v14.15), as the last chapter warmed its phone's picture */
+       const wc = new THREE.PerspectiveCamera(72, 1, 0.08, 160), wv = new THREE.Vector3(), wn = new THREE.Vector3(), wr = new THREE.Matrix4();
+@@ -5322,7 +5352,7 @@
+         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
+         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
+         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
+-        draw(renderer, sc, wc); } });
++        MIR.whole = true; try { draw(renderer, sc, wc); } finally { MIR.whole = false; } } });
+       return mat;
+     }
+     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
+@@ -7015,7 +7045,7 @@
+        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
+     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
+     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
+-      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
++      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), corners = [[-200, 0], [200, 0], [200, 1], [-200, 1]].map(([x, k]) => new THREE.Vector3(LOB.x + x, GY_ROAD + 0.009, ST.road[k]));      // (v34.0: its four corners in the world)
+       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
+         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
+@@ -7030,9 +7060,10 @@
+         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+-      m.onBeforeRender = draw; }
++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } return true; };
++      m.onBeforeRender = () => {}; askFirst(m, (r, sc, cam) => { if (draw(r, sc, cam)) { cityPx(r, r.getRenderTarget()); worldTick(cam, r); } }); }      // (all that the street under the road set for its own eye, put back by the same tick that set it for the picture's)
+     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+     function wetTick(E) {
+       const im = WET.mesh; if (!im) return;
+@@ -7474,7 +7505,8 @@
+         + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+     /* (R76, 22 Dec 2026) his backpack (the one he puts on his rack upstairs) stood on the seat between them: two friends travelling, each at their own window */
+     if (have(WK.bag)) place('cabBag', WK.bag, 0.02, 0.53, 0.90, 0.12, { parent: cabG, h: 0.56, done: (m) => { CAB.bag = m; if (CAB.onBag) CAB.onBag(m); } });
+-    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
++    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { m.traverse(o => { if (o.isMesh) o.encFirst = -1; });      // (v34.0, H-SPEED: drawn after the people in it and before the street: tools/patchthree.mjs, who stands in front is drawn first)
++      const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
+         m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
+         m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
+           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
+@@ -7598,6 +7630,11 @@
+     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
+     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
+     for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
++    /* (v34.0, 24 Dec 2026, H-SPEED) WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine goes over the whole world, 2,300 things and as many bones, to see which has moved: the floor and the street nobody is in, and whoever is not in the scene, half of them. In a
++       film and in play a hidden place or person is passed over, and gone through as it is shown (its own numbers say what has changed since, so nothing is ever left where it stood); under the curtain, where everything is drawn once, nothing is passed over. Whoever asks where a hidden
++       thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
++    const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
++    for (const g of [g9, g12, gL, gLin]) rests(g);
+     function worldTick(cam, r) {
+       cityTick();
+       cam.getWorldPosition(_camW); pplShow(cam);
+@@ -7605,7 +7642,8 @@
+       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
+          the lens stands in is never rightly hidden: when it is, every place is put right again) */
+       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
+-      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
++      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; own.updateMatrixWorld(); }      // (v34.0: the engine went over the world before this: what it passed over is gone through as it is shown)
++      for (const P of people) if (P.group) rests(P.group);
+       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
+       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+         if (up !== upW) { upW = up;
+@@ -7619,7 +7657,7 @@
+       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+          there or gone by the order two things happened to be drawn in) */
+-      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
+       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
+       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
+@@ -8493,7 +8531,8 @@
+         if (!alive) return;
+         const m = cloneSkinned(body.scene), dress = (q, key) => { if (q.material.map) sheetOf(key, q.material.map); q.material = pplDress(q.material, R.who, R.s, R.t, R.shoe); q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; };
+         m.traverse(q => { if (q.isSkinnedMesh) { dress(q, mid); X.near.push(q); } if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) X.hips = q; });
+-        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
++        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); m.traverse(q => { if (q.isBone && !q.parent.isBone) { let hung = false; q.traverse(c => { if (!c.isBone && (c.isMesh || c.isLight || c.isSprite || c.isPoints || c.isLine)) hung = true; }); if (!hung) q.visible = false; } });      // (v34.0: bones draw nothing, and the drawing went through all of them looking for something to draw: 66 a person, every pass)
++        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+         const clip = clips.find(c => c.name === R.take);
+         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };
+diff -ruN a/src/faces/head.mjs b/src/faces/head.mjs
+--- a/src/faces/head.mjs	2026-12-24 21:38:27.857065784 +0000
++++ b/src/faces/head.mjs	2026-12-24 21:38:27.861507678 +0000
+@@ -49,12 +49,17 @@
+   const amt = (k) => k in H.D ? [H.D[k], H.D[k]] : [H.D[k + 'Left'], H.D[k + 'Right']];
+   for (const k in T) { const a = A[T[k]], id = [], d = []; if (k[0] === '+') { for (let i = 0; i < n; i++) { const z = a.getZ(i); if (z < -1e-6) { id.push(i); d.push(z); } } const [x, y] = k.slice(1).split('+').map(amt); if (id.length) pr.push({ x, y, id: Uint16Array.from(id), d: Float32Array.from(d) }); continue; }
+     if (!(k in H.D)) throw new Error('the mouth moves by ' + k + ', the face does not'); for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (x * x + y * y + z * z > 1e-12) { id.push(i); d.push(x, y, z); } } if (id.length) mv.push({ k: H.D[k], id: Uint16Array.from(id), d: Float32Array.from(d) }); }
+-  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined; return { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN) };
++  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined;
++  /* (24 Dec 2026, H-SPEED: 80,000 sums a frame for two people, half of them for a mouth nobody saw.) WORKED OUT WHEN ITS POINTS ARE ASKED FOR, and three asks only for what stands in the picture it is drawing, a mirror's or the screen's; so does whoever reads them otherwise (the motion check) */
++  const Z = { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN), raw: at.array, due: false }; Object.defineProperty(at, 'array', { get: () => { if (Z.due) hdMouthLay(Z); return Z.raw; }, set: (a) => { Z.raw = a; } }); return Z;
+ }
+ export function hdMouthSet(Z, H) {
+-  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; const a = Z.at.array, dz = Z.dz; a.set(Z.P0); dz.fill(0);
++  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; Z.due = true; Z.at.needsUpdate = true;
++}
++function hdMouthLay(Z) {
++  Z.due = false; const w = Z.last, a = Z.raw, dz = Z.dz; a.set(Z.P0); dz.fill(0);
+   for (const m of Z.mv) { const k = w[m.k]; if (!k) continue; const id = m.id, d = m.d; for (let j = 0; j < id.length; j++) { const i = id[j] * 3, q = j * 3; a[i] += d[q] * k; a[i + 1] += d[q + 1] * k; a[i + 2] += d[q + 2] * k; } }
+   for (const c of Z.pr) { const k = Math.min(1, 0.25 * (w[c.x[0]] + w[c.x[1]]) * (w[c.y[0]] + w[c.y[1]])); if (k < 1e-3) continue; const id = c.id, d = c.d; for (let j = 0; j < id.length; j++) { const z = d[j] * k; if (z < dz[id[j]]) dz[id[j]] = z; } }
+-  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i]; Z.at.needsUpdate = true;
++  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i];
+ }
+ export function hdLash(H, mesh) { const D = mesh.morphTargetDictionary, W = mesh.morphTargetInfluences, w = H.w; for (const k in D) W[D[k]] = k === 'blinkHalf' ? 4 * w[H.J.blink] * (1 - w[H.J.blink]) : w[H.D[k]] || 0; }
+diff -ruN a/src/faces/mix.mjs b/src/faces/mix.mjs
+--- a/src/faces/mix.mjs	2026-12-24 21:38:27.757065778 +0000
++++ b/src/faces/mix.mjs	2026-12-24 21:38:27.768947715 +0000
+@@ -150,7 +150,9 @@
+ const lay = (out) => { for (let i = 0; i < M; i++) out[i] = out[i] * (1 - C[i]) + V[i]; }, clear = () => { V.fill(0); C.fill(0); };
+ /* (R186, 24 Dec 2026: the stiffness at the start of every line of hers was this: a voice claims the mouth, and her own resting mouth was claimed with it, so her corners jumped 2 mm in a sixth of a second as she began and back as she ended. A resting face is not a feeling: a voice moves the lips FROM it) */
+ const RS = new Float64Array(M), layFrom = (out) => { for (let i = 0; i < M; i++) out[i] = RS[i] * C[i] + out[i] * (1 - C[i]) + V[i]; };
+-const spread = (take) => { for (let a = 0; a < NA; a++) for (const [i, k, s] of AU[AUS[a]]) { const x = s === 2 ? 0.5 * (X[0][a] + X[1][a]) : X[s][a], w = s === 2 ? 0.5 * (T[0][a] + T[1][a]) : T[s][a]; V[i] += x * k; if (take) C[i] = Math.max(C[i], take * w * Math.min(1, k * 2)); } };
++/* (24 Dec 2026, H-SPEED: this is asked twenty-eight times a frame for two faces, and taking each row apart by name made 170 KB of rubbish a frame for the collector.) The rows laid out flat once, in their own order: the same sums in the same order, to the bit */
++const RW = AUS.flatMap((n, a) => AU[n].map(([i, k, s]) => [a, i, k, s])), RA = Uint8Array.from(RW, r => r[0]), RI = Uint8Array.from(RW, r => r[1]), RK = Float64Array.from(RW, r => r[2]), RT = Uint8Array.from(RW, r => r[3]);
++const spread = (take) => { const X0 = X[0], X1 = X[1], T0 = T[0], T1 = T[1]; for (let j = 0; j < RA.length; j++) { const a = RA[j], i = RI[j], k = RK[j], s = RT[j]; V[i] += (s === 2 ? 0.5 * (X0[a] + X1[a]) : s === 1 ? X1[a] : X0[a]) * k; if (take) C[i] = Math.max(C[i], take * (s === 2 ? 0.5 * (T0[a] + T1[a]) : s === 1 ? T1[a] : T0[a]) * Math.min(1, k * 2)); } };
+ const zero = () => { for (const s of [0, 1]) { X[s].fill(0); T[s].fill(0); } };
+ const BELL = [[-1, 0.055], [-0.62, 0.14], [-0.30, 0.205], [0, 0.20], [0.30, 0.205], [0.62, 0.14], [1, 0.055]], EO = new Float64Array(M), EA = new Float64Array(M);      // (a bell in seven moments; its weights add to one)
+ const EVEN = NAMES.map((n, i) => /^(mouth|jaw).*Left$/.test(n) && I[n.slice(0, -4) + 'Right'] !== undefined && n !== 'mouthLeft' && n !== 'jawLeft' ? [i, I[n.slice(0, -4) + 'Right']] : null).filter(Boolean), ASIDE = ['mouthLeft', 'mouthRight', 'jawLeft', 'jawRight'].map(n => I[n]).filter(i => i !== undefined), SMILES = ['mouthSmileLeft', 'mouthSmileRight', 'mouthDimpleLeft', 'mouthDimpleRight', 'cheekSquintLeft', 'cheekSquintRight'].map(n => I[n]);
+@@ -159,7 +161,7 @@
+ function happens(P, E, t, SHOWS) { for (const e of E) { if (e[2] > t) break; if (t > e[4] + e[5] + 0.06) continue; for (const s of [0, 1]) { const u = t - P.late[s]; let w = window1(u, e[2], e[4], e[3], e[5]); if (w <= 0) continue; T[s][e[0]] = 1 - (1 - T[s][e[0]]) * (1 - w); const since = u - e[2] - e[3]; if (e[6] && since > 0) w *= 1 - (1 - e[7]) * step(since / (e[6] * 1.6)); if (e[8] && since > 0) w *= 1 - e[9] * wave(since / e[8]); const ln = e[10] ? (s === P.lead ? Math.max(0, -e[10]) : Math.max(0, e[10])) : 0; X[s][e[0]] = 1 - (1 - X[s][e[0]]) * (1 - Math.min(1, e[1] * SHOWS) * (1 - ln) * w); } } }
+ /* EVERYTHING FELT AT A MOMENT, over a person's own rest: the mood, the listening, the events of a line, the real brows under it. Nothing of the voice, the lids' blink or the eyes */
+ function felt(P, q, t, env, live, SHOWS, hush, out) {
+-  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
++  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (let j = 0; j < P.rest.length; j++) out[P.rest[j][0]] = P.rest[j][1];
+   /* THE SCENE'S MOOD: a slow ground, one passing into the next, breathing a third of itself; and the little that never stops in a living face */
+   clear(); zero(); let from = 0; for (let j = q.mood.length - 1; j >= 0; j--) if (t - q.mood[j].t >= (q.mood[j].secs || 2)) { from = j; break; }
+   for (let j = from; j < q.mood.length; j++) { const m = q.mood[j]; if (t < m.t) break; const w = step((t - m.t) / (m.secs || 2)); for (const s of [0, 1]) { for (let a = 0; a < NA; a++) X[s][a] *= 1 - w; for (let n = 0; n < m.p.length; n++) { const [a, v] = m.p[n]; X[s][a] += v * (m.k ?? 1) * SHOWS * w * (1 - 0.5 * (1 - 0.8 * hush) * wave((live - P.late[s]) / (m.w + 0.9 * n) + 0.37 * n + chance(n, P.seed))); } } }
+@@ -180,9 +182,9 @@
+   for (const l of q.say) { const B = l.track && l.track.bed; if (!B || (l.score && l.score.blank)) continue; const u = heard ? heard(l, t - l.t) : t - l.t; if (u < -0.2 || u > B.secs + 0.2) continue;
+     for (const s of [0, 1]) { BV.fill(0); read(B, u - P.late[s], BV); for (let j = 0; j < BV.length; j++) { const i = BEDI[j][s]; out[i] = 1 - (1 - Math.min(1, out[i])) * (1 - Math.min(0.9, BV[j] * BEDK * P.bed * SHOWS * (1 - 0.8 * hush))); } } }
+   /* a smile is as much as is theirs to show, and a mouth is even: both corners do the same thing, and nothing slides to one side */
+-  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); for (const k of ASIDE) out[k] = 0;
++  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } for (const k of ASIDE) out[k] = 0;
+   /* HELD (`hold`): everything felt so far, over their own resting face, drawn in under this person's own limit, muscle by muscle: unbroken, and nearly itself where it is small */
+-  if (P.hold > 0) { S0.fill(0); for (const [i, v] of P.rest) S0[i] = v; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
++  if (P.hold > 0) { S0.fill(0); for (let j = 0; j < P.rest.length; j++) S0[P.rest[j][0]] = P.rest[j][1]; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
+   /* THE EYES STAND OPEN (`lids`): the lid that comes down, the lid drawn up, the cheek under it and the nose beside it all take from one opening; together they may take this much of it and no more. Sleep, a blink and eyes cast down are not felt, and are laid later */
+   if (P.lids < 1) for (const L of LID) { let c = 0; for (let k = 0; k < 4; k++) c += out[L[k]] * LIDK[k]; if (c > 1e-4) { const w = P.lids * (1 - Math.exp(-c / P.lids)) / c; for (let k = 0; k < 4; k++) out[L[k]] *= w; } }
+ }
+@@ -200,7 +202,7 @@
+   for (const k of q.keep) { if (t < k.t || t > k.to + k.b) continue; const w = window1(t, k.t, k.to, k.a, k.b); clear(); for (const [i, v] of k.v) { V[i] = v * w; C[i] = w; } lay(out); }
+   if (over && over.w > 0) { clear(); for (const [i, v] of over.v) { V[i] = v * over.w; C[i] = over.w; } lay(out); }
+   /* THEY SETTLE: uneven as this person is, two against each other giving way, nothing over the top; and the lips meet where the voice shuts them, by this head's own measure */
+-  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
++  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
+   out[I.browInnerUp] = Math.max(out[I.browInnerUp], 0.5 * (out[I.browInnerUpLeft] + out[I.browInnerUpRight])); for (let i = 0; i < M; i++) out[i] = soft(out[i]);
+   /* (`mouthClose` is the share of an open jaw's gap the lips take back: a voice's own face says it for its own jaw, so 0.9 of it on a jaw this head has hardly opened drove the two lips 24 mm through one another. It is what gives way: more of it where the lips stand open and should be shut, less where they are pressed past what the voice has them) */
+   /* A MOUTH OPENS WITH ITS JAW. The voice's own model (it speaks for another face) will part the lips eleven millimetres with the jaw all but shut: on a head with real teeth that is both rows bared, a grimace. In one open moment
+diff -ruN a/src/faces/surface.mjs b/src/faces/surface.mjs
+--- a/src/faces/surface.mjs	2026-12-24 21:38:27.945065789 +0000
++++ b/src/faces/surface.mjs	2026-12-24 21:38:27.950274426 +0000
+@@ -28,8 +28,9 @@
+   const g = mesh.geometry, p = g.attributes.position, n = p.count, A = g.morphAttributes.position, D = mesh.morphTargetDictionary || {}, la = A && A['lookX' in D ? D.lookX : 8], out = new Uint8Array(n * 4), mx = new Float32Array(n), my = new Float32Array(n), k = S.k, P3 = flat(p, n, 3, Float64Array), lx = la ? flat(la, n, 1, Float64Array) : null; let top = 0;
+   for (let i = 0; i < n; i++) { const x = P3[i * 3], y = P3[i * 3 + 1]; mx[i] = S.x0 + (S.at[0] * x + S.at[1] * y + S.at[2]) * S.mm[0]; my[i] = S.y1 - (S.at[3] * x + S.at[4] * y + S.at[5]) * S.mm[1]; if (lx) { const v = lx[i] < 0 ? -lx[i] : lx[i]; if (v > top) top = v; } }
+   /* the piece's own border (the edges only one triangle has, two points at one place being one), its holes left out: whatever colours the whole skin is gone over the last 16 mm before it, as the head beyond is another piece */
+-  const key = new Map(), id = new Int32Array(n), ix = g.index; for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
+-  const E = new Float64Array(ix.count); for (let t = 0; t < ix.count; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
++  /* (24 Dec 2026, H-SPEED: of the triangles only the MODEL'S OWN: lighter lists of it may lie behind them in the same index (b_world.js CUT55), and counted too, each of their edges had another like it and half the border was lost: the skin over the neck changed by a few levels the day the lists fitted the face again) */
++  const key = new Map(), id = new Int32Array(n), ix = g.index, IN = Math.min(ix.count, (g.userData && g.userData.own) || ix.count); for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
++  const E = new Float64Array(IN); for (let t = 0; t < IN; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
+   const mm = S.mm[0] * Math.hypot(S.at[0], S.at[1]), C = 16 * k, grid = new Map(), cell = (a, b, c) => ((a + 32768) * 65536 + (b + 32768)) * 65536 + (c + 32768), seen = new Uint8Array(n);
+   const edge = (i) => { if (seen[i] || (Math.abs(mx[i]) < 38 * k && my[i] < 8 * k && my[i] > S.y[2] - 30 * k)) return; seen[i] = 1; const z = P3[i * 3 + 2] * mm, w = cell(Math.floor(mx[i] / C), Math.floor(my[i] / C), Math.floor(z / C)); let G = grid.get(w); if (!G) grid.set(w, G = []); G.push(mx[i], my[i], z); };
+   for (let e = 0; e < E.length; e++) { const q = E[e]; if ((e && E[e - 1] === q) || (e + 1 < E.length && E[e + 1] === q)) continue; edge(Math.floor(q / n)); edge(q % n); }
+diff -ruN a/src/main.js b/src/main.js
+--- a/src/main.js	2026-12-24 21:38:27.621065770 +0000
++++ b/src/main.js	2026-12-24 21:38:27.636621363 +0000
+@@ -852,7 +852,14 @@
+    change of chapter (applyRender). `farFor` is a pure function the fixture proves both ways */
+ const CAM_FAR = 160;
+ function farFor(ch) { const f = ch && ch.render && ch.render.far; return f > 0 ? f : CAM_FAR; }
++/* v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT STANDS NEAR IS DRAWN BEFORE WHAT STANDS BEHIND IT (the hundred-and-eleventh seam, `render: { frontFirst }`). The library draws a chapter's solid things in the order their
++   paints were made: the walls first, and every table, tree and stall over them, so each point of the picture is painted 1.4 to 2.3 times over. A chapter that declares `frontFirst: true` has whatever ends within 25 m of the lens drawn the nearest first (a number: that many metres), and
++   the rest after it in the old order (at a distance two faces a hand apart share one depth, and the one drawn last is the one seen: their order is left alone). The people first is every chapter's, declared or not (tools/patchthree.mjs, where both are done). The same picture to the point
++   wherever no two solid faces share a plane; a chapter that declares it proves it on its own shots (tools/gpu/hsame.mjs). Absent, 0: three's own order. `frontFor` is a pure function the fixture proves */
++const FRONT_FIRST = 25;
++function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; return f === true ? FRONT_FIRST : f > 0 ? f : 0; }
+ function applyRender() {
++  renderer.encFront = frontFor(CH);
+   const r = pixelRatioFor(CH);
+   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
+   const far = farFor(CH);
+@@ -866,6 +873,7 @@
+ renderer.setSize(innerWidth, innerHeight);
+ renderer.shadowMap.enabled = true;
+ renderer.shadowMap.type = THREE.PCFShadowMap;
++renderer.encFront = frontFor(CH);      // (v34.0: what stands near drawn before what stands behind it, for a chapter that declares it: applyRender)
+ /* Nothing that casts a shadow in this scene ever moves. The block, the
+    pillars, the trees, the lamps, the burner and the heap are all fixed; the
+    ghost throws none by design and neither do you. So the two shadow maps
+@@ -1340,7 +1348,7 @@
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1717,6 +1725,7 @@
+    lands where that save is. Asked again each time the page is shown; a context given back in time ends it */
+ const CTX_GIVEUP = 12000;
+ let ctxGuardT = 0;
++let treeTurn = 0;                          // v34.0: how many times anything has been hung on anything or taken down (below, with the matrices): the soft focus's list asks it
+ function ctxGuard() {
+   if (ctxGuardT || !OPT.ctxRestore) return;
+   ctxGuardT = setTimeout(function check() {
+@@ -1805,6 +1814,8 @@
+     t[7] = s.x; t[8] = s.y; t[9] = s.z;
+     this.__mzPa = this.parent;
+   };
++  /* v34.0 (24 Dec 2026, H-SPEED): how many times anything has been hung on something or taken down, anywhere: who keeps a list of the scene's things asks this number, and goes through the whole scene (4,700 things in the finale) only when it has changed */
++  for (const k of ['add', 'remove', 'attach']) { const f = O[k]; O[k] = function () { treeTurn++; return f.apply(this, arguments); }; }
+   const stale = (o, pa) => pa !== null && pa.__mzW !== o.__mzPW;
+   const compute = (o, pa) => {
+     if (o.matrixWorldAutoUpdate === true) {
+@@ -3078,7 +3089,7 @@
+    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
+    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
+ const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
+-                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
++                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
+ const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
+ function kitFocus(o, opts = {}) {
+   gradeSync();
+@@ -3113,7 +3124,7 @@
+      read as a depth that stands nowhere) */
+   if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); focus.w = w; focus.h = h; }
+   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+-  let n = 0; scene.traverse(() => { n++; });
++  let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
+   if (!focus.hide || focus.hideN !== n) {
+     focus.hide = []; focus.hideN = n;
+     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
+@@ -3129,15 +3140,16 @@
+   if (lod) { try { stage.depthLod(true); focus.lod++; } catch (err) { console.warn('depthLod', err); } }
+   const was = [];
+   for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
+-  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
+-  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
++  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
++  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
++  const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
+   try {
+     renderer.setScissorTest(false);
+     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+     renderer.render(scene, camera);
+   } finally {
+-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
+-    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
++    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
++    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
+     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+     if (lod) { try { stage.depthLod(false); } catch (err) { console.warn('depthLod', err); } }
+   }
+@@ -25837,6 +25849,8 @@
+   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
+   const band = !visGo && letterbox && document.body.classList.contains('cine');
+   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
++  /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
++  if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
+   try {
+   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
+   if (visGo) {
+@@ -25884,7 +25898,7 @@
+   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
+   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
+-  } finally { if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
++  } finally { camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+ }
+ /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
+    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
+@@ -25897,6 +25911,7 @@
+    the bars start to leave only after the scissor is gone (letterboxOff runs
+    before `cine` is removed). */
+ let letterbox = null, letterboxTimer = 0;
++const bandSeen = { x0: 0, y0: 0, x1: 1, y1: 1 }, focusSeen = { x0: 0, y0: 0, x1: 1, y1: 1 };      // v34.0: the part of the picture between a film's bars, and that part as the soft focus reads it
+ function letterboxArm(tries = 20) {
+   clearTimeout(letterboxTimer); letterbox = null; letterboxTimer = 0;
+   if (!OPT.letterbox) return;
+@@ -26377,7 +26392,7 @@
+                  get renderer() { return renderer; }, get scene() { return scene; },
+                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
+                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
+-                 farFor,
++                 farFor, frontFor,
+                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
+                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
+diff -ruN a/tools/cutlists.mjs b/tools/cutlists.mjs
+--- a/tools/cutlists.mjs	2026-12-24 21:38:27.701065775 +0000
++++ b/tools/cutlists.mjs	2026-12-24 21:38:27.708518360 +0000
+@@ -4,16 +4,20 @@
+    are, and one small file holds every list), and carries how far it strays from the whole model: its shape and its picture together (a picture slid over the surface counts as metres slid).
+    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
+    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
+-   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
+-     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
++   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again: which nobody saw for five builds (24 Dec 2026: the two leads' heads made again in 173 to 175, 144,000
++   triangles more in every soft-focus frame). So the file keeps the print of every shape it was cut from (its index's and its points' own stored bytes: a skin's weights, its paint or a take may change and the lists still lie on it), and build.py STOPS while one of them is another shape now.
++     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is>, "of": { "face": [0.25, 0.1] } (a mesh by name with shares of its own) }]
+    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
+    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
+-import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
++import fs from 'node:fs'; import crypto from 'node:crypto'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+ import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
++/* a mesh's own shape as its file keeps it (build.py `_shape` reads it the same way) */
++const shapeOf = (file) => { const b = fs.readFileSync(file), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), at = (i) => { const v = j.bufferViews[j.accessors[i].bufferView], m = v.extensions?.EXT_meshopt_compression || v, o = 28 + n + (m.byteOffset || 0); return b.subarray(o, o + m.byteLength); };
++  return (name) => { const q = j.meshes[j.nodes.find(x => x.mesh !== undefined && (x.name || '') === name).mesh].primitives[0]; return crypto.createHash('sha1').update(at(q.indices)).update(at(q.attributes.POSITION)).digest('hex').slice(0, 16); }; };
+ await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+-const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
+-for (const S of spec) { const d = await io.read(S.file), rep = [];
++const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'), made = {}; let total = 0;
++for (const S of spec) { const d = await io.read(S.file), rep = [], shape = shapeOf(S.file); made[S.file] = {};
+   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
+   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }
+     const p = prims[0], ia = p.getIndices(), pos = p.getAttribute('POSITION'); if (!ia || p.getMode() !== 4) continue; const I = new Uint32Array(ia.getArray()), T0 = I.length / 3; if (T0 < (S.min || 2000)) continue; if (S.only && !S.only.includes(node.getName())) continue;
+@@ -24,11 +28,11 @@
+     /* (a list for the depth alone, `shape`: only the shape counts, no picture and no light on it) */
+     const span = MS.getScale(P, 3), mpu = a2 > 1e-9 ? Math.sqrt(a3 / a2) : 0, WU = S.shape ? 0 : mpu / span, WN = S.shape ? 0 : 0.02; for (let i = 0; i < N; i++) { A[5 * i] = U[2 * i]; A[5 * i + 1] = U[2 * i + 1]; if (nor) { nor.getElement(i, n3); A.set(n3, 5 * i + 2); } }
+     const toM = S.tall ? S.tall / tallIn : 0; let prev = T0; const line = [];
+-    for (const sh of S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
++    for (const sh of (S.of && S.of[node.getName()]) || S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
+       { const [remap] = MeshoptEncoder.reorderMesh(idx, true, true), back = new Map(); for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) back.set(remap[i], i); for (let i = 0; i < idx.length; i++) idx[i] = back.get(idx[i]); }
+       const e = err * span, q = D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx)).setBuffer(buf));
+       scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0, g: S.gloss || 1 }, toM ? { w: +toM.toPrecision(5) } : {})));
+       line.push(`${n} strays ${toM ? (e * toM * 1000).toFixed(2) + ' mm' : (e * Math.max(...node.getWorldScale()) * 1000).toFixed(1) + ' mm'}`); }
+-    rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
++    if (line.length) made[S.file][node.getName()] = shape(node.getName()); rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
+   console.log(S.key + (S.shape ? ' (depth)' : '') + ' · ' + rep.join(' · ')); }
+-D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
++scene.setExtras({ made }); D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
+diff -ruN a/tools/patchthree.mjs b/tools/patchthree.mjs
+--- a/tools/patchthree.mjs	2026-12-24 21:38:27.685065774 +0000
++++ b/tools/patchthree.mjs	2026-12-24 21:38:27.691743387 +0000
+@@ -14,8 +14,24 @@
+    before, bit for bit; a material with its own envMap (episode 3's statues and trays) is not touched by this line at
+    all and keeps its absolute value.
+ 
++   v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · TWO THINGS THREE DOES AGAIN EVERY FRAME, DONE ONCE. Neither changes a number that is drawn: the same pictures to the pixel (tools/gpu/hsame.mjs).
++   THE ARRAYS. A single number, a vector or a matrix is sent to a program only when it is not what that program was last sent (three keeps a copy, `cache`); a LIST of them (a light volume's boxes, a body's six directions of light, a face's weights) was sent
++     whole every time its material came round: 600 lists a frame in the finale's rooms, 1,580 with a mirror in the picture. Now a list is held against its own copy too.
++   THE PROGRAM ASKED FOR AGAIN. A mirror's picture is drawn in the middle of the screen's own, by other lights' lists and without the screen's tone, so every material in both goes from one of its two programs to the other and back each frame, and each time
++     three worked all hundred and fifty of its parameters out again, wrote them into one long text (our own keys carry whole functions' text) and looked the program up by it: 308 times a frame before a mirror, 2 ms of its 9.4 on a strong machine.
++     Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
++     the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
++
++   WHO STANDS IN FRONT IS DRAWN FIRST. three draws the solid things in the order their materials were made: the room before the person in it, for a person lands last. So every point a person covers was first painted as wall, glass and street, and then painted
++     over: in the finale's close shots 1.5 to 3.4 times over for each point seen, 1.2 where the people are drawn first (counted, tools/gpu/q/overdraw.js). Now a body with bones is drawn before the rest, and a thing may say its own place: `encFirst` on it, lower is
++     sooner (a body is -2, everything else 0; -3 for a glass that draws a picture of its own, so that picture is made before the frame is begun and not in the middle of it, which a phone's card pays for with the whole frame stored and fetched again). The picture is
++     the same to the point: solid things hide one another by their depth, never by their turn. Where that does not hold (a solid thing in the same list that takes no depth, keeps none, or adds itself to what is there), that whole drawing keeps three's own order.
++     A phone or a card that leaves out what stands behind (all but Apple's do it only for what is drawn after) is spared the rest.
++     AND THE NEAR BEFORE THE FAR, where the engine asks for it (`renderer.encFront`, metres; main.js, `render: { frontFirst }`): the things that end nearer than that are drawn by how deep they reach, the furthest point of their own sphere from the lens, those of one paint together:
++     a cup before its table, the table before the floor and the wall it stands by; whatever reaches further keeps three's order after them. Of seven rules tried over twelve chapters this was the cheapest everywhere (1.47 paintings for each point seen, people first; 1.14 so)
++
+    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
+-   and it STOPS THE BUILD if three's line is not there — an upgrade that moves it must have the patch redone, never
++   and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
+    dropped in silence (proven at v24.29 on a copy with the line changed).
+      node tools/patchthree.mjs [three.module.js]   (default: the one esbuild bundles, beside require.resolve('three')) */
+ import { createRequire } from 'node:module';
+@@ -23,20 +39,277 @@
+ import fs from 'node:fs';
+ 
+ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta.url).resolve('three')), 'three.module.js');
+-const ORIG = '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n';
+-const MARK = '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n';
+-const PATCHED = MARK + '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n';
+-const src = fs.readFileSync(file, 'utf8');
+-const count = (s, t) => s.split(t).length - 1;
+-if (count(src, PATCHED) === 1 && count(src, ORIG) === 0) {
+-  console.log('patchthree: already patched —', path.basename(file));
+-} else if (count(src, ORIG) === 1 && count(src, MARK) === 0) {
+-  /* the line must sit in the branch it is meant for: the scene's environment standing in for a missing envMap */
+-  const at = src.indexOf(ORIG), before = src.slice(Math.max(0, at - 400), at);
+-  if (!/material\.envMap === null && scene\.environment !== null \) \{\s*$/.test(before))
+-    throw new Error('patchthree: the line is no longer under "material.envMap === null && scene.environment !== null" in ' + file + ' — redo the patch for this three');
+-  fs.writeFileSync(file, src.replace(ORIG, PATCHED));
+-  console.log('patchthree: patched —', path.basename(file), '(a material\'s envMapIntensity multiplies the scene\'s environmentIntensity)');
+-} else {
+-  throw new Error(`patchthree: three's envMapIntensity line not found exactly once in ${file} (original ${count(src, ORIG)}, patched ${count(src, PATCHED)}) — three changed; redo the patch, never drop it`);
++const T = '\t';
++/* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
++const PATCHES = [
++  { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
++    orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
++    ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',
++    before: /material\.envMap === null && scene\.environment !== null \) \{\s*$/ },
++  { what: 'a list of numbers is sent only when it is not what the program was last sent',
++    orig: 'function setValueV1fArray( gl, v ) {\n\n\tgl.uniform1fv( this.addr, v );\n',
++    ours: `/* encounters v34.0 (tools/patchthree.mjs): is this list, number for number, what this program was last sent at this address? If not, it is kept as what it is sent now */
++function listKept( uniform, data ) {
++
++	const n = data.length, kept = uniform.kept;
++
++	if ( kept === undefined || kept.length !== n ) {
++
++		uniform.kept = Float64Array.from( data );
++		return false;
++
++	}
++
++	let i = 0;
++	while ( i < n && kept[ i ] === data[ i ] ) i ++;
++	if ( i === n ) return true;
++	for ( ; i < n; i ++ ) kept[ i ] = data[ i ];
++	return false;
++
++}
++
++/* the same asked of a list of vectors or colours as they stand, before anything is copied out of them (what is sent is kept in single precision, so that is what each is held against) */
++function vectorsKept( uniform, v, size ) {
++
++	const k = uniform.kept, n = uniform.size, f = v[ 0 ];
++	if ( k === undefined || k.length !== n * size || v.length < n || typeof f !== 'object' || f === null ) return false;
++
++	if ( size === 3 && f.isVector3 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 3 && f.isColor === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 3 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.r ) || k[ o + 1 ] !== Math.fround( e.g ) || k[ o + 2 ] !== Math.fround( e.b ) ) return false; }
++		return true;
++
++	}
++
++	if ( size === 4 && f.isVector4 === true ) {
++
++		for ( let i = 0, o = 0; i < n; i ++, o += 4 ) { const e = v[ i ]; if ( k[ o ] !== Math.fround( e.x ) || k[ o + 1 ] !== Math.fround( e.y ) || k[ o + 2 ] !== Math.fround( e.z ) || k[ o + 3 ] !== Math.fround( e.w ) ) return false; }
++		return true;
++
++	}
++
++	return false;
++
++}
++
++function setValueV1fArray( gl, v ) {
++
++	if ( listKept( this, v ) ) return;
++	gl.uniform1fv( this.addr, v );
++` },
++  ...[[2, 'V2f', 'gl.uniform2fv( this.addr, data )'], [3, 'V3f', 'gl.uniform3fv( this.addr, data )'], [4, 'V4f', 'gl.uniform4fv( this.addr, data )'], [4, 'M2', 'gl.uniformMatrix2fv( this.addr, false, data )'], [9, 'M3', 'gl.uniformMatrix3fv( this.addr, false, data )'], [16, 'M4', 'gl.uniformMatrix4fv( this.addr, false, data )']].map(([n, k, call]) => ({
++    what: `and so ${k} lists`, orig: `function setValue${k}Array( gl, v ) {\n\n\tconst data = flatten( v, this.size, ${n} );\n\n\t${call};\n`, ours: `function setValue${k}Array( gl, v ) {\n\n${k === 'V3f' || k === 'V4f' ? `\tif ( vectorsKept( this, v, ${n} ) ) return;\n` : ''}\tconst data = flatten( v, this.size, ${n} );\n\n\tif ( listKept( this, data ) ) return;\n\t${call};\n` })),
++  { what: 'a material keeps the last programs it was answered with, beside everything the answers were made from',
++    orig: '\t\tfunction getProgram( material, scene, object ) {\n',
++    ours: `		/* encounters v34.0 (tools/patchthree.mjs): THE PROGRAM ASKED FOR AGAIN. What an answer of getProgram is made from: the counts of this drawing's lights and shadows... */
++		function lightsKey( ls ) {
++
++			if ( ls.encKeyOf !== ls.version ) {
++
++				ls.encKeyOf = ls.version;
++				ls.encKey = ls.directional.length + ',' + ls.point.length + ',' + ls.spot.length + ',' + ls.spotLightMap.length + ',' + ls.rectArea.length + ',' + ls.hemi.length + ',' + ls.directionalShadowMap.length + ',' + ls.pointShadowMap.length + ',' + ls.spotShadowMap.length + ',' + ls.numSpotLightShadowsWithMaps + ',' + ls.numLightProbes;
++
++			}
++
++			return ls.encKey;
++
++		}
++
++		/* ...and everything else, each as it stood when the answer was given (a physical or raw material goes three's own way, and so does anything batched or clipped) */
++		function answerFits( a, material, scene, object, key, shadows, grids ) {
++
++			const g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget;
++			return a.version === material.version && a.key === key && a.shadows === shadows && a.grids === grids && a.xr === ( target !== null && target.isXRRenderTarget === true ) && a.screen === ( target === null )
++				&& a.space === _this.outputColorSpace && a.tone === _this.toneMapping && a.sm === _this.shadowMap.enabled && a.smt === _this.shadowMap.type && a.reversed === state.buffers.depth.getReversed()
++				&& a.fog === scene.fog && a.environment === scene.environment && a.envMap === material.envMap
++				&& a.instanced === ( object.isInstancedMesh === true ) && a.instanceColor === ( object.isInstancedMesh === true && object.instanceColor !== null ) && a.instanceMorph === ( object.isInstancedMesh === true && object.morphTexture !== null )
++				&& a.skinned === ( object.isSkinnedMesh === true ) && a.points === ( object.isPoints === true ) && a.uv === ( at.uv !== undefined ) && a.normal === ( at.normal !== undefined ) && a.position === ( at.position !== undefined )
++				&& a.tangent === ( at.tangent !== undefined ) && a.alphas === ( at.color !== undefined && at.color.itemSize === 4 )
++				&& a.mp === ( mo.position !== undefined ) && a.mn === ( mo.normal !== undefined ) && a.mc === ( mo.color !== undefined ) && a.mt === ( list !== undefined ? list.length : 0 )
++				&& a.side === material.side && a.transparent === material.transparent && a.blending === material.blending && a.a2c === material.alphaToCoverage && a.alphaTest === ( material.alphaTest > 0 ) && a.alphaHash === material.alphaHash
++				&& a.toneMapped === material.toneMapped && a.foggy === material.fog && a.vertexColors === material.vertexColors && a.flat === material.flatShading && a.wire === material.wireframe && a.dither === material.dithering && a.premultiplied === material.premultipliedAlpha
++				&& a.map === material.map && a.alphaMap === material.alphaMap && a.normalMap === material.normalMap && a.bumpMap === material.bumpMap && a.emissiveMap === material.emissiveMap && a.roughnessMap === material.roughnessMap && a.metalnessMap === material.metalnessMap
++				&& a.aoMap === material.aoMap && a.lightMap === material.lightMap && a.displacementMap === material.displacementMap && a.specularMap === material.specularMap && a.gradientMap === material.gradientMap && a.matcap === material.matcap
++				&& a.vs === material.vertexShader && a.fs === material.fragmentShader && a.defines === material.defines && a.keyOf === material.customProgramCacheKey && a.hook === material.onBeforeCompile;
++
++		}
++
++		function answerKept( material, materialProperties, scene, object, program, parameters ) {
++
++			if ( material.isMeshPhysicalMaterial === true || material.isRawShaderMaterial === true || material.isNodeMaterial === true || object.isBatchedMesh === true || clipping.numPlanes !== 0 || object.geometry === undefined ) return;
++
++			const lights = currentRenderState.state.lights.state, g = object.geometry, at = g.attributes, mo = g.morphAttributes, list = mo.position || mo.normal || mo.color, target = _currentRenderTarget, keep = materialProperties.encAnswers || ( materialProperties.encAnswers = [] );
++			/* (a material whose version goes up at every drawing, three's own two-sided see-through ones, is never answered from here: after two dozen such it is left alone) */
++			if ( keep.length > 0 && keep[ 0 ].version !== material.version ) { keep.length = 0; materialProperties.encTurned = ( materialProperties.encTurned || 0 ) + 1; }
++			if ( materialProperties.encTurned > 24 ) return;
++			if ( keep.length > 23 || ( keep.length > 0 && keep[ 0 ].uniforms !== materialProperties.uniforms ) ) keep.length = 0;
++			const p = {};
++			for ( const k of ANSWER_COMMON ) p[ k ] = parameters[ k ];
++			keep.push( { version: material.version, key: lightsKey( lights ), shadows: currentRenderState.state.shadowsArray.length, grids: currentRenderState.state.lightProbeGridArray.length, xr: target !== null && target.isXRRenderTarget === true, screen: target === null,
++				space: _this.outputColorSpace, tone: _this.toneMapping, sm: _this.shadowMap.enabled, smt: _this.shadowMap.type, reversed: state.buffers.depth.getReversed(), fog: scene.fog, environment: scene.environment, envMap: material.envMap,
++				instanced: object.isInstancedMesh === true, instanceColor: object.isInstancedMesh === true && object.instanceColor !== null, instanceMorph: object.isInstancedMesh === true && object.morphTexture !== null,
++				skinned: object.isSkinnedMesh === true, points: object.isPoints === true, uv: at.uv !== undefined, normal: at.normal !== undefined, position: at.position !== undefined, tangent: at.tangent !== undefined, alphas: at.color !== undefined && at.color.itemSize === 4,
++				mp: mo.position !== undefined, mn: mo.normal !== undefined, mc: mo.color !== undefined, mt: list !== undefined ? list.length : 0,
++				side: material.side, transparent: material.transparent, blending: material.blending, a2c: material.alphaToCoverage, alphaTest: material.alphaTest > 0, alphaHash: material.alphaHash,
++				toneMapped: material.toneMapped, foggy: material.fog, vertexColors: material.vertexColors, flat: material.flatShading, wire: material.wireframe, dither: material.dithering, premultiplied: material.premultipliedAlpha,
++				map: material.map, alphaMap: material.alphaMap, normalMap: material.normalMap, bumpMap: material.bumpMap, emissiveMap: material.emissiveMap, roughnessMap: material.roughnessMap, metalnessMap: material.metalnessMap,
++				aoMap: material.aoMap, lightMap: material.lightMap, displacementMap: material.displacementMap, specularMap: material.specularMap, gradientMap: material.gradientMap, matcap: material.matcap,
++				vs: material.vertexShader, fs: material.fragmentShader, defines: material.defines, keyOf: material.customProgramCacheKey, hook: material.onBeforeCompile, sky: materialProperties.envMap, program: program, parameters: p, uniforms: materialProperties.uniforms, uniformsList: null } );
++
++		}
++
++		/* the answer given before to the very same question: its program, wired to this drawing's own lights as getProgram wires it; null where there is none */
++		function answerAgain( material, materialProperties, scene, object ) {
++
++			const keep = materialProperties.encAnswers;
++			if ( keep === undefined || clipping.numPlanes !== 0 || object.isBatchedMesh === true ) return null;
++
++			const rs = currentRenderState.state, lights = rs.lights, key = lightsKey( lights.state ), shadows = rs.shadowsArray.length, grids = rs.lightProbeGridArray.length;
++			const environment = ( material.isMeshStandardMaterial || material.isMeshLambertMaterial || material.isMeshPhongMaterial ) ? scene.environment : null;
++			const usePMREM = material.isMeshStandardMaterial || ( material.isMeshLambertMaterial && ! material.envMap ) || ( material.isMeshPhongMaterial && ! material.envMap );
++			const sky = environments.get( material.envMap || environment, usePMREM );
++			let a = null;
++			for ( let i = 0; i < keep.length; i ++ ) if ( keep[ i ].uniforms === materialProperties.uniforms && keep[ i ].sky === sky && answerFits( keep[ i ], material, scene, object, key, shadows, grids ) ) { a = keep[ i ]; break; }
++			if ( a === null ) return null;
++
++			materialProperties.environment = environment;
++			materialProperties.fog = scene.fog;
++			materialProperties.envMap = sky;
++			materialProperties.envMapRotation = ( materialProperties.environment !== null && material.envMap === null ) ? scene.environmentRotation : material.envMapRotation;
++
++			const uniforms = materialProperties.uniforms;
++			if ( ! material.isShaderMaterial || material.clipping === true ) uniforms.clippingPlanes = clipping.uniform;
++			updateCommonMaterialProperties( material, a.parameters );
++			materialProperties.needsLights = materialNeedsLights( material );
++			materialProperties.lightsStateVersion = lights.state.version;
++			if ( materialProperties.needsLights ) wireLights( uniforms, lights.state );
++			materialProperties.lightProbeGrid = grids > 0;
++			materialProperties.currentProgram = a.program;
++			if ( a.uniformsList === null ) a.uniformsList = WebGLUniforms.seqWithValue( a.program.getUniforms().seq, uniforms );
++			materialProperties.uniformsList = a.uniformsList;
++
++			return a.program;
++
++		}
++
++		/* a see-through thing with two sides is drawn twice, its back and then its front, and three calls it a new material each time (its version goes up, so its program is worked out from nothing, twice a drawing, for ever). Once it has answers kept, its program is only
++		   asked for again, by the side it now shows: the colour space it was drawn for is forgotten, which is one of three's own reasons to ask */
++		function sideTurned( material ) {
++
++			const p = properties.get( material );
++			if ( p.encAnswers !== undefined && p.__version === material.version ) p.outputColorSpace = ''; else material.needsUpdate = true;
++
++		}
++
++		function wireLights( uniforms, ls ) {
++
++			uniforms.ambientLightColor.value = ls.ambient;
++			uniforms.lightProbe.value = ls.probe;
++			uniforms.directionalLights.value = ls.directional;
++			uniforms.directionalLightShadows.value = ls.directionalShadow;
++			uniforms.spotLights.value = ls.spot;
++			uniforms.spotLightShadows.value = ls.spotShadow;
++			uniforms.rectAreaLights.value = ls.rectArea;
++			uniforms.ltc_1.value = ls.rectAreaLTC1;
++			uniforms.ltc_2.value = ls.rectAreaLTC2;
++			uniforms.pointLights.value = ls.point;
++			uniforms.pointLightShadows.value = ls.pointShadow;
++			uniforms.hemisphereLights.value = ls.hemi;
++			uniforms.directionalShadowMatrix.value = ls.directionalShadowMatrix;
++			uniforms.spotLightMatrix.value = ls.spotLightMatrix;
++			uniforms.spotLightMap.value = ls.spotLightMap;
++			uniforms.pointShadowMatrix.value = ls.pointShadowMatrix;
++
++		}
++
++		function getProgram( material, scene, object ) {
++` },
++  { what: 'the answer kept as it is given',
++    orig: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\treturn program;\n',
++    ours: '\t\t\tmaterialProperties.currentProgram = program;\n\t\t\tmaterialProperties.uniformsList = null;\n\n\t\t\tanswerKept( material, materialProperties, scene, object, program, parameters );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\treturn program;\n' },
++  { what: 'and asked before three works it out again',
++    orig: '\t\t\t\tprogram = getProgram( material, scene, object );\n\n\t\t\t\t// notify the node builder',
++    ours: '\t\t\t\tprogram = answerAgain( material, materialProperties, scene, object ) || getProgram( material, scene, object );      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\t\t\t// notify the node builder' },
++  { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
++    orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
++    ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'who stands in front is drawn first: the list begun',
++    orig: '\tfunction init() {\n\n\t\trenderItemsIndex = 0;\n\n\t\topaque.length = 0;\n',
++    ours: '\tfunction init( front ) {\n\n\t\trenderItemsIndex = 0;\n\t\tranked = plain = false; limit = front > 0 ? front : 0; turn = ++ _encTurn;      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\topaque.length = 0;\n' },
++  { what: 'and how far the near reaches, if the engine asks for that order too',
++    orig: '\t\t\tcurrentRenderList.init();\n',
++    ours: '\t\t\tcurrentRenderList.init( _this.encFront );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'its place in the list',
++    orig: '\tconst opaque = [];\n\tconst transmissive = [];\n\tconst transparent = [];\n',
++    ours: `\tconst opaque = [];
++\tconst transmissive = [];
++\tconst transparent = [];
++
++\t/* encounters v34.0 (tools/patchthree.mjs): WHO STANDS IN FRONT IS DRAWN FIRST: each solid thing's own place among those of one renderOrder. \`plain\`: something here is painted by its turn and not by its depth, so the whole drawing keeps three's order */
++\tlet ranked = false, plain = false, limit = 0, turn = 0;
++
++\tfunction placeOf( item, object, material ) {
++
++\t\titem.first = 0; item.reach = Infinity;
++\t\tif ( object.renderOrder !== 0 ) return;
++\t\tif ( material.depthTest !== true || material.depthWrite !== true || material.colorWrite !== true || material.blending > 1 || material.stencilWrite === true || material.depthFunc !== 3 ) { plain = true; return; }      // (blending 0, 1: none, the plain one. depthFunc 3: LessEqualDepth)
++\t\tconst own = object.encFirst;
++\t\titem.first = own !== undefined ? own : object.isSkinnedMesh === true ? - 2 : 0;
++\t\tif ( item.first !== 0 ) ranked = true;
++\t\telse if ( limit > 0 ) {
++
++\t\t\tconst ball = object.boundingSphere || item.geometry.boundingSphere, reach = ball ? item.z + ball.radius * object.matrixWorld.getMaxScaleOnAxis() : Infinity;
++\t\t\tif ( reach < limit ) {
++
++\t\t\t\titem.reach = reach; ranked = true;
++\t\t\t\tif ( material.encTurn !== turn ) { material.encTurn = turn; material.encReach = reach; } else if ( reach > material.encReach ) material.encReach = reach;
++
++\t\t\t}
++
++\t\t}
++
++\t}
++
++\tfunction painterFirst( a, b ) {
++
++\t\treturn a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || a.first - b.first || byReach( a, b ) || a.material.id - b.material.id || a.materialVariant - b.materialVariant || a.reach - b.reach || a.z - b.z || a.id - b.id;
++
++\t}
++
++\tfunction byReach( a, b ) {
++
++\t\tif ( a.reach === Infinity ) return b.reach === Infinity ? 0 : 1;
++\t\treturn b.reach === Infinity ? - 1 : a.material.encReach - b.material.encReach;
++
++\t}
++` },
++  { what: 'each solid thing given it',
++    orig: '\t\t\topaque.push( renderItem );\n',
++    ours: '\t\t\tplaceOf( renderItem, object, material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\topaque.push( renderItem );\n' },
++  { what: 'and the list laid by it',
++    orig: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || painterSortStable );\n',
++    ours: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || ( ranked === true && plain === false ? painterFirst : painterSortStable ) );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'a two-sided see-through thing turned over is not a new material',
++    orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
++    ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },
++  { what: 'what three copies of an answer onto its material',
++    orig: 'class WebGLRenderer {\n',
++    ours: '/* encounters v34.0 (tools/patchthree.mjs): the parameters updateCommonMaterialProperties copies onto a material: all of an answer that is kept */\nconst ANSWER_COMMON = [ \'outputColorSpace\', \'batching\', \'batchingColor\', \'instancing\', \'instancingColor\', \'instancingMorph\', \'skinning\', \'morphTargets\', \'morphNormals\', \'morphColors\', \'morphTargetsCount\', \'numClippingPlanes\', \'numClipIntersection\', \'vertexAlphas\', \'vertexTangents\', \'toneMapping\' ];\n\n/* encounters v34.0: one number for every list begun, whichever scene\'s it is */\nlet _encTurn = 0;\n\n/* encounters v34.0: a drawing of which only a part will be looked at (a mirror\'s picture behind its glass, a film between its bars) says which: `camera.encSeen` { x0, y0, x1, y1 }, 0 to 1 across and up. The picture\'s own numbers are not touched; only what is looked for in it is that part */\nconst _encSeen = new Matrix4();\nfunction seenPartOf( s, m ) {\n\n\tconst hx = Math.max( 1e-4, s.x1 - s.x0 ), hy = Math.max( 1e-4, s.y1 - s.y0 );\n\treturn _encSeen.set( 1 / hx, 0, 0, ( 1 - s.x0 - s.x1 ) / hx, 0, 1 / hy, 0, ( 1 - s.y0 - s.y1 ) / hy, 0, 0, 1, 0, 0, 0, 0, 1 ).multiply( m );\n\n}\n\nclass WebGLRenderer {\n' },
++];
++let src = fs.readFileSync(file, 'utf8'); const count = (s, t) => s.split(t).length - 1, did = [], had = [];
++for (const P of PATCHES) {
++  const o = count(src, P.orig), u = count(src, P.ours);
++  if (u === 1 && o === (P.ours.includes(P.orig) ? count(P.ours, P.orig) : 0)) { had.push(P.what); continue; }
++  if (o !== 1 || u !== 0) throw new Error(`patchthree: "${P.what}": three's own lines not found exactly once in ${file} (theirs ${o}, ours ${u}) — three changed; redo the patch, never drop it`);
++  if (P.before) { const at = src.indexOf(P.orig); if (!P.before.test(src.slice(Math.max(0, at - 400), at))) throw new Error('patchthree: "' + P.what + '": the line no longer stands where it stood in ' + file + ' — redo the patch for this three'); }
++  src = src.replace(P.orig, () => P.ours); did.push(P.what);
+ }
++if (did.length) { const tmp = file + '.enc'; fs.writeFileSync(tmp, src); fs.renameSync(tmp, file); }      // (a new file laid over the old one, never written into it: a kept copy of the project may share its bytes)
++console.log(did.length ? 'patchthree: patched — ' + path.basename(file) + ': ' + did.length + ' places (' + did.join('; ') + ')' : 'patchthree: already patched — ' + path.basename(file));

@@ -1,0 +1,187 @@
+[
+ {
+  "name": "u54mroad",
+  "secs": 96,
+  "takes": 3,
+  "kind": "band",
+  "where": "THE WAY BACK'S SCORE, one piece for its layers (sound/stems.py): the low and the heart (always), the strings (from his first clear), the drums (a run of five)",
+  "prompt": "Tense, driving horror-thriller underscore for a night pursuit on foot, 112 BPM, D minor, one steady tempo and one key from the first second to the last: no intro, no breakdown, no pause, no ending, every part plays all the way through so it can be looped and layered. Three parts: a deep low drone on D with a heartbeat-like low drum on every beat; cellos and violas in a fast, urgent staccato ostinato; taiko, frame drums and rim clicks driving in sixteenths. Dark and relentless. No melody on top, no piano, no guitar, no brass, no choir."
+ },
+ {
+  "name": "u54mchoir",
+  "secs": 40,
+  "takes": 2,
+  "kind": "pad",
+  "where": "the score's fourth layer: voices held high (a run of ten clears); beatless, so it cannot fall out of a tempo it does not have",
+  "prompt": "A wordless women's choir holding one tense, high D minor chord, sustained and beatless from the first second to the last: no rhythm, no percussion, no melody, no swell and no fade. Cold and eerie. No words."
+ },
+ {
+  "name": "u54mheld",
+  "secs": 24,
+  "takes": 2,
+  "kind": "pad",
+  "where": "the score thinned to its drone, its heart and one high held note (the soldiers' whistle, the tree's look): never silence (R36)",
+  "prompt": "One high violin note held alone, thin and tense with a slow tremolo, beatless and unchanging from the first second to the last, the note A over a faint low D. No rhythm, no melody, no other instruments. Suspense."
+ },
+ {
+  "name": "u54mfpon",
+  "secs": 20,
+  "takes": 2,
+  "kind": "pad",
+  "where": "the pontianak's figure, while she is on the road: one high bowed note bending",
+  "prompt": "A single high bowed string note bending slowly down and back up, glassy harmonics, like a distant wail, solo and beatless, D minor, cold and eerie. No rhythm, no percussion, no other instruments."
+ },
+ {
+  "name": "u54mtree1",
+  "secs": 64,
+  "takes": 2,
+  "kind": "loop",
+  "where": "THE TREE'S OWN PIECE, the fight's first part: heavy and slow",
+  "prompt": "Heavy, slow horror score, 56 BPM, D minor, one steady tempo and one key throughout with no intro, no pause and no ending: a massive low drum hit every two bars, low strings grinding in slow waves, deep groaning tones like old wood under strain, and a cold high string cluster hanging above. Oppressive and vast, like something enormous breathing. No melody, no piano, no choir, no fanfare."
+ },
+ {
+  "name": "u54mtree2",
+  "secs": 64,
+  "takes": 2,
+  "kind": "loop",
+  "where": "the tree's piece, the fight's second part: the full weight, the strings sliding as its hair comes down",
+  "prompt": "Overwhelming horror climax score, 56 BPM, D minor, one steady tempo and one key throughout with no intro, no pause and no ending: pounding low drums on every beat, the full string orchestra sliding in slow downward glissandi, low brass swelling under them, and a wordless choir crying out above. Enormous and relentless, the full weight of the orchestra the whole time. No melody that resolves, no piano, no guitar."
+ },
+ {
+  "name": "u54mchoice",
+  "secs": 40,
+  "takes": 2,
+  "kind": "loop",
+  "where": "the choice at the tree: one held note and his heart (the plan's M5)",
+  "prompt": "One cold high string note held alone over a low drum struck as slowly as a resting heartbeat, D minor, bare and suspended, unchanging from the first second to the last. No melody, no other instruments."
+ },
+ {
+  "name": "u54mout",
+  "secs": 50,
+  "takes": 2,
+  "kind": "music",
+  "where": "A's walk out from under the tree: the drone, the heart and a slow rising line, then release as the lamp's light reaches them",
+  "prompt": "A low drone on D and a slow heartbeat drum, with one slow line in the low strings rising step by step, tense and held back for most of its length, then opening into a warm D major chord of release at the very end. Sparse and patient.",
+  "refused": "BOTH TAKES FAIL FOR A PHONE (measured 15 Dec 2026: 85 % and 97 % of their energy under 120 Hz; a phone plays 5 % of a and nothing of b): my prompt asked for a low drone and low strings. Asked again as u54mout2 with nothing deep"
+ },
+ {
+  "name": "u54mswell",
+  "secs": 5,
+  "takes": 2,
+  "kind": "sting",
+  "where": "a stretch of the road cleared: the score's swell",
+  "prompt": "A short dark orchestral swell that rises fast into one big hit and rings out: low brass, strings and a deep drum, D minor. Grim triumph. One gesture only."
+ },
+ {
+  "name": "u54msting",
+  "secs": 4,
+  "takes": 2,
+  "kind": "sting",
+  "where": "a ghost reaches him: the scare's musical hit, with the scare's own sound",
+  "prompt": "A violent orchestral horror stinger: a sudden brass blast with shrieking high strings and a deep drum hit, then a short ring-out. D minor. One gesture only."
+ },
+ {
+  "name": "u54mlift",
+  "secs": 3,
+  "takes": 2,
+  "kind": "sting",
+  "where": "a strand of the tree's hold snaps: the lift",
+  "prompt": "A quick rising string run ending on a bright accent with a small cymbal swell, D minor, like a weight lifting. One short gesture."
+ },
+ {
+  "name": "u54mfall",
+  "secs": 7,
+  "takes": 2,
+  "kind": "sting",
+  "where": "the way back lost (the nine stop, or he faints): a low swell and its tail, so even this is not silent",
+  "prompt": "A low orchestral swell that sinks: deep brass and strings falling slowly to a dark low D with a long tail. D minor. Slow and final. One gesture only."
+ },
+ {
+  "name": "u54mrank",
+  "secs": 4,
+  "takes": 2,
+  "kind": "sting",
+  "where": "a stretch's rank shown",
+  "prompt": "A short timpani roll into one firm D minor chord from low strings and brass, then a ring-out. Short and conclusive. One gesture only."
+ },
+ {
+  "name": "u54mchantup",
+  "secs": 5,
+  "takes": 2,
+  "kind": "sting",
+  "where": "CHANT ALOUD: under the nine's chant",
+  "prompt": "A deep men's choir chord swelling up with a low bronze gong and a rising drum roll, D minor, powerful and sacred, then ringing out. One gesture only."
+ },
+ {
+  "name": "u54mout2",
+  "secs": 50,
+  "takes": 2,
+  "kind": "music",
+  "where": "A's walk out from under the tree, asked again in the middle register (u54mout's two takes are all bass)",
+  "prompt": "A tense, patient film underscore in the middle register: violas and violins hold a quiet D minor chord over a soft heartbeat on a frame drum, while one slow line high on the cellos rises step by step; held back for most of its length, then opening into a warm D major chord of release at the very end. Nothing deep: no sub bass, no low drone, no rumble. Sparse and patient."
+ },
+ {
+  "name": "u54mopen",
+  "secs": 90,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE OPENING (the plan's M1 \"makan\"): warm and small under the after-dinner talk, thinning to one low held note as his eyes turn to the road",
+  "node": "JaDyodXBMId5YZL5Ct5Z"
+ },
+ {
+  "name": "u54mfence",
+  "secs": 54,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE FENCE's film (M4 \"nothing\"): the motif with most of it taken out, air; still music",
+  "node": "d9kCzeUYW919OTiyob5v"
+ },
+ {
+  "name": "u54mendB",
+  "secs": 50,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending B's night (M6B): the motif hurried and uneven",
+  "node": "uuJcoJgysiudwywB1mcP"
+ },
+ {
+  "name": "u54mendC",
+  "secs": 56,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending C's night (M6C): the tree's tone that will not let go",
+  "node": "mTak1qYPK7ENhjwAUCCv"
+ },
+ {
+  "name": "u54mendD",
+  "secs": 50,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending D's night (M6D): drums and low brass for the run, then exhausted",
+  "node": "Ql7l61fmWmqwWaM2ug9Q"
+ },
+ {
+  "name": "u54mmorn",
+  "secs": 94,
+  "takes": 2,
+  "kind": "film",
+  "where": "THE MORNING in every ending (M7): the motif resolved in warm plucked notes, water in it",
+  "node": "Q8iqf7EhziEhSyDht33D"
+ },
+ {
+  "name": "u54mendA",
+  "secs": 56,
+  "takes": 2,
+  "kind": "film",
+  "where": "ending A's walk out (M6A), asked in the middle register: u54mout's and u54mout2's takes came all bass or near silent (measured: a phone plays 0 to 11 % of three of them, the fourth at -40 dBFS)",
+  "node": "rfCj0YuzEtqh31fmAbNt"
+ },
+ {
+  "name": "u54min",
+  "secs": 64,
+  "takes": 5,
+  "kind": "play",
+  "where": "the walk in (the plan's M2 \"the road\"): takes a and b two slow notes, D then A, over low strings, patient; takes c to e (R91, 16 Dec 2026, Chad: \"the entire part is silent with no background music. Add an eerie or creepy background music\") asked eerie and creepy: a drone that never resolves, dissonant strings swelling and fading, a glassy wavering tone, detuned bells, a whisper-like air, a bowed metal groan, mid and high register clearly audible; a loop under play from the village to the fence (the bed u54min)",
+  "node": "CynFXw37qMFnr20d4IxS"
+ }
+]

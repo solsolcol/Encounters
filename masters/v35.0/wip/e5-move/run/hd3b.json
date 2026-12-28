@@ -1,0 +1,90 @@
+{
+ "chapter": "e4c3",
+ "asset": "e4c3.9861a2ab3b.js",
+ "sha1": "b6ecd5e64114cec952a25669baac2ebf44023388",
+ "at": "2026-12-25T06:48:00.667Z",
+ "films": {
+  "festival": {
+   "secs": 46.7,
+   "frames": 1380,
+   "cuts": [
+    2.767,
+    6.2,
+    20.067,
+    26.367,
+    33.4
+   ],
+   "read": {
+    "ton": 357,
+    "aunt": 158,
+    "hermitA": 206,
+    "red": 300,
+    "white": 478,
+    "hermitB": 448,
+    "pho": 481,
+    "goA": 206,
+    "goB": 345,
+    "taper": 193,
+    "girl": 82,
+    "e4monkb 1": 89,
+    "monkshop 1": 84,
+    "e4monkc 1": 53
+   },
+   "faults": [
+    {
+     "state": "known",
+     "kind": "stoop",
+     "who": "goB",
+     "t0": 14.87,
+     "t1": 26.33,
+     "n": 332,
+     "worst": 151.97,
+     "note": "degrees of a bent knee, standing",
+     "seen": 332,
+     "take": "armsup"
+    },
+    {
+     "state": "known",
+     "kind": "stoop",
+     "who": "goA",
+     "t0": 26.37,
+     "t1": 28.47,
+     "n": 51,
+     "worst": 161.66,
+     "note": "degrees of a bent knee, standing",
+     "seen": 37,
+     "take": "sway"
+    },
+    {
+     "state": "known",
+     "kind": "still",
+     "who": "his own eyes",
+     "t0": 2.77,
+     "t1": 6.17,
+     "n": 18,
+     "worst": 3.4,
+     "note": "seconds without a breath",
+     "seen": 18,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "snap",
+     "who": "pho",
+     "t0": 35,
+     "t1": 35.43,
+     "n": 12,
+     "worst": 93.39,
+     "note": "handR",
+     "seen": 12,
+     "take": "Sit_Cheer_with_Left_Hand"
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 4,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/desk-a; H=../h-owed/hand/borders; for f in $H/p55zavh.glb $H/p55cherylh.glb /home/user/Encounters/assets/p55clerk.glb; do echo "--- $f"; timeout 280 sh tree/tools/face/facecheck $f --no-pass 2>&1 | grep -v "^ *ok\|^ok" | tail -n 6 | cut -c1-220; done; echo FC_DONE

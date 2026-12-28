@@ -1,0 +1,28 @@
+diff --git a/masters/up/ch5/parts/cast.js b/masters/up/ch5/parts/cast.js
+index f9506f86..8d4deaed 100644
+--- a/masters/up/ch5/parts/cast.js
++++ b/masters/up/ch5/parts/cast.js
+@@ -145,6 +145,9 @@
+     maProxy.visible = false;                     // (v21.16: never drawn — the same as his)
+     ma.add(maProxy);
+     let maMixer = null;
++    /* v35.0 (R238 to R242): THE TANG-KI AND MA STAND, WALK AND TURN AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He set off, stopped and came round in one picture, eight times in the four endings and the opening */
++    if (ctx.lib) { const him = { group: tangki, get mixer() { return tangMixer; }, get ready() { return !!tangMixer; } }, her1 = { group: ma, get mixer() { return maMixer; }, get ready() { return !!maMixer; } };
++      ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => her1, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
+     /* her four retargeted clips (see ch2 for the bake). Same tiny interface:
+        a scene names a clip, a negative rate runs it backwards. */
+     let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null;
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+index 659cf3ae..46b26f91 100644
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -1105,6 +1105,9 @@
+     maProxy.visible = false;                     // (v21.16: never drawn — the same as his)
+     ma.add(maProxy);
+     let maMixer = null;
++    /* v35.0 (R238 to R242): THE TANG-KI AND MA STAND, WALK AND TURN AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He set off, stopped and came round in one picture, eight times in the four endings and the opening */
++    if (ctx.lib) { const him = { group: tangki, get mixer() { return tangMixer; }, get ready() { return !!tangMixer; } }, her1 = { group: ma, get mixer() { return maMixer; }, get ready() { return !!maMixer; } };
++      ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => her1, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
+     /* her four retargeted clips (see ch2 for the bake). Same tiny interface:
+        a scene names a clip, a negative rate runs it backwards. */
+     let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null;

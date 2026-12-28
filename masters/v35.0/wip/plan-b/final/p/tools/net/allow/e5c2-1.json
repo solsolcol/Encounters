@@ -1,0 +1,31 @@
+[
+ {
+  "chapter": "e5c2",
+  "seg": "opening",
+  "kind": "body",
+  "who": "*p52darren*",
+  "from": 0,
+  "to": 24,
+  "most": 19,
+  "why": "Darren in the opening: his walk's cycle closes (it began with the same picture twice: he stood dead still once a step pair), his standing take closes, and he comes round the pillar and turns from the door along a round way (his body went round 60 and 90 degrees in one or two pictures at each corner)"
+ },
+ {
+  "chapter": "e5c2",
+  "seg": "opening",
+  "kind": "mover",
+  "from": 18,
+  "to": 22,
+  "most": 61,
+  "why": "the same: his facing round the corner and at the about-turn, 2 cm off the old way"
+ },
+ {
+  "chapter": "e5c2",
+  "seg": "ending A|ending C",
+  "kind": "body",
+  "who": "*p52darren*",
+  "from": 0,
+  "to": 53,
+  "most": 14,
+  "why": "Darren asleep and awake: his standing and sleeping takes close (each jumped once a round, his head by up to 14 cm), so from the first round on they are at another moment of the same take"
+ }
+]

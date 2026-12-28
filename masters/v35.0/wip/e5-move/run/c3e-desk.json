@@ -1,0 +1,219 @@
+{
+ "chapter": "e5c3",
+ "asset": "e5c3.ec5ec8d63b.js",
+ "sha1": "82a6c19e2299c1fd8bc21720513c5908e752cb0a",
+ "at": "2026-12-24T23:48:42.886Z",
+ "films": {
+  "open": {
+   "secs": 35,
+   "frames": 1048,
+   "faults": []
+  },
+  "door": {
+   "secs": 25.4,
+   "frames": 763,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.8,
+     "t1": 5.23,
+     "n": 11,
+     "worst": 1.11,
+     "note": "its way, m/s changed in a frame",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.8,
+     "t1": 5.33,
+     "n": 16,
+     "worst": 68.38,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 16,
+     "take": ""
+    }
+   ]
+  },
+  "lift": {
+   "secs": 19.1,
+   "frames": 573,
+   "faults": []
+  },
+  "endA": {
+   "secs": 56.9,
+   "frames": 1706,
+   "faults": []
+  },
+  "endB": {
+   "secs": 61.3,
+   "frames": 1840,
+   "faults": []
+  },
+  "endC": {
+   "secs": 64.5,
+   "frames": 1935,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.1,
+     "t1": 32.6,
+     "n": 6,
+     "worst": 3.79,
+     "note": "its way, m/s changed in a frame",
+     "seen": 6,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.1,
+     "t1": 32.57,
+     "n": 13,
+     "worst": 40.68,
+     "note": "its zoom",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.13,
+     "t1": 33.87,
+     "n": 26,
+     "worst": 131.3,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 26,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 37.17,
+     "t1": 37.37,
+     "n": 5,
+     "worst": 32.9,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 87.5,
+   "frames": 2625,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.67,
+     "t1": 26.13,
+     "n": 15,
+     "worst": 60.19,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 15,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 31.47,
+     "t1": 32.9,
+     "n": 34,
+     "worst": 77.81,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 34,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 14,
+     "worst": 8.8,
+     "note": "its way, m/s changed in a frame",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 13,
+     "worst": 59.57,
+     "note": "its zoom",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.4,
+     "t1": 34.67,
+     "n": 30,
+     "worst": 207.95,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 30,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.5,
+     "n": 2,
+     "worst": 1.17,
+     "note": "its way, m/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.8,
+     "n": 9,
+     "worst": 107.07,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 9,
+     "take": ""
+    },
+    {
+     "state": "known",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 38.77,
+     "t1": 38.97,
+     "n": 5,
+     "worst": 34.63,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 4,
+ "known": 13,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

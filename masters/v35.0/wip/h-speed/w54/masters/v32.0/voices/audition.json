@@ -1,0 +1,221 @@
+{
+ "_about": "v32.0 · THE FIVE NEW VOICES' AUDITION (the plan's 7; R37: picked by measure, told in the final report, the previews kept for his ear). Flow L96HUjeccUc6Icz9Gfk1 on ElevenLabs. Each candidate says two of the role's own lines (A calm, B afraid), two takes each, on eleven_v3; measured as one person by tools/voiceid.py. Voices the player already knows are never candidates: Brian (zv), David (Desmond), 7QwDAfHpHjPD14XYTSiq (Auntie Lily), Kai (Darren), Ann, Anna, Ericio, Adrina, Amir.",
+ "flow": "L96HUjeccUc6Icz9Gfk1",
+ "lines": {
+  "ry": {
+   "A": "[polite] Enough, Auntie. Very full.",
+   "B": "[dazed] Eh, there is something sitting on the tree."
+  },
+  "js": {
+   "A": "[bored] So quiet. Where got ghost.",
+   "B": "[frightened] Okay. Okay. I believe already. Can we go faster?"
+  },
+  "bn": {
+   "A": "[cheerful] Wah. Every time queue so long, every time still worth it.",
+   "B": "[frightened] I cannot. My legs don't want to move."
+  },
+  "rs": {
+   "A": "[teasing] You ate two plates. Of course worth it.",
+   "B": "[frightened] I want to go home. I just want to go home."
+  },
+  "ml": {
+   "A": "[curious] Eh, the plane so low.",
+   "B": "[frightened] I don't want to see. I don't want to see."
+  }
+ },
+ "candidates": {
+  "ry": {
+   "jack": "yJ83gnYhwi5mhFPAai2P",
+   "gabriel": "8AMr87HV4PA3NKEl5q4O",
+   "ivan": "HDVDearvsECwhyI3Y21m"
+  },
+  "js": {
+   "edison": "ZyIwtt7dzBKVYuXxaRw7",
+   "shawn": "eWKcOFrcmRNtJMcUZYOm",
+   "brandon": "hnUfJmvgsLlEm4ozUacp"
+  },
+  "bn": {
+   "kopi": "KtPOAeg5naEFxxTbEklm",
+   "gavin": "y6hZ25Fcq4pmYsc7UsbQ",
+   "george": "JKX4knVxHRiP0doaLdrj"
+  },
+  "rs": {
+   "jacqueline": "keq9BWrGRYbiHfZFjX0i",
+   "lexi": "TiKM6Oo9KZhmYBsTBA2s",
+   "jane": "ljEOxtzNoGEa58anWyea"
+  },
+  "ml": {
+   "lilian": "6qpxBH5KUSDb40bij36w",
+   "emma": "1FcaCa84nUabCNNwbzBa",
+   "cynthia": "SEWXl8lPSO01tdGbWECX"
+  }
+ },
+ "nodes": {
+  "ry.jack.A": "xO8vMd29xahzmeAIYQTp",
+  "ry.jack.B": "wJzN6NJgSynY2I5o08vz",
+  "ry.gabriel.A": "VzdSnjeehf2suuoQ8UY2",
+  "ry.gabriel.B": "Bb5T2WRKQ5XHdVInkO7j",
+  "ry.ivan.A": "hDZPlzsKvNonleEV9IoZ",
+  "ry.ivan.B": "4OvjRYqmRUQn6CL0W8ZV",
+  "js.edison.A": "SOMlX47VFLebVnjKYaYn",
+  "js.edison.B": "KtjjW2ChZR3P2gucRf7P",
+  "js.shawn.A": "UyH0Dl2q67lmB3aKcpqA",
+  "js.shawn.B": "x3S6Aqlsns5I1SvekOjd",
+  "bn.kopi.A": "W4clBYAbhK63hjjnUYMy",
+  "bn.kopi.B": "js0je7jl3yp1fgGGK3Rp",
+  "bn.gavin.A": "U9ctmdxed4C3WzsR1zoD",
+  "bn.gavin.B": "Jx1RVJYrlBBt5NT6luZn",
+  "bn.george.A": "ZjW7KhfrbdzUCPzmUjws",
+  "bn.george.B": "2Bi58Ng4KL627f7UMgCN",
+  "rs.jacqueline.A": "2BMrBQx996fUrcX9WICb",
+  "rs.jacqueline.B": "6F1RtBhyza2nWT1WcZ7x",
+  "rs.lexi.A": "Vr8quG1DPnhbW4mMEgsN",
+  "rs.lexi.B": "zmilku1JK3lT7lVRBjDy",
+  "rs.jane.A": "2JLcNLIuo48ZEkpTVl2K",
+  "rs.jane.B": "pVgIGcZUHHkVcQIGoXx2",
+  "ml.lilian.A": "48yQlzhSkdCT4Cy1lhDQ",
+  "ml.lilian.B": "LaYigOJKQ1pDdUMmjYVm",
+  "ml.emma.A": "TOF2pGkbe6cZXq63OZbJ",
+  "ml.emma.B": "S3N0zSXNYu56p128wYrn",
+  "ml.cynthia.A": "dOXWpU8qeGYSbrYhRxDw",
+  "ml.cynthia.B": "ALRYVGtgUkdYtuOw558S",
+  "js.brandon.A": "pbEylJFOoeTYGSqXZXvz",
+  "js.brandon.B": "HocqJM99JahdkJBj9456",
+  "js.edison.A.v4": "SOMlX47VFLebVnjKYaYn",
+  "js.edison.B.v4": "KtjjW2ChZR3P2gucRf7P"
+ },
+ "sessions": {
+  "ry.jack.A": [
+   "Pis239qUqeKoCXkkkXMp",
+   "2CSjMDxpLiSk1rHtPVhN"
+  ],
+  "ry.jack.B": [
+   "Pv9gdJzCQ7ZnuU5sR2Mr",
+   "ERUqc6KBvjN4SizLIAPr"
+  ],
+  "ry.gabriel.A": [
+   "LpMbbNMD9jhK0ALhzYQo",
+   "LcIvaGtB4SlvpqrNv9E9"
+  ],
+  "ry.gabriel.B": [
+   "j3ssmKPH3KjANJvJThcM",
+   "hZXCYmXSQ0kzYbDRrVJ2"
+  ],
+  "ry.ivan.A": [
+   "uzmY9eZqmJLqMHzNU7s1",
+   "HkVx0Dj0x532eluyaOcw"
+  ],
+  "ry.ivan.B": [
+   "ytl9QoEbCvH4NxBfZUHr",
+   "0txYdq452gCCpTnoAOCY"
+  ],
+  "js.edison.A": [
+   "008ovQrnGnsd7sCK5VJh",
+   "nc7NquMAxOz1mv3l7m2g"
+  ],
+  "js.edison.B": [
+   "NcPVySzU8Z83wGbgyn7t",
+   "6tpbM9GzfTJxKulWAaOe"
+  ],
+  "js.shawn.A": [
+   "UQppfwcO7zQsB7i6igkV",
+   "C3aVXv7zDTQyy1MGNhYc"
+  ],
+  "js.shawn.B": [
+   "vrVJWc9zySw9zIlNKzcL",
+   "iN8WdLY2HDbS8xHM0zWG"
+  ],
+  "bn.kopi.A": [
+   "yr12VUg9HKaQYSx4jIbA",
+   "hd0dPjQ5Iv2VyfRQeTgs"
+  ],
+  "bn.kopi.B": [
+   "yzd0lzZBdIsAgacTkN8h",
+   "jqeP3BZ7SnaKeqKSkZWR"
+  ],
+  "bn.gavin.A": [
+   "jRocTdlTAMHhLlx52rSQ",
+   "s4i7RFWMdfsgLZowKKce"
+  ],
+  "bn.gavin.B": [
+   "NpE9wbh9pNpa9lSAhcYd",
+   "jILNJvRV8tMPjfaT3bVH"
+  ],
+  "bn.george.A": [
+   "7NLlx4tSbaYLptSAJTeC",
+   "76LRsM8FtJ6x6T1GIFLA"
+  ],
+  "bn.george.B": [
+   "lBaMzbHjOLIVplNQNzlL",
+   "fgsK7lYBcpmDMEIfVVMv"
+  ],
+  "rs.jacqueline.A": [
+   "5Y3s8N1hAs8SPV5yHgrF",
+   "lFsXZpVcuTwmOILKPkTs"
+  ],
+  "rs.jacqueline.B": [
+   "TASdBAxGwxBqQge4ypZN",
+   "RKYTQ8NjFbVOKOA3vmy1"
+  ],
+  "rs.lexi.A": [
+   "ZqTiSQMZRs8UV5dS55o1",
+   "cgRddqwpLed39LysmIk6"
+  ],
+  "rs.lexi.B": [
+   "kc99qN3FaqMrZQuuqSm2",
+   "AD4g5jqccgtDyfH8uz81"
+  ],
+  "rs.jane.A": [
+   "dqLwNvRkNZgO6dcROp0G",
+   "e8fvS1GTlyl5XWkMvqoa"
+  ],
+  "rs.jane.B": [
+   "hDHmHZDP4Mzv3xlr13sn",
+   "grO8SAJfuYc9l8bxJjZk"
+  ],
+  "ml.lilian.A": [
+   "Ya96lSdKGAcIsIWpeaH2",
+   "u3VXQW6kpkClYPlf0EgP"
+  ],
+  "ml.lilian.B": [
+   "GjbAscQO5t3TpbTIC3j3",
+   "pA423GZDFvLn1rqy1wzZ"
+  ],
+  "ml.emma.A": [
+   "syWnNsqd8S61aJD4IlIV",
+   "BBIdmYo3hBIRVe4YleqY"
+  ],
+  "ml.emma.B": [
+   "r1JbQZa42bynCzinMI0d",
+   "MA6wS43xxvRX8lfUuM77"
+  ],
+  "ml.cynthia.A": [
+   "3vElqdQT2qbhiW6VFCH0",
+   "qlKOpyvZoOhBTazgg4Gi"
+  ],
+  "ml.cynthia.B": [
+   "FBLEP3pOtarViUZO3G4k",
+   "CunzVZGzXF4woFQUpqgo"
+  ],
+  "js.brandon.A": [
+   "8h7EnQCLIHFl211KGYRa",
+   "wOyIEJ4G80Kjpt5zxrzu"
+  ],
+  "js.brandon.B": [
+   "L9eDKJs0JnuVHyio5Th6",
+   "WBfI0x1S9hhizABqAD4l"
+  ],
+  "js.edison.A.v4": [
+   "g8IuH0HQbCtzwmMkgALh",
+   "1QgyjPcMaZjb7I7lH2C9"
+  ],
+  "js.edison.B.v4": [
+   "f5YGhaaaUEuCShM6nTvW",
+   "IzHsB0vMGFFLaXt89Jaw"
+  ]
+ },
+ "refused": {
+  "js.james": "aSXZu6bgEOS8MXVRzjPi: 'has been disabled by the owner' (the generator's own answer, 15 Dec 2026): not a voice this workspace can use"
+ },
+ "v4test": "Edison's two lines said again on eleven_v4 with voice_settings stability 0.8, similarity 0.9 (the two nodes updated in place: their v3 takes are js.edison.A/B), to see whether v4 holds him as one person across a calm line and a frightened one, as it held Desmond (e5c3 R15)"
+}

@@ -1,0 +1,8 @@
+{"first":"(()=>{ const T=window.T3,E=window.__enc,R=E.renderer; const s=new T.Scene(); s.environment=E.scene.environment; s.environmentIntensity=1; const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0})); s.add(m); const c=new T.OrthographicCamera(-1,1,1,-1,0.1,10); const t=new T.WebGLRenderTarget(64,64,{type:T.FloatType}); const o=[]; const tm=R.toneMapping; R.toneMapping=0; for(const p of [[0,0,5],[0,0,-5],[5,0,0],[-5,0,0],[0,5,0],[0,-5,0]]){ c.position.set(...p); c.up.set(0,p[1]?0:1,p[1]?1:0); c.lookAt(0,0,0); R.setRenderTarget(t); R.render(s,c); const b=new Float32Array(64*64*4); R.readRenderTargetPixels(t,0,0,64,64,b); const i=(32*64+32)*4; o.push([b[i],b[i+1],b[i+2]].map(v=>+(v*Math.PI).toFixed(3))); } R.setRenderTarget(null); R.toneMapping=tm; return JSON.stringify(o)+' lights '+JSON.stringify((()=>{const L=[]; E.scene.traverse(x=>{ if(x.isLight) L.push([x.type,x.name,+x.intensity.toFixed(3),x.visible,x.color.getHexString()]); }); return L;})())+' env '+E.scene.environmentIntensity; })()",
+"items":[
+{"what":"opening","t":[6,27,45,78],"sets":[["was","LT.off(true)"],["new","LT.off(false)"]],"ask":"JSON.stringify(__enc.light())"},
+{"what":"fence","t":[9,14,24,40,55],"sets":[["was","LT.off(true)"],["new","LT.off(false)"]],"ask":"JSON.stringify(__enc.light())"},
+{"what":"turn","t":[3,8],"sets":[["was","LT.off(true)"],["new","LT.off(false)"]]},
+{"what":"B","t":[3,6,12,18,27,70,90],"sets":[["was","LT.off(true)"],["new","LT.off(false)"]],"ask":"JSON.stringify(__enc.light())"},
+{"what":"D","t":[21,30,70],"sets":[["was","LT.off(true)"],["new","LT.off(false)"]]}
+]}

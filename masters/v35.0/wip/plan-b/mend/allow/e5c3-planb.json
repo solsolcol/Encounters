@@ -1,0 +1,7 @@
+[
+  {"chapter": "e5c3", "seg": "film lift", "kind": "lens", "from": 0, "to": 17, "why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240)"},
+  {"chapter": "e5c3", "seg": "film lift", "kind": "mover", "who": "group*", "from": 2, "to": 17, "why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240): the pivots, the hand light and the badge that go with the lens"},
+  {"chapter": "e5c3", "seg": "film lift", "kind": "seen", "who": "Plane 4*", "from": 1, "to": 17, "why": "the reflection in the shut doors comes and goes"},
+  {"chapter": "e5c3", "seg": "ending C", "kind": "lens", "from": 45, "to": 65, "why": "the 5 whole at the end, not cut by the bar (R10 of e5c3)"},
+  {"chapter": "e5c3", "seg": "ending C", "kind": "mover", "who": "group #*", "from": 14, "to": 65, "why": "the lens's pivot"}
+]

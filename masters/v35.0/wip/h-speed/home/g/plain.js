@@ -1,0 +1,6 @@
+/* plain.js · which solid things of this picture are painted by their turn and not by their depth (one of them and the whole drawing keeps three's own order) */
+(() => { const E = window.__enc, scene = E.scene, camera = E.camera, T = typeof THREE_ !== 'undefined' ? THREE_ : null, up = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, got = {};
+  scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !up(o) || !o.layers.test(camera.layers)) return; for (const m of [].concat(o.material)) { if (!m || m.transparent || m.transmission > 0 || m.visible === false) continue;
+    const odd = [m.depthTest !== true && 'no test', m.depthWrite !== true && 'no write', m.colorWrite !== true && 'no colour', m.blending > 1 && 'blend ' + m.blending, m.stencilWrite === true && 'stencil', m.depthFunc !== 3 && 'func ' + m.depthFunc].filter(Boolean); if (!odd.length) continue;
+    let q = o, n = []; for (; q && q !== scene; q = q.parent) if (q.name) n.push(q.name); const k = (o.renderOrder ? 'ORDER ' + o.renderOrder + ' ' : '') + odd.join('+') + ' ' + m.type.replace('Material', '') + ' ' + (o.isMesh ? '' : o.type) + ' <' + n.slice(0, 2).join(' < ').slice(0, 60) + '>'; got[k] = (got[k] || 0) + 1; } });
+  return '\n      ' + (Object.entries(got).map(([k, n]) => k + ' ×' + n).join('\n      ') || 'none'); })()

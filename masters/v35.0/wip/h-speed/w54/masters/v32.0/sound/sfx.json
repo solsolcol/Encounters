@@ -1,0 +1,434 @@
+[
+ {
+  "name": "u54blow",
+  "secs": 1.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the golden breath sent (a tap); three takes so it never sounds the same twice running",
+  "prompt": "A strong steady exhale blown through pursed lips, close-mic, airy whoosh, no voice"
+ },
+ {
+  "name": "u54blowb",
+  "secs": 1.1,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the golden breath, its second take",
+  "prompt": "A sharp forceful puff of breath blown out hard through pursed lips, close-mic, airy, no voice"
+ },
+ {
+  "name": "u54breath",
+  "secs": 0.9,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the breath under the tree (a strand or a runner tapped)",
+  "prompt": "A short quick blow of air through the lips, close-mic, soft airy puff, no voice"
+ },
+ {
+  "name": "u54clear",
+  "secs": 1.3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the breath lands and one is thrown back",
+  "prompt": "A soft deep whoosh of wind bursting outward with a warm airy shimmer fading, no music"
+ },
+ {
+  "name": "u54refill",
+  "secs": 0.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "one breath comes back while his eyes are down",
+  "prompt": "A single small soft warm bell tick, gentle, short decay"
+ },
+ {
+  "name": "u54eyesdn",
+  "secs": 0.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his eyes go down",
+  "prompt": "A soft cloth rustle and a short low hush, close, as a head bows down"
+ },
+ {
+  "name": "u54eyesup",
+  "secs": 0.4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his eyes come up",
+  "prompt": "A short soft intake of breath, close-mic, quiet"
+ },
+ {
+  "name": "u54scare",
+  "secs": 1.3,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a ghost reaches him: the scare",
+  "prompt": "A sudden violent low boom with a harsh scraping metal screech on top, very short, startling"
+ },
+ {
+  "name": "u54cold",
+  "secs": 1.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "one passes through him while his eyes are down",
+  "prompt": "A cold breathy whoosh passing straight through, hollow wind, with a low shivering tone under it"
+ },
+ {
+  "name": "u54seen",
+  "secs": 1.4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the tree's look lands on him",
+  "prompt": "A heavy low thud with a dark falling tone, ominous, short"
+ },
+ {
+  "name": "u54far",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "something is seen far off",
+  "prompt": "One distant thin high eerie tone swelling up out of silence and fading, glassy, unsettling"
+ },
+ {
+  "name": "u54cleared",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a stretch of the road is cleared",
+  "prompt": "A single warm low gong struck softly with a long shimmering resonance"
+ },
+ {
+  "name": "u54broke",
+  "secs": 1.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "one of the nine stops walking",
+  "prompt": "A dull low hit followed by a slow falling moan of bowed metal, grim"
+ },
+ {
+  "name": "u54cry",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a ghost reaches the nine",
+  "prompt": "A small group of frightened people gasping sharply together, one woman's short cry, outdoors at night"
+ },
+ {
+  "name": "u54chantall",
+  "secs": 3.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "CHANT ALOUD: the nine chant with him",
+  "prompt": "A group of men and women chanting together in a low monotone murmur, rising in strength, outdoors, no clear words"
+ },
+ {
+  "name": "u54lampdie",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a lamp fails",
+  "prompt": "A street lamp buzzing loudly, stuttering, then dying with a small electric pop"
+ },
+ {
+  "name": "u54creak",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "something is up in a crown",
+  "prompt": "A thick tree branch creaking slowly under a heavy weight, close overhead, woody groan"
+ },
+ {
+  "name": "u54rustle",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "something moves in the leaves beside the path",
+  "prompt": "A sudden rustle of big dry leaves as a branch is shaken once, close"
+ },
+ {
+  "name": "u54splash",
+  "secs": 1.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "one comes up out of the drain",
+  "prompt": "Something heavy and wet hauling itself out of a concrete storm drain, a water splash, drips and a wet cloth slap"
+ },
+ {
+  "name": "u54knock",
+  "secs": 1.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "one stands behind a trunk",
+  "prompt": "Three slow dull hollow knocks of wood on a tree trunk, outdoors at night"
+ },
+ {
+  "name": "u54pochop",
+  "secs": 0.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a pocong's hop",
+  "prompt": "One heavy soft thud of a cloth-bound bundle landing on pavement, dull, short"
+ },
+ {
+  "name": "u54pocland",
+  "secs": 0.9,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a pocong falls from a crown or its cord",
+  "prompt": "A heavy cloth-wrapped body dropping onto pavement from a height, deep thud and a flap of cloth"
+ },
+ {
+  "name": "u54poctell",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a pocong is about to throw itself at him",
+  "prompt": "A low strangled human groan muffled through thick cloth, rising, close"
+ },
+ {
+  "name": "u54snap",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a cord or one of the tree's strands snaps",
+  "prompt": "A thick taut rope snapping with a sharp crack and a deep twang echoing in a large space"
+ },
+ {
+  "name": "u54march",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the soldiers' file",
+  "prompt": "Several pairs of heavy military boots marching in perfect step on a tarmac road, leather creaking, steady, outdoors"
+ },
+ {
+  "name": "u54whistle",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the soldiers' whistle from nowhere",
+  "prompt": "One sharp shrill metal whistle blast, far away, echoing across an empty road at night"
+ },
+ {
+  "name": "u54pcry",
+  "secs": 1.7,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the pontianak dives",
+  "prompt": "A woman's piercing high shriek, long and falling, echoing outdoors at night"
+ },
+ {
+  "name": "u54swoop",
+  "secs": 1.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "she passes over him",
+  "prompt": "A fast whoosh of light fabric and rushing air passing close overhead"
+ },
+ {
+  "name": "u54plaugh",
+  "secs": 1.8,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the pontianak near (soft when near, as the stories say)",
+  "prompt": "A woman's soft high laugh, slow and breathy, very close to the ear"
+ },
+ {
+  "name": "u54lady",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lady in red: the humming that stops",
+  "prompt": "A woman humming an old slow lullaby softly, a few notes, then stopping abruptly mid-note, close and dry"
+ },
+ {
+  "name": "u54look",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the tree begins to look at him",
+  "prompt": "A huge old tree groaning slowly under strain, deep wooden creak with a low rumble rising"
+ },
+ {
+  "name": "u54lookoff",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the tree looks away",
+  "prompt": "Old wood settling with slow soft creaks as a strain is released, leaves sighing"
+ },
+ {
+  "name": "u54tight",
+  "secs": 1.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a strand reaches Ryan and pulls tight",
+  "prompt": "A thick rope pulled suddenly taut, fibres creaking and straining"
+ },
+ {
+  "name": "u54down",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the tree's hold comes down whole again",
+  "prompt": "A massive deep wooden crack and a heavy impact, followed by a rush of thousands of leaves"
+ },
+ {
+  "name": "u54hair",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "its hair runs along the ground at him",
+  "prompt": "Long dry fibres slithering fast across dead leaves and pavement, close, hissing"
+ },
+ {
+  "name": "u54burn",
+  "secs": 0.8,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a runner of its hair burnt by the breath",
+  "prompt": "A quick sizzling hiss as dry hair burns up, ending in a soft puff of air"
+ },
+ {
+  "name": "u54broad",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the road's bed (the walk in, the way back)",
+  "prompt": "A quiet coastal road in the tropics at night: crickets, a few frogs, a light wind in tall trees, the sea very far off, no people, no traffic"
+ },
+ {
+  "name": "u54btree",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "under the tree",
+  "prompt": "A hushed place under a huge old tree at night: no insects, a slow wooden creak now and then, a single drip, a low airy stillness"
+ },
+ {
+  "name": "u54bhill",
+  "secs": 22,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the hill's foot, the fence",
+  "prompt": "The foot of a wooded hill at night: fewer crickets, a light wind in leaves, a chain ticking softly on a metal gate, a plane very far off"
+ },
+ {
+  "name": "u54bvillage",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the village's edge",
+  "prompt": "An open-air hawker centre at night in Singapore heard from its edge: people talking, plates and cutlery, a wok tossing, ceiling fans, no music"
+ },
+ {
+  "name": "u54mfpoc",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the pocong's figure, while one is on the road: wooden knocks and cloth, in no time of their own",
+  "prompt": "Sparse irregular hollow wooden knocks and bamboo clacks with a slow drag of heavy cloth between them, dry, close, eerie, no music"
+ },
+ {
+  "name": "u54mfsol",
+  "secs": 12,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the soldiers' figure, while a file is on the road: a field drum far off",
+  "prompt": "A distant military snare drum roll, continuous and even, far away, echoing outdoors at night, no accents, no other instruments"
+ },
+ {
+  "name": "u54mflady",
+  "secs": 14,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "the lady in red's figure, while she stands on the road: the old slow tune",
+  "prompt": "A woman humming a slow old lullaby, solo voice, close and dry, slightly off-key, no instruments"
+ },
+ {
+  "name": "u54dpoc",
+  "secs": 1.8,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a pocong cleared (R97): its cloth collapses empty",
+  "prompt": "A muffled choking human gasp cut short inside thick cloth, then a heavy cloth bundle collapsing empty and slumping onto a road with a soft dull thud, close, no music"
+ },
+ {
+  "name": "u54dsol",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a headless soldier cleared (R97): he crumbles to ash",
+  "prompt": "A hollow distant man's groan echoing from nowhere, then dry crackling and crumbling like charred wood and ash falling apart and sifting to the ground, close, no music"
+ },
+ {
+  "name": "u54dpon",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the pontianak broken (R97): her hair burns off",
+  "prompt": "A woman's piercing agonised shriek as fire suddenly roars up and crackles, the shriek breaking and fading as the flames hiss out, outdoors at night, no music"
+ },
+ {
+  "name": "u54dlady",
+  "secs": 2.4,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lady in red broken (R97): she goes up in red smoke",
+  "prompt": "A woman's long anguished wail rising upward and thinning away into a rushing swirl of smoke, echoing outdoors at night, no music"
+ },
+ {
+  "name": "u54pour",
+  "secs": 4.6,
+  "loop": false,
+  "takes": 3,
+  "family": "fx",
+  "where": "the holy water poured over Ryan's head on the balcony, every ending (R102)",
+  "prompt": "Clear water poured slowly from a small brass dipper onto a man's head and shoulders outdoors, the stream splashing over his hair and running off onto a tiled balcony floor, a few last drips, close and intimate, quiet morning"
+ }
+]

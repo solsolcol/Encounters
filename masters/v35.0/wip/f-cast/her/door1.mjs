@@ -1,0 +1,1 @@
+import fs from 'node:fs'; const [, , root, dist, out] = process.argv; const { openDoor } = await import(root + '/tools/lab/door.mjs'); const d = dist + '/assets/', f = fs.readdirSync(d).find(f => /^e5c5\.[0-9a-f]+\.js$/.test(f)); fs.writeFileSync(out, openDoor(fs.readFileSync(d + f, 'utf8'))); console.log(f, fs.statSync(out).size);

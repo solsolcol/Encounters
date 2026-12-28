@@ -1,0 +1,15 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -785,6 +785,12 @@
+       new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.9 }));
+     pad.position.set(0.16, 0.802 - 0.7975, 0.04);
+     phone.add(pad);
++    /* (v35.0) THE TELEPHONE, MADE (mkTelephone, below). A red box with a bar across it stood for it; the same red, the same twelve keys, in the same place, and the boxes stay,
++       not drawn. The receiver is still `handset`, lying on its hook at HANDSET_HOME, and its cord follows it wherever a scene puts it. */
++    for (const o of phone.children) if (o !== handset && o !== pad) o.visible = false;
++    for (const o of handset.children) o.visible = false;
++    const TEL = mkTelephone(THREE, phone, handset); HANDSET_HOME.pos.copy(TEL.home); handset.position.copy(TEL.home);
++    const cordTick = cordFor(THREE, phone, handset, TEL, camera, LOW ? 34 : 44); cordTick();
+ 
+     // the wall clock over the phone table
+     const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 20),

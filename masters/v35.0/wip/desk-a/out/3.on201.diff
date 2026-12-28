@@ -1,0 +1,120 @@
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 651de43..9b1d03a 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -1915,31 +1915,40 @@
+       Object.assign(FALL55, { res: null, at: null, off: null, thud: false, ue: 0.8, tl: null, T }); TRIPAT.x = HER_TRIP.x; TRIPAT.y = 1.1; TRIPAT.z = HER_TRIP.z;
+       const ryG = toward(HER_GLASS, MC), ryZ = toward(HIM6, { x: MC.x - 0.2, z: MC.z }), /* (22 Dec 2026, tools/filmcheck: the film began with her at her place in play and him set down 26 cm from it, the two bodies in one another for its first half second, in the wide of the room: she is at the glass as the film opens, on its first cut) */
+             HERW = [[HS.x, HS.z], [HER_GLASS.x, HER_GLASS.z]], hg0 = -9, hg1 = hg0 + walkSecs(HERW, 0.9);
++      /* (somebody as the glass shows them: their face behind its plane, moved aside by dx, up by dy) */
++      const inGlass = (who, dx = 0, dy = 0) => () => { const q = headAt(who, 0)(); return [q[0] + dx, q[1] + dy, 2 * MA[2] - q[2]]; };
+       const c1 = T.ch55m7 + 3.0, pov = T.back - 0.42, heel = T.back + 0.30, blows = [T.b1, T.b2, T.b3];
+-      const herF = headAt('cheryl', -0.04), hisF = headAt('zavier', -0.04);
++      const hisF = headAt('zavier', 0);
+       const keys = [].concat(
+-        SH(0, c1, 'room', E6(2.45, 1.10, 3.35), E6(5.45, 1.18, 0.95), [64, 46], E6(2.75, 1.12, 3.20), E6(5.45, 1.20, 0.95), [61, 43], { focus: false, p: [E6(3.74, 1.14, 3.52), E6(5.11, 1.12, 1.43), E6(3.86, 1.15, 3.40), E6(5.11, 1.13, 1.43)] }),
+-        SH(c1, T.zv55m5 - 0.15, 'toHer', E6(4.42, 1.60, 1.92), herF, [40, 31], E6(4.50, 1.59, 1.86), herF, [38, 29], { tight: [1.04, 0.70] }),
+-        /* the glass's own view of them */
+-        SH(T.zv55m5 - 0.15, T.b1 - 0.04, 'glass', E6(5.62, 1.52, 0.10), E6(5.36, 1.44, 1.5), [56, 56], E6(5.52, 1.50, 0.34), E6(5.37, 1.45, 1.5), [53, 46], { focus: false, p: [E6(5.50, 1.52, 0.10), E6(4.80, 1.50, 1.5), E6(5.44, 1.51, 0.18), E6(4.80, 1.50, 1.5)] }),
+-        SH(T.b1 - 0.04, T.b2 - 0.04, 'edge', E6(5.36, 1.39, 1.02), E6(5.55, 1.46, 0.02), [54, 42], E6(5.40, 1.40, 0.88), E6(5.56, 1.46, 0.02), [51, 39], { focus: false }),
+-        SH(T.b2 - 0.04, T.b3 - 0.04, 'start', E6(6.45, 1.36, 0.92), E6(5.32, 1.36, 1.46), [60, 45], E6(6.43, 1.36, 0.95), E6(5.32, 1.37, 1.46), [54, 40], { focus: false }),
+-        SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(2.7, 2.42, 3.75), E6(5.3, 0.95, 1.05), [58, 44], E6(2.75, 2.40, 3.70), E6(5.3, 0.96, 1.05), [57, 43], { focus: false }),
+-        SH(T.ch55m1 - 0.12, T.zv55m1 - 0.10, 'pastHer', E6(6.46, 1.60, 2.10), E6(5.74, 1.50, 0.02), [54, 40], E6(6.43, 1.59, 2.00), E6(5.76, 1.50, 0.02), [51, 38], { focus: false }),
+-        SH(T.zv55m1 - 0.10, T.ch55m5 - 0.12, 'between', E6(4.86, 1.50, 3.35), E6(5.76, 1.50, 0.02), [66, 34], E6(5.26, 1.50, 2.30), E6(5.82, 1.51, 0.02), [50, 27], { focus: false, p: [E6(5.30, 1.44, 3.85), E6(5.34, 1.42, 0.02), E6(5.29, 1.48, 2.75), E6(5.62, 1.50, 0.02)] }),
+-        SH(T.ch55m5 - 0.12, T.zv55m3 - 0.12, 'her', E6(5.10, 1.45, 0.52), herF, [48, 32], E6(5.16, 1.45, 0.60), herF, [45, 28.5], { p: [null, headAt('cheryl')] }),
+-        SH(T.zv55m3 - 0.12, pov, 'him', E6(6.10, 1.50, 0.90), hisF, [42, 32], E6(6.05, 1.51, 0.94), hisF, [39, 30], {}),
++        /* (from behind them, at the height of a chest: the two of them at the glass, watched; it creeps in, so slowly it is felt before it is seen) */
++        SH(0, c1, 'room', E6(3.98, 1.12, 3.64), E6(5.22, 1.12, 1.43), [63, 45], E6(4.04, 1.14, 3.50), E6(5.21, 1.13, 1.43), [60, 42], { focus: false, on: [0.2, c1 - 0.05], eyes: ['cheryl', 'zavier'], lift: 0.5 }),
++        /* (24 Dec 2026: it stood behind her, and as her eyes went to the wall there was only her hair to see, for a second and a half of what she says: from the glass's side now; she asks him, and her eyes go to the wall on "my wall") */
++        faceF(c1, T.zv55m5 - 0.15, 'toHer', 'cheryl', E6(4.66, 1.57, 0.84), [0.26, 0.32]),
++        /* the glass's own view of them: it stands while he hushes her; and in the quiet, where nobody speaks, it begins to come nearer, and is still coming when the first blow falls */
++        SH(T.zv55m5 - 0.15, T.b1 - 0.04, 'glass', E6(5.62, 1.52, 0.10), E6(5.36, 1.44, 1.5), [56, 54], E6(5.52, 1.50, 0.34), E6(5.37, 1.45, 1.5), [38, 44], { on: [T.zv55m5 + 3.2, T.b1 - 0.1], eyes: ['cheryl', 'zavier'], focus: false, p: [E6(5.50, 1.52, 0.10), hisF, E6(5.42, 1.51, 0.22), hisF] }),
++        heldF(T.b1 - 0.04, T.b2 - 0.04, 'edge', E6(5.36, 1.39, 1.02), E6(5.64, 1.345, 0.02), [36, 26], { focus: false, p: [null, E6(5.50, 1.345, 0.02)] }),
++        heldF(T.b2 - 0.04, T.b3 - 0.04, 'start', E6(6.45, 1.36, 0.92), E6(5.32, 1.36, 1.46), [65, 45], { focus: false, eyes: ['cheryl', 'zavier'], lift: 0.8 }),
++        SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(3.75, 2.42, 3.80), E6(5.32, 1.16, 1.15), [62, 46], E6(3.77, 2.41, 3.77), E6(5.32, 1.16, 1.15), [61.5, 45.6], { focus: false, p: [null, E6(5.30, 1.02, 1.15), null, E6(5.30, 1.025, 1.15)] }),
++        /* SHE SAYS IT OUT OF THE GLASS (24 Dec 2026, a judge who did not know which was new: the mirror is "the same angled picture every time, held up to two seconds with nobody in it ... show the person and the glass together, up close"):
++           her own face in it, near, and right beside it the side of the frame that shakes; it goes in on the two of them as she says it */
++        SH(T.ch55m1 - 0.12, T.zv55m1 - 0.10, 'pastHer', E6(5.62, 1.47, 1.05), inGlass('cheryl', -0.30, -0.055), [28, 21], E6(5.60, 1.47, 0.98), inGlass('cheryl', -0.27, -0.045), [24, 17], { on: [T.ch55m1 + 0.35, T.ch55m1 + 2.3], focus: false, p: [E6(5.355, 1.47, 1.05), inGlass('cheryl', -0.07, -0.075), E6(5.365, 1.47, 0.98), inGlass('cheryl', -0.045, -0.06)] }),
++        /* ("one side of the mirror was shaking": it stands near the glass, its struck side and her looking out of it; and as he says "neither of us was anywhere near it" it draws back, until both of them stand in the picture from behind, their hands down, a step and a half from it. On a phone the glass is left alone between the two of them; a computer's picture has room for her in it as well. It was a lens going in, the glass smaller at its start, and on a phone he was a slice at the edge) */
++        SH(T.zv55m1 - 0.10, T.ch55m5 - 0.12, 'between', E6(5.32, 1.50, 2.05), E6(5.80, 1.50, 0.02), [47, 29], E6(5.10, 1.49, 3.10), E6(5.36, 1.44, 0.02), [58, 35], { on: [T.zv55m1 + 2.3, T.zv55m1 + 5.8], focus: false, p: [E6(5.22, 1.50, 1.95), E6(5.66, 1.48, 0.02), E6(4.10, 1.48, 3.72), E6(5.78, 1.14, 0.02)] }),
++        /* THE NEAREST: in as she says nobody is touching it, there on "it's moving" */
++        faceF(T.ch55m5 - 0.12, T.zv55m3 - 0.12, 'her', 'cheryl', E6(5.10, 1.45, 0.52), [0.32, 0.44], { on: [T.ch55m5 + 0.9, T.ch55m5 + 3.7], s: [0.48, 0.65], e: E6(5.17, 1.455, 0.61) }),
++        faceF(T.zv55m3 - 0.12, pov, 'him', 'zavier', E6(5.45, 1.52, 0.75), [0.30, 0.42]),
+         SH(pov, heel, 'back', ASK2(), herBack, [64, 54], ASK2(), herBack, [62, 52], {}),
+         /* her heel, and what is behind it */
+-        SH(heel, T.trip, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.42, 0.17, 1.45), E6(5.87, 0.11, 1.95), [66, 34], { focus: false }),
++        heldF(heel, T.trip, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.20, 1.95), [60, 33], { focus: false }),
+         /* and she goes: his eyes, reaching */
+         [Object.assign(keyAt(T.trip, 'fall', fallEye(T.trip), herFall, { cut: true, fp: 62, fd: 54, flow: true }), { ease: 'lin' }),
+          Object.assign(keyAt(T.trip + 0.9, 'fall', fallEye(T.trip), herFall, { fp: 56, fd: 48, flow: true }), { ease: 'lin' }),
+          Object.assign(keyAt(T.end, 'fall', fallEye(T.trip), herFall, { fp: 56, fd: 48, flow: true }), { ease: 'lin' })]);
+       const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.52, MA[2]], edge: () => [R6.X(5.4), 1.6, MA[2]], floor: () => [R6.X(5.5), 0.2, R6.Z(1.0)] };
+-      const LKH = [[-9, 'glass'], [T.ch55m7 + 0.4, 'zv'], [T.ch55m7 + 3.4, 'glass'], [T.ch55m7 + 4.6, 'zv'], [T.zv55m5 + 0.6, 'glass'], [T.b1, 'edge'], [T.ch55m1 + 0.2, 'zv'], [T.ch55m1 + 1.2, 'glass'], [T.ch55m5 + 1.6, 'edge'], [T.zv55m3 + 0.9, 'zv'], [T.zv55m3 + 2.1, 'glass']];
++      const LKH = [[-9, 'glass'], [T.ch55m7 + 0.4, 'zv'], [T.ch55m7 + 4.4, 'glass'], [T.ch55m7 + 5.7, 'zv'], [T.zv55m5 + 2.2, 'glass'], [T.b1, 'edge'], [T.ch55m1 + 0.2, 'zv'], [T.ch55m1 + 1.5, 'edge'], [T.ch55m5 + 1.6, 'edge'], [T.zv55m3 + 0.9, 'zv'], [T.zv55m3 + 2.1, 'glass']];
+       const LKZ = [[-9, 'ch'], [T.ch55m7 + 2.4, 'floor'], [T.ch55m7 + 3.6, 'ch'], [T.zv55m5 + 1.2, 'glass'], [T.ch55m1 + 0.4, 'ch'], [T.ch55m1 + 1.6, 'glass'], [T.zv55m3 - 0.1, 'ch']];
+       keys.blows = blows.map(b => [b, 1]);
++      FRAMED.add('mirror');      // (directed as frameFace reads it: each face by its size and its eyes)
+       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
+         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t < pov;
+         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows begin: the night's motif heard first here */
+@@ -1967,25 +1976,26 @@
+        her as she would see it. The blows find a rhythm: the glass, closing in; then, AS THE FEELING COMES, his face from inside the glass, closing and closing; and hers, seeing it */
+     function picMirrorB(T, missed) {
+       const MA = R6.mirror.at, ASK = ASKEYE(), SH = shotF, HB = HER_BACK, ryG = toward(HER_GLASS, { x: MA[0], z: MA[2] }), ryHim = toward(HER_TRIP, HIM6), ryZG = toward(HIM6, { x: MA[0] - 0.2, z: MA[2] }), ryZH = toward(HIM6, HER_TRIP);
+-      const herF = headAt('cheryl', -0.04), hisF = headAt('zavier', -0.03), herLive = () => headLive(cast.cheryl, [HER_TRIP.x, 0.4, HER_TRIP.z]);
++      const herF = headAt('cheryl', -0.04), herLive = () => headLive(cast.cheryl, [HER_TRIP.x, 0.4, HER_TRIP.z]);
+       const keys = [];
+       if (missed) { const E0 = ASK2(), L0 = FALL_LEFT();
+         const kneel = [ASK[0] + 0.10, 0.98, ASK[2] - 0.42];
+         keys.push(...SH(0, T.ch55m3 - 0.25, 'land', E6(4.02, 0.24, 3.42), E6(5.10, 0.52, 2.45), [58, 42], E6(4.06, 0.20, 3.40), E6(5.00, 0.24, 2.72), [54, 39], { focus: false }),
+                   ...SH(T.ch55m3 - 0.25, T.zv55m4 - 0.15, 'down', kneel, herLive, [52, 42], [kneel[0], kneel[1] - 0.06, kneel[2] - 0.04], herLive, [48, 38], {}),
+-                  ...SH(T.zv55m4 - 0.15, T.rhythm - 0.05, 'up', E6(5.30, 0.30, 3.18), headAt('zavier', -0.12), [54, 42], E6(5.27, 0.33, 3.10), headAt('zavier', -0.10), [50, 39], {}));   // (from the floor beside her head: nothing of her across it)
++                  ...SH(T.zv55m4 - 0.15, T.rhythm - 0.05, 'up', E6(5.30, 0.30, 3.18), headAt('zavier', -0.12), [39, 29], E6(5.27, 0.33, 3.10), headAt('zavier', -0.10), [37, 28], { lift: 0.6 }));   // (from the floor beside her head: nothing of her across it)
+       } else {
+         const cH = T.ch55m2 + 1.15;
+         keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + REACH[0], A[1] + REACH[1], A[2] + REACH[2]]; }, herMid, { cut: true, fp: 56, fd: 48 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
+-                  ...SH(cH, T.zv55m6 - 0.15, 'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false }),
+-                  ...SH(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', E6(6.19, 1.57, 2.16), E6(4.86, 1.50, 1.50), [47, 34], E6(6.12, 1.57, 2.12), E6(4.86, 1.51, 1.50), [44, 32], { p: [null, E6(4.80, 1.49, 1.42), null, E6(4.80, 1.50, 1.42)] }),
+-                  ...SH(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', E6(4.72, 1.55, 0.92), herF, [36, 27], E6(4.80, 1.55, 0.97), herF, [32, 24], {}));
++                  ...SH(cH, T.zv55m6 - 0.15, 'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false, eyes: ['cheryl', 'zavier'], lift: 0.6 }),
++                  ...faceF(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', 'zavier', E6(5.50, 1.45, 2.12), [0.28, 0.35], null, { pe: [E6(5.66, 1.45, 2.18)] }),
++                  ...faceF(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', 'cheryl', E6(4.78, 1.55, 0.85), [0.30, 0.39], null, { pe: [E6(4.72, 1.55, 0.92)] }));
+       }
+       const say = T.ch55m4 + 3.9;
+-      keys.push(...SH(T.rhythm - 0.05, T.close - 0.05, 'glass6', E6(6.63, 1.50, 1.92), E6(5.85, 1.50, 0.02), [55, 41], E6(6.55, 1.50, 1.76), E6(5.85, 1.51, 0.02), [53, 39], { focus: false }),
+-                /* "I felt that familiar sensation": nine seconds on his face, from where the thing is */
+-                ...SH(T.close - 0.05, T.face - 0.05, 'feel', E6(5.72, 1.58, 0.10), headAt('zavier', -0.05), [64, 48], E6(5.44, 1.59, 0.66), headAt('zavier', -0.02), [38, 28], {}),
+-                ...SH(T.face - 0.05, say, 'her', E6(4.22, 1.61, 1.42), herF, [40, 31], E6(4.30, 1.60, 1.46), herF, [37, 28.5], { p: [E6(4.22, 1.61, 1.49), null, E6(4.30, 1.60, 1.53), null] }),
++      keys.push(...SH(T.rhythm - 0.05, T.close - 0.05, 'glass6', E6(6.63, 1.50, 1.92), E6(5.85, 1.50, 0.02), [55, 41], E6(6.50, 1.51, 1.60), E6(5.66, 1.47, 0.02), [43, 31], { on: [T.rhythm + 0.3, T.close - 0.15], focus: false }),      // (as the blows find their beat the lens goes in, off her, to him in the glass: the next picture is his face from inside it)
++                /* "I felt that familiar sensation": his face, from where the thing is. It lets him stand there and feel it; as he knows it for what it is it begins to come, six seconds without a stop, and has him
++                   on the last word: the nearest picture of the night so far */
++                ...faceF(T.close - 0.05, T.face - 0.05, 'feel', 'zavier', E6(5.72, 1.58, 0.10), [0.24, 0.34], { on: [T.zv55m2 + 2.6, T.zv55m2 + 8.7], s: [0.51, 0.70], e: E6(5.44, 1.59, 0.66) }),
++                ...faceF(T.face - 0.05, say, 'her', 'cheryl', E6(4.18, 1.61, 1.81), [0.30, 0.40], { on: [T.ch55m4 + 0.9, T.ch55m4 + 3.7], s: [0.39, 0.52], e: E6(4.28, 1.60, 1.81) }, { pe: [E6(4.22, 1.61, 1.49), E6(4.30, 1.60, 1.53)] }),
+                 Object.assign(keyAt(say, 'ask', ASK, herF, { cut: true, fp: 58, fd: 48 }), {}),
+                 /* (22 Dec 2026, every film's lens stepped through and read: here his eyes swung 145 degrees off her face to the glass in the film's last second, and as the question
+                    opened they swung back to her (c_play.js decTick). They stay on her: the question is asked to her face) */
+@@ -1994,6 +2004,7 @@
+       const PT = { ch: missed ? () => [R6.X(4.97), 0.25, R6.Z(2.88)] : headAt('cheryl'), chS: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.52, MA[2]], case: () => [R6.X(6.0), 0.2, R6.Z(2.1)], deep: () => [R6.X(5.7), 1.60, R6.Z(-0.6)] };
+       const LKH = [[-9, 'zv'], [(T.ch55m2 || 0) + 1.4, 'case'], [(T.ch55m2 || 0) + 2.8, 'zv'], [T.rhythm + 0.2, 'glass'], [T.face - 0.8, 'zv']];
+       const LKZ = [[-9, 'ch'], [T.rhythm - 0.1, 'glass'], [T.close + 0.3, 'deep']];
++      FRAMED.add('mirrorB');      // (directed as frameFace reads it: each face by its size and its eyes)
+       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
+         FT55 = t; const C = cast.cheryl, Z = cast.zavier, inn = t >= say || (!missed && t < T.ch55m2 + 1.15) || (missed && t >= T.ch55m3 - 0.25 && t < T.zv55m4 - 0.15);
+         /* (M8, and the case's "familiar sensation": the room's struck layer thinning as the high white pad comes in under his thought) */
+@@ -2284,12 +2295,15 @@
+       const EXFL55 = { rim: [0.34, 0.44, 0.68], key: [0.14, 0.13, 0.14], face: [0.58, 0.52, 0.50], side: 1, prof: 0.4 };
+       function exGrade(t) {
+         if (!WORLD.gradeOver) return;
+-        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
++        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.05 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
+         const B0 = GRADES.LAMPS, C = EXGR.cold, c = smo(c01((t - T.link + 0.2) / 1.6)) * (1 - smo(c01((t - T.quiet) / 2.2)));
+         const wl = linkHeld != null ? Math.exp(-Math.pow((t - linkHeld + 0.4) / 0.8, 2)) : 0, g = {};
+         for (const q of ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split']) g[q] = B0[q] + ((C[q] != null ? C[q] : B0[q]) - B0[q]) * c;
+         for (const q of ['shadow', 'high']) g[q] = [0, 1, 2].map(i => B0[q][i] + ((C[q] || B0[q])[i] - B0[q][i]) * c);
+         g.glow += 1.1 * wl; g.knee = Math.max(0.3, g.knee - 0.3 * wl); g.black = Math.max(0, g.black - 0.02 * wl);
++        /* (24 Dec 2026, read in pictures ten a second, all four endings) THE WHITE OF THE CONNECTION WAS ORANGE: a lamp's light passes the glow's knee in red long before it does in blue, so her face, his back and the whole wall burned like a fire; and it began,
++           at its full strength, a sixth of a second BEFORE the picture changes. It begins with the picture of the glass now, and its colour goes as it comes: the room whitens, and warms again as it leaves */
++        { const wh = smo(c01(wl * 1.15)); g.sat *= 1 - 0.85 * wh; for (const i of [0, 1, 2]) { g.high[i] += ([1.03, 1.04, 1.08][i] - g.high[i]) * wh; g.shadow[i] += ([1, 1, 1.05][i] - g.shadow[i]) * wh; } }
+         /* (22 Dec 2026, every shot of it looked at: as the room goes cold and dark his face went with it, and what he feels is the picture. His own light up by as much as the grade takes away, colder at its edge) */
+         EXGR.on = true; WORLD.gradeOver(g, 0); filmLightSet(EXFL55);
+       }

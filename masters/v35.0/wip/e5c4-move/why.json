@@ -1,0 +1,87 @@
+[
+ {
+  "seg": ".*",
+  "kind": "thing",
+  "sign": "changed",
+  "who": "Buffer (108|240|144) <",
+  "each": true,
+  "mine7": 1,
+  "why": "the rubber slippers go with the feet they are on: Auntie Lily and Auntie Rose stand upright over their feet (masters/v32.0/people/stand.sh), where they leaned back from the ankles"
+ },
+ {
+  "seg": ".*",
+  "kind": "thing",
+  "sign": "changed",
+  "who": "char1 30823 <",
+  "each": true,
+  "mine7": 1,
+  "why": "a body 2 cm further over its feet (masters/v32.0/people/stand.sh)"
+ },
+ {
+  "seg": "play begins",
+  "kind": "body",
+  "mine7": 1,
+  "why": "Auntie Lily and Auntie Rose stand upright over their feet (masters/v32.0/people/stand.sh), where they leaned back from the ankles"
+ },
+ {
+  "seg": "ending D",
+  "kind": "light|look",
+  "mine7": 1,
+  "why": "the road's own light comes with the cut to the road (21.3 s), where it came at Uncle Benny's fall in the middle of the shot (24.6 s) and brightened the whole picture in one frame"
+ },
+ {
+  "seg": "ending D",
+  "kind": "paint",
+  "mine7": 1,
+  "why": "the shade under Uncle Benny is made from his own body as it lies there, where it was a round blob a hand nearer the lens than he is"
+ },
+ {
+  "seg": ".*",
+  "kind": "seen",
+  "sign": "gone",
+  "who": "Buffer (205297|205996|196096|236667|46099|216875|45025|221816|200575|194297|197180|14047|11972) <|char1 (33276|33784|30823|37790|31233|31361|31522) <",
+  "each": true,
+  "why": "a body's own three files (Buffer 205297 and char1 33276 are Ryan's, 205996 and 33784 Jason's, 196096 and 30823 Desmond's, 236667, 46099 and 11972 Mala's, 216875, 45025 and 14047 Ravi's) are taken by how near the body is to the lens: they change over at other moments because the people walk and run otherwise; nobody goes out of the picture"
+ },
+ {
+  "seg": ".*",
+  "kind": "seen",
+  "who": "",
+  "why": "a body's own three files are taken by how near it is to the lens: they change over at other moments because the people walk and run otherwise (R240: motion made true)"
+ },
+ {
+  "seg": "opening|film turn|film fence",
+  "kind": "lens",
+  "why": "the lens's whips (up to 460 degrees a second) made a head's turn of a second and more, or a cut where the picture changes its place (R240: the motion check's 40 faults of the lens)"
+ },
+ {
+  "seg": "ending [ABCD]",
+  "kind": "lens",
+  "why": "the lens's whips made a head's turn or a cut, his own steps in A and D spread to a walker's pace, his eyes in A's held walk rising and coming down as a head does, and the morning's lens with those who come in (R240: the motion check's faults of the lens)"
+ },
+ {
+  "seg": "opening|film (turn|fence)|phase .*",
+  "kind": "body",
+  "why": "the takes closed (the frame held at each round's end is gone), Jason upright on his own legs where he stood with knees bent 45 to 63 degrees, Benny's and Mei Ling's rounds evened (R240: motion made true)"
+ },
+ {
+  "seg": "ending [ABC]",
+  "kind": "body",
+  "why": "the walks on ways of their own: a start one after another, each waiting at his door for the one before, a turn in steps, feet that hold the ground, nobody through another, the bus stop, the wall or the door; the same people, at the same marks, on the same words (his R84, R86, R112; R240)"
+ },
+ {
+  "seg": "ending D",
+  "kind": "body",
+  "why": "the scream turns them round in half a second, the first step in the turn, each at a moment of their own; the run eased in and out, each at a pace of their own, two of them looking back, nobody through another; Uncle Benny is thrown forward over his feet as he falls and lies on the ground (his waist, shoulders, arms and hands were held 9 to 18 cm over it); the ring round him, Jason's kneel and Ryan's run past the lens as they were; in the morning they come in one after another (his R81, R84, R86, R88; R240)"
+ },
+ {
+  "seg": ".*",
+  "kind": "mover",
+  "why": "what goes with the people: each one's shadow on the ground, the torches in their hands and their beams, his own rig in the films"
+ },
+ {
+  "seg": "ending C",
+  "kind": "look|sound",
+  "why": "the picture's own knock at the moment he sees her, and its sound (u54seen), come 0.3 s later, on the cut they belong to"
+ }
+]

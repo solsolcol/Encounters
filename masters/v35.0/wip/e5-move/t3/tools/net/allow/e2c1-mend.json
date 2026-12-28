@@ -1,0 +1,53 @@
+[
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "thing",
+  "sign": "changed",
+  "why": "the shower's taps, arms and drains (new); the men asleep on their own mattresses, heads on their pillows, their shadows with them; each drop of the shower a thin line, not a ball"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "thing",
+  "sign": "new",
+  "why": "the shower's taps, arms and drains (new); the men asleep on their own mattresses, heads on their pillows, their shadows with them; each drop of the shower a thin line, not a ball"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "opening",
+  "kind": "lens",
+  "why": "37 to 43 s: he looks out over the parade square, as the shot was written, not at a wall"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "ending C",
+  "kind": "lens",
+  "why": "the sleeper he whispers to is in a phone's picture as he answers"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "body",
+  "who": "sleepanim*",
+  "why": "the men asleep lie on their mattresses, heads on their pillows; the one he whispers to turns over on his own"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "mover",
+  "why": "what moves with his eyes, with the sleeper who turns over, and the water's own lines"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "paint",
+  "why": "the water's own lines, and the drops that jump off the tile"
+ },
+ {
+  "chapter": "e2c1",
+  "seg": "*",
+  "kind": "seen",
+  "why": "the drops that jump off the tile come and go with the water; what has left the head still falls when it is shut"
+ }
+]

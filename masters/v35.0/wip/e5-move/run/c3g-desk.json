@@ -1,0 +1,115 @@
+{
+ "chapter": "e5c3",
+ "asset": "e5c3.ec5ec8d63b.js",
+ "sha1": "dc6b0a6cd53498d220e9219064537d9d6ef97ffc",
+ "at": "2026-12-25T01:01:13.016Z",
+ "films": {
+  "endD": {
+   "secs": 87.5,
+   "frames": 2625,
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.67,
+     "t1": 26.13,
+     "n": 15,
+     "worst": 60.19,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 15,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 31.5,
+     "t1": 32,
+     "n": 16,
+     "worst": 191.2,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 16,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.5,
+     "t1": 34.67,
+     "n": 45,
+     "worst": 207.95,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 45,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 14,
+     "worst": 8.8,
+     "note": "its way, m/s changed in a frame",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 13,
+     "worst": 59.57,
+     "note": "its zoom",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.5,
+     "n": 2,
+     "worst": 1.17,
+     "note": "its way, m/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.8,
+     "n": 9,
+     "worst": 107.07,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 9,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 38.77,
+     "t1": 38.97,
+     "n": 5,
+     "worst": 34.63,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 8,
+ "dnf": 0,
+ "errors": 0
+}

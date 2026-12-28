@@ -1,0 +1,22 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -2069,7 +2069,9 @@
+     });
+     camTo(0, 2.2, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
+     yawTo(0, 2.2, s.yawRot, Y_NOTE, smoothK);
+-    pitchTo(0, 2.2, s.pitchX, -0.54, smoothK);
++    /* (v35.0) -0.31, from -0.54: tilted that far down at the note, the upper bar cut his head off at the eyes on a phone and at the mouth on a desktop, and he
++       speaks here. The note lies in the lower half of the picture still. */
++    pitchTo(0, 2.2, s.pitchX, -0.31, smoothK);
+ 
+     /* 3-6 the morning drains: the world outside whites into the fog, the
+        room's fill dies, the altar ember goes out. Sound first, then light. */
+@@ -2105,7 +2107,7 @@
+       stage.altLight.intensity = 0.9;
+       camera.rotation.z = 0;
+     });
+-    pitchTo(19.5, 22.0, -0.54, -0.10, smoothK);
++    pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
+ 
+     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue
+        waited on a 9.33 s take that has been 6.53 s since v5.15, so four

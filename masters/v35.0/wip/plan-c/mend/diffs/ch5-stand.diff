@@ -1,0 +1,106 @@
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -138,7 +138,7 @@
+             cnv, makeSoftDot, makeConcrete, makeLacquer,
+             makeHellNote, getState, startDecision, worldSfx, HEAD_RE, warmSounds, unifySkeletons } = ctx;
+ 
+-    const SHRINE = new THREE.Vector3(DATA.shrine.x, 0, DATA.shrine.z);
++    const SHRINE = new THREE.Vector3(DATA.shrine.x - 0.17, 0, DATA.shrine.z);      // (v35.0) where he stands, his ring and his mark with him: 17 cm further from the table, whose end went into his robe
+     /* v14.16: scene A's chair scrape is fired from sitDown(), a helper, and
+        the engine finds a scene's sounds by reading the scene's own source —
+        so it was never decoded for this chapter, and after any reload (or a
+@@ -2005,11 +2005,11 @@
+     step(16.0, () => { handsRoot.visible = false; });
+     /* two legs, because the straight line from the head of the table to the
+        corridor mouth clips the table's corner */
+-    const Y_L1 = faceFrom(0.35, -0.55, 0.3, 0.6) + Math.PI;
++    const Y_L1 = faceFrom(0.18, -0.55, 0.3, 0.6) + Math.PI;
+     const Y_L2 = faceFrom(0.3, 0.6, 1.55, 2.35) + Math.PI;
+     step(16.5, () => { stage.tangki.rotation.y = Y_L1; stage.tangPlay('walk', 0.45); });
+     tr(16.5, 18.7, k => {
+-      stage.tangki.position.set(0.35 + (0.3 - 0.35) * k, 0, -0.55 + (0.6 - -0.55) * k);
++      stage.tangki.position.set(0.18 + (0.3 - 0.18) * k, 0, -0.55 + (0.6 - -0.55) * k);
+     }, smoothK);
+     /* v5.07: the corner is WALKED — 38 degrees of yaw eased over the first
+        stride of the second leg, feet still going. The turnaround take is
+@@ -2063,12 +2063,12 @@
+     /* from the SOFA side: the old spot (0.55, 0.85) had the tang-ki dead on
+        the line to the note, and his robe hid the scene's whole subject */
+     const AT_TABLE = { x: 1.85, y: EYE, z: 0.75 };
+-    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27);
++    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27) + 0.04 * narrowOf(api);      // (v35.0) a phone holds the two of them, him and the note
+ 
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+     // he was already watching before you decided anything
+     step(0.4, () => {
+-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
++      stage.tangki.rotation.y = faceFrom(0.18, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
+     });
+     camTo(0, 2.2, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
+     yawTo(0, 2.2, s.yawRot, Y_NOTE, smoothK);
+@@ -2133,13 +2133,13 @@
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
+             duck, stage, camera, ghostOpacity, handsRoot, yaw, pitch, mixAngle } = api;
+     const AT_TABLE = { x: 1.7, y: EYE, z: 0.6 };  // sofa side: the note in the clear
+-    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27);
++    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27) + 0.04 * narrowOf(api);
+     const TO_WIN = faceFrom(0.2, -0.9, stage.WIN.x, -stage.R.z);
+ 
+     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
+     // he watches the dismissal without a word
+     step(0.4, () => {
+-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
++      stage.tangki.rotation.y = faceFrom(0.18, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
+     });
+     camTo(0, 2.0, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
+     yawTo(0, 2.0, s.yawRot, Y_NOTE, smoothK);
+@@ -2255,8 +2255,8 @@
+     /* (v35.0) on a phone he watches from a step further back, turned between the two of them: from here he stood 39 degrees off the note and a phone sees 18 to a
+        side, so he spoke and took it outside the picture of an empty table. The same at the altar: she gave her thanks as an arm at the edge. */
+     const N = narrowOf(api);
+-    const WATCH = { x: 0.35 + 0.10 * N, y: EYE, z: 0.5 + 1.05 * N };
+-    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27) + 0.195 * N;
++    const WATCH = { x: 0.18 + 0.27 * N, y: EYE, z: 0.5 + 1.05 * N };      // (v35.0) straight before him, as it was: he stands 17 cm further from the table now
++    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27) + 0.195 * N + 0.075 * (1 - N);      // (v35.0) a hand's breadth to his side on a wide page: his arm was cut by the edge
+     const ALTCAM = { x: -1.45 + 0.55 * N, y: EYE, z: -0.55 + 0.60 * N };
+     const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15) + 0.078 * N;
+ 
+@@ -2277,7 +2277,7 @@
+        approaches the table ... there is no need to show the hell note
+        being burnt at the altar because it looks very fake." */
+     step(2.0, () => {
+-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, 0.98, -0.27) + Math.PI;
++      stage.tangki.rotation.y = faceFrom(0.18, -0.55, 0.98, -0.27) + Math.PI;
+     });
+     tr(2.0, 4.6, k => { stage.tangBow = 0.20 * Math.sin(Math.PI * k); }, rawK);
+     sfx(4.8, 'notepull', 0.5);
+@@ -2291,11 +2291,11 @@
+        line runs THROUGH the tabletop. Ma steps up to the edge of the rite,
+        frame-left of the altar camera, where her thank-you can land on
+        someone the player can see.                                       */
+-    const Y_D1 = faceFrom(0.35, -0.55, 0.2, 0.15) + Math.PI;
++    const Y_D1 = faceFrom(0.18, -0.55, 0.2, 0.15) + Math.PI;
+     const Y_D2 = faceFrom(0.2, 0.15, -2.35, -1.75) + Math.PI;
+     step(8.5, () => { stage.tangki.rotation.y = Y_D1; stage.tangPlay('walk', 0.3); });
+     tr(8.5, 10.6, k => {
+-      stage.tangki.position.set(0.35 + (0.2 - 0.35) * k, 0, -0.55 + (0.15 - -0.55) * k);
++      stage.tangki.position.set(0.18 + (0.2 - 0.18) * k, 0, -0.55 + (0.15 - -0.55) * k);
+     }, smoothK);
+     /* the corner at the table's near end is 115 degrees — a turnaround by
+        any honest measure, so the catwalk take carries it, quickened under
+@@ -2319,9 +2319,12 @@
+     // and she says her thank-you on the talking take, not standing frozen
+     step(24.8, () => { stage.maPlay('talk'); });
+     step(27.6, () => { stage.maPlay('idle'); });
+-    camTo(8.5, 12.5, WATCH, ALTCAM, smoothK);
+-    yawTo(8.5, 12.5, Y_TBL, Y_ALT, smoothK);
+-    pitchTo(8.5, 12.5, -0.18, 0.05, smoothK);
++    /* (v35.0) HE STEPS BACK TO LET THE OLD MAN BY, AND GOES AFTER HIM. The lens went straight to the altar while the medium came round the table's end, both of them over the
++       same metre of floor: at 10 s it stood inside his head, an empty collar at the edge of the picture. He is whole in it now the whole way. */
++    const BACK = { x: -0.3 + 0.2 * N, y: EYE, z: 1.35 + 0.05 * N }, Y_BACK = -0.07 - 0.14 * N;
++    camTo(8.5, 10.2, WATCH, BACK, smoothK); camTo(10.2, 14.1, BACK, ALTCAM, smoothK);
++    yawTo(8.5, 10.2, Y_TBL, Y_BACK, smoothK); yawTo(10.2, 14.1, Y_BACK, Y_ALT, smoothK);
++    pitchTo(8.5, 14.1, -0.18, 0.05, smoothK);
+ 
+     /* 13.6-27 THE RITE AT THE ALTAR — v5.07, to Chad's spec. He reaches
+        up to the altar with the torch take (Unarmed Grab Torch From Wall,

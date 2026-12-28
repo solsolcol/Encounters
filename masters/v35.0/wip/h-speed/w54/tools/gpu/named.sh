@@ -1,0 +1,4 @@
+#!/bin/bash
+# named.sh · WHICH CHAPTERS A PUSH ASKS TO HAVE FILMED (v35.0): its commit says so in a line of its own, `Films: e5c4, e5c5`. Every commit since build.py was last changed before this one is read, so a note pushed a second after the build loses nothing. Said by nobody: the finale, as it always was (nothing is printed).
+# `Films: none` films nothing. Prints the keys, one a line. The films of the finale are films.txt (rec.mjs: seconds of each), of every other chapter films.<key>.txt (recany.mjs: whole films by the engine's names), or all of them where there is no such file; the moments laid beside the before: pairs.txt, pairs.<key>.txt.
+cd "$(dirname "$0")/../.." || exit 1; P=$(git log -n 2 --format=%H -- build.py 2>/dev/null | sed -n 2p); { if [ -n "$P" ]; then git log --format=%B "$P..HEAD"; else git log -n 5 --format=%B; fi; } 2>/dev/null | sed -n 's/^[Ff]ilms: *//p' | tr ', ' '\n\n' | grep -xE 'ch[1-5]|e[0-9]+c[0-9]+|none' | sort -u

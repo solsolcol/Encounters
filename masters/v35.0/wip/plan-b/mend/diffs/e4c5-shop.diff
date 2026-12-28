@@ -1,0 +1,54 @@
+--- a/masters/v28.0/parts/c_yfilm.js
++++ b/masters/v28.0/parts/c_yfilm.js
+@@ -3190,6 +3190,9 @@
+        height */
+     const colHead5 = () => { const P = cast.col, S0 = STATION.table.collector, g = P && P.ready && P.group.visible ? P.group.position : null,
+       r = g ? P.group.rotation.y : S0.ry, x = g ? g.x : S0.x, z = g ? g.z : S0.z; return [x + Math.sin(r) * 0.22, 0.98, z + Math.cos(r) * 0.22]; };
++    /* THE TWO FACES AT THE TABLE, WHERE A FACE BELONGS (v35.0, R240: eyesKey5): a third down the picture and off its middle, on the side that leaves room before his eyes. His teacher's eyes stood below the middle of a phone, his head under the empty shelf and a bare wall over both */
++    const SEATEYES = { col: [-1.02, 1.03, 239.97], pho: [0.0, 0.94, 240.71] };
++    const seatFace5 = (t, name, me, who, fp, fd, o) => eyesKey5(t, name, me, SEATEYES[who], fp, fd, who === 'col' ? 0.02 : -0.10, who === 'col' ? 0.14 : -0.18, o);      // (the collector sways a hand's breadth to either side as he talks, a third of a phone's picture: on a phone he is held near its middle, so his head is whole at both ends of it)
+     FILMS5.collector = {
+       begin(api, s) {
+         FM5.once = new Set(); FM5.lit = ''; FM5.s = s; FM5.api = api;
+@@ -3218,14 +3221,17 @@
+         whenReady(cast.jun, (P) => { const s0 = STATION.table.jun; put(P, s0.x, s0.z, s0.ry); fmRest(P, 'jun', t); lookNow(P, [R.cx, 0.4, R.cz], 0.5, 0.7); });
+         const COL = colHead5;
+         fmTrack(t, [
+-          { t: 0, name: 'room', eye: [R.x1 - 0.35, 1.5, R.z0 + 0.45], at: [R.cx - 0.2, 0.55, R.cz + 0.4], fp: 62, fd: 54 },
+-          { t: T.case, name: 'room', eye: [R.x1 - 0.4, 1.45, R.z0 + 0.5], at: [R.cx - 0.3, 0.5, R.cz + 0.2], fp: 58, fd: 50 },
+-          { t: T.case + 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: COL, fp: 50, fd: 44, cut: true },
+-          { t: T.laid - 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: () => lp3(COL(), [R.cx - 0.36, 0.4, R.cz - 0.05], 0.5), fp: 48, fd: 42 },
++          /* (v35.0: from the doorway. From the corner by the window the lens stood 28 cm from Jun's own place, inside his neck, and the room's one picture was the dark of it. From the door the whole of it is there: the window's light, his teacher behind the table, the man at its end, Jun to one side out of the picture) */
++          { t: 0, name: 'room', eye: [-1.32, 1.52, R.z0 + 0.22], at: () => [-0.42, isNarrow() ? 0.58 : 0.76, R.cz + 0.45], fp: 66, fd: 50 },
++          { t: T.case, name: 'room', eye: [-1.27, 1.48, R.z0 + 0.42], at: () => [-0.46, isNarrow() ? 0.56 : 0.74, R.cz + 0.42], fp: 64, fd: 48 },
++          /* (v35.0: his face where a face belongs, and then the look goes down to the case, all the way: it stopped half way, his eyes cut off by the picture's edge while he talked) */
++          seatFace5(T.case + 0.05, 'case', [me[0] - 0.25, me[1], me[2] + 0.05], 'col', 46, 38, { cut: true }),
++          seatFace5(T.laid - 1.15, 'case', [me[0] - 0.25, me[1], me[2] + 0.05], 'col', 45, 37),
++          { t: T.laid - 0.05, name: 'case', eye: [me[0] - 0.25, me[1], me[2] + 0.05], at: () => isNarrow() ? [R.cx - 0.40, 0.42, R.cz - 0.10] : [R.cx - 0.42, 0.44, R.cz - 0.06], fp: 50, fd: 42 },
+           { t: T.laid, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx, 0.35, R.cz - 0.12], fp: 40, fd: 34, cut: true },
+           { t: T.co5t1 + SECS.co5t1, name: 'cloth', eye: [me[0], me[1] - 0.05, me[2] + 0.05], at: [R.cx - 0.1, 0.36, R.cz - 0.15], fp: 44, fd: 38 },
+-          { t: T.co5t2 + 0.6, name: 'col', eye: me, at: COL, fp: 54, fd: 46 },
+-          { t: T.co5t2 + SECS.co5t2 - 0.35, name: 'col', eye: me, at: COL, fp: 50, fd: 44 },   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
++          seatFace5(T.co5t2 + 0.6, 'col', me, 'col', 48, 40),
++          seatFace5(T.co5t2 + SECS.co5t2 - 0.35, 'col', [me[0] - 0.05, me[1], me[2] + 0.03], 'col', 45, 38),   // (on him to his line's end: from 1.2 s before it a phone lost him, e4c5filmread FRAME)
+           /* (it ends on his seat's own view and KEEPS it (z_tail.js: keep.view), where the table's play seats him (c_story.js
+              seatHim): the view it began in was the court's, where the bag tied film left the rig) */
+           { t: T.end, name: 'table', eye: me, yaw: STATION.table.at.ry, pitch: SIT5.pitch, fp: PLAYFOV5, fd: PLAYFOV5 }   // (the seat's own look, PLAY's SIT5: no turn as play takes over)
+@@ -3361,6 +3367,8 @@
+           { t: c0 + CL.end, name: 'last', eye: [RITE_AT.bag[0] + 0.72, 0.98, RITE_AT.bag[1] - 0.66], at: [RITE_AT.bag[0] - 0.09, 0.44, RITE_AT.bag[1] + 0.06], fp: 42, fd: 35 }
+         ]);
+         keys.sort((a, b) => a.t - b.t);
++        /* (v35.0: wherever the seat's own eye rests on one of the two faces, the face stands where it belongs: seatFace5) */
++        for (const q of keys) if (q.eye === me && (q.at === COL || q.at === PHO)) { const F = seatFace5(q.t, q.name, me, q.at === COL ? 'col' : 'pho', q.fp, q.fd); q.yaw = F.yaw; q.pitch = F.pitch; }
+         fmTrack(t, keys);
+         /* the case: on the cloth until it is pushed across (each ending's own), open and empty in the last picture */
+         if (tc >= 0) caseAt5(RITE_AT.bag[0] - 0.36, RITE_AT.bag[1] - 0.04, 0.3);
+@@ -3427,7 +3435,7 @@
+          the case's lid himself and pushes it across. After the rite, at the door: "If I ever buy another..." "Ask it those
+          two questions first."; when he has gone his teacher's word; his own thought */
+       B: { shots: (me, COL, PHO, E) => [
+-             { t: 0, name: 'row1', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.42, 0.36, 239.7], fp: 40, fd: 34 },
++             { t: 0, name: 'row1', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: () => [isNarrow() ? -0.20 : -0.34, 0.36, 239.74], fp: 42, fd: 34 },
+              { t: E.co5B2 + 0.2, name: 'row2', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.06, 0.36, 239.78], fp: 40, fd: 34 },   // (the pieces east of the case: PIECES5)
+              { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
+              { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },

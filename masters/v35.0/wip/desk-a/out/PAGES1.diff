@@ -1,0 +1,38 @@
+diff --git a/docs/V35.0-E4C2.md b/docs/V35.0-E4C2.md
+index 8bed39e..0bb0371 100644
+--- a/docs/V35.0-E4C2.md
++++ b/docs/V35.0-E4C2.md
+@@ -45,3 +45,13 @@ The survey's 8.3, whole: the story in his shop; Pong's own words; his third answ
+ 
+ - [x] Filmed as it is, phone and desktop (machine 2, /workspace/base/e4c2; sheets in the scratchpad ag/h-base/e4c2) · [x] his picks listed · [x] read by me with the script: the opening, the examination, endings A and C; [ ] the call, the visit, the clearing, B and D full size before they are touched
+ - [x] Its inventory (docs/inventory/e4c2.json) · [ ] its fingerprint (tools/net) · [ ] this page read cold by somebody who has not seen the plan
++- [x] THE CAMERA (DESK A, 25 Dec 2026): a hand behind the lens in the shop, the visit and the call; the lens settles on Lersi Chin's face as he works, comes nearer for "I said on you.", and lies lower for the wide of the clearing; focus where the page asks it. Judged seven of seven for the new, by a reader who did not know which it was. Two small mends after it, from the same reader's words: on a phone the wrist's last picture holds his chin and no cut hand; on a desktop both raised hands have their arms.
++
++## 5. WHAT STRANGERS STILL SEE WRONG (25 Dec 2026)
++
++From the blind judge of the camera, seen in BOTH versions (each a lead: today's picture is looked at before anything is moved), with who it belongs to.
++
++- [ ] The flower stand in his shop: its three sticks run together at the floor, its ribbons are stiff as planks. (The sets: H-BAG)
++- [ ] The shutter ends well above the floor, and the floor beyond it is the brightest thing of the shut shop by night. (The light: H-LIGHT; the gap itself is the shutter's height)
++- [ ] His headdress stands before the shop's rails, so lines run out of his head on both sides. No lens of the examination can help it: he sits against the counter, and a lens low enough to lift him over the rails looks up his nose, one high enough loses his eyes. The focus takes the rails soft behind him on a phone, which is what a lens can do.
++- [ ] One arm's skin is another colour than his chest, with a hard line at the shoulder. His own model as Chad delivered it: LEFT (v12.4).
+diff --git a/docs/V35.0-E4C3.md b/docs/V35.0-E4C3.md
+index 1603fa9..05ef35b 100644
+--- a/docs/V35.0-E4C3.md
++++ b/docs/V35.0-E4C3.md
+@@ -46,6 +46,7 @@ The survey's 7.3, whole: his sixteen photographs' ground and his eleven photogra
+ 
+ - [x] Filmed as it is, phone and desktop (machine 2, /workspace/base/e4c3; sheets in the scratchpad ag/h-base/e4c3) · [x] his picks listed · [x] read by me with the script: the festival, the answers, ending D's close; [ ] the opening, the night, the telling, endings A to C full size before they are touched
+ - [x] Its inventory (docs/inventory/e4c3.json) · [ ] its fingerprint (tools/net) · [ ] this page read cold by somebody who has not seen the plan
++- [x] THE CAMERA (DESK A, 25 Dec 2026): flowers first and then him, his look up at the dancers' raised hands (a desktop only: a phone holds them whole already), Ton and his mat nearer, "Tomorrow we begin." the nearest picture of the chapter. Judged six of nine for the new; what lost is out: a half step back at the loudest cry, and the look up on a phone.
+ 
+ ## 5. WHAT STRANGERS STILL SEE WRONG (25 Dec 2026)
+ 
+@@ -55,3 +56,7 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] Ending A, 66 s: the young man's hands, which the words call the nearest, are nowhere; a black tablet on its arm is the darkest, hardest thing in the picture.
+ - [ ] On a phone the guide's eyes, two metres off, read as smudges.
+ - [ ] Grandmaster Pho over himself: "Again. This time you choose when." begins 0.42 s before his "Close." is over.
++- [ ] Ending A (and C's same close), about 88 s: a woman in white with a black tablet for a face, hips forward, knees sagging, is alone in the picture before "Tomorrow we begin." WHAT THE SHOT IS FOR: his eyes follow his own bai sri from his teacher's hands to the altar, where the woman who serves the master sets it among the others and steps back; from there they come back up to the old man's face for the line. The bai sri on the altar is its subject, she is on her way out of it. The tablet is the hall's own (it stands in Chad's photograph of the dais: `w3htabletstand`, b_world1h.js, west of the dais) and is known to cross this shot (docs/V26.18-E4C3-HALL.md, "Seen and left"). So: her STAND after 'give' (E5-MOVE). Moving the tablet was put to Chad then, and is his to say; she is never taken out.
++- [ ] The man who cries out never opens his mouth. (F-CAST's heads of this chapter)
++- [ ] The woman's gold strip floats at her waist, and a black stub stands on his back. (H-BAG)
++- [ ] The dancers' lower hands "folded back like a broken wrist": in the real dance the hands bend back so. LEFT, on purpose.

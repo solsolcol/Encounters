@@ -1,0 +1,6 @@
+[
+ {"name": "pontianak", "image": "masters/v32.0/src/ghosts/refs/pontianak-a1.png", "kind": "person"},
+ {"name": "redlady", "image": "masters/v32.0/src/ghosts/refs/redlady-a1p.png", "kind": "person"},
+ {"name": "soldier", "image": "masters/v32.0/src/ghosts/refs/soldier-a1h.png", "kind": "person"},
+ {"name": "pocong", "image": "masters/v32.0/src/ghosts/refs/pocong-a1.png", "kind": "person"}
+]

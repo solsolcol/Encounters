@@ -1,0 +1,140 @@
+diff --git a/masters/v31.0/parts/c_yfilm.js b/masters/v31.0/parts/c_yfilm.js
+--- a/masters/v31.0/parts/c_yfilm.js
++++ b/masters/v31.0/parts/c_yfilm.js
+@@ -65,8 +65,9 @@
+         keyAt(T.spirit - 0.01, 'street', [X - 3.6, 2.15, Z + 10.4], [X + 0.9, 3.0, Z + 3.0], { fp: 60, fd: 48, atP: [X + 1.6, 2.6, Z + 3.0] }),
+         key0(T.spirit, 'spirit', FP.spirit, { fp: 48, fd: 40 }),
+         keyAt(T.glass - 0.01, 'spirit', [FP.spirit.eye[0] - 0.2, FP.spirit.eye[1] + 0.05, FP.spirit.eye[2] - 0.5], FP.spirit.at, { fp: 46, fd: 38 }),
+-        key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),
+-        keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0], FP.glass.eye[1], FP.glass.eye[2] - 1.2], FP.glass.at, { fp: 54, fd: 44 }),
++        /* (v35.0: a step to the left: one of the lobby's pillars stood down the middle of this picture, between the lens and the counter she reads at; now it goes out at the left edge, and what the glass shows is the counter, her and the lift) */
++        key0(T.glass, 'glass', { eye: [FP.glass.eye[0] - 1.2, FP.glass.eye[1], FP.glass.eye[2]], at: [FP.glass.at[0] - 0.85, FP.glass.at[1], FP.glass.at[2]] }, { fp: 56, fd: 46 }),
++        keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0] - 1.2, FP.glass.eye[1], FP.glass.eye[2] - 1.2], [FP.glass.at[0] - 0.85, FP.glass.at[1], FP.glass.at[2]], { fp: 54, fd: 44 }),
+         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
+         /* (R10) held on the number as it climbs; then, as the doors slide open, a slow push and the eye lowered down the
+            corridor its lights are stuttering on in */
+@@ -278,7 +279,7 @@
+     function picLift(T) {
+       /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
+          has turned back to the doors and the number falls, floor by floor, over the two of them) */
+-      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
++      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.44], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
+       const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
+       const keys = [
+         /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
+@@ -288,10 +289,13 @@
+         keyAt(1.2, 'car5', [FP.car5.eye[0] + 0.01, FP.car5.eye[1], FP.car5.eye[2] + 0.01], [FP.car5.at[0] - 0.34, 1.51, FP.car5.at[2]], { fp: 66, fd: 56 }),
+         keyAt(FACE - 0.01, 'car5', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2] + 0.03], [FL5.x - 0.117, 1.818, DZ - 0.03], { fp: 65, fd: 55, atP: [FL5.x + 0.047, 1.79, DZ - 0.01] }),
+         /* (R17: from the chest up, no hand) */
+-        keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [46, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 46, fd: 36 }),
+-        keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [44, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 44, fd: 34 }),
++        keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [49, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 49, fd: 36 }),
++        keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [48, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 48, fd: 34 }),
++        /* (the ride down begins as it always has, over his shoulder on the lit buttons; then, from behind it, the number falling over the doors and his shape in them) */
++        keyAt(T.down, 'carBtn', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.41, 1.49, DZ + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.41, 1.51, DZ + 0.73, 0.13]] }),
++        keyAt(T.down + 1.34, 'carBtn', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.41, 1.49, DZ + 0.73], { fp: 65, fd: 51, hold: [[FL5.x + 0.41, 1.51, DZ + 0.73, 0.13]] }),
+         /* (from behind his shoulder: the number counting down over the doors, his shape in them; a phone's narrow frame holds the number and the shape) */
+-        keyAt(T.down, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
++        keyAt(T.down + 1.35, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
+         keyAt(T.lobby - 0.01, 'carDown', [EC[0] + 0.03, EC[1], EC[2] - 0.05], [FL5.x + 0.19, 1.80, DZ + 0.392], { fp: 65, fd: 55, atP: [FL5.x - 0.03, 1.77, DZ + 0.304] }),
+         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
+         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
+@@ -614,7 +618,7 @@
+         /* (Desmond talking is seen from the chest up: his talking take presses an elbow 3 to 7 cm into his side at his waist,
+            measured where the picture shows it at the counter, in 214 and at dawn: tools/probes/e5c3arms.mjs; R7) */
+         keyAt(T.ds53A1, 'desmond', ZD, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
+-        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, 0.02, 0.15, D214ry), { cut: true, fp: 22, fd: 19, hold: [headAt('desmond', D214.x, D214.z, 0, 0.14, D214ry)] }),
++        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, 0.02, 0.15, D214ry), { cut: true, fp: 24.5, fd: 19, hold: [headAt('desmond', D214.x, D214.z, 0, 0.14, D214ry)] }),
+         keyAt(T.window, 'window', FP.window.eye, FP.window.at, { cut: true, fp: 60, fd: 50 }),
+         keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
+         keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15, Math.PI)] }),
+@@ -659,7 +663,7 @@
+       /* (the two on the sofa seen along it from its end, so both stand in a phone's narrow frame: from in front of it they
+          stood a metre and more apart across his sight, a sliver at each edge; Pim beside him for her line) */
+       const SOFA = { lily: { x: X + 1.86, z: TVZ - 0.55 }, desmond: { x: X + 1.86, z: TVZ + 0.55 } }, PIMs = { x: X + 3.45, z: TVZ + 1.6 };
+-      const SIT = [X + 2.85, 1.2, TVZ + 2.3];
++      const SIT = [X + 3.15, 1.2, TVZ + 2.56];      // (v35.0: a step round to her other side, no nearer: the dark television stood behind her hair like a hat)
+       /* (the two seated are seen one at a time, from the chest up, from where he sits across the low table: Meshy's sitting
+          take rests their hands on their thighs a little into them, so no shot of the sofa shows a hand (R17), and a phone's
+          narrow frame cannot hold the two side by side from the chest up) */
+@@ -817,7 +821,7 @@
+        not listen, and that he should have just walked away */
+     function endC(T) {
+       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
+-      const CARe = [CAR.x, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };
++      const CARe = [CAR.x, EYE, CAR.z + 0.14], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };
+       const ZA = [X - 3.25, EYE, Z - 3.5];
+       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
+          build 29's first pictures had no camera at all in these shots) */
+@@ -845,7 +849,7 @@
+       const LD = { x: CAR.x, z: CAR.z + 0.95 }, LIFTEYE = [LD.x + 0.45, EYE, LD.z + 3.2], LIFTAT = [LD.x, 1.6, LD.z];
+       const L = T.zv53C2;
+       const keys = [
+-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
++        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 63, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
+         /* the fifth floor: in the car as its doors slide open, a slow lean toward them */
+         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
+         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
+@@ -972,7 +976,7 @@
+     }
+     function endD(T) {
+       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
+-      const CARe = [CAR.x, EYE, CAR.z], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
++      const CARe = [CAR.x, EYE, CAR.z + 0.14], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
+       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.0, z: Z - 4.32 }, ZD = [ZA[0] + 0.12, ZA[1], ZA[2]];
+       const BAG = { x: FL5.x + 4.22, z: FL5.z + BAYS[3][1] + 1.0 };     // (b_world.js's dbag: in the aisle between the beds)
+       /* (R45: the fifth floor's car, its doors sliding open; the walk out and down the corridor; the last of it, turning into
+@@ -1004,7 +1008,7 @@
+       const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 };
+       const DSry = faceTo(DS.x, DS.z, ZD[0], ZD[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
+       const keys = [
+-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
++        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 63, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
+         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
+         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
+         keyAt(T.out + 1.3, 'walk5', W1, [FL5.x + 0.3, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
+diff --git a/masters/v31.0/parts/d_play.js b/masters/v31.0/parts/d_play.js
+--- a/masters/v31.0/parts/d_play.js
++++ b/masters/v31.0/parts/d_play.js
+@@ -122,6 +122,8 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, VOICED },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE53) whom or what the films' focus goes to by name: one of the cast; the bulbs on the spirit house's eaves */
++      filmHead: (n) => (cast[n] ? cast[n].group : n === 'spirit' ? [LOB.x + 3.4, 1.62, LOB.z + 4.3] : null),
+       hotspots: worldHotspots(hotspots),
+       updateNotes, updatePile, updateFire, updateSlow,
+       snap, restore, reset, dispose
+diff --git a/masters/v31.0/parts/z_tail.js b/masters/v31.0/parts/z_tail.js
+--- a/masters/v31.0/parts/z_tail.js
++++ b/masters/v31.0/parts/z_tail.js
+@@ -134,10 +134,29 @@
+     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+   }
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C3.md 2, "Strength of the hand"): the
++     engine's hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second is as it was.
++     Small before the hotel, NONE at 508's door (his own staging: R10, R18), the most in the lift, where the fear arrives after the danger; ending A steadier from place to place until the lens nearly rests; ending B warm and near; C and D are his (R45, R46, R53 to R55, R59, R60): a hand only where their lens stands and somebody talks,
++     never in the walked corridor, in 508 or in the throw. The town in his window is his (R16, R20, R23): no look on it.
++     The focus is on whoever is near; and once on a thing nobody points at: the spirit house with its bulbs, the hotel gone soft behind it. (A pull from there through to the lobby's glass was tried: on a phone's page the glass is not in that picture, and nothing in it was left sharp.) */
++  const LIFE53 = (() => {
++    const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
++    return {
++      intro: { hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[O.glass, { look: 'film' }], [O.lift, { look: 'film', hand: 0.3, float: 0 }], [O.room, { look: 'film' }], [O.window, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
++      door: 0,
++      lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
++      endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
++      endB: { hand: 0.6, float: 1, focus: true, place: 6, look: 'film' },
++      endC: Object.assign({}, talk, { at: [[C.up, still], [C.lobby, talk]] }),
++      endD: Object.assign({}, talk, { at: [[X.up, still], [X.lobby, talk]] })
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c3 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { door: filmDoor, lift: filmLift },
++    filmLife: LIFE53,
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();

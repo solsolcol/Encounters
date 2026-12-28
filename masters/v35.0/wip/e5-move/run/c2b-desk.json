@@ -1,0 +1,125 @@
+{
+ "chapter": "e5c2",
+ "asset": "e5c2.4e51f7eb85.js",
+ "sha1": "60961857ac78f704a13410069828cd1c6714bab9",
+ "at": "2026-12-24T23:34:34.652Z",
+ "films": {
+  "open": {
+   "secs": 23.8,
+   "frames": 714,
+   "faults": []
+  },
+  "endC": {
+   "secs": 51.3,
+   "frames": 1538,
+   "faults": [
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 38.63,
+     "t1": 39.17,
+     "n": 16,
+     "worst": 3.89,
+     "note": "head",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 39.87,
+     "t1": 40.4,
+     "n": 16,
+     "worst": 3.9,
+     "note": "head",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 41.4,
+     "t1": 41.87,
+     "n": 14,
+     "worst": 3.87,
+     "note": "head",
+     "seen": 14,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 42.8,
+     "t1": 43.4,
+     "n": 18,
+     "worst": 3.89,
+     "note": "head",
+     "seen": 18,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 38.63,
+     "t1": 39.17,
+     "n": 16,
+     "worst": 3.89,
+     "note": "hips",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 39.87,
+     "t1": 40.4,
+     "n": 16,
+     "worst": 3.9,
+     "note": "hips",
+     "seen": 16,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 41.4,
+     "t1": 41.87,
+     "n": 14,
+     "worst": 3.87,
+     "note": "hips",
+     "seen": 14,
+     "take": "Sit_and_Doze_Off"
+    },
+    {
+     "state": "known",
+     "kind": "buzz",
+     "who": "darren",
+     "t0": 42.8,
+     "t1": 43.4,
+     "n": 18,
+     "worst": 3.89,
+     "note": "hips",
+     "seen": 18,
+     "take": "Sit_and_Doze_Off"
+    }
+   ]
+  },
+  "endA": {
+   "secs": 46.6,
+   "frames": 1399,
+   "faults": []
+  }
+ },
+ "new": 0,
+ "known": 8,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

@@ -1,0 +1,11 @@
+--- a/src/chapters/e2/e2c3.js
++++ b/src/chapters/e2/e2c3.js
+@@ -1374,7 +1374,7 @@
+     step(0, () => { handsRoot.visible = false; if (kit && kit.torchOn) kit.torchOn(true); if (kit && kit.hurt) { kit.hurt(null); kit.root(false); } });
+     /* the turn: slow off the mark, then the whip */
+     yawTo(0.25, 1.35, s.yawRot, Y1, k => k * k * (3 - 2 * k));
+-    pitchTo(0.25, 1.35, s.pitchX, -0.58, smoothK);
++    pitchTo(0.25, 1.35, s.pitchX, -0.50, smoothK);      // (v35.0: from -0.58, as far as his head needs: the man at the red lamp stood headless under the bar for seven seconds)
+     step(RUN_T0, () => {
+       const g = stage.runner;
+       g.group.position.set(AT.x, 0, AT.z);

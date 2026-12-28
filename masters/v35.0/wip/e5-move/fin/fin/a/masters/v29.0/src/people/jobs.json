@@ -1,0 +1,651 @@
+{
+ "_motions": {
+  "gcry": {
+   "credits": 10,
+   "duration": 10.0,
+   "expires_at": 1796013082625,
+   "prompt": "A young woman sitting on a sofa lets out a long slow breath, her shoulders dropping, then she bows her head and covers her face with both hands, crying quietly, her shoulders shaking gently, and stays like that.",
+   "size": 16931856,
+   "task": "<id>"
+  },
+  "gsofa": {
+   "credits": 10,
+   "duration": 8.0,
+   "expires_at": 1796013087303,
+   "prompt": "A tired young woman sits on a low sofa, restless, her hands in her lap twisting the strap of a small shoulder bag round her fingers, her knee bouncing a little; she glances toward a door on her left and back again, shifts her weight, then is still for a moment.",
+   "size": 16954704,
+   "task": "<id>"
+  },
+  "kept": {
+   "ERROR": "NOT A MOTION: sent by my own parsing slip (a line of MOTIONS.txt's header read as a row), 27 Nov 2026; its prompt is header text. 10 credits lost; never laid on a rig, never used.",
+   "duration": 3.0,
+   "prompt": "laid on a rig for 3 credits). Each prompt under 400 characters. A clip is judged on the body that wears it,",
+   "task": "<id>"
+  },
+  "mknock": {
+   "credits": 10,
+   "duration": 4.0,
+   "expires_at": 1796013078070,
+   "prompt": "A man standing in front of a closed door raises his right hand and knocks twice on the door with his knuckles, then lowers his hand to his side and waits, standing still.",
+   "size": 16825904,
+   "task": "<id>"
+  },
+  "msit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796339777455,
+   "prompt": "A man sits upright on a chair, calm and still, both hands resting flat on the tops of his thighs, palms down, fingers straight and together. He breathes slowly and glances to the side once, a little worried. No hand gestures, no leaning forward, feet flat on the floor.",
+   "size": 16881968,
+   "task": "<id>"
+  },
+  "msit2": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796387419592,
+   "prompt": "A man sits still on a wooden armchair, his back upright, facing straight ahead. Both of his hands rest flat on the tops of his thighs, halfway between his hips and his knees, palms down, fingers straight and together. His feet are flat on the floor, apart. He breathes calmly and does not move his hands at all.",
+   "size": 16881968,
+   "task": "<id>"
+  },
+  "mstand": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1796363966972,
+   "prompt": "A person stands upright, relaxed and still, weight on both feet, shoulders down and back, both arms hanging loosely straight down at the sides with the palms facing the thighs, fingers straight and relaxed, held together. Breathes slowly and looks ahead with a small natural sway. No gestures, no bending forward.",
+   "size": 16881968,
+   "task": "<id>"
+  }
+ },
+ "grace": {
+  "STOPPED": "second throw stopped at the rig (27 Nov 2026): both rigs came back with 36 joints and no finger bones (r1 <id>, kept as rigged-grace-r1nofingers.glb; r2 = rig, rigged-grace.glb); the coordinator: one re-rig only, then to Chad. Remesh 40000 done and laid (body-grace-40000.glb, 36 joints); no clip laid, no prep, assets untouched",
+  "credits": 40,
+  "expires_at": 1796017859725,
+  "image": "masters/v29.0/src/people/refs/grace-a2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_r1_nofingers": {
+   "credits": 5,
+   "joints": 36,
+   "rig": "<id>",
+   "why": "came back with no finger bones (a middle chain each hand and a stray bone) though include_fingers was asked; re-rigged once at the coordinator's word (option A); file src/people/rigged-grace-r1nofingers.glb"
+  },
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 72979460,
+   "walk": 73106144
+  },
+  "second_throw": "R5, 27 Nov 2026",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68480152,
+   "pre": 14042628
+  }
+ },
+ "grace1": {
+  "model_file": "masters/v29.0/src/people/first/first-original-grace.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73106588,
+   "walk": 73348280
+  },
+  "takes": {
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 73743080,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307,
+     243
+    ],
+    "credits": 12,
+    "size": 77465820,
+    "task": "<id>"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 74004472,
+    "task": "<id>"
+   }
+  }
+ },
+ "grace2": {
+  "credits": 40,
+  "expires_at": 1796365525722,
+  "image": "masters/v29.0/src/people/refs/grace-c2-2k.png",
+  "image_to_3d": "<id>",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 71214432,
+   "pre": 26824888
+  }
+ },
+ "grace3": {
+  "credits": 40,
+  "expires_at": 1796369550502,
+  "image": "masters/v29.0/src/people/refs/grace-e4-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 89741736,
+   "walk": 89722560
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 75522044,
+   "pre": 34129956
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     32,
+     52,
+     307
+    ],
+    "credits": 9,
+    "size": 87316940,
+    "task": "<id>"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 89933520,
+    "task": "<id>"
+   }
+  }
+ },
+ "grace_first": {
+  "NOTE": "the FIRST throw (27 Nov 2026), set aside when Grace was made again at Meshy at Chad's R5 (\"Just use meshy\"); its files are src/people/first/first-*",
+  "credits": 40,
+  "expires_at": 1796013125447,
+  "image": "masters/v29.0/src/people/refs/grace-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.6,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 73107044,
+   "walk": 73348696
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 66828572,
+   "pre": 17564484
+  },
+  "takes": {
+   "gcry": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 74536436,
+    "task": "<id>"
+   },
+   "gsofa": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 74270632,
+    "task": "<id>"
+   }
+  }
+ },
+ "marcus": {
+  "credits": 40,
+  "expires_at": 1796026107559,
+  "image": "masters/v29.0/src/people/refs/marcus-a3-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 50369688,
+   "walk": 50617440
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 46584312,
+   "pre": 9127380
+  },
+  "takes": {
+   "mknock": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 51017628,
+    "task": "<id>"
+   }
+  }
+ },
+ "marcus3": {
+  "model_file": "masters/v29.0/src/people/original-marcus.glb",
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 50370868,
+   "walk": 50621976
+  },
+  "takes": {
+   "armsx": {
+    "actions": [
+     364
+    ],
+    "credits": 3,
+    "size": 50806156,
+    "task": "<id>"
+   },
+   "idle0": {
+    "actions": [
+     0
+    ],
+    "credits": 3,
+    "size": 51032024,
+    "task": "<id>"
+   },
+   "lib": {
+    "actions": [
+     33,
+     307,
+     243,
+     56,
+     313,
+     441
+    ],
+    "credits": 18,
+    "size": 54516400,
+    "task": "<id>"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 51303084,
+    "task": "<id>"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 51303196,
+    "task": "<id>"
+   },
+   "sitf": {
+    "actions": [
+     32
+    ],
+    "credits": 3,
+    "size": 52043400,
+    "task": "<id>"
+   }
+  }
+ },
+ "marcus4": {
+  "credits": 40,
+  "expires_at": 1796365491096,
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "<id>",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 35133680,
+   "pre": 8460036
+  }
+ },
+ "marcus5": {
+  "credits": 40,
+  "expires_at": 1796369415676,
+  "image": "masters/v29.0/src/people/refs/marcus-c1-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 56130956,
+   "walk": 56111684
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 48416052,
+   "pre": 10705668
+  },
+  "takes": {
+   "lib": {
+    "actions": [
+     307,
+     56,
+     313
+    ],
+    "credits": 9,
+    "size": 55890928,
+    "task": "<id>"
+   },
+   "msit": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 56322944,
+    "task": "<id>"
+   },
+   "msit2": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 56322948,
+    "task": "<id>"
+   },
+   "mstand": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 56323008,
+    "task": "<id>"
+   },
+   "sit57": {
+    "actions": [
+     57
+    ],
+    "credits": 3,
+    "size": 56209936,
+    "task": "<id>"
+   },
+   "sit58": {
+    "actions": [
+     58
+    ],
+    "credits": 3,
+    "size": 56234672,
+    "task": "<id>"
+   },
+   "sitlib": {
+    "actions": [
+     32,
+     33
+    ],
+    "credits": 6,
+    "size": 55911020,
+    "task": "<id>"
+   }
+  }
+ },
+ "marcus_first": {
+  "NOTE": "the FIRST throw (27 Nov 2026), set aside when Marcus was made again at Meshy at Chad's R5/R6; its files are src/people/first/first-*",
+  "credits": 40,
+  "expires_at": 1796013109190,
+  "image": "masters/v29.0/src/people/refs/marcus-a-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 45421288,
+   "walk": 45573744
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 41730720,
+   "pre": 8977428
+  },
+  "takes": {
+   "mknock": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 45816776,
+    "task": "<id>"
+   }
+  }
+ },
+ "marcus_second": {
+  "NOTE": "the SECOND throw (27 Nov 2026, R5/R6), set aside when Marcus was made a third time without glasses at Chad's R7; its files are src/people/second/second-*",
+  "credits": 40,
+  "expires_at": 1796018018264,
+  "image": "masters/v29.0/src/people/refs/marcus-a2-2k.png",
+  "image_to_3d": "<id>",
+  "remesh": {
+   "40000": "<id>"
+  },
+  "rig": "<id>",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": true,
+   "input_task_id": "<id>",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 54184400,
+   "walk": 54434776
+  },
+  "second_throw": "R5/R6, 27 Nov 2026",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "pose_mode": "a-pose",
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 50378100,
+   "pre": 9173604
+  },
+  "takes": {
+   "mknock": {
+    "credits": 3,
+    "motion": "<id>",
+    "size": 54840088,
+    "task": "<id>"
+   }
+  }
+ }
+}

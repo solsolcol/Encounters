@@ -1,0 +1,2 @@
+# six.sh: the six bodies stood up (the patch's own recipe) laid in this job's build, then the command after it
+mkdir -p /tmp/six.$$ && bash masters/v32.0/people/stand.sh /tmp/six.$$ > /dev/null && for k in lily rose mala meiling benny desmond; do F=$(ls ${ENC_DIST:-dist}/assets/p54$k.*.glb); cp /tmp/six.$$/p54$k.glb $F.new && mv -f $F.new $F; done; sha1sum /tmp/six.$$/*.glb | cut -c1-12 | tr '\n' ' '; echo; "$@"

@@ -1,0 +1,4 @@
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder}); await MeshoptDecoder.ready;
+const T=async f=>{ const d=await io.read(f),o={}; for(const n of d.getRoot().listNodes()){ const m=n.getMesh(); if(m) for(const p of m.listPrimitives()){ const a=p.getAttribute('_SKY')||p.getAttribute('_sky'); o[n.getName()||m.getName()]=a?a.getCount():p.getAttribute('POSITION').getCount(); } } return o; };
+const A=await T(process.argv[2]),B=await T(process.argv[3]); const k=new Set([...Object.keys(A),...Object.keys(B)]); let same=0; for(const n of k){ if(A[n]===B[n]) same++; else console.log(n,A[n],B[n]); } console.log(same,'pieces, the same names and counts of points');

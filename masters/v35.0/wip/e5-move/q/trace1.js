@@ -1,0 +1,5 @@
+const R = [], D = 180 / Math.PI, d = new THREE.Vector3(), e = new THREE.Vector3(); F1.s = Object.assign({}, F1.s, { yawPos: null });
+const W = { endA: [[3.2, 8], [26.6, 29.4], [34.4, 37.4], [40, 43]], endB: [[21.6, 26.4], [48.0, 52.4]], endC: [[2.4, 4.8], [8, 10.6], [11.2, 14], [42.6, 46]], endD: [[1.2, 4.6], [43.4, 45.4], [114, 116.4]], home: [[2.8, 8.4], [25.6, 27.8], [52, 55]] };
+for (const n in W) { const [X, T] = FM_(n); const tr = (t) => { X.frame(t); camera.updateMatrixWorld(true); camera.getWorldDirection(d); camera.getWorldPosition(e); return [Math.atan2(-d.x, -d.z) * D, Math.asin(d.y) * D, e.x, e.z, /^end/.test(n) ? F2.shot : F1.shot, camera.fov]; };
+  for (const [a, b] of W[n]) { let q = tr(a), acc = 0, line = []; for (let t = a; t <= b + 1e-6; t += 0.1) { const p = tr(t); let dy = p[0] - q[0]; while (dy > 180) dy -= 360; while (dy < -180) dy += 360; acc += dy; line.push(t.toFixed(1) + ': ' + acc.toFixed(0) + '/' + p[1].toFixed(0) + ' @' + p[2].toFixed(1) + ',' + p[3].toFixed(1)); q = p; } R.push(n + ' ' + a + '-' + b + ' yaw/pitch @x,z\n  ' + line.join('  ')); } }
+return R.join('\n');

@@ -1,0 +1,30 @@
+diff --git a/masters/v31.0/parts/c_cast.js b/masters/v31.0/parts/c_cast.js
+index 16c8839f..64989370 100644
+--- a/masters/v31.0/parts/c_cast.js
++++ b/masters/v31.0/parts/c_cast.js
+@@ -54,6 +54,10 @@
+     cast.desmond = castOne('desmond', 'p53desmond', at0('knock', 'desmond'));
+     cast.pim = castOne('pim', 'p53pim', at0('lobby', 'pim'));
+     cast.lily = castOne('lily', 'p53lily', null);
++    /* v35.0 (R238 to R242): THE THREE STAND AS PEOPLE STAND, in the films alone: what is laid is laid over their takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their standing takes rock from foot to foot without stopping, the head 12 cm to and fro (two judges of this chapter, of both versions alike: "everybody rocks, by up to a third of the
++       picture, while the lens stays put"): a fifth of that is left, and now and then a change of leg. Their walks, starts, stops and turns are gathered here already, so those are let be */
++    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520, rock: true }; ctx.lib.people(THREE, { who: {
++      desmond: { ...OWN, P: () => cast.desmond, seed: 41, leg: 0.5 }, pim: { ...OWN, P: () => cast.pim, seed: 37, leg: 0.6 }, lily: { ...OWN, P: () => cast.lily, seed: 61, leg: 0.6, slow: 1.2 } } }); }
+ 
+     /* ================================================================ WHAT SPIRIT VISION SEES (the plan's 4 and 6): nothing on
+        the people; the force through 508's door is the play's and the films' own (c_play.js, c_yfilm.js) */
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index 7dea8a2c..c3115d05 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -6811,6 +6811,10 @@
+     cast.desmond = castOne('desmond', 'p53desmond', at0('knock', 'desmond'));
+     cast.pim = castOne('pim', 'p53pim', at0('lobby', 'pim'));
+     cast.lily = castOne('lily', 'p53lily', null);
++    /* v35.0 (R238 to R242): THE THREE STAND AS PEOPLE STAND, in the films alone: what is laid is laid over their takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their standing takes rock from foot to foot without stopping, the head 12 cm to and fro (two judges of this chapter, of both versions alike: "everybody rocks, by up to a third of the
++       picture, while the lens stays put"): a fifth of that is left, and now and then a change of leg. Their walks, starts, stops and turns are gathered here already, so those are let be */
++    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520, rock: true }; ctx.lib.people(THREE, { who: {
++      desmond: { ...OWN, P: () => cast.desmond, seed: 41, leg: 0.5 }, pim: { ...OWN, P: () => cast.pim, seed: 37, leg: 0.6 }, lily: { ...OWN, P: () => cast.lily, seed: 61, leg: 0.6, slow: 1.2 } } }); }
+ 
+     /* ================================================================ WHAT SPIRIT VISION SEES (the plan's 4 and 6): nothing on
+        the people; the force through 508's door is the play's and the films' own (c_play.js, c_yfilm.js) */

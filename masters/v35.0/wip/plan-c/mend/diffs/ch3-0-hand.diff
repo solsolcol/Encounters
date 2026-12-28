@@ -1,0 +1,17 @@
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -3140,6 +3140,14 @@
+      No scream and no chase. The good answer is paid in information and
+      costs almost nothing, and a man looking at you with a god behind his
+      face is worse than a jump.                                          */
++  /* (v35.0) His own hand comes down, out of the picture, as he stops walking. It is the hand that swings in play: a scene that gave it nothing to do left it standing in the lens, one
++     still thing, to the end, over whoever was speaking. (Its place is given back unseen; the engine gives its switch back when the scene is over.) */
++  function handDown(api, t0, t1) {
++    const { tr, step, smoothK, armR } = api, y = armR.position.y;
++    tr(t0, t1, k => { armR.position.y = y - 0.42 * k; }, smoothK);
++    step(t1, () => { armR.visible = false; });
++    tr(t1 + 0.05, t1 + 0.1, k => { armR.position.y = y - 0.42 * (1 - k); });
++  }
+   function scWatch(c, s, api) {
+     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, rawK, smoothK,
+             duck, stage, camera } = api;

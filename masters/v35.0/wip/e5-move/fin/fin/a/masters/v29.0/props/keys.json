@@ -1,0 +1,266 @@
+[
+ {
+  "group": "things",
+  "key": "w51keepsake",
+  "file": "assets/w51keepsake.glb",
+  "note": "the keepsake: a palm-sized packet of faded pale cream cloth tied with a reddish cord (in Grace's bag; on the white plate). Mended at no credits: the cloth repainted cream, the cord kept, split by its geometry (mend/keep-*.py)"
+ },
+ {
+  "group": "things",
+  "key": "w51bag",
+  "file": "assets/w51bag.glb",
+  "note": "Grace's taupe leather shoulder bag, its zip open"
+ },
+ {
+  "group": "things",
+  "key": "w51bottle",
+  "file": "assets/w51bottle.glb",
+  "note": "the small corked bottle of the water he held (Pho's gift; his altar). Mended at no credits: its body drawn as clear glass (an alpha-blended material of its own, mend/glass.mjs), the print painted out, the cork untouched"
+ },
+ {
+  "group": "things",
+  "key": "w51threadreel",
+  "file": "assets/w51threadreel.glb",
+  "note": "the spool of white thread: chapter 5's w5threadreel with its loose end laid along the ground (mend/threadmend.mjs, no credits; the old file untouched)"
+ },
+ {
+  "group": "things",
+  "key": "w51lighter",
+  "file": "assets/w51lighter.glb",
+  "note": "a plain red disposable lighter, 8.1 cm (the ritual set: one Meshy job cut apart by connected components, its own piece)"
+ },
+ {
+  "group": "things",
+  "key": "w51jug",
+  "file": "assets/w51jug.glb",
+  "note": "a clear glass water jug with a handle, 20 cm tall (the ritual set's piece; drawn as clear glass: its own material named glass, alpha-blended; the game draws glass with depthWrite off). ORDER 1 of the room, pressed"
+ },
+ {
+  "group": "things",
+  "key": "w51plate",
+  "file": "assets/w51plate.glb",
+  "note": "a small round white porcelain plate, 16 cm across (the ritual set's piece; Meshy's oval levelled and made round at no credits, mend/plate.mjs). The keepsake is laid on it"
+ },
+ {
+  "group": "things",
+  "key": "w51glass",
+  "file": "assets/w51glass.glb",
+  "note": "a plain drinking glass, 9.5 cm (the ritual set's piece, its outer shell; drawn as clear glass, material named glass, depthWrite off in the game). FAULT: torn inner sheets show through as grey patches (RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w51ctable",
+  "file": "assets/w51ctable.glb",
+  "note": "Grace's low teak coffee table with a lower shelf, 1.00 m"
+ },
+ {
+  "group": "things",
+  "key": "w51gsofa",
+  "file": "assets/w51gsofa.glb",
+  "note": "Grace's dusty-blue two-seat sofa, 1.50 m"
+ },
+ {
+  "group": "things",
+  "key": "w51rattan",
+  "file": "assets/w51rattan.glb",
+  "note": "Grace's rattan armchair with a cream cushion, 0.68 m wide"
+ },
+ {
+  "group": "things",
+  "key": "w51shelf",
+  "file": "assets/w51shelf.glb",
+  "note": "Grace's timber bookshelf with books, a pothos, a succulent and a box, 0.80 m wide"
+ },
+ {
+  "group": "things",
+  "key": "w51laptop",
+  "file": "assets/w51laptop.glb",
+  "note": "Grace's closed silver laptop, 0.32 m. FAULT: torn edges, dark blotched metal (RECORD.md); across the room only"
+ },
+ {
+  "group": "things",
+  "key": "w51takeaway",
+  "file": "assets/w51takeaway.glb",
+  "note": "leftover takeaway: two paper boxes, chopsticks, a knotted bag, 0.22 m across"
+ },
+ {
+  "group": "things",
+  "key": "w51sofa",
+  "file": "assets/w51sofa.glb",
+  "note": "his charcoal three-seat sofa, 2.10 m"
+ },
+ {
+  "group": "things",
+  "key": "w51dintable",
+  "file": "assets/w51dintable.glb",
+  "note": "his oak dining table with black legs, 1.60 m"
+ },
+ {
+  "group": "things",
+  "key": "w51dinchair",
+  "file": "assets/w51dinchair.glb",
+  "note": "his oak and grey fabric dining chair, 0.82 m tall"
+ },
+ {
+  "group": "things",
+  "key": "w51bed",
+  "file": "assets/w51bed.glb",
+  "note": "his queen bed, grey upholstered, the duvet turned back, 1.70 m wide"
+ },
+ {
+  "group": "things",
+  "key": "w51altarcab",
+  "file": "assets/w51altarcab.glb",
+  "note": "his altar cabinet, 0.90 m wide. FAULT: the back panel's top edge torn into slivers with a dark smear, the wood red mahogany (RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w51breakfast",
+  "file": "assets/w51breakfast.glb",
+  "note": "a takeaway breakfast: paper bag, two coffee cups, wrapped toast, 0.30 m across"
+ },
+ {
+  "group": "things",
+  "key": "w51pills",
+  "file": "assets/w51pills.glb",
+  "note": "a blister strip of ten tablets, one pushed through, 0.10 m"
+ },
+ {
+  "group": "things",
+  "key": "w51keycard",
+  "file": "assets/w51keycard.glb",
+  "note": "a grey access card on a ring with two brass keys, 0.15 m across (sized on its width with the keys)"
+ },
+ {
+  "group": "things",
+  "key": "w51phone",
+  "file": "assets/w51phone.glb",
+  "note": "Grace's phone in a dusty-pink case, 0.15 m long"
+ },
+ {
+  "group": "things",
+  "key": "w51clock",
+  "file": "assets/w51clock.glb",
+  "note": "his bedside digital alarm clock, 0.12 m wide, its display blank and black for the chapter's own painted 11:58 and 3:00; turned so the display faces +z (mend/finish.mjs TURN=180, no loss)"
+ },
+ {
+  "group": "things",
+  "key": "w51aircon",
+  "file": "assets/w51aircon.glb",
+  "note": "the white wall-mounted split air-conditioner over his bed, 0.90 m wide"
+ },
+ {
+  "group": "things",
+  "key": "w51phobag",
+  "file": "assets/w51phobag.glb",
+  "note": "Grandmaster Pho's plain off-white cotton shoulder bag with a flap, 0.32 m wide"
+ },
+ {
+  "group": "things",
+  "key": "w51incense",
+  "file": "assets/w51incense.glb",
+  "note": "a small brass incense holder of ash with three red joss sticks, 0.24 m tall (Meshy made four; one taken out at no credits, mend/incense3.py)"
+ },
+ {
+  "group": "things",
+  "key": "w51kettle",
+  "file": "assets/w51kettle.glb",
+  "note": "his electric kettle, brushed steel and black, 0.24 m (its metal factor set to 0.8 so the steel reads as steel, mend/finish.mjs)"
+ },
+ {
+  "group": "things",
+  "key": "w51jasmine",
+  "file": "assets/w51jasmine.glb",
+  "note": "a small white porcelain vase of white jasmine for his altar, 0.22 m tall"
+ },
+ {
+  "group": "things",
+  "key": "w51fig",
+  "file": "assets/w51fig.glb",
+  "note": "her fiddle-leaf fig in its cream ceramic pot, 1.50 m tall: the plant in her front room's corner (in place of w3dracaena there). Made new at Meshy his way (R13: THINGS-3; RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w51snake",
+  "file": "assets/w51snake.glb",
+  "note": "a snake plant in a weathered terracotta pot, 0.60 m tall: the plant on her landing (in place of w4corrpots; no scale). Made new at Meshy his way (R13: THINGS-3; RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w51palm",
+  "file": "assets/w51palm.glb",
+  "note": "an areca palm in a square charcoal planter, 1.20 m tall: the plant on his balcony (in place of w3dracaena there, so her flat and his do not share one plant). Made new at Meshy his way (R13: THINGS-3; RECORD.md)"
+ },
+ {
+  "group": "things",
+  "key": "w51altarcab2",
+  "file": "assets/w51altarcab2.glb",
+  "note": "his altar cabinet, made in code (R13; props/code/altarcab.py): dark walnut, its top flat at 1.00 m over its whole 0.90 x 0.61 (a low back ledge to 1.055), two drawers, two panelled doors, brass knobs; in place of w51altarcab (Meshy's, torn)"
+ },
+ {
+  "group": "things",
+  "key": "w51candle",
+  "file": "assets/w51candle.glb",
+  "note": "a white taper candle in a small brass holder, 0.24 m to its wick's tip as w3candlesmall (the flame at +0.255 sits on it), made in code (props/code/candle.py); in place of w3candlesmall on her cloth and his altar"
+ },
+ {
+  "group": "things",
+  "key": "w51cushion",
+  "file": "assets/w51cushion.glb",
+  "note": "a square floor cushion of faded indigo cotton with thin cream stripes, 0.50 x 0.50, 0.119 tall, made in code with cloth-pressure (props/code/cushion.py); in place of w5cushion (red: the spell's colour)"
+ },
+ {
+  "group": "things",
+  "key": "w51frame",
+  "file": "assets/w51frame.glb",
+  "note": "his teacher's photograph frame: teak moulding with a brass slip, PORTRAIT 0.18 x 0.227, its easel behind (0.113 deep); the picture is its own material named 'picture' (UV 0..1, u right, v up) for the chapter's photograph; made in code (props/code/frame.py); in place of w4framesmall"
+ },
+ {
+  "group": "things",
+  "key": "w51lamp",
+  "file": "assets/w51lamp.glb",
+  "note": "her table lamp: a celadon crackle-glaze base on a turned wooden foot, a brass neck, an oatmeal linen drum shade, 0.55 tall, 0.34 across; made in code (props/code/lamp.py); in place of w5tablelamp"
+ },
+ {
+  "group": "things",
+  "key": "w51fridge",
+  "file": "assets/w51fridge.glb",
+  "note": "her two-door fridge, freezer on top, off-white, grip handles, two papers and four plain magnets, 0.76 x 0.79, 1.70 tall; made in code (props/code/fridge.py); in place of w4fridge"
+ },
+ {
+  "group": "things",
+  "key": "w51bchair",
+  "file": "assets/w51bchair.glb",
+  "note": "his balcony armchair: charcoal aluminium frame, weathered grey teak slats, 0.57 x 0.57, 0.80 tall; made in code to a checked picture (props/code/balcchair.py); in place of w3pchair on his balcony only (the coffee shop's stacks keep w3pchair)"
+ },
+ {
+  "group": "things",
+  "key": "w51rack",
+  "file": "assets/w51rack.glb",
+  "note": "his folding gull-wing drying rack, white steel, a sage towel and a pale blue pillowcase draped over its middle by Blender's cloth simulation, 1.35 x 0.74, about 0.97 tall; made in code (props/code/rack.py); in place of w4clothesrack"
+ },
+ {
+  "group": "things",
+  "key": "w51keydish",
+  "file": "assets/w51keydish.glb",
+  "note": "the small stoneware bowl his keys go into (9.4, 21.0 s), speckled grey-blue glaze, a bare foot, 0.16 across, 0.045 tall, its inside floor at 0.012; made in code (props/code/keydish.py)"
+ },
+ {
+  "group": "things",
+  "key": "w51paperbag",
+  "file": "assets/w51paperbag.glb",
+  "note": "the brown kraft paper bag of breakfast his teacher carries at dawn (9.9, 6-14 s), crumpled, its top rolled down twice (the grip, along x at y 0.21 to 0.234), 0.16 x 0.12, 0.234 tall; made at Meshy his way (30 Nov: the one made in code read as a plain block in the film)"
+ },
+ {
+  "group": "things",
+  "key": "w51wrapped",
+  "file": "assets/w51wrapped.glb",
+  "note": "the keepsake wrapped in white cloth and bound with white thread (9.3, 32-44 s), 0.086 x 0.075, 0.032 tall (its long side along x), for the plate; made in code (props/code/wrapped.py)"
+ },
+ {
+  "group": "things",
+  "key": "w51sky",
+  "file": "assets/w51sky.jpg",
+  "note": "the opening's sunset sky (R58): Poly Haven's Table Mountain 2 (Pure Sky), CC0, its upper half graded (masters/v29.0/sky/make.py), 4096 x 1024"
+ }
+]

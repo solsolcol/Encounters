@@ -1,0 +1,5 @@
+#!/bin/bash
+# trial.sh <name> <PARCEL-B.patch> : on a rented machine laid out by tools/gpu/up.sh: the newest commit with the patch laid, assembled and built -> /root/h-body/x/<name>; the live build is /root/dist
+source /root/env.sh; N=$1; D=/root/h-body/$N; mkdir -p /root/h-body/x /root/h-body/s; rm -rf $D /root/h-body/x/$N; mkdir -p $D; cp -al /root/enc $D/enc; cp $2 $D/p.diff; cd $D/enc || exit 3; rm -rf dist dist.refused .git/index.lock; git fetch -q --depth 1 origin claude/vigilant-maxwell-frsy11 && git checkout -q -f FETCH_HEAD
+for f in $(grep "^diff --git" $D/p.diff | cut -d' ' -f3 | sed 's#^a/##') src/chapters/e5/e5c5.js; do [ -f $f ] && cp $f $f.n && mv $f.n $f; done; git apply --binary $D/p.diff && echo laid      # (hard links: what is written in place would be written into /root/enc too)
+python3 -I masters/v33.0/assemble.py > $D/asm.txt 2>&1; echo "ASM_EXIT $?"; ENC_DISTLINK=1 npm run build > $D/build.txt 2>&1; echo "BUILD_EXIT $?"; [ -d dist.refused ] && mv dist.refused dist; mv dist /root/h-body/x/$N; echo TRIAL DONE      # (a build "refused" there by swallowscan is only the machine's partial copy of the project)

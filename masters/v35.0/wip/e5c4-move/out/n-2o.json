@@ -1,0 +1,1 @@
+{"films":{"open":{"secs":86.7,"frames":2602,"faults":[{"state":"known","kind":"lens","who":"the camera","t0":78,"t1":78.03,"n":2,"worst":13.57,"note":"its look, degrees/s changed in a frame","seen":2,"take":""},{"state":"known","kind":"lens","who":"the camera","t0":81.1,"t1":81.67,"n":18,"worst":292.82,"note":"its look, degrees/s changed in a frame","seen":18,"take":""}]}}}

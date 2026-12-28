@@ -1,0 +1,3 @@
+/* wears.js : which take each person wears, film by film, from when to when (every action whose weight counts for a tenth or more) */
+{ const t4 = FC55.tap; window.__WEAR = window.__WEAR || {}; FC55.tap = (P, F, o, k, tk) => { if (t4) t4(P, F, o, k, tk); const t = F1.now55 || FT55 || 0, M = P.mixer || (P.rig && P.rig.mixer), A = (M && M._actions || []).filter(a => a.getEffectiveWeight() > 0.1 && (a.isRunning() || a.enabled)).map(a => a.getClip().name.replace(/^.*\|/, '')).sort().join('+') || ('? ' + P.cur), f = window.__FILM, W = window.__WEAR[f] = window.__WEAR[f] || {}, L = W[P.key] = W[P.key] || []; const e = L[L.length - 1], v = P.group.visible ? '' : ' (unseen)'; if (e && e[0] === A + v && t - e[2] < 0.6) e[2] = t; else L.push([A + v, t, t]); }; }
+1

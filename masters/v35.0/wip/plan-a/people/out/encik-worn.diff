@@ -1,0 +1,26 @@
+diff --git a/masters/up/e2c5/parts/cast.js b/masters/up/e2c5/parts/cast.js
+index 639e195..e7f9679 100644
+--- a/masters/up/e2c5/parts/cast.js
++++ b/masters/up/e2c5/parts/cast.js
+@@ -119,6 +119,8 @@
+ 
+     const encik = mkRig('encik2', { x: ENC.x, z: ENC.z, ry: ENC.ry, height: 1.72, idle: 'Idle_9' });
+     const ENC_TALK = ['Talk_with_Left_Hand_on_Hip', 'Talk_with_Left_Hand_Raised'];
++    /* v35.0 (R238 to R242): the encik stands and walks as the finale's people do, in the films alone: laid over his takes and his path for the one picture and taken off again (src/people/index.mjs) */
++    if (ctx.lib) ctx.lib.people(THREE, { who: { encik: { P: () => encik, not: ['play'] } } });
+     const putEncik = () => {
+       encik.group.position.set(ENC.x, 0, ENC.z); encik.group.rotation.y = ENC.ry;
+       encStep = false;
+diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
+index 99e33cc..0196281 100644
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -790,6 +790,8 @@
+ 
+     const encik = mkRig('encik2', { x: ENC.x, z: ENC.z, ry: ENC.ry, height: 1.72, idle: 'Idle_9' });
+     const ENC_TALK = ['Talk_with_Left_Hand_on_Hip', 'Talk_with_Left_Hand_Raised'];
++    /* v35.0 (R238 to R242): the encik stands and walks as the finale's people do, in the films alone: laid over his takes and his path for the one picture and taken off again (src/people/index.mjs) */
++    if (ctx.lib) ctx.lib.people(THREE, { who: { encik: { P: () => encik, not: ['play'] } } });
+     const putEncik = () => {
+       encik.group.position.set(ENC.x, 0, ENC.z); encik.group.rotation.y = ENC.ry;
+       encStep = false;

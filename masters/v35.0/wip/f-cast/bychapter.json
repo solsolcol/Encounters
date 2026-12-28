@@ -1,0 +1,592 @@
+{
+ "ch1": {
+  "film_s": 96,
+  "people": [
+   {
+    "who": "ghost",
+    "readable_s": 4.8,
+    "large_s": 4.0,
+    "max_px": 746,
+    "talking_s": 0.0
+   },
+   {
+    "who": "young",
+    "readable_s": 4.3,
+    "large_s": 1.4,
+    "max_px": 339,
+    "talking_s": 1.8
+   }
+  ]
+ },
+ "ch2": {
+  "film_s": 88,
+  "people": [
+   {
+    "who": "mother",
+    "readable_s": 11.1,
+    "large_s": 0.0,
+    "max_px": 218,
+    "talking_s": 5.0
+   },
+   {
+    "who": "ghost",
+    "readable_s": 1.9,
+    "large_s": 0.0,
+    "max_px": 176,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "ch3": {
+  "film_s": 141,
+  "people": [
+   {
+    "who": "granny",
+    "readable_s": 21.7,
+    "large_s": 11.0,
+    "max_px": 267,
+    "talking_s": 15.1
+   },
+   {
+    "who": "sitters",
+    "readable_s": 9.7,
+    "large_s": 0.1,
+    "max_px": 379,
+    "talking_s": 0.0
+   },
+   {
+    "who": "scold",
+    "readable_s": 5.2,
+    "large_s": 0.0,
+    "max_px": 121,
+    "talking_s": 2.4
+   },
+   {
+    "who": "tangki",
+    "readable_s": 4.1,
+    "large_s": 2.2,
+    "max_px": 985,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "ch4": {
+  "film_s": 210,
+  "people": []
+ },
+ "ch5": {
+  "film_s": 191,
+  "people": [
+   {
+    "who": "tangki",
+    "readable_s": 81.3,
+    "large_s": 9.2,
+    "max_px": 672,
+    "talking_s": 19.9
+   },
+   {
+    "who": "mother",
+    "readable_s": 1.0,
+    "large_s": 0.0,
+    "max_px": 123,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e2c1": {
+  "film_s": 164,
+  "people": []
+ },
+ "e2c2": {
+  "film_s": 131,
+  "people": [
+   {
+    "who": "encik2",
+    "readable_s": 3.9,
+    "large_s": 3.5,
+    "max_px": 257,
+    "talking_s": 1.9
+   }
+  ]
+ },
+ "e2c3": {
+  "film_s": 107,
+  "people": []
+ },
+ "e2c4": {
+  "film_s": 106,
+  "people": []
+ },
+ "e2c5": {
+  "film_s": 220,
+  "people": [
+   {
+    "who": "encik2",
+    "readable_s": 51.3,
+    "large_s": 0.0,
+    "max_px": 177,
+    "talking_s": 45.6
+   }
+  ]
+ },
+ "e3c1": {
+  "film_s": 274,
+  "people": [
+   {
+    "who": "ajarn",
+    "readable_s": 48.4,
+    "large_s": 28.7,
+    "max_px": 304,
+    "talking_s": 23.6
+   }
+  ]
+ },
+ "e3c2": {
+  "film_s": 206,
+  "people": [
+   {
+    "who": "congregation",
+    "readable_s": 2.5,
+    "large_s": 2.5,
+    "max_px": 308,
+    "talking_s": 1.8
+   }
+  ]
+ },
+ "e3c3": {
+  "film_s": 420,
+  "people": [
+   {
+    "who": "medium",
+    "readable_s": 89.5,
+    "large_s": 50.6,
+    "max_px": 699,
+    "talking_s": 39.2
+   },
+   {
+    "who": "owner",
+    "readable_s": 43.9,
+    "large_s": 10.6,
+    "max_px": 293,
+    "talking_s": 21.2
+   },
+   {
+    "who": "sitters",
+    "readable_s": 3.6,
+    "large_s": 0.0,
+    "max_px": 224,
+    "talking_s": 2.4
+   },
+   {
+    "who": "staffman",
+    "readable_s": 3.4,
+    "large_s": 2.4,
+    "max_px": 361,
+    "talking_s": 2.2
+   }
+  ]
+ },
+ "e3c4": {
+  "film_s": 347,
+  "people": [
+   {
+    "who": "towkay",
+    "readable_s": 21.0,
+    "large_s": 3.6,
+    "max_px": 323,
+    "talking_s": 20.3
+   },
+   {
+    "who": "monk",
+    "readable_s": 12.1,
+    "large_s": 4.0,
+    "max_px": 347,
+    "talking_s": 4.0
+   },
+   {
+    "who": "owner",
+    "readable_s": 4.4,
+    "large_s": 0.0,
+    "max_px": 183,
+    "talking_s": 0.0
+   },
+   {
+    "who": "yinkeeper",
+    "readable_s": 2.1,
+    "large_s": 0.0,
+    "max_px": 132,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e3c5": {
+  "film_s": 708,
+  "people": [
+   {
+    "who": "owner",
+    "readable_s": 102.3,
+    "large_s": 20.3,
+    "max_px": 560,
+    "talking_s": 20.7
+   },
+   {
+    "who": "monk",
+    "readable_s": 36.6,
+    "large_s": 0.0,
+    "max_px": 203,
+    "talking_s": 12.8
+   }
+  ]
+ },
+ "e4c1": {
+  "film_s": 452,
+  "people": [
+   {
+    "who": "pong",
+    "readable_s": 89.2,
+    "large_s": 78.7,
+    "max_px": 469,
+    "talking_s": 46.1
+   },
+   {
+    "who": "firstmaster",
+    "readable_s": 87.2,
+    "large_s": 52.9,
+    "max_px": 569,
+    "talking_s": 17.4
+   },
+   {
+    "who": "panoi",
+    "readable_s": 23.2,
+    "large_s": 14.5,
+    "max_px": 256,
+    "talking_s": 11.3
+   }
+  ]
+ },
+ "e4c2": {
+  "film_s": 564,
+  "people": [
+   {
+    "who": "lersichin",
+    "readable_s": 165.8,
+    "large_s": 159.3,
+    "max_px": 692,
+    "talking_s": 80.4
+   },
+   {
+    "who": "stall",
+    "readable_s": 14.9,
+    "large_s": 14.9,
+    "max_px": 487,
+    "talking_s": 6.3
+   },
+   {
+    "who": "pong",
+    "readable_s": 11.8,
+    "large_s": 0.0,
+    "max_px": 233,
+    "talking_s": 6.3
+   }
+  ]
+ },
+ "e4c3": {
+  "film_s": 677,
+  "people": [
+   {
+    "who": "pho",
+    "readable_s": 423.4,
+    "large_s": 348.6,
+    "max_px": 524,
+    "talking_s": 131.6
+   },
+   {
+    "who": "ton",
+    "readable_s": 17.0,
+    "large_s": 0.0,
+    "max_px": 210,
+    "talking_s": 3.7
+   },
+   {
+    "who": "devotees",
+    "readable_s": 12.7,
+    "large_s": 0.0,
+    "max_px": 226,
+    "talking_s": 0.0
+   },
+   {
+    "who": "bench",
+    "readable_s": 0.7,
+    "large_s": 0.6,
+    "max_px": 297,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e4c4": {
+  "film_s": 342,
+  "people": [
+   {
+    "who": "pho",
+    "readable_s": 159.5,
+    "large_s": 45.7,
+    "max_px": 366,
+    "talking_s": 78.3
+   },
+   {
+    "who": "amma",
+    "readable_s": 96.4,
+    "large_s": 87.3,
+    "max_px": 562,
+    "talking_s": 1.9
+   },
+   {
+    "who": "mala",
+    "readable_s": 82.0,
+    "large_s": 53.4,
+    "max_px": 585,
+    "talking_s": 18.8
+   },
+   {
+    "who": "appa",
+    "readable_s": 30.3,
+    "large_s": 0.0,
+    "max_px": 158,
+    "talking_s": 0.0
+   },
+   {
+    "who": "ravi",
+    "readable_s": 14.1,
+    "large_s": 9.9,
+    "max_px": 725,
+    "talking_s": 4.0
+   },
+   {
+    "who": "oppress",
+    "readable_s": 7.9,
+    "large_s": 6.2,
+    "max_px": 497,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e4c5": {
+  "film_s": 503,
+  "people": [
+   {
+    "who": "pho",
+    "readable_s": 134.9,
+    "large_s": 98.6,
+    "max_px": 670,
+    "talking_s": 65.7
+   },
+   {
+    "who": "koh",
+    "readable_s": 65.9,
+    "large_s": 30.6,
+    "max_px": 484,
+    "talking_s": 34.2
+   },
+   {
+    "who": "collector",
+    "readable_s": 57.7,
+    "large_s": 55.8,
+    "max_px": 587,
+    "talking_s": 41.1
+   },
+   {
+    "who": "ton",
+    "readable_s": 37.6,
+    "large_s": 22.9,
+    "max_px": 671,
+    "talking_s": 11.2
+   },
+   {
+    "who": "jun",
+    "readable_s": 14.8,
+    "large_s": 5.6,
+    "max_px": 639,
+    "talking_s": 10.1
+   },
+   {
+    "who": "zavier",
+    "readable_s": 9.7,
+    "large_s": 4.3,
+    "max_px": 567,
+    "talking_s": 0.0
+   },
+   {
+    "who": "prai",
+    "readable_s": 6.8,
+    "large_s": 2.0,
+    "max_px": 296,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e5c1": {
+  "film_s": 881,
+  "people": [
+   {
+    "who": "pho",
+    "readable_s": 157.5,
+    "large_s": 157.5,
+    "max_px": 819,
+    "talking_s": 92.7
+   },
+   {
+    "who": "marcus",
+    "readable_s": 48.0,
+    "large_s": 6.0,
+    "max_px": 290,
+    "talking_s": 6.3
+   },
+   {
+    "who": "grace",
+    "readable_s": 44.3,
+    "large_s": 19.0,
+    "max_px": 253,
+    "talking_s": 7.2
+   }
+  ]
+ },
+ "e5c2": {
+  "film_s": 417,
+  "people": [
+   {
+    "who": "darren",
+    "readable_s": 238.9,
+    "large_s": 223.7,
+    "max_px": 1072,
+    "talking_s": 45.9
+   },
+   {
+    "who": "pho",
+    "readable_s": 61.9,
+    "large_s": 61.9,
+    "max_px": 578,
+    "talking_s": 35.5
+   }
+  ]
+ },
+ "e5c3": {
+  "film_s": 349,
+  "people": [
+   {
+    "who": "desmond",
+    "readable_s": 52.8,
+    "large_s": 52.8,
+    "max_px": 624,
+    "talking_s": 24.9
+   },
+   {
+    "who": "pim",
+    "readable_s": 41.3,
+    "large_s": 41.3,
+    "max_px": 455,
+    "talking_s": 24.4
+   },
+   {
+    "who": "lily",
+    "readable_s": 18.4,
+    "large_s": 18.4,
+    "max_px": 695,
+    "talking_s": 11.4
+   }
+  ]
+ },
+ "e5c4": {
+  "film_s": 650,
+  "people": [
+   {
+    "who": "ryan",
+    "readable_s": 129.9,
+    "large_s": 94.9,
+    "max_px": 763,
+    "talking_s": 16.6
+   },
+   {
+    "who": "rose",
+    "readable_s": 45.6,
+    "large_s": 1.8,
+    "max_px": 290,
+    "talking_s": 9.5
+   },
+   {
+    "who": "lily",
+    "readable_s": 43.3,
+    "large_s": 28.7,
+    "max_px": 551,
+    "talking_s": 15.4
+   },
+   {
+    "who": "meiling",
+    "readable_s": 38.1,
+    "large_s": 32.5,
+    "max_px": 369,
+    "talking_s": 3.8
+   },
+   {
+    "who": "jason",
+    "readable_s": 23.4,
+    "large_s": 0.7,
+    "max_px": 252,
+    "talking_s": 7.5
+   },
+   {
+    "who": "benny",
+    "readable_s": 5.9,
+    "large_s": 0.3,
+    "max_px": 264,
+    "talking_s": 0.0
+   },
+   {
+    "who": "ravi",
+    "readable_s": 5.0,
+    "large_s": 1.0,
+    "max_px": 332,
+    "talking_s": 0.0
+   },
+   {
+    "who": "desmond",
+    "readable_s": 4.6,
+    "large_s": 0.0,
+    "max_px": 182,
+    "talking_s": 2.7
+   },
+   {
+    "who": "mala",
+    "readable_s": 1.2,
+    "large_s": 0.0,
+    "max_px": 228,
+    "talking_s": 0.0
+   }
+  ]
+ },
+ "e5c5": {
+  "film_s": 1176,
+  "people": [
+   {
+    "who": "zavier",
+    "readable_s": 320.9,
+    "large_s": 280.5,
+    "max_px": 1295,
+    "talking_s": 257.5
+   },
+   {
+    "who": "cheryl",
+    "readable_s": 224.9,
+    "large_s": 182.6,
+    "max_px": 1095,
+    "talking_s": 150.6
+   },
+   {
+    "who": "clerk",
+    "readable_s": 21.0,
+    "large_s": 0.0,
+    "max_px": 238,
+    "talking_s": 19.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "chapter": "e4c3",
+ "asset": "e4c3.7223656aba.js",
+ "sha1": "9354ff1d3fba0f6e8b77f45e5cd29733b2ba0c80",
+ "at": "2026-12-25T01:46:01.824Z",
+ "films": {
+  "intro": {
+   "secs": 54.7,
+   "frames": 1566,
+   "cuts": [],
+   "read": {
+    "ton": 315,
+    "hermitA": 280,
+    "red": 281,
+    "hermitB": 291,
+    "taper": 276,
+    "e4monkb 1": 279,
+    "monkshop 1": 280,
+    "e4monkc 1": 267
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 10.65,
+     "t1": 10.71,
+     "n": 3,
+     "worst": 12.19,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    }
+   ]
+  },
+  "festival": {
+   "secs": 46.7,
+   "frames": 1380,
+   "cuts": [
+    2.767,
+    6.2,
+    20.067,
+    26.367,
+    33.4
+   ],
+   "read": {
+    "ton": 358,
+    "aunt": 159,
+    "hermitA": 206,
+    "red": 300,
+    "white": 488,
+    "hermitB": 448,
+    "pho": 481,
+    "goA": 206,
+    "goB": 345,
+    "taper": 197,
+    "girl": 82,
+    "e4monkb 1": 89,
+    "monkshop 1": 84,
+    "e4monkc 1": 53
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "stoop",
+     "who": "goB",
+     "t0": 14.87,
+     "t1": 26.33,
+     "n": 331,
+     "worst": 151.97,
+     "note": "degrees of a bent knee, standing",
+     "seen": 331,
+     "take": "armsup"
+    },
+    {
+     "state": "NEW",
+     "kind": "stoop",
+     "who": "goA",
+     "t0": 26.37,
+     "t1": 28.47,
+     "n": 50,
+     "worst": 161.66,
+     "note": "degrees of a bent knee, standing",
+     "seen": 36,
+     "take": "seiza"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "pho",
+     "t0": 35,
+     "t1": 35.43,
+     "n": 12,
+     "worst": 93.39,
+     "note": "handR",
+     "seen": 12,
+     "take": "Sit_to_Stand_Transition_M"
+    }
+   ]
+  },
+  "between": {
+   "secs": 20.4,
+   "frames": 583,
+   "cuts": [],
+   "read": {
+    "ton": 252,
+    "aunt": 131,
+    "hermitA": 137,
+    "red": 137,
+    "white": 121,
+    "hermitB": 137,
+    "pho": 121,
+    "phoH": 131,
+    "boy": 16,
+    "e4monkb 1": 63,
+    "monkshop 1": 16,
+    "e4monkc 1": 16
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "ton",
+     "t0": 18,
+     "t1": 18.03,
+     "n": 2,
+     "worst": 69.95,
+     "note": "handL",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "ton",
+     "t0": 19.77,
+     "t1": 19.8,
+     "n": 2,
+     "worst": 76.42,
+     "note": "handL",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "ton",
+     "t0": 18,
+     "t1": 18.03,
+     "n": 2,
+     "worst": 88.39,
+     "note": "handR",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "ton",
+     "t0": 19.77,
+     "t1": 19.8,
+     "n": 2,
+     "worst": 89.82,
+     "note": "handR",
+     "seen": 2,
+     "take": "Idle_3"
+    }
+   ]
+  },
+  "tell": {
+   "secs": 31.3,
+   "frames": 934,
+   "cuts": [],
+   "read": {
+    "phoH": 934
+   },
+   "faults": []
+  },
+  "answers": {
+   "secs": 47.7,
+   "frames": 1412,
+   "cuts": [],
+   "read": {
+    "aunt": 47,
+    "phoH": 1372
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 14,
+     "t1": 14.87,
+     "n": 17,
+     "worst": 15.74,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 17,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 15.5,
+     "t1": 15.63,
+     "n": 5,
+     "worst": 11.39,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 16.3,
+     "t1": 16.47,
+     "n": 6,
+     "worst": 12.85,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 6,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 21.37,
+     "t1": 21.43,
+     "n": 3,
+     "worst": 11.35,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 3,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 22.03,
+     "t1": 22.57,
+     "n": 6,
+     "worst": 11.26,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 6,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 23.2,
+     "t1": 23.23,
+     "n": 2,
+     "worst": 10.78,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    }
+   ]
+  },
+  "endA": {
+   "secs": 105.3,
+   "frames": 3120,
+   "cuts": [
+    98.867
+   ],
+   "absent": [
+    "pho",
+    "phoH"
+   ],
+   "read": {
+    "ton": 476,
+    "aunt": 160,
+    "e4devh 1": 295,
+    "e4deve 1": 354,
+    "e4devb 1": 370,
+    "e4devc 1": 313
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 88.97,
+     "t1": 89.07,
+     "n": 2,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 2,
+     "take": "give"
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 27.47,
+     "t1": 28.9,
+     "n": 44,
+     "worst": 14.06,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 44,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 41.67,
+     "t1": 42.5,
+     "n": 21,
+     "worst": 17.24,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 21,
+     "take": ""
+    }
+   ]
+  },
+  "endB": {
+   "secs": 123.8,
+   "frames": 3660,
+   "cuts": [
+    117.367
+   ],
+   "absent": [
+    "pho",
+    "phoH"
+   ],
+   "read": {
+    "aunt": 419,
+    "e4devh 1": 236
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 107.47,
+     "t1": 107.77,
+     "n": 4,
+     "worst": 6,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 4,
+     "take": "give"
+    }
+   ]
+  },
+  "endC": {
+   "secs": 112.7,
+   "frames": 3347,
+   "cuts": [
+    106.267
+   ],
+   "absent": [
+    "pho",
+    "phoH"
+   ],
+   "read": {
+    "aunt": 120,
+    "e4devh 1": 287,
+    "e4deve 1": 293,
+    "e4devb 1": 298,
+    "e4devc 1": 305
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 96.37,
+     "t1": 96.47,
+     "n": 2,
+     "worst": 3,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 2,
+     "take": "give"
+    }
+   ]
+  },
+  "endD": {
+   "secs": 135,
+   "frames": 4006,
+   "cuts": [
+    25.2,
+    128.633
+   ],
+   "read": {
+    "aunt": 849,
+    "phoH": 3642
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "skin",
+     "who": "aunt",
+     "t0": 118.7,
+     "t1": 119,
+     "n": 4,
+     "worst": 5,
+     "note": "points of the body inside the solid at x -1.8, z -37.5",
+     "seen": 4,
+     "take": "give"
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.17,
+     "t1": 25.27,
+     "n": 2,
+     "worst": 10.39,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.17,
+     "t1": 25.27,
+     "n": 2,
+     "worst": 56.16,
+     "note": "its zoom",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 99.1,
+     "t1": 99.1,
+     "n": 1,
+     "worst": 18.89,
+     "note": "head",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 99.1,
+     "t1": 99.1,
+     "n": 1,
+     "worst": 54.87,
+     "note": "handL",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 117.97,
+     "t1": 118,
+     "n": 2,
+     "worst": 88.22,
+     "note": "handL",
+     "seen": 2,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 99.1,
+     "t1": 99.57,
+     "n": 13,
+     "worst": 120.11,
+     "note": "handR",
+     "seen": 13,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 100.07,
+     "t1": 100.07,
+     "n": 1,
+     "worst": 50.28,
+     "note": "handR",
+     "seen": 1,
+     "take": "Sit_to_Stand_Transition_M"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "phoH",
+     "t0": 117.97,
+     "t1": 118,
+     "n": 2,
+     "worst": 69.97,
+     "note": "handR",
+     "seen": 2,
+     "take": "Sit_to_Stand_Transition_M"
+    }
+   ]
+  }
+ },
+ "new": 28,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 0
+}

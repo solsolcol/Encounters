@@ -1,0 +1,490 @@
+--- a/build.py
++++ b/build.py
+@@ -1503,6 +1503,23 @@
+     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
+ assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
+ 
++# THE LIGHTER LISTS ARE CUT FROM OTHER MODELS' OWN TRIANGLES (assets/w55cuts.glb: tools/cutlists.mjs). A model made again no longer fits its lists, and the game then draws it whole and says nothing: the two leads' heads were made again in builds
++# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the print of each shape it was cut from (its index's and its points' own stored bytes): one that is another shape now stops the build (24 Dec 2026, H-SPEED)
++def _shape(p, name):
++    b = pathlib.Path(p).read_bytes(); n = int.from_bytes(b[12:16], 'little'); j = json.loads(b[20:20 + n]); h = hashlib.sha1()
++    q = next((j['meshes'][x['mesh']]['primitives'][0] for x in j['nodes'] if 'mesh' in x and x.get('name', '') == name), None)
++    for i in (q['indices'], q['attributes']['POSITION']) if q else ():
++        v = j['bufferViews'][j['accessors'][i]['bufferView']]; v = (v.get('extensions') or {}).get('EXT_meshopt_compression') or v; o = 28 + n + v.get('byteOffset', 0); h.update(b[o:o + v['byteLength']])
++    return h.hexdigest()[:16]
++def _lists_fresh(p):
++    e, c = p.stem[1], p.stem[2:-4]; key = f'ch{c}' if e == '1' else f'e{e}c{c}'; b = p.read_bytes(); made = (json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['scenes'][0].get('extras') or {}).get('made') or {}
++    old = [f'{f} ({m})' for f, L in made.items() for m, h in L.items() if not pathlib.Path(f).exists() or _shape(f, m) != h]
++    assert made and not old, f'{p}: ' + (f'its lists were cut from another {", ".join(old)} than the one here' if old else 'it does not say what its lists were cut from') + ', so those models would be drawn whole a second time in every soft-focus frame. Cut them again (seconds, no browser, only what has changed): node tools/cutlists.mjs ' + key
++    # (and a model that goes by another name now: the finale's napkin, telephone and café chair were given names of their own on 23 Dec 2026, and nobody saw that their lists still said the old ones)
++    ch = pathlib.Path(f'src/chapters/{key}.js' if e == '1' else f'src/chapters/e{e}/{key}.js').read_text(encoding='utf-8'); gone = [f for f in made if f"'{pathlib.Path(f).stem}'" not in ch]
++    assert not gone, f'{p}: it holds lists for {", ".join(gone)}, which {key} does not load under that name: write its name of today in its props/cuts.json and cut the lists again'
++for _p in sorted(pathlib.Path('assets').glob('w[0-9]*cuts.glb')): _lists_fresh(_p)      # (w55cuts: the finale's; an older chapter lifted to its level gets its own the same way: node tools/cutlists.mjs e5c4)
++
+ def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
+     assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'
+     return text.replace(old, new)
+--- a/docs/OPEN-ITEMS.md
++++ b/docs/OPEN-ITEMS.md
+@@ -716,3 +716,6 @@
+ - **G (24 Dec 2026, found by the faces' research): episode 4 chapter 4's films draw Amma, Mala and Ravi from their lighter bodies however near the lens comes** (Amma at 0.74 m, Mala 0.95, Ravi 0.67; 185 s of readable faces; their full
+   bodies are loaded and hidden). Its films never call the code that chooses the body (src/chapters/e4/e4c4.js: `peopleLevels` runs only in play; every later chapter calls it in films too). Against v26.5, live since that chapter's build. An
+   old chapter's fault: listed for his word, not touched (v26.12).
++- **H (24 Dec 2026, found by H-SPEED while proving the frames' cost): episode 5 chapter 4's opening film is not quite the same picture from one start to the next.** The same build beside itself on a phone's page, the same seconds,
++  eleven starts: in five of them, at 3, 10 and 20 s of the opening, 28,000 to 83,000 of the picture's 1.3 million points differ by a level or two (under a thousand of them by more), which nobody could see; and in one start the picture at
++  3 s stood at another moment of the shot (the lens 6 cm aside, a body 25 cm). So something there waits on a file or on the real clock; what it is was not looked for. An old chapter's finding: listed for his word, not touched (v26.12).
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -78,6 +78,7 @@
+ | `stage.hotspots[].badgeDown` | v32.0 (CP2.3 of e5c4; the 88th seam): THE BADGE PRESSED AS A FINGER COMES DOWN. A tap on a hotspot's THING is taken finger by finger and was always heard while another thumb holds the stick; a tap on its on-screen BADGE is the badge's click, and a browser makes no click of a tap made while another finger is on the glass (measured by real touches, that probe, e5c4presstap.mjs, went out with the game it drove; git keeps it: 2 of 2 badge taps under a held stick did nothing, 4 of 4 on the person pressed). A hotspot declaring `badgeDown: true` has its badge pressed as a finger or a pen comes down on it, the click after it that same press (never a second); a mouse's press is its click, as always. made for e5c4's first way-back game, KEEP THEM WALKING (played walking: the one who lapsed was pressed with the other thumb), which was taken out on 15 Dec 2026 when the on-rails game replaced it; the seam is kept, still proven: fixturetest badgeDownAbsent, badgeDownOn, badgeDownOnce, badgeDownUnderStick | — (the badge's click alone, as before) |
+ | `kit.rails({ pose, onFrame, onTap, hold })` / `kit.railsMarks` / `kit.railsSlow` / `kit.railsState` | v32.0 (R13, R18, R32 to R34 of docs/V32.0-E5C4-PLAN.md: "this on rails shooter"; "The game must be on rails and always moving forward ... the camera guides the entire sequence"; the 89th seam): THE RAILS, a mode of play as the tag mode is one, in which THE CHAPTER CARRIES HIS EYES: `pose(t, dt)` asked every live frame for `{ x, y, z, yaw, pitch, roll, fov }` (his own walk and look dead); `onFrame(t, dt)` the chapter's step on THE MODE'S CLOCK (wall time only while live: still under a menu, a window, a minigame, a film, a faint, a hidden tab; `kit.railsSlow(k, { secs })` slows it); `onTap(r)` a finger come DOWN on the picture or a click told at once as a ray from the lens through that point (`origin`, `dir`, `nx`, `ny`, `by`, `held`), whichever finger made it while another holds, never a stick, a look, a lock, a hotspot, the torch or the eye; `hold: { label, key, onChange }` a button of the mode's own at the screen's foot (#railsHold; Space unless named), let go for him the moment the mode is not live; `kit.railsMarks(list)` rings on one canvas over the picture (#railsFx) at a place in the world (followed; `rm` metres there) or a share of the screen; `kit.rails(null)` leaves him where the rails put him with the roll and the lens given back, `{ back: true }` exactly as he was. Refused outside play and a film and in the tag mode; kitReset leaves it; a film never inherits its roll or lens (railsCamZero). Its save is the chapter's (`kit.losePoint`). Registry: `#railsHold` in `roots` and `fixed`, `#railsFx` in `world`. fixturetest railsAbsent, railsOn, railsWalkDead, railsTapRay, railsHoldKey, railsTapUnderHold, railsHoldUp, railsHoldPress, railsHoldRelease, railsMarks, railsSlow, railsUnderMenu, railsLeft (green 14 Dec 2026). e5c4's way back | — (first person, as always) |
+ | `render.far` | v32.0 (R68 of docs/V32.0-E5C4-PLAN.md: "This treeline graphic at the back, when walking ahead, this treeline gradually draws in a very distracting way. Isnt there a better way?"; the ninetieth seam): HOW FAR THE LENS DRAWS. The camera's far plane is 160 m (v8.9: a set fits inside it); a chapter whose world is longer (e5c4's road, 305 m end to end) declares `render: { far }` and the lens draws that far, so a long band of trees or a building past 160 m is never cut by a far plane moving with him. Applied as the camera is made and on every change of chapter (main.js `farFor`, `applyRender`); a pocket world past it must still be hidden by the chapter (e5c4's worldTick shows one place at a time). e5c4 declares 400; fixturetest farSeam (absent 160, declared 400, the fixture's own 160) | — (160, as always) |
++| `render.frontFirst` | v34.0 (R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-eleventh seam): WHAT STANDS NEAR IS DRAWN BEFORE WHAT STANDS BEHIND IT. The library draws solid things in the order their paints were made, the walls first, so a point of the picture is painted 1.4 to 2.3 times over; a phone's card pays for every one. `true`: whatever ends within 25 m of the lens is drawn the nearest first (by the furthest point of its own sphere, the things of one paint together), the rest after it in the old order (far off, two faces a hand apart share one depth and the last drawn is seen: their order is left alone); a number: that many metres. Seven rules were tried over twelve chapters: 1.51 paintings a point before it, 1.19 with it. The same picture to the point wherever no two solid faces share a plane: a chapter that declares it proves it on its own shots (tools/gpu/hsame.mjs; what is left to spare: tools/gpu/q/order.js). A drawing that holds a solid thing painted by its turn (no depth kept or tested) keeps the library's order whole (tools/gpu/q/plain.js names it). AND THE PEOPLE BEFORE EVERYTHING: a body with bones is drawn before the rest (`'people'` asks for that alone); a thing may say its own place, declared or not (`encFirst`; -3 asks for a picture of its own before the frame is begun). main.js `frontFor`, tools/patchthree.mjs; e5c5 declares it; fixturetest frontSeam | — (the library's own order) |
+ | event kind `pick` | v33.0 (the ninety-first seam; e5c5's night, Chad's tap R6 "Until Dawn horror drama"): THE CHOICE: two answers low in the middle (`options`), a ring of time between them emptying over `secs`; a tap or a click on one takes it, A ← 1 the left and D → 2 the right (Space, E and Enter take nothing); time takes the `quiet` one, drawn dashed from the start; the chosen card held `hold` s, then `{ pick, timed }`; in a film through `eventWait`; picture `pick`; #evPick. docs/V33.0-E5C5-SEAMS.md; fixturetest pickDemo, pickAbsent, pickTap, pickKey, pickTimesOut, pickGoneAfter, pickInFilm | — |
+ | the hold kind's `ring` | v33.0 (e5c5's DON'T MOVE): `ring: true` draws a ring round the resting finger (#evStill), tightening and reddening as it drifts toward the limit (`drift` px, `lookTol` under the lock), a dot where the finger is; the hold's rules decide it; absent, exactly as before; fixturetest stillAbsent, stillShown, stillHeld, stillFlinch, stillGoneAfter | — |
+ | the timed kind's `ring` | v33.0 (e5c5's quick moments): `ring: true` hides the timed kind's panel and button and stands a mark at `at` (a world point followed, or a share of the screen) with a ring closing on it over the window and the chapter's `word` under it (#evQuick, picture `quick`); the timed rules decide it and a press ANYWHERE counts (the mark says where the thing is, never where to tap); absent, exactly as before; fixturetest quickDemo, ringAbsent, ringShown, ringInTime, ringMissed, ringGoneAfter | — (the button) |
+--- a/docs/WORKFLOW.md
++++ b/docs/WORKFLOW.md
+@@ -110,12 +110,16 @@
+ | a film, every picture | `node tools/gpu/rec.mjs <out> <film> <from> <to>` (`CAP=shm`, the default: the browser writes each raw picture into memory, ffmpeg presses it: by the card on the small machine, by the processor where there are 24 cores or more) | 9 to 12 ms a picture: 4 to 5 times the old way; this working machine: 2,000 ms |
+ | any OLDER chapter's film as it is played, on a phone and a desktop, and what is seen in play | `source /root/env.sh; ENC_DIST=<build> SHEETS=<folder> bash tools/gpu/recall.sh <out> e4c2:exam e4c1` (a film, a chapter, or `all`; `PHONE=10 DESK=9` recorders; one alone: `node tools/gpu/recany.mjs <out> e4c2:exam`) | 9 to 12 ms a picture; the chapter's page is opened once a recorder and the chapter begun again before each film; 312 films (4 h 33 min) in 72 minutes beside other work. THE BEFORE of the twenty-four: machine 2, `/workspace/base/<chapter>/`, the build it is of `/workspace/base/_dist199` (docs/V35.0-BEFORE.md) |
+ | a question to the running game | `node tools/gpu/ask.mjs <file.js>` (examples in tools/gpu/q) | 0.5 s where it was 17 |
++| what a frame costs, before and after a change | `tools/farm/farm.py ask "frames" 'bash tools/farm/frames.sh time 4' --with x.diff` (GitHub's machines are quiet: the page's own milliseconds, `4` a mid phone's speed; `prof` by function; `CH=` any chapter); on the card `tools/gpu/hsgpu.mjs` (what it is asked for, pass by pass, and all it holds in memory), `tools/gpu/hsprof.mjs` | a quarter of an hour; never on a machine others are working on: only counts are true there |
++| is it the same picture | `tools/gpu/hsame.mjs` for each build, the SAME list of moments, the base twice, then `python3 tools/gpu/hsame.py <a> <b>`: every point, every bone. With `EVAL=tools/gpu/q/...` it asks instead: `overdraw` (how often each point is painted), `order` and `plain` (what to draw last; who keeps the old order), `crowd` (bodies outside the picture), `twice` (one picture held twice), `steps` (light that jumps on somebody), `orders` (one instant drawn in three orders: does the order change a point), `gputime`, `paint` | a minute for forty moments |
+ | the page itself, for any script of one's own | `import { openChapter } from './tools/gpu/open.mjs'` : a page that stands open is lent by `pool.mjs` (started by up.sh; the same build, screen and flags, else one is opened as before; `POOL=0`: always its own). **One's own cut of the chapter, `CHFILE=<file>`, is laid in the standing page, and `PRE=` runs in one too: neither needs a page of its own any more, so leave `POOL=0` out.** (`AGAIN=1`: a recorder gives its page back for the next recorder. Off until it is proven that nothing of the last film stays in the pictures) | 0.1 s where it was 12 to 25; another cut 4 to 16 s and a quarter of the processor |
+ | strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
+ 
+ **The browser** (his R221 to R223 and R227: "what kind of chromium or playwright or tools are you using ... Can it be even better?"). Google's own Chrome for Testing in the new headless mode, driven by Playwright, drawing on the card through ANGLE's VULKAN path. Its switches stand in ONE file, `tools/gpu/env.sh`, which every script and the queue read; change them there and nowhere else. Why these and no other, measured on 24 Dec 2026 (docs/research/V34.0-GPU-TOOLS.md): the lean browsers of GitHub (Lightpanda, Obscura, Moli) have no 3D at all, by their own word; the lean Chromes (headless shell, sparticuz) draw this game no faster; the card's OpenGL path leaves a whole wall or a face out of 1 or 2 pictures of every 100 without a word, Vulkan none in 1,060 (with the pictures painted on 2D canvases kept in the page's own memory, `--disable-accelerated-2d-canvas`: without that flag most pages opened with black walls). What made filming 4 to 5 times faster was how a picture LEAVES the browser (raw, through memory, packed by the card's own video encoder), and what is still slow is OPENING a page, not drawing it.
+ 
+ **A trap of kept builds** (H-BROWSER): with `ENC_DISTLINK=1` a kept build shares each file's bytes with `assets/`. A recipe that writes INTO an old .glb, .json or sound (`open(..., 'wb')`, `cat >`) changes that file in every kept build that has it, under its old name. Write a new file beside it, then `mv` it over; never write into the old one.
++
++**A model made again needs its lighter lists cut again** (H-SPEED). `assets/w55cuts.glb` holds lighter lists of other files' own triangles (the street's and the lobby's things, the two leads for the soft focus). A shape made again (a lead's body or face, a car; not its paint, its weights or its takes) no longer fits them and is drawn whole, with no word: 144,000 triangles more in every soft-focus frame from build 173 to 197. They are cut again by themselves whenever the chapter is assembled; by hand `node tools/cutlists.mjs e5c5` (no browser; only what has changed, 0.2 s when nothing has, one to four seconds a body; the same models always give the same bytes). `build.py` stops until it is done.
+ 
+ **Where time hides** (each was found by measuring, never by guessing): the build made 188,000 searches in python (49 s, now 1 s: one table read once); the deploy asked the live site 895 questions one after another (90 s, now 3) and laid the files one by one inside Netlify (290 s in all, now 75); the finale searched 31 bodies at every loading for a fault that is not there (8.8 s of work, now 0.26). When something is slow: time its parts first, then mend the largest.
+ 
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -738,6 +738,21 @@
+   return typeof f === 'function' && !!(fx && fx.render && fx.render.far == null) && f(fx) === 160 && f(null) === 160 && f({}) === 160
+       && f({ render: {} }) === 160 && f({ render: { far: 0 } }) === 160 && f({ render: { far: 400 } }) === 400 && E.camera.far === 160;
+ }).catch(() => false);
++/* v34.0 (24 Dec 2026, H-SPEED; R157) · WHAT STANDS NEAR IS DRAWN BEFORE WHAT STANDS BEHIND IT (the hundred-and-eleventh seam, `render: { frontFirst }`; tools/patchthree.mjs): absent 0, true 25 m, a number that many metres; the fixture declares none, and its renderer is
++   asked for none. Then the library's own list, with five things whose paints were made in this order: a room's shell, a wall far off, a table, a cup, and a body with bones. With the seam the body is first, then the cup, the table, the shell, and the wall, which reaches past
++   the limit, last; asked for the people alone, the body and then three's order; without it three's order; and with one thing among them painted by its turn (it keeps no depth) the whole drawing keeps three's order. The picture is the same each way, point for point */
++{ const front = await p.evaluate(() => {
++  const E = window.__enc, f = E.frontFor, fx = window.__CHAPTERS__.chtest, T = E.stage.three, R = E.renderer, was = R.encFront, own = [];
++  const said = f(fx) === 0 && f(null) === 0 && f({}) === 0 && f({ render: {} }) === 0 && f({ render: { frontFirst: false } }) === 0 && f({ render: { frontFirst: true } }) === 25 && f({ render: { frontFirst: 60 } }) === 60 && f({ render: { frontFirst: 'people' } }) === 1e-6 && was === 0;
++  const S = new T.Scene(), C = new T.PerspectiveCamera(60, 1, 0.1, 400), rt = new T.WebGLRenderTarget(64, 64), px = () => { const a = new Uint8Array(64 * 64 * 4); R.readRenderTargetPixels(rt, 0, 0, 64, 64, a); return a; };
++  const add = (name, w, x, y, z, m, K = T.Mesh) => { const g = new T.BoxGeometry(w, w, w), q = new K(g, new T.MeshBasicMaterial(m)); own.push(g, q.material); q.name = name; q.position.set(x, y, z); S.add(q); return q; };
++  add('shell', 12, 0, 0, -3, { color: 0x204060, side: T.BackSide }); add('far', 40, 0, 0, -80, { color: 0x806020 }); add('table', 1, 0.3, -0.4, -3, { color: 0x604020 }); add('cup', 0.3, 0.1, 0, -2, { color: 0xe0e0e0 });
++  { const b = add('body', 1.2, -0.6, 0, -4, { color: 0xa06050 }, T.SkinnedMesh), n = b.geometry.attributes.position.count, w = new Float32Array(n * 4), bone = new T.Bone(); for (let i = 0; i < n; i++) w[i * 4] = 1; b.geometry.setAttribute('skinIndex', new T.Uint16BufferAttribute(new Uint16Array(n * 4), 4)); b.geometry.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); b.add(bone); S.updateMatrixWorld(true); b.bind(new T.Skeleton([bone])); }
++  const wasT = R.getRenderTarget(), ask = (front) => { R.encFront = front; R.setRenderTarget(rt); R.render(S, C); const l = R.renderLists.get(S, 0).opaque.map(q => q.object.name).join(' '); return [l, px()]; }, same = (a, b) => a.every((v, i) => v === b[i]);
++  try { const N = ask(0), A = ask(1e-6), B = ask(25), odd = add('turn', 0.2, -0.5, 0.5, -2, { color: 0x30c030, depthWrite: false }), D = ask(25); S.remove(odd); const Z = ask(undefined);
++    const o = { said, nothing: N[0] === 'shell far table cup body', people: A[0] === 'body shell far table cup', near: B[0] === 'body cup table shell far', byTurn: D[0] === 'shell far table cup body turn', back: Z[0] === N[0], picture: same(A[1], B[1]) && same(A[1], Z[1]) && same(A[1], N[1]) && new Set(A[1]).size > 6 }; return Object.values(o).every(v => v === true) ? true : { o, l: [N[0], A[0], B[0], D[0], Z[0]] };
++  } finally { R.encFront = was; R.setRenderTarget(wasT); rt.dispose(); for (const q of own) q.dispose(); }
++}).catch(e => String(e && e.message || e)); K.frontSeam = front === true; if (!K.frontSeam) console.log('front seam:', JSON.stringify(front)); }
+ /* v33.0 (R109 of episode 5 chapter 5) · A STAGE'S COMING SHOTS, DRAWN UNDER THE CURTAIN (the hundred-and-seventh seam) — a stage with a `preroll()` has each step of its
+    iterator drawn once by the engine before the curtain lifts, and the iterator closed (its own finally puts the world back); a stage without one is not touched. The
+    fixture's stages two moments of its drum, a metre and two up: both were drawn, the second once more as `'all'` (everything staged, into one pixel), the drum is back where it
+--- a/masters/v33.0/assemble.py
++++ b/masters/v33.0/assemble.py
+@@ -484,6 +484,10 @@
+     open(tmp, 'w', encoding='utf-8').write(text)
+     os.replace(tmp, out)
+     print('wrote %s: %s' % (os.path.relpath(out, ROOT), say))
++    # (v34.0, 24 Dec 2026, H-SPEED: a body's file made again leaves its cut lists lying on another shape, and the build stops for it: they are cut again here, by themselves, only those whose shape has changed; half a second when none has. A folder without the models or the tools is told so and left alone)
++    if out == OUT and not os.environ.get('ENC_PARTS'):
++        r = subprocess.run(['node', 'tools/cutlists.mjs', KEY], capture_output=True, text=True, cwd=ROOT)
++        print((r.stdout.strip().split('\n')[-1] if r.returncode == 0 else 'the cut lists were not looked at: ' + ([l for l in (r.stderr or r.stdout).split('\n') if 'Error' in l] or ['?'])[0][:160]))
+ 
+ 
+ if __name__ == '__main__':
+--- a/masters/v33.0/parts/a_head.js
++++ b/masters/v33.0/parts/a_head.js
+@@ -210,7 +210,7 @@
+     ghost: null,
+     fireLight: null,
+     daylight: ROOM,
+-    render: { freePictures: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
++    render: { freePictures: true, frontFirst: true, grade: GRADES.ROOM, far: 1700 },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
+     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -1096,7 +1096,7 @@
+         const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
+         geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
+         world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
+-          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
++          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.userData = { ...s.userData, own: G.at[0].n }; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
+           CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
+         CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
+       return false; }
+@@ -1830,7 +1830,15 @@
+     }
+     /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
+     function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
+-    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
++    /* (24 Dec 2026, H-SPEED) A PICTURE INSIDE THE PICTURE IS MADE BEFORE THE FRAME IS BEGUN. A glass drew its picture when its own turn came, with half the room already on the page; the wet road, see-through, with nearly all of it. A phone's card draws in tiles: turned to another
++       picture half way it puts the whole half-made frame away, four samples a point, and fetches it back after. So a thing of no size, hung on the glass or the road and drawn before every solid thing (encFirst, tools/patchthree.mjs), asks for the picture; the glass keeps its own place in the order */
++    const ASK55 = { a: null, m: null };
++    function askFirst(host, fn) {
++      if (!ASK55.a) { ASK55.a = new THREE.BufferAttribute(new Float32Array(9), 3); ASK55.m = B({ color: 0x000000, fog: false }); } if (!host.geometry.boundingSphere) host.geometry.computeBoundingSphere();
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', ASK55.a); g.boundingSphere = host.geometry.boundingSphere; owned.push(g);      // (in the picture exactly when the glass is: a glass outside it draws nothing, and sets nothing for an eye of its own)
++      const q = new THREE.Mesh(g, ASK55.m); q.name = 'asks for the picture in it, before the frame'; q.frustumCulled = host.frustumCulled; q.castShadow = q.receiveShadow = false; q.encFirst = -3; q.onBeforeRender = (r, sc, cam) => { if (!MIR.busy) fn(r, sc, cam); }; host.add(q); return q;
++    }
++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(), asked: null, askedAt: -1, holds: null,
+                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
+     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+@@ -2046,10 +2054,12 @@
+         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
+         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
+-        glass.visible = true; MIR.busy = false; MIR.n++;
++        glass.visible = true; MIR.busy = false; MIR.n++; MIR.holds = glass;
+         if (glass.material !== mat) glass.material = mat;
+       };
+-      glass.onBeforeRender = draw;
++      /* (H-SPEED: ONE PICTURE SERVES EVERY GLASS (MIR.rt), each made as its glass's turn came. Asked for before the frame, two glasses in one lens (a desktop's, at 21 s of the mirror's film) would both show the last one asked for. So one glass a drawing asks ahead; and a glass at its own turn makes its picture there and then, as it always did, unless the one in it is its own, made for this very drawing) */
++      askFirst(glass, (r, sc, cam) => { if (MIR.asked !== null && MIR.askedAt === r.info.render.frame) return; const n = MIR.n; draw(r, sc, cam); if (MIR.n !== n) { MIR.asked = glass; MIR.askedAt = r.info.render.frame; } });
++      glass.onBeforeRender = (r, sc, cam) => { if (MIR.busy) return; const mine = MIR.asked === glass && MIR.askedAt === r.info.render.frame && MIR.holds === glass; if (!mine) draw(r, sc, cam); else MIR.asked = null; };
+       /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
+          the black lifts (v14.15), as the last chapter warmed its phone's picture */
+       const wc = new THREE.PerspectiveCamera(72, 1, 0.08, 160), wv = new THREE.Vector3(), wn = new THREE.Vector3(), wr = new THREE.Matrix4();
+@@ -3771,8 +3781,8 @@
+         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+         const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
+         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+-      m.onBeforeRender = draw; }
++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } return true; };
++      m.onBeforeRender = () => {}; askFirst(m, (r, sc, cam) => { if (draw(r, sc, cam)) { cityPx(r, r.getRenderTarget()); worldTick(cam, r); } }); }      // (all that the street under the road set for its own eye, put back by the same tick that set it for the picture's)
+     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
+     function wetTick(E) {
+       const im = WET.mesh; if (!im) return;
+@@ -4221,7 +4231,8 @@
+         + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+     /* (R76, 22 Dec 2026) his backpack (the one he puts on his rack upstairs) stood on the seat between them: two friends travelling, each at their own window */
+     if (have(WK.bag)) place('cabBag', WK.bag, 0.02, 0.53, 0.90, 0.12, { parent: cabG, h: 0.56, done: (m) => { CAB.bag = m; if (CAB.onBag) CAB.onBag(m); } });
+-    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
++    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { m.traverse(o => { if (o.isMesh) o.encFirst = -1; });      // (v34.0, H-SPEED: drawn after the people in it and before the street: tools/patchthree.mjs, who stands in front is drawn first)
++      const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
+         m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
+         m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
+           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
+@@ -4347,6 +4358,11 @@
+     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
+     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
+     for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
++    /* (v34.0, 24 Dec 2026, H-SPEED) WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine goes over the whole world, 2,300 things and as many bones, to see which has moved: the floor and the street nobody is in, and whoever is not in the scene, half of them. In a
++       film and in play a hidden place or person is passed over, and gone through as it is shown (its own numbers say what has changed since, so nothing is ever left where it stood); under the curtain, where everything is drawn once, nothing is passed over. Whoever asks where a hidden
++       thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
++    const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
++    for (const g of [g9, g12, gL, gLin]) rests(g);
+     function worldTick(cam, r) {
+       cityTick();
+       cam.getWorldPosition(_camW); pplShow(cam);
+@@ -4354,7 +4370,8 @@
+       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
+          the lens stands in is never rightly hidden: when it is, every place is put right again) */
+       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
+-      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
++      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; own.updateMatrixWorld(); }      // (v34.0: the engine went over the world before this: what it passed over is gone through as it is shown)
++      for (const P of people) if (P.group) rests(P.group);
+       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
+       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+         if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
+@@ -4368,7 +4385,7 @@
+       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+          there or gone by the order two things happened to be drawn in) */
+-      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
+       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
+       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
+--- a/masters/v33.0/props/cuts.json
++++ b/masters/v33.0/props/cuts.json
+@@ -7,11 +7,10 @@
+  {"key": "w55sofa", "file": "assets/w55sofa.glb", "shares": [0.25, 0.08], "gloss": 2},
+  {"key": "w55chair", "file": "assets/w55chair.glb", "shares": [0.25, 0.06], "gloss": 2},
+  {"key": "w55taxi", "file": "assets/w55taxi.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 6},
+- {"key": "w52chair", "file": "assets/w52chair.glb", "shares": [0.25, 0.08], "min": 1000, "gloss": 2},
+- {"key": "w52napkin", "file": "assets/w52napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+- {"key": "e4phone", "file": "assets/e4phone.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+- {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.75, "min": 10000},
+- {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.65, "min": 10000},
++ {"key": "w55napkin", "file": "assets/w55napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
++ {"key": "w55handset", "file": "assets/w55handset.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
++ {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.75, "min": 10000},
++ {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.65, "min": 10000},
+  {"key": "w55wires", "file": "assets/w55wires.glb", "shares": [0.5, 0.22], "only": ["w55wires_near"], "min": 3000, "gloss": 2},
+  {"key": "w55mstand", "file": "assets/w55mstand.glb", "shares": [0.5, 0.22], "only": ["w55mstand_near"], "min": 3000, "gloss": 2},
+  {"key": "w55tuk", "file": "assets/w55tuk.glb", "shares": [0.5, 0.22], "only": ["w55tuk_near"], "min": 3000, "gloss": 4},
+--- a/src/faces/head.mjs
++++ b/src/faces/head.mjs
+@@ -49,12 +49,17 @@
+   const amt = (k) => k in H.D ? [H.D[k], H.D[k]] : [H.D[k + 'Left'], H.D[k + 'Right']];
+   for (const k in T) { const a = A[T[k]], id = [], d = []; if (k[0] === '+') { for (let i = 0; i < n; i++) { const z = a.getZ(i); if (z < -1e-6) { id.push(i); d.push(z); } } const [x, y] = k.slice(1).split('+').map(amt); if (id.length) pr.push({ x, y, id: Uint16Array.from(id), d: Float32Array.from(d) }); continue; }
+     if (!(k in H.D)) throw new Error('the mouth moves by ' + k + ', the face does not'); for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (x * x + y * y + z * z > 1e-12) { id.push(i); d.push(x, y, z); } } if (id.length) mv.push({ k: H.D[k], id: Uint16Array.from(id), d: Float32Array.from(d) }); }
+-  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined; return { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN) };
++  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined;
++  /* (24 Dec 2026, H-SPEED: 80,000 sums a frame for two people, half of them for a mouth nobody saw.) WORKED OUT WHEN ITS POINTS ARE ASKED FOR, and three asks only for what stands in the picture it is drawing, a mirror's or the screen's; so does whoever reads them otherwise (the motion check) */
++  const Z = { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN), raw: at.array, due: false }; Object.defineProperty(at, 'array', { get: () => { if (Z.due) hdMouthLay(Z); return Z.raw; }, set: (a) => { Z.raw = a; } }); return Z;
+ }
+ export function hdMouthSet(Z, H) {
+-  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; const a = Z.at.array, dz = Z.dz; a.set(Z.P0); dz.fill(0);
++  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; Z.due = true; Z.at.needsUpdate = true;
++}
++function hdMouthLay(Z) {
++  Z.due = false; const w = Z.last, a = Z.raw, dz = Z.dz; a.set(Z.P0); dz.fill(0);
+   for (const m of Z.mv) { const k = w[m.k]; if (!k) continue; const id = m.id, d = m.d; for (let j = 0; j < id.length; j++) { const i = id[j] * 3, q = j * 3; a[i] += d[q] * k; a[i + 1] += d[q + 1] * k; a[i + 2] += d[q + 2] * k; } }
+   for (const c of Z.pr) { const k = Math.min(1, 0.25 * (w[c.x[0]] + w[c.x[1]]) * (w[c.y[0]] + w[c.y[1]])); if (k < 1e-3) continue; const id = c.id, d = c.d; for (let j = 0; j < id.length; j++) { const z = d[j] * k; if (z < dz[id[j]]) dz[id[j]] = z; } }
+-  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i]; Z.at.needsUpdate = true;
++  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i];
+ }
+ export function hdLash(H, mesh) { const D = mesh.morphTargetDictionary, W = mesh.morphTargetInfluences, w = H.w; for (const k in D) W[D[k]] = k === 'blinkHalf' ? 4 * w[H.J.blink] * (1 - w[H.J.blink]) : w[H.D[k]] || 0; }
+--- a/src/faces/mix.mjs
++++ b/src/faces/mix.mjs
+@@ -150,7 +150,9 @@
+ const lay = (out) => { for (let i = 0; i < M; i++) out[i] = out[i] * (1 - C[i]) + V[i]; }, clear = () => { V.fill(0); C.fill(0); };
+ /* (R186, 24 Dec 2026: the stiffness at the start of every line of hers was this: a voice claims the mouth, and her own resting mouth was claimed with it, so her corners jumped 2 mm in a sixth of a second as she began and back as she ended. A resting face is not a feeling: a voice moves the lips FROM it) */
+ const RS = new Float64Array(M), layFrom = (out) => { for (let i = 0; i < M; i++) out[i] = RS[i] * C[i] + out[i] * (1 - C[i]) + V[i]; };
+-const spread = (take) => { for (let a = 0; a < NA; a++) for (const [i, k, s] of AU[AUS[a]]) { const x = s === 2 ? 0.5 * (X[0][a] + X[1][a]) : X[s][a], w = s === 2 ? 0.5 * (T[0][a] + T[1][a]) : T[s][a]; V[i] += x * k; if (take) C[i] = Math.max(C[i], take * w * Math.min(1, k * 2)); } };
++/* (24 Dec 2026, H-SPEED: this is asked twenty-eight times a frame for two faces, and taking each row apart by name made 170 KB of rubbish a frame for the collector.) The rows laid out flat once, in their own order: the same sums in the same order, to the bit */
++const RW = AUS.flatMap((n, a) => AU[n].map(([i, k, s]) => [a, i, k, s])), RA = Uint8Array.from(RW, r => r[0]), RI = Uint8Array.from(RW, r => r[1]), RK = Float64Array.from(RW, r => r[2]), RT = Uint8Array.from(RW, r => r[3]);
++const spread = (take) => { const X0 = X[0], X1 = X[1], T0 = T[0], T1 = T[1]; for (let j = 0; j < RA.length; j++) { const a = RA[j], i = RI[j], k = RK[j], s = RT[j]; V[i] += (s === 2 ? 0.5 * (X0[a] + X1[a]) : s === 1 ? X1[a] : X0[a]) * k; if (take) C[i] = Math.max(C[i], take * (s === 2 ? 0.5 * (T0[a] + T1[a]) : s === 1 ? T1[a] : T0[a]) * Math.min(1, k * 2)); } };
+ const zero = () => { for (const s of [0, 1]) { X[s].fill(0); T[s].fill(0); } };
+ const BELL = [[-1, 0.055], [-0.62, 0.14], [-0.30, 0.205], [0, 0.20], [0.30, 0.205], [0.62, 0.14], [1, 0.055]], EO = new Float64Array(M), EA = new Float64Array(M);      // (a bell in seven moments; its weights add to one)
+ const EVEN = NAMES.map((n, i) => /^(mouth|jaw).*Left$/.test(n) && I[n.slice(0, -4) + 'Right'] !== undefined && n !== 'mouthLeft' && n !== 'jawLeft' ? [i, I[n.slice(0, -4) + 'Right']] : null).filter(Boolean), ASIDE = ['mouthLeft', 'mouthRight', 'jawLeft', 'jawRight'].map(n => I[n]).filter(i => i !== undefined), SMILES = ['mouthSmileLeft', 'mouthSmileRight', 'mouthDimpleLeft', 'mouthDimpleRight', 'cheekSquintLeft', 'cheekSquintRight'].map(n => I[n]);
+@@ -162,7 +164,7 @@
+ const bare = (q, t) => { let v = 0; for (const m of q.mood) { if (t < m.t) break; v += ((BARE.has(m.name) ? 1 : 0) - v) * step((t - m.t) / (m.secs || 2)); } return v; };
+ /* EVERYTHING FELT AT A MOMENT, over a person's own rest: the mood, the listening, the events of a line, the real brows under it. Nothing of the voice, the lids' blink or the eyes */
+ function felt(P, q, t, env, live, SHOWS, hush, out) {
+-  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
++  const { heard, gap, asleep = 0, taken = 0, gain = 1, life = null } = env || {}; out.fill(0); for (let j = 0; j < P.rest.length; j++) out[P.rest[j][0]] = P.rest[j][1];
+   /* THE SCENE'S MOOD: a slow ground, one passing into the next, breathing a third of itself; and the little that never stops in a living face */
+   clear(); zero(); let from = 0; for (let j = q.mood.length - 1; j >= 0; j--) if (t - q.mood[j].t >= (q.mood[j].secs || 2)) { from = j; break; }
+   for (let j = from; j < q.mood.length; j++) { const m = q.mood[j]; if (t < m.t) break; const w = step((t - m.t) / (m.secs || 2)); for (const s of [0, 1]) { for (let a = 0; a < NA; a++) X[s][a] *= 1 - w; for (let n = 0; n < m.p.length; n++) { const [a, v] = m.p[n]; X[s][a] += v * (m.k ?? 1) * SHOWS * w * (1 - 0.5 * (1 - 0.8 * hush) * wave((live - P.late[s]) / (m.w + 0.9 * n) + 0.37 * n + chance(n, P.seed))); } } }
+@@ -183,9 +185,9 @@
+   for (const l of q.say) { const B = l.track && l.track.bed; if (!B || (l.score && l.score.blank)) continue; const u = heard ? heard(l, t - l.t) : t - l.t; if (u < -0.2 || u > B.secs + 0.2) continue;
+     for (const s of [0, 1]) { BV.fill(0); read(B, u - P.late[s], BV); for (let j = 0; j < BV.length; j++) { const i = BEDI[j][s]; out[i] = 1 - (1 - Math.min(1, out[i])) * (1 - Math.min(0.9, BV[j] * BEDK * P.bed * SHOWS * (1 - 0.8 * hush))); } } }
+   /* a smile is as much as is theirs to show, and a mouth is even: both corners do the same thing, and nothing slides to one side */
+-  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); for (const k of ASIDE) out[k] = 0;
++  if (P.smile !== 1) for (const k of SMILES) out[k] *= P.smile; for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } for (const k of ASIDE) out[k] = 0;
+   /* HELD (`hold`): everything felt so far, over their own resting face, drawn in under this person's own limit, muscle by muscle: unbroken, and nearly itself where it is small */
+-  if (P.hold > 0) { S0.fill(0); for (const [i, v] of P.rest) S0[i] = v; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
++  if (P.hold > 0) { S0.fill(0); for (let j = 0; j < P.rest.length; j++) S0[P.rest[j][0]] = P.rest[j][1]; for (let i = 0; i < M; i++) { const d = out[i] - S0[i]; if (d > 0) out[i] = S0[i] + P.hold * (1 - Math.exp(-d / P.hold)); } }
+   /* A MOUTH TURNED DOWN IS AS MUCH AS IS THEIRS TO SHOW (`frown`, 24 Dec 2026: her corners stand turned down at rest already, the cure for a smile her model was made with; a worried mood's own on top of that was a pout for as long as she listened). Laid last, over the hold, so
+      that it is the whole of it: never more than this share of what the hold lets through. Tears and a fright keep theirs */
+   if (P.frown !== 1) { const f = P.frown + (1 - P.frown) * bare(q, t); if (f < 1) for (const i of FROWNS) { const d = out[i] - RS[i]; if (d > 0) out[i] = RS[i] + d * f; } }
+@@ -206,7 +208,7 @@
+   for (const k of q.keep) { if (t < k.t || t > k.to + k.b) continue; const w = window1(t, k.t, k.to, k.a, k.b); clear(); for (const [i, v] of k.v) { V[i] = v * w; C[i] = w; } lay(out); }
+   if (over && over.w > 0) { clear(); for (const [i, v] of over.v) { V[i] = v * over.w; C[i] = over.w; } lay(out); }
+   /* THEY SETTLE: uneven as this person is, two against each other giving way, nothing over the top; and the lips meet where the voice shuts them, by this head's own measure */
+-  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (const [a, b] of EVEN) out[a] = out[b] = 0.5 * (out[a] + out[b]); S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
++  for (let i = 0; i < M; i++) { const n = NAMES[i]; if (n.endsWith('Left')) out[i] *= P.skew[0]; else if (n.endsWith('Right')) out[i] *= P.skew[1]; } for (let j = 0; j < EVEN.length; j++) { const a = EVEN[j][0], b = EVEN[j][1]; out[a] = out[b] = 0.5 * (out[a] + out[b]); } S0.set(out); for (const [a, b, k] of AGAINST) { out[a] *= 1 - k * Math.min(1, S0[b]) * 0.5; out[b] *= 1 - k * Math.min(1, S0[a]) * 0.5; }
+   out[I.browInnerUp] = Math.max(out[I.browInnerUp], 0.5 * (out[I.browInnerUpLeft] + out[I.browInnerUpRight])); for (let i = 0; i < M; i++) out[i] = soft(out[i]);
+   /* (`mouthClose` is the share of an open jaw's gap the lips take back: a voice's own face says it for its own jaw, so 0.9 of it on a jaw this head has hardly opened drove the two lips 24 mm through one another. It is what gives way: more of it where the lips stand open and should be shut, less where they are pressed past what the voice has them) */
+   /* A MOUTH OPENS WITH ITS JAW. The voice's own model (it speaks for another face) will part the lips eleven millimetres with the jaw all but shut: on a head with real teeth that is both rows bared, a grimace. In one open moment
+--- a/src/faces/surface.mjs
++++ b/src/faces/surface.mjs
+@@ -28,8 +28,9 @@
+   const g = mesh.geometry, p = g.attributes.position, n = p.count, A = g.morphAttributes.position, D = mesh.morphTargetDictionary || {}, la = A && A['lookX' in D ? D.lookX : 8], out = new Uint8Array(n * 4), mx = new Float32Array(n), my = new Float32Array(n), k = S.k, P3 = flat(p, n, 3, Float64Array), lx = la ? flat(la, n, 1, Float64Array) : null; let top = 0;
+   for (let i = 0; i < n; i++) { const x = P3[i * 3], y = P3[i * 3 + 1]; mx[i] = S.x0 + (S.at[0] * x + S.at[1] * y + S.at[2]) * S.mm[0]; my[i] = S.y1 - (S.at[3] * x + S.at[4] * y + S.at[5]) * S.mm[1]; if (lx) { const v = lx[i] < 0 ? -lx[i] : lx[i]; if (v > top) top = v; } }
+   /* the piece's own border (the edges only one triangle has, two points at one place being one), its holes left out: whatever colours the whole skin is gone over the last 16 mm before it, as the head beyond is another piece */
+-  const key = new Map(), id = new Int32Array(n), ix = g.index; for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
+-  const E = new Float64Array(ix.count); for (let t = 0; t < ix.count; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
++  /* (24 Dec 2026, H-SPEED: of the triangles only the MODEL'S OWN: lighter lists of it may lie behind them in the same index (b_world.js CUT55), and counted too, each of their edges had another like it and half the border was lost: the skin over the neck changed by a few levels the day the lists fitted the face again) */
++  const key = new Map(), id = new Int32Array(n), ix = g.index, IN = Math.min(ix.count, (g.userData && g.userData.own) || ix.count); for (let i = 0; i < n; i++) { const q = Math.round((P3[i * 3] + 1) * 32767) + Math.round((P3[i * 3 + 1] + 1) * 32767) * 65536 + Math.round((P3[i * 3 + 2] + 1) * 32767) * 4294967296; let j = key.get(q); if (j === undefined) key.set(q, j = i); id[i] = j; }
++  const E = new Float64Array(IN); for (let t = 0; t < IN; t += 3) { const v0 = id[ix.getX(t)], v1 = id[ix.getX(t + 1)], v2 = id[ix.getX(t + 2)]; E[t] = v0 < v1 ? v0 * n + v1 : v1 * n + v0; E[t + 1] = v1 < v2 ? v1 * n + v2 : v2 * n + v1; E[t + 2] = v2 < v0 ? v2 * n + v0 : v0 * n + v2; } E.sort();      // (one after another by their own number: an edge with no other like it beside it is one triangle's alone)
+   const mm = S.mm[0] * Math.hypot(S.at[0], S.at[1]), C = 16 * k, grid = new Map(), cell = (a, b, c) => ((a + 32768) * 65536 + (b + 32768)) * 65536 + (c + 32768), seen = new Uint8Array(n);
+   const edge = (i) => { if (seen[i] || (Math.abs(mx[i]) < 38 * k && my[i] < 8 * k && my[i] > S.y[2] - 30 * k)) return; seen[i] = 1; const z = P3[i * 3 + 2] * mm, w = cell(Math.floor(mx[i] / C), Math.floor(my[i] / C), Math.floor(z / C)); let G = grid.get(w); if (!G) grid.set(w, G = []); G.push(mx[i], my[i], z); };
+   for (let e = 0; e < E.length; e++) { const q = E[e]; if ((e && E[e - 1] === q) || (e + 1 < E.length && E[e + 1] === q)) continue; edge(Math.floor(q / n)); edge(q % n); }
+--- a/src/main.js
++++ b/src/main.js
+@@ -854,7 +854,14 @@
+    change of chapter (applyRender). `farFor` is a pure function the fixture proves both ways */
+ const CAM_FAR = 160;
+ function farFor(ch) { const f = ch && ch.render && ch.render.far; return f > 0 ? f : CAM_FAR; }
++/* v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT STANDS NEAR IS DRAWN BEFORE WHAT STANDS BEHIND IT (the hundred-and-eleventh seam, `render: { frontFirst }`). The library draws a chapter's solid things in the order their
++   paints were made: the walls first, and every table, tree and stall over them, so each point of the picture is painted 1.4 to 2.3 times over. A chapter that declares `frontFirst: true` has whatever ends within 25 m of the lens drawn the nearest first (a number: that many metres), and
++   the rest after it in the old order (at a distance two faces a hand apart share one depth, and the one drawn last is the one seen: their order is left alone). And the people before everything (tools/patchthree.mjs, where both are done); `'people'` asks for that alone. The same picture to the point
++   wherever no two solid faces share a plane; a chapter that declares it proves it on its own shots (tools/gpu/hsame.mjs). Absent, 0: three's own order. `frontFor` is a pure function the fixture proves */
++const FRONT_FIRST = 25;
++function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; return f === true ? FRONT_FIRST : f === 'people' ? 1e-6 : f > 0 ? f : 0; }
+ function applyRender() {
++  renderer.encFront = frontFor(CH);
+   const r = pixelRatioFor(CH);
+   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
+   const far = farFor(CH);
+@@ -868,6 +875,7 @@
+ renderer.setSize(innerWidth, innerHeight);
+ renderer.shadowMap.enabled = true;
+ renderer.shadowMap.type = THREE.PCFShadowMap;
++renderer.encFront = frontFor(CH);      // (v34.0: what stands near drawn before what stands behind it, for a chapter that declares it: applyRender)
+ /* Nothing that casts a shadow in this scene ever moves. The block, the
+    pillars, the trees, the lamps, the burner and the heap are all fixed; the
+    ghost throws none by design and neither do you. So the two shadow maps
+@@ -26442,7 +26450,7 @@
+                  get renderer() { return renderer; }, get scene() { return scene; },
+                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
+                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
+-                 farFor,
++                 farFor, frontFor,
+                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
+                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
+--- a/tools/assemble.py
++++ b/tools/assemble.py
+@@ -559,6 +559,10 @@
+     os.replace(tmp, out)
+     if own_file: wrote(C['out'], text.encode('utf-8'))
+     print('wrote %s: %s' % (rel(out) if out.startswith(ROOT + os.sep) else out, say))      # (written beside and laid over: a kept copy of the project may share the old one's bytes)
++    # (v34.0, 24 Dec 2026, H-SPEED: a chapter with lighter lists of its own things, props/cuts.json: the lists of a thing made again are cut again here, by themselves; a fifth of a second when nothing has changed. A folder without the models or the tools is told so and left alone)
++    if folder is None and out == os.path.join(ROOT, C['out']) and os.path.isfile(os.path.join(os.path.dirname(configs().get(C['key'], '/')), 'props/cuts.json')):
++        r = subprocess.run(['node', 'tools/cutlists.mjs', C['key']], capture_output=True, text=True, cwd=ROOT)
++        print(r.stdout.strip().split('\n')[-1] if r.returncode == 0 else 'the cut lists were not looked at: ' + ([l for l in (r.stderr or r.stdout).split('\n') if 'Error' in l] or ['?'])[0][:160])
+ 
+ 
+ def main():
+--- a/tools/cutlists.mjs
++++ b/tools/cutlists.mjs
+@@ -4,18 +4,29 @@
+    are, and one small file holds every list), and carries how far it strays from the whole model: its shape and its picture together (a picture slid over the surface counts as metres slid).
+    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
+    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
+-   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
+-     node tools/cutlists.mjs e5c5                       a chapter's own: its spec is <its masters folder>/props/cuts.json, its file assets/w<its number>cuts.glb
+-     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
++   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again: which nobody saw for five builds (24 Dec 2026: the two leads' heads made again in 173 to 175, 144,000
++   triangles more in every soft-focus frame). So the file keeps the print of every shape it was cut from (its index's and its points' own stored bytes: a skin's weights, its paint or a take may change and the lists still lie on it), and build.py STOPS while one of them is another shape now.
++     node tools/cutlists.mjs e5c5                       a chapter's own: its spec is <its masters folder>/props/cuts.json, its file assets/w<its number>cuts.glb. No browser; a fifth of a second when nothing has changed, one to four seconds a body that has; masters/v33.0/assemble.py runs it by itself every time it writes the finale
++   ONLY WHAT HAS CHANGED IS CUT AGAIN: a model keeps its lists, byte for byte, while its line in the spec and every shape in its file are the ones they were cut by (the bodies' files are made again several times a day, mostly for their paint or their takes); `--all` cuts every one. The same models always give the same bytes, kept or cut.
++     node tools/cutlists.mjs <spec.json> <out.glb> [--all]      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is>, "of": { "face": [0.25, 0.1] } (a mesh by name with shares of its own) }]
+    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
+    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
+-import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
++import fs from 'node:fs'; import crypto from 'node:crypto'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+ import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
++/* a mesh's own shape as its file keeps it (build.py `_shape` reads it the same way) */
++const shapeOf = (file) => { const b = fs.readFileSync(file), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), at = (i) => { const v = j.bufferViews[j.accessors[i].bufferView], m = v.extensions?.EXT_meshopt_compression || v, o = 28 + n + (m.byteOffset || 0); return b.subarray(o, o + m.byteLength); };
++  const of = (name) => { const q = j.meshes[j.nodes.find(x => x.mesh !== undefined && (x.name || '') === name).mesh].primitives[0]; return crypto.createHash('sha1').update(at(q.indices)).update(at(q.attributes.POSITION)).digest('hex').slice(0, 16); };
++  const all = crypto.createHash('sha1'); for (const x of j.nodes) if (x.mesh !== undefined) for (const q of j.meshes[x.mesh].primitives) { all.update((x.name || '') + JSON.stringify(x.scale || 0)); if (q.indices !== undefined) all.update(at(q.indices)); all.update(at(q.attributes.POSITION)); if (q.attributes.NORMAL !== undefined) all.update(at(q.attributes.NORMAL)); if (q.attributes.TEXCOORD_0 !== undefined) all.update(at(q.attributes.TEXCOORD_0)); }
++  return { of, all: all.digest('hex').slice(0, 16) }; };
+ await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+-const { home, isKey, tag } = await import('./chapters.mjs'), A = process.argv.slice(2), [SPEC, OUT] = isKey(A[0]) ? [home(A[0]).dir + '/props/cuts.json', A[1] || 'assets/w' + tag(A[0]) + 'cuts.glb'] : A; if (!SPEC || !OUT || !fs.existsSync(SPEC)) { console.log('no such spec: ' + SPEC); process.exit(2); }
+-const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
+-for (const S of spec) { const d = await io.read(S.file), rep = [];
++const { home, isKey, tag } = await import('./chapters.mjs'), ARG = process.argv.slice(2), A0 = ARG.filter(a => a[0] !== '-'), [SPEC, OUT] = isKey(A0[0]) ? [home(A0[0]).dir + '/props/cuts.json', A0[1] || 'assets/w' + tag(A0[0]) + 'cuts.glb'] : A0; if (!SPEC || !OUT || !fs.existsSync(SPEC)) { console.log('no such spec: ' + SPEC); process.exit(2); }
++const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'), made = {}, by = {}; let total = 0, cut = 0;
++/* (the lists as they lie there, by the line of the spec they were cut for) */
++const was = !ARG.includes('--all') && fs.existsSync(OUT) ? (await io.read(OUT)).getRoot().listScenes()[0] : null, wasOf = (was && was.getExtras()) || {}, kept = {}; if (was) for (const n of was.listChildren()) { const x = n.getExtras(); (kept[x.k + ' ' + x.d] = kept[x.k + ' ' + x.d] || []).push(n); }
++for (const S of spec) { const print = shapeOf(S.file), shape = print.of, id = S.key + ' ' + (S.shape ? 1 : 0), how = crypto.createHash('sha1').update(JSON.stringify(S) + print.all).digest('hex').slice(0, 16); made[S.file] = {}; by[id] = how;
++  if (wasOf.by && wasOf.by[id] === how && kept[id]) { made[S.file] = wasOf.made[S.file]; for (const n of kept[id]) { const a = n.getMesh().listPrimitives()[0].getIndices().getArray(); total += a.length / 3; scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(a.slice()).setBuffer(buf)))).setExtras(n.getExtras())); } continue; }
++  cut++; const d = await io.read(S.file), rep = [];
+   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
+   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }
+     const p = prims[0], ia = p.getIndices(), pos = p.getAttribute('POSITION'); if (!ia || p.getMode() !== 4) continue; const I = new Uint32Array(ia.getArray()), T0 = I.length / 3; if (T0 < (S.min || 2000)) continue; if (S.only && !S.only.includes(node.getName())) continue;
+@@ -26,11 +37,12 @@
+     /* (a list for the depth alone, `shape`: only the shape counts, no picture and no light on it) */
+     const span = MS.getScale(P, 3), mpu = a2 > 1e-9 ? Math.sqrt(a3 / a2) : 0, WU = S.shape ? 0 : mpu / span, WN = S.shape ? 0 : 0.02; for (let i = 0; i < N; i++) { A[5 * i] = U[2 * i]; A[5 * i + 1] = U[2 * i + 1]; if (nor) { nor.getElement(i, n3); A.set(n3, 5 * i + 2); } }
+     const toM = S.tall ? S.tall / tallIn : 0; let prev = T0; const line = [];
+-    for (const sh of S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
++    for (const sh of (S.of && S.of[node.getName()]) || S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
+       { const [remap] = MeshoptEncoder.reorderMesh(idx, true, true), back = new Map(); for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) back.set(remap[i], i); for (let i = 0; i < idx.length; i++) idx[i] = back.get(idx[i]); }
+       const e = err * span, q = D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx)).setBuffer(buf));
+       scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0, g: S.gloss || 1 }, toM ? { w: +toM.toPrecision(5) } : {})));
+       line.push(`${n} strays ${toM ? (e * toM * 1000).toFixed(2) + ' mm' : (e * Math.max(...node.getWorldScale()) * 1000).toFixed(1) + ' mm'}`); }
+-    rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
++    if (line.length) made[S.file][node.getName()] = shape(node.getName()); rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
+   console.log(S.key + (S.shape ? ' (depth)' : '') + ' · ' + rep.join(' · ')); }
+-D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
++if (!cut && was && Object.keys(kept).length === spec.length) console.log(`${OUT}: every list still lies on its model (${spec.length} models, nothing cut)`);
++else { scene.setExtras({ made, by }); D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT + '.tmp', await io.writeBinary(D)); fs.renameSync(OUT + '.tmp', OUT); console.log(`${OUT}: ${cut} of ${spec.length} models cut again, ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`); }
+--- a/tools/patchthree.mjs
++++ b/tools/patchthree.mjs
+@@ -21,6 +21,14 @@
+      three worked all hundred and fifty of its parameters out again, wrote them into one long text (our own keys carry whole functions' text) and looked the program up by it: 308 times a frame before a mirror, 2 ms of its 9.4 on a strong machine.
+      Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
+      the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
++
++   WHO STANDS IN FRONT IS DRAWN FIRST. three draws the solid things in the order their materials were made: the room before the person in it, for a person lands last. So every point a person covers was first painted as wall, glass and street, and then painted
++     over: in the finale's close shots 1.5 to 3.4 times over for each point seen, 1.2 where the people are drawn first (counted, tools/gpu/q/overdraw.js). Now, where the engine asks for it (`renderer.encFront`; main.js, `render: { frontFirst }`, a chapter's own word: one that says nothing keeps three's order whole, for where a skin and a thing meet to the last bit the last drawn is seen: 14 of 286 moments of thirteen older chapters had 1 to 6 such points of 1.3 million), a body with bones is drawn before the rest; and a thing may say its own place: `encFirst` on it, lower is
++     sooner (a body is -2, everything else 0; -3 for a glass that draws a picture of its own, so that picture is made before the frame is begun and not in the middle of it, which a phone's card pays for with the whole frame stored and fetched again). The picture is
++     the same to the point: solid things hide one another by their depth, never by their turn. Where that does not hold (a solid thing in the same list that takes no depth, keeps none, or adds itself to what is there), that whole drawing keeps three's own order.
++     A phone or a card that leaves out what stands behind (all but Apple's do it only for what is drawn after) is spared the rest.
++     AND THE NEAR BEFORE THE FAR (`renderer.encFront` is how far, in metres): the things that end nearer than that are drawn by how deep they reach, the furthest point of their own sphere from the lens, those of one paint together:
++     a cup before its table, the table before the floor and the wall it stands by; whatever reaches further keeps three's order after them. Of seven rules tried over twelve chapters this was the cheapest everywhere (1.47 paintings for each point seen, people first; 1.14 so)
+ 
+    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
+    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
+@@ -232,6 +240,65 @@
+   { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
+     orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
+     ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'one number for every list begun',
++    orig: 'function WebGLRenderList() {\n',
++    ours: '/* encounters v34.0 (tools/patchthree.mjs): one number for every list begun, whichever scene\'s it is */\nlet _encTurn = 0;\n\nfunction WebGLRenderList() {\n' },
++  { what: 'who stands in front is drawn first: the list begun',
++    orig: '\tfunction init() {\n\n\t\trenderItemsIndex = 0;\n\n\t\topaque.length = 0;\n',
++    ours: '\tfunction init( front ) {\n\n\t\trenderItemsIndex = 0;\n\t\tranked = plain = false; limit = front > 0 ? front : 0; turn = ++ _encTurn;      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\topaque.length = 0;\n' },
++  { what: 'and how far the near reaches, if the engine asks for that order too',
++    orig: '\t\t\tcurrentRenderList.init();\n',
++    ours: '\t\t\tcurrentRenderList.init( _this.encFront );      // encounters v34.0 (tools/patchthree.mjs)\n' },
++  { what: 'its place in the list',
++    orig: '\tconst opaque = [];\n\tconst transmissive = [];\n\tconst transparent = [];\n',
++    ours: `\tconst opaque = [];
++\tconst transmissive = [];
++\tconst transparent = [];
++
++\t/* encounters v34.0 (tools/patchthree.mjs): WHO STANDS IN FRONT IS DRAWN FIRST: each solid thing's own place among those of one renderOrder. \`plain\`: something here is painted by its turn and not by its depth, so the whole drawing keeps three's order */
++\tlet ranked = false, plain = false, limit = 0, turn = 0;
++
++\tfunction placeOf( item, object, material ) {
++
++\t\titem.first = 0; item.reach = Infinity;
++\t\tif ( object.renderOrder !== 0 ) return;
++\t\tif ( material.depthTest !== true || material.depthWrite !== true || material.colorWrite !== true || material.blending > 1 || material.stencilWrite === true || material.depthFunc !== 3 ) { plain = true; return; }      // (blending 0, 1: none, the plain one. depthFunc 3: LessEqualDepth)
++\t\tconst own = object.encFirst;
++\t\titem.first = own !== undefined ? own : limit > 0 && object.isSkinnedMesh === true ? - 2 : 0;
++\t\tif ( item.first !== 0 ) ranked = true;
++\t\telse if ( limit > 0 ) {
++
++\t\t\tconst ball = object.boundingSphere || item.geometry.boundingSphere, reach = ball ? item.z + ball.radius * object.matrixWorld.getMaxScaleOnAxis() : Infinity;
++\t\t\tif ( reach < limit ) {
++
++\t\t\t\titem.reach = reach; ranked = true;
++\t\t\t\tif ( material.encTurn !== turn ) { material.encTurn = turn; material.encReach = reach; } else if ( reach > material.encReach ) material.encReach = reach;
++
++\t\t\t}
++
++\t\t}
++
++\t}
++
++\tfunction painterFirst( a, b ) {
++
++\t\treturn a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || a.first - b.first || byReach( a, b ) || a.material.id - b.material.id || a.materialVariant - b.materialVariant || a.reach - b.reach || a.z - b.z || a.id - b.id;
++
++\t}
++
++\tfunction byReach( a, b ) {
++
++\t\tif ( a.reach === Infinity ) return b.reach === Infinity ? 0 : 1;
++\t\treturn b.reach === Infinity ? - 1 : a.material.encReach - b.material.encReach;
++
++\t}
++` },
++  { what: 'each solid thing given it',
++    orig: '\t\t\topaque.push( renderItem );\n',
++    ours: '\t\t\tplaceOf( renderItem, object, material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\topaque.push( renderItem );\n' },
++  { what: 'and the list laid by it',
++    orig: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || painterSortStable );\n',
++    ours: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || ( ranked === true && plain === false ? painterFirst : painterSortStable ) );      // encounters v34.0 (tools/patchthree.mjs)\n' },
+   { what: 'a two-sided see-through thing turned over is not a new material',
+     orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
+     ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },

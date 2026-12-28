@@ -1,0 +1,51 @@
+{
+ "key": "ch3",
+ "out": "src/chapters/ch3.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "world.js",
+  "world_tent.js",
+  "people.js",
+  "cast.js",
+  "world_weather.js",
+  "play.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "world.js": [
+   "  /* ====================================================================== */",
+   "  /* THE WORLD                                                              */"
+  ],
+  "world_tent.js": [
+   "    /* ================================================================== */",
+   "    /* THE TENTAGE                                                        */"
+  ],
+  "people.js": [
+   "    /* ================================================================== */",
+   "    /* PEOPLE                                                             */"
+  ],
+  "cast.js": [
+   "    /* ================================================================== */",
+   "    /* v4.7 · THE BOUGHT MODELS                                            */"
+  ],
+  "world_weather.js": [
+   "    /* ================================================================== */",
+   "    /* WEATHER — smoke, embers, and the haze this tent is full of          */"
+  ],
+  "play.js": [
+   "    /* ================================================================== */",
+   "    /* THE THING YOU CAN ACT ON                                           */"
+  ],
+  "world_paint.js": "  /* ---------------------------------------------------------- textures ----",
+  "films.js": [
+   "  /* ====================================================================== */",
+   "  /* THE SCENES — appended below                                            */"
+  ],
+  "endings.js": "  /* ------------------------------------------------- A · OBSERVE QUIETLY --",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch3 = Object.assign(DATA, {"
+ }
+}
