@@ -1,0 +1,27 @@
+{
+ "id": "28153609-MAINB",
+ "by": "MAINB",
+ "commit": "bc66a4c6bd51119b4d683f861f2d8483b7f3e1e2",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "olds phone",
+   "run": "ENC_DIST=dist OUTW=0 SHOT=0 node farm-with/filmpart.mjs $FARM_OUT/f ch3:endB=8.7-11.1#0 e4c4:endB=2.6-6.6#0",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "olds desk",
+   "run": "ENC_DIST=dist DESK=1 OUTW=0 SHOT=0 node farm-with/filmpart.mjs $FARM_OUT/f ch3:endB=8.7-11.1#0 e4c4:endB=2.6-6.6#0",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "engine test",
+   "run": "REAL_GPU=1 node runtests.mjs fixture",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28153609-MAINB.patch"
+}
