@@ -1,7 +1,7 @@
 {
- "id": "28131042-HOTEL",
+ "id": "28133011-HOTEL",
  "by": "HOTEL",
- "commit": "3d4f207c73eb006f322dc927f2f1f4599bf43159",
+ "commit": "994dbc3892cab2dd0fe2186a6561e2c0e6067886",
  "rank": 4,
  "stay": 1,
  "jobs": [
@@ -42,5 +42,5 @@
    "want": "build browser"
   }
  ],
- "patch": "28131042-HOTEL.patch"
+ "patch": "28133011-HOTEL.patch"
 }
