@@ -1,0 +1,27 @@
+{
+ "id": "28120244-LENS",
+ "by": "LENS",
+ "commit": "f0cff4cce4a9e1c807f568a36de4a70fd08d3372",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "felt inside, planted",
+   "run": "bash farm-with/plant4.sh",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "fixture",
+   "run": "node fixturetest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chaptertest",
+   "run": "node chaptertest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28120244-LENS.patch"
+}
