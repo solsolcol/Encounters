@@ -218,10 +218,37 @@
     c.keepFade = true; c.endFade = 1;
   }
 
+  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C2.md 2): the engine's
+     hundred-and-eleventh seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot, turn, line and second is as it was.
+     THE ONE RULE OF THIS CHAPTER'S LENS: while Darren is himself somebody's hand is on it and it breathes; from the moment IT has him there is no hand, no drift, nothing: he is dead centre and the picture stands. Nobody is told why the room went wrong. When he comes back the hand comes back with him.
+     Grandmaster Pho in his room is what his own phone sees, standing on his table: no hand, no look laid on him, no soft focus.
+     WHERE A PHONE IS HELD UP IN THE PICTURE NOTHING IS SOFT (28 Dec 2026, a blind judge: today's picture, three times of four). The focus had gone from the call to Darren and back as the words did: his teacher's face on the screen came out as a smear inside a crisp black rim, "a call that has not loaded", and the room behind a sharp phone
+     as "a low-quality picture, not a lens". Both faces are to be read: both stay sharp */
+  const LIFE52 = (() => {
+    const O = OP52, T = TN52, C = CL52, H = TC52, A = END52.A, B = END52.B, X = END52.C, Y = END52.D;
+    const it = { hand: 0, float: 0, place: 0, focus: true }, held = { hand: 0, float: 0, place: 0, focus: null }, pho = { hand: 0, float: 0, place: 0, focus: null, look: null }, thing = (on, hand = 0.35) => ({ hand, place: 0, focus: on ? [[0, on]] : null });
+    const cafe = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'film' });
+    return {
+      intro: Object.assign(cafe(0.6), { look: { name: 'street', k: 0.4 }, at: [[O.in, { hand: 0.3, float: 0, place: 0, focus: null, look: 'film' }]] }),
+      turn: Object.assign(cafe(0.8), { at: [[T.reach, { hand: 0.6 }], [T.cup, thing('cup', 0.4)], [T.turn, it], [T.eyes, { hand: 0.9, float: 0, place: 0, focus: null }]] }),
+      call: Object.assign(cafe(0.4), { at: [[C.zv52c1 + 1, thing(null, 0.25)], [C.thai, pho], [C.turn, held],
+        [C.phoA, pho], [C.phiB, held], [C.phoB, pho], [C.phiC, held], [C.phoC, pho], [C.lift, held], [C.dr52c1 - 0.3, {}]] }),
+      teach: Object.assign(cafe(0.6), { focus: null,
+        at: [[H.ph52t1 - 0.2, pho], [H.ph52t2 + 3.6, {}], [H.ph52t5 - 0.2, pho], [H.zv52t3, {}], [H.ph52t6 - 0.2, pho], [H.zv52t4, {}]] }),
+      endA: Object.assign(cafe(0.6), { at: [[A.wrap, thing('amulet')], [A.shelf, thing(null)], [A.msg, { hand: 0.5, focus: null }], [A.dr52ea1, { hand: 0.45 }], [A.sleep, { hand: 0.35 }], [A.window, { hand: 0.3, place: 0, focus: null }]] }),
+      endB: Object.assign(cafe(0.8), { at: [[B.dial, thing('speaker', 0.5)], [B.pho, { hand: 0.7, focus: null }], [B.back, {}], [B.after, { hand: 0.4 }]] }),
+      endC: { hand: 1.2, float: 1, focus: true, place: 9, look: { name: 'night', k: 0.5 }, at: [[X.drop - 0.75, thing('bin', 1)], [X.press, {}], [X.fetch, thing('bin', 1)], [X.call, { hand: 1, focus: null }],
+        [X.shelf, Object.assign(thing(null), { look: 'film' })], [X.bench, cafe(0.6)], [X.sleep, cafe(0.35)]] },
+      endD: Object.assign(cafe(0.7), { at: [[0, thing('amulet', 0.5)], [Y.hit + 0.8, {}], [Y.hang, thing(null)], [Y.leave, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.run, { hand: 0, float: 0, place: 0, focus: null, look: { name: 'street', k: 0.4 } }],      // (the run has his own steps in it already: R116)
+        [Y.glass, { hand: 1.2, place: 0, look: { name: 'street', k: 0.4 } }], [Y.inside, held], [Y.free + 0.9, { hand: 0.5, focus: null }]] })
+    };
+  })();
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c2 = Object.assign(DATA, {
     build,
     intro,
     films: { turn: filmTurn, call: filmCall, teach: filmTeach },
+    filmLife: LIFE52,
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();
