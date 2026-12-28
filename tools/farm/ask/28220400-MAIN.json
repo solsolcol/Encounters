@@ -1,0 +1,93 @@
+{
+ "id": "28220400-MAIN",
+ "by": "MAIN",
+ "commit": "3006f52ba8a8691049e3fff975c0cd6de0ee9a3c",
+ "rank": 4,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "g4 e3c1",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e3c1; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e3c1 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e3c1 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e3c1.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e3c2",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e3c2; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e3c2 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e3c2 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e3c2.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e3c3",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e3c3; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e3c3 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e3c3 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e3c3.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e3c4",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e3c4; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e3c4 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e3c4 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e3c4.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e3c5",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e3c5; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e3c5 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e3c5 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e3c5.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e4c1",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e4c1; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e4c1 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e4c1 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e4c1.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e4c2",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e4c2; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e4c2 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e4c2 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e4c2.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e4c3",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e4c3; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e4c3 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e4c3 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e4c3.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e4c4",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e4c4; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e4c4 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e4c4 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e4c4.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e4c5",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e4c5; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e4c5 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e4c5 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e4c5.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e5c1",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e5c1; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e5c1 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e5c1 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e5c1.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e5c2",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e5c2; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e5c2 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e5c2 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e5c2.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e5c3",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e5c3; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e5c3 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e5c3 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e5c3.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "g4 e5c4",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/e5c4; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs e5c4 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs e5c4 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_e5c4.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
