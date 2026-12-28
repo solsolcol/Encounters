@@ -1,0 +1,17 @@
+{
+ "id": "28164112-HOTELB",
+ "by": "HOTEL-B",
+ "commit": "90a5434c1300a7eb412cff480e8942cf2c929f4b",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "thing on newest net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 300",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28164112-HOTELB.patch"
+}
