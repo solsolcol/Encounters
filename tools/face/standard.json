@@ -422,17 +422,6 @@
     "pinholes": "the check opens his mouth, and his file carries no movement of a voice: he says nothing in this chapter and his lips never part (c_zzface.js MUTE54; finish.sh) (5.00 dots, at most 4)"
    }
   },
-  "0ba5aba05f2e41ab": {
-   "file": "p53desmondhf.glb",
-   "limits": {
-    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.52 mm, at least 8)",
-    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.14 mm, at most 2.8)",
-    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.19 sq mm, at most 0.05)",
-    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.44 of 100, at most 2.5)",
-    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
-    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.66 times, at least 0.7)"
-   }
-  },
   "2659dfedf81bf0b3": {
    "file": "p53lilyhf.glb",
    "limits": {
@@ -504,6 +493,38 @@
     "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.64 times, at least 0.7)",
     "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
     "light": "the light of a strong anger at the outer end of his right lid, where the shelf over the eye was made one skin (ryanhead.py): one point in 250 more than 30 degrees off; drawn as the chip draws it no edge is seen (anger, fear, half a blink), and he is never angry here (18.24 degrees, at most 12)"
+   }
+  },
+  "cbeb529d491ed22b": {
+   "file": "p53desmondhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.52 mm, at least 8)",
+    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.14 mm, at most 2.8)",
+    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.19 sq mm, at most 0.05)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.44 of 100, at most 2.5)",
+    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.66 times, at least 0.7)"
+   }
+  },
+  "65a97e218f3f3179": {
+   "file": "p52darrenhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt), two hundredths of a millimetre under (7.98 mm, at least 8)",
+    "lid_rough": "the shape of the shut lid; smooth to the eye half a metre off, shut and half down (28 Dec 2026) (2.75 of 100, at most 2.5)",
+    "under_eyes": "the rings painted under his eyes as delivered (R200): a man worn out, as the story has him (0.52 times, at least 0.7)"
+   }
+  },
+  "704477a79e673245": {
+   "file": "phohf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200, v12.4: his file, his shape): an old man's narrow eyes (5.93 mm, at least 8)",
+    "ball": "the scan has the eye and its lids in one piece: a flat eye, as he has always been drawn (0.28 mm, at least 0.7)",
+    "lash_much": "three hundredths of a square millimetre under (7.97 sq mm, at least 8)",
+    "lid_rough": "an old man's lid: the wrinkles are his own; seen a sixth of a second in a blink, smooth in the near pictures (shut and half down, 28 Dec 2026) (3.78 of 100, at most 2.5)",
+    "nostril": "his nostrils as painted in the scan (nothing of his paint is touched) (nan times, at most 0.45)",
+    "between": "the hairs between his brows, his own (0.13 of a brow, at most 0.1)",
+    "pinholes": "seven dots of his own paint (moles and pores), five faces, three turns (7.00 dots, at most 4)",
+    "threads": "fourteen small triangles in the left corner of his mouth, a web no wider than 2 mm, not seen in the near pictures with his mouth open (14.00, at most 0)"
    }
   }
  }

@@ -199,12 +199,14 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
-      'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
-      'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown',
-      'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+      'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant', 'w53bag',
+      'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown', 'w53fsign',
+      'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
       /* <<< this chapter's own keys <<< */
       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
-      'e4dog', 'e4buddha', 'w4garland'
+      'e4dog', 'e4buddha', 'w4garland',
+      /* Desmond and Auntie Lily with faces that move: the next chapter's own full bodies of the same two (their rows: masters/v32.0/people/keys.json; declared in `reuseInEpisode`) */
+      'p53desmondhf', 'p53lilyhf'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
@@ -212,7 +214,9 @@
     reuseInEpisode: {
       e4dog: "the soi dog asleep on the pavement outside the hotel (the opening): episode 4 chapter 1's dog in its street (Chad's, \"Animated Dog, Shiba Inu\" by quander, CC-BY, credited)",
       e4buddha: "the small seated Buddha on the shelf high behind the reception counter: episode 4 chapter 1's altar Buddha (Chad's, \"Yoga - Buddha\" by T.Koeniger, CC-BY, credited), seen small and far",
-      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland" },
+      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland",
+      p53desmondhf: "Desmond himself with a face that moves: the full body episode 5 chapter 4 wears for the same man (v35.0, R291)",
+      p53lilyhf: "Auntie Lily herself with a face that moves: the full body episode 5 chapter 4 wears for the same woman" },
     placeholders: {},
     /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
     items: ['amulet'],

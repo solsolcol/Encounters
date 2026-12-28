@@ -122,6 +122,15 @@ EDITS = [
     # (the people machinery copied from chapter 1) a body drawn without mipmaps: this chapter's own (p53...), chapter 1's,
     # and its stand-ins' as their own chapters drew them (p5 of episode 4 chapter 5, p4 of chapter 4)
     ("const NOMIP = /^p(51|5|4)/;", "const NOMIP = /^p(53|51|5|4)/;"),
+    # (28 Dec 2026, R291) a full body with a face that moves keeps its movements' names and what its file says of them, as in chapter 5
+    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
+     # a face whose file keeps its list ready made (tools/face/listpack.mjs) (everybody's here, Master Zavier's p55zavn too) has no movements of its own to bring: their names and the list are laid on it as it lands
+     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
+    # a full body with a face that moves is opened in its turn, not all at once (src/faces/folk.mjs `turn`)
+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 && FACES53 && /hf$/.test(key) ? FACES53.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
+    # Master Zavier's own two walks travel (c_zzahim.js)
+    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Walk_Even|Walk_Hurry)$/;"),
     # (the films' machinery copied from chapter 1) its console's name, and this chapter's own looks (no Grandmaster Pho in
     # this chapter: his level table names its looks only so the copied code reads a number for each)
     ("console.warn('e5c1 film: the hold of shot", "console.warn('e5c3 film: the hold of shot"),

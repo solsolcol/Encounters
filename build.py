@@ -1083,11 +1083,10 @@ ASSETS = {
     # >>> e5c3 keys: written by masters/v31.0/keys.py from its table (edit the table, not these rows) >>>
     # e5c3 (people): people
     'p53desmond':   ('assets/p53desmond.glb', True, False),     # Desmond, the devotee: the near body (Meshy's own remesh at 40,000 laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, Chair_Sit_Idle_M; 1.70 m, feet at 0, facing +z; P.ht = null (no code bends his hands); masters/v31.0/people/RECORD.md
-    'p53desmondh':  ('assets/p53desmondh.glb', True, False),     # Desmond's full body (300,000 triangles, every one the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p53desmond's bones by name (v26.5)
     'p53pim':       ('assets/p53pim.glb', True, False),     # Pim, the night receptionist: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open; 1.58 m, feet at 0, facing +z; P.ht = null
-    'p53pimh':      ('assets/p53pimh.glb', True, False),     # Pim's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53pim's bones by name
+    'p53pimhf':     ('assets/p53pimhf.glb', True, False),     # Pim's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p53pimh.glb itself, at rest the same person, with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh pim); bound at run time to p53pim's bones by name; drawn whenever she is near enough to be read (c_zzface.js)
     'p53lily':      ('assets/p53lily.glb', True, False),     # Auntie Lily, a devotee in her sixties: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open, Sitting_Answering_Questions, Chair_Sit_Idle_M; 1.53 m, feet at 0, facing +z; P.ht = null
-    'p53lilyh':     ('assets/p53lilyh.glb', True, False),     # Auntie Lily's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53lily's bones by name
+    'p53faces':     ('assets/faces-e5c3.json', True, False),     # every line's face in this chapter: the lips from its own words, what each speaker feels: Desmond, Auntie Lily, Pim, and Master Zavier for the pictures he is seen in (R291); masters/v34.0/faces/chapter.sh e5c3 (notes/e5c3.txt)
     # e5c3 (props): things
     'w53spirit':    ('assets/w53spirit.glb', True, False),     # the hotel's spirit house (san phra phum), Meshy from a picture made on two real hotel spirit houses' photographs (docs/research/V31.0-SPIRITHOUSE.md): 2.60 m tall, its platform at 1.19 m, its front +z; 100,000 triangles (Meshy's remesh), sheets 2048
     'w53trolley':   ('assets/w53trolley.glb', True, False),     # the housekeeping trolley left outside 506, Meshy: 1.32 x 1.05 x 0.41, its open shelves of towels and sheets on its -z side (stood with them toward the corridor); 40,000 triangles
@@ -1436,9 +1435,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
            # <<< e5c2 keys <<<
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
-           'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
-           'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
-           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+           'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant',
+           'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart',
+           'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',

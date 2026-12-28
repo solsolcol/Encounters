@@ -19,9 +19,12 @@ def view(a):                                            # one measuring picture 
 def mouth(a):
     jaw, sh, yaw, pitch = a; h, C = G['h'], G['M']; k = dict(sh, jaw=jaw); K = 4; _, i = h.draw(k, yaw, C, 30, K, pitch=pitch, asp=0.73, mode='shape', ss=1, lash=False); idn, bk = i['ident'], i['back']; return float((bk & (idn != 3) & (idn > 0)).sum()) / K ** 2, float((idn == 3).sum()) / K ** 2
 def big(a): e, b, yaw = a; h, E = G['h'], G['E'][e]; return h.draw({'blink': b}, E['sg'] * yaw, E['C'] + np.array([0, 0.0008, 0]), 15.6, 22.5, asp=0.67, ss=2)[0]
+def ring(E, rim, P):                                    # of a file that holds a face alone (laid on a body of its own): its outer rim, the widest of its open edges
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc; at = np.zeros(rim.max() + 1, int); at[rim] = np.arange(len(rim)); a, b = at[E[:, 0]], at[E[:, 1]]; g = cc(coo_matrix((np.ones(len(a)), (a, b)), shape=(len(rim),) * 2), directed=False)[1]; return g == max(range(g.max() + 1), key=lambda i: np.ptp(P[g == i], axis=0).max())
 def nostrils(h, tip, ck):                               # the paint of what is ENCLOSED under the nose (a nostril is dark because little light gets into it), against the cheek, each side (facefix.py's own measure, thinner)
     V, U, N = [], [], []
     for p in ('face', 'body'):
+        if p not in h.P: continue      # (a file that holds a face alone, laid on a body of its own)
         q = h.P[p]; t = q['ix']; c = (q['pos'][t] * h.SC - tip) * 1000; k = (np.abs(c[:, :, 0]).min(1) < 18) & (c[:, :, 1].max(1) > -20) & (c[:, :, 1].min(1) < 8) & (c[:, :, 2].max(1) > -27); V.append(c[k]); U.append(q['uv'][t[k]]); N.append(q['nor'][t[k]].mean(1))
     V, U, N = np.concatenate(V).astype(np.float32), np.concatenate(U), np.concatenate(N); e1, e2 = V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]; fn = np.cross(e1, e2); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9); fn *= np.where((fn * N).sum(1) < 0, -1, 1)[:, None]; S, M, T = [], [], []
     for k in range(len(V)):
@@ -47,7 +50,7 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
     R['mouth_hole'] = max(o[0] for o in MO); w = MA[int(np.argmax([o[0] for o in MO]))]; say['mouth_hole'] = 'worst: jaw %.2f %s, %d and %d degrees' % w; R['mouth_shut'] = max(o[1] for o, a in zip(MO, MA) if a[0] == 0 and not a[1]); c = h.P.get('mouth', {}).get('col'); R['teeth'] = float(np.percentile(np.clip(c @ np.array([0.2126, 0.7152, 0.0722]), 0, 2), 97)) if c is not None else 9.0
     # -- the seam: the face's own rim stands still in every shape and has its twin on the body
     e = np.sort(np.vstack([f['ix'][:, [0, 1]], f['ix'][:, [1, 2]], f['ix'][:, [2, 0]]]), 1); from_pos = np.unique(np.round(f['pos'] * 1e6).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1); e = np.sort(from_pos[e], 1); ue, n = np.unique(e, axis=0, return_counts=True); rim = np.unique(ue[n == 1]); first = np.zeros(from_pos.max() + 1, int); first[from_pos] = np.arange(len(from_pos)); rv = first[rim]
-    from scipy.spatial import cKDTree; dd, _ = cKDTree(h.P['body']['pos']).query(f['pos'][rv]); tw = dd * SC < 2e-5; R['seam'] = float((np.abs(f['m'][rv[tw]]).max((1, 2)) * SC * 1000).max()) if tw.any() else 9.0
+    from scipy.spatial import cKDTree; tw = ring(ue[n == 1], rim, f['pos'][rv]) if 'body' not in h.P else cKDTree(h.P['body']['pos']).query(f['pos'][rv])[0] * SC < 2e-5; R['seam'] = float((np.abs(f['m'][rv[tw]]).max((1, 2)) * SC * 1000).max()) if tw.any() else 9.0
     # -- the face straight on, wide: the cheek, the skin over and under the eyes, the brows' heads, the nostrils
     Cw = np.array([mx, G['E'][0]['C'][1] * 0.5 + G['E'][1]['C'][1] * 0.5 - 0.012, G['E'][0]['C'][2]]); Kw = 6; im, info = h.draw({}, 0, Cw, 52, Kw, asp=0.72, mode='paint', ss=1, lash=False); L = lum(h.bare); H, W = L.shape; px = lambda x, y: (int(round(H / 2 - (y - Cw[1]) * 1000 * Kw)), int(round(W / 2 + (x - Cw[0]) * 1000 * Kw))); bx = lambda x, y, r=1.5: (lambda j, i, q: med(L[max(j - q, 0):j + q + 1, max(i - q, 0):i + q + 1]))(*px(x, y), int(r * Kw))
     ck = med([bx(E['C'][0] - E['sg'] * d, E['C'][1] - y, 4) for E in G['E'] for d, y in ((0, .028), (.006, .033), (-.004, .034))]); say['cheek'] = round(ck, 3)

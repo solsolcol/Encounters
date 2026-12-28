@@ -64,7 +64,7 @@ SEX = {'ch': 'w', 'zv': 'm', 'ck': 'm'}; WHO = json.load(open(F + '/chapters/%s.
 def lay(A, q, n, m, tail=1.3, speed=None):      # a stretch of theirs on our clock: before the line as it was, in it along the path, after it as it was
     pre = A['pre']; V, H = np.array(A['v'], float), np.array(A['head'], float); N = int(round((pre + n / HZ + tail) * HZ)); t = np.arange(N) / HZ - pre; f = np.where(t < 0, t, np.where(t >= n / HZ, m / HZ + (t - n / HZ), np.interp(t * HZ, np.arange(n), q) / HZ)); at = np.clip((f + pre) * HZ, 0, len(V) - 1); i = np.floor(at).astype(int); k = (at - i)[:, None]; j = np.minimum(i + 1, len(V) - 1)
     bl = [round(float(np.interp(b, f, t)), 3) for b in A['blink'] if f[0] < b < f[-1]]; return dict(pre=pre, rate=HZ, v=np.round(V[i] * (1 - k) + V[j] * k, 4).tolist(), head=np.round(H[i] * (1 - k) + H[j] * k, 2).tolist(), blink=bl, look=[])
-GAIN = {'desmond': 0.6}; MUTE = {'mala', 'ravi'}      # (whose own brows already stand worried: less of theirs on top; and two faces with no mouth of their own to move)
+GAIN = {'desmond': 0.6, 'lily': 0.75, 'pho': 0.6, 'darren': 0.88}; MUTE = {'mala', 'ravi'}      # (whose own brows already stand worried: less of theirs on top; and two faces with no mouth of their own to move)
 lines = [k for k in RO if k in NO] if WANT == 'all' else FILMS[WANT] if WANT in FILMS else WANT.split(','); used, res = {}, {}
 for n_, k in enumerate(lines):
     a = feats(k, RO); w = OF.get(k[:2]) or (k[:2] == 'zv' and 'zavier'); 

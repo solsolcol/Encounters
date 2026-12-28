@@ -215,10 +215,11 @@ export function castOf(THREE, K) {
     const W = WHO[who], P = W.P(); if (!P || !P.ready || P.hidden || !P.group.visible) return; const F = of(P); if (!F || !F.ms) return; P.self = W.self; const S = K.film(), L = S.eyesOn && S.eyesOn[who] && S.looks && S.looks[who] || null;
     const q = filmScript(who, T, name, L); F.murmur = W.murmur; drive(P, F, q, t, name, S.eyesOn && S.eyesOn[who] ? S.eyesOn[who]() : spot(who, q, t) || lens(), P.faceGaze != null ? P.faceGaze : K.gaze ? K.gaze(who, name, T, t) : 0.9, seen(q, t)); for (const w in PL) PL[w].film = true;
   }
-  function wrap(films, names, end) {
+  function wrap(films, names, end, more = []) {      // (`more`: [[a film with a frame(t) of its own, which it is, its clock], ..], the last two functions: one body for several endings, e5c1's)
     const put = (X, id, T) => { if (!X || !X.frame) return X; const f0 = X.frame; if (K.onFilm) K.onFilm(X, id); X.frame = (t) => { const r = f0.call(X, t); for (const w in WHO) film(w, T(), t, id); if (K.glint) light(K.camera); return r; }; return X; };
     const lay = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}; return put(fn(...a), nm === 'end' ? a[0] : nm, () => T); };
     for (const n of names) if (films[n]) { if (typeof films[n] === 'function') films[n] = lay(films[n], n); else put(films[n], n, K.times[n]); } if (end) end.end = lay(end.end, 'end');
+    for (const [X, id, T] of more) { const f0 = X.frame; X.frame = function (t) { const r = f0.apply(this, arguments); for (const w in WHO) film(w, T(), t, id()); if (K.glint) light(K.camera); return r; }; }
   }
   const full = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FAR * 1.07 : FAR);
   /* in play: every line heard, their own or another's, on the chapter's clock, and what they look at; each change a new script the face they have gives way to, eased */

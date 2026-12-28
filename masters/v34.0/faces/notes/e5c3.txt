@@ -196,17 +196,29 @@ On "everybody": nods.
 
 ## THE TALK WRITTEN AGAIN WHOLE (R300): Desmond, on the way to his room
 
-# ds53k2 | Desmond | at Master Zavier's door, in the corridor of the third floor
-Feels: ashamed, a trace; frightened, a little.
+# ds53k2 | Desmond | ashamed before he is frightened
+Feels: ashamed, clearly; frightened, a trace.
+On "know": shakes his head.
+On "laugh": swallows.
 
-# ds53k3 | Desmond | at his door still
-Feels: frightened, a little.
+# ds53k3 | Desmond | it is out, and he hears it himself
+Feels: frightened, clearly.
+On "behind": eyes widen, a little.
+On "nobody": shakes his head.
+After: 1.5 seconds, swallows.
 
-# ds53u3 | Desmond | in the lift going up
-Feels: frightened, a little.
+# ds53u3 | Desmond | nothing at all, and that is the worst of it
+Feels: uneasy, clearly.
+On "nothing": shakes his head.
+Then from "scared": frightened, clearly.
+After: 1 second, swallows.
 
-# ds53u4 | Desmond | in the lift going up, of his room
-Feels: puzzled, a little; uneasy, a trace.
+# ds53u4 | Desmond | he goes through the room again in his head
+Feels: puzzled, clearly.
+On "nothing": lifts his brows.
+On "cannot": shakes his head.
 
-# ds53f2 | Desmond | on the fifth floor, a step behind him
-Feels: puzzled, a trace; frightened, a little.
+# ds53f2 | Desmond | he had not thought of that
+Feels: puzzled, clearly; frightened, a little.
+On "huh": lifts his brows.
+On "where": frowns.

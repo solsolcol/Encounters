@@ -7,6 +7,7 @@
 #   2d Auntie Lily alone  tools/face/necktone.py: her neck and chest, painted the colour of sand under a pink face, take the hue of her cheeks
 #   3 the shirt       mend.sh: armpits, collar and sleeves (tools/cloth.py; a file that has been through is left as it is)
 #   3b the jaw        tools/face/jawties.py: the skin under it follows the head as one piece (it tore into shards as a head turned: 100 to 730 square millimetres a head, now 11 to 240), and the pit of the throat hangs on the chest, not on the shoulders (as an arm rose to speak it folded over: a black slit)
+#   3c Desmond alone   tools/face/nearpaint.sh: seen from two hands' breadths, in the lift of episode 5 chapter 3 (HEADS2, 28 Dec 2026): the shade of his glasses' arms, painted as a black wire at each temple, and the nicks under his brows' ends made the skin beside them; the edge of his shirt drawn finer than the sheet's dots
 #   4 the list        tools/face/listpack.mjs: what a phone draws its movements from, summed here once and kept in the file, so that nobody waits for it to be summed again. `W`: movements nobody of theirs ever makes
 # Then: cp <out>/*.glb assets/, tools/face/facecheck on each (it opens a packed file by itself), and tools/face/pass.json goes in with them.
 #   PY: a python with numpy, scipy and cv2; ENC_DEPS and FACE_ND: the folder whose node_modules hold meshoptimizer and gltf-transform
@@ -27,5 +28,6 @@ for p in ${@:-ryan lily rose benny jason meiling desmond mala ravi}; do set -- $
   if [ $p = lily ]; then $PY tools/face/necktone.py "$T/$f.glb" "$T/$f.neck"; mv "$T/$f.neck" "$T/$f.glb"; fi
   if [ -f "$MEND" ]; then PY=$PY sh "$MEND" "$T/$f.glb"; fi
   $PY tools/face/jawties.py "$T/$f.glb" "$T/$f.jaw"; mv "$T/$f.jaw" "$T/$f.glb"
+  if [ $p = desmond ]; then PY=$PY FACE_ND=$FACE_ND bash tools/face/nearpaint.sh "$T/$f.glb" "$T/$f.near" masters/v34.0/faces/rig/eyes/desmond54-lm.npy 49.5,17.4,7,1.7,-20 56,14.6,3.2,2 57,-0.5,4.5,2.8 72,6.2,14,3,17 -68,6.4,15,3.4,-17 -55.5,13.6,6,1.7 -49.5,-1.2,5,1.8 -45,17.9,4.5,1.0; mv "$T/$f.near" "$T/$f.glb"; fi
   case $p in mala|ravi) N=$W,$MUTE;; *) N=$W;; esac; node tools/face/listpack.mjs "$T/$f.glb" "$OUT/$f.glb" --without=$N
 done

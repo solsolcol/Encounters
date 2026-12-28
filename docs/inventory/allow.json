@@ -131,6 +131,26 @@
   {
    "what": "word gone: assets.3: \"p53pimh\" (now \"p53pimhf\")",
    "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
+  },
+  {
+   "what": "file gone: p53desmondh (p53desmondh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person (masters/v32.0/people/heads.sh)"
+  },
+  {
+   "what": "file gone: p53lilyh (p53lilyh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person (masters/v32.0/people/heads.sh)"
+  },
+  {
+   "what": "word gone: assets.1: \"p53desmondh\" (now \"p53pim\")",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
+  },
+  {
+   "what": "word gone: assets.3: \"p53pimh\" (now \"p53lily\")",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
+  },
+  {
+   "what": "word gone: assets.5: \"p53lilyh\" (now \"w53spirit\")",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
   }
  ],
  "ch4": [
@@ -291,6 +311,10 @@
   {
    "what": "p54ryan is seen 17 s in opening where it was 59.5",
    "his": "R291 (\"finding angles, zoomed out, zoomed in, over the shoulder, etc, all kinds of movie like angles and framing\") and R242 (\"improve, enhance, refine, upgrade\"): nothing of hers or his is gone: in the opening shot again every picture is one person's moment, from near, where all ten stood small in one long picture; so each is seen for fewer seconds and several times as large"
+  },
+  {
+   "what": "file gone: p52darrenh (p52darrenh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": nobody seen: the body that would stand in for the boy should his own never land; the same man's body with a face that moves (p52darrenhf) is that stand-in now"
   }
  ],
  "e4c1": [
@@ -357,6 +381,16 @@
   {
    "what": "space empty now: 0.2 x 0.3 x 0.1 m round 4.8, 0.35, 6.65, painted #ffffff",
    "his": "R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: this list reads the room as spaces that are filled, and this was one of the two lost green spirits, a body of one paint, where its take had carried it at that moment (they slid up to two metres over the floor and were thrown back at every turn of the take). They stand and crouch on their own spots now, beside it: tools/inventory.mjs names both of them as moved, none as gone"
+  }
+ ],
+ "e5c2": [
+  {
+   "what": "file gone: p52darrenh (p52darrenh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p52darrenhf), at rest the same man (masters/v31.0/people/heads.sh darren; what was mended of his paint is said there)"
+  },
+  {
+   "what": "word gone: assets.1: \"p52darrenh\" (now \"p52darrenhf\")",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
   }
  ]
 }

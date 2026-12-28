@@ -138,5 +138,15 @@
   "t1": 38.97,
   "worst": 34.7,
   "why": "508's door slams shut by itself across the corridor and the floor he lies on takes the knock (R53: \"creepy and scary\"); it dies in half a second"
+ },
+ {
+  "film": "open",
+  "kind": "face",
+  "who": "zavier",
+  "note": "per cent of the eye shut, and no blink: half closed",
+  "t0": 7.6,
+  "t1": 11.8,
+  "worst": 95.0,
+  "why": "HE GREETS THE LITTLE HOUSE: his eyes go down before his head does and stay shut while it is down (c_zzahim.js; two readers of the opening, 28 Dec 2026: \"he bows staring into the lens, white lamps in his pupils: possessed, not praying\"). Seen by this check since it reads the faces of a chapter whose people are ctx.faces.folk's too"
  }
 ]

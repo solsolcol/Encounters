@@ -356,12 +356,14 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
-      'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
-      'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown',
-      'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+      'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant', 'w53bag',
+      'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown', 'w53fsign',
+      'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
       /* <<< this chapter's own keys <<< */
       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
-      'e4dog', 'e4buddha', 'w4garland'
+      'e4dog', 'e4buddha', 'w4garland',
+      /* Desmond and Auntie Lily with faces that move: the next chapter's own full bodies of the same two (their rows: masters/v32.0/people/keys.json; declared in `reuseInEpisode`) */
+      'p53desmondhf', 'p53lilyhf'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
@@ -369,7 +371,9 @@
     reuseInEpisode: {
       e4dog: "the soi dog asleep on the pavement outside the hotel (the opening): episode 4 chapter 1's dog in its street (Chad's, \"Animated Dog, Shiba Inu\" by quander, CC-BY, credited)",
       e4buddha: "the small seated Buddha on the shelf high behind the reception counter: episode 4 chapter 1's altar Buddha (Chad's, \"Yoga - Buddha\" by T.Koeniger, CC-BY, credited), seen small and far",
-      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland" },
+      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland",
+      p53desmondhf: "Desmond himself with a face that moves: the full body episode 5 chapter 4 wears for the same man (v35.0, R291)",
+      p53lilyhf: "Auntie Lily herself with a face that moves: the full body episode 5 chapter 4 wears for the same woman" },
     placeholders: {},
     /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
     items: ['amulet'],
@@ -444,13 +448,15 @@
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, p53desmond 410755053b57, p53desmondh 84fc0ee54ef1, p53lily e1c47cd95f0b, p53lilyh 1805e9d41f3f, p53pim 5d170ba45b96, p53pimh 68ce7fa72433, p53pimhf 6ff0448fb2ff, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba, p55zavn 805c56a692a5, w53alms 99d23ac36891 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, p53desmond 410755053b57, p53desmondh 84fc0ee54ef1, p53desmondhf 181806dbaaba, p53lily e1c47cd95f0b, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p53pim 5d170ba45b96, p53pimh 68ce7fa72433, p53pimhf 6ff0448fb2ff, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba, p55zavn 805c56a692a5, w53alms 99d23ac36891 */
     const TWINS53 = {
       e4dog: { 0: [3990346950, [-0.29984435560167244, -0.7234717856379894, -1, 0.29984435560167244, 0.7234717856379894, 1], 2726, 2725, 3727, 3731, 17726, 8750, 17731, 8691, 17737, 8526, 17738, 8514, 17739, 8695, 17860, 8476, 17865, 8636, 17868, 8435, 18015, 8435, 18016, 8634] },
       p53desmond: { 0: [1135343255, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
       p53desmondh: { 0: [3664413896, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
+      p53desmondhf: { 0: [3946474301, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2628391978, [-0.10498367259743034, 0.6142155217139195, -0.038087099826044496, 0.10376293221839046, 0.912961210974456, 0.1434369945371868]], 2: [330681846, [-0.12042603839228494, 0.6260261848811307, -0.08087405011139254, 0.12079226050599687, 0.9531846064638202, 0.2540360728782007]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
       p53lily: { 0: [2785932401, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
       p53lilyh: { 0: [3736010093, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
+      p53lilyhf: { 0: [1144672662, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [3981409815, [-0.09546189764091922, 0.5966368602557451, -0.033570360423596915, 0.12158574175237281, 0.8791467024750511, 0.12244026001770074]], 2: [47439960, [-0.11474959562974944, 0.5927915280617698, -0.09701834162419505, 0.13855403302102726, 0.9356669820245977, 0.24341563158055354]], 3: [3106657437, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
       p53pim: { 0: [919599561, [-0.5304727317117832, -1, -0.18079165013580736, 0.5304727317117832, 1, 0.18079165013580736]] },
       p53pimh: { 0: [1689916072, [-0.5304727317117832, -1, -0.18091372417371135, 0.5304727317117832, 1, 0.18091372417371135]] },
       p53pimhf: { 0: [845988523, [-0.5304727317117832, -1, -0.18091372417371135, 0.5304727317117832, 1, 0.18091372417371135]], 1: [356539807, [-0.08948026978362376, 0.6260567033906064, 0.01489303262428663, 0.08740501113925596, 0.9116183965575121, 0.16882839442121647]], 2: [3087413785, [-0.12002929776909697, 0.6371349223303937, -0.05273598437452312, 0.11603137302774132, 0.9502853480636004, 0.2850428785058137]], 3: [740513280, [-0.054872280037842946, 0.8230536820581683, 0.11664174321726127, 0.05288857692190314, 0.8605914487136449, 0.14413892025513472]] },
@@ -1178,7 +1184,7 @@
       return noMip(THREE, t);
     }
     /* (the children's runs and their skip too: c_crowd.js) */
-    const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;                                 // (the takes that travel: the dancers' walk-dance, the children's two runs)
+    const WALKS = /^(walkdance|Run_02|Run_03|Walking|Walk_Even|Walk_Hurry)$/;                                 // (the takes that travel: the dancers' walk-dance, the children's two runs)
     /* (the full model's reach was 2.7 m until 12 Nov. Photographed at 2.55 m at both levels, on a phone's frame and a
        desktop's, magnified: no difference to be seen at that distance, and the full model is 310,000 triangles. At
        2.2 m (taken up inside 2.05, let go past 2.35, measured from the lens) it is drawn where he has walked up to
@@ -1572,7 +1578,7 @@
       const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
       if (!key) return;
       if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
-      parseOnce(key).then(({ scene: src }) => {
+      (i === 0 && FACES53 && /hf$/.test(key) ? FACES53.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {
         if (!alive || !P.model) return;
         const made = [];
         src.traverse(sm => { if (!sm.isSkinnedMesh) return;
@@ -1581,7 +1587,8 @@
           let mat = sm.material;
           if (!mat.map) { let near = null; for (const q of P.lv[1]) for (const nm of [].concat(q.material)) if (nm.name === mat.name) near = nm; if (near) mat = near; }
           if (mat.map) sheetOf(P.key, mat.map);
-          const mesh = new THREE.SkinnedMesh(sm.geometry, mat);
+          const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }
+          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }
           mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false; mesh.visible = false;
           P.model.add(mesh); mesh.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses), sm.bindMatrix); made.push(mesh); });
         if (!made.length) return;
@@ -7752,6 +7759,8 @@
       pim:     { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat' },
       lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Chair_Sit_Idle_M', sittalk: 'Sitting_Answering_Questions' }
     };
+    /* (v35.0, R291) WHO HAS A FACE THAT MOVES WEARS IT IN THE PLACE OF THE FULL BODY: the same body, `<key>hf` (c_zzface.js); where its file is not in the build, the full body as it was */
+    const FULL53 = (n) => (have('p53' + n + 'hf') ? 'p53' + n + 'hf' : 'p53' + n + 'h');
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
       /* (R15: "The guy in glasses walks way too slowly". Their Walking is Meshy's own, ON THE SPOT: its hips travel nowhere
@@ -7759,7 +7768,7 @@
          and to 0.48 on the fifth floor, where it was slowed again: a fifth of his own pace and under half a walk's. `pace`
          asks the people's machinery to read the pace from the foot that is down, as it does for the library's walks: under
          a body that stays where it is, a planted foot goes back at the pace the body would go forward) */
-      const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, skins: { 0: key + 'h' }, blobW: 0.7, blobD: 0.5,
+      const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, skins: { 0: FULL53(name) }, blobW: 0.7, blobD: 0.5,
         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true,
         /* (v35.0) Meshy's Walking begins with the same picture twice: once a cycle the whole body stood dead still for a thirtieth of a second. The cycle is cut from its second picture to its last, which is its first again */
         loops: { Walking: [1 / 30, 32 / 30, 0] } });
@@ -7787,7 +7796,7 @@
       if (did < 100 || did > 2000) { console.warn('p53desmondh: his nostrils are not where they were measured (' + did + ' points): left as they are'); return; }
       g.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); for (const m of [].concat(q.material)) { m.vertexColors = true; m.needsUpdate = true; }
     }
-    if (have('p53desmondh')) parseOnce('p53desmondh').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) noseDark(q, [-0.000244, 0.796625, 0.143437]); }); }).catch(() => {});      // (its own failure is told where the body is landed)
+    if (FULL53('desmond') === 'p53desmondh' && have('p53desmondh')) parseOnce('p53desmondh').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) noseDark(q, [-0.000244, 0.796625, 0.143437]); }); }).catch(() => {});      // (its own failure is told where the body is landed)
     cast.pim = castOne('pim', 'p53pim', at0('lobby', 'pim'));
     /* (v35.0, R240 to R242) HER BADGE SAYS HER NAME. The model's own is a white plate with nothing on it. The letters are laid on it, eight points measured on her body's file (where each lies as the body is bound, and how much of each bone it goes with, the badge's own share), so they go with her chest as the badge does, on her near body
        and her far one */
@@ -7816,9 +7825,10 @@
         sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vPit;'), '#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (!gl_FrontFacing && vPit > 0.0) { vec3 fv = normalize(vViewPosition), fo = -normal; normal = normalize(mix(normal, fo - 2.0 * min(dot(fo, fv), 0.0) * fv, vPit)); }'); };
       mt.needsUpdate = true;
     }
-    for (const [P0, a, b] of [[cast.lily, [0.206, 0.393, 0.071], [-0.210, 0.389, 0.066]], [cast.desmond, [0.191, 0.393, 0.075], [-0.226, 0.360, 0.016]]]) {
+    const PITS53 = { lily: [[0.206, 0.393, 0.071], [-0.210, 0.389, 0.066]], desmond: [[0.191, 0.393, 0.075], [-0.226, 0.360, 0.016]] };
+    for (const [P0, [a, b]] of [[cast.lily, PITS53.lily], [cast.desmond, PITS53.desmond]]) {
       whenReady(P0, (P) => { for (const q of P.lv[1] || []) for (const mt of [].concat(q.material)) foldLit(mt, a, b); });
-      if (P0 && have(P0.key + 'h')) parseOnce(P0.key + 'h').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) for (const mt of [].concat(q.material)) foldLit(mt, a, b); }); }).catch(() => {});      // (its own failure is told where the body is landed)
+      if (P0 && have(P0.key + 'h') && FULL53(P0.key.slice(3)) === P0.key + 'h') parseOnce(P0.key + 'h').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) for (const mt of [].concat(q.material)) foldLit(mt, a, b); }); }).catch(() => {});      // (its own failure is told where the body is landed)
     }
 
     /* ================================================================ WHAT SPIRIT VISION SEES (the plan's 4 and 6): nothing on
@@ -7843,13 +7853,14 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
     }
     function worldFrame(wdt, st) {
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES53) FACES53.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zzface.js)
+      if (st !== 'cine') { if (FACES53) FACES53.near(); peopleLevels(); if (FACES53) FACES53.mid(); lodTick(); }
+      if (FACES53) FACES53.play(wdt, st);
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES53 || FACES53.stand()); }
     /* ================================================================ THE PLAY (masters/v31.0/parts/c_play.js: the plan's 5 and
        6, its 7)
        THE PHASES (the plan's 5: each a save): room -> knock -> fifth -> retreat -> lift.
@@ -7923,7 +7934,7 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
     const SPEAKER = { ds: () => cast.desmond, pm: () => cast.pim, ly: () => cast.lily };
     function speakerStarts(name) {
-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      if (FACES53) FACES53.say(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !walkerOf(P) && !P.stillTalk) talk(P, SECS[name] || 2.5);
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
@@ -10410,6 +10421,46 @@
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot
     };
+    /* ================================================================ THE THREE'S FACES (masters/v31.0/parts/c_zzface.js; v35.0, 28 Dec 2026, Chad's R291: "Faces that animate across all characters like how it was done in ep 5 chp 5"). Desmond, Auntie Lily and Pim at her desk, each with the finale's head of 73 movements, real teeth and a tongue, and at rest the person who was here
+       before (R200; the heads: masters/v31.0/people/heads.sh; Desmond's and Lily's are the next chapter's own, masters/v32.0/people/heads.sh). Whose face moves at a moment, which body stands under it, whom their eyes go to, their hair without shine: the engine's (src/faces/folk.mjs). What is said here is this chapter's own.
+       A body whose file with a moving face is not in the build is drawn as it always was, and nothing here is asked of it */
+    const FACED53 = ['desmond', 'lily', 'pim'].filter(n => have(FULL53(n)) && /hf$/.test(FULL53(n)));
+    /* a place that goes with somebody: metres to their left, over the floor, and before them */
+    const by53 = (n, l, u, f) => { const v = new THREE.Vector3(); return () => { const P = cast[n]; if (!P) return null; P.group.updateWorldMatrix(true, false); v.set(l, u, f).applyMatrix4(P.group.matrixWorld); return [v.x, v.y, v.z]; }; };
+    /* SHE AT THE DESK: ONLY HER EYES ACT, AND WHAT THEY SAY IS ABOUT THE ROOM (docs/V35.0-E5C3.md 7.1, 5; one picture, the same in every answer: whoever plays a second ending sees that she has done this before, and nothing is ever said about it). At "five oh eight" they stop where they are, half a second too long; they go to the board by her head, where that room's hook hangs
+       empty, and come back; and she speaks as if nothing were. (508 said: T is when his line begins) */
+    const HOOK53 = by53('pim', 0.60, 1.62, 0.72), LEDGER53 = by53('pim', 0.02, 1.00, 0.46), ROOM508 = (t) => [[t - 0.1, t + 3.30, 'pim', 'me'], [t + 3.30, t + 3.92, 'pim', HOOK53, 'hook'], [t + 3.92, t + 7.6, 'pim', 'me']];
+    const FACES53 = ctx.faces && ctx.faces.folk && FACED53.length ? ctx.faces.folk(THREE, {
+      names: FACED53, person: (n) => cast[n], code: { desmond: 'ds', lily: 'ly', pim: 'pm' }, num: '53', load: DATA.assets.includes('p53faces') ? 'p53faces' : null, lines: LINES, secs: SECS, thinks: /^zv53(o1|o2|o3|e1|d1|d2|l1|A4|B2|C4|C6|C7|D3|D6|D7|D8)$/,
+      films: [FILMSAPI.films, ['open', 'door', 'lift'], FILMSAPI], on: () => !!F1.film, seg: (n) => { F1.seg = n; }, cuts: (n) => { const L = LIFE53[n === 'open' ? 'intro' : /^[A-D]$/.test(n) ? 'end' + n : n]; return L && L.shots ? L.shots.filter(q => !q.only || (q.only === 'phone') === isNarrow()).map(q => q.t) : null; },
+      nod: 0.45, camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g),
+      land: (P, n) => { if (n === 'desmond' && P.lv[0]) for (const q of P.lv[0]) if (([].concat(q.material)[0] || {}).name === 'face') noseDark(q, [-0.000244, 0.796625, 0.143437]);      /* (the hollow of his nostrils, dark as it is on the body he had: c_cast.js) */
+        const F = PITS53[n]; if (F) for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.name !== 'lid' && m.name !== 'mouth') foldLit(m, F[0], F[1]); },
+      self: { desmond: { seed: 27, lead: 'left', frown: 0.25, knit: 0.3, blink: 4.8, low: 0.28, side: 0.78, rest: { eyeWideLeft: 0.28, eyeWideRight: 0.28 }, made: { browInnerUpLeft: 1.4, browInnerUpRight: 1.4, browOuterUpLeft: -0.9, browOuterUpRight: -0.9 }, leaves: { frightened: 1.6, uneasy: 1.2, concerned: 1.1, ashamed: 0.8, puzzled: 0.4 } },      /* (he was modelled with his brows drawn up in the middle, "one frozen face from midnight to dawn", ten silent readers said of him: the worry is his while the night frightens him, and gone when it is over) */
+        lily: { seed: 22, lead: 'right', frown: 0.24, blink: 5.2, low: 0.2, side: 0.7, rest: { eyeWideLeft: 0.36, eyeWideRight: 0.36 } }, pim: { seed: 33, lead: 'right', shows: 0.5, smile: 0.4, frown: 0.1, knit: 0, bed: 0.15, hold: 0.3, blink: 5.6, apart: 2.4, side: 1, low: 0.6, voice: 0.62 } },      /* (28 Dec 2026, R307: his own films as he decided them, and she in them as she was made, her small polite smile her own: nothing of it taken back; `voice`: she speaks low, as one does at a desk at one in the morning) */
+      hair: { ball: { lily: 0.20 }, asis: ['pim'] }, glint: () => 0.45, glintWide: true,      /* (a point of light in every eye, small and soft: an eye with none is a hole in a night's face) */
+      awake: { A: { pim: [['zv53A1', 1.6, 4.2]] }, B: { pim: [['zv53A1', 1.6, 4.2]] }, C: { pim: [['lobby', 0, 1.4]] } },
+      /* WHAT A FACE IS HELD AT OVER SECONDS OF A FILM, whatever it says or feels meanwhile: [{ t, to, a, b, v, h }], from `t` coming on over `a` seconds, from `to` going again over `b`; `v` the movements, 0 to 1; `h` the head's own [nod, turn, tilt], degrees (as `deeds` is Master Zavier's: c_zzahim.js). "I'm not looking. I'm not looking!": his eyes are pressed shut from a quarter of a
+         second before the first word until half a second after the last */
+      keeps: (film, who, T) => who === 'desmond' && film === 'door' && Number.isFinite(T.ds53d3) ? [{ t: T.ds53d3 - 0.45, to: T.ds53d3 + (SECS.ds53d3 || 2.62) + 0.5, a: 0.2, b: 0.5, v: { eyeBlinkLeft: 1, eyeBlinkRight: 1, eyeSquintLeft: 1, eyeSquintRight: 1, cheekSquintLeft: 0.85, cheekSquintRight: 0.85, browDownLeft: 1, browDownRight: 1, browInnerUpLeft: 0.1, browInnerUpRight: 0.1, browOuterUpLeft: 0, browOuterUpRight: 0, noseSneerLeft: 0.5, noseSneerRight: 0.5 }, h: [6, 0, 0] }] : [],
+      /* WHERE THE WORDS DO NOT SAY IT. Hers, above; "Five oh eight I close tonight": down to her ledger, and up for the bag. He whom the room has frightened looks back at what is behind him before he can say it */
+      looks: {
+        /* (her book, until he has come through the glass door; then up to him) */
+        open: (T) => [[T.glass - 1.0, T.lift - 2.4, 'pim', LEDGER53, 'ledger'], [T.lift - 2.4, T.lift + 0.8, 'pim', 'me']],
+        A: (T) => [...ROOM508(T.zv53A1), [T.pm53A2 + 0.2, T.pm53A2 + 2.15, 'pim', LEDGER53, 'ledger'], [T.pm53A2 + 2.15, T.ds53A1 + 0.4, 'pim', 'me']],
+        B: (T) => ROOM508(T.zv53A1),
+        C: (T) => [[T.lobby - 0.2, T.after, 'pim', 'me']],
+        D: (T) => [[T.lobby - 0.2, T.pm53D1 + 2.9, 'pim', 'me'], [T.pm53D1 + 2.9, T.pm53D1 + 4.6, 'pim', 'desmond'], [T.pm53D1 + 4.6, T.morning, 'pim', 'me']] },
+      moods: (() => { const none = ['calm', 0]; return {
+        open: { pim: none }, door: { desmond: ['frightened', 0.8] }, lift: { desmond: [['frightened', 0.6], ['ds53l1', -0.6, 'frightened', 0.8], ['zv53l2', 2.0, 'uneasy', 0.9]], pim: none },
+        A: { pim: none, desmond: [['uneasy', 0.8], ['r214', 0, 'relieved', 0.45], ['dawn', 0, 'tired', 0.55], ['ds53A4', 2.0, 'puzzled', 0.5]] },
+        B: { pim: [['calm', 0], ['lobby', 0, 'polite', 0.3]], desmond: [['uneasy', 0.7], ['blow', 0.8, 'relieved', 0.5], ['dawn', 0, 'polite', 0.35]], lily: [['uneasy', 0.75], ['lobby', 0.4, 'uneasy', 0.5], ['blow', 0.6, 'relieved', 0.6], ['dawn', 0, 'concerned', 0.4]] },
+        C: { pim: none, desmond: ['frightened', 0.7] },
+        D: { pim: [['calm', 0], ['lobby', 0, 'amused', 0.12]], desmond: [['frightened', 0.8], ['lobby', 0, 'concerned', 0.8], ['morning', 0, 'concerned', 0.6]] },
+        play: (n) => (n === 'desmond' ? [phase === 'knock' ? 'uneasy' : 'frightened', phase === 'retreat' ? 0.9 : 0.6] : n === 'pim' ? none : ['calm', 0.3]) }; })()
+    }) : null;
+    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
+    const faceOf = FACES53 ? (P) => FACES53.of(P) : () => null;
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
        (masters/v31.0/parts/d_play.js; from episode 5 chapter 2's) */
     const wallClock = { t: 0 };

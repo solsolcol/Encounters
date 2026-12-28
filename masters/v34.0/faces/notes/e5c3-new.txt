@@ -1,0 +1,275 @@
+# THE HOTEL CHAPTER'S NEW TALK (masters/v31.0/script/talk2.py, its words as mended at 17:12 of the same day, Chad's R300 and R301: fuller talk, people who answer one another): how DESMOND, AUNTIE LILY AND PIM say it, for their faces (HEADS2, 28 Dec 2026). Master Zavier's are HIM's.
+# NOT READ BY chapter.sh YET: a block goes into e5c3.txt the day its line is recorded (`python3 -I masters/v34.0/faces/notes/newtalk.py e5c3`, which moves every block whose line the registry has).
+# WHO THEY ARE: Desmond begins the night as the easiest man in the group, he laughs at his own words; from the knock on he is ashamed of being frightened; he comes back to himself by morning, and in D he is the one who sees through his friend. Auntie Lily jokes when all is well and says it straight when it is not.
+# Pim knows, and the one thing that ever shows is relief: "You sleep there already? Or not yet?"
+
+# ly53o1 | Lily | she complains because it is her part to
+Feels: disbelieving, a little; amused, a little.
+On "six": lifts her brows.
+On "early": shakes her head.
+On "old": nods.
+
+# ly53o2 | Lily | caught, and not sorry
+Feels: amused, clearly.
+On "free": lifts her brows.
+On "course": nods.
+After: 1 second.
+
+# pm53o1 | Pim | she counts two keys, and the second is that one
+Feels: polite, a trace.
+Then from "and": uneasy, a little.
+Hides: most of it.
+After: 1 second.
+
+# ds53o1 | Desmond | the easiest man in the group
+Feels: amused, a little.
+On "floor": lifts his brows.
+On "okay": nods.
+
+# pm53o2 | Pim | she does not let go of the key at once
+Feels: ashamed, a little.
+Hides: some of it.
+On "sorry": blinks.
+After: 1.5 seconds.
+
+# ds53o2 | Desmond | nothing troubles him
+Feels: amused, a little.
+On "never": shakes his head.
+On "right": lifts his brows.
+
+# pm53o3 | Pim | two beds, one guest: she says it and no more
+Feels: uneasy, a little.
+Hides: most of it.
+After: 1 second.
+
+# ds53o3 | Desmond | walking backwards to the lift, pleased with the world
+Feels: amused, clearly.
+On "okay": nods.
+On "bang": lifts his brows.
+After: 1 second.
+
+# ds53d2 | Desmond | on his knees beside him, the nearest his face ever comes
+Feels: concerned, strongly; frightened, clearly.
+On "you": sucks in a breath, a little.
+On "okay": pleads.
+On "stand": lifts his brows.
+On "come": breathes in.
+On "hold": nods.
+
+# ds53d3 | Desmond | his eyes pressed shut through all of it (c_zzface.js `keeps`)
+Feels: terrified, clearly.
+On "looking": shakes his head.
+On "looking" (2): shakes his head.
+
+# ds53l2 | Desmond | he tells it to the lift's doors
+Feels: frightened, a little; tired, a trace.
+On "bed": shakes his head.
+On "shoes": swallows.
+After: 1 second.
+
+# ds53l3 | Desmond | was it his fault
+Feels: frightened, clearly.
+On "no": shakes his head.
+On "cold": frowns, a little.
+On "bad": pleads, a little.
+After: 1 second.
+
+# ds53l4 | Desmond | he has seen the hand
+Feels: concerned, clearly.
+On "hand": frowns.
+After: 1.5 seconds.
+
+# ds53l5 | Desmond | gentle, and then he remembers
+Feels: concerned, a little.
+On "time": nods.
+Then from "bag": ashamed, a little.
+On "inside": blinks.
+
+# ds53A6 | Desmond | nobody gives a room that fast
+Feels: puzzled, clearly; disbelieving, a trace.
+On "ask": lifts his brows.
+After: 1 second.
+
+# pm53A3 | Pim | the one thing she must know
+Feels: concerned, a little.
+Hides: some of it.
+On "yet": lifts her brows.
+After: 1 second.
+
+# ds53A7 | Desmond | what he left up there
+Feels: uneasy, a little.
+On "yet": shakes his head.
+On "bag": frowns, a little.
+
+# pm53A5 | Pim | then he is all right
+Feels: relieved, a little.
+Hides: some of it.
+On "okay": nods.
+On "good": breathes out.
+
+# ds53A15 | Desmond | it is not good at all that it is good
+Feels: uneasy, clearly.
+On "good": frowns.
+On "why": lifts his brows.
+After: 1.5 seconds.
+
+# ds53A16 | Desmond | only a bag
+Feels: puzzled, clearly.
+On "tomorrow": lifts his brows.
+
+# pm53A4 | Pim | nobody goes up there in the dark, and that is all she says
+Feels: calm, clearly.
+Hides: some of it.
+On "not": shakes her head.
+After: 1 second.
+
+# ds53A8 | Desmond | the first breath he lets out since the knock
+Feels: relieved, a little; amused, a trace.
+On "good": nods.
+On "don't": shakes his head.
+
+# ds53A9 | Desmond | a grown man on the edge of a bed
+Feels: frightened, a little; ashamed, a trace.
+On "first": lifts his brows.
+
+# ds53A10 | Desmond | he waits for the answer with his whole face
+Feels: frightened, a little.
+On "and": lifts his brows.
+After: 1 second.
+
+# ds53A11 | Desmond | he had thought it would be like in the films
+Feels: puzzled, a little.
+On "chase": lifts his brows.
+
+# ds53A12 | Desmond | he asks it as a boy asks it
+Feels: ashamed, a little; amused, a trace.
+On "light": lifts his brows.
+After: 1 second.
+
+# ds53A13 | Desmond | daylight, and he is himself again
+Feels: amused, clearly.
+On "pig": nods.
+
+# ds53A14 | Desmond | it was funny until he said it
+Feels: amused, a little.
+Then from "floor": uneasy, a little.
+On "ran": shakes his head.
+On "even": lifts his brows.
+
+# ds53B2 | Desmond | he sees what his friend is typing
+Feels: uneasy, a little; disbelieving, a little.
+On "everybody": lifts his brows.
+On "now": frowns.
+
+# ds53B3 | Desmond | for once he is the sensible one
+Feels: doubtful, clearly.
+On "midnight": lifts his brows.
+On "nobody": shakes his head.
+
+# ly53B5 | Lily | she is frightened, and she is right
+Feels: frightened, clearly.
+On "why": lifts her brows.
+On "amulet": swallows.
+After: 1.5 seconds.
+
+# pm53B2 | Pim | one in the morning
+Feels: tired, clearly.
+Hides: some of it.
+
+# ds53B4 | Desmond | in his slippers, his hair on end
+Feels: tired, clearly; amused, a little.
+On "phone": lifts his brows.
+On "ding" (3): shakes his head.
+
+# ly53B6 | Lily | as she would ask it in a temple
+Feels: frightened, a little.
+On "something": lifts her brows.
+On "maybe": nods.
+
+# ly53B7 | Lily | herself again
+Feels: amused, clearly.
+On "three": lifts her brows.
+After: 1 second.
+
+# vn53B2 | another of the group | a voice in his telephone: nobody's face is there
+Heard.
+
+# ds53C2 | Desmond | he cannot have heard right
+Feels: disbelieving, clearly.
+On "talk": lifts his brows.
+Then from "threw": frightened, clearly.
+On "corridor": shakes his head.
+
+# ds53C3 | Desmond | his friend's own words against him
+Feels: frightened, clearly.
+On "yourself": pleads.
+
+# ds53C4 | Desmond | he has waited by that lift, counting
+Feels: concerned, strongly.
+On "brother": eyes widen, a little.
+On "happened": frowns.
+After: 1 second.
+
+# ds53C5 | Desmond | he does not want to know, and he asks
+Feels: frightened, clearly.
+On "anything": swallows.
+After: 1.5 seconds.
+
+# ds53D2 | Desmond | nobody has asked him to be brave
+Feels: concerned, clearly.
+On "so": lifts his brows.
+On "enough": shakes his head.
+
+# ds53D3 | Desmond | a lock would do it
+Feels: frightened, clearly.
+On "lock": pleads.
+
+# ds53D6 | Desmond | angry because he was frightened for him
+Feels: concerned, strongly; near tears, a little.
+On "don't": shakes his head.
+After: 1 second.
+
+# ds53D7 | Desmond | very quietly
+Feels: frightened, a little.
+On "still": lifts his brows.
+After: 1.5 seconds.
+
+# ds53D8 | Desmond | he sees through him, and is kind about it
+Feels: concerned, a little.
+On "act": shakes his head.
+After: 1 second.
+
+# ds53D9 | Desmond | the only thing left to do for him
+Feels: warm, a little.
+On "bag": nods.
+
+## HIS OWN, WHERE HE IS SEEN SAYING THEM (the door and the lift, as DIR3 shoots them; R184: calm, little shown)
+
+# zv53d3 | Zavier | low; his eyes do not leave the dark doorway over the other's shoulder
+Feels: uneasy, a little.
+Hides: some of it.
+On "don't": goes still.
+After: 1 second.
+
+# zv53d4 | Zavier | he has breath for three words
+Feels: uneasy, a little; tired, a trace.
+Hides: some of it.
+On "go": nods.
+
+# zv53l3 | Zavier | he has to know, and asks it without blame
+Feels: concerned, a little.
+On "say": frowns, a little.
+On "touch": frowns, a little.
+
+# zv53l4 | Zavier | it was nobody's fault
+Feels: calm, a little.
+On "no": shakes his head, a little.
+
+# zv53l5 | Zavier | he had not noticed his own hand; he says it as it is
+Feels: tired, a little; ashamed, a trace.
+On "hard": breathes out.
+After: 1.5 seconds, breathes in.
+
+# zv53l6 | Zavier | nobody is going back up
+Feels: tired, a little; calm, a little.
+On "leave": shakes his head, a little.
