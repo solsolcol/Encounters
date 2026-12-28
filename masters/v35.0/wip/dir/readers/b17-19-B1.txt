@@ -1,0 +1,48 @@
+**First, a mix-up you should know about.** I opened six pictures that are not from this set. Another reader was saving cuts under the same file names in the shared folder and overwrote mine. Those six showed the boy at a bus shelter with the man coming up behind him. I opened no notes. I saw they did not match the sheets, cut my own again into a private folder, and the answer below rests only on the four silent-B sheets.
+
+- Any reader who saved cuts straight into `/tmp/claude-0/s/917798009212/scratchpad/ag/main/read/` around 13:37 UTC should check that their cuts match their sheets.
+- I also moved about 70 of the other reader's cuts into `/tmp/claude-0/s/917798009212/scratchpad/ag/main/read/silB/` by mistake. They are still there.
+
+---
+
+**1. The story**
+- A boy in light blue stands dazed under the tree, red sparks round his head (P2). The man goes to him and the sparks go (P5). Sure.
+- The man turns to the group (W6) and they stare up (P7 to P12). I think he told them what is there. Fairly sure.
+- He speaks to the boy, head bowed (P16), then all walk back (P19). Sure.
+- At the hawker centre the woman in pink says something serious (P23), the man in red something pleased (P26). I cannot tell what.
+- In daylight she brings the old woman in purple and the boy to a flat, probably his, where he stands beside a Buddha (W26 to W36).
+- The cost: perhaps his privacy, since now they come to him. What he understood: perhaps that this is his to carry (W34). Both are guesses.
+- The phone pictures stop at P36, a woman against a blank wall. He never reappears, so there is no ending.
+
+**2. The people**
+- The man: I see into him only at P16 to P18 (sorry, or careful) and W34 (heavy). Elsewhere his face is a mask (P28, W22, W32).
+- The boy: entranced, not afraid (P4); ashamed (P33). That works.
+- The old woman in purple: frightened (P6), worried (W26). The easiest to read.
+- The woman in pink: tired and serious (P23); softer, asking (P35). The best face here.
+- The man in the leaf-print shirt enjoys himself (P11), the woman in green looks scornful rather than scared (P8), the man in red looks smug (P26).
+
+**3. The four strongest**
+- P13: from up in the tree, the crowd's faces tip up towards us. We become the thing up there.
+- P2: a small boy, red sparks, a giant tree, everyone's backs.
+- P23: her worn face against the bright stalls.
+- W34: Buddha, candle, his bowed head, two people waiting behind.
+
+It is not frightening. P2 and P13 are uneasy, then people grin and nothing happens. The wide ending leaves a small weight; the phone's leaves nothing.
+
+**4. Lost or bored**
+- You said the nephew wears glasses. The boy in blue never does; only an older man does (W6).
+- What are the sparks (P2), and why do they go?
+- P7 to P12: six pictures of people looking, never what they see.
+- P22 to P29: he never shares a picture with the people talking to him.
+- W26 to W36: everyone wears last night's clothes. The old woman enters first, then is gone (W34).
+
+**5. What looks wrong, worst first**
+1. W7 to W18 are too dark. Faces vanish; the overhead view (W10) is mud where P13 is clear.
+2. The torch hangs in the air, held by nobody (P13 to P15). Other lights are white blobs on bare fingers (P10).
+3. Hands hang like flat paddles (P10, P32). Three people share one bent-elbow pose (P13).
+4. The man has waxy skin, a black helmet of hair with a saw-tooth fringe (P28) and swollen upper arms (W33).
+5. The Buddha's knee melts into a flat grey sheet (W34).
+6. The old woman's blurred face sits inside razor-sharp, wiry hair (W28).
+7. People look pasted on a blank wall (P32 to P36).
+8. The man in red's head grows out of the woman in pink's hair (W8). A stray elbow hangs in the corner (W13).
+9. Identical grass tufts sit on bare concrete (W3).

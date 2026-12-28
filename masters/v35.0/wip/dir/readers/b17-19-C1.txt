@@ -1,0 +1,44 @@
+P and W share numbers (35 each, blank square not counted).
+
+**1. The story**
+Something takes hold of the young man in pale blue. He stares upward, red scraps drifting round him (P2-6), then his head tips right over (P18-20). The man in the cardigan goes to him alone, speaks, and bows his head (P28). In the wide cut the young man's head comes upright as he bows (W27 to W28). The group leaves (P30-32); the two walk off last (W33-35).
+
+How sure: something has him, 90%. The two leave together, 95%. The group really leaves, 65%. The bow freed him, 50%, from the wide cut only. The cost, 20%: perhaps his strength, since black closes round the picture (P24-33). What he has understood, 15%: ask, don't fight? No picture tells me.
+
+**2. The people**
+- **The man:** I see into him only in P27-29: worry, then shame or prayer. At the end (P33-35), nothing.
+- **The young man:** absent in P4-6, nobody home in P18-20; that works. In W33-35 he is sullen, shows no relief, never looks at the man. On the phone the frame cuts his face off there, so I never learn if he is all right.
+- **The others:** the woman in green is best, suspicion turning to dread (P13-15). The old woman is calm, almost amused (P16). The big man looks smug (P8): wrong. The rest stand like a choir.
+
+**3. The four strongest**
+- **P18:** a calm face on a neck gone wrong. The one chill.
+- **W27:** both men, the lamp between them.
+- **P24:** tiny from above, as if the tree is watching.
+- **P15:** her looking up scares me more than the tree does.
+
+Frightening for one shot. The tree (P22-23) is only a tree; I brightened it and nothing is there. It leaves a little loneliness, then stops rather than ends.
+
+**4. Lost or bored**
+- **P2-6:** he is at a bus stop. Where is the tree?
+- He wears no glasses; the only pair is on a man in the crowd (W7).
+- **P10-12, P27-29:** on the phone the man turns away, and later bows, to nobody.
+- **P13-17:** five faces, nothing happens. **P24-26:** one still, three times.
+- **P30-32:** whose legs, coming or going?
+
+**5. What looks wrong, worst first**
+1. Too dark. The wide cut is roughly half as bright as the phone; W10-17 and W22-32 are hard to read.
+2. The black rounded border (P24-33) looks like a peephole or a fault.
+3. Red dots stay in the same places on his neck and shirt (W10-12, W27-29), like LEDs.
+4. Lights with no torch: a white ball beside an open hand (P17, P31), a beam from nothing at his feet (P24).
+5. Hair: a solid black ball (P21), cut-out spikes (P28).
+6. Bodies: doll arms with paddle hands (P2, P34), an arm ending in a stump (P30), a woman half-squatting on air (W30).
+7. Two faces lit for different films, one brick red, one pale (P3, W34).
+8. Talking mouths are black slots without teeth (P5, P19).
+9. A laughing dinner advert, cut in half, is the brightest thing in W2-3.
+10. From above, the cardigan looks like black leather (P24); a gold line runs down the right edge of P18-20.
+
+---
+**Not part of the answer: another reader's result may be affected.** Several readers are cutting into the same `/tmp/claude-0/s/917798009212/scratchpad/ag/main/read/` folder under the same file names (`P01.png`, `W01.png` and so on).
+- **What happened:** my first cuts went there at about 13:37 UTC. Another reader's files have since replaced all 70 of them, and mine may have briefly replaced theirs. A reader working there at that moment may have opened pictures from this ending.
+- **This answer:** it is not affected. I re-cut into my own subfolder, `silentC_viewer_own`, before looking closely, and used only the four sheets you named.
+- **Other files:** I opened no notes. I saw only the first lines of another reader's cutting script, which held file paths.
