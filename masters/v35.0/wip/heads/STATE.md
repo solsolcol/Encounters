@@ -88,3 +88,9 @@
 - On the rented machine /root/heads: go7.sh waits for MAIN's filming, then builds (mk8), takes the judge's moments (jp5 g7), facecheck with passes (fc2), the chapter's checks (chk c17), the wait (wt), the finale's (chk5 d17), the page's memory (pm). Before the new teeth, on 268: motion check both frames nothing new, net THE SAME (e5c4-3.json rewritten), inventory nothing gone (tools/inventory.mjs mended: a list is not a body), chaptertest errors none.
 - The wait at a quarter speed, 268 against mine: the page's own work 37.1 s to 38.2; the first picture 48.0 s to 58.3 because nine heads came two by two: six at a time now (c_zzface.js headLine54), to be measured.
 - `final/` is written by rename only (os.replace): its files are linked into LENS', HIM's, DIR's and heads2's trees.
+
+## 28 Dec, 17:18 UTC
+- BUILD 272 (nine faces), 275 (DIR's opening) and 277 (my wait piece, OUT/wait.diff, seam 126 ctx.loadBeside) are in the project. My tree: detached on b542001b (277 + farm), only notes/e5c4.txt changed (Zavier's 21 new notes).
+- THE WAIT: at a quarter speed 44.4/38.8/39.3 s -> 32.1/28.5/29.4 (273 vs mine); with the new opening on a loaded machine 97.9 -> 77.0. wtp.sh <pairs> runs p and q side by side. A silent second core: deaf.mjs (in/deaf.mjs): 51 s, all ten faces.
+- (7) THE SAME CURE ELSEWHERE, measured (pc.sh, pc/p.txt on the card): painting at a quarter speed e5c3 2.1 of 22.9 s, e5c2 1.9 of 17.6, e5c1 2.4 of 23.1, e4c5 1.0 of 31.6, e4c4 0.3, e4c3 0.3: too little to feel; the engine's piece for it is written and set aside (scratch/aside.mjs, scratch/seam127.diff).
+- NEXT: the 66 new lines: `sh masters/v34.0/faces/newtakes.sh e5c4 <ag/voice/OUT54/audio>` when MAIN says they are there; notes for all 66 are written.

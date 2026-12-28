@@ -1,0 +1,4 @@
+#!/bin/bash
+# mkhim270.sh: OUT/him-270.diff = mine over (build 270 + the joined whole + the heads), e5c4 and e5c3 both; OUT/him-e5c3.diff = mine for e5c3 alone over the live build 270
+H=/tmp/claude-0/s/917798009212/scratchpad/ag/him; cd $H/t6; git add -A -- . ':!node_modules' ':!tools/net' ':!masters/v35.0/wip' 2>/dev/null; T=$(git write-tree); git diff --binary $(cat $H/w/base-t6.txt) $T -- . ':!src/chapters' ':!tools/net' ':!assets/p55zavn.glb' ':!assets/*hf.glb' ':!masters/v32.0/parts/a_twins.js' ':!masters/v31.0/parts/a_twins.js' > $H/OUT/him-270.diff
+python3 -I $H/w/e3tree.py > /dev/null; cp $H/w/him-e5c3.diff $H/OUT/him-e5c3.diff; cp -f assets/p55zavn.glb $H/OUT/final/.n && mv -f $H/OUT/final/.n $H/OUT/final/p55zavn.glb; (cd $H/OUT/final && sha256sum p55zavn.glb > ../final.sha256); ls -la $H/OUT/him-270.diff $H/OUT/him-e5c3.diff | awk '{print $5,$9}'

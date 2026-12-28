@@ -1,0 +1,6 @@
+/* how open his eyes are in every second he is seen in the opening, and what does it: his own shut weight (blink, the look down), the others he looks at; and the trace round the two faults */
+const HM = HIM54, P = HM.P, out = [], r = (x) => +(+x).toFixed(2), dg = (x) => Math.round(Math.atan2(Math.sin(x), Math.cos(x)) * 57.3), q = new THREE.Quaternion();
+const W = (t) => { const F = FC54.of(P); if (!F || !F.q) return null; const D = F.hd ? F.hd.D || F.hd.J : F.q.morphTargetDictionary, J = F.q.morphTargetInfluences; const g = (n) => (F.hd && F.hd.names ? J[F.hd.names.indexOf(n)] : J[(D || {})[n]]); return ['eyeBlinkLeft', 'eyeWideLeft', 'browDownLeft', 'jawOpen'].map(n => r(g(n) || 0)); };
+{ const [film, T] = FILM('open'); let line = []; for (let t = 0; t < 86; t += 1 / 30) { film.frame(t); HM.filmHim(true, t); const v = P.group.visible && HM.state && !HM.state.out; if (Math.abs(t * 2 - Math.round(t * 2)) < 0.02 || (t > 72.6 && t < 74.2)) { const w = W(t); if (t > 28) line.push(t.toFixed(2) + ' ' + F1.shot + (v ? '' : ' -') + ' ' + HM.on(t) + ' ' + (w ? w.join('/') : '?')); } HM.filmHim(false, t); } out.push(line.join('\n')); }
+{ const F = FC54.of(P); out.push('face ' + (F ? Object.keys(F).join(',') : 'none') + ' hd ' + (F && F.hd ? Object.keys(F.hd).join(',') : 'none')); }
+return out.join('\n');

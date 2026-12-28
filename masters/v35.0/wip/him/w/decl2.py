@@ -27,13 +27,17 @@ C={
 ''')}
 for k in (sys.argv[2:] or list(C)):
     c=C[k]; M='masters/v%s.0/'%c['m']; n=c['n']
-    s=rd(M+'parts/a_head.js'); old=re.search(r"\n      'p5[12]zfaces', 'p55zav', 'p55zavh', 'p55zavsk'",s).group(0)
-    ed(M+'parts/a_head.js',[(old,"\n      'p55zav', 'p55zavn', 'p55zavsk'"),("      p55zavh: \"his full body with a face that moves, the same way\",","      p55zavn: \"his near body with a face that moves, the same way: the finale's own, cut by what no picture shows (masters/v35.0/him/near.sh)\",")])
-    s=rd(M+'assemble.py'); a='mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"'
-    assert s.count(a)==1 and 'kept.names' not in s,(k,s.count(a))
-    s=s.replace(a,a+"\n     # a face whose file keeps its list ready made (Master Zavier's p55zavn) has no movements of its own to bring: their names and the list are laid on it as it lands\n     "+kept)
-    s=s.replace('    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;"','    # (and is opened by the engine, which knows such a file)\n    ("      parseOnce(key).then(({ scene: src }) => {\\n        if (!alive || !P.model) return;\\n        const made = [];", "      parseOnce(key).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {\\n        if (!alive || !P.model) return;\\n        const made = [];"),\n    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;"',1)
-    wr(M+'assemble.py',s); print('ok assemble',k)
+    if "'p55zavn'" in rd(M+'parts/a_head.js'): print('head there already',k)
+    else:
+        s=rd(M+'parts/a_head.js'); old=re.search(r"\n      'p5[12]zfaces', 'p55zav', 'p55zavh', 'p55zavsk'",s).group(0)
+        ed(M+'parts/a_head.js',[(old,"\n      'p55zav', 'p55zavn', 'p55zavsk'"),("      p55zavh: \"his full body with a face that moves, the same way\",","      p55zavn: \"his near body with a face that moves, the same way: the finale's own, cut by what no picture shows (masters/v35.0/him/near.sh)\",")])
+    if 'kept.names' in rd(M+'assemble.py'): print('assemble there already',k, 'faces.opened' in rd(M+'assemble.py'), 'Walk_Even' in rd(M+'assemble.py'))
+    else:
+        s=rd(M+'assemble.py'); a='mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"'
+        assert s.count(a)==1 and 'kept.names' not in s,(k,s.count(a))
+        s=s.replace(a,a+"\n     # a face whose file keeps its list ready made (Master Zavier's p55zavn) has no movements of its own to bring: their names and the list are laid on it as it lands\n     "+kept)
+        s=s.replace('    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;"','    # (and is opened by the engine, which knows such a file)\n    ("      parseOnce(key).then(({ scene: src }) => {\\n        if (!alive || !P.model) return;\\n        const made = [];", "      parseOnce(key).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {\\n        if (!alive || !P.model) return;\\n        const made = [];"),\n    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;"',1)
+        wr(M+'assemble.py',s); print('ok assemble',k)
     t=rd(M+'parts/a_twins.js'); t=re.sub(r'\n      p55zavh: [^\n]*','\n'+row+',',t); t=re.sub(r'\n      p55zavn: ([^\n]*),,','\n      p55zavn: \\1,',t)
     if 'p55zavn:' not in t: t=re.sub(r'(\n      p5pho: )','\n'+row+r',\1',t,count=1)
     t=re.sub(r'p55zavh [0-9a-f]{12}','p55zavn '+sha,t); wr(M+'parts/a_twins.js',t); print('twins',k,'p55zavn:' in t, 'p55zav:' in t)

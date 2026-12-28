@@ -1,0 +1,5 @@
+const E = window.__enc, root = E.scene || ctx.scene, out = []; root.updateMatrixWorld(true); const v = new THREE.Vector3();
+root.traverse(o => { if (!o.isMesh || !o.geometry.attributes.position) return; let p = o, in_ = false; while (p) { if (p.name === "the village's edge") in_ = true; p = p.parent; } if (!in_) return; const P = o.geometry.attributes.position, I = o.geometry.index; let n = 0, b = [9e9, 9e9, 9e9, -9e9, -9e9, -9e9], hit = 0; const has = [];
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); if (v.x > 2.8 && v.x < 4.2 && Math.abs(v.z - 94.04) < 0.6 && v.y < 0.6 && v.y > -0.3) { hit++; if (has.length < 8) has.push(v.toArray().map(q => +q.toFixed(3))); } }
+  if (hit) out.push((o.material.name || o.material.type) + ' col ' + o.material.color.getHexString() + ' alphaTest ' + o.material.alphaTest + ' transparent ' + o.material.transparent + ' map ' + (o.material.map && (o.material.map.name || (o.material.map.image && o.material.map.image.width))) + ' verts ' + P.count + ' there ' + hit + ' ' + JSON.stringify(has)); });
+return out.join('\n');

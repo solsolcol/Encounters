@@ -20,6 +20,6 @@ def view(D, tex, SC, sel, C, yaw, pitch, wide, tall, px, path, shade=True):
         if x1<x0 or y1<y0: continue
         gx,gy=np.meshgrid(np.arange(x0,x1+1),np.arange(y0,y1+1)); l0=((y[1]-y[2])*(gx-x[2])+(x[2]-x[1])*(gy-y[2]))/d; l1=((y[2]-y[0])*(gx-x[2])+(x[0]-x[2])*(gy-y[2]))/d; l2=1-l0-l1; z=l0*q[0,2]+l1*q[1,2]+l2*q[2,2]; m=(l0>=-1e-3)&(l1>=-1e-3)&(l2>=-1e-3)&(z>Z[y0:y1+1,x0:x1+1])
         if not m.any(): continue
-        u=np.clip((l0*uv[t[0],0]+l1*uv[t[1],0]+l2*uv[t[2],0]).round().astype(int),0,TW-1); v=np.clip((l0*uv[t[0],1]+l1*uv[t[1],1]+l2*uv[t[2],1]).round().astype(int),0,TH-1); n=l0*N[t[0],2]+l1*N[t[1],2]+l2*N[t[2],2]; s=np.clip(0.45+0.55*n,0.25,1) if shade else np.ones_like(n)
-        Z[y0:y1+1,x0:x1+1][m]=z[m]; I[y0:y1+1,x0:x1+1][m]=(tex[v,u]*s[...,None])[m].clip(0,255)
+        uf=l0*uv[t[0],0]+l1*uv[t[1],0]+l2*uv[t[2],0]; vf=l0*uv[t[0],1]+l1*uv[t[1],1]+l2*uv[t[2],1]; u=np.clip(np.floor(uf).astype(int),0,TW-2); v=np.clip(np.floor(vf).astype(int),0,TH-2); fu=np.clip(uf-u,0,1)[...,None]; fv=np.clip(vf-v,0,1)[...,None]; col=(tex[v,u]*(1-fu)+tex[v,u+1]*fu)*(1-fv)+(tex[v+1,u]*(1-fu)+tex[v+1,u+1]*fu)*fv; n=l0*N[t[0],2]+l1*N[t[1],2]+l2*N[t[2],2]; s=np.clip(0.45+0.55*n,0.25,1) if shade else np.ones_like(n)
+        Z[y0:y1+1,x0:x1+1][m]=z[m]; I[y0:y1+1,x0:x1+1][m]=(col*s[...,None])[m].clip(0,255)
     cv2.imwrite(path,I,[1,93])

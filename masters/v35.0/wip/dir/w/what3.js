@@ -1,0 +1,3 @@
+const E = window.__enc, root = E.scene || ctx.scene, out = []; root.updateMatrixWorld(true); const v = new THREE.Vector3();
+root.traverse(o => { if (!o.isMesh || !o.geometry.attributes.position || o.geometry.attributes.position.count !== 558) return; const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i += 6) { const b = [9e9, 9e9, 9e9, -9e9, -9e9, -9e9]; for (let k = 0; k < 6; k++) { v.fromBufferAttribute(P, i + k).applyMatrix4(o.matrixWorld); [v.x, v.y, v.z].forEach((q, j) => { b[j] = Math.min(b[j], q); b[j + 3] = Math.max(b[j + 3], q); }); } out.push('x ' + b[0].toFixed(2) + '..' + b[3].toFixed(2) + ' y ' + b[1].toFixed(2) + '..' + b[4].toFixed(2) + ' z ' + b[2].toFixed(2) + '..' + b[5].toFixed(2)); } });
+return out.join('\n');

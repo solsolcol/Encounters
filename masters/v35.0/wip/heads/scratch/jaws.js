@@ -1,5 +1,0 @@
-const out = {}; const w = (n, k) => { const F = cast[n].face, H = F && F.hd; return H && H.D[k] != null ? +H.w[H.D[k]].toFixed(2) : null; };
-{ const [film, T] = FILM('open'); out.T = Object.fromEntries(Object.entries(T).filter(([k, v]) => /^(ry|ds|js|ml|bn|rs|ly)54/.test(k)).map(([k, v]) => [k, +v.toFixed(2)])); out.ryan = []; for (let u = 20; u < 26; u += 0.1) { film.frame(u); out.ryan.push([+u.toFixed(1), w('ryan', 'jawOpen'), w('ryan', 'blink')]); } out.des = []; for (let u = 41; u < 47; u += 0.2) { film.frame(u); out.des.push([+u.toFixed(1), w('desmond', 'jawOpen'), w('desmond', 'blink')]); } }
-{ const [film] = FILM('endD'); out.D = []; for (const u of [19.8, 19.9, 20.4, 20.5, 20.6, 20.7]) { film.frame(u); out.D.push([u, ...NINE.map(n => n.slice(0, 3) + ' ' + w(n, 'blink') + ' ' + w(n, 'jawOpen'))]); } }
-{ const [film] = FILM('endA'); out.A = []; for (let u = 14; u < 20; u += 0.2) { film.frame(u); out.A.push([+u.toFixed(1), 'jason', w('jason', 'blink'), w('jason', 'jawOpen'), 'desmond', w('desmond', 'blink'), w('desmond', 'jawOpen')]); } }
-return JSON.stringify(out);

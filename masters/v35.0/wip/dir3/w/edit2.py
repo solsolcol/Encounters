@@ -1,0 +1,5 @@
+import re
+s=open('/tmp/claude-0/s/917798009212/scratchpad/ag/dir3/w/edit275.py').read(); i=s.index('# 1 THE PICTURE OF A WELCOME'); exec(s[:i])
+a="for (let i = 0; i < 16; i++) { const q = 2.6 - 0.105 * i; g.globalAlpha = 0.19; g.fillStyle = '#000'; g.beginPath(); g.ellipse(X1(zh), Y1(1.62), 0.082 * q / (zb - za) * W, 0.125 * q / (yb - ya) * H, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(X1(zh), Y1(1.02), 0.19 * q / (zb - za) * W, 0.47 * q / (yb - ya) * H, 0, 0, Math.PI * 2); g.fill(); }"
+b="g.fillStyle = '#000'; const dim = (y, rz, ry, q0, dq, n, a0, da) => { for (let i = 0; i < n; i++) { const q = q0 - dq * i; g.globalAlpha = a0 + da * i; g.beginPath(); g.ellipse(X1(zh), Y1(y), rz * q / (zb - za) * W, ry * q / (yb - ya) * H, 0, 0, Math.PI * 2); g.fill(); } }; dim(1.62, 0.082, 0.125, 1.85, 0.06, 15, 0.05, 0.02); dim(1.02, 0.19, 0.47, 1.5, 0.05, 10, 0.08, 0.035);      /* (it fades toward him: it had stopped in an oval round his head; the temple beside his face is outside of it) */"
+edit('c_yfilm.js',[(a,b)],mine=True)

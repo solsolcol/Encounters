@@ -1,2 +1,0 @@
-# up1.sh <n> : the pack for the machine: my diff over the tip and the files
-H=/tmp/claude-0/s/917798009212/scratchpad/ag/heads; cd $H/tree; sh ../scratch/mkcard.sh; rm -rf ../scratch/up; mkdir ../scratch/up; cp ../final/*.glb assets/faces-e5c4.json tools/face/standard.json ../scratch/up/; cp ../scratch/card.diff ../scratch/up/h6.diff; cp ../near/near.txt ../scratch/up/; cat ../scratch/card.base; tar cf ../scratch/heads-$1.tar -C ../scratch/up .; ls -la ../scratch/heads-$1.tar | awk '{print $5}'

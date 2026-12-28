@@ -1,0 +1,4 @@
+#!/bin/bash
+# wai.sh <body.glb> <out.glb> <Name>=<nose|chin|brow>[,<word>=<number>...] ... : A WAI for any body of ours (kit/wai.mjs): palms together, fingers up, thumbs at the nose (a teacher, an elder, a shrine), the chin (anybody), the brow (a monk, the Buddha); hold=<seconds> it stays. The body's own stand (Rest, else Idle_3) is under it
+set -e; S=/tmp/claude-0/s/917798009212/scratchpad/ag/move; IN=$(realpath "$1"); OUT=$(realpath -m "$2"); shift 2; cd $S/kit; T=/tmp/wai-$$; mkdir -p $T; cp "$IN" $T/a.glb; B=$(node takesof.mjs "$IN" | grep -oE '(^| )Rest ' | head -1 | tr -d ' '); B=${B:-Idle_3}
+for x in "$@"; do N=${x%%=*}; W=${x#*=}; AT=${W%%,*}; R=${W#$AT}; node wai.mjs $T/a.glb $B $T/b.glb $N at=$AT from=0.3 ${R//,/ } | tail -4 | cut -c1-900; mv $T/b.glb $T/a.glb; done; mv $T/a.glb "$OUT"; rm -rf "/tmp/wai-$$"

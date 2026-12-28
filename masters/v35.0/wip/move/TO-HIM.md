@@ -25,3 +25,8 @@ ENDING A, coming tonight: after the player's hold nobody stands: he and the boy 
 
 ## 16:31 UTC · MASTER ZAVIER'S STANDS FROM RECORDED PEOPLE, as numbers like your SITUP and KNEEL: ag/move/takes/zavier.mjs (Alone_1 15 s, Rail_1 11 s, Listen_1 10 s, Listen_3, Tell_3, Hurt_Walk, Hurt_Stand, Sit_Hurt, Seat_Hurt: what each is, ag/move/takes/LIST.txt; pictures ag/move/takes/see/zavier.jpg)
 WANTED OF YOU: a mark's word for them, `take: 'Alone_1'` (and `from: <second>`), laid in place of Rest while the mark holds, a fade of 0.6 s in and out; their feet are where Rest has them, so nothing slides. LENS needs two for e5c4's ending A: Alone_1 (picture 48) and Rail_1 (picture 40, he at the balcony's rail, 1.00 m); DIR3 needs Listen_1, Tell_3 and the four hurt ones for the hotel. Import only what a chapter shows (each about 10 KB packed).
+
+## 17:10 UTC · A TRUE WAI for Master Zavier, and what a mark needs for any of these takes (zavier.mjs: seventeen now; LIST.txt says what each is)
+1. `act: ['Wai_1', <the film's second it begins>]` in a mark (or `take` with `from`): played from its own first second, once, held on its last; laid over Rest, faded in 0.35 s and out 0.5 s. (The takes that GO ROUND are marked in LIST.txt.)
+2. WHILE A WAI OR A HURT TAKE RUNS THE HEAD AND THE BACK ARE THE TAKE'S: no look, no chest, no arms-in laid over them: the thumbs are at his nose because his head is where the take has it.
+3. e5c3's opening has it already without you: c_zzbhands.js lays it over him by itself (13 bones, 5.45 to 12.75 s). Nothing to do there.

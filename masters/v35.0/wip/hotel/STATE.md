@@ -1,8 +1,8 @@
-# HOTEL · STATE (28 Dec 2026, 15:28 UTC)
-LAW (MAIN 15:02): what Chad would not see at a glance, playing on his phone, is not made. Order: DIR3's opening first; then the thing at the door (it must frighten), his gold breath (not a fire), ending B's telephone. Nothing else.
-DONE: the place (live, build 270). OUT/window.diff (508's window goes out) handed to MAIN 15:13, its checks green.
-TELEPHONE: seen in DIR3's newest pictures (ag/dir3/w/n6): his message whole, at the top while the answers come, the clock going on 00:41 to 00:43: he has made it himself; nothing for me.
-MY FAULT, MENDED 15:25: I had turned two lens keys in c_yfilm.js (DIR3's file, not mine to touch). Taken out of tree/, of w/parts.big and of w/thing.sh (which now stops if a file of his differs). It never landed. The runs 28151822 and 28152202 of the farm and the pictures t1/ and th/ were made WITH it: not to be used as proof or as pairs. The lens goes to him as a proposal.
-NOW (16:42): thing.diff handed to MAIN (all six checks green, 28162143-HOTEL). Second piece = key 214 near + the beds (cloth over the edge, r508Sit): checks asked, w/farm-kb.log (28163826). THE TREE IS OUT: with it the net could not press door508 nor lift3 (28163539); why is not known: never to be landed as it is. The hem and the cups are out too.
-NEXT: 1 the face less a mask (nose, brow, cheeks down), no straight edge where its box ends (endC 31.98, endD 33.00); 2 the breath a plume of gold mist with fine sparks in it, not sparks alone; 3 one round on the card with HIS lens, live beside new; 4 w/thing.sh, checks on GitHub, pairs, hand over.
-COMMANDS: edit: python3 w/ehome.py w/e/<x>.py ; w/asm.sh ; w/thing.sh. Card: /root/hotel/thing.sh <link of thing.diff.gz> (live2.sh: the tip T with the piece in lab6, the tip alone in lab0, sent home as th.tar).
+# HOTEL · STATE (28 Dec 2026, 17:20 UTC)
+LAW (MAIN 15:02): what Chad would not see at a glance, playing on his phone, is not made.
+LANDED: thing-final.diff = build 276 (30d30916), held only for Lily's gold.
+HANDED 17:19: OUT/gold.diff over 1d7308f1 (Lily's light from one side, half, pale; nothing on the wall; Desmond's lime patch gone), OUT/judge-gold + key. Checks asked again on the exact diff: w/farm-gold2.log.
+NOW: the net's rows for build 274 (81 differences of the TIP ALONE, 28164056-HOTELA, w/m3/n-tip.txt): few rules, by name, each with its reason -> tools/net/allow/e5c3-274.json. Copy to work in: gold/ (tip 1d7308f1 + gold.diff).
+THEN: the key 214 near and the beds (OUT/key-beds.diff is NOT cut over the final thing yet: the last try did not apply; pieces laid apart in w/m3/finB/). Offered, not asked for by MAIN: hand it over only if it is quick, else say it is left.
+OUT FOR GOOD: the tree (net shifts not explained by it, but nobody would see it), the curtain's hem (DIR3's window is newer), the cups.
+RENTED MACHINE: off about 17:20; my pages closed.

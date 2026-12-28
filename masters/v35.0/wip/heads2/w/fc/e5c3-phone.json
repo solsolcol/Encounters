@@ -1,20 +1,20 @@
 {
  "chapter": "e5c3",
  "frame": "phone",
- "asset": "e5c3.0e2da1fbeb.js",
- "sha1": "2a649ca231ade4e869ec3de0fd001229f7d23039",
- "at": "2026-12-28T16:38:05.582Z",
+ "asset": "e5c3.931295f531.js",
+ "sha1": "6baeff1c887a5f32184f941c2d1b27826b977a09",
+ "at": "2026-12-28T17:10:34.464Z",
  "films": {
   "open": {
    "secs": 35,
    "frames": 1048,
    "read": {
     "pim": 182,
-    "zavier": 762
+    "zavier": 755
    },
    "faults": [
     {
-     "state": "NEW",
+     "state": "meant",
      "kind": "face",
      "who": "zavier",
      "t0": 7.7,
@@ -26,7 +26,7 @@
      "take": "Rest_In"
     },
     {
-     "state": "NEW",
+     "state": "meant",
      "kind": "face",
      "who": "zavier",
      "t0": 10.17,
@@ -264,16 +264,16 @@
   }
  },
  "looked": {
-  "doors": 84,
-  "walls": 3877,
+  "doors": 87,
+  "walls": 3881,
   "seats": 0,
   "car": 0,
-  "faces": 4371,
-  "stoop": 7965
+  "faces": 4364,
+  "stoop": 7976
  },
- "new": 2,
+ "new": 0,
  "known": 0,
- "meant": 14,
+ "meant": 16,
  "dnf": 0,
  "errors": 0
 }

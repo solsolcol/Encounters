@@ -1,3 +1,9 @@
+# DIR3 · STATE, 28 Dec 2026, 17:14 UTC (the newest first; older states below the line)
+THE OPENING IS WHOLE AND HANDED OVER: OUT/opening-final.diff over 224e241f (build 277), OUT/COMMIT-opening.txt, clips OUT/opening-phone.mp4 and -desk.mp4 (cut o13), pairs OUT/judge-opening. Judge: eleven of twelve; the one lost (304, 26.2 s) made anew since. How it is made again: w/edit275.py, w/edit2.py lay mends on w/g/fin.index; w/onto.py <new tip> <name> joins on a newer tip; w/makefin.sh <tip> <name> makes the diff; w/askl.sh the checks; the card: /root/dir3/onfilm.sh <link> <tag>.
+A PHONE'S PICTURE GOES FROM 0.11 TO 0.89 OF THE PAGE (not 0.77: I had cut my sheets there).
+NEXT: THE DOOR from inside 508, to the new talk (masters/v31.0/script/talk2.json; voices finished in ag/voice/OUT, lengths: ds53d2 3.27, zv53d3 1.41, ds53d3 2.64, zv53d4 1.49; lift: ds53l2 4.00, zv53l3 2.77, ds53l3 5.07, zv53l4 1.80, ds53l4 2.22, zv53l5 3.21, ds53l5 3.34, zv53l6 2.12). Working copy: ag/dir3/door (light copy of the tip with the opening in it).
+THEN: the lift, A, B, C, D; the opening's second cut (the hall scene with Pim, Auntie Lily, Desmond).
+----
 # DIR3 · STATE
 LANE: $S/ag/dir3 (S=/tmp/claude-0/s/917798009212/scratchpad) · tree: tree/ (e2224c66, build 262's record, LENS' engine laid; built: dist) · on the card: /root/dir3: one browser, two standing pages (./up.sh /root/dir3/dist-him; lab.log), ./run.sh <list.json> <out>; list entry { name, film, t, eye, at, fov: [phone, desk], pre: 'js with W', zav: 'js with Z' }, { reload: true } before the opening; at home w/get.sh <link> <folder>
 DONE 09:55: read; 30 places photographed; docs/V35.0-E5C3.md section 7 (grammar, seven pages); TO-HIM.md, TO-HEADS.md, FOUND.md; told to main.

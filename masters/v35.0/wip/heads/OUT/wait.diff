@@ -1,5 +1,34 @@
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index 07a96184..003996e1 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -100,6 +100,7 @@ counts the engine's opt-in seams):
+ | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 165 degrees a second at the most, gathered and spent; `pace` the chapter's own walk on its own clock, its steps as long as they are, as much of it on the body as the body goes, a turn on the spot made in steps (seven tenths of the walk's legs, a third of its arms); `knee: true` a walk on bent knees goes on straight ones, the hips carried up over the leg they stand on (the sergeant's: 22 degrees to 12); `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `arms: true` an arm that hangs, hangs: in at the ribs, outside a jacket's hem, the palm at the thigh, by the shoulder and the elbow alone, let go as it lifts (`src/people/arms.mjs`: for a body whose file is somebody else's; ours are mended in their takes); `rock: true` who stands, stands: a standing take's sway from foot to foot let through to a fifth, now and then a change of leg (`src/people/rock.mjs`); `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `least` how small in the picture they may be and still be laid (0.011: their head's share of its height, fourteen metres off); `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. Somebody a chapter holds by the hips (a take off its own mark, the group drawn back under it) is not thrown, and a spirit that rushes is let rush. A take that does not close, or is put on in one picture or in less than a fifth of a second, is gone over to in half a second, and a movement cut off by a change of take goes on and is spent in three tenths of one; half a turn made by a take's own hips, the group put round under it in the picture it ends, is one body going one way; swung round in one picture by less than a jump (thirty degrees or so), the head goes first and takes a third of a second, the hips after it; brought round on the spot while two standing takes cross, it is reckoned with both of them, never with the greater alone; a take with steps of its own (a reach up to an altar, a turn on his own feet) keeps its feet and its sway to itself; what a chapter lays on a joint after its takes (an arm's correction, a head that looks at somebody) stays on it. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
+ | `ctx.lib.light(THREE, { who, lamps, places, place, shots, today, hook })` | v35.0 (R238 to R242, R198; the hundred-and-twenty-first seam): THE FINALE'S LIGHT ON ANYBODY. Called once in `build()`: `who: { ryan: { P: () => cast.ryan, hair } }` names the people, `lamps` the lamps one can see burn (where each hangs, its colour, how much it gives; a number may be a function: a lamp that stutters), `places` how bright and how soft people are in each place (all its words, with their defaults, stand at the top of src/light/index.mjs), `place(x, z)` which place a spot is in. Each of them then has a lit side and a shaded one from those lamps, a thin edge from a lamp behind, the shade of nose and jaw, hair that gives nothing back but soft light (his R288), a soft shade under the shoes; his torch stays a round beam on them from four metres on and never burns a face near the lens. Laid just before the picture is drawn, as the same paint in another light, and given back right after it: no material, film, look or save of the chapter ever sees it; no light is added to any scene; never while Spirit Vision is open. The very words of the finale's light (src/light/lifted.mjs is GENERATED out of e5c5.js by `node tools/light/lift.mjs`, never edited; a changed name or line there stops it). What goes wrong with one person gives everybody their own paint back for good, said once, the game going on. Proven by fixturetest (lightAbsent, lightLaid) | nobody named: one test of an empty list a frame; e5c4's nine and Master Zavier (LAMPS54, LIGHT54 in masters/v32.0/parts/c_castlight.js) |
+ | `geometry.userData.own` / `geometry.userData.lists` | v35.0 (28 Dec 2026, LENS and HEADS; Chad's R291; the hundred-and-twenty-third seam): LIGHTER LISTS IN A MODEL'S OWN FILE. `lists`: `[[start, count, how far it strays in metres (, 1: for the depth alone)], ...]`, entry 0 the model itself; `own`: how many of the index's numbers are the model's own; both from the primitive's extras (written by `tools/listsin.mjs`, points, paint and movements byte for byte). The moment any file is read such a mesh is set to its own triangles (main.js `listsParsed`), so a chapter that knows nothing of lists draws what it always drew. A film's soft focus draws the world a second time for how far off everything is: that pass takes the lightest list straying under one point of its picture and puts back what it found (`?opt=depthLists:0` its way off), and in a film shot again leaves out what stands wholly beyond the place where it would be as soft as the end of the world (`?opt=depthFar:0`). WHOEVER READS `geometry.index.array` WHOLE stops at `userData.own`. Proven by fixturetest (listsRead, depthLists, depthFar) | — (no lists: nothing is touched) |
++| `ctx.loadBeside(key, promise)` | v35.0, seam 126 (28 Dec 2026, the wait before episode 5 chapter 4): WHAT A CHAPTER HAS SENT TO A SECOND CORE IS AWAITED AS A FILE IS. With no file in flight the curtain takes six quiet seconds for an answer; a face or a painted sheet still being worked out beside the page is no file, and on a slow phone, or where that core falls silent, a film would begin without it. Counted (`__enc.loads()`, kind `beside`) from the asking until the promise is settled, either way; the promise is handed back. Whoever uses it also gives up in the end and does the work on the page (e5c4: `aside54`, `headFile54`; src/faces/ahead.mjs). Absent: nothing counted (fixture: besideAbsent, besideOn) | — (only files are counted) |
+ | `filmLife.<film>.blur` / `kit.streak(o)` | v35.0, seam 125 (Chad's R299, 28 Dec 2026: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur for cinematic effect"): A FILM CAMERA'S MOTION BLUR ON WHOEVER IS THROWN (src/films/streak.mjs). `[[from, to, k or { k, who, far }], ...]`: while those seconds run every point of the picture is drawn out along the way it went since the picture before, as long as a shutter open for 1/24 s x k (1; no longer than nine hundredths of the picture's height): the LENS's own flight (his eyes thrown: the place runs out from where he goes; `far` how far off it is taken to stand, 2.6 m, or as the soft focus has drawn it) and, for each of `who` (a name the stage's filmHead knows, or a function of the stage that finds the body), their BODY, each limb along its own way, over a place that stays sharp. His own hands stay sharp; under Spirit Vision too; nothing across a cut; on the film's own clock. In play `kit.streak({ on, k, secs, far })`, several a moment apart thrown together; `null` ends it. Absent: nothing made, read or drawn (fixture: streakAbsent, streakUnsaid, streakOn, streakPlay; `?opt=streak:0`). Its two small programs are made under the curtain. Every throw there is, by measure: `FLIES=1` before the motion check lists whoever goes faster than a run. Used by ch3 (B), e4c4 (B), e4c5 (the gold wave), e5c3 (door, C, D, the shove); the finale's fall keeps its long exposure (kit.smear), made for slow motion |
+ | `filmLife.<film>.shots`, a stage's `filmHim(on, t)`, `ctx.rollShots(name, film, end)` | v35.0 (Chad's R291 and R295, 28 Dec 2026: "a total upgrade that follows the until dawn style"; the hundred-and-eleventh seam's own): AN OLDER FILM SHOT AGAIN. A whole film as a cut list, `[{ t, <kind>, ...how }, ...]`, each shot until the next one's `t`; kinds `eyes` (his own: the film's own picture), `face`, `over`, `two`, `thing`, `wide`, `with`; the film's own lens, clock, words, sounds and state run on under them untouched. What the director writes is his exactly, and he is told what is wrong with it; what he does not write is worked out by the finale's rules (nothing solid and nobody in the way, nobody cut by an edge or growing out of a head, both eyes, the eyes a third of the way down, the line between two not crossed). `key`: the light on them (the lamp he carries, stood where it is to come from, and put back: no program the more); `torch` a share of that lamp; `out`, `stand`: somebody left out of one picture, or stood aside for it. Every word: the head of `src/films/shots.mjs`; how it is used, seen and checked: docs/V35.0-SHOTS.md. `filmHim(true, t)` is called before a picture that is not his own eyes is worked out, `(false, t)` when it is drawn. `rollShots`: for a stage's `preroll` (107), every shot of a film staged and drawn once under the curtain. Tools: tools/films/plan.mjs (numbers, no card), board.sh (pictures). fixturetest shotsAbsent, shotsKinds, shotsKept, shotsWords, shotsRolled | — (the film is drawn as it was, the same to the last bit) |
+ | `ctx.lib.himself(THREE, K)` / `stage.filmHim(on, t)` | v35.0, the hundred-and-twenty-second (R291: "over the shoulder, etc, all kinds of movie like angles"): MASTER ZAVIER IN THE PICTURE of a film that is shot out of his own eyes, in the finale's own body and face (`p55zav`, `p55zavh`, nothing of either changed). Whatever takes a picture that is not his eyes (the shots of the 111th, `filmLife.<film>.shots`) tells the stage before it is worked out and after it is drawn; for that picture alone he stands where those eyes are, and is gone again: never in his own eyes' pictures, never in play. Everything he does is read off the film's own lens (src/people/him.mjs): he stands a hand's breadth behind it, turns his head first and then comes round in steps, walks at its pace on his own two recorded walks, stops, shifts his weight from leg to leg while others talk, goes by people and stands clear of what is solid; src/people/himself.mjs adds whom he looks at (whoever speaks, whom he says it to, the lens in his thoughts), his lips on what he says aloud and never on what he thinks, his torch in his hand's place, and past two and a half metres his moving face on his lighter body. A chapter DECLARES him: his person (made by its own maker from `ctx.lib.himself.body`), its words for a place, a take and a look, whose lines are whose, which of his are thoughts (`thinks`), to whom he says one (`to`), and only what a lens cannot say: `marks` (a place, a seat by its height or his eyes', out of the picture for a while, `go`: a way of his own by the second, `wall`: how near a wall), `looks`, `deeds` (what his face does on its own at a second; a breath and a lowered brow before each line he says are there already) and `awake`, `life` (the film's list of pictures, whose cuts are his) (seconds he does not blink in). `heard`: each of his footfalls as the planted foot comes down. e5c4: masters/v32.0/parts/c_zzahim.js; e5c3: masters/v31.0/parts/c_zzahim.js. Looked at by the motion check with HIM=1 (he stands in every step of every film) | nothing is made, loaded, asked or drawn |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index a8743bdf..e3381671 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -2705,6 +2705,12 @@ for (const [name, how] of [['streakAbsent', null], ['streakUnsaid', {}], ['strea
+ K.streakPlay = await p.evaluate(async () => { const e = window.__enc, S = e.streak.S, gap = S.gap, frame = () => new Promise(r => requestAnimationFrame(r)), d = e.stage.drum, x = d.position.x; S.gap = 9;
+   try { const d0 = S.drawn, m0 = S.moved; e.kit.streak({ on: d, k: 1, secs: 1.5 }); for (const T = performance.now(); performance.now() - T < 1300;) { d.position.x += 0.05; await frame(); } const r = { drawn: S.drawn - d0, moved: S.moved - m0, on: S.on }; for (const T = performance.now(); performance.now() - T < 1500 || S.on;) { await frame(); if (performance.now() - T > 20000) break; }
+     const d1 = S.drawn; await frame(); await frame(); r.after = S.on; r.still = S.drawn - d1; console.log('streakPlay', JSON.stringify(r)); return r.drawn >= 1 && r.moved >= 1 && !r.after && r.still === 0 && S.ok; } finally { S.gap = gap; d.position.x = x; e.kit.streak(null); } });
++/* v35.0 · THE HUNDRED-AND-TWENTY-SIXTH SEAM · WHAT A SECOND CORE IS STILL AT IS AWAITED AS A FILE IS (ctx.loadBeside). Unasked, nothing of it was ever counted; asked, one more is in flight until the promise is settled, whichever way it is, and none after; the promise is handed back, and a curtain that is up waits for it past the
++   six quiet seconds after which it takes nothing for an answer */
++K.besideAbsent = await p.evaluate(() => !window.__enc.loads().log.some(l => l.kind === 'beside'));
++K.besideOn = await p.evaluate(async () => { const e = window.__enc, S = e.stage, of = () => e.loads().log.filter(l => l.kind === 'beside'), n0 = e.loads().pending, turn = () => new Promise(r => setTimeout(r, 20)); let go, no; const A = new Promise(r => { go = r; }), B = new Promise((_, r) => { no = r; });
++  const back = S.loadBeside('a sheet', A) === A && S.loadBeside('a face', B) === B, two = e.loads().pending - n0, open = of().filter(l => !l.t1).length; go(7); await turn(); const one = e.loads().pending - n0; no(new Error('lost')); await turn(); const none = e.loads().pending - n0; console.log('beside', JSON.stringify({ back, two, open, one, none, log: of() }));
++  return back && two === 2 && open === 2 && one === 1 && none === 0 && of().length === 2 && of().every(l => l.t1 > 0 && !l.err); });
+ /* v28.0 · THE SEVENTY-THIRD SEAM — a film laid at its first instant (`layFirst`). Asked for with it, the fixture's `lay`
+    film's first track (the drum turned to 0.9) stands the moment kit.film returns; asked for without it, the drum stands
+    as play left it until the film's first frame is drawn (absent = unchanged: the check that it discriminates); each
 diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
-index f15e54b7..80f911ee 100644
+index f1a0ab5e..d5b5059b 100644
 --- a/masters/v32.0/assemble.py
 +++ b/masters/v32.0/assemble.py
 @@ -117,8 +117,8 @@ EDITS = [
@@ -14,10 +43,10 @@ index f15e54b7..80f911ee 100644
      ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {",
       "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      F1.seg = 0; F1.shot = K[0].t; for (let j = 1; j <= i; j++) if (K[j].cut) { F1.seg++; F1.shot = K[j].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {"),
 diff --git a/masters/v32.0/parts/b_world.js b/masters/v32.0/parts/b_world.js
-index 68771b88..5ff54d4e 100644
+index 68771b88..efb7f116 100644
 --- a/masters/v32.0/parts/b_world.js
 +++ b/masters/v32.0/parts/b_world.js
-@@ -201,7 +201,28 @@
+@@ -201,7 +201,29 @@
         metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
         warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
      const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -26,14 +55,15 @@ index 68771b88..5ff54d4e 100644
 +    /* THE HEAVIEST OF THESE SHEETS ARE PAINTED BESIDE THE PAGE (28 Dec 2026, the wait before the film). Asphalt grain by grain, grass blade by blade, the far trees leaf by leaf: fourteen painters were eight of the forty-four seconds a phone at a quarter of a desk's speed waits for this chapter, and while they painted nothing else went on. A second core paints
 +       them now, in these very words (each painter's own source handed over: they ask for a canvas, a stream of numbers and one another, nothing of the page), while the page goes on building. What the world is given is the page's own canvas, as it always was, blank until its picture is laid on it point for point, and the curtain waits for every one (`parsePend`).
 +       Where no second core will have them, or it falls silent, the page paints them itself, as before; and so it does with any sheet asked for once the curtain has risen (c_zzface.js facesStand): nothing blank is ever on screen. `?opt=paintAside:0`: it paints them all */
-+    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
-+    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
++    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, all: null, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
++    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; if (ASIDE54.all) { ASIDE54.all(); ASIDE54.all = null; } try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
 +    function asideCore54() {
 +      if (ASIDE54.off) return null; if (ASIDE54.w) return ASIDE54.w;
 +      try {
 +        const at = URL.createObjectURL(new Blob(['const wCanvas=(w,h)=>{const c=new OffscreenCanvas(w,h);return[c,c.getContext("2d")];};\n' + [rng, wSpots, leafEdge54, ...Object.values(PAINT54)].join('\n') + '\nconst F={' + Object.keys(PAINT54).join() + '};onmessage=(e)=>{const [i,n,a]=e.data;try{const r=F[n](...a),b=r.transferToImageBitmap?r.transferToImageBitmap():r;postMessage([i,b],[b.buffer||b]);}catch(x){postMessage([i,null,String(x&&x.message||x)]);}};'], { type: 'text/javascript' })), w = ASIDE54.w = new Worker(at);
 +        w.onmessage = (e) => { URL.revokeObjectURL(at); ASIDE54.quiet = 0; const q = ASIDE54.wait.get(e.data[0]); if (!q) return; ASIDE54.wait.delete(e.data[0]); if (e.data[1]) { ASIDE54.made++; q.res(e.data[1]); } else { console.warn('e5c4: a sheet painted by the page after all: ' + e.data[2]); q.own(); } if (!ASIDE54.wait.size) asideStop54(false); };
 +        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); asideStop54(true); };
++        if (ctx.loadBeside) ctx.loadBeside('sheets painted beside the page', new Promise(r => { ASIDE54.all = r; }));      // (awaited by the curtain as a file is)
 +        ASIDE54.quiet = 0; ASIDE54.tick = setInterval(() => { if (++ASIDE54.quiet > 8) asideStop54(true); }, 1500);      // (told by its silence while the page itself is awake: a tick is one turn of the page's, and whatever it had sent is read before the next)
 +      } catch { asideStop54(true); }
 +      return ASIDE54.w;
@@ -72,10 +102,10 @@ index d16169aa..18a21bc6 100644
      const LAMP_VC = (n) => (n ? `uniform vec4 uLmp[${n}]; varying vec2 vLmp; ` : '') + 'varying vec3 vLw;\n';
      const LAMP_VB = (n) => `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;
 diff --git a/masters/v32.0/parts/c_zzface.js b/masters/v32.0/parts/c_zzface.js
-index a629188c..f35e9728 100644
+index 03f197a8..605f4b49 100644
 --- a/masters/v32.0/parts/c_zzface.js
 +++ b/masters/v32.0/parts/c_zzface.js
-@@ -142,15 +142,17 @@
+@@ -149,15 +149,17 @@
        const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(new THREE.BufferAttribute(keep.slice(0, n), 1)); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
        const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); ballOf54(b, [m]); m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
        const own = (o) => /^(face|mouth|lid)$/.test(([].concat(o.material)[0] || {}).name || ''); P.hole54 = { m, body: P.lv[0].filter(o => !own(o)), face: P.lv[0].filter(own).map(o => o.material) }; }
@@ -91,13 +121,13 @@ index a629188c..f35e9728 100644
 +       and a head stands ready when its body asks for it. (`parsePend`: awaited by the curtain, as every file is) */
 +    const HEAD54 = new Map();
 +    function headFile54(key) { if (!FC54 || !FACE54.kept) return parseOnce(key); if (HEAD54.has(key)) return HEAD54.get(key); const again = () => { parsedGlb.delete(key); return parseOnce(key).then(r => r.scene); };
-+      parsePend++; const r = parseOnce(key).then(r => FACE54.kept(r.scene, BESIDE54, again).then(kept => ({ scene: r.scene, kept }))); r.then(() => { parsePend--; }, () => { parsePend--; }); HEAD54.set(key, r); return r; }
++      parsePend++; const r = parseOnce(key).then(r => FACE54.kept(r.scene, BESIDE54, again).then(kept => ({ scene: r.scene, kept }))); if (ctx.loadBeside) ctx.loadBeside(key + ', its face', r); r.then(() => { parsePend--; }, () => { parsePend--; }); HEAD54.set(key, r); return r; }
 +    /* (joined the moment it is laid on its bones, not at the curtain's next look) */
 +    function headTurn54(P, key) { const r = headFile54(key); r.then(() => setTimeout(() => { if (alive) faceLand(P); }, 0), () => {}); return r; }
-+    if (FC54) for (const n of NINE) { const k = cast[n] && cast[n].o.skins && cast[n].o.skins[0]; if (k && have(k)) headFile54(k).catch(() => {}); }
++    if (FC54) for (const n of FACED54) { const k = cast[n] && cast[n].o.skins && cast[n].o.skins[0]; if (k && have(k)) headFile54(k).catch(() => {}); }
      /* (asked by the stage's own `ready`: every landed head is joined and every hole cut before the curtain sends what is hidden to the card. Cut at the first picture that asked, nine of them went up as the opening began, on a phone alone) */
--    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
-+    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } if (r) ASIDE54.off = true; return r; }      // (the curtain is about to rise: a sheet painted from now on is painted at once, b_world.js aside54)
+-    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
++    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } if (r) ASIDE54.off = true; return r; }      // (the curtain is about to rise: a sheet painted from now on is painted at once, b_world.js aside54)
      function faceMid() { hairTick(); if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; holeLand(P, n); const H = P.hole54; if (!H || !H.m) continue;
          const top = P.lvShown === 0, far = top && !!mid54[n]; H.m.visible = far; for (const o of H.body) { o.visible = top && !far; o.userData.aside = far; } if (!far) { if (H.far) for (const q of H.face) q.polygonOffset = false; H.far = false; continue; }
          /* (the lighter skin goes on a little way under the face's rim: the face lies three millimetres before it, whatever the distance: how many steps of depth that is, by the lens's near plane and how far he stands. ONE number for the face, the mouth and the lashes, and nothing by a surface's slope: with a slope's share the walls behind the lips
@@ -131,12 +161,15 @@ index 7d863b6b..e8b7562d 100644
  if [ -f "$W/acts.json" ]; then [ -f "$W/rows-held.json" ] || echo '{}' > "$W/rows-held.json"; node "$F/act/pack3.mjs" "$W/acts.json" "$W/rows-held.json" "$W/base.json" "$W/faces-$K.json"; else cp "$W/base.json" "$W/faces-$K.json"; echo "NOBODY'S PERFORMANCE IS IN IT YET (act/README.md)"; fi
  if [ ! -f "$R/assets/faces-$K.json" ]; then echo "the game has no assets/faces-$K.json yet: $(wc -c < "$W/faces-$K.json") bytes made"; elif cmp -s "$W/faces-$K.json" "$R/assets/faces-$K.json"; then echo "THE SAME as assets/faces-$K.json, to the last letter"; else echo "NOT the game's: $(wc -c < "$W/faces-$K.json") bytes made, $(wc -c < "$R/assets/faces-$K.json") in the game"; exit 1; fi
 diff --git a/masters/v34.0/faces/chapters/e5c4.json b/masters/v34.0/faces/chapters/e5c4.json
-index 343ccf75..1306a405 100644
+index 0d1c8742..232d65ca 100644
 --- a/masters/v34.0/faces/chapters/e5c4.json
 +++ b/masters/v34.0/faces/chapters/e5c4.json
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  {
-  "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their head's file, its landmarks (tools/face/lm.py's, as masters/v32.0/people/heads.sh left them), and the scale those were taken at (the recipe's SC). Mala and Ravi have heads that move and say nothing in this chapter",
+- "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their head's file, its landmarks (tools/face/lm.py's, as masters/v32.0/people/heads.sh left them), and the scale those were taken at (the recipe's SC). Mala and Ravi have heads that move and say nothing in this chapter. Master Zavier (28 Dec 2026, R291): the finale's own head and marks, for the pictures that are not his own eyes; only the lines he says aloud have rows (his thoughts stay unspoken)",
+- "unseen": "^zv54(?!(o2|o4|f1|f2|f4|f7|A1|A2|A3|A5|A7|A8|A10|A11|A12|B1|B4|B5|B6|B7|C1|C2|C3|C6|C7|D1|D2|D4|D5|D7)$)",
++ "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their head's file, its landmarks (tools/face/lm.py's, as masters/v32.0/people/heads.sh left them), and the scale those were taken at (the recipe's SC). Mala and Ravi have heads that move and say nothing in this chapter. Master Zavier (28 Dec 2026, R291): the finale's own head and marks, for the pictures that are not his own eyes; only the lines he says aloud have rows (his thoughts stay unspoken); since the talk was written again whole (R300) the new lines he says aloud too, the last twenty-one of the list",
++ "unseen": "^zv54(?!(o2|o4|f1|f2|f4|f7|A1|A2|A3|A5|A7|A8|A10|A11|A12|B1|B4|B5|B6|B7|C1|C2|C3|C6|C7|D1|D2|D4|D5|D7|i11|i12|f8|f9|A15|A16|A17|A18|A19|A20|B11|B12|B13|B14|B15|C10|C11|D10|D11|D12|D13)$)",
 + "talk": "masters/v32.0/script/talk2.json",
   "heads": {
    "ryan": {
@@ -207,14 +240,13 @@ index 00000000..eac510fd
 +"$P" "$R/tools/face/voice/wordrows.py" "$W/rows.json" ${T:+--talk "$R/$T"} "$@"; gzip -9nc "$W/rows.json" > "$D.new"; mv "$D.new" "$D"
 +TAKES="$W/takes.json" sh "$F/chapter.sh" "$K" "$W/out" || [ -s "$W/out/faces-$K.json" ]; cp "$W/out/faces-$K.json" "$R/assets/faces-$K.json.new"; mv "$R/assets/faces-$K.json.new" "$R/assets/faces-$K.json"; echo "assets/faces-$K.json is the new one: now a build"
 diff --git a/masters/v34.0/faces/notes/e5c4.txt b/masters/v34.0/faces/notes/e5c4.txt
-index b8986907..4eb198e4 100644
+index 0cad8c19..c2d52a9a 100644
 --- a/masters/v34.0/faces/notes/e5c4.txt
 +++ b/masters/v34.0/faces/notes/e5c4.txt
-@@ -637,3 +637,199 @@ Feels: terrified, a little.
+@@ -782,3 +782,198 @@ Feels: ashamed, a little; calm, a little.
+ On "no": shakes his head.
+ On "one": nods.
  
- # ds54c1 | Desmond | a cry
- Feels: terrified, a little.
-+
 +## THE TALK WRITTEN AGAIN WHOLE (28 Dec 2026, Chad's R300: masters/v32.0/script/talk2.py): what goes on in each of the seven in their forty-five new lines, written with the talk beside it. The same law as above: small, slow, held, both sides alike; what is felt shows in the brows and the lids while the mouth has the words
 +## in, again
 +# ry54i2 | Ryan | asked by Master Zavier himself: shy, and glad to be asked
@@ -410,11 +442,23 @@ index b8986907..4eb198e4 100644
 +# ry54D5 | Ryan | he has to know whether he was alone with it
 +Feels: puzzled, a little; concerned, a trace.
 +On "see": lifts his brows.
+diff --git a/src/chapters/chtest.js b/src/chapters/chtest.js
+index fef5aaf5..2df89f10 100644
+--- a/src/chapters/chtest.js
++++ b/src/chapters/chtest.js
+@@ -695,6 +695,7 @@
+       /* v35.0: the finale's bodies for anybody (the hundred-and-twelfth seam), for fixturetest's own proof; nobody here is named */
+       lib: ctx.lib,
+       rollShots: ctx.rollShots,       // (v35.0, R291: a film's shots drawn once under the curtain)
++      loadBeside: ctx.loadBeside,     // (v35.0, seam 126: what a second core is still at, awaited as a file is)
+       /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
+          drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
+          step as CLOSE THE CIRCLE ('circle') */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index db0817fc..68f13eea 100644
+index ecb21a2f..feb56da5 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -2175,7 +2175,7 @@
+@@ -2182,7 +2182,7 @@
        const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
        if (!key) return;
        if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
@@ -423,7 +467,7 @@ index db0817fc..68f13eea 100644
          if (!alive || !P.model) return;
          const made = [];
          src.traverse(sm => { if (!sm.isSkinnedMesh) return;
-@@ -3841,7 +3841,28 @@
+@@ -3848,7 +3848,29 @@
         metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
         warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
      const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -432,14 +476,15 @@ index db0817fc..68f13eea 100644
 +    /* THE HEAVIEST OF THESE SHEETS ARE PAINTED BESIDE THE PAGE (28 Dec 2026, the wait before the film). Asphalt grain by grain, grass blade by blade, the far trees leaf by leaf: fourteen painters were eight of the forty-four seconds a phone at a quarter of a desk's speed waits for this chapter, and while they painted nothing else went on. A second core paints
 +       them now, in these very words (each painter's own source handed over: they ask for a canvas, a stream of numbers and one another, nothing of the page), while the page goes on building. What the world is given is the page's own canvas, as it always was, blank until its picture is laid on it point for point, and the curtain waits for every one (`parsePend`).
 +       Where no second core will have them, or it falls silent, the page paints them itself, as before; and so it does with any sheet asked for once the curtain has risen (c_zzface.js facesStand): nothing blank is ever on screen. `?opt=paintAside:0`: it paints them all */
-+    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
-+    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
++    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, all: null, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
++    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; if (ASIDE54.all) { ASIDE54.all(); ASIDE54.all = null; } try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
 +    function asideCore54() {
 +      if (ASIDE54.off) return null; if (ASIDE54.w) return ASIDE54.w;
 +      try {
 +        const at = URL.createObjectURL(new Blob(['const wCanvas=(w,h)=>{const c=new OffscreenCanvas(w,h);return[c,c.getContext("2d")];};\n' + [rng, wSpots, leafEdge54, ...Object.values(PAINT54)].join('\n') + '\nconst F={' + Object.keys(PAINT54).join() + '};onmessage=(e)=>{const [i,n,a]=e.data;try{const r=F[n](...a),b=r.transferToImageBitmap?r.transferToImageBitmap():r;postMessage([i,b],[b.buffer||b]);}catch(x){postMessage([i,null,String(x&&x.message||x)]);}};'], { type: 'text/javascript' })), w = ASIDE54.w = new Worker(at);
 +        w.onmessage = (e) => { URL.revokeObjectURL(at); ASIDE54.quiet = 0; const q = ASIDE54.wait.get(e.data[0]); if (!q) return; ASIDE54.wait.delete(e.data[0]); if (e.data[1]) { ASIDE54.made++; q.res(e.data[1]); } else { console.warn('e5c4: a sheet painted by the page after all: ' + e.data[2]); q.own(); } if (!ASIDE54.wait.size) asideStop54(false); };
 +        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); asideStop54(true); };
++        if (ctx.loadBeside) ctx.loadBeside('sheets painted beside the page', new Promise(r => { ASIDE54.all = r; }));      // (awaited by the curtain as a file is)
 +        ASIDE54.quiet = 0; ASIDE54.tick = setInterval(() => { if (++ASIDE54.quiet > 8) asideStop54(true); }, 1500);      // (told by its silence while the page itself is awake: a tick is one turn of the page's, and whatever it had sent is read before the next)
 +      } catch { asideStop54(true); }
 +      return ASIDE54.w;
@@ -453,7 +498,7 @@ index db0817fc..68f13eea 100644
      /* soft spots over a ground, wrapping with no seam */
      function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
        for (let s = 0; s < n; s++) { const cx0 = r() * W, cy0 = r() * H, q = lo + r() * (hi - lo), dark = r() < 0.55;
-@@ -5408,7 +5429,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -5420,7 +5442,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
      /* a sheet of sprays, 1.28 m of it, wrapping both ways: red and green hold a leaf's lean, blue its shade, alpha its shape AND its place in the pile: each spray has its own number from the back to the front, so fewer of them can be asked for near his eye, where a crown's shard is a big flat thing,
         and all of them far off (written point by point: a canvas keeps no colour where nothing is drawn) */
@@ -462,7 +507,7 @@ index db0817fc..68f13eea 100644
        const W = 512, r = rng(seed), [ca, xa] = wCanvas(W, W), [cb, xb] = wCanvas(W, W); xa.fillStyle = '#000'; xa.fillRect(0, 0, W, W); xb.fillStyle = 'rgb(128,128,96)'; xb.fillRect(0, 0, W, W);
        const lf54 = (px, py, a, L, w, sh, lv) => { const lx = 128 + Math.cos(a) * 34 + (r() - 0.5) * 70, ly = 128 + Math.sin(a) * 34 + (r() - 0.5) * 70;
          for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const cx = px + ox, cy = py + oy; if (cx < -L || cx > W + L || cy < -L || cy > W + L) continue;
-@@ -5419,8 +5440,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -5431,8 +5453,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        /* (the sprays far down first and dark, the near ones over them and lighter: a crown has depth. The first of them stand behind all the others, nearly black, and are asked for only well inside a shard: the roof over the walkers is a roof, and the sky comes through it in places, not in a thousand points) */
        for (const [n, s0, s1, l0, l1] of [[76, 12, 40, 97, 140], [24, 30, 74, 146, 186], [22, 58, 126, 187, 224], [18, 105, 225, 225, 255]]) for (let k = 0; k < n; k++) { let x = r() * W, y = r() * W, a = r() * 6.2832; const bend = (r() - 0.5) * 0.16, sh = s0 + r() * (s1 - s0), lv = l0 + (l1 - l0) * k / (n - 1);
          for (let i = 0; i < 8; i++) { const L = 32 + r() * 18, w = L * (0.21 + r() * 0.07); for (const sd of [-1, 1]) lf54(x, y, a + sd * (0.85 + r() * 0.35), L * (1 - i * 0.045), w, sh * (0.82 + r() * 0.36), lv); x += Math.cos(a) * 17; y += Math.sin(a) * 17; a += bend; } lf54(x, y, a, 40, 10, sh, lv); }
@@ -473,7 +518,7 @@ index db0817fc..68f13eea 100644
      const leafSheet54 = () => { if (!LEAFU.uLfT.value) LEAFU.uLfT.value = wLeafSheet54(54601); };
      const LAMP_VC = (n) => (n ? `uniform vec4 uLmp[${n}]; varying vec2 vLmp; ` : '') + 'varying vec3 vLw;\n';
      const LAMP_VB = (n) => `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;
-@@ -15226,15 +15247,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -15587,15 +15609,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(new THREE.BufferAttribute(keep.slice(0, n), 1)); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
        const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); ballOf54(b, [m]); m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
        const own = (o) => /^(face|mouth|lid)$/.test(([].concat(o.material)[0] || {}).name || ''); P.hole54 = { m, body: P.lv[0].filter(o => !own(o)), face: P.lv[0].filter(own).map(o => o.material) }; }
@@ -489,13 +534,13 @@ index db0817fc..68f13eea 100644
 +       and a head stands ready when its body asks for it. (`parsePend`: awaited by the curtain, as every file is) */
 +    const HEAD54 = new Map();
 +    function headFile54(key) { if (!FC54 || !FACE54.kept) return parseOnce(key); if (HEAD54.has(key)) return HEAD54.get(key); const again = () => { parsedGlb.delete(key); return parseOnce(key).then(r => r.scene); };
-+      parsePend++; const r = parseOnce(key).then(r => FACE54.kept(r.scene, BESIDE54, again).then(kept => ({ scene: r.scene, kept }))); r.then(() => { parsePend--; }, () => { parsePend--; }); HEAD54.set(key, r); return r; }
++      parsePend++; const r = parseOnce(key).then(r => FACE54.kept(r.scene, BESIDE54, again).then(kept => ({ scene: r.scene, kept }))); if (ctx.loadBeside) ctx.loadBeside(key + ', its face', r); r.then(() => { parsePend--; }, () => { parsePend--; }); HEAD54.set(key, r); return r; }
 +    /* (joined the moment it is laid on its bones, not at the curtain's next look) */
 +    function headTurn54(P, key) { const r = headFile54(key); r.then(() => setTimeout(() => { if (alive) faceLand(P); }, 0), () => {}); return r; }
-+    if (FC54) for (const n of NINE) { const k = cast[n] && cast[n].o.skins && cast[n].o.skins[0]; if (k && have(k)) headFile54(k).catch(() => {}); }
++    if (FC54) for (const n of FACED54) { const k = cast[n] && cast[n].o.skins && cast[n].o.skins[0]; if (k && have(k)) headFile54(k).catch(() => {}); }
      /* (asked by the stage's own `ready`: every landed head is joined and every hole cut before the curtain sends what is hidden to the card. Cut at the first picture that asked, nine of them went up as the opening began, on a phone alone) */
--    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
-+    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } if (r) ASIDE54.off = true; return r; }      // (the curtain is about to rise: a sheet painted from now on is painted at once, b_world.js aside54)
+-    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
++    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } if (r) ASIDE54.off = true; return r; }      // (the curtain is about to rise: a sheet painted from now on is painted at once, b_world.js aside54)
      function faceMid() { hairTick(); if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; holeLand(P, n); const H = P.hole54; if (!H || !H.m) continue;
          const top = P.lvShown === 0, far = top && !!mid54[n]; H.m.visible = far; for (const o of H.body) { o.visible = top && !far; o.userData.aside = far; } if (!far) { if (H.far) for (const q of H.face) q.polygonOffset = false; H.far = false; continue; }
          /* (the lighter skin goes on a little way under the face's rim: the face lies three millimetres before it, whatever the distance: how many steps of depth that is, by the lens's near plane and how far he stands. ONE number for the face, the mouth and the lashes, and nothing by a surface's slope: with a slope's share the walls behind the lips
@@ -546,10 +591,29 @@ index 1e03be70..10bf74ac 100644
  }
  export const aheadTold = () => ({ off: H.off, made: H.made, back: H.back });
 diff --git a/src/main.js b/src/main.js
-index d592575f..7ef6388e 100644
+index 9500e2d3..db1faef7 100644
 --- a/src/main.js
 +++ b/src/main.js
-@@ -17727,13 +17727,13 @@ function warmable(n) { const o = packOwner[n]; return (!o || o === CH_KEY) && he
+@@ -152,6 +152,10 @@ function loadBegin(key, kind) {
+   loadLog.push(r); if (loadLog.length > 600) loadLog.shift();
+   return r;
+ }
++/* v35.0 · THE HUNDRED-AND-TWENTY-SIXTH SEAM, `ctx.loadBeside(key, promise)` (28 Dec 2026, the wait before the tree chapter): WHAT A CHAPTER HAS SENT TO A SECOND CORE IS AWAITED AS A FILE IS. With no file left in flight the curtain takes six quiet seconds
++   for an answer (whenWorldReady), and a face or a painted sheet still being worked out beside the page is no file: on a slow phone, or where that core falls silent, the film would have begun without them. Counted from the asking until the promise is settled,
++   either way, and the promise handed back. A chapter that never calls it counts what it always did */
++function loadBeside(key, p) { const r = loadBegin(key, 'beside'), end = () => loadEnd(r); Promise.resolve(p).then(end, end); return p; }
+ /* v15.1: a model that ARRIVED but could not be put in the world. Where a
+    chapter parses once and places from the parse's PROMISE (episode 2's
+    caches), its placement runs after loadEnd has already counted the file as
+@@ -15170,6 +15174,7 @@ const CHCTX = {
+   seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
+   cellsOf,                            // v35.0 (R264, seam 119): a long thing's index laid stretch by stretch, so that only the stretches a lens can see are drawn
+   loadFail,                           // v15.1: a model landed but its placement threw
++  loadBeside,                         // v35.0: what a second core is still at, awaited as a file is (the hundred-and-twenty-sixth seam)
+   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
+      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
+      function, so the store is read at the moment of asking (sealedResults is declared further down). */
+@@ -17799,13 +17804,13 @@ function warmable(n) { const o = packOwner[n]; return (!o || o === CH_KEY) && he
     spot, exactly as before; only the warm lists stop asking on her behalf. */
  const HER_ONLY = new Set(['strings', 'whisper', 'swoosh', 'sobbing', 'gscream', 'ghostloop', 'gwail', 'gsigh',
                            'vghost', 'vscare1', 'vscare2', 'vscare3', 'vscare4']);
@@ -565,7 +629,7 @@ index d592575f..7ef6388e 100644
      const parts = [], seen = new Set(), text = (v) => {
        if (typeof v === 'function') parts.push(String(v));
        else if (v && typeof v === 'object') { if (seen.has(v)) return; seen.add(v); for (const k in v) text(v[k]); }
-@@ -17745,8 +17745,8 @@ function chText() {
+@@ -17817,8 +17822,8 @@ function chText() {
    return herSrc;
  }
  function herNamed(n) {
@@ -630,13 +694,13 @@ index 3ed025b4..7db54e7c 100644
  def loud(x):                                                                 # how loud the VOICE is, 120 a second, in decibels under the line's own loud syllables (90 Hz to 1 kHz, where a voice is and a breath is not)
      b, a = butter(2, [90 / 8000, 1000 / 8000], 'band'); y = filtfilt(b, a, x) ** 2; n = len(x) * HZ // 16000; i = (np.arange(n) * 16000 // HZ).astype(int); c = np.concatenate([[0], np.cumsum(y)]); w = 200
 diff --git a/tools/face/voice/wordrows.py b/tools/face/voice/wordrows.py
-index b9f9223a..de9abf1c 100644
+index 81c71a8c..bcddf41c 100644
 --- a/tools/face/voice/wordrows.py
 +++ b/tools/face/voice/wordrows.py
-@@ -2,19 +2,24 @@
- #   Since R187 the lips are made from the words (lips.py); of the voice network's work only the moment of each word and sound is still read. That much needs no network, no graphics card and no download: the script's words laid
+@@ -3,19 +3,24 @@
  #   on the take by the small recogniser (say.py), a second or two a line. Out: rows.py's own shape with nothing on the face yet, for lips.py and engine/pack.mjs (chapter.sh, gzipped as data/<chapter>-rows.json.gz).
  #   `--not zv`: whoever is never seen while he speaks (the player). A word in neither list is named: write it in words.txt, never guess.
+ #   A sound that is no line of the script (u53chant, a murmur with no words in it) may be named too: its sounds are put down as the recogniser hears them, and the lips are made of those.
 +#   (28 Dec 2026, R300: a chapter's talk written again whole) A NEW RECORDING, before the game knows it: <line>=<file>, made again whatever stands there; its words from --talk <a chapter's script/talk2.json> where that names the line, else the
 +#   registry's. All of it in one command, from a folder of takes to the game's own file: masters/v34.0/faces/newtakes.sh.
  import os, sys, json, numpy as np
@@ -655,9 +719,9 @@ index b9f9223a..de9abf1c 100644
 +    if k in O and k not in NEW: continue
 +    f = NEW.get(k) or take(k)
      if not f: print(f'{k}: no take'); continue
--    x = wav(f); L = say.lay(V[k].get('text') or '', x); n = int(np.ceil(len(x) / 16000 * 30)) + 1; O[k] = dict(names=ARKIT, rate=30, w=[[0] * len(ARKIT)] * n, gap=[0] * n, say=L)
-+    tx = SAID.get(k) or (V.get(k) or {}).get('text')
-+    if not tx: sys.exit(f'{k}: nobody says what its words are (neither the registry nor --talk)')
+-    x = wav(f); L = say.lay((V.get(k) or {}).get('text') or '', x); n = int(np.ceil(len(x) / 16000 * 30)) + 1; O[k] = dict(names=ARKIT, rate=30, w=[[0] * len(ARKIT)] * n, gap=[0] * n, say=L)
++    tx = SAID.get(k) or (V.get(k) or {}).get('text') or ''
++    if not tx and k in NEW: sys.exit(f'{k}: nobody says what its words are (neither the registry nor --talk)')
 +    x = wav(f); L = say.lay(tx, x); n = int(np.ceil(len(x) / 16000 * 30)) + 1; O[k] = dict(names=ARKIT, rate=30, w=[[0] * len(ARKIT)] * n, gap=[0] * n, say=L)
      if L.get('miss'): miss[k] = L['miss']
      print(k, round(len(x) / 16000, 2), len(L['words']), 'words', ' '.join(L.get('miss') or []), flush=True)

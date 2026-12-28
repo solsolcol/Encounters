@@ -1,0 +1,1434 @@
+[
+ {
+  "scene": "in",
+  "head": "THE WALK IN (play, on its rails: the new lines only where nothing else is said or asked for)",
+  "lines": [
+   {
+    "key": "zv54i1",
+    "who": "zv",
+    "text": "Before we go. Everybody wearing your amulet?",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "rs54i1",
+    "who": "rs",
+    "text": "Got.",
+    "today": true,
+    "secs": 0.74
+   },
+   {
+    "key": "ds54i1",
+    "who": "ds",
+    "text": "Got, Brother.",
+    "today": true,
+    "secs": 1.36
+   },
+   {
+    "key": "bn54i1",
+    "who": "bn",
+    "text": "This time I bring.",
+    "today": true,
+    "secs": 2.27
+   },
+   {
+    "key": "zv54i2",
+    "who": "zv",
+    "text": "I led from the front.",
+    "today": true,
+    "secs": 1.37
+   },
+   {
+    "key": "zv54i11",
+    "who": "zv",
+    "tag": "warm",
+    "text": "Ryan. First time with us. The food okay?",
+    "where": "the walk in, between the first two lamps: to Ryan, who walks behind him",
+    "today": false
+   },
+   {
+    "key": "ry54i2",
+    "who": "ry",
+    "tag": "shy",
+    "text": "Very good. Auntie ordered so much, I cannot walk already.",
+    "where": "the walk in: to Master Zavier",
+    "today": false
+   },
+   {
+    "key": "zv54i12",
+    "who": "zv",
+    "tag": "amused",
+    "text": "Every time she orders like that.",
+    "where": "the walk in: to Ryan",
+    "today": false
+   },
+   {
+    "key": "ly54i2",
+    "who": "ly",
+    "tag": "teasing",
+    "text": "Eh, Brother, I can hear ah.",
+    "where": "the walk in: from behind them",
+    "today": false
+   },
+   {
+    "key": "zv54i3",
+    "who": "zv",
+    "text": "As we walked through the dark, the familiar thing happened again. My mouth began chanting on its own.",
+    "today": true,
+    "secs": 7.05
+   },
+   {
+    "key": "ry54i1",
+    "who": "ry",
+    "text": "Brother? You're saying something?",
+    "today": true,
+    "secs": 2.5
+   },
+   {
+    "key": "zv54i4",
+    "who": "zv",
+    "text": "It's okay. Keep walking.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "ds54i2",
+    "who": "ds",
+    "text": "That one is normal. Last time also like that.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "zv54i5",
+    "who": "zv",
+    "text": "By then I had experienced it enough to recognise what was happening.",
+    "today": true,
+    "secs": 3.85
+   },
+   {
+    "key": "zv54i6",
+    "who": "zv",
+    "text": "It felt almost as though I was clearing the path ahead of the group.",
+    "today": true,
+    "secs": 3.61
+   },
+   {
+    "key": "js54i1",
+    "who": "js",
+    "text": "So quiet. Where got ghost.",
+    "today": true,
+    "secs": 2.8
+   },
+   {
+    "key": "ly54i1",
+    "who": "ly",
+    "text": "Jason. Mouth.",
+    "today": true,
+    "secs": 1.93
+   },
+   {
+    "key": "js54i2",
+    "who": "js",
+    "tag": "joking",
+    "text": "Auntie, if one comes, you scold it. Confirm run away.",
+    "where": "the walk in: to Auntie Lily",
+    "today": false
+   },
+   {
+    "key": "rs54i3",
+    "who": "rs",
+    "tag": "laughing",
+    "text": "Aiyoh, don't make me laugh. I want to go toilet already.",
+    "where": "the walk in: from the group",
+    "today": false
+   },
+   {
+    "key": "ml54i1",
+    "who": "ml",
+    "text": "Eh, the plane so low.",
+    "today": true,
+    "secs": 2.31
+   },
+   {
+    "key": "zv54i7",
+    "who": "zv",
+    "text": "Chant. Blow. Keep moving.",
+    "today": true,
+    "secs": 3.93
+   },
+   {
+    "key": "rs54i2",
+    "who": "rs",
+    "text": "Wah, suddenly so cold.",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "zv54i8",
+    "who": "zv",
+    "text": "It was heavier along this stretch than anywhere else. Nothing in me said to blow. So I kept walking.",
+    "today": true,
+    "secs": 8.09
+   },
+   {
+    "key": "zv54i9",
+    "who": "zv",
+    "text": "Don't. Keep walking.",
+    "today": true,
+    "secs": 2.17
+   },
+   {
+    "key": "zv54i10",
+    "who": "zv",
+    "text": "No. Not this one.",
+    "today": true,
+    "secs": 1.85
+   }
+  ]
+ },
+ {
+  "scene": "fence",
+  "head": "THE FENCE (the film): ten people at the foot of a dark stair; jokes, then a silence nobody planned",
+  "lines": [
+   {
+    "key": "js54f1",
+    "who": "js",
+    "text": "This one ah? Like that only?",
+    "today": true,
+    "secs": 2.49
+   },
+   {
+    "key": "rs54f1",
+    "who": "rs",
+    "text": "So dark. Cannot see anything.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "bn54f1",
+    "who": "bn",
+    "text": "Last time I came here for X-ray, you know. Army time. That time still a proper hospital.",
+    "today": true,
+    "secs": 6.01
+   },
+   {
+    "key": "js54f4",
+    "who": "js",
+    "tag": "curious",
+    "text": "Got see anything or not, that time?",
+    "where": "the fence: to Uncle Benny",
+    "today": false
+   },
+   {
+    "key": "bn54f2",
+    "who": "bn",
+    "tag": "dry",
+    "text": "Got. The queue. Four hours.",
+    "where": "the fence: to Jason",
+    "today": false
+   },
+   {
+    "key": "ml54f1",
+    "who": "ml",
+    "text": "'State property.' Cannot go in one.",
+    "today": true,
+    "secs": 3.06
+   },
+   {
+    "key": "ml54f2",
+    "who": "ml",
+    "tag": "uneasy",
+    "text": "Eh, that window still got curtain.",
+    "where": "the fence: her torch still on the board, her eyes up",
+    "today": false
+   },
+   {
+    "key": "ds54f2",
+    "who": "ds",
+    "tag": "nervous",
+    "text": "Where got curtain?",
+    "where": "the fence: to Mei Ling",
+    "today": false
+   },
+   {
+    "key": "ml54f3",
+    "who": "ml",
+    "tag": "puzzled",
+    "text": "...Just now got leh.",
+    "where": "the fence",
+    "today": false
+   },
+   {
+    "key": "zv54f1",
+    "who": "zv",
+    "text": "We stop here. Nobody goes up.",
+    "today": true,
+    "secs": 2.57
+   },
+   {
+    "key": "js54f2",
+    "who": "js",
+    "text": "Hello? Anybody home?",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "ly54f1",
+    "who": "ly",
+    "text": "Jason!",
+    "today": true,
+    "secs": 0.95
+   },
+   {
+    "key": "zv54f2",
+    "who": "zv",
+    "text": "Don't call out. We came, we saw the outside. Enough.",
+    "today": true,
+    "secs": 5.45
+   },
+   {
+    "key": "js54f5",
+    "who": "js",
+    "tag": "sheepish",
+    "text": "Joking only, Brother.",
+    "where": "the fence: his phone comes down",
+    "today": false
+   },
+   {
+    "key": "zv54f8",
+    "who": "zv",
+    "tag": "serious",
+    "text": "I know. Not here.",
+    "where": "the fence: to Jason",
+    "today": false
+   },
+   {
+    "key": "zv54f3",
+    "who": "zv",
+    "text": "Nothing dramatic happened. But the atmosphere was heavy.",
+    "today": true,
+    "secs": 3.93
+   },
+   {
+    "key": "zv54f9",
+    "who": "zv",
+    "tag": "concerned",
+    "text": "Ryan. You okay?",
+    "where": "the fence: Ryan stands a little apart, his head lifted",
+    "today": false
+   },
+   {
+    "key": "ry54f1",
+    "who": "ry",
+    "tag": "puzzled",
+    "text": "Ya. Eh, you all smell flowers or not?",
+    "where": "the fence: nobody moves",
+    "today": false
+   },
+   {
+    "key": "ly54f2",
+    "who": "ly",
+    "tag": "urgent",
+    "text": "Shh! Ryan. At night you smell anything, you don't say.",
+    "where": "the fence: her hand on his arm",
+    "today": false
+   },
+   {
+    "key": "ry54f2",
+    "who": "ry",
+    "tag": "confused",
+    "text": "Why?",
+    "where": "the fence",
+    "today": false
+   },
+   {
+    "key": "bn54f3",
+    "who": "bn",
+    "tag": "serious",
+    "text": "Tomorrow then we tell you.",
+    "where": "the fence: no joke in it",
+    "today": false
+   },
+   {
+    "key": "js54f3",
+    "who": "js",
+    "text": "Nothing happen leh.",
+    "today": true,
+    "secs": 1.63
+   },
+   {
+    "key": "ds54f1",
+    "who": "ds",
+    "text": "Nothing happen is good. Can go?",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "zv54f4",
+    "who": "zv",
+    "text": "We go back the same way. Stay together.",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "zv54f5",
+    "who": "zv",
+    "text": "Something made me look back. I opened my sight.",
+    "today": true,
+    "secs": 3.53
+   },
+   {
+    "key": "zv54f6",
+    "who": "zv",
+    "text": "Red smoke, all over the building. From the ground to the roof. Too many of them to count.",
+    "today": true,
+    "secs": 5.85
+   },
+   {
+    "key": "zv54f7",
+    "who": "zv",
+    "text": "Walk faster. Don't stop for anything.",
+    "today": true,
+    "secs": 2.41
+   }
+  ]
+ },
+ {
+  "scene": "turn",
+  "head": "THE TURN (the film): nearly home, everybody talking again; one of them has stopped",
+  "lines": [
+   {
+    "key": "bn54t1",
+    "who": "bn",
+    "tag": "cheerful",
+    "text": "Tomorrow morning nobody call me before ten.",
+    "where": "the turn: the village lights already in sight",
+    "today": false
+   },
+   {
+    "key": "rs54t1",
+    "who": "rs",
+    "tag": "amused",
+    "text": "Who wants to call you?",
+    "where": "the turn: to Uncle Benny",
+    "today": false
+   },
+   {
+    "key": "ly54t1",
+    "who": "ly",
+    "tag": "calling",
+    "text": "Ryan ah, walk faster.",
+    "where": "the turn: she has not looked round yet",
+    "today": false
+   },
+   {
+    "key": "ry54t1",
+    "who": "ry",
+    "text": "Eh, there is something sitting on the tree.",
+    "today": true,
+    "secs": 3.26
+   },
+   {
+    "key": "js54t1",
+    "who": "js",
+    "tag": "uneasy",
+    "text": "Don't joke, bro. Not funny.",
+    "where": "the turn: nobody laughs",
+    "today": false
+   },
+   {
+    "key": "ry54t2",
+    "who": "ry",
+    "tag": "dazed",
+    "text": "I'm not joking.",
+    "where": "the turn: his eyes do not come down",
+    "today": false
+   },
+   {
+    "key": "zv54t1",
+    "who": "zv",
+    "text": "I knew that look. I had it once myself, as a recruit, on a night range.",
+    "today": true,
+    "secs": 5.45
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · DON'T LOOK, JUST WALK",
+  "lines": [
+   {
+    "key": "zv54A1",
+    "who": "zv",
+    "text": "Don't look. Just walk.",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "ry54A1",
+    "who": "ry",
+    "text": "But it's—",
+    "today": true,
+    "secs": 1.44
+   },
+   {
+    "key": "zv54A2",
+    "who": "zv",
+    "text": "Ryan. Look at me. Walk.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "ry54A8",
+    "who": "ry",
+    "tag": "frightened",
+    "text": "I can't. My eyes keep going up.",
+    "where": "A: under the tree",
+    "today": false
+   },
+   {
+    "key": "zv54A15",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Then look at my shoes. Only my shoes. Come.",
+    "where": "A: he turns and walks, slowly, so that Ryan can follow them",
+    "today": false
+   },
+   {
+    "key": "ds54A1",
+    "who": "ds",
+    "text": "Come, come. Don't see. I also don't see.",
+    "today": true,
+    "secs": 3.48
+   },
+   {
+    "key": "js54A1",
+    "who": "js",
+    "text": "Brother. What was it? You saw?",
+    "today": true,
+    "secs": 2.47
+   },
+   {
+    "key": "zv54A3",
+    "who": "zv",
+    "text": "Walk first.",
+    "today": true,
+    "secs": 1.37
+   },
+   {
+    "key": "js54A2",
+    "who": "js",
+    "tag": "scared",
+    "text": "Is it following us?",
+    "where": "A: walking backwards beside them",
+    "today": false
+   },
+   {
+    "key": "zv54A16",
+    "who": "zv",
+    "tag": "firm",
+    "text": "Look in front, Jason. Walk.",
+    "where": "A: to Jason",
+    "today": false
+   },
+   {
+    "key": "zv54A4",
+    "who": "zv",
+    "text": "We did not approach it. We did not call out to it. We did not investigate. And most importantly, we left.",
+    "today": true,
+    "secs": 10.17
+   },
+   {
+    "place": "THE VILLAGE'S LIGHTS"
+   },
+   {
+    "key": "ly54A1",
+    "who": "ly",
+    "text": "Ryan. You okay?",
+    "today": true,
+    "secs": 1.95
+   },
+   {
+    "key": "ry54A2",
+    "who": "ry",
+    "text": "Okay. A bit cold only.",
+    "today": true,
+    "secs": 2.91
+   },
+   {
+    "key": "ly54A4",
+    "who": "ly",
+    "tag": "worried",
+    "text": "Wah, your hand so cold.",
+    "where": "A: she has taken it",
+    "today": false
+   },
+   {
+    "key": "js54A3",
+    "who": "js",
+    "tag": "impatient",
+    "text": "Brother, now can say or not? What was up there?",
+    "where": "A: the village's lights",
+    "today": false
+   },
+   {
+    "key": "zv54A17",
+    "who": "zv",
+    "tag": "calm",
+    "text": "No. And you don't go back to find out, okay?",
+    "where": "A: to Jason",
+    "today": false
+   },
+   {
+    "key": "js54A4",
+    "who": "js",
+    "tag": "sheepish",
+    "text": "...I never say I want to go.",
+    "where": "A: to Master Zavier",
+    "today": false
+   },
+   {
+    "key": "rs54A1",
+    "who": "rs",
+    "tag": "dry",
+    "text": "He want to lah. See his face.",
+    "where": "A: Auntie Rose, not looking up from her bag",
+    "today": false
+   },
+   {
+    "key": "zv54A5",
+    "who": "zv",
+    "text": "Everybody go home. Drink something hot. Anything not right tonight, you call me.",
+    "today": true,
+    "secs": 7.05
+   },
+   {
+    "place": "HIS FLAT, THE NEXT MORNING"
+   },
+   {
+    "key": "zv54A6",
+    "who": "zv",
+    "text": "The next morning that same devotee developed a high fever and contacted me.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "ly54A2",
+    "who": "ly",
+    "text": "Brother, sorry, so early. Whole night he burning. I gave him medicine, never come down.",
+    "today": true,
+    "secs": 7.38
+   },
+   {
+    "key": "zv54A7",
+    "who": "zv",
+    "text": "Come in. Ryan, you seen a doctor?",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "ry54A3",
+    "who": "ry",
+    "text": "Not yet.",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "zv54A8",
+    "who": "zv",
+    "text": "After this you go. Today. Fever never come down, you go back again.",
+    "today": true,
+    "secs": 4.73
+   },
+   {
+    "key": "ly54A5",
+    "who": "ly",
+    "tag": "guilty",
+    "text": "Last night I was the one ask him to come. He want to stay home.",
+    "where": "A: at his door, low, so that Ryan does not hear",
+    "today": false
+   },
+   {
+    "key": "zv54A18",
+    "who": "zv",
+    "tag": "kind",
+    "text": "Auntie, sit down first. You also never sleep.",
+    "where": "A: to Auntie Lily",
+    "today": false
+   },
+   {
+    "key": "zv54A9",
+    "who": "zv",
+    "text": "I prepared holy water and bathed him with it, as part of the practice I had been taught.",
+    "today": true,
+    "secs": 5.69
+   },
+   {
+    "place": "THE BALCONY"
+   },
+   {
+    "key": "ry54A4",
+    "who": "ry",
+    "text": "Brother. Last night. I really saw something.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "zv54A10",
+    "who": "zv",
+    "text": "I know.",
+    "today": true,
+    "secs": 1.02
+   },
+   {
+    "key": "ry54A5",
+    "who": "ry",
+    "text": "What was it?",
+    "today": true,
+    "secs": 1.27
+   },
+   {
+    "key": "zv54A11",
+    "who": "zv",
+    "text": "I don't know. I didn't look.",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "ry54A6",
+    "who": "ry",
+    "text": "Then how you know to tell me don't look?",
+    "today": true,
+    "secs": 2.92
+   },
+   {
+    "key": "zv54A12",
+    "who": "zv",
+    "text": "The chanting. It comes when a place is heavy. That's all it tells me.",
+    "today": true,
+    "secs": 6.55
+   },
+   {
+    "key": "ry54A9",
+    "who": "ry",
+    "tag": "worried",
+    "text": "And if I see it again?",
+    "where": "A: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54A19",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Same thing. Don't stare, don't say. Look at somebody's shoes and walk.",
+    "where": "A: the balcony",
+    "today": false
+   },
+   {
+    "key": "ry54A10",
+    "who": "ry",
+    "tag": "amused",
+    "text": "Your shoes very dirty, Brother.",
+    "where": "A: the balcony: his first smile",
+    "today": false
+   },
+   {
+    "key": "zv54A20",
+    "who": "zv",
+    "tag": "laughing",
+    "text": "I know.",
+    "where": "A: the balcony",
+    "today": false
+   },
+   {
+    "key": "ry54A7",
+    "who": "ry",
+    "text": "Thank you, Brother.",
+    "today": true,
+    "secs": 1.56
+   },
+   {
+    "key": "ly54A3",
+    "who": "ly",
+    "text": "Thank you, Brother. Come, Ryan. We go see doctor.",
+    "today": true,
+    "secs": 3.64
+   },
+   {
+    "key": "zv54A13",
+    "who": "zv",
+    "text": "Afterwards he recovered. Whether every physical symptom is spiritual should never be assumed. But the timing of it left a strong impression on me.",
+    "today": true,
+    "secs": 9.93
+   },
+   {
+    "key": "zv54A14",
+    "who": "zv",
+    "text": "Sensitivity gives you the signal. Cultivation gives you the translator. Wisdom tells you how to use it.",
+    "today": true,
+    "secs": 9.37
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE STOPS UNDER IT TO HELP HIM (after the fight at the tree)",
+  "lines": [
+   {
+    "key": "zv54B1",
+    "who": "zv",
+    "text": "Everybody stop. Stay where you are.",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "ry54B1",
+    "who": "ry",
+    "text": "...Brother?",
+    "today": true,
+    "secs": 1.29
+   },
+   {
+    "key": "zv54B11",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "Ya, it's me. You okay?",
+    "where": "B: to Ryan",
+    "today": false
+   },
+   {
+    "key": "ry54B2",
+    "who": "ry",
+    "tag": "confused",
+    "text": "What happened?",
+    "where": "B: Ryan",
+    "today": false
+   },
+   {
+    "key": "zv54B2",
+    "who": "zv",
+    "text": "It worked. He came back to himself.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "rs54B1",
+    "who": "rs",
+    "text": "What is it? What's up there?",
+    "today": true,
+    "secs": 2.44
+   },
+   {
+    "key": "ml54B1",
+    "who": "ml",
+    "text": "Got something ah?",
+    "today": true,
+    "secs": 1.26
+   },
+   {
+    "key": "js54B1",
+    "who": "js",
+    "text": "Where? Where?",
+    "today": true,
+    "secs": 1.39
+   },
+   {
+    "key": "zv54B3",
+    "who": "zv",
+    "text": "I was seeing to one of them. The other eight were standing under it, looking up.",
+    "today": true,
+    "secs": 5.13
+   },
+   {
+    "key": "zv54B4",
+    "who": "zv",
+    "text": "Don't look up. Nobody look up. Walk. Now.",
+    "today": true,
+    "secs": 3.93
+   },
+   {
+    "place": "THE VILLAGE'S LIGHTS"
+   },
+   {
+    "key": "rs54B2",
+    "who": "rs",
+    "text": "Tonight I cannot sleep already.",
+    "today": true,
+    "secs": 2.37
+   },
+   {
+    "key": "bn54B1",
+    "who": "bn",
+    "text": "Brother, what was that just now?",
+    "today": true,
+    "secs": 2.39
+   },
+   {
+    "key": "zv54B5",
+    "who": "zv",
+    "text": "Go home first.",
+    "today": true,
+    "secs": 1.13
+   },
+   {
+    "key": "bn54B2",
+    "who": "bn",
+    "tag": "shaken",
+    "text": "I looked. You said don't look, and I looked.",
+    "where": "B: the village's lights",
+    "today": false
+   },
+   {
+    "key": "zv54B12",
+    "who": "zv",
+    "tag": "kind",
+    "text": "Everybody also looked, Uncle. Go home, bathe first, then sleep.",
+    "where": "B: to Uncle Benny",
+    "today": false
+   },
+   {
+    "place": "HIS DOOR, THE NEXT MORNING"
+   },
+   {
+    "key": "ly54B1",
+    "who": "ly",
+    "text": "Brother. Whole night he burning.",
+    "today": true,
+    "secs": 3.07
+   },
+   {
+    "key": "rs54B3",
+    "who": "rs",
+    "text": "I also. Headache, never sleep. I follow them come.",
+    "today": true,
+    "secs": 5.59
+   },
+   {
+    "key": "zv54B6",
+    "who": "zv",
+    "text": "Come in, both of you. Seen a doctor? No? After this, you go. Both.",
+    "today": true,
+    "secs": 7.51
+   },
+   {
+    "key": "rs54B4",
+    "who": "rs",
+    "tag": "embarrassed",
+    "text": "I only look one second, Brother.",
+    "where": "B: at his door",
+    "today": false
+   },
+   {
+    "key": "zv54B13",
+    "who": "zv",
+    "tag": "kind",
+    "text": "One second is enough, Auntie. Come, sit down.",
+    "where": "B: at his door",
+    "today": false
+   },
+   {
+    "place": "THE BALCONY"
+   },
+   {
+    "key": "ly54B2",
+    "who": "ly",
+    "text": "Brother, last night you already chanted for him what. Why still fever?",
+    "today": true,
+    "secs": 4.8
+   },
+   {
+    "key": "zv54B7",
+    "who": "zv",
+    "text": "Because I did it there. Under it, with everybody watching. I should have got all of you out first.",
+    "today": true,
+    "secs": 7.29
+   },
+   {
+    "key": "ly54B3",
+    "who": "ly",
+    "tag": "kind",
+    "text": "You want to help him what.",
+    "where": "B: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54B14",
+    "who": "zv",
+    "tag": "regretful",
+    "text": "Ya. But wrong place, Auntie.",
+    "where": "B: the balcony",
+    "today": false
+   },
+   {
+    "key": "ry54B3",
+    "who": "ry",
+    "tag": "sheepish",
+    "text": "I don't remember anything, Brother. I looked up, then you were holding my shoulder.",
+    "where": "B: the balcony, a cup in his hands",
+    "today": false
+   },
+   {
+    "key": "zv54B15",
+    "who": "zv",
+    "tag": "warm",
+    "text": "Good. Drink your water.",
+    "where": "B: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54B8",
+    "who": "zv",
+    "text": "I was not wrong to help him. I was wrong to do it under that tree, with nine people standing round us. Next time we walk away first, and I see to the person after.",
+    "today": true,
+    "secs": 12.09
+   },
+   {
+    "key": "zv54B9",
+    "who": "zv",
+    "text": "And most importantly, we left.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "zv54B10",
+    "who": "zv",
+    "text": "That night, we did not leave soon enough.",
+    "today": true,
+    "secs": 2.65
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE ASKS HIM WHAT HE SEES",
+  "lines": [
+   {
+    "key": "zv54C1",
+    "who": "zv",
+    "text": "Ryan. What do you see?",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "ry54C1",
+    "who": "ry",
+    "text": "There. On the big branch. Like somebody sitting.",
+    "today": true,
+    "secs": 4.48
+   },
+   {
+    "key": "js54C1",
+    "who": "js",
+    "text": "Where? Which branch?",
+    "today": true,
+    "secs": 1.71
+   },
+   {
+    "key": "ly54C1",
+    "who": "ly",
+    "text": "Jason, don't—",
+    "today": true,
+    "secs": 1.51
+   },
+   {
+    "key": "zv54C2",
+    "who": "zv",
+    "text": "Sitting how?",
+    "today": true,
+    "secs": 1.05
+   },
+   {
+    "key": "ry54C2",
+    "who": "ry",
+    "text": "Legs hanging down. Long. I don't know what. The head is like this.",
+    "today": true,
+    "secs": 6.41
+   },
+   {
+    "key": "ry54C3",
+    "who": "ry",
+    "text": "It's looking at me.",
+    "today": true,
+    "secs": 1.61
+   },
+   {
+    "key": "rs54C2",
+    "who": "rs",
+    "tag": "frightened",
+    "text": "Brother, I want to go home. Can go already?",
+    "where": "C: under the tree, from behind them",
+    "today": false
+   },
+   {
+    "key": "zv54C3",
+    "who": "zv",
+    "text": "Enough. Stop. Don't say anymore. Eyes down. Everybody walk.",
+    "today": true,
+    "secs": 5.53
+   },
+   {
+    "key": "zv54C4",
+    "who": "zv",
+    "text": "I had asked him to describe it. With every word, all of them looked harder. So did I.",
+    "today": true,
+    "secs": 7.37
+   },
+   {
+    "place": "THE VILLAGE'S LIGHTS"
+   },
+   {
+    "key": "js54C2",
+    "who": "js",
+    "text": "I didn't see anything. You all saw?",
+    "today": true,
+    "secs": 3.01
+   },
+   {
+    "key": "ml54C1",
+    "who": "ml",
+    "text": "I think I saw the legs.",
+    "today": true,
+    "secs": 2.13
+   },
+   {
+    "key": "rs54C1",
+    "who": "rs",
+    "text": "I saw the hair.",
+    "today": true,
+    "secs": 1.53
+   },
+   {
+    "key": "js54C3",
+    "who": "js",
+    "tag": "nervous",
+    "text": "Okay, okay, don't say already. I still have to go home alone.",
+    "where": "C: the village's lights",
+    "today": false
+   },
+   {
+    "key": "bn54C1",
+    "who": "bn",
+    "tag": "tired",
+    "text": "Come. Share taxi.",
+    "where": "C: to Jason",
+    "today": false
+   },
+   {
+    "key": "zv54C5",
+    "who": "zv",
+    "text": "Mei Ling and Auntie Rose had not seen anything. They had only heard Ryan. Now both of them could tell me what it looked like.",
+    "today": true,
+    "secs": 8.41
+   },
+   {
+    "place": "HIS DOOR, THE NEXT MORNING"
+   },
+   {
+    "key": "ly54C2",
+    "who": "ly",
+    "text": "Whole night he keep saying 'it's looking at me'. I very scared, Brother.",
+    "today": true,
+    "secs": 5.26
+   },
+   {
+    "key": "zv54C6",
+    "who": "zv",
+    "text": "Bring him in. Doctor after this. Today.",
+    "today": true,
+    "secs": 3.37
+   },
+   {
+    "key": "ly54C3",
+    "who": "ly",
+    "tag": "crying",
+    "text": "Eyes open, look at the ceiling, then say again.",
+    "where": "C: at his door",
+    "today": false
+   },
+   {
+    "key": "zv54C10",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "Sit with him, Auntie. Hold his hand. I'll make the holy water.",
+    "where": "C: to Auntie Lily",
+    "today": false
+   },
+   {
+    "place": "THE BALCONY, AN AFTERNOON'S LIGHT"
+   },
+   {
+    "key": "zv54C7",
+    "who": "zv",
+    "text": "Ryan. Last night I asked you what you saw. I should not have asked. Next time you see something like that, you don't tell anybody what it looks like. Not even me. You walk.",
+    "today": true,
+    "secs": 16.57
+   },
+   {
+    "key": "ry54C4",
+    "who": "ry",
+    "text": "Okay, Brother.",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "ry54C5",
+    "who": "ry",
+    "tag": "shaken",
+    "text": "At first it wasn't looking at me, Brother. It turned round when I was telling you.",
+    "where": "C: the balcony, after a silence",
+    "today": false
+   },
+   {
+    "key": "zv54C11",
+    "who": "zv",
+    "tag": "regretful",
+    "text": "...I'm sorry, Ryan.",
+    "where": "C: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54C8",
+    "who": "zv",
+    "text": "If you encounter something you cannot explain, you do not need to acknowledge it.",
+    "today": true,
+    "secs": 6.09
+   },
+   {
+    "key": "zv54C9",
+    "who": "zv",
+    "text": "I had always known that about staring and pointing. I had not thought that asking a question was the same thing.",
+    "today": true,
+    "secs": 6.89
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · IT'S A TREE, SHINE YOUR TORCHES",
+  "lines": [
+   {
+    "key": "zv54D1",
+    "who": "zv",
+    "text": "It's a tree. Everybody, torches. Shine up there and see for yourself.",
+    "today": true,
+    "secs": 5.77
+   },
+   {
+    "key": "js54D1",
+    "who": "js",
+    "text": "See lah. Nothing.",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "bn54D1",
+    "who": "bn",
+    "text": "Ya, nothing what.",
+    "today": true,
+    "secs": 1.8
+   },
+   {
+    "key": "ry54D1",
+    "who": "ry",
+    "text": "Why you all cannot see? It's right there.",
+    "today": true,
+    "secs": 3.19
+   },
+   {
+    "key": "js54D3",
+    "who": "js",
+    "tag": "joking",
+    "text": "Bro, that one is a branch.",
+    "where": "D: under the tree, to Ryan",
+    "today": false
+   },
+   {
+    "key": "ry54D4",
+    "who": "ry",
+    "tag": "frightened",
+    "text": "Got feet, bro.",
+    "where": "D: Ryan",
+    "today": false
+   },
+   {
+    "key": "ry54D2",
+    "who": "ry",
+    "text": "It's not sitting anymore.",
+    "today": true,
+    "secs": 1.99
+   },
+   {
+    "key": "rs54D1",
+    "who": "rs",
+    "text": "Aaah!",
+    "today": true,
+    "secs": 1.34
+   },
+   {
+    "key": "zv54D2",
+    "who": "zv",
+    "text": "Torches down! Don't run! Walk!",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "js54D2",
+    "who": "js",
+    "text": "Uncle Benny! Come, come, I got you.",
+    "today": true,
+    "secs": 2.43
+   },
+   {
+    "key": "bn54D2",
+    "who": "bn",
+    "tag": "pained",
+    "text": "My knee. Aiyoh, my knee.",
+    "where": "D: on the road, in the dark",
+    "today": false
+   },
+   {
+    "key": "js54D4",
+    "who": "js",
+    "tag": "scared",
+    "text": "Put your arm here. Don't look back, Uncle. Don't look back.",
+    "where": "D: Jason pulling him up",
+    "today": false
+   },
+   {
+    "key": "zv54D3",
+    "who": "zv",
+    "text": "I told them it was nothing. I did not know that. I only wanted them to stop being afraid.",
+    "today": true,
+    "secs": 6.17
+   },
+   {
+    "place": "THE VILLAGE'S LIGHTS"
+   },
+   {
+    "key": "ly54D1",
+    "who": "ly",
+    "text": "Brother. Why you ask them to shine?",
+    "today": true,
+    "secs": 3.24
+   },
+   {
+    "key": "zv54D4",
+    "who": "zv",
+    "text": "I wanted them not to be scared.",
+    "today": true,
+    "secs": 2.01
+   },
+   {
+    "key": "ly54D2",
+    "who": "ly",
+    "text": "Now all scared.",
+    "today": true,
+    "secs": 1.92
+   },
+   {
+    "key": "zv54D10",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "I know, Auntie.",
+    "where": "D: to Auntie Lily",
+    "today": false
+   },
+   {
+    "key": "rs54D2",
+    "who": "rs",
+    "tag": "shaken",
+    "text": "My phone is still there. On the road.",
+    "where": "D: the village's lights",
+    "today": false
+   },
+   {
+    "key": "zv54D11",
+    "who": "zv",
+    "tag": "tired",
+    "text": "Leave it. Tomorrow I'll go and get it for you.",
+    "where": "D: to Auntie Rose",
+    "today": false
+   },
+   {
+    "place": "HIS DOOR, THE NEXT MORNING"
+   },
+   {
+    "key": "zv54D5",
+    "who": "zv",
+    "text": "Seen a doctor? Go today.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "zv54D6",
+    "who": "zv",
+    "text": "Four of them had a fever by morning. It took the whole day to see to all of them.",
+    "today": true,
+    "secs": 5.29
+   },
+   {
+    "key": "bn54D3",
+    "who": "bn",
+    "tag": "rueful",
+    "text": "My knee. Doctor say rest two weeks.",
+    "where": "D: at his door, a stick in his hand or his knee held",
+    "today": false
+   },
+   {
+    "key": "zv54D12",
+    "who": "zv",
+    "tag": "regretful",
+    "text": "Sorry, Uncle. My fault.",
+    "where": "D: to Uncle Benny",
+    "today": false
+   },
+   {
+    "place": "THE BALCONY, LATE LIGHT"
+   },
+   {
+    "key": "ry54D3",
+    "who": "ry",
+    "text": "Brother. Is it my fault? I was the one who said it.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "zv54D7",
+    "who": "zv",
+    "text": "No. You only saw it. I was the one who told ten people to point their lights at it.",
+    "today": true,
+    "secs": 6.09
+   },
+   {
+    "key": "ry54D5",
+    "who": "ry",
+    "tag": "curious",
+    "text": "You really didn't see it?",
+    "where": "D: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54D13",
+    "who": "zv",
+    "tag": "serious",
+    "text": "No. I never saw anything.",
+    "where": "D: the balcony",
+    "today": false
+   },
+   {
+    "key": "zv54D8",
+    "who": "zv",
+    "text": "Don't stare. Don't point. Don't challenge it. Don't deliberately draw its attention. Respect what you understand, and respect what you don't.",
+    "today": true,
+    "secs": 11.93
+   },
+   {
+    "key": "zv54D9",
+    "who": "zv",
+    "text": "I had treated it as nothing because I could not see it.",
+    "today": true,
+    "secs": 3.21
+   }
+  ]
+ }
+]
