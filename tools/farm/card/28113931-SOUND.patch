@@ -1,0 +1,466 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 7c7ec690..c5b8e5dc 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -19,6 +19,7 @@ import { join } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { DIR } from './testlib.mjs';
+ import { homes, tag } from './tools/chapters.mjs';
++import { heard, heardOn } from './src/films/hear.mjs'; import { windowsOf } from './src/films/shots.mjs';
+ 
+ const errs = [];
+ const bad = (ch, msg) => errs.push(`${ch}: ${msg}`);
+@@ -504,6 +505,17 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
+   const chapSrcOf = {};
+   for (const f of files) chapSrcOf[f.split('/').pop().replace(/\.js$/, '')] = readFileSync(join(chapDir, f), 'utf8');
+   let warmChecked = 0;
++  /* v35.0 (28 Dec 2026, the hundred-and-twenty-fourth seam, `filmSound`: src/films/hear.mjs) WHAT A FILM'S PICTURES ARE HEARD WITH IS THERE, AND IS HEARD. A loop or a sound with no row or no file plays nothing and says nothing; a word that lands on no picture, or on one that wears another already, is a sound nobody
++     hears; one past the film's end never comes; and a name nobody has is a foot that never falls. Read on both screens, by the engine's own function */
++  let soundFilms = 0, soundCues = 0; const soundSaid = new Set(), OPUS = new Set(readdirSync(join(DIR, 'assets', 'audio-opus')).filter(f => f.endsWith('.ogg')).map(f => f.slice(0, -4)));
++  const soundCheck = (key, ch, label, dur) => { const S = ch.filmSound; if (!S) return; const once = (m) => { if (!soundSaid.has(key + m)) { soundSaid.add(key + m); bad(key, m); } }, has = (n, what) => { if (!HAVE_SOUND.has(n) || !OPUS.has(n)) once(`filmSound: ${what} names '${n}', which has not both its files (assets/audio, assets/audio-opus): nothing is heard`); };
++    for (const w in S.beds || {}) has(S.beds[w][0], `its bed '${w}'`); if (S.feet) { for (const k of ['few', 'ten', 'run']) if (S.feet[k]) has(S.feet[k], 'feet.' + k); for (const n of S.feet.own || []) has(n, 'feet.own'); } if (S.steps) for (const n of Object.values(S.steps.sounds || {}).flat()) has(n, 'steps');
++    const name = label.startsWith('film ') ? label.slice(5) : label.startsWith('scene ') ? 'end' + label.slice(6) : label, known = ['intro', 'closing', ...Object.keys(ch.films || {}), ...(ch.scenes || []).map((_, i) => 'end' + 'ABCDEFGH'[i])]; for (const n in S.films || {}) if (!known.includes(n)) once(`filmSound: it has no film '${n}'`);
++    const say = (S.films || {})[name], D = ch.filmLife && ch.filmLife[name], shots = D && Array.isArray(D.shots) ? D.shots : []; if (!say && !shots.some(q => q.hear !== undefined)) return; soundFilms++; const worn = new Set(), on = (say && say.on) || [], nw = (t) => !Number.isFinite(t);
++    for (const q of [...((say && say.under) || []), ...on, ...((say && say.sfx) || [])]) if (nw(q[0]) || q[0] < 0 || q[0] > dur) once(`${label}: a word of its sound stands at ${q[0]} s of ${dur.toFixed(2)}`);
++    for (const narrow of [true, false]) { const H = heard(S, name, shots, narrow, dur); for (const m of H.bad) once('filmSound: ' + m); for (const c of H.cues) { soundCues++; if (!STING_TO_SAMPLE[c.kind]) once(`${label}: '${c.kind}' of its pictures is not a kind in STING_SAMPLE: it plays nothing`); else has(STING_TO_SAMPLE[c.kind], label); if (!Number.isFinite(c.at) || c.at > dur) once(`${label}: '${c.kind}' of its pictures is cued at ${c.at} s of ${dur.toFixed(2)}: it never plays`); if (c.vol > 1) once(`${label}: '${c.kind}' is cued at ${c.vol}: never over 1 (v23.1): the file is made louder`); }
++      if (shots.length) for (const w of windowsOf(heardOn(shots, on), narrow, dur)) if (w[2].hear !== undefined) worn.add(w[2].hear); }
++    if (shots.length) on.forEach(([t, w]) => { if (!worn.has(w)) once(`${label}: what is heard from ${t.toFixed(2)} s on is worn by no picture, on either screen (another word lies on the picture that stands there)`); }); };
+   for (const [key, ch] of Object.entries(chapters)) {
+     /* what the chapter warms itself: warmSounds('x') / warmSounds(['x', ...]) */
+     const csrc = chapSrcOf[key] || '';
+@@ -568,10 +580,12 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
+                    `${dur.toFixed(2)} s long (its last track ends there), so it can never play`);
+         }
+       }
++      soundCheck(key, ch, label, dur);
+     }
+   }
+   console.log(`cue timing: ${scanned} cutscenes walked, every cue inside its own length`);
+   console.log(`cue warming: ${warmChecked} fired samples checked against what the engine warms`);
++  console.log(`pictures heard: ${soundFilms} films say what their pictures are heard with, ${soundCues / 2} sounds of theirs, every loop, sound and foot a file with its row, every word on a picture`);
+ }
+ 
+ /* --- v14.16: WHAT A CHAPTER LOADS, IT DECLARES; WHAT A RIG PLAYS, ITS FILE HAS --
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index 5c67179a..2b21a423 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -99,6 +99,7 @@ counts the engine's opt-in seams):
+ | `filmLife` (and a stage's `filmHead(name)`, `filmCut(name, how)`) | v35.0 (R244: "a camera guy feel and natural camera shake"; the hundred-and-eleventh seam): THE FINALE'S CAMERA FOR A FILM WRITTEN WITHOUT IT. `filmLife: { '*': {...}, intro, endA to endD, <a key of films>, closing, play }`; for each film any of: `hand` (an operator's hand; a number alone is this), `breath`, `float`, `walk` (his steps under a shot that is his eyes on foot), `soft` (a lens that sets off or stops between two frames carried, not slid), `focus` (on whoever is near the middle, or a list of what from when), `keep`, `place` (a face the picture's edge or a bar cuts, or nearer an edge than a tenth of the height, brought that far in: turned only, no further, never seen to move; whoever stands whole is left, and the picture with them), `cut` ([[from, to, { on, size, side, at }]]: a close picture added over the film's own shot, the film running on under it; `on` a name the stage's filmHead knows, or the place [x, y, z] of somebody's eyes; `at` 'left' or 'right', the side of the picture they keep; its lens stands where nobody else is cut by its edge, and a light hung on the engine's lens, his torch, stays where he holds it); a thing held up before the lens (a telephone to be read, nearer than a metre) is what the hand turns round, and the nearer the less it drifts, `look` (the ninety-fourth seam's look by name and part, for this film alone; never over Spirit Vision), `still`, `blows`, `at` (other numbers from a moment on). Every word and number: the head of `src/films/over.mjs`; the arithmetic is the finale's own (`hand.mjs`), the looks by name `looks.mjs`, everybody's eyes read off their own bodies `heads.mjs`. Laid on the lens after the frame is worked out, only while its picture is drawn, and taken off to the last bit: no film, save, mark, tap or minigame ever sees it. It finds the cuts itself; it lets go while a minigame is open. fixturetest lifeAbsent, lifeLaid, lifeAdded, lifeLook; tools/lens/walk.mjs (a chapter's every film in Node, the lens as drawn), eyes.py, jolts.py, sway.py | — (nothing laid, looked for or drawn: the same to the last bit) |
+ | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 165 degrees a second at the most, gathered and spent; `pace` the chapter's own walk on its own clock, its steps as long as they are, as much of it on the body as the body goes, a turn on the spot made in steps (seven tenths of the walk's legs, a third of its arms); `knee: true` a walk on bent knees goes on straight ones, the hips carried up over the leg they stand on (the sergeant's: 22 degrees to 12); `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `arms: true` an arm that hangs, hangs: in at the ribs, outside a jacket's hem, the palm at the thigh, by the shoulder and the elbow alone, let go as it lifts (`src/people/arms.mjs`: for a body whose file is somebody else's; ours are mended in their takes); `rock: true` who stands, stands: a standing take's sway from foot to foot let through to a fifth, now and then a change of leg (`src/people/rock.mjs`); `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `least` how small in the picture they may be and still be laid (0.011: their head's share of its height, fourteen metres off); `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. Somebody a chapter holds by the hips (a take off its own mark, the group drawn back under it) is not thrown, and a spirit that rushes is let rush. A take that does not close, or is put on in one picture or in less than a fifth of a second, is gone over to in half a second, and a movement cut off by a change of take goes on and is spent in three tenths of one; half a turn made by a take's own hips, the group put round under it in the picture it ends, is one body going one way; swung round in one picture by less than a jump (thirty degrees or so), the head goes first and takes a third of a second, the hips after it; brought round on the spot while two standing takes cross, it is reckoned with both of them, never with the greater alone; a take with steps of its own (a reach up to an altar, a turn on his own feet) keeps its feet and its sway to itself; what a chapter lays on a joint after its takes (an arm's correction, a head that looks at somebody) stays on it. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
+ | `filmLife.<film>.shots`, a stage's `filmHim(on, t)`, `ctx.rollShots(name, film, end)` | v35.0 (Chad's R291 and R295, 28 Dec 2026: "a total upgrade that follows the until dawn style"; the hundred-and-eleventh seam's own): AN OLDER FILM SHOT AGAIN. A whole film as a cut list, `[{ t, <kind>, ...how }, ...]`, each shot until the next one's `t`; kinds `eyes` (his own: the film's own picture), `face`, `over`, `two`, `thing`, `wide`, `with`; the film's own lens, clock, words, sounds and state run on under them untouched. What the director writes is his exactly, and he is told what is wrong with it; what he does not write is worked out by the finale's rules (nothing solid and nobody in the way, nobody cut by an edge or growing out of a head, both eyes, the eyes a third of the way down, the line between two not crossed). `key`: the light on them (the lamp he carries, stood where it is to come from, and put back: no program the more); `torch` a share of that lamp; `out`, `stand`: somebody left out of one picture, or stood aside for it. Every word: the head of `src/films/shots.mjs`; how it is used, seen and checked: docs/V35.0-SHOTS.md. `filmHim(true, t)` is called before a picture that is not his own eyes is worked out, `(false, t)` when it is drawn. `rollShots`: for a stage's `preroll` (107), every shot of a film staged and drawn once under the curtain. Tools: tools/films/plan.mjs (numbers, no card), board.sh (pictures). fixturetest shotsAbsent, shotsKinds, shotsKept, shotsWords, shotsRolled | — (the film is drawn as it was, the same to the last bit) |
++| `filmSound`, and a shot's `hear` | v35.0 (Chad's R291, 28 Dec 2026: "a total upgrade that follows the until dawn style ... zoomed out, zoomed in, over the shoulder"; the hundred-and-twenty-fourth seam): A PICTURE HEARD FROM WHERE IT IS TAKEN. A chapter's room tones belong to its play and go quiet as a film begins; here it says what its films' places sound like. `beds`: loops by a word of its own (`{ stalls: ['u54bvillage', 1.5] }`); `place`: how far they step back under a voice (0.5: the music goes down by `mix.duck`, a place that went with it would breathe in and out round every line); `feet`: three loops (`few`, `ten`, `run`) laid by who walks in the picture that is drawn, how many, how fast, how near its lens, on which side, and `own` steps under his own eyes; `films`: for each, `under` (what one hears who stands with its people, by the film's clock), `on` (a picture's own word, by a moment it stands at: a cut that is moved takes its sound with it), `sfx` (sounds by the clock, on a side). A picture's word, there or as `hear` on a shot of `filmLife`: `0.4`, `{ stalls: [0.3, 0.8], ins: 1 }` (how much, how far off), `all`, `far`, `feet`, `voice: [far, room]`, `sfx`, `to`. The film's own cues, words and music are as they were; its pictures' are cues of the film like them (warmed, skipped, muted). When it is over its loops go to what play has, and every way to the speakers is as it was. Every word: the head of `src/films/hear.mjs`. On paper: tools/films/heard.mjs; rendered as the game plays it: tools/probes/mixrender.mjs (SCREEN=, WAYS= of tools/films/ways.js, OUTWAV=); in the real game: tools/films/listen.mjs. chaptertest: every loop, sound and foot has its files and its row, every word lies on a picture. fixturetest hearAbsent, hearLaid, hearAfter. e5c4 | — (one test of a word that is not there: no node made, no level moved, the same to the last bit) |
+ | a briefing's `demo: 'bowl'` / `demo: 'circle'` | v29.0: two more pictures (v18.2's rule), named by a chapter for kinds keeping their own: `bowl` for the steady kind (a brass bowl of water from above, the candle's light drifting out of the ring at its middle, the ring going red, a fingertip drawing it back; e5c1's KEEP THE WATER STILL), `circle` for the hands-on kind's circling step (a man sitting cross-legged from above, a fingertip circling him once, a white thread laid behind it, a spark where its ends meet; its CLOSE THE CIRCLE); shell.html #evDemo.bowl, #evDemo.circle; the fixture's `stage.eventDemos`; fixturetest bowlDemo, circleDemo | — (`steady`, `twist`) |
+ | event kind `seesaw` / its `good` | v29.0: THE SEESAW (R67, the eighty-second seam): a plank tipping on a pivot, a tap on a half of the screen pushing that side down, a flip without warning; scored on the share of the time near level, lost resting on the ground. R110 (Chad, 2 Dec 2026: "react to each good move with a soft sound and a glow"): `good: { sound, vol, rate }` answers a GOOD tap (on the high side of a plank not yet level) with the chapter's sound, a little higher the nearer level, and a gold burst at the tapped end (`good`, `goodL`/`goodR`, `gp0`/`gp1` taking turns); absent, every tap clicks as before and no class is set (fixturetest seesawGood, seesawGoodAbsent). e5c1's breaking | — (a click) |
+ | event kind `tug` | v30.0: THE TUG OF WAR (the eighty-third seam; e5c2's PULL IT OUT, plan §6, approved 4 Dec 2026): a line of light from his grip at the screen's foot to the point the chapter gives (`at`: a world point projected every frame, or a screen one), a knot on it that is how far out the thing has come, his STRENGTH on a bar under it; a hold (a finger anywhere, one finger's; the mouse; E or Space) draws the knot out, slower near `cap`, never past it (it cannot be won); every `gap0`..`gap1` s (seeded) the line darkens and trembles for `warn` s and three drawn frames at least, then YANKS (the knot taken back `yankBack`): held through, `yankCost` of strength torn and `cost` of `costStat` paid through evCut; let go in time, answered at once with a soft sound and a gold burst at the grip (`good`, as the seesaw's), `gain` if named; strength drains while held (`drain`; `rest` gives some back let go, 0 by default) and its end ('spent') always comes, `secs` of wall time ending it otherwise ('time'); a press inside `guard` of START is none; `onLevel(tm, ts, held, state, info)` every frame, `onWarn`, `onYank`, `onGood`, `onIdle`; answers `{ score: kept, kept, strength, pulls, yanks, letGo, heldThrough, furthest, paid, secs, ended }`; its briefing low, no panel while it runs (its words at the grip); its own picture (`tug`); docs/V30.0-E5C2-SEAMS.md; fixturetest tugAbsent, tugDemo, tugBriefLow, tugGuard, tugCap, tugLine, tugHeldThrough, tugPaidThroughEvCut, tugGood, tugSpent, tugNeverLocks, tugKey, tugFollows, tugAborted. e5c2 | — |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 1c229daf..010765ce 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -758,6 +758,33 @@ K.renderSeam = await p.evaluate(() => {
+     return R; }).catch(e => ({ threw: String(e && e.stack || e).slice(0, 600) }));
+   const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.shotsAbsent = good(shotsProof.absent); K.shotsKinds = good(shotsProof.kinds); K.shotsKept = good(shotsProof.kept); K.shotsWords = good(shotsProof.words); K.shotsRolled = good(shotsProof.rolled); if (!(K.shotsAbsent && K.shotsKinds && K.shotsKept && K.shotsWords && K.shotsRolled)) console.log('shots proof parts:', JSON.stringify(shotsProof)); }
+ /* SHOTS-PROOF-END */
++/* HEAR-PROOF */
++/* v35.0 · A PICTURE HEARD FROM WHERE IT IS TAKEN (`filmSound` and a shot's `hear`, src/films/hear.mjs, the hundred-and-twenty-fourth seam; Chad's R291, 28 Dec 2026) — the fixture's film `life` again. Nothing said: nothing is made, moved or asked for, and every loop is asked for the very levels it was. Said: each loop stands where the
++   film's own clock has it, a picture's word is laid on the picture that stands at its moment and goes evenly to what it ends on, a shot that says it itself wins, and the other screen's list has its own; a picture's sound comes once, at its second, on its side; two who walk are heard, one is not, and nobody who stands; when the film is over,
++   by itself or skipped halfway, the loops go to what the chapter has under its play, the others to nothing, and every way to the speakers is as it was; and played again it is the same */
++{ const hearProof = await p.evaluate(async () => {
++    const E = window.__enc, C = window.__CHAPTERS__.chtest, S = E.stage, cam = E.camera, T = S.three, R = { absent: {}, laid: {}, after: {} }, had = 'filmSound' in C, was = S.filmHead, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), until = async (f, ms = 60000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await frames(1); return !!f(); }, near = (a, b, e = 0.0026) => a != null && Math.abs(a - b) <= e;
++    const AT = [0.1, 0.7, 1.5, 2.5, 3.3], play = async (say, life, stop) => { if (say) C.filmSound = say; else delete C.filmSound; if (life) C.filmLife = life; else delete C.filmLife; if (!(await until(() => E.getState() === 'play')) || !E.kit.film('life')) return null; await until(() => E.getState() === 'cine'); const o = {}; E.sndAsked(true);
++      for (const t of AT) { E.cine.seek(t); await frames(4); o[t] = E.hear(); if (t === stop) break; } E.cine.skip(); await until(() => E.getState() === 'play'); await frames(2); const end = E.hear(), asked = E.sndAsked().map(q => q[0]); await new Promise(r => setTimeout(r, 2300)); await frames(3); return { o, end, asked, rest: E.hear() }; };
++    try {
++      const A = await play(null), A2 = await play(null); R.absent.nothing = !!A && [...Object.values(A.o), A.end, A.rest].every(q => q.film === null && q.levels === null && q.place === null && q.voice === null && !q.over); R.absent._loops = A.o[0.7].loops; R.absent.levels = AT.every(t => JSON.stringify(A.o[t].loops) === JSON.stringify(A2.o[t].loops));
++      const SAY = { beds: { near: ['amb', 0.5], far: ['dread', 0.4] }, place: 0.5, films: { life: { under: [[0, { near: 1 }, 0], [2, { near: [0.5, 0.2], far: 1 }, 0]], on: [[0.2, { near: [0.4, 0.5], to: { near: [0.8, 0] } }], [1.2, {}], [3, { all: 0.5, voice: [0.8, 0.3] }]], sfx: [[1.3, 'chime', 0.5, -0.4]] } } };
++      const L = await play(SAY), again = await play(SAY), v = (q, n) => q.levels[n]; R.laid._at = AT.map(t => [t, L.o[t].levels]);
++      R.laid.under = near(v(L.o[0.1], 'amb')[0], 0.5) && near(v(L.o[1.5], 'amb')[0], 0.5) && near(v(L.o[1.5], 'dread')[0], 0) && near(v(L.o[2.5], 'amb')[0], 0.25) && near(v(L.o[2.5], 'amb')[1], 0.2) && near(v(L.o[2.5], 'dread')[0], 0.4);
++      R.laid.word = near(v(L.o[0.7], 'amb')[0], 0.3, 0.01) && near(v(L.o[0.7], 'amb')[1], 0.25, 0.02) && near(v(L.o[3.3], 'amb')[0], 0.125) && near(v(L.o[3.3], 'dread')[0], 0.2); R.laid.asked = AT.every(t => near(L.o[t].loops.amb, v(L.o[t], 'amb')[0]) && near(L.o[t].loops.dread || 0, v(L.o[t], 'dread')[0]));
++      R.laid.again = AT.every(t => JSON.stringify(again.o[t].levels) === JSON.stringify(L.o[t].levels)); R.laid._ways = [L.o[0.7].place, L.o[3.3].voice, AT.map(t => L.o[t].loops)];
++      /* a list of pictures: the word is laid on the one that stands at its moment, on this screen's list; a shot that says it itself wins */
++      const shots = [{ t: 0, eyes: true }, { t: 1, wide: [2, 1.6, 2], at: [0, 1, 0], fov: 50, only: cam.aspect < 1 ? 'desktop' : 'phone', hear: 0 }, { t: 1.4, wide: [2, 1.6, 2], at: [0, 1, 0], fov: 50 }, { t: 3, eyes: true, hear: { near: 0.9 } }], P = await play({ beds: { near: ['amb', 0.5] }, films: { life: { under: [[0, { near: 1 }, 0]], on: [[1.6, { near: 0.2 }], [3.1, { near: 0.1 }]] } } }, { life: { shots } });
++      R.laid.pictures = near(v(P.o[0.7], 'amb')[0], 0.5) && near(v(P.o[1.5], 'amb')[0], 0.1) && near(v(P.o[2.5], 'amb')[0], 0.1) && near(v(P.o[3.3], 'amb')[0], 0.45); R.laid.noPlace = P.o[1.5].place === null || P.o[1.5].place.on === false;
++      /* who walks: two of them two metres off, then nobody, then one alone */
++      { const G = ['a', 'b'].map(() => { const g = new T.Group(); E.scene.add(g); return g; }), go = { a: 0, b: 0 }; S.filmHead = (n) => ({ a: G[0], b: G[1] })[n] || null; C.filmSound = { beds: {}, feet: { few: 'bowl', who: ['a', 'b'] }, films: { life: { sfx: [[0.5, 'chime', 0.5, -0.4]] } } }; await until(() => E.getState() === 'play'); E.kit.film('life'); await until(() => E.getState() === 'cine'); E.sndAsked(true); const got = [], e = Array.from(cam.matrixWorld.elements); let t0 = performance.now();
++        for (const [ka, kb, ms] of [[1.4, 1.3, 900], [0, 0, 900], [1.4, 0, 900]]) { const end = performance.now() + ms; while (performance.now() < end) { const n = performance.now(), dt = Math.min(0.1, (n - t0) / 1000); t0 = n; go.a += ka * dt; go.b += kb * dt; G[0].position.set(e[12] + 2, 0, e[14] - 1 + go.a); G[1].position.set(e[12] + 2.2, 0, e[14] - 1.5 + go.b); await frames(1); } got.push(E.hear().feet.few); if (E.getState() !== 'cine') break; }
++        E.cine.skip(); await until(() => E.getState() === 'play'); for (const g of G) E.scene.remove(g); R.laid._feet = got; R.laid.once = E.sndAsked().filter(q => q[0] === 'chime').length === 1; R.laid.feet = got.length === 3 && got[0] > 0.2 && got[1] < 0.03 && got[2] < 0.03; }
++      await new Promise(r => setTimeout(r, 2300)); await frames(3); const cut = await play(SAY, null, 2.5), z = E.hear(); R.after._end = [L.end.over, L.rest.loops, cut.rest.loops]; R.after.goes = L.end.over === true && L.end.film === null; const quiet = (q) => q.film === null && !q.over && !(q.place && q.place.on) && !(q.voice && q.voice.on) && !(q.loops.dread > 0) && q.loops.amb === A.rest.loops.amb; R.after.back = quiet(L.rest); R.after.leftHalfway = quiet(cut.rest) && quiet(z); const B = await play(null); R.after.asBefore = AT.every(t => JSON.stringify(B.o[t].loops) === JSON.stringify(A.o[t].loops));
++    } finally { if (!had) delete C.filmSound; delete C.filmLife; S.filmHead = was; }
++    return R; }).catch(e => ({ threw: String(e && e.stack || e).slice(0, 600) }));
++  const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.hearAbsent = good(hearProof.absent); K.hearLaid = good(hearProof.laid); K.hearAfter = good(hearProof.after); if (!(K.hearAbsent && K.hearLaid && K.hearAfter)) console.log('hear proof parts:', JSON.stringify(hearProof)); }
++/* HEAR-PROOF-END */
+ /* v35.0 · THE FINALE'S BODIES FOR ANYBODY (the hundred-and-twelfth seam, `ctx.lib.people`; R238 to R242) — a body of twenty bones with a stand and a walk of a metre a second, slid along at three quarters of that by a film of the check's own, stepped a fifteenth of a second at a time. Nobody named: nothing is ever laid. Named: after every frame each of its
+    joints, its group and its hips are what the film made them, to the last bit; the foot it stands on as drawn stays where it came down, where the film has it slide; a jump of pose is gone into, but never across a cut; somebody a chapter says is carried is let be; behind a card nothing is laid; one who rocks from foot to foot stands still where the chapter asks for it and nowhere else, an arm that stands off the side comes in to it by the shoulder and the elbow alone, and one whose take is held by the hips, its group drawn back under it, is not thrown; when it is let go nothing is left; and one whose takes throw as they are read, or whose arm comes out as no number, is given back and let go for good, said once, the film going on over it as it was made */
+ { const peopleProof = await p.evaluate(async () => {
+diff --git a/src/main.js b/src/main.js
+index cb558aca..efd5c974 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -7,6 +7,7 @@ import LIGHT_SEEDS from './lightseeds.json';
+ import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
+ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
+ import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
++import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
+ import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
+ import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+ /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
+@@ -14946,7 +14947,7 @@ function worldSfxKeep(s) {
+ /* v35.0 · THE HUNDRED-AND-TWELFTH SEAM, `ctx.lib.people` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality ... body movements"; "be very careful not to break anything"; "you can add more things ... but not delete or remove anything"): THE FINALE'S BODIES FOR
+    A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
+    LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
+-const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
++const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted || !HEAR.feet() ? null : worldSfxKeep(snd(name, vol * HEAR.feet(), rate, pan, 0, HEAR.out())) });
+ const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
+ const CHCTX = {
+   lib: { people: (T, K) => PEOPLE.people(T, K) },      // v35.0 (seam 112)
+@@ -16413,7 +16414,16 @@ function duckSync() {
+   g.cancelScheduledValues(now);
+   g.setValueAtTime(g.value, now);
+   g.linearRampToValueAtTime(on ? mixDuck() : 1, now + (on ? 0.12 : 0.45));
+-}
++  HEAR.duck(on);                       // v35.0 (seam 124): and the place a film is heard in, by as much as its chapter says
++}
++/* v35.0 · THE HUNDRED-AND-TWENTY-FOURTH SEAM, `filmSound` and a shot's `hear` (Chad's R291, 28 Dec 2026: "a total upgrade that follows the until dawn style ... zoomed out, zoomed in, over the shoulder"): A PICTURE IS HEARD FROM WHERE IT IS TAKEN (src/films/hear.mjs: every word of it is written there). A chapter's room tones belong to its play:
++   as a film begins they go quiet, and under every one of its pictures there is the same nothing. Here a chapter says which loops are a film's place, how much of each one hears who stands with its people, and beside a picture that is taken from elsewhere what is near there, what is far, what comes with the cut; and whoever walks in the picture is
++   heard walking, as many as they are and as near. The film's own cues, words and music are as they were; a cue of a picture is a cue of the film (skipped, faded, silent under the mute as they are). A CHAPTER THAT DECLARES NONE: one test of a word that is not there a frame; no node is made, no level moved, bit for bit as before (the fixture: hear*) */
++const HEAR = hearLib({ ctx: () => actx, master: () => masterOut(), bg: () => bgOut(), amb: () => ambGain, voices: () => voiceOut, speaking: () => liveVoices.size > 0, loop: n => packLoops[n], camera, narrow: () => camera.aspect < 1, eye: () => yaw.position, other: () => LIFE.other, step: (n, vol, pan, rate) => { const s = muted ? null : snd(n, vol, rate, pan, 0, HEAR.out()); if (s && cine) { s.__kind = n; cineVoices.push(s); } },
++  head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null) });
++const hearShots = name => { const D = CH.filmLife && CH.filmLife[name]; return D && Array.isArray(D.shots) ? D.shots : []; };
++const hearNeeds = name => { const q = HEAR.needs(CH.filmSound, name, hearShots(name)); return [...q.loops, ...[...q.kinds].map(k => (STING_SAMPLE[k] ? STING_SAMPLE[k][0] : k))]; };
++function hearFilm(c) { c.hears = true; for (const q of HEAR.begin(CH.filmSound, c.name || c.inPlay || '', hearShots(c.name || c.inPlay || ''), camera.aspect < 1, c.dur, n => (packLoops[n] && packLoops[n].want) || 0)) { q.place = true; c.stings.push(q); } }
+ /* v31.0 (R58, the 87th seam) · A CHAPTER'S OWN MIX: `mix: { duck, limit }`, both optional. Chad, of episode 5 chapter 3:
+    "The background music is all too soft". Its music raised to be heard, two things follow, both measured by
+    tools/probes/mixrender.mjs (every film rendered as the game plays it): (1) under a line the music must dip further than
+@@ -16830,6 +16840,7 @@ function warmPlaySet() {
+      source the way a scene's are — a film plays minutes into play, but a
+      cue whose sample has not decoded is silent by design */
+   if (CH.films) for (const f of Object.values(CH.films)) warmCues(cuesOf(f));
++  if (CH.filmSound) for (const f of Object.keys(CH.films || {})) packWarm(hearNeeds(f));      // v35.0 (seam 124)
+ }
+ 
+ /* WHAT A SCENE ASKS FOR, READ OFF THE SCENE.
+@@ -16888,6 +16899,7 @@ function introSamples() {
+      18 s of it, on the cut into the taxi). A chapter that names them has them unpacked with the film's own sounds, before it begins;
+      no other chapter names any, and its list is what it was */
+   for (const n of (Array.isArray(CH.introBeds) ? CH.introBeds : [])) out.add(n);
++  if (CH.filmSound) for (const n of hearNeeds('intro')) out.add(n);      // v35.0 (seam 124): what its pictures are heard with
+   return [...out];
+ }
+ function warmIntroSet() { packWarm(introSamples()); }
+@@ -17673,7 +17685,7 @@ function herRelease() {             // setChapter: into a chapter where she cann
+ /* (R125, 23 Dec 2026) WHAT WAS ASKED FOR, AND COULD IT BE HEARD: a probe's list, null for every player. The finale's voice in his mouth was asked for, and silent, in every normal sitting for five
+    days: its eleven takes were never decoded unless he came by a Continue, and the probe that passed them read the asking alone */
+ let sndAsk = null;
+-function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
++function snd(name, vol = 1, rate = 1, pan = 0, offset = 0, into = null) {      // (v35.0, seam 124: `into`, the place a film is heard in, for a step and a picture's own sound; absent, the way every sound goes)
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+@@ -17692,7 +17704,7 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+     g.connect(pn);
+     out = pn;
+   }
+-  out.connect(outFor(name));
++  out.connect(into || outFor(name));
+   if (isVoice(name)) voiceHold(s, name);
+   if (offset > 0) s.start(0, Math.min(offset, Math.max(0, buf.duration - 0.01))); else s.start();
+   s.__g = g;        // so a caller can ramp it down instead of cutting it dead
+@@ -17700,7 +17712,7 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+ }
+ 
+ // the 60 ms inset hides the silence mp3 decoding pads onto both ends
+-function loopVol(name, vol) {
++function loopVol(name, vol, tau = 0.3) {
+   let L = packLoops[name];
+   if (!L) L = packLoops[name] = { want: 0, gain: null, started: false };
+   L.want = vol;
+@@ -17731,7 +17743,7 @@ function loopVol(name, vol) {
+      re-aiming an exponential approach at the SAME target from wherever it
+      has got to is the same curve (the approach is memoryless) — so a repeat
+      only queued another automation event for the audio thread to walk. */
+-  if (L.gain && L.set !== L.want) { L.gain.gain.setTargetAtTime(L.want, actx.currentTime, 0.3); L.set = L.want; }
++  if (L.gain && L.set !== L.want) { L.gain.gain.setTargetAtTime(L.want, actx.currentTime, tau); L.set = L.want; }
+ }
+ function loopPan(name, v) {
+   const L = packLoops[name];
+@@ -17945,12 +17957,15 @@ function updateAudioFrame(t) {
+      its music brought up with it. A chapter that declares no vision multiplies every bed by exactly 1. */
+   const visS = vis.decl && vis.decl.sound;
+   const visDuck = visS && visS.duck ? 1 - visS.duck * vis.k : 1;
++  const hears = HEAR.on;                 // v35.0 (seam 124): a film that says what is heard in it, and for two seconds after
+   for (const [name, vol, pan, rate] of (amb.beds || AMBIENCE_DEFAULT.beds)) {
++    if (hears) { loopVol(name, inWorld ? Math.round(HEAR.level(name, vol) * duckOf(name) * visDuck * 400) / 400 : 0, 0.07); { const s = HEAR.side(name); if (s != null || pan !== undefined) loopPan(name, (pan || 0) + Math.round((s || 0) * 50) / 50); } if (rate !== undefined) loopRate(name, rate); liveLoops.add(name); continue; }
+     loopVol(name, inWorld ? vol * duckOf(name) * visDuck : 0);
+     if (pan !== undefined) loopPan(name, pan);
+     if (rate !== undefined) loopRate(name, rate);
+     liveLoops.add(name);
+   }
++  if (CH.filmSound) HEAR.rest(new Set((amb.beds || AMBIENCE_DEFAULT.beds).map(b => b[0])), (n, v, p) => { loopVol(n, inWorld ? Math.round(v * duckOf(n) * visDuck * 400) / 400 : 0, 0.07); if (p !== undefined) loopPan(n, Math.round(p * 50) / 50); liveLoops.add(n); }, loopRetire);
+   if (visS) for (const L of [visS.bed, visS.music]) if (L && L[0]) {
+     loopVol(L[0], inWorld ? (+L[1] || 0.5) * vis.k * duckOf(L[0]) : 0);
+     liveLoops.add(L[0]);
+@@ -23561,7 +23576,7 @@ function stopCineVoices(keepSpeech = false) {
+ /* every cue a scene fires, and whether it made a sound — a probe and a
+    harness can read this where a screenshot hears nothing (v5.13) */
+ const stingLog = [];
+-function sting(kind, vol = 1) {
++function sting(kind, vol = 1, pan = 0, rate = 1, into = null) {      // (v35.0, seam 124: a picture's own cue may stand to one side; every other as it was)
+   // the heart hears these even when the speakers are off
+   if (kind === 'boom') pulseSpike(0.7);
+   if (kind === 'scream' || kind === 'gscream') pulseSpike(0.95);
+@@ -23573,7 +23588,7 @@ function sting(kind, vol = 1) {
+   if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
+   const smp = STING_SAMPLE[kind];
+   if (smp) {
+-    const src = snd(smp[0], smp[1] * vol);
++    const src = snd(smp[0], smp[1] * vol, rate, pan, 0, into);
+     if (src) { src.__kind = kind; if (cine) cineVoices.push(src); rec.how = 'sample'; return; }   // v15.3: named, for sfxFade
+     rec.how = packBufs[smp[0]] ? 'ctx-' + (actx ? actx.state : 'none') : (packJson && packJson[smp[0]] ? 'decoding' : 'no-pack');
+     if (STING_SYNTH.has(kind)) sndLateDrop(smp[0]); else if (sndLate.has(smp[0])) sndLate.get(smp[0]).kind = kind;
+@@ -23763,6 +23778,7 @@ function setChapter(key) {
+   applyDaylight();                 // and so is the time of day
+   applyRender();                   // and its drawing budget on a phone (v26.1, the forty-ninth seam)
+   kitReset();                      // v7.0: and the play kit starts clean for it
++  HEAR.drop();                     // v35.0 (seam 124): nor anything of a film still going down
+   silenceChapterLoops();           // and so is the room tone
+   mixSync();                       // v31.0: and its own mix (the 87th seam): its limiter laid or taken out
+   releaseChapterSounds(leaving);   // v14.16: and the chapter left lets its decoded sounds go
+@@ -23943,6 +23959,7 @@ function cineSeek(t) {
+ function cineUpdate() {
+   const c = cine;
+   if (!c) return;
++  if (CH.filmSound && !c.hears) hearFilm(c);      // v35.0 (seam 124): its first moment, before any cue of it is asked for
+   const now = performance.now();
+   let rdt = (now - c.last) / 1000;
+   c.last = now;
+@@ -23962,10 +23979,11 @@ function cineUpdate() {
+   for (const tr of c.tracks) if (tr.pauses && !tr.done && tr.t0 > before - 1e-9 && tr.t0 < c.t) c.t = tr.t0;
+   for (const s of c.stings) {
+     if (!s.fired && s.at > before - 1e-9 && s.at <= c.t) {
+-      s.fired = true; sting(s.kind, s.vol === undefined ? 1 : s.vol);
++      s.fired = true; sting(s.kind, s.vol === undefined ? 1 : s.vol, s.pan, s.rate, s.place ? HEAR.out() : null);
+     }
+   }
+   cineSeek(c.t);
++  if (c.hears) HEAR.at(c.t);             // v35.0 (seam 124): and what its picture is heard with
+   if (c.ghostMix && ghostMixer) {
+     const sp = c.ghostMix(c.t);
+     if (sp > 0) ghostMixer.update(rdt * sp);
+@@ -24012,6 +24030,7 @@ function cineEnd() {
+   if (!c) return;
+   cine = null; lifeFilm = null;
+   cineDuck = null;                  // the room tone comes back up with the world
++  if (c.hears) HEAR.end();          // v35.0 (seam 124): what the film was heard in goes over to what play has
+   camLens(CAM_FOV);                 // v6.12: a borrowed lens is always given back
+   if (cineMusicK !== 1) { cineMusicK = 1; musicRamp(musicVolNow(), 1.5); }   // v6.6: and the music, if a film held it
+   stopCineVoices(!c.skipped);       // v5.30: speech finishes unless the player cut it
+@@ -25489,6 +25508,7 @@ function startDecision() {
+      its scenes, plus the four lines spoken under the outcome cards. Read
+      off the scenes rather than listed, for the reason in warmIntroSet. */
+   for (const sc of (CH.scenes || [])) warmCues(cuesOf(sc));
++  if (CH.filmSound) (CH.scenes || []).forEach((sc, i) => packWarm(hearNeeds('end' + 'ABCDEFGH'[i])));      // v35.0 (seam 124)
+   packWarm((CH.choices || []).map(c => (CH.sayPrefix || 'v') + c.k));
+   /* and the NEXT chapter's sounds start downloading here, which is the one
+      moment that is both late enough and early enough. Late, because a player
+@@ -26579,6 +26599,7 @@ function tick(now = 0) {
+      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
+      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
+   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
++  if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
+   visionFrame();
+   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
+   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
+@@ -27019,6 +27040,7 @@ async function skelLab(key, o = {}) {
+ }
+ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
++  hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
+   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
+diff --git a/tools/probes/mixrender.mjs b/tools/probes/mixrender.mjs
+index 1e1693b3..09f738d5 100644
+--- a/tools/probes/mixrender.mjs
++++ b/tools/probes/mixrender.mjs
+@@ -15,12 +15,15 @@
+ // edges (voiceEdges) are a constant gain here; Chromium's compressor is the same code the game runs, so the bus is exact.
+ //   CH=e5c3 [FILM=ending D] [GAIN=u53mendD=+6,u53dread=+4] node tools/probes/mixrender.mjs
+ //   (GAIN: dB added to a cue kind's volume, to try levels before making them; CHFILE as voicescan's)
+-import { readFileSync, mkdtempSync } from 'node:fs';
++// (28 Dec 2026, the 124th seam) A CHAPTER THAT SAYS WHAT ITS FILMS' PICTURES ARE HEARD WITH (`filmSound`: src/films/hear.mjs) is rendered with it, by the very function the game uses: the place's loops (how loud, how far off), each picture's own sounds, the voices from where the
++// lens stands, all of it on the place's own way past the music's duck; and, with WAYS=<tools/films/ways.js's answer>, the feet of whoever walks. SCREEN=phone (the default) or desktop: whose list of pictures. NOPLACE=1: as it was before it. OUTWAV=<dir>: each film's whole mix as one .wav, to be listened to.
++import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+ import { execFileSync } from 'node:child_process';
+ import { join } from 'node:path';
+ import { tmpdir } from 'node:os';
+ import { createRequire } from 'node:module';
+ import { DIR } from '../../testlib.mjs';
++import { soundOf, namesOf } from '../films/heard.mjs';
+ const require = createRequire(import.meta.url);
+ const { chromium } = require('playwright');
+ const CH = process.env.CH || 'e5c3';
+@@ -50,7 +53,8 @@ const GAIN = {}; for (const kv of (process.env.GAIN || '').split(',').filter(Boo
+    limiter on the master (DUCK= and LIMIT=0/1 try others) */
+ const ep = CH.match(/^e(\d+)c/), chFile = process.env.CHFILE || (ep ? join(DIR, 'src', 'chapters', 'e' + ep[1], CH + '.js') : join(DIR, 'src', 'chapters', CH + '.js'));
+ globalThis.window = { __CHAPTERS__: undefined }; try { (0, eval)(readFileSync(chFile, 'utf8')); } catch {}
+-const chMix = ((globalThis.window.__CHAPTERS__ || {})[CH] || {}).mix || {};
++const chHere = (globalThis.window.__CHAPTERS__ || {})[CH], chMix = (chHere || {}).mix || {};
++const SCREEN = process.env.SCREEN || 'phone', WAYS = process.env.WAYS ? JSON.parse(readFileSync(process.env.WAYS, 'utf8')) : null, HEARS = !!(chHere && chHere.filmSound) && !process.env.NOPLACE;
+ const DUCK = process.env.DUCK ? +process.env.DUCK : Number.isFinite(chMix.duck) ? chMix.duck : BG_DUCK;
+ const LIMIT = process.env.LIMIT ? process.env.LIMIT === '1' : !!chMix.limit;
+ const LIM = { pre: num(/const MIX_LIM_PRE = ([0-9.]+)/) };
+@@ -64,10 +68,10 @@ const loaded = new Set();
+ let worst = 0, clips = 0;
+ for (const [label, f] of Object.entries(films)) {
+   if (pick && !pick.has(label)) continue;
+-  const cues = [];
+-  for (const q of f.cues) {
++  const cues = [], eng = chHere ? (namesOf(chHere).find(q => q[1] === label) || [])[0] : null, HS = HEARS && eng ? soundOf(chHere, eng, SCREEN === 'phone', f.dur, WAYS) : null, place = HS ? { k: HS.place == null ? DUCK : HS.place, beds: [], voice: HS.voice } : null;
++  for (const q of HS ? [...f.cues, ...HS.cues.map(q => ({ ...q, place: true })), ...HS.steps.map(q => ({ ...q, place: true, foot: true }))] : f.cues) {
+     const [smp, rv] = rowOf(q.kind), g = q.vol * rv * Math.pow(10, (GAIN[q.kind] || GAIN[smp] || 0) / 20);
+-    cues.push({ at: q.at, kind: q.kind, smp, vol: g, voice: isVoice(smp), bus: busOf(smp), rk: rowKind(smp) });
++    cues.push({ at: q.at, kind: q.kind, smp, vol: g, voice: isVoice(smp), bus: busOf(smp), rk: rowKind(smp), ...(q.place ? { place: true, pan: q.pan || 0, rate: q.rate || 1, foot: !!q.foot } : {}) });
+     if (!loaded.has(smp)) {
+       loaded.add(smp);
+       let b64 = null; try { b64 = readFileSync(join(DIR, 'assets', 'audio-opus', smp + '.ogg')).toString('base64'); } catch {}
+@@ -89,7 +93,9 @@ for (const [label, f] of Object.entries(films)) {
+       window.__bufs[smp] = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(bytes);
+     }, { smp: bd.smp, b64 });
+   }
+-  const r = await p.evaluate(async ({ cues, fades, dur, BG_DUCK, BOOST, WG, LIMIT, PRE, beds }) => {
++  if (place) for (const [smp, pts] of Object.entries(HS.beds)) { if (!pts.some(q => q[1] > 0.004)) continue; place.beds.push({ smp, pts, far: pts.some(q => q[2] > 0) });
++    if (!loaded.has(smp)) { loaded.add(smp); let b64 = null; try { b64 = readFileSync(join(DIR, 'assets', 'audio-opus', smp + '.ogg')).toString('base64'); } catch {} if (b64) await p.evaluate(async ({ smp, b64 }) => { const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer; window.__bufs[smp] = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(bytes); }, { smp, b64 }); } }
++  const r = await p.evaluate(async ({ cues, fades, dur, BG_DUCK, BOOST, WG, LIMIT, PRE, beds, place, WAV }) => {
+     const SR = 48000, N = Math.ceil((dur + 1) * SR);
+     const lenOf = q => (window.__bufs[q.smp] ? window.__bufs[q.smp].duration : 0);
+     /* the duck: the voices' spans, merged; 0.40 within 120 ms of the first, back to 1 over 450 ms after the last */
+@@ -98,14 +104,14 @@ for (const [label, f] of Object.entries(films)) {
+     /* the duck as duckSync makes it, sampled every millisecond: at each change of "anyone speaking" the gain ramps from
+        wherever it is to the floor in 120 ms or back to 1 in 450 ms (cancelScheduledValues first: a ramp under way is
+        taken from where it has got to, never jumped) */
+-    const duckCurve = new Float32Array(Math.ceil((dur + 1) * 1000));
+-    { const ev = []; for (const [a, e] of merged) { ev.push([a, BG_DUCK, 0.12]); ev.push([e, 1, 0.45]); }
++    const duckCurve = new Float32Array(Math.ceil((dur + 1) * 1000)), placeCurve = new Float32Array(place ? duckCurve.length : 0);
++    for (const [duckCurve_, FLOOR] of place ? [[duckCurve, BG_DUCK], [placeCurve, place.k]] : [[duckCurve, BG_DUCK]]) { const ev = []; for (const [a, e] of merged) { ev.push([a, FLOOR, 0.12]); ev.push([e, 1, 0.45]); }
+       let ts = 0, v0 = 1, tgt = 1, d = 0.001, k = 0;
+       const val = t => (t >= ts + d ? tgt : v0 + (tgt - v0) * (t - ts) / d);
+-      for (let i = 0; i < duckCurve.length; i++) {
++      for (let i = 0; i < duckCurve_.length; i++) {
+         const t = i / 1000;
+         while (k < ev.length && ev[k][0] <= t) { const nv = val(ev[k][0]); ts = ev[k][0]; v0 = nv; tgt = ev[k][1]; d = ev[k][2]; k++; }
+-        duckCurve[i] = val(t);
++        duckCurve_[i] = val(t);
+       } }
+     async function render(which) {
+       const ctx = new OfflineAudioContext(2, N, SR);
+@@ -121,6 +127,12 @@ for (const [label, f] of Object.entries(films)) {
+       }
+       const bg = ctx.createGain(); bg.connect(dest);
+       if (which !== 'music') bg.gain.setValueCurveAtTime(duckCurve, 0, duckCurve.length / 1000); else bg.gain.value = 1;
++      /* (the 124th seam) the place's own way: past the bus, with a step back of its own; and the voices from where the lens stands (hear.mjs: voice) */
++      let pl = null, vdest = dest; if (place) { pl = ctx.createGain(); pl.gain.setValueCurveAtTime(placeCurve, 0, placeCurve.length / 1000); pl.connect(dest); }
++      if (place && place.voice.some(q => q[1] > 0.001)) { const smo = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, dry = ctx.createGain(), wet = ctx.createGain(), hpf = ctx.createBiquadFilter(), lpf = ctx.createBiquadFilter(), cv = ctx.createConvolver(), rm = ctx.createGain(); vdest = ctx.createGain(); hpf.type = 'highpass'; lpf.type = 'lowpass'; hpf.Q.value = lpf.Q.value = 0.5;
++        { const n = Math.floor(SR * 1.3), ir = ctx.createBuffer(2, n, SR); let s = 54321; const r = () => (s = (s * 16807) % 2147483647) / 1073741823.5 - 1; for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = r() * Math.pow(10, -3 * i / n) * Math.min(1, i / (0.012 * SR)); } cv.buffer = ir; }
++        vdest.connect(dry); dry.connect(dest); vdest.connect(hpf); hpf.connect(lpf); lpf.connect(wet); wet.connect(dest); lpf.connect(cv); cv.connect(rm); rm.connect(dest);
++        for (const [t, k, room, loud] of place.voice) { dry.gain.linearRampToValueAtTime(1 - smo(k / 0.25), t); wet.gain.linearRampToValueAtTime(smo(k / 0.25) * Math.pow(10, k / 20) * (loud == null ? 1 : loud), t); rm.gain.linearRampToValueAtTime(room * 0.5, t); hpf.frequency.linearRampToValueAtTime(20 * Math.pow(26, k), t); lpf.frequency.linearRampToValueAtTime(18000 * Math.pow(0.16, k), t); } }
+       let vb = null;
+       const voiceIn = bus => {
+         if (bus === 'adult') {
+@@ -128,23 +140,28 @@ for (const [label, f] of Object.entries(films)) {
+             vb = ctx.createGain(); vb.gain.value = BOOST;
+             const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.25;
+             const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.05;
+-            vb.connect(comp); comp.connect(lim); lim.connect(dest);
++            vb.connect(comp); comp.connect(lim); lim.connect(vdest);
+           }
+           return vb;
+         }
+-        if (bus === 'whisper') { const w = ctx.createGain(); w.gain.value = WG; w.connect(dest); return w; }
+-        return dest;
++        if (bus === 'whisper') { const w = ctx.createGain(); w.gain.value = WG; w.connect(vdest); return w; }
++        return vdest;
+       };
+       for (const q of cues) {
+         const buf = window.__bufs[q.smp]; if (!buf) continue;
+         const toVoice = q.bus !== 'bg';
+-        if (which === 'music' ? !(q.rk === 'music' || q.rk === 'mbed') : which !== 'all' && (which === 'voice') !== toVoice) continue;
++        if (which === 'music' ? !(q.rk === 'music' || q.rk === 'mbed' || q.rk === 'stem') : which === 'place' ? !q.place : which !== 'all' && (which === 'voice') !== toVoice) continue;
+         const s = ctx.createBufferSource(); s.buffer = buf; const g = ctx.createGain(); g.gain.setValueAtTime(q.vol, 0);
+         const fd = fades.filter(x => x.kind === q.kind && x.t0 >= q.at - 1e-6).sort((x, y) => x.t0 - y.t0)[0];
+         if (fd) { g.gain.setValueAtTime(q.vol, fd.t0); g.gain.linearRampToValueAtTime(0.0001, fd.t0 + Math.max(0.05, fd.t1 - fd.t0)); }
++        if (q.place) { s.playbackRate.value = q.rate; s.connect(g); let o = g; if (q.pan) { o = ctx.createStereoPanner(); o.pan.value = Math.max(-1, Math.min(1, q.pan)); g.connect(o); } o.connect(pl); s.start(Math.max(0, q.at)); continue; }
+         s.connect(g); g.connect(toVoice ? voiceIn(q.bus) : bg); s.start(Math.max(0, q.at));   // (a cue before the film's start sounds at once)
+       }
+-      if (which !== 'voice') for (const bd of beds) {
++      if (place && (which === 'bg' || which === 'all' || which === 'place')) for (const bd of place.beds) {
++        const buf = window.__bufs[bd.smp]; if (!buf) continue; const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = 0.06; s.loopEnd = Math.max(0.2, buf.duration - 0.06); const g = ctx.createGain(), pn = ctx.createStereoPanner(); let f = null; if (bd.far) { f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.5; f.frequency.setValueAtTime(18000, 0); }
++        g.gain.setValueAtTime(0, 0); for (const [t, v, fr, pan] of bd.pts) { g.gain.linearRampToValueAtTime(v, Math.max(0.03, t)); if (f) f.frequency.linearRampToValueAtTime(18000 * Math.pow(0.05, fr), Math.max(0.03, t)); pn.pan.linearRampToValueAtTime(pan, Math.max(0.03, t)); }
++        s.connect(g); if (f) { g.connect(f); f.connect(pn); } else g.connect(pn); pn.connect(pl); s.start(0, 0.06); }
++      if (which !== 'voice' && which !== 'place') for (const bd of beds) {
+         const buf = window.__bufs[bd.smp]; if (!buf || !bd.pts.length) continue;
+         if (which === 'music' && !(bd.rk === 'music' || bd.rk === 'mbed' || bd.rk === 'stem')) continue;
+         const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const g = ctx.createGain();
+@@ -154,7 +171,7 @@ for (const [label, f] of Object.entries(films)) {
+       }
+       return ctx.startRendering();
+     }
+-    const V = await render('voice'), B = await render('bg'), M = await render('music'), ALL = await render('all');
++    const V = await render('voice'), B = await render('bg'), M = await render('music'), ALL = await render('all'), PL = place ? await render('place') : null;
+     /* a phone's band: two RBJ high-passes at 150 Hz, Q 0.7071, run on each channel */
+     function hp(x) {
+       const w0 = 2 * Math.PI * 150 / SR, al = Math.sin(w0) / (2 * 0.7071), c = Math.cos(w0), a0 = 1 + al;
+@@ -164,7 +181,7 @@ for (const [label, f] of Object.entries(films)) {
+       return y;
+     }
+     const vl = hp(V.getChannelData(0)), vr = hp(V.getChannelData(1)), bl = hp(B.getChannelData(0)), br = hp(B.getChannelData(1));
+-    const W = 4800, n = Math.floor(N / W), db = x => 10 * Math.log10(x + 1e-12);
++    const W = 4800, n = Math.floor(N / W), db = x => 10 * Math.log10(x + 1e-12), pll = PL ? hp(PL.getChannelData(0)) : null, plr = PL ? hp(PL.getChannelData(1)) : null, placeW = new Float64Array(n); if (PL) for (let i = 0; i < n; i++) { let s = 0; for (let j = i * W; j < (i + 1) * W; j++) s += (pll[j] * pll[j] + plr[j] * plr[j]) / 2; placeW[i] = s / W; }
+     const sb = [], quiet = [], vw = new Float64Array(n), bw = new Float64Array(n);
+     for (let i = 0; i < n; i++) {
+       let sv = 0, sbg = 0; for (let j = i * W; j < (i + 1) * W; j++) { sv += (vl[j] * vl[j] + vr[j] * vr[j]) / 2; sbg += (bl[j] * bl[j] + br[j] * br[j]) / 2; }
+@@ -205,7 +222,7 @@ for (const [label, f] of Object.entries(films)) {
+        level over the second around that moment (both under the same duck, so the duck leaves their distance as it is) */
+     const ml = hp(M.getChannelData(0)), mr = hp(M.getChannelData(1)), fxs = [], seen = {};
+     for (const q of cues) {
+-      if (!(q.rk === 'fx' || q.rk === 'copy' || q.rk === 'loop') || q.voice) continue;
++      if (!(q.rk === 'fx' || q.rk === 'copy' || q.rk === 'loop') || q.voice || q.foot) continue;
+       const buf = window.__bufs[q.smp]; if (!buf) continue;
+       if (!seen[q.smp]) {
+         const a = hp(buf.getChannelData(0)), c = buf.numberOfChannels > 1 ? hp(buf.getChannelData(1)) : a, h = 2400;
+@@ -216,7 +233,7 @@ for (const [label, f] of Object.entries(films)) {
+       }
+       const e = seen[q.smp], t = Math.max(0, q.at) + e.off, i0 = Math.max(0, Math.floor((t - 0.5) * SR)), i1 = Math.min(N, Math.floor((t + 0.5) * SR));
+       let sm = 0; for (let i = i0; i < i1; i++) sm += (ml[i] * ml[i] + mr[i] * mr[i]) / 2;
+-      const md = db(sm / Math.max(1, i1 - i0)), ed = e.lv + 20 * Math.log10(q.vol + 1e-12);
++      const md = db(sm / Math.max(1, i1 - i0)), ed = e.lv + 20 * Math.log10(q.vol + 1e-12) - (q.pan && buf.numberOfChannels === 1 ? 3 : 0);
+       fxs.push({ kind: q.kind, at: +q.at.toFixed(2), fx: +ed.toFixed(1), music: +md.toFixed(1), d: +(ed - md).toFixed(1) });
+     }
+     const pct = (arr, q) => { if (!arr.length) return NaN; const s = arr.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+@@ -229,20 +246,25 @@ for (const [label, f] of Object.entries(films)) {
+     /* (PROFILE=free) only the 100 ms windows with nobody speaking, second by second ('-' where someone speaks the whole second):
+        the music as the player hears it between the lines, the measure the -19 to -21 band is about */
+     const free = []; for (let i = 0; i + 10 <= n; i += 10) { let a = 0, m = 0; for (let j = i; j < i + 10; j++) if (db(vw[j]) < -60) { a += bw[j]; m++; } free.push(m ? +db(a / m).toFixed(1) : '-'); }
+-    return { prof, free, lines, lineMin: ld.length ? Math.min(...ld) : NaN, lineMed: pct(ld, 0.5), quietMed: pct(quiet, 0.5), quietP90: pct(quiet, 0.9), sbMed: pct(sbs, 0.5), sbP10: pct(sbs, 0.1), under10: sb.length ? low.length / sb.length : 0,
++    /* (the 124th seam) the place alone, with nobody speaking, beside the music there: second by second for whoever asks, and its middle and loudest tenth */
++    const pq = [], pf = []; if (PL) for (let i = 0; i + 10 <= n; i += 10) { let a = 0, m = 0, mu = 0; for (let j = i; j < i + 10; j++) if (db(vw[j]) < -60 && j * 0.1 < dur) { a += placeW[j]; m++; let q = 0; for (let h = j * W; h < (j + 1) * W; h++) q += (ml[h] * ml[h] + mr[h] * mr[h]) / 2; mu += q / W; } pf.push(m ? [+db(a / m).toFixed(1), +db(mu / m).toFixed(1)] : null); if (m) pq.push(db(a / m)); }
++    let wav = null; if (WAV) { const L = ALL.getChannelData(0), R = ALL.getChannelData(1), o = new Int16Array(N * 2); for (let i = 0; i < N; i++) { o[2 * i] = Math.max(-32768, Math.min(32767, L[i] * 32767)); o[2 * i + 1] = Math.max(-32768, Math.min(32767, R[i] * 32767)); } const u = new Uint8Array(o.buffer); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); wav = btoa(s); }
++    return { wav, pf, placeMed: pct(pq, 0.5), placeP90: pct(pq, 0.9), prof, free, lines, lineMin: ld.length ? Math.min(...ld) : NaN, lineMed: pct(ld, 0.5), quietMed: pct(quiet, 0.5), quietP90: pct(quiet, 0.9), sbMed: pct(sbs, 0.5), sbP10: pct(sbs, 0.1), under10: sb.length ? low.length / sb.length : 0,
+              lowAt: low.slice(0, 12), peak: 20 * Math.log10(pk + 1e-12), over, overAt, speaking: sb.length, fxs };
+-  }, { cues, fades: f.fades || [], dur: f.dur, BG_DUCK: DUCK, BOOST, WG, LIMIT, PRE: LIM.pre, beds: bedsIn });
++  }, { cues, fades: f.fades || [], dur: f.dur, BG_DUCK: DUCK, BOOST, WG, LIMIT, PRE: LIM.pre, beds: bedsIn, place, WAV: !!process.env.OUTWAV });
++  if (r.wav) { const d = Buffer.from(r.wav, 'base64'), h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + d.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22); h.writeUInt32LE(48000, 24); h.writeUInt32LE(192000, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(d.length, 40); mkdirSync(process.env.OUTWAV, { recursive: true }); writeFileSync(join(process.env.OUTWAV, label.replace(/ /g, '-') + '.wav'), Buffer.concat([h, d])); }
+   const f1 = x => (Number.isFinite(x) ? x.toFixed(1) : ' -- ').padStart(6);
+   const lowL = r.lines.filter(x => x.d < 10);
+   const why = lowL.map(x => `      ${x.kind} at ${x.at} s, ${x.v.toFixed(1)} dBFS over ${x.b.toFixed(1)}: ${x.under.map(u => u.kind + ' ' + u.db).join(', ')}`);
+   console.log(`${label.padEnd(14)} ${f.dur.toFixed(1).padStart(5)} s  background with nobody speaking: median ${f1(r.quietMed)}, loud ${f1(r.quietP90)} dBFS | each line over what is under it: median ${f1(r.lineMed)}, least ${f1(r.lineMin)} dB${lowL.length ? ', under 10 dB: ' + lowL.map(x => `${x.kind} ${x.at} s (${x.d.toFixed(1)})`).join(', ') : ''} | peak ${f1(r.peak)} dBFS${r.over ? `  CLIPS ${r.over} samples from ${r.overAt.toFixed(2)} s` : ''}`);
++  if (HS) console.log(`    the place under it (${SCREEN}), nobody speaking: median ${f1(r.placeMed)}, loud ${f1(r.placeP90)} dBFS, ${HS.cues.length} sounds of its pictures, ${HS.steps.length} steps${process.env.PLACE ? '\n    place / music, second by second: ' + r.pf.map((v, i) => (v ? i + ':' + v[0] + '/' + v[1] : '')).filter(Boolean).join(' ') : ''}`);
+   if (why.length) console.log(why.join('\n'));
+   const buried = r.fxs.filter(x => x.music > -60 && x.d < -6);
+   if (process.env.FX) for (const x of r.fxs) console.log(`    ${x.d < -6 && x.music > -60 ? 'BURIED' : '      '} ${x.kind.padEnd(12)} at ${String(x.at).padStart(6)} s: its loudest 50 ms ${String(x.fx).padStart(6)}, the music then ${String(x.music).padStart(6)} (${x.d >= 0 ? '+' : ''}${x.d} dB)`);
+   else if (buried.length) console.log(`    buried under the music (over 6 dB under it): ${buried.map(x => `${x.kind} ${x.at} s (${x.d} dB)`).join(', ')}`);
+   if (process.env.PROFILE === 'free') console.log('    the music between the lines, second by second: ' + r.free.map((v, i) => `${i}:${v}`).join(' '));
+   else if (process.env.PROFILE) console.log('    the background second by second: ' + r.prof.map((v, i) => `${i}:${v}`).join(' '));
+-  worst = Math.max(worst, r.peak); clips += r.over;
++  worst = Math.max(worst, r.peak); clips += r.over; if (HEARS) { await p.evaluate(() => { window.__bufs = {}; }); loaded.clear(); }      // (a film's sounds let go of before the next: with the place under them a long film's renders took the machine's memory)
+ }
+ await b.close();
+ console.log(`\nloudest sum ${worst.toFixed(1)} dBFS${clips ? ', ' + clips + ' samples over full scale' : ', nothing over full scale'}`);
