@@ -1,0 +1,3 @@
+cd /home/user/Encounters; O=/tmp/claude-0/s/917798009212/scratchpad/ag/lens/OUT
+for i in 1 2 3 4; do timeout 150 python3 -I tools/farm/farm.py drop 28135604-LENS > /tmp/claude-0/s/917798009212/scratchpad/ag/lens/drop.txt 2>&1 && break; sleep 8; done
+for i in 1 2 3 4; do timeout 240 python3 -I tools/farm/farm.py ask "village net e5c4" "node tools/net/net.mjs check e5c4" "village inventory e5c4" "node tools/inventory.mjs check e5c4" "village names" "node tools/namescan.mjs && node chaptertest.mjs" --patch $O/village-2.diff --by LENS --on github --mins 30 --no-wait --keep > /tmp/claude-0/s/917798009212/scratchpad/ag/lens/ask1.txt 2>&1; grep -q "NOT GO OUT\|lock\|Traceback" /tmp/claude-0/s/917798009212/scratchpad/ag/lens/ask1.txt || break; sleep 8; done

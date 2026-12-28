@@ -282,7 +282,7 @@ index df947d38..9bdee7ae 100644
    const CAST_STANDINS = {};
    const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
 diff --git a/masters/v32.0/parts/a_twins.js b/masters/v32.0/parts/a_twins.js
-index 9b26fab5..07cf8994 100644
+index 9b26fab5..1eca3141 100644
 --- a/masters/v32.0/parts/a_twins.js
 +++ b/masters/v32.0/parts/a_twins.js
 @@ -1,16 +1,21 @@
@@ -290,7 +290,7 @@ index 9b26fab5..07cf8994 100644
         mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
         the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
 -       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53lilyh 1805e9d41f3f, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54ryan e94bf213cb85, p54ryanh 242b99d91848 */
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 82b7f3b1903f, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf b741e1697bdd, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 664316a3abba, p53lilyh 1805e9d41f3f, p53lilyhf c32e6aa3b026, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54bennyhf 9fb39fe75950, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54jasonhf 2a6afb5779cb, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54meilinghf fcdb8dc76c52, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54rosehf 9d2663b40f22, p54ryan 823bd0faf125, p54ryanh 242b99d91848, p54ryanhf d971b0407a4d */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 82b7f3b1903f, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf b741e1697bdd, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 664316a3abba, p53lilyh 1805e9d41f3f, p53lilyhf c32e6aa3b026, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54bennyhf 9fb39fe75950, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54jasonhf 2a6afb5779cb, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54meilinghf fcdb8dc76c52, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54rosehf 9d2663b40f22, p54ryan 823bd0faf125, p54ryanh 242b99d91848, p54ryanhf f221594fab40 */
      const TWINS54 = {
        p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
 +      p4malahf: { 0: [210757671, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [3588168921, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [3398887890, [-0.09555345316934723, 0.6296578875087746, -0.07007049775688953, 0.13458662678914762, 0.9564806054872279, 0.25583666493728446]], 3: [1073847151, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
@@ -368,7 +368,7 @@ index 8aaf22ad..dd68a3a6 100644
        gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
 diff --git a/masters/v32.0/parts/c_zzface.js b/masters/v32.0/parts/c_zzface.js
 new file mode 100644
-index 00000000..1859320d
+index 00000000..bae1700e
 --- /dev/null
 +++ b/masters/v32.0/parts/c_zzface.js
 @@ -0,0 +1,176 @@
@@ -470,8 +470,8 @@ index 00000000..1859320d
 +          put('fragmentShader', '#include <map_fragment>', a => a + '\n{ float eH = 0.0; vec3 cH = diffuseColor.rgb; float mH = max(cH.r, max(cH.g, cH.b)), sH = (mH - min(cH.r, min(cH.g, cH.b))) / max(mH, 1e-4), yH = dot(cH, vec3(0.2126, 0.7152, 0.0722)), dH = smoothstep(0.085, 0.035, yH), bH = smoothstep(uHr54.w, uHr54.w * 0.86, distance(vHr54, uHr54.xyz)) * uHs54.y;\n'
 +            + (eye ? 'dH *= smoothstep(0.80, 0.62, sH); { vec2 qH = vLdO * uLdR.xy + uLdR.zw; vec4 nH = texture2D(uLdD, clamp(qH, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = nH.r * 4.0 - 1.0; eH = step(0.0, qH.x) * step(qH.x, 1.0) * step(0.0, qH.y) * step(qH.y, 1.0) * smoothstep(-0.10, 0.0, vH) * smoothstep(1.10, 1.0, vH) * smoothstep(0.0, 0.03, nH.b) * smoothstep(0.0, 0.03, 1.0 - nH.b); bH *= 1.0 - eH; }\n' : '')
 +            + '{ float kS = smoothstep(0.06, 0.16, (cH.r - cH.b) / max(cH.r, 1e-3)) * step(cH.b, cH.g * 1.02) * (1.0 - bH * dH) * (1.0 - eH), nS = smoothstep(0.026, 0.060, dot(vHr54 - uHr54.xyz, uHn54)), rS = kS * uSb54.w * smoothstep(0.52, 0.36, cH.g / max(cH.r, 1e-3)) * smoothstep(0.05, 0.12, cH.r); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cH.r * 0.94, cH.r * 0.56, cH.r * 0.43), rS); diffuseColor.rgb *= mix(vec3(1.0), mix(uSf54, uSb54.xyz, nS), kS); }\n'
-+            + 'hr54 = max(bH * max(dH, smoothstep(0.44, 0.28, sH)), 0.8 * eH); diffuseColor.rgb += bH * dH * uHs54.x' + (eye ? ' * 0.35' : '') + ' * vec3(1.10, 1.0, 0.84) * (0.45 + 1.10 * smoothstep(0.0006, 0.0100, yH)); }');
-+          put('fragmentShader', '#include <aomap_fragment>', a => a + '\nreflectedLight.directSpecular *= 1.0 - hr54; reflectedLight.indirectSpecular *= 1.0 - hr54;'); };
++            + 'hr54 = max(bH * max(dH, smoothstep(0.44, 0.28, sH)), 0.8 * eH); \n#ifndef PL_ON\ndiffuseColor.rgb += bH * dH * uHs54.x' + (eye ? ' * 0.35' : '') + ' * vec3(1.10, 1.0, 0.84) * (0.45 + 1.10 * smoothstep(0.0006, 0.0100, yH));\n#endif\n}');
++          put('fragmentShader', '#include <lights_fragment_maps>', a => a + '\nreflectedLight.directSpecular *= 1.0 - hr54;'); put('fragmentShader', '#include <aomap_fragment>', a => a + '\nreflectedLight.indirectSpecular *= 1.0 - hr54;'); };
 +        m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':hr54' + (eye ? 'e' : ''); }; m.needsUpdate = true; } }); }
 +    /* where each one's hair is now: the middle of the skull, over the bone the head hangs on, along the head's own up */
 +    const _h54 = new THREE.Vector3(); function hairTick() { for (const n of NINE) { const P = cast[n]; if (!P || !P.hr54 || !P.head || !P.headRest || !P.group.visible) continue; P.head.getWorldPosition(_a54); P.head.getWorldQuaternion(_q54); _h54.set(0, 0.085, 0.012).applyQuaternion(P.headRest).applyQuaternion(_q54).add(_a54); P.hr54.value.set(_h54.x, _h54.y, _h54.z, P.hr54.value.w); P.sk54[2].value.set(0, -0.77, -0.64).applyQuaternion(P.headRest).applyQuaternion(_q54); } }

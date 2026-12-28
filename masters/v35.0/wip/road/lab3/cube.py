@@ -7,7 +7,7 @@ def put(a,b,n=1):
 # ---- what a chapter may say
 put("     run     (x, z, dx, dz) => metres:","""     cube    (x, y, z, out, X) => keep: THE PLACE'S OWN TRACED LIGHT, read where they stand (their face, their hips, their shoes): `out` takes the light on a surface that looks to each of six ways (+x -x +y -y +z -z, red green blue: eighteen numbers), in the very measure the walls there take it; what is answered is how much of the chapter's own even light is
              left there (1: all of it, no traced light at this spot; nothing is read into `out` then). It takes the place of the even light on them whole, so somebody stands as bright as the wall beside them, and as dark; `lamps` give only the side a face has and the edge from behind (`k` of a lamp in the cube's own measure, at a metre), never one ray more: the lit cheek has what a wall that looks the
-             same way has, the other what is left when its lamp is taken out. A lamp the cube knows nothing of says `add: true`. In a place with a cube a row's `follow` is 1 and `lit` 1 where nothing is said: as bright as it is
+             same way has, the other what is left when its lamp is taken out. How much of a lamp falls somewhere may be asked of the chapter itself (`e: (x, y, z) => strength`, its place still says from where). A lamp the cube knows nothing of says `add: true`. In a place with a cube a row's `follow` is 1 and `lit` 1 where nothing is said: as bright as it is
      wall    (x, z, out) => metres: how far the nearest wall is from there, `out` [x, z of the point of it nearest to them, and the way it looks, x and z]: within a hand's reach they lay a soft shade on it, as they do on the ground (more than 0.75 m, or nothing: none)
      run     (x, z, dx, dz) => metres:""")
 # ---- the measure: the walls' own
@@ -18,12 +18,14 @@ put("""      AH.set(A[0]); const soft = Math.max(0, R.soft);
 """)
 put("const A = [0, 1, 2].map(() => new Float64Array(18)),","const CUBE = new Float64Array(18), A = [0, 1, 2].map(() => new Float64Array(18)),")
 # a lamp the cube has in it already gives no more light, only its side
-put("const one = (l, w, c, win, wide) => { for (let h = 2; h >= 0; h--) {","const one = (l, w, c, win, wide) => { const had = CU && !l.add && !l.torch; for (let h = 2; h >= 0; h--) {")
+put("const one = (l, w, c, win, wide) => { for (let h = 2; h >= 0; h--) {","const one = (l, w, c, win, wide) => { const had = CU && !!l.src && !l.add; for (let h = 2; h >= 0; h--) {")
 put("const q = A[h], v = [O.x, O.y, O.z]; for (let i = 0; i < 3; i++) { const a = Math.abs(v[i]) * e,","const q = A[h], v = [O.x, O.y, O.z]; if (!had) for (let i = 0; i < 3; i++) { const a = Math.abs(v[i]) * e,")
 put("for (let i = 0; i < 3; i++) bk[i] += c[i] * u * R.floor;","if (!had) for (let i = 0; i < 3; i++) bk[i] += c[i] * u * R.floor;")
 put("const e = f.k * s * (1 - R.key) * ro * 0.5; for (let h = 0; h < 3; h++)","const e = f.k * s * (1 - R.key) * ro * keep * 0.5; for (let h = 0; h < 3; h++)")
 put("f.far = true; one(f, s * R.key, f.c, false); }","f.far = true; f.add = true; one(f, s * R.key * keep, f.c, false); }")
 put("for (const l of LS) { let w = EVEN;","for (const l of LS) { let w = CU ? 1 : EVEN;")
+put("q.glow = !!l.glow;","q.glow = !!l.glow; q.add = !!l.add; q.how = l.e || null;")
+put("const e = falls(l, h ? _hp.x : hx, Y[h], h ? _hp.z : hz, O) * w;","const f0 = falls(l, h ? _hp.x : hx, Y[h], h ? _hp.z : hz, O), e = (l.how ? +l.how(h ? _hp.x : hx, Y[h], h ? _hp.z : hz) : f0) * w;")
 # how bright: as the wall that looks the same way
 put("X.eAll = Math.max(soft === 1 ? ef : at_(AH), seen, soft === 1 ? 0 : 0.7 * lm(AH, 2));","X.eAll = Math.max(soft === 1 ? ef : at_(AH), seen, soft === 1 ? 0 : 0.7 * lm(AH, 2)); if (CU) X.eAll = Math.max(X.eAll, 0.6 * Math.max(lm(QH, 0), lm(QH, 1), lm(QH, 4), lm(QH, 5)));")
 put("      lit: (X) => LIT * (X.who.lit || 1) *","      lit: (X) => (K.cube ? EVEN : LIT) * (X.who.lit || 1) *")

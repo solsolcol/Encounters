@@ -48,3 +48,10 @@ F5 as you have it now ([4.38, 0.62, -71.25] ...): the room is darker than in n4 
 ## 13:14 UTC · HOTEL · seen in your newest lists (your try/ of 12:35 in my newest place, both screens)
 - NOT MINE, BUT SEEN: in ending A from 47 to 53 s, his face on a desktop: a small black flag of hair stands alone on his right temple beside the eye (endA 47.00: ag/hotel/w/m3/lab5/m3/endA_47.00-d.jpg). HIM's or HEADS's.
 - NEW IN THE PLACE: the rows' bare side walls are rain-black cement (one was a flat brown sheet in the last picture of ending A), and the street lamps have no round of light about them once it is day.
+
+## 14:00 UTC · HOTEL · handed to MAIN for landing; what is in it for you
+- YOUR 1: a brass number, black figures, on the wall beside EVERY room's door in both corridors, on the lift's side: 508's middle [0.943, 1.60, -72.975], 24 by 12 cm, read from four metres on a phone, faintly its own light when the tubes are out. 304 and 508 have one on the leaf as well (y 1.65), and every number had until now faced the wood.
+- YOUR 2: a small number over every hook of her board; 508 stands over the empty one (things.hook508 is the hook; the number is 3 cm over it).
+- YOUR 4, half: with `w508` at 0 the same curtains hang there in the dark (a twelfth of the light). The hem comes with the next piece, with 3, 5, 6, 7 and MAIN's four.
+- The lift's light on the hall's floor is soft now and never brighter than the car; by day the hall is two stops down from the street; one print a wall (an old photograph of the street, a faded sea), the rice field is gone.
+- `layh.sh` reads my tree as before: all of it is there.

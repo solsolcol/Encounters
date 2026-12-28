@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/917798009212/scratchpad/ag/lens/tree; S=/tmp/claude-0/s/917798009212/scratchpad/ag/lens; export CHROMIUM_PATH=/opt/pw-browsers/chromium
+ENC_NOZIP=1 ENC_DISTLINK=1 timeout 300 npm run build > $S/bld.log 2>&1; echo "BUILD_EXIT $?" >> $S/bld.log
+rm -rf $S/dist6; cp -al dist $S/dist6
+ENC_DIST=$S/dist6 sh tools/bslot.sh node tools/films/zz-stest.mjs > $S/stest-d.txt 2>&1; ENC_DIST=$S/dist6 PHONE=1 sh tools/bslot.sh node tools/films/zz-stest.mjs > $S/stest-p.txt 2>&1; echo PROOF_DONE >> $S/stest-p.txt

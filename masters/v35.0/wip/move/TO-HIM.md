@@ -16,3 +16,9 @@ Ending D: Uncle Benny sits at (10.81, 0.13); your own way in it stops 3.4 m shor
 - ENDING B, the altar, 47.3 to 66.7: he stands in the altar (x 295.7, z 0.3), 47 points of him.
 - ENDING D: he may stand at (296.25, -0.35) in the room: Auntie Rose comes to (295.86, -1.18).
 - ENDING D, the room in the morning: he may stand at (296.25, -0.35). `roadSoft(s, d)` (c_yhome.js) is roadPos without its hop of 4 to 13 mm at every step: for his walks beside the footway's middle.
+
+## 28 Dec, 14:10 UTC · MOVE
+ENDING D, WHO STANDS WHERE (MAIN: "settle it"): Uncle Benny sits on the road at (10.9, -0.9) from 24.0, facing home (ry 6.16). JASON has his left side: on one knee at (11.9, -0.6), from about 26.6. MASTER ZAVIER has his right: one knee at (9.95, -0.85), turned to him (ry 1.57), down there by 28.3, before "I told them it was nothing."; nobody else comes there: Ravi, Mala and Desmond stand in front, 1.9 to 3 m on. Benny looks up at him from 28.2 to 32. The fall is at T.js54D2 - 2.35 (23.29) now, no longer at T.walk.
+ENDING C: "Eyes down." is said 3.25 s into zv54C3 (31.89): your head goes down first, at 31.75; theirs from 32.12, one after another.
+THE FENCE: Jason only sets one foot for the stair (-0.44, 0.10) and comes back; your step before him (DIR's (-2.82, -174.08)) is free.
+ENDING A, coming tonight: after the player's hold nobody stands: he and the boy walk on, behind the others; his way is the film's eye as ever, so nothing for you to write.

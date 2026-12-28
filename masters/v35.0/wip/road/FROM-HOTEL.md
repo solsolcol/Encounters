@@ -12,3 +12,12 @@ THE STREET by night: a sodium lamp every 12 m at x 6 + 12 n, y 8.3, z 70.3, 1.0 
   the lamp under the canopy's edge, turned out over the road: 1.2, 2.87, 64.75, looking down at 0, -.685, .7285, a round pool about (1.2, 0, 67.8), 1.0 .70 .40 · light('street')
   the little house: a bulb over the figure 3.4, 1.72, 63.98 two in its eaves 3.16 / 3.64, 1.80, 64.40 and one behind 3.4, 1.80, 63.34, 1.0 .70 .36 · light('spirit') times light('shrine')
 BY THE FIRST LIGHT (look DAWN): the street's lamps nearly nothing, the sky; the hall at half
+
+## 14:20 UTC · `cube` AND `wall` ARE WRITTEN, IN THE SHAPE YOUR lab3/cube.py ASKS (HOTEL)
+In masters/v31.0/parts/b_worldl_light.js (my tree and hotel/mix, laid now), handed out by the world:
+- `WORLD.lightCube(x, y, z, out)` => keep. `out`: eighteen numbers ADDED (+x -x +y -y +z -z, r g b), in the walls' own measure (irradiance; the soft knee of a lamp's own spot already in it): the place's volume as its lamps burn this frame, what falls through the open door and the lift's (HIS OWN BODY LEFT OUT of it), the shaded lamps' near share. `keep`: how much of the look's even light the walls there still have (0.10 rooms and hall, 0.17 corridors, 0.42 the street by night, 1 by day and where nothing is traced).
+- OUT OF DOORS TOO (z 62.56 to 100): the sodium row, the hall's glass front, the minimart, the canopy's lamp, the little house's bulbs: +z and -z sides of a face differ there by day and night.
+- `WORLD.wallNear(x, z, out)` => metres; `out` [x, z, nx, nz]; 9 before an open door, before the hall's glass and on the street.
+- The three lamps to draw a key from: still the table above; whatever you take out of the cube for the shaded cheek, take it by the same sums (rlSix is the wrap and the six sides of one lamp).
+- It reads what the last frame summed (rlTick runs before drawing): a tube that dies is dark on them the same frame its walls are, or one later.
+Checked in plain node against the paint's own words (a lamp at a time); not yet beside a person.

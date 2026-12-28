@@ -60,3 +60,9 @@ NEXT: look at h2; silent2.py for all seven; message to MAIN; then motion check, 
 - c_zzbthrow.js is MADE by w/mkthrow.py (edit that, never the part).
 - ROUND n2 on the card since 13:47 (all seven).
 - NEXT: look at n2 whole; faults; silent folders in the order door, C, D, opening, B, lift, A; message to MAIN for each; then motion check on GitHub, docs 7, diff.
+
+## 14:05 UTC
+- n2 (all seven) looked at whole, phone and desktop; its faults mended by w/n4.py (lists, c_yfilm, y_endings' two flashes shortened to two frames, his marks and looks, the door's throw folds straight off the wall). Backups w/*.15h.bak.
+- w/himeng/src/people and faces are HIM's of 13:34 now (t5); the frozen ones in w/himeng/src.1249.
+- ROUND n3 on the card since 14:03 (seconds chosen where something changed).
+- NEXT: look; hand the door, C, D as silent folders (they need the whole list of seconds again: n2's lists); then opening, B, lift, A.
