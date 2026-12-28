@@ -1,0 +1,33 @@
+{
+ "id": "28104511-SOUND",
+ "by": "SOUND",
+ "commit": "cd36db4fd0ef64ab9728ec8a872c23f34767c3fa",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "against live e5c1",
+   "run": "node tools/net/net.mjs against e5c1",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "against live e5c2",
+   "run": "node tools/net/net.mjs against e5c2",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "against live e4c3",
+   "run": "node tools/net/net.mjs against e4c3",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "against live e5c5",
+   "run": "node tools/net/net.mjs against e5c5",
+   "mins": 25,
+   "want": "build"
+  }
+ ],
+ "patch": "28104511-SOUND.patch"
+}
