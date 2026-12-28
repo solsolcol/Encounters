@@ -1,0 +1,16 @@
+{
+ "id": "28094708-LENS",
+ "by": "LENS",
+ "commit": "fb4f0975c66273381f2766fe54e2a93f737df588",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net of the tip itself",
+   "run": "node tools/net/net.mjs check e5c1 e5c2 ch5",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ]
+}
