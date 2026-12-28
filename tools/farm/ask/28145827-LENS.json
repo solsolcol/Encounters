@@ -1,0 +1,34 @@
+{
+ "id": "28145827-LENS",
+ "by": "LENS",
+ "commit": "665d48ccc4d92aee33d7c012265097eeff9d1c1e",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "third now desk",
+   "run": "bash farm-with/looks2.sh one=desk",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "third now phone",
+   "run": "bash farm-with/looks2.sh one=phone",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "third net e5c4",
+   "run": "node tools/net/net.mjs check e5c4",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "third inventory e5c4",
+   "run": "node tools/inventory.mjs e5c4 --run --brief",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28145827-LENS.patch"
+}
