@@ -168,10 +168,7 @@
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
-      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
-      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
-      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
-      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
+      const doorClose = [HX - 3.8, EYE, -0.55];      // (his own place for it in every ending: R307)
       keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
