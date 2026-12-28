@@ -1,0 +1,12 @@
+{
+ "": "The painted iris of each of the nine, read off their own files drawn straight on (tools/face/eyewhole.py): its middle from what the look carries most, right and up, and its radius, millimetres; `right` is the eye on the left of the picture. `rim`, `white`: what is painted beside it that is not theirs",
+ "ryan": { "right": [-0.25, 2.0, 5.75, { "rim": [100, 305, 2.4] }], "left": [-0.25, 1.25, 5.25] },
+ "lily": { "right": [0.0, 0.5, 5.5], "left": [-0.5, 0.25, 5.5] },
+ "rose": { "right": [0.0, 1.0, 5.25], "left": [-0.25, 1.25, 5.25] },
+ "benny": { "right": [1.0, 1.25, 5.25], "left": [-0.5, 1.0, 5.25] },
+ "jason": { "right": [-0.45, 0.6, 5.35, { "rim": [100, 265, 2.2] }], "left": [-1.0, 1.25, 5.25] },
+ "meiling": { "right": [0.0, 1.0, 5.5], "left": [-0.75, 1.0, 5.75] },
+ "desmond": { "right": [-0.25, 0.75, 5.0], "left": [0.25, 0.5, 5.5, { "white": [140, 235, 0.05, 4.2] }] },
+ "mala": { "right": [-0.75, 0.75, 6.0], "left": [-0.5, 0.25, 6.25] },
+ "ravi": { "right": [-1.0, 1.0, 5.75], "left": [-1.5, 0.75, 6.0] }
+}

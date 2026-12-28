@@ -69,7 +69,7 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
     const SPEAKER = { ry: () => cast.ryan, js: () => cast.jason, ly: () => cast.lily, ds: () => cast.desmond, bn: () => cast.benny, rs: () => cast.rose, ml: () => cast.meiling };
     function speakerStarts(name) {
-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      faceSay54(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !walkerOf(P) && !P.stillTalk) talk(P, SECS[name] || 2.5);
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });

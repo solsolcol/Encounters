@@ -79,12 +79,13 @@ def flat(T, X0, X1, Y0, Y1, PX):                       # the paint straight on: 
 tri = P[ix]
 # ------------------------------------------------------------------------------------------------ the nostrils
 if 'nostrils' in WHAT:
-    c0 = LM[2]; q = (tri - c0) * 1000; near = (np.abs(q[:, :, 0]).min(1) < 19) & (np.abs(q[:, :, 1] - 4).min(1) < 13) & (q[:, :, 2].max(1) > -14); T = np.where(near)[0]; V = q[near].astype(np.float32); vn = nor[ix[near]].mean(1)
+    DP = 21.0 if os.environ.get('NOSEFILL') else 0.0      # (F-CAST, 24 Dec 2026, Desmond, at main's word: "two pearl studs beside his nose". The back wall of his nostrils lies deeper than this step looked: what was shut in was darkened round it, and it stayed a light ball in a black ring. NOSEFILL=1 looks two centimetres further in, by the same rule: only what is shut in is dark)
+    c0 = LM[2]; q = (tri - c0) * 1000; near = (np.abs(q[:, :, 0]).min(1) < 19) & (np.abs(q[:, :, 1] - 4).min(1) < 13 + DP / 2) & (q[:, :, 2].max(1) > -14 - DP); T = np.where(near)[0]; V = q[near].astype(np.float32); vn = nor[ix[near]].mean(1)
     fn = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9); fn *= np.where((fn * vn).sum(1) < 0, -1, 1)[:, None]
     S, N = [], []                                      # places on the skin, no two further apart than about eight tenths of a millimetre
     for k in range(len(V)):
         n = int(np.clip(np.ceil(np.linalg.norm(V[k] - np.roll(V[k], 1, 0), axis=1).max() / 0.8), 1, 10)); g = [(i + 1 / 3, j + 1 / 3) for i in range(n) for j in range(n - i)]; b = np.array([(i / n, j / n) for i, j in g]); S.append(V[k, 0] + b[:, :1] * (V[k, 1] - V[k, 0]) + b[:, 1:] * (V[k, 2] - V[k, 0])); N.append(np.repeat(fn[k][None], len(b), 0))
-    S = np.concatenate(S).astype(np.float32); N = np.concatenate(N).astype(np.float32); m = (np.abs(S[:, 0]) < 16) & (S[:, 1] > -3.5) & (S[:, 1] < 12) & (S[:, 2] > -9) & (S[:, 2] < 8); S, N = S[m], N[m]; print('nostrils:', len(V), 'triangles near,', len(S), 'places read')
+    S = np.concatenate(S).astype(np.float32); N = np.concatenate(N).astype(np.float32); m = (np.abs(S[:, 0]) < 16) & (S[:, 1] > -3.5) & (S[:, 1] < 12 + DP / 2) & (S[:, 2] > -9 - DP) & (S[:, 2] < 8); S, N = S[m], N[m]; print('nostrils:', len(V), 'triangles near,', len(S), 'places read')
     n = 40; i = np.arange(n) + 0.5; r = np.sqrt(i / n); th = np.pi * (1 + 5 ** 0.5) * i; R = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - i / n)], 1).astype(np.float32); a = np.where((np.abs(N[:, 1]) < 0.9)[:, None], np.array([0, 1, 0], np.float32), np.array([1, 0, 0], np.float32)); tt = np.cross(a, N); tt /= np.linalg.norm(tt, axis=1, keepdims=True); bb = np.cross(N, tt)
     e1, e2 = V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]; hit = np.zeros((len(S), n), bool); O = S + N * 0.05
     for j in range(n):                                 # one ray of every place at a time, against every triangle near
@@ -93,7 +94,21 @@ if 'nostrils' in WHAT:
             dd, oo = d[k:k + 256, None], O[k:k + 256, None]; pv = np.cross(dd, e2[None]); det = (e1[None] * pv).sum(2); inv = 1 / np.where(np.abs(det) < 1e-12, 1e30, det); sv = oo - V[None, :, 0]; u = (sv * pv).sum(2) * inv; qv = np.cross(sv, e1[None]); v = (dd * qv).sum(2) * inv; w = (e2[None] * qv).sum(2) * inv
             hit[k:k + 256, j] = ((u >= 0) & (v >= 0) & (u + v <= 1) & (w > 1e-3) & (w < 14)).any(1)
     op = 1 - hit.mean(1); y, x, p = texels(T); pp = (p - c0) * 1000; dk, ik = cKDTree(S).query(pp, k=14); w = np.exp(-(dk / 0.7) ** 2) + 1e-9; o = (op[ik] * w).sum(1) / w.sum(1)
-    box = (np.abs(pp[:, 0]) < 15) & (pp[:, 1] > -2.5) & (pp[:, 1] < 11) & (pp[:, 2] > -8.5) & (pp[:, 2] < 6.5) & (np.abs(pp[:, 0]) > 1.6); k = np.where(box, 1 - smo(0.46, 0.80, o), 0.0); base = out[y, x]; L = base @ LUM; deep = k > 0.75; k, nb = seamed(y, x, p, k)
+    box = (np.abs(pp[:, 0]) < 15) & (pp[:, 1] > -2.5) & (pp[:, 1] < 11 + DP / 2) & (pp[:, 2] > -8.5 - DP) & (pp[:, 2] < 6.5) & (np.abs(pp[:, 0]) > 1.6); k = np.where(box, 1 - smo(0.46, 0.80, o), 0.0); base = out[y, x]; L = base @ LUM
+    if os.environ.get('NOSEUV'):                       # (F-CAST, 24 Dec 2026: "not one point of their paint changed ... prove it 0". Not a point of the sheet is painted: what is shut in inside the nostrils is given a dark place of the person's OWN sheet to wear, triangle by triangle; the sheet stays the file it was, to the byte)
+        b_ = np.array([[1/3, 1/3, 1/3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6], [.45, .45, .1], [.45, .1, .45], [.1, .45, .45]]); q_ = np.einsum('kj,tjc->tkc', b_, V.astype(float)); dk, ik = cKDTree(S).query(q_.reshape(-1, 3), k=14); w = np.exp(-(dk / 0.7) ** 2) + 1e-9; o_ = (op[ik] * w).sum(1) / w.sum(1); r_ = q_.reshape(-1, 3)
+        in_ = (np.abs(r_[:, 0]) < 15) & (r_[:, 1] > -2.5) & (r_[:, 1] < 11 + DP / 2) & (r_[:, 2] > -8.5 - DP) & (r_[:, 2] < 6.5) & (np.abs(r_[:, 0]) > 1.6); kt = np.where(in_, 1 - smo(0.46, 0.80, o_), 0.0).reshape(-1, 7).mean(1); on = kt > 0.5
+        # its edge goes round the hole and not triangle by triangle: one that hangs on the dark by a single side is a spike on the rim and is let go, a notch with dark on two of its sides is filled
+        wv = np.unique(np.round(V.reshape(-1, 3) * 1e6).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3); ek = np.sort(np.stack([wv, np.roll(wv, -1, 1)], 2), 2).reshape(-1, 2); eu = np.unique(ek, axis=0, return_inverse=True)[1].reshape(-1); side = lambda: np.bincount(eu, weights=np.repeat(on, 3).astype(float))[eu].reshape(-1, 3) - on[:, None]
+        for _ in range(6): on = on & ((side() > 0).sum(1) >= 2)
+        for _ in range(4): on = on | (((side() > 0).sum(1) >= 2) & (kt > 0.12))
+        go = T[on]
+        B8 = tex[:H // 8 * 8, :W // 8 * 8].reshape(H // 8, 8, W // 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(H // 8, W // 8, 64, 3); m8, s8 = B8.mean(2), B8.std(2).max(2); d8 = np.abs(m8 - np.array([30.0, 33.0, 54.0])).max(2) + 3 * np.maximum(s8 - 2.0, 0); j = np.unravel_index(np.argmin(d8), d8.shape); at = np.array([(j[1] * 8 + 4) / W, (j[0] * 8 + 4) / H])
+        n0 = len(D['pos']); o = {k_: D[k_] for k_ in D.files}; tv = ix[go].ravel(); u_, inv_ = np.unique(tv, return_inverse=True)
+        for k_ in o:
+            if getattr(o[k_], 'ndim', 0) >= 1 and len(o[k_]) == n0 and k_ != 'ix': o[k_] = np.concatenate([o[k_], o[k_][u_]])
+        o['uv'][n0:] = at; ix2 = ix.copy(); ix2[go] = (n0 + inv_.reshape(-1, 3)).astype(ix.dtype); o['ix'] = ix2; np.savez(os.environ['NOSEUV'], **o); print('nostrils: %d triangles shut in there wear a dark place of the same sheet (at %d, %d: %s of 255, even to %.1f); %d points more; not a point of the sheet is touched' % (len(go), at[0] * W, at[1] * H, m8[j][::-1].round().astype(int).tolist(), s8[j], len(u_))); sys.exit(0)
+    deep = k > 0.75; k, nb = seamed(y, x, p, k)
     dark = base[deep & (L <= np.percentile(L[deep], 12))].mean(0) * min(1.0, 0.016 / max(float(base[deep & (L <= np.percentile(L[deep], 12))].mean(0) @ LUM), 1e-6)); warm = np.array([0.045, 0.060, 0.170]); ch = k > 0.02; k1 = np.clip(k * 1.6, 0, 1)[ch, None]; k2 = np.clip(k * 1.6 - 0.6, 0, 1)[ch, None]; c_ = base[ch] * (1 - 0.80 * k1) + warm * 0.80 * k1; lay(y[ch], x[ch], c_ * (1 - 0.95 * k2) + dark * 0.95 * k2)
     for nm, s in (('right', pp[:, 0] < 0), ('left', pp[:, 0] > 0)):
         g = s & (k > 0.5); print('nostrils: his', nm, 'one: enclosed over', '%.1f by %.1f mm' % (np.ptp(pp[g, 0]), np.ptp(pp[g, 1])), 'about', pp[g].mean(0).round(1), '; its paint as light', round(float(L[g].mean()), 3), 'before,', round(float((out[y[g], x[g]] @ LUM).mean()), 3), 'after; most enclosed', round(float(o[g].min()), 2))

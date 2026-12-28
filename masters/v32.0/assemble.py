@@ -111,6 +111,17 @@ EDITS = [
     ("""sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
         mine++;""", """sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
         twinLog.push(i, tw[0]); mine++;"""),
+    # (v35.0, R238) a fuller body's pieces are bound afresh to the lighter one's bones: their movements keep their names, and what the file says of the head (its lips' measures, whether its teeth are real) goes with
+    # them, as in the finale (masters/v33.0/assemble.py); a body with no movements of its own is bound exactly as before
+    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
+     # (28 Dec 2026) a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands
+     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
+    # (28 Dec 2026) a full body with a face that moves is opened in its turn, not all nine at once (c_zzface.js headTurn54)
+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key).then(headOpen54)) : parseOnce(key)).then(({ scene: src, kept = null }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
+    # which stretch between two cuts a film's lens is in, and since when (`F1.shot`): at a cut an eye may stand elsewhere at once, and nowhere else (c_zzface.js); the standing motion check reads it by this name
+    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {",
+     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      F1.seg = 0; F1.shot = K[0].t; for (let j = 1; j <= i; j++) if (K[j].cut) { F1.seg++; F1.shot = K[j].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {"),
     # (the people machinery copied from chapter 1) a body drawn without mipmaps: this chapter's own (p54...), chapter 3's (p53: Desmond and Auntie Lily), chapter 1's,
     # and its stand-ins' as their own chapters drew them (p5 of episode 4 chapter 5, p4 of chapter 4)
     ("const NOMIP = /^p(51|5|4)/;", "const NOMIP = /^p(54|53|51|5|4)/;"),

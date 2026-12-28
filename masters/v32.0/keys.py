@@ -25,7 +25,7 @@ import json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = []   # (group comment, [(key, file, note)])
-KEY_SHAPE = re.compile(r'^(p54|w54|u54|fx54)[a-z0-9_]*$')   # p54 a person, w54 a thing, fx54 an effect's pictures (the tracker's 3)
+KEY_SHAPE = re.compile(r'^((p54|w54|u54|fx54)[a-z0-9_]*|p5?[34][a-z]+hf)$')   # p54 a person, w54 a thing, fx54 an effect's pictures (the tracker's 3)
 
 
 def group(title, rows): G.append((title, rows))

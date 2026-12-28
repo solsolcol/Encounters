@@ -211,7 +211,7 @@
       for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
-        { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
+        { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }
         const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
         /* (v35.0: the copy of them the lamps one sees are laid on takes none of the colour below, only the cold that holds him: his sodium light goes grey and sinks) */
         { const q = Math.min(1, P.cold54 > 0.001 ? P.cold54 : 0); litNight54(n).setRGB(1 - 0.36 * q, 1 - 0.27 * q, 1 - 0.10 * q); }
@@ -284,8 +284,9 @@
       if (place && st.at) { const A = stationAt(st.at); yaw.position.set(A.x, EYE, A.z); yaw.rotation.y = A.ry; pitch.rotation.x = -0.05; }
     }
     function worldFrame(wdt, st) {
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      faceBefore(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zzface.js)
+      if (st !== 'cine') { faceFour(); peopleLevels(); faceMid(); lodTick(); }
+      facePlay54(wdt, st);
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('in', false); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain

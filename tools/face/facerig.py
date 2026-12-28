@@ -137,13 +137,20 @@ print('lips: triangles cut', int(cut.sum()), 'twins', len(up_ids))
 #   soft: the root line a third of a millimetre deep, dark brown, thinning to nothing at both corners; the lashes thinner, fewer and shorter, each going paler to its tip.
 def eyeEdge(E):
     import os
+    if os.environ.get('KEEPREST', '0') != '0' and TEXIM is not None:      # (F-CAST, as delivered: read once, on the paint as it is; eyelines.py says how and why)
+        if 'asis' not in E:
+            import eyelines, lidatlas as LA_; from PIL import Image as _I4
+            T_ = np.asarray(_I4.open(os.environ['LASHTEX']).convert('RGB'), np.float32) / 255; r_ = (E['x0'] - 0.003, E['x1'] + 0.003, E['cy'] - 0.009, E['cy'] + 0.011); K_ = 20000.0
+            im_, _ = LA_.flat(dict(pos=A['pos'], uv=A['uv'], ix=ix, front=front(A['pos']) & (headw_of(A) > 0.35), rect=r_), T_, int((r_[1] - r_[0]) * K_), int((r_[3] - r_[2]) * K_)); ir_ = float(np.mean([np.hypot(*(LM[k, :2] - LM[E['iris'], :2])) for k in E['irisR']]))
+            xs_, R_, B_, xa_, xb_, bd_, say_ = eyelines.edges(im_, r_, dict(s=E['s'], U=E['U'], L=E['L'], x0=E['x0'], x1=E['x1'], xi=LM[E['iris'], 0], yi=LM[E['iris'], 1], ir=ir_)); print(say_); E['asis'] = (xs_, R_, xa_, xb_); E['B'] = (xs_, B_); E['band'] = (xs_, bd_); E['up_by'] = float(np.mean(R_ - (np.interp(xs_, *E['U']) - 0.0011)))
+        E['cloud'] = 1; return E['asis']
     xs = np.linspace(E['x0'], E['x1'], 41); Uy = np.interp(xs, *E['U']); Ly = np.interp(xs, *E['L'])
     if TEXIM is None: E['B'] = (xs, Ly); E['cloud'] = None; return xs, Uy, xs[0], xs[-1]
     TL = TEXIM
     # (R145/R146, 23 Dec 2026: a strong shade painted on the lid's own skin along its edge reads as eye by the rule below (skin taken down to a third of its light is as
     #  dark as a brown iris): with the lid's shade at 0.70 the edge was found 0.9 mm too high, on the shade, and the lashes would have stood there, over a strip of bare
     #  shade (R123's fault again). EDGETEX: the same sheet WITHOUT that shade, to find the eye's edge on; the lids' own sheets are still made from the sheet as it ships)
-    _src = os.environ.get('EDGETEX') or os.environ.get('LASHTEX')
+    _src = os.environ.get('FINDTEX') or os.environ.get('EDGETEX') or os.environ.get('LASHTEX')      # (FINDTEX, F-CAST: a face kept as delivered keeps its painted lashes, and by the rule below they would read as eye: the edge is looked for on a copy of the sheet with them off, and that copy goes nowhere else)
     if _src:                                             # (the sheet as it ships, its lids cleaned by lidpaint.py: the edge is read on the paint the game draws)
         from PIL import Image as _I2; TL = np.asarray(_I2.open(_src).convert('RGB'), float) / 255
     # (R128: by each triangle's own corners, not the welded points: a welded point keeps ONE of its places in the sheet, and on a generated sheet of thousands of small charts
@@ -196,7 +203,7 @@ def eyeEdge(E):
     return xs, R, xa, xb
 # ------------------------------------------------------------------ 3b · THE EYES AS SHAPES (EYESHAPE=1: tools/face/eyeform.py says what and why): the ball, the lids' thickness, the corners set back
 import os
-EYESHAPE = os.environ.get('EYESHAPE', '0') != '0'
+EYESHAPE = os.environ.get('EYESHAPE', '0') != '0'; KEEP0 = os.environ.get('KEEPREST', '0') != '0'
 if EYESHAPE:
     import eyeform as EF
     TEXIM = True; fru = front(A['pos']) & (headw_of(A) > 0.35); inv = np.arange(len(A['pos']))
@@ -205,8 +212,9 @@ if EYESHAPE:
         A, ix, n = refine(A, ix)
         if n == 0: break
     sh_ = [dict(xi=LM[E['iris'], 0], yi=LM[E['iris'], 1], ir=float(np.mean([np.hypot(*(LM[k, :2] - LM[E['iris'], :2])) for k in E['irisR']])), ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1], s=E['s']) for E in EYES]
-    A, ix, rp_ = EF.form(A, ix, sh_, lambda P: front(P) & (headw_of(A) > 0.35) if len(P) == len(A['pos']) else front(P), blend, dict((k, float(v)) for k, v in (q.split('=') for q in os.environ.get('EYEOPT', '').split(',') if q)))
+    A, ix, rp_ = EF.form(A, ix, sh_, lambda P: front(P) & (headw_of(A) > 0.35) if len(P) == len(A['pos']) else front(P), blend, (lambda o_: o_ if not KEEP0 or 'fat' not in o_ else dict(o_, fat=max(o_['fat'] - float(np.mean([E['up_by'] for E in EYES])), 0.0012)))(dict((k, float(v)) for k, v in (q.split('=') for q in os.environ.get('EYEOPT', '').split(',') if q))))
     if os.environ.get('EYEOUT'): np.savez(os.environ['EYEOUT'], eyes=np.array(sh_, dtype=object))      # (the eyes' own numbers, for the body drawn from further off: eyefar.py)
+    Z0_ALL = rp_['z0']      # (every point's height before the eye was given its shape)
     print('eye shape: the skin cut at', rp_['cut'], 'places along the painted edges;', rp_['moved'], 'points moved, forward by', round(rp_['most'] * 1000, 2), 'mm at the most, back by', round(-rp_['least'] * 1000, 2), '; the painted irises', [round(E['ir'] * 1000, 1) for E in sh_], 'mm')
 P = A['pos']; N = len(P); up_ids = np.array(up_ids); lo_ids = np.array(lo_ids)
 side = np.zeros(N, int); side[up_ids] = 1; side[lo_ids] = -1
@@ -333,7 +341,8 @@ _I = np.concatenate([ti[:, 0], ti[:, 1], ti[:, 2], ti[:, 1], ti[:, 2], ti[:, 0]]
 _w = np.zeros(nu)
 for E in EYES:
     u_ = (U[:, 0] - E['x0']) / E['w']; h_ = U[:, 1] - np.interp(U[:, 0], *E['U']); _w = np.maximum(_w, smo((h_ - 0.0002) / 0.0006) * smo((0.0088 - h_) / 0.0022) * smo((u_ + 0.24) / 0.08) * smo((1.24 - u_) / 0.08))
-_w *= fru; U0_ = U.copy()
+KEEPREST = os.environ.get('KEEPREST', '0') != '0'      # (F-CAST, as delivered: the skin at rest is nobody's to smooth: its own folds and lines stay; the shut lid has its own shape and its own light)
+_w *= fru * (0.0 if KEEPREST else 1.0); U0_ = U.copy()
 for _ in range(60): U[:, 2] += _w * 0.6 * ((_A @ U[:, 2]) / _d - U[:, 2])
 print('lids smoothed: most', round(float(np.abs(U[:, 2] - U0_[:, 2]).max()) * 1000, 2), 'mm')
 for E in EYES:
@@ -383,7 +392,12 @@ vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
 for _ in range(26): vn = 0.35 * vn + 0.65 * (AD @ vn) / dg[:, None]; vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
 kn_ = np.zeros(nu)
 for E in EYES: cx = (E['x0'] + E['x1']) / 2; kn_ = np.maximum(kn_, 1 - smo((np.hypot((U[:, 0] - cx) / 1.35, U[:, 1] - E['cy'] - 0.002) - 0.0125) / 0.006))
-kn_ *= fru; NN = A['nor'] * (1 - kn_[inv])[:, None] + vn[inv] * kn_[inv][:, None]; A['nor'] = NN / np.maximum(np.linalg.norm(NN, axis=1, keepdims=True), 1e-9)
+kn_ *= fru
+if KEEPREST and EYESHAPE:      # (its light too, but where the eye's own shape was moved: there the skin's direction is the moved skin's)
+    _mv = np.zeros(nu); np.maximum.at(_mv, inv, np.abs(A['pos'][:, 2] - Z0_ALL)); 
+    for _ in range(6): _mv = np.maximum(_mv, (AD @ _mv) / dg)
+    kn_ *= smo((_mv - 0.00006) / 0.00030); print('as delivered: the light turned on', int((kn_ > 0.02).sum()), 'places of', nu, '(where the eye was given its shape)')
+NN = A['nor'] * (1 - kn_[inv])[:, None] + vn[inv] * kn_[inv][:, None]; A['nor'] = NN / np.maximum(np.linalg.norm(NN, axis=1, keepdims=True), 1e-9)
 # ------------------------------------------------------------------ 7 · THE MOUTH BEHIND THE LIPS (one small mesh, its colours in its vertices)
 o = np.argsort(U[inv[up_ids], 0]); ring = inv[up_ids][o]; _, k = np.unique(np.round(U[ring, 0] / 0.0006).astype(int), return_index=True); ring = ring[k]
 ringL = inv[lo_ids][np.argsort(U[inv[lo_ids], 0])]; tl = cKDTree(U[ringL]); ringL = ringL[tl.query(U[ring])[1]]
@@ -529,9 +543,9 @@ def lidLift(ES):
     global HSHUT, HOPEN; HSHUT, HOPEN = (lambda x, y: at(Hs, np.asarray(x, float), np.asarray(y, float))), (lambda x, y: at(H0, np.asarray(x, float), np.asarray(y, float)))      # (the height of the shut lid at a place, and of the open eye: the lashes ride between them)
     zw = np.zeros(nu); zw[inv] = A['pos'][:, 2]; x, y = U[:, 0], U[:, 1]; inr = fru & (x > X0) & (x < X1) & (y > Y0) & (y < Y1) & (free & used); w = np.where(inr, at(wz, x, y), 0.0)
     un0_ = 0.0
-    if 'fold=2' in os.environ.get('EYEOPT', ''):           # (R166: a fold laid on its lid is two skins at one place. Both brought to the one height they came through each other, a broken dark line over a shut eye: what lies behind the foremost skin stays half a millimetre behind the shut lid)
+    if 'fold=2' in os.environ.get('EYEOPT', '') or 'two=1' in os.environ.get('EYEOPT', ''):           # (R166: a fold laid on its lid is two skins at one place. Both brought to the one height they came through each other, a broken dark line over a shut eye: what lies behind the foremost skin stays half a millimetre behind the shut lid)
         from scipy.ndimage import maximum_filter; un0_ = 0.0005 * smo((at(maximum_filter(H0, 3), x, y) - zw - 0.00025) / 0.00035)
-    dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - un0_ - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
+    dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - un0_ - zw, -0.0025 if KEEP0 else 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
     ncl = np.stack([at(nf[..., c], x, y) for c in range(3)], 1)
     if BANDMIX is not None: ncl = BANDMIX(ncl, x, y)
     dn = (ncl[inv] - A['nor']) * w[inv][:, None]
@@ -544,7 +558,7 @@ def lidSheets(ES):
     outP, outD = os.environ.get('LIDSHEET'), os.environ.get('LIDDATA')
     if not outP or not outD: sys.exit('facerig: LIDSHEET=<the lids\' paint, to write> and LIDDATA=<their numbers, to write> are needed')
     TL = np.asarray(_I3.open(os.environ['LASHTEX']).convert('RGB'), np.float32) / 255 if os.environ.get('LASHTEX') else TEXIM.astype(np.float32)      # (the sheet as it ships)
-    Dd = dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=RECT, eyes=[dict(x0=E['x0'], x1=E['x1'], cy=E['cy'], s=E['s'], ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1]) for E in ES])
+    Dd = dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=RECT, eyes=[dict(x0=E['x0'], x1=E['x1'], cy=E['cy'], s=E['s'], ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1], band=E.get('band')) for E in ES])
     # (R148, R149: the closed lid is filled from the sheet WITHOUT a shade painted on the lid's own skin, where there is one, EDGETEX; lidatlas.py build says why. The lashes'
     #  own colour is the clean skin's too. With no such sheet both are the sheet as it ships, as they were)
     TLc = np.asarray(_I3.open(os.environ['EDGETEX']).convert('RGB'), np.float32) / 255 if os.environ.get('EDGETEX') else None

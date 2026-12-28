@@ -35,7 +35,7 @@ for (const p of PIECES) {
   if (p === 'b') node.setMesh(mesh); else { const nn = doc.createNode(NAMES[p]).setMesh(mesh).setSkin(skin), par = node.getParentNode ? node.getParentNode() : null; nn.setTranslation(node.getTranslation()).setRotation(node.getRotation()).setScale(node.getScale()); if (par) par.addChild(nn); else root.listScenes()[0].addChild(nn); }
   made[p] = q.verts;
 }
-old.dispose(); const tex = mat.getBaseColorTexture(), im = await sharp(sheet).webp({ quality: 93 }).toBuffer(); tex.setImage(im).setMimeType('image/webp').setURI('');
+old.dispose(); const tex = mat.getBaseColorTexture(); let im = tex.getImage(); if (!process.env.KEEPSHEET) { im = await sharp(sheet).webp({ quality: 93 }).toBuffer(); tex.setImage(im).setMimeType('image/webp').setURI(''); }      // (KEEPSHEET: a face kept as delivered keeps its sheet's own bytes)
 await doc.transform(prune({ keepAttributes: true }), reorder({ encoder: MeshoptEncoder, target: 'size' }), quantize({ quantizePosition: 16, quantizeNormal: 10, quantizeTexcoord: 14, quantizeColor: 8, quantizeWeight: 8, quantizationVolume: 'scene' }));
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
 await io.write(out, doc); console.log('wrote', out, (fs.statSync(out).size / 1e6).toFixed(2), 'MB', JSON.stringify(made), 'sheet', (im.length / 1e6).toFixed(2), 'MB');

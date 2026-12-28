@@ -147,6 +147,98 @@
   {
    "what": "prop gone: Buffer 576 the road<e5c4: 2 -> 0",
    "his": "R242 (\"add more things or new things or improve\"): nothing is gone: the two brown banks of earth on the verge (x 9.8 to 14.4, z -19.2 to -3.6 and x 5.0 to 11.8, z 10.9 to 26.6) stand where they stood, point for point. This list names a thing after a file whose part has as many points; the chapter now says the word `seat` (its two who sit), which is also the name of chapter 3's chair, one part of which has 576 points too, so it now calls the two banks `file seat 576`, and counts them there as added. No file more is fetched (build.py reads the chapter's own `assets` list)"
+  },
+  {
+   "what": "file gone: p4malah (p4malah.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4malahf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p4ravih (p4ravih.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p53desmondh (p53desmondh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p53lilyh (p53lilyh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p54bennyh (p54bennyh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54bennyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p54jasonh (p54jasonh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54jasonhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p54meilingh (p54meilingh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54meilinghf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p54roseh (p54roseh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54rosehf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "file gone: p54ryanh (p54ryanh.glb)",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54ryanhf), at rest the same boy, his brows let down into the skin, his lids and his fringe mended on the points and the paint he has (masters/v32.0/people/heads.sh, ryanhead.py; the pairs: the hand-over's)"
+  },
+  {
+   "what": "table shorter: CAST_REUSE: gone: p4malah, p4ravih",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone from the code: \"Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)\"",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone from the code: \"Desmond's full body, drawn within 2.2 m and in close shots (v26.5)\"",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.2: \"p54ryanh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54ryanhf), at rest the same boy, his brows let down into the skin, his lids and his fringe mended on the points and the paint he has (masters/v32.0/people/heads.sh, ryanhead.py; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.36: \"p53desmondh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.37: \"p53lilyh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.39: \"p4ravih\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4ravihf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.3: \"p54jasonh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54jasonhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.41: \"p4malah\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p4malahf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.7: \"p54bennyh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54bennyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.8: \"p54roseh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54rosehf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: assets.9: \"p54meilingh\"*",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p54meilinghf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: reuseInEpisode.p53desmondh: \"Desmond's full body, drawn within 2.2 m and in close shots (v26.5)\"",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
+  },
+  {
+   "what": "word gone: reuseInEpisode.p53lilyh: \"Auntie Lily's full body, drawn within 2.2 m and in close shots (v26.5)\"",
+   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person, not a point of the paint changed (masters/v32.0/people/heads.sh; the pairs: the hand-over's)"
   }
  ],
  "e4c1": [

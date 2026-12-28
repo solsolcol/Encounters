@@ -1,0 +1,639 @@
+# EPISODE 5 CHAPTER 4, LINE BY LINE: what each of the seven who speak does with their face (F-CAST, 25 Dec 2026). Written from the scenes themselves. One block a line: `# key | who | what is going on in them`, then the note in
+# the words ../engine/score.mjs reads. QUIET (Chad's R184 to R187): eyes open, both sides of a mouth the same, nothing put on and nothing held longer than it is felt; no half smile and no raised corner anywhere, Jason's smile is his own.
+# Where the eyes go is not said here: in a ring of nine they go to whoever speaks, and who speaks looks round the ring (c_zzface.js).
+# WHO THEY ARE: Uncle Benny, retired, eats well and is content, until his legs fail him. Auntie Rose says what she feels as she feels it. Auntie Lily looks after everybody, her nephew first, and prays when she is frightened. Ryan is shy and
+# polite, and is the one who sees; under the tree something looks out through him and he is calm in the wrong way. Jason is loud, then sorry. Mei Ling is dry and sensible and frightened only at the last. Desmond has been frightened since the hotel.
+
+## open
+# bn54o1 | Benny | full, and pleased with the evening
+Feels: amused, a little.
+On "worth": nods.
+
+# rs54o1 | Rose | she teases him
+Feels: amused, a little.
+On "two": lifts her brows.
+
+# ly54o1 | Lily | she looks after him
+Feels: concerned, a trace; polite, a trace.
+On "quiet": lifts her brows.
+
+# ry54o1 | Ryan | shy, in front of all of them
+Feels: polite, a little.
+On "full": nods.
+
+# ly54o2 | Lily | a little proud of him
+Feels: polite, a little.
+On "nephew": nods.
+
+# js54o1 | Jason | he does not want to go home
+Feels: disbelieving, a little.
+On "early": lifts his brows.
+
+# ml54o1 | Meiling | dry
+Feels: doubtful, a trace.
+On "what": lifts her brows.
+
+# js54o2 | Jason | his idea, and he likes it
+Feels: amused, a trace.
+On "hospital": lifts his brows.
+On "back": nods.
+
+# ds54o1 | Desmond | at once, before anybody can agree
+Feels: frightened, a little.
+On "no": shakes his head.
+On "going": shakes his head.
+
+# js54o3 | Jason | he makes it small
+Feels: amused, a trace.
+On "never": shakes his head.
+
+# ly54o3 | Lily | she means it
+Feels: concerned, a little.
+On "don't": shakes her head.
+On "point": frowns.
+
+# js54o4 | Jason | he has the answer to everything
+Feels: amused, a trace.
+On "here": lifts his brows.
+
+# ds54o2 | Desmond | he gives in, on one condition
+Feels: uneasy, a little.
+On "middle": swallows.
+
+# ly54o4 | Lily | low, only to him
+Feels: concerned, a little.
+On "looking": frowns.
+
+# ry54o2 | Ryan | it was something
+Feels: uneasy, a trace.
+On "nothing": shakes his head.
+
+## in
+# rs54i1 | Rose | yes, she has it on
+Feels: polite, a trace.
+On "got": nods.
+
+# ds54i1 | Desmond | his hand is on it already
+Feels: uneasy, a trace.
+On "got": nods.
+
+# bn54i1 | Benny | he forgot it last time
+Feels: ashamed, a trace.
+On "bring": nods.
+
+# ry54i1 | Ryan | he hears something under the breath
+Feels: puzzled, a little.
+
+# ds54i2 | Desmond | he has heard it before
+Feels: uneasy, a trace.
+On "normal": nods.
+
+# js54i1 | Jason | nothing at all, he says
+Feels: disbelieving, a trace.
+On "ghost": lifts his brows.
+
+# ly54i1 | Lily | one word is enough
+Feels: concerned, a little.
+On "mouth": bows her brows.
+
+# ml54i1 | Meiling | the plane, right over them
+Feels: disbelieving, a trace.
+On "low": lifts her brows.
+
+# rs54i2 | Rose | it came all at once
+Feels: uneasy, a little.
+On "cold": breathes in.
+
+## fence
+# js54f1 | Jason | he expected more
+Feels: doubtful, a trace.
+On "only": lifts his brows.
+
+# rs54f1 | Rose | she tries to see
+Feels: uneasy, a trace.
+On "dark": eyes narrow, a little.
+
+# bn54f1 | Benny | he remembers it with people in it
+Feels: pensive, a little.
+On "army": nods.
+On "proper": nods.
+
+# ml54f1 | Meiling | she reads the board
+Feels: pensive, a trace.
+On "cannot": shakes her head.
+
+# js54f2 | Jason | to the dark, for the joke
+Feels: amused, a trace.
+On "anybody": lifts his brows.
+
+# ly54f1 | Lily | sharp
+Feels: angry, a trace; frightened, a trace.
+On "jason": bows her brows.
+
+# js54f3 | Jason | let down
+Feels: doubtful, a trace.
+On "nothing": shakes his head.
+
+# ds54f1 | Desmond | he wants to be gone
+Feels: uneasy, a little.
+On "good": nods.
+
+## turn
+# ry54t1 | Ryan | he says what he sees, simply
+Feels: puzzled, a little; uneasy, a trace.
+On "something": eyes narrow, a little.
+
+## A
+# ry54A1 | Ryan | cut off
+Feels: puzzled, a little.
+
+# ds54A1 | Desmond | he keeps his own eyes on the ground
+Feels: frightened, a little.
+On "don't": shakes his head.
+
+# js54A1 | Jason | a whisper
+Feels: uneasy, a trace.
+On "saw": lifts his brows.
+
+# ly54A1 | Lily | under the lights again
+Feels: concerned, a little.
+
+# ry54A2 | Ryan | he makes it small for her
+Feels: tired, a little.
+On "okay": nods.
+
+# ly54A2 | Lily | she has not slept
+Feels: concerned, clearly; tired, a little.
+On "burning": shakes her head.
+On "never": presses her lips.
+
+# ry54A3 | Ryan | a small voice
+Feels: tired, clearly.
+On "yet": shakes his head.
+
+# ry54A4 | Ryan | he has to say it
+Feels: uneasy, a little; tired, a trace.
+On "really": nods.
+
+# ry54A5 | Ryan | he wants to know
+Feels: puzzled, a little.
+
+# ry54A6 | Ryan | he has thought about it
+Feels: puzzled, a little.
+On "know": lifts his brows.
+
+# ry54A7 | Ryan | his colour is back
+Feels: relieved, a little.
+On "thank": nods.
+
+# ly54A3 | Lily | the weight is off her
+Feels: relieved, a little.
+On "thank": nods.
+
+## B
+# ry54B1 | Ryan | he comes back to himself
+Feels: puzzled, a little.
+On "brother": blinks.
+
+# rs54B1 | Rose | she looks up
+Feels: puzzled, a little; uneasy, a trace.
+
+# ml54B1 | Meiling | she looks up as well
+Feels: puzzled, a trace.
+
+# js54B1 | Jason | he wants to see it
+Feels: puzzled, a little.
+On "where": lifts his brows.
+
+# rs54B2 | Rose | she knows already how the night will be
+Feels: uneasy, a little.
+On "cannot": shakes her head.
+
+# bn54B1 | Benny | he asks for all of them
+Feels: concerned, a trace.
+On "what": lifts his brows.
+
+# ly54B1 | Lily | she has not slept
+Feels: concerned, clearly; tired, a little.
+On "burning": shakes her head.
+
+# rs54B3 | Rose | her head hurts
+Feels: tired, clearly.
+On "headache": winces, a little.
+
+# ly54B2 | Lily | not a reproach, she does not understand
+Feels: puzzled, a little; concerned, a little.
+On "fever": frowns.
+
+## C
+# ry54C1 | Ryan | he is only describing it
+Feels: uneasy, a trace; puzzled, a trace.
+
+# js54C1 | Jason | he looks for the branch
+Feels: puzzled, a little.
+On "which": eyes narrow, a little.
+
+# ly54C1 | Lily | too late
+Feels: frightened, a little.
+On "don't": shakes her head.
+
+# ry54C2 | Ryan | further into it with each word
+Feels: uneasy, a little.
+On "long": eyes widen, a little.
+
+# ry54C3 | Ryan | very quiet
+Feels: frightened, clearly.
+On "looking": swallows.
+
+# js54C2 | Jason | he is not sure any more
+Feels: uneasy, a little.
+On "didn't": shakes his head.
+
+# ml54C1 | Meiling | she would rather not have
+Feels: uneasy, a little.
+On "legs": swallows.
+
+# rs54C1 | Rose | and she
+Feels: frightened, a little.
+On "hair": shuts her eyes, a little.
+
+# ly54C2 | Lily | the whole night of it
+Feels: concerned, clearly; frightened, a little.
+On "scared": presses her lips.
+
+# ry54C4 | Ryan | he will do as he is told
+Feels: tired, a little.
+On "okay": nods.
+
+## D
+# js54D1 | Jason | there, you see
+Feels: relieved, a trace.
+On "nothing": shakes his head.
+
+# bn54D1 | Benny | he agrees, and is glad to
+Feels: relieved, a trace.
+On "nothing": nods.
+
+# ry54D1 | Ryan | it is right there
+Feels: disbelieving, a little; frightened, a little.
+On "right": lifts his brows.
+
+# ry54D2 | Ryan | it has got up
+Feels: frightened, clearly.
+On "anymore": eyes widen, a little.
+
+# rs54D1 | Rose | she screams
+Feels: terrified, clearly.
+
+# js54D2 | Jason | he does not think, he goes to him
+Feels: concerned, clearly.
+On "come": nods.
+
+# ly54D1 | Lily | quietly, and she means the question
+Feels: concerned, a little; hurt, a trace.
+On "why": frowns.
+
+# ly54D2 | Lily | she looks at the others
+Feels: concerned, a little.
+On "scared": shakes her head.
+
+# ry54D3 | Ryan | he has carried it all day
+Feels: ashamed, clearly.
+On "fault": swallows.
+
+## game
+# js54g1 | Jason | he points
+Feels: frightened, clearly.
+On "something": eyes widen, a little.
+
+# js54g2 | Jason | low, ahead of them
+Feels: frightened, a little.
+On "standing": eyes widen, a little.
+
+# js54g3 | Jason | it went over
+Feels: frightened, clearly.
+On "flew": eyes widen, a little.
+
+# js54g4 | Jason | he believes it now
+Feels: frightened, a little.
+On "believe": nods.
+
+# js54g5 | Jason | he shows the empty hand
+Feels: frightened, a little; ashamed, a trace.
+On "not": shakes his head.
+
+# js54g6 | Jason | all of it
+Feels: ashamed, a little; frightened, a little.
+On "everything": shakes his head.
+
+# js54g7 | Jason | at himself
+Feels: ashamed, clearly.
+On "mouth": shuts his eyes, a little.
+
+# js54g8 | Jason | he still thinks it is nothing
+Feels: doubtful, a little.
+On "nothing": shakes his head.
+
+# js54x1 | Jason | he shouts
+Feels: frightened, clearly; concerned, a little.
+
+# js54x2 | Jason | he can see it now
+Feels: terrified, a little.
+On "what": eyes widen, a little.
+
+# ly54g1 | Lily | behind them
+Feels: frightened, clearly.
+On "behind": eyes widen, a little.
+
+# ly54g2 | Lily | out of the drain
+Feels: frightened, clearly.
+On "climbing": draws back, a little.
+
+# ly54g3 | Lily | a woman, at this hour
+Feels: uneasy, clearly.
+On "woman": eyes narrow, a little.
+
+# ly54g4 | Lily | she will not lose him
+Feels: concerned, clearly; frightened, a little.
+On "don't": shakes her head.
+
+# ly54g5 | Lily | she prays
+Feels: reverent, a little; frightened, a little.
+On "namo": shuts her eyes, a little.
+
+# ly54g6 | Lily | she promised
+Feels: hurt, a little; frightened, a little.
+On "mother": presses her lips.
+
+# ly54g7 | Lily | for all of them
+Feels: concerned, clearly.
+On "together": nods.
+
+# ly54g8 | Lily | she knows him
+Feels: concerned, a little.
+On "better": bows her brows.
+
+# ly54x1 | Lily | she calls him as when he was small
+Feels: frightened, clearly; concerned, clearly.
+
+# ly54x2 | Lily | she begs
+Feels: near tears, a little; frightened, a little.
+On "please": pleads, a little.
+
+# ds54g1 | Desmond | he counts them
+Feels: frightened, clearly.
+On "three": swallows.
+
+# ds54g2 | Desmond | somebody is there
+Feels: frightened, clearly.
+On "somebody": eyes widen, a little.
+
+# ds54g3 | Desmond | they are coming
+Feels: terrified, a little.
+On "coming": draws back, a little.
+
+# ds54g4 | Desmond | he knows it again
+Feels: frightened, clearly.
+On "same": nods.
+
+# ds54g5 | Desmond | to himself
+Feels: frightened, clearly.
+On "look": shuts his eyes, a little.
+
+# ds54g6 | Desmond | he holds on to that
+Feels: uneasy, a little.
+On "knows": nods.
+
+# ds54g7 | Desmond | and it does
+Feels: frightened, clearly.
+On "hurts": winces, a little.
+
+# ds54g8 | Desmond | he has felt it since the trees began
+Feels: uneasy, clearly.
+On "not": shakes his head.
+
+# ds54x1 | Desmond | the boy stands like a post
+Feels: frightened, clearly; concerned, a little.
+On "not": shakes his head.
+
+# ds54x2 | Desmond | he holds the others back
+Feels: frightened, a little.
+On "nobody": shakes his head.
+
+# bn54g1 | Benny | he takes it for rubbish
+Feels: puzzled, a little.
+On "rubbish": frowns.
+
+# bn54g2 | Benny | one fellow, in the middle of the road
+Feels: puzzled, a little; uneasy, a little.
+On "standing": eyes narrow, a little.
+
+# bn54g3 | Benny | he saw it
+Feels: frightened, a little.
+On "ran": eyes widen, a little.
+
+# bn54g4 | Benny | he cannot remember the words
+Feels: frightened, a little; ashamed, a trace.
+On "next": frowns.
+
+# bn54g5 | Benny | of all nights
+Feels: tired, a little.
+On "knee": winces, a little.
+
+# bn54g6 | Benny | he means it
+Feels: tired, a little; frightened, a trace.
+On "more": shakes his head.
+
+# bn54g7 | Benny | really
+Feels: tired, clearly.
+On "old": shakes his head.
+
+# bn54g8 | Benny | the dinner, he says
+Feels: amused, a trace.
+On "good": nods.
+
+# bn54g9 | Benny | his legs stop
+Feels: frightened, clearly.
+On "cannot": shakes his head.
+
+# bn54g10 | Benny | no air
+Feels: frightened, clearly.
+On "breathe": sucks in a breath, a little.
+
+# bn54g11 | Benny | he finds them again
+Feels: relieved, a little.
+On "walk": nods.
+
+# bn54g12 | Benny | sorry to be the one
+Feels: ashamed, a little.
+On "coming": nods.
+
+# bn54x1 | Benny | he cannot do it himself
+Feels: concerned, clearly; frightened, a little.
+
+# bn54x2 | Benny | to the others, and to himself
+Feels: frightened, clearly.
+On "don't": shakes his head.
+
+# rs54g1 | Rose | up on the lamp
+Feels: terrified, a little.
+On "top": eyes widen, a little.
+
+# rs54g2 | Rose | white, from the sea
+Feels: frightened, clearly.
+On "white": eyes widen, a little.
+
+# rs54g3 | Rose | and then nothing
+Feels: frightened, clearly.
+Then, from "nothing": relieved, a trace.
+
+# rs54g4 | Rose | cold again
+Feels: uneasy, clearly.
+On "cold": breathes in.
+
+# rs54g5 | Rose | she pushes him along
+Feels: frightened, a little.
+On "faster": bows her brows.
+
+# rs54g6 | Rose | all she wants
+Feels: near tears, a little; frightened, a little.
+
+# rs54g7 | Rose | she is last
+Feels: frightened, clearly.
+On "please": pleads, a little.
+
+# rs54g8 | Rose | her torch does nothing
+Feels: uneasy, a little.
+On "dark": eyes narrow, a little.
+
+# rs54g9 | Rose | she stops
+Feels: frightened, clearly.
+On "cannot": shakes her head.
+
+# rs54g10 | Rose | her legs are gone
+Feels: frightened, clearly.
+On "jelly": shakes her head.
+
+# rs54g11 | Rose | she can again
+Feels: relieved, a little.
+On "thank": nods.
+
+# rs54g12 | Rose | go on, go on
+Feels: relieved, a trace; frightened, a trace.
+On "okay": nods.
+
+# rs54x1 | Rose | the boy
+Feels: frightened, clearly; concerned, a little.
+
+# rs54x2 | Rose | she holds Lily's arm
+Feels: frightened, clearly.
+On "don't": shakes her head.
+
+# ml54g1 | Meiling | inside the leaves
+Feels: uneasy, clearly.
+On "standing": eyes narrow, a little.
+
+# ml54g2 | Meiling | hanging
+Feels: terrified, a little.
+On "hanging": eyes widen, a little.
+
+# ml54g3 | Meiling | they come down
+Feels: frightened, clearly.
+On "coming": draws back, a little.
+
+# ml54g4 | Meiling | she shuts her eyes to it
+Feels: frightened, clearly.
+On "see": shuts her eyes, a little.
+
+# ml54g5 | Meiling | she has never asked before
+Feels: frightened, a little; ashamed, a trace.
+On "hand": pleads, a little.
+
+# ml54g6 | Meiling | she counts it
+Feels: frightened, a little.
+On "beating": breathes in.
+
+# ml54g7 | Meiling | are they
+Feels: uneasy, a little.
+On "village": lifts her brows.
+
+# ml54g8 | Meiling | she tells herself
+Feels: uneasy, a little.
+On "just": nods.
+
+# ml54g9 | Meiling | she cannot
+Feels: frightened, clearly.
+On "move": shakes her head.
+
+# ml54g10 | Meiling | it has seen her
+Feels: terrified, a little.
+On "looking": eyes widen, a little.
+
+# ml54g11 | Meiling | she is back
+Feels: relieved, a little.
+On "here": nods.
+
+# ml54g12 | Meiling | sorry to have stopped
+Feels: ashamed, a little.
+On "sorry": nods.
+
+# ml54x1 | Meiling | she calls to him
+Feels: concerned, clearly; frightened, a little.
+
+# ml54x2 | Meiling | she does not want to know
+Feels: frightened, clearly.
+On "up": swallows.
+
+# ry54x1 | Ryan | calm, and not his own calm
+Feels: calm, a little.
+
+# ry54x2 | Ryan | the same
+Feels: calm, a little.
+
+# ry54x3 | Ryan | he tells her kindly
+Feels: calm, a little.
+
+# ry54x4 | Ryan | as if it were nothing
+Feels: calm, a little.
+
+# ry54x5 | Ryan | he admires it
+Feels: calm, a little.
+
+# ry54x6 | Ryan | he would go
+Feels: calm, a little.
+
+# ry54x7 | Ryan | quiet
+Feels: calm, a little.
+
+# ry54x8 | Ryan | a bit more
+Feels: calm, a little.
+
+# ml54c1 | Meiling | a cry
+Feels: terrified, clearly.
+
+# ml54c2 | Meiling | a cry
+Feels: terrified, clearly.
+
+# bn54c1 | Benny | a cry
+Feels: terrified, a little.
+
+# bn54c2 | Benny | a cry
+Feels: terrified, a little.
+
+# rs54c1 | Rose | a cry
+Feels: terrified, a little.
+
+# rs54c2 | Rose | a cry
+Feels: terrified, a little.
+
+# js54c1 | Jason | a cry
+Feels: terrified, a little.
+
+# js54c2 | Jason | a cry
+Feels: terrified, a little.
+
+# ly54c1 | Lily | a cry
+Feels: terrified, a little.
+
+# ds54c1 | Desmond | a cry
+Feels: terrified, a little.

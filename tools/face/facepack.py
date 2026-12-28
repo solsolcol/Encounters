@@ -1,6 +1,9 @@
 # tools/face/facepack.py · the face made by facerig.py laid out as plain numbers for facepack.mjs: <rig.npz> <out dir>
 import sys, os, json, numpy as np
-D = np.load(sys.argv[1], allow_pickle=True); o = sys.argv[2]; os.makedirs(o, exist_ok=True); man = {'morphs': [str(m) for m in D['morphs']], 'names': [str(n) for n in D['names']], 'head': int(D['head']), 'pieces': {}}
+D = dict(np.load(sys.argv[1], allow_pickle=True)); o = sys.argv[2];
+if os.environ.get('WORN'):                              # (what the person wears on the face, worn.py: back where it was, in the part of the head that never bends)
+    Q = np.load(os.environ['WORN']); n0 = len(D['b_pos']); D['b_ix'] = np.vstack([D['b_ix'], Q['ix'] + n0]); D.update({'b_' + k: np.concatenate([D['b_' + k], Q[k].astype(D['b_' + k].dtype)]) for k in ('pos', 'nor', 'uv', 'jo', 'we')}); print('worn, given back:', len(Q['ix']), 'triangles')
+os.makedirs(o, exist_ok=True); man = {'morphs': [str(m) for m in D['morphs']], 'names': [str(n) for n in D['names']], 'head': int(D['head']), 'pieces': {}}
 def w(name, a, t): a = np.ascontiguousarray(a, dtype=t); a.tofile(f'{o}/{name}.bin'); return {'file': name + '.bin', 'type': np.dtype(t).name, 'n': int(a.size)}
 for p in ('fbml' if 'l_pos' in D else 'fbm'):             # (l: the open eye's lashes)
     q = {'pos': w(p + '_pos', D[p + '_pos'], np.float32), 'ix': w(p + '_ix', D[p + '_ix'].ravel(), np.uint32)}; n = len(D[p + '_pos'])

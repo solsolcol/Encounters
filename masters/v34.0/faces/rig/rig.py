@@ -30,6 +30,16 @@ class Rig(FD.Head):
             deep=np.ptp(P[:,2]); wide=np.ptp(P[:,0]); teeth=(len(i)>150)&(red[2]/max(red[0],1e-3)>0.6)
             kinds[c]=('upper teeth' if np.abs(J[i]).max()<0.001 else 'lower teeth') if teeth else 'lining' if P[:,2].max()>zl-0.0045 and len(i)>150 else 'cheek' if wide<0.002 else 'tongue' if wide<0.036 and P[:,1].max()<yl else 'throat'
         i=np.where(np.isin(lb,[c for c in kinds if kinds[c]=='lower teeth']))[0]; Rj,tj=rigid(V[i],V[i]+J[i]); full=V@Rj.T+tj-V; share=np.clip((J*full).sum(1)/np.maximum((full*full).sum(1),1e-12),0,1); s.share_jaw=share
+        # (F-CAST, 24 Dec 2026, Mala and Auntie Lily: a short lip under the nose. The upper lining's back rows stood up to 7 mm BEFORE the skin with the face at rest, a black bar under her nose; each movement was held
+        #  behind the skin, the rest itself never. Only a head whose lining really stands out is touched)
+        sel_=s.sel_front(); zc=s.depth(f.V,sel_,V); out=np.isfinite(zc)&(V[:,2]>zc+0.0002)&(cKDTree(f.V[f.tw]).query(V)[0]>0.0012)
+        if out.any():
+            zs=np.full(len(V),9.0)
+            for a_ in (-0.0014,0,0.0014):
+                for b_ in (-0.0014,0,0.0014): q_=s.depth(f.V,sel_,V+np.array([a_,b_,0])); zs=np.minimum(zs,np.where(np.isfinite(q_),q_,9.0))
+            back=np.where(out&(zs<8),np.clip(V[:,2]-(zs-0.0014),0,0.03),0.0); e0=np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]); free=cKDTree(f.V[f.tw]).query(V)[0]>0.0012
+            for _ in range(6): m0=np.zeros(len(V)); np.maximum.at(m0,e0[:,0],back[e0[:,1]]); np.maximum.at(m0,e0[:,1],back[e0[:,0]]); back=np.where(free,np.maximum(back,0.72*m0),0.0)
+            V[:,2]-=back; q['pos']=(V/s.SC).astype(np.float32); print('%s: the inner mouth stood up to %.1f mm before the skin at rest, at %d points: set behind it'%(who,float((q_*0+0).max() if False else back.max())*1000,int(out.sum())))
         s.mlink=(np.zeros(len(V),int),np.zeros(len(V))); s.hold=np.zeros(len(V),bool)      # (`hold`: a lining's first row IS the lip's edge and never leaves it: pushed back with the rest it opened a line of the skin's inside all round an open mouth. Which point of the lips' edge each inner point follows, and how far)
         for c,kind in kinds.items():
             i=np.where(lb==c)[0]; P=V[i]; w=np.zeros(len(i)); g=np.zeros(len(i),int)

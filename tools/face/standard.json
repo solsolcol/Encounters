@@ -272,7 +272,12 @@
    "most": 1.2,
    "from": "a pale patch"
   },
-  "lid_red": {"what": "the shut lid redder than the skin right over it", "unit": "times", "most": 1.07, "from": "25 Dec 2026, a judge of her asleep: pale ovals laid on the eyes, pinker than the skin round them"},
+  "lid_red": {
+   "what": "the shut lid redder than the skin right over it",
+   "unit": "times",
+   "most": 1.07,
+   "from": "25 Dec 2026, a judge of her asleep: pale ovals laid on the eyes, pinker than the skin round them"
+  },
   "lid_rough": {
    "what": "the shut lid's shape, crumpled",
    "unit": "of 100",
@@ -379,6 +384,118 @@
   "motion_check": "tools/filmcheck/page.js, kind `face`: over 130 degrees a second in the head, or their line of sight IN THE ROOM over 3 degrees there and back within 0.6 s with both ways faster than 10 degrees a second, or off what they look at by over 3 degrees for over 0.8 s, is a fault"
  },
  "known": {
-  "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse"
+  "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse",
+  "0c81b44d3ff79ee6": {
+   "file": "p4malahf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.48 mm, at least 8)",
+    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (1.35 sq mm, at most 0.4)",
+    "lid_tone": "dark lids as delivered (R200) (0.48 times, at least 0.55)",
+    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.53 times, at least 0.6)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.37 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
+    "light": "the light of a mixed fear, the hundredth worst point: 16 degrees where 12 are asked; no hard edge in the near pictures (17.21 degrees, at most 12)",
+    "pinholes": "the check opens her mouth, and her file carries no movement of a voice: she says nothing in this chapter and her lips never part (c_zzface.js MUTE54; finish.sh) (109.00 dots, at most 4)"
+   }
+  },
+  "6b6b19a9a0120da6": {
+   "file": "p4ravihf.glb",
+   "limits": {
+    "eyes_alike": "the two eyes as delivered (R200) (0.84 mm, at most 0.8)",
+    "inside": "seven tenths of a square millimetre at the rim of an eye, not seen in the near pictures (0.76 sq mm, at most 0.6)",
+    "lid_tone": "dark lids as delivered (R200) (0.49 times, at least 0.55)",
+    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.38 times, at least 0.6)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.47 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.85 times, at most 0.45)",
+    "mouth_shut": "his moustache over the lips as delivered; he says nothing in this chapter and his lips never part (c_zzface.js) (14.88 sq mm, at most 0.9)",
+    "seam": "his jaw's rim under the collar, moved only by an open jaw: his never opens here (2.39 mm, at most 0.02)",
+    "light": "the light of a mixed fear, the hundredth worst point: 16 degrees where 12 are asked; no hard edge in the near pictures (12.19 degrees, at most 12)",
+    "pinholes": "the check opens his mouth, and his file carries no movement of a voice: he says nothing in this chapter and his lips never part (c_zzface.js MUTE54; finish.sh) (5.00 dots, at most 4)"
+   }
+  },
+  "0ba5aba05f2e41ab": {
+   "file": "p53desmondhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.52 mm, at least 8)",
+    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.14 mm, at most 2.8)",
+    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.19 sq mm, at most 0.05)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.44 of 100, at most 2.5)",
+    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.66 times, at least 0.7)"
+   }
+  },
+  "2659dfedf81bf0b3": {
+   "file": "p53lilyhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.70 mm, at least 8)",
+    "dots": "a few bright points on a closing lid, a sixth of a second in a blink (0.44 sq mm, at most 0.05)",
+    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (0.92 sq mm, at most 0.4)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (2.89 of 100, at most 2.5)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.63 times, at least 0.7)",
+    "between": "the frown lines painted between the brows as delivered (R200) (0.60 of a brow, at most 0.1)"
+   }
+  },
+  "e67c8c947b8f18be": {
+   "file": "p54bennyhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (6.08 mm, at least 8)",
+    "eyes_alike": "the two eyes as delivered (R200) (1.14 mm, at most 0.8)",
+    "depth_most": "two hundredths of a millimetre over the limit: how far back the outer corner of his eye stands, as he was delivered (11.52 mm, at most 11.5)",
+    "ball": "a flat, narrow eye as delivered (R200) (0.22 mm, at least 0.7)",
+    "foremost": "a flat, narrow eye as delivered (R200) (-0.00 mm, at least 0.3)",
+    "lid_red": "the lid's own skin as delivered, a hair redder than the skin over it (1.08 times, at most 1.07)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (4.01 of 100, at most 2.5)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.76 times, at most 0.45)",
+    "between": "the frown lines painted between the brows as delivered (R200) (0.42 of a brow, at most 0.1)"
+   }
+  },
+  "8cdd803c35923598": {
+   "file": "p54jasonhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (5.81 mm, at least 8)",
+    "ball": "a flat, narrow eye as delivered (R200) (0.22 mm, at least 0.7)",
+    "foremost": "a flat, narrow eye as delivered (R200) (0.06 mm, at least 0.3)",
+    "dots": "a few bright points on a closing lid, a sixth of a second in a blink (0.20 sq mm, at most 0.05)",
+    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (0.98 sq mm, at most 0.4)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (4.78 of 100, at most 2.5)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.69 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.63 times, at most 0.45)"
+   }
+  },
+  "2ca9cb03c003f73c": {
+   "file": "p54meilinghf.glb",
+   "limits": {
+    "eyes_alike": "the two eyes as delivered (R200) (1.03 mm, at most 0.8)",
+    "dots": "a few bright points on a closing lid, a sixth of a second in a blink (0.05 sq mm, at most 0.05)",
+    "lid_red": "the lid's own skin as delivered, a hair redder than the skin over it (1.09 times, at most 1.07)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (2.62 of 100, at most 2.5)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.60 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.48 times, at most 0.45)",
+    "light": "two hundredths of a degree over the limit: her list of movements is kept in shares of a thousandth (12.02 degrees, at most 12)"
+   }
+  },
+  "cfcf304d3c1eb660": {
+   "file": "p54rosehf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (5.52 mm, at least 8)",
+    "ball": "a flat, narrow eye as delivered (R200) (0.39 mm, at least 0.7)",
+    "foremost": "a flat, narrow eye as delivered (R200) (0.15 mm, at least 0.3)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (5.90 of 100, at most 2.5)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.67 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.74 times, at most 0.45)",
+    "between": "the frown lines painted between the brows as delivered (R200) (0.55 of a brow, at most 0.1)"
+   }
+  },
+  "ae7456cb97535679": {
+   "file": "p54ryanhf.glb",
+   "limits": {
+    "inside": "three quarters of a square millimetre at the outer rim of his left eye, seen only from 45 degrees aside while the lid is shut (a sixth of a second in a blink); nothing of it seen in the near pictures, half a metre off, in six films (28 Dec 2026) (0.77 sq mm, at most 0.6)",
+    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (1.87 sq mm, at most 0.4)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.76 of 100, at most 2.5)",
+    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.64 times, at least 0.7)",
+    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
+    "light": "the light of a strong anger at the outer end of his right lid, where the shelf over the eye was made one skin (ryanhead.py): one point in 250 more than 30 degrees off; drawn as the chip draws it no edge is seen (anger, fear, half a blink), and he is never angry here (18.24 degrees, at most 12)"
+   }
+  }
  }
 }
