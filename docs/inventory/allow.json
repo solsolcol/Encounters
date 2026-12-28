@@ -66,7 +66,10 @@
   }
  ],
  "e2c5": [
-  {"what": "space empty now: 0.5 x 1.9 x 0.5 m round*", "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"},
+  {
+   "what": "space empty now: 0.5 x 1.9 x 0.5 m round*",
+   "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"
+  },
   {
    "what": "prop gone: Plane 4 -: 50 -> 40",
    "his": "R242 (\"improve, enhance, refine, upgrade\"): the same five birds: their ten strips of wing made again in a wing's shape, a body and a tail between them: fifteen shapes in the place of ten (the strips beat about their own face and stood on the lens as bent black sticks)"
@@ -88,6 +91,20 @@
   {
    "what": "prop gone: Buffer 576 the road<e5c4: 2 -> 0",
    "his": "R242 (\"add more things or new things or improve\"): nothing is gone: the two brown banks of earth on the verge (x 9.8 to 14.4, z -19.2 to -3.6 and x 5.0 to 11.8, z 10.9 to 26.6) stand where they stood, point for point. This list names a thing after a file whose part has as many points; the chapter now says the word `seat` (its two who sit), which is also the name of chapter 3's chair, one part of which has 576 points too, so it now calls the two banks `file seat 576`, and counts them there as added. No file more is fetched (build.py reads the chapter's own `assets` list)"
+  }
+ ],
+ "e4c1": [
+  {
+   "what": "shots gone from opening: 9 -> 8",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: from the same eye the lens sprang twelve degrees closer on his phone's message in one picture, which this list took for one; it closes there now as his look goes down"
+  },
+  {
+   "what": "shots gone from ending C: 16 -> 14",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: neither was a cut: from the same eye the lens sprang thirty degrees wider in one picture as he shot up, and his look was thrown over his shoulder to Pa Noi; the lens opens with him now and the look goes there and back over the time a head takes"
+  },
+  {
+   "what": "shots gone from ending D: 15 -> 14",
+   "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: from the same eye the lens stood four degrees wider in one picture as they turn to walk on; it opens there now with the turn"
   }
  ]
 }

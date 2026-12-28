@@ -75,6 +75,25 @@
        is cut to `keep` of itself and the bend kept: rest⁻¹·key = swing·twist, the twist about the bone's own axis (+y, to its
        fingers: measured, the child's offset), and key' = rest·swing·slerp(1, twist, keep). Once, on the shared clip (its
        userData marks it), from the original parse's rest — the file is never touched */
+    /* (v35.0) A RESTING TAKE GOES ROUND WITHOUT A LEAP: its last picture is not its first (Pong's seat and the taxi uncle's: the head 2 cm aside in one
+       picture, every 5.3 seconds, the lens on it with it), or somewhere in its middle two pieces of it were set together (Pong's seat at 2.67 s, and the taxi uncle's,
+       which is the same take). The last half second of such a take goes over to its first picture, and over a join the way from four pictures before it to four after
+       is gone in even steps; the file is never touched */
+    const SEAMED = new WeakSet(), _smA = new THREE.Quaternion(), _smB = new THREE.Quaternion();
+    function softSeam(clip, secs = 0.5) {
+      if (!clip || SEAMED.has(clip) || !(clip.duration > secs * 3)) return; SEAMED.add(clip);
+      const d = clip.duration, from = d - secs;
+      const J = new Map(); let most = [];      // (where a join is: a picture that lies far off the middle of the two beside it, in any joint)
+      for (const tr of clip.tracks) { const T = tr.times, v = tr.values; if (!/\.quaternion$/.test(tr.name) || T.length < 40) continue; for (let i = 1; i < T.length - 1; i++) { _smA.set(v[i * 4 - 4], v[i * 4 - 3], v[i * 4 - 2], v[i * 4 - 1]); _smB.set(v[i * 4 + 4], v[i * 4 + 5], v[i * 4 + 6], v[i * 4 + 7]); _smA.slerp(_smB, 0.5); _smB.set(v[i * 4], v[i * 4 + 1], v[i * 4 + 2], v[i * 4 + 3]); const e = _smA.angleTo(_smB); if (e > (J.get(i) || 0)) J.set(i, e); } }
+      const E = [...J.values()].sort((a, b) => a - b), mid = E[E.length >> 1] || 0; for (const [i, e] of J) if (e > 0.012 && e > 6 * mid) most.push(i);
+      for (const i of most) for (const tr of clip.tracks) { const q = /\.quaternion$/.test(tr.name), n = q ? 4 : /\.position$/.test(tr.name) ? 3 : 0, T = tr.times, v = tr.values, a = i - 4, b = i + 4; if (!n || T.length < 40 || a < 0 || b >= T.length) continue;
+        for (let j = a + 1; j < b; j++) { const k = (j - a) / (b - a), o = j * n; if (q) { _smA.set(v[a * 4], v[a * 4 + 1], v[a * 4 + 2], v[a * 4 + 3]); _smB.set(v[b * 4], v[b * 4 + 1], v[b * 4 + 2], v[b * 4 + 3]); _smA.slerp(_smB, k); v[o] = _smA.x; v[o + 1] = _smA.y; v[o + 2] = _smA.z; v[o + 3] = _smA.w; } else for (let c = 0; c < 3; c++) v[o + c] = v[a * 3 + c] + (v[b * 3 + c] - v[a * 3 + c]) * k; } }
+      for (const tr of clip.tracks) { const q = /\.quaternion$/.test(tr.name), n = q ? 4 : /\.position$/.test(tr.name) ? 3 : 0, T = tr.times, v = tr.values; if (!n || T.length < 4) continue;
+        const kOf = (t) => { const u = Math.min(1, Math.max(0, (t - from) / secs)); return u * u * (3 - 2 * u); };
+        for (let i = 0; i < T.length; i++) { if (T[i] <= from) continue; const k = kOf(T[i]), o = i * n;
+          if (q) { _smA.set(v[o], v[o + 1], v[o + 2], v[o + 3]); _smB.set(v[0], v[1], v[2], v[3]); _smA.slerp(_smB, k); v[o] = _smA.x; v[o + 1] = _smA.y; v[o + 2] = _smA.z; v[o + 3] = _smA.w; }
+          else for (let j = 0; j < 3; j++) v[o + j] += (v[j] - v[o + j]) * k; } }
+    }
     const TWIST_FIX = { e4noi: [['Checkout_Gesture', 'LeftHand', 0.35]] };
     function softenTwist(clip, rest, bone, keep) {
       const done = clip.userData || (clip.userData = {});
@@ -108,6 +127,7 @@
         const g = cloneSkinned(gltf.scene);
         const clips = gltf.animations.concat(extra ? extra.animations : []);
         for (const [cn, bn, keep] of TWIST_FIX[key] || []) { const c = clips.find(x => x.name === cn); if (c) softenTwist(c, gltf.scene, bn, keep); }
+        if (o.sit) softSeam(clips.find(x => x.name === o.sit));
         g.traverse(m => { if (m.isMesh) { m.castShadow = !LOW && !o.noShadow; m.receiveShadow = false;
           if (o.noMip) for (const mm of [].concat(m.material)) { const t = mm && mm.map;
             if (t && t.generateMipmaps !== false) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; } } } });
@@ -366,6 +386,27 @@
     }
     const angTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
     const ease = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-dt * rate));
+    /* (v35.0) GONE OVER TO, NOT JUMPED AT. `ease` sets off at its greatest pace, a tenth of the way in its first picture: as each line began and ended the speaker's
+       head was thrown 2 to 3 cm and his hands 5 or 6, and whoever was asked to turn went round at 290 degrees a second from the first picture. A weight goes on a
+       spring that never passes its mark, from the pace it had; a turn gathers its pace and is never faster than 180 degrees a second */
+    const glideW = (P, k, to, rate, dt) => { const G = P.glW || (P.glW = {}), g = G[k] || (G[k] = { v: 0, x: null }); if (g.x !== P[k]) g.v = 0; if (!(dt > 0)) return (g.x = P[k]);
+      const w = 2 * rate, e = Math.exp(-w * dt), d = P[k] - to, q = (g.v + w * d) * dt; g.v = (g.v - w * q) * e; return (g.x = to + (d + q) * e); };
+    /* (v35.0) A LOOK GOES FROM ONE THING TO THE NEXT. A film's look was laid whole on the picture it was asked for in (so that a seek lands on it): his head was thrown
+       round by 10 to 42 degrees in one picture as he turned to speak to the lens. It is laid whole only where the lens itself has just gone somewhere else (a cut, a seek,
+       a film's first picture) or where a film turns the head itself by its own clock (`lookK`); else his head goes there, eased at both ends, over the time its angle wants */
+    const LENSW = { p: new THREE.Vector3(1e9, 0, 0), q: new THREE.Quaternion(), cut: true }, _lwp = new THREE.Vector3(), _lwq = new THREE.Quaternion(), _lkd = new THREE.Vector3(), _lka = new THREE.Quaternion(), _lkb = new THREE.Quaternion();
+    function lensFar() { camera.getWorldPosition(_lwp); camera.getWorldQuaternion(_lwq); return _lwp.distanceTo(LENSW.p) > 0.35 || (getState() !== 'play' && _lwq.angleTo(LENSW.q) > 0.25); }
+    function lensWent() { LENSW.cut = lensFar(); LENSW.p.copy(_lwp); LENSW.q.copy(_lwq); }
+    function lookTo(P, x, y, z, dt) {
+      _lkd.set(x, y, z); const G = P.lookGo || (P.lookGo = { on: false, u: 0, secs: 1, from: new THREE.Vector3(), to: new THREE.Vector3() });
+      if (LENSW.cut || P.lookK != null || !(P.lookW > 0.03)) { G.on = false; G.to.copy(_lkd); P.lookDir.copy(_lkd); return; }
+      if (G.to.lengthSq() > 0.5 && G.to.angleTo(_lkd) > Math.max(0.07, 3.2 * dt)) { G.from.copy(P.lookDir); G.on = true; G.u = 0; G.secs = 0.3 + 0.5 * P.lookDir.angleTo(_lkd); }
+      G.to.copy(_lkd); if (!G.on) { P.lookDir.copy(_lkd); return; }
+      G.u = Math.min(1, G.u + dt / G.secs); _lka.setFromUnitVectors(G.from, _lkd); P.lookDir.copy(G.from).applyQuaternion(_lkb.identity().slerp(_lka, G.u * G.u * (3 - 2 * G.u))); if (G.u >= 1) G.on = false;
+    }
+    const turnGlide = (P, dt) => { if (P.turnTo == null) { P.turnV = 0; return; }
+      const d = angTo(P.group.rotation.y, P.turnTo); P.turnV = (P.turnV || 0) + (Math.max(-3.14, Math.min(3.14, d * 3.2)) - (P.turnV || 0)) * (1 - Math.exp(-dt * 9));
+      const s = P.turnV * dt; P.group.rotation.y += s * d > 0 && Math.abs(s) > Math.abs(d) ? d : s; if (Math.abs(d) < 0.01 && Math.abs(P.turnV) < 0.1) { P.turnTo = null; P.turnV = 0; } };
     function walkTick(P, dt) {
       const W = P.walk; if (!W) return;
       if (W.wait) { if (P.sitW > 0.05) return; W.wait = false; sitRebase(P); }
@@ -383,6 +424,7 @@
       if (P.L.walk) P.L.walk.setEffectiveTimeScale(W.speed / 1.3);
     }
     function peopleTick(now, wdt) {
+      lensWent();
       const live = getState() === 'play';
       for (const P of people) {
         if (!P.ready) continue;
@@ -393,16 +435,16 @@
         if (P.arms) for (const sd in P.arms) { const a = P.arms[sd]; if (a.wrote) { a.up.quaternion.copy(a.wUp); a.fore.quaternion.copy(a.wFore); } }
         if (P.drive && P.drive.on) P.drive.b.forEach((b, i) => b.quaternion.copy(P.drive.q[i]));
         walkTick(P, wdt);
-        if (P.turnTo != null) { const d = angTo(P.group.rotation.y, P.turnTo); P.group.rotation.y += d * Math.min(1, wdt * 3.5); if (Math.abs(d) < 0.01) P.turnTo = null; }
+        turnGlide(P, wdt);
         /* the layers' weights, eased */
         const L = P.L;
-        P.sitW = ease(P.sitW, P.seated && (L.sitLo || !L.standLo) ? 1 : 0, 2.4, wdt);
+        P.sitW = glideW(P, 'sitW', P.seated && (L.sitLo || !L.standLo) ? 1 : 0, 2.4, wdt);
         if (Math.abs(P.sitW - (P.seated ? 1 : 0)) < 0.002) P.sitW = P.seated ? 1 : 0;
-        P.walkW = ease(P.walkW, (P.walk && !P.walk.wait) || P.filmWalk ? 1 : 0, 4.5, wdt);
+        P.walkW = glideW(P, 'walkW', (P.walk && !P.walk.wait) || P.filmWalk ? 1 : 0, 4.5, wdt);
         if (P.filmWalk && P.L.walk) P.L.walk.setEffectiveTimeScale(P.filmWalk / 1.3);   // a film walks him by its clock (CP9: fWalk)
-        P.talkW = ease(P.talkW, now < P.talkUntil ? (P.o.talkWeight || 1) : 0, 3.2, wdt);
-        if (P.one && now > P.one.until) { P.oneW = ease(P.oneW, 0, 3.0, wdt); if (P.oneW < 0.01) { P.one.a.setEffectiveWeight(0); P.one = null; P.oneW = 0; } }
-        else if (P.one) P.oneW = ease(P.oneW, 1, 4.0, wdt);
+        P.talkW = glideW(P, 'talkW', now < P.talkUntil ? (P.o.talkWeight || 1) : 0, 3.2, wdt);
+        if (P.one && now > P.one.until) { P.oneW = glideW(P, 'oneW', 0, 3.0, wdt); if (P.oneW < 0.01) { P.one.a.setEffectiveWeight(0); P.one = null; P.oneW = 0; } }
+        else if (P.one) P.oneW = glideW(P, 'oneW', 1, 4.0, wdt);
         const st = L.standLo ? 1 - P.sitW : 0, sw = L.standLo ? P.sitW : 1, wk = L.walk ? P.walkW : 0;
         const tk = L.talk ? P.talkW * (1 - P.oneW) * (1 - wk) : 0, up = (1 - 0.9 * tk) * (1 - P.oneW);
         if (L.standLo) { L.standLo.setEffectiveWeight(st * (1 - wk)); L.standUp.setEffectiveWeight(st * (1 - wk) * up); }
@@ -435,10 +477,11 @@
               want = P.lookAt ? 1 : P.look;
               const nk = P.neck || 0.85;
               const yy = _pe.y + THREE.MathUtils.clamp(yawTo, -nk, nk), pp = THREE.MathUtils.clamp(Math.atan2(dy, hd), -0.35, 0.3);
-              P.lookDir.set(Math.sin(yy) * Math.cos(pp), Math.sin(pp), Math.cos(yy) * Math.cos(pp));
+              lookTo(P, Math.sin(yy) * Math.cos(pp), Math.sin(pp), Math.cos(yy) * Math.cos(pp), wdt);
             }
           }
-          P.lookW += (want - P.lookW) * (1 - Math.exp(-wdt * 2.4));
+          { if (P.lookHold && want > 0 && LENSW.cut) P.lookW = 1; else P.lookW = glideW(P, 'lookW', want, P.lookHold ? 5 : 2.4, wdt); }
+          P.lookHold = false;
           if (P.lookW > 0.002 && P.faceLocal) {
             P.head.updateWorldMatrix(true, false);
             P.head.getWorldQuaternion(_hq);
