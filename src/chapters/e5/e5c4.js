@@ -4997,7 +4997,8 @@
       cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
       saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
     /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
-    let mPaper54 = null; function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
+    let mPaper54 = null;
+    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
       const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
       const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
         plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
@@ -5059,7 +5060,8 @@
     const SHUTAT54 = [ /* each stall's opening across, the openings' top and foot; the boards across, their top and foot; how far down each stands in the picture */
       { o: [[0.0190, 0.2455], [0.2765, 0.4915], [0.5200, 0.7400], [0.7720, 0.9835]], y: [0.3475, 0.9170], b: [[0.0105, 0.2520], [0.2685, 0.5020], [0.5145, 0.7520], [0.7665, 0.9940]], by: [0.2040, 0.3450], s0: [0, 0.374, 0, 1] },
       { o: [[0.0200, 0.2370], [0.2675, 0.4850], [0.5165, 0.7335], [0.7635, 0.9845]], y: [0.3400, 0.8985], b: [[0.0135, 0.2455], [0.2630, 0.4900], [0.5115, 0.7415], [0.7590, 0.9905]], by: [0.2010, 0.3370], s0: [0, 0.325, 0, 1] }];
-    const SHB54 = { value: 1 }; function stallPic54v(m, k) {
+    const SHB54 = { value: 1 };
+    function stallPic54v(m, k) {
       const A = SHUTAT54[k], U = { uShS: { value: SHUT54[k].S }, uShL: { value: SHUT54[k].L }, uShB: SHB54 }, f = (v) => v.toFixed(4), v2 = (L) => L.map(([a, b]) => `vec2(${f(a)}, ${f(b)})`), pick = (L, i = 0) => (i === L.length - 1 ? L[i] : `(i == ${i} ? ${L[i]} : ${pick(L, i + 1)})`);
       const TXT = `#ifdef USE_MAP
 { vec2 uv = vMapUv; int i = int(clamp(uv.x, 0.0, 0.9999) * 4.0); vec2 O = ${pick(v2(A.o))}, Bd = ${pick(v2(A.b))}; float dn = ${pick(['uShS.x', 'uShS.y', 'uShS.z', 'uShS.w'])}, L = ${pick(['uShL.x', 'uShL.y', 'uShL.z', 'uShL.w'])}, d0 = ${pick(A.s0.map(f))};
