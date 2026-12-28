@@ -9,6 +9,9 @@ def edit(f,L):
         t=t.replace(a,b)
     open(R+f,'w',encoding='utf-8').write(t); print(f,len(L),'edits')
 edit('b_xroad.js',[
+ ("      const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });","      const wallEnd = forest54(wPic(wTreeClump54(54115), 12, 14), 12, 14, 0xc4c8c4);"),
+ ("m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }\n      const MC =","m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }\n      { const E54 = [46, HE(186), HE(234), HE(258)]; ends54(wallA, E54, 40, 10.2); ends54(wallB, E54, 52, 16.4); ends54(wallC, [114, L1 + 8, 0, 0], 46, 13.3); }\n      const MC ="),
+ ("const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.55);","const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.8);"),
  ("      sheen54(mRoad);\n",""),
  ("for (const m of [mHedgeW, mUnder]) lampLit(m, { k: 1.4 });","hedge54(mHedgeW, 1.6, 1.6); lampLit(mUnder, { k: 1.4 });"),
  ("const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.25, metalness: 0.1 });","const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.72, metalness: 0.1 });          // (28 Dec 2026: at 0.25 it threw the night's own low light back as a white strip down the trench, seen looking along it at 127 m)"),

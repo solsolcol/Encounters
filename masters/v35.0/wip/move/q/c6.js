@@ -1,7 +1,0 @@
-await PLAY('endC', () => 0, 0, 0.1);
-const P = cast.mala, out = [Object.keys(P.acts).map(k => k + ' ' + P.acts[k].getClip().duration.toFixed(2)).join(' ; ')], v = new THREE.Vector3();
-let sk = null; P.model.traverse(o => { if (o.isSkinnedMesh && (!sk || o.geometry.attributes.position.count > sk.geometry.attributes.position.count)) sk = o; });
-const bones = {}; P.model.traverse(o => { if (o.isBone) bones[o.name] = o; }); const find = (re) => Object.values(bones).find(b => re.test(b.name)), hips = find(/hips/i), hl = find(/left.?hand$/i), hr = find(/right.?hand$/i), head = find(/head$/i), fl = find(/left.?foot$/i), fr = find(/right.?foot$/i);
-for (const take of ['Idle_3', 'Stand_and_Chat', ...Object.keys(P.acts).filter(k => /talk|chat|explain|speak/i.test(k) && k !== 'Stand_and_Chat')]) { const D = P.acts[take].getClip().duration; out.push('--- ' + take + ' ' + D.toFixed(2) + ' s: at | hips fwd right | head fwd right | left hand fwd right up | right hand fwd right up | feet L fwd right, R fwd right');
-  for (let s = 0; s < D; s += 0.25) { put(P, 0, 0, 0); pose(P, take, s, true); P.group.updateMatrixWorld(true); const q = (b) => { b.getWorldPosition(v); return [v.z, -v.x, v.y].map(x => x.toFixed(2)); }; const A = [hips, head, hl, hr, fl, fr].map(q); out.push(s.toFixed(2) + ' | ' + A[0].slice(0, 2).join(' ') + ' | ' + A[1].slice(0, 2).join(' ') + ' | ' + A[2].join(' ') + ' | ' + A[3].join(' ') + ' | ' + A[4].slice(0, 2).join(' ') + ', ' + A[5].slice(0, 2).join(' ')); } }
-return out.join('\n');
