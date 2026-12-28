@@ -278,7 +278,7 @@
     function picLift(T) {
       /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
          has turned back to the doors and the number falls, floor by floor, over the two of them) */
-      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.345, 1.56, DZ + 1.44], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.01, 1.55, EB[2] - 0.07];
+      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
       const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
       const keys = [
         /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
@@ -659,7 +659,7 @@
       /* (the two on the sofa seen along it from its end, so both stand in a phone's narrow frame: from in front of it they
          stood a metre and more apart across his sight, a sliver at each edge; Pim beside him for her line) */
       const SOFA = { lily: { x: X + 1.86, z: TVZ - 0.55 }, desmond: { x: X + 1.86, z: TVZ + 0.55 } }, PIMs = { x: X + 3.45, z: TVZ + 1.6 };
-      const SIT = [X + 3.15, 1.2, TVZ + 2.56];      // (v35.0: a step round to her other side, no nearer: the dark television stood behind her hair like a hat)
+      const SIT = [X + 2.85, 1.2, TVZ + 2.3];
       /* (the two seated are seen one at a time, from the chest up, from where he sits across the low table: Meshy's sitting
          take rests their hands on their thighs a little into them, so no shot of the sofa shows a hand (R17), and a phone's
          narrow frame cannot hold the two side by side from the chest up) */
@@ -818,7 +818,7 @@
        not listen, and that he should have just walked away */
     function endC(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
-      const CARe = [CAR.x - 0.07, EYE, CAR.z + 0.14], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };      // (v35.0: his eyes go the 7 cm with Desmond, who is out of the car's wall: the same picture of him; here and in D)
+      const CARe = [CAR.x - 0.07, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };      // (v35.0: his eyes go the 7 cm with Desmond, who is out of the car's wall: the same picture of him; here and in D)
       const ZA = [X - 3.25, EYE, Z - 3.5];
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
@@ -973,7 +973,7 @@
     }
     function endD(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
-      const CARe = [CAR.x - 0.07, EYE, CAR.z + 0.14], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
+      const CARe = [CAR.x - 0.07, EYE, CAR.z], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.0, z: Z - 4.32 }, ZD = [ZA[0] + 0.12, ZA[1], ZA[2]];
       const BAG = { x: FL5.x + 4.22, z: FL5.z + BAYS[3][1] + 1.0 };     // (b_world.js's dbag: in the aisle between the beds)
       /* (R45: the fifth floor's car, its doors sliding open; the walk out and down the corridor; the last of it, turning into

@@ -9,8 +9,9 @@ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE 
 import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
 import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
+import CHLOOKS from './place/looks.json';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
-import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
+import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_ } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
@@ -3433,7 +3434,10 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default framebuffer's DEPTH and STENCIL (gradePass)
-function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : ch && ch.filmLife && lifeFilm && !(vis.on || vis.r > 0) ? LIFE.lookOf(ch.filmLife, lifeFilm.name, lifeFilm.t) : null; }      // (never over Spirit Vision: that has its own white and its own red)
+/* v35.0 (Chad's R308 and R314, 28 Dec 2026): EVERY OLDER CHAPTER WEARS THE FINALE'S FILM COLOUR, in play and in its films, by the place it is (src/place/looks.json: which of the finale's looks, how much of it); a film's own look goes over it, a chapter with a look of its own keeps that, and what stands in no list (the fixture) is as it was. And its films have a soft background where a face stands near, if they said nothing of it */
+const LOOK24 = /[?&]opt=[^&]*place:0/.test(location.search) ? {} : CHLOOKS, look24 = new Map(); for (const [k, c] of Object.entries(window.__CHAPTERS__ || {})) if (c && LOOK24[k]) { look24.set(c, lookFrom(LOOK24[k])); if (!c.filmLife) c.filmLife = { '*': { focus: true } }; else if (!c.filmLife['*']) c.filmLife = Object.assign({ '*': { focus: true } }, c.filmLife); }
+function look24Of(ch) { return ch && !(vis.on || vis.r > 0) && look24.get(ch) || null; }
+function gradeDeclOf(ch) { return (ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : ch && ch.filmLife && lifeFilm && !(vis.on || vis.r > 0) ? LIFE.lookOf(ch.filmLife, lifeFilm.name, lifeFilm.t) : null) || look24Of(ch); }      // (never over Spirit Vision: that has its own white and its own red)
 /* v35.0 · THE HUNDRED-AND-ELEVENTH SEAM, `filmLife` (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; R241: nothing in an older chapter is removed): THE LIFE THE FINALE'S
    CAMERA HAS, FOR A FILM WRITTEN WITHOUT IT. A chapter says, film by film, how much of an operator's hand there is on the lens, where it is held still, whose face the focus is on, and which of the film's looks it wears (src/films/over.mjs: every word of it is written there; the arithmetic is the finale's own, src/films/hand.mjs).
    The films keep every shot they have. The hand is laid on the lens after the whole frame has been worked out and only while its picture is drawn (lifeLay, in the frame loop), and taken off again to the last bit: no film, save, mark, minigame or chapter's frame ever sees it.
@@ -26789,7 +26793,7 @@ function tick(now = 0) {
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
-  if (PLACE.any) PLACE.frame();              // v35.0 (seam 127): the place's own shade, for where the lens is
+  if (PLACE.any) PLACE.frame(renderer, (state === 'play' || state === 'cine') && !visionActive());              // v35.0 (seam 127): the place's own shade, for where the lens is
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
@@ -27235,7 +27239,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  placeKey: (m) => PLACE.keyOf(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
+  placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who }), placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
