@@ -1,0 +1,17 @@
+{
+ "id": "28065705-LIFT",
+ "by": "LIFT",
+ "commit": "f90fb0d2cefb17a872ff8d4d980d8ed0e77003d3",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift e4c5",
+   "run": "PIECES_ARE=f0faab6e799a python3 -I farm-with/lift.py e4c5 farm-with/d-e4c5-movement.diff",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28065705-LIFT.patch"
+}
