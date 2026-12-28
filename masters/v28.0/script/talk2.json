@@ -1,0 +1,845 @@
+[
+ {
+  "scene": "open",
+  "head": "THE LIFT (the opening film)",
+  "lines": [
+   {
+    "key": "q5o1",
+    "who": "q5",
+    "text": "Case two. A devotee's home. He had been quarrelling with people outside, and at home he could not rest.",
+    "today": true,
+    "secs": 9.05
+   },
+   {
+    "key": "ju5o1",
+    "who": "ju",
+    "text": "Mr Koh says the lights keep going off. Electrician came three times already.",
+    "today": true,
+    "secs": 5.48
+   },
+   {
+    "key": "tn5o1",
+    "who": "tn",
+    "text": "He also says he fights with everybody. His own words.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "q5o3",
+    "who": "q5",
+    "tag": "amused",
+    "text": "With everybody?",
+    "where": "opening film: inside the lift car",
+    "today": false
+   },
+   {
+    "key": "ju5o2",
+    "who": "ju",
+    "tag": "joking",
+    "text": "The electrician also. That's why he came three times.",
+    "where": "opening film: inside the lift car",
+    "today": false
+   },
+   {
+    "key": "q5o2",
+    "who": "q5",
+    "text": "The doors opened, then a pungent smell hit me.",
+    "today": true,
+    "secs": 3.45
+   }
+  ]
+ },
+ {
+  "scene": "walk",
+  "head": "THE WALKWAY (play; the asking and the smelling as today)",
+  "lines": [
+   {
+    "key": "q5w1",
+    "who": "q5",
+    "text": "Do you smell that?",
+    "today": true,
+    "secs": 1.43
+   },
+   {
+    "key": "tn5w1",
+    "who": "tn",
+    "text": "Smell what?",
+    "today": true,
+    "secs": 0.97
+   },
+   {
+    "key": "q5w5",
+    "who": "q5",
+    "tag": "puzzled",
+    "text": "Something rotten. And sweet at the same time. You really can't smell it?",
+    "where": "play, the walkway: to Ton",
+    "today": false
+   },
+   {
+    "key": "tn5w2",
+    "who": "tn",
+    "text": "Nothing, brother.",
+    "today": true,
+    "secs": 1.76
+   },
+   {
+    "key": "ju5w1",
+    "who": "ju",
+    "text": "Somebody frying fish? No? Then nothing.",
+    "today": true,
+    "secs": 3.77
+   },
+   {
+    "key": "ph5w1",
+    "who": "ph",
+    "text": "Your nose has opened. They cannot smell it. You can.",
+    "today": true,
+    "secs": 5.69
+   },
+   {
+    "key": "ph5w2",
+    "who": "ph",
+    "text": "Do not say what it is yet. Follow it. SMELL.",
+    "today": true,
+    "secs": 5.53
+   },
+   {
+    "key": "q5w2",
+    "who": "q5",
+    "text": "A drain. That one I understand.",
+    "today": true,
+    "secs": 2.49
+   },
+   {
+    "key": "ju5w2",
+    "who": "ju",
+    "text": "That one even I can smell.",
+    "today": true,
+    "secs": 2.17
+   },
+   {
+    "key": "ph5w4",
+    "who": "ph",
+    "text": "Good. Now the other one.",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "ph5w5",
+    "who": "ph",
+    "text": "The spiritual sense of your nose is already open. That is why it reached you, and not them.",
+    "today": true,
+    "secs": 8.23
+   },
+   {
+    "key": "q5w3",
+    "who": "q5",
+    "text": "We were not even at his door.",
+    "today": true,
+    "secs": 2.25
+   },
+   {
+    "key": "tn5w5",
+    "who": "tn",
+    "tag": "worried",
+    "text": "You don't look so good. You want to wait by the lift?",
+    "where": "play, the walkway: at the gate",
+    "today": false
+   },
+   {
+    "key": "q5w6",
+    "who": "q5",
+    "tag": "determined",
+    "text": "No. I'm okay. Let's go in.",
+    "where": "play, the walkway: at the gate",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "devotee",
+  "head": "MR KOH (the film): he has not slept for three weeks",
+  "lines": [
+   {
+    "key": "ko5d1",
+    "who": "ko",
+    "text": "Grandmaster. You came. I did not know who else to ask.",
+    "today": true,
+    "secs": 3.63
+   },
+   {
+    "key": "ko5d5",
+    "who": "ko",
+    "tag": "embarrassed",
+    "text": "Mind the step, that light is dead. That one also.",
+    "where": "film, the devotee: leading them in through the dark",
+    "today": false
+   },
+   {
+    "key": "ko5d2",
+    "who": "ko",
+    "text": "At night somebody knocks. Inside the house. I check: nobody. My things move. I lie down, I feel a weight, here.",
+    "today": true,
+    "secs": 10.89
+   },
+   {
+    "key": "q5d1",
+    "who": "q5",
+    "tag": "concerned",
+    "text": "What kind of knocking?",
+    "where": "film, the devotee: his living room",
+    "today": false
+   },
+   {
+    "key": "ko5d6",
+    "who": "ko",
+    "tag": "uneasy",
+    "text": "Three times. Then nothing. I lie down again, three times.",
+    "where": "film, the devotee: his living room",
+    "today": false
+   },
+   {
+    "key": "ko5d3",
+    "who": "ko",
+    "text": "Three weeks. My workers say I am short-tempered. I say I am not sleeping!",
+    "today": true,
+    "secs": 5.21
+   },
+   {
+    "key": "ko5d4",
+    "who": "ko",
+    "text": "I know I have a mouth. I have quarrelled with people. More than a few.",
+    "today": true,
+    "secs": 5.03
+   },
+   {
+    "key": "q5d2",
+    "who": "q5",
+    "tag": "gentle",
+    "text": "Anybody in particular?",
+    "where": "film, the devotee: to Mr Koh",
+    "today": false
+   },
+   {
+    "key": "ko5d7",
+    "who": "ko",
+    "tag": "rueful",
+    "text": "You got the whole night?",
+    "where": "film, the devotee: he almost laughs",
+    "today": false
+   },
+   {
+    "key": "ph5d1",
+    "who": "ph",
+    "text": "We will look first.",
+    "today": true,
+    "secs": 1.56
+   },
+   {
+    "key": "ph5d2",
+    "who": "ph",
+    "text": "Use your nose. Then your Spirit Vision. Tell me what you find, not what you think it is.",
+    "today": true,
+    "secs": 7.53
+   }
+  ]
+ },
+ {
+  "scene": "hunt",
+  "head": "THE HUNT (play; one exchange more, at the first stain)",
+  "lines": [
+   {
+    "key": "q5h1",
+    "who": "q5",
+    "text": "Here, under this. It is dark to me, and the smell is thick.",
+    "today": true,
+    "secs": 5.05
+   },
+   {
+    "key": "ko5h1",
+    "who": "ko",
+    "tag": "nervous",
+    "text": "What is it? What did you find?",
+    "where": "play, the hunt: from his doors, as the first stain is found",
+    "today": false
+   },
+   {
+    "key": "tn5h1",
+    "who": "tn",
+    "tag": "calm",
+    "text": "Let him look first, Mr Koh.",
+    "where": "play, the hunt: beside Mr Koh",
+    "today": false
+   },
+   {
+    "key": "q5h2",
+    "who": "q5",
+    "text": "The same thing. All along here.",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "q5h3",
+    "who": "q5",
+    "text": "Here it is strongest. It runs from the gate to his door.",
+    "today": true,
+    "secs": 4.01
+   }
+  ]
+ },
+ {
+  "scene": "prepare",
+  "head": "BEHIND THE THREAD (the film)",
+  "lines": [
+   {
+    "key": "ph5p1",
+    "who": "ph",
+    "text": "Stay behind the thread. Whatever you hear, do not come out.",
+    "today": true,
+    "secs": 4.57
+   },
+   {
+    "key": "ko5p1",
+    "who": "ko",
+    "text": "What will I hear?",
+    "today": true,
+    "secs": 1.45
+   },
+   {
+    "key": "ju5p1",
+    "who": "ju",
+    "tag": "calm",
+    "text": "Don't worry, Mr Koh. I'm sitting with you.",
+    "where": "film, the preparation: Jun, behind the thread beside him",
+    "today": false
+   },
+   {
+    "key": "ph5p2",
+    "who": "ph",
+    "text": "Stand with me. Do not open to them. Whatever comes, stand.",
+    "today": true,
+    "secs": 6.09
+   },
+   {
+    "key": "q5p1",
+    "who": "q5",
+    "text": "And then I was not alone in my body.",
+    "today": true,
+    "secs": 2.97
+   }
+  ]
+ },
+ {
+  "scene": "bagtied",
+  "head": "THE BAG TIED (the film)",
+  "lines": [
+   {
+    "key": "tn5b1",
+    "who": "tn",
+    "text": "Brother. Before he took it from me. It was shaking. In my hands. Like it was spitting fireballs.",
+    "today": true,
+    "secs": 7.13
+   },
+   {
+    "key": "ju5b2",
+    "who": "ju",
+    "tag": "amused",
+    "text": "You shouted, you know. The whole block heard you.",
+    "where": "film, the bag tied: to Ton",
+    "today": false
+   },
+   {
+    "key": "tn5b2",
+    "who": "tn",
+    "tag": "embarrassed",
+    "text": "You hold it next time. Then we see who shouts.",
+    "where": "film, the bag tied: to Jun",
+    "today": false
+   },
+   {
+    "key": "q5b1",
+    "who": "q5",
+    "text": "I believe you felt it.",
+    "today": true,
+    "secs": 1.37
+   },
+   {
+    "key": "ko5b1",
+    "who": "ko",
+    "text": "It is... lighter. Is it lighter? Or is it me.",
+    "today": true,
+    "secs": 4.01
+   },
+   {
+    "key": "ph5b1",
+    "who": "ph",
+    "text": "Both can be true.",
+    "today": true,
+    "secs": 1.51
+   },
+   {
+    "key": "ph5b2",
+    "who": "ph",
+    "text": "Mend what you can with the people you quarrelled with. Not because of tonight. Because it is right.",
+    "today": true,
+    "secs": 6.89
+   },
+   {
+    "key": "ko5b2",
+    "who": "ko",
+    "tag": "ashamed",
+    "text": "Some of them won't pick up my call.",
+    "where": "film, the bag tied: to Grandmaster Pho; it is his student who answers",
+    "today": false
+   },
+   {
+    "key": "q5b3",
+    "who": "q5",
+    "tag": "kind",
+    "text": "Call anyway, Mr Koh.",
+    "where": "film, the bag tied: to Mr Koh",
+    "today": false
+   },
+   {
+    "key": "ph5b3",
+    "who": "ph",
+    "text": "And if you still do not sleep, see a doctor. And let the electrician come a fourth time.",
+    "today": true,
+    "secs": 7.45
+   },
+   {
+    "place": "THE LIFT"
+   },
+   {
+    "key": "q5b2",
+    "who": "q5",
+    "text": "Grandmaster. The smell. Was it real?",
+    "today": true,
+    "secs": 4.65
+   },
+   {
+    "key": "ph5b4",
+    "who": "ph",
+    "text": "You smelled it. They did not. That is a fact about you. It is not yet a fact about that house.",
+    "today": true,
+    "secs": 8.81
+   },
+   {
+    "key": "ph5b5",
+    "who": "ph",
+    "text": "Your nose is open. Last time it was your sight. An open door is not a skill.",
+    "today": true,
+    "secs": 7.13
+   },
+   {
+    "key": "ju5b1",
+    "who": "ju",
+    "text": "Master, the man with the collection. He called again. Tomorrow, three o'clock?",
+    "today": true,
+    "secs": 4.88
+   },
+   {
+    "key": "ph5b6",
+    "who": "ph",
+    "text": "Tomorrow.",
+    "today": true,
+    "secs": 1.0
+   }
+  ]
+ },
+ {
+  "scene": "table",
+  "head": "THE TABLE (the film in, and play)",
+  "lines": [
+   {
+    "key": "co5t1",
+    "who": "co",
+    "text": "Twenty. Twenty-one, with this one. I started with one.",
+    "today": true,
+    "secs": 3.68
+   },
+   {
+    "key": "q5t2",
+    "who": "q5",
+    "tag": "curious",
+    "text": "How long did it take you to find all of these?",
+    "where": "film in, the collector: to him",
+    "today": false
+   },
+   {
+    "key": "co5t8",
+    "who": "co",
+    "tag": "proud",
+    "text": "Eight years. My wife wants the cupboard back.",
+    "where": "film in, the collector: setting one straight in its row",
+    "today": false
+   },
+   {
+    "key": "co5t2",
+    "who": "co",
+    "text": "Lately nothing goes right. I am tired all the time. And there is a smell. At home, in the car. I clean, it comes back. You will think I am mad.",
+    "today": true,
+    "secs": 10.81
+   },
+   {
+    "key": "q5t3",
+    "who": "q5",
+    "tag": "concerned",
+    "text": "What kind of smell?",
+    "where": "film in, the collector",
+    "today": false
+   },
+   {
+    "key": "co5t9",
+    "who": "co",
+    "tag": "embarrassed",
+    "text": "Like something died behind the cupboard. I moved the cupboard. Nothing.",
+    "where": "film in, the collector",
+    "today": false
+   },
+   {
+    "key": "q5t1",
+    "who": "q5",
+    "text": "I caught it too. It was not coming from anywhere in the room. It was coming from them.",
+    "today": true,
+    "secs": 7.13
+   },
+   {
+    "key": "co5t3",
+    "who": "co",
+    "text": "Is it these? Is this why I am sick?",
+    "today": true,
+    "secs": 2.91
+   },
+   {
+    "key": "ph5t4",
+    "who": "ph",
+    "text": "Your health: see a doctor. That comes first, whatever we find on this table. Both can be true.",
+    "today": true,
+    "secs": 8.27
+   },
+   {
+    "key": "co5t4",
+    "who": "co",
+    "text": "My wife says the same.",
+    "today": true,
+    "secs": 2.11
+   },
+   {
+    "key": "co5t5",
+    "who": "co",
+    "text": "All right. But some of these must be fine. I chose them one by one.",
+    "today": true,
+    "secs": 4.12
+   },
+   {
+    "key": "co5t6",
+    "who": "co",
+    "text": "You. You can tell. Which ones can I keep?",
+    "today": true,
+    "secs": 3.21
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · LET THEM ALL GO",
+  "lines": [
+   {
+    "key": "co5A1",
+    "who": "co",
+    "text": "All? Even the ones that did nothing?",
+    "today": true,
+    "secs": 2.65
+   },
+   {
+    "key": "q5A1",
+    "who": "q5",
+    "text": "All.",
+    "today": true,
+    "secs": 0.91
+   },
+   {
+    "key": "co5A3",
+    "who": "co",
+    "tag": "pleading",
+    "text": "This one my wife gave me. This one also?",
+    "where": "ending A: one held back in his hand",
+    "today": false
+   },
+   {
+    "key": "q5A3",
+    "who": "q5",
+    "tag": "hesitant",
+    "text": "...That one also.",
+    "where": "ending A: he is not sure",
+    "today": false
+   },
+   {
+    "key": "co5A2",
+    "who": "co",
+    "text": "So where do I buy good ones? You have a shop, right?",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "ph5A1",
+    "who": "ph",
+    "text": "First learn what you are asking for. Then ask.",
+    "today": true,
+    "secs": 5.21
+   },
+   {
+    "key": "ph5A2",
+    "who": "ph",
+    "text": "He gave them up because you said so. You were right. He does not yet know why.",
+    "today": true,
+    "secs": 6.89
+   },
+   {
+    "key": "q5A2",
+    "who": "q5",
+    "text": "He will buy again. I gave him an answer, and no question.",
+    "today": true,
+    "secs": 5.21
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · WHAT IS EACH ONE",
+  "lines": [
+   {
+    "key": "q5B3",
+    "who": "q5",
+    "tag": "calm",
+    "text": "Take the first one. Where did you get it? And what is it?",
+    "where": "ending B: he pushes the first row back to him",
+    "today": false
+   },
+   {
+    "key": "co5B1",
+    "who": "co",
+    "text": "This one a dealer in Bangkok sold me. He said it was strong.",
+    "today": true,
+    "secs": 3.69
+   },
+   {
+    "key": "q5B4",
+    "who": "q5",
+    "tag": "calm",
+    "text": "Strong for what?",
+    "where": "ending B",
+    "today": false
+   },
+   {
+    "key": "co5B6",
+    "who": "co",
+    "tag": "puzzled",
+    "text": "He didn't say.",
+    "where": "ending B: he looks at it as if for the first time",
+    "today": false
+   },
+   {
+    "key": "co5B2",
+    "who": "co",
+    "text": "This... came in a lot of five. I never asked.",
+    "today": true,
+    "secs": 3.45
+   },
+   {
+    "key": "co5B3",
+    "who": "co",
+    "text": "I do not know what this is.",
+    "today": true,
+    "secs": 2.38
+   },
+   {
+    "key": "co5B4",
+    "who": "co",
+    "text": "I do not know what half of them are.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "co5B5",
+    "who": "co",
+    "text": "If I ever buy another...",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "q5B1",
+    "who": "q5",
+    "text": "Ask it those two questions first.",
+    "today": true,
+    "secs": 2.01
+   },
+   {
+    "key": "ph5B1",
+    "who": "ph",
+    "text": "You did not tell him what they were. You let him find out that he did not know. That is the only way it stays learned.",
+    "today": true,
+    "secs": 8.44
+   },
+   {
+    "key": "q5B2",
+    "who": "q5",
+    "text": "He put them down himself.",
+    "today": true,
+    "secs": 1.85
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · THESE THREE SMELL, THE REST ARE FINE",
+  "lines": [
+   {
+    "key": "q5C2",
+    "who": "q5",
+    "tag": "confident",
+    "text": "This one. This one. And that one at the back. The rest don't smell of anything.",
+    "where": "ending C: his finger along the rows",
+    "today": false
+   },
+   {
+    "key": "co5C1",
+    "who": "co",
+    "text": "Three! Only three.",
+    "today": true,
+    "secs": 1.83
+   },
+   {
+    "key": "co5C3",
+    "who": "co",
+    "tag": "happy",
+    "text": "I told my wife. I told her most of them are okay.",
+    "where": "ending C: already packing",
+    "today": false
+   },
+   {
+    "key": "ph5C1",
+    "who": "ph",
+    "text": "This one. What is it?",
+    "today": true,
+    "secs": 2.14
+   },
+   {
+    "key": "co5C2",
+    "who": "co",
+    "text": "I... do not know.",
+    "today": true,
+    "secs": 1.89
+   },
+   {
+    "key": "ph5C2",
+    "who": "ph",
+    "text": "Nor does he. Your nose is not a certificate.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "q5C3",
+    "who": "q5",
+    "tag": "ashamed",
+    "text": "...No, Grandmaster.",
+    "where": "ending C: he takes his hand off the table",
+    "today": false
+   },
+   {
+    "key": "q5C1",
+    "who": "q5",
+    "text": "I sorted his collection by a smell. I would have sent him home with seventeen things neither of us understood.",
+    "today": true,
+    "secs": 6.73
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · ONLY BLESSED ONES",
+  "lines": [
+   {
+    "key": "q5D2",
+    "who": "q5",
+    "tag": "firm",
+    "text": "Let these go. From now on only keep pieces that were blessed in a temple.",
+    "where": "ending D: to the collector",
+    "today": false
+   },
+   {
+    "key": "co5D1",
+    "who": "co",
+    "text": "Yes. Yes! I know a man. Proper monks' pieces, all blessed. I can have twenty by Friday.",
+    "today": true,
+    "secs": 7.05
+   },
+   {
+    "key": "ph5D1",
+    "who": "ph",
+    "text": "Twenty more things you do not understand, in the same case.",
+    "today": true,
+    "secs": 4.09
+   },
+   {
+    "key": "co5D2",
+    "who": "co",
+    "tag": "confused",
+    "text": "But he said blessed ones are okay.",
+    "where": "ending D: from one to the other",
+    "today": false
+   },
+   {
+    "key": "ph5D2",
+    "who": "ph",
+    "text": "It is not the kind. A blessed piece kept as he kept these is kept the same way.",
+    "today": true,
+    "secs": 6.17
+   },
+   {
+    "key": "q5D1",
+    "who": "q5",
+    "text": "I gave him a rule about objects. The trouble was never the objects.",
+    "today": true,
+    "secs": 4.81
+   }
+  ]
+ },
+ {
+  "scene": "close",
+  "head": "THE BLACK BAG (every ending's last scene)",
+  "lines": [
+   {
+    "key": "co5z1",
+    "who": "co",
+    "text": "I feel lighter. My head is quieter.",
+    "today": true,
+    "secs": 2.53
+   },
+   {
+    "key": "co5z2",
+    "who": "co",
+    "tag": "hesitant",
+    "text": "Next time, before I buy anything. Can I come and ask you first?",
+    "where": "every ending, after the rite: at the door",
+    "today": false
+   },
+   {
+    "key": "q5z2",
+    "who": "q5",
+    "tag": "warm",
+    "text": "Come. Bring your wife.",
+    "where": "every ending, after the rite: to the collector",
+    "today": false
+   },
+   {
+    "key": "q5z1",
+    "who": "q5",
+    "text": "Understanding first. Then possession.",
+    "today": true,
+    "secs": 3.13
+   }
+  ]
+ }
+]

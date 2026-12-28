@@ -1794,5 +1794,173 @@
   },
   "flag": [],
   "pali": false
+ },
+ "zv53l5": {
+  "who": "zv",
+  "text": "[exhausted] It hit me harder than I thought. Give me a minute.",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 3.3,
+  "takes": {
+   "a": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 3.18,
+    "e_first": 0.08,
+    "e_last": 3.38,
+    "tail_db": -55.8,
+    "tail_rel": -41.4,
+    "hole": 0.9,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.33,
+    "heard": "It hit me harder than I thought. Give me a minute."
+   },
+   "b": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.44,
+    "e_first": 0.14,
+    "e_last": 3.62,
+    "tail_db": -54.6,
+    "tail_rel": -38.2,
+    "hole": 1.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.16,
+    "heard": "It hit me harder than I thought. Give me a minute."
+   },
+   "c": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.88,
+    "e_first": 0.08,
+    "e_last": 3.02,
+    "tail_db": -30.1,
+    "tail_rel": -14.9,
+    "hole": 0.9,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.74,
+    "heard": "It hit me harder than I thought. Give me a minute."
+   }
+  },
+  "flag": [],
+  "pali": false
+ },
+ "ds53l5": {
+  "who": "ds",
+  "text": "[gentle] Take your time. ...My bag is still inside.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 3.16,
+  "takes": {
+   "a": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 2.9,
+    "e_first": 0.0,
+    "e_last": 3.16,
+    "tail_db": -85.0,
+    "tail_rel": -65.8,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.53,
+    "heard": "Take your time. ...My bag is still inside."
+   },
+   "b": {
+    "len": 3.52,
+    "first": 0.0,
+    "last": 2.98,
+    "e_first": 0.0,
+    "e_last": 3.24,
+    "tail_db": -85.3,
+    "tail_rel": -65.3,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.47,
+    "heard": "Take your time. ...My bag is still inside."
+   },
+   "c": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 2.88,
+    "e_first": 0.0,
+    "e_last": 3.16,
+    "tail_db": -84.8,
+    "tail_rel": -65.8,
+    "hole": 0.72,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.53,
+    "heard": "Take your time. ...My bag is still inside."
+   }
+  },
+  "flag": [],
+  "pali": false
+ },
+ "zv53l6": {
+  "who": "zv",
+  "text": "[tired] Leave it. We'll ask the hotel.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.1599999999999997,
+  "takes": {
+   "a": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.82,
+    "e_first": 0.16,
+    "e_last": 2.06,
+    "tail_db": -41.7,
+    "tail_rel": -27.2,
+    "hole": 0.38,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.16,
+    "heard": "Leave it. We'll ask the hotel."
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.98,
+    "e_first": 0.1,
+    "e_last": 2.26,
+    "tail_db": -51.6,
+    "tail_rel": -37.0,
+    "hole": 0.42,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.78,
+    "heard": "Leave it. We'll ask the hotel."
+   },
+   "c": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 2.18,
+    "e_first": 0.1,
+    "e_last": 2.38,
+    "tail_db": -29.6,
+    "tail_rel": -14.6,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.63,
+    "heard": "Leave it. We'll ask the hotel."
+   }
+  },
+  "flag": [],
+  "pali": false
  }
 }

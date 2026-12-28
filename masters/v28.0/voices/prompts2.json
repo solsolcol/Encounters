@@ -1,0 +1,332 @@
+{
+ "q5o3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[amused] With everybody?",
+  "say": "With everybody?",
+  "where": "opening film: inside the lift car"
+ },
+ "ju5o2": {
+  "who": "ju",
+  "voice": "c86brOBXdSSYxT5FqIUS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[joking] The electrician also. That's why he came three times.",
+  "say": "The electrician also. That's why he came three times.",
+  "where": "opening film: inside the lift car"
+ },
+ "q5w5": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "walk",
+  "prompt": "[puzzled] Something rotten. And sweet at the same time. You really can't smell it?",
+  "say": "Something rotten. And sweet at the same time. You really can't smell it?",
+  "where": "play, the walkway: to Ton"
+ },
+ "tn5w5": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "walk",
+  "prompt": "[worried] You don't look so good. You want to wait by the lift?",
+  "say": "You don't look so good. You want to wait by the lift?",
+  "where": "play, the walkway: at the gate"
+ },
+ "q5w6": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "walk",
+  "prompt": "[determined] No. I'm okay. Let's go in.",
+  "say": "No. I'm okay. Let's go in.",
+  "where": "play, the walkway: at the gate"
+ },
+ "ko5d5": {
+  "who": "ko",
+  "voice": "76X7rrvQajZEHM3u9zcd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "devotee",
+  "prompt": "[embarrassed] Mind the step, that light is dead. That one also.",
+  "say": "Mind the step, that light is dead. That one also.",
+  "where": "film, the devotee: leading them in through the dark"
+ },
+ "q5d1": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "devotee",
+  "prompt": "[concerned] What kind of knocking?",
+  "say": "What kind of knocking?",
+  "where": "film, the devotee: his living room"
+ },
+ "ko5d6": {
+  "who": "ko",
+  "voice": "76X7rrvQajZEHM3u9zcd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "devotee",
+  "prompt": "[uneasy] Three times. Then nothing. I lie down again, three times.",
+  "say": "Three times. Then nothing. I lie down again, three times.",
+  "where": "film, the devotee: his living room"
+ },
+ "q5d2": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "devotee",
+  "prompt": "[gentle] Anybody in particular?",
+  "say": "Anybody in particular?",
+  "where": "film, the devotee: to Mr Koh"
+ },
+ "ko5d7": {
+  "who": "ko",
+  "voice": "76X7rrvQajZEHM3u9zcd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "devotee",
+  "prompt": "[rueful] You got the whole night?",
+  "say": "You got the whole night?",
+  "where": "film, the devotee: he almost laughs"
+ },
+ "ko5h1": {
+  "who": "ko",
+  "voice": "76X7rrvQajZEHM3u9zcd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hunt",
+  "prompt": "[nervous] What is it? What did you find?",
+  "say": "What is it? What did you find?",
+  "where": "play, the hunt: from his doors, as the first stain is found"
+ },
+ "tn5h1": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hunt",
+  "prompt": "[calm] Let him look first, Mr Koh.",
+  "say": "Let him look first, Mr Koh.",
+  "where": "play, the hunt: beside Mr Koh"
+ },
+ "ju5p1": {
+  "who": "ju",
+  "voice": "c86brOBXdSSYxT5FqIUS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "prepare",
+  "prompt": "[calm] Don't worry, Mr Koh. I'm sitting with you.",
+  "say": "Don't worry, Mr Koh. I'm sitting with you.",
+  "where": "film, the preparation: Jun, behind the thread beside him"
+ },
+ "ju5b2": {
+  "who": "ju",
+  "voice": "c86brOBXdSSYxT5FqIUS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "bagtied",
+  "prompt": "[amused] You shouted, you know. The whole block heard you.",
+  "say": "You shouted, you know. The whole block heard you.",
+  "where": "film, the bag tied: to Ton"
+ },
+ "tn5b2": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "bagtied",
+  "prompt": "[embarrassed] You hold it next time. Then we see who shouts.",
+  "say": "You hold it next time. Then we see who shouts.",
+  "where": "film, the bag tied: to Jun"
+ },
+ "ko5b2": {
+  "who": "ko",
+  "voice": "76X7rrvQajZEHM3u9zcd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "bagtied",
+  "prompt": "[ashamed] Some of them won't pick up my call.",
+  "say": "Some of them won't pick up my call.",
+  "where": "film, the bag tied: to Grandmaster Pho; it is his student who answers"
+ },
+ "q5b3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "bagtied",
+  "prompt": "[kind] Call anyway, Mr Koh.",
+  "say": "Call anyway, Mr Koh.",
+  "where": "film, the bag tied: to Mr Koh"
+ },
+ "q5t2": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "table",
+  "prompt": "[curious] How long did it take you to find all of these?",
+  "say": "How long did it take you to find all of these?",
+  "where": "film in, the collector: to him"
+ },
+ "co5t8": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "table",
+  "prompt": "[proud] Eight years. My wife wants the cupboard back.",
+  "say": "Eight years. My wife wants the cupboard back.",
+  "where": "film in, the collector: setting one straight in its row"
+ },
+ "q5t3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "table",
+  "prompt": "[concerned] What kind of smell?",
+  "say": "What kind of smell?",
+  "where": "film in, the collector"
+ },
+ "co5t9": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "table",
+  "prompt": "[embarrassed] Like something died behind the cupboard. I moved the cupboard. Nothing.",
+  "say": "Like something died behind the cupboard. I moved the cupboard. Nothing.",
+  "where": "film in, the collector"
+ },
+ "co5A3": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[pleading] This one my wife gave me. This one also?",
+  "say": "This one my wife gave me. This one also?",
+  "where": "ending A: one held back in his hand"
+ },
+ "q5A3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[hesitant] ...That one also.",
+  "say": "...That one also.",
+  "where": "ending A: he is not sure"
+ },
+ "q5B3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[calm] Take the first one. Where did you get it? And what is it?",
+  "say": "Take the first one. Where did you get it? And what is it?",
+  "where": "ending B: he pushes the first row back to him"
+ },
+ "q5B4": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[calm] Strong for what?",
+  "say": "Strong for what?",
+  "where": "ending B"
+ },
+ "co5B6": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[puzzled] He didn't say.",
+  "say": "He didn't say.",
+  "where": "ending B: he looks at it as if for the first time"
+ },
+ "q5C2": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[confident] This one. This one. And that one at the back. The rest don't smell of anything.",
+  "say": "This one. This one. And that one at the back. The rest don't smell of anything.",
+  "where": "ending C: his finger along the rows"
+ },
+ "co5C3": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[happy] I told my wife. I told her most of them are okay.",
+  "say": "I told my wife. I told her most of them are okay.",
+  "where": "ending C: already packing"
+ },
+ "q5C3": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[ashamed] ...No, Grandmaster.",
+  "say": "...No, Grandmaster.",
+  "where": "ending C: he takes his hand off the table"
+ },
+ "q5D2": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[firm] Let these go. From now on only keep pieces that were blessed in a temple.",
+  "say": "Let these go. From now on only keep pieces that were blessed in a temple.",
+  "where": "ending D: to the collector"
+ },
+ "co5D2": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[confused] But he said blessed ones are okay.",
+  "say": "But he said blessed ones are okay.",
+  "where": "ending D: from one to the other"
+ },
+ "co5z2": {
+  "who": "co",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[hesitant] Next time, before I buy anything. Can I come and ask you first?",
+  "say": "Next time, before I buy anything. Can I come and ask you first?",
+  "where": "every ending, after the rite: at the door"
+ },
+ "q5z2": {
+  "who": "q5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[warm] Come. Bring your wife.",
+  "say": "Come. Bring your wife.",
+  "where": "every ending, after the rite: to the collector"
+ }
+}
