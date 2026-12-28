@@ -45,8 +45,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "history",
-  "prompt": "[puzzled] No. That's the thing. One morning she just said her legs were heavy.",
-  "say": "No. That's the thing. One morning she just said her legs were heavy.",
+  "prompt": "[puzzled] No. One morning she just said, my legs so heavy.",
+  "say": "No. One morning she just said, my legs so heavy.",
   "where": "play, history: Ravi"
  },
  "rv4h4": {
@@ -65,8 +65,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "history",
-  "prompt": "[proud] People still stop me downstairs. How's your mother? When is she coming back?",
-  "say": "People still stop me downstairs. How's your mother? When is she coming back?",
+  "prompt": "[proud] People downstairs still ask me. How's your mother? When is she coming back?",
+  "say": "People downstairs still ask me. How's your mother? When is she coming back?",
   "where": "play, history: at the photograph"
  },
  "q4h5": {

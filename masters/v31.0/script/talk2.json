@@ -27,7 +27,7 @@
     "key": "ly53o1",
     "who": "ly",
     "tag": "complaining playfully",
-    "text": "Six thirty! Aiyo, so early. I'm an old lady, you know.",
+    "text": "Six thirty! Aiyo, so early. I old already leh.",
     "where": "the opening: in the hall, taking her key",
     "today": false
    },
@@ -35,7 +35,7 @@
     "key": "zv53o5",
     "who": "zv",
     "tag": "amused",
-    "text": "You said that yesterday, Auntie. And you were the first one down.",
+    "text": "Every trip you say that, Auntie. And every trip you're the first one down.",
     "where": "the opening: in the hall, to Auntie Lily",
     "today": false
    },
@@ -67,15 +67,15 @@
     "key": "pm53o2",
     "who": "pm",
     "tag": "hesitant",
-    "text": "It's the last room. Sorry.",
+    "text": "That one old room. Sorry.",
     "where": "the opening: at the counter; she does not let go of the key at once",
     "today": false
    },
    {
     "key": "ds53o2",
     "who": "ds",
-    "tag": "friendly, puzzled",
-    "text": "Sorry for what? It's got a bed, right?",
+    "tag": "cheerful",
+    "text": "Never mind. Got bed, right?",
     "where": "the opening: at the counter",
     "today": false
    },
@@ -91,7 +91,7 @@
     "key": "ds53o3",
     "who": "ds",
     "tag": "cheerful",
-    "text": "Then it's perfect. Good night, brother. If I'm not down by six fifteen, come and bang on my door.",
+    "text": "Then okay already. Good night, brother. If I'm not down by six fifteen, come and bang on my door.",
     "where": "the opening: walking backwards to the lift",
     "today": false
    },
@@ -193,15 +193,15 @@
     "key": "zv53u2",
     "who": "zv",
     "tag": "serious",
-    "text": "Did you see anything?",
+    "text": "Did you hear anything?",
     "where": "in the lift going up",
     "today": false
    },
    {
     "key": "ds53u3",
     "who": "ds",
-    "tag": "uneasy",
-    "text": "No. That's the worst part. If I saw something, at least I'd know what it was.",
+    "tag": "frightened, low",
+    "text": "No. Nothing. That's why I'm so scared.",
     "where": "in the lift going up",
     "today": false
    },
@@ -217,7 +217,7 @@
     "key": "ds53u4",
     "who": "ds",
     "tag": "baffled",
-    "text": "Everything's okay. It's a nice room, you know. That's what I cannot understand.",
+    "text": "Everything okay. Nothing wrong with the room. That's what I cannot understand.",
     "where": "in the lift going up",
     "today": false
    },
@@ -231,7 +231,7 @@
     "key": "zv53u4",
     "who": "zv",
     "tag": "reassuring",
-    "text": "You did the right thing.",
+    "text": "It's okay. The bag can wait.",
     "where": "in the lift, the doors open on the fifth floor",
     "today": false
    }
@@ -251,7 +251,7 @@
     "key": "zv53f1",
     "who": "zv",
     "tag": "serious",
-    "text": "Stay behind me. And if I tell you to go, you go. Don't wait for me.",
+    "text": "Okay. You stand behind me. If I say go, you just go.",
     "where": "before the door of 508",
     "today": false
    },
@@ -259,15 +259,15 @@
     "key": "ds53f2",
     "who": "ds",
     "tag": "nervous",
-    "text": "Why would you tell me to go?",
+    "text": "Huh? Go where?",
     "where": "before the door of 508",
     "today": false
    },
    {
     "key": "zv53f2",
     "who": "zv",
-    "tag": "quietly",
-    "text": "Just stay behind me.",
+    "tag": "quietly, firm",
+    "text": "Downstairs. Don't wait for me.",
     "where": "before the door of 508",
     "today": false
    }
@@ -305,7 +305,7 @@
     "key": "ds53d2",
     "who": "ds",
     "tag": "panicking",
-    "text": "Are you hurt? Can you stand? Hold on to me.",
+    "text": "You okay? Can you stand? Come, hold my arm.",
     "where": "the door film: Desmond pulling him up",
     "today": false
    },
@@ -361,7 +361,7 @@
     "key": "ds53l2",
     "who": "ds",
     "tag": "shaken",
-    "text": "I was sitting on that bed, you know. I even took my shoes off.",
+    "text": "I was sitting on that bed. I even took my shoes off.",
     "where": "the lift going down",
     "today": false
    },
@@ -385,7 +385,7 @@
     "key": "zv53l4",
     "who": "zv",
     "tag": "calm",
-    "text": "No. That's not bad.",
+    "text": "No, no. That's fine.",
     "where": "the lift going down",
     "today": false
    },
@@ -401,7 +401,7 @@
     "key": "zv53l5",
     "who": "zv",
     "tag": "out of breath, honest",
-    "text": "It hit me harder than I thought. Give me a minute.",
+    "text": "It hit me quite hard. Give me a minute.",
     "where": "the lift going down",
     "today": false
    },
@@ -442,9 +442,9 @@
    {
     "key": "ds53A6",
     "who": "ds",
-    "tag": "incredulous",
-    "text": "You're not going to ask us what's wrong with it?",
-    "where": "A: at the counter, to Pim",
+    "tag": "puzzled",
+    "text": "You don't want to ask why?",
+    "where": "A: at the counter, to Pim; the other key is in her hand already",
     "today": false
    },
    {
@@ -458,8 +458,8 @@
    {
     "key": "ds53A7",
     "who": "ds",
-    "tag": "puzzled",
-    "text": "Not yet. I only sat down on the bed.",
+    "tag": "uneasy",
+    "text": "Not yet. But my bag is still inside.",
     "where": "A: at the counter",
     "today": false
    },
@@ -474,8 +474,8 @@
    {
     "key": "ds53A15",
     "who": "ds",
-    "tag": "uneasy",
-    "text": "Why is that good?",
+    "tag": "puzzled",
+    "text": "Good? Why good?",
     "where": "A: at the counter; she does not answer it",
     "today": false
    },
@@ -489,7 +489,7 @@
     "key": "ds53A16",
     "who": "ds",
     "tag": "puzzled",
-    "text": "Tomorrow? He can't go up and get it now?",
+    "text": "Tomorrow? Cannot go up now?",
     "where": "A: at the counter",
     "today": false
    },
@@ -497,7 +497,7 @@
     "key": "pm53A4",
     "who": "pm",
     "tag": "quietly, firm",
-    "text": "Tomorrow. When the sun is up.",
+    "text": "Night time, the boy not go up.",
     "where": "A: at the counter",
     "today": false
    },
@@ -516,8 +516,8 @@
    {
     "key": "ds53A8",
     "who": "ds",
-    "tag": "relieved, half joking",
-    "text": "Good. Because I'm not going with you.",
+    "tag": "relieved",
+    "text": "Good. I also don't want.",
     "where": "A: walking to the lift",
     "today": false
    },
@@ -551,8 +551,8 @@
    {
     "key": "zv53A9",
     "who": "zv",
-    "tag": "warm, amused",
-    "text": "The aircon is noisy. That's all that's wrong with it.",
+    "tag": "warm",
+    "text": "It's okay. Just the aircon, a bit noisy.",
     "where": "A: room 214",
     "today": false
    },
@@ -560,7 +560,7 @@
     "key": "ds53A11",
     "who": "ds",
     "tag": "curious",
-    "text": "I thought you'd do something. You know, chase it out.",
+    "text": "The one upstairs. I thought you would chase it out.",
     "where": "A: room 214",
     "today": false
    },
@@ -588,7 +588,7 @@
     "key": "ds53A12",
     "who": "ds",
     "tag": "sheepish",
-    "text": "Can I leave the light on?",
+    "text": "Tonight I'm not switching off the light.",
     "where": "A: room 214, Zavier at the door",
     "today": false
    },
@@ -596,7 +596,7 @@
     "key": "zv53A11",
     "who": "zv",
     "tag": "warm, honest",
-    "text": "Leave it on. I'm leaving mine on too.",
+    "text": "Me neither.",
     "where": "A: room 214, the door closing",
     "today": false
    },
@@ -616,7 +616,7 @@
     "key": "ds53A13",
     "who": "ds",
     "tag": "cheerful",
-    "text": "I slept like a baby, you know.",
+    "text": "Wah, I slept like a pig.",
     "where": "A: dawn",
     "today": false
    },
@@ -729,7 +729,7 @@
     "key": "vn53B2",
     "who": "vn",
     "tag": "panicky",
-    "text": "Brother, is it serious? Should we all change hotel?",
+    "text": "Brother, serious or not? Must change hotel ah?",
     "where": "B: another voice note",
     "today": false
    },
@@ -751,7 +751,7 @@
     "key": "zv53B6",
     "who": "zv",
     "tag": "reassuring",
-    "text": "Auntie, there's nothing on this floor. You're safe here.",
+    "text": "Auntie, it's only the fifth floor. Your room is okay.",
     "where": "B: at his door",
     "today": false
    },
@@ -759,7 +759,7 @@
     "key": "ly53B5",
     "who": "ly",
     "tag": "frightened, reasonable",
-    "text": "Then why did you tell us to wear our amulets?",
+    "text": "Then why you ask us to wear amulet?",
     "where": "B: at his door",
     "today": false
    },
@@ -800,7 +800,7 @@
     "key": "ds53B4",
     "who": "ds",
     "tag": "sleepy, amused",
-    "text": "I was finally sleeping, you know. Then my phone went off twenty times.",
+    "text": "I just lay down, brother. Then the phone, ding, ding, ding.",
     "where": "B: the hall, coming out of the lift in his slippers",
     "today": false
    },
@@ -845,7 +845,7 @@
     "key": "ly53B7",
     "who": "ly",
     "tag": "teasing",
-    "text": "In Singapore I would have brought three.",
+    "text": "At home I got three!",
     "where": "B: dawn, going to the van",
     "today": false
    },
@@ -887,7 +887,7 @@
     "key": "zv53C9",
     "who": "zv",
     "tag": "thoughtful",
-    "text": "Maybe nobody ever asked it what it wants.",
+    "text": "Maybe it wants something. I'll just ask.",
     "where": "C: in the lift",
     "today": false
    },
@@ -895,7 +895,7 @@
     "key": "ds53C3",
     "who": "ds",
     "tag": "pleading",
-    "text": "It wants us out. You said so yourself.",
+    "text": "It wants us out! You said it yourself.",
     "where": "C: in the lift, half out of it",
     "today": false
    },
@@ -1037,7 +1037,7 @@
     "key": "zv53D10",
     "who": "zv",
     "tag": "proud, stubborn",
-    "text": "I've been doing this for ten years. I'm not going to run from a hotel room.",
+    "text": "Ten years I've been doing this, Desmond. It's one room.",
     "where": "D: in the lift",
     "today": false
    },
@@ -1045,7 +1045,7 @@
     "key": "ds53D2",
     "who": "ds",
     "tag": "exasperated",
-    "text": "Nobody said you ran! You got me out. That's enough.",
+    "text": "So? We're out already. Enough, lah.",
     "where": "D: in the lift",
     "today": false
    },
@@ -1084,7 +1084,7 @@
     "key": "zv53D12",
     "who": "zv",
     "tag": "challenging",
-    "text": "That's it? You had so much to say just now.",
+    "text": "Just now you were so fierce. Now you hide?",
     "where": "D: in 508, into the dark",
     "today": false
    },
@@ -1141,7 +1141,7 @@
     "key": "ds53D7",
     "who": "ds",
     "tag": "quietly",
-    "text": "Did you clear it?",
+    "text": "So it's still there?",
     "where": "D: the hall",
     "today": false
    },
@@ -1149,7 +1149,7 @@
     "key": "zv53D14",
     "who": "zv",
     "tag": "defeated",
-    "text": "No.",
+    "text": "Still there.",
     "where": "D: the hall",
     "today": false
    },
@@ -1178,7 +1178,7 @@
     "key": "ds53D8",
     "who": "ds",
     "tag": "gently",
-    "text": "You don't have to act in front of me, you know.",
+    "text": "Don't act lah, brother.",
     "where": "D: the next morning",
     "today": false
    },

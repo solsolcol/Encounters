@@ -5,7 +5,7 @@ its two files from <folder>/audio/<key>.mp3 and <folder>/audio-opus/<key>.ogg in
 <folder>/lines2.json: [{ key, secs, ... }] or { key: { secs, ... } }. It refuses a line without both files or without a length, and a scene it does not know."""
 import json, os, re, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = [a for a in sys.argv[1:] if a != '--dry']; DRY = '--dry' in sys.argv; v, src, want = A[0], A[1], A[2:]; M = os.path.join(R, 'masters', v)
-T = json.load(open(os.path.join(M, 'script', 'talk2.json'), encoding='utf-8')); P = json.load(open(os.path.join(M, 'voices', 'prompts2.json'), encoding='utf-8')); L2 = json.load(open(os.path.join(src, 'lines2.json'), encoding='utf-8')); L2 = {r['key']: r for r in L2} if isinstance(L2, list) else L2
+T = json.load(open(os.path.join(M, 'script', 'talk2.json'), encoding='utf-8')); P = json.load(open(os.path.join(M, 'voices', {'v29.0': 'prompts3.json'}.get(os.path.basename(M), 'prompts2.json')), encoding='utf-8')); L2 = json.load(open(os.path.join(src, 'lines2.json'), encoding='utf-8')); L2 = {r['key']: r for r in L2} if isinstance(L2, list) else L2
 lp = os.path.join(M, 'script', 'lines.json'); D = json.load(open(lp, encoding='utf-8')); S0 = open(lp, encoding='utf-8').read(); how = next((lambda d, i=i, e=e: json.dumps(d, ensure_ascii=False, indent=i) + e) for i in (2, 1, 4, None) for e in ('', '\n') if json.dumps(D, ensure_ascii=False, indent=i) + e == S0); rows = D['lines']; have = {r['key'] for r in rows}; known = {s['scene'] for s in T}; assert want and set(want) <= known, 'scenes: ' + ' '.join(sorted(known))
 new = []
 for s in T:

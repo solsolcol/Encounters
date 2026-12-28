@@ -15,8 +15,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "open",
-  "prompt": "[joking] The electrician also. That's why he came three times.",
-  "say": "The electrician also. That's why he came three times.",
+  "prompt": "[joking] The electrician also.",
+  "say": "The electrician also.",
   "where": "opening film: inside the lift car"
  },
  "q5w5": {
@@ -35,8 +35,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "walk",
-  "prompt": "[worried] You don't look so good. You want to wait by the lift?",
-  "say": "You don't look so good. You want to wait by the lift?",
+  "prompt": "[worried] Brother, your face very white. You want to wait at the lift?",
+  "say": "Brother, your face very white. You want to wait at the lift?",
   "where": "play, the walkway: at the gate"
  },
  "q5w6": {
@@ -55,8 +55,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "devotee",
-  "prompt": "[embarrassed] Mind the step, that light is dead. That one also.",
-  "say": "Mind the step, that light is dead. That one also.",
+  "prompt": "[embarrassed] Careful, this light spoilt already. That one also.",
+  "say": "Careful, this light spoilt already. That one also.",
   "where": "film, the devotee: leading them in through the dark"
  },
  "q5d1": {
@@ -75,8 +75,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "devotee",
-  "prompt": "[uneasy] Three times. Then nothing. I lie down again, three times.",
-  "say": "Three times. Then nothing. I lie down again, three times.",
+  "prompt": "[uneasy] Three knocks, then stop. I lie down, it starts again.",
+  "say": "Three knocks, then stop. I lie down, it starts again.",
   "where": "film, the devotee: his living room"
  },
  "q5d2": {
@@ -85,8 +85,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "devotee",
-  "prompt": "[gentle] Anybody in particular?",
-  "say": "Anybody in particular?",
+  "prompt": "[gentle] Like who?",
+  "say": "Like who?",
   "where": "film, the devotee: to Mr Koh"
  },
  "ko5d7": {
@@ -135,8 +135,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "bagtied",
-  "prompt": "[amused] You shouted, you know. The whole block heard you.",
-  "say": "You shouted, you know. The whole block heard you.",
+  "prompt": "[amused] You shouted, bro. The whole block heard you.",
+  "say": "You shouted, bro. The whole block heard you.",
   "where": "film, the bag tied: to Ton"
  },
  "tn5b2": {
@@ -145,8 +145,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "bagtied",
-  "prompt": "[embarrassed] You hold it next time. Then we see who shouts.",
-  "say": "You hold it next time. Then we see who shouts.",
+  "prompt": "[embarrassed] Next time you hold. See you shout or not.",
+  "say": "Next time you hold. See you shout or not.",
   "where": "film, the bag tied: to Jun"
  },
  "ko5b2": {
@@ -165,8 +165,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "bagtied",
-  "prompt": "[kind] Call anyway, Mr Koh.",
-  "say": "Call anyway, Mr Koh.",
+  "prompt": "[kind] Just keep calling, Mr Koh.",
+  "say": "Just keep calling, Mr Koh.",
   "where": "film, the bag tied: to Mr Koh"
  },
  "q5t2": {
@@ -175,8 +175,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "table",
-  "prompt": "[curious] How long did it take you to find all of these?",
-  "say": "How long did it take you to find all of these?",
+  "prompt": "[curious] How many years already?",
+  "say": "How many years already?",
   "where": "film in, the collector: to him"
  },
  "co5t8": {
@@ -215,8 +215,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[pleading] This one my wife gave me. This one also?",
-  "say": "This one my wife gave me. This one also?",
+  "prompt": "[pleading] This one was very expensive. This one also?",
+  "say": "This one was very expensive. This one also?",
   "where": "ending A: one held back in his hand"
  },
  "q5A3": {
@@ -265,8 +265,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endC",
-  "prompt": "[confident] This one. This one. And that one at the back. The rest don't smell of anything.",
-  "say": "This one. This one. And that one at the back. The rest don't smell of anything.",
+  "prompt": "[confident] This one. This one. And that one at the back. The rest, no smell.",
+  "say": "This one. This one. And that one at the back. The rest, no smell.",
   "where": "ending C: his finger along the rows"
  },
  "co5C3": {
@@ -285,8 +285,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endC",
-  "prompt": "[ashamed] ...No, Grandmaster.",
-  "say": "...No, Grandmaster.",
+  "prompt": "[ashamed] ...Sorry, Grandmaster.",
+  "say": "...Sorry, Grandmaster.",
   "where": "ending C: he takes his hand off the table"
  },
  "q5D2": {
@@ -295,8 +295,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[firm] Let these go. From now on only keep pieces that were blessed in a temple.",
-  "say": "Let these go. From now on only keep pieces that were blessed in a temple.",
+  "prompt": "[firm] Let these go. Next time, only keep the blessed ones.",
+  "say": "Let these go. Next time, only keep the blessed ones.",
   "where": "ending D: to the collector"
  },
  "co5D2": {
@@ -315,8 +315,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "close",
-  "prompt": "[hesitant] Next time, before I buy anything. Can I come and ask you first?",
-  "say": "Next time, before I buy anything. Can I come and ask you first?",
+  "prompt": "[relieved] My wife will be happy.",
+  "say": "My wife will be happy.",
   "where": "every ending, after the rite: at the door"
  },
  "q5z2": {
@@ -325,8 +325,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "close",
-  "prompt": "[warm] Come. Bring your wife.",
-  "say": "Come. Bring your wife.",
+  "prompt": "[warm] Don't forget the doctor.",
+  "say": "Don't forget the doctor.",
   "where": "every ending, after the rite: to the collector"
  }
 }

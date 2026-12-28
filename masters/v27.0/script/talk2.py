@@ -14,11 +14,11 @@ S = [
  ('history', "HER STORY (play; each at the thing that is looked at, as today)", [
   ('=', 'rv4h1'),
   ('+', 'q4h4', 'gentle', "Did she fall?", 'play, history: to Ravi'),
-  ('+', 'rv4h3', 'puzzled', "No. That's the thing. One morning she just said her legs were heavy.", 'play, history: Ravi'),
+  ('+', 'rv4h3', 'puzzled', "No. One morning she just said, my legs so heavy.", 'play, history: Ravi'),
   ('=', 'rv4h2'), ('=', 'q4h1'), ('=', 'ml4h1'),
   ('+', 'rv4h4', 'bitter', "And every one of them said can. Confirm can.", 'play, history: Ravi, from across the room'),
   ('=', 'ml4h2'),
-  ('+', 'ml4h4', 'proud', "People still stop me downstairs. How's your mother? When is she coming back?", 'play, history: at the photograph'),
+  ('+', 'ml4h4', 'proud', "People downstairs still ask me. How's your mother? When is she coming back?", 'play, history: at the photograph'),
   ('=', 'ml4h3'), ('=', 'q4h2'), ('=', 'am4h1'),
   ('+', 'q4h5', 'gentle', "Not yet, Amma. What does it feel like?", 'play, history: down beside her chair'),
   ('+', 'am4h2', 'weary', "Like carrying a big child on my back. All day.", 'play, history: Amma'),

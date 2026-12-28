@@ -5,8 +5,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "in",
-  "prompt": "[warm] So, Ryan. First time out with us. How was the food?",
-  "say": "So, Ryan. First time out with us. How was the food?",
+  "prompt": "[warm] Ryan. First time with us. The food okay?",
+  "say": "Ryan. First time with us. The food okay?",
   "where": "the walk in, between the first two lamps: to Ryan, who walks behind him"
  },
  "ry54i2": {
@@ -18,8 +18,8 @@
    "similarity": 0.9
   },
   "at": "in",
-  "prompt": "[shy] Good. Auntie said the queue is worth it.",
-  "say": "Good. Auntie said the queue is worth it.",
+  "prompt": "[shy] Very good. Auntie ordered so much, I cannot walk already.",
+  "say": "Very good. Auntie ordered so much, I cannot walk already.",
   "where": "the walk in: to Master Zavier"
  },
  "zv54i12": {
@@ -28,8 +28,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "in",
-  "prompt": "[amused] She says that about every queue.",
-  "say": "She says that about every queue.",
+  "prompt": "[amused] Every time she orders like that.",
+  "say": "Every time she orders like that.",
   "where": "the walk in: to Ryan"
  },
  "ly54i2": {
@@ -41,8 +41,8 @@
    "similarity": 0.9
   },
   "at": "in",
-  "prompt": "[teasing] I heard that, Brother.",
-  "say": "I heard that, Brother.",
+  "prompt": "[teasing] Eh, Brother, I can hear ah.",
+  "say": "Eh, Brother, I can hear ah.",
   "where": "the walk in: from behind them"
  },
  "js54i2": {
@@ -67,8 +67,8 @@
    "similarity": 0.9
   },
   "at": "in",
-  "prompt": "[laughing] Aiyoh, don't make me laugh. I need the toilet already.",
-  "say": "Aiyoh, don't make me laugh. I need the toilet already.",
+  "prompt": "[laughing] Aiyoh, don't make me laugh. I want to go toilet already.",
+  "say": "Aiyoh, don't make me laugh. I want to go toilet already.",
   "where": "the walk in: from the group"
  },
  "js54f4": {
@@ -106,8 +106,8 @@
    "similarity": 0.9
   },
   "at": "fence",
-  "prompt": "[uneasy] Eh, which window is that? The one with the curtain.",
-  "say": "Eh, which window is that? The one with the curtain.",
+  "prompt": "[uneasy] Eh, that window still got curtain.",
+  "say": "Eh, that window still got curtain.",
   "where": "the fence: her torch still on the board, her eyes up"
  },
  "ds54f2": {
@@ -132,8 +132,8 @@
    "similarity": 0.9
   },
   "at": "fence",
-  "prompt": "[puzzled] ...I thought I saw a curtain.",
-  "say": "...I thought I saw a curtain.",
+  "prompt": "[puzzled] ...Just now got leh.",
+  "say": "...Just now got leh.",
   "where": "the fence"
  },
  "js54f5": {
@@ -165,8 +165,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "fence",
-  "prompt": "[concerned] Ryan. You all right?",
-  "say": "Ryan. You all right?",
+  "prompt": "[concerned] Ryan. You okay?",
+  "say": "Ryan. You okay?",
   "where": "the fence: Ryan stands a little apart, his head lifted"
  },
  "ry54f1": {
@@ -178,8 +178,8 @@
    "similarity": 0.9
   },
   "at": "fence",
-  "prompt": "[puzzled] Yeah. Can anybody else smell flowers?",
-  "say": "Yeah. Can anybody else smell flowers?",
+  "prompt": "[puzzled] Ya. Eh, you all smell flowers or not?",
+  "say": "Ya. Eh, you all smell flowers or not?",
   "where": "the fence: nobody moves"
  },
  "ly54f2": {
@@ -256,8 +256,8 @@
    "similarity": 0.9
   },
   "at": "turn",
-  "prompt": "[calling] Ryan? Walk faster, boy.",
-  "say": "Ryan? Walk faster, boy.",
+  "prompt": "[calling] Ryan ah, walk faster.",
+  "say": "Ryan ah, walk faster.",
   "where": "the turn: she has not looked round yet"
  },
  "js54t1": {
@@ -328,8 +328,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[firm] Turn round, Jason. Walk.",
-  "say": "Turn round, Jason. Walk.",
+  "prompt": "[firm] Look in front, Jason. Walk.",
+  "say": "Look in front, Jason. Walk.",
   "where": "A: to Jason"
  },
  "ly54A4": {
@@ -341,8 +341,8 @@
    "similarity": 0.9
   },
   "at": "endA",
-  "prompt": "[worried] Your hand is like ice.",
-  "say": "Your hand is like ice.",
+  "prompt": "[worried] Wah, your hand so cold.",
+  "say": "Wah, your hand so cold.",
   "where": "A: she has taken it"
  },
  "js54A3": {
@@ -377,8 +377,8 @@
    "similarity": 0.9
   },
   "at": "endA",
-  "prompt": "[sheepish] ...I wasn't going to.",
-  "say": "...I wasn't going to.",
+  "prompt": "[sheepish] ...I never say I want to go.",
+  "say": "...I never say I want to go.",
   "where": "A: to Master Zavier"
  },
  "rs54A1": {
@@ -390,8 +390,8 @@
    "similarity": 0.9
   },
   "at": "endA",
-  "prompt": "[dry] He was going to.",
-  "say": "He was going to.",
+  "prompt": "[dry] He want to lah. See his face.",
+  "say": "He want to lah. See his face.",
   "where": "A: Auntie Rose, not looking up from her bag"
  },
  "ly54A5": {
@@ -403,8 +403,8 @@
    "similarity": 0.9
   },
   "at": "endA",
-  "prompt": "[guilty] I was the one who asked him to come. He wanted to stay home.",
-  "say": "I was the one who asked him to come. He wanted to stay home.",
+  "prompt": "[guilty] Last night I was the one ask him to come. He want to stay home.",
+  "say": "Last night I was the one ask him to come. He want to stay home.",
   "where": "A: at his door, low, so that Ryan does not hear"
  },
  "zv54A18": {
@@ -436,8 +436,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[calm] Then you see it. You don't stare, you don't say it out loud. You find somebody's shoes and you keep walking.",
-  "say": "Then you see it. You don't stare, you don't say it out loud. You find somebody's shoes and you keep walking.",
+  "prompt": "[calm] Same thing. Don't stare, don't say. Look at somebody's shoes and walk.",
+  "say": "Same thing. Don't stare, don't say. Look at somebody's shoes and walk.",
   "where": "A: the balcony"
  },
  "ry54A10": {
@@ -449,8 +449,8 @@
    "similarity": 0.9
   },
   "at": "endA",
-  "prompt": "[amused] Your shoes very dirty, you know, Brother.",
-  "say": "Your shoes very dirty, you know, Brother.",
+  "prompt": "[amused] Your shoes very dirty, Brother.",
+  "say": "Your shoes very dirty, Brother.",
   "where": "A: the balcony: his first smile"
  },
  "zv54A20": {
@@ -469,8 +469,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[gentle] It's okay. I'm here. Can you hear me?",
-  "say": "It's okay. I'm here. Can you hear me?",
+  "prompt": "[gentle] Ya, it's me. You okay?",
+  "say": "Ya, it's me. You okay?",
   "where": "B: to Ryan"
  },
  "ry54B2": {
@@ -482,8 +482,8 @@
    "similarity": 0.9
   },
   "at": "endB",
-  "prompt": "[confused] Why is everybody looking at me?",
-  "say": "Why is everybody looking at me?",
+  "prompt": "[confused] What happened?",
+  "say": "What happened?",
   "where": "B: Ryan"
  },
  "bn54B2": {
@@ -495,8 +495,8 @@
    "similarity": 0.9
   },
   "at": "endB",
-  "prompt": "[shaken] I looked, you know. You said don't look, and I looked.",
-  "say": "I looked, you know. You said don't look, and I looked.",
+  "prompt": "[shaken] I looked. You said don't look, and I looked.",
+  "say": "I looked. You said don't look, and I looked.",
   "where": "B: the village's lights"
  },
  "zv54B12": {
@@ -505,8 +505,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[kind] Everybody would have looked, Uncle. Go home. Leave your light on.",
-  "say": "Everybody would have looked, Uncle. Go home. Leave your light on.",
+  "prompt": "[kind] Everybody also looked, Uncle. Go home, bathe first, then sleep.",
+  "say": "Everybody also looked, Uncle. Go home, bathe first, then sleep.",
   "where": "B: to Uncle Benny"
  },
  "rs54B4": {
@@ -518,8 +518,8 @@
    "similarity": 0.9
   },
   "at": "endB",
-  "prompt": "[embarrassed] I only looked for one second, Brother.",
-  "say": "I only looked for one second, Brother.",
+  "prompt": "[embarrassed] I only look one second, Brother.",
+  "say": "I only look one second, Brother.",
   "where": "B: at his door"
  },
  "zv54B13": {
@@ -528,8 +528,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[kind] I know, Auntie. Come, sit down.",
-  "say": "I know, Auntie. Come, sit down.",
+  "prompt": "[kind] One second is enough, Auntie. Come, sit down.",
+  "say": "One second is enough, Auntie. Come, sit down.",
   "where": "B: at his door"
  },
  "ly54B3": {
@@ -541,8 +541,8 @@
    "similarity": 0.9
   },
   "at": "endB",
-  "prompt": "[kind] You were trying to help him.",
-  "say": "You were trying to help him.",
+  "prompt": "[kind] You want to help him what.",
+  "say": "You want to help him what.",
   "where": "B: the balcony"
  },
  "zv54B14": {
@@ -551,8 +551,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[regretful] I was. And I forgot there were eight more of you standing there.",
-  "say": "I was. And I forgot there were eight more of you standing there.",
+  "prompt": "[regretful] Ya. But wrong place, Auntie.",
+  "say": "Ya. But wrong place, Auntie.",
   "where": "B: the balcony"
  },
  "ry54B3": {
@@ -564,8 +564,8 @@
    "similarity": 0.9
   },
   "at": "endB",
-  "prompt": "[sheepish] I don't remember any of it, Brother. I looked up, and then you were holding my shoulder.",
-  "say": "I don't remember any of it, Brother. I looked up, and then you were holding my shoulder.",
+  "prompt": "[sheepish] I don't remember anything, Brother. I looked up, then you were holding my shoulder.",
+  "say": "I don't remember anything, Brother. I looked up, then you were holding my shoulder.",
   "where": "B: the balcony, a cup in his hands"
  },
  "zv54B15": {
@@ -587,8 +587,8 @@
    "similarity": 0.9
   },
   "at": "endC",
-  "prompt": "[frightened] I want to go home. Can we go home?",
-  "say": "I want to go home. Can we go home?",
+  "prompt": "[frightened] Brother, I want to go home. Can go already?",
+  "say": "Brother, I want to go home. Can go already?",
   "where": "C: under the tree, from behind them"
  },
  "js54C3": {
@@ -600,8 +600,8 @@
    "similarity": 0.9
   },
   "at": "endC",
-  "prompt": "[nervous] Okay, okay, don't say already. I still have to walk home alone.",
-  "say": "Okay, okay, don't say already. I still have to walk home alone.",
+  "prompt": "[nervous] Okay, okay, don't say already. I still have to go home alone.",
+  "say": "Okay, okay, don't say already. I still have to go home alone.",
   "where": "C: the village's lights"
  },
  "bn54C1": {
@@ -613,8 +613,8 @@
    "similarity": 0.9
   },
   "at": "endC",
-  "prompt": "[tired] Come. I walk with you.",
-  "say": "Come. I walk with you.",
+  "prompt": "[tired] Come. Share taxi.",
+  "say": "Come. Share taxi.",
   "where": "C: to Jason"
  },
  "ly54C3": {
@@ -626,8 +626,8 @@
    "similarity": 0.9
   },
   "at": "endC",
-  "prompt": "[crying] He opens his eyes, he looks at the ceiling, and he says it again.",
-  "say": "He opens his eyes, he looks at the ceiling, and he says it again.",
+  "prompt": "[crying] Eyes open, look at the ceiling, then say again.",
+  "say": "Eyes open, look at the ceiling, then say again.",
   "where": "C: at his door"
  },
  "zv54C10": {
@@ -636,8 +636,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endC",
-  "prompt": "[gentle] Sit with him, Auntie. Hold his hand. I'll get the water.",
-  "say": "Sit with him, Auntie. Hold his hand. I'll get the water.",
+  "prompt": "[gentle] Sit with him, Auntie. Hold his hand. I'll make the holy water.",
+  "say": "Sit with him, Auntie. Hold his hand. I'll make the holy water.",
   "where": "C: to Auntie Lily"
  },
  "ry54C5": {
@@ -649,8 +649,8 @@
    "similarity": 0.9
   },
   "at": "endC",
-  "prompt": "[shaken] It wasn't looking at me, you know. At first. It turned round when I was telling you.",
-  "say": "It wasn't looking at me, you know. At first. It turned round when I was telling you.",
+  "prompt": "[shaken] At first it wasn't looking at me, Brother. It turned round when I was telling you.",
+  "say": "At first it wasn't looking at me, Brother. It turned round when I was telling you.",
   "where": "C: the balcony, after a silence"
  },
  "zv54C11": {
@@ -685,8 +685,8 @@
    "similarity": 0.9
   },
   "at": "endD",
-  "prompt": "[frightened] It's got feet.",
-  "say": "It's got feet.",
+  "prompt": "[frightened] Got feet, bro.",
+  "say": "Got feet, bro.",
   "where": "D: Ryan"
  },
  "bn54D2": {
@@ -744,8 +744,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[tired] Leave it. I'll go and get it tomorrow, when it's bright.",
-  "say": "Leave it. I'll go and get it tomorrow, when it's bright.",
+  "prompt": "[tired] Leave it. Tomorrow I'll go and get it for you.",
+  "say": "Leave it. Tomorrow I'll go and get it for you.",
   "where": "D: to Auntie Rose"
  },
  "bn54D3": {
@@ -757,8 +757,8 @@
    "similarity": 0.9
   },
   "at": "endD",
-  "prompt": "[rueful] Doctor said rest two weeks. No walking.",
-  "say": "Doctor said rest two weeks. No walking.",
+  "prompt": "[rueful] My knee. Doctor say rest two weeks.",
+  "say": "My knee. Doctor say rest two weeks.",
   "where": "D: at his door, a stick in his hand or his knee held"
  },
  "zv54D12": {
@@ -767,8 +767,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[regretful] I'm sorry, Uncle. That's because of me.",
-  "say": "I'm sorry, Uncle. That's because of me.",
+  "prompt": "[regretful] Sorry, Uncle. My fault.",
+  "say": "Sorry, Uncle. My fault.",
   "where": "D: to Uncle Benny"
  },
  "ry54D5": {
@@ -790,8 +790,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[serious] No. But I told everybody it was nothing. I should have just said, I don't know.",
-  "say": "No. But I told everybody it was nothing. I should have just said, I don't know.",
+  "prompt": "[serious] No. I never saw anything.",
+  "say": "No. I never saw anything.",
   "where": "D: the balcony"
  }
 }

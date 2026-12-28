@@ -5,8 +5,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "open",
-  "prompt": "[amused] You called me out at this hour to stack chairs?",
-  "say": "You called me out at this hour to stack chairs?",
+  "prompt": "[amused] So late, you call me here to stack chairs?",
+  "say": "So late, you call me here to stack chairs?",
   "where": "the street: at the door, going in"
  },
  "dr52o9": {
@@ -25,8 +25,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "close",
-  "prompt": "[curious] And now look. What did you do?",
-  "say": "And now look. What did you do?",
+  "prompt": "[curious] Then how come it's okay now?",
+  "say": "Then how come it's okay now?",
   "where": "closing up: as the chairs go up"
  },
  "dr52o10": {
@@ -35,8 +35,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "close",
-  "prompt": "[evasive] Luck, I guess.",
-  "say": "Luck, I guess.",
+  "prompt": "[evasive] Lucky lor.",
+  "say": "Lucky lor.",
   "where": "closing up: he wipes a counter that is clean already"
  },
  "zv52o11": {
@@ -45,8 +45,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "close",
-  "prompt": "[calm] I've got time.",
-  "say": "I've got time.",
+  "prompt": "[calm] I'm not rushing.",
+  "say": "I'm not rushing.",
   "where": "closing up: the amulet by the till"
  },
  "dr52o11": {
@@ -65,8 +65,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "turn",
-  "prompt": "[calm] Okay. The chairs are done. What is it?",
-  "say": "Okay. The chairs are done. What is it?",
+  "prompt": "[calm] Okay, done. So what happened?",
+  "say": "Okay, done. So what happened?",
   "where": "the turn: at the table"
  },
  "dr52o12": {
@@ -105,8 +105,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "call",
-  "prompt": "[gentle] It's okay. It's gone. Don't get up yet.",
-  "say": "It's okay. It's gone. Don't get up yet.",
+  "prompt": "[gentle] You're okay now. Don't get up yet.",
+  "say": "You're okay now. Don't get up yet.",
   "where": "the call: to Darren, on the floor"
  },
  "dr52s5": {
@@ -155,8 +155,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "sit",
-  "prompt": "[gentle] Three years, Darren.",
-  "say": "Three years, Darren.",
+  "prompt": "[gentle] Three years already?",
+  "say": "Three years already?",
   "where": "sit with him: after the confession"
  },
  "dr52s7": {
@@ -165,8 +165,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "sit",
-  "prompt": "[ashamed] I know. Every month I told myself, next month. Then the shop got busy.",
-  "say": "I know. Every month I told myself, next month. Then the shop got busy.",
+  "prompt": "[ashamed] Ya. Every month I tell myself, next month. Then the shop got busy.",
+  "say": "Ya. Every month I tell myself, next month. Then the shop got busy.",
   "where": "sit with him: he cannot look up"
  },
  "dr52s8": {
@@ -185,8 +185,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[calm] We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
-  "say": "We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
+  "prompt": "[calm] Put it up there first. I'll ask Pho.",
+  "say": "Put it up there first. I'll ask Pho.",
   "where": "A: as he wraps it"
  },
  "dr52ea3": {
@@ -205,8 +205,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[calm] For tonight, that's all.",
-  "say": "For tonight, that's all.",
+  "prompt": "[calm] Tonight, ya.",
+  "say": "Tonight, ya.",
   "where": "A: the top shelf"
  },
  "dr52ea4": {
@@ -225,8 +225,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[reassuring] He told it he's coming. It will wait, and so will we.",
-  "say": "He told it he's coming. It will wait, and so will we.",
+  "prompt": "[reassuring] Pho already told it. It will wait.",
+  "say": "Pho already told it. It will wait.",
   "where": "A: to Darren"
  },
  "zv52ea6": {
@@ -235,8 +235,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endA",
-  "prompt": "[gentle] At least now you've said it.",
-  "say": "At least now you've said it.",
+  "prompt": "[gentle] Never mind. Now we settle it.",
+  "say": "Never mind. Now we settle it.",
   "where": "A: to Darren"
  },
  "dr52ea5": {
@@ -265,8 +265,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[nervous] What do I even tell him? It's been three years.",
-  "say": "What do I even tell him? It's been three years.",
+  "prompt": "[nervous] Then I say what? Three years already.",
+  "say": "Then I say what? Three years already.",
   "where": "B: his phone in his hand"
  },
  "zv52eb3": {
@@ -275,8 +275,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[calm] Start with sorry.",
-  "say": "Start with sorry.",
+  "prompt": "[calm] Just say sorry first.",
+  "say": "Just say sorry first.",
   "where": "B: to Darren"
  },
  "dr52eb3": {
@@ -285,8 +285,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[relieved] He wasn't angry at all.",
-  "say": "He wasn't angry at all.",
+  "prompt": "[relieved] Eh, he's not angry at all.",
+  "say": "Eh, he's not angry at all.",
   "where": "B: the call ended"
  },
  "zv52eb4": {
@@ -295,8 +295,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[warm] He sounded happy to hear from you.",
-  "say": "He sounded happy to hear from you.",
+  "prompt": "[warm] Ya. He sounds okay.",
+  "say": "Ya. He sounds okay.",
   "where": "B: to Darren"
  },
  "zv52eb5": {
@@ -305,8 +305,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[embarrassed] Darren. Pho wants to settle it first. Before you go.",
-  "say": "Darren. Pho wants to settle it first. Before you go.",
+  "prompt": "[embarrassed] Darren. Saturday cannot.",
+  "say": "Darren. Saturday cannot.",
   "where": "B: the phone still in his hand"
  },
  "dr52eb4": {
@@ -325,8 +325,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endB",
-  "prompt": "[ashamed] I know. I should have asked Pho before you called.",
-  "say": "I know. I should have asked Pho before you called.",
+  "prompt": "[ashamed] Ya. Sorry, my fault.",
+  "say": "Ya. Sorry, my fault.",
   "where": "B: to Darren"
  },
  "zv52ec6": {
@@ -355,8 +355,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endC",
-  "prompt": "[weak] The moment the lid closed, bro. The very moment.",
-  "say": "The moment the lid closed, bro. The very moment.",
+  "prompt": "[weak] The lid close only, bro. Straight away.",
+  "say": "The lid close only, bro. Straight away.",
   "where": "C: on the bench"
  },
  "zv52ec7": {
@@ -365,8 +365,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endC",
-  "prompt": "[ashamed] I know. I saw. I'm sorry.",
-  "say": "I know. I saw. I'm sorry.",
+  "prompt": "[ashamed] I saw. I'm sorry.",
+  "say": "I saw. I'm sorry.",
   "where": "C: beside him"
  },
  "zv52ed3": {
@@ -375,8 +375,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[proud] I think so. Close up. Go home and sleep.",
-  "say": "I think so. Close up. Go home and sleep.",
+  "prompt": "[proud] I think so. Go home and sleep.",
+  "say": "I think so. Go home and sleep.",
   "where": "D: the café still again"
  },
  "dr52ed3": {
@@ -385,8 +385,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[unsure] You sure? Pho said don't fight it.",
-  "say": "You sure? Pho said don't fight it.",
+  "prompt": "[unsure] You sure? Don't need to ask Pho?",
+  "say": "You sure? Don't need to ask Pho?",
   "where": "D: Darren"
  },
  "zv52ed4": {
@@ -395,8 +395,8 @@
   "model": "eleven_v3",
   "settings": {},
   "at": "endD",
-  "prompt": "[confident] I'm sure.",
-  "say": "I'm sure.",
+  "prompt": "[confident] No need. I'm sure.",
+  "say": "No need. I'm sure.",
   "where": "D: to Darren, his bag on his shoulder already"
  },
  "dr52ed4": {

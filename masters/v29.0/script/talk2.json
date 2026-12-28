@@ -46,7 +46,7 @@
     "key": "mk51o3",
     "who": "mk",
     "tag": "worried",
-    "text": "A month, maybe. She comes to work, she looks at her phone, she goes home. She doesn't tell me things anymore.",
+    "text": "About a month. The whole day she's on her phone. She used to tell me everything.",
     "where": "the opening, the stairs: over his shoulder",
     "today": false
    },
@@ -62,7 +62,7 @@
     "key": "mk51o4",
     "who": "mk",
     "tag": "uneasy",
-    "text": "I told her you're friends of mine.",
+    "text": "I told her. She didn't say no.",
     "where": "the opening, the stairs: he stops before the last step",
     "today": false
    },
@@ -84,7 +84,7 @@
     "key": "gr51o2",
     "who": "gr",
     "tag": "embarrassed",
-    "text": "I wanted to clean up. I don't know where the time went.",
+    "text": "I wanted to clean up. Then suddenly it's so late already.",
     "where": "the opening, the landing: she steps back to let them in",
     "today": false
    },
@@ -119,7 +119,7 @@
     "key": "gr51r4",
     "who": "gr",
     "tag": "defensive",
-    "text": "It's only him. He's just checking on me.",
+    "text": "It's only my ex. He's just checking on me.",
     "where": "play, the room: after he has looked at her phone",
     "today": false
    },
@@ -214,7 +214,7 @@
     "key": "mk51r4",
     "who": "mk",
     "tag": "sad",
-    "text": "You made me promise. You said, don't let me go back to him.",
+    "text": "You made me promise. You told me, don't let you go back to him.",
     "where": "play, the room: to Grace",
     "today": false
    },
@@ -252,7 +252,7 @@
     "key": "zv51r7",
     "who": "zv",
     "tag": "gentle",
-    "text": "Let him wait five minutes.",
+    "text": "Five minutes only, Grace.",
     "where": "play, the room: to Grace, the first time she stands",
     "today": false
    },
@@ -302,7 +302,7 @@
     "key": "mk51k1",
     "who": "mk",
     "tag": "gentle",
-    "text": "I'm right here, okay? I'm not going anywhere.",
+    "text": "Don't think about him. I'm here.",
     "where": "film, the keepsake: from where he stands, across the room",
     "today": false
    },
@@ -336,16 +336,16 @@
    {
     "key": "gr51c3",
     "who": "gr",
-    "tag": "embarrassed",
-    "text": "Did I say anything stupid?",
+    "tag": "tired",
+    "text": "Marcus. I'm so hungry.",
     "where": "film, the cord: to Marcus, wiping her face",
     "today": false
    },
    {
     "key": "mk51c2",
     "who": "mk",
-    "tag": "amused",
-    "text": "You said you were fine. About ten times.",
+    "tag": "relieved",
+    "text": "Okay. Okay, I'll go and buy. What do you want?",
     "where": "film, the cord: to Grace",
     "today": false
    },
@@ -368,7 +368,7 @@
     "key": "zv51c3",
     "who": "zv",
     "tag": "kind",
-    "text": "Then let it ring. Call Marcus.",
+    "text": "Don't pick up. Call Marcus.",
     "where": "film, the cord: to Grace",
     "today": false
    },
@@ -438,7 +438,7 @@
     "key": "zv51x2",
     "who": "zv",
     "tag": "scared",
-    "text": "To find out who? Me?",
+    "text": "That's me.",
     "where": "film, the barrier: to the phone",
     "today": false
    },
@@ -523,7 +523,7 @@
     "key": "zv51A2",
     "who": "zv",
     "tag": "pained",
-    "text": "I'm listening, Master.",
+    "text": "Yes, Master.",
     "where": "ending A: on the phone",
     "today": false
    },
@@ -553,22 +553,6 @@
     "text": "I told myself I could carry it till morning.",
     "today": true,
     "secs": 2.81
-   },
-   {
-    "key": "zv51B5",
-    "who": "zv",
-    "tag": "pained",
-    "text": "Ten more minutes. If it doesn't stop, then I'll call.",
-    "where": "ending B: on the sofa, to himself; the clock behind him",
-    "today": false
-   },
-   {
-    "key": "zv51B6",
-    "who": "zv",
-    "tag": "exhausted",
-    "text": "...Okay. Okay. I'm calling.",
-    "where": "ending B: he feels for the phone",
-    "today": false
    },
    {
     "key": "ph51B1",
@@ -611,6 +595,14 @@
     "text": "A student who won't wake his teacher is protecting the wrong person.",
     "today": true,
     "secs": 4.89
+   },
+   {
+    "key": "zv51B7",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "Okay, Master. Next time I'll wake you.",
+    "where": "ending B: on the sofa, the phone at his ear",
+    "today": false
    }
   ]
  },
@@ -629,7 +621,7 @@
     "key": "zv51C4",
     "who": "zv",
     "tag": "irritated",
-    "text": "Too little sleep, too much coffee. Take two and lie down.",
+    "text": "Not enough sleep, that's all. Two pills and lie down.",
     "where": "ending C: at the sink, to himself",
     "today": false
    },
@@ -682,14 +674,6 @@
     "secs": 1.29
    },
    {
-    "key": "zv51D3",
-    "who": "zv",
-    "tag": "angry",
-    "text": "You want to know who helped her? Come and look at me, then.",
-    "where": "ending D: to the dark window",
-    "today": false
-   },
-   {
     "key": "ph51D1",
     "who": "ph",
     "text": "I'm here.",
@@ -716,6 +700,14 @@
     "text": "You went to a stranger's door and knocked. It answered.",
     "today": true,
     "secs": 4.39
+   },
+   {
+    "key": "zv51D4",
+    "who": "zv",
+    "tag": "shaken",
+    "text": "I only wanted to know who.",
+    "where": "ending D: down on the floor, his back to the window",
+    "today": false
    },
    {
     "key": "ph51D4",
@@ -762,7 +754,7 @@
     "key": "mk51w1",
     "who": "mk",
     "tag": "relieved",
-    "text": "Morning. Just to tell you, she slept. The whole night. She's eating toast in front of me now. She says thank you, to both of you.",
+    "text": "Morning. Grace slept the whole night. Now she's eating. She says thank you.",
     "where": "the dawn: a voice note from Marcus, out of the phone on the table",
     "today": false
    },

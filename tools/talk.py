@@ -2,7 +2,7 @@
 """tools/talk.py · AN OLDER CHAPTER'S TALK, WRITTEN AGAIN WHOLE (Chad's R300 and R301, 28 Dec 2026; the law: docs/V35.0-WHAT-MAKES-A-FILM.md). A chapter's own list is masters/<v>/script/talk2.py (`S`): scenes, each a list of
 ('=', key): a line of today, word for word, in its order · ('+', key, feeling, words, where): a new one · ('~', words): the picture moves on to another place.
   python3 -I tools/talk.py v32.0            the whole talk as a script, to be read aloud
-  python3 -I tools/talk.py v32.0 --write    script/talk2.json (its order, for whoever shoots it) and voices/prompts2.json (for whoever voices it)
+  python3 -I tools/talk.py v32.0 --write    script/talk2.json (its order, for whoever shoots it) and voices/prompts2.json (for whoever voices it; the love spell's is prompts3.json: its prompts2.json, picks2.json and sessions2.json are its dramatic pass of 1 Dec 2026, which its own recipe reads)
 It refuses a line of today that is missing or out of its order, a key used twice, a new line that wears an old line's key, and a feeling that is more than one."""
 import importlib.util, json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,5 +33,5 @@ def main(v, write):
         was = [r['key'] for r in D['lines'] if r['key'] in today]; print('   ... about %d s of talk' % secs + ('' if was == today else ' · not in the order the list keeps them (read it against the film): ' + ' '.join(today))); tot += secs
     left = [k for k in L if k not in seen]; print('\n%d new lines, %d words. Of today and not named above (they stay as they are): %d%s' % (new, words, len(left), ': ' + ' '.join(left) if len(left) < 40 else ''))
     if write:
-        json.dump(out, open(os.path.join(R, 'masters', v, 'script', 'talk2.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False); json.dump(P, open(os.path.join(R, 'masters', v, 'voices', 'prompts2.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        json.dump(out, open(os.path.join(R, 'masters', v, 'script', 'talk2.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False); json.dump(P, open(os.path.join(R, 'masters', v, 'voices', {'v29.0': 'prompts3.json'}.get(v, 'prompts2.json')), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 if __name__ == '__main__': main(sys.argv[1], '--write' in sys.argv)

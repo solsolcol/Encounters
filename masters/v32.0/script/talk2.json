@@ -42,7 +42,7 @@
     "key": "zv54i11",
     "who": "zv",
     "tag": "warm",
-    "text": "So, Ryan. First time out with us. How was the food?",
+    "text": "Ryan. First time with us. The food okay?",
     "where": "the walk in, between the first two lamps: to Ryan, who walks behind him",
     "today": false
    },
@@ -50,7 +50,7 @@
     "key": "ry54i2",
     "who": "ry",
     "tag": "shy",
-    "text": "Good. Auntie said the queue is worth it.",
+    "text": "Very good. Auntie ordered so much, I cannot walk already.",
     "where": "the walk in: to Master Zavier",
     "today": false
    },
@@ -58,7 +58,7 @@
     "key": "zv54i12",
     "who": "zv",
     "tag": "amused",
-    "text": "She says that about every queue.",
+    "text": "Every time she orders like that.",
     "where": "the walk in: to Ryan",
     "today": false
    },
@@ -66,7 +66,7 @@
     "key": "ly54i2",
     "who": "ly",
     "tag": "teasing",
-    "text": "I heard that, Brother.",
+    "text": "Eh, Brother, I can hear ah.",
     "where": "the walk in: from behind them",
     "today": false
    },
@@ -138,7 +138,7 @@
     "key": "rs54i3",
     "who": "rs",
     "tag": "laughing",
-    "text": "Aiyoh, don't make me laugh. I need the toilet already.",
+    "text": "Aiyoh, don't make me laugh. I want to go toilet already.",
     "where": "the walk in: from the group",
     "today": false
    },
@@ -238,7 +238,7 @@
     "key": "ml54f2",
     "who": "ml",
     "tag": "uneasy",
-    "text": "Eh, which window is that? The one with the curtain.",
+    "text": "Eh, that window still got curtain.",
     "where": "the fence: her torch still on the board, her eyes up",
     "today": false
    },
@@ -254,7 +254,7 @@
     "key": "ml54f3",
     "who": "ml",
     "tag": "puzzled",
-    "text": "...I thought I saw a curtain.",
+    "text": "...Just now got leh.",
     "where": "the fence",
     "today": false
    },
@@ -313,7 +313,7 @@
     "key": "zv54f9",
     "who": "zv",
     "tag": "concerned",
-    "text": "Ryan. You all right?",
+    "text": "Ryan. You okay?",
     "where": "the fence: Ryan stands a little apart, his head lifted",
     "today": false
    },
@@ -321,7 +321,7 @@
     "key": "ry54f1",
     "who": "ry",
     "tag": "puzzled",
-    "text": "Yeah. Can anybody else smell flowers?",
+    "text": "Ya. Eh, you all smell flowers or not?",
     "where": "the fence: nobody moves",
     "today": false
    },
@@ -417,7 +417,7 @@
     "key": "ly54t1",
     "who": "ly",
     "tag": "calling",
-    "text": "Ryan? Walk faster, boy.",
+    "text": "Ryan ah, walk faster.",
     "where": "the turn: she has not looked round yet",
     "today": false
    },
@@ -527,7 +527,7 @@
     "key": "zv54A16",
     "who": "zv",
     "tag": "firm",
-    "text": "Turn round, Jason. Walk.",
+    "text": "Look in front, Jason. Walk.",
     "where": "A: to Jason",
     "today": false
    },
@@ -559,7 +559,7 @@
     "key": "ly54A4",
     "who": "ly",
     "tag": "worried",
-    "text": "Your hand is like ice.",
+    "text": "Wah, your hand so cold.",
     "where": "A: she has taken it",
     "today": false
    },
@@ -583,7 +583,7 @@
     "key": "js54A4",
     "who": "js",
     "tag": "sheepish",
-    "text": "...I wasn't going to.",
+    "text": "...I never say I want to go.",
     "where": "A: to Master Zavier",
     "today": false
    },
@@ -591,7 +591,7 @@
     "key": "rs54A1",
     "who": "rs",
     "tag": "dry",
-    "text": "He was going to.",
+    "text": "He want to lah. See his face.",
     "where": "A: Auntie Rose, not looking up from her bag",
     "today": false
    },
@@ -644,7 +644,7 @@
     "key": "ly54A5",
     "who": "ly",
     "tag": "guilty",
-    "text": "I was the one who asked him to come. He wanted to stay home.",
+    "text": "Last night I was the one ask him to come. He want to stay home.",
     "where": "A: at his door, low, so that Ryan does not hear",
     "today": false
    },
@@ -720,7 +720,7 @@
     "key": "zv54A19",
     "who": "zv",
     "tag": "calm",
-    "text": "Then you see it. You don't stare, you don't say it out loud. You find somebody's shoes and you keep walking.",
+    "text": "Same thing. Don't stare, don't say. Look at somebody's shoes and walk.",
     "where": "A: the balcony",
     "today": false
    },
@@ -728,7 +728,7 @@
     "key": "ry54A10",
     "who": "ry",
     "tag": "amused",
-    "text": "Your shoes very dirty, you know, Brother.",
+    "text": "Your shoes very dirty, Brother.",
     "where": "A: the balcony: his first smile",
     "today": false
    },
@@ -792,7 +792,7 @@
     "key": "zv54B11",
     "who": "zv",
     "tag": "gentle",
-    "text": "It's okay. I'm here. Can you hear me?",
+    "text": "Ya, it's me. You okay?",
     "where": "B: to Ryan",
     "today": false
    },
@@ -800,7 +800,7 @@
     "key": "ry54B2",
     "who": "ry",
     "tag": "confused",
-    "text": "Why is everybody looking at me?",
+    "text": "What happened?",
     "where": "B: Ryan",
     "today": false
    },
@@ -874,7 +874,7 @@
     "key": "bn54B2",
     "who": "bn",
     "tag": "shaken",
-    "text": "I looked, you know. You said don't look, and I looked.",
+    "text": "I looked. You said don't look, and I looked.",
     "where": "B: the village's lights",
     "today": false
    },
@@ -882,7 +882,7 @@
     "key": "zv54B12",
     "who": "zv",
     "tag": "kind",
-    "text": "Everybody would have looked, Uncle. Go home. Leave your light on.",
+    "text": "Everybody also looked, Uncle. Go home, bathe first, then sleep.",
     "where": "B: to Uncle Benny",
     "today": false
    },
@@ -914,7 +914,7 @@
     "key": "rs54B4",
     "who": "rs",
     "tag": "embarrassed",
-    "text": "I only looked for one second, Brother.",
+    "text": "I only look one second, Brother.",
     "where": "B: at his door",
     "today": false
    },
@@ -922,7 +922,7 @@
     "key": "zv54B13",
     "who": "zv",
     "tag": "kind",
-    "text": "I know, Auntie. Come, sit down.",
+    "text": "One second is enough, Auntie. Come, sit down.",
     "where": "B: at his door",
     "today": false
    },
@@ -947,7 +947,7 @@
     "key": "ly54B3",
     "who": "ly",
     "tag": "kind",
-    "text": "You were trying to help him.",
+    "text": "You want to help him what.",
     "where": "B: the balcony",
     "today": false
    },
@@ -955,7 +955,7 @@
     "key": "zv54B14",
     "who": "zv",
     "tag": "regretful",
-    "text": "I was. And I forgot there were eight more of you standing there.",
+    "text": "Ya. But wrong place, Auntie.",
     "where": "B: the balcony",
     "today": false
    },
@@ -963,7 +963,7 @@
     "key": "ry54B3",
     "who": "ry",
     "tag": "sheepish",
-    "text": "I don't remember any of it, Brother. I looked up, and then you were holding my shoulder.",
+    "text": "I don't remember anything, Brother. I looked up, then you were holding my shoulder.",
     "where": "B: the balcony, a cup in his hands",
     "today": false
    },
@@ -1055,7 +1055,7 @@
     "key": "rs54C2",
     "who": "rs",
     "tag": "frightened",
-    "text": "I want to go home. Can we go home?",
+    "text": "Brother, I want to go home. Can go already?",
     "where": "C: under the tree, from behind them",
     "today": false
    },
@@ -1101,7 +1101,7 @@
     "key": "js54C3",
     "who": "js",
     "tag": "nervous",
-    "text": "Okay, okay, don't say already. I still have to walk home alone.",
+    "text": "Okay, okay, don't say already. I still have to go home alone.",
     "where": "C: the village's lights",
     "today": false
    },
@@ -1109,7 +1109,7 @@
     "key": "bn54C1",
     "who": "bn",
     "tag": "tired",
-    "text": "Come. I walk with you.",
+    "text": "Come. Share taxi.",
     "where": "C: to Jason",
     "today": false
    },
@@ -1141,7 +1141,7 @@
     "key": "ly54C3",
     "who": "ly",
     "tag": "crying",
-    "text": "He opens his eyes, he looks at the ceiling, and he says it again.",
+    "text": "Eyes open, look at the ceiling, then say again.",
     "where": "C: at his door",
     "today": false
    },
@@ -1149,7 +1149,7 @@
     "key": "zv54C10",
     "who": "zv",
     "tag": "gentle",
-    "text": "Sit with him, Auntie. Hold his hand. I'll get the water.",
+    "text": "Sit with him, Auntie. Hold his hand. I'll make the holy water.",
     "where": "C: to Auntie Lily",
     "today": false
    },
@@ -1174,7 +1174,7 @@
     "key": "ry54C5",
     "who": "ry",
     "tag": "shaken",
-    "text": "It wasn't looking at me, you know. At first. It turned round when I was telling you.",
+    "text": "At first it wasn't looking at me, Brother. It turned round when I was telling you.",
     "where": "C: the balcony, after a silence",
     "today": false
    },
@@ -1246,7 +1246,7 @@
     "key": "ry54D4",
     "who": "ry",
     "tag": "frightened",
-    "text": "It's got feet.",
+    "text": "Got feet, bro.",
     "where": "D: Ryan",
     "today": false
    },
@@ -1345,7 +1345,7 @@
     "key": "zv54D11",
     "who": "zv",
     "tag": "tired",
-    "text": "Leave it. I'll go and get it tomorrow, when it's bright.",
+    "text": "Leave it. Tomorrow I'll go and get it for you.",
     "where": "D: to Auntie Rose",
     "today": false
    },
@@ -1370,7 +1370,7 @@
     "key": "bn54D3",
     "who": "bn",
     "tag": "rueful",
-    "text": "Doctor said rest two weeks. No walking.",
+    "text": "My knee. Doctor say rest two weeks.",
     "where": "D: at his door, a stick in his hand or his knee held",
     "today": false
    },
@@ -1378,7 +1378,7 @@
     "key": "zv54D12",
     "who": "zv",
     "tag": "regretful",
-    "text": "I'm sorry, Uncle. That's because of me.",
+    "text": "Sorry, Uncle. My fault.",
     "where": "D: to Uncle Benny",
     "today": false
    },
@@ -1411,7 +1411,7 @@
     "key": "zv54D13",
     "who": "zv",
     "tag": "serious",
-    "text": "No. But I told everybody it was nothing. I should have just said, I don't know.",
+    "text": "No. I never saw anything.",
     "where": "D: the balcony",
     "today": false
    },

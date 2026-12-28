@@ -1,0 +1,262 @@
+{
+ "zv51o4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[calm] How long has she been like this?",
+  "say": "How long has she been like this?",
+  "where": "the opening, the stairs: to Marcus, low"
+ },
+ "mk51o3": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[worried] About a month. The whole day she's on her phone. She used to tell me everything.",
+  "say": "About a month. The whole day she's on her phone. She used to tell me everything.",
+  "where": "the opening, the stairs: over his shoulder"
+ },
+ "zv51o5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[concerned] Does she know why we're here?",
+  "say": "Does she know why we're here?",
+  "where": "the opening, the stairs"
+ },
+ "mk51o4": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[uneasy] I told her. She didn't say no.",
+  "say": "I told her. She didn't say no.",
+  "where": "the opening, the stairs: he stops before the last step"
+ },
+ "gr51o2": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[embarrassed] I wanted to clean up. Then suddenly it's so late already.",
+  "say": "I wanted to clean up. Then suddenly it's so late already.",
+  "where": "the opening, the landing: she steps back to let them in"
+ },
+ "gr51r4": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[defensive] It's only my ex. He's just checking on me.",
+  "say": "It's only my ex. He's just checking on me.",
+  "where": "play, the room: after he has looked at her phone"
+ },
+ "mk51r3": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[worried] Grace, did you eat today?",
+  "say": "Grace, did you eat today?",
+  "where": "play, the room: after he has looked at her hands"
+ },
+ "gr51r5": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[annoyed] I'm fine, Marcus.",
+  "say": "I'm fine, Marcus.",
+  "where": "play, the room: to Marcus, not looking at him"
+ },
+ "gr51r6": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[defensive] I didn't change.",
+  "say": "I didn't change.",
+  "where": "play, the room: to Marcus"
+ },
+ "mk51r4": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[sad] You made me promise. You told me, don't let you go back to him.",
+  "say": "You made me promise. You told me, don't let you go back to him.",
+  "where": "play, the room: to Grace"
+ },
+ "gr51r7": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[confused] ...I said that?",
+  "say": "...I said that?",
+  "where": "play, the room: she looks at him for the first time"
+ },
+ "gr51r8": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[anxious] He's waiting for me.",
+  "say": "He's waiting for me.",
+  "where": "play, the room: standing, the first time"
+ },
+ "zv51r7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[gentle] Five minutes only, Grace.",
+  "say": "Five minutes only, Grace.",
+  "where": "play, the room: to Grace, the first time she stands"
+ },
+ "gr51k1": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "keepsake",
+  "prompt": "[frightened] If I give it to you, he'll know.",
+  "say": "If I give it to you, he'll know.",
+  "where": "film, the keepsake: the packet in both her hands"
+ },
+ "mk51k1": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "keepsake",
+  "prompt": "[gentle] Don't think about him. I'm here.",
+  "say": "Don't think about him. I'm here.",
+  "where": "film, the keepsake: from where he stands, across the room"
+ },
+ "gr51c3": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "cord",
+  "prompt": "[tired] Marcus. I'm so hungry.",
+  "say": "Marcus. I'm so hungry.",
+  "where": "film, the cord: to Marcus, wiping her face"
+ },
+ "mk51c2": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "cord",
+  "prompt": "[relieved] Okay. Okay, I'll go and buy. What do you want?",
+  "say": "Okay. Okay, I'll go and buy. What do you want?",
+  "where": "film, the cord: to Grace"
+ },
+ "gr51c4": {
+  "who": "gr",
+  "voice": "KdGcLjKviIhd1TJjgsuv",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "cord",
+  "prompt": "[hesitant] He'll call again tomorrow.",
+  "say": "He'll call again tomorrow.",
+  "where": "film, the cord: the phone face down before her"
+ },
+ "zv51c3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "cord",
+  "prompt": "[kind] Don't pick up. Call Marcus.",
+  "say": "Don't pick up. Call Marcus.",
+  "where": "film, the cord: to Grace"
+ },
+ "zv51x2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "barrier",
+  "prompt": "[scared] That's me.",
+  "say": "That's me.",
+  "where": "film, the barrier: to the phone"
+ },
+ "zv51x3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "barrier",
+  "prompt": "[pained] Okay. I've got it. I'm sitting down.",
+  "say": "Okay. I've got it. I'm sitting down.",
+  "where": "film, the barrier: the thread in his hand"
+ },
+ "zv51A2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[pained] Yes, Master.",
+  "say": "Yes, Master.",
+  "where": "ending A: on the phone"
+ },
+ "zv51B7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[ashamed] Okay, Master. Next time I'll wake you.",
+  "say": "Okay, Master. Next time I'll wake you.",
+  "where": "ending B: on the sofa, the phone at his ear"
+ },
+ "zv51C4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[irritated] Not enough sleep, that's all. Two pills and lie down.",
+  "say": "Not enough sleep, that's all. Two pills and lie down.",
+  "where": "ending C: at the sink, to himself"
+ },
+ "zv51D4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[shaken] I only wanted to know who.",
+  "say": "I only wanted to know who.",
+  "where": "ending D: down on the floor, his back to the window"
+ },
+ "mk51w1": {
+  "who": "mk",
+  "voice": "PHS7Re4X5gu9oeMk7Pms",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "dawn",
+  "prompt": "[relieved] Morning. Grace slept the whole night. Now she's eating. She says thank you.",
+  "say": "Morning. Grace slept the whole night. Now she's eating. She says thank you.",
+  "where": "the dawn: a voice note from Marcus, out of the phone on the table"
+ }
+}

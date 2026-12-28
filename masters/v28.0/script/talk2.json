@@ -36,7 +36,7 @@
     "key": "ju5o2",
     "who": "ju",
     "tag": "joking",
-    "text": "The electrician also. That's why he came three times.",
+    "text": "The electrician also.",
     "where": "opening film: inside the lift car",
     "today": false
    },
@@ -142,7 +142,7 @@
     "key": "tn5w5",
     "who": "tn",
     "tag": "worried",
-    "text": "You don't look so good. You want to wait by the lift?",
+    "text": "Brother, your face very white. You want to wait at the lift?",
     "where": "play, the walkway: at the gate",
     "today": false
    },
@@ -171,7 +171,7 @@
     "key": "ko5d5",
     "who": "ko",
     "tag": "embarrassed",
-    "text": "Mind the step, that light is dead. That one also.",
+    "text": "Careful, this light spoilt already. That one also.",
     "where": "film, the devotee: leading them in through the dark",
     "today": false
    },
@@ -194,7 +194,7 @@
     "key": "ko5d6",
     "who": "ko",
     "tag": "uneasy",
-    "text": "Three times. Then nothing. I lie down again, three times.",
+    "text": "Three knocks, then stop. I lie down, it starts again.",
     "where": "film, the devotee: his living room",
     "today": false
    },
@@ -216,7 +216,7 @@
     "key": "q5d2",
     "who": "q5",
     "tag": "gentle",
-    "text": "Anybody in particular?",
+    "text": "Like who?",
     "where": "film, the devotee: to Mr Koh",
     "today": false
    },
@@ -341,10 +341,17 @@
     "secs": 7.13
    },
    {
+    "key": "q5b1",
+    "who": "q5",
+    "text": "I believe you felt it.",
+    "today": true,
+    "secs": 1.37
+   },
+   {
     "key": "ju5b2",
     "who": "ju",
     "tag": "amused",
-    "text": "You shouted, you know. The whole block heard you.",
+    "text": "You shouted, bro. The whole block heard you.",
     "where": "film, the bag tied: to Ton",
     "today": false
    },
@@ -352,16 +359,9 @@
     "key": "tn5b2",
     "who": "tn",
     "tag": "embarrassed",
-    "text": "You hold it next time. Then we see who shouts.",
+    "text": "Next time you hold. See you shout or not.",
     "where": "film, the bag tied: to Jun",
     "today": false
-   },
-   {
-    "key": "q5b1",
-    "who": "q5",
-    "text": "I believe you felt it.",
-    "today": true,
-    "secs": 1.37
    },
    {
     "key": "ko5b1",
@@ -396,7 +396,7 @@
     "key": "q5b3",
     "who": "q5",
     "tag": "kind",
-    "text": "Call anyway, Mr Koh.",
+    "text": "Just keep calling, Mr Koh.",
     "where": "film, the bag tied: to Mr Koh",
     "today": false
    },
@@ -462,7 +462,7 @@
     "key": "q5t2",
     "who": "q5",
     "tag": "curious",
-    "text": "How long did it take you to find all of these?",
+    "text": "How many years already?",
     "where": "film in, the collector: to him",
     "today": false
    },
@@ -563,7 +563,7 @@
     "key": "co5A3",
     "who": "co",
     "tag": "pleading",
-    "text": "This one my wife gave me. This one also?",
+    "text": "This one was very expensive. This one also?",
     "where": "ending A: one held back in his hand",
     "today": false
    },
@@ -699,7 +699,7 @@
     "key": "q5C2",
     "who": "q5",
     "tag": "confident",
-    "text": "This one. This one. And that one at the back. The rest don't smell of anything.",
+    "text": "This one. This one. And that one at the back. The rest, no smell.",
     "where": "ending C: his finger along the rows",
     "today": false
    },
@@ -743,7 +743,7 @@
     "key": "q5C3",
     "who": "q5",
     "tag": "ashamed",
-    "text": "...No, Grandmaster.",
+    "text": "...Sorry, Grandmaster.",
     "where": "ending C: he takes his hand off the table",
     "today": false
    },
@@ -764,7 +764,7 @@
     "key": "q5D2",
     "who": "q5",
     "tag": "firm",
-    "text": "Let these go. From now on only keep pieces that were blessed in a temple.",
+    "text": "Let these go. Next time, only keep the blessed ones.",
     "where": "ending D: to the collector",
     "today": false
    },
@@ -820,8 +820,8 @@
    {
     "key": "co5z2",
     "who": "co",
-    "tag": "hesitant",
-    "text": "Next time, before I buy anything. Can I come and ask you first?",
+    "tag": "relieved",
+    "text": "My wife will be happy.",
     "where": "every ending, after the rite: at the door",
     "today": false
    },
@@ -829,7 +829,7 @@
     "key": "q5z2",
     "who": "q5",
     "tag": "warm",
-    "text": "Come. Bring your wife.",
+    "text": "Don't forget the doctor.",
     "where": "every ending, after the rite: to the collector",
     "today": false
    },

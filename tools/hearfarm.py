@@ -5,7 +5,7 @@ The takes must be pushed (masters/<v>/voices/raw/<key>_<a..l>.mp3 for the keys o
   python3 -I tools/hearfarm.py join <v> <ask>                                   what they answered, into picks2.json; says which lines want a look
   (there: python3 tools/hearfarm.py part <v> <key> <key> ...)"""
 import importlib.util, json, os, subprocess, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W, v = sys.argv[1], sys.argv[2]; V = os.path.join(R, 'masters', v, 'voices'); P = json.load(open(V + '/prompts2.json', encoding='utf-8')); out = V + '/picks2.json'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W, v = sys.argv[1], sys.argv[2]; V = os.path.join(R, 'masters', v, 'voices'); N = '3' if v == 'v29.0' else '2'; P = json.load(open(V + '/prompts%s.json' % N, encoding='utf-8')); out = V + '/picks%s.json' % N      # (the love spell's 2 are its own older pass: tools/talk.py)
 if W == 'ask':
     A = [a for a in sys.argv[3:] if not a.startswith('--')]; by = sys.argv[sys.argv.index('--by') + 1] if '--by' in sys.argv else 'VOICE'; A = [a for a in A if a != by]; n = int(A[0]) if A else 6
     done = json.load(open(out)) if os.path.exists(out) else {}; K = [k for k in P if k not in done and os.path.exists(V + '/raw/%s_a.mp3' % k)]; print(len(K), 'lines to be heard on', n, 'machines'); c = []

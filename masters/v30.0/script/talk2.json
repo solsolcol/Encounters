@@ -35,7 +35,7 @@
     "key": "zv52o9",
     "who": "zv",
     "tag": "amused",
-    "text": "You called me out at this hour to stack chairs?",
+    "text": "So late, you call me here to stack chairs?",
     "where": "the street: at the door, going in",
     "today": false
    },
@@ -78,7 +78,7 @@
     "key": "zv52o10",
     "who": "zv",
     "tag": "curious",
-    "text": "And now look. What did you do?",
+    "text": "Then how come it's okay now?",
     "where": "closing up: as the chairs go up",
     "today": false
    },
@@ -86,7 +86,7 @@
     "key": "dr52o10",
     "who": "dr",
     "tag": "evasive",
-    "text": "Luck, I guess.",
+    "text": "Lucky lor.",
     "where": "closing up: he wipes a counter that is clean already",
     "today": false
    },
@@ -108,7 +108,7 @@
     "key": "zv52o11",
     "who": "zv",
     "tag": "calm",
-    "text": "I've got time.",
+    "text": "I'm not rushing.",
     "where": "closing up: the amulet by the till",
     "today": false
    },
@@ -144,7 +144,7 @@
     "key": "zv52o12",
     "who": "zv",
     "tag": "calm",
-    "text": "Okay. The chairs are done. What is it?",
+    "text": "Okay, done. So what happened?",
     "where": "the turn: at the table",
     "today": false
    },
@@ -266,7 +266,7 @@
     "key": "zv52c6",
     "who": "zv",
     "tag": "gentle",
-    "text": "It's okay. It's gone. Don't get up yet.",
+    "text": "You're okay now. Don't get up yet.",
     "where": "the call: to Darren, on the floor",
     "today": false
    }
@@ -347,7 +347,7 @@
     "key": "zv52s7",
     "who": "zv",
     "tag": "gentle",
-    "text": "Three years, Darren.",
+    "text": "Three years already?",
     "where": "sit with him: after the confession",
     "today": false
    },
@@ -355,7 +355,7 @@
     "key": "dr52s7",
     "who": "dr",
     "tag": "ashamed",
-    "text": "I know. Every month I told myself, next month. Then the shop got busy.",
+    "text": "Ya. Every month I tell myself, next month. Then the shop got busy.",
     "where": "sit with him: he cannot look up",
     "today": false
    },
@@ -398,7 +398,7 @@
     "key": "zv52ea3",
     "who": "zv",
     "tag": "calm",
-    "text": "We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
+    "text": "Put it up there first. I'll ask Pho.",
     "where": "A: as he wraps it",
     "today": false
    },
@@ -414,7 +414,7 @@
     "key": "zv52ea4",
     "who": "zv",
     "tag": "calm",
-    "text": "For tonight, that's all.",
+    "text": "Tonight, ya.",
     "where": "A: the top shelf",
     "today": false
    },
@@ -437,7 +437,7 @@
     "key": "zv52ea5",
     "who": "zv",
     "tag": "reassuring",
-    "text": "He told it he's coming. It will wait, and so will we.",
+    "text": "Pho already told it. It will wait.",
     "where": "A: to Darren",
     "today": false
    },
@@ -452,7 +452,7 @@
     "key": "zv52ea6",
     "who": "zv",
     "tag": "gentle",
-    "text": "At least now you've said it.",
+    "text": "Never mind. Now we settle it.",
     "where": "A: to Darren",
     "today": false
    },
@@ -503,7 +503,7 @@
     "key": "dr52eb2",
     "who": "dr",
     "tag": "nervous",
-    "text": "What do I even tell him? It's been three years.",
+    "text": "Then I say what? Three years already.",
     "where": "B: his phone in his hand",
     "today": false
    },
@@ -511,7 +511,7 @@
     "key": "zv52eb3",
     "who": "zv",
     "tag": "calm",
-    "text": "Start with sorry.",
+    "text": "Just say sorry first.",
     "where": "B: to Darren",
     "today": false
    },
@@ -526,7 +526,7 @@
     "key": "dr52eb3",
     "who": "dr",
     "tag": "relieved",
-    "text": "He wasn't angry at all.",
+    "text": "Eh, he's not angry at all.",
     "where": "B: the call ended",
     "today": false
    },
@@ -534,7 +534,7 @@
     "key": "zv52eb4",
     "who": "zv",
     "tag": "warm",
-    "text": "He sounded happy to hear from you.",
+    "text": "Ya. He sounds okay.",
     "where": "B: to Darren",
     "today": false
    },
@@ -556,7 +556,7 @@
     "key": "zv52eb5",
     "who": "zv",
     "tag": "embarrassed",
-    "text": "Darren. Pho wants to settle it first. Before you go.",
+    "text": "Darren. Saturday cannot.",
     "where": "B: the phone still in his hand",
     "today": false
    },
@@ -572,7 +572,7 @@
     "key": "zv52eb6",
     "who": "zv",
     "tag": "ashamed",
-    "text": "I know. I should have asked Pho before you called.",
+    "text": "Ya. Sorry, my fault.",
     "where": "B: to Darren",
     "today": false
    },
@@ -672,7 +672,7 @@
     "key": "dr52ec5",
     "who": "dr",
     "tag": "weak",
-    "text": "The moment the lid closed, bro. The very moment.",
+    "text": "The lid close only, bro. Straight away.",
     "where": "C: on the bench",
     "today": false
    },
@@ -680,7 +680,7 @@
     "key": "zv52ec7",
     "who": "zv",
     "tag": "ashamed",
-    "text": "I know. I saw. I'm sorry.",
+    "text": "I saw. I'm sorry.",
     "where": "C: beside him",
     "today": false
    },
@@ -722,7 +722,7 @@
     "key": "zv52ed3",
     "who": "zv",
     "tag": "proud",
-    "text": "I think so. Close up. Go home and sleep.",
+    "text": "I think so. Go home and sleep.",
     "where": "D: the café still again",
     "today": false
    },
@@ -730,7 +730,7 @@
     "key": "dr52ed3",
     "who": "dr",
     "tag": "unsure",
-    "text": "You sure? Pho said don't fight it.",
+    "text": "You sure? Don't need to ask Pho?",
     "where": "D: Darren",
     "today": false
    },
@@ -738,7 +738,7 @@
     "key": "zv52ed4",
     "who": "zv",
     "tag": "confident",
-    "text": "I'm sure.",
+    "text": "No need. I'm sure.",
     "where": "D: to Darren, his bag on his shoulder already",
     "today": false
    },
