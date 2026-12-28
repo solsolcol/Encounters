@@ -1,0 +1,15 @@
+{
+ "id": "28124118-LENS",
+ "by": "LENS",
+ "commit": "7a87c2ea4f6fe7354450245da248ec05893f78f7",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the light depth",
+   "run": "bash farm-with/light.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28124118-LENS.patch"
+}
