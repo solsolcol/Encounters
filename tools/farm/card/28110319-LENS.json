@@ -1,0 +1,21 @@
+{
+ "id": "28110319-LENS",
+ "by": "LENS",
+ "commit": "ffd60bac7eba0cd24529e981d4118dfb33c95158",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "village 3 looks",
+   "run": "bash tools/films/board.sh e5c4 opening with=farm-with/looks.js",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "village 3 film",
+   "run": "bash tools/films/board.sh e5c4 opening",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28110319-LENS.patch"
+}
