@@ -1,0 +1,28 @@
+{
+ "id": "28130156",
+ "by": "",
+ "commit": "6810bff90d5b947b2a1f5ef43b407f1fccdb7ef3",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c3 motion phone",
+   "run": "HIM=1 PLAIN=1 PAGES=3 CH=e5c3 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 motion desk",
+   "run": "HIM=1 PLAIN=1 PAGES=3 CH=e5c3 FRAME=desk node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 data",
+   "run": "node chaptertest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28130156.patch"
+}
