@@ -15120,7 +15120,7 @@ index 03eb4a00..c9f075d6 100644
      };
  
 diff --git a/masters/v31.0/parts/b_world.js b/masters/v31.0/parts/b_world.js
-index dba396bf..cb2e61de 100644
+index dba396bf..80a36eaa 100644
 --- a/masters/v31.0/parts/b_world.js
 +++ b/masters/v31.0/parts/b_world.js
 @@ -110,7 +110,7 @@
@@ -15532,7 +15532,13 @@ index dba396bf..cb2e61de 100644
      }
  
      /* ================================================================ THE STREET AT NIGHT (the opening, the dawns): the hotel's
-@@ -1621,10 +1588,10 @@
+@@ -1616,15 +1583,17 @@
+         /* (its sides the weathered render a taller row shows over a lower one: black, they had read as holes in the sky) */
+         boxW(mFacade, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 4 | 8);
+         boxW(mBack, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 16 | (f > 0 ? 2 : 1));
++        gable53(x0, Z - f * 0.02, f, 0, roof, -1); gable53(x1, Z - f * 0.02, f, 0, roof, 1);      // (v35.0: its two bare sides, rain-black, at the hour the faces keep: b_worlds_street.js)
+         return h;
+       }
        /* THE HOTEL'S FACE: its five upper floors one picture (w53fhotel), from the top of its glass front to its parapet; its
           volume behind, 14.5 m deep, its sides the weathered paint (seen above its lower neighbours), its parapet */
        const FH = 3.6 + 5 * 3.0;
@@ -15541,11 +15547,21 @@ index dba396bf..cb2e61de 100644
        boxW(mFacade, X, FH + 0.4, Z + 2.55, 10.4, 0.8, 0.3, 1 | 16);
        boxW(mFacade, X, FH / 2, Z + 2.5 - 7.25, 10.2, FH, 14.5, 4 | 8 | 16);
 -      photoZ(facadeMat('w53fhotel', { k: 0.7 }), Z + 2.612, X - 5.1, X + 5.1, 3.4, FH, 1);
++      gable53(X - 5.112, Z + 2.5, 1, 9.0, FH, -1, 14.5); gable53(X + 5.112, Z + 2.5, 1, 9.0, FH, 1, 14.5);      // (v35.0: and the hotel's own, over its lower neighbours)
 +      hotelFace(X, Z + 2.612, 3.4, FH);                                // (v35.0: the same picture in relief, its windows set back, its machines standing out, the fifth floor's one lit window its own: b_worlds_street.js)
        /* the canopy over the door and its downlights */
        rbox(mFacade, X, 3.25, Z + 3.6, 4.4, 0.14, 2.2, 0.02);
        const mCanopyDown = B({ color: 0xfff0d0 });
-@@ -1691,12 +1658,11 @@
+@@ -1683,7 +1652,7 @@
+       for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
+         lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12);
+         pool(px, GY_ROAD + 0.008, pz - 3.0, 9, 9, 0xffa040, 0.22, { parent: gL, look: 'street' });
+-        glow(px, 8.4, pz - 1.3, 1.6, 0xffb050, 0.8, 'street', gL); }
++        glow(px, 8.4, pz - 1.3, 1.6, 0xffb050, 0.8, 'lamps', gL); }
+       for (let i = 0; i < poles.length - 1; i++) for (const [dy, dz] of [[8.9, 0], [8.7, 0.25], [8.5, -0.25]]) {
+         const [ax, az] = poles[i], [bx2, bz] = poles[i + 1], N = 8;
+         for (let k = 0; k < N; k++) { const u0 = k / N, u1 = (k + 1) / N, sag = (u) => -0.9 * 4 * u * (1 - u);
+@@ -1691,12 +1660,11 @@
        /* a line across the road to the hotel's face */
        for (let k = 0; k < 8; k++) { const u0 = k / 8, u1 = (k + 1) / 8, sag = (u) => -0.7 * 4 * u * (1 - u), a = [X - 6, 8.7, ST.far - 0.4], b = [X - 4.8, 9.5, Z + 2.7];
          bar(mWire, lp3(a, b, u0).map((v, j) => j === 1 ? v + sag(u0) : v), lp3(a, b, u1).map((v, j) => j === 1 ? v + sag(u1) : v), 0.012, 4); }
@@ -15559,7 +15575,7 @@ index dba396bf..cb2e61de 100644
        /* (R10) the parked pickup at the far kerb, a sedan at the near kerb along from the hotel (a dark paint of its own), a
           mango on the far pavement, a palm's crown over the two-storey row's roofs */
        place('truck', 'e4truck', X + 7.0, GY_ROAD + 0.01, ST.far - 1.25, -Math.PI / 2, { parent: gL });
-@@ -1705,32 +1671,22 @@
+@@ -1705,32 +1673,22 @@
        place('mango', 'e4mango', X - 8.6, 0, ST.far + 1.6, 0.7, { parent: gL, h: 6.2, done: nightTree });
        place('palm', 'e4palm1', X + 12.5, 0, Z - 3.5, 1.3, { parent: gL, h: 10.5, done: nightTree });
        /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
@@ -15599,21 +15615,22 @@ index dba396bf..cb2e61de 100644
      }
  
      /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
-@@ -1757,9 +1713,10 @@
+@@ -1757,9 +1715,11 @@
      function worldLook(name) {
        if (!LOOKS_ON[name]) return false;
        lookNameW = name;
 -      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
 -      if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5 && lightK('r508Box') > 0.5;
 -      mLampShade508.emissiveIntensity = Math.max(0, Math.min(1, lightK('r508Lamp')));
-+      for (const p of pools) if (p.look) { const k = p.look === 'spirit' ? shrineK() : lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
++      for (const p of pools) if (p.look) { const k = p.look === 'spirit' ? shrineK() : p.look === 'lamps' ? (name === 'DAWN' ? 0 : lightK('street')) : lightK(p.look);      // (the street's lamps are out by the first light: a round of light stood about each dark head)
++        p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
 +      if (things.r508Dark) things.r508Dark.visible = r508DarkOn();
 +      hallNight53(); window508();                                      // (v35.0: the hall after midnight, the one window on the fifth floor)
 +      for (const n in SHADE53) SHADE53[n].emissiveIntensity = Math.max(0, Math.min(1, lightK(n + 'Lamp')));
        skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
        hazeLook(name);                                                  // (R16) the haze and clouds with it
        return true;
-@@ -1777,7 +1734,7 @@
+@@ -1777,7 +1737,7 @@
        things.clockHands.pm.rotation.x = 2 * Math.PI * m / 60;
        things.clockHands.ph.rotation.x = 2 * Math.PI * ((h % 12) + m / 60) / 12;
      }
@@ -15622,7 +15639,7 @@ index dba396bf..cb2e61de 100644
  
      /* ================================================================ THE WORLD'S OWN TICK: run by the renderer before each
         drawing of the scene, so it sees the lens the frame is drawn from, in play and in a film alike: each place drawn only
-@@ -1798,6 +1755,8 @@
+@@ -1798,6 +1758,8 @@
        if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g2.visible = at === '2'; g5.visible = at === '5'; g3.visible = at === '3'; }
        const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
        if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
@@ -15631,7 +15648,7 @@ index dba396bf..cb2e61de 100644
      }
      /* (R50's code review, F1 of chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it back while it
         is the head: d_play.js) */
-@@ -1818,7 +1777,7 @@
+@@ -1818,7 +1780,7 @@
        liftCall(3, false); liftCall(5, false);
        tubesAll(3, 1); tubesAll(5, 1);
        for (const n of Object.keys(ROOMS)) curtainsAt(n, 0);
@@ -15640,7 +15657,7 @@ index dba396bf..cb2e61de 100644
        for (const k of Object.keys(lookOver)) delete lookOver[k];
        worldLook('ROOM');
      }
-@@ -1829,7 +1788,7 @@
+@@ -1829,7 +1791,7 @@
        const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
        for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mSteel, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
        const sol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
@@ -15649,7 +15666,7 @@ index dba396bf..cb2e61de 100644
      }
      worldRest();
  
-@@ -1887,7 +1846,7 @@
+@@ -1887,7 +1849,7 @@
      function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
      /* (the world's hotspots are the play's: c_play.js hotspots) */
      function worldHotspots(list) { return list; }
@@ -15660,7 +15677,7 @@ index dba396bf..cb2e61de 100644
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
 diff --git a/masters/v31.0/parts/b_worldh_hall.js b/masters/v31.0/parts/b_worldh_hall.js
 new file mode 100644
-index 00000000..62b750ed
+index 00000000..ae47abaa
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worldh_hall.js
 @@ -0,0 +1,290 @@
@@ -15934,7 +15951,7 @@ index 00000000..62b750ed
 +      for (const xx of [LB.x0 + 0.04, X - 2.6, X - 1.0, X + 1.0, X + 2.6, LB.x1 - 0.04]) rbox(mAlu, xx, 1.3, z, 0.06, 2.6, 0.08, 0.004);
 +      rbox(mAlu, X, 2.62, z, LB.x1 - LB.x0, 0.06, 0.1, 0.004); for (const [a, b] of [[LB.x0, X - 1.0], [X + 1.0, LB.x1]]) rbox(mAlu, (a + b) / 2, 0.06, z, b - a, 0.12, 0.08, 0.004); rbox(mAlu, X, HD + 0.03, z, 2.0, 0.045, 0.08, 0.004); rbox(mAlu, X, 0.005, z, 1.96, 0.010, 0.10, 0.003);
 +      /* (over it, on the street's side, the rain's marks and the cable that feeds the canopy) */
-+      for (const [dx, w] of [[-4.35, 0.22], [-2.72, 0.16], [3.10, 0.20], [4.55, 0.24]]) cellZ(S.over, 'runs', X + dx, 2.90, z + 0.0715, w, 0.60, 1); cellZ(S.over, 'grime', X - 3.4, 3.12, z + 0.0713, 1.2, 0.5, 1); cellZ(S.over, 'grime', X + 3.7, 3.10, z + 0.0713, 1.3, 0.5, 1); bar(mPlastic, [LB.x0, 2.655, z + 0.080], [LB.x1, 2.655, z + 0.080], 0.008, 6); rbox(mPlastic, X + 2.6, 2.67, z + 0.088, 0.10, 0.10, 0.045, 0.006);
++      for (const [dx, w] of [[-4.35, 0.22], [-2.72, 0.16], [3.10, 0.20], [4.55, 0.24]]) cellZ(S.over, 'runs', X + dx, 2.90, z + 0.0715, w, 0.60, 1); cellZ(S.over, 'grime', X - 3.4, 3.12, z + 0.0713, 1.2, 0.5, 1); cellZ(S.over, 'grime', X + 3.7, 3.10, z + 0.0713, 1.3, 0.5, 1); bar(mPlastic, [LB.x0, 2.655, z + 0.080], [LB.x1, 2.655, z + 0.080], 0.008, 6); rbox(K.ink, X + 2.6, 2.67, z + 0.088, 0.085, 0.085, 0.045, 0.006);
 +      /* what lies and stands inside it: a coir mat worn in its middle, wet umbrellas in their stand, yesterday's papers on a rack; over it the way out, lit */
 +      { const mat = M({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(512, 256), r = rng(53511); { const I = x.createImageData(512, 256), D = I.data, hair = new Float32Array(512 * 256); for (let i = 0; i < 15000; i++) { const px = (r() * 508) | 0, py = (r() * 252) | 0, dx = r() < 0.5 ? 1 : 0, dy = r() < 0.5 ? 1 : 0, k = (r() - 0.46) * 0.9; for (let q = 0; q < 4; q++) hair[(py + q * dy) * 512 + px + q * dx] += k; } for (let q = 0, o = 0; q < hair.length; q++, o += 4) { const k = Math.max(0.35, 1 + hair[q]); D[o] = Math.min(150, 62 * k); D[o + 1] = Math.min(112, 47 * k); D[o + 2] = Math.min(76, 32 * k); D[o + 3] = 255; } x.putImageData(I, 0, 0); } x.strokeStyle = 'rgba(16,11,8,0.85)'; x.lineWidth = 9; x.strokeRect(16, 16, 480, 224);
 +          const g = x.createRadialGradient(256, 128, 10, 256, 128, 200); g.addColorStop(0, 'rgba(150,128,100,0.30)'); g.addColorStop(1, 'rgba(150,128,100,0)'); x.fillStyle = g; x.fillRect(24, 24, 464, 208); return c; })(), false)), roughness: 0.98 }), y = 0.013, a = 0.78, zc = z - 0.72; quadUV(mat, [X - a, y, zc + 0.40], [X + a, y, zc + 0.40], [X + a, y, zc - 0.40], [X - a, y, zc - 0.40]); boxW(K.rubber, X, y / 2, zc, 2 * a, y, 0.80, 1 | 2 | 4 | 8); }
@@ -16207,10 +16224,10 @@ index 00000000..8db9e663
 +      p.needsUpdate = true; P.q.geometry.computeVertexNormals(); }
 diff --git a/masters/v31.0/parts/b_worlds_street.js b/masters/v31.0/parts/b_worlds_street.js
 new file mode 100644
-index 00000000..c730aa24
+index 00000000..132ebafe
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worlds_street.js
-@@ -0,0 +1,173 @@
+@@ -0,0 +1,183 @@
 +    /* ================================================================ THE STREET AT ITS HOUR (masters/v31.0/parts/b_worlds_street.js; 28 Dec 2026, his R291). Its buildings are photographs (R10) and stay so: his own street. What a lens across the road, behind the little house or on the fifth floor asks of it besides: the hotel's front in relief, its
 +       windows set back and its machines standing out; a wall's light coming from the lamps one sees, the night between them, the street dark from inside a lit hall; the grey of the first light on what a night's lamp had yellowed; marigolds that are flowers from every side; and in ending A's last picture the monks on their walk for alms, far down it.
 +       Functions only (called by b_world.js as it builds, streetTick at every drawing). No lamp is added. */
@@ -16230,6 +16247,16 @@ index 00000000..c730aa24
 +      m.onBeforeCompile = (sh) => { sh.uniforms.uStH = V.uH; sh.uniforms.uStL = V.uL; sh.uniforms.uStW = W; sh.uniforms.uStO1 = { value: own }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vStP;').replace('#include <project_vertex>', '#include <project_vertex>\nvStP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ST53GLSL).replace('#include <color_fragment>', '#ifdef USE_MAP\ndiffuseColor.rgb = stFace(diffuseColor.rgb, uStO1, vMapUv);\n#endif\n#include <color_fragment>'); }; m.customProgramCacheKey = () => 'st53'; m.needsUpdate = true; }
 +
++    /* A ROW'S BARE SIDE, where it stands over a lower neighbour: rendered cement nobody has painted for thirty years, black with rain from its top edge down, patched, a line where each floor lies; lit as the photographs beside it are at every hour (it had been one flat brown sheet in the last picture of ending A) */
++    function wGable(seed) { const W = 512, [c, x] = wCanvas(W, W), r = rng(seed); x.fillStyle = '#8c7759'; x.fillRect(0, 0, W, W); wSpots(x, W, W, r, 90, 0.07, 40, 150);
++      for (let i = 0; i < 9; i++) { const w = 40 + r() * 130, h = 30 + r() * 110, a = r() * W, b = 60 + r() * (W - 60), l = r() < 0.6; x.fillStyle = l ? 'rgba(168,152,128,0.10)' : 'rgba(30,24,20,0.10)'; x.fillRect(a, b, w, h); x.fillRect(a + 6, b - 7, w * 0.7, h + 15); }
++      for (const y of [0.34, 0.67]) { x.fillStyle = 'rgba(24,18,14,0.38)'; x.fillRect(0, W * y, W, 3); x.fillStyle = 'rgba(190,172,146,0.16)'; x.fillRect(0, W * y - 5, W, 4); }
++      { const g = x.createLinearGradient(0, 0, 0, 74); g.addColorStop(0, 'rgba(20,16,13,0.80)'); g.addColorStop(0.35, 'rgba(22,18,14,0.42)'); g.addColorStop(1, 'rgba(22,18,14,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 74); }
++      for (let i = 0; i < 74; i++) { const sx = r() * W, w = 1 + r() * r() * 13, y0 = r() < 0.72 ? 0 : W * (r() < 0.5 ? 0.34 : 0.67), L = 30 + r() * r() * 330, a = 0.10 + r() * 0.30, g = x.createLinearGradient(0, y0, 0, y0 + L); g.addColorStop(0, `rgba(18,14,11,${a})`); g.addColorStop(0.5, `rgba(18,14,11,${a * 0.55})`); g.addColorStop(1, 'rgba(18,14,11,0)'); x.fillStyle = g; for (let k = 0; k < 3; k++) x.fillRect(sx + (r() - 0.5) * w * 0.6, y0, w * (0.4 + r() * 0.6), L * (0.6 + r() * 0.4)); }
++      x.drawImage(grain53(), 0, 0); x.drawImage(grain53(), 131, 77); return c; }
++    function mGable() { if (mGable.m) return mGable.m; const m = B({ color: 0xffffff, toneMapped: false, alphaTest: 0.5, map: tex(done(THREE, wGable(53612), false)) }); m.color.multiplyScalar(0.58); faceHook(m, 0.58, 'gable'); return mGable.m = m; }
++    /* (one side at x, its face to `s` (1 toward +x), from zf nine metres back, y0 to y1; each half a finger proud of the dark box it stands on) */
++    function gable53(x, zf, f, y0, y1, s, deep = 9.0) { const px = x - s * 0.004, zb = zf - f * deep, fwd = s > 0 ? [Math.max(zf, zb), Math.min(zf, zb)] : [Math.min(zf, zb), Math.max(zf, zb)]; quadUV(mGable(), [px, y0, fwd[0]], [px, y0, fwd[1]], [px, y1, fwd[1]], [px, y1, fwd[0]]); }
 +    /* THE HOTEL'S FRONT IN RELIEF: the same picture, whole, laid on what it shows: each window a hand's breadth back in its opening over a sill, each machine a box on the wall, a band proud of it at every floor, the drain down its side; the shade under each. Every measure read off the picture's own points (1360 by 2048). `w508`: the window
 +       with the gap between its curtains, on the fifth floor: its light is a sheet of its own over the same window dark, so it can sink and go out (WORLD.light('w508', k)) */
 +    function face53() { return { rows: [[112, 298, [[40, 272], [397, 630], [745, 982], [1102, 1332]]], [556, 750, [[38, 270], [395, 628], [743, 982], [1100, 1335]]], [1005, 1193, [[36, 272], [391, 628], [741, 978], [1101, 1333]]], [1443, 1628, [[36, 270], [388, 628], [740, 982], [1100, 1335]]], [1855, 2005, [[34, 262], [389, 628], [740, 980], [1102, 1335]]]],
@@ -16861,7 +16888,7 @@ index 00000000..02ec016c
 +if '--png' in sys.argv: bg = Image.new('RGBA', out.size, (90, 110, 130, 255)); bg.alpha_composite(out); bg.convert('RGB').save(sys.argv[sys.argv.index('--png') + 1])
 +f = os.path.join(ROOT, 'assets', 'w53signs.webp'); out.save(f + '.new', 'WEBP', quality=84, method=6, exact=False); os.replace(f + '.new', f); json.dump(CELLS, open(os.path.join(HERE, 'cells.json'), 'w'), separators=(',', ':')); print(f, os.path.getsize(f), 'bytes', len(CELLS), 'cells')
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 788a2386..6abf4292 100644
+index 788a2386..7f1f2089 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -344,7 +344,7 @@
@@ -17301,7 +17328,13 @@ index 788a2386..6abf4292 100644
      }
  
      /* ================================================================ THE STREET AT NIGHT (the opening, the dawns): the hotel's
-@@ -4732,10 +4700,10 @@
+@@ -4727,15 +4695,17 @@
+         /* (its sides the weathered render a taller row shows over a lower one: black, they had read as holes in the sky) */
+         boxW(mFacade, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 4 | 8);
+         boxW(mBack, (x0 + x1) / 2, roof / 2, Z - f * 4.52, x1 - x0 - 0.02, roof, 9.0, 16 | (f > 0 ? 2 : 1));
++        gable53(x0, Z - f * 0.02, f, 0, roof, -1); gable53(x1, Z - f * 0.02, f, 0, roof, 1);      // (v35.0: its two bare sides, rain-black, at the hour the faces keep: b_worlds_street.js)
+         return h;
+       }
        /* THE HOTEL'S FACE: its five upper floors one picture (w53fhotel), from the top of its glass front to its parapet; its
           volume behind, 14.5 m deep, its sides the weathered paint (seen above its lower neighbours), its parapet */
        const FH = 3.6 + 5 * 3.0;
@@ -17310,11 +17343,21 @@ index 788a2386..6abf4292 100644
        boxW(mFacade, X, FH + 0.4, Z + 2.55, 10.4, 0.8, 0.3, 1 | 16);
        boxW(mFacade, X, FH / 2, Z + 2.5 - 7.25, 10.2, FH, 14.5, 4 | 8 | 16);
 -      photoZ(facadeMat('w53fhotel', { k: 0.7 }), Z + 2.612, X - 5.1, X + 5.1, 3.4, FH, 1);
++      gable53(X - 5.112, Z + 2.5, 1, 9.0, FH, -1, 14.5); gable53(X + 5.112, Z + 2.5, 1, 9.0, FH, 1, 14.5);      // (v35.0: and the hotel's own, over its lower neighbours)
 +      hotelFace(X, Z + 2.612, 3.4, FH);                                // (v35.0: the same picture in relief, its windows set back, its machines standing out, the fifth floor's one lit window its own: b_worlds_street.js)
        /* the canopy over the door and its downlights */
        rbox(mFacade, X, 3.25, Z + 3.6, 4.4, 0.14, 2.2, 0.02);
        const mCanopyDown = B({ color: 0xfff0d0 });
-@@ -4802,12 +4770,11 @@
+@@ -4794,7 +4764,7 @@
+       for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
+         lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12);
+         pool(px, GY_ROAD + 0.008, pz - 3.0, 9, 9, 0xffa040, 0.22, { parent: gL, look: 'street' });
+-        glow(px, 8.4, pz - 1.3, 1.6, 0xffb050, 0.8, 'street', gL); }
++        glow(px, 8.4, pz - 1.3, 1.6, 0xffb050, 0.8, 'lamps', gL); }
+       for (let i = 0; i < poles.length - 1; i++) for (const [dy, dz] of [[8.9, 0], [8.7, 0.25], [8.5, -0.25]]) {
+         const [ax, az] = poles[i], [bx2, bz] = poles[i + 1], N = 8;
+         for (let k = 0; k < N; k++) { const u0 = k / N, u1 = (k + 1) / N, sag = (u) => -0.9 * 4 * u * (1 - u);
+@@ -4802,12 +4772,11 @@
        /* a line across the road to the hotel's face */
        for (let k = 0; k < 8; k++) { const u0 = k / 8, u1 = (k + 1) / 8, sag = (u) => -0.7 * 4 * u * (1 - u), a = [X - 6, 8.7, ST.far - 0.4], b = [X - 4.8, 9.5, Z + 2.7];
          bar(mWire, lp3(a, b, u0).map((v, j) => j === 1 ? v + sag(u0) : v), lp3(a, b, u1).map((v, j) => j === 1 ? v + sag(u1) : v), 0.012, 4); }
@@ -17328,7 +17371,7 @@ index 788a2386..6abf4292 100644
        /* (R10) the parked pickup at the far kerb, a sedan at the near kerb along from the hotel (a dark paint of its own), a
           mango on the far pavement, a palm's crown over the two-storey row's roofs */
        place('truck', 'e4truck', X + 7.0, GY_ROAD + 0.01, ST.far - 1.25, -Math.PI / 2, { parent: gL });
-@@ -4816,32 +4783,22 @@
+@@ -4816,32 +4785,22 @@
        place('mango', 'e4mango', X - 8.6, 0, ST.far + 1.6, 0.7, { parent: gL, h: 6.2, done: nightTree });
        place('palm', 'e4palm1', X + 12.5, 0, Z - 3.5, 1.3, { parent: gL, h: 10.5, done: nightTree });
        /* THE SPIRIT HOUSE on its post at the forecourt's right-hand corner, facing the street (Meshy's, from photographs: M4) */
@@ -17368,21 +17411,22 @@ index 788a2386..6abf4292 100644
      }
  
      /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
-@@ -4868,9 +4825,10 @@
+@@ -4868,9 +4827,11 @@
      function worldLook(name) {
        if (!LOOKS_ON[name]) return false;
        lookNameW = name;
 -      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
 -      if (things.r508Dark) things.r508Dark.visible = lightK('r508Light') < 0.5 && lightK('r508Box') > 0.5;
 -      mLampShade508.emissiveIntensity = Math.max(0, Math.min(1, lightK('r508Lamp')));
-+      for (const p of pools) if (p.look) { const k = p.look === 'spirit' ? shrineK() : lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
++      for (const p of pools) if (p.look) { const k = p.look === 'spirit' ? shrineK() : p.look === 'lamps' ? (name === 'DAWN' ? 0 : lightK('street')) : lightK(p.look);      // (the street's lamps are out by the first light: a round of light stood about each dark head)
++        p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
 +      if (things.r508Dark) things.r508Dark.visible = r508DarkOn();
 +      hallNight53(); window508();                                      // (v35.0: the hall after midnight, the one window on the fifth floor)
 +      for (const n in SHADE53) SHADE53[n].emissiveIntensity = Math.max(0, Math.min(1, lightK(n + 'Lamp')));
        skyG.visible = name !== 'DAWN';                                  // (R11) the night's sky, never the morning's
        hazeLook(name);                                                  // (R16) the haze and clouds with it
        return true;
-@@ -4888,7 +4846,7 @@
+@@ -4888,7 +4849,7 @@
        things.clockHands.pm.rotation.x = 2 * Math.PI * m / 60;
        things.clockHands.ph.rotation.x = 2 * Math.PI * ((h % 12) + m / 60) / 12;
      }
@@ -17391,7 +17435,7 @@ index 788a2386..6abf4292 100644
  
      /* ================================================================ THE WORLD'S OWN TICK: run by the renderer before each
         drawing of the scene, so it sees the lens the frame is drawn from, in play and in a film alike: each place drawn only
-@@ -4909,6 +4867,8 @@
+@@ -4909,6 +4870,8 @@
        if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g2.visible = at === '2'; g5.visible = at === '5'; g3.visible = at === '3'; }
        const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
        if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
@@ -17400,7 +17444,7 @@ index 788a2386..6abf4292 100644
      }
      /* (R50's code review, F1 of chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it back while it
         is the head: d_play.js) */
-@@ -4929,7 +4889,7 @@
+@@ -4929,7 +4892,7 @@
        liftCall(3, false); liftCall(5, false);
        tubesAll(3, 1); tubesAll(5, 1);
        for (const n of Object.keys(ROOMS)) curtainsAt(n, 0);
@@ -17409,7 +17453,7 @@ index 788a2386..6abf4292 100644
        for (const k of Object.keys(lookOver)) delete lookOver[k];
        worldLook('ROOM');
      }
-@@ -4940,7 +4900,7 @@
+@@ -4940,7 +4903,7 @@
        const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
        for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mSteel, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
        const sol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
@@ -17418,7 +17462,7 @@ index 788a2386..6abf4292 100644
      }
      worldRest();
  
-@@ -4998,7 +4958,7 @@
+@@ -4998,7 +4961,7 @@
      function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
      /* (the world's hotspots are the play's: c_play.js hotspots) */
      function worldHotspots(list) { return list; }
@@ -17427,7 +17471,7 @@ index 788a2386..6abf4292 100644
                      clock: wallClockAt, fanAt, mistAt, tv508, mist508, FLOORS, ROOMS,
                      place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
-@@ -5014,6 +4974,708 @@
+@@ -5014,6 +4977,718 @@
      return t;
    }
    function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
@@ -17701,7 +17745,7 @@ index 788a2386..6abf4292 100644
 +      for (const xx of [LB.x0 + 0.04, X - 2.6, X - 1.0, X + 1.0, X + 2.6, LB.x1 - 0.04]) rbox(mAlu, xx, 1.3, z, 0.06, 2.6, 0.08, 0.004);
 +      rbox(mAlu, X, 2.62, z, LB.x1 - LB.x0, 0.06, 0.1, 0.004); for (const [a, b] of [[LB.x0, X - 1.0], [X + 1.0, LB.x1]]) rbox(mAlu, (a + b) / 2, 0.06, z, b - a, 0.12, 0.08, 0.004); rbox(mAlu, X, HD + 0.03, z, 2.0, 0.045, 0.08, 0.004); rbox(mAlu, X, 0.005, z, 1.96, 0.010, 0.10, 0.003);
 +      /* (over it, on the street's side, the rain's marks and the cable that feeds the canopy) */
-+      for (const [dx, w] of [[-4.35, 0.22], [-2.72, 0.16], [3.10, 0.20], [4.55, 0.24]]) cellZ(S.over, 'runs', X + dx, 2.90, z + 0.0715, w, 0.60, 1); cellZ(S.over, 'grime', X - 3.4, 3.12, z + 0.0713, 1.2, 0.5, 1); cellZ(S.over, 'grime', X + 3.7, 3.10, z + 0.0713, 1.3, 0.5, 1); bar(mPlastic, [LB.x0, 2.655, z + 0.080], [LB.x1, 2.655, z + 0.080], 0.008, 6); rbox(mPlastic, X + 2.6, 2.67, z + 0.088, 0.10, 0.10, 0.045, 0.006);
++      for (const [dx, w] of [[-4.35, 0.22], [-2.72, 0.16], [3.10, 0.20], [4.55, 0.24]]) cellZ(S.over, 'runs', X + dx, 2.90, z + 0.0715, w, 0.60, 1); cellZ(S.over, 'grime', X - 3.4, 3.12, z + 0.0713, 1.2, 0.5, 1); cellZ(S.over, 'grime', X + 3.7, 3.10, z + 0.0713, 1.3, 0.5, 1); bar(mPlastic, [LB.x0, 2.655, z + 0.080], [LB.x1, 2.655, z + 0.080], 0.008, 6); rbox(K.ink, X + 2.6, 2.67, z + 0.088, 0.085, 0.085, 0.045, 0.006);
 +      /* what lies and stands inside it: a coir mat worn in its middle, wet umbrellas in their stand, yesterday's papers on a rack; over it the way out, lit */
 +      { const mat = M({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(512, 256), r = rng(53511); { const I = x.createImageData(512, 256), D = I.data, hair = new Float32Array(512 * 256); for (let i = 0; i < 15000; i++) { const px = (r() * 508) | 0, py = (r() * 252) | 0, dx = r() < 0.5 ? 1 : 0, dy = r() < 0.5 ? 1 : 0, k = (r() - 0.46) * 0.9; for (let q = 0; q < 4; q++) hair[(py + q * dy) * 512 + px + q * dx] += k; } for (let q = 0, o = 0; q < hair.length; q++, o += 4) { const k = Math.max(0.35, 1 + hair[q]); D[o] = Math.min(150, 62 * k); D[o + 1] = Math.min(112, 47 * k); D[o + 2] = Math.min(76, 32 * k); D[o + 3] = 255; } x.putImageData(I, 0, 0); } x.strokeStyle = 'rgba(16,11,8,0.85)'; x.lineWidth = 9; x.strokeRect(16, 16, 480, 224);
 +          const g = x.createRadialGradient(256, 128, 10, 256, 128, 200); g.addColorStop(0, 'rgba(150,128,100,0.30)'); g.addColorStop(1, 'rgba(150,128,100,0)'); x.fillStyle = g; x.fillRect(24, 24, 464, 208); return c; })(), false)), roughness: 0.98 }), y = 0.013, a = 0.78, zc = z - 0.72; quadUV(mat, [X - a, y, zc + 0.40], [X + a, y, zc + 0.40], [X + a, y, zc - 0.40], [X - a, y, zc - 0.40]); boxW(K.rubber, X, y / 2, zc, 2 * a, y, 0.80, 1 | 2 | 4 | 8); }
@@ -17979,6 +18023,16 @@ index 788a2386..6abf4292 100644
 +      m.onBeforeCompile = (sh) => { sh.uniforms.uStH = V.uH; sh.uniforms.uStL = V.uL; sh.uniforms.uStW = W; sh.uniforms.uStO1 = { value: own }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vStP;').replace('#include <project_vertex>', '#include <project_vertex>\nvStP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ST53GLSL).replace('#include <color_fragment>', '#ifdef USE_MAP\ndiffuseColor.rgb = stFace(diffuseColor.rgb, uStO1, vMapUv);\n#endif\n#include <color_fragment>'); }; m.customProgramCacheKey = () => 'st53'; m.needsUpdate = true; }
 +
++    /* A ROW'S BARE SIDE, where it stands over a lower neighbour: rendered cement nobody has painted for thirty years, black with rain from its top edge down, patched, a line where each floor lies; lit as the photographs beside it are at every hour (it had been one flat brown sheet in the last picture of ending A) */
++    function wGable(seed) { const W = 512, [c, x] = wCanvas(W, W), r = rng(seed); x.fillStyle = '#8c7759'; x.fillRect(0, 0, W, W); wSpots(x, W, W, r, 90, 0.07, 40, 150);
++      for (let i = 0; i < 9; i++) { const w = 40 + r() * 130, h = 30 + r() * 110, a = r() * W, b = 60 + r() * (W - 60), l = r() < 0.6; x.fillStyle = l ? 'rgba(168,152,128,0.10)' : 'rgba(30,24,20,0.10)'; x.fillRect(a, b, w, h); x.fillRect(a + 6, b - 7, w * 0.7, h + 15); }
++      for (const y of [0.34, 0.67]) { x.fillStyle = 'rgba(24,18,14,0.38)'; x.fillRect(0, W * y, W, 3); x.fillStyle = 'rgba(190,172,146,0.16)'; x.fillRect(0, W * y - 5, W, 4); }
++      { const g = x.createLinearGradient(0, 0, 0, 74); g.addColorStop(0, 'rgba(20,16,13,0.80)'); g.addColorStop(0.35, 'rgba(22,18,14,0.42)'); g.addColorStop(1, 'rgba(22,18,14,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 74); }
++      for (let i = 0; i < 74; i++) { const sx = r() * W, w = 1 + r() * r() * 13, y0 = r() < 0.72 ? 0 : W * (r() < 0.5 ? 0.34 : 0.67), L = 30 + r() * r() * 330, a = 0.10 + r() * 0.30, g = x.createLinearGradient(0, y0, 0, y0 + L); g.addColorStop(0, `rgba(18,14,11,${a})`); g.addColorStop(0.5, `rgba(18,14,11,${a * 0.55})`); g.addColorStop(1, 'rgba(18,14,11,0)'); x.fillStyle = g; for (let k = 0; k < 3; k++) x.fillRect(sx + (r() - 0.5) * w * 0.6, y0, w * (0.4 + r() * 0.6), L * (0.6 + r() * 0.4)); }
++      x.drawImage(grain53(), 0, 0); x.drawImage(grain53(), 131, 77); return c; }
++    function mGable() { if (mGable.m) return mGable.m; const m = B({ color: 0xffffff, toneMapped: false, alphaTest: 0.5, map: tex(done(THREE, wGable(53612), false)) }); m.color.multiplyScalar(0.58); faceHook(m, 0.58, 'gable'); return mGable.m = m; }
++    /* (one side at x, its face to `s` (1 toward +x), from zf nine metres back, y0 to y1; each half a finger proud of the dark box it stands on) */
++    function gable53(x, zf, f, y0, y1, s, deep = 9.0) { const px = x - s * 0.004, zb = zf - f * deep, fwd = s > 0 ? [Math.max(zf, zb), Math.min(zf, zb)] : [Math.min(zf, zb), Math.max(zf, zb)]; quadUV(mGable(), [px, y0, fwd[0]], [px, y0, fwd[1]], [px, y1, fwd[1]], [px, y1, fwd[0]]); }
 +    /* THE HOTEL'S FRONT IN RELIEF: the same picture, whole, laid on what it shows: each window a hand's breadth back in its opening over a sill, each machine a box on the wall, a band proud of it at every floor, the drain down its side; the shade under each. Every measure read off the picture's own points (1360 by 2048). `w508`: the window
 +       with the gap between its curtains, on the fifth floor: its light is a sheet of its own over the same window dark, so it can sink and go out (WORLD.light('w508', k)) */
 +    function face53() { return { rows: [[112, 298, [[40, 272], [397, 630], [745, 982], [1102, 1332]]], [556, 750, [[38, 270], [395, 628], [743, 982], [1100, 1335]]], [1005, 1193, [[36, 272], [391, 628], [741, 978], [1101, 1333]]], [1443, 1628, [[36, 270], [388, 628], [740, 982], [1100, 1335]]], [1855, 2005, [[34, 262], [389, 628], [740, 980], [1102, 1335]]]],
