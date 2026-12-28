@@ -1,0 +1,21 @@
+{
+ "id": "28123454-LENS",
+ "by": "LENS",
+ "commit": "6360f9a30e18c141f8b1c93c761c3b6be7ed9028",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "lists proof",
+   "run": "bash farm-with/fts.sh",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "chaptertest",
+   "run": "node chaptertest.mjs",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28123454-LENS.patch"
+}
