@@ -1,0 +1,23 @@
+{
+ "id": "28174631-HIM",
+ "by": "HIM",
+ "commit": "e92f9eec8fb8af476962724bc7d65c520a30cb1e",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c1 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c1 phone 3 A=10.5-60#1 cord=13.5-28#1 keepsake=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 A=10.5-60#1 cord=13.5-28#1 keepsake=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28174631-HIM.patch"
+}
