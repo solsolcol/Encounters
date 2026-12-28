@@ -1,0 +1,58 @@
+{
+ "id": "28102723-DIR3",
+ "by": "DIR3",
+ "commit": "0dc9aea283fa524a5b80dd5a4d6b7763d745d63b",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "A phone",
+   "run": "bash tools/films/board.sh e5c3 A one=phone ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "A desk",
+   "run": "bash tools/films/board.sh e5c3 A one=desk ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "B phone",
+   "run": "bash tools/films/board.sh e5c3 B one=phone ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "B desk",
+   "run": "bash tools/films/board.sh e5c3 B one=desk ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "C phone",
+   "run": "bash tools/films/board.sh e5c3 C one=phone ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "C desk",
+   "run": "bash tools/films/board.sh e5c3 C one=desk ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "D phone",
+   "run": "bash tools/films/board.sh e5c3 D one=phone ",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "D desk",
+   "run": "bash tools/films/board.sh e5c3 D one=desk ",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28102723-DIR3.patch"
+}
