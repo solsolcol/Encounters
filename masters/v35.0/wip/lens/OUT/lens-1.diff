@@ -1,3 +1,20 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 8854764e..43fccdbb 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -914,5 +914,12 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
+    saying so. The tool's own check is run here */
+ if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(process.execPath, [join(DIR, 'tools', 'people', 'lift.mjs'), '--check'], { encoding: 'utf8' }); if (r.status !== 0) errs.push('people: src/people/lifted.mjs is not what the finale would give today: ' + String(r.stderr || r.stdout || r.error).trim().split('\n').pop()); console.log('the shared bodies are eased as the finale eases them:', r.status === 0); }
+ 
++/* v35.0 (28 Dec 2026, R291): A FILM SHOT AGAIN (`filmLife.<film>.shots`): every shot has its second and one kind; its first begins with the film; and where its lens is to be looked for, the place has been found beforehand (tools/films/keep.mjs): a search on the picture a cut falls on is two or three pictures late on a phone */
++for (const [key, ch] of Object.entries(chapters)) { const L = ch.filmLife; if (!L || typeof L !== 'object') continue; let n = 0; const KIND = ['eyes', 'face', 'over', 'two', 'thing', 'wide', 'with'];
++  for (const [film, D] of Object.entries(L)) { if (film === 'found' || !D || !Array.isArray(D.shots)) continue; let was = -1; for (const C of D.shots) { n++; const ks = KIND.filter(k => C && C[k] != null && !(k === 'with' && (C.over != null || C.near != null)));      /* (`with` beside `over`: who else belongs in it) */ if (!C || !Number.isFinite(C.t)) { errs.push(`${key}: filmLife.${film}: a shot with no second to begin at (t: ${C && C.t})`); continue; } if (ks.length !== 1) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s is ${ks.length ? ks.join(' and ') : 'of no kind'}`); if (C.t < was) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s stands after one that begins later`); was = C.t; }
++    if (D.shots.length && Number.isFinite(D.shots[0].t) && D.shots[0].t > 0.01) errs.push(`${key}: filmLife.${film}: its first shot begins at ${D.shots[0].t.toFixed(2)} s: say what the film opens on (eyes: true)`);
++    for (const pg of ['phone', 'desk']) { const F = ((L.found || {})[film] || {})[pg] || {}, miss = D.shots.filter(C => C && Number.isFinite(C.t) && ['face', 'over', 'two', 'thing'].some(k => C[k] != null) && !C.eye && (!C.only || C.only === (pg === 'phone' ? 'phone' : 'desktop')) && !F[C.t.toFixed(2)]); if (miss.length) errs.push(`${key}: filmLife.${film}: ${miss.length} shots whose place on a ${pg === 'phone' ? 'phone' : 'desktop'} was not found beforehand (${miss.slice(0, 4).map(C => C.t.toFixed(2)).join(', ')} s): node tools/films/keep.mjs ${key} --write <its parts>/z_found.js`); } }
++  if (n) console.log(`${key}: ${n} shots in its films' own lists`); }
++
+ console.log('errors:', errs.length ? errs : 'none');
+ if (errs.length) process.exit(1);
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
 index 6beff428..7036a3c4 100644
 --- a/docs/SEAMS.md
@@ -12,10 +29,10 @@ index 6beff428..7036a3c4 100644
  | event kind `tug` | v30.0: THE TUG OF WAR (the eighty-third seam; e5c2's PULL IT OUT, plan §6, approved 4 Dec 2026): a line of light from his grip at the screen's foot to the point the chapter gives (`at`: a world point projected every frame, or a screen one), a knot on it that is how far out the thing has come, his STRENGTH on a bar under it; a hold (a finger anywhere, one finger's; the mouse; E or Space) draws the knot out, slower near `cap`, never past it (it cannot be won); every `gap0`..`gap1` s (seeded) the line darkens and trembles for `warn` s and three drawn frames at least, then YANKS (the knot taken back `yankBack`): held through, `yankCost` of strength torn and `cost` of `costStat` paid through evCut; let go in time, answered at once with a soft sound and a gold burst at the grip (`good`, as the seesaw's), `gain` if named; strength drains while held (`drain`; `rest` gives some back let go, 0 by default) and its end ('spent') always comes, `secs` of wall time ending it otherwise ('time'); a press inside `guard` of START is none; `onLevel(tm, ts, held, state, info)` every frame, `onWarn`, `onYank`, `onGood`, `onIdle`; answers `{ score: kept, kept, strength, pulls, yanks, letGo, heldThrough, furthest, paid, secs, ended }`; its briefing low, no panel while it runs (its words at the grip); its own picture (`tug`); docs/V30.0-E5C2-SEAMS.md; fixturetest tugAbsent, tugDemo, tugBriefLow, tugGuard, tugCap, tugLine, tugHeldThrough, tugPaidThroughEvCut, tugGood, tugSpent, tugNeverLocks, tugKey, tugFollows, tugAborted. e5c2 | — |
 diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
 new file mode 100644
-index 00000000..0e30c455
+index 00000000..9694ae84
 --- /dev/null
 +++ b/docs/V35.0-SHOTS.md
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,85 @@
 +# v35.0 · The language an older film is shot again in
 +
 +Chad's R291 and R295 (28 Dec 2026). The plan and THE DIRECTOR'S LAW: docs/V35.0-ALL-CHAPTERS-PLAN.md section 8. Every word and number: the head of `src/films/shots.mjs`. This page: how it is used, seen and checked.
@@ -38,6 +55,8 @@ index 00000000..0e30c455
 +] } }
 +```
 +
++MARKS, beside `shots`: `marks: { lily: [x, z, turn], ryan: [...], until: 74, over: 3 }`: where somebody stands for the whole film, his own eyes' pictures too (so nobody jumps between two pictures): from where the film has them as it begins, carried along whatever they do in it; from `until` they go back to the film's own places in `over` seconds. Where the film's own places are a table in the chapter (e5c4's RING), changing the table is better: who looks at whom comes right by itself.
++
 +Seven kinds: `eyes`, `face`, `over`, `two`, `thing`, `wide`, `with`. Each stands until the next one's `t`; a number for each kind of screen is `[a phone's, a desktop's]`. The film's own `hand`, `breath`, `float`, `look`, `focus`, `blows` and `still` lie under every shot. Where a film gives play back to his eyes, its last shot is `eyes`.
 +
 +What a director reaches for, and how it is said:
@@ -46,7 +65,8 @@ index 00000000..0e30c455
 +|---|---|
 +| a picture that stands still for ten seconds | the shot, with nothing else (`hand: 0`: not even the hand) |
 +| a move that begins when something happens | `push: 1.3, starts: 2.5, ends: 7` (seconds into the shot; slowly begun, slowly ended) |
-+| somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `blur: 4` softer |
++| somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `take: [0.4, 0.3]`: how much of the picture they may cover (nothing said: a quarter of a phone's, a sixth of a desktop's; he stays that edge as he turns, the lens stepping aside with him) |
++| everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp |
 +| somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
 +| a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
 +| a silhouette | `key: 0, torch: 0` before something bright |
@@ -59,8 +79,13 @@ index 00000000..0e30c455
 +
 +- BY NUMBERS, a quarter of a minute, no browser and no card: `ENC_DIST=$PWD/dist node tools/films/plan.mjs e5c4 intro open` (the name in filmLife, then the film's name in tools/filmcheck/films/<key>.js). Each shot's lens on a phone and a desktop at its first and last moment, who is in it, how large, how far turned, and what the solver says. `CHFILE=src/chapters/e5/e5c4.js` reads the chapter just assembled, with no new build.
 +- THE STORYBOARD, on the rented card, under a minute a film: `python3 -I tools/farm/farm.py ask "board e5c4 opening" "bash tools/films/board.sh e5c4 opening" --patch <diff> --by <LANE> --on card1 --mins 12`. First, middle and last picture of every shot, phone and desktop, at full size and in sheets of six; under each the line being said, the director's `why`, and what the solver says. `shots=3,7-12` for some; `with=farm-with/list.js` (and `--with list.js`) lays another list or another light over what the chapter says, for that run alone, with no build: several by commas are several boards.
++- THE LIGHT, MEASURED: `keys=1` on the storyboard: in every shot whose light you have not written, each face is held against what stands behind it; more than a stop darker, and the lamp is stood so that it is half a stop under. The pictures are drawn with it, and `<film>/keys.json` holds it.
 +- A sheet is an index. A picture is judged at its full size, one at a time.
 +- A picture is read from a film that PLAYS. After a jump of the clock a shot is found again from where people stand then: said places are the same, found ones can differ.
++
++## 2b. When the list stands: written down
++
++`ENC_DIST=$PWD/dist CHFILE=src/chapters/e5/e5c4.js node tools/films/keep.mjs e5c4 [--keys <keys.json>] --write masters/v32.0/parts/z_found.js`, and in the chapter `filmLife: Object.assign({...}, { found: FILM_FOUND })`. Each shot's place is found once, here, on a phone's page and a desktop's, and written into the chapter: a search on the picture a cut falls on made two or three pictures late on a slowed processor, at every second cut. What is written is what was chosen (how far round, how far off, which side of whom), never a place in the world: at the cut the lens is set out from where they stand then, on whatever page this is, and asked once whether a wall is before it. Again after every change of a list: chaptertest fails a chapter whose list has a shot that is not in it. `node tools/films/cutcost.mjs e5c4` says what each cut costs (`SLOW=4`).
 +
 +## 3. What the solver says, and what to do
 +
@@ -72,6 +97,9 @@ index 00000000..0e30c455
 +| the line between A and B is crossed | write the side if it is meant |
 +| no place sees X: his own eyes instead | a wall before every place: say an `eye` |
 +| X is not there | nobody of that name is in the film now (or `filmHead` does not know the name) |
++| X takes 41 % of the picture | the near one is a wall, not an edge: people a metre apart leave no room for a shoulder on a phone: `two` in depth, or a face alone, or `take` if it is meant |
++| a mouth stands in the lowest fifth | the words are laid there: lift the lens's look (`y`), or leave it |
++| a game is open under this picture | his own eyes there, or `game: true` |
 +| no lamp of his burns here to light them with | `key` stands the lamp he carries where the light is to come from: a chapter where he has none lights its people by its own means |
 +
 +## 4. What a chapter gives
@@ -89,7 +117,7 @@ index 00000000..0e30c455
 +
 +## 6. What it costs
 +
-+Nothing where nothing is declared. Declared: the solver works at a cut only (a few thousandths of a second); one lens a frame after that. A light is the lamp that is there already, moved: no program is made anew. A near picture draws near bodies: a film's cost is counted per shot (`tris`, `calls` in board.json).
++Nothing where nothing is declared. Declared: at a cut one place is set out from what was found beforehand; one lens a frame after that. A light is the lamp that is there already, moved: no program is made anew. A near picture draws near bodies: a film's cost is counted per shot (`tris`, `calls` in board.json).
 diff --git a/fixturetest.mjs b/fixturetest.mjs
 index 6f87fc1f..456edc15 100644
 --- a/fixturetest.mjs
@@ -162,8 +190,16 @@ index 21d7001f..bd07c45b 100644
        pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
                dist: pileDist, screen: pileScreen, inView: pileInView,
                hits: pointerHitsPile, interact: interactPile,
+diff --git a/masters/v32.0/parts/z_found.js b/masters/v32.0/parts/z_found.js
+new file mode 100644
+index 00000000..696dbcce
+--- /dev/null
++++ b/masters/v32.0/parts/z_found.js
+@@ -0,0 +1,2 @@
++  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
++  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
 diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
-index 6355a54d..c9a7f23a 100644
+index 6355a54d..d7831c09 100644
 --- a/masters/v32.0/parts/z_tail.js
 +++ b/masters/v32.0/parts/z_tail.js
 @@ -93,10 +93,63 @@
@@ -231,6 +267,15 @@ index 6355a54d..c9a7f23a 100644
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+@@ -115,7 +168,7 @@
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
+-    filmLife: LIFE54,
++    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
 diff --git a/src/chapters/chtest.js b/src/chapters/chtest.js
 index a76f40b6..fef5aaf5 100644
 --- a/src/chapters/chtest.js
@@ -244,7 +289,7 @@ index a76f40b6..fef5aaf5 100644
           drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
           step as CLOSE THE CIRCLE ('circle') */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index cf4cd751..e98b219f 100644
+index cf4cd751..5e98537f 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -14680,6 +14680,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
@@ -256,7 +301,16 @@ index cf4cd751..e98b219f 100644
        pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
                dist: pileDist, screen: pileScreen, inView: pileInView,
                hits: pointerHitsPile, interact: interactPile,
-@@ -15030,10 +15032,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14902,6 +14904,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+     };
+   }
+   const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');
++  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
++  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
+   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v32.0/parts/z_tail.js:
+      the plan's 8 and 13): the opening, the fence and the turn; their pictures are the stage's (c_yfilm.js, reached as
+      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
+@@ -15030,10 +15034,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
       frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
       The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
@@ -321,8 +375,17 @@ index cf4cd751..e98b219f 100644
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+@@ -15052,7 +15109,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
+-    filmLife: LIFE54,
++    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 5e39db41..a33bbe0e 100644
+index 5e39db41..39c67381 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -18,6 +18,8 @@
@@ -338,7 +401,7 @@ index 5e39db41..a33bbe0e 100644
  import { HAND, FOCUS, PLACE, STEP, c01, smo, onBend, handOf, handN, handK, handLay, breathLay, blowN, stepLong, stepK, stepLay, softStart, softStep, SOFT, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, turnTo } from './hand.mjs';
  import { LOOKS, lookFrom } from './looks.mjs';
  import { headsOf } from './heads.mjs';
-+import { shotsOf, windowsOf, kindOf, nameOf } from './shots.mjs';
++import { shotsOf, windowsOf, kindOf, nameOf, namesOf } from './shots.mjs';
  
 -const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
 +const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
@@ -384,7 +447,7 @@ index 5e39db41..a33bbe0e 100644
 +    for (const l of camera.children) if (l.isLight) for (const o of l.target && l.target.parent === camera ? [l, l.target] : [l]) { if (o.matrixAutoUpdate) o.updateMatrix(); o.matrixWorld.multiplyMatrices(M0, o.matrix); lights.push([o, o.matrixWorldAutoUpdate]); o.matrixWorldAutoUpdate = false; }
 +    if (!key) return true; const l = camera.children.find(q => q.isSpotLight && q.visible && q.target); if (!l) return false; lamps.push([l, l.intensity, l.angle, l.penumbra, l.decay, l.distance, l.color.getHex()]); l.intensity = key.k * key.f * key.f; l.angle = key.wide; l.penumbra = 0.9; l.decay = 2; l.distance = 0; if (key.color != null) l.color.setHex(key.color);
 +    l.matrixWorld.makeTranslation(key.at[0], key.at[1], key.at[2]); l.target.matrixWorld.makeTranslation(key.to[0], key.to[1], key.to[2]); return true; }
-+  const tell = (C, how) => { if (K.cue && (S.told === null || S.told[0] !== C || S.told[1] !== how)) { S.told = [C, how]; K.cue(whoOf(C), how); } };
++  const tell = (C, how) => { if (K.cue && (S.told === null || S.told[0] !== C || S.told[1] !== how)) { S.told = [C, how]; if (kindOf(C)) for (const n of namesOf(C)) K.cue(n, how); else K.cue(C.on, how); } };
  
    /* laid on the lens as this frame's picture is about to be drawn. c: { t, dur (its end), event (a minigame is open), now (the wall's clock, seconds) } */
    function lay(c) {
@@ -414,7 +477,7 @@ index 5e39db41..a33bbe0e 100644
      /* THE ADDED PICTURE: from its own lens, those eyes where they should stand in it; a nod is followed late and in part, as the finale follows one */
 -    if (X) { const e = HD.eyes(X.H, X.e || (X.e = {})), nar = camera.aspect < 1; R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch;
 +    if (!X && on) undress();      // (nothing sees whom it is of: his own eyes, and he is not before them)
-+    if (X && X.shot) { fov = SH.frame(X, t, step, whole); R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch; R.roll = (X.C.roll || 0) * Math.PI / 180; S.d = X.d; S.stand = X.moves || X.C.hand === 0 ? 0 : 1; }
++    if (X && X.shot) { fov = SH.frame(X, t, step, whole); X.fovNow = fov; R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch; R.roll = (X.C.roll || 0) * Math.PI / 180; S.d = X.d; S.stand = X.moves || X.C.hand === 0 ? 0 : 1; }
 +    else if (X) { const e = HD.eyes(X.H, X.e || (X.e = {})), nar = camera.aspect < 1; R.x = X.x; R.y = X.y; R.z = X.z; R.yaw = X.yaw; R.pitch = X.pitch;
        fov = cutFov(X); const h2 = Math.tan(fov * Math.PI / 360), cy = Math.cos(X.yaw), sy = Math.sin(X.yaw), cp = Math.cos(X.pitch), sp = Math.sin(X.pitch), dx = e.p.x - X.x, dy = e.p.y - X.y, dz = e.p.z - X.z, z = Math.max(0.2, -(dx * sy * cp - dy * sp + dz * cy * cp)), x = dx * cy - dz * sy, up = dx * sy * sp + dy * cp + dz * cy * sp;
        /* (he keeps his side of the picture, as far over as leaves his head whole however he turns; and a head that has gone further than a hand's breadth from there is followed, as a hand follows it, a third of a second late: a quick look is his own, and nobody wanders about in his own picture) */
@@ -449,22 +512,22 @@ index 5e39db41..a33bbe0e 100644
    function lookOf(L, name, t = 0) { const D = declOf(L, name); if (!D) return null; let O = D; for (const [a, o] of Array.isArray(D.at) ? D.at : []) if (t >= a && IS(o)) O = Object.assign({}, D, o); if (!(O.look || O.focus)) return null; const src = O.look || 'plain', key = typeof src === 'string' ? src : JSON.stringify(src); let o = looks.get(key); if (o === undefined) { o = lookFrom(src); looks.set(key, o); } return o; }
    const asksLook = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.look || D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && (a[1].look || a[1].focus)))); }), asksFocus = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1].focus))); });
 +  /* a film's shots as this screen has them, for whoever photographs or steps them */
-+  const listed = (D) => (D && D.shots ? windowsOf(D.shots, camera.aspect < 1, Infinity).map(([a, b, C], i) => ({ i, t0: a, t1: b, kind: kindOf(C), who: whoOf(C) || null, why: C.why || null })) : null);
++  const listed = (D) => (D && D.shots ? windowsOf(D.shots, camera.aspect < 1, Infinity).map(([a, b, C], i) => ({ i, t0: a, t1: b, kind: kindOf(C), who: whoOf(C) || null, why: C.why || null, lit: C.key !== undefined })) : null);
    /* (under the curtain) does any film ask whom it looks at: then everybody is read there */
 -  const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
 -  return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
 -    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: S.shot.C.on || null, sd: +S.shot.sd.toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
 +  const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut', 'shots'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
 +  return { begin, lay, off, tryKey: (k) => { force = k; }, tellAll: SH.tellAll, kept: (L, name) => { const D = declOf(L, name); return D && Array.isArray(D.shots) ? D.shots.map(C => [C.t, SH.keptOf(C)]) : null; }, declOf, list: (L, name) => listed(declOf(L, name)), lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, get shotAt() { return S.shot && S.shot.shot ? S.shot.t0 : null; }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
-+    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), opens: N.opens.slice(), notes: SH.notes.slice(), shots: S.D && S.D.shots ? { all: listed(S.D), now: S.shot && S.shot.shot ? { t0: S.shot.t0, how: S.shot.how, d: S.shot.d, x: S.shot.x, y: S.shot.y, z: S.shot.z, now: S.shot.now } : null } : null, out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: whoOf(S.shot.C) || null, sd: +(S.shot.sd || 0).toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
++    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), opens: N.opens.slice(), notes: SH.notes.slice(), shots: S.D && S.D.shots ? { all: listed(S.D), now: S.shot && S.shot.shot ? { t0: S.shot.t0, how: S.shot.how, d: S.shot.d, x: S.shot.x, y: S.shot.y, z: S.shot.z, now: S.shot.now, yaw: S.shot.yaw, pitch: S.shot.pitch, fov: S.shot.fovNow, of: S.shot.P ? S.shot.P.map(q => q[0].bone.id) : S.shot.H ? [S.shot.H.bone.id] : [] } : null } : null, out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: whoOf(S.shot.C) || null, sd: +(S.shot.sd || 0).toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
  }
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..7e828046
+index 00000000..a0265eda
 --- /dev/null
 +++ b/src/films/shots.mjs
-@@ -0,0 +1,237 @@
+@@ -0,0 +1,240 @@
 +/* shots.mjs · AN OLDER FILM SHOT AGAIN AS A FILM (Chad's R291, 28 Dec 2026: "Just slightly adding camera wobble or tweaking some angles is not good enough. I asked for a total upgrade that follows the until dawn style that was done in ep 5 chp 5, the cinematic framing, cinematography, finding angles, zoomed out, zoomed in,
 +   over the shoulder, etc, all kinds of movie like angles and framing"; R295: "The shots must all make cinematic and storytelling sense ... Think of yourself as an auteur"). An older film is one long look out of his own eyes. Here a film says what it is SHOT as, a cut list. The film itself runs on underneath, its clock, words,
 +   sounds, people and state untouched (over.mjs lays these pictures on the lens while they are drawn, and takes them off again).
@@ -496,6 +559,8 @@ index 00000000..7e828046
 +export const kindOf = (C) => KIND.find(k => C && C[k] != null) || null;
 +/* whom a shot is of: the name the stage is told */
 +export const nameOf = (C) => { const k = kindOf(C); return k === 'over' ? C.on : k === 'two' ? C.two[0] : k === 'thing' ? (typeof C.thing === 'string' ? C.thing : null) : k === 'face' || k === 'with' ? C[k] : null; };
++/* everybody it has a word to say about, that one first: whose bodies are to be ready near the lens */
++export const namesOf = (C) => [...new Set([nameOf(C), C.over, C.near, ...(Array.isArray(C.two) ? C.two : []), ...(Array.isArray(C.with) ? C.with : [])].filter(n => typeof n === 'string'))];
 +/* the list as this screen shows it: [[from, to, shot], ...] */
 +export function windowsOf(list, narrow, dur) {
 +  const L = (Array.isArray(list) ? list : []).filter(C => C && Number.isFinite(C.t) && kindOf(C) && (!C.only || (C.only === 'phone') === narrow)).slice().sort((a, b) => a.t - b.t);
@@ -696,7 +761,8 @@ index 00000000..7e828046
 +  }
 +  /* where the light on them stands (`key`), found once as the shot begins, from where the lens stood then: a lamp does not go with a lens. Back: { at, to, k, f, wide, color } */
 +  function keyed(X, K1, KS, force) {
-+    const m = X.C.key === undefined && Array.isArray(KS) ? KS.find(q => Math.abs(q[0] - X.of.t) < 0.06) : null, O = force != null ? Object.assign({}, typeof X.C.key === 'object' ? X.C.key : null, { k: force }) : X.C.key !== undefined ? X.C.key : m ? { k: m[1], side: m[2] } : K1; if (!O) return null; const k = typeof O === 'number' ? { side: O } : O, e = X.kind === 'two' ? (X.G || X.E) : X.kind === 'with' ? X.q.p : X.E;
++    const m = X.C.key === undefined && Array.isArray(KS) ? KS.find(q => Math.abs(q[0] - X.of.t) < 0.06) : null, O = force != null ? Object.assign({}, typeof X.C.key === 'object' ? X.C.key : null, { k: force }) : X.C.key !== undefined ? X.C.key : m ? { k: m[1], side: m[2] } : X.kind === 'wide' || X.kind === 'thing' ? null : K1; if (!O) return null;      // (a film's own light is for its faces: a wide picture or a thing has one only where it says so)
++    const k = typeof O === 'number' ? { side: O } : O, e = X.kind === 'two' ? (X.G || X.E) : X.kind === 'with' ? X.q.p : X.E;
 +    if (!X.key || X.key.of !== O.k) { const H = X.H || (X.P && X.P[0][0]), f0 = H && HD.seen(H) ? eyesOf(H).f : null, yw = Math.atan2(X.x - e.x, X.z - e.z), to = f0 && f0.x * Math.cos(yw) - f0.z * Math.sin(yw) < 0 ? -1 : 1, a = yw + (pick(k.side) == null ? 42 * to : pick(k.side)) * RAD, u = (pick(k.up) == null ? 28 : pick(k.up)) * RAD, f = pick(k.far) || 2.4; X.key = { of: O.k, d: [Math.sin(a) * Math.cos(u) * f, Math.sin(u) * f, Math.cos(a) * Math.cos(u) * f], f, k: k.k == null ? 1 : +k.k, wide: (k.wide || 28) * RAD, color: k.color, at: [0, 0, 0], to: [0, 0, 0] }; }
 +    const Z = X.key; ['x', 'y', 'z'].forEach((n, i) => { Z.to[i] = e[n] - (i === 1 ? 0.06 : 0); Z.at[i] = e[n] + Z.d[i]; }); return Z;
 +  }
@@ -781,16 +847,18 @@ index cf3991e7..5426fa34 100644
    /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
 diff --git a/tools/films/board.mjs b/tools/films/board.mjs
 new file mode 100644
-index 00000000..00f42df6
+index 00000000..452c1de5
 --- /dev/null
 +++ b/tools/films/board.mjs
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,44 @@
 +/* board.mjs · THE STORYBOARD OF A FILM AS IT IS SHOT (Chad's R291 and R295, 28 Dec 2026): every shot of its list (src/films/shots.mjs), its first, middle and last picture, on a phone and on a desktop, at their full size; under each the line being said there and the director's own reason, so that the one can be held against the other;
 +   and what the solver had to say of it. This is what whoever directs a film looks at, before anybody else does.
-+     ENC_DIST=<build> OUT=<folder> node tools/films/board.mjs <chapter> <film>[,<film>...] [shots=3,7-12] [one=phone|desk] [with=<file>]        a film: opening, a film of the chapter's own by its name, A to D (its endings)
++     ENC_DIST=<build> OUT=<folder> node tools/films/board.mjs <chapter> <film>[,<film>...] [shots=3,7-12] [one=phone|desk] [with=<file>] [keys=1]        a film: opening, a film of the chapter's own by its name, A to D (its endings)
 +   The film is played through from its beginning (nothing is sought: whoever follows somebody has followed them), thirty steps a second, only what is photographed is drawn; the film's bars are laid on the pictures as the player sees them. A minute a film on the rented card, both screens at once:
 +     python3 -I tools/farm/farm.py ask "board e5c4 opening" "bash tools/films/board.sh e5c4 opening" --patch <your diff> --by <LANE> --on card1 --mins 10        (board.sh lays the sheets too, and sends all of it home: its last line is the link)
 +   `with`: a file that says { <film>: { shots: [...], key: ..., ... }, ... } (the names as filmLife has them: intro, fence, endA): laid over what the chapter says for this run alone, so another list or another light is looked at with no new build; several files, one after another, by commas: each is a board of its own, <film>@<the file's name>
++   `keys=1`: THE LIGHT ON A FACE, MEASURED (Chad's finale: "each face has its own soft light, or it is the darkest thing in the picture"): in every shot whose light the director has not written, each face is held against what stands behind its head, in the picture as it is drawn; where it is more than a stop darker (half as bright), the lamp is tried at two strengths and the one taken that
++   brings it to half a stop under. The pictures are drawn with it, and <film>/keys.json says it, for tools/films/keep.mjs --keys to write into the chapter (`filmLife.found`), where the game finds it
 +   What it writes: <film>/<phone|desk>/<number>-<kind>-<who>-<1|2|3>.jpg, <film>/board.json, and by sheets.py <film>/sheet-<phone|desk>-<n>.jpg, six pictures a sheet */
 +import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from '../gpu/still.mjs'; import { WAY, END } from '../net/ways.mjs';
 +const [, , CH, FILMS = 'opening', ...MORE] = process.argv, opt = Object.fromEntries(MORE.map(q => q.split('='))), OUT = process.env.OUT || '/tmp/board', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); if (!CH) { console.log('board.mjs <chapter> <film>'); process.exit(2); }
@@ -799,6 +867,13 @@ index 00000000..00f42df6
 +/* in the page: the film run on to `to`, step by step, every line that begins written down with its second */
 +const RUN = () => { const had = new WeakSet(), said = []; window.__said = said; window.__run = async (to) => { const E = window.__enc; let was = -1, still = 0; while (E.cine.active() && E.cine.t() < to - 1 / 60) { const n = Math.max(1, Math.min(3, Math.floor((to - E.cine.t()) * 30))); await window.__roll(n, 1000 / 30, to - E.cine.t() < 0.34 ? 5 : 0); for (const r of E.stings()) if (!had.has(r)) { had.add(r); said.push([+E.cine.t().toFixed(2), r.kind]); } const t = E.cine.t(); if (t - was < 0.01) { if (++still > 8) { E.cine.seek(Math.min(to, t + 0.5)); E.cine.resume(); still = 0; } } else still = 0; was = t; } return E.cine.active(); };
 +  const c = window.__enc.renderer.domElement, f = c.toDataURL.bind(c); c.toDataURL = () => f('image/jpeg', 0.95).slice(1); };      // (a picture as a jpeg: a tenth of the way home; the one letter less is what still.mjs cuts from a png's name)
++const sharp = opt.keys ? (await import('sharp')).default : null, lin = Float64Array.from({ length: 256 }, (_, i) => { const v = i / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
++/* how many stops darker the darkest of these faces is than what stands behind its head: the skin between brow and chin, its middle tones; and a ring round the head from the shoulders up, inside the film's bars */
++async function stops(s, asp) { const { data, info } = await sharp(Buffer.from(s.pic, 'base64')).removeAlpha().raw().toBuffer({ resolveWithObject: true }), W = info.width, H = info.height, n = s.now, out = []; if (!n || !n.fov) return null; const h = Math.tan(n.fov * Math.PI / 360), ca = Math.cos(n.yaw), sa = Math.sin(n.yaw), cp = Math.cos(n.pitch), sp = Math.sin(n.pitch), Y = (x, y) => { const i = (Math.round(y) * W + Math.round(x)) * 3; return 0.2126 * lin[data[i]] + 0.7152 * lin[data[i + 1]] + 0.0722 * lin[data[i + 2]]; }, top = s.bars[0] * H + 2, bot = s.bars[1] * H - 2;
++  for (const f of s.faces) { if (!n.of.includes(f[0])) continue; const dx = f[1] - n.x, dy = f[2] - 0.035 * f[4] - n.y, dz = f[3] - n.z, z = -(dx * sa * cp - dy * sp + dz * ca * cp); if (z < 0.2) continue; const px = H / (2 * z * h), cx = W / 2 + (dx * ca - dz * sa) * px, cy = H / 2 - (dx * sa * sp + dy * cp + dz * ca * sp) * px, l = Math.hypot(dx, dz), to = -(f[5] * dx + f[7] * dz) / (l * (Math.hypot(f[5], f[7]) || 1)); if (to < 0.3 || 0.19 * f[4] * px / H < 0.05) continue;
++    const skin = [], back = [], q = f[4] * px; for (let a = -1; a <= 1; a += 0.1) for (let b = -1; b <= 1; b += 0.1) if (a * a + b * b < 1) { const x = cx + a * 0.05 * q, y = cy + b * 0.07 * q; if (x > 1 && x < W - 2 && y > top && y < bot) skin.push(Y(x, y)); } for (let r = 0.19; r < 0.55; r += 0.04) for (let g = -0.2; g <= Math.PI + 0.2; g += 0.16) { const x = cx + Math.cos(g) * r * q, y = cy - Math.sin(g) * r * q; if (x > 1 && x < W - 2 && y > top && y < bot) back.push(Y(x, y)); } if (skin.length < 40 || back.length < 40) continue;
++    skin.sort((a, b) => a - b); back.sort((a, b) => a - b); const mean = (v, a, b) => { const w = v.slice(Math.floor(v.length * a), Math.ceil(v.length * b)); return w.reduce((p, c) => p + c, 0) / w.length; }; out.push({ face: mean(skin, 0.35, 0.85), back: (mean(back, 0.45, 0.55) + mean(back, 0, 1)) / 2 }); }
++  return out.length ? out.sort((a, b) => b.back / b.face - a.back / a.face)[0] : null; }
 +const b = await chromium.launch(LAUNCH);
 +async function side(kind, more = null) {
 +  const desk = kind === 'desk', ctx = await b.newContext(desk ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(), R = {}; p.setDefaultTimeout(240000); p.on('pageerror', e => log(kind, 'PAGEERROR', e.message.slice(0, 300))); p.on('console', m => { if (/shots:|filmLife:|filmHim|filmCut/.test(m.text())) log(kind, m.text().slice(0, 300)); });
@@ -807,16 +882,18 @@ index 00000000..00f42df6
 +  for (const film of FILMS.split(',').sort((a, b) => (b === 'opening') - (a === 'opening'))) { const D = path.join(OUT, film + (more ? '@' + more[0] : ''), kind); fs.mkdirSync(D, { recursive: true });
 +    if (film === 'opening') { if (first !== 'cine') { log(kind, CH, 'has no opening'); continue; } } else { await fresh(); if (names.includes(film)) { await phase((WAY[CH] || {})[film]); let ok = await p.evaluate(k => window.__enc.kit.film(k), film); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), film); } }
 +      else { const i = 'ABCDEF'.indexOf(film); if (i < 0) { log(kind, film + ': no such film of', CH, '(' + names.join(', ') + ', A to D)'); continue; } await phase(END[CH]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), i); } if (!(await until('E.cine.active()', 8))) { log(kind, film, 'did not begin'); continue; } }
-+    await roll(2); const dur = await p.evaluate(() => window.__enc.cine.dur()), L = await p.evaluate(n => window.__enc.lifeShots(n), film === 'opening' ? 'intro' : /^[A-F]$/.test(film) ? 'end' + film : film); if (!L) { log(kind, film, 'declares no shots'); continue; } const pics = []; let live = true;
++    await roll(2); const dur = await p.evaluate(() => window.__enc.cine.dur()), L = await p.evaluate(n => window.__enc.lifeShots(n), film === 'opening' ? 'intro' : /^[A-F]$/.test(film) ? 'end' + film : film); if (!L) { log(kind, film, 'declares no shots'); continue; } const pics = [], lit = []; let live = true;
 +    for (const s of L) { if (only && !only.has(s.i + 1)) continue; const t1 = Math.min(s.t1 == null ? dur : s.t1, dur), len = t1 - s.t0, at = len < 0.7 ? [s.t0 + len / 2] : len < 1.3 ? [s.t0 + 0.08, t1 - 0.08] : [s.t0 + 0.08, s.t0 + len / 2, t1 - 0.08];
-+      for (let j = 0; j < at.length && live; j++) { live = await p.evaluate(t => window.__run(t), at[j]); if (!live) break; const q = await p.evaluate(() => { const s = window.__shot(), E = window.__enc, L = E.life(); return { pic: s.pic, bars: s.bars, black: s.black, broken: s.broken.slice(0, 4), t: E.cine.t(), now: L.shots && L.shots.now, fov: s.cam[16], tris: s.tris, calls: s.calls, said: window.__said.slice() }; });
++      if (sharp) await p.evaluate(() => window.__enc.lifeKey(null));
++      for (let j = 0; j < at.length && live; j++) { live = await p.evaluate(t => window.__run(t), at[j]); if (!live) break;
++        if (sharp && j === 0 && !s.lit && ['face', 'over', 'two'].includes(s.kind)) { const look = async (k) => { const q = await p.evaluate(k => { const E = window.__enc; E.lifeKey(k); const s = window.__shot(), L = E.life(); return { pic: s.pic, bars: s.bars, now: L.shots && L.shots.now, faces: L.faces }; }, k); return stops(q); }, a = await look(0); if (a && Math.log2(a.back / a.face) > 1) { const want = a.back / Math.SQRT2, one = await look(1), two = await look(2.2); let k = 2.2; if (one && one.face >= want) k = Math.max(0.4, Math.log(want / a.face) / Math.max(1e-6, Math.log(one.face / a.face))); else if (one && two && two.face >= want) k = 1 + 1.2 * Math.log(want / one.face) / Math.max(1e-6, Math.log(two.face / one.face)); k = +Math.min(2.2, k).toFixed(2); await p.evaluate(k => window.__enc.lifeKey(k), k); lit.push([+s.t0.toFixed(2), k, +Math.log2(a.back / a.face).toFixed(1)]); log(kind, film, 'shot', s.i + 1, 'its faces', Math.log2(a.back / a.face).toFixed(1), 'stops darker than what stands behind them: k', k); } else await p.evaluate(() => window.__enc.lifeKey(0)); } const q = await p.evaluate(() => { const s = window.__shot(), E = window.__enc, L = E.life(); return { pic: s.pic, bars: s.bars, black: s.black, broken: s.broken.slice(0, 4), t: E.cine.t(), now: L.shots && L.shots.now, fov: s.cam[16], tris: s.tris, calls: s.calls, said: window.__said.slice() }; });
 +        const f = String(s.i + 1).padStart(2, '0') + '-' + s.kind + '-' + (s.who || '') + '-' + (j + 1) + '.jpg', v = q.said.filter(r => TEXT.has(r[1])).filter(r => r[0] <= q.t + 0.05).pop(), l = v && TEXT.get(v[1]); fs.writeFileSync(path.join(D, f), Buffer.from(q.pic, 'base64')); if (q.broken.length) log(kind, f, 'DRAWN WITH A NUMBER THAT IS NONE:', q.broken.join(' | '));
 +        pics.push({ file: kind + '/' + f, i: s.i + 1, n: j + 1, of: at.length, kind: s.kind, who: s.who, why: s.why, t: +q.t.toFixed(2), t0: s.t0, t1, bars: q.bars, black: q.black, how: q.now ? q.now.how : null, d: q.now && q.now.d, size: q.now && q.now.now, tris: q.tris, calls: q.calls, line: l && q.t < v[0] + (l.secs || 3) + 0.4 ? { who: (WHOSE[l.who] || {}).name || l.who, text: l.text, id: l.id, into: +(q.t - v[0]).toFixed(1) } : null }); } if (!live) break; }
-+    const notes = await p.evaluate(() => window.__enc.life().notes); R[film] = { film, dur, pics, notes, said: (await p.evaluate(() => window.__said.splice(0))).filter(r => TEXT.has(r[1])).map(([t, k]) => [t, k, TEXT.get(k).text, TEXT.get(k).secs]) }; log(kind, film, pics.length, 'pictures of', L.length, 'shots;', notes.length, 'words of the solver'); for (const n of notes) log(kind, ' ', n.t, n.kind, n.who || '', '·', n.why); }
++    const notes = await p.evaluate(() => window.__enc.life().notes); R[film] = { film, dur, pics, notes, lit, said: (await p.evaluate(() => window.__said.splice(0))).filter(r => TEXT.has(r[1])).map(([t, k]) => [t, k, TEXT.get(k).text, TEXT.get(k).secs]) }; log(kind, film, pics.length, 'pictures of', L.length, 'shots;', notes.length, 'words of the solver'); for (const n of notes) log(kind, ' ', n.t, n.kind, n.who || '', '·', n.why); }
 +  await ctx.close(); return R;
 +}
 +const want = opt.one ? [opt.one] : ['phone', 'desk']; for (const more of WITH.length ? WITH : [null]) { const all = await Promise.all(want.map(k => side(k, more).catch(e => { log(k, 'BROKE OFF', String(e.message).slice(0, 400)); return {}; })));
-+  for (const film of FILMS.split(',')) { const o = {}; want.forEach((k, i) => { if (all[i][film]) o[k] = all[i][film]; }); if (Object.keys(o).length) fs.writeFileSync(path.join(OUT, film + (more ? '@' + more[0] : ''), 'board.json'), JSON.stringify(o)); } }
++  for (const film of FILMS.split(',')) { const o = {}; want.forEach((k, i) => { if (all[i][film]) o[k] = all[i][film]; }); if (Object.keys(o).length) { const D = path.join(OUT, film + (more ? '@' + more[0] : '')); fs.writeFileSync(path.join(D, 'board.json'), JSON.stringify(o)); if (sharp) { const by = new Map(); for (const v of Object.values(o)) for (const [t, k] of v.lit) by.set(t, [...(by.get(t) || []), k]); fs.writeFileSync(path.join(D, 'keys.json'), JSON.stringify({ [film === 'opening' ? 'intro' : /^[A-F]$/.test(film) ? 'end' + film : film]: [...by].sort((a, b) => a[0] - b[0]).map(([t, v]) => [t, +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)]) })); } } } }
 +log('DONE'); await b.close(); process.exit(0);
 diff --git a/tools/films/board.sh b/tools/films/board.sh
 new file mode 100644

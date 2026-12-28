@@ -11,8 +11,16 @@ index 21d7001f..bd07c45b 100644
        pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
                dist: pileDist, screen: pileScreen, inView: pileInView,
                hits: pointerHitsPile, interact: interactPile,
+diff --git a/masters/v32.0/parts/z_found.js b/masters/v32.0/parts/z_found.js
+new file mode 100644
+index 00000000..696dbcce
+--- /dev/null
++++ b/masters/v32.0/parts/z_found.js
+@@ -0,0 +1,2 @@
++  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
++  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
 diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
-index 6355a54d..c9a7f23a 100644
+index 6355a54d..d7831c09 100644
 --- a/masters/v32.0/parts/z_tail.js
 +++ b/masters/v32.0/parts/z_tail.js
 @@ -93,10 +93,63 @@
@@ -80,3 +88,12 @@ index 6355a54d..c9a7f23a 100644
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+@@ -115,7 +168,7 @@
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
+-    filmLife: LIFE54,
++    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();

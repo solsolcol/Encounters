@@ -7,3 +7,8 @@ HANDED TO MAIN 08:50: OUT/him-1.diff + OUT/pic. MAIN's word back: he works; mend
 Lays on this body tried and refused: Hands_Pockets (behind his back: hands sunk in the seat from behind), Relax_Stand (hands in the thighs), Idle_4 (both knees bent). w/deps = tools with their modules (retarget, posedump, posedraw, stance, feet).
 NOW 09:00: card /root/him/meas.sh m1: the build with him and without him (base): page memory, the wait, the card's memory; a new storyboard of the opening.
 NEXT: read them; seek, skip, replay, Continue; motion check with him; facecheck; endings' pictures again; then e5c3.
+NOW (09:25 UTC): THE WHOLE OF HIM IS ONE ENGINE PIECE NOW: src/people/himself.mjs (his body's list, takes, whom he looks at, chest, seat, torch, face, hair, wrap) over src/people/him.mjs (where he stands, from the film's lens). A chapter DECLARES him:
+  e5c4: masters/v32.0/parts/c_zzahim.js (25 lines; the long first cut kept in w/c_zzahim.long.js). e5c3: masters/v31.0/parts/c_zzahim.js (15 lines), begun 09:16:05, first check 09:20:41 (his 14 spoken lines timed, noted, their lips made: assets/faces-e5c3.json).
+RUNNING on the card, folder /root/him: mc.sh (build + motion check with him in every step, both chapters): mc-e5c3.txt, mc-e5c4.txt, mc.done.
+MEASURED: with him against without him (HEADS in both): the card's memory 2297 / 2234 MB (+63: his pictures 49, his shape 15); the page's own 712 / 731 at the most; the wait at a quarter speed 38.9 / 37.5 s.
+NEXT: the fence's two small jumps (62.57, 65.80); pictures of e5c3; a frame's cost and his lighter level in wide pictures; seek, skip, replay, Continue; hand over him-2.diff; then e5c2, e5c1, e4, e3.

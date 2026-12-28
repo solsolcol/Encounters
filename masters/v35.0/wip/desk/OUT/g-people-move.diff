@@ -53,16 +53,16 @@ index 6f87fc1f..9ded89b9 100644
        const n = E.people(); await frames(3); R.laid.letGo = n.sets === 0 && E.people().frames === n.frames;
      } finally { E.renderer.render = raw; E.scene.remove(who); g.dispose(); mat.dispose(); if (had) C.films.peopleProof = had; else delete C.films.peopleProof; if (E.cine.active()) E.cine.skip(); await until(() => E.getState() === 'play'); }
 diff --git a/masters/up/ch2/parts/people.js b/masters/up/ch2/parts/people.js
-index 40021be9..a5b400e2 100644
+index 40021be9..3d18e2eb 100644
 --- a/masters/up/ch2/parts/people.js
 +++ b/masters/up/ch2/parts/people.js
 @@ -81,6 +81,9 @@
         measured once now and never again, and why the meshes give up frustum
         culling (the bind-pose box is not where she is standing).          */
      let mumMixer = null, mumHead = null, mumTalk = 0;
-+    /* v35.0 (R238 to R242): MA WALKS, STOPS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's */
++    /* v35.0 (R238 to R242): MA WALKS, STOPS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. Her feet are her take's own (`feet: false`): she goes back from the door on a walk that stops, played backwards, and with her feet held under it she stood half a second in a lunge */
 +    if (ctx.lib) { const her2 = { group: mother, get mixer() { return mumMixer; }, get ready() { return !!mumMixer; } };
-+      ctx.lib.people(THREE, { who: { mother: { P: () => her2, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
++      ctx.lib.people(THREE, { who: { mother: { P: () => her2, not: ['play'], rock: true, seed: 53, leg: 0.6, feet: false } } }); }
      /* v5.02: the four RETARGETED clips (idle, talk, walkstart, walkstop),
         baked onto her own skeleton offline so playing one costs nothing but
         a mixer. Until they land she keeps the model's built-in idle and the
@@ -162,16 +162,16 @@ index 63af690c..8007fad4 100644
      /* ---- THE STOOL'S GLOW: on the floor round his stool while it is the order (a press or a step into it sits him) */
      const tGlowW = tex(makeGlowTex(THREE, cnv, [255, 226, 170]));
 diff --git a/src/chapters/ch2.js b/src/chapters/ch2.js
-index bcf6f629..4a271693 100644
+index bcf6f629..f4def493 100644
 --- a/src/chapters/ch2.js
 +++ b/src/chapters/ch2.js
 @@ -812,6 +812,9 @@
         measured once now and never again, and why the meshes give up frustum
         culling (the bind-pose box is not where she is standing).          */
      let mumMixer = null, mumHead = null, mumTalk = 0;
-+    /* v35.0 (R238 to R242): MA WALKS, STOPS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's */
++    /* v35.0 (R238 to R242): MA WALKS, STOPS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. Her feet are her take's own (`feet: false`): she goes back from the door on a walk that stops, played backwards, and with her feet held under it she stood half a second in a lunge */
 +    if (ctx.lib) { const her2 = { group: mother, get mixer() { return mumMixer; }, get ready() { return !!mumMixer; } };
-+      ctx.lib.people(THREE, { who: { mother: { P: () => her2, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
++      ctx.lib.people(THREE, { who: { mother: { P: () => her2, not: ['play'], rock: true, seed: 53, leg: 0.6, feet: false } } }); }
      /* v5.02: the four RETARGETED clips (idle, talk, walkstart, walkstop),
         baked onto her own skeleton offline so playing one costs nothing but
         a mixer. Until they land she keeps the model's built-in idle and the
@@ -313,7 +313,7 @@ index 0f99753d..0ccd355e 100644
      /* (worked out down the spine itself, from the hips' own way in the world: the bodies' matrices are made once, by the drawing) */
      const L = X.line || (X.line = lineOf(X)); if (!L) return; const ry = X.facing(), sx = Math.cos(ry), sz = -Math.sin(ry); X.group.updateWorldMatrix(false, false); for (const o of X.over) o.updateWorldMatrix(false, false); X.hips.updateWorldMatrix(false, false); _w.setFromRotationMatrix(_m4.extractRotation(X.hips.matrixWorld));
 diff --git a/tools/filmcheck/ch2/baseline-phone.json b/tools/filmcheck/ch2/baseline-phone.json
-index d28ac7a9..ad494c51 100644
+index d28ac7a9..1fd72115 100644
 --- a/tools/filmcheck/ch2/baseline-phone.json
 +++ b/tools/filmcheck/ch2/baseline-phone.json
 @@ -1,32 +1,25 @@
@@ -321,8 +321,8 @@ index d28ac7a9..ad494c51 100644
   "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
 - "at": "2026-12-25T06:47:06.127Z",
 - "sha1": "7a3e1746da8ec9bbadfc501f01d883b6a922ef0b",
-+ "at": "2026-12-28T09:13:59.976Z",
-+ "sha1": "19d0822a6fac97302339ff1c2cdfbf3f1a08507e",
++ "at": "2026-12-28T09:26:15.785Z",
++ "sha1": "6242d37444d36a43d9cf1f7521f273c345b0f8c8",
   "who": {"her":[-1.798,-0.803],"mother":[1.355,2.859]},
   "faults": [
 -  {"film":"endA","kind":"slide","who":"his own eyes","t0":1.23,"t1":1.23,"n":1,"worst":0.56,"note":"m/s over the ground and no step in it","seen":1,"take":""},
@@ -340,7 +340,7 @@ index d28ac7a9..ad494c51 100644
    {"film":"endB","kind":"slide","who":"his own eyes","t0":1.23,"t1":1.23,"n":1,"worst":0.57,"note":"m/s over the ground and no step in it","seen":1,"take":""},
 +  {"film":"endB","kind":"still","who":"his own eyes","t0":4.87,"t1":8.67,"n":20,"worst":3.9,"note":"seconds without a breath","seen":20,"take":""},
    {"film":"endB","kind":"door","who":"mother","t0":7.93,"t1":8.23,"n":4,"worst":49,"note":"door the bedroom door","seen":4,"take":"idle"},
--  {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":19,"note":"door the bedroom door","seen":1,"take":"walkstop"},
+   {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":19,"note":"door the bedroom door","seen":1,"take":"walkstop"},
 -  {"film":"endB","kind":"snap","who":"mother","t0":18.13,"t1":18.17,"n":2,"worst":87.06,"note":"footR","seen":2,"take":"walkstop"},
 -  {"film":"endB","kind":"snap","who":"mother","t0":18.13,"t1":18.17,"n":2,"worst":73.63,"note":"handL","seen":2,"take":"walkstop"},
 -  {"film":"endB","kind":"lens","who":"the camera","t0":19.47,"t1":20.8,"n":41,"worst":13.08,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
@@ -351,7 +351,6 @@ index d28ac7a9..ad494c51 100644
 -  {"film":"endC","kind":"lens","who":"the camera","t0":3.63,"t1":3.63,"n":1,"worst":0.39,"note":"its way, m/s changed in a frame","seen":1,"take":""},
 -  {"film":"endC","kind":"lens","who":"the camera","t0":5.23,"t1":5.23,"n":1,"worst":0.92,"note":"its way, m/s changed in a frame","seen":1,"take":""},
 -  {"film":"endC","kind":"still","who":"his own eyes","t0":6,"t1":11.6,"n":29,"worst":5.67,"note":"seconds without a breath","seen":29,"take":""},
-+  {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":14,"note":"door the bedroom door","seen":1,"take":"walkstop"},
 +  {"film":"endB","kind":"lens","who":"the camera","t0":19.47,"t1":20.8,"n":41,"worst":13.1,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
 +  {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":0.93,"n":26,"worst":31.33,"note":"its look, degrees/s changed in a frame","seen":26,"take":""},
 +  {"film":"endC","kind":"lens","who":"the camera","t0":1.43,"t1":1.43,"n":1,"worst":0.36,"note":"its way, m/s changed in a frame","seen":1,"take":""},
@@ -364,7 +363,7 @@ index d28ac7a9..ad494c51 100644
   ]
  }
 diff --git a/tools/filmcheck/ch2/baseline.json b/tools/filmcheck/ch2/baseline.json
-index 2d0d66ce..c67a115c 100644
+index 2d0d66ce..11826156 100644
 --- a/tools/filmcheck/ch2/baseline.json
 +++ b/tools/filmcheck/ch2/baseline.json
 @@ -1,32 +1,25 @@
@@ -372,8 +371,8 @@ index 2d0d66ce..c67a115c 100644
   "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
 - "at": "2026-12-25T06:47:06.028Z",
 - "sha1": "7a3e1746da8ec9bbadfc501f01d883b6a922ef0b",
-+ "at": "2026-12-28T09:13:46.197Z",
-+ "sha1": "19d0822a6fac97302339ff1c2cdfbf3f1a08507e",
++ "at": "2026-12-28T09:27:18.138Z",
++ "sha1": "6242d37444d36a43d9cf1f7521f273c345b0f8c8",
   "who": {"her":[-1.798,-0.803],"mother":[1.355,2.859]},
   "faults": [
 -  {"film":"endA","kind":"slide","who":"his own eyes","t0":1.23,"t1":1.23,"n":1,"worst":0.56,"note":"m/s over the ground and no step in it","seen":1,"take":""},
@@ -391,7 +390,7 @@ index 2d0d66ce..c67a115c 100644
    {"film":"endB","kind":"slide","who":"his own eyes","t0":1.23,"t1":1.23,"n":1,"worst":0.57,"note":"m/s over the ground and no step in it","seen":1,"take":""},
 +  {"film":"endB","kind":"still","who":"his own eyes","t0":4.87,"t1":8.67,"n":20,"worst":3.9,"note":"seconds without a breath","seen":20,"take":""},
    {"film":"endB","kind":"door","who":"mother","t0":7.93,"t1":8.23,"n":4,"worst":49,"note":"door the bedroom door","seen":4,"take":"idle"},
--  {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":19,"note":"door the bedroom door","seen":1,"take":"walkstop"},
+   {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":19,"note":"door the bedroom door","seen":1,"take":"walkstop"},
 -  {"film":"endB","kind":"snap","who":"mother","t0":18.13,"t1":18.17,"n":2,"worst":87.06,"note":"footR","seen":2,"take":"walkstop"},
 -  {"film":"endB","kind":"snap","who":"mother","t0":18.13,"t1":18.17,"n":2,"worst":73.63,"note":"handL","seen":2,"take":"walkstop"},
 -  {"film":"endB","kind":"lens","who":"the camera","t0":19.47,"t1":20.8,"n":41,"worst":13.08,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
@@ -402,7 +401,6 @@ index 2d0d66ce..c67a115c 100644
 -  {"film":"endC","kind":"lens","who":"the camera","t0":3.63,"t1":3.63,"n":1,"worst":0.39,"note":"its way, m/s changed in a frame","seen":1,"take":""},
 -  {"film":"endC","kind":"lens","who":"the camera","t0":5.23,"t1":5.23,"n":1,"worst":0.92,"note":"its way, m/s changed in a frame","seen":1,"take":""},
 -  {"film":"endC","kind":"still","who":"his own eyes","t0":6,"t1":11.6,"n":29,"worst":5.67,"note":"seconds without a breath","seen":29,"take":""},
-+  {"film":"endB","kind":"door","who":"mother","t0":18.03,"t1":18.03,"n":1,"worst":14,"note":"door the bedroom door","seen":1,"take":"walkstop"},
 +  {"film":"endB","kind":"lens","who":"the camera","t0":19.47,"t1":20.8,"n":41,"worst":13.1,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
 +  {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":0.93,"n":26,"worst":31.33,"note":"its look, degrees/s changed in a frame","seen":26,"take":""},
 +  {"film":"endC","kind":"lens","who":"the camera","t0":1.43,"t1":1.43,"n":1,"worst":0.36,"note":"its way, m/s changed in a frame","seen":1,"take":""},
