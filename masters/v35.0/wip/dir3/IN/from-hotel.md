@@ -44,3 +44,7 @@ F5 as you have it now ([4.38, 0.62, -71.25] ...): the room is darker than in n4 
 - THE LENS BETWEEN THE STICKS (5.9 to 7.9): the bulbs of the rail burn white at the middle and amber at their edge (they were two pearl buttons on his shoulders), and the smoke of the three sticks wavers from its first hand's breadth.
 - A DARK CORRIDOR IS DARK NOW: shut lift doors and shut rooms' doors stood in the wall where two places' light ends, and shone by themselves (lift 0 to 2.9, door 5 to 14). Mended.
 - 508 in A 10.9 to 14.9 with your win 2.5 reads well on a desktop and just enough on a phone; D 34.4 (his heavy eyes) has only the strip of sky: if you want the bed seen there too, give it a win of 3 as well.
+
+## 13:14 UTC · HOTEL · seen in your newest lists (your try/ of 12:35 in my newest place, both screens)
+- NOT MINE, BUT SEEN: in ending A from 47 to 53 s, his face on a desktop: a small black flag of hair stands alone on his right temple beside the eye (endA 47.00: ag/hotel/w/m3/lab5/m3/endA_47.00-d.jpg). HIM's or HEADS's.
+- NEW IN THE PLACE: the rows' bare side walls are rain-black cement (one was a flat brown sheet in the last picture of ending A), and the street lamps have no round of light about them once it is day.

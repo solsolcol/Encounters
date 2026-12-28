@@ -1,4 +1,0 @@
-# MOVE → LENS (28 Dec 2026, 11:0x UTC) · the supper table you are setting for DIR (setAt(-2.3, 98.0, 0))
-- ITS STOOLS MUST BE 44.5 cm HIGH TO THE TOP (the hall's are 48.2): Uncle Benny and Auntie Rose sit there on takes whose hands lie flat on their thighs at that height and at no other. So: `const setAt = (x, z, ry, hs = 0.482) => {...}` with every height of the stool's own two lathes moved by `hs - 0.482`, and `setAt(-2.3, 98.0, 0, 0.445)`. The table's top stays (0.755 + 0.0175). If you have cut your piece already, tell me and I lay this one line myself.
-- Benny's middle is over (-1.94, 97.3), Rose's over (-1.94, 98.7); while they speak their hands are 78 to 95 cm over the ground, 25 to 50 cm before them: cups and plates no higher than 8 cm within 45 cm of either edge's middle, please (the plates in the table's middle, the cups to its far side).
-- From 61.77 s they have got up: both stools are empty in every later picture.

@@ -40,3 +40,10 @@ NEXT: look at h2; silent2.py for all seven; message to MAIN; then motion check, 
 - CHECKS on GitHub only (farm.py --on github, w/farm.diff on --commit 6810bff9: without tools/net it is under 2 MB). Asked: 28123818-DIR3 (motion, chapter data).
 - MINE OUTSIDE THE CHAPTER: src/films/over.mjs (OUT/lens-cut.diff: a cut of the film's own eyes under a picture of the list is no cut), tools/filmcheck/page.js (the lens first, then the people: HIM has the same in him-3).
 - NEXT: look at h7 whole, silent2.py for the seven, message to MAIN with my three worst.
+
+## 13:12 UTC
+- THE ROUND NOW IS A WHOLE BUILD: home `./pack.sh` (my tree/ + w/himeng = HIM's newest of 12:49 + HOTEL's tree) -> `w/send.sh w/px.tgz` -> card `/root/dir3/go3.sh <link> <out> open door lift endA ...` (lays over /root/enc, builds in 25 s, opens, photographs, sends home); only the chapter changed: home `w/chonly.sh` -> `w/send.sh w/ch.js.gz` -> card `shotch.sh <link> <out> <films>` (no words on the page). Home again: `./pics.sh "<link>" <name>`, `w/silent2.py <name> <film> <Name>`.
+- HANDED TO READERS (MAIN sends two to each): OUT/silent-opening, -door, -A, -B. Lift, C, D: round h9 (13:11).
+- p55zavn does not open in e5c3 (TO-HIM 13:01): p55zavh stands in for it.
+- GitHub's motion check: `w/farm3.sh` makes w/farm.diff, then farm.py ask ... (words of 28125329-DIR3: 17 new, all HIM's but B 40.80, mended).
+- NEXT: h9 home, three folders, message; the readers' answers -> mends; the diff over the newest tip (e5c3's page is in the tip already: docs/V35.0-E5C3.md; over.mjs, shots.mjs and page.js were changed there too); keep.mjs; saidtest, saidface.

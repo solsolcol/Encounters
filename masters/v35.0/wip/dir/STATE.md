@@ -1,6 +1,7 @@
-# DIR · STATE (28 Dec 2026, 12:41 UTC)
-MY COPY ag/dir/tree (6810bff9): its INDEX holds everybody's newest (HIM t5 12:28, MOVE t3 12:15 with people/now, ROAD 12:14's c_castlight + light/index, LENS all.diff 12:20, HEADS' tree 11:40 to 12:12: nine heads, cast/mix/skin/c_zzface joined by hand); `git diff` + z_shots.js are mine: z_shots.js, z_tail.js, docs; and stand-ins: c_yfilm.js (RINGFIRST, HECOMES/HEGOES, looks, RINGGIVE = Desmond into the middle, talkOf without the take at ry54o2), c_yhome.js (Lily's turns), b_zvillage.js + b_worldv_village.js (the table straight again, the supper on it). HIM carries my marks of 12:24 already.
-THE OPENING: FIFTH STAGING (MAIN's seven decisions after the third pair): b15 seen: right. Frames mended for the page's true width (half width: phone .462, desktop 1.778 x tan(fov/2): the bars take the rest): b16 (opening, fence, turn) running on card 2: /root/dir/run16.log.
-NEXT: look at b16; OUT/silent-opening; PLACES-OPENING.md anew (the fifth staging) + lines to MOVE, HIM, LENS, HEADS (black tab under the lip); fence; turn; A to D.
-SAVED: ag/dir/save/1235, save/1225.
-CARD 2 (session fd5c31cb..): /root/dir: set.sh <commit> <link> (lays my pack), run.sh <tag> <films> (builds, boards side by side, links last). w/upl.py <media id> <file> sends a pack to an address from the session's record.
+# DIR · STATE (28 Dec 2026, 13:22 UTC)
+MAIN's decisions after readers 4 and the fence's 1: ag/dir/IN/MAIN-13h.txt (word for word). READERS: IN/reader4-*.txt, IN/fence1-*.txt. b17/silent-opening and b16/silent-fence: leave as they are.
+MY COPY ag/dir/tree (6810bff9): INDEX = everybody's newest (MOVE's mini2 of 13:05, LENS' village files of 13:07 with the table turned, HEADS' assemble lines, p55zavh); `git diff` = mine: z_shots.js, z_tail.js, docs, and stand-ins: c_yfilm.js (RINGFIRST, HECOMES, looks at the table), c_zzahim.js (his seat, his way, his walk's end), b_zvillage.js (his stool), b_worldv_village.js (his plate).
+THE OPENING, FINAL STAGING (w/open7.py, open8.py, open9.py): asked as b20 (farm, card1). NEXT: look at it, OUT/silent-opening, a line to MAIN; PLACES for MOVE, HIM, LENS.
+ENDING A: b19 whole board home, pages in b19/look, being looked at. Mended in the list: 2, 4, 7 (they pass us one by one, he and the boy last), 13, 14.
+THE FENCE: his seven points 8 to 14 to be built next. THE TURN: b17 seen; wide frame of the boy mended.
+LENS brings { t, into: 'eyes', from: 'shoulder', secs } and { t, into: 'shoulder', secs }.

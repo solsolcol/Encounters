@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
-index da6bd09d..db2a9c34 100644
+index da6bd09d..30768763 100644
 --- a/masters/v32.0/parts/b_worldv_village.js
 +++ b/masters/v32.0/parts/b_worldv_village.js
 @@ -49,7 +49,7 @@
@@ -88,7 +88,7 @@ index da6bd09d..db2a9c34 100644
          for (let i = 0; i < N; i++) { const so = (i, sd) => sd * (0.13 + 0.50 * TS[i][1] + 0.055 * n1(TS[i][0], 5.1, 1.7 + sd) + 0.03 * n1(TS[i][0], 13.0, sd)), [x0, z0] = VP(TS[i][0], D0 + so(i, -1)), [x1, z1] = VP(TS[i][0], D0 + so(i, 1)), [x2, z2] = VP(TS[i + 1][0], D0 + so(i + 1, 1)), [x3, z3] = VP(TS[i + 1][0], D0 + so(i + 1, -1)); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
          for (let i = 6; i < N - 6; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
        /* the ixora's flowers: a head of small red-orange ones, thirty of them in the whole hedge */
-@@ -264,7 +266,90 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -264,7 +266,97 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
          for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
        for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
@@ -113,7 +113,13 @@ index da6bd09d..db2a9c34 100644
 +            for (const u of [0.28, 0.72]) box(bw * u - 26, 3, 52, 2.4, [255, 255, 246], amber ? 0.75 : 1);      // (its tubes)
 +            if (sea) { for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) { box(12 + i * 36, 22 + j * 32, 33, 28, [46, 118, 128], 1.15 - 0.2 * j); box(12 + i * 36, 22 + j * 32, 33, 5, [150, 210, 206]); for (let k = 0; k < 5; k++) box(15 + i * 36 + r() * 24, 32 + j * 32 + r() * 13, 5, 2, [20, 40, 44]); } for (let i = 0; i < 3; i++) for (let k = 0; k < 6; k++) box(130 + i * 21, 92 - k * 5, 17, 3, [176, 40, 34], 0.9 - k * 0.06); }
 +            else if (kopi) { for (let i = 0; i < 6; i++) { box(14 + i * 21, 10, 19, 15, [58, 30, 22]); box(17 + i * 21, 13, 13, 8, GOODS[[1, 5, 3, 1, 5, 1][i]], 0.9); } box(bw - 48, 14, 34, 82, [224, 236, 240]); for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) box(bw - 45 + i * 5, 20 + j * 15, 4, 10, GOODS[(j * 2 + (i >> 1)) % 8], 0.95); box(12, 62, 118, 34, [150, 154, 156], 0.86); box(12, 60, 118, 3, [222, 226, 226]); for (let i = 0; i < 5; i++) box(18 + i * 13, 50, 9, 10, [198, 190, 170], 0.9 - 0.06 * i); }
-+            else if (amber) { for (let i = 0; i < 9; i++) { x.fillStyle = '#ffd890'; x.beginPath(); x.arc(px + 16 + i * 21, y1 + 14 + 5 * Math.sin(i * 0.8), 2, 0, 6.2832); x.fill(); } for (let i = 0; i < 4; i++) for (let k = 0; k < 4 - (i & 1); k++) box(14 + i * 24, 86 - k * 13, 21, 11, i & 1 ? [34, 88, 44] : [150, 112, 30], 0.95); box(124, 36, 44, 27, [66, 110, 150]); box(128, 40, 36, 19, [150, 196, 214]); box(116, 78, 62, 20, [74, 44, 26]); }
++            else if (amber) { const q = rng(54991), lamp = (u, y, R, k) => { const g = x.createRadialGradient(px + u, y1 + y, 0, px + u, y1 + y, R); g.addColorStop(0, `rgba(255,206,130,${k})`); g.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = g; x.fillRect(px + Math.max(5, u - R), y1 + Math.max(0, y - R), Math.min(2 * R, bw - 10), 2 * R); };
++              { const g = x.createLinearGradient(0, y1, 0, foot); g.addColorStop(0, 'rgba(20,8,2,0.30)'); g.addColorStop(0.35, 'rgba(20,8,2,0.10)'); g.addColorStop(1, 'rgba(14,5,2,0.72)'); x.fillStyle = g; x.fillRect(px + 5, y1, bw - 10, rh - sg); }      /* (a dark back wall; the light is over the bar) */
++              for (let j = 0; j < 2; j++) { box(12, 38 + j * 17, 62, 1.8, [54, 32, 18]); for (let u = 13; u < 72; u += 2.6 + q() * 1.6) box(u, 38 + j * 17 - 8 - q() * 4, 1.9, 9 + q() * 3, [[54, 92, 46], [120, 66, 22], [150, 130, 74], [40, 62, 40]][Math.floor(q() * 4)], 0.7 + q() * 0.6); } box(12, 72, 66, 26, [64, 36, 20], 0.95); box(10, 70, 70, 3, [150, 96, 52], 0.9); for (let i = 0; i < 6; i++) box(14 + i * 11, 76, 9, 18, [84, 50, 28], 0.8 + 0.1 * (i & 1));      /* (bottles on two shelves, the bar) */
++              box(84, 30, 34, 20, [26, 22, 22]); box(86, 32, 30, 16, [62, 120, 58], 1.05); box(86, 32, 30, 3, [120, 150, 170]); box(100.4, 35, 1, 13, [214, 226, 206], 0.8); box(92, 41, 1.6, 2.6, [220, 60, 40]); box(108, 40, 1.6, 2.6, [230, 230, 220]);      /* (a match on the television) */
++              for (let i = 0; i < 2; i++) for (let k = 0; k < 7 - i * 2; k++) { box(88 + i * 19, 92 - k * 5.4, 14, 1.6, [150, 34, 28], 0.95 - k * 0.05); box(88 + i * 19, 93.6 - k * 5.4, 1.4, 4, [120, 26, 22]); box(100.6 + i * 19, 93.6 - k * 5.4, 1.4, 4, [120, 26, 22]); }      /* (chairs stacked for the night) */
++              for (let i = 0; i < 3; i++) for (let k = 0; k < 4 - i; k++) { const u = 132 + i * 19, y = 87 - k * 11; box(u, y, 17, 10, [58, 74, 44], 0.75 + q() * 0.25); for (let n = 0; n < 4; n++) box(u + 1.6 + n * 3.9, y + 2.4, 2.4, 4.6, [24, 30, 20]); box(u, y + 8.4, 17, 1.2, [92, 108, 66], 0.8); }      /* (crates, their slots) */
++              for (const u of [30, 60, 100, 146, 176]) lamp(u, 12 + 3 * Math.sin(u), 40, 0.20); for (let i = 0; i < 9; i++) { const u = 16 + i * 21, y = 13 + 5 * Math.sin(i * 0.8); lamp(u, y, 7, 0.6); x.fillStyle = '#ffe2a8'; x.beginPath(); x.arc(px + u, y1 + y, 1.5, 0, 6.2832); x.fill(); } }
 +            else { for (let j = 0; j < 4; j++) { let u = 12; while (u < bw - 54) { const g = GOODS[Math.floor(r() * 8)], n = 3 + Math.floor(r() * 4), w = 4 + r() * 3, h = 9 + r() * 6; for (let i = 0; i < n && u < bw - 54; i++) { box(u, 30 + j * 20 - h, w, h, g, 0.78 + r() * 0.2); u += w + 0.8; } u += 2; } box(10, 30 + j * 20, bw - 62, 2, [120, 122, 118]); } box(bw - 44, 12, 32, 86, [214, 232, 240]); for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) box(bw - 42 + i * 5, 18 + j * 16, 4, 11, GOODS[(j * 3 + (i >> 1)) % 8]); }
 +            for (const u of [bw * 0.36, bw * 0.64]) box(u, 0, 2.4, rh - sg, [40, 42, 44]); box(5, rh - sg - 5, bw - 10, 5, [60, 58, 52]); }
 +          { const k = open ? 1 : 0.16 + 0.5 * L0; x.fillStyle = col(hx(ground), open ? 1.12 : k * 1.15); x.fillRect(px + 3, y0 + 1, bw - 6, sg - 3); x.fillStyle = `rgba(246,242,230,${open ? 0.98 : 0.16 + 0.5 * L0})`; x.font = 'bold 17px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + bw / 2, y0 + sg / 2, bw - 18); }
@@ -160,7 +166,8 @@ index da6bd09d..db2a9c34 100644
 +    function bank54v(B0) {
 +      const rampY = (t, d) => { const up = 2.4 * Math.min(1, Math.max(0, (-d - 6.1) / 5.9)); return t >= B0 ? up : t <= B0 - 4 ? 0 : Math.min(up, 0.6 * (t - (B0 - 4))); }, n1 = (t, a, b) => Math.sin(t * a + b + 1.4 * Math.sin(t * a * 0.37 + b * 2.1));
 +      /* the slope itself, where a lamp can reach it */
-+      { const m = lampLit(M({ map: wPic(wLeaves54(54781, [30, 38, 21], 0.02), 1.9, 1.9), roughness: 1 }), { k: 0.8, night: 0.7 }), D = [-6.12, -7.6, -9.1, -10.6, -11.98]; for (let t = B0 - 4; t < 64; t += 1) for (let k = 0; k < 4; k++) { const P = [[t, D[k]], [t, D[k + 1]], [t + 1, D[k + 1]], [t + 1, D[k]]].map(([s, d]) => { const [a, b] = roadPos(s, d); const in_ = Math.min(1, Math.max(0, (s - B0 + 4) / 1.2)) * (d > -11.9 && d < -6.2 ? 1 : 0); return [a, rampY(s, d) + 0.004 + 0.010 * Math.min(1, (s - B0 + 4) * 2) + in_ * (0.03 + 0.03 * n1(s, 1.7, d)), b]; }); orientQ(m, P[0], P[1], P[2], P[3], true); } }
++      { const m = lampLit(M({ map: wPic(wLeaves54(54781, [30, 38, 21], 0.02), 1.9, 1.9), roughness: 1 }), { k: 0.8, night: 0.7 }), D = Array.from({ length: 15 }, (_, i) => -6.07 - i * 0.425);      // (its end toward the village is two planes that meet on a ridge: laid in small pieces there, or the ridge under it cuts through in one black line)
++        for (let t = B0 - 4; t < 64; t += t < B0 ? 0.25 : 1) for (let k = 0; k < 14; k++) { const u = t + (t < B0 ? 0.25 : 1), P = [[t, D[k]], [t, D[k + 1]], [u, D[k + 1]], [u, D[k]]].map(([s, d]) => { const [a, b] = roadPos(s, d); const in_ = Math.min(1, Math.max(0, (s - B0 + 4) / 1.2)) * (d > -11.9 && d < -6.2 ? 1 : 0); return [a, rampY(s, d) + 0.004 + 0.010 * Math.min(1, (s - B0 + 4) * 2) + 0.045 * Math.min(1, (s - B0 + 4) * 2) * Math.exp(-(((-d - 6.1) * 0.678 - (s - B0 + 4)) ** 2) / 0.12) * (s < B0 ? 1 : 0) + in_ * (0.03 + 0.03 * n1(s, 1.7, d)), b]; }); orientQ(m, P[0], P[1], P[2], P[3], true); } }
 +      /* what stands on it: four rows, each a strip that goes up and down with the slope, in and out along it */
 +      const m = lampLit(M({ map: wPic(wUnder54v(54782), 9.0, 1), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 1 }), { k: 0.75, thin: 0.35, night: 0.85 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const Bt = batchOf(m);
 +      for (const [d0, h0, a, z, off] of [[-6.75, 0.62, 14.4, 40, 0], [-8.3, 1.0, 14.0, 52, 3.7], [-10.0, 1.25, 13.8, 60, 1.6], [-11.9, 1.95, 13.6, 47, 6.1]]) { const at = (t) => { const d = d0 + 0.30 * n1(t, 0.9, d0) + 0.12 * n1(t, 3.1, d0 * 2), [px, pz] = roadPos(t, d), y = rampY(t, d) - 0.10, e = Math.min(1, (t - a) / 1.6, (z - t) / 1.6); return [px, y, pz, (h0 * (0.86 + 0.20 * n1(t, 0.7, d0 * 3)) + 0.1) * (0.25 + 0.75 * Math.sqrt(Math.max(0, e)))]; };
@@ -285,3 +292,22 @@ index 70d7259f..3d1a9a3f 100644
          vquadZ(mBlockPlain, ZF, X0, X1, TOP, TOP + 0.9, -1);                                                                       // the parapet
          /* (its two ends painted, CP5.3: each the picture above, the corridor's end at the street side) */
          { const mEndB = night(M({ map: wPic(wBlockEnd54(54331), 1, 1), roughness: 0.9, side: THREE.DoubleSide }), 0.42);
+diff --git a/tools/net/allow/e5c4-village.json b/tools/net/allow/e5c4-village.json
+index 9664885c..a9837c8f 100644
+--- a/tools/net/allow/e5c4-village.json
++++ b/tools/net/allow/e5c4-village.json
+@@ -55,6 +55,14 @@
+   "sign": "gone",
+   "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each lamp's tufts of grass, the same ones with fifteen more against its block"
+  },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 6 < the village's edge",
++  "sign": "gone",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the shops under the flats were two panes, the shut ones and before them the open ones on clear glass, and the flats' night a third laid whole and turned about for its other half: the shops are one picture now, in the covered way's own light, and the flats' other half begins four doors on (a judge, 28 Dec 2026: \"one set mirrored\", \"a black strip of shutters\")"
++ },
+  {
+   "chapter": "e5c4",
+   "seg": "*",

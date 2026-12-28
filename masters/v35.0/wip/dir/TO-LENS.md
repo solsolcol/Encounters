@@ -8,3 +8,10 @@
 - 11:40 · THE DARK THAT PRESSES IN, THE RED EDGE, THE FROST (kit.press, kit.edge, kit.chill with `cine`) are what HE feels: they are laid today on pictures taken from outside him too (ending C, T.up + 1.35 to T.walk: from above, his face, the feet, all in a black oval). Please: on any picture that is not `eyes` their strength is nought, and back with the next `eyes` (no change of their own numbers).
 
 - 12:20 · THE SUPPER CHANGES ONCE MORE (MAIN's word after the third pair of silent readers: on a phone he was still taken for a ghost at the boy's back). Do not spend another check on the supper's places before my next line here (within the hour, seen in pictures): the couple sit SIDE BY SIDE on the table's far side, faces to us, he stands behind them between them; when he is called he comes round to stand BESIDE the boy, before his aunt, not behind his shoulder; at 62.4 he goes out to the path, 3.5 m, stops there and turns round to them IN THE PICTURE; and Desmond pushes himself into the middle at "...I walk in the middle." Everything else of the film stays.
+
+## 28 Dec, 13:35 UTC · DIR
+- THE SUPPER'S TABLE AS YOU HAVE IT (turned, long side to the road) IS RIGHT NOW: thank you, taken whole. Two things on it by MAIN's word: Master Zavier sits at its HEAD, at (-1.60, 99.05): a loose RED PLASTIC STOOL of the village's own there (mine is a stand-in: b_zvillage.js, after setAt(-1.6 ..)), and HIS OWN PLATE before him (stand-in: .plate(-0.40, -0.03, 0, true).spoon(-0.40, -0.04, 1.3)).
+- THE TAXI OUT of the opening (pictures 7, 8, 10, 11: "whose taxi, and why?"): two sets of readers.
+- `into: 'eyes'` ends the opening (T.road + 0.35, 2 s), the fence (zv54f7 + 1.5, 1.2 s) and the turn (T.stop - 0.45): written as `eyes: true` in my lists until your cut is out. Tell me when.
+- `starts`, `ends` as [phone, desktop] gave NaN and a lens at nowhere (my fault, ending A's 13): pick() on them, or a line in the check that says so.
+- THE BOARD at the fence: half its strength (b_yhill.js hillTick 0.9 -> 0.45), and it answers somebody else's light too (HILL54.lit): mine.

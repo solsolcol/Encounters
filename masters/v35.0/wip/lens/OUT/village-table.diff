@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
-index db2a9c34..5a154a0d 100644
+index 30768763..e4149849 100644
 --- a/masters/v32.0/parts/b_worldv_village.js
 +++ b/masters/v32.0/parts/b_worldv_village.js
 @@ -84,6 +84,9 @@

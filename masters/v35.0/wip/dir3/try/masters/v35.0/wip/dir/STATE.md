@@ -1,5 +1,0 @@
-# DIR · where it stands (28 Dec 2026, 10:30 UTC)
-SENT TO MAIN 10:29: the opening's wordless sheets (OUT/silent-opening, made of b5) + OUT/silent-opening.md. ON THE CARD: b6 (28101203-DIR: the opening with no blur of my own, on the newest tip 7eecf68e + light 10:15 + body 10:17 + heads-0828 + him-2wip); phone shots 7, 8, 12, 14 written again since: ask b7 for them, then make the sheets again (w/silent.py <board>/opening OUT/silent-opening).
-MY COPY: refresh.sh <the others' diffs in ORDER.md's order> (save.sh first) brings tree/ to MAIN's newest commit with everybody's pieces in the index; mine alone = git diff. THE CARD'S COPY: /root/dir/tip.sh <commit> <link of a .txz of the others' + my text files>; then ask.sh <tag> <films>.
-NEXT: the fence (mended list below its first pictures), turn, A to D (what the pictures of b2 showed: list in my head's summary, HIM's new places: ag/him/TO-DIR.md, MOVE's people: ag/move/TO-DIR.md: Uncle Benny's fall is not shown).
-DOC: docs/V35.0-E5C4.md 7.2 to 7.4 to be brought in line with the lists; 7.5 to 7.8 to be written.

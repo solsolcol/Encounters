@@ -1,1 +1,1 @@
-const r=[]; for (const k of ['LAMPS54','ROADLAMPS','LAMPS','LAMP54']) { let v; try { v = eval(k); } catch (e) { continue; } r.push(k + ' ' + JSON.stringify(v).slice(0, 1500)); } return r.join('\n') || 'none';
+return LAMPS.map(l => [l.s, +l.x.toFixed(2), +l.z.toFixed(2), l.st, +l.k.toFixed(2)]).map(String).join(' | ');

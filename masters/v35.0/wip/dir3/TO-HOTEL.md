@@ -66,3 +66,14 @@ SEEN 11:50 (your n4 place under my newest films, all seven, both screens: ag/dir
 - A NEW WORD, please: `WORLD.light('shrine', k)` (1 if nothing is said): the little house's bulb in the niche and its string. In the opening he bows to it, and as his head comes up its light swells by a third and stays (12.0 to 12.9 s), then goes back while nobody sees it (15.5 to 17). My film says it already; nothing answers yet.
 - A NEW LENS of the opening, 5.9 to 7.9 s: from the little house's own table at (3.42, 1.44, 64.12), toward (3.36, 1.60, 64.86), 64 degrees on a phone, 44 on a desktop: between the incense sticks, out over the road. Their thin smoke in front of his face, if it can be had, would finish it.
 - 41.0 in B, the hall from over the road: fine. The chair is right.
+
+## 13:40 UTC · AFTER THIRTEEN READERS (MAIN's decisions-1 and -2): what your place has to have; I name the word I would call each by
+1. THE NUMBER ON THE WALL: "no door ever shows 508" (six readers): the leaf swings in and takes its plate with it. A second plate on the WALL beside every room door, both corridors, on the lift's side of the frame (whoever comes sees it before the door): the middle of 508's at [0.943, 1.60, -72.98], 20 by 12 cm, dark enamel with white figures or your brass with black ones: it must be read from four metres on a phone.
+2. HER BOARD: a small number over every hook (or under it on the wood), so that 508 is read over the EMPTY hook.
+3. `WORLD.light('r508Sit', k)`: the window-side bed's cloth goes down as if somebody sat on its edge (C, 26.78 s, k 0 to 1; it stays down).
+4. `WORLD.light('w508Hem', k)`: the hem of the curtain in the fifth-floor window, seen from over the road with a long lens (the window a third of the picture's width): lifts and falls once (B, 41.3 to 42.6 s); and its light goes OUT (the opening): the pane dark must still be a pane with a curtain in it ("the curtains vanish with the light", D).
+5. `WORLD.cups(on)`: a cup before each of the two on the sofa and one at the chair (B, 29.94 s on): the low table.
+6. THE VAN: `WORLD.van(on)`: a white minivan at the far end of the street (about x -13, z 67.6), its side door open, its lamps on (B from 44.9, D 63.9 to 73.4): the pickup's model or any real one we own.
+7. A LAMP on the road's far side about x 8.5, z 68.6 with its pool on the road: he comes out of the dark through it at the opening's first second.
+8. His breath's own smoke and the thing's: MAIN has told you.
+Words of mine you will see: WORLD.key(214, ...) as it is; the key on her counter and the two feet under 304's door I make myself (c_yfilm.js).

@@ -1,0 +1,4 @@
+const FN = FILM('fence'), film = FN[0], T = FN[1]; const o = {}; for (const k in T) if (typeof T[k] === 'number') o[k] = +T[k].toFixed(2);
+const P = (a, d) => roadPos(RS.stair + a, d).map(q => +q.toFixed(2));
+const at = {}; for (const n of FENCE.order) at[n] = [+FENCE.at[n].x.toFixed(2), +FENCE.at[n].z.toFixed(2), Math.round(FENCE.at[n].ry * 57.2958)];
+return JSON.stringify({ T: o, stair: RS.stair, XS, HILLTOP, axis: [P(0, 0), P(-10, 0), P(-20, 0), P(0, -5), P(0, -10)], at, station: STATION.fence, eye: P(-1.4, -0.5), back: LINE.back.map((n, k) => { const p = lineSpot(k, LINE.back.length, STATION.fence.line.s, STATION.fence.line.dir); return [n, +(p.s - RS.stair).toFixed(2), +p.d.toFixed(2), ...roadPos(p.s, p.d).map(q => +q.toFixed(2))]; }), foot: P3(RS.stair, XS.left - 0.6, 0.5), top: P3(RS.stair, XS.left - 0.4 - HILLTOP.run + 0.4, HILLTOP.rise + 1.2), wall: P3(RS.stair - HILLTOP.blk, XS.left - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 5.5) });

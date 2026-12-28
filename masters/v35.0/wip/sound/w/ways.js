@@ -1,0 +1,6 @@
+/* everybody's place in every film ten times a second, and the lens of the picture that stands (LENS' shots), and where his own eyes are */
+const OUT = {}, v = new THREE.Vector3(), M = [['open', 'intro'], ['fence', 'fence'], ['turn', 'turn'], ['endA', 'endA'], ['endB', 'endB'], ['endC', 'endC'], ['endD', 'endD']], E = window.__enc, r2 = (x) => +x.toFixed(2);
+for (const [fn, name] of M) { const [film, T] = FILM(fn), end = T.end, L = []; for (let t = 0; t <= end + 1e-6; t += 0.1) { film.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(v); const eye = [r2(v.x), r2(v.y), r2(v.z)]; let lens = null; try { const q = E.lifeAt(name, t, end); if (q && q.other) lens = [r2(q.at[0]), r2(q.at[1]), r2(q.at[2]), r2(q.back[0]), r2(q.back[2]), Math.round(q.fov * 10) / 10]; E.lifeAt(name, t, end, true); } catch (e) { lens = String(e).slice(0, 80); }
+    const W = {}; for (const n of NINE) { const P = cast[n]; if (!P || !P.group || !P.group.visible || P.hidden) continue; const p = P.group.position; W[n] = [r2(p.x), r2(p.y), r2(p.z)]; } L.push([r2(t), eye, lens, W]); }
+  const TT = {}; for (const k in T) if (Number.isFinite(T[k])) TT[k] = +T[k].toFixed(3); OUT[fn] = { T: TT, L }; }
+return JSON.stringify(OUT);

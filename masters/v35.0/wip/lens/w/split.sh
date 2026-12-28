@@ -10,5 +10,5 @@ open(W+'nt-zvillage.js','w',encoding='utf-8').write(cut('b_zvillage.js',"      /
 open(W+'nt-village.js','w',encoding='utf-8').write(cut('b_worldv_village.js',"      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places)","      /* the two further out, in the dark:"))
 PY
 git update-index --cacheinfo 100644,$(git hash-object -w $W/nt-zvillage.js),$P/b_zvillage.js; git update-index --cacheinfo 100644,$(git hash-object -w $W/nt-village.js),$P/b_worldv_village.js; PART=$(git write-tree); unset GIT_INDEX_FILE
-git diff --binary $(cat $W/base.tree) $PART > $W/OUT/village.diff; git diff --binary $PART $FULL > $W/OUT/village-table.diff; git diff --stat $(cat $W/base.tree) $PART | cat; git diff --stat $PART $FULL | cat; git diff --binary $(cat $W/base2.tree) $(cat $W/base.tree) > $W/OUT/lens-5.diff
+git diff --binary $(cat $W/base.tree) $PART > $W/OUT/village.diff; git diff --binary $PART $FULL > $W/OUT/village-table.diff; git diff --stat $(cat $W/base.tree) $PART | cat; git diff --stat $PART $FULL | cat
 cd /home/user/Encounters; git apply --check $W/OUT/village.diff && echo "the village fits the tip $(git rev-parse --short HEAD)"

@@ -1,0 +1,6 @@
+# DIR · STATE (28 Dec 2026, 12:41 UTC)
+MY COPY ag/dir/tree (6810bff9): its INDEX holds everybody's newest (HIM t5 12:28, MOVE t3 12:15 with people/now, ROAD 12:14's c_castlight + light/index, LENS all.diff 12:20, HEADS' tree 11:40 to 12:12: nine heads, cast/mix/skin/c_zzface joined by hand); `git diff` + z_shots.js are mine: z_shots.js, z_tail.js, docs; and stand-ins: c_yfilm.js (RINGFIRST, HECOMES/HEGOES, looks, RINGGIVE = Desmond into the middle, talkOf without the take at ry54o2), c_yhome.js (Lily's turns), b_zvillage.js + b_worldv_village.js (the table straight again, the supper on it). HIM carries my marks of 12:24 already.
+THE OPENING: FIFTH STAGING (MAIN's seven decisions after the third pair): b15 seen: right. Frames mended for the page's true width (half width: phone .462, desktop 1.778 x tan(fov/2): the bars take the rest): b16 (opening, fence, turn) running on card 2: /root/dir/run16.log.
+NEXT: look at b16; OUT/silent-opening; PLACES-OPENING.md anew (the fifth staging) + lines to MOVE, HIM, LENS, HEADS (black tab under the lip); fence; turn; A to D.
+SAVED: ag/dir/save/1235, save/1225.
+CARD 2 (session fd5c31cb..): /root/dir: set.sh <commit> <link> (lays my pack), run.sh <tag> <films> (builds, boards side by side, links last). w/upl.py <media id> <file> sends a pack to an address from the session's record.

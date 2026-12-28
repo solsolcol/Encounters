@@ -1,0 +1,5 @@
+const [film] = FILM('open'); const I = ctx.faces.I, out = {}; for (const n of ['ryan', 'desmond']) out[n] = [];
+for (let u = 40; u <= 84; u += 0.1) { film.frame(u); for (const [n, a, b] of [['ryan', 76, 84], ['desmond', 40, 48]]) { if (u < a || u > b) continue; const P = cast[n], F = P.face, H = F && F.hd; if (!H) { out[n].push([+u.toFixed(1), 'no head', P.lvShown]); continue; }
+  const mo = P.lv[0].find(o => ([].concat(o.material)[0] || {}).name === 'mouth'), D = mo.morphTargetDictionary || {}, mi = mo.morphTargetInfluences || []; const w = {}; for (const k in H.D) { const v = H.w[H.D[k]]; if (Math.abs(v) > 0.03) w[k] = +v.toFixed(2); } const m = {}; for (const k in D) { const v = mi[D[k]]; if (Math.abs(v) > 0.03) m[k] = +v.toFixed(2); }
+  let worst = ''; for (const k in D) if (k in H.D) { const d = Math.abs((mi[D[k]] || 0) - H.w[H.D[k]]); if (d > 0.02) worst += k + ' ' + (mi[D[k]] || 0).toFixed(2) + ' for ' + H.w[H.D[k]].toFixed(2) + '; '; } out[n].push([+u.toFixed(1), P.lvShown, mid54[n], w, worst]); } }
+return out;

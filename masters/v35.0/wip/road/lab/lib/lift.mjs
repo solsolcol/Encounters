@@ -19,6 +19,10 @@ const PUT = [
   /* the edge from a lamp behind somebody lies on what faces the lens, never on the inside of a sleeve or a back seen through an armpit (bodies whose shade was never traced: white flakes at Auntie Lily's arm, 28 Dec 2026) */
   /* THE EDGE ON THE SKIN OF A BODY NOBODY TRACED (28 Dec 2026, readers of the opening: "a jagged white line along her jaw", "a glowing white band on her wrist"): under half of it, and none along the jaw's own line, where the skin folds from the face to the neck and its few corners made the light a torn strip */
   ['PLGLSL', 'plNw = 0.0, plNk = 1.0;', 'plNw = 0.0, plNk = 1.0, plJb = 0.0;'],
+  /* (how far round a face its light goes is the place's to say) */
+  ['PLONE', 'vec3(0.23, 0.19, 0.17)', 'uPlRk.yzw'],
+  /* (and how much of an edge a far lamp gives) */
+  ['plSee', 'b = Math.min(E, 1.2) *', 'b = Math.min(PLN.faint > 0 ? Math.max(E, PLN.faint * Math.sqrt(E)) : E, 1.2) *'],
   /* THE SHADE A NOSE THROWS IS SOFT (28 Dec 2026, a judge: "a hard-edged dark wedge from the inner eye down to the nostril"): its edge the wider the further it falls, next to none at the bridge, where a nose is low, and gone three to seven centimetres on; `nose` in a chapter's numbers says how dark */
   ['PLNOSE', 'p = 0.18 * r + 0.10 * s;', 'p = 0.24 * r + 0.18 * s;'],
   ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * (1.0 - plJb) * lid_ * plPass(d) : 0.0);'],
@@ -45,9 +49,9 @@ const PUT = [
   ['PLHAIR', 'HR_COL * HR_MATTE * mix(', 'HR_COL * HR_MATTE * uPlSt.z * mix('],
   /* how much of a lamp's own shine a cloth keeps (index.mjs `satin`; skin, hair and eyes keep all of theirs): a strong lamp behind somebody whose shade was never traced drew white flecks in the folds of a shirt;
      and no point of it is ever brighter than a highlight is: a generated sheet has points as smooth as a mirror, and on a point half hair and half not one of them was a white dot, a crown full of them at six metres) */
-  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) }, ax: { value: new THREE.Vector3(0, -999, 0) }, ay: { value: new THREE.Vector3(0, 1, 0) },'],
-  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec4 uPlSt;\\nuniform vec3 uPlAx, uPlAy;\\nfloat plLow()'],
-  ['plHook', 'sh.uniforms.uPlSh = U.sh;', 'sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st; sh.uniforms.uPlAx = U.ax; sh.uniforms.uPlAy = U.ay;'],
+  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) }, rk: { value: new THREE.Vector4(9, 0.23, 0.19, 0.17) }, ax: { value: new THREE.Vector3(0, -999, 0) }, ay: { value: new THREE.Vector3(0, 1, 0) },'],
+  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec4 uPlSt;\\nuniform vec4 uPlRk;\\nuniform vec3 uPlAx, uPlAy;\\nfloat plLow()'],
+  ['plHook', 'sh.uniforms.uPlSh = U.sh;', 'sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st; sh.uniforms.uPlRk = U.rk; sh.uniforms.uPlAx = U.ax; sh.uniforms.uPlAy = U.ay;'],
   ['plHook', "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE +", "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE + '  reflectedLight.directSpecular = min(reflectedLight.directSpecular * mix(uPlSt.x, 1.0, max(plSk, plEw)), vec3(0.35 + 0.5 * uPlK.z));\\n' +"],
   /* a torch's round light (a spot light of the scene) stays what it is: drawn on them point by point as on the ground, beside the lamps' (index.mjs `beam`) */
   ['PLBEGIN', ".join('if (uPlK.x < 0.999 || uPlK.y > 0.001) RE_Direct( directLight,')", ".join('if (uPlK.x < 0.999 || uPlK.y > 0.001) RE_Direct( directLight,').replace('IncidentLight directLight;', 'IncidentLight directLight; vec3 plBd = vec3(0.0), plBs = vec3(0.0);').replace(/(getSpotLightInfo[\\s\\S]*?)if \\(uPlK\\.x < 0\\.999 \\|\\| uPlK\\.y > 0\\.001\\) (RE_Direct\\( directLight,[^;]*;)/, '$1if (directLight.visible && uPlSt.y > 0.0) { vec3 plb0 = reflectedLight.directDiffuse, plb1 = reflectedLight.directSpecular; $2 plBd += reflectedLight.directDiffuse - plb0; plBs += reflectedLight.directSpecular - plb1; reflectedLight.directDiffuse = plb0; reflectedLight.directSpecular = plb1; }')"],
