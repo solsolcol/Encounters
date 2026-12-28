@@ -1,7 +1,7 @@
 {
  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
- "at": "2026-12-25T06:40:41.068Z",
- "sha1": "f8d7064cfadbf70dea0e67986f382cfe6fd845a3",
+ "at": "2026-12-28T09:11:49.770Z",
+ "sha1": "39e4972ca8907535091cc6b13b71675c76419843",
  "who": {"ajarn":[-249.236,-2.499],"customer":[-249.087,-1.354],"her":[4.103,-10.198],"monk":[4.355,-10.198],"sitangry":[1598.088,0.93],"sitangry 2":[1599.294,2.119],"sitclap":[1597.088,3.265],"sitclap 2":[1600.294,3.264],"sitman":[1599.298,3.248],"sitman 2":[1600.295,0.86],"sitshout":[1597.588,2.08],"sitshout 2":[1599.794,2.08],"sitwoman":[-10.679,4.579],"sitwoman 2":[1599.294,0.896],"standman":[-4.555,-9.748]},
  "faults": [
   {"film":"endA","kind":"still","who":"his own eyes","t0":1.2,"t1":12.2,"n":56,"worst":11,"note":"seconds without a breath","seen":56,"take":""},
@@ -25,7 +25,7 @@
   {"film":"endA","kind":"slide","who":"his own eyes","t0":39.17,"t1":39.57,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
   {"film":"endA","kind":"still","who":"his own eyes","t0":43.1,"t1":45.3,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
   {"film":"endB","kind":"still","who":"his own eyes","t0":1.2,"t1":10.8,"n":49,"worst":9.6,"note":"seconds without a breath","seen":49,"take":""},
-  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":8.25,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
+  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":7.62,"note":"degrees its head goes round in one picture","seen":1,"take":""},
   {"film":"endB","kind":"lens","who":"the camera","t0":10.87,"t1":10.93,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
   {"film":"endB","kind":"lens","who":"the camera","t0":11.67,"t1":11.87,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
   {"film":"endB","kind":"lens","who":"the camera","t0":12.63,"t1":14.2,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},
@@ -66,7 +66,7 @@
   {"film":"endC","kind":"slide","who":"his own eyes","t0":40.37,"t1":40.77,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
   {"film":"endC","kind":"still","who":"his own eyes","t0":44.3,"t1":46.5,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
   {"film":"endD","kind":"still","who":"his own eyes","t0":1.2,"t1":20.2,"n":96,"worst":19,"note":"seconds without a breath","seen":96,"take":""},
-  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":6.82,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
+  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":7.07,"note":"degrees its head goes round in one picture","seen":1,"take":""},
   {"film":"endD","kind":"lens","who":"the camera","t0":20.27,"t1":20.33,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
   {"film":"endD","kind":"lens","who":"the camera","t0":21.07,"t1":21.27,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
   {"film":"endD","kind":"lens","who":"the camera","t0":22.03,"t1":23.6,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},

@@ -694,6 +694,7 @@
       faces: ctx.faces, three: ctx.THREE,
       /* v35.0: the finale's bodies for anybody (the hundred-and-twelfth seam), for fixturetest's own proof; nobody here is named */
       lib: ctx.lib,
+      rollShots: ctx.rollShots,       // (v35.0, R291: a film's shots drawn once under the curtain)
       /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
          drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
          step as CLOSE THE CIRCLE ('circle') */

@@ -1,0 +1,4 @@
+[
+  {"chapter": "ch5", "seg": "ending B", "kind": "light", "who": "PointLight #4|DirectionalLight #3", "from": 19, "to": 35.5, "why": "PLAN-C's mend of 28 Dec (90724af0), never written here: the release at 19.5 s is a track now, so the bright, still, unchanged room comes and stays; as a step it was written over again on the next frame"},
+  {"chapter": "ch5", "seg": "ending B", "kind": "bed", "who": "v5room|clock", "from": 19, "to": 36, "why": "the same line lets the room's sound and its clock go, from 5 % to the whole in half a second (read here at its first picture)"}
+]

@@ -5582,6 +5582,8 @@
     tLive.owner = mkPerson('towkay', { parent: worldT, x: TOWN.x - TX, z: TOWN.z, ry: 0, height: 1.64, idle: 'Idle_9',
       talk: 'Talk_with_Hands_Open', talkWeight: 0.85, look: 1, armFix: { sh: 6, arm: 7 } });
     solids.push(hidBox(0.5, 1.6, 0.5, TOWN.x - TX, 0.8, TOWN.z, worldT));
+    /* v35.0 (R238 to R242): THE TOWKAY STANDS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He went from foot to foot by a sixth of a phone's picture as he spoke, and came round to the shelf all at once */
+    if (ctx.lib) ctx.lib.people(THREE, { who: { towkay: { P: () => tLive.owner, not: ['play'], rock: true, seed: 31, leg: 0.5 } } });
 
     /* ---- THE STOOL'S GLOW: on the floor round his stool while it is the order (a press or a step into it sits him) */
     const tGlowW = tex(makeGlowTex(THREE, cnv, [255, 226, 170]));

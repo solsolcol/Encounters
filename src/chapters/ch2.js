@@ -812,6 +812,9 @@
        measured once now and never again, and why the meshes give up frustum
        culling (the bind-pose box is not where she is standing).          */
     let mumMixer = null, mumHead = null, mumTalk = 0;
+    /* v35.0 (R238 to R242): MA WALKS, STOPS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. Her feet are her take's own (`feet: false`): she goes back from the door on a walk that stops, played backwards, and with her feet held under it she stood half a second in a lunge */
+    if (ctx.lib) { const her2 = { group: mother, get mixer() { return mumMixer; }, get ready() { return !!mumMixer; } };
+      ctx.lib.people(THREE, { who: { mother: { P: () => her2, not: ['play'], rock: true, seed: 53, leg: 0.6, feet: false } } }); }
     /* v5.02: the four RETARGETED clips (idle, talk, walkstart, walkstop),
        baked onto her own skeleton offline so playing one costs nothing but
        a mixer. Until they land she keeps the model's built-in idle and the

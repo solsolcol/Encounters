@@ -19,8 +19,11 @@ export function headsOf(THREE, scene) {
   /* everybody with a head in the scene now. A body in several pieces, or drawn from several skins by its distance, is one person: whichever was measured first speaks for it */
   let things = [], soon = null;      // (and on the same way through, whatever is no part of anybody and could be held in a hand: `nearest`; a wall or a floor is never asked again; `soon`: when each is worth asking again)
   const big = (o) => { const B = o.geometry.boundingSphere; return !!B && up(o) && B.radius * o.matrixWorld.getMaxScaleOnAxis() > 0.6; };
-  function list() { const by = new Map(); things = []; soon = null; scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
-    const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
+  function look(o, by, things) { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); }
+  function people(by) { const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
+  function list() { const by = new Map(); W = null; things = []; soon = null; size = 0; scene.traverse(o => { size++; look(o, by, things); }); return people(by); }
+  /* the same list a few hundred things at a time, for a film shot again whose cuts are known beforehand (28 Dec 2026: ten thousand things looked through in one picture were nine thousandths of a second on a processor slowed four times, at every cut): nothing until all has been seen, then what list() would have answered, in its order */
+  let W = null, size = 3000; function ahead(n) { if (!W) W = { way: [scene], by: new Map(), things: [], n: 0 }; const { way } = W; while (way.length && n-- > 0) { const o = way.pop(); W.n++; look(o, W.by, W.things); for (let i = o.children.length - 1; i >= 0; i--) way.push(o.children[i]); } if (way.length) return null; const w = W; W = null; size = w.n; things = w.things; soon = null; return people(w.by); }
   const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => p.mesh.bindMode !== 'detached' && up(p.mesh));      // (a skin drawn away from its bones is a picture of somebody, in a mirror or a window: nobody stands there)
   /* where somebody's eyes are now (between them), and which way the face looks */
   function eyes(H, out) {
@@ -36,5 +39,5 @@ export function headsOf(THREE, scene) {
     const z = -(dx * m[8] + dy * m[9] + dz * m[10]); if (z < 0.06 || (z0 !== null && z >= z0) || Math.abs(dx * m[0] + dy * m[1] + dz * m[2]) > z * tw || Math.abs(dx * m[4] + dy * m[5] + dz * m[6]) > z * th * 0.9) continue; const r = B.radius * o.matrixWorld.getMaxScaleOnAxis(); if (r < 0.35 && r > 0.08 * z * Math.min(th, tw) && up(o)) z0 = z; } return z0; }
   /* under the curtain: everybody measured, so that no film measures anybody on screen */
   function warm() { const L = list(), o = {}; for (const H of L) eyes(H, o); return L.length; }
-  return { list, seen, eyes, heading, warm, nearest };
+  return { list, ahead, get size() { return size; }, seen, eyes, heading, warm, nearest };
 }
