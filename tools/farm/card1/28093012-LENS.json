@@ -1,9 +1,27 @@
 {
- "id": "28091232-LENSm",
+ "id": "28093012-LENS",
  "by": "LENS",
- "commit": "b561f504867875e70ce3de14f7b33ababfbfa5d6",
+ "commit": "c72a70aed28ef28338fd70983e98f5e14819f06a",
  "rank": 2,
  "jobs": [
+  {
+   "name": "net e5c5",
+   "run": "node tools/net/net.mjs check e5c5",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "net e4c3",
+   "run": "node tools/net/net.mjs check e4c3",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "net e4c5",
+   "run": "node tools/net/net.mjs check e4c5",
+   "mins": 25,
+   "want": "build"
+  },
   {
    "name": "net e5c4",
    "run": "node tools/net/net.mjs check e5c4",
@@ -77,5 +95,5 @@
    "want": "build"
   }
  ],
- "patch": "28091232-LENSm.patch"
+ "patch": "28093012-LENS.patch"
 }
