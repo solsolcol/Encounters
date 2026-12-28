@@ -1,0 +1,15 @@
+{
+ "id": "28074720-HEADS",
+ "by": "HEADS",
+ "commit": "ae8e81d162d7d07477832ea6cad16123dea88405",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/heads/in && cp farm-with/heads-card.diff.txt farm-with/pagemem.mjs.txt /root/heads/in/ && ls -la /root/heads/in",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28074720-HEADS.patch"
+}
