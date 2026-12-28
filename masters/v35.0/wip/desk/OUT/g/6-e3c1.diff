@@ -1,0 +1,153 @@
+diff --git a/masters/up/e3c1/parts/play.js b/masters/up/e3c1/parts/play.js
+index ac53efb3..1a883c5c 100644
+--- a/masters/up/e3c1/parts/play.js
++++ b/masters/up/e3c1/parts/play.js
+@@ -939,6 +939,7 @@
+       for (const r of [ajarn, other, auntie, assistant, monk]) {
+         if (!r.mixer || !r.group.visible) continue;
+         headPre(r); if (r === monk) monkArmPre();
++        if (r === ajarn) ajarnUp(dt);
+         r.mixer.update(dt); rootComp(r); r.model && r.model.updateMatrixWorld(true);
+         headPost(r, wdt); if (r === monk) monkArmPost(wdt);
+       }
+@@ -1009,7 +1010,7 @@
+     /* ---------------------------------------------------------- lifecycle */
+     function putAjarn() {
+       ajarn.group.visible = true; ajarn.nod = 0; ajarn.lookYaw = 0; ajarn.lookPitch = 0;
+-      ajBlessUntil = 0; ajWas = !!workOn;
++      ajBlessUntil = 0; ajWas = !!workOn; ajUp = 0;
+       if (ajarn.acts) ajarn.play(workOn ? AJ_WORK : AJ_REST, 1, 0);
+     }
+     /* v16.8: the take follows the work — the answering take while the rod is
+@@ -1028,6 +1029,18 @@
+       if (!working && ajBlessUntil && dayClock.t >= ajBlessUntil) { ajBlessUntil = 0; ajarn.play(AJ_REST, 1, 0.6); }
+       ajWas = working;
+     }
++    /* v35.0 (R238 to R242): AT REST HE SITS UP, as the line below has always said he does when he speaks to you. His rest
++       take, Chair_Sit_Idle_M, is no rest: from its 1.2 s to its 8.8 it folds him down over his own lap (measured: his head 41 cm
++       before his hips and 25 cm lower), up for three seconds and down again, all through the four endings, whose pictures are laid
++       for his face in the middle (on a phone half of it was off the left side). The take is gone about in its upright stretch alone,
++       from 9.55 s over its own seam to 0.55 s and back, slowest at both ends: every bone is the take's own, breath and all */
++    const AJ_UP = { mid: 10.4, way: 0.85, secs: 7 };
++    let ajUp = 0;
++    function ajarnUp(dt) {
++      const a = ajarn.acts && ajarn.acts[AJ_REST]; if (!a) return;
++      const T = a.getClip().duration; ajUp = (ajUp + dt) % AJ_UP.secs;
++      a.timeScale = 0; a.time = (AJ_UP.mid + AJ_UP.way * Math.sin(ajUp / AJ_UP.secs * Math.PI * 2) + T) % T;
++    }
+     /* WHEN HE SPEAKS TO YOU he sits up: the same rig's other sitting take,
+        parked on its upright opening frame (v8.0 measured it: the head is over
+        the hips for the first eighth of the clip, then it folds), and his head
+diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
+index b141bc36..de36702c 100644
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -3930,6 +3930,7 @@
+       for (const r of [ajarn, other, auntie, assistant, monk]) {
+         if (!r.mixer || !r.group.visible) continue;
+         headPre(r); if (r === monk) monkArmPre();
++        if (r === ajarn) ajarnUp(dt);
+         r.mixer.update(dt); rootComp(r); r.model && r.model.updateMatrixWorld(true);
+         headPost(r, wdt); if (r === monk) monkArmPost(wdt);
+       }
+@@ -4000,7 +4001,7 @@
+     /* ---------------------------------------------------------- lifecycle */
+     function putAjarn() {
+       ajarn.group.visible = true; ajarn.nod = 0; ajarn.lookYaw = 0; ajarn.lookPitch = 0;
+-      ajBlessUntil = 0; ajWas = !!workOn;
++      ajBlessUntil = 0; ajWas = !!workOn; ajUp = 0;
+       if (ajarn.acts) ajarn.play(workOn ? AJ_WORK : AJ_REST, 1, 0);
+     }
+     /* v16.8: the take follows the work — the answering take while the rod is
+@@ -4019,6 +4020,18 @@
+       if (!working && ajBlessUntil && dayClock.t >= ajBlessUntil) { ajBlessUntil = 0; ajarn.play(AJ_REST, 1, 0.6); }
+       ajWas = working;
+     }
++    /* v35.0 (R238 to R242): AT REST HE SITS UP, as the line below has always said he does when he speaks to you. His rest
++       take, Chair_Sit_Idle_M, is no rest: from its 1.2 s to its 8.8 it folds him down over his own lap (measured: his head 41 cm
++       before his hips and 25 cm lower), up for three seconds and down again, all through the four endings, whose pictures are laid
++       for his face in the middle (on a phone half of it was off the left side). The take is gone about in its upright stretch alone,
++       from 9.55 s over its own seam to 0.55 s and back, slowest at both ends: every bone is the take's own, breath and all */
++    const AJ_UP = { mid: 10.4, way: 0.85, secs: 7 };
++    let ajUp = 0;
++    function ajarnUp(dt) {
++      const a = ajarn.acts && ajarn.acts[AJ_REST]; if (!a) return;
++      const T = a.getClip().duration; ajUp = (ajUp + dt) % AJ_UP.secs;
++      a.timeScale = 0; a.time = (AJ_UP.mid + AJ_UP.way * Math.sin(ajUp / AJ_UP.secs * Math.PI * 2) + T) % T;
++    }
+     /* WHEN HE SPEAKS TO YOU he sits up: the same rig's other sitting take,
+        parked on its upright opening frame (v8.0 measured it: the head is over
+        the hips for the first eighth of the clip, then it folds), and his head
+diff --git a/tools/filmcheck/e3c1/baseline-phone.json b/tools/filmcheck/e3c1/baseline-phone.json
+index bfc1ecf2..e866999e 100644
+--- a/tools/filmcheck/e3c1/baseline-phone.json
++++ b/tools/filmcheck/e3c1/baseline-phone.json
+@@ -1,7 +1,7 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-25T06:40:41.151Z",
+- "sha1": "f8d7064cfadbf70dea0e67986f382cfe6fd845a3",
++ "at": "2026-12-28T09:12:57.548Z",
++ "sha1": "39e4972ca8907535091cc6b13b71675c76419843",
+  "who": {"ajarn":[-249.236,-2.499],"customer":[-249.087,-1.354],"her":[4.103,-10.198],"monk":[4.355,-10.198],"sitangry":[1598.088,0.93],"sitangry 2":[1599.294,2.119],"sitman":[1600.295,0.86],"sitshout":[1597.588,2.08],"sitwoman":[-10.679,4.579],"sitwoman 2":[1599.294,0.896],"standman":[-4.555,-9.748]},
+  "faults": [
+   {"film":"endA","kind":"still","who":"his own eyes","t0":1.2,"t1":12.2,"n":56,"worst":11,"note":"seconds without a breath","seen":56,"take":""},
+@@ -25,7 +25,7 @@
+   {"film":"endA","kind":"slide","who":"his own eyes","t0":39.17,"t1":39.57,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":43.1,"t1":45.3,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
+   {"film":"endB","kind":"still","who":"his own eyes","t0":1.2,"t1":10.8,"n":49,"worst":9.6,"note":"seconds without a breath","seen":49,"take":""},
+-  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":8.25,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
++  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":7.62,"note":"degrees its head goes round in one picture","seen":1,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":10.87,"t1":10.93,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":11.67,"t1":11.87,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":12.63,"t1":14.2,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},
+@@ -66,7 +66,7 @@
+   {"film":"endC","kind":"slide","who":"his own eyes","t0":40.37,"t1":40.77,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+   {"film":"endC","kind":"still","who":"his own eyes","t0":44.3,"t1":46.5,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":1.2,"t1":20.2,"n":96,"worst":19,"note":"seconds without a breath","seen":96,"take":""},
+-  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":6.82,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
++  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":7.07,"note":"degrees its head goes round in one picture","seen":1,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":20.27,"t1":20.33,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":21.07,"t1":21.27,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":22.03,"t1":23.6,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},
+diff --git a/tools/filmcheck/e3c1/baseline.json b/tools/filmcheck/e3c1/baseline.json
+index e8cbe9ec..8329f691 100644
+--- a/tools/filmcheck/e3c1/baseline.json
++++ b/tools/filmcheck/e3c1/baseline.json
+@@ -1,7 +1,7 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-25T06:40:41.068Z",
+- "sha1": "f8d7064cfadbf70dea0e67986f382cfe6fd845a3",
++ "at": "2026-12-28T09:11:49.770Z",
++ "sha1": "39e4972ca8907535091cc6b13b71675c76419843",
+  "who": {"ajarn":[-249.236,-2.499],"customer":[-249.087,-1.354],"her":[4.103,-10.198],"monk":[4.355,-10.198],"sitangry":[1598.088,0.93],"sitangry 2":[1599.294,2.119],"sitclap":[1597.088,3.265],"sitclap 2":[1600.294,3.264],"sitman":[1599.298,3.248],"sitman 2":[1600.295,0.86],"sitshout":[1597.588,2.08],"sitshout 2":[1599.794,2.08],"sitwoman":[-10.679,4.579],"sitwoman 2":[1599.294,0.896],"standman":[-4.555,-9.748]},
+  "faults": [
+   {"film":"endA","kind":"still","who":"his own eyes","t0":1.2,"t1":12.2,"n":56,"worst":11,"note":"seconds without a breath","seen":56,"take":""},
+@@ -25,7 +25,7 @@
+   {"film":"endA","kind":"slide","who":"his own eyes","t0":39.17,"t1":39.57,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":43.1,"t1":45.3,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
+   {"film":"endB","kind":"still","who":"his own eyes","t0":1.2,"t1":10.8,"n":49,"worst":9.6,"note":"seconds without a breath","seen":49,"take":""},
+-  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":8.25,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
++  {"film":"endB","kind":"snap","who":"ajarn","t0":7.2,"t1":7.2,"n":1,"worst":7.62,"note":"degrees its head goes round in one picture","seen":1,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":10.87,"t1":10.93,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":11.67,"t1":11.87,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":12.63,"t1":14.2,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},
+@@ -66,7 +66,7 @@
+   {"film":"endC","kind":"slide","who":"his own eyes","t0":40.37,"t1":40.77,"n":3,"worst":0.84,"note":"m/s over the ground and no step in it","seen":3,"take":""},
+   {"film":"endC","kind":"still","who":"his own eyes","t0":44.3,"t1":46.5,"n":12,"worst":2.37,"note":"seconds without a breath","seen":12,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":1.2,"t1":20.2,"n":96,"worst":19,"note":"seconds without a breath","seen":96,"take":""},
+-  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":6.82,"note":"degrees its head goes round in one picture","seen":1,"take":"Chair_Sit_Idle_M"},
++  {"film":"endD","kind":"snap","who":"ajarn","t0":4,"t1":4,"n":1,"worst":7.07,"note":"degrees its head goes round in one picture","seen":1,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":20.27,"t1":20.33,"n":3,"worst":11.36,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":21.07,"t1":21.27,"n":7,"worst":11.66,"note":"its look, degrees/s changed in a frame","seen":7,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":22.03,"t1":23.6,"n":47,"worst":12.22,"note":"its look, degrees/s changed in a frame","seen":47,"take":""},
+diff --git a/tools/net/allow/e3c1-seat.json b/tools/net/allow/e3c1-seat.json
+new file mode 100644
+index 00000000..2d051a83
+--- /dev/null
++++ b/tools/net/allow/e3c1-seat.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c1", "seg": "ending *", "kind": "body", "who": "ajarn", "most": 60, "why": "the master sits up while he listens: his rest take folds him over his lap for six seconds of eleven (half his face off a phone's picture); it is gone about slowly in its upright part now, every bone the take's own"}
++]

@@ -21,7 +21,7 @@ const PUT = [
   ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
   ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk;'],
   /* and the inside of a collar, close round the neck, has the neck's dark: where nobody traced it, it was the brightest line of a shirt (28 Dec 2026) */
-  ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, nd_ * (1.0 - smoothstep(0.074, 0.092, ax_))) * uPlJw.w); diffuseColor'],
+  ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor'],
   /* on a body nobody traced (uPlSt.w) the lamp behind lies on the rim alone: a sleeve's inside and the crest of a trouser had a white line of it */
   ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_), uPlSt.w) * clamp('],
   /* under the ears a dark paint is hair only where it is no colour: a navy collar and a green shirt near a nape went grey (28 Dec 2026) */

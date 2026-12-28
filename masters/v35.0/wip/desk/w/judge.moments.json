@@ -1,0 +1,15 @@
+{"head": "/tmp/claude-0/s/917798009212/scratchpad/ag/desk/w/judge.head.md", "moments": [
+ {"name": "ch5-01", "old": "old5", "new": "new5", "chap": "ch5", "film": "endB", "at": [0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6], "what": "a flat in the morning; the old temple medium stands close before the young man and turns from him to the table"},
+ {"name": "ch5-02", "old": "old5", "new": "new5", "chap": "ch5", "film": "endA", "at": [16.4,16.6,16.8,17.0,17.2,17.4,17.6,17.8], "what": "he turns from the young man and sets off to the altar on the wall"},
+ {"name": "ch5-03", "old": "old5", "new": "new5", "chap": "ch5", "film": "intro", "at": [19.0,19.2,19.4,19.6,19.8,20.0,20.2,20.4], "what": "he has walked in, comes to a stand and turns to the altar"},
+ {"name": "ch3-01", "old": "old5", "new": "new5", "chap": "ch3", "film": "endC", "at": [2.0,2.2,2.4,2.6,2.8,3.0,3.2,3.4], "what": "a tent in a car park; an auntie, asked what is going on, turns round to the young man"},
+ {"name": "shop-01", "old": "old5", "new": "new5", "chap": "e3c3", "film": "trance", "at": [1.8,2.0,2.2,2.4,2.6,2.8,3.0,3.2], "what": "an amulet shop; the owner (white shirt) has jumped up, his stool lies on the floor, and he hurries to the young man, whose own hands have risen before his eyes"},
+ {"name": "shop-02-desk", "old": "old5", "new": "new5", "scr": "desk", "chap": "e3c3", "film": "trance", "at": [2.0,2.2,2.4,2.6,2.8,3.0], "what": "the same moment on a wide screen"},
+ {"name": "shop-03", "old": "old5", "new": "new5", "chap": "e3c3", "film": "trance", "at": [9.2,9.4,9.6,9.8,10.0,10.2,10.4], "what": "he lets go of the young man and steps back from him"},
+ {"name": "shop-04", "old": "old5", "new": "new5", "chap": "e3c3", "film": "trance", "at": [32.6,32.8,33.0,33.2,33.4,33.6,33.8,34.0], "what": "he turns from the altar and comes to the young man, who has sunk down; another man passes close by the lens"},
+ {"name": "shrine-01", "old": "old5", "new": "new5", "chap": "e3c3", "film": "endB", "at": [4.6,4.8,5.0,5.2,5.4,5.6,5.8,6.0], "what": "a shrine; the medium, dressed as the god he serves, sits down on his seat"},
+ {"name": "towkay-01", "old": "old5", "new": "new5", "chap": "e3c4", "film": "endA", "at": [38.6,38.8,39.0,39.2,39.4,39.6,39.8,40.0], "what": "another shop; its owner stands over the young man and goes aside to his shelf"},
+ {"name": "towkay-02", "old": "old5", "new": "new5", "chap": "e3c4", "film": "endA", "at": [25.2,25.4,25.6,25.8,26.0,26.2,26.4,26.6], "what": "he stands over the young man, who is getting up from the floor"},
+ {"name": "master-01", "old": "old5", "new": "new5", "chap": "e3c1", "film": "endA", "at": [1,2,3,4,5,6,7,8], "what": "a tattoo master on his low platform listens to the young man, and answers (a second apart)"},
+ {"name": "master-02-desk", "old": "old5", "new": "new5", "scr": "desk", "chap": "e3c1", "film": "endD", "at": [1,3,5,7,9,11], "what": "the same on a wide screen (two seconds apart)"}
+]}

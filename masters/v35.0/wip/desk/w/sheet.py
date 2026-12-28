@@ -12,8 +12,8 @@ def load(f): return Image.open(f).convert('RGB')
 def bars(im):
     a=np.asarray(im); W=a.shape[1]; m=a[:,W//2-60:W//2+60].reshape(a.shape[0],-1).max(1); r=np.where(m>24)[0]
     return (int(r[0]),int(r[-1])+1) if len(r) else (0,a.shape[0])
-def diff(chap,film,scr='phone'):
-    o,n=frames('old',film,scr,chap),frames('new',film,scr,chap); out=[]
+def diff(chap,film,scr='phone',O='old5',N='new5'):
+    o,n=frames(O,film,scr,chap),frames(N,film,scr,chap); out=[]
     for t in sorted(set(o)&set(n)):
         a=np.asarray(load(o[t]).filter(ImageFilter.GaussianBlur(4))).astype(int); b=np.asarray(load(n[t]).filter(ImageFilter.GaussianBlur(4))).astype(int); m=(abs(a-b).max(2)>18).mean()*100; out.append(f'{t:.1f}:{m:.1f}')
     print(chap,film,scr,len(o),len(n),'| share of the picture that differs, %:',' '.join(out))

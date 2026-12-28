@@ -1,8 +1,0 @@
-/* every ending: where he is, what he does, his head against his hips, a line a second and a half */
-const out = [], v = new THREE.Vector3(), q = new THREE.Quaternion(), P = cast.zavier, dg = (r) => Math.round(Math.atan2(Math.sin(r), Math.cos(r)) * 57.3); let bad = 0;
-for (const fn of ['turn', 'endA', 'endB', 'endC', 'endD']) { const [film, T] = FILM(fn); out.push('== ' + fn); let k = 0, W = { neck: 0, turn: 0 }, L = null; const end = T.end || 90;
-  for (let t = 0; t < end; t += 1 / 15) { film.frame(t); HIM54.filmHim(true, t); const on = P.group.visible, S = HIM54.state; if (on) { P.head.getWorldQuaternion(q); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(q), h = Math.atan2(f.x, f.z), ry = P.group.rotation.y; W.neck = Math.max(W.neck, Math.abs(dg(h - ry))); for (const n in P.bone) if (!Number.isFinite(P.bone[n].quaternion.x)) bad++;
-      if (L && Math.abs(t - L[0]) < 0.1) W.turn = Math.max(W.turn, Math.abs(dg(ry - L[1])) * 15); L = [t, ry]; if (k % 24 === 0 && (HIM54.on(t) !== 'lens' || /brother|water|his face|balcony/.test(F1.shot))) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(v); out.push(t.toFixed(1) + ' ' + F1.shot + ' | ' + P.group.position.x.toFixed(2) + ',' + P.group.position.z.toFixed(2) + ' ry' + dg(ry) + ' head' + dg(h) + '/' + dg(Math.asin(f.y)) + ' y' + v.y.toFixed(2) + (S.w > 0.01 ? ' walk' + S.w.toFixed(1) + (S.quick ? 'Q' : '') + '@' + S.v.toFixed(1) : '') + (S.low > 0.05 ? ' LOW' + S.low.toFixed(2) : '') + ' at ' + HIM54.on(t)); } }
-    else { L = null; if (k % 48 === 0) out.push(t.toFixed(1) + ' ' + F1.shot + ' | not there'); } k++; HIM54.filmHim(false, t); }
-  out.push(JSON.stringify(W) + ' none-numbers ' + bad); }
-return out.join('\n');

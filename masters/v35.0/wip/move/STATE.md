@@ -1,5 +1,9 @@
-# MOVE (28 Dec 2026): how people move in the older chapters
-DONE AND LIVE: e4c1, e4c2 (build 261), e4c4 (build 262).
-e4c3: whole, OUT/e4c3.diff over e2224c66, OUT/judge-e4c3 + key; message sent to main 09:2x. Waits for its judge. (My tree for it: ag/move/t2; rebase2.sh e4c3 lays it on the newest tip.)
-NEXT (main, 28 Dec): e5c4's films as DIR shoots them again: read every film with the shots laid (LENS: ag/lens/OUT, DIR: ag/dir/tree) for bodies, turns, steps and stands that a new lens shows for the first time; mend them in the parts (masters/v32.0). Main says when the shots are on the tip.
-Tools of mine: mkdiff.sh / mkdiff2.sh <out, ABSOLUTE>, rebase.sh / rebase2.sh, lots.py (judge's pairs), and for the farm (--with a,b): mo.sh (motion + lists), re.sh (net and the rest), se.sh (seen), fi.sh / fo.sh / pr.sh (films). q/*.js questions (tools/filmcheck/ask.mjs). Lists come home as text: tar | xz | base64 by the exec tool.
+# MOVE · STATE (28 Dec 2026, 10:0x UTC)
+DONE AND LIVE: e4c1, e4c2 (build 261), e4c4 (262), e4c3 (263: eight of eight). Episode 4 is finished.
+NOW: episode 5, lists only (MAIN: nothing in the parts until the shots are on the tip).
+ - e5c4: ag/move/E5C4-SEEN.md WRITTEN (six things worst first, film by film, how I mean to mend it).
+ - NEXT: e5c3 the same way (ag/dir3 has begun that chapter): ag/move/E5C3-SEEN.md.
+ - THEN: prepare off the tip: nine walks from the CMU library (cmu/scan.txt: 57 people measured, cmu/bvh), Benny's fall, the verbs goOff/comeTo/halfTurn tried on a CHFILE of my own in t2.
+TOOLS OF MINE: soft.py <key> <shots.js> <out> [cols] = everybody drawn whole from anywhere in plain Node (q/soft.js; BUILD=<a build> TREE=<a project tree with that build's tools>): `const SHOTS=[{name, film, t:[..], w, h, fov, who, eye, at, lead}]`, the engine's people's kit laid for that lens. q/s5.js takes, q/s6k.js feet that slide (kit laid), q/s7.js strides. kit/ = the walk tools with their packages (node scan.mjs, manwalk.mjs, walkread.mjs).
+CARD: ask 28092135-MOVE (e5c4 from outside, sides A and B, desktop) running: /root/move/films/out54. Nothing else of mine there.
+WHO HAS WHAT: BODY arms, knees, cloth of the ten files; DIR marks and shots of e5c4; DIR3 e5c3; HIM Zavier's body (src/people/him.mjs, himself.mjs); HEADS faces; LENS engine; ROAD light.

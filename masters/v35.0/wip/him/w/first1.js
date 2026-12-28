@@ -1,8 +1,0 @@
-(() => { const E = window.__enc, L = E.chapter.filmLife, S = () => E.stage(), G = (n) => S().filmHead(n); window.__G = G;
-  const fw = (a) => [Math.sin(a), Math.cos(a)], rel = (n, f, s, y) => { const g = G(n), [x, z] = fw(g.rotation.y); return [g.position.x + x * f + z * s, g.position.y + y, g.position.z + z * f - x * s]; };      // f before them, s to their left
-  const over = (n, m, b, s, y) => { const a = G(n).position, c = G(m).position, d = Math.atan2(c.x - a.x, c.z - a.z), [x, z] = fw(d); return [a.x - x * b + z * s, a.y + y, a.z - z * b - x * s]; };              // behind n, looking to m
-  const at = (on, f, o = {}) => Object.defineProperty(Object.assign({ on }, o), 'eye', { get: f, enumerable: true });
-  L.intro.cut = [[10, 20, at('zavier', () => rel('zavier', 1.35, 0.5, 1.5))], [28.6, 31.3, at('zavier', () => rel('zavier', 0.95, 0.42, 1.62))], [36, 41.6, at('zavier', () => rel('zavier', 3.6, 2.2, 1.55))], [61.9, 65.9, at('zavier', () => rel('zavier', 2.2, -1.2, 1.45))],
-    [66.0, 69.9, at('zavier', () => rel('zavier', 0.9, -0.4, 1.6))], [70.0, 74.2, at('jason', () => over('zavier', 'jason', 0.62, 0.34, 1.66))], [77.5, 80.4, at('zavier', () => rel('zavier', 1.0, 0.9, 1.6))]];
-  L.fence.cut = [[2, 4.3, at('zavier', () => rel('zavier', -3.2, 1.2, 1.7))], [23.7, 27, at('zavier', () => rel('zavier', 1.05, 0.45, 1.6))], [30.3, 36, at('jason', () => over('zavier', 'jason', 0.62, -0.34, 1.66))], [36.7, 40.7, at('zavier', () => rel('zavier', 1.6, -1.0, 1.5))], [46.2, 49.7, at('zavier', () => rel('zavier', 1.0, 0.4, 1.62))], [51, 54, at('zavier', () => rel('zavier', 0.9, -0.5, 1.6))]];
-  return 'laid'; })()

@@ -1,8 +1,8 @@
 {
  "chapter": "e5c4",
- "asset": "e5c4.2a830ed794.js",
- "sha1": "a2a061871953e49eca449779e3e19a27cbae28e1",
- "at": "2026-12-28T09:13:55.732Z",
+ "asset": "e5c4.cda228128b.js",
+ "sha1": "44ee1376a6b50511745d3488afd01aec09222fbb",
+ "at": "2026-12-28T09:37:54.096Z",
  "films": {
   "open": {
    "secs": 86.7,
@@ -10,12 +10,12 @@
    "read": {
     "ryan": 1547,
     "jason": 1346,
-    "lily": 1280,
+    "lily": 1270,
     "desmond": 1198,
-    "benny": 1032,
+    "benny": 1095,
     "rose": 1271,
     "meiling": 1289,
-    "ravi": 931,
+    "ravi": 1058,
     "mala": 824
    },
    "faults": []

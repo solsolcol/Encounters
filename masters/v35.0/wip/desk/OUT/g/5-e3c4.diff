@@ -1,0 +1,166 @@
+diff --git a/masters/up/e3c4/parts/play_tray.js b/masters/up/e3c4/parts/play_tray.js
+index 63af690c..8007fad4 100644
+--- a/masters/up/e3c4/parts/play_tray.js
++++ b/masters/up/e3c4/parts/play_tray.js
+@@ -65,6 +65,8 @@
+     tLive.owner = mkPerson('towkay', { parent: worldT, x: TOWN.x - TX, z: TOWN.z, ry: 0, height: 1.64, idle: 'Idle_9',
+       talk: 'Talk_with_Hands_Open', talkWeight: 0.85, look: 1, armFix: { sh: 6, arm: 7 } });
+     solids.push(hidBox(0.5, 1.6, 0.5, TOWN.x - TX, 0.8, TOWN.z, worldT));
++    /* v35.0 (R238 to R242): THE TOWKAY STANDS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He went from foot to foot by a sixth of a phone's picture as he spoke, and came round to the shelf all at once */
++    if (ctx.lib) ctx.lib.people(THREE, { who: { towkay: { P: () => tLive.owner, not: ['play'], rock: true, seed: 31, leg: 0.5 } } });
+ 
+     /* ---- THE STOOL'S GLOW: on the floor round his stool while it is the order (a press or a step into it sits him) */
+     const tGlowW = tex(makeGlowTex(THREE, cnv, [255, 226, 170]));
+diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
+index 67397d9d..976d7b7d 100644
+--- a/src/chapters/e3/e3c4.js
++++ b/src/chapters/e3/e3c4.js
+@@ -5582,6 +5582,8 @@
+     tLive.owner = mkPerson('towkay', { parent: worldT, x: TOWN.x - TX, z: TOWN.z, ry: 0, height: 1.64, idle: 'Idle_9',
+       talk: 'Talk_with_Hands_Open', talkWeight: 0.85, look: 1, armFix: { sh: 6, arm: 7 } });
+     solids.push(hidBox(0.5, 1.6, 0.5, TOWN.x - TX, 0.8, TOWN.z, worldT));
++    /* v35.0 (R238 to R242): THE TOWKAY STANDS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He went from foot to foot by a sixth of a phone's picture as he spoke, and came round to the shelf all at once */
++    if (ctx.lib) ctx.lib.people(THREE, { who: { towkay: { P: () => tLive.owner, not: ['play'], rock: true, seed: 31, leg: 0.5 } } });
+ 
+     /* ---- THE STOOL'S GLOW: on the floor round his stool while it is the order (a press or a step into it sits him) */
+     const tGlowW = tex(makeGlowTex(THREE, cnv, [255, 226, 170]));
+diff --git a/tools/filmcheck/e3c4/baseline-phone.json b/tools/filmcheck/e3c4/baseline-phone.json
+index 386daa87..6f6fdb80 100644
+--- a/tools/filmcheck/e3c4/baseline-phone.json
++++ b/tools/filmcheck/e3c4/baseline-phone.json
+@@ -1,40 +1,26 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-25T06:47:19.921Z",
+- "sha1": "42b12ee3dd5f85937ae1e94e0f59d80d8980aa21",
++ "at": "2026-12-28T09:14:06.695Z",
++ "sha1": "f1f2cf0f50694311c72862591148bda3d7e1cf5d",
+  "who": {"her":[1.303,-2.398],"monkshop":[5.126,241.406]},
+  "faults": [
+   {"film":"endA","kind":"lens","who":"the camera","t0":13.93,"t1":17.07,"n":90,"worst":117.76,"note":"its look, degrees/s changed in a frame","seen":90,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":20,"t1":20.13,"n":5,"worst":45.9,"note":"its look, degrees/s changed in a frame","seen":5,"take":""},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":20.8,"t1":20.8,"n":1,"worst":51.46,"note":"handL","seen":1,"take":"Idle_9"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":20.83,"t1":21.47,"n":9,"worst":25.69,"note":"its look, degrees/s changed in a frame","seen":9,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":22.03,"t1":22.03,"n":1,"worst":9.71,"note":"its look, degrees/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":24.07,"t1":24.77,"n":8,"worst":45.29,"note":"its look, degrees/s changed in a frame","seen":8,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":25.63,"t1":25.63,"n":1,"worst":0.42,"note":"metres gone in a second, the feet 0.02 m apart at most","seen":1,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":25.83,"t1":26.23,"n":3,"worst":0.5,"note":"metres gone in a second, the feet 0.03 m apart at most","seen":3,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":26.43,"t1":26.43,"n":1,"worst":0.45,"note":"metres gone in a second, the feet 0.04 m apart at most","seen":1,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":26.63,"t1":26.63,"n":1,"worst":0.37,"note":"metres gone in a second, the feet 0.05 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":26.7,"t1":30.3,"n":19,"worst":3.77,"note":"seconds without a breath","seen":19,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":34.77,"t1":34.83,"n":3,"worst":10.12,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":35.97,"t1":36,"n":2,"worst":9.89,"note":"its look, degrees/s changed in a frame","seen":2,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":37.43,"t1":38.43,"n":31,"worst":19.07,"note":"its look, degrees/s changed in a frame","seen":31,"take":""},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":30.48,"note":"degrees its head goes round in one picture","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":125.1,"note":"footR","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":165.23,"note":"handL","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":208.12,"note":"handR","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":16.86,"note":"head","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":24.5,"note":"hips","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"spin","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":982.5,"note":"","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.23,"t1":39.23,"n":1,"worst":0.41,"note":"metres gone in a second, the feet 0.12 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.43,"t1":39.43,"n":1,"worst":0.65,"note":"metres gone in a second, the feet 0.13 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.63,"t1":39.63,"n":1,"worst":0.8,"note":"metres gone in a second, the feet 0.15 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.23,"t1":39.23,"n":1,"worst":0.38,"note":"metres gone in a second, the feet 0.14 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":39.67,"t1":40.83,"n":30,"worst":21.31,"note":"its look, degrees/s changed in a frame","seen":30,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.83,"t1":40.23,"n":2,"worst":0.8,"note":"metres gone in a second, the feet 0.16 m apart at most","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.03,"t1":40.03,"n":1,"worst":0.73,"note":"metres gone in a second, the feet 0.17 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.43,"t1":40.43,"n":1,"worst":0.51,"note":"metres gone in a second, the feet 0.10 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.63,"t1":40.83,"n":2,"worst":0.46,"note":"metres gone in a second, the feet 0.01 m apart at most","seen":2,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.23,"t1":40.23,"n":1,"worst":0.61,"note":"metres gone in a second, the feet 0.20 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.43,"t1":40.43,"n":1,"worst":0.5,"note":"metres gone in a second, the feet 0.13 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.63,"t1":40.63,"n":1,"worst":0.43,"note":"metres gone in a second, the feet 0.06 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":40.8,"t1":43.2,"n":13,"worst":2.53,"note":"seconds without a breath","seen":13,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":41.43,"t1":41.83,"n":3,"worst":0.47,"note":"metres gone in a second, the feet 0.01 m apart at most","seen":3,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.83,"t1":40.83,"n":1,"worst":0.37,"note":"metres gone in a second, the feet 0.02 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":41.43,"t1":41.83,"n":3,"worst":0.47,"note":"metres gone in a second, the feet 0.00 m apart at most","seen":0,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":43.83,"t1":43.83,"n":1,"worst":1.01,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":45.27,"t1":45.27,"n":1,"worst":0.29,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":45.73,"t1":45.73,"n":1,"worst":0.29,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+@@ -87,7 +73,6 @@
+   {"film":"endB","kind":"lens","who":"the camera","t0":58.23,"t1":58.53,"n":3,"worst":0.9,"note":"its way, m/s changed in a frame","seen":3,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":0.1,"t1":0.13,"n":2,"worst":9.89,"note":"its look, degrees/s changed in a frame","seen":2,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":0.83,"t1":0.9,"n":3,"worst":10.74,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+-  {"film":"endC","kind":"snap","who":"towkay 1","t0":4.7,"t1":4.7,"n":1,"worst":49.97,"note":"handL","seen":1,"take":"Idle_9"},
+   {"film":"endC","kind":"still","who":"his own eyes","t0":9.5,"t1":12.5,"n":16,"worst":3.1,"note":"seconds without a breath","seen":16,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":12.67,"t1":14,"n":41,"worst":20.78,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":14.63,"t1":14.63,"n":1,"worst":1.21,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+@@ -114,7 +99,7 @@
+   {"film":"endC","kind":"lens","who":"the camera","t0":39,"t1":39,"n":1,"worst":0.27,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":0.1,"t1":0.43,"n":8,"worst":27.43,"note":"its look, degrees/s changed in a frame","seen":8,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":8.5,"t1":10.7,"n":12,"worst":2.2,"note":"seconds without a breath","seen":12,"take":""},
+-  {"film":"endD","kind":"skin","who":"towkay 1","t0":11.83,"t1":12.53,"n":8,"worst":8,"note":"points of the body inside the solid at x -249.5, z -6.0","seen":8,"take":"Talk_with_Hands_Open"},
++  {"film":"endD","kind":"skin","who":"towkay 1","t0":11.83,"t1":12.63,"n":9,"worst":8,"note":"points of the body inside the solid at x -249.5, z -6.0","seen":9,"take":"Talk_with_Hands_Open"},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":13.4,"t1":17,"n":19,"worst":3.73,"note":"seconds without a breath","seen":19,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":20.97,"t1":24.97,"n":21,"worst":4.03,"note":"seconds without a breath","seen":21,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":30.67,"t1":31.6,"n":8,"worst":13.13,"note":"its look, degrees/s changed in a frame","seen":8,"take":""},
+diff --git a/tools/filmcheck/e3c4/baseline.json b/tools/filmcheck/e3c4/baseline.json
+index 2233ea3f..08ec13c3 100644
+--- a/tools/filmcheck/e3c4/baseline.json
++++ b/tools/filmcheck/e3c4/baseline.json
+@@ -1,40 +1,26 @@
+ {
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+- "at": "2026-12-25T06:47:19.926Z",
+- "sha1": "42b12ee3dd5f85937ae1e94e0f59d80d8980aa21",
++ "at": "2026-12-28T09:12:03.943Z",
++ "sha1": "f1f2cf0f50694311c72862591148bda3d7e1cf5d",
+  "who": {"her":[1.303,-2.398],"monkshop":[5.126,241.406]},
+  "faults": [
+   {"film":"endA","kind":"lens","who":"the camera","t0":13.93,"t1":17.07,"n":90,"worst":117.76,"note":"its look, degrees/s changed in a frame","seen":90,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":20,"t1":20.13,"n":5,"worst":45.9,"note":"its look, degrees/s changed in a frame","seen":5,"take":""},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":20.8,"t1":20.8,"n":1,"worst":51.46,"note":"handL","seen":1,"take":"Idle_9"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":20.83,"t1":21.47,"n":9,"worst":25.69,"note":"its look, degrees/s changed in a frame","seen":9,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":22.03,"t1":22.03,"n":1,"worst":9.71,"note":"its look, degrees/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":24.07,"t1":24.77,"n":8,"worst":45.29,"note":"its look, degrees/s changed in a frame","seen":8,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":25.63,"t1":25.63,"n":1,"worst":0.42,"note":"metres gone in a second, the feet 0.02 m apart at most","seen":1,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":25.83,"t1":26.23,"n":3,"worst":0.5,"note":"metres gone in a second, the feet 0.03 m apart at most","seen":3,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":26.43,"t1":26.43,"n":1,"worst":0.45,"note":"metres gone in a second, the feet 0.04 m apart at most","seen":1,"take":"Idle_9"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":26.63,"t1":26.63,"n":1,"worst":0.37,"note":"metres gone in a second, the feet 0.05 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":26.7,"t1":30.3,"n":19,"worst":3.77,"note":"seconds without a breath","seen":19,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":34.77,"t1":34.83,"n":3,"worst":10.12,"note":"its look, degrees/s changed in a frame","seen":3,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":35.97,"t1":36,"n":2,"worst":9.89,"note":"its look, degrees/s changed in a frame","seen":2,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":37.43,"t1":38.43,"n":31,"worst":19.07,"note":"its look, degrees/s changed in a frame","seen":31,"take":""},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":30.48,"note":"degrees its head goes round in one picture","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":125.1,"note":"footR","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":165.23,"note":"handL","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":208.12,"note":"handR","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":16.86,"note":"head","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"snap","who":"towkay 1","t0":38.8,"t1":38.83,"n":2,"worst":24.5,"note":"hips","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"spin","who":"towkay 1","t0":38.8,"t1":38.8,"n":1,"worst":982.5,"note":"","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.23,"t1":39.23,"n":1,"worst":0.41,"note":"metres gone in a second, the feet 0.12 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.43,"t1":39.43,"n":1,"worst":0.65,"note":"metres gone in a second, the feet 0.13 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.63,"t1":39.63,"n":1,"worst":0.8,"note":"metres gone in a second, the feet 0.15 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.23,"t1":39.23,"n":1,"worst":0.38,"note":"metres gone in a second, the feet 0.14 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":39.67,"t1":40.83,"n":30,"worst":21.31,"note":"its look, degrees/s changed in a frame","seen":30,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":39.83,"t1":40.23,"n":2,"worst":0.8,"note":"metres gone in a second, the feet 0.16 m apart at most","seen":2,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.03,"t1":40.03,"n":1,"worst":0.73,"note":"metres gone in a second, the feet 0.17 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.43,"t1":40.43,"n":1,"worst":0.51,"note":"metres gone in a second, the feet 0.10 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.63,"t1":40.83,"n":2,"worst":0.46,"note":"metres gone in a second, the feet 0.01 m apart at most","seen":2,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.23,"t1":40.23,"n":1,"worst":0.61,"note":"metres gone in a second, the feet 0.20 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.43,"t1":40.43,"n":1,"worst":0.5,"note":"metres gone in a second, the feet 0.13 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.63,"t1":40.63,"n":1,"worst":0.43,"note":"metres gone in a second, the feet 0.06 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"still","who":"his own eyes","t0":40.8,"t1":43.2,"n":13,"worst":2.53,"note":"seconds without a breath","seen":13,"take":""},
+-  {"film":"endA","kind":"glide","who":"towkay 1","t0":41.43,"t1":41.83,"n":3,"worst":0.47,"note":"metres gone in a second, the feet 0.01 m apart at most","seen":3,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":40.83,"t1":40.83,"n":1,"worst":0.37,"note":"metres gone in a second, the feet 0.02 m apart at most","seen":1,"take":"Talk_with_Hands_Open"},
++  {"film":"endA","kind":"glide","who":"towkay 1","t0":41.43,"t1":41.83,"n":3,"worst":0.47,"note":"metres gone in a second, the feet 0.00 m apart at most","seen":3,"take":"Talk_with_Hands_Open"},
+   {"film":"endA","kind":"lens","who":"the camera","t0":43.83,"t1":43.83,"n":1,"worst":1.01,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":45.27,"t1":45.27,"n":1,"worst":0.29,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endA","kind":"lens","who":"the camera","t0":45.73,"t1":45.73,"n":1,"worst":0.29,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+@@ -83,7 +69,6 @@
+   {"film":"endB","kind":"lens","who":"the camera","t0":57.23,"t1":57.23,"n":1,"worst":0.27,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":57.73,"t1":57.73,"n":1,"worst":0.27,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endB","kind":"lens","who":"the camera","t0":58.23,"t1":58.53,"n":3,"worst":0.9,"note":"its way, m/s changed in a frame","seen":3,"take":""},
+-  {"film":"endC","kind":"snap","who":"towkay 1","t0":4.7,"t1":4.7,"n":1,"worst":49.97,"note":"handL","seen":1,"take":"Idle_9"},
+   {"film":"endC","kind":"still","who":"his own eyes","t0":9.5,"t1":12.5,"n":16,"worst":3.1,"note":"seconds without a breath","seen":16,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":12.67,"t1":14,"n":41,"worst":20.78,"note":"its look, degrees/s changed in a frame","seen":41,"take":""},
+   {"film":"endC","kind":"lens","who":"the camera","t0":14.63,"t1":14.63,"n":1,"worst":1.21,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+@@ -110,7 +95,7 @@
+   {"film":"endC","kind":"lens","who":"the camera","t0":39,"t1":39,"n":1,"worst":0.27,"note":"its way, m/s changed in a frame","seen":1,"take":""},
+   {"film":"endD","kind":"lens","who":"the camera","t0":0.4,"t1":0.4,"n":1,"worst":9.52,"note":"its look, degrees/s changed in a frame","seen":1,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":8.5,"t1":10.7,"n":12,"worst":2.2,"note":"seconds without a breath","seen":12,"take":""},
+-  {"film":"endD","kind":"skin","who":"towkay 1","t0":11.83,"t1":12.53,"n":8,"worst":8,"note":"points of the body inside the solid at x -249.5, z -6.0","seen":8,"take":"Talk_with_Hands_Open"},
++  {"film":"endD","kind":"skin","who":"towkay 1","t0":11.83,"t1":12.63,"n":9,"worst":8,"note":"points of the body inside the solid at x -249.5, z -6.0","seen":9,"take":"Talk_with_Hands_Open"},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":13.4,"t1":17,"n":19,"worst":3.73,"note":"seconds without a breath","seen":19,"take":""},
+   {"film":"endD","kind":"still","who":"his own eyes","t0":20.97,"t1":24.97,"n":21,"worst":4.03,"note":"seconds without a breath","seen":21,"take":""},
+   {"film":"endD","kind":"wall","who":"towkay 1","t0":25.43,"t1":26.93,"n":16,"worst":2.36,"note":"cm into the solid at x -249.4, z -6.8","seen":16,"take":"Talk_with_Hands_Open"},

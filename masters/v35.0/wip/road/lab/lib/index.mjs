@@ -39,6 +39,7 @@ export const PLACE = {
   beam: 1,          // IN PLAY, how much of a torch's round light (the scene's own spot lights) is drawn on them point by point, as on the ground, from four metres on. In a film, and within two metres of the torch, it lights them whole, as a lamp in the hand that holds it: with a side to it (point by point it is a flash: every face flat, the near one burnt white, a hard round spot on a chest)
   satin: 1,         // how much of a lamp's shine a cloth keeps: less where the bodies have no traced shade (`shade`) and a lamp stands behind them
   wrap: 0.5,        // how far round a body a lamp's light goes on cloth before it is dark (0 a hard edge, 1 a long soft one: many lamps, a wide window, a thin shirt)
+  jaw: 1,           // how dark the jaw's shade on the neck is (1 the finale's, one lamp in a room): less where light comes up off the ground, or from a wide sky
   black: 1          // how much of the soft light on them black hair gives back (it shines of nothing: R288): more where it stands against a black night and a head would be a hole in it
 };
 /* HOW OPEN A BODY NOBODY TRACED IS SAID TO BE, of 63: its trunk and limbs, its head (28 Dec 2026: the middle of what the finale's traced bodies say, 0.73 to 0.87 of cloth, 0.90 to 0.95 of a face; said as half shut, 31, every shirt had a silk one's folds and every skin a red shade) */
@@ -144,7 +145,7 @@ export function lightLib(THREE, ENG) {
       const P0 = L.plPl; P0.a = 'x'; P0.b = ''; P0.m = 1; N.fill.x = R.fill; N.grey.x = R.grey; N.near.x = R.near; N.bias.x = R.side; const rim0 = W.rim; if (R.edge !== 1) W.rim = (rim0 == null ? 1 : rim0) * R.edge; KEPT.n = n; const near = n ? L.plSee(X, U, KEPT.slice(0, n), ef, 1, 1, 1) : 0; W.rim = rim0; if (!n) { U.l0.value.set(0, 0, 0); U.l1.value.set(0, 0, 0); U.bc.value[0].set(0, 0, 0); U.bc.value[1].set(0, 0, 0); }
       const f = n ? L.plFill(near) * L.plSee.dark : 1, e = N.even * near; [U.a, U.b, U.c].forEach((C, h) => { const q = A[h]; _mean.set(0, 0, 0); for (let d = 0; d < 6; d++) { _mean.x += q[d * 3] * e / 6; _mean.y += q[d * 3 + 1] * e / 6; _mean.z += q[d * 3 + 2] * e / 6; } for (let d = 0; d < 6; d++) C.value[d].set((q[d * 3] * (1 - e) + _mean.x) * f, (q[d * 3 + 1] * (1 - e) + _mean.y) * f, (q[d * 3 + 2] * (1 - e) + _mean.z) * f); });
       const bright = R.lit * E0 / LIT; U.y.value.set(Y[0], Y[1], Y[2]); U.k.value.set(1, 0, L.PL.gain * bright, L.RLP.knee * Math.min(1, bright)); U.l.value.set(0, 0, 0); U.st.value.set(R.satin, beam, R.black, X.bare ? 1 : 0); U.m.value.set(L.PLM[0] * R.cloth * Math.min(L.PLMX[1], Math.max(1, Math.pow(L.PLMX[0] / Math.max(0.02, X.eAll), 1.5))), L.PLM[1], L.PLM[2], W.low == null ? L.PLM[3] : W.low);
-      U.nk.value.set(1, R.wrap, N.sheen, X.nose ? N.nose : 0); U.nm.value.set(R.grey, N.hair, N.mouth, N.band);
+      U.jw.value.w = R.jaw; U.nk.value.set(1, R.wrap, N.sheen, X.nose ? N.nose : 0); U.nm.value.set(R.grey, N.hair, N.mouth, N.band);
       /* the shade on the ground: from the strongest lamp, by where it really hangs */
       U.d.value.set(bx, by, bz); U.sl.set(best, best, best); U.su = Math.max(1e-3, up3 + lm(A[2], 2) * 0.5); face(X, U); L.plFloor(X, U, false, 1); X.e = X.eAll; X.near = near; X.n = n; X.bright = bright; X.E0 = E0;
     }

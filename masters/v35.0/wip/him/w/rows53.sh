@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/917798009212/scratchpad/ag/him/tree/; /home/user/mpenv/bin/python tools/face/voice/wordrows.py ../w/zv53-rows.json zv53A1 zv53A2 zv53A3 zv53A5 zv53C1 zv53C2 zv53C3 zv53C5 zv53D1 zv53D2 zv53D4 zv53D5 zv53D9 zv53l2; echo ROWS_EXIT $?

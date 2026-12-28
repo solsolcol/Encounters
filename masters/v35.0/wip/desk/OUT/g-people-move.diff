@@ -1872,6 +1872,16 @@ index 2233ea3f..08ec13c3 100644
    {"film":"endD","kind":"still","who":"his own eyes","t0":13.4,"t1":17,"n":19,"worst":3.73,"note":"seconds without a breath","seen":19,"take":""},
    {"film":"endD","kind":"still","who":"his own eyes","t0":20.97,"t1":24.97,"n":21,"worst":4.03,"note":"seconds without a breath","seen":21,"take":""},
    {"film":"endD","kind":"wall","who":"towkay 1","t0":25.43,"t1":26.93,"n":16,"worst":2.36,"note":"cm into the solid at x -249.4, z -6.8","seen":16,"take":"Talk_with_Hands_Open"},
+diff --git a/tools/net/allow/ch5-mend2.json b/tools/net/allow/ch5-mend2.json
+new file mode 100644
+index 00000000..6b0308d0
+--- /dev/null
++++ b/tools/net/allow/ch5-mend2.json
+@@ -0,0 +1,4 @@
++[
++  {"chapter": "ch5", "seg": "ending B", "kind": "light", "who": "PointLight #4|DirectionalLight #3", "from": 19, "to": 35.5, "why": "PLAN-C's mend of 28 Dec (90724af0), never written here: the release at 19.5 s is a track now, so the bright, still, unchanged room comes and stays; as a step it was written over again on the next frame"},
++  {"chapter": "ch5", "seg": "ending B", "kind": "bed", "who": "v5room|clock", "from": 19, "to": 36, "why": "the same line lets the room's sound and its clock go, from 5 % to the whole in half a second (read here at its first picture)"}
++]
 diff --git a/tools/net/allow/e3c1-seat.json b/tools/net/allow/e3c1-seat.json
 new file mode 100644
 index 00000000..2d051a83

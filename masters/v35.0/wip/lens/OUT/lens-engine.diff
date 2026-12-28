@@ -189,8 +189,33 @@ index a76f40b6..fef5aaf5 100644
        /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
           drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
           step as CLOSE THE CIRCLE ('circle') */
+diff --git a/src/films/heads.mjs b/src/films/heads.mjs
+index 11d47095..a5079b61 100644
+--- a/src/films/heads.mjs
++++ b/src/films/heads.mjs
+@@ -19,8 +19,11 @@ export function headsOf(THREE, scene) {
+   /* everybody with a head in the scene now. A body in several pieces, or drawn from several skins by its distance, is one person: whichever was measured first speaks for it */
+   let things = [], soon = null;      // (and on the same way through, whatever is no part of anybody and could be held in a hand: `nearest`; a wall or a floor is never asked again; `soon`: when each is worth asking again)
+   const big = (o) => { const B = o.geometry.boundingSphere; return !!B && up(o) && B.radius * o.matrixWorld.getMaxScaleOnAxis() > 0.6; };
+-  function list() { const by = new Map(); things = []; soon = null; scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
+-    const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
++  function look(o, by, things) { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); }
++  function people(by) { const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
++  function list() { const by = new Map(); W = null; things = []; soon = null; size = 0; scene.traverse(o => { size++; look(o, by, things); }); return people(by); }
++  /* the same list a few hundred things at a time, for a film shot again whose cuts are known beforehand (28 Dec 2026: ten thousand things looked through in one picture were nine thousandths of a second on a processor slowed four times, at every cut): nothing until all has been seen, then what list() would have answered, in its order */
++  let W = null, size = 3000; function ahead(n) { if (!W) W = { way: [scene], by: new Map(), things: [], n: 0 }; const { way } = W; while (way.length && n-- > 0) { const o = way.pop(); W.n++; look(o, W.by, W.things); for (let i = o.children.length - 1; i >= 0; i--) way.push(o.children[i]); } if (way.length) return null; const w = W; W = null; size = w.n; things = w.things; soon = null; return people(w.by); }
+   const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => p.mesh.bindMode !== 'detached' && up(p.mesh));      // (a skin drawn away from its bones is a picture of somebody, in a mirror or a window: nobody stands there)
+   /* where somebody's eyes are now (between them), and which way the face looks */
+   function eyes(H, out) {
+@@ -36,5 +39,5 @@ export function headsOf(THREE, scene) {
+     const z = -(dx * m[8] + dy * m[9] + dz * m[10]); if (z < 0.06 || (z0 !== null && z >= z0) || Math.abs(dx * m[0] + dy * m[1] + dz * m[2]) > z * tw || Math.abs(dx * m[4] + dy * m[5] + dz * m[6]) > z * th * 0.9) continue; const r = B.radius * o.matrixWorld.getMaxScaleOnAxis(); if (r < 0.35 && r > 0.08 * z * Math.min(th, tw) && up(o)) z0 = z; } return z0; }
+   /* under the curtain: everybody measured, so that no film measures anybody on screen */
+   function warm() { const L = list(), o = {}; for (const H of L) eyes(H, o); return L.length; }
+-  return { list, seen, eyes, heading, warm, nearest };
++  return { list, ahead, get size() { return size; }, seen, eyes, heading, warm, nearest };
+ }
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 5e39db41..39c67381 100644
+index 5e39db41..3c438315 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -18,6 +18,8 @@
@@ -241,7 +266,7 @@ index 5e39db41..39c67381 100644
    const setAt = (t) => { let o = S.steps[0][1]; for (let i = 1; i < S.steps.length && S.steps[i][0] <= t; i++) o = S.steps[i][1]; return o; };
    /* inside one of the windows: 1, its edges eased */
    const within = (W, t, e) => { let k = 0; for (const [a, b] of Array.isArray(W) ? W : []) k = Math.max(k, smo(c01((t - a + e) / e)) * smo(c01((b + e - t) / e))); return k; };
-@@ -105,13 +124,18 @@ export function filmLife(THREE, K) {
+@@ -105,13 +124,21 @@ export function filmLife(THREE, K) {
    /* how wide the added picture's lens is: as wide as makes the face so large */
    const cutFov = (X) => { const nar = camera.aspect < 1, sz = Array.isArray(X.C.size) ? X.C.size[nar ? 0 : 1] : X.C.size || 0.3; return Math.max(8, Math.min(75, 2 * Math.atan(PLACE.FACE * X.H.tall / (2 * BARS * sz * Math.hypot(X.x - X.E.x, X.y - X.E.y, X.z - X.E.z))) * 180 / Math.PI)); };
    /* WHAT LIGHT HE CARRIES (a torch is hung on the engine's lens) stays where the film has it, whatever is laid on the lens: an added picture stands a metre from a face, and with the torch in it that face was burnt as by a flash (the same judge) */
@@ -259,12 +284,15 @@ index 5e39db41..39c67381 100644
 -    if (S.laid) off(); if (!S.D || !c) return false;
 -    const t = c.t; let on = null; for (const q of S.cuts || (S.cuts = Array.isArray(S.D.cut) ? S.D.cut : [])) { if (q[2] && q[2].only && (q[2].only === 'phone') !== camera.aspect < 1) continue; if (t >= q[0] && t < q[1]) on = q; else if (t >= q[0] - 0.8 && t < q[0]) tell(q[2], 'soon'); else if (S.told && S.told[0] === q[2] && S.told[1] === 'on' && t >= q[1]) tell(q[2], 'off'); }
 +    if (S.laid) off(); if (!S.D || !c) return false; if (S.D.marks) mark(c.t, S.n === 0);
-+    const t = c.t, narrow = camera.aspect < 1; if (S.D.shots && S.narrow !== narrow) { if (S.narrow != null) { S.shot = null; S.miss = null; } S.narrow = narrow; S.cuts = windowsOf(S.D.shots, narrow, c.dur).filter(q => kindOf(q[2]) !== 'eyes'); }
-+    let on = null; for (const q of S.cuts || (S.cuts = Array.isArray(S.D.cut) ? S.D.cut : [])) { if (!S.D.shots && q[2] && q[2].only && (q[2].only === 'phone') !== narrow) continue; if (t >= q[0] && t < q[1]) on = q; else if (t >= q[0] - 0.8 && t < q[0]) { tell(q[2], 'soon'); if (S.D.shots && t >= q[0] - 0.5 && !(S.headsAt >= q[0] - 0.55)) headsRead(t); } else if (S.told && S.told[0] === q[2] && S.told[1] === 'on' && t >= q[1]) tell(q[2], 'off'); }
++    const t = c.t, narrow = camera.aspect < 1; if (S.D.shots && S.narrow !== narrow) { if (S.narrow != null) { S.shot = null; S.miss = null; } S.narrow = narrow; S.cuts = windowsOf(S.D.shots, narrow, c.dur).filter(q => kindOf(q[2]) !== 'eyes'); S.edges = [...new Set(S.cuts.flatMap(q => [q[0], q[1]]))].sort((a, b) => a - b); }
++    /* (whoever has a head is looked for over the eight tenths of a second before a cut, a little in each picture: the one the cut falls on does not wait for it) */
++    if (S.edges) { const e = S.edges.find(v => v > t); if (e !== undefined && e - t < 0.8 && !(S.headsAt >= e - 0.85 && S.headsAt <= t)) { const L = HD.ahead(Math.max(200, Math.ceil(HD.size * Math.min(0.2, Math.max(1 / 60, t - S.t)) / 0.5))); if (L) { S.heads = L; S.headsAt = t; } } }
++    const known = !!S.D.shots && t >= S.headsAt && t - S.headsAt < 0.9;
++    let on = null; for (const q of S.cuts || (S.cuts = Array.isArray(S.D.cut) ? S.D.cut : [])) { if (!S.D.shots && q[2] && q[2].only && (q[2].only === 'phone') !== narrow) continue; if (t >= q[0] && t < q[1]) on = q; else if (t >= q[0] - 0.8 && t < q[0]) tell(q[2], 'soon'); else if (S.told && S.told[0] === q[2] && S.told[1] === 'on' && t >= q[1]) tell(q[2], 'off'); }
      const first = S.n === 0, dt = first ? 0 : t - S.t, gap = first || dt < -1e-3 || dt > 0.35, wd = Math.max(0, Math.min(0.25, c.now - S.wall)), O = setAt(t); S.wall = c.now;
      camera.updateWorldMatrix(true, false); const m = camera.matrixWorld.elements, b = { x: m[12], y: m[13], z: m[14], bx: m[8], by: m[9], bz: m[10], fov: camera.fov }, w = S.b;
      /* A CUT: the lens is further than it could have gone by itself since the last picture. (A pan too quick for this is taken for one, which nobody can see: the whole picture is moving) */
-@@ -119,8 +143,9 @@ export function filmLife(THREE, K) {
+@@ -119,8 +146,9 @@ export function filmLife(THREE, K) {
      if (!cut) { const da = Math.acos(Math.max(-1, Math.min(1, b.bx * w.bx + b.by * w.by + b.bz * w.bz))) * 180 / Math.PI, dp = Math.hypot(b.x - w.x, b.y - w.y, b.z - w.z); const g = Math.min(0.12, step); own = da * Math.PI / 180; cut = dp > 0.12 + 9 * g || da > 4 + 200 * g || Math.abs(b.fov - w.fov) > 2 + 60 * g;      // (after a stall it is given no more than an eighth of a second's way)
        if (!cut && dt > 1e-4) { const go = Math.max(dp / dt / 0.05, da / dt / 1.2); S.stand += (1 - smo(c01(go)) - S.stand) * (1 - Math.exp(-dt / 0.35)); } }
      /* (one jump after another is not a row of cuts: it is one quick turn of the lens, and the same hand holds it through) */
@@ -272,11 +300,19 @@ index 5e39db41..39c67381 100644
 -    if ((on ? on[2] : null) !== (S.shot ? S.shot.C : S.miss || null)) { cut = true; S.whip = false; S.shot = null; S.miss = null; if (on) { headsRead(t); S.shot = shotOf(on[2], m, t); if (S.shot) tell(on[2], 'on'); else { S.miss = on[2]; if (!S.said) { S.said = true; console.warn('filmLife: ' + S.name + ' at ' + t.toFixed(1) + ' s: no lens sees ' + (on[2].on == null ? 'anybody' : on[2].on) + '; the film\'s own picture stays'); } } } }
 +    if (on) dress(on[2], t);
 +    if (S.shot && !S.shot.shot && on && on[2] === S.shot.C) { const e = HD.seen(S.shot.H) ? HD.eyes(S.shot.H, S.shot.e || (S.shot.e = {})).p : null; if (!e || e.distanceTo(S.shot.E) > 2.2) { tell(on[2], 'off'); S.shot = null; S.miss = on[2]; cut = true; S.whip = false; } }
-+    if ((on ? on[2] : null) !== (S.shot ? S.shot.of || S.shot.C : S.miss || null)) { cut = true; S.whip = false; S.shot = null; S.miss = null; if (on) { const c0 = S.D.shots ? performance.now() : 0; if (!S.D.shots || !(t >= S.headsAt && t - S.headsAt < 0.6)) headsRead(t); /* (whoever has a head was looked for half a second before: the picture a cut falls on does not wait for it) */ if (S.D.shots) { S.shot = SH.open(on[2], on[0], on[1], m, t, foundOf(on[2], narrow)); N.opens.push([S.name, on[0], kindOf(on[2]), +(performance.now() - c0).toFixed(2)]); if (N.opens.length > 120) N.opens.shift(); } else S.shot = shotOf(on[2], m, t); if (S.shot) tell(on[2], 'on'); else { S.miss = on[2]; if (!S.said && !S.D.shots) { S.said = true; console.warn('filmLife: ' + S.name + ' at ' + t.toFixed(1) + ' s: no lens sees ' + (on[2].on == null ? 'anybody' : on[2].on) + '; the film\'s own picture stays'); } } } }
++    if ((on ? on[2] : null) !== (S.shot ? S.shot.of || S.shot.C : S.miss || null)) { cut = true; S.whip = false; S.shot = null; S.miss = null; if (on) { const c0 = S.D.shots ? performance.now() : 0; if (!known) headsRead(t); if (S.D.shots) { S.shot = SH.open(on[2], on[0], on[1], m, t, foundOf(on[2], narrow)); N.opens.push([S.name, on[0], kindOf(on[2]), +(performance.now() - c0).toFixed(2)]); if (N.opens.length > 120) N.opens.shift(); } else S.shot = shotOf(on[2], m, t); if (S.shot) tell(on[2], 'on'); else { S.miss = on[2]; if (!S.said && !S.D.shots) { S.said = true; console.warn('filmLife: ' + S.name + ' at ' + t.toFixed(1) + ' s: no lens sees ' + (on[2].on == null ? 'anybody' : on[2].on) + '; the film\'s own picture stays'); } } } }
      if (cut && !(S.whip && !first && dt >= -1e-3)) { S.n = dt < -1e-3 ? 1 : S.n + 1; S.H = handOf(S.name + '|' + S.n); S.flo = 0; S.stand = first ? 0 : 1; S.who = null; if (N.cuts.length < 400) N.cuts.push([S.name, +t.toFixed(3)]); } S.whip = cut && !first;
      /* how he goes: the pace of the lens over the ground, which way, the steps taken, and whether it already rises and falls by itself (a film that bobs is not bobbed twice) */
      if (cut || gap) { S.v = 0; S.vy = 0; S.nods = 0; } else if (dt > 1e-4) { const dx = b.x - w.x, dz = b.z - w.z, ds = Math.hypot(dx, dz), v = ds / dt, vy = (b.y - w.y) / dt, k = 1 - Math.exp(-dt / 0.22); S.v += (v - S.v) * k; S.vy += (vy - S.vy) * (1 - Math.exp(-dt / 0.4)); S.nods += (Math.abs(vy - S.vy) - S.nods) * (1 - Math.exp(-dt / 0.4));
-@@ -139,7 +164,9 @@ export function filmLife(THREE, K) {
+@@ -132,14 +160,16 @@ export function filmLife(THREE, K) {
+ 
+     /* whom it looks at, asked only where something wants to know; and how far off their eyes stand */
+     const X = S.shot, wants = O.focus || O.keep || O.place || S.kf > 0; let p = null; if (!X) S.all = [];
+-    if (wants && !X) { if ((cut && S.headsAt !== t) || (!S.heads.length && t - S.headsAt > 1)) headsRead(t); p = subject(m, th, tw, step, whole); }
++    if (wants && !X) { if ((cut && S.headsAt !== t && !known) || (!S.heads.length && t - S.headsAt > 1)) headsRead(t); p = subject(m, th, tw, step, whole); }
+     if (p) { const z = Math.max(0.25, p.q[2]); S.d = S.d == null || whole ? z : S.d + (z - S.d) * (1 - Math.exp(-step / 0.15)); } else if (whole) S.d = null;
+     /* A THING HELD UP BEFORE THE LENS (a telephone to be read, a card, a cup; nearer than a metre) is what the hand turns round then, and the nearer it is the less it drifts: six centimetres aside, which nobody sees in a room, carry a telephone at arm's length half out of a phone's picture. Asked at a cut and eight times a second */
+     if (X) S.nz = null; else if (S.kf > 0 || S.kh > 0) { if (whole || t < S.nzAt || t - S.nzAt > 0.12) { const back = whole || t < S.nzAt; S.nzAt = t; S.nz = HD.nearest(m, th, tw, t, back); } } S.nk = ease(S.nk, S.nz == null ? 1 : Math.max(0.15, Math.min(1, S.nz)), 0.4);
  
      const R = { x: b.x, y: b.y, z: b.z, yaw: Math.atan2(b.bx, b.bz), pitch: Math.asin(Math.max(-1, Math.min(1, -b.by))), roll: 0 }, y0 = R.yaw, p0 = R.pitch; let fov = camera.fov;
      /* THE ADDED PICTURE: from its own lens, those eyes where they should stand in it; a nod is followed late and in part, as the finale follows one */
@@ -287,7 +323,7 @@ index 5e39db41..39c67381 100644
        fov = cutFov(X); const h2 = Math.tan(fov * Math.PI / 360), cy = Math.cos(X.yaw), sy = Math.sin(X.yaw), cp = Math.cos(X.pitch), sp = Math.sin(X.pitch), dx = e.p.x - X.x, dy = e.p.y - X.y, dz = e.p.z - X.z, z = Math.max(0.2, -(dx * sy * cp - dy * sp + dz * cy * cp)), x = dx * cy - dz * sy, up = dx * sy * sp + dy * cp + dz * cy * sp;
        /* (he keeps his side of the picture, as far over as leaves his head whole however he turns; and a head that has gone further than a hand's breadth from there is followed, as a hand follows it, a third of a second late: a quick look is his own, and nobody wanders about in his own picture) */
        const w2 = h2 * camera.aspect, gx = e.f.x * cy - e.f.z * sy, k1 = (T) => 1 - Math.exp(-step / T); X.g = X.eye ? X.g + (gx - X.g) * k1(0.35) : gx;
-@@ -178,28 +205,31 @@ export function filmLife(THREE, K) {
+@@ -178,28 +208,31 @@ export function filmLife(THREE, K) {
      if (O.focus && K.focus) {
        let at = 'face'; if (X) at = X.C.focus === false ? null : 'face'; else if (Array.isArray(O.focus)) { at = null; for (const [ta, what] of O.focus) if (t >= ta) at = what; } else if (O.focus !== true) at = O.focus; const own = IS(at) && !Array.isArray(at) ? at : null; if (own) at = own.on === undefined ? 'face' : own.on;
        let z = null; if (at === 'face') z = p || X ? S.d : null; else if (typeof at === 'number') z = at; else if (at != null) { const g = Array.isArray(at) ? at : K.head && K.head(at), h = g && g.isObject3D ? S.heads.find(q => HD.seen(q) && under(q.bone, g)) : null, q = g && put(h ? HD.eyes(h, h._e || (h._e = {})).p : spot(g), m, th, tw); z = q ? q[2] : null; }
@@ -296,7 +332,7 @@ index 5e39db41..39c67381 100644
 +      const who = sf ? sf.id : X ? X : at === 'face' ? S.who : JSON.stringify(at); if (z != null) { if (whole || S.foc == null) { S.d0 = S.d1 = z; S.rackT = -9; } else if (who !== S.foc) { S.d0 = S.d1; S.rackT = t; } S.foc = who; }
        const to = z != null ? 1 : 0; S.pull = whole ? to : S.pull + Math.max(-step / 0.5, Math.min(step / 0.5, to - S.pull)); if (z != null) S.d1 = rackDist(S.d0, z, t - S.rackT); if (S.pull <= 0) S.foc = null;
 -      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: own && own.blur != null ? own.blur : O.blur, range: own && own.range, k: own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: true } : null);
-+      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: sf && sf.blur != null ? sf.blur : own && own.blur != null ? own.blur : O.blur, range: sf ? sf.range : own && own.range, k: sf ? sf.k : own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: true } : null);
++      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: sf && sf.blur != null ? sf.blur : own && own.blur != null ? own.blur : O.blur, range: sf ? sf.range : own && own.range, k: sf ? sf.k : own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: sf ? (O.edge == null ? 2 : O.edge) : true, near: sf ? sf.near : 0 } : null);
      } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
  
      /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */
@@ -329,10 +365,10 @@ index 5e39db41..39c67381 100644
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..a0265eda
+index 00000000..a0b85d95
 --- /dev/null
 +++ b/src/films/shots.mjs
-@@ -0,0 +1,240 @@
+@@ -0,0 +1,242 @@
 +/* shots.mjs · AN OLDER FILM SHOT AGAIN AS A FILM (Chad's R291, 28 Dec 2026: "Just slightly adding camera wobble or tweaking some angles is not good enough. I asked for a total upgrade that follows the until dawn style that was done in ep 5 chp 5, the cinematic framing, cinematography, finding angles, zoomed out, zoomed in,
 +   over the shoulder, etc, all kinds of movie like angles and framing"; R295: "The shots must all make cinematic and storytelling sense ... Think of yourself as an auteur"). An older film is one long look out of his own eyes. Here a film says what it is SHOT as, a cut list. The film itself runs on underneath, its clock, words,
 +   sounds, people and state untouched (over.mjs lays these pictures on the lens while they are drawn, and takes them off again).
@@ -562,7 +598,9 @@ index 00000000..a0265eda
 +  function focus(X, t, fov) {
 +    const C = X.C; let w = C.focus; for (const [a, n] of C.rack || []) if (t - X.t0 >= a) w = n; if (w === null || w === false) return null; if (w === undefined && C.soft == null && (X.kind === 'wide' || (X.kind === 'two' && (X.cut === 'full' || X.cut === 'knees')))) return null;
 +    let z = X.d, id = 'shot' + X.t0; if (w !== undefined) { const p = spotOf(w, W), s = p && see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), p.x, p.y, p.z); if (s) { z = s[2]; id = typeof w === 'string' ? w : JSON.stringify(w); } } let range = null; if (X.kind === 'two' && w === undefined) { let lo = 1e3, hi = 0; const Q = camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov); for (const [H] of X.P) { const p = eyesOf(H).p, s = see(Q, p.x, p.y, p.z); if (s) { lo = Math.min(lo, s[2]); hi = Math.max(hi, s[2]); } } if (hi > 0) { z = 2 / (1 / lo + 1 / hi); range = Math.max(0.15 + 0.1 * z, hi - z + 0.12, z - lo + 0.12); } }      // (every face of a group is sharp; `focus` a name: that one alone)
-+    return { z, id, range, k: C.soft != null ? C.soft : X.kind === 'with' ? 0.7 : 1, blur: C.blur != null ? C.blur : Math.log2(OPENING * 800 / (2 * Math.tan(fov * RAD / 2))) };
++    /* (how far off the one stands over whose shoulder it looks: his soft edge spreads over whoever is sharp behind him) */
++    let near = 0; if (X.kind === 'over' && HD.seen(X.N)) { const e = eyesOf(X.N), c = midOf(e, X.N.tall), s = see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), c.x, c.y, c.z); if (s && s[2] < z - 0.2) near = s[2]; }
++    return { z, id, range, near, k: C.soft != null ? C.soft : X.kind === 'with' ? 0.7 : 1, blur: C.blur != null ? C.blur : Math.log2(OPENING * 800 / (2 * Math.tan(fov * RAD / 2))) };
 +  }
 +  /* where the light on them stands (`key`), found once as the shot begins, from where the lens stood then: a lamp does not go with a lens. Back: { at, to, k, f, wide, color } */
 +  function keyed(X, K1, KS, force) {
@@ -574,10 +612,44 @@ index 00000000..a0265eda
 +  return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
 +}
 diff --git a/src/main.js b/src/main.js
-index 0c182a5e..61d02425 100644
+index 0c182a5e..6e8246e4 100644
 --- a/src/main.js
 +++ b/src/main.js
-@@ -3349,12 +3349,14 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
+@@ -3247,7 +3247,7 @@ const GRADE_FRAG = `
+ uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
+ uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
+ uniform vec3 shadowC; uniform vec3 highC;
+-uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
++uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform float fNear;
+ varying vec2 vUv;
+ #include <packing>
+ /* the grain, and the turn of the soft focus's gathering: one number a pixel. (24 Dec 2026, evening: two judges saw a faint WOVEN pattern in the darkest parts. The old number was made of the pixel's place times 123.34 and 456.21, so it came back every
+@@ -3291,6 +3291,7 @@ void main() {
+           if (r < best) { best = r; a = k; d = e; }
+         }
+         a *= mix(1.0, smoothstep(0.7, 0.95, a), smoothstep(0.35, 0.65, nr));      // (more than a point away from the sharp thing the outline cannot be: only its very colour is let stand there, a hair's tip)
++        if (focusOn > 2.5) a *= 1.0 - smoothstep(0.006, 0.03, best);      // (28 Dec 2026: one bright point of the hall beside his sleeve, kept sharp because it was bright: a spark on the outline. A point whose colour is neither the sharp thing's nor on the way from it to the room is the room's own)
+         room = mix(room, mix(room + d * a, pic, smoothstep(0.55, 0.95, a)), lone);
+       }
+       col = mix(pic, room, much);
+@@ -3315,6 +3316,16 @@ void main() {
+       col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
+     }
+   }
++  /* (28 Dec 2026, R291: the first shoulder a film shot again was taken over: his soft head ended in a hard line, like paper cut out and laid on the man behind him) SOMEBODY SOFT BEFORE WHOM IT IS SHARP ON. What stands nearer than the focus spreads over what is behind it, as a lens spreads it: at each point, how much of the circle he is blurred by (fNear, its radius) lies on him
++     is how much of him is seen there, all of him inside, half at his very outline, nothing a circle's radius off; and under his edge what stands behind is taken from round about, since no picture has it. Asked for by kit.focus's near (metres to him) with edge 2; six looks round about first, so that the rest of the picture pays for nothing. Without it, not a word of this is run */
++  if (focusOn > 2.5 && fNear > 0.75) {
++    float sp = gh(floor(p), 17.0) * 6.2831853, mine = smoothstep(0.15, 0.4, texture2D(cocTex, uv).g * fBlur / fNear), any = mine; for (int i = 0; i < 6; i++) { float aa = float(i) * 1.04719755 + sp; any += texture2D(cocTex, clamp(uv + vec2(cos(aa), sin(aa)) * (i % 2 == 0 ? 0.95 : 0.5) * fNear / res, lo, hi)).g; }
++    if (any > 0.0) {
++      float L = max(0.0, log2(fNear / 3.5)), A = 0.0, nb = 0.0; vec3 F = vec3(0.0), B = vec3(0.0);
++      for (int i = 0; i < 20; i++) { float fi = float(i), rr = fNear * sqrt((fi + 0.5) / 20.0), aa = fi * 2.39996323 + sp; vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi); float w = smoothstep(0.15, 0.4, texture2D(cocTex, su).g * fBlur / fNear); vec3 t = textureLod(map, su, L).rgb; F += t * w; A += w; B += t * (1.0 - w); nb += 1.0 - w; }
++      vec3 fore = F / max(A, 1e-3); col = mix(mix(col, nb > 0.01 ? B / nb : fore, mine), fore, A / 20.0);
++    }
++  }
+   vec3 own = col;
+   if (glow > 0.0) {
+     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
+@@ -3349,12 +3360,14 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
     ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
  const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
    solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)
@@ -594,7 +666,68 @@ index 0c182a5e..61d02425 100644
      return LIFE.lay({ t: cine.t, dur: cine.dur, event: evActive(), now, black: cine.dark });
    }
    if (state === 'play' && L.play && !tag.on) {      // (the breath alone, and only where a chapter asks for it: a mark and a tap are read from the lens as it is)
-@@ -14873,6 +14875,20 @@ const CHCTX = {
+@@ -3378,7 +3391,7 @@ function gradeBuild() {
+                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
+                 vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
+                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
+-                depthTex: { value: null }, cocTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
++                depthTex: { value: null }, cocTex: { value: null }, fNear: { value: 0 }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
+                 cNear: { value: 0.08 }, cFar: { value: 160 } },
+     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+     fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
+@@ -3454,7 +3467,7 @@ function kitFocus(o, opts = {}) {
+   if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
+   if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
+   if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
+-  focus.edge = !!o.edge;
++  focus.near = Number.isFinite(o.near) ? o.near : 0; focus.edge = o.edge === 2 ? 2 : !!o.edge;      // (2: a film shot again, src/films/shots.mjs, whose longer lenses soften more: an outline is asked more strictly whose it is, below)
+   focus.on = true; focus.to = 1; focus.secs = secs; if (secs <= 0) focus.k = 1; focus.last = performance.now();
+   return true;
+ }
+@@ -3477,7 +3490,7 @@ function focusTick() {
+ }
+ /* (v35.0: what is soft, and how much, written down at the depth's own size for an outline kept: red beyond the focus, green nearer than it, in parts of the largest circle; nothing within a texel of what is sharp: the room's own places there are named in blue, their softness in the fourth) */
+ const FOCUS_EDGE = `
+-uniform sampler2D depthTex; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
++uniform sampler2D depthTex; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform float strict;
+ #include <packing>
+ void main() {
+   ivec2 p = ivec2(gl_FragCoord.xy), m = textureSize(depthTex, 0) - 1; vec2 own = vec2(0.0); bool sharp = false;
+@@ -3485,10 +3498,11 @@ void main() {
+     float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texelFetch(depthTex, clamp(p + ivec2(i, j), ivec2(0), m), 0)), cNear, cFar), d = 1.0 / fDist - 1.0 / max(z, 0.05), c = clamp(abs(d) - fRange / (fDist * fDist), 0.0, 1.0);
+     if (c * fBlur < 0.5) sharp = true; if (i == 0 && j == 0) own = d > 0.0 ? vec2(c, 0.0) : vec2(0.0, c);
+   }
++  if (strict > 0.5 && own.y * fBlur >= 0.5) { gl_FragColor = vec4(0.0, own.y, 0.0, 0.0); return; }      // (edge 2: what is soft before the focus is written down as soft to its very outline: it spreads over what is sharp behind it)
+   gl_FragColor = sharp ? vec4(0.0, 0.0, own.x * fBlur < 0.5 ? vec2(0.0) : vec2(1.0, own.x)) : vec4(own, 0.0, 0.0);
+ }`;
+ function focusEdgeBuild() {
+-  if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
++  if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
+   focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
+ }
+ function focusEdgeDraw(rt) {
+@@ -3498,7 +3512,7 @@ function focusEdgeDraw(rt) {
+ function focusEdgeWarm() { const t = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false }); try { focusEdgeBuild(); focusEdgeDraw(t); } catch { /* it costs a hitch later, never the chapter */ } finally { t.dispose(); } }
+ function focusEdgePass(U) {
+   focusEdgeBuild(); if (!focus.er || focus.er.width !== focus.w || focus.er.height !== focus.h) { if (focus.er) focus.er.dispose(); focus.er = new THREE.WebGLRenderTarget(focus.w, focus.h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
+-  const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value;
++  const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value; E.strict.value = focus.edge === 2 ? 1 : 0;
+   focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture;
+ }
+ function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
+@@ -3638,9 +3652,10 @@ function gradePass(band) {
+       /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
+          desktop soften alike, eased in and out by the pull */
+       U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
++      U.fNear.value = focus.edge === 2 && focus.near > 0 ? Math.max(0, Math.min(1, 1 / Math.max(0.05, focus.near) - 1 / focus.cur - focus.range / (focus.cur * focus.cur))) * U.fBlur.value : 0;
+       if (focus.edge) focusEdgePass(U);
+     }
+-    U.focusOn.value = fl ? (focus.edge ? 2 : 1) : 0;
++    U.focusOn.value = fl ? (focus.edge === 2 ? 3 : focus.edge ? 2 : 1) : 0;
+     let y0 = 0, y1 = h;
+     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
+     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
+@@ -14873,6 +14888,20 @@ const CHCTX = {
    cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
    getState: () => state,           // `state` is declared below; read at call time
    prerolling: () => pre.on,        // v35.0 (25 Dec 2026): true while a film's shots are drawn once under the curtain (seam 107): what is hidden then may rest as it does in the film itself
@@ -615,7 +748,7 @@ index 0c182a5e..61d02425 100644
    startDecision,                   // a hoisted declaration, so naming it here is safe
    /* the thirteenth leak (v4.91): a chapter's WORLD may make a noise outside a
       cutscene — footsteps in the kitchen, a chair dragged in an empty room.
-@@ -26907,6 +26923,11 @@ async function skelLab(key, o = {}) {
+@@ -26907,6 +26936,11 @@ async function skelLab(key, o = {}) {
  window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
    people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
    life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

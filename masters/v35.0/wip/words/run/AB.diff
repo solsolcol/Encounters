@@ -1773,7 +1773,7 @@ index 0c182a5e..5af86776 100644
                   pulse: () => ({ bpm: Math.round(curBpm),
 diff --git a/src/saidcuts.json b/src/saidcuts.json
 new file mode 100644
-index 00000000..a9d7dc34
+index 00000000..71e19323
 --- /dev/null
 +++ b/src/saidcuts.json
 @@ -0,0 +1,199 @@
@@ -1818,7 +1818,7 @@ index 00000000..a9d7dc34
 + "lc2B1": [12.67,6.52],
 + "lc2B2": [11.23,5.32],
 + "lc2w1": [9.93,6.48],
-+ "md3D2": [9.64,5.98],
++ "md3D2": [9.64,2.76,5.98],
 + "md3ghost": [10.92,6.68],
 + "md3read1": [7.16,5.32],
 + "mk1teach": [14.37,3.96,10.24],
@@ -1871,10 +1871,10 @@ index 00000000..a9d7dc34
 + "ph52c2": [8.47,6.54],
 + "ph52ea1": [10.2,6.76],
 + "ph52eb1": [8.52,4.82],
-+ "ph52ec1": [10.61,5.26],
++ "ph52ec1": [10.61,5.26,8.32],
 + "ph52ed1": [10.01,4.78],
 + "ph52t1": [13.2,6.28],
-+ "ph52t2": [11.06,6.68],
++ "ph52t2": [11.06,4.44,6.68,9.44],
 + "ph5B1": [8.44,5.86],
 + "ph5b2": [6.89,3.74],
 + "ph5b3": [7.45,4.7],
@@ -1978,16 +1978,16 @@ index 00000000..a9d7dc34
 +}
 diff --git a/src/saidlow.json b/src/saidlow.json
 new file mode 100644
-index 00000000..02e10728
+index 00000000..2f9768a1
 --- /dev/null
 +++ b/src/saidlow.json
 @@ -0,0 +1,7 @@
 +{
 + "ch3": {"endA":"w","endB":"w"},
-+ "e3c3": {"endC":"uw","endD":"uw","trance":"w","endA":"w"},
++ "e3c3": {"endC":"uw","trance":"w","endA":"w","endD":"w"},
 + "e4c4": {"endA":"w","endB":"w","endC":"w","endD":"w"},
 + "e5c1": {"cord":"uw"},
-+ "e5c2": {"teach":"uw","endC":"uw","endD":"uw","turn":"w","call":"w"}
++ "e5c2": {"teach":"uw","endD":"uw","turn":"w","call":"w","endC":"w"}
 +}
 diff --git a/src/voicelines.js b/src/voicelines.js
 index 105d076d..013d2ba1 100644
@@ -2515,10 +2515,10 @@ index 00000000..151d6790
 +]
 diff --git a/tools/said.mjs b/tools/said.mjs
 new file mode 100644
-index 00000000..fb506946
+index 00000000..2f753beb
 --- /dev/null
 +++ b/tools/said.mjs
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,87 @@
 +/* tools/said.mjs · THE WORDS UNDER WHAT IS SAID, OUT OF THE ONE PLACE THEY ARE WRITTEN (v35.0, 25 and 28 Dec 2026; Chad's R258 and R259; docs/SEAMS.md, `captions`)
 +   src/voicelines.js holds what every take says. The build lays the words of each chapter that declares `captions` beside its sounds, assets/wordpack_<chapter>.json, fetched as the chapter opens (nothing of it at boot): { take: [who says it, how long it is, at, words, at, words ...] }; `_low`: the films whose words stand low, for a face where they rest (src/saidlow.json, tools/hud/saidface.mjs).
 +   No word is written a second time: a line changed on Chad's sheet is changed here by the next build.
@@ -2566,6 +2566,9 @@ index 00000000..fb506946
 +  for (let i = n - 1; i >= 0; i--) for (let j = i + 1; j <= n; j++) { const l = len[j] - len[i] - 1; if (l > HARD && j > i + 1) break; if (!best[j]) continue; const c = best[j][0] + (j < n ? end(j - 1) : 0) + 3 + Math.max(0, l - SOFT) * 0.35 + (l < 22 ? (22 - l) * 0.35 : 0) + Math.abs(l - want) / want * 2; if (!best[i] || c < best[i][0]) best[i] = [c, j]; }
 +  const out = []; for (let i = 0; i < n; i = best[i][1]) out.push(W.slice(i, best[i][1]).join(' ')); return out;
 +}
++/* and a few are broken once or twice more than their length asks: a face stands at the foot of the picture as they are said, and on one row they stay clear of it (tools/hud/saidface.mjs). After which word */
++const ALSO = { ph52t2: ['already.', 'yet.'], ph52ec1: ['clean.'], md3D2: ['me...'] };
++const piecesOf = (id, t) => (ALSO[id] || []).reduce((P, w) => { const i = P.findIndex(p => p.includes(w + ' ')); if (i < 0) throw new Error(`said: ${id} has no "${w}" to be broken after any more: tools/said.mjs, ALSO`); const at = P[i].indexOf(w + ' ') + w.length; return [...P.slice(0, i), P[i].slice(0, at), P[i].slice(at + 1), ...P.slice(i + 1)]; }, pieces(t));
 +/* ---- WHERE THE VOICE IS WHEN A PIECE ENDS. The take's own pauses, and the places in its words where a voice pauses (its stops and commas), laid one on the other in order, all of them at once: each stretch of words as long as its syllables make it, a full stop on a long pause sooner than on a short one, no long pause left without a reason. A piece ends where the pause its last word was laid on ends; where it was laid on none, at the place reckoned between its neighbours */
 +const syl = (s) => (s.toLowerCase().match(/[aeiouyàáâãäåèéêëìíîïòóôõöùúûüāīūṁ]+/g) || []).length + s.length * 0.08;
 +function measure(r, P) {
@@ -2591,15 +2594,15 @@ index 00000000..fb506946
 +const ENGINE = fs.readFileSync(at('src/main.js'), 'utf8'), phoned = (id) => ENGINE.includes(' ' + id + "tel: ['") ? [id, id + 'tel'] : [id];
 +function pack(k, bad, left = []) { const C = CH[k], own = new Set(OWN[k] || []), o = {}; for (const id of own) for (const n of phoned(id)) o[n] = 1;
 +  for (const r of rowsOf(k)) { if (own.has(r.id)) continue; const t = words(r, C); if (r.nocap) { left.push([r.id, 'said in no language, never written']); continue; } if (wordless(t)) { left.push([r.id, 'no word in it: ' + t]); continue; }
-+    const P = pieces(t), secs = +(+r.secs || 2.5).toFixed(2), q = [who(r, C), secs], c = P.length > 1 ? cuts[r.id] : null; if (P.length > 1 && (!c || c.length !== P.length || c[0] !== secs)) { bad.push(r.id); continue; } P.forEach((p, i) => q.push(i ? c[i] : 0, p)); for (const n of phoned(r.id)) o[n] = q; } if (LOW[k] && C.says === 'films') o._low = LOW[k]; return o; }
++    const P = piecesOf(r.id, t), secs = +(+r.secs || 2.5).toFixed(2), q = [who(r, C), secs], c = P.length > 1 ? cuts[r.id] : null; if (P.length > 1 && (!c || c.length !== P.length || c[0] !== secs)) { bad.push(r.id); continue; } P.forEach((p, i) => q.push(i ? c[i] : 0, p)); for (const n of phoned(r.id)) o[n] = q; } if (LOW[k] && C.says === 'films') o._low = LOW[k]; return o; }
 +const argv = process.argv.slice(2), told = keys.filter(k => CH[k].says);
 +if (argv[0] === '--cuts') {
 +  const only = new Set(argv.slice(1)), next = {}; let n = 0; const seen = new Set();
-+  for (const k of keys) for (const r of rowsOf(k)) { if (seen.has(r.id) || r.nocap || (OWN[k] || []).includes(r.id)) continue; seen.add(r.id); const P = pieces(words(r, CH[k])), secs = +(+r.secs || 2.5).toFixed(2); if (P.length < 2) continue; const c = cuts[r.id]; if (only.size && !only.has(r.id) && c) { next[r.id] = c; continue; } const M = measure(r, P); if (!M) { console.log(r.id + ': its take is not here'); continue; } next[r.id] = [secs, ...M]; n++; }
++  for (const k of keys) for (const r of rowsOf(k)) { if (seen.has(r.id) || r.nocap || (OWN[k] || []).includes(r.id)) continue; seen.add(r.id); const P = piecesOf(r.id, words(r, CH[k])), secs = +(+r.secs || 2.5).toFixed(2); if (P.length < 2) continue; const c = cuts[r.id]; if (only.size && !only.has(r.id) && c) { next[r.id] = c; continue; } const M = measure(r, P); if (!M) { console.log(r.id + ': its take is not here'); continue; } next[r.id] = [secs, ...M]; n++; }
 +  fs.writeFileSync(CUTS, '{\n' + Object.entries(next).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, v]) => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n}\n'); console.log(Object.keys(next).length + ' long lines, ' + n + ' measured now: src/saidcuts.json');
 +} else if (argv[0] === '--packs') { const bad = [], out = {}; for (const k of told) out[k] = pack(k, bad); if (bad.length) { console.error('said.mjs: long lines whose breaks were never measured, or whose words or take have changed since: ' + bad.join(' ') + '\n   node tools/said.mjs --cuts ' + bad.join(' ')); process.exit(1); } process.stdout.write(JSON.stringify(out)); }
 +else if (argv[0] === '--left') { const out = {}; for (const k of keys) { const left = []; pack(k, [], left); out[k] = Object.fromEntries(left); } process.stdout.write(JSON.stringify(out)); }      // (for tools/hud/saidtest.mjs)
-+else if (argv[0] === '--long') { const out = {}; for (const k of keys) for (const r of rowsOf(k)) { if (r.nocap || (OWN[k] || []).includes(r.id)) continue; const P = pieces(words(r, CH[k])); if (P.length > 1) out[r.id] = P; } process.stdout.write(JSON.stringify(out)); }      // (for tools/saidheard.py)
++else if (argv[0] === '--long') { const out = {}; for (const k of keys) for (const r of rowsOf(k)) { if (r.nocap || (OWN[k] || []).includes(r.id)) continue; const P = piecesOf(r.id, words(r, CH[k])); if (P.length > 1) out[r.id] = P; } process.stdout.write(JSON.stringify(out)); }      // (for tools/saidheard.py)
 +else if (argv[0] === '--list' && CH[argv[1]]) { const bad = [], left = [], p = pack(argv[1], bad, left); console.log(argv[1] + ', captions: ' + (CH[argv[1]].says || 'nothing declared')); for (const [k, q] of Object.entries(p)) if (k !== '_low') console.log(k.padEnd(12), q === 1 ? '(the chapter shows it itself)' : q[0] + ' · ' + q[1] + ' s · ' + q.slice(2).map(x => typeof x === 'number' ? '@' + x : x).join(' ')); for (const [k, y] of left) console.log(k.padEnd(12), '- left out: ' + y); if (bad.length) console.log('NOT MEASURED: ' + bad.join(' ')); }
 +else { console.log('--packs | --cuts [id ...] | --list <chapter> | --left | --long'); process.exit(2); }
 +export { };
