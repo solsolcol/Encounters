@@ -315,9 +315,10 @@ A = {
  309: [('Work alone, large steps, free machines', 'rule', '')],
  310: [('Say which free machines there are and whether they would help', 'said', 'CircleCI: 30 more at once, free for a public project, his sign-up needed; not needed now: 24 chapters in three minutes on the twenty we have')],
  311: [("The faces' lane started beside the places' lane", 'doing', '')],
- 312: [("CircleCI's machines take the farm's jobs", 'doing', '')],
- 313: [('Every free machine used', 'doing', '')],
+ 312: [("CircleCI's machines take the farm's jobs", 'said', 'CircleCI suspended his account at 21:10 UTC, seconds after a helper of mine asked for 24 machines at once on the new account; told him at once, stopped all use; only he can settle it with their support')],
+ 313: [('Every free machine used', 'doing', "GitHub's twenty, all of them; CircleCI is out")],
  314: [('The light first, seen in a thumbnail', 'doing', '')],
+ 315: [('Say whether ambient occlusion is in', 'said', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
