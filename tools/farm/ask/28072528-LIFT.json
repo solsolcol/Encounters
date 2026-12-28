@@ -1,0 +1,17 @@
+{
+ "id": "28072528-LIFT",
+ "by": "LIFT",
+ "commit": "d89ccbf694a009ee685f250277e5f4b588fda56f",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift e2c2 and 1 more",
+   "run": "PIECES_ARE=fb7d9876c6c5 python3 -I farm-with/lift.py e2c2,e2c5 farm-with/e-people-library.diff",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28072528-LIFT.patch"
+}
