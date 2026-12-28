@@ -1,0 +1,27 @@
+{
+ "id": "28075429-MOVE",
+ "by": "MOVE",
+ "commit": "732991209a37993a46e9070da7868883c4af8dd6",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "moves e4c4 28",
+   "run": "mkdir -p /root/move/out /root/move/lists/28; for f in desk phone; do export FRAME=$f; CH=e4c4 PLAIN=1 PAGES=6 LIST=1 OUT=/root/move/out/28-$f.json node tools/filmcheck/filmcheck.mjs > /root/move/out/28-$f.txt 2>&1; echo \"== $f\"; grep \" NEW \" /root/move/out/28-$f.txt | cut -c1-230; tail -n 1 /root/move/out/28-$f.txt | cut -c1-300; CH=e4c4 PLAIN=1 PAGES=6 OUT=/root/move/out/28r-$f.json node tools/filmcheck/filmcheck.mjs --rebase 2>&1 | tail -n 2 | cut -c1-300; done; cp tools/filmcheck/e4c4/*.json /root/move/lists/28/; cd /root/move/lists/28; for f in baseline.json baseline-phone.json; do echo \"FILE $f\"; xz -9 -c $f | base64 -w0; echo; done",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c4 28",
+   "run": "node tools/net/net.mjs check e4c4 --words 600 --moments 2>&1 | tail -n 6 | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "gone e4c4 28",
+   "run": "node tools/inventory.mjs e4c4 --run | tail -n 1; node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 1; python3 -I tools/assemble.py --same e4c4 | tail -n 1; node tools/clashscan.mjs | tail -n 1; python3 -I tools/mergegate.py HEAD --chapters e4c4 2>&1 | tail -n 3 | cut -c1-400",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28075429-MOVE.patch"
+}
