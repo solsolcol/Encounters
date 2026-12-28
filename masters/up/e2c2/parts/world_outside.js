@@ -34,12 +34,13 @@
       const far = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), matBlock); far.position.set(0, bh / 2, bz); far.receiveShadow = true; world.add(far);
       const cap = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.7, 0.5, bd + 0.7), nfm({ color: 0x8a9a7c, roughness: 0.9 })); cap.position.set(0, bh + 0.25, bz); world.add(cap);
       const tower = new THREE.Mesh(new THREE.BoxGeometry(9, bh + 3.2, bd + 0.6), matBlock); tower.position.set(-8, (bh + 3.2) / 2, bz); world.add(tower);
-      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
+      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
       for (let f = 0; f < 3; f++) {
         const y = 2.4 + f * 3.3;
         const bnd = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.3, 0.35), matBand); bnd.position.set(0, y + 1.5, bz - bd / 2 - 0.05); world.add(bnd);
-        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); }
+        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); if (Math.abs(w.position.x + 8) > 5.4) P9.push(w); }
       }
+      if (ctx.props) ctx.props.swap(P9, 'window', { face: '-z', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.05, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } });      // (v35.0, seam 128)
       const crest = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 0.2), nfm({ color: 0xb03a34, roughness: 0.8 })); crest.position.set(-8, bh - 1.2, bz - bd / 2 - 0.16); world.add(crest);
     }
     /* THE FLAG STAND (v9.3/v9.4's recipe, turned): a stepped plinth in front

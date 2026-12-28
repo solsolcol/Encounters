@@ -363,7 +363,7 @@
     const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(DOOR_WC.w, DOOR_WC.h, 0.05), matDoor);
     doorLeaf.position.set(DOOR_WC.w / 2, DOOR_WC.h / 2, 0);
     doorLeaf.castShadow = !LOW; doorLeaf.receiveShadow = true;
-    doorPivot.add(doorLeaf);
+    doorPivot.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'louvre', paint: { leaf: matDoor } });      // (v35.0, seam 128)
     const DOOR_SHUT = 0, DOOR_AJAR = -0.35, DOOR_OPEN = -1.5;    // rotation.y, NEGATIVE swings into the block (measured, v9.1)
     /* v8.9 (Chad): "the toilet is very buggy. When i go in, i cannot find my
        way out. Why not just keep the toilet door open at all times so i can
@@ -698,7 +698,7 @@
 
     // lockers between the beds, against the wall
     const lockers = [];
-    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5);
+    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5), L9 = [], M9 = []; L9.seams = [];
     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
       const l = new THREE.Mesh(lockerGeo, matLocker);
       l.position.set(rx < 0 ? -R.x + 0.27 : R.x - 0.27, 0.9, lz);
@@ -709,9 +709,10 @@
         new THREE.MeshStandardMaterial({ color: 0x2a2d2a, roughness: 0.9 }));
       seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz);
       seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2;
-      world.add(seam);
+      world.add(seam); (rx < 0 ? L9 : M9).push(l); L9.seams.push(seam);
       // v13.0: the green pack on top of each locker is gone at Chad's ask
     }
+    if (ctx.props) { ctx.props.swap(L9, 'locker', { face: '+x', with: L9.seams, paint: { leaf: matLocker } }); ctx.props.swap(M9, 'locker', { face: '-x', paint: { leaf: matLocker } }); }      // (v35.0, seam 128)
 
     /* v7.2: LOUVRED WINDOWS along the −x wall, one above each bed head — a
        Tekong bunk is lit from both long sides, and this room was a box lit
@@ -733,12 +734,12 @@
       const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
       const matTable = new THREE.MeshStandardMaterial({ color: 0xd7cfbb, roughness: 0.7 });
       const matChair = new THREE.MeshStandardMaterial({ color: 0xb08a52, roughness: 0.8 });
-      const top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable);
+      const T9 = [], C9 = [], top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable); T9.push(top);
       top.position.set(TAB.x, TAB.top, TAB.z); top.castShadow = !LOW; top.receiveShadow = true;
       world.add(top); tables.push(top);
       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) {
         const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), matMetal);
-        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg);
+        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg); T9.push(lg);
       }
       /* three stacks of three, backs to the wall. Only the BOTTOM chair
          carries legs — that is what a stack looks like: the ones above nest
@@ -749,17 +750,18 @@
       for (const sx of [-1.15, 0, 1.15]) {
         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) {
           const lg = new THREE.Mesh(clegGeo, matMetal);
-          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg);
+          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg); C9.push(lg);
         }
         for (let i = 0; i < 3; i++) {
           const st = new THREE.Mesh(seatGeo, matChair);
           st.position.set(TAB.x + sx + 0.012 * i, 1.18 + i * 0.085, TAB.z); st.rotation.y = 0.025 * i;
-          st.castShadow = !LOW; world.add(st);
+          st.castShadow = !LOW; world.add(st); C9.push(st);
           const bk = new THREE.Mesh(backGeo, matChair);
           bk.position.set(TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185); bk.rotation.y = 0.025 * i;
-          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk);
+          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk); C9.push(bk);
         }
       }
+      if (ctx.props) { ctx.props.put(world, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: T9, inset: 0.18, paint: { top: matTable, tube: matMetal } }); ctx.props.put(world, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, with: C9, paint: { ply: matChair, tube: matMetal } }); }      // (v35.0, seam 128: bent ply on steel tube, a steel-legged table)
     }
 
     /* v7.9 (Chad's Tekong photograph): the windows are BIG and their frames
@@ -871,7 +873,7 @@
         bl.rotation.y = -i * 2.094; bl.rotation.z = 0.12;
         f.add(bl);
       }
-      world.add(f); fans.push(f);
+      world.add(f); fans.push(f); if (ctx.props) ctx.props.put(f, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: f.children.slice(), paint: { hub: matMetal, blade3: 0x8d908b } });      // (v35.0, seam 128: pressed blades on a motor)
     }
     /* v7.9: PAIRED tubes, as in Chad's photograph — two lamps in one fitting
        under a backing plate, not four lonely singles. The `tubes` array is
@@ -882,11 +884,12 @@
     const matTray = new THREE.MeshStandardMaterial({ color: 0xdedad0, roughness: 0.8 });
     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
       const tray = new THREE.Mesh(trayGeo, matTray);
-      tray.position.set(tx, R.h - 0.012, tz); world.add(tray);
+      tray.position.set(tx, R.h - 0.012, tz); world.add(tray); const T9 = [tray];
       for (const dz of [-0.075, 0.075]) {
         const t = new THREE.Mesh(tubeGeo, matTube);
-        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t);
+        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t); T9.push(t);
       }
+      if (ctx.props) ctx.props.put(world, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, with: T9, paint: { glow: matTube, trough: matTray } });
     }
     /* the room's light: two points along the aisle (the phone gets one), a
        warm-white the tubes give; `setLights(k)` is the switch */
@@ -1184,16 +1187,17 @@
       cap.position.set(bx, bh + 0.25, 0); world.add(cap);
       // its floor bands and windows, on the face the line looks at
       const matBand = new THREE.MeshStandardMaterial({ color: 0xd79a52, roughness: 0.9 });
-      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
+      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
       for (let f = 0; f < 3; f++) {
         const y = 2.4 + f * 3.3;
         const bnd = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, bw + 0.4), matBand);
         bnd.position.set(bx - bd / 2 - 0.05, y + 1.5, 0); world.add(bnd);
         for (let i = 0; i < 13; i++) {
           const w = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.3, 1.6), matPane);
-          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w);
+          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w); P9.push(w);
         }
       }
+      if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
       // the grass beyond, and under the trees
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
@@ -1737,7 +1741,7 @@
     const matSeatA = nfm({ map: clothTex, color: 0x4a70b4, roughness: 0.9 }),
           matSeatB = nfm({ map: clothTex, color: 0x389099, roughness: 0.9 });
     const matHead = nfm({ map: clothTex, color: 0xd8dde2, roughness: 0.92 });     // the antimacassar every ferry seat has
-    const ferrySeats = [];
+    const ferrySeats = [], SA = [], SB = [], S9 = [];
     SEAT_Z.forEach((z, r) => SEAT_X.forEach((x, i) => {
       const m = ((r + i) % 3 === 0) ? matSeatB : matSeatA;
       const g = new THREE.Group(); g.position.set(x, 0, z); ferryRoot.add(g);
@@ -1750,8 +1754,10 @@
          the camera is looking at. */
       fmesh(g, new THREE.BoxGeometry(0.47, 0.05, 0.14), matHead, 0, 1.135, -0.245, -0.12);
       for (const dx of [-0.19, 0.19]) fmesh(g, seatGeo.leg, matChrome, dx, 0.21, 0.05);
-      ferrySeats.push(g);
+      ferrySeats.push(g); (m === matSeatA ? SA : SB).push([x, 0.58, z - 0.03]); S9.push(...g.children);
     }));
+    /* (v35.0, seam 128: they were blocks) the same seats, padded, fluted, with their shells and covers */
+    if (ctx.props) for (const [L, m] of [[SA, matSeatA], [SB, matSeatB]]) ctx.props.put(ferryRoot, [0.5, 1.16, 0.6], L, 'seat', { with: S9, fog: false, paint: { cloth: m, cover: matHead, shell: m, tube: nfm({ color: 0x4b5459, roughness: 0.4, metalness: 0.2 }) } });
     /* ------------------------------------- and the things IN a ferry cabin
        The shot is twenty seconds long and the eye has nothing to do in it
        but read the room, so the room has to have something to read. Nothing
@@ -1970,10 +1976,12 @@
     fbox(jettyRoot, 0.14, 1.0, 0.14, matBoll, 4.4, 0.5, 24.2);
     fbox(jettyRoot, 3.6, 0.08, 0.08, matBuoy, 5.9, 1.0, 24.2);   // the barrier arm, red, across the side path
     const matPlanter = nfm({ color: 0x8a8378, roughness: 0.9 }), matHedge = nfm({ color: 0x2f5a2c, roughness: 0.95 });
+    const H9 = [];
     for (const x of [-9.5, -5.5, 5.5, 9.5]) {
       fbox(jettyRoot, 2.6, 0.5, 0.9, matPlanter, x, 0.25, 30.2);
-      fbox(jettyRoot, 2.3, 0.7, 0.7, matHedge, x, 0.85, 30.2);
+      H9.push(fbox(jettyRoot, 2.3, 0.7, 0.7, matHedge, x, 0.85, 30.2));
     }
+    if (ctx.props) ctx.props.clumps(H9, { fog: false, tint: 0xd6f5b0, seed: 23 });      // (v35.0, seam 128: hedges of real leaves)
     /* THE TERMINAL BUILDING: the walkway runs into its middle */
     const matTerm = nfm({ color: 0xe2ddcf, roughness: 0.88 }), matTermDark = nfm({ color: 0x1a1d22, roughness: 0.9, side: THREE.BackSide });
     const TZ0 = 32, TZ1 = 41;
@@ -1986,8 +1994,11 @@
     fbox(jettyRoot, 28.4, 0.35, TZ1 - TZ0 + 1.6, matRoofJ, 0, 4.78, (TZ0 + TZ1) / 2);      // the roof
     fbox(jettyRoot, 28.4, 0.9, 0.3, matTerm, 0, 5.35, TZ0 - 0.6);                          // the parapet (photographed: hidden from the walkway by its own roof, so the name goes on the lintel below)
     for (let x = -12; x <= 12; x += 4) if (Math.abs(x) > 3) fbox(jettyRoot, 0.45, 4.7, 0.45, matTerm, x, 2.35, TZ0 - 1.2);   // the pillars
-    fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), -8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0);       // the window bands
-    fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), 8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0);
+    const W9 = [fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), -8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0),       // the window bands
+      fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), 8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0)];
+    /* (v35.0, seam 128) the terminal's opening was a black rectangle at the very middle of the walk in: a hall with its lamps on; its two bands of windows glazed */
+    if (ctx.props) { const sky = [0x86aede, 0xe6eef4, 0x9a9486], frame = nfm({ color: 0x2f6b46, roughness: 0.6 }); ctx.props.put(jettyRoot, [5.8, 3.3, 0.34], [[0, 1.65, TZ0]], 'door', { kind: 'open', face: '-z', fog: false, sky, paint: { frame }, room: { wide: 7, deep: 9, sill: 0, over: 1.1, lit: 1, lamp: 0xaab4b8, day: 0.9, curtain: 0, shine: 0, glass: 0xffffff, walls: [0xd8d3c4, 0xd8d3c4] } });
+      ctx.props.put(jettyRoot, [9.6, 1.14, 0.18], [[-8.2, 2.7, TZ0 - 0.24], [8.2, 2.7, TZ0 - 0.24]], 'window', { kind: 'slide', face: '-z', panes: 8, surround: 0.07, fog: false, sky, with: W9, paint: { wall: matTerm, frame: nfm({ color: 0xcfd6d8, roughness: 0.4, metalness: 0.2 }) }, room: { lit: 0.5, day: 0.9, shine: 2.4, curtain: 0, wide: 1, deep: 8, walls: [0xd8d3c4, 0xc6cec8] } }); }
     const termTex = paint(1024, (ctx, S) => {
       ctx.fillStyle = '#e8e4d8'; ctx.fillRect(0, 0, S, S);
       ctx.fillStyle = '#1b2a1f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2112,15 +2123,20 @@
     fbox(paradeRoot, BLK.w, BLK.h, BLK.d, matCream, 0, BLK.h / 2, 22);
     fbox(paradeRoot, 9.0, BLK.h + 3.2, BLK.d + 0.6, matCream, -2.0, (BLK.h + 3.2) / 2, 22);      // the stair tower
     fbox(paradeRoot, 9.4, 0.6, BLK.d + 1.0, matGreen, -2.0, BLK.h + 3.4, 22);                    // its green cap
+    const T9 = [], T9X = -BLK.w / 2 + 2.2 + 4 * 3.5;
     for (let f = 0; f < 4; f++) {
       const y = 2.4 + f * 3.6;
       fbox(paradeRoot, BLK.w + 0.5, 0.35, 0.4, matOchre, 0, y + 1.5, 22 - BLK.d / 2 - 0.05);     // the floor bands
       for (let i = 0; i < 13; i++) {
         const x = -BLK.w / 2 + 2.2 + i * 3.5;
         if (Math.abs(x + 2.0) < 4.6) continue;                                                    // the tower's own face
-        fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1);
+        T9.push(fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1));
       }
     }
+    /* (v35.0, seam 128: they were dark boxes) the bunks' windows as his photograph has them, big, black-framed, of glass louvres; the stair tower's own narrow ones at its landings; the rain's pipes and the joints of its render */
+    if (ctx.props) { const zf = 22 - BLK.d / 2, zt = zf - 0.3, cream = matCream, wall = { wall: nfm({ color: 0xdcd2bd, roughness: 0.92 }), frame: nfm({ color: 0x23272b, roughness: 0.5, metalness: 0.3 }), blade: nfm({ color: 0xa9b9bd, roughness: 0.16, metalness: 0.12 }) }; const bunkW = { face: '-z', kind: 'louvre', panes: 3, blades: 8, thick: 0.3, hood: 0.34, fog: false, paint: wall, sky: [0x86aede, 0xdfe9f2, 0x8a867a], room: { lit: 0.06, day: 0.9, shine: 2, curtain: 0, walls: [0xd4d6c8, 0xcfcab8], wide: 2 } }; ctx.props.swap(T9.filter(w => w.position.x !== T9X), 'window', bunkW); ctx.props.swap(T9.filter(w => w.position.x === T9X), 'window', Object.assign({}, bunkW, { hood: 0, sill: 0, seed: 60 }));      // (the column the tower cuts has no hood to stand out through it)
+      const S = []; for (let f = 0; f < 4; f++) for (const sx of [-1, 1]) S.push([-2.0 + sx * 2.9, 4.2 + f * 3.6, zt - 0.08]); ctx.props.put(paradeRoot, [0.75, 1.9, 0.18], S, 'window', { face: '-z', kind: 'louvre', panes: 1, blades: 12, surround: 0.08, fog: false, paint: wall, sky: [0x86aede, 0xdfe9f2, 0x8a867a], room: { lit: 0, day: 0.7, shine: 2, curtain: 0, deep: 2.4, sill: 1.6 } });
+      ctx.props.put(paradeRoot, [0.12, BLK.h, 0.12], [-22.85, -6.75, 2.75, 22.85].map(x => [x, BLK.h / 2, zf - 0.07]), 'pipe', { face: '-z', r: 0.06, paint: { pvc: nfm({ color: 0xc9c0aa, roughness: 0.7 }) } }); }
     fbox(paradeRoot, 2.6, 1.8, 0.2, nfm({ color: 0xb03a34, roughness: 0.8 }), -2.0, BLK.h - 1.2, 22 - BLK.d / 2 - 0.16);  // the crest plate
     const paradeSky = paint(512, (ctx, S) => {
       const g = ctx.createLinearGradient(0, 0, 0, S);

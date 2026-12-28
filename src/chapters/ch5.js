@@ -318,7 +318,7 @@
     hall.add(bedDoor);
     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
-    hall.add(maDoor);
+    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
     calendar.rotation.y = -Math.PI / 2;
@@ -366,7 +366,7 @@
     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
     doorLeaf.castShadow = true;
-    doorMain.add(doorLeaf);
+    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
     doorMain.add(knobM);
@@ -445,6 +445,7 @@
                      (WIN.sill + WIN.top) / 2, 0.05);
       winGroup.add(b);
     }
+    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
        living room windows" — so the window is glass, frame and grille, and
        the evening comes through it unfiltered. What went with them: their
@@ -958,6 +959,7 @@
       b.castShadow = !LOW;
       fan.add(b);
     }
+    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
 
     /* ================================================================== */
     /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */

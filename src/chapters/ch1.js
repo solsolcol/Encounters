@@ -1214,6 +1214,10 @@
       boxAt(P3, 2.9, 0.5, 10, std({ color: 0xb8b0a0 }), 13.2, 10.7, -1.5);
       for (let i = 0; i < 5; i++) boxAt(P3, 0.45, 3.0, 0.45, pillar, 12.0, 1.5, -5.5 + i * 2.0);
       boxAt(P3, 0.2, 3.0, 10, deckDark, 14.3, 1.5, -1.5);
+      /* (v35.0, seam 128) the windows drawn on those two faces stand on them, each in the place and size it is drawn: aluminium frames, curtains and a room behind each; an air-conditioner under one here and there; the rain's pipes */
+      if (ctx.props) { const wall = std({ color: 0xf0eadb, roughness: 0.9 }), how = { kind: 'slide', panes: 3, fog: false, sill: 0.1, sky: [0x8fb6e2, 0xe9f1f8, 0x9a9486], paint: { wall, frame: std({ color: 0xdfe3e3, roughness: 0.4, metalness: 0.2 }) }, room: { lit: 0, day: 1.15, shine: 3.4, curtain: 0.7, cloth: [0xe6d3b0, 0x8fb0b8], walls: [0xe4dcc8, 0xc9d3cf] } }, A = [], B = [], U = [], V = [];
+        for (let j = 0; j < 3; j++) { for (let i = 0; i < 6; i++) { const x = -8 + 16 / 6 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); A.push([x, y, -10.86]); if ((i * 5 + j * 3) % 7 === 2) U.push([x + 0.95, y - 0.98, -10.72]); } for (let i = 0; i < 4; i++) { const z = -6.5 + 2.5 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); B.push([11.86, y, z, -Math.PI / 2]); if ((i * 3 + j * 5) % 7 === 1) V.push([11.72, y - 0.98, z + 0.9, -Math.PI / 2]); } }
+        ctx.props.put(P3, [1.54, 1.26, 0.2], A, 'window', how); ctx.props.put(P3, [1.45, 1.26, 0.2], B, 'window', how); ctx.props.put(P3, [0.8, 0.66, 0.36], [...U, ...V], 'ph_aircon', { fit: 'w', fog: false }); }
       memLight(P3, 0xfff2dc, 70.0, 80, 1.0, 5.0, 17.0, 8.0);    // the sun, high and behind the lens
       memLight(P3, 0x9fc4ff, 30.0, 60, 1.0, -6.0, 12.0, -6.0);  // the sky
       memLight(P3, 0xffe8c0, 5.0, 10, 1.4, -1.2, 1.4, 1.6);     // bounce off the apron onto him

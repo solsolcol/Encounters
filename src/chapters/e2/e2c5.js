@@ -248,7 +248,7 @@
        Two storeys of balconies with a stair tower, along the whole −z side. */
     function mkBlock(o, storeys, balcony) {
       const len = o.x1 - o.x0, cx = (o.x0 + o.x1) / 2;
-      const face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
+      const RP = ctx.props, D9 = [], W9 = [], S9 = [], face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
       walls.push(face);
       box(len + 0.5, 0.26, 1.4, cx, o.h + 0.1, o.z - 0.45, matWhite);          // the parapet cap
       for (let s = 0; s < storeys; s++) {
@@ -256,8 +256,9 @@
         box(len, 0.16, 0.2, cx, y + (o.h / storeys) - 0.5, o.z + 0.04, matBand);   // the band under each floor
         if (!balcony) continue;
         // the balcony rail and its uprights
-        box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite);
-        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite);
+        const R9 = [box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite)];
+        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) R9.push(box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite));
+        if (RP) RP.put(world, [len, 0.94, 0.05], [[cx, y + (o.h / storeys) - 0.85, o.z + 0.12]], 'rail', { post: 1.8, gap: 0.12, with: R9, paint: { tube: matWhite } });      // (v35.0, seam 128: a whole railing)
       }
       /* doors and louvred windows along the face. v14.1: the guard was
          `o.x1 - 0.8`, but the widest thing this loop DRAWS is the window at
@@ -268,11 +269,13 @@
       for (let x = o.x0 + 1.4; x < o.x1 - 4.6; x += 3.2) {
         for (let s = 0; s < storeys; s++) {
           const y = 0.1 + s * (o.h / storeys);
-          box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark);
-          box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame);
-          for (let k = 0; k < 5; k++) box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite);
+          D9.push(box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark));
+          W9.push(box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame));
+          for (let k = 0; k < 5; k++) S9.push(box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite));
         }
       }
+      /* (v35.0, seam 128: they were black rectangles) doors with their frames, slats and handles; windows of glass louvres in a surround, a bunk behind each; the rainwater's pipes at the block's two ends */
+      if (RP) { RP.swap(D9, 'door', { kind: 'louvre', kick: 0, thick: 0.1, paint: { leaf: 0x43504a, frame: 0x8f958a } }); RP.swap(W9, 'window', { kind: 'louvre', panes: 2, blades: 6, thick: 0.17, surround: 0.06, with: S9, paint: { wall: matWhite, frame: 0x858c8f }, room: { lit: 0.14, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2.6 } }); for (const px of [o.x0 + 0.35, o.x1 - 3.3]) RP.put(world, [0.1, o.h, 0.1], [[px, o.h / 2, o.z + 0.07]], 'pipe', { paint: { pvc: 0xb9b4a2 } }); }
       // a stair tower at the +x end
       box(3.0, o.h + 0.6, 2.6, o.x1 - 1.5, (o.h + 0.6) / 2, o.z - 1.1, matBlock);
       return face;
@@ -327,7 +330,8 @@
     function mkCounter(at, kind) {
       const g = new THREE.Group(); g.position.set(at.x, 0, at.z); world.add(g);
       const top = box(2.6, 0.10, 0.62, 0, 0.98, 0, matSteel, g); solids.push(top);
-      box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
+      const B9 = box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
+      if (ctx.props) ctx.props.put(g, [2.6, 1.03, 0.62], [[0, 0.515, 0]], 'counter', { with: [top, B9], paint: { top: matSteel, leaf: 0x59635a } });      // (v35.0, seam 128: boarded, its foot let in)
       /* v14.1: THE FAKE OPENING IS GONE. Every counter used to draw a
          2.9 x 1.55 m dark panel on the wall to suggest a hatch. The armskote
          and the stores have a REAL hole now (see the face above), and at the
@@ -358,14 +362,16 @@
         // the company office: a door, a notice board beside it, a bench outside
         // the wall's front plane is z 7.50 = local 0.60, so the door sat
         // exactly in it and z-fought along its whole face (v14.1)
-        box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
-        box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
+        const O9 = box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
+        const K9 = box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
+        if (ctx.props) ctx.props.swap(O9, 'door', { kind: 'panel', face: '-z', thick: 0.1, with: K9, paint: { leaf: matWood, frame: 0x6a5138 } });
         /* a PlaneGeometry faces +z, and the player is always on the -z side
            of this block, so this board was back-face culled and never once
            drawn (v14.1) */
         const nb = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.82), matBoard);
         nb.position.set(1.35, 1.60, 0.52); nb.rotation.y = Math.PI; g.add(nb);
-        box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g); solids.push(box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g));
+        const N9 = [box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g), box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g)]; solids.push(N9[1]);
+        if (ctx.props) ctx.props.put(g, [1.5, 0.47, 0.36], [[0.4, 0.235, -1.15]], 'bench', { with: N9, paint: { ply: matWood } });
         // the clearance form, face up on the counter
         const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), matForm);
         fm.rotation.x = -Math.PI / 2; fm.position.set(-0.55, 1.035, -0.10); g.add(fm);
@@ -543,6 +549,8 @@
       const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), mats);
       m.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); m.castShadow = false; m.receiveShadow = true;
       world.add(m);
+      /* (v35.0, seam 128) the windows drawn on that face stand on it: each in the very place and size it is drawn, its surround, its hood, its glass blades, a room behind it */
+      if (ctx.props) { const bw = Math.abs(x1 - x0) / bays, bh = h / storeys, zf = faceZ > 0 ? z1 : z0, at = []; for (let s = 0; s < storeys; s++) for (let b = 0; b < bays; b++) at.push([Math.min(x0, x1) + bw * (b + 0.5), bh * (s + 0.5234), zf + Math.sign(faceZ) * 0.09]); ctx.props.put(world, [bw * 0.64, bh * 0.46, 0.22], at, 'window', { face: faceZ > 0 ? '+z' : '-z', kind: 'louvre', panes: 3, blades: 7, hood: 0.32, paint: { wall: plain, frame: 0x7b8387 }, room: { lit: 0.07, curtain: 0.12, walls: [0xcfd3c4, 0xc9c4b2], wide: 1.6 } }); for (const px of [Math.min(x0, x1) + 0.12, Math.max(x0, x1) - 0.12]) ctx.props.put(world, [0.12, h, 0.12], [[px, h / 2, zf + Math.sign(faceZ) * 0.06]], 'pipe', { r: 0.06, face: faceZ > 0 ? '+z' : '-z', paint: { pvc: 0xb9b4a2 } }); }
       return m;
     }
     block(-26, 6, 15.5, 25.5, 13.6, 4, -1);               // the barracks behind the stores block
@@ -573,8 +581,12 @@
         g.position.set(HX, HH, zz); world.add(g);
       }
       // the long wall facing the apron, and its big doors
-      for (const dz of [-6.5, 0, 6.5]) box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark);
+      const H9 = []; for (const dz of [-6.5, 0, 6.5]) H9.push(box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark));
+      if (ctx.props) ctx.props.swap(H9, 'door', { kind: 'open', face: '-x', thick: 0.16, paint: { frame: 0x6f4a35 }, room: { wide: 6, deep: 11, sill: 0, over: 2.6, lit: 0, day: 1.9, curtain: 0, shine: 0, glass: 0xffffff, walls: [0xe6dcc2, 0xe6dcc2] } });      // (v35.0, seam 128: its doors stand open on a hall)
       box(0.08, 0.9, 7.0, HX - HW / 2 - 0.03, 5.2, 0, matBand);
+      /* (v35.0, seam 128) what the wall of such a hall has and this one was too plain without: its frame standing out of the infill, a plinth, glass louvres high up over the two outer doors, the eaves' gutter and its pipes */
+      if (ctx.props) { const xf = HX - HW / 2, P = ctx.props; P.put(world, [0.2, HH, 0.36], [-10.82, -8.7, -4.3, 4.3, 8.7, 10.82].map(z => [xf - 0.09, HH / 2, z]), 'post', { face: '-x', foot: 0.5, paint: { wall: hall } }); P.put(world, [0.2, 0.95, 3.2], [[xf - 0.08, 5.2, -6.5], [xf - 0.08, 5.2, 6.5]], 'window', { face: '-x', kind: 'louvre', panes: 4, blades: 7, hood: 0.22, paint: { wall: hall, frame: 0x7b8387 }, room: { lit: 0, day: 0.8, curtain: 0, sill: 4.2, over: 1.4, deep: 9, wide: 6 } });
+        P.put(world, [0.18, 0.2, HL + 1.3], [[xf - 0.62, HH + 0.62, 0]], 'post', { face: '-x', paint: { wall: 0x8f938c } }); P.put(world, [0.12, HH + 0.5, 0.12], [[xf - 0.14, HH / 2 + 0.25, -4.62], [xf - 0.14, HH / 2 + 0.25, 4.62]], 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }
       sign('MULTI-PURPOSE HALL', 6.4, 0.8, '#e2dccb', '#2c4a33', HX - HW / 2 - 0.05, 5.2, 0, -Math.PI / 2);
       // a covered linkway from the apron's end to the hall
       box(0.18, 2.8, 0.18, 17.0, 1.4, 2.6, matWhite); box(0.18, 2.8, 0.18, 17.0, 1.4, 5.0, matWhite);
@@ -592,7 +604,8 @@
       road.rotation.x = -Math.PI / 2; road.position.set(GX - 3, 0.004, 0.2); road.receiveShadow = true; world.add(road);
       box(3.2, 2.9, 3.0, GX - 2.2, 1.45, -5.2, matBlock);
       box(3.8, 0.2, 3.6, GX - 2.2, 3.0, -5.2, matBand);
-      box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
+      const G9 = box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
+      if (ctx.props) ctx.props.swap(G9, 'window', { kind: 'slide', panes: 2, thick: 0.14, room: { lit: 0, curtain: 0 } });
       box(0.4, 1.1, 0.4, GX - 0.4, 0.55, -3.1, matWhite);                    // the boom's post
       const boom = box(6.0, 0.12, 0.12, GX - 0.4, 1.0, 0.0, matWhite);
       boom.rotation.y = Math.PI / 2;

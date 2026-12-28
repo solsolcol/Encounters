@@ -12,6 +12,7 @@ import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, 
 import CHLOOKS from './place/looks.json';
 import { skyLib } from './place/sky.mjs';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
+import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
@@ -15111,6 +15112,8 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
 /* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
 window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.name = n; return m; };
 const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+/* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
+const PROPS = propsLib(THREE, { scene, pic: (k) => loadBeside(k, loadImageTexture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
@@ -15188,6 +15191,7 @@ const CHCTX = {
   seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
   cellsOf,                            // v35.0 (R264, seam 119): a long thing's index laid stretch by stretch, so that only the stretches a lens can see are drawn
   loadFail,                           // v15.1: a model landed but its placement threw
+  props: PROPS,                       // v35.0: a thing of the chapter's drawn by a better one (the hundred-and-twenty-eighth seam)
   loadBeside,                         // v35.0: what a second core is still at, awaited as a file is (the hundred-and-twenty-sixth seam)
   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
@@ -15223,7 +15227,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23930,7 +23934,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -26799,6 +26803,7 @@ function tick(now = 0) {
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
   if (PLACE.any) PLACE.frame(renderer, (state === 'play' || state === 'cine') && !visionActive());              // v35.0 (seam 127): the place's own shade, for where the lens is
+  PROPS.frame();                             // v35.0 (seam 128): what a window gives back is the sky of this hour
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
@@ -27244,7 +27249,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
+  props: () => PROPS.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

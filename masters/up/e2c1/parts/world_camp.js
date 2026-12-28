@@ -240,16 +240,17 @@
       cap.position.set(bx, bh + 0.25, 0); world.add(cap);
       // its floor bands and windows, on the face the line looks at
       const matBand = new THREE.MeshStandardMaterial({ color: 0xd79a52, roughness: 0.9 });
-      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
+      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
       for (let f = 0; f < 3; f++) {
         const y = 2.4 + f * 3.3;
         const bnd = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, bw + 0.4), matBand);
         bnd.position.set(bx - bd / 2 - 0.05, y + 1.5, 0); world.add(bnd);
         for (let i = 0; i < 13; i++) {
           const w = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.3, 1.6), matPane);
-          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w);
+          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w); P9.push(w);
         }
       }
+      if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
       // the grass beyond, and under the trees
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;

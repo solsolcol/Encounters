@@ -153,7 +153,7 @@
     const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(DOOR_WC.w, DOOR_WC.h, 0.05), matDoor);
     doorLeaf.position.set(DOOR_WC.w / 2, DOOR_WC.h / 2, 0);
     doorLeaf.castShadow = !LOW; doorLeaf.receiveShadow = true;
-    doorPivot.add(doorLeaf);
+    doorPivot.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'louvre', paint: { leaf: matDoor } });      // (v35.0, seam 128)
     const DOOR_SHUT = 0, DOOR_AJAR = -0.35, DOOR_OPEN = -1.5;    // rotation.y, NEGATIVE swings into the block (measured, v9.1)
     /* v8.9 (Chad): "the toilet is very buggy. When i go in, i cannot find my
        way out. Why not just keep the toilet door open at all times so i can

@@ -118,9 +118,9 @@
     const tubes = [], tubeLights = [];
     const TUBE_I = LOW ? 8 : 5;                         // v10.1: daylight floods the hall from both sides; the tubes are fill
     for (const z of [-4.2, 0, 4.2]) for (const x of [-6.5, -2.2, 2.2, 6.5]) {
-      box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
+      const h9 = box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
       const t = box(1.2, 0.03, 0.06, x, H.h - 0.11, z, matTube);
-      tubes.push(t);
+      tubes.push(t); if (ctx.props) ctx.props.put(world, [1.3, 0.11, 0.2], [[x, H.h - 0.07, z]], 'batten', { with: [h9, t], paint: { glow: matTube } });      // (v35.0, seam 128)
       if (Math.abs(x) < 3 && z === 0) {                  // two lights, not twelve: the sky does the rest
         const L = new THREE.PointLight(0xfff3e0, TUBE_I, 9, 1.6);
         L.position.set(x, H.h - 0.3, z); world.add(L); tubeLights.push(L);

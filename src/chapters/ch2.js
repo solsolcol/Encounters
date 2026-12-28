@@ -603,7 +603,7 @@
     door.add(doorLeaf);
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
     knob.position.set(DOOR.w - 0.08, 1.02, -0.05);
-    door.add(knob);
+    door.add(knob); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', knob: 1, at: 1.02, with: knob, paint: { leaf: matPaint } });      // (v35.0, seam 128: rails, stiles and sunk panels, its knob on both sides)
     const DOOR_AJAR = -0.62;                   // how far open the night starts
     const DOOR_OPEN = -1.38;                   // and how far it goes when it goes
     door.rotation.y = DOOR_AJAR;
@@ -686,7 +686,7 @@
     world.add(mumDoor);
     const mumKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
     mumKnob.position.set(2.22, 1.02, hz0 + 0.06);
-    world.add(mumKnob);
+    world.add(mumKnob); if (ctx.props) ctx.props.swap(mumDoor, 'leaf', { kind: 'panel', knob: 1, at: 1.02, hand: -1, with: mumKnob, paint: { leaf: matPaint } });
 
     /* The batten light on the corridor ceiling. It is not a light — the hall
        light already is — it is what a lit corridor looks like it comes from,
@@ -1029,6 +1029,7 @@
       b.castShadow = !LOW;
       fan.add(b);
     }
+    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
 
     /* -------------------------------------------------------------- dust ---
        In the bars of streetlight, and only there. The engine drives these

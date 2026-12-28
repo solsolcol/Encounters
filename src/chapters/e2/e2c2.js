@@ -284,9 +284,9 @@
     const tubes = [], tubeLights = [];
     const TUBE_I = LOW ? 8 : 5;                         // v10.1: daylight floods the hall from both sides; the tubes are fill
     for (const z of [-4.2, 0, 4.2]) for (const x of [-6.5, -2.2, 2.2, 6.5]) {
-      box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
+      const h9 = box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
       const t = box(1.2, 0.03, 0.06, x, H.h - 0.11, z, matTube);
-      tubes.push(t);
+      tubes.push(t); if (ctx.props) ctx.props.put(world, [1.3, 0.11, 0.2], [[x, H.h - 0.07, z]], 'batten', { with: [h9, t], paint: { glow: matTube } });      // (v35.0, seam 128)
       if (Math.abs(x) < 3 && z === 0) {                  // two lights, not twelve: the sky does the rest
         const L = new THREE.PointLight(0xfff3e0, TUBE_I, 9, 1.6);
         L.position.set(x, H.h - 0.3, z); world.add(L); tubeLights.push(L);
@@ -777,12 +777,13 @@
       const far = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), matBlock); far.position.set(0, bh / 2, bz); far.receiveShadow = true; world.add(far);
       const cap = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.7, 0.5, bd + 0.7), nfm({ color: 0x8a9a7c, roughness: 0.9 })); cap.position.set(0, bh + 0.25, bz); world.add(cap);
       const tower = new THREE.Mesh(new THREE.BoxGeometry(9, bh + 3.2, bd + 0.6), matBlock); tower.position.set(-8, (bh + 3.2) / 2, bz); world.add(tower);
-      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
+      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
       for (let f = 0; f < 3; f++) {
         const y = 2.4 + f * 3.3;
         const bnd = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.3, 0.35), matBand); bnd.position.set(0, y + 1.5, bz - bd / 2 - 0.05); world.add(bnd);
-        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); }
+        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); if (Math.abs(w.position.x + 8) > 5.4) P9.push(w); }
       }
+      if (ctx.props) ctx.props.swap(P9, 'window', { face: '-z', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.05, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } });      // (v35.0, seam 128)
       const crest = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 0.2), nfm({ color: 0xb03a34, roughness: 0.8 })); crest.position.set(-8, bh - 1.2, bz - bd / 2 - 0.16); world.add(crest);
     }
     /* THE FLAG STAND (v9.3/v9.4's recipe, turned): a stepped plinth in front
@@ -939,7 +940,8 @@
     // the block door, hinged on the −x side; NEGATIVE swings into the block (v9.1's measurement)
     const doorPivot = new THREE.Group();
     doorPivot.position.set(DOOR_WC.x - DOOR_WC.w / 2, 0, R.z + R.wall / 2); pocket.add(doorPivot);
-    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot);
+    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot); if (ctx.props) ctx.props.swap(doorPivot.children[doorPivot.children.length - 1], 'leaf', { kind: 'louvre', fog: false, paint: { leaf: pDoor } });      // (v35.0, seam 128)
+   
     const DOOR_AJAR = -0.14, DOOR_OPEN = -0.62;
     doorPivot.rotation.y = DOOR_AJAR;
     /* THE BEDS — chapter 1's mkBed, primitives hidden the moment the model
@@ -1092,14 +1094,14 @@
     // lockers between the beds (v13.0: no pack on top — see e2c1)
     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
       const lx = rx < 0 ? -R.x + 0.27 : R.x - 0.27;
-      pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
+      const lk = pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
       const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 1.7), nf({ color: 0x2a2d2a, roughness: 0.9 }));
-      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam);
+      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam); if (ctx.props) ctx.props.swap(lk, 'locker', { face: rx < 0 ? '+x' : '-x', fog: false, with: seam, paint: { leaf: pLocker } });
     }
     // the long table down the middle with three stacks of chairs (v7.9)
     { const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
       const pTable = nf({ color: 0xd7cfbb, roughness: 0.7 }), pChair = nf({ color: 0xb08a52, roughness: 0.8 });
-      pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
+      const c0 = pocket.children.length; pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), pMetal); lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); pocket.add(lg); }
       for (const sx of [-1.15, 0, 1.15]) {
         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) pbox(0.035, 0.42, 0.035, TAB.x + sx + cx, 0.97, TAB.z + cz, pMetal);
@@ -1108,6 +1110,7 @@
           const bk = pbox(0.40, 0.36, 0.035, TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185, pChair); bk.rotation.y = 0.025 * i; bk.rotation.x = 0.12;
         }
       }
+      if (ctx.props) { const old = pocket.children.slice(c0); ctx.props.put(pocket, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: old, inset: 0.18, fog: false, paint: { top: pTable, tube: pMetal } }); ctx.props.put(pocket, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, fog: false, paint: { ply: pChair, tube: pMetal } }); }      // (v35.0, seam 128)
     }
     // the five windows on the −x wall, dark glass with the night's blue in it
     { const WIN = { w: 1.30, h: 1.30, y: 1.72 };
@@ -1140,11 +1143,13 @@
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 8), pMetal); rod.position.y = 0.12; f.add(rod);
       const bl = new THREE.Group(); f.add(bl); bl.userData.moves = true;
       for (let i = 0; i < 3; i++) { const b = pbox(0.62, 0.012, 0.11, Math.cos(i * 2.094) * 0.36, -0.02, Math.sin(i * 2.094) * 0.36, pBlade, bl); b.rotation.y = -i * 2.094; b.rotation.z = 0.12; }
+      if (ctx.props) ctx.props.put(bl, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: [hub, rod, ...bl.children], fog: false, paint: { hub: pMetal, blade3: pBlade } });      // (v35.0, seam 128)
       fanBlades.push(bl);
     }
     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
-      pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }));
-      for (const dz of [-0.075, 0.075]) pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube);
+      const b9 = [pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }))];
+      for (const dz of [-0.075, 0.075]) b9.push(pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube));
+      if (ctx.props) ctx.props.put(pocket, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, fog: false, with: b9, paint: { glow: pTube, trough: 0xdedad0 } });
     }
     const clockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.30), pClock);
     clockFace.position.set(DOOR_WC.x, 2.55, R.z - 0.01); clockFace.rotation.y = Math.PI; pocket.add(clockFace);

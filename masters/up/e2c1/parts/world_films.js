@@ -511,7 +511,7 @@
     const matSeatA = nfm({ map: clothTex, color: 0x4a70b4, roughness: 0.9 }),
           matSeatB = nfm({ map: clothTex, color: 0x389099, roughness: 0.9 });
     const matHead = nfm({ map: clothTex, color: 0xd8dde2, roughness: 0.92 });     // the antimacassar every ferry seat has
-    const ferrySeats = [];
+    const ferrySeats = [], SA = [], SB = [], S9 = [];
     SEAT_Z.forEach((z, r) => SEAT_X.forEach((x, i) => {
       const m = ((r + i) % 3 === 0) ? matSeatB : matSeatA;
       const g = new THREE.Group(); g.position.set(x, 0, z); ferryRoot.add(g);
@@ -524,8 +524,10 @@
          the camera is looking at. */
       fmesh(g, new THREE.BoxGeometry(0.47, 0.05, 0.14), matHead, 0, 1.135, -0.245, -0.12);
       for (const dx of [-0.19, 0.19]) fmesh(g, seatGeo.leg, matChrome, dx, 0.21, 0.05);
-      ferrySeats.push(g);
+      ferrySeats.push(g); (m === matSeatA ? SA : SB).push([x, 0.58, z - 0.03]); S9.push(...g.children);
     }));
+    /* (v35.0, seam 128: they were blocks) the same seats, padded, fluted, with their shells and covers */
+    if (ctx.props) for (const [L, m] of [[SA, matSeatA], [SB, matSeatB]]) ctx.props.put(ferryRoot, [0.5, 1.16, 0.6], L, 'seat', { with: S9, fog: false, paint: { cloth: m, cover: matHead, shell: m, tube: nfm({ color: 0x4b5459, roughness: 0.4, metalness: 0.2 }) } });
     /* ------------------------------------- and the things IN a ferry cabin
        The shot is twenty seconds long and the eye has nothing to do in it
        but read the room, so the room has to have something to read. Nothing
@@ -744,10 +746,12 @@
     fbox(jettyRoot, 0.14, 1.0, 0.14, matBoll, 4.4, 0.5, 24.2);
     fbox(jettyRoot, 3.6, 0.08, 0.08, matBuoy, 5.9, 1.0, 24.2);   // the barrier arm, red, across the side path
     const matPlanter = nfm({ color: 0x8a8378, roughness: 0.9 }), matHedge = nfm({ color: 0x2f5a2c, roughness: 0.95 });
+    const H9 = [];
     for (const x of [-9.5, -5.5, 5.5, 9.5]) {
       fbox(jettyRoot, 2.6, 0.5, 0.9, matPlanter, x, 0.25, 30.2);
-      fbox(jettyRoot, 2.3, 0.7, 0.7, matHedge, x, 0.85, 30.2);
+      H9.push(fbox(jettyRoot, 2.3, 0.7, 0.7, matHedge, x, 0.85, 30.2));
     }
+    if (ctx.props) ctx.props.clumps(H9, { fog: false, tint: 0xd6f5b0, seed: 23 });      // (v35.0, seam 128: hedges of real leaves)
     /* THE TERMINAL BUILDING: the walkway runs into its middle */
     const matTerm = nfm({ color: 0xe2ddcf, roughness: 0.88 }), matTermDark = nfm({ color: 0x1a1d22, roughness: 0.9, side: THREE.BackSide });
     const TZ0 = 32, TZ1 = 41;
@@ -760,8 +764,11 @@
     fbox(jettyRoot, 28.4, 0.35, TZ1 - TZ0 + 1.6, matRoofJ, 0, 4.78, (TZ0 + TZ1) / 2);      // the roof
     fbox(jettyRoot, 28.4, 0.9, 0.3, matTerm, 0, 5.35, TZ0 - 0.6);                          // the parapet (photographed: hidden from the walkway by its own roof, so the name goes on the lintel below)
     for (let x = -12; x <= 12; x += 4) if (Math.abs(x) > 3) fbox(jettyRoot, 0.45, 4.7, 0.45, matTerm, x, 2.35, TZ0 - 1.2);   // the pillars
-    fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), -8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0);       // the window bands
-    fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), 8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0);
+    const W9 = [fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), -8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0),       // the window bands
+      fmesh(jettyRoot, new THREE.PlaneGeometry(9.6, 1.1), nbm({ color: 0x1c2e44 }), 8.2, 2.7, TZ0 - 0.16, 0, Math.PI, 0)];
+    /* (v35.0, seam 128) the terminal's opening was a black rectangle at the very middle of the walk in: a hall with its lamps on; its two bands of windows glazed */
+    if (ctx.props) { const sky = [0x86aede, 0xe6eef4, 0x9a9486], frame = nfm({ color: 0x2f6b46, roughness: 0.6 }); ctx.props.put(jettyRoot, [5.8, 3.3, 0.34], [[0, 1.65, TZ0]], 'door', { kind: 'open', face: '-z', fog: false, sky, paint: { frame }, room: { wide: 7, deep: 9, sill: 0, over: 1.1, lit: 1, lamp: 0xaab4b8, day: 0.9, curtain: 0, shine: 0, glass: 0xffffff, walls: [0xd8d3c4, 0xd8d3c4] } });
+      ctx.props.put(jettyRoot, [9.6, 1.14, 0.18], [[-8.2, 2.7, TZ0 - 0.24], [8.2, 2.7, TZ0 - 0.24]], 'window', { kind: 'slide', face: '-z', panes: 8, surround: 0.07, fog: false, sky, with: W9, paint: { wall: matTerm, frame: nfm({ color: 0xcfd6d8, roughness: 0.4, metalness: 0.2 }) }, room: { lit: 0.5, day: 0.9, shine: 2.4, curtain: 0, wide: 1, deep: 8, walls: [0xd8d3c4, 0xc6cec8] } }); }
     const termTex = paint(1024, (ctx, S) => {
       ctx.fillStyle = '#e8e4d8'; ctx.fillRect(0, 0, S, S);
       ctx.fillStyle = '#1b2a1f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -886,15 +893,20 @@
     fbox(paradeRoot, BLK.w, BLK.h, BLK.d, matCream, 0, BLK.h / 2, 22);
     fbox(paradeRoot, 9.0, BLK.h + 3.2, BLK.d + 0.6, matCream, -2.0, (BLK.h + 3.2) / 2, 22);      // the stair tower
     fbox(paradeRoot, 9.4, 0.6, BLK.d + 1.0, matGreen, -2.0, BLK.h + 3.4, 22);                    // its green cap
+    const T9 = [], T9X = -BLK.w / 2 + 2.2 + 4 * 3.5;
     for (let f = 0; f < 4; f++) {
       const y = 2.4 + f * 3.6;
       fbox(paradeRoot, BLK.w + 0.5, 0.35, 0.4, matOchre, 0, y + 1.5, 22 - BLK.d / 2 - 0.05);     // the floor bands
       for (let i = 0; i < 13; i++) {
         const x = -BLK.w / 2 + 2.2 + i * 3.5;
         if (Math.abs(x + 2.0) < 4.6) continue;                                                    // the tower's own face
-        fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1);
+        T9.push(fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1));
       }
     }
+    /* (v35.0, seam 128: they were dark boxes) the bunks' windows as his photograph has them, big, black-framed, of glass louvres; the stair tower's own narrow ones at its landings; the rain's pipes and the joints of its render */
+    if (ctx.props) { const zf = 22 - BLK.d / 2, zt = zf - 0.3, cream = matCream, wall = { wall: nfm({ color: 0xdcd2bd, roughness: 0.92 }), frame: nfm({ color: 0x23272b, roughness: 0.5, metalness: 0.3 }), blade: nfm({ color: 0xa9b9bd, roughness: 0.16, metalness: 0.12 }) }; const bunkW = { face: '-z', kind: 'louvre', panes: 3, blades: 8, thick: 0.3, hood: 0.34, fog: false, paint: wall, sky: [0x86aede, 0xdfe9f2, 0x8a867a], room: { lit: 0.06, day: 0.9, shine: 2, curtain: 0, walls: [0xd4d6c8, 0xcfcab8], wide: 2 } }; ctx.props.swap(T9.filter(w => w.position.x !== T9X), 'window', bunkW); ctx.props.swap(T9.filter(w => w.position.x === T9X), 'window', Object.assign({}, bunkW, { hood: 0, sill: 0, seed: 60 }));      // (the column the tower cuts has no hood to stand out through it)
+      const S = []; for (let f = 0; f < 4; f++) for (const sx of [-1, 1]) S.push([-2.0 + sx * 2.9, 4.2 + f * 3.6, zt - 0.08]); ctx.props.put(paradeRoot, [0.75, 1.9, 0.18], S, 'window', { face: '-z', kind: 'louvre', panes: 1, blades: 12, surround: 0.08, fog: false, paint: wall, sky: [0x86aede, 0xdfe9f2, 0x8a867a], room: { lit: 0, day: 0.7, shine: 2, curtain: 0, deep: 2.4, sill: 1.6 } });
+      ctx.props.put(paradeRoot, [0.12, BLK.h, 0.12], [-22.85, -6.75, 2.75, 22.85].map(x => [x, BLK.h / 2, zf - 0.07]), 'pipe', { face: '-z', r: 0.06, paint: { pvc: nfm({ color: 0xc9c0aa, roughness: 0.7 }) } }); }
     fbox(paradeRoot, 2.6, 1.8, 0.2, nfm({ color: 0xb03a34, roughness: 0.8 }), -2.0, BLK.h - 1.2, 22 - BLK.d / 2 - 0.16);  // the crest plate
     const paradeSky = paint(512, (ctx, S) => {
       const g = ctx.createLinearGradient(0, 0, 0, S);

@@ -95,6 +95,7 @@
       b.castShadow = !LOW;
       fan.add(b);
     }
+    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
 
     /* -------------------------------------------------------------- dust ---
        In the bars of streetlight, and only there. The engine drives these

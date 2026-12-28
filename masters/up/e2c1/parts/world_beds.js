@@ -98,7 +98,7 @@
 
     // lockers between the beds, against the wall
     const lockers = [];
-    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5);
+    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5), L9 = [], M9 = []; L9.seams = [];
     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
       const l = new THREE.Mesh(lockerGeo, matLocker);
       l.position.set(rx < 0 ? -R.x + 0.27 : R.x - 0.27, 0.9, lz);
@@ -109,9 +109,10 @@
         new THREE.MeshStandardMaterial({ color: 0x2a2d2a, roughness: 0.9 }));
       seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz);
       seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2;
-      world.add(seam);
+      world.add(seam); (rx < 0 ? L9 : M9).push(l); L9.seams.push(seam);
       // v13.0: the green pack on top of each locker is gone at Chad's ask
     }
+    if (ctx.props) { ctx.props.swap(L9, 'locker', { face: '+x', with: L9.seams, paint: { leaf: matLocker } }); ctx.props.swap(M9, 'locker', { face: '-x', paint: { leaf: matLocker } }); }      // (v35.0, seam 128)
 
     /* v7.2: LOUVRED WINDOWS along the −x wall, one above each bed head — a
        Tekong bunk is lit from both long sides, and this room was a box lit
@@ -133,12 +134,12 @@
       const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
       const matTable = new THREE.MeshStandardMaterial({ color: 0xd7cfbb, roughness: 0.7 });
       const matChair = new THREE.MeshStandardMaterial({ color: 0xb08a52, roughness: 0.8 });
-      const top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable);
+      const T9 = [], C9 = [], top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable); T9.push(top);
       top.position.set(TAB.x, TAB.top, TAB.z); top.castShadow = !LOW; top.receiveShadow = true;
       world.add(top); tables.push(top);
       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) {
         const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), matMetal);
-        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg);
+        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg); T9.push(lg);
       }
       /* three stacks of three, backs to the wall. Only the BOTTOM chair
          carries legs — that is what a stack looks like: the ones above nest
@@ -149,17 +150,18 @@
       for (const sx of [-1.15, 0, 1.15]) {
         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) {
           const lg = new THREE.Mesh(clegGeo, matMetal);
-          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg);
+          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg); C9.push(lg);
         }
         for (let i = 0; i < 3; i++) {
           const st = new THREE.Mesh(seatGeo, matChair);
           st.position.set(TAB.x + sx + 0.012 * i, 1.18 + i * 0.085, TAB.z); st.rotation.y = 0.025 * i;
-          st.castShadow = !LOW; world.add(st);
+          st.castShadow = !LOW; world.add(st); C9.push(st);
           const bk = new THREE.Mesh(backGeo, matChair);
           bk.position.set(TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185); bk.rotation.y = 0.025 * i;
-          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk);
+          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk); C9.push(bk);
         }
       }
+      if (ctx.props) { ctx.props.put(world, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: T9, inset: 0.18, paint: { top: matTable, tube: matMetal } }); ctx.props.put(world, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, with: C9, paint: { ply: matChair, tube: matMetal } }); }      // (v35.0, seam 128: bent ply on steel tube, a steel-legged table)
     }
 
     /* v7.9 (Chad's Tekong photograph): the windows are BIG and their frames

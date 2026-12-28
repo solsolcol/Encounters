@@ -207,12 +207,13 @@
           I.castShadow = false; I.receiveShadow = false; I.computeBoundingSphere(); MALLX.add(I); return I;
         };
         inst(new THREE.BoxGeometry(1.5, 0.6, 0.5), fStd({ color: 0x7a6a58, roughness: 0.9 }), pl.length, k => pl[k]);
-        instS(new THREE.IcosahedronGeometry(0.4, 1), fStd({ color: 0xffffff, roughness: 0.85 }), bush);
+        const B9 = instS(new THREE.IcosahedronGeometry(0.4, 1), fStd({ color: 0xffffff, roughness: 0.85 }), bush);
+        if (ctx.props) ctx.props.clumps(B9, { fog: false, tint: 0xd6f5b0, high: 1.7 });      // (v35.0, seam 128: real leaves on the terraces)
         // the trailing ones, down the parapet's face from its top
         { const tg = new THREE.BoxGeometry(1.0, 0.7, 0.06); tg.translate(0, -0.35, 0);
-          instS(tg, fStd({ color: 0x3e6a30, roughness: 0.9 }), trail.map(t => [t[0], t[1] + 0.35, t[2], t[3]])); }
-        inst(new THREE.BoxGeometry(0.85, 0.6, 0.34), fStd({ color: 0xd9d6cf, roughness: 0.6 }), ac.length, k => ac[k]);
-        inst(new THREE.IcosahedronGeometry(0.3, 0), fStd({ color: 0x5d8a44, roughness: 0.85, flatShading: true }), pot.length, k => pot[k]);
+          const T9 = instS(tg, fStd({ color: 0x3e6a30, roughness: 0.9 }), trail.map(t => [t[0], t[1] + 0.35, t[2], t[3]])); if (ctx.props) ctx.props.clumps(T9, { hang: true, fog: false, tint: 0xc4e69c, wide: 1.1, high: 1.15, seed: 11 }); }
+        const A9 = inst(new THREE.BoxGeometry(0.85, 0.6, 0.34), fStd({ color: 0xd9d6cf, roughness: 0.6 }), ac.length, k => ac[k]); if (ctx.props) ctx.props.swap(A9, 'ph_aircon', { fit: 'w', fog: false });
+        const P9 = inst(new THREE.IcosahedronGeometry(0.3, 0), fStd({ color: 0x5d8a44, roughness: 0.85, flatShading: true }), pot.length, k => pot[k]); if (ctx.props) ctx.props.clumps(P9, { fog: false, tint: 0xd6f5b0, high: 1.6, seed: 13 });
       }
 
       // its neighbours: a plain office slab to the left and the estate's blocks behind, so it does not stand on its own
@@ -290,7 +291,7 @@
           }
           const I = instAt(new THREE.IcosahedronGeometry(0.42, 1), fStd({ color: 0xffffff, roughness: 0.85 }), sh);
           const GR = [0x4a7838, 0x5e8a3e, 0x3c6a34, 0x6a8e44].map(c => new THREE.Color(c));
-          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; }
+          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; if (ctx.props) ctx.props.clumps(I, { fog: false, tint: 0xd6f5b0, high: 1.35, seed: 17 }); }
 
         // ---- the zebra's beacons: amber globes on black-and-white poles, both kerbs and the refuge
         { const g = new THREE.Group(); MALLX.add(g);

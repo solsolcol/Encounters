@@ -13,7 +13,7 @@
         bl.rotation.y = -i * 2.094; bl.rotation.z = 0.12;
         f.add(bl);
       }
-      world.add(f); fans.push(f);
+      world.add(f); fans.push(f); if (ctx.props) ctx.props.put(f, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: f.children.slice(), paint: { hub: matMetal, blade3: 0x8d908b } });      // (v35.0, seam 128: pressed blades on a motor)
     }
     /* v7.9: PAIRED tubes, as in Chad's photograph — two lamps in one fitting
        under a backing plate, not four lonely singles. The `tubes` array is
@@ -24,11 +24,12 @@
     const matTray = new THREE.MeshStandardMaterial({ color: 0xdedad0, roughness: 0.8 });
     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
       const tray = new THREE.Mesh(trayGeo, matTray);
-      tray.position.set(tx, R.h - 0.012, tz); world.add(tray);
+      tray.position.set(tx, R.h - 0.012, tz); world.add(tray); const T9 = [tray];
       for (const dz of [-0.075, 0.075]) {
         const t = new THREE.Mesh(tubeGeo, matTube);
-        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t);
+        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t); T9.push(t);
       }
+      if (ctx.props) ctx.props.put(world, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, with: T9, paint: { glow: matTube, trough: matTray } });
     }
     /* the room's light: two points along the aisle (the phone gets one), a
        warm-white the tubes give; `setLights(k)` is the switch */
