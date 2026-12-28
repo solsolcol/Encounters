@@ -1,0 +1,23 @@
+{
+ "id": "28144616-MAIN",
+ "by": "MAIN",
+ "commit": "d13edb66df64165a8fc98a33bab516fe396a65f0",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c4 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 3 endA=0-12#1 endB=0-12#1 endC=0-12#1 endD=0-12#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 endA=0-12#1 endB=0-12#1 endC=0-12#1 endD=0-12#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28144616-MAIN.patch"
+}
