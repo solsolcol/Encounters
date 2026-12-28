@@ -1,0 +1,34 @@
+{
+ "id": "28072551-DESKm",
+ "by": "DESKm",
+ "commit": "635692c03f604ec49764522c37949de9c9eac851",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "m e5c3 desk",
+   "run": "PLAIN=1 CH=e5c3 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "m e5c3 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e5c3 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "m e5c4 desk",
+   "run": "PLAIN=1 CH=e5c4 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "m e5c4 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e5c4 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28072551-DESKm.patch"
+}
