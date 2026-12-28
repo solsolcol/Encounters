@@ -1,0 +1,1 @@
+const P = cast.desmond, q = P.lv[0].find(o => ([].concat(o.material)[0] || {}).name === 'face'), c = q.geometry.attributes.color; let n = 0; if (c) for (let i = 0; i < c.count; i++) if (c.getX(i) < 0.99) n++; return 'desmond: ' + (c ? n + ' points darkened of ' + c.count : 'none') + ' ' + Object.keys(cast).join();

@@ -1,0 +1,2957 @@
+{
+"about": "MASTER ZAVIER'S FOOTFALLS, film by film, from the feet's own planting (src/people/feet.mjs `heard`, seam 112), stepped 60 times a second with him standing in every step of every film (28 Dec 2026, HIM). at: seconds of the film's clock; foot: L or R; on: what is under him; x, z: where; share: 1 a step, less a foot only set right; v: his speed, metres a second. The same are told in the game as they come down: HIM54.heard / HIM53.heard (src/people/himself.mjs)",
+"e5c4": [
+{
+"film": "open",
+"at": 83.63,
+"foot": "R",
+"on": "the open road",
+"x": 0.18,
+"z": 94.18,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "open",
+"at": 84.03,
+"foot": "L",
+"on": "the open road",
+"x": 0.3,
+"z": 93.88,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "open",
+"at": 84.43,
+"foot": "R",
+"on": "the open road",
+"x": 0.38,
+"z": 94.06,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "open",
+"at": 84.83,
+"foot": "L",
+"on": "the open road",
+"x": 0.13,
+"z": 93.89,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "open",
+"at": 85.72,
+"foot": "R",
+"on": "the open road",
+"x": 0.34,
+"z": 94.13,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "open",
+"at": 86.2,
+"foot": "L",
+"on": "the open road",
+"x": 0.07,
+"z": 94.08,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 6.23,
+"foot": "R",
+"on": "the open road",
+"x": -3.47,
+"z": -174.16,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 6.63,
+"foot": "L",
+"on": "the open road",
+"x": -3.15,
+"z": -174.18,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 7.05,
+"foot": "R",
+"on": "the open road",
+"x": -3.32,
+"z": -174.03,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 7.5,
+"foot": "L",
+"on": "the open road",
+"x": -3.16,
+"z": -174.27,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 8.27,
+"foot": "R",
+"on": "the open road",
+"x": -3.23,
+"z": -174.04,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 9.27,
+"foot": "L",
+"on": "the open road",
+"x": -3.38,
+"z": -174.31,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 9.73,
+"foot": "R",
+"on": "the open road",
+"x": -3.41,
+"z": -174.04,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 45.15,
+"foot": "R",
+"on": "the open road",
+"x": -3.52,
+"z": -174.02,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 45.62,
+"foot": "L",
+"on": "the open road",
+"x": -3.34,
+"z": -174.22,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 52.68,
+"foot": "R",
+"on": "the open road",
+"x": -3.64,
+"z": -174.1,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 53.12,
+"foot": "L",
+"on": "the open road",
+"x": -3.41,
+"z": -174.08,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "fence",
+"at": 62.93,
+"foot": "R",
+"on": "the open road",
+"x": -3.44,
+"z": -174.12,
+"share": 0.92,
+"v": 0.81
+},
+{
+"film": "fence",
+"at": 63.58,
+"foot": "R",
+"on": "the open road",
+"x": -2.34,
+"z": -173.24,
+"share": 1,
+"v": 1.31
+},
+{
+"film": "fence",
+"at": 64.07,
+"foot": "L",
+"on": "the open road",
+"x": -1.7,
+"z": -172.9,
+"share": 1,
+"v": 1.45
+},
+{
+"film": "fence",
+"at": 64.55,
+"foot": "R",
+"on": "the open road",
+"x": -1.26,
+"z": -172.3,
+"share": 1,
+"v": 1.4
+},
+{
+"film": "fence",
+"at": 65.1,
+"foot": "L",
+"on": "the open road",
+"x": -0.62,
+"z": -171.98,
+"share": 0.94,
+"v": 1.09
+},
+{
+"film": "fence",
+"at": 65.8,
+"foot": "R",
+"on": "the open road",
+"x": -0.7,
+"z": -171.75,
+"share": 0.68,
+"v": 0.32
+},
+{
+"film": "endA",
+"at": 3.73,
+"foot": "L",
+"on": "the open road",
+"x": 11.66,
+"z": -11.21,
+"share": 1,
+"v": 1.22
+},
+{
+"film": "endA",
+"at": 4.17,
+"foot": "R",
+"on": "the open road",
+"x": 11.75,
+"z": -11.93,
+"share": 1,
+"v": 1.48
+},
+{
+"film": "endA",
+"at": 4.62,
+"foot": "L",
+"on": "the open road",
+"x": 11.61,
+"z": -12.61,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 5.07,
+"foot": "R",
+"on": "the open road",
+"x": 11.68,
+"z": -13.31,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 5.52,
+"foot": "L",
+"on": "the open road",
+"x": 11.49,
+"z": -13.97,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 5.98,
+"foot": "R",
+"on": "the open road",
+"x": 11.57,
+"z": -14.66,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 6.45,
+"foot": "L",
+"on": "the open road",
+"x": 11.42,
+"z": -15.35,
+"share": 1,
+"v": 1.48
+},
+{
+"film": "endA",
+"at": 6.92,
+"foot": "R",
+"on": "the open road",
+"x": 11.45,
+"z": -16.05,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 7.37,
+"foot": "L",
+"on": "the open road",
+"x": 11.26,
+"z": -16.7,
+"share": 1,
+"v": 1.49
+},
+{
+"film": "endA",
+"at": 7.83,
+"foot": "R",
+"on": "the open road",
+"x": 11.32,
+"z": -17.41,
+"share": 1,
+"v": 1.48
+},
+{
+"film": "endA",
+"at": 8.3,
+"foot": "L",
+"on": "the open road",
+"x": 11.18,
+"z": -18.09,
+"share": 1,
+"v": 1.48
+},
+{
+"film": "endA",
+"at": 8.82,
+"foot": "R",
+"on": "the open road",
+"x": 11.29,
+"z": -18.78,
+"share": 0.87,
+"v": 0.98
+},
+{
+"film": "endA",
+"at": 9.65,
+"foot": "L",
+"on": "the open road",
+"x": 11.06,
+"z": -18.54,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endA",
+"at": 10.12,
+"foot": "R",
+"on": "the open road",
+"x": 11.33,
+"z": -18.6,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 22.93,
+"foot": "L",
+"on": "the open road",
+"x": 11.84,
+"z": -9.8,
+"share": 1,
+"v": 1.14
+},
+{
+"film": "endA",
+"at": 23.33,
+"foot": "R",
+"on": "the open road",
+"x": 11.65,
+"z": -9.06,
+"share": 1,
+"v": 1.45
+},
+{
+"film": "endA",
+"at": 23.78,
+"foot": "L",
+"on": "the open road",
+"x": 11.75,
+"z": -8.34,
+"share": 1,
+"v": 1.48
+},
+{
+"film": "endA",
+"at": 24.23,
+"foot": "R",
+"on": "the open road",
+"x": 11.56,
+"z": -7.63,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 24.68,
+"foot": "L",
+"on": "the open road",
+"x": 11.63,
+"z": -6.92,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 25.17,
+"foot": "R",
+"on": "the open road",
+"x": 11.48,
+"z": -6.22,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 25.65,
+"foot": "L",
+"on": "the open road",
+"x": 11.52,
+"z": -5.49,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 26.13,
+"foot": "R",
+"on": "the open road",
+"x": 11.36,
+"z": -4.78,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 26.62,
+"foot": "L",
+"on": "the open road",
+"x": 11.39,
+"z": -4.08,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 27.1,
+"foot": "R",
+"on": "the open road",
+"x": 11.25,
+"z": -3.36,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 27.58,
+"foot": "L",
+"on": "the open road",
+"x": 11.25,
+"z": -2.64,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 28.07,
+"foot": "R",
+"on": "the open road",
+"x": 11.08,
+"z": -1.94,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 28.55,
+"foot": "L",
+"on": "the open road",
+"x": 11.08,
+"z": -1.22,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 29.03,
+"foot": "R",
+"on": "the open road",
+"x": 10.93,
+"z": -0.54,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 29.53,
+"foot": "L",
+"on": "the open road",
+"x": 10.9,
+"z": 0.19,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 30.02,
+"foot": "R",
+"on": "the open road",
+"x": 10.72,
+"z": 0.9,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 30.5,
+"foot": "L",
+"on": "the open road",
+"x": 10.69,
+"z": 1.6,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 30.98,
+"foot": "R",
+"on": "the open road",
+"x": 10.52,
+"z": 2.3,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 31.47,
+"foot": "L",
+"on": "the open road",
+"x": 10.46,
+"z": 3.02,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 31.95,
+"foot": "R",
+"on": "the open road",
+"x": 10.27,
+"z": 3.72,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 32.43,
+"foot": "L",
+"on": "the open road",
+"x": 10.22,
+"z": 4.43,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 32.93,
+"foot": "R",
+"on": "the open road",
+"x": 10.04,
+"z": 5.11,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 33.42,
+"foot": "L",
+"on": "the open road",
+"x": 9.97,
+"z": 5.84,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 33.9,
+"foot": "R",
+"on": "the open road",
+"x": 9.77,
+"z": 6.53,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 34.38,
+"foot": "L",
+"on": "the open road",
+"x": 9.71,
+"z": 7.23,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 34.88,
+"foot": "R",
+"on": "the open road",
+"x": 9.52,
+"z": 7.93,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 35.37,
+"foot": "L",
+"on": "the open road",
+"x": 9.53,
+"z": 8.65,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endA",
+"at": 35.85,
+"foot": "R",
+"on": "the open road",
+"x": 9.35,
+"z": 9.36,
+"share": 1,
+"v": 1.44
+},
+{
+"film": "endA",
+"at": 36.47,
+"foot": "L",
+"on": "the open road",
+"x": 9.41,
+"z": 9.72,
+"share": 0.7,
+"v": 0.4
+},
+{
+"film": "endA",
+"at": 82.08,
+"foot": "R",
+"on": "home, tiles",
+"x": 297.02,
+"z": 0.4,
+"share": 0.5,
+"v": 0.08
+},
+{
+"film": "endA",
+"at": 82.57,
+"foot": "L",
+"on": "home, tiles",
+"x": 296.98,
+"z": 0.67,
+"share": 0.5,
+"v": 0.07
+},
+{
+"film": "endA",
+"at": 115,
+"foot": "L",
+"on": "home, tiles",
+"x": 300,
+"z": 1.06,
+"share": 1,
+"v": 1.13
+},
+{
+"film": "endA",
+"at": 115.48,
+"foot": "R",
+"on": "home, tiles",
+"x": 299.69,
+"z": 0.38,
+"share": 1,
+"v": 1.42
+},
+{
+"film": "endA",
+"at": 115.98,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.22,
+"z": -0.17,
+"share": 1,
+"v": 1.42
+},
+{
+"film": "endA",
+"at": 116.47,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.96,
+"z": -0.85,
+"share": 0.99,
+"v": 1.31
+},
+{
+"film": "endA",
+"at": 116.88,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.07,
+"z": -0.39,
+"share": 0.68,
+"v": 0.21
+},
+{
+"film": "endA",
+"at": 117.35,
+"foot": "L",
+"on": "home, tiles",
+"x": 298.91,
+"z": -0.58,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endA",
+"at": 117.97,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.94,
+"z": -0.73,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 118.37,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.08,
+"z": -0.45,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 118.77,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.89,
+"z": -0.53,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 119.22,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.17,
+"z": -0.5,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 1.95,
+"foot": "L",
+"on": "the open road",
+"x": 11.84,
+"z": -11.21,
+"share": 1,
+"v": 1.47
+},
+{
+"film": "endB",
+"at": 2.28,
+"foot": "R",
+"on": "the open road",
+"x": 12.01,
+"z": -11.92,
+"share": 1,
+"v": 1.94
+},
+{
+"film": "endB",
+"at": 2.62,
+"foot": "L",
+"on": "the open road",
+"x": 12,
+"z": -12.61,
+"share": 1,
+"v": 1.97
+},
+{
+"film": "endB",
+"at": 2.95,
+"foot": "R",
+"on": "the open road",
+"x": 12.22,
+"z": -13.28,
+"share": 1,
+"v": 1.93
+},
+{
+"film": "endB",
+"at": 3.3,
+"foot": "L",
+"on": "the open road",
+"x": 12.2,
+"z": -13.96,
+"share": 1,
+"v": 1.93
+},
+{
+"film": "endB",
+"at": 3.65,
+"foot": "R",
+"on": "the open road",
+"x": 12.36,
+"z": -14.62,
+"share": 1,
+"v": 1.98
+},
+{
+"film": "endB",
+"at": 4,
+"foot": "L",
+"on": "the open road",
+"x": 12.32,
+"z": -15.33,
+"share": 1,
+"v": 1.97
+},
+{
+"film": "endB",
+"at": 4.35,
+"foot": "R",
+"on": "the open road",
+"x": 12.49,
+"z": -16.02,
+"share": 1,
+"v": 1.92
+},
+{
+"film": "endB",
+"at": 4.7,
+"foot": "L",
+"on": "the open road",
+"x": 12.41,
+"z": -16.69,
+"share": 1,
+"v": 1.94
+},
+{
+"film": "endB",
+"at": 5.05,
+"foot": "R",
+"on": "the open road",
+"x": 12.5,
+"z": -17.38,
+"share": 1,
+"v": 1.99
+},
+{
+"film": "endB",
+"at": 5.4,
+"foot": "L",
+"on": "the open road",
+"x": 12.38,
+"z": -18.07,
+"share": 1,
+"v": 1.96
+},
+{
+"film": "endB",
+"at": 5.75,
+"foot": "R",
+"on": "the open road",
+"x": 12.45,
+"z": -18.76,
+"share": 1,
+"v": 1.93
+},
+{
+"film": "endB",
+"at": 6.12,
+"foot": "L",
+"on": "the open road",
+"x": 12.21,
+"z": -19.42,
+"share": 1,
+"v": 1.95
+},
+{
+"film": "endB",
+"at": 6.45,
+"foot": "R",
+"on": "the open road",
+"x": 12.05,
+"z": -20.06,
+"share": 1,
+"v": 1.97
+},
+{
+"film": "endB",
+"at": 6.82,
+"foot": "L",
+"on": "the open road",
+"x": 11.46,
+"z": -20.49,
+"share": 1,
+"v": 1.89
+},
+{
+"film": "endB",
+"at": 7.25,
+"foot": "R",
+"on": "the open road",
+"x": 10.77,
+"z": -20.51,
+"share": 1,
+"v": 1.36
+},
+{
+"film": "endB",
+"at": 7.93,
+"foot": "L",
+"on": "the open road",
+"x": 10.33,
+"z": -20.22,
+"share": 0.74,
+"v": 0.46
+},
+{
+"film": "endB",
+"at": 8.55,
+"foot": "L",
+"on": "the open road",
+"x": 10.67,
+"z": -20.29,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endB",
+"at": 8.95,
+"foot": "R",
+"on": "the open road",
+"x": 10.47,
+"z": -20.34,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 9.35,
+"foot": "L",
+"on": "the open road",
+"x": 10.77,
+"z": -20.38,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 9.8,
+"foot": "R",
+"on": "the open road",
+"x": 10.53,
+"z": -20.28,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 18.43,
+"foot": "R",
+"on": "the open road",
+"x": 10.45,
+"z": -20.41,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 18.85,
+"foot": "L",
+"on": "the open road",
+"x": 10.62,
+"z": -20.28,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 19.3,
+"foot": "R",
+"on": "the open road",
+"x": 10.47,
+"z": -20.52,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 25.8,
+"foot": "R",
+"on": "the open road",
+"x": 10.46,
+"z": -20.38,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 26.23,
+"foot": "L",
+"on": "the open road",
+"x": 10.75,
+"z": -20.34,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 35.55,
+"foot": "L",
+"on": "the open road",
+"x": 11.72,
+"z": -8.42,
+"share": 1,
+"v": 1.32
+},
+{
+"film": "endB",
+"at": 35.95,
+"foot": "R",
+"on": "the open road",
+"x": 11.57,
+"z": -7.68,
+"share": 1,
+"v": 1.7
+},
+{
+"film": "endB",
+"at": 36.37,
+"foot": "L",
+"on": "the open road",
+"x": 11.63,
+"z": -6.96,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endB",
+"at": 36.77,
+"foot": "R",
+"on": "the open road",
+"x": 11.47,
+"z": -6.25,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endB",
+"at": 37.18,
+"foot": "L",
+"on": "the open road",
+"x": 11.52,
+"z": -5.53,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endB",
+"at": 37.6,
+"foot": "R",
+"on": "the open road",
+"x": 11.38,
+"z": -4.84,
+"share": 1,
+"v": 1.71
+},
+{
+"film": "endB",
+"at": 38.02,
+"foot": "L",
+"on": "the open road",
+"x": 11.39,
+"z": -4.12,
+"share": 1,
+"v": 1.53
+},
+{
+"film": "endB",
+"at": 38.55,
+"foot": "R",
+"on": "the open road",
+"x": 11.27,
+"z": -4.04,
+"share": 0.68,
+"v": 0.39
+},
+{
+"film": "endB",
+"at": 66.47,
+"foot": "R",
+"on": "home, tiles",
+"x": 296.34,
+"z": -0.51,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endB",
+"at": 69.15,
+"foot": "R",
+"on": "home, tiles",
+"x": 296.94,
+"z": 0.38,
+"share": 0.5,
+"v": 0.18
+},
+{
+"film": "endB",
+"at": 69.73,
+"foot": "L",
+"on": "home, tiles",
+"x": 296.85,
+"z": 0.63,
+"share": 0.5,
+"v": 0.11
+},
+{
+"film": "endC",
+"at": 0.57,
+"foot": "L",
+"on": "the open road",
+"x": 11.73,
+"z": -11.21,
+"share": 1,
+"v": 1.31
+},
+{
+"film": "endC",
+"at": 0.95,
+"foot": "R",
+"on": "the open road",
+"x": 11.82,
+"z": -11.93,
+"share": 1,
+"v": 1.7
+},
+{
+"film": "endC",
+"at": 1.33,
+"foot": "L",
+"on": "the open road",
+"x": 11.7,
+"z": -12.61,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 1.73,
+"foot": "R",
+"on": "the open road",
+"x": 11.86,
+"z": -13.31,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 2.12,
+"foot": "L",
+"on": "the open road",
+"x": 11.77,
+"z": -13.99,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 2.52,
+"foot": "R",
+"on": "the open road",
+"x": 11.86,
+"z": -14.66,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 2.92,
+"foot": "L",
+"on": "the open road",
+"x": 11.75,
+"z": -15.36,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 3.32,
+"foot": "R",
+"on": "the open road",
+"x": 11.9,
+"z": -16.05,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 3.72,
+"foot": "L",
+"on": "the open road",
+"x": 11.81,
+"z": -16.73,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 4.12,
+"foot": "R",
+"on": "the open road",
+"x": 11.89,
+"z": -17.43,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 4.52,
+"foot": "L",
+"on": "the open road",
+"x": 11.79,
+"z": -18.12,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 4.92,
+"foot": "R",
+"on": "the open road",
+"x": 11.95,
+"z": -18.81,
+"share": 1,
+"v": 1.69
+},
+{
+"film": "endC",
+"at": 5.5,
+"foot": "L",
+"on": "the open road",
+"x": 11.84,
+"z": -19.42,
+"share": 0.72,
+"v": 0.53
+},
+{
+"film": "endC",
+"at": 6,
+"foot": "L",
+"on": "the open road",
+"x": 11.79,
+"z": -19.01,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endC",
+"at": 6.48,
+"foot": "R",
+"on": "the open road",
+"x": 12.04,
+"z": -19.12,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 8.1,
+"foot": "R",
+"on": "the open road",
+"x": 11.96,
+"z": -19.15,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 9.85,
+"foot": "L",
+"on": "the open road",
+"x": 11.81,
+"z": -18.88,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 10.23,
+"foot": "R",
+"on": "the open road",
+"x": 11.78,
+"z": -19.08,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 10.62,
+"foot": "L",
+"on": "the open road",
+"x": 11.98,
+"z": -18.83,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 11.03,
+"foot": "R",
+"on": "the open road",
+"x": 11.76,
+"z": -18.92,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 11.9,
+"foot": "L",
+"on": "the open road",
+"x": 12.03,
+"z": -19.03,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 12.37,
+"foot": "R",
+"on": "the open road",
+"x": 11.77,
+"z": -19.1,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 17.07,
+"foot": "R",
+"on": "the open road",
+"x": 11.78,
+"z": -19.25,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 17.47,
+"foot": "L",
+"on": "the open road",
+"x": 11.84,
+"z": -19.05,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 17.92,
+"foot": "R",
+"on": "the open road",
+"x": 11.88,
+"z": -19.34,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 29.82,
+"foot": "R",
+"on": "the open road",
+"x": 11.77,
+"z": -19.23,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 30.23,
+"foot": "L",
+"on": "the open road",
+"x": 11.99,
+"z": -19.02,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 30.7,
+"foot": "R",
+"on": "the open road",
+"x": 11.76,
+"z": -19.13,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 43.68,
+"foot": "L",
+"on": "the open road",
+"x": 11.73,
+"z": -8.43,
+"share": 1,
+"v": 1.31
+},
+{
+"film": "endC",
+"at": 44.08,
+"foot": "R",
+"on": "the open road",
+"x": 11.55,
+"z": -7.68,
+"share": 1,
+"v": 1.72
+},
+{
+"film": "endC",
+"at": 44.48,
+"foot": "L",
+"on": "the open road",
+"x": 11.65,
+"z": -6.96,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 44.88,
+"foot": "R",
+"on": "the open road",
+"x": 11.46,
+"z": -6.25,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 45.3,
+"foot": "L",
+"on": "the open road",
+"x": 11.53,
+"z": -5.53,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 45.7,
+"foot": "R",
+"on": "the open road",
+"x": 11.37,
+"z": -4.84,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 46.18,
+"foot": "L",
+"on": "the open road",
+"x": 11.41,
+"z": -4.13,
+"share": 0.89,
+"v": 1.09
+},
+{
+"film": "endC",
+"at": 79.4,
+"foot": "R",
+"on": "home, tiles",
+"x": 296.92,
+"z": 0.37,
+"share": 0.5,
+"v": 0.17
+},
+{
+"film": "endC",
+"at": 79.88,
+"foot": "L",
+"on": "home, tiles",
+"x": 296.87,
+"z": 0.63,
+"share": 0.5,
+"v": 0.12
+},
+{
+"film": "endC",
+"at": 107.03,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.89,
+"z": -0.79,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 107.43,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.09,
+"z": -0.54,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 107.85,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.87,
+"z": -0.6,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 108.97,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.89,
+"z": -0.79,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 109.37,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.09,
+"z": -0.55,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 109.77,
+"foot": "R",
+"on": "home, tiles",
+"x": 298.88,
+"z": -0.59,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endC",
+"at": 110.22,
+"foot": "L",
+"on": "home, tiles",
+"x": 299.17,
+"z": -0.61,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 20.95,
+"foot": "R",
+"on": "the open road",
+"x": 11.77,
+"z": -10.66,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 21.83,
+"foot": "R",
+"on": "the open road",
+"x": 11.72,
+"z": -10.39,
+"share": 0.5,
+"v": 1.23
+},
+{
+"film": "endD",
+"at": 22.35,
+"foot": "R",
+"on": "the open road",
+"x": 11.66,
+"z": -9.06,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 22.8,
+"foot": "L",
+"on": "the open road",
+"x": 11.74,
+"z": -8.35,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 23.23,
+"foot": "R",
+"on": "the open road",
+"x": 11.62,
+"z": -7.66,
+"share": 1,
+"v": 1.56
+},
+{
+"film": "endD",
+"at": 23.67,
+"foot": "L",
+"on": "the open road",
+"x": 11.67,
+"z": -6.98,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 24.13,
+"foot": "R",
+"on": "the open road",
+"x": 11.52,
+"z": -6.31,
+"share": 1,
+"v": 1.56
+},
+{
+"film": "endD",
+"at": 24.57,
+"foot": "L",
+"on": "the open road",
+"x": 11.62,
+"z": -5.61,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 25,
+"foot": "R",
+"on": "the open road",
+"x": 11.42,
+"z": -4.92,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 25.45,
+"foot": "L",
+"on": "the open road",
+"x": 11.43,
+"z": -4.25,
+"share": 1,
+"v": 1.56
+},
+{
+"film": "endD",
+"at": 25.9,
+"foot": "R",
+"on": "the open road",
+"x": 11.32,
+"z": -3.56,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 26.33,
+"foot": "L",
+"on": "the open road",
+"x": 11.37,
+"z": -2.87,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 26.78,
+"foot": "R",
+"on": "the open road",
+"x": 11.11,
+"z": -2.19,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 27.22,
+"foot": "L",
+"on": "the open road",
+"x": 11.18,
+"z": -1.51,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 27.67,
+"foot": "R",
+"on": "the open road",
+"x": 11.03,
+"z": -0.84,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 28.12,
+"foot": "L",
+"on": "the open road",
+"x": 10.99,
+"z": -0.14,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 28.55,
+"foot": "R",
+"on": "the open road",
+"x": 10.79,
+"z": 0.53,
+"share": 1,
+"v": 1.55
+},
+{
+"film": "endD",
+"at": 28.98,
+"foot": "L",
+"on": "the open road",
+"x": 10.86,
+"z": 1.21,
+"share": 1,
+"v": 1.56
+},
+{
+"film": "endD",
+"at": 29.45,
+"foot": "R",
+"on": "the open road",
+"x": 10.63,
+"z": 1.89,
+"share": 1,
+"v": 1.44
+},
+{
+"film": "endD",
+"at": 30.02,
+"foot": "L",
+"on": "the open road",
+"x": 10.74,
+"z": 2.09,
+"share": 0.68,
+"v": 0.36
+},
+{
+"film": "endD",
+"at": 30.63,
+"foot": "R",
+"on": "the open road",
+"x": 10.49,
+"z": 1.99,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 31.28,
+"foot": "L",
+"on": "the open road",
+"x": 10.76,
+"z": 2,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 62.15,
+"foot": "R",
+"on": "home, tiles",
+"x": 296.91,
+"z": 0.37,
+"share": 0.5,
+"v": 0.09
+}
+],
+"e5c3": [
+{
+"film": "open",
+"at": 11.65,
+"foot": "L",
+"on": "the pavement",
+"x": 2.77,
+"z": 65.32,
+"share": 0.5,
+"v": 0.09
+},
+{
+"film": "open",
+"at": 12.12,
+"foot": "R",
+"on": "the pavement",
+"x": 3.03,
+"z": 65.35,
+"share": 0.5,
+"v": 0.09
+},
+{
+"film": "open",
+"at": 15.15,
+"foot": "L",
+"on": "the pavement",
+"x": 2.68,
+"z": 65.1,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "open",
+"at": 15.62,
+"foot": "R",
+"on": "the pavement",
+"x": 2.95,
+"z": 65.13,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "open",
+"at": 17.4,
+"foot": "L",
+"on": "the pavement",
+"x": -2.51,
+"z": 62.3,
+"share": 0.82,
+"v": 0.44
+},
+{
+"film": "open",
+"at": 18.45,
+"foot": "R",
+"on": "the hall, tiles",
+"x": -2.36,
+"z": 61.8,
+"share": 0.77,
+"v": 0.39
+},
+{
+"film": "open",
+"at": 19.1,
+"foot": "L",
+"on": "the hall, tiles",
+"x": -2.6,
+"z": 61.9,
+"share": 0.5,
+"v": 0.2
+},
+{
+"film": "open",
+"at": 33.38,
+"foot": "L",
+"on": "the corridor",
+"x": 4.8,
+"z": -4.14,
+"share": 0.5,
+"v": 0.29
+},
+{
+"film": "open",
+"at": 33.87,
+"foot": "R",
+"on": "the corridor",
+"x": 4.92,
+"z": -3.9,
+"share": 0.5,
+"v": 0.24
+},
+{
+"film": "open",
+"at": 34.92,
+"foot": "L",
+"on": "the corridor",
+"x": 4.27,
+"z": -3.83,
+"share": 0.79,
+"v": 0.04
+},
+{
+"film": "door",
+"at": 12.28,
+"foot": "L",
+"on": "the corridor",
+"x": -0.17,
+"z": -71.29,
+"share": 0.5,
+"v": 0.04
+},
+{
+"film": "door",
+"at": 12.75,
+"foot": "R",
+"on": "the corridor",
+"x": 0.08,
+"z": -71.17,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "door",
+"at": 17.35,
+"foot": "L",
+"on": "the corridor",
+"x": -0.17,
+"z": -71.62,
+"share": 0.5,
+"v": 0.12
+},
+{
+"film": "door",
+"at": 17.83,
+"foot": "R",
+"on": "the corridor",
+"x": 0.08,
+"z": -71.52,
+"share": 0.5,
+"v": 0.02
+},
+{
+"film": "lift",
+"at": 6.9,
+"foot": "L",
+"on": "the corridor",
+"x": -0.38,
+"z": -55.42,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "lift",
+"at": 7.38,
+"foot": "R",
+"on": "the corridor",
+"x": -0.1,
+"z": -55.44,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "lift",
+"at": 8.17,
+"foot": "L",
+"on": "the corridor",
+"x": -0.33,
+"z": -55.48,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "lift",
+"at": 16.67,
+"foot": "L",
+"on": "the corridor",
+"x": -0.42,
+"z": -55.51,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endA",
+"at": 18.55,
+"foot": "R",
+"on": "the hall, tiles",
+"x": -3.04,
+"z": 56.38,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 18.95,
+"foot": "L",
+"on": "the hall, tiles",
+"x": -3.19,
+"z": 56.53,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 19.4,
+"foot": "R",
+"on": "the hall, tiles",
+"x": -2.92,
+"z": 56.43,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endA",
+"at": 36.9,
+"foot": "R",
+"on": "the corridor",
+"x": 5.3,
+"z": -3.95,
+"share": 0.5,
+"v": 0.04
+},
+{
+"film": "endA",
+"at": 37.38,
+"foot": "L",
+"on": "the corridor",
+"x": 5.18,
+"z": -4.19,
+"share": 0.5,
+"v": 0.04
+},
+{
+"film": "endB",
+"at": 52.62,
+"foot": "R",
+"on": "the pavement",
+"x": 2.1,
+"z": 64.62,
+"share": 0.5,
+"v": 0.02
+},
+{
+"film": "endB",
+"at": 53.05,
+"foot": "L",
+"on": "the pavement",
+"x": 2.05,
+"z": 64.91,
+"share": 0.5,
+"v": 0.02
+},
+{
+"film": "endB",
+"at": 53.68,
+"foot": "R",
+"on": "the pavement",
+"x": 2,
+"z": 64.66,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "endB",
+"at": 58.82,
+"foot": "R",
+"on": "the pavement",
+"x": 1.76,
+"z": 64.69,
+"share": 0.5,
+"v": 0.04
+},
+{
+"film": "endB",
+"at": 59.3,
+"foot": "L",
+"on": "the pavement",
+"x": 1.84,
+"z": 64.95,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "endC",
+"at": 6.62,
+"foot": "L",
+"on": "the corridor",
+"x": -0.08,
+"z": -56.23,
+"share": 0.91,
+"v": 0.66
+},
+{
+"film": "endC",
+"at": 7.27,
+"foot": "R",
+"on": "the corridor",
+"x": 0.1,
+"z": -56.97,
+"share": 1,
+"v": 1.27
+},
+{
+"film": "endC",
+"at": 7.75,
+"foot": "L",
+"on": "the corridor",
+"x": 0.03,
+"z": -57.69,
+"share": 1,
+"v": 1.51
+},
+{
+"film": "endC",
+"at": 8.2,
+"foot": "R",
+"on": "the corridor",
+"x": 0.17,
+"z": -58.41,
+"share": 1,
+"v": 1.6
+},
+{
+"film": "endC",
+"at": 8.62,
+"foot": "L",
+"on": "the corridor",
+"x": 0.06,
+"z": -59.12,
+"share": 1,
+"v": 1.71
+},
+{
+"film": "endC",
+"at": 9.03,
+"foot": "R",
+"on": "the corridor",
+"x": 0.17,
+"z": -59.83,
+"share": 1,
+"v": 1.78
+},
+{
+"film": "endC",
+"at": 9.43,
+"foot": "L",
+"on": "the corridor",
+"x": 0.07,
+"z": -60.55,
+"share": 1,
+"v": 1.8
+},
+{
+"film": "endC",
+"at": 9.82,
+"foot": "R",
+"on": "the corridor",
+"x": 0.18,
+"z": -61.27,
+"share": 1,
+"v": 1.78
+},
+{
+"film": "endC",
+"at": 10.23,
+"foot": "L",
+"on": "the corridor",
+"x": 0.07,
+"z": -61.97,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 10.65,
+"foot": "R",
+"on": "the corridor",
+"x": 0.16,
+"z": -62.69,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 11.05,
+"foot": "L",
+"on": "the corridor",
+"x": 0.05,
+"z": -63.41,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 11.47,
+"foot": "R",
+"on": "the corridor",
+"x": 0.17,
+"z": -64.13,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 11.87,
+"foot": "L",
+"on": "the corridor",
+"x": 0.05,
+"z": -64.84,
+"share": 1,
+"v": 1.74
+},
+{
+"film": "endC",
+"at": 12.28,
+"foot": "R",
+"on": "the corridor",
+"x": 0.15,
+"z": -65.54,
+"share": 1,
+"v": 1.75
+},
+{
+"film": "endC",
+"at": 12.68,
+"foot": "L",
+"on": "the corridor",
+"x": 0.04,
+"z": -66.26,
+"share": 1,
+"v": 1.79
+},
+{
+"film": "endC",
+"at": 13.08,
+"foot": "R",
+"on": "the corridor",
+"x": 0.14,
+"z": -66.99,
+"share": 1,
+"v": 1.8
+},
+{
+"film": "endC",
+"at": 13.48,
+"foot": "L",
+"on": "the corridor",
+"x": 0.02,
+"z": -67.68,
+"share": 1,
+"v": 1.77
+},
+{
+"film": "endC",
+"at": 13.9,
+"foot": "R",
+"on": "the corridor",
+"x": 0.11,
+"z": -68.41,
+"share": 1,
+"v": 1.7
+},
+{
+"film": "endC",
+"at": 14.33,
+"foot": "L",
+"on": "the corridor",
+"x": 0,
+"z": -69.12,
+"share": 1,
+"v": 1.63
+},
+{
+"film": "endC",
+"at": 14.75,
+"foot": "R",
+"on": "the corridor",
+"x": 0.13,
+"z": -69.84,
+"share": 1,
+"v": 1.68
+},
+{
+"film": "endC",
+"at": 15.28,
+"foot": "L",
+"on": "the corridor",
+"x": 0.01,
+"z": -70.53,
+"share": 0.81,
+"v": 0.85
+},
+{
+"film": "endC",
+"at": 15.98,
+"foot": "R",
+"on": "the corridor",
+"x": 0.25,
+"z": -70.23,
+"share": 0.5,
+"v": 0.1
+},
+{
+"film": "endC",
+"at": 16.47,
+"foot": "L",
+"on": "the corridor",
+"x": -0.02,
+"z": -70.2,
+"share": 0.5,
+"v": 0.25
+},
+{
+"film": "endC",
+"at": 16.82,
+"foot": "L",
+"on": "the corridor",
+"x": 0.08,
+"z": -70.87,
+"share": 1,
+"v": 1.34
+},
+{
+"film": "endC",
+"at": 17.18,
+"foot": "R",
+"on": "the corridor",
+"x": 0.26,
+"z": -71.61,
+"share": 1,
+"v": 1.92
+},
+{
+"film": "endC",
+"at": 17.55,
+"foot": "L",
+"on": "the corridor",
+"x": 0.25,
+"z": -72.33,
+"share": 1,
+"v": 1.73
+},
+{
+"film": "endC",
+"at": 17.93,
+"foot": "R",
+"on": "the corridor",
+"x": 0.5,
+"z": -73.02,
+"share": 1,
+"v": 1.91
+},
+{
+"film": "endC",
+"at": 18.35,
+"foot": "L",
+"on": "the corridor",
+"x": 0.6,
+"z": -73.73,
+"share": 0.96,
+"v": 1.37
+},
+{
+"film": "endC",
+"at": 19.48,
+"foot": "R",
+"on": "the corridor",
+"x": 1.43,
+"z": -73.33,
+"share": 0.79,
+"v": 0.52
+},
+{
+"film": "endC",
+"at": 19.93,
+"foot": "L",
+"on": "the corridor",
+"x": 1.23,
+"z": -73.61,
+"share": 0.68,
+"v": 0.34
+},
+{
+"film": "endC",
+"at": 20.48,
+"foot": "R",
+"on": "the corridor",
+"x": 1.28,
+"z": -73.31,
+"share": 0.5,
+"v": 0.21
+},
+{
+"film": "endC",
+"at": 21.85,
+"foot": "R",
+"on": "the corridor",
+"x": 1.59,
+"z": -73.28,
+"share": 0.5,
+"v": 0.1
+},
+{
+"film": "endC",
+"at": 22.33,
+"foot": "L",
+"on": "the corridor",
+"x": 1.63,
+"z": -73.55,
+"share": 0.5,
+"v": 0.08
+},
+{
+"film": "endC",
+"at": 30.55,
+"foot": "L",
+"on": "the corridor",
+"x": 1.37,
+"z": -73.58,
+"share": 0.5,
+"v": 0.06
+},
+{
+"film": "endC",
+"at": 31.08,
+"foot": "R",
+"on": "the corridor",
+"x": 1.32,
+"z": -73.31,
+"share": 0.5,
+"v": 0.02
+},
+{
+"film": "endC",
+"at": 51.13,
+"foot": "R",
+"on": "the hall, tiles",
+"x": 0.36,
+"z": 53.9,
+"share": 0.5,
+"v": 0.07
+},
+{
+"film": "endC",
+"at": 51.62,
+"foot": "L",
+"on": "the hall, tiles",
+"x": 0.1,
+"z": 53.97,
+"share": 0.5,
+"v": 0.08
+},
+{
+"film": "endC",
+"at": 54.63,
+"foot": "R",
+"on": "the hall, tiles",
+"x": 0.34,
+"z": 53.62,
+"share": 0.5,
+"v": 0.08
+},
+{
+"film": "endC",
+"at": 55.12,
+"foot": "L",
+"on": "the hall, tiles",
+"x": 0.08,
+"z": 53.69,
+"share": 0.5,
+"v": 0.08
+},
+{
+"film": "endC",
+"at": 58.05,
+"foot": "R",
+"on": "the hall, tiles",
+"x": 0.31,
+"z": 53.34,
+"share": 0.5,
+"v": 0.07
+},
+{
+"film": "endC",
+"at": 58.53,
+"foot": "L",
+"on": "the hall, tiles",
+"x": 0.05,
+"z": 53.41,
+"share": 0.5,
+"v": 0.07
+},
+{
+"film": "endC",
+"at": 62.27,
+"foot": "R",
+"on": "the hall, tiles",
+"x": 0.29,
+"z": 53.11,
+"share": 0.5,
+"v": 0.04
+},
+{
+"film": "endC",
+"at": 62.75,
+"foot": "L",
+"on": "the hall, tiles",
+"x": 0.03,
+"z": 53.18,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "endD",
+"at": 7,
+"foot": "L",
+"on": "the corridor",
+"x": -0.09,
+"z": -56.23,
+"share": 0.93,
+"v": 0.7
+},
+{
+"film": "endD",
+"at": 7.6,
+"foot": "R",
+"on": "the corridor",
+"x": 0.08,
+"z": -56.98,
+"share": 1,
+"v": 1.45
+},
+{
+"film": "endD",
+"at": 8.02,
+"foot": "L",
+"on": "the corridor",
+"x": 0,
+"z": -57.7,
+"share": 1,
+"v": 1.69
+},
+{
+"film": "endD",
+"at": 8.43,
+"foot": "R",
+"on": "the corridor",
+"x": 0.14,
+"z": -58.41,
+"share": 1,
+"v": 1.73
+},
+{
+"film": "endD",
+"at": 8.82,
+"foot": "L",
+"on": "the corridor",
+"x": 0.04,
+"z": -59.12,
+"share": 1,
+"v": 1.8
+},
+{
+"film": "endD",
+"at": 9.22,
+"foot": "R",
+"on": "the corridor",
+"x": 0.15,
+"z": -59.83,
+"share": 1,
+"v": 1.86
+},
+{
+"film": "endD",
+"at": 9.58,
+"foot": "L",
+"on": "the corridor",
+"x": 0.05,
+"z": -60.55,
+"share": 1,
+"v": 1.89
+},
+{
+"film": "endD",
+"at": 9.97,
+"foot": "R",
+"on": "the corridor",
+"x": 0.16,
+"z": -61.27,
+"share": 1,
+"v": 1.9
+},
+{
+"film": "endD",
+"at": 10.33,
+"foot": "L",
+"on": "the corridor",
+"x": 0.06,
+"z": -61.97,
+"share": 1,
+"v": 1.88
+},
+{
+"film": "endD",
+"at": 10.73,
+"foot": "R",
+"on": "the corridor",
+"x": 0.15,
+"z": -62.7,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 11.12,
+"foot": "L",
+"on": "the corridor",
+"x": 0.05,
+"z": -63.41,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 11.5,
+"foot": "R",
+"on": "the corridor",
+"x": 0.16,
+"z": -64.13,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 11.88,
+"foot": "L",
+"on": "the corridor",
+"x": 0.05,
+"z": -64.84,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 12.27,
+"foot": "R",
+"on": "the corridor",
+"x": 0.14,
+"z": -65.55,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 12.65,
+"foot": "L",
+"on": "the corridor",
+"x": 0.04,
+"z": -66.26,
+"share": 1,
+"v": 1.85
+},
+{
+"film": "endD",
+"at": 13.03,
+"foot": "R",
+"on": "the corridor",
+"x": 0.13,
+"z": -66.99,
+"share": 1,
+"v": 1.87
+},
+{
+"film": "endD",
+"at": 13.42,
+"foot": "L",
+"on": "the corridor",
+"x": 0,
+"z": -67.68,
+"share": 1,
+"v": 1.88
+},
+{
+"film": "endD",
+"at": 13.8,
+"foot": "R",
+"on": "the corridor",
+"x": 0.07,
+"z": -68.41,
+"share": 1,
+"v": 1.88
+},
+{
+"film": "endD",
+"at": 14.18,
+"foot": "L",
+"on": "the corridor",
+"x": -0.05,
+"z": -69.13,
+"share": 1,
+"v": 1.86
+},
+{
+"film": "endD",
+"at": 14.57,
+"foot": "R",
+"on": "the corridor",
+"x": 0.07,
+"z": -69.85,
+"share": 1,
+"v": 1.83
+},
+{
+"film": "endD",
+"at": 14.97,
+"foot": "L",
+"on": "the corridor",
+"x": -0.02,
+"z": -70.56,
+"share": 1,
+"v": 1.78
+},
+{
+"film": "endD",
+"at": 15.38,
+"foot": "R",
+"on": "the corridor",
+"x": 0.17,
+"z": -71.25,
+"share": 1,
+"v": 1.63
+},
+{
+"film": "endD",
+"at": 15.85,
+"foot": "L",
+"on": "the corridor",
+"x": 0.22,
+"z": -71.98,
+"share": 1,
+"v": 1.54
+},
+{
+"film": "endD",
+"at": 16.3,
+"foot": "R",
+"on": "the corridor",
+"x": 0.46,
+"z": -72.67,
+"share": 1,
+"v": 1.64
+},
+{
+"film": "endD",
+"at": 16.72,
+"foot": "L",
+"on": "the corridor",
+"x": 0.48,
+"z": -73.38,
+"share": 1,
+"v": 1.68
+},
+{
+"film": "endD",
+"at": 17.37,
+"foot": "R",
+"on": "the corridor",
+"x": 1.11,
+"z": -73.71,
+"share": 0.77,
+"v": 0.54
+},
+{
+"film": "endD",
+"at": 18.78,
+"foot": "L",
+"on": "the corridor",
+"x": 1.9,
+"z": -73.23,
+"share": 0.87,
+"v": 0.68
+},
+{
+"film": "endD",
+"at": 19.7,
+"foot": "R",
+"on": "the corridor",
+"x": 2.43,
+"z": -72.67,
+"share": 0.87,
+"v": 0.72
+},
+{
+"film": "endD",
+"at": 20.43,
+"foot": "L",
+"on": "the corridor",
+"x": 2.48,
+"z": -72.67,
+"share": 0.68,
+"v": 0.34
+},
+{
+"film": "endD",
+"at": 26.93,
+"foot": "R",
+"on": "the corridor",
+"x": 2.49,
+"z": -72.38,
+"share": 0.5,
+"v": 0.17
+},
+{
+"film": "endD",
+"at": 27.35,
+"foot": "L",
+"on": "the corridor",
+"x": 2.51,
+"z": -72.6,
+"share": 0.5,
+"v": 0.17
+},
+{
+"film": "endD",
+"at": 27.82,
+"foot": "R",
+"on": "the corridor",
+"x": 2.4,
+"z": -72.34,
+"share": 0.5,
+"v": 0.07
+},
+{
+"film": "endD",
+"at": 30.23,
+"foot": "L",
+"on": "the corridor",
+"x": 2.71,
+"z": -72.76,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endD",
+"at": 31.18,
+"foot": "R",
+"on": "the corridor",
+"x": 2.64,
+"z": -72.54,
+"share": 0.5,
+"v": 0.01
+},
+{
+"film": "endD",
+"at": 31.88,
+"foot": "L",
+"on": "the corridor",
+"x": 2.66,
+"z": -72.83,
+"share": 0.5,
+"v": 0.17
+},
+{
+"film": "endD",
+"at": 32.35,
+"foot": "R",
+"on": "the corridor",
+"x": 2.75,
+"z": -72.64,
+"share": 0.5,
+"v": 0.03
+},
+{
+"film": "endD",
+"at": 32.75,
+"foot": "L",
+"on": "the corridor",
+"x": 2.49,
+"z": -72.79,
+"share": 0.5,
+"v": 0.19
+},
+{
+"film": "endD",
+"at": 49.48,
+"foot": "R",
+"on": "the hall, tiles",
+"x": -3.11,
+"z": 56.42,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 49.9,
+"foot": "L",
+"on": "the hall, tiles",
+"x": -3.27,
+"z": 56.68,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 50.37,
+"foot": "R",
+"on": "the hall, tiles",
+"x": -3.21,
+"z": 56.43,
+"share": 0.5,
+"v": 0
+},
+{
+"film": "endD",
+"at": 71.88,
+"foot": "R",
+"on": "the pavement",
+"x": -0.78,
+"z": 70.28,
+"share": 0.5,
+"v": 0.05
+},
+{
+"film": "endD",
+"at": 72.37,
+"foot": "L",
+"on": "the pavement",
+"x": -1.05,
+"z": 70.26,
+"share": 0.5,
+"v": 0.06
+}
+]
+}

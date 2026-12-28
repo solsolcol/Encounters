@@ -1,12 +1,16 @@
-# HEADS2 · STATE (28 Dec 2026, 17:50 UTC)
-PIM: LIVE with the opening (build 278/279).
-DESMOND AND AUNTIE LILY IN e5c3: whole. OUT/two.diff (over tip deaf648d, text only) + OUT/final/p53desmondhf.glb (cbeb529d..., changes e5c4's table of seams too: assemble e5c3 AND e5c4). DIR3 lays it under his door. NOT YET TOLD MAIN: after the checks below.
-  what is in it: a_head/build rows, c_zzface.js (`me` by whose eyes the picture is; `keeps`: "I'm not looking"), notes and rows of his five new lines, newlines.py (ONE COMMAND for lines just recorded), nearpaint.sh + strokes.py + neckline.py (his paint from two hands' breadths), playlook.mjs (played by the clock, photographed), rig.mjs opens packed heads, page.js reads folk's faces ("still, eyes open"), one meant row (the prayer).
-  measured on the card before it went: the wait after Start +0.27 s on a phone (16.06 -> 17.15 s of the page's own work at a quarter speed), card memory +14 MB (1,216 -> 1,230), the page's +41; net against the build before: THE SAME (e5c3, e5c4).
-DIR3 (af79febed01112696) has the door's and the lift's 12 lines: OUT/door/faces-e5c3.json (made in l270 by w/l.sh door lift + newlines.py).
-## NOW
-w/checks-e5c3.txt (motion both, lates, net) on build 280's tip; w/stills.log (before/after stills on GitHub, pairs for a judge -> w/stills/judge).
-## THE CARD IS OFF since 17:29: pictures by farm.py film ... (GitHub), faces by tools/face/facelook.py here (dump in w/dd).
-## NEXT
-message to MAIN with the piece; then the other scenes' lines as they are recorded (notes for all 51 are written: masters/v34.0/faces/notes/e5c3-new.txt); then DARREN (OUT/darren.txt; his part saved in w/own-1650.diff).
-## TREES: t270 = tip + mine (w/relay2.sh <commit>; own part: w/own-1745.diff); l270 scratch with new recordings; tp, o270, tree: can go.
+# HEADS2 · STATE (28 Dec 2026, 18:01 UTC) · ALL HELD at MAIN's word (Chad's R302: the tree's opening, "bad facial animations"). No program of mine runs; nothing of mine is landed but Pim.
+PIM (e5c3): live since build 278.
+## DESMOND AND AUNTIE LILY (e5c3): whole, HELD, not landed
+1. OUT/two.diff over deaf648d (build 280's tip); 2. OUT/final/p53desmondhf.glb (cbeb529d...) -> assets/ (e5c4 draws the same file: its table of seams changes); 3. tools/assemble.py --chapter e5c3, then e5c4; 4. build.
+checked: motion check phone and desktop nothing new, lips' times passed, chaptertest none, facecheck 42 of 42. Net on this tip: NOT THE SAME against the shelf (OUT/small/checks-e5c3.txt), its differences NOT READ THROUGH; on 669cdfde, against the build before my part, it was the same. e5c4's motion check not run again with the new file.
+Wait after Start about +0.27 s on a phone, card memory +14 MB.
+OUT/two-2-lift-look.diff goes on top: in the lift going up he keeps his face on Zavier between his lines. WRITTEN ONLY: not checked, not seen.
+Not seen in the game: his collar's last cut (cbeb529d), "I'm not looking" with shut eyes (drawn here by tools/face/facelook.py only: ag/heads2/pic/shut2.jpg).
+Still wrong to my eye: in the lift his head sinks and he looks up from under his brow; his hair is a shiny shell (as live, R200); a line's feeling stands at one strength through the whole line (in ds53d3 the corners of his mouth are 0.5 to 0.7 down from first word to last).
+No blind judge has seen Desmond or Lily.
+## THE DOOR'S AND THE LIFT'S 12 NEW LINES (for DIR3, af79febed01112696): OUT/door/faces-e5c3.json (60 lines, whole) and its rows; the notes are in two.diff (notes/e5c3-new.txt). After talkland: /home/user/mpenv/bin/python masters/v34.0/faces/newlines.py e5c3
+## DARREN (e5c2): HELD, not landed
+OUT/darren.diff (cut 16:50; it also holds Desmond's and Lily's part as it was then: for them take two.diff) by: git apply --3way --index, taking only assets/faces-e5c2.json, assets/p52*, masters/v30.0/*, *e5c2*, *darren*, src/vision.js, tools/face/locks.py; then his rows in docs/inventory/allow.json, tools/face/pass.json, tools/face/standard.json by hand, p52darrenhf in masters/v32.0/parts/a_roles.js, masters/v30.0/keys.py --write, assemble e5c2 and e5c4. Old versions the repository lacks, if any: OUT/darren-base (git hash-object -w first).
+OUT/final/p52* his files; OUT/darren-notes-new.txt how he says his 19 new lines; OUT/darren.txt what his face is for.
+## ON GITHUB'S FREE MACHINES, left to end by themselves, pictures NOT FETCHED: asks 28175019 and 28175025-HEADS2 (before and after stills for a judge), 28175310-HEADS2 (the lift played for real).
+## My small tools and checks: OUT/small. My pictures: pic/. Trees and w/ deleted.

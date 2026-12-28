@@ -1,0 +1,3 @@
+#!/bin/bash
+# plans.sh: every film's numbers in plain Node (w/plan-<film>.txt), then the seconds to photograph (w/times.py)
+D=/tmp/claude-0/s/917798009212/scratchpad/ag/dir3; E=$(ls -d /home/user/e55-s26* | tail -1); cd $D/try || exit 1; for q in "intro open" "door door" "lift lift" "endA endA" "endB endB" "endC endC" "endD endD"; do set -- $q; [ -n "$ONLY" ] && [[ " $ONLY " != *" $2 "* ]] && continue; (CHFILE=src/chapters/e5/e5c3.js ENC_DIST=$E timeout 150 node tools/films/plan.mjs e5c3 $1 $2 > $D/w/plan-$2.txt 2>&1) & while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 0.5; done; done; wait; python3 $D/w/times.py; grep -h "no shots\|Error" $D/w/plan-*.txt | head -3
