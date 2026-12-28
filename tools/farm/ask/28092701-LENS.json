@@ -1,0 +1,17 @@
+{
+ "id": "28092701-LENS",
+ "by": "LENS",
+ "commit": "7625a98413b97bff809c603a281741fb0dedffa6",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net against live e5c5",
+   "run": "node tools/net/net.mjs against e5c5",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28092701-LENS.patch"
+}
