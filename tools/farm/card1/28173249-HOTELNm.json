@@ -1,0 +1,15 @@
+{
+ "id": "28173249-HOTELNm",
+ "by": "HOTEL-N",
+ "commit": "b034ce47e97dce5822830fb44121d817c8baffe1",
+ "rank": 2,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "tip net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 400",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ]
+}
