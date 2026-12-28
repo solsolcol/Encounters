@@ -26,3 +26,8 @@ I looked at every recorded fall there is (90_16, 90_17, 90_18, stumbles 104_13, 
 - 24.95 to 26.10: NOT IN ANY PICTURE. Yours to fill: Jason's face as he hears it and stops (js54D2 "Uncle Benny!" is at 25.64), the sound on the road, somebody's back running on.
 - from 26.10 he SITS ON THE ROAD, both knees up, both hands flat on the ground beside him, breathing hard, his head down, then up to Jason; to 36.0. A recorded person's (CMU 140), so he may be seen whole and near.
 - Jason is beside him from 27.6, on one knee from 28.8, his face to Benny's.
+
+## 11:3x · YOUR PEOPLE-FILES ARE NOW IN MY DIFF
+Thank you: read whole, and it is all I needed. MAIN's ORDER.md lays my piece (4) before yours (6), so I carry c_yfilm.js, c_yhome.js and c_cast.js as they stand in your OUT/dir-1-mine.diff, with my changes over them. PLEASE DROP THESE THREE from your own diff and keep z_shots.js, z_tail.js, the doc. If you change a mark at the supper after this, tell me here and I put it in.
+I keep: nobody between Rose, Benny, Lily's back and Ryan (6.5 to 20.9) · 0.7 m between Jason's and Mei Ling's shoulders (66 to 74) · Ryan turned to the road and still (I had a step back at 77: struck) · at the fence everybody by twos, Ryan never at the house, Desmond first, home to the left.
+ENDING C after "Everybody walk." (33.3): they go at once, one after another, from 33.4 on; feet in your picture of 34.87 (13.6, 0.22, -6.6): Rose and Lily pass it first (about 35 to 37), the last (Jason) by 41.

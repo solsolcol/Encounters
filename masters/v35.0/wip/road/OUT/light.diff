@@ -1,8 +1,8 @@
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index b1dbb87e..88e9a646 100644
+index 5c67179a..d29cf579 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
-@@ -97,6 +97,7 @@ counts the engine's opt-in seams):
+@@ -98,6 +98,7 @@ counts the engine's opt-in seams):
  | `render.restHidden` | v35.0 (R157, R239: what a frame costs a phone in the older chapters; the hundred-and-sixteenth seam): WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine looks at the place of every thing in the scene, shown or not, and that is a fifth to a third of what a frame costs the page; of an older chapter's things 12 to 81 in a hundred are hidden (other scenes' people and their bones, a film's own set). `true`: while a film or play runs they are left alone, and each is gone through again in the very drawing it is shown in, even where a lens shows it only as it draws (tools/patchthree.mjs). Whoever asks where a hidden thing stands is still told rightly: by its own functions, by a box laid round it, by a ray sent at it (what stands for a tap is often hidden), and a shown body whose bones hang in a hidden one has them. Only a hidden thing's `matrixWorld` read straight, without asking for it first, is as old as its last walk: a chapter that declares it proves with the net that nobody lives by one (`TRUTH=<a folder> node tools/net/net.mjs check <key>` also holds every shown thing's place to its own numbers, at every drawing). All twenty-four older chapters were stepped so on 25 Dec 2026: 0 of 528 million places wrong. `false`: never, whatever is asked of all. `?opt=restHidden:0` goes through everything, `?opt=restAll:1` asks it of every chapter that has not said `false` | — (everything is gone through, as ever) |
  | `filmLife` (and a stage's `filmHead(name)`, `filmCut(name, how)`) | v35.0 (R244: "a camera guy feel and natural camera shake"; the hundred-and-eleventh seam): THE FINALE'S CAMERA FOR A FILM WRITTEN WITHOUT IT. `filmLife: { '*': {...}, intro, endA to endD, <a key of films>, closing, play }`; for each film any of: `hand` (an operator's hand; a number alone is this), `breath`, `float`, `walk` (his steps under a shot that is his eyes on foot), `soft` (a lens that sets off or stops between two frames carried, not slid), `focus` (on whoever is near the middle, or a list of what from when), `keep`, `place` (a face the picture's edge or a bar cuts, or nearer an edge than a tenth of the height, brought that far in: turned only, no further, never seen to move; whoever stands whole is left, and the picture with them), `cut` ([[from, to, { on, size, side, at }]]: a close picture added over the film's own shot, the film running on under it; `on` a name the stage's filmHead knows, or the place [x, y, z] of somebody's eyes; `at` 'left' or 'right', the side of the picture they keep; its lens stands where nobody else is cut by its edge, and a light hung on the engine's lens, his torch, stays where he holds it); a thing held up before the lens (a telephone to be read, nearer than a metre) is what the hand turns round, and the nearer the less it drifts, `look` (the ninety-fourth seam's look by name and part, for this film alone; never over Spirit Vision), `still`, `blows`, `at` (other numbers from a moment on). Every word and number: the head of `src/films/over.mjs`; the arithmetic is the finale's own (`hand.mjs`), the looks by name `looks.mjs`, everybody's eyes read off their own bodies `heads.mjs`. Laid on the lens after the frame is worked out, only while its picture is drawn, and taken off to the last bit: no film, save, mark, tap or minigame ever sees it. It finds the cuts itself; it lets go while a minigame is open. fixturetest lifeAbsent, lifeLaid, lifeAdded, lifeLook; tools/lens/walk.mjs (a chapter's every film in Node, the lens as drawn), eyes.py, jolts.py, sway.py | — (nothing laid, looked for or drawn: the same to the last bit) |
  | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 165 degrees a second at the most, gathered and spent; `pace` the chapter's own walk on its own clock, its steps as long as they are, as much of it on the body as the body goes, a turn on the spot made in steps (seven tenths of the walk's legs, a third of its arms); `knee: true` a walk on bent knees goes on straight ones, the hips carried up over the leg they stand on (the sergeant's: 22 degrees to 12); `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `arms: true` an arm that hangs, hangs: in at the ribs, outside a jacket's hem, the palm at the thigh, by the shoulder and the elbow alone, let go as it lifts (`src/people/arms.mjs`: for a body whose file is somebody else's; ours are mended in their takes); `rock: true` who stands, stands: a standing take's sway from foot to foot let through to a fifth, now and then a change of leg (`src/people/rock.mjs`); `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `least` how small in the picture they may be and still be laid (0.011: their head's share of its height, fourteen metres off); `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. Somebody a chapter holds by the hips (a take off its own mark, the group drawn back under it) is not thrown, and a spirit that rushes is let rush. A take that does not close, or is put on in one picture or in less than a fifth of a second, is gone over to in half a second, and a movement cut off by a change of take goes on and is spent in three tenths of one; half a turn made by a take's own hips, the group put round under it in the picture it ends, is one body going one way; swung round in one picture by less than a jump (thirty degrees or so), the head goes first and takes a third of a second, the hips after it; brought round on the spot while two standing takes cross, it is reckoned with both of them, never with the greater alone; a take with steps of its own (a reach up to an altar, a turn on his own feet) keeps its feet and its sway to itself; what a chapter lays on a joint after its takes (an arm's correction, a head that looks at somebody) stays on it. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
@@ -11,7 +11,7 @@ index b1dbb87e..88e9a646 100644
  | a briefing's `demo: 'bowl'` / `demo: 'circle'` | v29.0: two more pictures (v18.2's rule), named by a chapter for kinds keeping their own: `bowl` for the steady kind (a brass bowl of water from above, the candle's light drifting out of the ring at its middle, the ring going red, a fingertip drawing it back; e5c1's KEEP THE WATER STILL), `circle` for the hands-on kind's circling step (a man sitting cross-legged from above, a fingertip circling him once, a white thread laid behind it, a spark where its ends meet; its CLOSE THE CIRCLE); shell.html #evDemo.bowl, #evDemo.circle; the fixture's `stage.eventDemos`; fixturetest bowlDemo, circleDemo | — (`steady`, `twist`) |
  | event kind `seesaw` / its `good` | v29.0: THE SEESAW (R67, the eighty-second seam): a plank tipping on a pivot, a tap on a half of the screen pushing that side down, a flip without warning; scored on the share of the time near level, lost resting on the ground. R110 (Chad, 2 Dec 2026: "react to each good move with a soft sound and a glow"): `good: { sound, vol, rate }` answers a GOOD tap (on the high side of a plank not yet level) with the chapter's sound, a little higher the nearer level, and a gold burst at the tapped end (`good`, `goodL`/`goodR`, `gp0`/`gp1` taking turns); absent, every tap clicks as before and no class is set (fixturetest seesawGood, seesawGoodAbsent). e5c1's breaking | — (a click) |
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 25963d8f..281fae6c 100644
+index 1c229daf..ba865ca3 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -798,6 +798,28 @@ K.renderSeam = await p.evaluate(() => {
@@ -44,7 +44,7 @@ index 25963d8f..281fae6c 100644
    const E = window.__enc, f = E.farFor, fx = window.__CHAPTERS__.chtest;
    return typeof f === 'function' && !!(fx && fx.render && fx.render.far == null) && f(fx) === 160 && f(null) === 160 && f({}) === 160
 diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
-index 6c16fb50..890fd432 100644
+index dd5cb4a2..fc4e9fdf 100644
 --- a/masters/v32.0/parts/a_head.js
 +++ b/masters/v32.0/parts/a_head.js
 @@ -165,7 +165,7 @@
@@ -173,7 +173,7 @@ index f36f63db..7b6683f0 100644
      /* a point of a trail's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
         sways as it drifts, straight once it has him (`ph2` a phase of its own) */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index cf4cd751..c1e3542f 100644
+index 0fd1a0a9..74f078cd 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -698,7 +698,7 @@
@@ -185,7 +185,7 @@ index cf4cd751..c1e3542f 100644
      /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
         its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
      /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
-@@ -9129,7 +9129,9 @@
+@@ -9130,7 +9130,9 @@
             build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
          { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
          const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
@@ -196,7 +196,7 @@ index cf4cd751..c1e3542f 100644
          let k = 0;
          for (const Lp of LAMPS) { if (Lp.st === 'dead') continue; const d = Math.hypot(x - Lp.x, z - Lp.z); if (d >= N.reach) continue;
            const q = Math.pow(1 - d / N.reach, N.pow) * (Lp.st === 'flick' ? Lp.fk : 1) * (Lp.k == null ? 1 : Lp.k); if (q > k) k = q; }
-@@ -9137,6 +9139,7 @@
+@@ -9138,6 +9140,7 @@
             a phase's placing or a film's, reads far off the road there and is looked for along its whole length) */
          let R = roadNear(x, z, P.ns54); if (Math.abs(R.d) > 16) R = roadNear(x, z); P.ns54 = R.s;
          const v0 = (R.s - N.village[0]) / (N.village[1] - N.village[0]), v1 = v0 < 0 ? 0 : v0 > 1 ? 1 : v0, v = v1 * v1 * (3 - 2 * v1);
@@ -204,7 +204,7 @@ index cf4cd751..c1e3542f 100644
          /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
          const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
          const d0 = N.dark[0] + (N.hill[0] - N.dark[0]) * hf, d1 = N.dark[1] + (N.hill[1] - N.dark[1]) * hf, d2 = N.dark[2] + (N.hill[2] - N.dark[2]) * hf;
-@@ -9144,7 +9147,7 @@
+@@ -9145,7 +9148,7 @@
          /* (his R52: ITS HOLD ON RYAN SHOWN ON RYAN: his colour drained toward a cold blue by `cold54`, 0 to 1, set by the fight and
             the films that hold him (c_zgame.js); nobody else is touched, and 0 changes nothing) */
          if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54), L = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, w = 0.65 * q, d = 1 - 0.28 * q;   // (R57's lesson, build 70's pictures: made bluer, his pale shirt went bright: drained now, toward a cold grey and darker)
@@ -213,7 +213,7 @@ index cf4cd751..c1e3542f 100644
  
      /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
         pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
-@@ -9204,6 +9207,71 @@
+@@ -9205,6 +9208,71 @@
      /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
         (episode 4 chapter 4's R51; v14.15) */
      function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
@@ -285,7 +285,7 @@ index cf4cd751..c1e3542f 100644
      /* ================================================================ THE PLAY (masters/v32.0/parts/c_play.js: the plan's 8, 9
         and 10)
         THE PHASES (each a save): in -> fence -> back -> turn.
-@@ -13355,7 +13423,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -13356,7 +13424,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        place('rbTorch', 'flashlight', tx0, 0.05, tz0, gy, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return;
          for (const mt of [].concat(q.material)) { if (mt.color) mt.color.setScalar(2.2); if (mt.emissive && !mt.emissiveMap) { mt.emissive.setHex(0x1a1614); mt.emissiveIntensity = 1; } } }) });
        const lx = tx0 + dx * 0.105, lz = tz0 + dz * 0.105;
@@ -614,7 +614,7 @@ index 00000000..14710bb7
 +  return { RLP, PL, PLM, PLMX, PLN, PLSHD1, PLWHITE, PLNECK, PLJAW, plV3, plU, PLGLSL, PLEYE, PLLID, PLNOSE, PLONE, PLEDGE, PLHAIRF, PLHAIR, PLWET, PLBLACK, PLBACK, plHook, plSS, _plh, _flC, plPl, plGo, plFill, plAz, plSee, PLFLOOR, PLFJ, plFloor };
 +}
 diff --git a/src/main.js b/src/main.js
-index 7995271f..faa5601a 100644
+index cb558aca..ee05e102 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -7,6 +7,7 @@ import LIGHT_SEEDS from './lightseeds.json';
@@ -625,7 +625,7 @@ index 7995271f..faa5601a 100644
  import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
  import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
  /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
-@@ -14872,9 +14873,13 @@ function worldSfxKeep(s) {
+@@ -14947,9 +14948,13 @@ function worldSfxKeep(s) {
     A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
     LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
  const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
@@ -640,7 +640,7 @@ index 7995271f..faa5601a 100644
    THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
    kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
    plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
-@@ -14976,12 +14981,13 @@ if (typeof CH.build !== 'function') {
+@@ -15051,12 +15056,13 @@ if (typeof CH.build !== 'function') {
     the scene itself and never took it back: an orange lamp sixteen metres wide burned in every chapter a player came to from the title, on the ceiling of the finale's ninth floor among others, and every check of ours opened
     its chapter by its address, where that lamp never stood. A chapter that declares this has no lamp at the scene's top but the engine's three and what its own world lays there: whatever another world left is taken out
     before this one is built, and laid back for the next that does not declare it, so that no chapter is changed by a chapter played before it. Absent: nothing is touched */
@@ -656,7 +656,7 @@ index 7995271f..faa5601a 100644
  let titleVideo = null;               // the title screen's backdrop, if it loads
  
  /* The chapter's note ART, as opposed to the note drawn in code. A chapter
-@@ -23645,7 +23651,7 @@ function rebuildStage(next) {
+@@ -23726,7 +23732,7 @@ function rebuildStage(next) {
    stage.dispose();
    for (const im of instCull) if (!inScene(im)) instCull.delete(im);
    ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
@@ -665,7 +665,7 @@ index 7995271f..faa5601a 100644
    stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
    stage.world.add(ghost);            // she is the engine's, but rides the world
    BLOCKERS = stage.blockers;
-@@ -24529,6 +24535,7 @@ function warmLightStates() {
+@@ -24610,6 +24616,7 @@ function warmLightStates() {
           Metal does), so a compile alone can leave part of the stall in play */
        warmGeometry(renderer, scene, camera, true, true);   // with shadows: a light turned on may have no map yet
        focusWarm();                            // v33.0 (R40): the soft focus's programs in this light state too
@@ -673,7 +673,7 @@ index 7995271f..faa5601a 100644
      } finally {
        for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
        for (const L of added) { scene.remove(L); L.dispose?.(); }
-@@ -24557,6 +24564,7 @@ function aheadLook() {
+@@ -24638,6 +24645,7 @@ function aheadLook() {
        const st = Object.create(m), po = Object.create(o); Object.defineProperty(st, '_listeners', { value: {}, writable: true, configurable: true }); Object.defineProperty(po, 'material', { value: st, writable: true, configurable: true });
        S.set(k, st); ahead.list.push([po, vm]); } });
    add(scene, false); if (handsReady) add(vmScene, true);
@@ -681,7 +681,7 @@ index 7995271f..faa5601a 100644
  }
  function aheadStep(ms) {
    const L = ahead.list, t0 = performance.now(); if (ahead.i >= L.length) return false;
-@@ -24653,6 +24661,9 @@ async function warmWorld(items) {
+@@ -24734,6 +24742,9 @@ async function warmWorld(items) {
        vc.layers.set(VIS_LAYER);
        renderer.setRenderTarget(fx.state.spirit); scene.background = null;
        try { warmGeometry(renderer, scene, vc, true); } finally { scene.background = bg; renderer.setRenderTarget(prev); }
@@ -691,7 +691,7 @@ index 7995271f..faa5601a 100644
      }
    } catch {}
    /* v33.0 (R40 of episode 5 chapter 5, 21 Dec 2026: "There is an extremely long pause and stutter at the opening intro
-@@ -24674,6 +24685,7 @@ async function warmWorld(items) {
+@@ -24755,6 +24766,7 @@ async function warmWorld(items) {
       the cover after it still draw the full frame) */
    warmGeometry(renderer, scene, camera, OPT.warmTiny, true);
    warmGeometry(renderer, vmScene, vmCam, OPT.warmTiny);
@@ -699,7 +699,7 @@ index 7995271f..faa5601a 100644
    redoShadows();                             // v15: and true again on the covered frames below
    try { zavWarm(); } catch {}
    for (const id of items) {
-@@ -26192,6 +26204,7 @@ function tick(now = 0) {
+@@ -26273,6 +26285,7 @@ function tick(now = 0) {
    if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
  
    if (PEOPLE.laid) PEOPLE.off();           // (seam 112: only after a picture that broke while it was drawn)
@@ -707,7 +707,7 @@ index 7995271f..faa5601a 100644
    clock.update();
    const dt = Math.min(clock.getDelta(), 0.05);
    const t = clock.getElapsed();
-@@ -26485,6 +26498,7 @@ function tick(now = 0) {
+@@ -26566,6 +26579,7 @@ function tick(now = 0) {
      scene.updateMatrixWorld();
      vmScene.updateMatrixWorld();
      if (PEOPLE.any) PEOPLE.covered();
@@ -715,7 +715,7 @@ index 7995271f..faa5601a 100644
      smear.at = -1;                         // v22.0: a smear never lays a frame from before a cover over one after it
      stallLog.ownMs = performance.now() - stallLog.t0;
      return;
-@@ -26498,6 +26512,7 @@ function tick(now = 0) {
+@@ -26579,6 +26593,7 @@ function tick(now = 0) {
       drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
       moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
    if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
@@ -723,7 +723,7 @@ index 7995271f..faa5601a 100644
    visionFrame();
    const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
    const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
-@@ -26555,6 +26570,7 @@ function tick(now = 0) {
+@@ -26636,6 +26651,7 @@ function tick(now = 0) {
    if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
    } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
    if (PEOPLE.laid) PEOPLE.off();
@@ -731,7 +731,7 @@ index 7995271f..faa5601a 100644
  }
  /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
     black bars (11vh each, over the canvas) — 22 % of the frame nobody can
-@@ -26938,6 +26954,7 @@ async function skelLab(key, o = {}) {
+@@ -27019,6 +27035,7 @@ async function skelLab(key, o = {}) {
  }
  window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
    people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself

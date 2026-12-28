@@ -1,8 +1,8 @@
 diff --git a/chaptertest.mjs b/chaptertest.mjs
-index 2b070d03..2409d992 100644
+index 6dabf789..efe6d22a 100644
 --- a/chaptertest.mjs
 +++ b/chaptertest.mjs
-@@ -917,7 +917,7 @@ if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(
+@@ -906,7 +906,7 @@ for (const H of Object.values(homes())) { const P = join(DIR, H.parts || H.dir,
  /* v35.0 (28 Dec 2026, Chad's R258; the 120th seam, docs/SEAMS.md `captions`): WHOEVER PLAYS WITH THE SOUND OFF LOSES NO LINE. A chapter says how its lines are written on the screen ('films'; 'play' where its films write their own), or writes them itself (showLine). Where it says so, its line queue says each line as it begins (kit.said), and muted a line begins all the same; and every line
     has its words, broken on its own take's pauses, or its reason (tools/said.mjs stops where one has neither). That they stand while they are heard, in every film, is tools/hud/saidtest.mjs's */
  { const was = errs.length; let n = 0; for (const k of Object.keys(chapters).filter(k => k !== 'chtest')) { const ch = chapters[k], src = readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(k) ? k.slice(0, 2) : '', k + '.js'), 'utf8'), q = src.indexOf('function sayLine(');
@@ -12,7 +12,7 @@ index 2b070d03..2409d992 100644
      if (q >= 0) { const body = src.slice(q, src.indexOf('\n    }', q)); if (!/kit\.said\(name\)/.test(body)) errs.push(`${k}: its line queue never says a line to the screen (kit.said as it begins)`); if (!/soundOff && soundOff\(\)/.test(body)) errs.push(`${k}: a line of play is dropped when the game is muted (sayLine starts it all the same: a line is a beat, heard or not)`); } }
    const r = spawnSync(process.execPath, [join(DIR, 'tools', 'said.mjs'), '--packs'], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) errs.push('said: ' + (r.stderr || '').trim().slice(0, 400)); console.log(`every line has its words on the screen, or its reason: ${errs.length === was} (${n} chapters that ask the engine for it)`); }
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index bc1a7884..96d67ce3 100644
+index b64a7b82..2629e24d 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
 @@ -89,7 +89,7 @@ counts the engine's opt-in seams):
@@ -305,7 +305,7 @@ index a1b6bf1f..eb5bb44b 100644
    };
  
 diff --git a/masters/up/e3c1/parts/play.js b/masters/up/e3c1/parts/play.js
-index ac53efb3..bf6d02bf 100644
+index 1a883c5c..3815d649 100644
 --- a/masters/up/e3c1/parts/play.js
 +++ b/masters/up/e3c1/parts/play.js
 @@ -20,8 +20,9 @@
@@ -701,7 +701,7 @@ index b84c5f2a..564b42d3 100644
      // the asset key holding this chapter's note art; the engine loads it and
      // hands it back through setNoteTexture() once it lands
 diff --git a/src/chapters/ch2.js b/src/chapters/ch2.js
-index bcf6f629..7356cdfd 100644
+index f4def493..7cceaeb7 100644
 --- a/src/chapters/ch2.js
 +++ b/src/chapters/ch2.js
 @@ -142,6 +142,7 @@
@@ -713,7 +713,7 @@ index bcf6f629..7356cdfd 100644
    };
  
 diff --git a/src/chapters/ch3.js b/src/chapters/ch3.js
-index 48dabab2..e7081f0d 100644
+index 76d573e1..83aa1b30 100644
 --- a/src/chapters/ch3.js
 +++ b/src/chapters/ch3.js
 @@ -210,6 +210,7 @@
@@ -724,7 +724,7 @@ index 48dabab2..e7081f0d 100644
      sayPrefix: 'v3'
      /* No `voiceLine`: the opening film gives him four lines, and a fifth the
         moment the black lifts would be crowding them — chapter 2's reasoning,
-@@ -2348,7 +2349,7 @@
+@@ -2351,7 +2352,7 @@
          gift.tLine = now;
          gift.to = Math.atan2(yaw.position.x - auntie.position.x, yaw.position.z - auntie.position.z);
          auntSet(true);
@@ -746,7 +746,7 @@ index 14f705ec..7ceabcea 100644
    };
  
 diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
-index 15390a57..98f316e7 100644
+index 62ba9a46..a19050cb 100644
 --- a/src/chapters/ch5.js
 +++ b/src/chapters/ch5.js
 @@ -126,6 +126,7 @@
@@ -922,7 +922,7 @@ index 24d7c2e4..c5018968 100644
        else speak.until = dayClock.t + 0.2;
      }
 diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
-index b141bc36..4045d619 100644
+index de36702c..f3c5b1de 100644
 --- a/src/chapters/e3/e3c1.js
 +++ b/src/chapters/e3/e3c1.js
 @@ -193,6 +193,7 @@
@@ -1004,7 +1004,7 @@ index d53c6d1a..8935b7d3 100644
        else speak.until = dayClock.t + 0.2;
      }
 diff --git a/src/chapters/e3/e3c3.js b/src/chapters/e3/e3c3.js
-index 5ad15c45..9d7373a9 100644
+index e90f3373..1f46b96f 100644
 --- a/src/chapters/e3/e3c3.js
 +++ b/src/chapters/e3/e3c3.js
 @@ -274,6 +274,7 @@
@@ -1015,7 +1015,7 @@ index 5ad15c45..9d7373a9 100644
      sayPrefix: 'z3'
    };
  
-@@ -4903,7 +4904,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
+@@ -4906,7 +4907,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         dropped must never stop the chapter */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1025,7 +1025,7 @@ index 5ad15c45..9d7373a9 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
-index 67397d9d..0ba241b1 100644
+index 976d7b7d..b0c14cea 100644
 --- a/src/chapters/e3/e3c4.js
 +++ b/src/chapters/e3/e3c4.js
 @@ -187,6 +187,7 @@

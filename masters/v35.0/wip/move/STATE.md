@@ -1,9 +1,9 @@
-# MOVE · STATE (28 Dec 2026, 10:0x UTC)
-DONE AND LIVE: e4c1, e4c2 (build 261), e4c4 (262), e4c3 (263: eight of eight). Episode 4 is finished.
-NOW: episode 5, lists only (MAIN: nothing in the parts until the shots are on the tip).
- - e5c4: ag/move/E5C4-SEEN.md WRITTEN (six things worst first, film by film, how I mean to mend it).
- - NEXT: e5c3 the same way (ag/dir3 has begun that chapter): ag/move/E5C3-SEEN.md.
- - THEN: prepare off the tip: nine walks from the CMU library (cmu/scan.txt: 57 people measured, cmu/bvh), Benny's fall, the verbs goOff/comeTo/halfTurn tried on a CHFILE of my own in t2.
-TOOLS OF MINE: soft.py <key> <shots.js> <out> [cols] = everybody drawn whole from anywhere in plain Node (q/soft.js; BUILD=<a build> TREE=<a project tree with that build's tools>): `const SHOTS=[{name, film, t:[..], w, h, fov, who, eye, at, lead}]`, the engine's people's kit laid for that lens. q/s5.js takes, q/s6k.js feet that slide (kit laid), q/s7.js strides. kit/ = the walk tools with their packages (node scan.mjs, manwalk.mjs, walkread.mjs).
-CARD: ask 28092135-MOVE (e5c4 from outside, sides A and B, desktop) running: /root/move/films/out54. Nothing else of mine there.
-WHO HAS WHAT: BODY arms, knees, cloth of the ten files; DIR marks and shots of e5c4; DIR3 e5c3; HIM Zavier's body (src/people/him.mjs, himself.mjs); HEADS faces; LENS engine; ROAD light.
+# MOVE · STATE (28 Dec 2026, 10:4x UTC)
+DONE AND LIVE: e4c1, e4c2 (261), e4c4 (262), e4c3 (263).
+NOW: e5c4's movement, MAIN's order "build it, all four pieces of D, NOW" (his decisions: E5C4-SEEN.md is the plan; TO-DIR.md, TO-HIM.md written). e5c3's list AFTER this.
+WHERE: t2 = clean clone at tip e4f40e93 with my edits in masters/v32.0/parts: c_ygait.js (NEW: GOES54, goesOf, legsAt, legsF, restSec), c_yfilm.js (edit1.py, edit2.py, edit3.py say every change), c_cast.js (rock: true). `./mk.sh <name>` = ch/<name>.js. My diff = `git diff` in t2.
+TAKES: people/table.txt (nine walks, Walk_Own), people/hurry.txt (eight hurries, Hurry_Own), people/lay.sh; on BODY's ag/body/arms2 files -> people/w1 (walks), w2 (both). b1 = build 263 by links with w2's nine files inside (BUILD=b1 for every tool). To write: masters/v32.0/people/moves.sh (the recipe), credit is already in the game (CMU).
+LOOK: soft.py (pictures), map.py <ch> <out.jpg> <film> <from> <to> [s0 s1] (map from above, nearest, who goes when), q/s8.js (the bearing foot).
+DONE: ending A's way home (n2: looks like people), turns and stops by real steps, B's ways as journeys.
+NEXT: B's map · C (steps back, closer to him) · fence (A5) · opening (half turns, legs) · D (hurries, spread starts, Benny sits: CMU 140) · rooms (0.7 m) · STEPS.json for SOUND · then motion check, net, inventory, pairs.
+CARD: ask 28092135-MOVE (e5c4 from outside) running, files in /root/move/films/out54 (before pictures for the pairs).
