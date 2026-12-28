@@ -1,0 +1,4 @@
+const out = [], D = 57.29578, f = (x, n = 1) => x == null ? '-' : (+x).toFixed(n);
+await PLAY('FILM', (t, W, G) => { const X = window.__SET && window.__SET.of('LIB'); if (!X || !X.group) { out.push(t + ' nobody'); return; } const T = X.trn || {}, E = X.eb || {}, K = X.rk || {}, own = X.keep && X.keep.find(k => k.o === X.group); let y = '-'; if (own) { const v = own.v; y = f(v[5] * D); }
+  out.push([t.toFixed(2), 'laid', f(X.group.rotation.y * D), 'chapter', y, 'e', f((T.e || 0) * D), 'w', f((T.w || 0) * D), 'h', f((T.h || 0) * D), 'yu', f(E.yu, 2), 'yO', f((E.yO || 0) * D), 'yS', f((E.yS || 0) * D), 'u', f(E.u, 2), 'cur', X.cur, 'sw', X.sw ? f(X.sw.f * D) : '-', 'put', !!(X.qk && X.qk.put), X.qk && X.qk.n, 'pc', X.pc ? [X.pc.n, f(X.pc.m, 2), f(X.pc.ph, 2)].join(' ') : '-', 'rk', JSON.stringify(Object.fromEntries(Object.entries(K).filter(([k, v]) => typeof v === 'number').map(([k, v]) => [k, +v.toFixed(3)])))].join(' ')); }, FROM, TO);
+return out.join('\n');

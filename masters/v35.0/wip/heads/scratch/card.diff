@@ -365,10 +365,10 @@ index bc4f6f06..2e630e7f 100644
        gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
 diff --git a/masters/v32.0/parts/c_zzface.js b/masters/v32.0/parts/c_zzface.js
 new file mode 100644
-index 00000000..4f9dbaf1
+index 00000000..c872e8fc
 --- /dev/null
 +++ b/masters/v32.0/parts/c_zzface.js
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,146 @@
 +    /* ================================================================ THE NINE'S FACES (masters/v32.0/parts/c_zzface.js; v35.0, 24 Dec 2026, R238: the older chapters to the finale's level, "facial animations,
 +       expressions, lip sync"). Each of the nine has the finale's head of 73 movements, real teeth and a tongue, and at rest is exactly the person who was here before (R200: not a point of anybody's paint changed; the
 +       heads: masters/v32.0/people/heads.sh). What is said here is only the chapter's own: who is who, whom each one's eyes go to, and WHOSE FACE MOVES AT THIS MOMENT: everybody's in
@@ -382,12 +382,14 @@ index 00000000..4f9dbaf1
 +       A FACE AT REST IS NEUTRAL (two judges of 25 Dec 2026, unasked: "people smile where they should be afraid"): five of the nine were MADE smiling, the corners of the mouth 2.2 to 5.2 mm over the middle of the lips (the old man's level, his cheeks up). `made` is how much of a smile stands in the model, left and right: taken back at run time
 +       (src/faces/head.mjs), the corners stand level, Mei Ling's left no higher than her right (it stood 3 mm over it: a smirk), and what they feel comes over that. Not a point of a file is changed. Measured on each head: the marks 61 and 291 against 13 and 14, over what a whole smile raises them (masters/v34.0/faces/measure/marks.mjs); then a little further where the painted line of the lips still curled up past those marks, by pictures at five strengths, in front and from aside (Jason's left, Mei Ling's left, Rose, Benny).
 +       `ledge` (a judge, 25 Dec 2026, of Ryan at the balcony: "the worst thing in the picture: strips of pale plaster"): over each of his eyes the maker left a shelf of skin 3 to 4 mm deep, 82 and 95 sq mm of it looking straight up; its paint is his own skin's, and the light from above made it twice as bright as his brow. Rose has a
-+       little of it over her right eye (24 sq mm). What looks up there is lit as the skin round it is (src/faces/skin.mjs); nobody else of the nine has one (read off each file: 0 to 7 sq mm) */
++       little of it over her right eye (24 sq mm). What looks up there is lit as the skin round it is (src/faces/skin.mjs); nobody else of the nine has one (read off each file: 0 to 7 sq mm).
++       `low` (28 Dec 2026, looked at full size: Rose at the bushes, Ryan in the doorway, half asleep): an upper lid comes down with its eye, and their eyes were made 5.5 to 9 mm high; so the eyes go down a third or less of the way and the head does the rest (R185: eyes stand open). Jason's and Mei Ling's `made` were set again the same day, on the places where the two lips part: his corners
++       4 mm under the middle of the lips and his cheeks let down by a third, or his painted smile still showed; hers 1.9 mm under it on both sides (left 0.54, right 0.44: at 0.24 her right stood 2.4 mm over her left) */
 +    /* (what this story never asks of the nine, left out of a phone's memory: read off every film and every line of theirs, 163 of them, tools/filmcheck/ask.mjs: none of these ever over a thirtieth; the two who say nothing are asked for no jaw and no lips either. One asked for after all is told by the motion check) */
 +    const NONE54 = ['cheekPuff', 'jawLeft', 'jawRight', 'mouthLeft', 'mouthRight', 'foldNaso', 'foldCrow', 'foldNose', 'foldUnder', 'foldChin'], MUTE54 = [...NONE54, 'cheekSquint', 'jawOpen', 'jawForward', 'mouthClose', 'mouthFunnel', 'mouthPucker', 'mouthShrugLower', 'mouthShrugUpper', 'mouthUpperUp', 'mouthDimple', 'mouthSmile'];
 +    const quiet54 = (seed, lead, o) => FACE54.person({ without: NONE54, seed, lead, uneven: 0.05, shows: 0.7, hold: 0.5, blood: 0.6, smile: 0.4, frown: 1, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.5, alive: 0, ...o });
-+    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { blink: 4.2, ledge: 1, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.6, blink: 5.2, low: 0.45 }), rose: quiet54(23, 'right', { blink: 5.0, low: 0.22, ledge: 0.7, made: { mouthSmile: [0.36, 0.27] } }), benny: quiet54(24, 'left', { blink: 5.4, low: 0.25, made: { mouthSmile: [0.20, 0.24] } }), jason: quiet54(25, 'right', { blink: 4.0, low: 0.22, made: { mouthSmile: [0.62, 0.56], cheekSquint: [0.3, 0.3] } }),
-+      meiling: quiet54(26, 'left', { blink: 4.4, made: { mouthSmile: [0.58, 0.24] } }), desmond: quiet54(27, 'left', { frown: 0.6, blink: 4.8, low: 0.45 }), mala: quiet54(28, 'right', { blink: 4.7, low: 0.45, without: MUTE54 }), ravi: quiet54(29, 'left', { shows: 0.5, blink: 5.3, without: MUTE54 }) } : null;
++    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { blink: 4.2, low: 0.35, ledge: 1, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.6, blink: 5.2, low: 0.45 }), rose: quiet54(23, 'right', { blink: 5.0, low: 0.22, ledge: 0.7, made: { mouthSmile: [0.36, 0.27] } }), benny: quiet54(24, 'left', { blink: 5.4, low: 0.25, made: { mouthSmile: [0.20, 0.24] } }), jason: quiet54(25, 'right', { blink: 4.0, low: 0.22, made: { mouthSmile: [0.62, 0.56], cheekSquint: [0.3, 0.3] } }),
++      meiling: quiet54(26, 'left', { blink: 4.4, low: 0.45, made: { mouthSmile: [0.54, 0.44] } }), desmond: quiet54(27, 'left', { frown: 0.6, blink: 4.8, low: 0.45 }), mala: quiet54(28, 'right', { blink: 4.7, low: 0.45, without: MUTE54 }), ravi: quiet54(29, 'left', { shows: 0.5, blink: 5.3, low: 0.45, without: MUTE54 }) } : null;
 +    /* WHAT A SCENE IS TO THEM BETWEEN THE LINES (names of the lines' own file; nothing of it before that file is here): it turns where the story turns, by the film's own marks. [mood, how much], then [mark, seconds after it, mood, how much]. Fear is in them where the story has fear: at the dark stair, under the tree, on the road home */
 +    const MOOD54 = (() => { const all = (m, o = {}) => Object.assign(Object.fromEntries(NINE.map(n => [n, m])), o), lag = (m) => Object.fromEntries(NINE.map((n, i) => [n, m.map(e => e.length > 2 ? [e[0], e[1] + 0.22 * ((i * 5) % 9), e[2], e[3]] : e)]));      // (`lag`: never all in the same moment)
 +      const back = ['calm', 0.4], ring = lag([back, ['js54o2', 1.2, 'uneasy', 0.6]]), hall = lag([['uneasy', 0.7], ['js54f2', 1.0, 'frightened', 0.7], ['js54f3', 1.0, 'uneasy', 0.8]]);
@@ -901,23 +903,37 @@ index 00000000..e146eb8a
 +fs.writeFileSync(OUT, JSON.stringify(r)); console.log('seconds', end, 'stops', r.length, 'errors', errs.n, 'lines', [...new Set(r.map(q => q[1].say).filter(Boolean))].join(' ')); await c.close(); process.exit(0);
 diff --git a/tools/net/allow/e5c4-3.json b/tools/net/allow/e5c4-3.json
 new file mode 100644
-index 00000000..4acc0816
+index 00000000..f84aabf2
 --- /dev/null
 +++ b/tools/net/allow/e5c4-3.json
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,30 @@
 +[
 + {
 +  "chapter": "e5c4",
 +  "kind": "seen",
-+  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
++  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 213619 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
 +  "sign": "gone",
 +  "why": "which of a body's own files draws it: the nine have a head that moves (docs of F-CAST, 25 Dec 2026): a face near enough to be read is drawn by the moving one (the skin Buffer N, the lashes, the mouth), past 2.5 m on the lighter body with a hole where the face is (hole N); the same person, the same place, the same moment (R167: a face never drops; R196: they speak with their lips)"
 + },
 + {
 +  "chapter": "e5c4",
 +  "kind": "seen",
-+  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
++  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 213619 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
 +  "why": "which of a body's own files draws it: the nine have a head that moves (docs of F-CAST, 25 Dec 2026): a face near enough to be read is drawn by the moving one (the skin Buffer N, the lashes, the mouth), past 2.5 m on the lighter body with a hole where the face is (hole N); the same person, the same place, the same moment (R167: a face never drops; R196: they speak with their lips)"
++ },
++ {
++  "chapter": "e5c4",
++  "kind": "body",
++  "who": "p54ryan|p54jason|p53lily|p54benny|p54meiling|p54rose|p53desmond|p4mala|p4ravi",
++  "most": 3,
++  "why": "whoever speaks nods a little with their own words (src/faces/cast.mjs headBeat, half of what the finale's people do), by less than a centimetre or two at the head; and Benny's arm in his fall, which is kept off his body as he goes, by two at the elbow (R196: people speak with their faces and their heads)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "mover",
++  "who": "group < e5c4 #10",
++  "most": 2,
++  "why": "the shadow on the ground under Benny as he goes down goes with him: seven millimetres"
 + }
 +]
-\ No newline at end of file

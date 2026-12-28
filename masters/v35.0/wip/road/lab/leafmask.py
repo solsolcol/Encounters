@@ -30,7 +30,11 @@ for key in sys.argv[1:]:
     E=np.concatenate([np.sort(J[:,[0,1]],1),np.sort(J[:,[1,2]],1),np.sort(J[:,[2,0]],1)]); tid=np.tile(np.arange(len(I)),3); o=np.lexsort((E[:,1],E[:,0])); Eo=E[o]; to=tid[o]; same=(Eo[1:]==Eo[:-1]).all(1); a,b=to[:-1][same],to[1:][same]
     for _ in range(3):
         k=L[a]==L[b]; gph=coo_matrix((np.ones(k.sum()*2),(np.r_[a[k],b[k]],np.r_[b[k],a[k]])),shape=(len(I),)*2); nc,lb=connected_components(gph,False); A=np.bincount(lb,ar,nc); tot=ar.sum(); small=A<(0.10 if not far else 0.6); touch=np.zeros(nc,bool); touch[lb[a[~k]]]=True; touch[lb[b[~k]]]=True; flip=small&touch; L=np.where(flip[lb],~L,L)
+    # a shard that hangs on a limb by its own skin was averaged with the limb: what is plainly leaf by itself (flat, two-sided, green) and of some size is leaf
+    s2=sc.copy()
+    for _ in range(1): s2=0.6*s2+0.4*(Mt@(M@s2))
+    c2=(~L)&(s2>0.66)&(g>0.16); k=c2[a]&c2[b]; gph=coo_matrix((np.ones(k.sum()*2),(np.r_[a[k],b[k]],np.r_[b[k],a[k]])),shape=(len(I),)*2); nc,lb=connected_components(gph,False); A=np.bincount(lb,ar*c2,nc); more=c2&(A[lb]>0.05); print('   shards on limbs given back to the leaves: m2',ar[more].sum().round(2),'of bark',ar[~L].sum().round(1)); L=L|more
     vw=np.zeros(nw); va=np.zeros(nw); np.add.at(vw,V,np.repeat(np.maximum(ar,1e-7)*L,3)); np.add.at(va,V,np.repeat(np.maximum(ar,1e-7),3)); leaf=(vw/np.maximum(va,1e-12)>0.5)[w]; np.save(D+key+'-leaf.npy',leaf)
     fl=L; print(key,'leaf share of faces',round(fl.mean(),3),'of skin',round(ar[fl].sum()/ar.sum(),3),'corners',round(leaf.mean(),3),'skin m2',round(ar.sum(),1),'old rule cuts of bark: green>0.2',round(ar[(~fl)&(g>0.2)].sum()/max(ar[~fl].sum(),1e-9),3),'leaf not green',round(ar[fl&(g<0.2)].sum()/max(ar[fl].sum(),1e-9),3))
-    col=np.clip(m**(1/2.2)*255*1.5,0,255); lab=np.where(L[:,None],[60,190,60],[200,140,90]).astype(float); box=None
+    col=np.clip(m**(1/2.2)*255*1.5,0,255); lab=np.where(L[:,None],[60,190,60],[200,140,90]).astype(float); lab[more]=[250,60,200]; box=None
     top=view(P,I,col,20); bot=view(P,I,lab,20); hi=P.max(0); lo=P.min(0); mid=(lo+hi)/2; zb=(np.array([mid[0]-2.6,0.0,0]),np.array([mid[0]+2.6,5.2,0])); cv2.imwrite(D+key+'-leaf.png',np.vstack([np.hstack([top,bot]),np.hstack([view(P,I,col,20,box=zb),view(P,I,lab,20,box=zb)])]))

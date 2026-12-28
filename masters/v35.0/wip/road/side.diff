@@ -1,0 +1,103 @@
+diff --git a/docs/OPEN-ITEMS.md b/docs/OPEN-ITEMS.md
+index 4cd65257..8594589b 100644
+--- a/docs/OPEN-ITEMS.md
++++ b/docs/OPEN-ITEMS.md
+@@ -581,12 +581,13 @@ LISTED, NOT TOUCHED:
+    of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it. DONE 16 Dec 2026: sheet v178 carries it (1.02 s), with
+    build 101's shorter game instructions (`e5c4.words.rgBrief`); 16,416 cells read back, 0 mismatched.
+ SINCE 24 DEC 2026 (the road looked at every 20 m, four ways, on a phone and a computer; no fault in play, and his hands on it: nothing touched):
+-8. SMALL VIOLET HOLES IN THE GROUND at both ends of the open drain beside the footway (18, 127, 138 and 268 m along the road). Cost: one line, one build.
++8. SMALL VIOLET HOLES IN THE GROUND at both ends of the open drain beside the footway (18, 127, 138 and 268 m along the road). Cost: one line, one build. DONE 28 Dec 2026 (v35.0, the road at night).
+ 9. THE BLACK WALL OF FOREST behind the bank begins with a bare straight edge at 46 m, and by the hospital's steps (263 to 283 m) its ends stand like
+-   black boards. Cost: three more clumps of trees, no credits, one build.
+-10. ACROSS THE ROAD, from 143 m on, the far trees' tops are smooth round humps with straight cut sides. Cost: that one picture painted again, one build.
++   black boards. Cost: three more clumps of trees, no credits, one build. DONE 28 Dec 2026 (v35.0): its last metres are let go in the shape of crowns.
++10. ACROSS THE ROAD, from 143 m on, the far trees' tops are smooth round humps with straight cut sides. Cost: that one picture painted again, one build. DONE 28 Dec 2026 (v35.0): fourteen of the road's own trees stand before them.
+ 11. HIS TORCH LIGHTS THE BUSHES ON THE BANK BUT HARDLY THE SLOPE UNDER THEM, so they look as if they float, and the grass stays black where a lamp lights
+-   the ground round it. Cost: the bank's own light set again and the whole road photographed again, the largest of these.
++   the ground round it. Cost: the bank's own light set again and the whole road photographed again, the largest of these. DONE IN PART 28 Dec 2026
++   (v35.0): the lamps' light lies on the bank's slope, its plants, the grass, the hedge and the trees; the slope between two lamps is still dark.
+ 
+ ### C22 · Episode 5 chapter 5 (S1·20, the season finale), what stands on a default until his word (18 Dec 2026, build 121)
+ 
+diff --git a/tools/net/allow/e5c4-3.json b/tools/net/allow/e5c4-3.json
+new file mode 100644
+index 00000000..5ca9543f
+--- /dev/null
++++ b/tools/net/allow/e5c4-3.json
+@@ -0,0 +1,75 @@
++[
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 114045 < the road|Buffer 37593 < the road|Buffer 41540 < the road|Buffer 37593 < the village's edge|Buffer 41540 < the village's edge|w54rainfar_1 2823 < w54rainfar|w54angfar_1 2556 < w54angfar|Buffer 215341 < tree",
++  "sign": "changed",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the same trees, each where it stood: their leaves cut into small ones by one painted sheet, lit by the lamps they stand under, and drawn as the matte things they are (b_worldz_light.js leafy)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road",
++  "sign": "changed",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the tufts of grass round each lamp, green in its light where they stood black and orange"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 2004 < the road|Buffer 744 < the road|Buffer 84 < the road|Buffer 816 < the road",
++  "sign": "changed",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the chalets' clipped hedge, the bank's nearest wall of far trees and the clumps before its ends take the lamps' light and his torch on leaves; the drain's wet bed no longer a white strip"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 4 < the road",
++  "sign": "changed",
++  "most": 12,
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the glow round each of the eight lamps: a small bright middle and a long soft fall in place of a disc with an edge, set in the lamp's own panel"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 4 < the road",
++  "sign": "new",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the light in the damp air under each lamp, a soft cone, one card a lamp"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 37593 < the road|Buffer 41540 < the road",
++  "sign": "new",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): fourteen of the road's own trees before the far wall's second stretch across the road (C21, 10: smooth humps with straight cut sides), each with its far body"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 1992 < the road",
++  "sign": "new",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): young shoots standing up out of the chalets' hedge, so it does not end in a ruled line"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 3336 < the road",
++  "sign": "new",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the drain's walls, with the headwalls at its ends facing both ways (C21, 8: violet holes at 18, 127, 138 and 268 m)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 3300 < the road",
++  "sign": "gone",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the drain's walls as they were: replaced by the same walls with thirty-six corners more, Buffer 3336"
++ }
++]
