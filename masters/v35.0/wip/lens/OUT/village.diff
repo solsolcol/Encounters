@@ -1,9 +1,28 @@
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 83d899e6..4ab44bdf 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -76,6 +76,14 @@
+   }
+  ],
+  "e5c4": [
++  {
++   "what": "prop gone: file w5shrub 5931 many stock:w5shrub<the village's edge: 5 -> 1",
++   "his": "R291 of docs/V33.0-E5C5-PLAN.md (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: the car park's hedge was 49 copies of one round bush in five drawings (two readers of the opening, 28 Dec 2026: \"hedges of identical green balls\"). It has grown into one clipped hedge along the same line (hedge54v of masters/v32.0/parts/b_worldv_village.js), and five of the bushes themselves still stand in it, in one drawing"
++  },
++  {
++   "what": "space empty now: 121 x 1 x 67 m round 140.5, -0.5, 92.5, painted #b3b3b3",
++   "his": "R291 (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): the two lawns behind the car park ran on for 122 m under the sea, to the horizon, and hid the water: they end at the beach, 78 m off, and the strait with its ships and the lights of the far side is seen where they were (shore54v). Nobody can walk there"
++  },
+   {
+    "what": "shots gone from opening: 2 -> 1",
+    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
 new file mode 100644
-index 00000000..47f5f845
+index 00000000..cfe0d318
 --- /dev/null
 +++ b/masters/v32.0/parts/b_worldv_village.js
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,255 @@
 +    /* ================================================================ THE VILLAGE, LIVED IN (masters/v32.0/parts/b_worldv_village.js; 28 Dec 2026, Chad's R291, "a total upgrade", and R295, "bring the story to life").
 +       Two readers saw the opening's pictures without a word of it and said what they took for card: "an eating place where nobody eats, sits, cooks or holds anything"; "hedges of identical green balls throughout"; "sky in flat pinkish patches, like painted card"
 +       behind the old couple; "a toy taxi, blue to the wheels, no lights, no driver". One function answers each, called by one line from the village, the sky or the opening film:
@@ -88,9 +107,6 @@ index 00000000..47f5f845
 +      { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
 +        const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
-+      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
-+         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -284,7 +300,7 @@ index fa38299b..9c4eff35 100644
           seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
           before each now) */
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 8bdc80d3..badf19c8 100644
+index 8bdc80d3..8e471030 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
 @@ -275,6 +275,7 @@
@@ -304,7 +320,7 @@ index 8bdc80d3..badf19c8 100644
        /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
        floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
        for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
-@@ -495,15 +496,18 @@
+@@ -495,15 +496,16 @@
        /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
           their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
           the forecourt */
@@ -322,13 +338,11 @@ index 8bdc80d3..badf19c8 100644
        for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
 -      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
 +      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
-+      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand: DIR's places for the opening. The old couple sit at it, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
-+      setAt(-1.6, 98.2, 0, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.24, 1.2, 1.76, -1.6, 0.6, 98.2);
 +      supper54v({ H });
        flush(gV);
        /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
        { const fan0 = new THREE.Group();
-@@ -624,7 +628,9 @@
+@@ -624,7 +626,9 @@
               brown disc, a row of balls set out on a lawn) */
            for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
            const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
@@ -339,7 +353,7 @@ index 8bdc80d3..badf19c8 100644
          /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
             the far row's (the nearest 16 m from the footway) */
          for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
-@@ -632,6 +638,8 @@
+@@ -632,6 +636,8 @@
            const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
            stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
  
@@ -348,7 +362,7 @@ index 8bdc80d3..badf19c8 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
           shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
           game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-@@ -650,9 +658,8 @@
+@@ -650,9 +656,8 @@
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
          if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);

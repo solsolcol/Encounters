@@ -1,0 +1,1 @@
+export OUTW=0 SHOT=400 CHFILE=$PWD/src/chapters/e4/e4c4.js; mkdir -p /root/move/films/lost; node tools/gpu/recany.mjs /root/move/films/lost/c30 e4c4:lost; DESK=1 node tools/gpu/recany.mjs /root/move/films/lost/c30 e4c4:lost; cd /root/move/films/lost; find c30 -name page -o -name small | xargs rm -rf; /root/home.sh /root/move/films/lost/c30

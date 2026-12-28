@@ -1,0 +1,3 @@
+const TK = [['Sit_Stool', 1], ['Sit_Stool', 3.4], ['Sit_Talk', 0.8], ['Sit_Talk', 1.6], ['Sit_Talk', 3.6], ['Sit_Talk', 5.4], ['Sit_Talk', 6.6], ['Sit_Talk', 8.2]];
+const laid = (n) => (t) => { for (const k in cast) if (cast[k] && cast[k].group && k !== n) cast[k].group.visible = false; const P = cast[n], q = TK[Math.min(TK.length - 1, Math.round(t))]; P.hidden = false; put(P, 0, 0, 0, 0); P.group.visible = true; pose(P, q[0], q[1], false); };
+const SHOTS = []; for (const n of ['benny', 'rose']) for (const [k, e] of [['front', [0.7, 1.3, 2.4]], ['side', [2.6, 1.0, 0.25]]]) SHOTS.push({ name: 'seatc-' + n + '-' + k, lab: laid(n), t: TK.map((_, i) => i), w: 480, h: 500, fov: 33, eye: e, at: [0, 0.68, 0.15], who: [n], floor: 0 });

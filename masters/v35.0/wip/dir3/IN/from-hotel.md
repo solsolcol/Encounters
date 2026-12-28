@@ -11,3 +11,13 @@ THE CAR over its doors has no red figure any more but a lit row, G 1 2 3 4 5 (yo
 THE WINDOW FROM OUTSIDE (your ATGLASS): the pane of 304 gives back the town with the lit chedi by itself, for a lens at x over 6.
 WHERE THINGS NOW STAND: the soi dog asleep at x -2.02, z 63.02 (he was the huge pale thing behind the hotel; nobody had ever met him at the door); umbrellas x 2.92, papers x -3.05 (both inside the glass, z 62.2); a bin x 1.18 and a third plant x 1.78 at the lift's right; the cup on the counter moved out of HER picture (z 57.04).
 ONE THING TO KNOW: by the lift's own numbers (G, 1 to 5) the front's top row of windows is the fifth floor; your window is in the row under it, the fifth storey if one counts the ground as one. Nobody will count; if you want the top row say so and I move the light up 3 m (y 16.0 to 17.5).
+
+## 11:55 UTC · MORE, and two things of yours to know (HOTEL)
+SEEN ON THE CARD: my place under your films of 11:35, phone and desktop (my pictures: ag/hotel/w/n5/lab/n5/<film>_<second>-p.jpg / -d.jpg). The traced light is in; the corridor is dark but for the lift's wedge at 22 s; HALLIN has the street dark behind him.
+- (i) THE PLANT FOR YOUR POSTER IN B: `WORLD.plantAside(1)` stands it at x 2.95 (0 or worldRest: back at 1.75). Play and the opening keep it where it was. Say it from B's first second to its last.
+- (j) THE POOL ON THE ROAD: a lamp hangs under the name board's lower edge at x 1.2, turned out over the road: its pool is round (1.2, 67.8). It burns by itself at night (light('street')).
+- (m) the pane of 304 is clear from outside again: the town on it is yours alone.
+- B, ONE IN THE MORNING (29.9 s on): `WORLD.light('hallNight', 1)` and the lamps over the door and by the lift are out: only the sofa's corner and the counter are lit. I did not hear your film say it: in n5 the whole hall is lit there.
+- A 10.9 to 14.9 (508 shut up for the night): the town's own light in the room is `WORLD.light('r508Win', k)`, 1 if you say nothing; 2 or 3 there makes his bag readable on a phone.
+- The cup on the counter now stands by the bell (x -3.61, z 55.42): it had hidden her face in A's first picture.
+- `WORLD.light('r508Beam', k)` no longer needs the door's opening: the leaf itself stands in the light now (its shadow turns with it).

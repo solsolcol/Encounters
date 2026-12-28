@@ -1,0 +1,3 @@
+const out = [], h0 = (P) => { let h = null; P.model.traverse(o => { if (o.isBone && /head$/i.test(o.name)) h = o; }); return h; };
+await PLAY('trance', (t) => { if (Math.round(t * 30) % 3) return; out.push(t.toFixed(2) + ' yaw ' + YAW() + ' fov ' + camera.fov.toFixed(1) + ' | ravi ' + NDC(h0(cast.ravi)).slice(0, 2) + ' | pho ' + NDC(h0(cast.phoB)).slice(0, 2) + ' | amma ' + NDC(h0(cast.amma)).slice(0, 2) + ' | thing ' + NDC(h0(spirits.oppress)).slice(0, 2)); }, 12.4, 17.8);
+return 'R1 ' + JSON.stringify(R1) + ' RV205 ' + JSON.stringify((() => { const h = RUSH_AT(2.05); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], RS.z + 0.9987 * h[0] - 0.05 * h[1]]; })()) + '\n' + out.join('\n');

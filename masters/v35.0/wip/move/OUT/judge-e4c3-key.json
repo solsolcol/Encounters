@@ -1,0 +1,74 @@
+{
+ "01": {
+  "what": "his bai sri set down",
+  "film": "endA",
+  "screen": "desk",
+  "t0": 88.8,
+  "step": 0.14,
+  "X": "new",
+  "Y": "old"
+ },
+ "02": {
+  "what": "to Ton",
+  "film": "endA",
+  "screen": "desk",
+  "t0": 27.0,
+  "step": 0.25,
+  "X": "old",
+  "Y": "new"
+ },
+ "03": {
+  "what": "the petals at the festival",
+  "film": "festival",
+  "screen": "desk",
+  "t0": 33.9,
+  "step": 0.25,
+  "X": "new",
+  "Y": "old"
+ },
+ "04": {
+  "what": "the petals at the altar",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 68.4,
+  "step": 0.28,
+  "X": "old",
+  "Y": "new"
+ },
+ "05": {
+  "what": "his bai sri set down",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 88.8,
+  "step": 0.17,
+  "X": "new",
+  "Y": "old"
+ },
+ "06": {
+  "what": "the petals at the festival",
+  "film": "festival",
+  "screen": "phone",
+  "t0": 33.9,
+  "step": 0.3,
+  "X": "old",
+  "Y": "new"
+ },
+ "07": {
+  "what": "the petals at the altar",
+  "film": "endA",
+  "screen": "desk",
+  "t0": 68.4,
+  "step": 0.25,
+  "X": "new",
+  "Y": "old"
+ },
+ "08": {
+  "what": "from Ton to the mats",
+  "film": "endA",
+  "screen": "phone",
+  "t0": 40.6,
+  "step": 0.2,
+  "X": "old",
+  "Y": "new"
+ }
+}

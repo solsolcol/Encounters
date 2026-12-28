@@ -1,0 +1,6 @@
+exec(open('/tmp/claude-0/s/917798009212/scratchpad/ag/move/edit4.py').read().split("Y=E('c_yfilm.js')")[0])
+M=E('c_ymorning.js')
+M.rep("      inside: { lily: [HX - 3.58, -1.62, 0.5], ryan: [HX - 2.9, -1.98, 0.3], rose: [HX - 4.14, -1.02, 1.0],","      inside: { lily: [HX - 2.4, -1.94, -0.72], ryan: [HX - 3.14, -1.87, -0.42], rose: [HX - 4.14, -1.06, 0.3],",'inside')
+M.rep("      /* (D, five of them: the first in go on along the sofa's back, and Uncle Benny, the last, stays where he is, in the open door) */","      /* (the first in goes on along the sofa's back, and the next stops short of her: nobody has to pass anybody. D, five of them: Uncle Benny, the last, stays where he is, in the open door) */",'words')
+M.rep("      via:    { lily: [[HX - 3.8, -2.7], [HX - 3.74, -2.2]], ryan: [[HX - 3.73, -3.0], [HX - 3.8, -2.66], [HX - 3.78, -2.34], [HX - 3.46, -2.16]],","      via:    { lily: [[HX - 3.8, -2.7], [HX - 3.72, -2.26], [HX - 3.2, -2.08]], ryan: [[HX - 3.7, -3.0], [HX - 3.8, -2.66], [HX - 3.74, -2.3], [HX - 3.42, -2.03]],",'via')
+M.done(); print('ok')

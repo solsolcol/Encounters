@@ -1,0 +1,1 @@
+const o = []; const [film, T] = FILM('open'); for (const k in T) if (typeof T[k] === 'number') o.push([T[k], k + (SECS[k] ? ' (' + SECS[k] + ' s) ' + String(LINES[k] && LINES[k][1] || '').slice(0, 90) : '')]); return o.sort((a, b) => a[0] - b[0]).map(x => x[0].toFixed(2) + ' ' + x[1]).join('\n');

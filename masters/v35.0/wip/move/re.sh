@@ -1,0 +1,3 @@
+# re.sh <key> <cut>: the rest of what a parcel is asked: net whole, seen, inventory, data, the byte, the gate
+K=$1; C=$2; mkdir -p /root/move/out; node tools/net/net.mjs check $K --words 600 --moments > /root/move/out/net-$K-$C.txt 2>&1; grep -v "allows nothing" /root/move/out/net-$K-$C.txt | cut -c1-240 | tail -n 40; grep "allows nothing" /root/move/out/net-$K-$C.txt | cut -c1-240
+node tools/inventory.mjs $K --run | tail -n 3 | cut -c1-300; node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 1; python3 -I tools/assemble.py --same $K | tail -n 1; node tools/clashscan.mjs | tail -n 1; python3 -I tools/mergegate.py HEAD --chapters $K 2>&1 | tail -n 1 | cut -c1-300
