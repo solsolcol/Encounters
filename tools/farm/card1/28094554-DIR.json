@@ -1,0 +1,15 @@
+{
+ "id": "28094554-DIR",
+ "by": "DIR",
+ "commit": "1a12c9bcda279ce94b982a74fe44a2cbb5333d3e",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "board b4",
+   "run": "bash /root/dir/go2.sh b4 opening,fence ",
+   "mins": 25,
+   "want": "browser"
+  }
+ ],
+ "patch": "28094554-DIR.patch"
+}
