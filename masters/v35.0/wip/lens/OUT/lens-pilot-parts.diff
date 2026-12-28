@@ -1,0 +1,82 @@
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+index 21d7001f..bd07c45b 100644
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -98,6 +98,8 @@
+       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
+          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
+       ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
++      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
++      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady() || !FILMSAPI || !FILMSAPI.open) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.open(OP54), OP54.end); }; })(),
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
+index 6355a54d..c9a7f23a 100644
+--- a/masters/v32.0/parts/z_tail.js
++++ b/masters/v32.0/parts/z_tail.js
+@@ -93,10 +93,63 @@
+      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
+      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
+      The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
++  /* THE OPENING SHOT AGAIN (R291; DIR's list) */
++  const OPEN54 = (() => { const O = OP54; return [
++    /* 1  Where: the whole lit front of the hawker centre across the wet road, ten people small on its forecourt; the lens comes over the parked taxi's roof and down toward them. Zavier's thought. */
++    { t: 0, wide: [15.5, 2.6, 88.5], at: [-1.5, 2.2, 101.5], fov: [58, 44], to: { eye: [11.2, 1.7, 91.2], at: [-0.8, 1.7, 99.0], fov: [44, 34] } },
++    /* 2  Uncle Benny, full and happy, and Auntie Rose who will answer him: the two of them, the stalls bright behind */
++    { t: O.bn54o1 - 0.25, two: ['benny', 'rose'], from: 'chest', side: 24, push: 1.06 },
++    /* 3  Her answer past his shoulder: "You ate two plates." */
++    { t: O.rs54o1 - 0.15, over: 'benny', on: 'rose', size: [0.22, 0.26] },
++    /* 4  Auntie Lily looks for the boy */
++    { t: O.ly54o1 - 0.2, face: 'lily', size: [0.22, 0.25], side: -30 },
++    /* 5  and finds him: past her shoulder, a step behind everybody, looking away */
++    { t: O.ly54o1 + 2.5, over: 'lily', on: 'ryan', size: [0.17, 0.2] },
++    /* 6  The first we see of him near: polite, and not here */
++    { t: O.ry54o1 - 0.1, face: 'ryan', size: [0.26, 0.31], side: 26, push: 1.08 },
++    /* 7  The first of Zavier: his back, and the two of them before him, she presenting the boy */
++    { t: O.ly54o2 - 0.15, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.13, 0.17] },
++    /* 8  His face: the hall's light on it, the dark road behind him */
++    { t: O.zv54o2 - 0.25, face: 'zavier', size: [0.24, 0.29], side: 24 },
++    /* 9  Jason, phone out, the night too short for him: from a little below */
++    { t: O.js54o1 - 0.3, two: ['jason', 'meiling'], from: 'chest', side: 14, up: -0.18 },
++    /* 10 Mei Ling asks for it */
++    { t: O.ml54o1 - 0.15, over: 'jason', on: 'meiling', size: [0.22, 0.26] },
++    /* 11 "Old Changi Hospital." On his face, larger than anybody's yet */
++    { t: O.js54o2 - 0.15, face: 'jason', size: [0.29, 0.34], side: -18, up: -0.12 },
++    /* 12 "Down the road only." THE FIRST TIME WE LOOK THE OTHER WAY: from behind their backs, all of them dark against it, Zavier facing us, and behind him the footway going down to the trees, a lamp every forty metres. It draws back and up, slowly */
++    { t: O.js54o2 + 1.75, wide: [-1.1, 1.75, 101.4], at: [0.9, 1.35, 88.0], fov: [62, 48], to: { eye: [-1.4, 2.25, 103.0], at: [1.0, 1.3, 86.0], fov: [62, 48] } },
++    /* 13 Desmond has been in one hotel too many */
++    { t: O.ds54o1 - 0.1, face: 'desmond', size: [0.27, 0.32], side: 12, push: 1.1 },
++    /* 14 Jason, past him, all teeth */
++    { t: O.js54o3 - 0.15, over: 'desmond', on: 'jason', size: [0.2, 0.24] },
++    /* 15 THE WARNING. Auntie Lily, and the lens goes in on her as she says it, so slowly that it is there before one sees it */
++    { t: O.ly54o3 - 0.15, face: 'lily', size: [0.2, 0.23], side: 14, push: 1.55 },
++    /* 16 "...don't anyhow point, don't anyhow say": and the one who will, not listening. In profile, the dark before his face */
++    { t: O.ly54o3 + 4.55, face: 'ryan', size: [0.24, 0.29], side: 62, at: 'left' },
++    /* 17 "Auntie, Brother is here what.": everybody turns to him. Over his shoulder, from low, all of them */
++    { t: O.js54o4 - 0.15, over: 'zavier', on: 'jason', with: ['lily', 'meiling', 'desmond'], size: [0.08, 0.1], up: -0.1 },
++    /* 18 His thought, on him alone, slowly nearer; the lamps of the road soft behind his ear */
++    { t: O.zv54o3 - 0.35, face: 'zavier', size: [0.24, 0.28], side: -22, push: 1.35 },
++    /* 19 "Okay. Outside only.": from among them, between two shoulders, as they see him */
++    { t: O.zv54o4 - 0.1, over: 'meiling', on: 'zavier', size: [0.17, 0.21] },
++    /* 20 "Nobody goes past any fence.": who has to hear it, and is grinning */
++    { t: O.zv54o4 + 2.95, two: ['jason', 'meiling'], from: 'chest', side: -20 },
++    /* 21 "And all of you walk behind me.": him, a little from below: they will */
++    { t: O.zv54o4 + 5.0, face: 'zavier', size: [0.26, 0.31], side: 16, up: -0.14 },
++    /* 22 "...I walk in the middle." Desmond between the couple, already in the middle */
++    { t: O.ds54o2 - 0.35, two: ['desmond', 'ravi', 'mala'], from: 'waist', side: 10 },
++    /* 23 From out there, where he looks: the lit hall far off at the end of the dark road, ten people in it the size of a finger; her question near in our ears */
++    { t: O.turn - 0.15, wide: [2.2, 2.3, 40.0], at: [-0.6, 1.9, 98.0], fov: [16, 11], to: { eye: [2.2, 2.3, 40.8], at: [-0.6, 1.9, 98.0], fov: [14, 9.5] } },
++    /* 24 THE NEAREST OF THE FILM: his face as he says "Nothing, Auntie.": his eyes come back from it, and go again */
++    { t: O.ry54o2 - 0.35, face: 'ryan', size: [0.36, 0.43], side: 30, push: 1.06 },
++    /* 25 Zavier's own eyes: the road */
++    { t: O.road, eyes: true }
++  ]; })();
+   const LIFE54 = (() => {
+     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+     return {
+-      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
+         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"

@@ -16,6 +16,8 @@ const PUT = [
   ['plHook', 'function plHook(sh, U, hair, wet)', 'function plHook(sh, U, hair, wet, nose)'],
   ['plHook', "(wet ? PLNOSE : ", "(wet || nose ? PLNOSE : "],
   /* the nose's own shade stays on the face, the jaw's on the neck: with a head bowed the first fell on a chest as a round spot, and the second took the orange leaves printed on a shirt for skin (episode 5 chapter 4's Ryan and Jason) */
+  /* the edge from a lamp behind somebody lies on what faces the lens, never on the inside of a sleeve or a back seen through an armpit (bodies whose shade was never traced: white flakes at Auntie Lily's arm, 28 Dec 2026) */
+  ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * lid_ * plPass(d) : 0.0);'],
   ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
   ['plHook', 'smoothstep(-0.20, -0.14, s_) * plSk;', 'smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, length(cross(vPlW - uPlH.xyz, normalize(uPlUp.xyz + vec3(0.0, 1.0, 0.0)))))) * plSk;'],
   /* how much of a lamp's own shine a cloth keeps (index.mjs `satin`; skin, hair and eyes keep all of theirs): a strong lamp behind somebody whose shade was never traced drew white flecks in the folds of a shirt */

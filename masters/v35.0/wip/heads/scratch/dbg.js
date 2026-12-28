@@ -1,0 +1,1 @@
+const [film] = FILM('endA'); for (let u = 57.6; u <= 58.8; u += 0.05) film.frame(u); const P = cast.ryan, F = P.face, I = ctx.faces.I; return { rest: P.self.rest, hold: P.self.hold, fvW: [P.fv[I.eyeWideLeft], P.fv[I.eyeWideRight], P.fv[I.eyeBlinkLeft], P.fv[I.eyeSquintLeft]], hd: [F.hd.w[F.hd.D.eyeWideLeft], F.hd.w[F.hd.D.eyeWideRight]], mood: MOOD54.A.ryan };

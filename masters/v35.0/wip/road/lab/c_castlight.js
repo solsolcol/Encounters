@@ -15,7 +15,7 @@
       const many54 = (m, ro) => { const q = new THREE.InstancedMesh(g, m, N); q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); q.setColorAt(0, _phC.setRGB(0, 0, 0)); q.instanceColor.setUsage(THREE.DynamicDrawUsage); q.frustumCulled = false; q.renderOrder = ro; q.name = "the phones' light on the path"; q.count = 0; gR.add(q); return q; };
       PHN54.lit = [many54(litMat54(pic, 0xffffff), 3), many54(litMat54(pic, 0xffffff), 3)]; PHN54.hz = many54(litMat54(pic, 0xffffff, true), 3);
       const P = new THREE.BufferGeometry(); P.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage)); P.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage)); owned.push(P);
-      const m = new THREE.PointsMaterial({ size: 0.17, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); m.toneMapped = false; mats.push(m); PHN54.dots = new THREE.Points(P, m); PHN54.dots.frustumCulled = false; PHN54.dots.renderOrder = 7; PHN54.dots.name = 'the phones in their hands'; gR.add(PHN54.dots);
+      const m = new THREE.PointsMaterial({ size: 0.10, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); m.toneMapped = false; mats.push(m); PHN54.dots = new THREE.Points(P, m); PHN54.dots.frustumCulled = false; PHN54.dots.renderOrder = 7; PHN54.dots.name = 'the phones in their hands'; gR.add(PHN54.dots);
       NINE.forEach((n, i) => PHN54.list.push({ n, i, k: 0, at: [0, 0, 0], g: [0, 0.05, 0], ry: 0, y0: 0, ph: r() * 6.283, w: 0.6 + r() * 0.5, br: 0.75 + r() * 0.5, hand: null }));
     }
     /* (run by nightTick, before every drawing: v how far along the road into the night they stand, 0 in the village) */
@@ -27,8 +27,8 @@
     }
     function phonesLay54() {
       const D = PHN54; if (!D.made) return; let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;
-      for (const H of D.list) { const k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.62 * k, 0.70 * k, 0.85 * k); if (!(k > 0.004)) continue;
-        _phE.set(0, H.ry + Math.PI, 0); _phM.compose(_ph.set(H.g[0], H.y0 + 0.045 + 0.0012 * H.i, H.g[2]), _phQ.setFromEuler(_phE), _phS.set(1.05, 1, 1.75)); for (const q of [...D.lit, D.hz]) q.setMatrixAt(n, _phM); for (const q of D.lit) q.setColorAt(n, _phC.setRGB(0.80 * k, 0.86 * k, k)); D.hz.setColorAt(n, _phC.setRGB(0.026 * k, 0.030 * k, 0.038 * k)); n++; }
+      for (const H of D.list) { const k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue;
+        _phE.set(0, H.ry + Math.PI, 0); _phM.compose(_ph.set(H.g[0], H.y0 + 0.045 + 0.0012 * H.i, H.g[2]), _phQ.setFromEuler(_phE), _phS.set(1.05, 1, 1.75)); for (const q of [...D.lit, D.hz]) q.setMatrixAt(n, _phM); for (const q of D.lit) q.setColorAt(n, _phC.setRGB(0.58 * k, 0.61 * k, 0.68 * k)); D.hz.setColorAt(n, _phC.setRGB(0.026 * k, 0.030 * k, 0.038 * k)); n++; }
       p.needsUpdate = c.needsUpdate = true; for (const q of [...D.lit, D.hz]) { q.count = n; q.visible = n > 0; if (n) { q.instanceMatrix.needsUpdate = true; q.instanceColor.needsUpdate = true; } } D.dots.visible = n > 0; D.n = n;
     }
     /* ---- THE LAMPS, where each hangs, its colour, how much it gives (src/light/index.mjs says what each word is) */

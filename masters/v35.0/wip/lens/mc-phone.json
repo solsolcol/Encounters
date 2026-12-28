@@ -1,19 +1,19 @@
 {
  "chapter": "e5c4",
  "frame": "phone",
- "asset": "e5c4.deac7bd673.js",
- "sha1": "ea5c918735a28a6d0bdfdc4a379f28a41a91215e",
- "at": "2026-12-28T08:37:20.057Z",
+ "asset": "e5c4.2a830ed794.js",
+ "sha1": "a2a061871953e49eca449779e3e19a27cbae28e1",
+ "at": "2026-12-28T09:13:13.741Z",
  "films": {
   "open": {
    "secs": 86.7,
    "frames": 2602,
    "read": {
     "ryan": 1117,
-    "jason": 1222,
-    "lily": 706,
-    "desmond": 679,
-    "benny": 361,
+    "jason": 1180,
+    "lily": 736,
+    "desmond": 754,
+    "benny": 347,
     "rose": 764,
     "meiling": 1011,
     "ravi": 462,

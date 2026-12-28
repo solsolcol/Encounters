@@ -25,3 +25,9 @@
 
 ## NEXT (the order)
 1 the mouths (all nine, one recipe) 2 Ryan's skin 3 Ryan's hair and brows 4 moods and brows, Mei Ling's lip, eyes 5 the wait 6 checks, one diff, judge's folder again 7 the next chapters' people.
+
+## 09:15 UTC: WHAT IS IN MY TREE NOW (over the last state)
+- NEW MOUTHS (tools/face/mouthnew.mjs; scratch/mkmouths.sh makes the seven into new/, copied into tree/assets): enamel .525 .445 .338, show 3.0 (Ryan, Jason, Mei Ling), 2.9 (Lily, Rose, Benny), 3.1 (Desmond). Proof 0 to 2.7 sq mm.
+- mix.mjs person options `side` (eyes aside), `knit` (knit brow), `lift` (upper lip and nose); cast.mjs sideOf; c_zzface.js: TONE54 (Ryan's one skin: face .970 .952 .880, neck+arms 1 1.018 1.105, lips .26), eH (no lamp on an eye from aside), the moods less tired, brows less knit, made smiles taken back more (Rose, Benny, Jason), eyes a little wider at rest.
+- tools/face/loose.py learned `--who fringe`; loose/p54hairs.glb made (1,100 hairs, 154 KB): NOT WIRED YET (needs a ribbon shader in the chapter, build.py row, credits none).
+- On the card q = this state (mk5.sh h5.diff), pictures p/f1 -> pic/in3/f1 (q) beside pic/in2/d1 (p). LOOKING AT THEM NOW: v1 (Desmond), v2 (the door), v3 (Ryan at the hawker centre): skin one, faces uneasy.

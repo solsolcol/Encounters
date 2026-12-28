@@ -1,8 +1,8 @@
 {
  "road": {
   "lit": 5.5,
-  "follow": 0.22,
-  "low": 0.8,
+  "follow": 0.45,
+  "low": 0.35,
   "high": 10,
   "fill": 1,
   "round": 0.42,
@@ -13,26 +13,38 @@
   "edge": 1.5,
   "cloth": 0.5,
   "satin": 0.25,
-  "beam": 0.55,
-  "strand": 5,
-  "gloss": 2.3
+  "beam": 0.2
+ },
+ "hill": {
+  "lit": 5.0,
+  "follow": 0.3,
+  "low": 0.6,
+  "high": 10,
+  "fill": 1,
+  "round": 0.7,
+  "key": 0,
+  "floor": 0.2,
+  "colour": 0.3,
+  "soft": 0.16,
+  "edge": 1.5,
+  "cloth": 0.5,
+  "satin": 0.25,
+  "beam": 0.2
  },
  "village": {
-  "lit": 2.0,
+  "lit": 3.0,
   "follow": 0.3,
   "fill": 1,
   "key": 0,
   "low": 0.7,
-  "round": 0.75,
+  "round": 0.9,
   "soft": 0.45,
   "edge": 1.6,
   "grey": 0.1,
   "colour": 0.3,
   "cloth": 0.5,
   "satin": 0.4,
-  "beam": 0.55,
-  "strand": 5,
-  "gloss": 2.3
+  "beam": 0.55
  },
  "flat": {
   "lit": 1.4,
@@ -42,9 +54,6 @@
   "round": 1.4,
   "grey": 0.1,
   "cloth": 0.6,
-  "satin": 0.6,
-  "strand": 5,
-  "gloss": 2.3
- },
- "numbers": "{sheen:.12,back:[.2,.1,.2,.4]}"
+  "satin": 0.6
+ }
 }

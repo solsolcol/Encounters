@@ -271,23 +271,23 @@ index 67397d9d..976d7b7d 100644
      /* ---- THE STOOL'S GLOW: on the floor round his stool while it is the order (a press or a step into it sits him) */
      const tGlowW = tex(makeGlowTex(THREE, cnv, [255, 226, 170]));
 diff --git a/src/people/index.mjs b/src/people/index.mjs
-index 0f99753d..0733c237 100644
+index 0f99753d..0ccd355e 100644
 --- a/src/people/index.mjs
 +++ b/src/people/index.mjs
 @@ -95,10 +95,14 @@ export function peopleLib(THREE, ENG) {
          const k = 1 - Math.exp(-d / T); S.ux += (rx * f * up - S.ux) * k; S.uz += (rz * f * up - S.uz) * k; S.ex += (rx - S.ux) * d; S.ez += (rz - S.uz) * d; const e = Math.hypot(S.ex, S.ez); if (e > far) { S.ex *= far / e; S.ez *= far / e; } }
        G.x = x - S.ex - (S.kx || 0); G.z = z - S.ez - (S.kz || 0); X.speed = Math.hypot(S.ux, S.uz); } else if (S.kick) { G.x = x - S.kx; G.z = z - S.kz; X.speed = Math.hypot(rx - S.wx, rz - S.wz); } else { X.speed = rv; } S.v2 = S.v; S.v = rv; S.rx = rx; S.rz = rz;
    }
-+  /* (28 Dec 2026: THE HEAD GOES FIRST, AND TAKES A THIRD OF A SECOND TO. A chapter that swings somebody round by less than a jump, 33 degrees in one picture as he sets off for the shelf (episode 3 chapter 4's owner), had his hips brought round as a body comes round, and his head and chest given the whole of it in that same picture: the head was flung, and both hands with the chest. What a turn
-+     quicker than a head goes (HEADQ, 240 degrees a second) leaves the head behind by is `h`, spent on a spring that never goes past its mark (HEADW: 33 degrees in a third of a second, six a picture at the most). A turn at a body's own pace is as it was, the head there at once) */
++  /* (28 Dec 2026: THE HEAD GOES FIRST, AND TAKES A THIRD OF A SECOND TO. A chapter that swings somebody round by less than a jump, 33 degrees in one picture as he sets off for the shelf (episode 3 chapter 4's owner), had his hips brought round as a body comes round, and his head and chest given the whole of it in that same picture: the head was flung, and both hands with the chest. What such a
++     leap (its pace changed by more than HEADQ, 240 degrees a second, in one picture) leaves the head behind by is `h`, spent on a spring that never goes past its mark (HEADW: 33 degrees in a third of a second, six a picture at the most). A turn that gathers its pace, however quick, is as it was: the head there at once) */
 +  const HEADQ = 240 * D2R, HEADW = 14;
    /* ---- a body that comes round no faster than people do, and gathers that and spends it as people do: the hips are a fifth of a second behind the way the chapter turns them and never past `most`, so the head is there first, the chest after it, the hips last (lead, below); what is left of a quick turn is made as the walk begins */
    function turned(X, d, cut) {
 -    const G = X.group.rotation, S = X.trn || (X.trn = { e: 0, w: 0, was: null }), y = G.y, most = (X.o.turns || 165) * D2R; X.aim = y; if (cut || S.was == null || X.carried) { S.was = y; S.e = S.w = 0; return; } if (d < 1e-4) { G.y = y - S.e; return; }
 -    const r = L.angDiff(S.was, y); S.was = y; X.aim = y; if (Math.abs(r) > (4 + 900 * d) * D2R) { S.e = S.w = 0; return; }      // (a jump is the easing's to mend, not this)
-+    const G = X.group.rotation, S = X.trn || (X.trn = { e: 0, w: 0, was: null }), y = G.y, most = (X.o.turns || 165) * D2R; X.aim = y; if (cut || S.was == null || X.carried) { S.was = y; S.e = S.w = 0; S.h = S.hv = 0; return; } if (d < 1e-4) { G.y = y - S.e; return; }
-+    const r = L.angDiff(S.was, y); S.was = y; X.aim = y; if (Math.abs(r) > (4 + 900 * d) * D2R) { S.e = S.w = 0; S.h = S.hv = 0; return; }      // (a jump is the easing's to mend, not this)
-+    if (!X.first) { if (Math.abs(r) / d > HEADQ) S.h = (S.h || 0) + r; if (S.h) { const c1 = S.h, c2 = (S.hv || 0) + HEADW * c1, q = Math.exp(-HEADW * d); S.h = (c1 + c2 * d) * q; S.hv = (c2 - HEADW * (c1 + c2 * d)) * q; if (Math.abs(S.h) < 2e-3 && Math.abs(S.hv) < 0.05) S.h = S.hv = 0; } }
++    const G = X.group.rotation, S = X.trn || (X.trn = { e: 0, w: 0, was: null }), y = G.y, most = (X.o.turns || 165) * D2R; X.aim = y; if (cut || S.was == null || X.carried) { S.was = y; S.e = S.w = 0; S.h = S.hv = S.r0 = 0; S.lp = false; return; } if (d < 1e-4) { G.y = y - S.e; return; }
++    const r = L.angDiff(S.was, y); S.was = y; X.aim = y; if (Math.abs(r) > (4 + 900 * d) * D2R) { S.e = S.w = 0; S.h = S.hv = S.r0 = 0; S.lp = false; return; }      // (a jump is the easing's to mend, not this)
++    if (!X.first) { const r0 = S.r0 || 0, leapt = Math.abs(r / d - r0) > HEADQ; if (leapt) S.h = (S.h || 0) + r; if (!leapt || S.lp) S.r0 = r / d; S.lp = leapt; if (S.h) { const c1 = S.h, c2 = (S.hv || 0) + HEADW * c1, q = Math.exp(-HEADW * d); S.h = (c1 + c2 * d) * q; S.hv = (c2 - HEADW * (c1 + c2 * d)) * q; if (Math.abs(S.h) < 2e-3 && Math.abs(S.hv) < 0.05) S.h = S.hv = 0; } }
      if (Math.abs(r) / d > (X.o.pace === false ? most * 0.8 : 30 * D2R) || Math.abs(S.e) > 1e-3) { S.e += r; if (X.o.pace === false) { const want = Math.max(-most, Math.min(most, S.e / 0.13)); S.w += (want - S.w) * (1 - Math.exp(-d / 0.05)); } else { const want = Math.max(-most, Math.min(most, S.e / 0.2)); S.w += Math.max(-13 * d, Math.min(13 * d, want - S.w)); }
        let g = S.w * d; if (X.first ? Math.abs(g) > Math.abs(S.e) : Math.abs(g) > Math.abs(S.e) && g * S.e > 0) { g = S.e; if (!X.first) S.w = g / d; } S.e -= g; if (Math.abs(S.e) < 2e-3 && Math.abs(r) / d < 0.2) { S.e = S.w = 0; } G.y = y - S.e; } else S.w = r / d;
    }
