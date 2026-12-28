@@ -1,0 +1,28 @@
+{
+ "id": "28080754-DESKns",
+ "by": "DESKns",
+ "commit": "a32ee7366e10728c80185eedeb88a18ba2b1ffc1",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "ns e3c3 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e3c3 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ns e3c3 desk",
+   "run": "PLAIN=1 CH=e3c3 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ns ch5 phone",
+   "run": "FRAME=phone PLAIN=1 CH=ch5 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28080754-DESKns.patch"
+}
