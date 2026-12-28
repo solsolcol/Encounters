@@ -1,0 +1,20 @@
+{
+ "id": "28084708-WORDSd",
+ "by": "WORDSd",
+ "commit": "b11e0f58d06b746588132795216d69eab469fd3b",
+ "rank": 2,
+ "stay": 1,
+ "parts": [
+  "net base e1",
+  "net base e5"
+ ],
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net base e1 + net base e5",
+   "run": "d=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c \"$2\" > $d/$1.txt 2>&1; echo \"$? $(( $(date +%s) - t ))\" > $d/$1.end; }; part 1 'node tools/net/net.mjs check ch1 ch2 ch3 ch4 ch5 --build dist' & part 2 'node tools/net/net.mjs check e5c1 e5c2 e5c3 e5c4 e5c5 --build dist' & wait; x=0; for i in $(seq 2); do read e s < $d/$i.end; [ \"$e\" = 0 ] || x=1; echo \"=== part $i $e $s\"; cat $d/$i.txt; echo; done; exit $x",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
