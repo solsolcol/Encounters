@@ -1,0 +1,50 @@
+diff --git a/tools/inventory-run.mjs b/tools/inventory-run.mjs
+index b28909ca..e9d8428a 100644
+--- a/tools/inventory-run.mjs
++++ b/tools/inventory-run.mjs
+@@ -46,9 +46,9 @@ out.phases['as play begins'] = look(); whole(); spaceFirst(); say(at(), key, 'th
+ const CH = E.chapter, ENDS = { e2c1: 'decide', e2c2: 'ask', e2c3: 'decide', e2c4: 'decide', e2c5: 'decide', e3c1: 'decide', e3c2: 'decide', e3c3: 'decide', e3c4: 'decide', e3c5: 'decide', e4c1: 'decide', e4c2: 'decide', e4c3: 'decide', e4c4: 'bless', e4c5: 'ask', e5c1: 'ask', e5c2: 'ask:e', e5c3: 'lift', e5c4: 'turn', e5c5: 'ask:H,P,3' }, own = Object.keys(CH.films || {}); if (!CH.films) CH.films = {}; (CH.scenes || []).forEach((f, i) => { if (typeof f === 'function') CH.films['ending ' + 'ABCDEF'[i]] = f; });
+ for (const k of [...own, ...Object.keys(CH.films).filter(x => x.startsWith('ending '))]) { if (!(await toPlay(600))) { out.errs.push(k + ': the game is in ' + E.getState()); continue; } if (k.startsWith('ending ') && E.stage.applyPhase) { try { E.stage.applyPhase(ENDS[key] || S.phases[S.phases.length - 1]); } catch { /* as it stands */ } } let ok = false; try { ok = E.kit.film(k); if (!ok) { await toPlay(300); ok = E.kit.film(k); } } catch (e) { out.errs.push(k + ' threw: ' + e.message.slice(0, 140)); } if (!ok) { out.errs.push(k + ': refused'); continue; } let n = 0; while (!E.cine.active() && n++ < 300) await P.step(50, 1); if (E.cine.active()) await film(k); }
+ await toPlay(600); await P.step(100, 1);
+-/* everything that stands in its scene, seen or hidden, by the nearest name over it */      // (an error of getBoundingClientRect is this page's own: it has no layout to measure)
++/* everything that stands in its scene, seen or hidden, by the nearest name over it */
+ const nameOf = (o) => { const L = []; for (let a = o; a && a !== E.scene && L.length < 2; a = a.parent) if (a.name && !/^(Scene|AuxScene|RootNode|Object_\d+|mesh_?\d*|Node_?\d*)$/i.test(a.name)) L.push(a.name.slice(0, 26)); return L.join('<') || '-'; };
+ const put = (T, k, o) => { const q = T[k] || (T[k] = [0, []]); q[0]++; if (q[1].length < 6) { o.updateWorldMatrix(true, false); v.setFromMatrixPosition(o.matrixWorld); q[1].push([r1(v.x), r1(v.y), r1(v.z)]); } };
+ E.scene.traverse(o => { if (o.userData.__svTwin || isMe(o)) return; if (o.isLight) return put(out.lights, `${o.type} #${o.color ? o.color.getHexString() : ''} ${nameOf(o)}`, o); if (o.isSkinnedMesh || !(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return; const G = o.geometry, n = G && G.attributes && G.attributes.position ? G.attributes.position.count : 0, f = [...((signs.things || {})[n] || [])], many = o.isInstancedMesh ? ` x${o.count}` : ''; put(out.props, (o.isSprite ? 'card' : f.length && n > 60 ? 'file ' + f.sort()[0] : (G && G.type || '?').replace('Geometry', '')) + ' ' + n + many + ' ' + nameOf(o), o); });
+-for (const T of [out.props, out.lights]) for (const k in T) if (T[k][0] > 2) T[k].length = 1; out.errs.push(...P.errs.filter(e => !/getBoundingClientRect is not a function/.test(e)).slice(0, 6).map(e => e.slice(0, 160))); if (!out.errs.length) delete out.errs; const n = (T) => Object.values(T).reduce((a, q) => a + q[0], 0);
++for (const T of [out.props, out.lights]) for (const k in T) if (T[k][0] > 2) T[k].length = 1; out.errs.push(...P.errs.slice(0, 6).map(e => e.slice(0, 160))); if (!out.errs.length) delete out.errs; const n = (T) => Object.values(T).reduce((a, q) => a + q[0], 0);
+ say(at(), key, `${Object.keys(out.phases).length} phases, ${n(out.props)} props of ${Object.keys(out.props).length} kinds, ${n(out.lights)} lights, ${Object.keys(out.films).length} films, ${(out.errs || []).length} errors${out.errs ? ': ' + out.errs.slice(0, 4).join(' | ').slice(0, 500) : ''}`); if (process.env.INV_CELLS) { const z = pack(U); fs.writeFileSync(process.env.INV_CELLS, z); say(at(), key, `the room: ${U.cells.size} cubes of ${U.size} m, ${U.wide.size} of a metre, ${U.meshes} meshes and ${Math.round(U.tris / 1000)} thousand triangles walked, ${(z.length / 1024).toFixed(0)} KB`); } say('STAGE ' + JSON.stringify(out)); process.exit(0);
+diff --git a/tools/net/allow/e4c3-said.json b/tools/net/allow/e4c3-said.json
+index f681cdb0..88153296 100644
+--- a/tools/net/allow/e4c3-said.json
++++ b/tools/net/allow/e4c3-said.json
+@@ -1,4 +1,5 @@
+ [
+   {"chapter": "e4c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
+-  {"chapter": "e4c3", "seg": "ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
++  {"chapter": "e4c3", "seg": "ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"},
++  {"chapter": "e4c3", "seg": "phase taught|film answers|film tell|press hall > kneel2", "kind": "paint", "who": "Buffer 4*", "sign": "gone", "why": "no change of the game (28 Dec 2026): until build 265 the net's plain page cut a frame short wherever a line's words were being placed (it had no measure for a stretch of words), and what comes later in that frame stood still in what was kept; the very same build stepped without the page's new line is the same. It goes when this chapter is written again (net.mjs write)"}
+ ]
+diff --git a/tools/net/allow/e5c1-said.json b/tools/net/allow/e5c1-said.json
+index 6484efb0..3d49b017 100644
+--- a/tools/net/allow/e5c1-said.json
++++ b/tools/net/allow/e5c1-said.json
+@@ -1,4 +1,5 @@
+ [
+   {"chapter": "e5c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
+-  {"chapter": "e5c1", "seg": "ending A|ending B|ending C|ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
++  {"chapter": "e5c1", "seg": "ending A|ending B|ending C|ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"},
++  {"chapter": "e5c1", "seg": "press night > getup", "kind": "words", "who": "#waypoint", "sign": "new", "why": "no change of the game (28 Dec 2026): until build 265 the net's plain page cut a frame short wherever a line's words were being placed (it had no measure for a stretch of words), and what comes later in that frame stood still in what was kept; the very same build stepped without the page's new line is the same. It goes when this chapter is written again (net.mjs write)"}
+ ]
+diff --git a/tools/net/step.mjs b/tools/net/step.mjs
+index 3054aafb..4d9fff12 100644
+--- a/tools/net/step.mjs
++++ b/tools/net/step.mjs
+@@ -164,5 +164,6 @@ await turn();
+ /* every thing that can be pressed, in every phase, pressed; three seconds of what answers */
+ let pressedN = 0; for (const ph of [null, ...phs]) for (const h of LIST.get(ph) || []) J('press ' + (ph ?? 'play') + ' > ' + h, async (l) => { await fresh(l); await phase(ph); await until(() => pressable().some(p => p[0] === h), 14); const s = pressable().find(p => p[0] === h); if (!s) { out.errs.push(l + ': not there to press'); return; } const Q = reader(true); let r; try { r = typeof s[6].onInteract === 'function' ? s[6].onInteract(s[6]) : null; } catch (e) { out.errs.push(l + ' threw: ' + e.message.slice(0, 140)); return; } for (let i = 0; i < 30; i++) { Q.take(E.cine.active() ? E.cine.t() : undefined); await go(); await go(); } const S = Q.end(); S.now = stands(); S.now.answer = r === false ? 'refused' : 'taken'; keep(l, S, 'pressed'); pressedN++; });
+ await turn(); if (pressedN) say(at(), key, pressedN, 'things pressed');
+-out.errs.push(...[...new Set(P.errs.filter(e => !/getBoundingClientRect is not a function/.test(e)).map(e => e.slice(0, 200)))].slice(0, 12)); if (INPIC) INPIC.write(process.env.NET_SEEN); out.ids = IDS; out.assets = [...ASKED].sort(); const f = opt('out') || `${key}.json.gz`, buf = zlib.gzipSync(Buffer.from(JSON.stringify(out)), { level: 9 }); fs.writeFileSync(f + '.new', buf); fs.renameSync(f + '.new', f);
++/* (whatever the page threw in a frame is said, all of it: until 28 Dec 2026 one kind was passed over, the page having no measure for a box, and 226 frames of one run were cut short by it unseen. The page answers it now: page.mjs) */
++out.errs.push(...[...new Set(P.errs.map(e => e.slice(0, 200)))].slice(0, 12)); if (INPIC) INPIC.write(process.env.NET_SEEN); out.ids = IDS; out.assets = [...ASKED].sort(); const f = opt('out') || `${key}.json.gz`, buf = zlib.gzipSync(Buffer.from(JSON.stringify(out)), { level: 9 }); fs.writeFileSync(f + '.new', buf); fs.renameSync(f + '.new', f);
+ say(at(), key, 'WRITTEN', f, (buf.length / 1024).toFixed(0) + ' KB', out.order.length + ' segments', out.errs.length + ' errors', out.errs.slice(0, 8).join(' | ').slice(0, 1200)); process.exit(0);

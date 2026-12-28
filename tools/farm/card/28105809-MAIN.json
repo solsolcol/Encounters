@@ -1,0 +1,21 @@
+{
+ "id": "28105809-MAIN",
+ "by": "MAIN",
+ "commit": "265451ec1f8eeba32e1d70cbf1575c559614fe49",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "net without the exception",
+   "run": "node tools/net/net.mjs check e4c3 e4c4 ch3",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e4c3",
+   "run": "node tools/inventory.mjs e4c3 --run",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28105809-MAIN.patch"
+}
