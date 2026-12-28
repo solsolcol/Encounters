@@ -1483,7 +1483,7 @@ for _k, _p in json.loads(_wp.stdout).items():
     _new = d / f'assets/wordpack_{_k}.new'; _new.write_text(json.dumps(_p, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); _new.replace(d / f'assets/wordpack_{_k}.json')
     ASSETS[f'wordpack_{_k}'] = (f'assets/wordpack_{_k}.json', True, False); HOSTED_ONLY.add(f'wordpack_{_k}')
 # v35.0 (28 Dec 2026, his R307, R308): THE PLACE'S OWN SHADE, worked out from a chapter's own walls (tools/place): one small file a chapter, found by its name; a chapter without one is drawn as before (src/place/index.mjs)
-for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').glob('skin_*.jpg')), *sorted((d / 'assets').glob('ph_*.*')), *sorted((d / 'assets').glob('sky_*.jpg'))]:
+for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').glob('skin_*.jpg')), *sorted((d / 'assets').glob('ph_*.*')), *sorted((d / 'assets').glob('sky_*.jpg')), *sorted((d / 'assets').glob('hand_*.jpg'))]:
     ASSETS[_f.stem] = (f'assets/{_f.name}', True, False); HOSTED_ONLY.add(_f.stem)
 ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
 HOSTED_ONLY.add('opuspack')

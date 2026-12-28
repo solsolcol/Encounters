@@ -12,6 +12,7 @@ import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, 
 import CHLOOKS from './place/looks.json';
 import { skyLib } from './place/sky.mjs';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
+import { handLib } from './place/hand.mjs';    // v35.0: REAL SKIN ON HIS OWN HAND, and the light of the place on it (the hundred-and-twenty-ninth seam's)
 import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
@@ -15112,6 +15113,7 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
 /* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
 window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.name = n; return m; };
 const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+const HAND = handLib(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
 const PROPS = propsLib(THREE, { scene, pic: (k) => loadBeside(k, loadImageTexture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
@@ -15227,7 +15229,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), HAND.on(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -15819,6 +15821,7 @@ assetBytes('hands').then(handsBuf => new GLTFLoaderMO().parse(handsBuf, '', (glt
     o.material.color.setHex(0xC08E6E);
     o.material.roughness = 0.72;
     o.material.metalness = 0.0;
+    HAND.dress(o.material);             // v35.0: its real skin, in a chapter that has the finale's look (src/place/hand.mjs); else as it was
   });
 
   // Every hand model arrives in a different orientation, so rather than
@@ -23934,7 +23937,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); HAND.on(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -26853,7 +26856,8 @@ function tick(now = 0) {
   if (state !== 'title' && !tag.on && !LIFE.other && (handsReady || ledUp) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUp)) {   // v24.0: and the ledger's book (S43)
     renderer.autoClear = false;
     renderer.clearDepth();
-    renderer.render(vmScene, vmCam);
+    const hl = HAND.lay(PLACE.around(), vmKey, vmHemi, camera);      // v35.0: in the light of where he stands, for this drawing alone
+    renderer.render(vmScene, vmCam); if (hl) HAND.back(vmKey, vmHemi);
     renderer.autoClear = true;
     vmPassN++;                             // v28.0: the hands' passes drawn, for the fixture
   } else vmScene.updateMatrixWorld();    // nothing to draw, but whatever reads a hand's matrix reads it fresh
