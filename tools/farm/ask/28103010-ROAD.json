@@ -1,0 +1,65 @@
+{
+ "id": "28103010-ROAD",
+ "by": "ROAD",
+ "commit": "350009d213e9d7a9140836662c8cadc7a207c808",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c4 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 3 A=199.5-298.5#3 B=199.5-298.5#3 C=199.5-298.5#3 C=298.5-#4 D=199.5-298.5#3 opening=199.5-298.5#3 opening=298.5-#4",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, phone 2",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 3 A=0-100.5#1 A=298.5-#4 B=0-100.5#1 C=0-100.5#1 D=0-100.5#1 D=298.5-#4 fence=0-#1 turn=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, phone 3",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 3 A=100.5-199.5#2 B=100.5-199.5#2 B=298.5-#4 C=100.5-199.5#2 D=100.5-199.5#2 opening=0-100.5#1 opening=100.5-199.5#2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 A=199.5-265.5#4 B=265.5-331.5#5 D=0-67.5#1 opening=133.5-199.5#3 opening=331.5-#6 turn=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 A=265.5-331.5#5 A=331.5-#6 C=0-67.5#1 D=67.5-133.5#2 opening=199.5-265.5#4",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 3",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 B=0-67.5#1 B=331.5-#6 C=67.5-133.5#2 D=133.5-199.5#3 opening=265.5-331.5#5",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 4",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 A=0-67.5#1 B=67.5-133.5#2 C=133.5-199.5#3 C=331.5-#6 D=199.5-265.5#4",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 5",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 A=67.5-133.5#2 B=133.5-199.5#3 C=199.5-265.5#4 D=265.5-331.5#5 D=331.5-#6",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 6",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 A=133.5-199.5#3 B=199.5-265.5#4 C=265.5-331.5#5 fence=0-#1 opening=0-67.5#1 opening=67.5-133.5#2",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28103010-ROAD.patch"
+}
