@@ -9464,9 +9464,8 @@
        counting up to 3; his room, 304, his bag open on the bed; the window, the town and the far chedi; play begins in his
        room, in its light */
     /* (v35.0, z_shots.js: his face at 304's window, seen from outside it) WHAT A PANE AT NIGHT GIVES BACK to whoever looks in at it: the town the window looks out on (b_world.js: the photograph round the window), the other way round, faint on the glass, and the one bright thing in it, the lit temple, beside the face that is looking at it. Painted once, small, under the opening's first black, from the photograph that is there already; drawn with the photograph's own kind of paint, so nothing is made ready in the middle of the film */
-    let gTown = null, gOwn = null;
+    let gTown = null;
     function glassTown(on) {
-      if (gOwn === null) { gOwn = false; world.traverse(q => { if (q.isMesh && q.name === "the town on the window's glass, from outside") gOwn = q; }); } if (gOwn) gOwn.visible = !on;      // (the window's own pane, b_worldr_rooms.js, gives all of it back alike; here the one lit thing is what he sees)
       if (!gTown) {
         let src = null; world.traverse(q => { if (!src && q.isMesh && q.name === 'the town beyond the window (R12, R13)') src = q; }); const im = src && src.material.map && src.material.map.image; if (!im) return;
         /* the lens (z_shots.js) the other side of the glass; a line from it through each upright strip of the pane, and where that meets the photograph's curve (b_world.js: 200 degrees round, 100 m off, the temple 20 degrees to the left) */
@@ -10674,7 +10673,7 @@
       function glassDoor(P, t) { if (t < 15.9 || t > 17.8) return; const G = typeof things !== 'undefined' && things.glassDoor && things.glassDoor.r; if (!G || !G.g) return; G.g.updateWorldMatrix(true, false); const to = new THREE.Vector3(-0.44, 0.985, 0.065).applyMatrix4(G.g.matrixWorld), k = r5(c01((t - 15.98) / 0.5)) * (1 - r5(c01((t - 17.02) / 0.6))), w = r5(c01((t - 16.35) / 0.4)) * (1 - r5(c01((t - 17.0) / 0.7))); return reach(P, 'Right', to, k, 0.14 * w, 0.17); }
       /* (and his room's: he comes in with his hand on the lever, gives the leaf a push, and it swings on before him) */
       function roomDoor(P, t, T) { const u = t - T.room; if (u < -1.1 || u > 1.0) return; const D = WORLD.FLOORS && WORLD.FLOORS[3] && WORLD.FLOORS[3].doors && WORLD.FLOORS[3].doors['304']; if (!D || !D.piv) return; D.piv.updateWorldMatrix(true, false); const to = new THREE.Vector3(-0.06, 1.02, 0.76).applyMatrix4(D.piv.matrixWorld), k = r5(c01((u + 1.05) / 0.45)) * (1 - r5(c01((u - 0.02) / 0.62))), w = r5(c01((u + 0.45) / 0.4)) * (1 - r5(c01((u - 0.05) / 0.7))); return reach(P, 'Right', to, k, 0.16 * w); }
-      const f0 = HIM53.filmHim; HIM53.filmHim = (show, t) => { const F = HIM53.film; bowBack(); f0(show, t); if (!show || !F || !Z.group || !Z.group.visible) return; if (F.name === 'open') { bow(Z, F.t); glassDoor(Z, F.t); roomDoor(Z, F.t, F.T); } else if (F.name === 'B') ownDoor(Z, F.t, F.T); };
+      const f0 = HIM53.filmHim; HIM53.filmHim = (show, t) => { const F = HIM53.film; bowBack(); f0(show, t); if (!show || !F || !Z.group || !Z.group.visible) return; const film = F.name; if (film === 'open') { bow(Z, F.t); glassDoor(Z, F.t); roomDoor(Z, F.t, F.T); } else if (film === 'B') ownDoor(Z, F.t, F.T); };
       return { reach, bow, ownDoor, glassDoor, roomDoor };
     })();
     /* ================================================================ THE THREE'S FACES (masters/v31.0/parts/c_zzface.js; v35.0, 28 Dec 2026, Chad's R291: "Faces that animate across all characters like how it was done in ep 5 chp 5"). Desmond, Auntie Lily and Pim at her desk, each with the finale's head of 73 movements, real teeth and a tongue, and at rest the person who was here

@@ -57,9 +57,8 @@
        counting up to 3; his room, 304, his bag open on the bed; the window, the town and the far chedi; play begins in his
        room, in its light */
     /* (v35.0, z_shots.js: his face at 304's window, seen from outside it) WHAT A PANE AT NIGHT GIVES BACK to whoever looks in at it: the town the window looks out on (b_world.js: the photograph round the window), the other way round, faint on the glass, and the one bright thing in it, the lit temple, beside the face that is looking at it. Painted once, small, under the opening's first black, from the photograph that is there already; drawn with the photograph's own kind of paint, so nothing is made ready in the middle of the film */
-    let gTown = null, gOwn = null;
+    let gTown = null;
     function glassTown(on) {
-      if (gOwn === null) { gOwn = false; world.traverse(q => { if (q.isMesh && q.name === "the town on the window's glass, from outside") gOwn = q; }); } if (gOwn) gOwn.visible = !on;      // (the window's own pane, b_worldr_rooms.js, gives all of it back alike; here the one lit thing is what he sees)
       if (!gTown) {
         let src = null; world.traverse(q => { if (!src && q.isMesh && q.name === 'the town beyond the window (R12, R13)') src = q; }); const im = src && src.material.map && src.material.map.image; if (!im) return;
         /* the lens (z_shots.js) the other side of the glass; a line from it through each upright strip of the pane, and where that meets the photograph's curve (b_world.js: 200 degrees round, 100 m off, the temple 20 degrees to the left) */
