@@ -112,9 +112,10 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 84 of 84 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 96 of 96 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53r1': 5.55, 'zv53k1': 2.41, 'zv53u1': 1.59, 'zv53d1': 3.29,
+    'zv53o1': 3.37, 'zv53o2': 7.37, 'zv53o3': 2.41, 'zv53k2': 3.45, 'zv53k3': 1.45, 'zv53r1': 5.55, 'zv53k1': 2.41,
+    'zv53u1': 1.59, 'zv53u2': 1.45, 'zv53u3': 3.37, 'zv53u4': 1.21, 'zv53f1': 5.93, 'zv53f2': 1.73, 'zv53d1': 3.29,
     'zv53d2': 3.13, 'zv53e1': 4.49, 'zv53g1': 1.58, 'zv53g2': 1.55, 'zv53g3': 1.37, 'zv53g4': 1.85, 'zv53h1': 2.81,
     'zv53h2': 3.13, 'zv53h3': 2.49, 'zv53b1': 2.49, 'zv53b2': 1.77, 'zv53b3': 3.61, 'zv53b4': 1.93, 'zv53b5': 2.49,
     'zv53b6': 1.53, 'zv53l1': 3.61, 'zv53l2': 4.97, 'zv53A1': 3.69, 'zv53A2': 1.53, 'zv53A3': 2.89, 'zv53A4': 7.61,
@@ -123,9 +124,10 @@
     'zv53C': 1.85, 'zv53D': 2.09, 'zv53D9': 1.21, 'zv53D5': 2.25, 'zv53D6': 4.09, 'zv53D7': 6.73, 'zv53D8': 3.37,
     'zv53C5': 2.41, 'zv53C6': 6.77, 'zv53C7': 2.01, 'zv53g6': 1.53, 'zv53g7': 1.77, 'zv53g8': 2.17,
     /* Desmond */
-    'ds53k1': 5.69, 'ds53u1': 13.36, 'ds53u2': 3.92, 'ds53f1': 3.41, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82,
-    'ds53b3': 1.98, 'ds53b4': 3.8, 'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A4': 3.98, 'ds53A5': 1.3,
-    'ds53B1': 2.89, 'ds53C1': 2.04, 'ds53D1': 2.36, 'ds53D4': 3.21, 'ds53D5': 4.06,
+    'ds53k1': 5.69, 'ds53k2': 3.17, 'ds53k3': 6.39, 'ds53u1': 13.36, 'ds53u3': 5.89, 'ds53u4': 4.81, 'ds53u2': 3.92,
+    'ds53f1': 3.41, 'ds53f2': 2.29, 'ds53d1': 1.13, 'ds53b1': 2.41, 'ds53b2': 1.82, 'ds53b3': 1.98, 'ds53b4': 3.8,
+    'ds53l1': 2.23, 'ds53A1': 2.74, 'ds53A2': 2.32, 'ds53A4': 3.98, 'ds53A5': 1.3, 'ds53B1': 2.89, 'ds53C1': 2.04,
+    'ds53D1': 2.36, 'ds53D4': 3.21, 'ds53D5': 4.06,
     /* Pim */
     'pm53A1': 3.21, 'pm53A2': 8.65, 'pm53B1': 2.09, 'pm53C1': 2.01, 'pm53D1': 5.29,
     /* Auntie Lily */
@@ -139,12 +141,24 @@
     'zv53o2': ['zv', 'open', "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel."],
     'zv53o3': ['zv', 'open', "Everyone got their rooms and settled in."],
     'ds53k1': ['ds', 'knock', "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room."],
+    'zv53k2': ['zv', 'knock', "Desmond? Slow down. What do you mean, weird?"],
+    'ds53k2': ['ds', 'knock', "I don't know how to say it. You'll laugh at me."],
+    'zv53k3': ['zv', 'knock', "I won't laugh."],
+    'ds53k3': ['ds', 'knock', "It's like somebody is standing right behind me. The whole time. I turn around, and there's nobody."],
     'zv53r1': ['zv', 'room', "Finally back in my room, time to take a shower and turn in early tonight.."],
     'zv53k1': ['zv', 'knock', "Okay. Okay, let's go and see."],
     'zv53u1': ['zv', 'up', "When did it start?"],
     'ds53u1': ['ds', 'up', "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold."],
+    'zv53u2': ['zv', 'up', "Did you see anything?"],
+    'ds53u3': ['ds', 'up', "No. That's the worst part. If I saw something, at least I'd know what it was."],
+    'zv53u3': ['zv', 'up', "And the room itself? Lights, water, everything okay?"],
+    'ds53u4': ['ds', 'up', "Everything's okay. It's a nice room, you know. That's what I cannot understand."],
     'ds53u2': ['ds', 'up', "I didn't even take my bag. I just came to find you."],
+    'zv53u4': ['zv', 'up', "You did the right thing."],
     'ds53f1': ['ds', 'fifth', "You open, brother. I don't want to go in already."],
+    'zv53f1': ['zv', 'fifth', "Stay behind me. And if I tell you to go, you go. Don't wait for me."],
+    'ds53f2': ['ds', 'fifth', "Why would you tell me to go?"],
+    'zv53f2': ['zv', 'fifth', "Just stay behind me."],
     'zv53d1': ['zv', 'door', "It did not welcome me. It was chasing me away."],
     'zv53d2': ['zv', 'door', "I was not choosing the words; they simply came out."],
     'ds53d1': ['ds', 'door', "Brother...!"],
@@ -224,9 +238,9 @@
   const SAID = {
     open: ['zv53o1', 'zv53o2', 'zv53o3'],
     room: ['zv53r1'],
-    knock: ['ds53k1', 'zv53k1'],
-    up: ['zv53u1', 'ds53u1', 'ds53u2'],
-    fifth: ['ds53f1'],
+    knock: ['ds53k1', 'zv53k2', 'ds53k2', 'zv53k3', 'ds53k3', 'zv53k1'],
+    up: ['zv53u1', 'ds53u1', 'zv53u2', 'ds53u3', 'zv53u3', 'ds53u4', 'ds53u2', 'zv53u4'],
+    fifth: ['ds53f1', 'zv53f1', 'ds53f2', 'zv53f2'],
     door: ['zv53d1', 'zv53d2', 'ds53d1'],
     back: ['zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6'],
     lift: ['zv53l1', 'ds53l1', 'zv53l2'],
@@ -245,7 +259,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'ds53u2', 'ds53f1', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5', 'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8']);
+  const VOICED = new Set(['zv53o1', 'zv53o2', 'zv53o3', 'ds53k1', 'zv53k2', 'ds53k2', 'zv53k3', 'ds53k3', 'zv53r1', 'zv53k1', 'zv53u1', 'ds53u1', 'zv53u2', 'ds53u3', 'zv53u3', 'ds53u4', 'ds53u2', 'zv53u4', 'ds53f1', 'zv53f1', 'ds53f2', 'zv53f2', 'zv53d1', 'zv53d2', 'ds53d1', 'zv53e1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6', 'zv53l1', 'ds53l1', 'zv53l2', 'zv53A1', 'pm53A1', 'pm53A2', 'ds53A1', 'zv53A2', 'ds53A2', 'zv53A3', 'zv53A4', 'ds53A4', 'zv53A5', 'ds53A5', 'zv53A6', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'zv53B2', 'ds53C1', 'zv53C1', 'zv53C2', 'pm53C1', 'zv53C3', 'zv53C4', 'ds53D1', 'zv53D1', 'zv53D2', 'ds53D4', 'zv53D4', 'pm53D1', 'ds53D5', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5', 'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ds: "Desmond", pm: "Pim", ly: "Auntie Lily", vn: "A devotee" };
   /* LINES END */
@@ -8052,6 +8066,12 @@
     function knockTalk() {
       const P = cast.desmond;
       sayFrom(P, 'ds53k1');                                     // "Brother! Sorry, sorry, so late. ..."
+      /* (R300, 28 Dec 2026, "fuller dialogue to feel more like a movie": he asks, and Desmond has to say it) */
+      say('zv53k2');                                            // "Desmond? Slow down. What do you mean, weird?"
+      sayFrom(P, 'ds53k2');                                     // "I don't know how to say it. You'll laugh at me."
+      say('zv53k3');                                            // "I won't laugh."
+      sayFrom(P, 'ds53k3');                                     // "It's like somebody is standing right behind me. ..."
+      queueGap(0.5);
       say('zv53k1');                                            // "Okay. Okay, let's go and see."
       andThen(() => { play.busy = false; objectiveFor();
         /* he goes ahead to the lift, and waits in it */
@@ -8098,8 +8118,9 @@
       say('zv53u1');                                            // "When did it start?"
       queueFn(() => { WORLD.liftNum('4', 1); });
       say('ds53u1');                                            // "The moment I opened the door. ..."
+      say('zv53u2');                                            // "Did you see anything?"
       queueFn(() => { WORLD.liftNum('5', 1); });
-      say('ds53u2');                                            // "I didn't even take my bag. ..."
+      say('ds53u3');                                            // "No. That's the worst part. ..."
       andThen(() => {
         /* (the car on the fifth floor: he and Desmond where they stood in it, the doors shut there too) */
         const dx = myX() - FL3.x, dz = myZ() - FL3.z;
@@ -8115,7 +8136,13 @@
         after(0.5, () => { if (!live(run)) return; lift53.want = 1; lift53.secs = 2.2; arrive53.on = true; arrive53.t = 0;
           sfx53('u53lopen', 0.55, 0); sfx53('u53tube', 0.6, 0);
           after(0.75, () => { if (live(run)) sfx53('u53tube', 0.45, -0.25); });
-          after(2.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
+          /* (R300: the doors stand open on that corridor, and neither of them goes: the rest is said looking into it) */
+          after(2.0, () => { if (!live(run)) return;
+            say('zv53u3');                                      // "And the room itself? Lights, water, everything okay?"
+            say('ds53u4');                                      // "Everything's okay. It's a nice room, you know. ..."
+            say('ds53u2');                                      // "I didn't even take my bag. ..."
+            say('zv53u4');                                      // "You did the right thing."
+            andThen(() => { unroot(); book('fifth'); fifthTalk(); }); }); });
       });
     }
 
@@ -8137,6 +8164,9 @@
       walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, take: RUN53, done: () => {
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
+        say('zv53f1');                                          // "Stay behind me. And if I tell you to go, you go. Don't wait for me."
+        sayFrom(P, 'ds53f2');                                   // "Why would you tell me to go?"
+        say('zv53f2');                                          // "Just stay behind me."
         andThen(() => { carry(key53, 'key'); sfx53('u53cardput', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
     }
     function openDoor508() {
@@ -8875,7 +8905,7 @@
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+    const LINE_WARM = { room: /^zv53r1$|^zv53k[1-3]$|^ds53k[1-3]$/, knock: /^(ds53k[1-3]|zv53k[1-3]|zv53u[1-4]|ds53u[1-4])$/, fifth: /^(ds53f[12]|zv53f[12])$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));

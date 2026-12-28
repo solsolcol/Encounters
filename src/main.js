@@ -17292,12 +17292,13 @@ const ADULT_TAKES = new Set([
   'zv52s3', 'zv52s4',
   /* E5C2 ADULT END */
   /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
-  'zv53o1', 'zv53o2', 'zv53o3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53d1', 'zv53d2', 'zv53e1', 'zv53g1',
-  'zv53g2', 'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4',
-  'zv53b5', 'zv53b6', 'zv53l1', 'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6',
-  'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53g5',
-  'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5',
-  'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8',
+  'zv53o1', 'zv53o2', 'zv53o3', 'zv53k2', 'zv53k3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53u2', 'zv53u3',
+  'zv53u4', 'zv53f1', 'zv53f2', 'zv53d1', 'zv53d2', 'zv53e1', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4',
+  'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6', 'zv53l1',
+  'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B2', 'zv53C1', 'zv53C2',
+  'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C',
+  'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5', 'zv53C6', 'zv53C7', 'zv53g6',
+  'zv53g7', 'zv53g8',
   /* E5C3 ADULT END */
   /* E5C4 ADULT BEGIN: v32.0, episode 5 chapter 4 (masters/v32.0/voices/install.py) */
   'zv54o1', 'zv54o2', 'zv54o3', 'zv54o4', 'zv54i1', 'zv54i2', 'zv54i3', 'zv54i4', 'zv54i5', 'zv54i6',
@@ -17469,9 +17470,10 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'am52eb2tel', 'dr52ed2tel',
   /* E5C2 CAST END */
   /* E5C3 CAST BEGIN: v31.0, episode 5 chapter 3: Desmond, Pim, Auntie Lily, the voice note (masters/v31.0/voices/install.py) */
-  'ds53k1', 'ds53u1', 'ds53u2', 'ds53f1', 'ds53d1', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1',
-  'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4', 'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1',
-  'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
+  'ds53k1', 'ds53k2', 'ds53k3', 'ds53u1', 'ds53u3', 'ds53u4', 'ds53u2', 'ds53f1', 'ds53f2', 'ds53d1',
+  'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1', 'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4',
+  'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1',
+  'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
   /* E5C3 CAST END */
   /* E5C4 CAST BEGIN: v32.0, episode 5 chapter 4: Ryan, Jason, Auntie Lily, Desmond, Uncle Benny, Auntie Rose, Mei Ling (masters/v32.0/voices/install.py) */
   'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3',
@@ -23197,23 +23199,26 @@ const STING_SAMPLE = {
   u52yank: ['u52yank', 1],          // fx, 0.97 s, cue ~0.8: the tug of war: the surge, the line yanked back hard; its hit at 0.14 s
   /* E5C2 FX END */
   /* E5C3 VOICES BEGIN: v31.0, episode 5 chapter 3's voices (masters/v31.0/voices/install.py) */
-  zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53r1: ['zv53r1', 1],
-  zv53k1: ['zv53k1', 1], zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], ds53u2: ['ds53u2', 1], ds53f1: ['ds53f1', 1],
-  zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1], zv53e1: ['zv53e1', 1], ds53b1: ['ds53b1', 1],
-  ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1], zv53g1: ['zv53g1', 1], zv53g2: ['zv53g2', 1],
-  zv53g3: ['zv53g3', 1], zv53g4: ['zv53g4', 1], zv53h1: ['zv53h1', 1], zv53h2: ['zv53h2', 1], zv53h3: ['zv53h3', 1],
-  zv53b1: ['zv53b1', 1], zv53b2: ['zv53b2', 1], zv53b3: ['zv53b3', 1], zv53b4: ['zv53b4', 1], zv53b5: ['zv53b5', 1],
-  zv53b6: ['zv53b6', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1],
-  pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1],
-  zv53A3: ['zv53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1], zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1],
-  zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1], ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1],
-  ly53B4: ['ly53B4', 1], ds53B1: ['ds53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1],
-  zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1],
-  ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1], ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1],
-  pm53D1: ['pm53D1', 1], ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1], zv53g5: ['zv53g5', 1], zv53A: ['zv53A', 1],
-  zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1], zv53D9: ['zv53D9', 1], zv53D5: ['zv53D5', 1],
-  zv53D6: ['zv53D6', 1], zv53D7: ['zv53D7', 1], zv53D8: ['zv53D8', 1], zv53C5: ['zv53C5', 1], zv53C6: ['zv53C6', 1],
-  zv53C7: ['zv53C7', 1], zv53g6: ['zv53g6', 1], zv53g7: ['zv53g7', 1], zv53g8: ['zv53g8', 1],
+  zv53o1: ['zv53o1', 1], zv53o2: ['zv53o2', 1], zv53o3: ['zv53o3', 1], ds53k1: ['ds53k1', 1], zv53k2: ['zv53k2', 1],
+  ds53k2: ['ds53k2', 1], zv53k3: ['zv53k3', 1], ds53k3: ['ds53k3', 1], zv53r1: ['zv53r1', 1], zv53k1: ['zv53k1', 1],
+  zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], zv53u2: ['zv53u2', 1], ds53u3: ['ds53u3', 1], zv53u3: ['zv53u3', 1],
+  ds53u4: ['ds53u4', 1], ds53u2: ['ds53u2', 1], zv53u4: ['zv53u4', 1], ds53f1: ['ds53f1', 1], zv53f1: ['zv53f1', 1],
+  ds53f2: ['ds53f2', 1], zv53f2: ['zv53f2', 1], zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1],
+  zv53e1: ['zv53e1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1],
+  zv53g1: ['zv53g1', 1], zv53g2: ['zv53g2', 1], zv53g3: ['zv53g3', 1], zv53g4: ['zv53g4', 1], zv53h1: ['zv53h1', 1],
+  zv53h2: ['zv53h2', 1], zv53h3: ['zv53h3', 1], zv53b1: ['zv53b1', 1], zv53b2: ['zv53b2', 1], zv53b3: ['zv53b3', 1],
+  zv53b4: ['zv53b4', 1], zv53b5: ['zv53b5', 1], zv53b6: ['zv53b6', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1],
+  zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1],
+  zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1],
+  zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1],
+  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], ly53B4: ['ly53B4', 1], ds53B1: ['ds53B1', 1], ly53B3: ['ly53B3', 1],
+  zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1],
+  zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1],
+  ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1], pm53D1: ['pm53D1', 1], ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1],
+  zv53g5: ['zv53g5', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
+  zv53D9: ['zv53D9', 1], zv53D5: ['zv53D5', 1], zv53D6: ['zv53D6', 1], zv53D7: ['zv53D7', 1], zv53D8: ['zv53D8', 1],
+  zv53C5: ['zv53C5', 1], zv53C6: ['zv53C6', 1], zv53C7: ['zv53C7', 1], zv53g6: ['zv53g6', 1], zv53g7: ['zv53g7', 1],
+  zv53g8: ['zv53g8', 1],
   /* E5C3 VOICES END */
   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
   u53amulet: ['u53amulet', 1],      // fx, 2.57 s, cue ~0.8: his LP Phiboon amulet put on: BLOW appears (R34); its hit at 0.06 s

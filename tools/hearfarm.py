@@ -10,7 +10,7 @@ if W == 'ask':
     A = [a for a in sys.argv[3:] if not a.startswith('--')]; by = sys.argv[sys.argv.index('--by') + 1] if '--by' in sys.argv else 'VOICE'; A = [a for a in A if a != by]; n = int(A[0]) if A else 6
     done = json.load(open(out)) if os.path.exists(out) else {}; K = [k for k in P if k not in done and os.path.exists(V + '/raw/%s_a.mp3' % k)]; print(len(K), 'lines to be heard on', n, 'machines'); c = []
     for i in range(n):
-        if K[i::n]: c += ['heard %d of %d' % (i + 1, n), "git sparse-checkout add '/masters/%s/voices/raw/' && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part %s %s" % (v, v, ' '.join(K[i::n]))      # (the farm leaves every sound under masters/ out of what it lays there: this chapter's takes are asked for)]
+        if K[i::n]: c += ['heard %d of %d' % (i + 1, n), "git sparse-checkout add '/masters/%s/voices/raw/' && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part %s %s" % (v, v, ' '.join(K[i::n]))]      # (the farm leaves every sound under masters/ out of what it lays there: this chapter's takes are asked for)
     sys.exit(subprocess.run([sys.executable, '-I', R + '/tools/farm/farm.py', 'ask', *c, '--want', 'assets', '--on', 'github', '--mins', '20', '--by', by]).returncode if c else 0)
 if W == 'join':
     d = os.path.join('/tmp/enc-farm', sys.argv[3]); res = json.load(open(out)) if os.path.exists(out) else {}; n = 0

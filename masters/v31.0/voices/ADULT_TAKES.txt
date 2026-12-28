@@ -53,3 +53,10 @@ zv53C7
 zv53g6
 zv53g7
 zv53g8
+zv53k2
+zv53k3
+zv53u2
+zv53u3
+zv53u4
+zv53f1
+zv53f2

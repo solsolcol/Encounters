@@ -389,6 +389,12 @@
     function knockTalk() {
       const P = cast.desmond;
       sayFrom(P, 'ds53k1');                                     // "Brother! Sorry, sorry, so late. ..."
+      /* (R300, 28 Dec 2026, "fuller dialogue to feel more like a movie": he asks, and Desmond has to say it) */
+      say('zv53k2');                                            // "Desmond? Slow down. What do you mean, weird?"
+      sayFrom(P, 'ds53k2');                                     // "I don't know how to say it. You'll laugh at me."
+      say('zv53k3');                                            // "I won't laugh."
+      sayFrom(P, 'ds53k3');                                     // "It's like somebody is standing right behind me. ..."
+      queueGap(0.5);
       say('zv53k1');                                            // "Okay. Okay, let's go and see."
       andThen(() => { play.busy = false; objectiveFor();
         /* he goes ahead to the lift, and waits in it */
@@ -435,8 +441,9 @@
       say('zv53u1');                                            // "When did it start?"
       queueFn(() => { WORLD.liftNum('4', 1); });
       say('ds53u1');                                            // "The moment I opened the door. ..."
+      say('zv53u2');                                            // "Did you see anything?"
       queueFn(() => { WORLD.liftNum('5', 1); });
-      say('ds53u2');                                            // "I didn't even take my bag. ..."
+      say('ds53u3');                                            // "No. That's the worst part. ..."
       andThen(() => {
         /* (the car on the fifth floor: he and Desmond where they stood in it, the doors shut there too) */
         const dx = myX() - FL3.x, dz = myZ() - FL3.z;
@@ -452,7 +459,13 @@
         after(0.5, () => { if (!live(run)) return; lift53.want = 1; lift53.secs = 2.2; arrive53.on = true; arrive53.t = 0;
           sfx53('u53lopen', 0.55, 0); sfx53('u53tube', 0.6, 0);
           after(0.75, () => { if (live(run)) sfx53('u53tube', 0.45, -0.25); });
-          after(2.0, () => { if (!live(run)) return; unroot(); book('fifth'); fifthTalk(); }); });
+          /* (R300: the doors stand open on that corridor, and neither of them goes: the rest is said looking into it) */
+          after(2.0, () => { if (!live(run)) return;
+            say('zv53u3');                                      // "And the room itself? Lights, water, everything okay?"
+            say('ds53u4');                                      // "Everything's okay. It's a nice room, you know. ..."
+            say('ds53u2');                                      // "I didn't even take my bag. ..."
+            say('zv53u4');                                      // "You did the right thing."
+            andThen(() => { unroot(); book('fifth'); fifthTalk(); }); }); });
       });
     }
 
@@ -474,6 +487,9 @@
       walkTo(P, [[FL5.x + 0.1, FL5.z - 4.0], [DES_SHORT.x, DES_SHORT.z]], { face: 0.25, take: RUN53, done: () => {
         if (!live(run)) return;
         sayFrom(P, 'ds53f1');                                   // "You open, brother. I don't want to go in already."
+        say('zv53f1');                                          // "Stay behind me. And if I tell you to go, you go. Don't wait for me."
+        sayFrom(P, 'ds53f2');                                   // "Why would you tell me to go?"
+        say('zv53f2');                                          // "Just stay behind me."
         andThen(() => { carry(key53, 'key'); sfx53('u53cardput', 0.6, 0); got('g'); play.busy = false; objectiveFor(); }); } });
     }
     function openDoor508() {
@@ -1212,7 +1228,7 @@
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+    const LINE_WARM = { room: /^zv53r1$|^zv53k[1-3]$|^ds53k[1-3]$/, knock: /^(ds53k[1-3]|zv53k[1-3]|zv53u[1-4]|ds53u[1-4])$/, fifth: /^(ds53f[12]|zv53f[12])$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
