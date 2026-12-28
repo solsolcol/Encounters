@@ -21,8 +21,8 @@ from scipy.sparse.csgraph import maximum_flow, breadth_first_order
 HERE = os.path.dirname(os.path.abspath(__file__)); TRUNK = ['Hips', 'Spine02', 'Spine01', 'Spine', 'neck']; HEAD = ['Head', 'headfront', 'head_end']; FAR = ['LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand']
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 
-def read(path, pre):
-    r = subprocess.run(['node', HERE + '/clothio.mjs', 'read', path, pre], capture_output=True, text=True)
+def read(path, pre, again=False):
+    r = subprocess.run(['node', HERE + '/clothio.mjs', 'read', path, pre], capture_output=True, text=True, env=dict(os.environ, AGAIN='1') if again else None)
     if r.returncode: sys.exit('cloth: cannot open ' + path + '\n' + r.stderr[-800:])
     m = json.load(open(pre + '.json')); g = lambda n, t, c: np.fromfile(pre + '.' + n, t).reshape(-1, c); B = dict(meta=m, joints=m['joints'], ibm=g('ibm', '<f4', 16).astype(float).reshape(-1, 4, 4).transpose(0, 2, 1)); P = []; off = 0
     for k, p in enumerate(m['parts']):
@@ -68,7 +68,7 @@ def line(B, Q, r, say):
     """the line between cloth and skin: for each triangle 1 skin, 0 cloth; and where it was looked for"""
     P, F, a, b, c, ar = Q['P'], Q['F'], Q['a'], Q['b'], Q['c'], Q['ar']; at = B['at']; rf = np.clip(r[B['idx']].mean(1), -4, 4) / 4; side = np.where(rf > 0, 1, 0).astype(np.int8); roi = np.zeros(len(F), bool); of = B['ofsheet']; edge = np.zeros(len(Q['long']), bool)
     for part in ('neck', 'LeftArm', 'RightArm'):
-        if part == 'neck': o = at['neck']; reg = of & (np.linalg.norm(c - o, axis=1) < .17) & (c[:, 1] > o[1] - .13) & (c[:, 1] < o[1] + .09); sk = reg & (c[:, 1] > o[1] + .055) & (np.hypot(c[:, 0] - o[0], c[:, 2] - o[2]) < .075); cl = reg & (np.linalg.norm(c - o, axis=1) > .155) & (c[:, 1] < o[1] + .02)
+        if part == 'neck': o = at['neck']; reg = of & (np.linalg.norm(c - o, axis=1) < .17) & (c[:, 1] > o[1] - .13) & (c[:, 1] < o[1] + .09); sk = reg & (c[:, 1] > o[1] + .055) & (np.hypot(c[:, 0] - o[0], c[:, 2] - o[2]) < .075) & (rf > .2); cl = reg & (np.linalg.norm(c - o, axis=1) > .155) & (c[:, 1] < o[1] + .02)
         else: p0, p1 = at[part], at[part.replace('Arm', 'ForeArm')]; L = np.linalg.norm(p1 - p0); u = (p1 - p0) / L; t = (c - p0) @ u; reg = of & (t > L * .25) & (t < L * 1.25) & (np.linalg.norm(c - p0 - t[:, None] * u, axis=1) < .085); sk = reg & (t > L * 1.12); cl = reg & (t < L * .33)
         m = np.nonzero(reg)[0]; n = len(m); loc = np.full(len(F), -1); loc[m] = np.arange(n); q = (loc[a] >= 0) & (loc[b] >= 0); la, lb = loc[a[q]], loc[b[q]]; k = Q['fold'][q]; cap = Q['long'][q] * 100 * (.02 + .98 / (1 + (np.maximum(k, 0) / 90.) ** 2)); d = rf[m] * ar[m] * 1e4 * .35; S, T, U, big = n, n + 1, 2000, 10 ** 7
         cs = np.where(sk[m], big, np.maximum(d, 0) * U).astype(np.int64); ct = np.where(cl[m] & ~sk[m], big, np.maximum(-d, 0) * U).astype(np.int64); w = np.maximum((cap * U).astype(np.int64), 1); i = np.arange(n)
@@ -146,8 +146,8 @@ def paint(B, Q, D, side, roi, pts, like, sheet, say, of=None, wide=.05):
         if x1 - x0 > 400 or y1 - y0 > 400: continue
         gx, gy = np.meshgrid(np.arange(max(x0, 0), min(x1, w - 1) + 1), np.arange(max(y0, 0), min(y1, h - 1) + 1)); gx, gy = gx.ravel(), gy.ravel(); d = (p[1, 0] - p[0, 0]) * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * (p[1, 1] - p[0, 1])
         if abs(d) < 1e-9: continue
-        fx, fy = gx + .5 - p[0, 0], gy + .5 - p[0, 1]; u = (fx * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * fy) / d; v = ((p[1, 0] - p[0, 0]) * fy - fx * (p[1, 1] - p[0, 1])) / d; m = (u > -.02) & (v > -.02) & (u + v < 1.02); px.append(gx[m]); py.append(gy[m]); ft.append(np.c_[np.full(m.sum(), t), 1 - u[m] - v[m], u[m], v[m]])
-    px, py, ft = np.concatenate(px), np.concatenate(py), np.concatenate(ft); k = py.astype(np.int64) * w + px; _, first = np.unique(k, return_index=True); px, py, ft = px[first], py[first], ft[first]; t = ft[:, 0].astype(int); W3 = (X[I[t]] * ft[:, 1:, None]).sum(1); s = (soft_side(Q, side)[Q['F'][t]] * ft[:, 1:]).sum(1) > .5 if of is None else of(W3, Q['fn'][t]) > .5; col = sheet[py, px].astype(float); C = lab(col); r = like(C); new = col.copy(); did = np.zeros(len(px), bool); dl = L.query(W3)[0]
+        fx, fy = gx + .5 - p[0, 0], gy + .5 - p[0, 1]; u = (fx * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * fy) / d; v = ((p[1, 0] - p[0, 0]) * fy - fx * (p[1, 1] - p[0, 1])) / d; m = (u > -.02) & (v > -.02) & (u + v < 1.02); px.append(gx[m]); py.append(gy[m]); ft.append(np.c_[np.full(m.sum(), t), 1 - u[m] - v[m], u[m], v[m], np.tile([(p[2, 1] - p[0, 1]) / d, -(p[2, 0] - p[0, 0]) / d, -(p[1, 1] - p[0, 1]) / d, (p[1, 0] - p[0, 0]) / d], (m.sum(), 1))])
+    px, py, ft = np.concatenate(px), np.concatenate(py), np.concatenate(ft); k = py.astype(np.int64) * w + px; _, first = np.unique(k, return_index=True); px, py, ft = px[first], py[first], ft[first]; t = ft[:, 0].astype(int); XT = X[I[t]]; W3 = (XT * ft[:, 1:4, None]).sum(1); VT = soft_side(Q, side)[Q['F'][t]] if of is None else None; f = (VT * ft[:, 1:4]).sum(1) if of is None else of(W3, Q['fn'][t]); s = f > .5; col = sheet[py, px].astype(float); C = lab(col); r = like(C); new = col.copy(); did = np.zeros(len(px), bool); dl = L.query(W3)[0]
     sure = {k: np.nonzero((s == k) & (dl > .008) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour)
     away = lambda p, ref: np.sqrt((.35 * (p[:, 0] - ref[:, 0])) ** 2 + ((p[:, 1:] - ref[:, 1:]) ** 2).sum(1))
     if min(len(q) for q in sure.values()) < 200: say('  too little sure paint near the line: left as it is'); return None
@@ -156,11 +156,19 @@ def paint(B, Q, D, side, roi, pts, like, sheet, say, of=None, wide=.05):
         m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), mine[:, :, 1:].std(1).mean(1); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
         strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1))      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither)
         if not strong.any(): continue
-        bad = strong | ((cKDTree(W3[m][strong]).query(W3[m], distance_upper_bound=.0035)[0] < .0035) & (own_ > 4.5 + var)); bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0012)[0] < .0012; odd = np.nonzero(~bad & (own_ > 7 + var) & (dl[m] < .02))[0]
+        bad = strong | ((cKDTree(W3[m][strong]).query(W3[m], distance_upper_bound=.0035)[0] < .0035) & (own_ > 4.5 + var)); bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0012)[0] < .0012; bad |= (dl[m] < .0035) & (C[m][:, 0] - mine[:, :, 0].mean(1) > 4 + 1.5 * mine[:, :, 0].std(1)); odd = np.nonzero(~bad & (own_ > 7 + var) & (dl[m] < .02))[0]
         if len(odd): T0 = cKDTree(W3[m]); nb = T0.query_ball_point(W3[m][odd], .004); calm = own_ <= 7 + var; lone = np.array([calm[x].mean() > .55 for x in nb]); bad[odd[lone]] = True; bad |= cKDTree(W3[m][odd[lone]]).query(W3[m], distance_upper_bound=.0012)[0] < .0012 if lone.any() else False
-        good = m[~bad]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it; and near the line a lone fleck in even paint)
+        good = m[~bad]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)
         if len(good) < 100: continue
         tg = cKDTree(W3[good]); g = m[bad]; d, nb = tg.query(W3[g], k=min(48, len(good))); a = (d[:, :1] * .8 + .0012); wt = np.exp(-(d / a) ** 2 / 2) + 1e-9; new[g] = (col[good][nb] * wt[:, :, None]).sum(1) / wt.sum(1, keepdims=True); did[g] = True; say(f"  the paint: {'skin' if skin else 'cloth'} {bad.sum()} points of the sheet painted from its own side ({bad.mean() * 100:.0f} in a hundred of what lies within {wide * 100:.0f} cm of the line)")
+    # the edge: a point of the sheet the line runs through is part skin, part cloth (all of one or all of the other, the edge is a saw of the sheet's own points: a torn collar again, seen near)
+    e = np.nonzero(dl < .006)[0]; J2 = ft[e, 4:]
+    if of is None: g = np.stack([(VT[e, 1] - VT[e, 0]) * J2[:, k] + (VT[e, 2] - VT[e, 0]) * J2[:, k + 2] for k in (0, 1)], 1)
+    else: g = np.stack([of(W3[e] + (XT[e, 1] - XT[e, 0]) * J2[:, k, None] + (XT[e, 2] - XT[e, 0]) * J2[:, k + 2, None], Q['fn'][t[e]]) - f[e] for k in (0, 1)], 1)
+    off = (f[e] - .5) / np.maximum(np.linalg.norm(g, axis=1), 1e-4); on = np.abs(off) < .9; far_ = np.ones(len(px), bool); far_[e[np.abs(off) < 1.3]] = False; part = ss(-.9, .9, off[on])[:, None]; q = e[on]; two = []
+    for skin in (True, False):
+        m = np.nonzero((s == skin) & far_ & (dl < .03))[0]; d, nb = cKDTree(W3[m]).query(W3[q], k=16); a = d[:, :1] + .0012; wt = np.exp(-(d / a) ** 2 / 2) + 1e-9; two.append((new[m][nb] * wt[:, :, None]).sum(1) / wt.sum(1, keepdims=True))
+    new[q] = two[0] * part + two[1] * (1 - part); did[q] = True; say(f'  the edge: {len(q)} points of the sheet part skin, part cloth')
     if not did.any(): return None
     out = sheet.astype(float).copy(); out[py[did], px[did]] = new[did]
     # the empty sheet beside an island takes the new colour too, or the old one bleeds back in at the seam
@@ -175,7 +183,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('src'); p.add_argument('out'); p.add_argument('--like'); p.add_argument('--ties', type=float, default=2.0); p.add_argument('--no-ties', action='store_true'); p.add_argument('--no-line', action='store_true'); p.add_argument('--quality', type=int, default=92); p.add_argument('--pre'); a = p.parse_args(); say = lambda *x: print(*x, flush=True)
     own = None if a.pre else tempfile.TemporaryDirectory(prefix='cloth-'); pre = a.pre or own.name + '/b'; os.makedirs(os.path.dirname(pre) or '.', exist_ok=True); t0 = time.time(); B = read(a.src, pre); say(f"{os.path.basename(a.src)}: {sum(q['tris'] for q in B['parts']):.0f} triangles"); D = dense(B); Q = mesh(B); like, col = advice(B, D, B['img']); of = None
     if a.like:
-        BF = read(a.like, pre + 'f'); QF = mesh(BF); lf, cf = advice(BF, dense(BF), BF['img']); sF, rF, eF = line(BF, QF, lf(cf), say); of = borrowed(QF, sF); side = (of(Q['c'], Q['fn']) > .5).astype(np.int8); roi = cKDTree(QF['c'][rF]).query(Q['c'], distance_upper_bound=.02)[0] < .02; e = QF['e'][eF]; pts = (QF['P'][e[:, 0]] + QF['P'][e[:, 1]]) / 2; far = cKDTree(QF['c']).query(Q['c'])[0]; say(f"  the line is {os.path.basename(a.like)}'s: the two surfaces {np.median(far) * 1000:.1f} mm apart, {np.sort(far)[int(len(far) * .99)] * 1000:.0f} at the most of ninety-nine in a hundred")
+        BF = read(a.like, pre + 'f', True); QF = mesh(BF); lf, cf = advice(BF, dense(BF), BF['img']); sF, rF, eF = line(BF, QF, lf(cf), say); of = borrowed(QF, sF); side = (of(Q['c'], Q['fn']) > .5).astype(np.int8); roi = cKDTree(QF['c'][rF]).query(Q['c'], distance_upper_bound=.02)[0] < .02; e = QF['e'][eF]; pts = (QF['P'][e[:, 0]] + QF['P'][e[:, 1]]) / 2; far = cKDTree(QF['c']).query(Q['c'])[0]; say(f"  the line is {os.path.basename(a.like)}'s: the two surfaces {np.median(far) * 1000:.1f} mm apart, {np.sort(far)[int(len(far) * .99)] * 1000:.0f} at the most of ninety-nine in a hundred")
     else: side, roi, edge = line(B, Q, like(col), say); e = Q['e'][edge]; pts = (Q['P'][e[:, 0]] + Q['P'][e[:, 1]]) / 2
     for q in range(len(B['parts'])):
         for e in ('newj', 'neww'):

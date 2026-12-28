@@ -77,7 +77,7 @@ index db0c048a..2f4a76dd 100644
         pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
 diff --git a/masters/v32.0/parts/c_castlight.js b/masters/v32.0/parts/c_castlight.js
 new file mode 100644
-index 00000000..2218adc0
+index 00000000..9690755a
 --- /dev/null
 +++ b/masters/v32.0/parts/c_castlight.js
 @@ -0,0 +1,65 @@
@@ -128,10 +128,10 @@ index 00000000..2218adc0
 +      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
 +    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
 +      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-+      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 10, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.55, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 1.3, hue: [0.9, 0.97, 1.16] },
-+        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 10, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 1.5, hue: [0.88, 0.97, 1.2] },
-+        village: { lit: 2.1, follow: 0.3, fill: 1, key: 0, low: 0.7, round: 0.75, soft: 0.45, edge: 1.2, grey: 0.1, colour: 0.3, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.8, black: 1.2 },
-+        flat: { lit: 2.1, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 1, soft: 0.6, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.6, satin: 0.2, wrap: 0.9, black: 1.1 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4] }, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
++      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 3, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.24, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 1.3, hue: [0.9, 0.97, 1.16], jaw: 0.75 },
++        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 3, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.22, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 1.5, hue: [0.88, 0.97, 1.2], jaw: 0.6 },
++        village: { lit: 2.1, follow: 0.3, fill: 1, key: 0, low: 0.7, round: 0.75, soft: 0.45, edge: 1.2, grey: 0.1, colour: 0.3, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.8, black: 1.2, jaw: 0.8 },
++        flat: { lit: 2.1, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 1, soft: 0.6, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.6, satin: 0.2, wrap: 0.9, black: 1.1, jaw: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1.5 }, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
 +    if (LIGHT54) phonesMake54();
 +    /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
 +    const LITN54 = {}, litNight54 = (n) => (LITN54[n] || (LITN54[n] = { value: new THREE.Color(1, 1, 1) })).value;
@@ -147,7 +147,7 @@ index 00000000..2218adc0
 +      const lay = (m, y) => { const q = new THREE.Mesh(geo, m); q.position.y = y; q.renderOrder = 2; q.name = "the fallen torch's light"; G.add(q); return q; }; for (let i = 0; i < 3; i++) lay(litMat54(pic, 0xfff0d2), i * 0.0015); lay(litMat54(pic, 0x1c180f, true), 0.006); lay(litMat54(far, 0x4a5230, true), 0.0075); return { q: G, m: null, o0: 0, look: null };
 +    }
 diff --git a/masters/v32.0/parts/c_zgame.js b/masters/v32.0/parts/c_zgame.js
-index f36f63db..33bd14ed 100644
+index f36f63db..7b6683f0 100644
 --- a/masters/v32.0/parts/c_zgame.js
 +++ b/masters/v32.0/parts/c_zgame.js
 @@ -1713,7 +1713,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
@@ -155,12 +155,12 @@ index f36f63db..33bd14ed 100644
          for (const mt of [].concat(q.material)) { if (mt.color) mt.color.setScalar(2.2); if (mt.emissive && !mt.emissiveMap) { mt.emissive.setHex(0x1a1614); mt.emissiveIntensity = 1; } } }) });
        const lx = tx0 + dx * 0.105, lz = tz0 + dz * 0.105;
 -      RB.torch = [pool(lx + dx * 1.25, 0.036, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.5, { parent: g, ry: gy }), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)];
-+      RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing)
++      RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g), pool(lx + dx * 1.25, 0.034, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.06, { parent: g, ry: gy })]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing; that card stays as the breath of light in the air over it)
      }
      /* a point of a trail's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
         sways as it drifts, straight once it has him (`ph2` a phase of its own) */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index cf4cd751..59d4be57 100644
+index cf4cd751..91da9844 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -9129,7 +9129,9 @@
@@ -242,10 +242,10 @@ index cf4cd751..59d4be57 100644
 +      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
 +    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
 +      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-+      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 10, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.55, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 1.3, hue: [0.9, 0.97, 1.16] },
-+        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 10, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 1.5, hue: [0.88, 0.97, 1.2] },
-+        village: { lit: 2.1, follow: 0.3, fill: 1, key: 0, low: 0.7, round: 0.75, soft: 0.45, edge: 1.2, grey: 0.1, colour: 0.3, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.8, black: 1.2 },
-+        flat: { lit: 2.1, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 1, soft: 0.6, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.6, satin: 0.2, wrap: 0.9, black: 1.1 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4] }, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
++      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 3, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.24, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 1.3, hue: [0.9, 0.97, 1.16], jaw: 0.75 },
++        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 3, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.22, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 1.5, hue: [0.88, 0.97, 1.2], jaw: 0.6 },
++        village: { lit: 2.1, follow: 0.3, fill: 1, key: 0, low: 0.7, round: 0.75, soft: 0.45, edge: 1.2, grey: 0.1, colour: 0.3, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.8, black: 1.2, jaw: 0.8 },
++        flat: { lit: 2.1, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 1, soft: 0.6, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.6, satin: 0.2, wrap: 0.9, black: 1.1, jaw: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1.5 }, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
 +    if (LIGHT54) phonesMake54();
 +    /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
 +    const LITN54 = {}, litNight54 = (n) => (LITN54[n] || (LITN54[n] = { value: new THREE.Color(1, 1, 1) })).value;
@@ -268,16 +268,16 @@ index cf4cd751..59d4be57 100644
          for (const mt of [].concat(q.material)) { if (mt.color) mt.color.setScalar(2.2); if (mt.emissive && !mt.emissiveMap) { mt.emissive.setHex(0x1a1614); mt.emissiveIntensity = 1; } } }) });
        const lx = tx0 + dx * 0.105, lz = tz0 + dz * 0.105;
 -      RB.torch = [pool(lx + dx * 1.25, 0.036, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.5, { parent: g, ry: gy }), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)];
-+      RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing)
++      RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g), pool(lx + dx * 1.25, 0.034, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.06, { parent: g, ry: gy })]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing; that card stays as the breath of light in the air over it)
      }
      /* a point of a trail's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
         sways as it drifts, straight once it has him (`ph2` a phase of its own) */
 diff --git a/src/light/index.mjs b/src/light/index.mjs
 new file mode 100644
-index 00000000..9e1e7d9d
+index 00000000..3d3b02b3
 --- /dev/null
 +++ b/src/light/index.mjs
-@@ -0,0 +1,193 @@
+@@ -0,0 +1,196 @@
 +/* index.mjs · THE LIGHT ON PEOPLE, FOR ANY CHAPTER (25 Dec 2026; Chad's R238: "improve every single chapter with this chapter 's same level of quality"; R240: "you need to be very careful not to break anything"; R241, R242: nothing of an older chapter is removed). What the finale's lamps do to the finale's people (measured against
 +   Until Dawn's own pictures, docs/research/V34.0-LIGHT-MEASURED.md, and judged there room by room), lifted from it by a script (lifted.mjs, tools/light/lift.mjs) and laid on anybody, by the lamps one can see where they stand. A chapter names, once, in its build():
 +     const LIGHT = ctx.lib.light(THREE, { who: { ryan: { P: () => cast.ryan }, .. }, lamps: [..], places: { road: {..} }, place: (x, z) => 'road', ground: (x, z) => y, shade: () => parseOnce('p54sky') });
@@ -319,6 +319,7 @@ index 00000000..9e1e7d9d
 +  beam: 1,          // IN PLAY, how much of a torch's round light (the scene's own spot lights) is drawn on them point by point, as on the ground, from four metres on. In a film, and within two metres of the torch, it lights them whole, as a lamp in the hand that holds it: with a side to it (point by point it is a flash: every face flat, the near one burnt white, a hard round spot on a chest)
 +  satin: 1,         // how much of a lamp's shine a cloth keeps: less where the bodies have no traced shade (`shade`) and a lamp stands behind them
 +  wrap: 0.5,        // how far round a body a lamp's light goes on cloth before it is dark (0 a hard edge, 1 a long soft one: many lamps, a wide window, a thin shirt)
++  jaw: 1,           // how dark the jaw's shade on the neck is (1 the finale's, one lamp in a room): less where light comes up off the ground, or from a wide sky
 +  black: 1          // how much of the soft light on them black hair gives back (it shines of nothing: R288): more where it stands against a black night and a head would be a hole in it
 +};
 +/* HOW OPEN A BODY NOBODY TRACED IS SAID TO BE, of 63: its trunk and limbs, its head (28 Dec 2026: the middle of what the finale's traced bodies say, 0.73 to 0.87 of cloth, 0.90 to 0.95 of a face; said as half shut, 31, every shirt had a silk one's folds and every skin a red shade) */
@@ -369,12 +370,13 @@ index 00000000..9e1e7d9d
 +    const pick = (w, m, o) => (typeof w === 'function' ? w(m, o) : w.test(m.name || '') || w.test(o.name || ''));
 +    function twin(X, o, m) {
 +      let t = X.twins.get(m); if (t !== undefined) { if (t) same(m, t); return t || m; } if (!m || !m.isMeshStandardMaterial || (X.who.only && !pick(X.who.only, m, o)) || (X.who.skip && pick(X.who.skip, m, o))) { X.twins.set(m, null); return m; }
-+      const mouth = /^mouth/i.test(m.name || ''), lash = m.name === 'lid', kk = m.userData && m.userData.fcHook ? /^fc([^:]*):/.exec(m.customProgramCacheKey()) : null, lids = !!(kk && /L/.test(kk[1])), hair = !(mouth || lash || lids || (X.who.locks && X.who.locks(m))), wet = lids && /sk/.test(kk[1]), nose = !(mouth || lash) && (lids || !X.split); shadeOn(X, o, mouth);
++      const mouth = /^mouth/i.test(m.name || ''), lash = m.name === 'lid', kk = m.userData && m.userData.fcHook ? /^fc([^:]*):/.exec(m.customProgramCacheKey()) : null, lids = !!(kk && /L/.test(kk[1])), hair = !(mouth || lash || lids || (X.who.locks && X.who.locks(m))), wet = lids && /sk/.test(kk[1]), nose = !(mouth || lash) && (lids || !X.split);
 +      const keep = m.userData; m.userData = {}; try { t = m.clone(); } finally { m.userData = keep; } t.name = m.name; t.userData.lit = true; const U = X.U;
 +      t.onBeforeCompile = function (sh, r) { L.plHook(sh, U, hair, wet, nose); if (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) m.onBeforeCompile(sh, r); if (K.hook) K.hook(X.name, sh); };
 +      t.customProgramCacheKey = () => 'lt' + (hair ? 'h' : '') + (wet ? 'w' : '') + (nose ? 'n' : '') + '|' + (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey() : ''); t.hook = m.onBeforeCompile; t.ver = m.version; t.needsUpdate = true; X.twins.set(m, t); own(t); return t; }
 +    function same(m, t) { for (const k of SAME) { const v = m[k]; if (v !== undefined && t[k] !== v) t[k] = v; } t.color.copy(m.color); t.emissive.copy(m.emissive); if (m.normalScale) t.normalScale.copy(m.normalScale); if (t.ver !== m.version || t.hook !== m.onBeforeCompile) { t.ver = m.version; t.hook = m.onBeforeCompile; t.needsUpdate = true; } }
-+    const paintOf = (X, o) => { const m = o.material; if (!Array.isArray(m)) return twin(X, o, m); let L2 = o.litSet; if (!L2 || L2.length !== m.length) L2 = o.litSet = new Array(m.length); for (let i = 0; i < m.length; i++) L2[i] = twin(X, o, m[i]); return L2; };
++    /* (each piece's own points are read as it is first drawn so, never as its paint is: two bodies of one person may share a paint, and the second stood black, all of it shut) */
++    const paintOf = (X, o) => { const m = o.material; if (!o.geometry.attributes.aSky) shadeOn(X, o, /^mouth/i.test(([].concat(m)[0] || {}).name || '')); if (!Array.isArray(m)) return twin(X, o, m); let L2 = o.litSet; if (!L2 || L2.length !== m.length) L2 = o.litSet = new Array(m.length); for (let i = 0; i < m.length; i++) L2[i] = twin(X, o, m[i]); return L2; };
 +    /* every piece of them that is drawn with a paint of its own (looked at again as a lighter or a fuller body lands) */
 +    function pieces(X) { const G = X.group, kids = G.children; let n = kids.length; for (const c of kids) n = n * 31 + c.children.length + (c.visible ? 0 : 7); if (X.sig === n && X.seenAt && frames - X.seenAt < 90) return X.meshes; X.sig = n; X.seenAt = frames || 1; const M = []; let split = false; G.traverse(o => { if (!o.isMesh || !o.material || o.isInstancedMesh) return; const mm = Array.isArray(o.material) ? o.material : [o.material]; if (mm.some(m => m && m.isMeshStandardMaterial)) { M.push(o); if (mm.some(m => m && m.name === 'face')) split = true; } }); X.split = split; return X.meshes = M; }
 +    /* ---- found as their body lands, and read once: the bones, the eyes, the nose's own bar, how high an ankle stands over its sole */
@@ -420,11 +422,12 @@ index 00000000..9e1e7d9d
 +        const dir = l.dir, k = coneAt(l, hx, hy, hz) * away + Math.max(coneAt(l, hx, hy, hz), coneAt(l, (hx + _hp.x) / 2, (hy + _hp.y) / 2, (hz + _hp.z) / 2), coneAt(l, _hp.x, _hp.y, _hp.z)) * (1 - away); l.dir = null; try { one(l, s * (1 - q) * k, l.c, false); } finally { l.dir = dir; } } for (const l of LS) { let w = EVEN; if (l.box) { const b = l.box, q = Math.min(hx - Math.min(b[0], b[2]), Math.max(b[0], b[2]) - hx, hz - Math.min(b[1], b[3]), Math.max(b[1], b[3]) - hz); w *= sm(-0.4, 0.1, q); if (w < 1e-3) continue; } one(l, w, l.c, l.win); }
 +      for (let h = 0; h < 3; h++) { const w = h === 2 ? 1 : h ? 0.6 : 0.35; for (let i = 0; i < 3; i++) { A[h][9 + i] += bk[i] * w; for (const d of [0, 1, 4, 5]) A[h][d * 3 + i] += bk[i] * w * 0.3; } }
 +      /* where the face looks, and how bright it is there */
-+      const F = X.H ? HEADS.eyes(X.H, X.look).f : bodyWay(X, _v); U.fw.set(F.x, 0, F.z); if (U.fw.lengthSq() < 1e-6) U.fw.set(0, 0, 1); U.fw.normalize(); const fw = U.fw, lm = (q, d) => lum(q[d * 3], q[d * 3 + 1], q[d * 3 + 2]), at_ = (q) => Math.max(0.02, fw.x * fw.x * lm(q, fw.x >= 0 ? 0 : 1) + fw.z * fw.z * lm(q, fw.z >= 0 ? 4 : 5)), ef = at_(A[0]); X.eAll = soft === 1 ? ef : at_(AH);
++      const F = X.H ? HEADS.eyes(X.H, X.look).f : bodyWay(X, _v); U.fw.set(F.x, 0, F.z); if (U.fw.lengthSq() < 1e-6) U.fw.set(0, 0, 1); U.fw.normalize(); const fw = U.fw, lm = (q, d) => lum(q[d * 3], q[d * 3 + 1], q[d * 3 + 2]), at_ = (q) => Math.max(0.02, fw.x * fw.x * lm(q, fw.x >= 0 ? 0 : 1) + fw.z * fw.z * lm(q, fw.z >= 0 ? 4 : 5)), ef = at_(A[0]), vx = L._flC.x - hx, vz = L._flC.z - hz, vn = Math.max(1e-4, vx * vx + vz * vz), QH = soft === 1 ? A[0] : AH, seen = (vx * vx * lm(QH, vx >= 0 ? 0 : 1) + vz * vz * lm(QH, vz >= 0 ? 4 : 5)) / vn;
++      /* (how bright they are made: by what falls on the side the face looks to, or on the side the lens is on where that is more: a torch at somebody's back lights the back one sees) */ X.eAll = Math.max(soft === 1 ? ef : at_(AH), seen);
 +      const P0 = L.plPl; P0.a = 'x'; P0.b = ''; P0.m = 1; N.fill.x = R.fill; N.grey.x = R.grey; N.near.x = R.near; N.bias.x = R.side; const rim0 = W.rim; if (R.edge !== 1) W.rim = (rim0 == null ? 1 : rim0) * R.edge; KEPT.n = n; const near = n ? L.plSee(X, U, KEPT.slice(0, n), ef, 1, 1, 1) : 0; W.rim = rim0; if (!n) { U.l0.value.set(0, 0, 0); U.l1.value.set(0, 0, 0); U.bc.value[0].set(0, 0, 0); U.bc.value[1].set(0, 0, 0); }
 +      const f = n ? L.plFill(near) * L.plSee.dark : 1, e = N.even * near; [U.a, U.b, U.c].forEach((C, h) => { const q = A[h]; _mean.set(0, 0, 0); for (let d = 0; d < 6; d++) { _mean.x += q[d * 3] * e / 6; _mean.y += q[d * 3 + 1] * e / 6; _mean.z += q[d * 3 + 2] * e / 6; } for (let d = 0; d < 6; d++) C.value[d].set((q[d * 3] * (1 - e) + _mean.x) * f, (q[d * 3 + 1] * (1 - e) + _mean.y) * f, (q[d * 3 + 2] * (1 - e) + _mean.z) * f); });
 +      const bright = R.lit * E0 / LIT; U.y.value.set(Y[0], Y[1], Y[2]); U.k.value.set(1, 0, L.PL.gain * bright, L.RLP.knee * Math.min(1, bright)); U.l.value.set(0, 0, 0); U.st.value.set(R.satin, beam, R.black, X.bare ? 1 : 0); U.m.value.set(L.PLM[0] * R.cloth * Math.min(L.PLMX[1], Math.max(1, Math.pow(L.PLMX[0] / Math.max(0.02, X.eAll), 1.5))), L.PLM[1], L.PLM[2], W.low == null ? L.PLM[3] : W.low);
-+      U.nk.value.set(1, R.wrap, N.sheen, X.nose ? N.nose : 0); U.nm.value.set(R.grey, N.hair, N.mouth, N.band);
++      U.jw.value.w = R.jaw; U.nk.value.set(1, R.wrap, N.sheen, X.nose ? N.nose : 0); U.nm.value.set(R.grey, N.hair, N.mouth, N.band);
 +      /* the shade on the ground: from the strongest lamp, by where it really hangs */
 +      U.d.value.set(bx, by, bz); U.sl.set(best, best, best); U.su = Math.max(1e-3, up3 + lm(A[2], 2) * 0.5); face(X, U); L.plFloor(X, U, false, 1); X.e = X.eAll; X.near = near; X.n = n; X.bright = bright; X.E0 = E0;
 +    }
@@ -473,11 +476,11 @@ index 00000000..9e1e7d9d
 +}
 diff --git a/src/light/lifted.mjs b/src/light/lifted.mjs
 new file mode 100644
-index 00000000..416e480a
+index 00000000..3a3fb119
 --- /dev/null
 +++ b/src/light/lifted.mjs
 @@ -0,0 +1,108 @@
-+/* lifted.mjs · GENERATED by tools/light/lift.mjs out of episode 5 chapter 5 (39 names; b4b6319e8fd6). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts/b_worldz_people.js) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
++/* lifted.mjs · GENERATED by tools/light/lift.mjs out of episode 5 chapter 5 (39 names; d4d3ab330085). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts/b_worldz_people.js) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
 +export function liftedOf(THREE, H) {
 +  const { RLU, EVGLSL, plKind, body, lit, ground, root, own } = H;
 +  const RLP = { on: true, keep: 0.24, spec: 0.55, gain: 1.0, pool: 0.3, knee: 0.12 };
@@ -526,7 +529,7 @@ index 00000000..416e480a
 +      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 31.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 63.0); }')
 +      .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
 +    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL + PLHAIRF + (wet || nose ? PLNOSE : 'float plNose(vec3 d) { return 1.0; }\n'))
-+      .replace('#include <emissivemap_fragment>', '{ plRw = fwidth(dot(nonPerturbedNormal, normalize(vViewPosition))); ' + (hair ? PLBLACK : '') + (hair ? 'plPx = smoothstep(0.0009, 0.0030, length(fwidth(vPlW))); ' : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? PLEYE + PLLID + 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float s_ = plNeck(), rg = diffuseColor.r / max(diffuseColor.g, 1e-3); plSk = smoothstep(1.12, 1.30, rg) * smoothstep(0.28, 0.42, diffuseColor.b / max(diffuseColor.g, 1e-3)) * smoothstep(0.03, 0.08, diffuseColor.g); ' + (wet ? '' : 'diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * plSk; ') + 'if (s_ != 0.0) { vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk; plNk = mix(1.0, mix(' + PLNECK[0].toFixed(2) + ', ' + PLNECK[1].toFixed(2) + ', smoothstep(-0.03, -0.12, s_)), max(plNw, nd_ * (1.0 - smoothstep(0.074, 0.092, ax_))) * uPlJw.w); diffuseColor.rgb *= mix(vec3(1.0), uPlNh, plNw); } } { float cf = uPlM.x * plBodyAt() * (1.0 + 0.8 * smoothstep(uPlY.y + 0.06, uPlY.y - 0.10, vPlW.y)); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } diffuseColor.rgb = plPaint(diffuseColor.rgb); }\n#include <emissivemap_fragment>')
++      .replace('#include <emissivemap_fragment>', '{ plRw = fwidth(dot(nonPerturbedNormal, normalize(vViewPosition))); ' + (hair ? PLBLACK : '') + (hair ? 'plPx = smoothstep(0.0009, 0.0030, length(fwidth(vPlW))); ' : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? PLEYE + PLLID + 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float s_ = plNeck(), rg = diffuseColor.r / max(diffuseColor.g, 1e-3); plSk = smoothstep(1.12, 1.30, rg) * smoothstep(0.28, 0.42, diffuseColor.b / max(diffuseColor.g, 1e-3)) * smoothstep(0.03, 0.08, diffuseColor.g); ' + (wet ? '' : 'diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * plSk; ') + 'if (s_ != 0.0) { vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk; plNk = mix(1.0, mix(' + PLNECK[0].toFixed(2) + ', ' + PLNECK[1].toFixed(2) + ', smoothstep(-0.03, -0.12, s_)), max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor.rgb *= mix(vec3(1.0), uPlNh, plNw); } } { float cf = uPlM.x * plBodyAt() * (1.0 + 0.8 * smoothstep(uPlY.y + 0.06, uPlY.y - 0.10, vPlW.y)); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } diffuseColor.rgb = plPaint(diffuseColor.rgb); }\n#include <emissivemap_fragment>')
 +      .replace('#include <lights_fragment_begin>', PLBEGIN)
 +      .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
 +        + '  vec3 plt = mix(vec3(1.0), uPlT, max(plSk, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz))));\n'
@@ -706,7 +709,7 @@ index 0c182a5e..5c53d0da 100644
                      proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
 diff --git a/tools/light/lift.mjs b/tools/light/lift.mjs
 new file mode 100644
-index 00000000..a1eededc
+index 00000000..0d24ac05
 --- /dev/null
 +++ b/tools/light/lift.mjs
 @@ -0,0 +1,97 @@
@@ -733,7 +736,7 @@ index 00000000..a1eededc
 +  ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
 +  ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk;'],
 +  /* and the inside of a collar, close round the neck, has the neck's dark: where nobody traced it, it was the brightest line of a shirt (28 Dec 2026) */
-+  ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, nd_ * (1.0 - smoothstep(0.074, 0.092, ax_))) * uPlJw.w); diffuseColor'],
++  ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor'],
 +  /* on a body nobody traced (uPlSt.w) the lamp behind lies on the rim alone: a sleeve's inside and the crest of a trouser had a white line of it */
 +  ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_), uPlSt.w) * clamp('],
 +  /* under the ears a dark paint is hair only where it is no colour: a navy collar and a green shirt near a nape went grey (28 Dec 2026) */

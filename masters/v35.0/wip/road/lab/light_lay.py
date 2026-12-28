@@ -31,6 +31,6 @@ open(D + 'c_cast.js', 'w', encoding='utf-8').write(s)
 # ---- the torch at his feet: its light lies on the ground as light
 z = rd(D + 'c_zgame.js')
 z = put(z, "RB.torch = [pool(lx + dx * 1.25, 0.036, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.5, { parent: g, ry: gy }), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)];",
-        "RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing)")
+        "RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g), pool(lx + dx * 1.25, 0.034, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.06, { parent: g, ry: gy })]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing; that card stays as the breath of light in the air over it)")
 open(D + 'c_zgame.js', 'w', encoding='utf-8').write(z)
 print('light laid' + (' (lab)' if LAB else ''))

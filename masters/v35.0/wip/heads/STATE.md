@@ -31,3 +31,15 @@
 - mix.mjs person options `side` (eyes aside), `knit` (knit brow), `lift` (upper lip and nose); cast.mjs sideOf; c_zzface.js: TONE54 (Ryan's one skin: face .970 .952 .880, neck+arms 1 1.018 1.105, lips .26), eH (no lamp on an eye from aside), the moods less tired, brows less knit, made smiles taken back more (Rose, Benny, Jason), eyes a little wider at rest.
 - tools/face/loose.py learned `--who fringe`; loose/p54hairs.glb made (1,100 hairs, 154 KB): NOT WIRED YET (needs a ribbon shader in the chapter, build.py row, credits none).
 - On the card q = this state (mk5.sh h5.diff), pictures p/f1 -> pic/in3/f1 (q) beside pic/in2/d1 (p). LOOKING AT THEM NOW: v1 (Desmond), v2 (the door), v3 (Ryan at the hawker centre): skin one, faces uneasy.
+
+## MAIN, about 10:00 UTC (word for word)
+"HEADS: for AFTER e5c4's nine: ag/dir3/TO-HEADS.md says who is seen near in e5c3, when, how large, and what the face is for (Pim first: only her eyes act, half a second too long at "five oh eight"; Desmond and Lily you have). Nothing of it before the nine are whole. And tell me where the nine stand in one line when you next stop: which faces you would show Chad today, which not, and why. I have not seen a picture of them since h5."
+-> answered by SendMessage at once (one line + where the near pictures lie).
+
+## 10:00 UTC, WHERE THE WORK STANDS
+- TREE NOW ON e2224c66 (build 262's tip and record): relayed clean, builds. On the card: p = that tip (mkp.sh), q = the OLD tip + h5.diff (to be made again by the next cut).
+- SEEN NEAR (pic/o1..o21.png, left today's, right mine; near/mk.py makes a FIRST for hsame.mjs that stands the lens near one face, near/rows.json; on the card near.sh <tag> <first> <moments>): WHAT WAS WRONG: teeth dark grey in a bright face (the mouth was lit by a list of lamps that leaves out a torch and the film's lamp): MENDED in code (surface.mjs skMouthHook `face`, cast.mjs, c_zzface.js `mouth: { face: true }`; enamel .96 .86 .70, teeth touch: mouthnew.mjs), NOT YET BUILT OR SEEN. Ryan: fringe locks painted as skin with an outline; brows raised plates; a ragged shelf over each eye.
+- RYAN'S HEAD, in hair/: load.py seg.py (forehead fit: lock = more than 4.2 mm off it) shape.py (brows let down, lids one smooth surface) paint.py make.py (new sheet hair/sheet1.png, hair/make.npz): lids and brows good; still: a few flecks along the lid's fold (chk.py), the fringe's paint, writing it back into the file.
+- LOOSE HAIRS wired (c_zzface.js LOOSE54, assets/p54hairs.glb, build.py row, masters/v32.0/people/loose.sh), not yet seen.
+- THE WAIT: the page's own work from e5c3 at a quarter speed: the new tip 31.2 s; mine over the old tip 28.6 (that tip alone was 25.7). To do: lists in the file.
+- NEXT: finish hair/ -> into p54ryanhf.glb; mouths made again (mkmouths.sh) -> h6 -> card -> near pictures again -> send MAIN the pictures.

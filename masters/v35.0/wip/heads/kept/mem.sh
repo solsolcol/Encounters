@@ -1,1 +1,0 @@
-export ENC_RANK=2; source /root/env.sh; cd /root/fcast; for r in t g; do (cd $r; ENC_DIST=/root/fcast/$r/dist timeout 1500 node tools/gpu/holds.mjs e5c4 > ../mem-$r.txt 2>&1) & done; wait; echo MEM_DONE > mem.done

@@ -42,5 +42,9 @@
  "SOUND": {
   "agent": "(28 Dec, 09:26)",
   "folder": "sound"
+ },
+ "HOTEL": {
+  "agent": "(28 Dec, 09:50)",
+  "folder": "hotel"
  }
 }

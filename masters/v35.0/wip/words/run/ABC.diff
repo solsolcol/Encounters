@@ -12,7 +12,7 @@ index 36a9ccd1..04b65870 100644
  Encounters-backup.bundle.part*
  # v15: and their binary twins, which the hosted build ships
 diff --git a/build.py b/build.py
-index e7d2f3aa..50335f69 100644
+index 6a554662..bd14f8bb 100644
 --- a/build.py
 +++ b/build.py
 @@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):
@@ -682,7 +682,7 @@ index 900892b5..1f72519b 100644
    };
  
 diff --git a/masters/v26.0/parts/d_play.js b/masters/v26.0/parts/d_play.js
-index 46ce7d04..d9af89d0 100644
+index 08d9f87c..f9054c83 100644
 --- a/masters/v26.0/parts/d_play.js
 +++ b/masters/v26.0/parts/d_play.js
 @@ -23,7 +23,7 @@
@@ -1367,7 +1367,7 @@ index 98ba3b9a..25f60ae6 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
-index 060016ef..791b1b33 100644
+index af36be07..f4a00f5c 100644
 --- a/src/chapters/e4/e4c3.js
 +++ b/src/chapters/e4/e4c3.js
 @@ -434,6 +434,7 @@
@@ -1378,7 +1378,7 @@ index 060016ef..791b1b33 100644
      sayPrefix: 'q3'
    };
  
-@@ -6681,7 +6682,7 @@
+@@ -6689,7 +6690,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -2068,15 +2068,16 @@ index 00000000..71e19323
 +}
 diff --git a/src/saidlow.json b/src/saidlow.json
 new file mode 100644
-index 00000000..2f9768a1
+index 00000000..b8f42024
 --- /dev/null
 +++ b/src/saidlow.json
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +{
-+ "ch3": {"endA":"w","endB":"w"},
-+ "e3c3": {"endC":"uw","trance":"w","endA":"w","endD":"w"},
++ "ch1": {"endA":"w"},
++ "ch3": {"endB":"uw","endA":"w"},
++ "e3c3": {"endC":"uw","endD":"uw","trance":"w","endA":"w"},
 + "e4c4": {"endA":"w","endB":"w","endC":"w","endD":"w"},
-+ "e5c1": {"cord":"uw"},
++ "e5c1": {"cord":"uw","keepsake":"w"},
 + "e5c2": {"teach":"uw","endD":"uw","turn":"w","call":"w","endC":"w"}
 +}
 diff --git a/src/voicelines.js b/src/voicelines.js
@@ -2206,7 +2207,7 @@ index 00000000..ae3074da
 +out.pieces = P; fs.writeFileSync(OUT, JSON.stringify(out)); await b.close(); console.log(P.length + ' pieces of lines, ' + Object.keys(out.pages).length + ' pages: ' + (bad ? bad + ' WITH FAULTS' : 'none off its page, none cut, none too small')); process.exit(bad ? 1 : 0);
 diff --git a/tools/hud/saidface.mjs b/tools/hud/saidface.mjs
 new file mode 100644
-index 00000000..b094de78
+index 00000000..bd68fc7f
 --- /dev/null
 +++ b/tools/hud/saidface.mjs
 @@ -0,0 +1,16 @@
@@ -2222,17 +2223,17 @@ index 00000000..b094de78
 +  const lowOf = (z) => { let b = 10; if (W / 2 + z[0] / 2 > sl - 8) while (b < H - st + 8) b += 2; return Math.min(b, pg.bottom); }, cover = (z, bot, hs) => { const top = bot - z[1], l = W / 2 - z[0] / 2, r = W / 2 + z[0] / 2; let most = 0, big = 0; for (const [x, y, q, front] of hs) { if (q < LEAST || front < 0.15) continue; const a = x - q * 0.62, b = x + q * 0.62, c = y - q * 0.75, d = y + q * 0.9, ox = Math.min(r, b) - Math.max(l, a), oy = Math.min(bot, d, H * 0.89) - Math.max(top, c, H * 0.11); if (ox > 0 && oy > 0) { const s = ox * oy / ((b - a) * (d - c)); if (s > most) { most = s; big = q; } } } return [most, big]; };
 +  for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) { const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); if (d.decl !== 'films') continue; for (const [seg, S] of Object.entries(d.segs)) { const id = film(seg); if (!id) continue; const by = new Map(); let rest = 0, low = 0;
 +      for (const [w, i, ...hs] of S.heads || []) { const c = S.cap[i], z = c && c[2] && SIZE.get(c[2] + '\u0001' + c[3]); if (!z) continue; if (!by.has(i)) { by.set(i, { t: c[1], text: c[2], a: 0, b: 0, na: 0, nb: 0, q: 0 }); lines++; } const e = by.get(i), [a, q] = cover(z, H - pg.bottom, hs), [b] = cover(z, H - lowOf(z), hs); if (a > 0.08) { e.na++; e.q = Math.max(e.q, q); } if (b > 0.08) e.nb++; e.a = Math.max(e.a, a); e.b = Math.max(e.b, b); rest += a > 0.08 ? a : 0; low += b > 0.08 ? b : 0; }
-+      const down = rest > 0.6 && low < rest * 0.45; if (down) { next[d.key] = next[d.key] || {}; next[d.key][id] = (next[d.key][id] || '') + mark; } for (const e of by.values()) if (e.na || (down && e.nb)) { over++; const n = down ? e.nb : e.na; left += n * 0.25; told.push([n * (down ? e.b : e.a) * e.q, `${PAGE.split(' ')[0].padEnd(5)} ${d.key} ${id} ${e.t} s: ${Math.round(e.a * 100)} % of a face ${e.q * 2} px tall for ${(e.na * 0.25).toFixed(1)} s` + (down ? `; low: ${e.nb ? Math.round(e.b * 100) + ' % for ' + (e.nb * 0.25).toFixed(1) + ' s' : 'clear'}` : '') + ' · ' + e.text.slice(0, 46)]); } } }
++      const down = rest > 0.25 && low < rest * 0.45; if (down) { next[d.key] = next[d.key] || {}; next[d.key][id] = (next[d.key][id] || '') + mark; } for (const e of by.values()) if (e.na || (down && e.nb)) { over++; const n = down ? e.nb : e.na; left += n * 0.25; told.push([n * (down ? e.b : e.a) * e.q, `${PAGE.split(' ')[0].padEnd(5)} ${d.key} ${id} ${e.t} s: ${Math.round(e.a * 100)} % of a face ${e.q * 2} px tall for ${(e.na * 0.25).toFixed(1)} s` + (down ? `; low: ${e.nb ? Math.round(e.b * 100) + ' % for ' + (e.nb * 0.25).toFixed(1) + ' s' : 'clear'}` : '') + ' · ' + e.text.slice(0, 46)]); } } }
 +  console.log(`${PAGE}: ${lines} pieces with a head in the picture, ${over} over a face at its rest, ${left.toFixed(1)} s of them left`); }
 +told.sort((a, b) => b[0] - a[0]); for (const [, t] of told) console.log('  ' + t); const j = '{\n' + Object.keys(next).sort().map(k => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(next[k])).join(',\n') + '\n}\n';
 +if (WRITE) { fs.writeFileSync(FILE, j); console.log('src/saidlow.json: ' + Object.values(next).reduce((n, q) => n + Object.keys(q).length, 0) + ' films whose words stand low'); } else { const same = JSON.stringify(JSON.parse(j)) === JSON.stringify(now); console.log(same ? 'src/saidlow.json says the same' : 'src/saidlow.json SAYS OTHERWISE: ' + j.replace(/\n/g, ' ')); process.exit(same ? 0 : 1); }
 diff --git a/tools/hud/saidlook.mjs b/tools/hud/saidlook.mjs
 new file mode 100644
-index 00000000..025ab4f1
+index 00000000..26477295
 --- /dev/null
 +++ b/tools/hud/saidlook.mjs
 @@ -0,0 +1,20 @@
-+/* saidlook.mjs · A LINE'S WORDS AS A PLAYER SEES THEM, the whole page at full size, at one moment of a film or of play, on any page (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). The game is PLAYED to that moment, its clock run eight times as fast on the way and stood still for the picture; the sound is off, as every desktop begins.
++/* saidlook.mjs · A LINE'S WORDS AS A PLAYER SEES THEM, the whole page at full size, at one moment of a film or of play, on any page (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). The game is PLAYED to that moment, its clock run six times as fast on the way, as it is for the last five seconds (a film waits for a slow frame and a line's words, like its voice, do not) and stood still for the picture; the sound is off, as every desktop begins.
 +     ENC_DIST=<a build> OUT=<folder> [ON=1: the sound on] node tools/hud/saidlook.mjs <chapter>:<film>=<seconds>@<page> ...      a film by its name (intro, trance, endA ...); a page as 390x844, 740x340 (a phone), d1280x720 (a desktop)
 +                                                              <chapter>:play/<phase>=<seconds>@<page>                               play, from a phase (none: as it begins), so many seconds in; +<thing> after the seconds presses it as they begin
 +   On a machine with a card (tools/gpu/env.sh) a picture takes a few seconds; in software some minutes. Each picture's own words, and what stood beside them, are printed. */
@@ -2246,7 +2247,7 @@ index 00000000..025ab4f1
 +    if (film && what !== 'intro') { const end = /^end([A-F])$/.exec(what); await p.evaluate(({ key, what, end, WAY, END }) => { const E = window.__enc, ph = end ? END[key] : (WAY[key] || {})[what]; E.restart(); if (ph !== undefined && E.stage.applyPhase) E.stage.applyPhase(ph); }, { key, what, end: end && end[1], WAY, END }); await p.waitForTimeout(1500);
 +      if (end) { await p.waitForFunction(() => { const E = window.__enc; if (E.cine.active()) { try { E.cine.skip(); } catch { /* in a moment */ } } if (E.getState() === 'play') E.decide(); return E.getState() === 'decide'; }, null, { polling: 300 }); await p.waitForTimeout(700); await p.evaluate((i) => window.__enc.pick(i), 'ABCDEF'.indexOf(end[1])); }
 +      else await p.waitForFunction((k) => { const E = window.__enc; if (E.kit.filmPlaying && E.kit.filmPlaying() === k) return true; if (E.cine.active()) { try { E.cine.skip(); } catch { /* in a moment */ } return false; } return E.getState() === 'play' && E.kit.film(k); }, what, { polling: 300 }); await p.waitForFunction(() => window.__enc.cine.active()); }
-+    if (film) { await p.evaluate(() => window.__speed(8)); await p.waitForFunction((T) => { const E = window.__enc; if (E.kit.eventActive() && E.cine.t() < T) { try { E.kit.abortEvent(); } catch { /* it goes on */ } } return E.cine.t() >= T - 1.2 || !E.cine.active(); }, T, { polling: 30 }); await p.evaluate(() => window.__speed(1)); await p.waitForFunction((T) => window.__enc.cine.t() >= T || !window.__enc.cine.active(), T, { polling: 16 }); }
++    if (film) { await p.evaluate((k) => window.__speed(k), T > 6 ? 6 : 1); await p.waitForFunction((T) => { const E = window.__enc; if (E.kit.eventActive() && E.cine.t() < T) { try { E.kit.abortEvent(); } catch { /* it goes on */ } } return E.cine.t() >= T - 5 || !E.cine.active(); }, T, { polling: 30 }); await p.evaluate(() => window.__speed(1)); await p.waitForFunction((T) => window.__enc.cine.t() >= T || !window.__enc.cine.active(), T, { polling: 16 }); }
 +    else { const ph = what.split('/')[1]; await p.evaluate(({ ph }) => { const E = window.__enc; window.__speed(1); E.restart(); if (ph && E.stage.applyPhase) E.stage.applyPhase(ph); }, { ph }); if (press) await p.waitForFunction((n) => { const E = window.__enc, h = E.stage.hotspots, L = (typeof h === 'function' ? h.call(E.stage) : h) || [], q = L.find(x => x && String(x.id) === n && !x.done && (typeof x.enabled !== 'function' || x.enabled())); if (!q) return false; q.onInteract(q); return true; }, press, { polling: 200 }); const t1 = await p.evaluate(() => performance.now()); await p.waitForFunction(([t1, T]) => performance.now() - t1 >= T * 1000, [t1, T], { polling: 16 }); }
 +    await p.evaluate(() => window.__speed(0)); await p.waitForTimeout(700); const said = await p.evaluate(() => { const e = document.getElementById('caption'), R = (q) => { const r = q.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(','); }, E = window.__enc; return { t: E.cine.active() ? +E.cine.t().toFixed(2) : null, state: E.getState(), words: e.classList.contains('on') ? e.querySelector('.capMain').textContent + ' // ' + e.querySelector('.capSub').textContent : '', at: R(e), by: E.said ? E.said().now : '', log: E.said ? E.said().log.slice(-1)[0] : null }; });
 +    await p.screenshot({ path: path.join(OUT, name + '.png') }); console.log(name.padEnd(44), ((Date.now() - t0) / 1000).toFixed(0) + ' s', JSON.stringify(said), errs.length ? 'ERRORS: ' + errs.slice(0, 2).join(' | ').slice(0, 200) : ''); if (errs.length) bad++; } catch (e) { bad++; console.log(name.padEnd(44), 'NOT MADE: ' + e.message.slice(0, 200)); }

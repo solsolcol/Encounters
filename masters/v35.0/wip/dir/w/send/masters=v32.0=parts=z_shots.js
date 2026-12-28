@@ -9,7 +9,7 @@
     const ATDOOR = [297.5, 1.52, -1.85], RAIL = { wide: [299.0, 1.45, 4.3], at: [300.68, 1.42, 2.5], fov: [36, 26] }, STOOL = [301.1, 1.12, 3.8];
     /* THE LIGHT ON THEM (`key`, shots.mjs) in the near pictures, from where the place would light them: the stalls and the last lamp, warm; near the tree cold, and little; at the hospital their own phones, held low. A wide picture has the place's own light, and the mornings the day */
     const LAMP = 0xffe0b0, MOON = 0xc9d8ff, PHONE = 0xe2ebff, lit = (L, key, from = 1e9) => L.map(q => q.eyes ? q : Object.assign({ torch: 0, key: q.t >= from - 0.01 || q.wide ? 0 : key }, q));
-    const FN_ = (a, d, y) => P3(RS.stair + a, d, y);      // (at the hospital: metres along the road from the stair's foot, across it, up)
+    const FN_ = (a, d, y) => { const [x, z] = roadPos(RS.stair + a, d); return [x, y, z]; };      // (at the hospital: metres along the road from the stair's foot, across it, up)
     const STALLS = { side: 58, up: 20, k: 0.95, color: LAMP, wide: 40, far: 3 }, LAST = { side: 50, up: 40, k: 1.05, color: LAMP, wide: 40, far: 3 }, COLD = { side: 52, up: 36, k: 0.8, color: MOON, wide: 36, far: 3 }, PHONES = { side: -34, up: 4, k: 2.4, color: PHONE, wide: 60, far: 2.2 }, SKY = { side: -115, up: 42, k: 2.2, color: MOON, wide: 60, far: 14 };
     const SHOTS = {
       /* ---------------------------------------------------------------- A GOOD EVENING. Ten people after supper talk themselves into a walk in the dark; and there is one among them nobody is watching. He is at the edge of the picture before anybody has noticed him, soft, looking out of it */

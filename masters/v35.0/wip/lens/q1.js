@@ -1,0 +1,3 @@
+const [film, T] = FILM('open'), out = []; const L = []; scene.traverse(o => { if (o.isLight) L.push(o); });
+for (let t = 74; t < 84; t += 1/30) { film.frame(t); if (typeof WORLD !== 'undefined' && WORLD.tick) {} if (Math.round(t * 30) % 15 === 0) out.push([+t.toFixed(2), cast.ryan.nt54 ? cast.ryan.nt54.uNt54.value.toArray().map(v => +v.toFixed(2)).join('/') : null, L.filter(l => l.visible && l.intensity > 0).map(l => l.type.replace('Light', '') + ' ' + l.intensity.toFixed(2) + ' ' + l.color.getHexString()).join(', '), YAW().join('/')]); }
+return out.map(r => r.join(' | ')).join('\n') + '\nT ' + JSON.stringify(T);
