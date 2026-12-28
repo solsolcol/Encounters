@@ -1,0 +1,21 @@
+{
+ "id": "28121719-MAINB8",
+ "by": "MAINB8",
+ "commit": "f2f0bcb9b6ce46cc6ae047f3d50c8a7b7e881851",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e5c4 phone",
+   "run": "node tools/filmcheck/chapter.mjs e5c4",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c4 desk",
+   "run": "node tools/filmcheck/chapter.mjs e5c4 --desk",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28121719-MAINB8.patch"
+}
