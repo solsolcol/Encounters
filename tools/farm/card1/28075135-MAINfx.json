@@ -1,0 +1,14 @@
+{
+ "id": "28075135-MAINfx",
+ "by": "MAINfx",
+ "commit": "d5df779986b60cc7715cd5bffcf6bf70b43c7a93",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "REAL_GPU=1 node runtests.mjs fixture",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
