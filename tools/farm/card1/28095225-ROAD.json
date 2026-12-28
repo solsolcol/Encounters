@@ -1,0 +1,15 @@
+{
+ "id": "28095225-ROAD",
+ "by": "ROAD",
+ "commit": "e49ec2e0cf891698ffce5ca55c8d427c4a52d6a9",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "road lab six",
+   "run": "ls farm-with",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28095225-ROAD.patch"
+}
