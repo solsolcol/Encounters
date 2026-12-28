@@ -2,17 +2,22 @@
 import sys,json,os,numpy as np; sys.path.insert(0,'/tmp/claude-0/s/917798009212/scratchpad/ag/heads/hair'); from shape import *; from draw import raster; from scipy.interpolate import RBFInterpolator
 S=Skin(); Z=np.load('hair/make.npz'); P=Z['P']; N=Z['N']; lk=Z['lk']; mb=Z['mb']; w=S.w; h=S.h; pc=h.X['pieces']['face']; names=pc['names']; turn=pc.get('turn') or {}; C=np.load('hair/calm.npz'); no=int(C['no']); kc=np.zeros(S.n); np.maximum.at(kc,w,C['kk'][no:]); SC=865.0001480382409; Tw=S.w[S.T]      # (every triangle of the piece, by welded points)
 lid=lk>0.02; x,y,z=P.T; full=np.array([h.g('face_t%d'%i,3) for i in range(len(names))]).astype(float)*h.SC; D0=np.zeros((len(names),S.n,3)); D0[:,w]=full; D1=D0.copy()
-ch0=np.zeros(S.n,bool); vis=np.zeros(S.n,bool); seen=np.zeros(len(Tw),bool)
+ch0=np.zeros(S.n,bool); vis=np.zeros(S.n,bool); seen=np.zeros(len(Tw),bool); seen_all=seen.copy()
 for e in 'RL':
     x0,x1=LO[e][0][0]-2,LO[e][-1][0]+2; k=np.where((P[Tw][:,:,2].max(1)>50)&(P[Tw][:,:,0].max(1)>x0)&(P[Tw][:,:,0].min(1)<x1)&(P[Tw][:,:,1].max(1)>712)&(P[Tw][:,:,1].min(1)<740))[0]
-    for dy in (0.0,0.013): Zb,I,B=raster(P+[0.011,dy,0],Tw[k],36,x0,x1,712,740); q=k[np.unique(I[I>=0])]; seen[q]=True
+    ce=np.array([(x0+x1)/2,726.0,60.0]); dn=names.index('blink')
+    for shut in (0,0.5,1):
+        for yaw in (0,-25,25,-50,50,-75,75):
+            for pit in (0,-20,20) if shut==0 else (0,):
+                a_,b_=np.radians(yaw),np.radians(pit); Ry=np.array([[np.cos(a_),0,np.sin(a_)],[0,1,0],[-np.sin(a_),0,np.cos(a_)]]); Rx=np.array([[1,0,0],[0,np.cos(b_),-np.sin(b_)],[0,np.sin(b_),np.cos(b_)]]); Q_=(P+shut*D0[dn]-ce)@(Rx@Ry).T+ce; Zb,I,B=raster(Q_+[0.011,0,0],Tw[k],24,x0-6,x1+6,706,746); q=k[np.unique(I[I>=0])]; seen_all[q]=True
+                if shut==0 and yaw==0 and pit==0: seen[q]=True
     vis[np.unique(Tw[seen])]=True
     # two smooth lines, the lid's edge and the skin over it, and whatever lies between them goes between them
     lo,up=ip(LO[e],x),ip(UP[e],x); X0,X1=LO[e][0][0],LO[e][-1][0]; inx=(x>X0-1.5)&(x<X1+1.5); gx=np.arange(X0-2,X1+2.01,0.5); lw=np.where(vis&inx&(np.abs(y-lo)<0.45)&(z>50))[0]; uw=np.where(vis&~lid&inx&(y>up+0.9)&(y<up+3.2)&(z>50))[0]
     def line(q,sg): W_=np.exp(-((gx[:,None]-x[q][None])/sg)**2)+1e-9; md=np.einsum('gi,kic->kgc',W_,D0[:,q])/W_.sum(1)[None,:,None]; return md
     Dl,Du=line(lw,1.3),line(uw,1.8); M=np.where((lid|(vis&(np.abs(y-lo)<0.9)&(z>50)))&inx)[0]; v=np.clip((y[M]-lo[M])/np.maximum(up[M]+1.5-lo[M],0.8),0,1); s_=(v*v*(3-2*v))[None,:,None]; at=lambda D:np.stack([[np.interp(x[M],gx,D[k_,:,c]) for c in range(3)] for k_ in range(len(names))]).transpose(0,2,1)
     new=at(Dl)*(1-s_)+at(Du)*s_; kk=np.maximum(np.clip(lk[M]*1.5,0,1),sst(-0.9,-0.15,y[M]-lo[M])*(np.abs(y[M]-lo[M])<0.9))*sst(X0-1.5,X0+1.0,x[M])*(1-sst(X1-1.0,X1+1.5,x[M])); D1[:,M]=D0[:,M]*(1-kk[None,:,None])+new*kk[None,:,None]; ch0[M]|=kk>0.02; b=names.index('blink'); print(e,'lid points',len(M),'from',len(lw),'and',len(uw),'; the blink moved them up to %.2f mm, now %.2f'%(np.linalg.norm(D0[b,M],axis=1).max(),np.linalg.norm(D1[b,M],axis=1).max()))
-allid=lid[Tw].all(1); drop=allid&~seen; print('triangles of the lids',allid.sum(),'never seen, let go',drop.sum()); hid=lid&~vis
+allid=lid[Tw].all(1); drop=allid&~seen_all&~seen; print('triangles of the lids',allid.sum(),'never seen, let go',drop.sum()); hid=lid&~vis
 W1=diags(1/np.maximum(S.deg,1))@S.A
 for i in range(len(names)):
     q=D1[i]

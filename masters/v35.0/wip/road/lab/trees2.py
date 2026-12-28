@@ -6,7 +6,7 @@ def put(a, b, n=1):
     k = s.count(a)
     if k != n: sys.exit('trees2: %d times instead of %d: %s' % (k, n, a[:140]))
     s = s.replace(a, b)
-S = json.load(open('/tmp/claude-0/s/917798009212/scratchpad/ag/road/pic/dump/stubs.json')); N = {'w54rain': 37593, 'w54rainhd': 88926, 'w54ang': 41540}
+S = json.load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/stubs.json')); N = {'w54rain': 37593, 'w54rainhd': 88926, 'w54ang': 41540}
 T = '{ ' + ', '.join('%d: [%s]' % (N[k], ', '.join('[' + ', '.join('%.4g' % v for v in r['c'] + r['ax'] + [r['r0']]) + ']' for r in S[k])) for k in ('w54rain', 'w54rainhd', 'w54ang') if S.get(k)) + ' }'
 put("""      g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }""", """      for (let i = 0; i < n; i++) if (o[i]) o[i] = 160; rims54(g, o); tips54(g, o); g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
     /* WHERE A SHARD ENDS (28 Dec 2026; a clump against the sky with six straight sides, "a stop sign of leaves": ending A, 31.3 s, a phone). A crown is made of flat pads, and a pad's rim was told by its corners' leaning normals: but two thirds of all their rims, by length, have corners that lean nowhere (each side of the pad keeps its own),

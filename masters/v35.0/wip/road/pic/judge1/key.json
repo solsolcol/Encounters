@@ -1,0 +1,50 @@
+{
+ "01": {
+  "moment": "looking back to the old tree, 165 m, phone",
+  "new": "X"
+ },
+ "02": {
+  "moment": "walking in, 100 m, desktop",
+  "new": "Y"
+ },
+ "03": {
+  "moment": "ending A 31.3 s, phone",
+  "new": "Y"
+ },
+ "04": {
+  "moment": "ending B 23.9 s, desktop",
+  "new": "Y"
+ },
+ "05": {
+  "moment": "the turn 1.0 s, desktop",
+  "new": "X"
+ },
+ "06": {
+  "moment": "the opening 81.5 s, desktop",
+  "new": "Y"
+ },
+ "07": {
+  "moment": "the fence 9.2 s, desktop",
+  "new": "Y"
+ },
+ "08": {
+  "moment": "ending D 5.8 s, phone",
+  "new": "Y"
+ },
+ "09": {
+  "moment": "looking back, 105 m, desktop",
+  "new": "Y"
+ },
+ "10": {
+  "moment": "the way back (the game), phone",
+  "new": "Y"
+ },
+ "11": {
+  "moment": "walking in, 75 m, phone",
+  "new": "Y"
+ },
+ "12": {
+  "moment": "ending D 28.9 s, desktop",
+  "new": "Y"
+ }
+}

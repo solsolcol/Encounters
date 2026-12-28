@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
-index 21d7001f..bd07c45b 100644
+index 21d7001f..253765f2 100644
 --- a/masters/v32.0/parts/d_play.js
 +++ b/masters/v32.0/parts/d_play.js
 @@ -98,6 +98,8 @@
@@ -7,7 +7,7 @@ index 21d7001f..bd07c45b 100644
           curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
        ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
 +      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
-+      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady() || !FILMSAPI || !FILMSAPI.open) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.open(OP54), OP54.end); }; })(),
++      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP54), OP54.end); }; })(),
        pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
                dist: pileDist, screen: pileScreen, inView: pileInView,
                hits: pointerHitsPile, interact: interactPile,

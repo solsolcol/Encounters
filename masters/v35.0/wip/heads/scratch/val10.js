@@ -1,2 +1,0 @@
-const o = {}; for (const [name, n, L] of [['endA', 'ryan', [58.78, 68.6]], ['endC', 'ryan', [70.7]], ['endD', 'ryan', [49.3]], ['endB', 'rose', [23.5]], ['endD', 'meiling', [49.3]]]) { const [film] = FILM(name); for (const t of L) { for (let u = t - 1.2; u <= t + 1e-6; u += 0.05) film.frame(u); film.frame(t); const H = cast[n].face.hd; o[n + ' ' + name + ' ' + t] = H.names.map((k, i) => [k, +H.w[i].toFixed(2)]).filter(q => Math.abs(q[1]) > 0.03).map(q => q.join(' ')).join(', '); } }
-return o;

@@ -90,6 +90,6 @@ rep("""  if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the peo
 ""","""  if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
 """)
-rep("""  life: () => LIFE.report(),       // v35.0 (seam 111)""","""  hear: () => HEAR.report(),       // v35.0 (seam 124): what the film that plays is heard with now
+rep("""  life: () => LIFE.report(),       // v35.0 (seam 111)""","""  hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111)""")
 open(p,'w',encoding='utf-8').write(t); print('laid', p)
