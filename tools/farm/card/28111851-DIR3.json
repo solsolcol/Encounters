@@ -1,0 +1,15 @@
+{
+ "id": "28111851-DIR3",
+ "by": "DIR3",
+ "commit": "beb3b6c9687442feac5ad87e4d3faf1c94bc8701",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "dir3 dist",
+   "run": "rm -rf /root/dir3/dist-new && cp -r dist /root/dir3/dist-new && rm -rf /root/dir3/enc/dist && mv /root/dir3/dist-new /root/dir3/enc/dist && ls /root/dir3/enc/dist/assets | grep '^e5c3' && date -u +%H:%M:%S",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28111851-DIR3.patch"
+}
