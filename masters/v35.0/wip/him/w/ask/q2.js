@@ -1,8 +1,0 @@
-/* his feet: the foot that is down, its own speed over the ground, thirty times a second, with the library laid and without */
-const out = [], P = cast.zavier, v = new THREE.Vector3(); const B = {}; for (const n in P.bone) { const m = /(Left|Right)(Foot|ToeBase)$/.exec(n); if (m) B[m[1] + m[2]] = P.bone[n]; }
-const E = window.__enc; for (const lay of [0, 1]) for (const [fn, id, a, b] of [['fence', 'fence', 3.5, 9], ['fence', 'fence', 49, 65.4], ['open', 'intro', 80, 85], ['endB', 'endB', 0, 10], ['endC', 'endC', 0, 8]]) { const [film] = FILM(fn); let last = null, slide = 0, most = 0, n = 0, bad = [];
-  for (let t = a; t < b; t += 1 / 30) { film.frame(t); HIM54.filmHim(true, t); if (lay) E.peopleLay({ film: true, t, id }); P.group.updateMatrixWorld(true); const q = {}; for (const k in B) { B[k].getWorldPosition(v); q[k] = [v.x, v.y, v.z]; }
-    if (last) { const S = ['Left', 'Right'].map(sd => { const y = Math.min(q[sd + 'ToeBase'][1], q[sd + 'Foot'][1] - 0.075), d = Math.hypot(q[sd + 'ToeBase'][0] - last[sd + 'ToeBase'][0], q[sd + 'ToeBase'][2] - last[sd + 'ToeBase'][2]) * 30; return [y, d]; }).sort((x, y) => x[0] - y[0]); const s = Math.abs(S[1][0] - S[0][0]) < 0.02 ? Math.min(S[0][1], S[1][1]) : S[0][1]; slide += s / 30; n++; if (s > most) most = s; if (s > 0.25) bad.push(t.toFixed(2) + ':' + s.toFixed(2)); }
-    last = q; if (lay) E.peopleOff(); HIM54.filmHim(false, t); }
-  out.push((lay ? 'LAID ' : 'plain ') + fn + ' ' + a + '-' + b + ' slid ' + slide.toFixed(2) + ' m in ' + (n / 30).toFixed(1) + ' s, most ' + most.toFixed(2) + ' m/s; ' + bad.length + ': ' + bad.slice(0, 16).join(' ')); }
-return out.join('\n');

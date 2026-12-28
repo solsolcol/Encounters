@@ -1,8 +1,8 @@
 diff --git a/build.py b/build.py
-index d2cd249c..2fdf5a91 100644
+index d2cd249c..e5494e4e 100644
 --- a/build.py
 +++ b/build.py
-@@ -1106,18 +1106,24 @@ ASSETS = {
+@@ -1106,18 +1106,23 @@ ASSETS = {
      # e5c4 (people): people
      'p54ryan':      ('assets/p54ryan.glb', True, False),     # Ryan, Auntie Lily's nephew, about 23 (NEW; the one who sees it): his NEAR body, Meshy's own remesh at 40,000 laid on his 24-joint rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_4, Stand_and_Chat, Listening_Gesture, Chair_Sit_Idle_M; 1.73 m, feet at 0, facing +z; P.ht = null (no code bends his hands); Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes
      'p54jason':     ('assets/p54jason.glb', True, False),     # Jason, about 32, cheerful and a little loud (NEW; he wants to see something and sees nothing all night): his NEAR body, Meshy's remesh at 40,000 on his 24-joint rig, NO finger bones, with Meshy's own takes on his own rig: Walking, Long_Breathe_and_Look_Around, Talk_with_Hands_Open, Listening_Gesture; 1.69 m, feet at 0, facing +z; P.ht = null; Relax_Stand (15 Dec 2026): a relaxed stand by Meshy's text-to-motion (relaxstand) laid on the rig by Meshy (3 credits), the rest take in films and play; Relax_Open (15 Dec 2026): a second relaxed stand with a clear gap between each arm and the body (relaxopen, 10 credits once, 3 on each rig), because Relax_Stand's forearms went into the hips from the side; Running (16 Dec 2026, R81 and R86: the light jog behind him and the run in ending D): the run that came free with its own rig, Meshy's, played as it comes; Kneel_Stand (16 Dec 2026, R86's pictures: in ending D he called to Uncle Benny facing the empty road): Meshy's own Kneel_on_One_Knee_and_Stand (library 365) on his own rig, 3 credits: its rising played back to the knee, then held
@@ -28,11 +28,10 @@ index d2cd249c..2fdf5a91 100644
 +    'p4ravihf':     ('assets/p4ravihf.glb', True, False),     # Ravi (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4ravih.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh ravi); bound at run time to the near body's bones; drawn whenever near enough to be read, however many at once (c_zzface.js)
 +    'p4malahf':     ('assets/p4malahf.glb', True, False),     # Mala (of episode 4 chapter 4)'s FULL body with a face that moves (v35.0, 24 Dec 2026): p4malah.glb itself, at rest the same person and the same sheet to the byte, with the finale's 73 movements, real teeth and a tongue (masters/v32.0/people/heads.sh mala); bound at run time to the near body's bones; drawn whenever near enough to be read, however many at once (c_zzface.js)
 +    'p54faces':     ('assets/faces-e5c4.json', True, False),     # every line's face: the lips from its own words, what each speaker feels; masters/v34.0/faces/chapter.sh e5c4 (notes/e5c4.txt)
-+    'p54hairs':     ('assets/p54hairs.glb', True, False),     # single loose hairs for Ryan's head, on his body's own bones: grown from his own hair by tools/face/loose.py (--who fringe) and packed by loosepack.mjs (masters/v32.0/people/loose.sh); drawn as ribbons, never as shape (c_zzface.js LOOSE54)
      # e5c4 (people): the game's ghosts (R24 of the plan; masters/v32.0/people/ghosts.sh, PROMPTS-GHOSTS.txt, RECORD.md)
      'p54gpontianak':('assets/p54gpontianak.glb', True, False),     # the pontianak (NEW): Meshy's model, its remesh at 30,000 on its own 24-joint rig, no finger bones; Meshy's own takes: Walking, Running, Zombie_Scream, Charged_Spell_Cast, Left_Slash, Hit_Reaction, BeHit_FlyUp, and two written ones, Float (she flies arms out) and Claw
      'p54gredlady':  ('assets/p54gredlady.glb', True, False),     # the lady in red (NEW): Meshy's model at 30,000 on its own rig; Walking (her still stands are its frames), Zombie_Scream, Hit_Reaction, BeHit_FlyUp
-@@ -1426,11 +1432,12 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
+@@ -1426,11 +1431,12 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
             'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
             # <<< e5c3 keys <<<
             # >>> e5c4 keys (masters/v32.0/keys.py) >>>
@@ -43,7 +42,7 @@ index d2cd249c..2fdf5a91 100644
 -           'w54sky', 'w54tree', 'w54treefar', 'w54bush',
 +           'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
 +           'p54ryanhf', 'p54jasonhf', 'p53lilyhf', 'p53desmondhf', 'p54bennyhf', 'p54rosehf', 'p54meilinghf',
-+           'p4ravihf', 'p4malahf', 'p54faces', 'p54hairs', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
++           'p4ravihf', 'p4malahf', 'p54faces', 'p54gpontianak', 'p54gredlady', 'p54gsoldier',
 +           'p54gsoldierfar', 'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla',
 +           'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky',
 +           'w54tree', 'w54treefar', 'w54bush',
@@ -154,7 +153,7 @@ index 4ab44bdf..51ae65f1 100644
   ],
   "e4c1": [
 diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
-index 4fdf1dd0..954363c9 100644
+index 4fdf1dd0..f15e54b7 100644
 --- a/masters/v32.0/assemble.py
 +++ b/masters/v32.0/assemble.py
 @@ -111,6 +111,17 @@ EDITS = [
@@ -168,7 +167,7 @@ index 4fdf1dd0..954363c9 100644
 +     # (28 Dec 2026) a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands
 +     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
 +    # (28 Dec 2026) a full body with a face that moves is opened in its turn, not all nine at once (c_zzface.js headTurn54)
-+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [], kept = i === 0 && FACE54 && FACE54.kept ? FACE54.kept(src) : null;"),
++    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key).then(headOpen54)) : parseOnce(key)).then(({ scene: src, kept = null }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
 +    # which stretch between two cuts a film's lens is in, and since when (`F1.shot`): at a cut an eye may stand elsewhere at once, and nowhere else (c_zzface.js); the standing motion check reads it by this name
 +    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {",
 +     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      F1.seg = 0; F1.shot = K[0].t; for (let j = 1; j <= i; j++) if (K[j].cut) { F1.seg++; F1.shot = K[j].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {"),
@@ -189,7 +188,7 @@ index 84a6a211..9f6d3b02 100644
  
  def group(title, rows): G.append((title, rows))
 diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
-index fc4e9fdf..5245105b 100644
+index fc4e9fdf..dc716395 100644
 --- a/masters/v32.0/parts/a_head.js
 +++ b/masters/v32.0/parts/a_head.js
 @@ -188,16 +188,16 @@
@@ -202,7 +201,7 @@ index fc4e9fdf..5245105b 100644
 -      'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
 +      'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
 +      'p54ryanhf', 'p54jasonhf', 'p53lilyhf', 'p53desmondhf', 'p54bennyhf', 'p54rosehf', 'p54meilinghf', 'p4ravihf',
-+      'p4malahf', 'p54faces', 'p54hairs', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar',
++      'p4malahf', 'p54faces', 'p54gpontianak', 'p54gredlady', 'p54gsoldier', 'p54gsoldierfar',
 +      'w54rainfar', 'w54angfar', 'w54rain', 'w54rainhd', 'w54ang', 'w54anghd', 'w54stalla', 'w54stallb',
 +      'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong', 'w54sky', 'w54tree',
        'w54treefar', 'w54bush',
@@ -282,7 +281,7 @@ index df947d38..9bdee7ae 100644
    const CAST_STANDINS = {};
    const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
 diff --git a/masters/v32.0/parts/a_twins.js b/masters/v32.0/parts/a_twins.js
-index 9b26fab5..1eca3141 100644
+index 9b26fab5..53e03272 100644
 --- a/masters/v32.0/parts/a_twins.js
 +++ b/masters/v32.0/parts/a_twins.js
 @@ -1,16 +1,21 @@
@@ -290,18 +289,18 @@ index 9b26fab5..1eca3141 100644
         mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
         the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
 -       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53lilyh 1805e9d41f3f, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54ryan e94bf213cb85, p54ryanh 242b99d91848 */
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 82b7f3b1903f, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf b741e1697bdd, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 664316a3abba, p53lilyh 1805e9d41f3f, p53lilyhf c32e6aa3b026, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54bennyhf 9fb39fe75950, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54jasonhf 2a6afb5779cb, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54meilinghf fcdb8dc76c52, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54rosehf 9d2663b40f22, p54ryan 823bd0faf125, p54ryanh 242b99d91848, p54ryanhf f221594fab40 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 8ed6374ab804, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf 91d2075c88cd, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 9fcfcc228c52, p53lilyh 1805e9d41f3f, p53lilyhf 6479bd905648, p54benny 7df514402854, p54bennyh c1b4bec48d64, p54bennyhf ffaefb9ebd52, p54desmond 2ef36b1bd8b3, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 9ac800e2f044, p54jasonh 825cf5460a0a, p54jasonhf 128cc30d6dbc, p54lily 268bd5d7d20c, p54mala 86ec59953112, p54meiling 79c37820ced1, p54meilingh 95b9c5147b97, p54meilinghf 7d2ef06694e5, p54ravi 291cebb5120c, p54rose ccaa2834deee, p54roseh de1abd6021f2, p54rosehf 9565e0ce7abb, p54ryan e94bf213cb85, p54ryanh 242b99d91848, p54ryanhf 9abe06214c71 */
      const TWINS54 = {
        p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
-+      p4malahf: { 0: [210757671, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [3588168921, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [3398887890, [-0.09555345316934723, 0.6296578875087746, -0.07007049775688953, 0.13458662678914762, 0.9564806054872279, 0.25583666493728446]], 3: [1073847151, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
++      p4malahf: { 0: [210757671, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [3588168921, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [1147578894, [-0.09555345316934723, 0.6296578875087746, -0.07007049775688953, 0.13458662678914762, 0.9564806054872279, 0.25583666493728446]], 3: [1073847151, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
        p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
        p4ravih: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]] },
 +      p4ravihf: { 0: [1029661650, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [2100822593, [-0.09057893612475967, 0.6151921140171513, -0.007080294198431349, 0.10242011780144658, 0.9157689138462477, 0.13672292245246742]], 2: [3160834462, [-0.08587908566545606, 0.6474806970427567, -0.03857539597766045, 0.09494308297982729, 0.8911099581896417, 0.22714926602984709]], 3: [1813073713, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
        p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
        p53desmondh: { 0: [3664413896, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
-+      p53desmondhf: { 0: [4097030175, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2628391978, [-0.10498367259743034, 0.6142155217139195, -0.038087099826044496, 0.10376293221839046, 0.912961210974456, 0.1434369945371868]], 2: [793991858, [-0.12042603839228494, 0.6260261848811307, -0.08087405011139254, 0.12079226050599687, 0.9531846064638202, 0.24915311136204113]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
++      p53desmondhf: { 0: [3946474301, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2628391978, [-0.10498367259743034, 0.6142155217139195, -0.038087099826044496, 0.10376293221839046, 0.912961210974456, 0.1434369945371868]], 2: [793991858, [-0.12042603839228494, 0.6260261848811307, -0.08087405011139254, 0.12079226050599687, 0.9531846064638202, 0.24915311136204113]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
        p53lilyh: { 0: [3736010093, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
-+      p53lilyhf: { 0: [140161036, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [3981409815, [-0.09546189764091922, 0.5966368602557451, -0.033570360423596915, 0.12158574175237281, 0.8791467024750511, 0.12244026001770074]], 2: [821927220, [-0.11474959562974944, 0.5927915280617698, -0.09701834162419505, 0.13855403302102726, 0.9356669820245977, 0.238502151554918]], 3: [3106657437, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
++      p53lilyhf: { 0: [1144672662, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [3981409815, [-0.09546189764091922, 0.5966368602557451, -0.033570360423596915, 0.12158574175237281, 0.8791467024750511, 0.12244026001770074]], 2: [821927220, [-0.11474959562974944, 0.5927915280617698, -0.09701834162419505, 0.13855403302102726, 0.9356669820245977, 0.238502151554918]], 3: [3106657437, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
        p54benny: { 0: [3419289203, [-0.5667287209692679, -1, -0.24073000274666587, 0.5667287209692679, 1, 0.24073000274666587]] },
        p54bennyh: { 0: [2278961238, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]] },
 +      p54bennyhf: { 0: [1949015632, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]], 1: [1112238603, [-0.11181981872005371, 0.6192205572679831, -0.054933317056794946, 0.1315958128604999, 0.9160130619220557, 0.11597033600878934]], 2: [3414164297, [-0.1274758140812403, 0.6364940336313976, -0.11648915066988126, 0.14862514114810635, 0.9896237067781607, 0.2414319284646137]], 3: [205216296, [-0.050050355540635395, 0.8336130863368633, 0.06262398144474625, 0.06906338694418165, 0.8624835963011567, 0.08862575151829585]] },
@@ -312,12 +311,12 @@ index 9b26fab5..1eca3141 100644
        p54gsoldierfar: { 0: [179297468, [-0.7493514816736351, -1, -0.21912289803765983, 0.7493514816736351, 1, 0.21912289803765983]] },
        p54jason: { 0: [1643696532, [-0.5417035431989502, -1, -0.1892147587511826, 0.5417035431989502, 1, 0.1892147587511826]] },
        p54jasonh: { 0: [1983913463, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]] },
-+      p54jasonhf: { 0: [2178452279, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]], 1: [487051326, [-0.08996856593523972, 0.6236152226325267, -0.03198339793084506, 0.13183996093630787, 0.9074678792687765, 0.13232825708792384]], 2: [1256551663, [-0.12732322153386025, 0.6279488509781186, -0.1008331553086947, 0.1477401043733024, 0.9765923032319098, 0.2645649586474196]], 3: [1370889875, [-0.04211554307687612, 0.8235724967192602, 0.08188116092410047, 0.06295968504898221, 0.8504287850581378, 0.10824915311136205]] },
++      p54jasonhf: { 0: [3077069989, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]], 1: [1092170252, [-0.08996856593523972, 0.6236152226325267, -0.03198339793084506, 0.13183996093630787, 0.9074678792687765, 0.13232825708792384]], 2: [1256551663, [-0.12732322153386025, 0.6279488509781186, -0.1008331553086947, 0.1477401043733024, 0.9765923032319098, 0.2645649586474196]], 3: [1370889875, [-0.04211554307687612, 0.8235724967192602, 0.08188116092410047, 0.06295968504898221, 0.8504287850581378, 0.10824915311136205]] },
        p54lily: { 0: [2785932401, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
        p54mala: { 0: [3982936393, [-0.5873592333750419, -1, -0.23560289315469832, 0.5873592333750419, 1, 0.23560289315469832]] },
        p54meiling: { 0: [3275333702, [-0.4874721518601032, -1, -0.15735343485824152, 0.4874721518601032, 1, 0.15735343485824152]] },
        p54meilingh: { 0: [1292864791, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]] },
-+      p54meilinghf: { 0: [1585093432, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]], 1: [1923347801, [-0.07678456984160893, 0.6233710745567187, -0.02868739890743736, 0.10388500625629445, 0.9052705465865047, 0.14123966185491502]], 2: [32703720, [-0.10852381969664601, 0.6275521103549307, -0.08417004913480026, 0.13672292245246737, 0.9524521622363961, 0.2645954771568956]], 3: [3992650319, [-0.04309213538010803, 0.8130741294595172, 0.08987701040681174, 0.06756797997985779, 0.8503067110202338, 0.11813715018158513]] },
++      p54meilinghf: { 0: [1585093432, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]], 1: [1923347801, [-0.07678456984160893, 0.6233710745567187, -0.02868739890743736, 0.10388500625629445, 0.9052705465865047, 0.14123966185491502]], 2: [4252695384, [-0.10852381969664601, 0.6275521103549307, -0.08417004913480026, 0.13672292245246737, 0.9524521622363961, 0.2645954771568956]], 3: [3992650319, [-0.04309213538010803, 0.8130741294595172, 0.08987701040681174, 0.06756797997985779, 0.8503067110202338, 0.11813715018158513]] },
        p54ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
        p54rose: { 0: [2725452556, [-0.5592822046571245, -1, -0.23096407971434676, 0.5592822046571245, 1, 0.23096407971434676]] },
        p54roseh: { 0: [741802136, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]] },
@@ -353,6 +352,19 @@ index a0ec7915..2a20e02a 100644
      }
      function worldReset() { worldAt = null; worldRest(); worldPhase('in', false); }
      /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
+diff --git a/masters/v32.0/parts/c_castlight.js b/masters/v32.0/parts/c_castlight.js
+index 8978451d..43c234a9 100644
+--- a/masters/v32.0/parts/c_castlight.js
++++ b/masters/v32.0/parts/c_castlight.js
+@@ -46,7 +46,7 @@
+       /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
+       { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
+       { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
+-    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54, clean: /ryan|jason|meiling|mala/.test(n) }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, black: 1.3, rim: 0.5, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
++    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, hairline: true, clean: /ryan|jason|meiling|mala/.test(n) }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, black: 1.3, rim: 0.5, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
+       place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
+       places: { road: { lit: 2.1, follow: 0.8, low: 0.22, high: 1.45, fill: 0.6, round: 0.22, key: 0, floor: 0.16, colour: 0.7, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 2.8, hue: [1.1, 0.98, 0.9], jaw: 0.75, torch: 0.3, behind: 0.7 },
+         hill: { lit: 1.65, follow: 0.7, low: 0.3, high: 1.45, fill: 0.65, round: 0.3, key: 0, floor: 0.2, colour: 0.34, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3, hue: [1.06, 0.98, 0.95], jaw: 0.6, torch: 0.3, behind: 0.7 },
 diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
 index 8aaf22ad..dd68a3a6 100644
 --- a/masters/v32.0/parts/c_play.js
@@ -368,10 +380,10 @@ index 8aaf22ad..dd68a3a6 100644
        gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
 diff --git a/masters/v32.0/parts/c_zzface.js b/masters/v32.0/parts/c_zzface.js
 new file mode 100644
-index 00000000..bae1700e
+index 00000000..7b83751d
 --- /dev/null
 +++ b/masters/v32.0/parts/c_zzface.js
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,175 @@
 +    /* ================================================================ THE NINE'S FACES (masters/v32.0/parts/c_zzface.js; v35.0, 24 Dec 2026, R238: the older chapters to the finale's level, "facial animations,
 +       expressions, lip sync"). Each of the nine has the finale's head of 73 movements, real teeth and a tongue, and at rest is exactly the person who was here before (R200: not a point of anybody's paint changed; the
 +       heads: masters/v32.0/people/heads.sh). What is said here is only the chapter's own: who is who, whom each one's eyes go to, and WHOSE FACE MOVES AT THIS MOMENT: everybody's in
@@ -391,7 +403,7 @@ index 00000000..bae1700e
 +    /* (what this story never asks of the nine, left out of a phone's memory: read off every film and every line of theirs, 163 of them, tools/filmcheck/ask.mjs: none of these ever over a thirtieth; the two who say nothing are asked for no jaw and no lips either. One asked for after all is told by the motion check) */
 +    const NONE54 = ['cheekPuff', 'jawLeft', 'jawRight', 'mouthLeft', 'mouthRight', 'foldNaso', 'foldCrow', 'foldNose', 'foldUnder', 'foldChin'], MUTE54 = [...NONE54, 'cheekSquint', 'jawOpen', 'jawForward', 'mouthClose', 'mouthFunnel', 'mouthPucker', 'mouthShrugLower', 'mouthShrugUpper', 'mouthUpperUp', 'mouthDimple', 'mouthSmile'];
 +    const quiet54 = (seed, lead, o) => FACE54.person({ without: NONE54, seed, lead, uneven: 0.05, shows: 0.7, hold: 0.5, blood: 0.6, smile: 0.4, frown: 0.6, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.5, alive: 0, side: 0.6, knit: 0.55, lift: 0.85, ...o });
-+    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { frown: 0.2, knit: 0.4, blink: 4.2, low: 0.28, ledge: 1, rest: { eyeWideLeft: 0.30, eyeWideRight: 0.14 }, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.45, blink: 5.2, low: 0.45, side: 0.5 }), rose: quiet54(23, 'right', { blink: 5.0, low: 0.22, ledge: 0.7, rest: { eyeWideLeft: 0.45, eyeWideRight: 0.45 }, made: { mouthSmile: [0.50, 0.40] } }), benny: quiet54(24, 'left', { blink: 5.4, low: 0.25, rest: { eyeWideLeft: 0.25, eyeWideRight: 0.25 }, made: { mouthSmile: [0.30, 0.34], cheekSquint: [0.25, 0.25] } }), jason: quiet54(25, 'right', { blink: 4.0, low: 0.22, rest: { eyeWideLeft: 0.30, eyeWideRight: 0.30 }, made: { mouthSmile: [0.70, 0.64], cheekSquint: [0.4, 0.4] } }),
++    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { frown: 0.2, knit: 0.4, blink: 4.2, low: 0.28, ledge: 1, rest: { eyeWideLeft: 0.44, eyeWideRight: 0.30 }, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.45, blink: 5.2, low: 0.45, side: 0.5 }), rose: quiet54(23, 'right', { blink: 5.0, low: 0.22, ledge: 0.7, rest: { eyeWideLeft: 0.72, eyeWideRight: 0.72 }, made: { mouthSmile: [0.50, 0.40] } }), benny: quiet54(24, 'left', { blink: 5.4, low: 0.25, rest: { eyeWideLeft: 0.25, eyeWideRight: 0.25 }, made: { mouthSmile: [0.30, 0.34], cheekSquint: [0.25, 0.25] } }), jason: quiet54(25, 'right', { blink: 4.0, low: 0.22, rest: { eyeWideLeft: 0.30, eyeWideRight: 0.30 }, made: { mouthSmile: [0.70, 0.64], cheekSquint: [0.4, 0.4] } }),
 +      meiling: quiet54(26, 'left', { blink: 4.4, low: 0.45, lift: 0.4, made: { mouthSmile: [0.54, 0.44] } }), desmond: quiet54(27, 'left', { frown: 0.25, knit: 0.3, blink: 4.8, low: 0.28, rest: { eyeWideLeft: 0.28, eyeWideRight: 0.28 } }), mala: quiet54(28, 'right', { blink: 4.7, low: 0.45, without: MUTE54 }), ravi: quiet54(29, 'left', { shows: 0.5, blink: 5.3, low: 0.45, without: MUTE54 }) } : null;
 +    /* WHAT A SCENE IS TO THEM BETWEEN THE LINES (names of the lines' own file; nothing of it before that file is here): it turns where the story turns, by the film's own marks. [mood, how much], then [mark, seconds after it, mood, how much]. Fear is in them where the story has fear: at the dark stair, under the tree, on the road home */
 +    const MOOD54 = (() => { const all = (m, o = {}) => Object.assign(Object.fromEntries(NINE.map(n => [n, m])), o), lag = (m) => Object.fromEntries(NINE.map((n, i) => [n, m.map(e => e.length > 2 ? [e[0], e[1] + 0.22 * ((i * 5) % 9), e[2], e[3]] : e)]));      // (`lag`: never all in the same moment)
@@ -449,12 +461,15 @@ index 00000000..bae1700e
 +    const HELD54 = { browInnerUp: 0.42, eyeWideLeft: 0.32, eyeWideRight: 0.26, jawOpen: 0.075, mouthStretchLeft: 0.10, mouthStretchRight: 0.08 }, GULP54 = { jawOpen: 0, mouthPressLeft: 0.35, mouthPressRight: 0.32, mouthShrugLower: 0.12 }, nothing54 = SECS.ry54o2 || 1.2;
 +    const KEEP54 = { open: { ryan: [['ry54o2', nothing54 + 0.35, 'ry54o2', nothing54 + 9, HELD54, 0.7, 0.6], ['ry54o2', nothing54 + 2.3, 'ry54o2', nothing54 + 2.62, GULP54, 0.2, 0.35]] }, fence: { ryan: [['js54f2', 0.9, 'js54f3', 0.4, HELD54, 0.7, 0.9], ['js54f2', 2.7, 'js54f2', 3.02, GULP54, 0.2, 0.35]] } };
 +    const keep54 = (film, who, T) => ((KEEP54[film] || {})[who] || []).filter(q => Number.isFinite(T[q[0]]) && Number.isFinite(T[q[2]])).map(q => ({ t: T[q[0]] + q[1], to: T[q[2]] + q[3], v: q[4], a: q[5], b: q[6] }));
-+    const FC54 = FACE54 && FACE54.cast(THREE, { keeps: keep54, still: 1e-4, turn: 0.06, ledge: true, beside: !/[?&]opt=[^&]*faceBeside:0/.test(location.search), awake: (film, who, T) => ((AWAKE54[film] || {})[who] || []).filter(q => Number.isFinite(T[q[0]])).map(q => [T[q[0]] + q[1], T[q[0]] + q[2]]), camera, lookSave: (P) => lookSave(P), book: () => FB54, clock: () => face54T, moods: MOOD54, who: FACES54, gaze: () => 0.85, mouth: { mm: mouthMm54, face: true, matte: true },
++    const BESIDE54 = !/[?&]opt=[^&]*faceBeside:0/.test(location.search);      // (what is summed of a face is summed by a second core: `?opt=faceBeside:0`, by the page)
++    const FC54 = FACE54 && FACE54.cast(THREE, { keeps: keep54, still: 1e-4, turn: 0.06, ledge: true, beside: BESIDE54, awake: (film, who, T) => ((AWAKE54[film] || {})[who] || []).filter(q => Number.isFinite(T[q[0]])).map(q => [T[q[0]] + q[1], T[q[0]] + q[2]]), camera, lookSave: (P) => lookSave(P), book: () => FB54, clock: () => face54T, moods: MOOD54, who: FACES54, gaze: () => 0.85, mouth: { mm: mouthMm54, face: true, matte: true, back: true },
 +      film: () => ({ on: !!F1.film, seg: F1.film + ':' + (F1.seg || 0), shot: F1.film ? shotAt54() : null, looks: film54 ? looks54(film54.name, film54.T) : null, starts: [], eyesOn: EYES54 }) });
 +    const faceOf = FC54 ? FC54.of : () => null;      // (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`)
 +    /* HAIR REFLECTS NOTHING (Chad, 26 Dec 2026, R288, of the finale's two: "why both his and cheryl's hair look so plastic and reflective ... You could have just made it non reflective"; for every head made or lifted since). A generated head of hair is one lump of thick smooth locks, and any lamp slides over it as over
 +       rubber: so no lamp and no room is given back by it at all, on whichever of a person's bodies is drawn. What is hair is told by its paint, inside the head's own ball and never in an open eye: nearly black, or grey (skin is never as grey as hair: red stands a third over blue in it); on the face itself what is dark and red is the line of the lips or a nostril, and stays as it is. What is black takes a little soft light in the place of its shine (HAIR54.soft: one to two in a hundred of the light over what its paint gives back, as
-+       unshining black hair gives back), or it is a hole in the picture. The finale's own rule (masters/v33.0/parts/b_worldz_people.js), said for a chapter whose people are lit by the engine's lamps alone */
++       unshining black hair gives back), or it is a hole in the picture. The finale's own rule (masters/v33.0/parts/b_worldz_people.js), said for a chapter whose people are lit by the engine's lamps alone.
++       AND WHERE THE PEOPLE'S OWN LIGHT IS LAID (src/light, `PL_ON`: every film and all of play but Spirit Vision) THAT LIGHT'S OWN LAW FOR HAIR IS THE ONLY ONE, as in the bodies that stood here before (a blind judge, 28 Dec 2026: "hair goes the other way": two laws on one head had left grey patches in Jason's and at Mala's parting). It lights the edge of the hair on a moving face's own piece too (`hairline`, c_castlight.js):
++       from the brows up and from the temples back; never an eye, a brow, a nostril or the line of the lips, which are dark and no hair (`hk54`) */
 +    const HAIR54 = { soft: 0.0120, own: { ryan: 0.0055, rose: 0.0190, meiling: 0.0150 }, ball: { mala: 0.30, meiling: 0.22, lily: 0.20 } };      // (`own`: a boy whose hair lies close under a lamp; an auntie whose waves were one black cap from aside)
 +    /* RYAN'S FACE AND THE REST OF HIM ARE ONE SKIN (a blind judge, 28 Dec 2026, four times, of every body he has had: "his face is chalk white on a tan neck and tan arms, a mask on another man's body"). His sheet has them within two hundredths of one another: it is the light, which finds the face from in front, white, and the neck and the arms
 +       from all round, off tan walls and warm lamps (measured in the pictures: red over blue 2.5 to 2.7 in the face, 2.8 to 3.0 in the neck, 3.1 in the arms). So each goes half the way to the other: the face a twentieth darker and warmer, neck and arms cooler by a tenth in their blue; and his lips, which stood out of that white face like paint, keep three quarters of their red.
@@ -470,27 +485,17 @@ index 00000000..bae1700e
 +          put('fragmentShader', '#include <map_fragment>', a => a + '\n{ float eH = 0.0; vec3 cH = diffuseColor.rgb; float mH = max(cH.r, max(cH.g, cH.b)), sH = (mH - min(cH.r, min(cH.g, cH.b))) / max(mH, 1e-4), yH = dot(cH, vec3(0.2126, 0.7152, 0.0722)), dH = smoothstep(0.085, 0.035, yH), bH = smoothstep(uHr54.w, uHr54.w * 0.86, distance(vHr54, uHr54.xyz)) * uHs54.y;\n'
 +            + (eye ? 'dH *= smoothstep(0.80, 0.62, sH); { vec2 qH = vLdO * uLdR.xy + uLdR.zw; vec4 nH = texture2D(uLdD, clamp(qH, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = nH.r * 4.0 - 1.0; eH = step(0.0, qH.x) * step(qH.x, 1.0) * step(0.0, qH.y) * step(qH.y, 1.0) * smoothstep(-0.10, 0.0, vH) * smoothstep(1.10, 1.0, vH) * smoothstep(0.0, 0.03, nH.b) * smoothstep(0.0, 0.03, 1.0 - nH.b); bH *= 1.0 - eH; }\n' : '')
 +            + '{ float kS = smoothstep(0.06, 0.16, (cH.r - cH.b) / max(cH.r, 1e-3)) * step(cH.b, cH.g * 1.02) * (1.0 - bH * dH) * (1.0 - eH), nS = smoothstep(0.026, 0.060, dot(vHr54 - uHr54.xyz, uHn54)), rS = kS * uSb54.w * smoothstep(0.52, 0.36, cH.g / max(cH.r, 1e-3)) * smoothstep(0.05, 0.12, cH.r); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cH.r * 0.94, cH.r * 0.56, cH.r * 0.43), rS); diffuseColor.rgb *= mix(vec3(1.0), mix(uSf54, uSb54.xyz, nS), kS); }\n'
-+            + 'hr54 = max(bH * max(dH, smoothstep(0.44, 0.28, sH)), 0.8 * eH); \n#ifndef PL_ON\ndiffuseColor.rgb += bH * dH * uHs54.x' + (eye ? ' * 0.35' : '') + ' * vec3(1.10, 1.0, 0.84) * (0.45 + 1.10 * smoothstep(0.0006, 0.0100, yH));\n#endif\n}');
++            + '\n#ifdef PL_ON\nhr54 = 0.8 * eH;' + (eye ? ' { vec3 pH = vPlW - (uPlEb[0].xyz + uPlEb[1].xyz) * 0.5; hk54 = max(smoothstep(0.028, 0.036, dot(pH, uPlUp.xyz)), smoothstep(0.058, 0.068, abs(dot(pH, normalize(uPlEb[1].xyz - uPlEb[0].xyz + 1e-5))))); }' : '')
++            + '\n#else\nhr54 = max(bH * max(dH, smoothstep(0.44, 0.28, sH)), 0.8 * eH); diffuseColor.rgb += bH * dH * uHs54.x' + (eye ? ' * 0.35' : '') + ' * vec3(1.10, 1.0, 0.84) * (0.45 + 1.10 * smoothstep(0.0006, 0.0100, yH));\n#endif\n}');
++          if (eye && sh.fragmentShader.includes('#define PL_ON')) put('fragmentShader', 'float plHairAt(vec3 c) { return ', a => 'float hk54 = 1.0;\n' + a + 'hk54 * ');
 +          put('fragmentShader', '#include <lights_fragment_maps>', a => a + '\nreflectedLight.directSpecular *= 1.0 - hr54;'); put('fragmentShader', '#include <aomap_fragment>', a => a + '\nreflectedLight.indirectSpecular *= 1.0 - hr54;'); };
-+        m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':hr54' + (eye ? 'e' : ''); }; m.needsUpdate = true; } }); }
++        m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':hr54' + (eye ? 'e' : ''); }; m.needsUpdate = true;
++        /* (the lighter bodies wear the near one's mend of its edges too (skin.mjs edgeHook: no dark dots where a triangle ends): the same words, so the same program, where each had been a program of its own: six fewer for a phone to make under the curtain) */
++        if (FC54 && FACE54.edge && P.lv && !(P.lv[0] || []).includes(q)) { const hk = m.onBeforeCompile, k1 = m.customProgramCacheKey(); m.onBeforeCompile = function (sh, r) { hk.call(this, sh, r); FACE54.edge(THREE, sh, { face: false }); }; m.customProgramCacheKey = () => 'fcc:' + k1; } } }); }
 +    /* where each one's hair is now: the middle of the skull, over the bone the head hangs on, along the head's own up */
 +    const _h54 = new THREE.Vector3(); function hairTick() { for (const n of NINE) { const P = cast[n]; if (!P || !P.hr54 || !P.head || !P.headRest || !P.group.visible) continue; P.head.getWorldPosition(_a54); P.head.getWorldQuaternion(_q54); _h54.set(0, 0.085, 0.012).applyQuaternion(P.headRest).applyQuaternion(_q54).add(_a54); P.hr54.value.set(_h54.x, _h54.y, _h54.z, P.hr54.value.w); P.sk54[2].value.set(0, -0.77, -0.64).applyQuaternion(P.headRest).applyQuaternion(_q54); } }
-+    /* SINGLE LOOSE HAIRS (28 Dec 2026; two judges of the nine faces, of Ryan: "one smooth black helmet with a fringe like cut felt"). The finale's own way (masters/v33.0/parts/b_worldz_people.js, "SINGLE LOOSE HAIRS"): a head made whole is one closed lump of shape; what a real one has and it lacks is a few hundred single hairs that run on out of its locks and
-+       leave its surface by a millimetre. Grown from his own hair (tools/face/loose.py, `--who fringe`; masters/v32.0/people/loose.sh), one small file (`p54hairs`), on the bones of the body that is always there. Each is a ribbon turned across the lens as it is drawn, never thinner than a dot and as much fainter instead; it writes no depth and casts nothing; read as from five metres off
-+       at the most, through whatever lens. A small program of its own, and in the place of a person's lamps the light the engine's own three lamps give, seen from no side: hair this dark gives back a hundredth of it */
-+    const LOOSE54 = { by: null, ready: !have('p54hairs'), far: 5, who: { p54ryan: 1 } }, LSV54 = { value: new THREE.Vector2(390, 844) }, LSL54 = { value: new THREE.Vector3(0.5, 0.5, 0.5) }, _lsv54 = new THREE.Vector4();
-+    if (!LOOSE54.ready) parseOnce('p54hairs').then(({ scene: sc }) => { if (!alive) return; const by = {}; sc.traverse(o => { const g = o.geometry; if (!g || !g.attributes._w) return; o.updateMatrix(); g.setAttribute('aStrandW', g.attributes._w); g.setAttribute('aStrandT', g.attributes._t); g.deleteAttribute('_w'); g.deleteAttribute('_t'); owned.push(g); by[o.name] = { g, m: o.matrix.clone() }; }); LOOSE54.by = by; LOOSE54.ready = true; }).catch(e => { LOOSE54.ready = true; console.warn('p54hairs failed to load', e); });
-+    const STRAND54 = ['#include <common>\n#include <skinning_pars_vertex>\nattribute vec4 aStrandW;\nattribute vec3 aStrandT;\nuniform vec2 uStrandV;\nvarying vec2 vStrand;\nvoid main() {\nvec3 objectNormal = normal, transformed = position;\n#include <skinbase_vertex>\n#include <skinnormal_vertex>\n#include <skinning_vertex>\n#include <project_vertex>\nvec3 t9 = aStrandT;\n#ifdef USE_SKINNING\nt9 = (skinMatrix * vec4(t9, 0.0)).xyz;\n#endif\nt9 = normalize(t9);\n'
-+      + 'vec4 n9 = projectionMatrix * (modelViewMatrix * vec4(transformed + t9 * 0.002, 1.0)); vec2 d9 = (n9.xy / n9.w - gl_Position.xy / gl_Position.w) * uStrandV; float l9 = length(d9); d9 = l9 > 1e-5 ? d9 / l9 : vec2(0.0, 1.0);\n'
-+      + 'float p9 = aStrandW.y * 0.0002 * projectionMatrix[1][1] * uStrandV.y / gl_Position.w, w9 = max(p9, 0.62); vStrand = vec2(clamp(p9 / w9, 0.0, 1.0) * aStrandW.z, aStrandW.w); gl_Position.xy += vec2(-d9.y, d9.x) * sign(aStrandW.x) * w9 / uStrandV * gl_Position.w; }',
-+      '#include <common>\nuniform vec3 uStrandL;\nvarying vec2 vStrand;\nvoid main() { gl_FragColor = vec4(uStrandL * (0.006 + 0.016 * vStrand.y) * vec3(1.10, 1.0, 0.84), vStrand.x);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'];
-+    let lamps54 = null; function looseLight54() { if (!lamps54) { let o = camera; while (o.parent) o = o.parent; lamps54 = []; o.traverse(q => { if (q.isHemisphereLight || q.isDirectionalLight || q.isAmbientLight) lamps54.push(q); }); } const L = LSL54.value.set(0, 0, 0); for (const q of lamps54) if (q.visible) { const k = q.intensity * (q.isDirectionalLight ? 0.35 : q.isHemisphereLight ? 0.8 : 1) / Math.PI; L.x += q.color.r * k; L.y += q.color.g * k; L.z += q.color.b * k; } }
-+    function looseLand(P) {
-+      if (!P || P.loose !== undefined || !LOOSE54.ready || !P.lv || !P.lv[1] || !P.lv[1].length) return; const L = LOOSE54.by && LOOSE54.who[P.key] && LOOSE54.by[P.key]; if (!L) { P.loose = null; return; }
-+      const body = P.lv[1].reduce((a, b) => b.geometry.attributes.position.count > a.geometry.attributes.position.count ? b : a), m = new THREE.ShaderMaterial({ uniforms: { uStrandV: LSV54, uStrandL: LSL54 }, vertexShader: STRAND54[0], fragmentShader: STRAND54[1], transparent: true, depthWrite: false, side: THREE.DoubleSide }); m.name = 'loose hairs'; mats.push(m);
-+      const q = new THREE.SkinnedMesh(L.g, m); q.bind(body.skeleton, L.m); q.name = P.key + ' loose hairs'; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.raycast = () => {}; q.userData.nt54 = 1; q.visible = false; q.onBeforeRender = (r) => { r.getCurrentViewport(_lsv54); LSV54.value.set(Math.max(1, _lsv54.z / 2), Math.max(1, _lsv54.w / 2)); m.uniformsNeedUpdate = true; }; (body.parent || P.model).add(q); P.loose = q; }
 +    /* a landed head's materials take the lids', the lashes' and the mouth's laws once, over the night's own light (nightOwn clones a material: always first) */
-+    function faceLand(P) { if (P && P.ready && P.group) { nightOwn(P); hairOwn(P); looseLand(P); } if (!FC54 || !P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined || !FC54.ahead(P)) return;      // (a head's sums are done by a second core as it lands, one head at a time: src/faces/ahead.mjs)
++    function faceLand(P) { if (P && P.ready && P.group) { nightOwn(P); hairOwn(P); } if (!FC54 || !P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined || !FC54.ahead(P)) return;      // (a head's sums are done by a second core as it lands, one head at a time: src/faces/ahead.mjs)
 +      /* (the skin's inside is dark: at the corners of a wide mouth one looks past the walls behind the lips at the inner side of a cheek, and it was lit like the outside, a pale chip in the dark. Not on the two who say nothing here: their lips never part, and Ravi's skin has a slit by the nose his maker left, that a dark inside would draw) ROUND THE MOUTH ONLY, a third of a mouth past its corners and no lower than the lower lip (the skin of a chin drawn up folds over itself there, and its back stood under the boy's lip as a black scab, another in every picture): everywhere else the inside is lit as the outside is, or a slit half a millimetre wide on a cheek, which nobody sees in today's body, is a black hair: Benny's, near) */
 +      const mo = P.lv[0].find(o => ([].concat(o.material)[0] || {}).name === 'mouth'), in54 = new THREE.Vector4(0, 0, 0, 1); if (mo) { mo.geometry.computeBoundingBox(); const b = mo.geometry.boundingBox; in54.set((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2, P === cast.mala || P === cast.ravi ? 1e-6 : 1.15 * (b.max.x - b.min.x) / 2); }      // (two whose lips never part: the same words, laid on nothing, so that nine faces wear one program)
 +      /* (those two never part their lips here: the dark of a mouth behind them showed as a row of black points along Ravi's closed lips from aside; without it what lies behind is skin) */ if (mo && (P === cast.mala || P === cast.ravi)) for (const m of [].concat(mo.material)) m.visible = false;
@@ -499,7 +504,11 @@ index 00000000..bae1700e
 +      for (const o of P.lv[0]) for (const m of [].concat(o.material)) if (mo && m && m.name === 'face' && !m.userData.in54) { m.userData.in54 = true; const prev = m.onBeforeCompile, pk = m.customProgramCacheKey; m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); sh.uniforms.uIn54 = { value: in54 };
 +        const put = (where, at, f) => { if (!sh[where].includes(at)) throw new Error('in54: no ' + at); sh[where] = sh[where].replace(at, f(at)); }; put('vertexShader', '#include <common>', a => a + '\nuniform vec4 uIn54; varying float vIn54;'); put('vertexShader', '#include <begin_vertex>', a => a + '\nvIn54 = 1.0 - smoothstep(uIn54.w, uIn54.w * 1.3, length((position - uIn54.xyz) * vec3(1.0, 2.6, 1.0)));');
 +        put('fragmentShader', '#include <common>', a => a + '\nvarying float vIn54;'); put('fragmentShader', '#include <opaque_fragment>', a => 'if (!gl_FrontFacing) outgoingLight = mix(outgoingLight, vec3(0.022, 0.006, 0.005), vIn54);\n' + a); }; m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':in54'; }; m.needsUpdate = true; }
++      for (const o of P.lv[0]) for (const m of [].concat(o.material)) if (m.name === 'lid') m.forceSinglePass = true;      // (lashes are cards seen from both sides: three draws such a thing twice, its backs and then its fronts, by two programs; they are one dark colour, and once is the same picture)
++      ballOf54(P.lv[1] && P.lv[1][0], P.lv[0]);
 +      FC54.join(P, (t) => madeTex.push(t)); }
++    /* (three sorts what it draws by the ball round each thing, and works a body's ball out point by point as it is first drawn: 200,000 points a near body, nine of them. It is the same person in the same pose as the lighter body: that one's ball is asked for, and worked out once) */
++    function ballOf54(b, L) { if (b && b.isSkinnedMesh) for (const o of L) if (o !== b) Object.defineProperty(o, 'boundingSphere', { configurable: true, get: () => b.boundingSphere || (b.computeBoundingSphere(), b.boundingSphere), set() {} }); }
 +    /* WHOSE FACE MOVES NOW: everybody's who is in the picture and whose face is large enough to be read (R167: a face never drops): 6.6 m and nearer through the lens, let go at 7.1, so nobody flickers at the edge. The standing motion check holds it to that (kind `face`: 44 of its points, 6.3 m). A phone's upright picture has
 +       six of them at the most, a desktop's all nine (the ring, as the film opens): since a face at arm's length and more stands on the lighter body (below), one of them is 80,000 triangles more, not 300,000. Everybody else is drawn exactly as before; within the old 2.2 m that is the near body */
 +    const FAR54 = 7.1;
@@ -508,7 +517,7 @@ index 00000000..bae1700e
 +      for (const n of NINE) { const P = cast[n]; if (!P || !P.ready || P.hidden || !P.group.visible || !P.lv[0]) continue; const q = headPt54(P); if (!q) continue; const x = q[0] - E[12], y = q[1] - E[13], z = q[2] - E[14], z1 = -(x * E[8] + y * E[9] + z * E[10]), x1 = Math.abs(x * E[0] + y * E[1] + z * E[2]), d = lk * Math.hypot(x, y, z), was = four54.includes(n);
 +        if (lk * z1 > FAR54 * (was ? 1 : 0.93) || z1 < -0.3 || x1 > z1 * h * (camera.aspect || 1) * 1.25 + 0.7) continue; L.push([(n === sp ? 0.2 : 1) * (was ? 0.85 : 1) * d, n]); }
 +      L.sort((a, b) => a[0] - b[0]); four54 = L.map(q => q[1]);
-+      for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; const on = four54.includes(n), g = P.group.position; P.force = on ? 0 : P.lv[0] && lk * Math.hypot(g.x - E[12], g.y + 1.0 - E[13], g.z - E[14]) < 2.4 ? 1 : null; P.faceNear = on; const d = lk * Math.hypot(g.x - E[12], g.y + 1.5 - E[13], g.z - E[14]); mid54[n] = on && d > (mid54[n] ? 2.3 : 2.5); if (P.loose) { P.loose.visible = !P.hidden && d < LOOSE54.far; if (P.loose.visible) looseLight54(); } }
++      for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; const on = four54.includes(n), g = P.group.position; P.force = on ? 0 : P.lv[0] && lk * Math.hypot(g.x - E[12], g.y + 1.0 - E[13], g.z - E[14]) < 2.4 ? 1 : null; P.faceNear = on; const d = lk * Math.hypot(g.x - E[12], g.y + 1.5 - E[13], g.z - E[14]); mid54[n] = on && d > (mid54[n] ? 2.3 : 2.5); }
 +    }
 +    /* PAST ARM'S LENGTH ONLY THE FACE IS THE HEAVY ONE. Two thirds of a moving head's file is the full body's clothes, 254,000 triangles of them, and four of those at once were four times what the opening draws today, on faces a hundred pixels high. So from 2.5 m on (2.3 going back) the moving face, its mouth and its
 +       lashes stand on the lighter body, which has a hole where the face is (which of its triangles: `under`, worked out once and carried in the head's own file by tools/face/under.mjs); nearer, all of it is the full body, as before */
@@ -517,15 +526,17 @@ index 00000000..bae1700e
 +      if (P.hole54 || !P.lv[0] || !P.lv[1] || !P.lv[0].joined) return; const b = P.lv[1][0], f = P.lv[0].find(o => o.userData && o.userData.under), U = f && f.userData.under, G = b && b.geometry; P.hole54 = { m: null }; if (!U || P.lv[1].length !== 1 || !G.index || G.index.count !== U[0] * 3) { if (U) console.warn('e5c4: the hole under ' + who + "'s moving face was worked out for another lighter body: " + U[0] + ' triangles, the one here has ' + (G && G.index ? G.index.count / 3 : 'none') + ' (tools/face/under.mjs): past arm\'s length the whole full body is drawn'); return; }
 +      const a = G.index.array, keep = new a.constructor(a.length); let t = 0, n = 0; for (let i = 1; i < U.length; i++) { if (i & 1) { keep.set(a.subarray(t * 3, (t + U[i]) * 3), n); n += U[i] * 3; } t += U[i]; }
 +      const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(new THREE.BufferAttribute(keep.slice(0, n), 1)); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
-+      const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); m.boundingSphere = b.boundingSphere; m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
++      const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); ballOf54(b, [m]); m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
 +      const own = (o) => /^(face|mouth|lid)$/.test(([].concat(o.material)[0] || {}).name || ''); P.hole54 = { m, body: P.lv[0].filter(o => !own(o)), face: P.lv[0].filter(own).map(o => o.material) }; }
 +    /* ONE HEAD AFTER ANOTHER (28 Dec 2026). A head's file opened is 40 to 60 MB of movements in the page until its list is made, and nine opened at once stood there together: a phone's page at 1,083 MB as the chapter loaded, 427 before there were heads (tools/gpu/pagemem.mjs). So a head is opened when the one before the last has been laid and its movements let go of: one is being opened
 +       while a second core does the sums of another, and no more. (`parsePend`: a head that waits its turn is still awaited, by the curtain too) */
 +    let headLine54 = [Promise.resolve(), Promise.resolve()];
++    /* (a head's file keeps the list its face is drawn from: opened by a second core, with where its irises stand: src/faces/ahead.mjs aheadKept. Awaited by the curtain as the reading of its file is) */
++    const headOpen54 = (r) => { if (!FACE54 || !FACE54.kept) return r; parsePend++; return FACE54.kept(r.scene, BESIDE54).then(kept => { parsePend--; return { scene: r.scene, kept }; }, e => { parsePend--; throw e; }); };
 +    function headTurn54(P, open) { if (!FC54) return open(); parsePend++; const r = headLine54[0].then(() => { parsePend--; return open(); }), t0 = performance.now();
 +      const laid = r.then(() => new Promise(res => { const look = () => { faceLand(P); if (!alive || (P.lv[0] && P.lv[0].joined) || performance.now() - t0 > 60000) res(); else setTimeout(look, 30); }; setTimeout(look, 0); }), () => {}); headLine54 = [headLine54[1], laid]; return r; }
 +    /* (asked by the stage's own `ready`: every landed head is joined and every hole cut before the curtain sends what is hidden to the card. Cut at the first picture that asked, nine of them went up as the opening began, on a phone alone) */
-+    function facesStand() { let r = LOOSE54.ready; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
++    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
 +    function faceMid() { hairTick(); if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; holeLand(P, n); const H = P.hole54; if (!H || !H.m) continue;
 +        const top = P.lvShown === 0, far = top && !!mid54[n]; H.m.visible = far; for (const o of H.body) { o.visible = top && !far; o.userData.aside = far; } if (!far) { if (H.far) for (const q of H.face) q.polygonOffset = false; H.far = false; continue; }
 +        /* (the lighter skin goes on a little way under the face's rim: the face lies three millimetres before it, whatever the distance: how many steps of depth that is, by the lens's near plane and how far he stands. ONE number for the face, the mouth and the lashes, and nothing by a surface's slope: with a slope's share the walls behind the lips
@@ -576,20 +587,45 @@ index 21d7001f..2e77a223 100644
        updateNotes, updatePile, updateFire, updateSlow,
        snap, restore, reset, dispose
 diff --git a/src/faces/ahead.mjs b/src/faces/ahead.mjs
-index c649cf41..98b23757 100644
+index c649cf41..1e03be70 100644
 --- a/src/faces/ahead.mjs
 +++ b/src/faces/ahead.mjs
-@@ -8,7 +8,7 @@
- import { fxSums } from './skin.mjs';
+@@ -5,22 +5,28 @@
+      aheadStop()                                          no more of it on this page (a browser that will not have a worker, a page whose rules refuse one, a worker that has gone deaf): everyone does his own sums, as before
+      aheadTold()                                          { off, made, back } for a probe
+    ONE HEAD AT A TIME: its numbers are copied to be sent, about 25 MB of them, and three heads' at once would be a phone's memory for nothing. */
+-import { fxSums } from './skin.mjs';
++import { fxSums, fxTake, fxMade, fxOpenAll } from './skin.mjs';
  import { skSums } from './surface.mjs';
  const H = { w: null, off: false, n: 0, wait: new Map(), line: Promise.resolve(), made: 0, back: 0 };
 -const WORDS = () => 'const F=(' + fxSums + ')(),S=(' + skSums + ')();onmessage=function(e){const d=e.data;try{const t=[],a=d.f?F.fxList(d.f.P,d.f.N,d.f.n,d.f.still):null,b=d.s?S(d.s):null;if(a)t.push(a.data.buffer,a.off.buffer);if(b)t.push(b.buffer);postMessage({i:d.i,f:a,s:b},t);}catch(x){postMessage({i:d.i,x:String(x&&x.message||x)});}};';
-+const WORDS = () => 'const F=(' + fxSums + ')(),S=(' + skSums + ')();onmessage=function(e){const d=e.data;try{const t=[],a=d.f?F.fxList(d.f.P,d.f.N,d.f.n,d.f.still,d.f.turn):null,b=d.s?S(d.s):null;if(a)t.push(a.data.buffer,a.off.buffer);if(b)t.push(b.buffer);postMessage({i:d.i,f:a,s:b},t);}catch(x){postMessage({i:d.i,x:String(x&&x.message||x)});}};';
++const WORDS = () => 'const F=(' + fxSums + ')(),S=(' + skSums + ')();onmessage=function(e){const d=e.data;try{const t=[],a=d.f?F.fxList(d.f.P,d.f.N,d.f.n,d.f.still,d.f.turn):null,b=d.s?S(d.s):null,o=d.o?F.fxOpenAll(d.o):null;if(a)t.push(a.data.buffer,a.off.buffer);if(b)t.push(b.buffer);if(o)t.push(o.data.buffer,o.off.buffer,o.front.buffer);postMessage({i:d.i,f:a,s:b,o:o},t);}catch(x){postMessage({i:d.i,x:String(x&&x.message||x)});}};';
  export function aheadStop() { H.off = true; try { if (H.w) H.w.terminate(); } catch { /* it is gone already */ } H.w = null; for (const p of [...H.wait.values()]) p.rej(new Error('no second core')); H.wait.clear(); }
  function core() {
    if (H.off) return null; if (H.w) return H.w;
+   try {
+     if (typeof Worker !== 'function') throw new Error('none'); const at = URL.createObjectURL(new Blob([WORDS()], { type: 'text/javascript' })), w = H.w = new Worker(at);
+-    w.onmessage = (e) => { URL.revokeObjectURL(at); const d = e.data, p = H.wait.get(d.i); if (!p) return; H.wait.delete(d.i); if (d.x) p.rej(new Error(d.x)); else { H.made++; p.res({ fx: d.f, skin: d.s }); } };
++    w.onmessage = (e) => { URL.revokeObjectURL(at); const d = e.data, p = H.wait.get(d.i); if (!p) return; H.wait.delete(d.i); if (d.x) p.rej(new Error(d.x)); else { H.made++; p.res({ fx: d.f, skin: d.s, kept: d.o }); } };
+     w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); aheadStop(); };
+   } catch { H.off = true; H.w = null; }
+   return H.w;
+ }
+-export function aheadAsk(fx, skin) {
+-  const go = () => new Promise((res, rej) => { const w = core(); if (!w) { rej(new Error('no second core')); return; } const i = ++H.n; H.wait.set(i, { res, rej }); try { w.postMessage({ i, f: fx, s: skin }); } catch (x) { H.wait.delete(i); rej(x); } });
++export function aheadAsk(fx, skin, kept = null) {
++  const go = () => new Promise((res, rej) => { const w = core(); if (!w) { rej(new Error('no second core')); return; } const i = ++H.n; H.wait.set(i, { res, rej }); try { w.postMessage(kept ? { i, o: kept } : { i, f: fx, s: skin }); } catch (x) { H.wait.delete(i); rej(x); } if (kept) { const late = setTimeout(aheadStop, 12000), was = H.wait.get(i); if (was) H.wait.set(i, { res: (r) => { clearTimeout(late); was.res(r); }, rej: (x) => { clearTimeout(late); was.rej(x); } }); else clearTimeout(late); } });
+   const r = H.line.then(go); H.line = r.catch(() => { H.back++; }); return r;
+ }
++/* A HEAD WHOSE FILE KEEPS ITS LIST (skin.mjs fxTake), opened beside the page: a promise of { names, L }, or of null where a file has none. The numbers are copied to be sent (six million bytes a head), never given away: a second core that says nothing for twelve seconds is let go, and the page opens it itself. `beside` false: it does so at once */
++const whole = (a) => a.byteLength === a.buffer.byteLength ? a : a.slice();      // (a piece of a longer row would be sent with all of the row)
++export function aheadKept(src, beside = true) {
++  let t = null; try { t = fxTake(src); } catch (x) { return Promise.reject(x); } if (!t) return Promise.resolve(null); const q = t.q, here = () => fxOpenAll(q); if (beside === false) return Promise.resolve(fxMade(t, here()));
++  return aheadAsk(null, null, { ...q, A: whole(q.A), B: whole(q.B), P: q.P && { ...q.P, A: whole(q.P.A) } }).then((r) => r.kept || here(), here).then((L) => fxMade(t, L));
++}
+ export const aheadTold = () => ({ off: H.off, made: H.made, back: H.back });
 diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
-index bceaaf90..12fd29f1 100644
+index bceaaf90..81f5cf9d 100644
 --- a/src/faces/cast.mjs
 +++ b/src/faces/cast.mjs
 @@ -14,20 +14,23 @@
@@ -618,7 +654,7 @@ index bceaaf90..12fd29f1 100644
  import { aheadAsk, aheadStop, aheadTold } from './ahead.mjs';
  import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
  import { lidU, lidLine, lidHook, lashHook, lashWide, glintU, glintHook } from './lids.mjs';
-@@ -60,9 +63,9 @@ export function castOf(THREE, K) {
+@@ -60,16 +63,16 @@ export function castOf(THREE, K) {
    /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
    function of(P) {
      const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (a body of one file carries its face in it: it has no fuller one)
@@ -626,10 +662,21 @@ index bceaaf90..12fd29f1 100644
 +    const all = LV.filter(q => q.morphTargetInfluences && (q.geometry.morphAttributes.position || q.userData.fxL)), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
      const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
 -    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
-+    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, KL = !g.morphAttributes.position && q.userData.fxL, KS = KL ? fxShapes(KL, [lx, ly]) : null, A = KS ? { [lx]: new THREE.BufferAttribute(KS[0], 3), [ly]: new THREE.BufferAttribute(KS[1], 3) } : g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
-     for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
-     for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
+-    for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
+-    for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
++    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, KL = !g.morphAttributes.position && q.userData.fxL, KI = KL && KL.iris, KS = KL && !KI ? fxShapes(KL, [lx, ly]) : null, A = KI ? null : KS ? { [lx]: new THREE.BufferAttribute(KS[0], 3), [ly]: new THREE.BufferAttribute(KS[1], 3) } : g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;      // (a list opened beside the page has found the irises already: skin.mjs fxIris)
++    if (!KI) for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
++    if (!KI) for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
      const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in the eye) */
+-    const ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
++    const ir = KI ? KI.ir : [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
+       let b = -1, bd = 1e9; if (k) for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
+     const mo = hd ? all.find(m => m !== hm && 'lipMeet0' in m.morphTargetDictionary) : null, mouth = mo ? hdMouth(THREE, mo, hd) : null, lash = hd ? has('blinkHalf') : null;
+-    P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
++    P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: KI ? new THREE.Vector3(...KI.eye) : new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: KI ? KI.mv : ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
+   }
+   /* the skin of whoever the chapter gives one: its points' own numbers laid before the shapes are taken over. (The sheet's two sides are turned with the head in `write`, in the world and not the lens, so a mirror's drawing has them right too. Never from the
+      mesh's own onBeforeRender: a film's soft focus leaves out whatever has one of its own, and both leads' faces were a blur between sharp hair and a sharp shirt: seen in its first pictures) */
 @@ -83,8 +86,8 @@ export function castOf(THREE, K) {
    function ahead(P) {
      const LV = P && P.ready && P.lv && (P.lv[0] || P.lv[1]); if (!LV || K.beside === false || LV.fcA === true) return true; if (LV.fcA) { if (performance.now() - LV.fcA > 8000) { aheadStop(); LV.fcA = true; } return LV.fcA === true; }
@@ -641,7 +688,7 @@ index bceaaf90..12fd29f1 100644
    }
    /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
    function dress(P, o, m, made) {
-@@ -92,12 +95,14 @@ export function castOf(THREE, K) {
+@@ -92,23 +95,27 @@ export function castOf(THREE, K) {
      if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
        for (const t of [m.map, m.aoMap]) if (t) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; lashWide(THREE, o.geometry, m.map && m.map.image ? m.map.image.width : 1024); if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers. They end where they end: left to repeat, a sheet drawn small mixes its first row with its last, and both his brows had a row of bright dots across them, a pixel high, whenever he stood more than arm's length off: 24 Dec 2026)
      const lids = skin && lidLine(o.geometry, fu.lr.value), sk = lids && o.morphTargetInfluences ? skinFor(P, o) : null, half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
@@ -656,11 +703,27 @@ index bceaaf90..12fd29f1 100644
 +    const lg = lids && fx ? (WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self : null, ledge = lg && (lg.ledge || K.ledge) ? { value: lg.ledge || 0 } : null;      // (a shelf of skin over an open eye: mix.mjs `ledge`, skin.mjs. `K.ledge`: every face of this chapter carries the words for it, at nothing where nobody asked, so that all of them wear one program and a phone makes it once)
      const part = !lid && !mouth, face = part && !!fx;      // (the skin, the face's own piece and the rest of the body: no dark dots at the edges of its paint: skin.mjs edgeHook)
 -    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half, PXU); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, { lids }); } };
-+    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? K.skin ? 'mo' : K.mouth.face ? 'mf' : 'mc' : '') + (ledge ? 'lg' : '') + (part ? edgeKey(face) : ''), before(sh) { if (mo) skMouthHook(sh, mo, K.skin ? { lights: mL } : { lights: mL, matte: !!K.mouth.matte, face: !!K.mouth.face }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half, PXU); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face }); if (fx) fxHook(sh, fx, ledge ? { lids, ledge } : { lids }); } };
++    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? K.skin ? 'mo' : K.mouth.face ? 'mf' : 'mc' : '') + (ledge ? 'lg' : '') + (part ? edgeKey(face) + (face && K.mouth && K.mouth.back ? 'b' : '') : ''), before(sh) { if (mo) skMouthHook(sh, mo, K.skin ? { lights: mL } : { lights: mL, matte: !!K.mouth.matte, face: !!K.mouth.face }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half, PXU); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (part) edgeHook(THREE, sh, { face, back: !!(face && K.mouth && K.mouth.back) }); if (fx) fxHook(sh, fx, ledge ? { lids, ledge } : { lids }); } };
    }
    /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
    function join(P, made) {
-@@ -141,17 +146,20 @@ export function castOf(THREE, K) {
+     if (!P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined) return; P.lv[0].joined = true; const G = P.glintU || (P.glintU = glintU(THREE));
+     for (const o of P.lv[0]) for (const m of [].concat(o.material)) { if (!m || !m.isMeshStandardMaterial || m.userData.fcHook) continue; const prev = m.onBeforeCompile, pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '', D = dress(P, o, m, made), eye = !D.mouth && !D.lid && !!(o.morphTargetDictionary || D.lids);
+-      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (eye) glintHook(sh, G); D.before.call(this, sh); D.after(sh); }; m.customProgramCacheKey = () => 'fc' + D.key + (D.mouth ? 'M' : D.lid ? 'A' : D.lids ? 'L' : '') + (eye ? 'g' : '') + ':' + pkey; m.userData.fcHook = true; m.needsUpdate = true; }
++      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (eye) glintHook(sh, G); D.before.call(this, sh); D.after(sh); }; if (eye && K.glint) m.onBeforeRender = (r, s, cam) => { if (cam && !cam.isArrayCamera) lightOne(P, cam); }; m.customProgramCacheKey = () => 'fc' + D.key + (D.mouth ? 'M' : D.lid ? 'A' : D.lids ? 'L' : '') + (eye ? 'g' : '') + ':' + pkey; m.userData.fcHook = true; m.needsUpdate = true; }
+   }
+   /* where the lamp's point stands in each eye for this drawing: from the iris as it looks straight ahead and half of what the look has moved it since, a little aside and up AS THE LENS SEES IT (a man on his back has no other up) */
+   const _lgA = V3(), _lgB = V3(), _lgM = new THREE.Matrix4();
+-  function light(cam) {
+-    const k = K.glint(), R = cam.matrixWorld.elements; for (const w in WHO) { const P = WHO[w].P(), F = P && P.face, G = P && P.glintU; if (!G) continue; G.k.value = 0; if (!P.ready || P.hidden || !P.group.visible || !F || !F.ir || !F.v || !P.head) continue;
++  function light(cam) { for (const w in WHO) lightOne(WHO[w].P(), cam); }
++  /* (28 Dec 2026, two strangers on the opening's board: "white specks on the skin beside the eye", the boy's, Auntie Lily's: a head that something turned after its face was laid (its neck following a look, a hand-held second of its body) left its points of light standing where its eyes had been. So they are placed again as the skin itself is drawn, from the bones as they are then: join, `onBeforeRender`) */
++  function lightOne(P, cam) {
++    const k = K.glint(), R = cam.matrixWorld.elements; { const F = P && P.face, G = P && P.glintU; if (!G) return; G.k.value = 0; if (!P.ready || P.hidden || !P.group.visible || !F || !F.ir || !F.v || !P.head) return;
+       _lgM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); const p = F.q.geometry.attributes.position, a = 0.5 * F.v[FM.lookX], b = 0.5 * F.v[FM.lookY];
+       for (let i = 0; i < 2; i++) { const j = F.ir[i], q = F.irMv[i]; _lgA.set(p.getX(j) + q[0] * a + q[3] * b, p.getY(j) + q[1] * a + q[4] * b, p.getZ(j) + q[2] * a + q[5] * b).applyMatrix4(_lgM); G.e.value[i].copy(_lgA).addScaledVector(_lgB.set(R[0], R[1], R[2]), 0.0019 * (K.glintSide || 1)).addScaledVector(_lgB.set(R[4], R[5], R[6]), 0.0013); }
+       G.k.value = 0.315 * k * Math.max(0, 1 - 1.7 * F.v[FM.blink]); } }
+@@ -141,17 +148,20 @@ export function castOf(THREE, K) {
    /* where a point of the world stands against their face, from the head as it now stands, in the eyes' own turns (1: 18 degrees across, 14 up and down): what is far to the side is looked for with three fifths of the
       turn, what is behind not at all (R169's own reading), and in a bow, with the thing over the brow, the eyes rest. `since`: how long ago they turned to it; `near`: the nearest to straight ahead it has stood since. A thing to the side is looked at to the end of the eyes' reach; one that the body's own turn has carried off is let go, as people let it go
       (a man who walks in and turns to the desk does not go on looking at the doors behind his shoulder) */
@@ -684,7 +747,7 @@ index bceaaf90..12fd29f1 100644
      else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
        if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
      if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
-@@ -164,14 +172,14 @@ export function castOf(THREE, K) {
+@@ -164,14 +174,14 @@ export function castOf(THREE, K) {
      /* (since when this shot stands, where the film says so: `shot` its beginning on the film's clock; on the wall's, that and what the film had been held for when it came: mix.mjs blinkAt) */
      const S0 = S.on && Number.isFinite(S.shot) ? S.shot : null; if (S0 !== null && (P.cutS !== S0 || P.cutI !== id)) { P.cutS = S0; P.cutI = id; P.cutH = H.h; } const shot = S0 === null ? null : [S0, S0 + P.cutH];
      const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, la = (sure > 0.5 || !at || !(sure > 1e-3)) && !(cry > 0 || tears > 0 || shut > 0 || taken > 0) && !(how && how.stand + how.sit + how.walk < 0.5) ? lookAway(q, t, waited) : null, cn = la ? cue + '~' + la.id : cue, since = cut ? 99 : G0.cue === cn ? t - G0.tc : 0, near = !cut && G0.cue === cn ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), yb = Math.abs(F.yw || 0), _sd = la || P.eyeOff ? aside(P, F, la, g, was, !(sure > 1e-3) || !at) : 0, e = eyesGo(P, g[0], g[1], t, seg, cn, was, F.ek === undefined ? 1 : F.ek); e.near = Math.min(e.near, yb); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4, shot)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
@@ -701,7 +764,7 @@ index bceaaf90..12fd29f1 100644
      if (was && O.n++) put(was); put(g); F.yw = g[0] * 0.32;      // (what they look at is their own now, and it is within reach)
    }
    /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */
-@@ -183,7 +191,7 @@ export function castOf(THREE, K) {
+@@ -183,7 +193,7 @@ export function castOf(THREE, K) {
      const W = WHO[who], B = K.book(), say = [], hear = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n), act: W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); else { const act = B.act(n, who); if (act || (S.hear && S.hear[who])) hear.push({ t: T[n], score: (S.hear && S.hear[who]) || { ev: [], pose: [], beat: [], blink: [] }, act }); } }
      for (const [at, dt, n, till] of ((K.says || {})[name] || [])) if (W.re.test(n) && Number.isFinite(T[at])) { const k = B.track(n); say.push({ t: T[at] + dt, key: n, score: B.line(n), track: till && k ? { ...k, secs: Math.min(k.secs, T[till] - T[at] - dt) } : k, act: till ? null : W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); }
      for (const b of B.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
@@ -737,24 +800,25 @@ index 708b931b..63e14029 100644
  }
  /* THE INNER MOUTH: its movements, and where two of them together would press it past the skin the two's own correction: the deepest one taken, never their sum */
 diff --git a/src/faces/index.mjs b/src/faces/index.mjs
-index 647d8429..7b2b9c5d 100644
+index 647d8429..e106be0f 100644
 --- a/src/faces/index.mjs
 +++ b/src/faces/index.mjs
-@@ -13,7 +13,7 @@
+@@ -13,7 +13,8 @@
     A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
  import { NAMES, M, I, BED, LIFE, PLAYED, TURNED, BODIED, person, ready, face, headAt, eleven } from './mix.mjs';
  import { open } from './track.mjs';
 -import { fxLay, fxHook, fxSet, fxDepth } from './skin.mjs';
-+import { fxLay, fxHook, fxSet, fxDepth, fxKept } from './skin.mjs';
++import { fxLay, fxHook, fxSet, fxDepth, edgeHook } from './skin.mjs';
++import { aheadKept } from './ahead.mjs';
  import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
  import { castOf } from './cast.mjs';
  const NG = [...NAMES, 'lipGap'];
-@@ -21,4 +21,4 @@ const NG = [...NAMES, 'lipGap'];
+@@ -21,4 +22,4 @@ const NG = [...NAMES, 'lipGap'];
  export function book(J) { const TR = new Map(), L = J.lines || {}, life = J.life ? Object.fromEntries(Object.entries(J.life).map(([k, a]) => [k, a.map(s => open(s, LIFE, true))])) : null; return { life, gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, feels: (who) => (J.feelOf && J.feelOf[who] ? { ...J.feel, ...J.feelOf[who] } : J.feel || {}), line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
    act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.c ? open(a.c, BODIED, true) : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
    track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) { T.gap = J.gap || 25; if (q.b) T.bed = open(q.b, BED); } TR.set(k, T); } return TR.get(k); } }; }
 -export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
-+export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, kept: fxKept, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
++export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, kept: aheadKept, edge: edgeHook, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
 diff --git a/src/faces/lids.mjs b/src/faces/lids.mjs
 index 6a19ec62..efdbaf20 100644
 --- a/src/faces/lids.mjs
@@ -835,7 +899,7 @@ index d27a3318..758185d6 100644
    out[I.browInnerUp] = Math.max(out[I.browInnerUp], 0.5 * (out[I.browInnerUpLeft] + out[I.browInnerUpRight])); for (let i = 0; i < M; i++) out[i] = soft(out[i]);
    /* (`mouthClose` is the share of an open jaw's gap the lips take back: a voice's own face says it for its own jaw, so 0.9 of it on a jaw this head has hardly opened drove the two lips 24 mm through one another. It is what gives way: more of it where the lips stand open and should be shut, less where they are pressed past what the voice has them) */
 diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
-index 579f1694..bb1ab741 100644
+index 579f1694..c76609c2 100644
 --- a/src/faces/skin.mjs
 +++ b/src/faces/skin.mjs
 @@ -30,7 +30,8 @@ function flat(a, n, w = 3, T = Float32Array) {
@@ -848,30 +912,47 @@ index 579f1694..bb1ab741 100644
      for (let i = 0, e = a.at, f = b ? b.at : 0; i < n; i++, e += a.st, f += b ? b.st : 0) { let x = A[e], y = A[e + 1], z = A[e + 2], u = 0, v = 0, w = 0; if (b) { u = B[f]; v = B[f + 1]; w = B[f + 2]; } if (x === 0 && y === 0 && z === 0 && u === 0 && v === 0 && w === 0) continue;
        x = num(x, m); y = num(y, m); z = num(z, m); if (s !== 1) { x = F(x * s); y = F(y * s); z = F(z * s); } if (b) { u = num(u, bm); v = num(v, bm); w = num(w, bm); if (bs !== 1) { u = F(u * bs); v = F(v * bs); w = F(w * bs); } } if (x * x + y * y + z * z < s2 && !(u * u + v * v + w * w > t2)) continue;
        const q6 = c * 6; I[c++] = i; V[q6] = x; V[q6 + 1] = y; V[q6 + 2] = z; V[q6 + 3] = u; V[q6 + 4] = v; V[q6 + 5] = w; cnt[i + 1]++;
-@@ -41,9 +42,20 @@ function fxList(P, N, n, still = 4e-5, turn = 0.03) {
+@@ -41,9 +42,37 @@ function fxList(P, N, n, still = 4e-5, turn = 0.03) {
    for (let k = 0; k < M; k++) { const [id, v, b] = on[k], mx = sc[k * 2], nm = sc[k * 2 + 1]; for (let l = 0, j = 0; l < id.length; l++, j += 6) { const e = at[id[l]]++ * 2; data[e] = (q(v[j], mx, 11) | (q(v[j + 1], mx, 11) << 11) | (q(v[j + 2], mx, 10) << 22)) >>> 0; data[e + 1] = ((b ? q(v[j + 3], nm, 8) | (q(v[j + 4], nm, 8) << 8) | (q(v[j + 5], nm, 8) << 16) : 0) | (k << 24)) >>> 0; } }
    for (let k = 0; k < M; k++) { sc[k * 2] /= 1023; sc[k * 2 + 1] /= 127; } return { n, M, H, tot, most, data, off, sc };
  }
 -return { FXV, FXWIDE, raw, flat, fxList };
-+/* A LIST KEPT IN THE HEAD'S OWN FILE (28 Dec 2026, tools/face/listpack.mjs, which says why), opened: `A` for every entry, movement after movement, [x, y, z, which point] and `B` [its light's three]; `K` its measures. The very list fxList makes, to the last bit (the tool holds the two together before it writes a file) */
-+function fxOpen(K, A, B) {
-+  const { n, M, tot } = K, H = Math.max(1, Math.ceil(tot / FXWIDE)), data = new Uint32Array(FXWIDE * H * 2), off = new Uint32Array(n), at = new Uint32Array(n + 1);
-+  for (let e = 3, z = tot * 4; e < z; e += 4) at[(A[e] & 65535) + 1]++; for (let i = 0; i < n; i++) { const c = at[i + 1]; at[i + 1] += at[i]; off[i] = ((at[i] << 8) | c) >>> 0; }
-+  for (let k = 0, e = 0; k < M; k++) { const top = k << 24; for (let z = e + K.cnt[k] * 4; e < z; e += 4) { const p = at[A[e + 3] & 65535]++ * 2; data[p] = ((A[e] & 2047) | ((A[e + 1] & 2047) << 11) | (A[e + 2] << 22)) >>> 0; data[p + 1] = ((B[e] & 255) | ((B[e + 1] & 255) << 8) | ((B[e + 2] & 255) << 16) | top) >>> 0; } }
-+  return { n, M, H, tot, most: K.most, data, off, sc: Float32Array.from(K.sc), area: !!K.area };
++/* what some of its movements do to every point, laid out whole: [x, y, z] a point for each asked for (cast.mjs finds an iris by them) */
++function fxShapes(L, ks) { const O = ks.map(() => new Float32Array(L.n * 3)); for (let i = 0; i < L.n; i++) for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const j = ks.indexOf(L.data[e * 2 + 1] >>> 24); if (j < 0) continue; const a = L.data[e * 2] | 0, s = L.sc[ks[j] * 2]; O[j][i * 3] = ((a << 21) >> 21) * s; O[j][i * 3 + 1] = ((a << 10) >> 21) * s; O[j][i * 3 + 2] = (a >> 22) * (1023 / 511) * s; } return O; }
++/* where the eyes stand in a face at rest: their middle, the point of the skin nearest the middle of each iris, and what the look does to those two. The irises are what the look moves most (cast.mjs `of` asks the same of a face with ordinary shapes, in the same words). `P` its points where they lie (raw), `X` and `Y` the look's two shapes laid out whole */
++function fxIris(n, P, X, Y) {
++  const v = (i, j) => { const q = P.A[P.at + i * P.st + j]; return P.m ? Math.max(q / P.m, -1) : q; }, on = [], c = [0, 0, 0]; let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(X[i * 3])); for (let i = 0; i < n; i++) if (Math.abs(X[i * 3]) > top * 0.92) on.push(i); for (const i of on) for (let j = 0; j < 3; j++) c[j] += v(i, j);
++  const eye = c.map(q => q / on.length), ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0, b = -1, bd = 1e9; for (const i of on) if ((v(i, 0) - eye[0]) * sd > 0) { for (let j = 0; j < 3; j++) m[j] += v(i, j); k++; } if (k) for (const i of on) { const d = (v(i, 0) - m[0] / k) ** 2 + (v(i, 1) - m[1] / k) ** 2 + (v(i, 2) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
++  return { eye, ir, mv: ir.map(j => j < 0 ? [0, 0, 0, 0, 0, 0] : [X[j * 3], X[j * 3 + 1], X[j * 3 + 2], Y[j * 3], Y[j * 3 + 1], Y[j * 3 + 2]]) };
  }
 -export const { FXV, FXWIDE, raw, flat, fxList } = fxSums();
-+return { FXV, FXWIDE, raw, flat, fxList, fxOpen };
++/* A LIST KEPT IN THE HEAD'S OWN FILE (28 Dec 2026, tools/face/listpack.mjs, which says why), opened: `A` for every entry, movement after movement, [x, y, z, which point] and `B` [its light's three]; `K` its measures. The very list fxList makes, to the last bit (the tool holds the two together before it writes a file).
++   `far` { over, blink }: WHAT THE SOFT FOCUS ASKS OF A FACE LIES FIRST IN EACH POINT'S ROW (28 Dec 2026, the wait and a phone's memory): it draws the outline alone, and what moves a point by less than `over`, and the blink, move none (fxDepth, below). That was a second list of its own, summed again on the page and laid beside the first: 0.4 s of nine heads' wait at a slow phone's speed and 14 MB of its
++   graphics memory. In a row a sum may stand in any order: what counts for the outline is laid from the row's front, the rest from its end, and `front` says how many of them an outline reads. */
++function fxOpen(K, A, B, far = null) {
++  const { n, M, tot } = K, H = Math.max(1, Math.ceil(tot / FXWIDE)), data = new Uint32Array(FXWIDE * H * 2), off = new Uint32Array(n), at = new Uint32Array(n + 1);
++  for (let e = 3, z = tot * 4; e < z; e += 4) at[(A[e] & 65535) + 1]++; for (let i = 0; i < n; i++) { const c = at[i + 1]; at[i + 1] += at[i]; off[i] = ((at[i] << 8) | c) >>> 0; }
++  const end = far ? at.slice(1) : null, W2 = (1023 / 511) ** 2;
++  for (let k = 0, e = 0; k < M; k++) { const top = k << 24, least = !far ? -1 : far.blink.includes(k) ? Infinity : far.over * far.over / (K.sc[k * 2] * K.sc[k * 2]);
++    for (let z = e + K.cnt[k] * 4; e < z; e += 4) { const i = A[e + 3] & 65535, x = A[e], y = A[e + 1], w = A[e + 2], p = (far && x * x + y * y + w * w * W2 < least ? --end[i] : at[i]++) * 2; data[p] = ((x & 2047) | ((y & 2047) << 11) | (w << 22)) >>> 0; data[p + 1] = ((B[e] & 255) | ((B[e + 1] & 255) << 8) | ((B[e + 2] & 255) << 16) | top) >>> 0; } }
++  const L = { n, M, H, tot, most: K.most, data, off, sc: Float32Array.from(K.sc), area: !!K.area }; if (far) { L.front = new Uint32Array(n); for (let i = 0; i < n; i++) { const s = off[i] >>> 8; L.front[i] = ((s << 8) | (at[i] - s)) >>> 0; } } return L;
 +}
-+export const { FXV, FXWIDE, raw, flat, fxList, fxOpen } = fxSums();
-+/* a landed file's own list: found in it, opened, and taken out of the scene (it is nothing to be drawn): { names, L }, or null where a file has none */
-+export function fxKept(src) { const o = src && src.getObjectByName && src.getObjectByName('fxd'), E = o && o.userData, g = o && o.geometry; if (!E || !E.fx || !g || !g.attributes._a) return null; const of = (a, T) => { if (a.isInterleavedBufferAttribute || !(a.array instanceof T)) throw new Error("a head's list laid another way"); return a.array; }, L = fxOpen(E.fx, of(g.attributes._a, Int16Array), of(g.attributes._b, Int8Array)); if (o.parent) o.parent.remove(o); g.deleteAttribute('_a'); g.deleteAttribute('_b'); g.dispose(); if (o.material && o.material.dispose) o.material.dispose(); L.asked = { still: E.fx.still, turn: E.fx.turn, without: E.fx.without || [] }; return { names: E.names, L }; }
-+/* what some of its movements do to every point, laid out whole: [x, y, z] a point for each asked for (cast.mjs finds an iris by them) */
-+export function fxShapes(L, ks) { const O = ks.map(() => new Float32Array(L.n * 3)); for (let i = 0; i < L.n; i++) for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const j = ks.indexOf(L.data[e * 2 + 1] >>> 24); if (j < 0) continue; const a = L.data[e * 2] | 0, s = L.sc[ks[j] * 2]; O[j][i * 3] = ((a << 21) >> 21) * s; O[j][i * 3 + 1] = ((a << 10) >> 21) * s; O[j][i * 3 + 2] = (a >> 22) * (1023 / 511) * s; } return O; }
++/* all of a kept list's opening in one: the list, what an outline reads of it, and the irises (`look`: which two movements are the look's) */
++function fxOpenAll(q) { const L = fxOpen(q.K, q.A, q.B, q.far); if (q.P && q.look[0] >= 0 && q.look[1] >= 0) { const [X, Y] = fxShapes(L, q.look); L.iris = fxIris(L.n, q.P, X, Y); } return L; }
++return { FXV, FXWIDE, raw, flat, fxList, fxOpen, fxShapes, fxOpenAll };
++}
++export const { FXV, FXWIDE, raw, flat, fxList, fxOpen, fxShapes, fxOpenAll } = fxSums();
++/* a landed file's own list: found in it, and taken out of the scene (it is nothing to be drawn): what `fxOpenAll` asks for, or null where a file has none. `fxMade`: what came of it, as a chapter takes it: { names, L } */
++export function fxTake(src) {
++  const o = src && src.getObjectByName && src.getObjectByName('fxd'), E = o && o.userData, g = o && o.geometry; if (!E || !E.fx || !g || !g.attributes._a) return null; const of = (a, T) => { if (a.isInterleavedBufferAttribute || !(a.array instanceof T)) throw new Error("a head's list laid another way"); return a.array; }, A = of(g.attributes._a, Int16Array), B = of(g.attributes._b, Int8Array);
++  if (o.parent) o.parent.remove(o); g.deleteAttribute('_a'); g.deleteAttribute('_b'); g.dispose(); if (o.material && o.material.dispose) o.material.dispose(); let f = null; src.traverse(q => { if (q.isMesh && !Array.isArray(q.material) && q.material && q.material.name === 'face') f = q; }); const at = (k) => E.names.indexOf(k), p = f && f.geometry.attributes.position; if (p && p.count !== E.fx.n) throw new Error('a list for another face');
++  return { names: E.names, q: { K: E.fx, A, B, far: { over: FAROVER, blink: ['eyeBlinkLeft', 'blink', 'eyeBlinkRight'].map(at).filter(k => k >= 0) }, P: p ? raw(p) : null, look: [at('lookX'), at('lookY')] } }; }
++export function fxMade(t, L) { const E = t.q.K; L.asked = { still: E.still, turn: E.turn, without: E.without || [] }; return { names: t.names, L }; }
++const FAROVER = 4e-4;      // (metres: half a point of the soft focus' picture at arm's length)
  /* the same sum the shader makes, for a point, on the processor: what a test holds against the shapes themselves, and what finds an iris for the lamp's spark */
  export function fxRead(L, i, w, out) { out.fill(0); const e0 = L.off[i] >>> 8, m = L.off[i] & 255; for (let j = 0; j < m; j++) { const e = (e0 + j) * 2, a = L.data[e] | 0, b = L.data[e + 1] | 0, k = L.data[e + 1] >>> 24, p = w[k] * L.sc[k * 2], u = w[k] * L.sc[k * 2 + 1]; if (!w[k]) continue; out[0] += ((a << 21) >> 21) * p; out[1] += ((a << 10) >> 21) * p; out[2] += (a >> 22) * (1023 / 511) * p; out[3] += ((b << 24) >> 24) * u; out[4] += ((b << 16) >> 24) * u; out[5] += ((b << 8) >> 24) * u; } return out; }
  const DECL = (lids, area) => `
-@@ -72,12 +84,16 @@ void fxSum() {
+@@ -72,12 +101,16 @@ void fxSum() {
    vec3 g = aFg + fxN; fxN = g * inversesqrt(max(dot(g, g), 0.04)) - aFg;
  #endif
  }`;
@@ -889,10 +970,15 @@ index 579f1694..bb1ab741 100644
    rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
  }
  /* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
-@@ -85,11 +101,17 @@ export function fxHook(sh, X, { lids = false } = {}) {
+@@ -85,11 +118,17 @@ export function fxHook(sh, X, { lids = false } = {}) {
     face goes into that drawing by a material of its own that has its movements. IT IS ASKED FOR THE OUTLINE ALONE, AT HALF THE PICTURE'S SIZE, so it reads a shorter list, made once from the face's own: only what moves a point by more than `over` (four tenths of a millimetre: half such a pixel at arm's
     length), nothing of the blink, which moves no outline, and nothing of the light; one whole number an entry (8, 8 and 8 bits of the way, the shape's number). With the whole list the pass cost two and a half times what it had. One program for every face; `allowOverride` false is three.js's own word for
     "not by the one material laid over all" */
+-export function fxDepth(THREE, mesh, over = 4e-4) {
+-  const X = mesh.userData.fx, L = X.L, g = mesh.geometry; if (X.far) { if (!g.attributes.aFf) g.setAttribute('aFf', X.far.userData.off); return X.far; }
+-  const off = new Uint32Array(L.n), keep = new Uint32Array(L.tot), o2 = over * over; let c = 0;
+-  for (let i = 0; i < L.n; i++) { const c0 = c; for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const a = L.data[e * 2] | 0, k = L.data[e * 2 + 1] >>> 24, q = L.sc[k * 2]; if (k === X.blink[0] || k === X.blink[1]) continue; const x = (a << 21) >> 21, y = (a << 10) >> 21, w = (a >> 22) * (1023 / 511);
+-      if ((x * x + y * y + w * w) * q * q < o2) continue; const b = (v) => Math.max(-127, Math.min(127, Math.round(v / 8))) & 255; keep[c++] = (b(x) | (b(y) << 8) | (b(w) << 16) | (k << 24)) >>> 0; } off[i] = ((c0 << 8) | (c - c0)) >>> 0; }
 +/* (28 Dec 2026: the same list to the last bit in a fifth of the time: a million entries of nine heads went through three small functions each, a second and a half of a slow phone's wait) */
 +export function fxFar(L, blink, over = 4e-4) {
 +  const n = L.n, off = new Uint32Array(n), keep = new Uint32Array(L.tot), o2 = over * over, D = L.data, SC = L.sc, b0 = blink[0], b1 = blink[1], W = 1023 / 511, by8 = new Uint8Array(2048), w8 = new Uint8Array(1024), at = (v) => Math.max(-127, Math.min(127, Math.round(v / 8))) & 255; let c = 0;
@@ -901,21 +987,38 @@ index 579f1694..bb1ab741 100644
 +      if ((x * x + y * y + w * w) * q * q < o2) continue; keep[c++] = (by8[a & 2047] | (by8[(a >>> 11) & 2047] << 8) | (w8[(a >>> 22) & 1023] << 16) | (t & 0xff000000)) >>> 0; } off[i] = ((c0 << 8) | (c - c0)) >>> 0; }
 +  return { off, keep, c };
 +}
- export function fxDepth(THREE, mesh, over = 4e-4) {
-   const X = mesh.userData.fx, L = X.L, g = mesh.geometry; if (X.far) { if (!g.attributes.aFf) g.setAttribute('aFf', X.far.userData.off); return X.far; }
--  const off = new Uint32Array(L.n), keep = new Uint32Array(L.tot), o2 = over * over; let c = 0;
--  for (let i = 0; i < L.n; i++) { const c0 = c; for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const a = L.data[e * 2] | 0, k = L.data[e * 2 + 1] >>> 24, q = L.sc[k * 2]; if (k === X.blink[0] || k === X.blink[1]) continue; const x = (a << 21) >> 21, y = (a << 10) >> 21, w = (a >> 22) * (1023 / 511);
--      if ((x * x + y * y + w * w) * q * q < o2) continue; const b = (v) => Math.max(-127, Math.min(127, Math.round(v / 8))) & 255; keep[c++] = (b(x) | (b(y) << 8) | (b(w) << 16) | (k << 24)) >>> 0; } off[i] = ((c0 << 8) | (c - c0)) >>> 0; }
++export function fxDepth(THREE, mesh, over = FAROVER) {
++  const X = mesh.userData.fx, L = X.L, g = mesh.geometry; if (X.far) { if (!g.attributes.aFf) g.setAttribute('aFf', X.far.userData.off); return X.far; } if (L.front) return fxFront(THREE, X, L, g);
 +  const { off, keep, c } = fxFar(L, X.blink, over);
    const H = Math.max(1, Math.ceil(c / FXWIDE)), data = new Uint32Array(FXWIDE * H); data.set(keep.subarray(0, c)); const t = new THREE.DataTexture(data, FXWIDE, H, THREE.RedIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'R32UI'; t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 4; t.needsUpdate = true;
    const m = X.far = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.allowOverride = false; m.customProgramCacheKey = () => 'fxDepth'; m.userData = { off: new THREE.BufferAttribute(off, 1), entries: c }; g.setAttribute('aFf', m.userData.off);
    m.onBeforeCompile = (sh) => { sh.uniforms.uFfT = { value: t }; sh.uniforms.uFxW = X.U.w; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxDepth: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
-@@ -109,14 +131,15 @@ vec3 fxAt() {
+@@ -109,14 +148,35 @@ vec3 fxAt() {
    X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
    return m;
  }
 -/* what the list is made from: a landed face's own numbers, where they lie (ahead.mjs sends them to the other core) */
 -export function fxAsk(mesh, still = 4e-5) {
++/* the same material for a list that keeps what an outline reads first in each row (fxOpen `far`): it reads the face's own list, and there is no second one */
++function fxFront(THREE, X, L, g) {
++  const m = X.far = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.allowOverride = false; m.customProgramCacheKey = () => 'fxFront'; let c = 0; for (let i = 0; i < L.n; i++) c += L.front[i] & 255; m.userData = { off: new THREE.BufferAttribute(L.front, 1), entries: c }; g.setAttribute('aFf', m.userData.off);
++  m.onBeforeCompile = (sh) => { sh.uniforms.uFxT = X.U.t; sh.uniforms.uFxW = X.U.w; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxFront: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
++    rep('#include <common>', `
++attribute uint aFf;
++uniform highp usampler2D uFxT;
++uniform vec4 uFxW[${FXV}];
++vec3 fxAt() {
++  vec3 q = vec3(0.0); int e = int(aFf >> 8u), n = int(aFf & 255u);
++  for (int i = 0; i < n; i++) {
++    int at = e + i; uvec2 d = texelFetch(uFxT, ivec2(at & ${FXWIDE - 1}, at >> 10), 0).rg;
++    int a = int(d.x), s = int(d.y >> 24u); vec4 w4 = uFxW[s >> 1];
++    q += vec3(float((a << 21) >> 21), float((a << 10) >> 21), float(a >> 22) * 2.0019569) * ((s & 1) == 0 ? w4.x : w4.z);
++  }
++  return q;
++}`); rep('#include <morphtarget_vertex>', 'transformed += fxAt();'); };
++  X.U.t.value.addEventListener('dispose', () => { m.dispose(); });
++  return m;
++}
 +/* what the list is made from: a landed face's own numbers, where they lie (ahead.mjs sends them to the other core). `still`, `turn`: how little a point must be moved (metres) or its light turned (a sine) by a movement at its fullest to be left out of it; `without`: the movements a chapter's story never asks of this face, by their names or their names without the side: not in the list at all */
 +export function fxAsk(mesh, still = 4e-5, least = 0.03, without = null) {
    const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = [], turn = (mesh.userData && mesh.userData.turn) || {}; for (const k in D) names[D[k]] = k;
@@ -931,11 +1034,29 @@ index 579f1694..bb1ab741 100644
    g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
    const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; delete mesh.userData.fxL; return X;
  }
+@@ -124,13 +184,16 @@ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eye
+    as thin as a hair that middle lies far outside it, and the paint read there is another island's, hair or darkness (four dots in five: masters/v34.0/faces/rig/dots.py). `centroid` has both read where the skin really is. And a sliver that
+    a movement turns over showed its back, lit from behind (the fifth): the face's own skin has one light, whichever way a sliver lies. From the material's onBeforeCompile, with every other hook; the material's key says so (`edgeKey`) */
+ export const edgeKey = (face) => face ? 'cF' : 'c';
+-export function edgeHook(THREE, sh, { face = false } = {}) {
++/* `back` (28 Dec 2026: "a white point stands at the corner of his mouth", "a dark red hole behind the lips"): from aside one looks through parted lips past the teeth, and there stood the far cheek seen from behind, lit and painted as skin (3 to 23 square millimetres of it on the nine of episode 5 chapter 4: all their "specks"). What is behind a skin there is the wet inside of a lip: the light that reaches it, on a mouth's own red (black it read as a missing tooth).
++   Told by the skin's own light, not by which way a triangle lies: a sliver a movement has turned over still has its light to the lens */
++export function edgeHook(THREE, sh, { face = false, back = false } = {}) {
+   const C = THREE.ShaderChunk, put = (where, name, f) => { const i = '#include <' + name + '>', t = f(C[name]); if (t === C[name]) throw new Error('edgeHook: nothing to change in ' + name); if (sh[where].includes(i)) sh[where] = sh[where].replace(i, t); };
+   const uv = (t) => t.replace('varying vec2 vMapUv;', 'centroid varying vec2 vMapUv;'), no = (t) => t.replace('varying vec3 vNormal;', 'centroid varying vec3 vNormal;');
+   /* (25 Dec 2026, a judge of the finished finale: "pinpricks", "a stitched line of dark dots along the jaw", "dotted outlines along arms, sleeves and trouser edges": the same thing again, in the numbers laid on the skin since: its traced shade and what light passes there were read outside it at every outline, and came out dark. So whatever a hook sends across a triangle is read where the skin is:
+      every `varying` written out in the program by now. Not the place in view (`vViewPosition`, whose steps from point to point other rules take) nor the pores' own place (`vSkP`, the same, and held inside its sheet anyway). A pixel wholly on the skin is the same to the last bit) */
+   const own = (t) => t.replace(/(centroid )?varying (?:float|vec[234]) ([^;]+);/g, (m, c, n) => c || /\b(vViewPosition|vSkP)\b/.test(n) ? m : 'centroid ' + m); sh.vertexShader = own(sh.vertexShader); sh.fragmentShader = own(sh.fragmentShader);
+   put('vertexShader', 'uv_pars_vertex', uv); put('fragmentShader', 'uv_pars_fragment', uv); put('vertexShader', 'normal_pars_vertex', no); put('fragmentShader', 'normal_pars_fragment', no); if (face) put('fragmentShader', 'normal_fragment_begin', (t) => t.replace('normal *= faceDirection;', ''));
++  if (back) { const i = '#include <opaque_fragment>'; if (!sh.fragmentShader.includes(i)) throw new Error('edgeHook: no ' + i); sh.fragmentShader = sh.fragmentShader.replace(i, 'if (!gl_FrontFacing) outgoingLight = mix(outgoingLight, vec3(0.200, 0.058, 0.051) * dot(outgoingLight, vec3(0.3333)) / max(dot(diffuseColor.rgb, vec3(0.3333)), 0.03), smoothstep(0.02, -0.14, dot(normalize(vNormal), normalize(vViewPosition))));\n' + i); }
+ }
+ /* `share`: the blink's own strength is the lids' business (lidW): its shapes go to the shader whole */
+ export function fxSet(X, w) { const V = X.U.w.value, S = X.L.sc; for (let k = 0; k < X.L.M; k++) { const s = X.share && (k === X.blink[0] || k === X.blink[1]) ? 1 : w[k], v = V[k >> 1]; if (k & 1) { v.z = s * S[k * 2]; v.w = s * S[k * 2 + 1]; } else { v.x = s * S[k * 2]; v.y = s * S[k * 2 + 1]; } } }
 diff --git a/src/faces/surface.mjs b/src/faces/surface.mjs
-index 2ef2aa82..b1a345d8 100644
+index 2ef2aa82..c4c7e2ef 100644
 --- a/src/faces/surface.mjs
 +++ b/src/faces/surface.mjs
-@@ -113,7 +113,10 @@ export function skMouthU(THREE, mesh, S) {
+@@ -113,19 +113,25 @@ export function skMouthU(THREE, mesh, S) {
    for (let i = 0; i < n; i++) if (tooth(i)) z = Math.max(z, p.getZ(i)); for (let i = 0; i < n; i++) if (tooth(i) && p.getZ(i) > z - 5 / mm) { x += p.getX(i); k++; }
    return { value: new THREE.Vector4(x / k, z, mm, 1) };
  }
@@ -946,18 +1067,51 @@ index 2ef2aa82..b1a345d8 100644
 +export function skMouthHook(sh, U, { lights = [], matte = false, face = false } = {}) { if (face) lights = [];
    const put = (s, a, b) => { if (!s.includes(a)) throw new Error('skMouthHook: no ' + a); return s.replace(a, b); }; sh.uniforms.uMoP = U;
    sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;'), '#include <begin_vertex>', `#include <begin_vertex>
- { float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
-@@ -125,7 +128,9 @@ export function skMouthHook(sh, U, { lights = [] } = {}) {
+-{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
++{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / ${face ? '700.0' : '1130.0'}, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
+ #ifdef USE_SKINNING
+   vMoF = (modelMatrix * skinMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz; vMoX = (modelMatrix * skinMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+ #else
+   vMoF = (modelMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz; vMoX = (modelMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+ #endif
  }`);
-   sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;\nfloat skWin(vec3 l) { float z = dot(l, normalize(vMoF)); return z < 0.03 ? 0.0 : 1.0 - smoothstep(13.0, 25.0, abs(vMoP.x + dot(l, normalize(vMoX)) / z * vMoP.y)); }'), '#include <emissivemap_fragment>', `float skMoL = vMoV;
+-  sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;\nfloat skWin(vec3 l) { float z = dot(l, normalize(vMoF)); return z < 0.03 ? 0.0 : 1.0 - smoothstep(13.0, 25.0, abs(vMoP.x + dot(l, normalize(vMoX)) / z * vMoP.y)); }'), '#include <emissivemap_fragment>', `float skMoL = vMoV;
++  sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\n' + (face ? 'uniform vec4 uMoP; ' : '') + 'varying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;\nfloat skWin(vec3 l) { float z = dot(l, normalize(vMoF)); return z < 0.03 ? 0.0 : 1.0 - smoothstep(13.0, 25.0, abs(vMoP.x + dot(l, normalize(vMoX)) / z * vMoP.y)); }'), '#include <emissivemap_fragment>', `float skMoL = vMoV;
  ${lights.length ? `{ float wS = 0.0, wN = 0.0001, cL; ${lights.map(([d, c]) => `cL = dot(${c}, vec3(0.30, 0.55, 0.15)); wN += cL; wS += cL * skWin(${d});`).join(' ')} skMoL *= 0.08 + 0.92 * wS / wN; }
 -totalEmissiveRadiance += (diffuseColor.rgb * vec3(1.0, 0.80, 0.74) + vec3(0.085, 0.017, 0.013)) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= skMoL;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= skMoL; reflectedLight.indirectSpecular *= skMoL;');
 +totalEmissiveRadiance += (diffuseColor.rgb * vec3(1.0, 0.80, 0.74) + vec3(0.085, 0.017, 0.013)) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= skMoL;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\n' + (matte ? 'skMoL *= smoothstep(0.05, 0.24, dot(vColor.rgb, vec3(0.3333))); ' : '') + 'reflectedLight.directSpecular *= skMoL; reflectedLight.indirectSpecular *= skMoL;');
-+  if (face) { sh.fragmentShader = put(put(put(sh.fragmentShader, 'float skMoL = vMoV;', 'vec3 skMoD = diffuseColor.rgb; float skMoL = vMoV * mix(1.25, 1.40, smoothstep(0.25, 0.45, vMoV));'), '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(vMoF, 0.0)).xyz), 0.75));'),
-+    'reflectedLight.directSpecular *= skMoL;', '{ vec3 eM = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(1e-3)); reflectedLight.indirectDiffuse += (skMoD * vec3(1.0, 0.76, 0.66) + vec3(0.085, 0.017, 0.013)) * (1.5 * vMoA * dot(eM, vec3(0.30, 0.55, 0.15))); }\nreflectedLight.directSpecular *= 0.5 * skMoL;'); }
++  /* `face`: (28 Dec 2026, a blind judge: "flat, unshaded paper-white strips", "an even denture row from corner to corner"; and lips all but closed on a white line from end to end: over a slit no light goes in; never brighter than the white of an eye beside them) */
++  if (face) { sh.fragmentShader = put(put(put(sh.fragmentShader, 'float skMoL = vMoV;', 'vec3 skMoD = diffuseColor.rgb; float skMoO = smoothstep(1.15, 3.4, uMoP.w), skMoL = vMoV * mix(0.86, 0.98, smoothstep(0.25, 0.45, vMoV)) * mix(0.30, 1.0, skMoO);'), '#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(vMoF, 0.0)).xyz), 0.60));'),
++    'reflectedLight.directSpecular *= skMoL;', '{ vec3 eM = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) / max(diffuseColor.rgb, vec3(1e-3)); reflectedLight.indirectDiffuse += (skMoD * vec3(1.0, 0.76, 0.66) + vec3(0.085, 0.017, 0.013)) * (1.5 * mix(0.25, 1.0, skMoO) * vMoA * dot(eM, vec3(0.30, 0.55, 0.15))); }\nreflectedLight.directSpecular *= 0.5 * skMoL;'); }
  }
  export function skMouthSet(U, H) { let g = 0; for (let j = 1; j < 4; j++) { g += H.gap0[j]; for (let i = 0; i < H.n; i++) if (H.w[i]) g += H.w[i] * H.gap[i * 5 + j]; } U.value.w = 1 + Math.max(0, g / 6); }      // (half the mean of the three middle places' own openings)
  /* THE COLOUR OF A MOMENT: every mood and every feeling a line lays (`tint`: [flush, pallor, red, wet], feelings.json), each coming over its own seconds and leaving slower: blood takes 2 to 6 s to rise in a face and longer to go, tears
+diff --git a/src/light/index.mjs b/src/light/index.mjs
+index c6959079..ee8af597 100644
+--- a/src/light/index.mjs
++++ b/src/light/index.mjs
+@@ -14,7 +14,7 @@
+              dir + cone (a torch: the way it points and how wide, degrees; `soft` more degrees to nothing), sun: true (no place, only `dir`, the way it stands from here, and k: no falling off), along: [dx, dy, dz] (a tube: half its length each way), wide: m (a glass front along x), size: m (a patch of light or a lit thing so big: nobody beside it burns), win: true (a window: a softer edge), glow: true (light that comes up off the ground, a patch a torch lights there: all of it goes into the light from all round, at the height it reaches, and it has no side of a face), box: [x0, z0, x1, z1] (it lights whoever stands in there),
+              in / not (the films it burns for, 'play' among them), when: () => 0..1 }. Every number may be a function: a lamp that stutters, a torch in a hand
+      places  one row a place, by the name `place(x, z)` answers (or [one, the other, how much of the one] where one goes over into the other); '' is everywhere. What a row may say is PLACE below, each with what it is where nothing is said
+-     who     { P, and any of: lit, rim (more or less for this skin), hair (metres round the head's middle within which dark paint is hair, read off the head itself where nothing is said: long hair that hangs on the back 0.32), locks (material) => true where the chapter's own paint has a law for its hair already, sheen, clean: true (black hair whose paint has light points in it: none lighter than the hair about it), black (the most of a place's `black` for this head), tint / shade / neck / lips [r, g, b] (what a paint that runs red or grey wants), red [from, how much], cloth [how much, from, to, how far from the head] (white cloth under a face, let down), fringe [..],
++     who     { P, and any of: lit, rim (more or less for this skin), hair (metres round the head's middle within which dark paint is hair, read off the head itself where nothing is said: long hair that hangs on the back 0.32), locks (material) => true where the chapter's own paint has a law for its hair already, hairline: true (a moving face whose own piece carries the edge of the hair too: dark paint on it is hair as on the rest; which dark paint is not, an eye, a brow, the chapter says in its own words), sheen, clean: true (black hair whose paint has light points in it: none lighter than the hair about it), black (the most of a place's `black` for this head), tint / shade / neck / lips [r, g, b] (what a paint that runs red or grey wants), red [from, how much], cloth [how much, from, to, how far from the head] (white cloth under a face, let down), fringe [..],
+                key (its name in the shade file), only / skip (which pieces, by name or a function of (material, mesh)): Grandmaster Pho is unlit but for his robe: { only: /robe/i } }, in, not (films) }
+      blobs   true: the chapter's own round shade stays under them beside this one (out of doors at night, where a shade thrown behind somebody is not seen under their feet)
+     today   where today's own light is wanted back: { endB: true, endD: [[12, 20.5]], play: true }, or a function of (film, seconds). Bit for bit: their own materials are drawn
+@@ -102,10 +102,10 @@ export function lightLib(THREE, ENG) {
+     const pick = (w, m, o) => (typeof w === 'function' ? w(m, o) : w.test(m.name || '') || w.test(o.name || ''));
+     function twin(X, o, m) {
+       let t = X.twins.get(m); if (t !== undefined) { if (t) same(m, t); return t || m; } if (!m || !m.isMeshStandardMaterial || (X.who.only && !pick(X.who.only, m, o)) || (X.who.skip && pick(X.who.skip, m, o))) { X.twins.set(m, null); return m; }
+-      const mouth = /^mouth/i.test(m.name || ''), lash = m.name === 'lid', kk = m.userData && m.userData.fcHook ? /^fc([^:]*):/.exec(m.customProgramCacheKey()) : null, lids = !!(kk && /L/.test(kk[1])), hair = !(mouth || lash || lids) && (X.who.locks && X.who.locks(m) ? 2 : true), wet = lids && /sk/.test(kk[1]), nose = !(mouth || lash) && (lids || !X.split), clean = !!hair && !wet && !!X.who.clean;
++      const mouth = /^mouth/i.test(m.name || ''), lash = m.name === 'lid', kk = m.userData && m.userData.fcHook ? /^fc([^:]*):/.exec(m.customProgramCacheKey()) : null, lids = !!(kk && /L/.test(kk[1])), hair = !(mouth || lash || (lids && !X.who.hairline)) && (X.who.locks && X.who.locks(m) ? 2 : true), wet = lids && /sk/.test(kk[1]), nose = !(mouth || lash) && (lids || !X.split), clean = !!hair && !wet && !!X.who.clean;
+       const keep = m.userData; m.userData = {}; try { t = m.clone(); } finally { m.userData = keep; } t.name = m.name; t.userData.lit = true; const U = X.U;
+       t.onBeforeCompile = function (sh, r) { L.plHook(sh, U, hair, wet, nose); if (clean) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', CLEAN + '#include <emissivemap_fragment>'); if (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) m.onBeforeCompile(sh, r); if (K.hook) K.hook(X.name, sh); };
+-      t.customProgramCacheKey = () => 'lt' + (hair ? (hair === 2 ? 'o' : 'h') : '') + (wet ? 'w' : '') + (nose ? 'n' : '') + (clean ? 'c' : '') + '|' + (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey() : ''); t.hook = m.onBeforeCompile; t.ver = m.version; t.needsUpdate = true; X.twins.set(m, t); own(t); return t; }
++      t.customProgramCacheKey = () => 'lt' + (hair ? (hair === 2 ? 'o' : 'h') : '') + (wet ? 'w' : '') + (nose ? 'n' : '') + (clean ? 'c' : '') + '|' + (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey() : ''); t.hook = m.onBeforeCompile; t.ver = m.version; t.needsUpdate = true; if (Object.prototype.hasOwnProperty.call(m, 'onBeforeRender')) t.onBeforeRender = m.onBeforeRender; X.twins.set(m, t); own(t); return t; }
+     function same(m, t) { for (const k of SAME) { const v = m[k]; if (v !== undefined && t[k] !== v) t[k] = v; } t.color.copy(m.color); t.emissive.copy(m.emissive); if (m.normalScale) t.normalScale.copy(m.normalScale); if (t.ver !== m.version || t.hook !== m.onBeforeCompile) { t.ver = m.version; t.hook = m.onBeforeCompile; t.needsUpdate = true; } }
+     /* (each piece's own points are read as it is first drawn so, never as its paint is: two bodies of one person may share a paint, and the second stood black, all of it shut) */
+     const paintOf = (X, o) => { const m = o.material; if (!o.geometry.attributes.aSky) shadeOn(X, o, /^mouth/i.test(([].concat(m)[0] || {}).name || '')); if (!Array.isArray(m)) return twin(X, o, m); let L2 = o.litSet; if (!L2 || L2.length !== m.length) L2 = o.litSet = new Array(m.length); for (let i = 0; i < m.length; i++) L2[i] = twin(X, o, m[i]); return L2; };
 diff --git a/tools/face/facecheck b/tools/face/facecheck
 index 23e3cdb2..3404136a 100755
 --- a/tools/face/facecheck
@@ -1067,10 +1221,10 @@ index 00000000..16ce5ba4
 +J.bufferViews = BV; J.accessors = AC; const tail = (4 - o % 4) % 4; if (tail) { segs.push(Buffer.alloc(tail)); o += tail; } J.buffers[0].byteLength = o; J.buffers[1].byteLength = fb; let js = Buffer.from(JSON.stringify(J), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const hd = Buffer.alloc(20), ch = Buffer.alloc(8); hd.writeUInt32LE(0x46546c67, 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(28 + js.length + o, 8); hd.writeUInt32LE(js.length, 12); hd.writeUInt32LE(0x4e4f534a, 16); ch.writeUInt32LE(o, 0); ch.writeUInt32LE(0x004e4942, 4); fs.writeFileSync(OUT, Buffer.concat([hd, js, ch, ...segs])); console.log(`${OUT.split('/').pop()}: ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB; ${said}`);
 diff --git a/tools/face/mouthnew.mjs b/tools/face/mouthnew.mjs
 new file mode 100644
-index 00000000..95559ced
+index 00000000..5f5146aa
 --- /dev/null
 +++ b/tools/face/mouthnew.mjs
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,103 @@
 +#!/usr/bin/env node
 +/* tools/face/mouthnew.mjs <head .glb> <out .glb> <moments .json> [--show=3.0] [--low=1.2] [--teeth=1] · ANOTHER INSIDE FOR A HEAD'S MOUTH, EVERYTHING ELSE OF ITS FILE BIT FOR BIT AS IT WAS (HEADS, 28 Dec 2026).
 +   WHY: two judges who did not know which was new, of nine people of episode 5 chapter 4 whose mouths had just been given to them: "grey jagged shards like torn paper, uneven, sitting low in the mouth and slanting"; "a flat black slot with three white specks"; "only a flat strip of lower teeth, no
@@ -1118,7 +1272,7 @@ index 00000000..95559ced
 +const add = (p, nn, c, how) => { V.push(p); N.push(nn); C.push(c); WH.push(how); return V.length - 1; }, tri = (a, c, d) => T.push([a, c, d]), quad = (a, c, d, e, flip) => { if (flip) { tri(a, d, c); tri(c, d, e); } else { tri(a, c, d); tri(c, e, d); } }, mul = (c, k) => c.map(v => v * k), mix = (a, c, t) => a.map((v, i) => v + (c[i] - v) * t), sst = (a, c, x) => { const t = Math.max(0, Math.min(1, (x - a) / (c - a))); return t * t * (3 - 2 * t); }, unit = (v) => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
 +const upper = (p) => (k) => [0, 0, BU[k]], lower = (p, s = 1) => (k) => { const j = JAW[k] ? JAW[k](p) : [0, DN[k], BL[k]]; return j.map(v => v * s); };
 +/* the bag: seven rings from the lips' edge to the throat */
-+const RING = [[0.8, 1.1, 1, 1], [1.6, 2.4, 1, 1], [5.5, 4.6, 1.02, 0.75], [11, 12, 1.04, 0.35], [13, 26, 1.0, 0.1], [9, 40, 0.7, 0], [2, 48, 0.15, 0]], RC = [[0.30, 0.085, 0.075], [0.26, 0.070, 0.062], [0.175, 0.046, 0.041], [0.120, 0.032, 0.029], [0.080, 0.021, 0.019], [0.050, 0.013, 0.012], [0.036, 0.010, 0.009]], bag = [[], []];
++const RING = [[0.8, 1.1, 1, 1], [1.6, 2.4, 1, 1], [5.5, 4.6, 1.02, 0.75], [11, 12, 1.04, 0.35], [13, 26, 1.0, 0.1], [9, 40, 0.7, 0], [2, 48, 0.15, 0]], RC = [[0.300, 0.088, 0.078], [0.240, 0.067, 0.059], [0.120, 0.032, 0.028], [0.062, 0.016, 0.014], [0.042, 0.011, 0.010], [0.028, 0.007, 0.007], [0.020, 0.005, 0.005]], bag = [[], []];
 +for (const [h, sg] of [[0, 1], [1, -1]]) RING.forEach(([o, d, sx, sh], r) => { bag[h].push(E.map((e, j) => { const t = col[j], cf = 1 - Math.abs(t) ** 4, oo = (sg < 0 && r > 2 ? o * 1.15 : o) * (r < 2 ? 0.35 + 0.65 * cf : 0.45 + 0.55 * cf), side = Math.sign(t) * Math.abs(t) ** 6 * [0, 0.2, 1.2, 1.6, 0, 0, 0][r], y = r < 3 ? e.p[1] : e.p[1] + (YL - e.p[1]) * (r - 2) / 4, z = r < 3 ? e.p[2] : e.p[2] + (Math.min(...E.map(q => q.p[2])) + 2 - e.p[2]) * (r - 2) / 4, p = [XM + (e.p[0] - XM) * sx + side, y + sg * oo, z - d], lipOf = sg > 0 ? e.U : e.L, nn = unit([-0.5 * t, -0.45 * sg * Math.min(1, r / 2), 0.8]);
 +  return add(p, nn, RC[r], (k) => { const a = lipOf[k], jw = sg > 0 ? [0, 0, 0] : JAW[k] ? JAW[k](p) : [0, DN[k], 0], js = [1, 1, 1, 1, 0.9, 0.6, 0.3][r]; return a.map((v, c) => v * sh + jw[c] * (1 - sh) * js); }); })); });
 +/* its rim is the skin's own edge, every place of it where it is and going as it goes, sewn to the first ring: no slit between a lip and what lies behind it, from however far aside one looks (28 Dec 2026: the first cut's lower rim had been pushed back from the lip with the rest of the bag, and from fifty degrees one saw past it, out through the far cheek) */
@@ -1130,18 +1284,19 @@ index 00000000..95559ced
 +/* the arches: a half ellipse each, walked along by its own length */
 +const size = Math.max(0.90, Math.min(1.06, HW / 26)), arch = (A, B, z0) => { const L = [[0, 0]]; let s = 0, px = 0, pz = 0; for (let i = 1; i <= 400; i++) { const f = i / 400 * 1.5, x = A * Math.sin(f), z = -B * (1 - Math.cos(f)); s += Math.hypot(x - px, z - pz); px = x; pz = z; L.push([s, f]); } return (q) => { const a = Math.abs(q); let i = 1; while (i < 400 && L[i][0] < a) i++; const t = (a - L[i - 1][0]) / (L[i][0] - L[i - 1][0]), f = (L[i - 1][1] + (L[i][1] - L[i - 1][1]) * t) * Math.sign(q || 1); return { x: XM + A * Math.sin(f), z: z0 - B * (1 - Math.cos(f)), n: unit([Math.sin(f) / A, 0, Math.cos(f) / B]) }; }; };
 +const AU = arch(28 * size, 34 * size, ZU), AL = arch(25.2 * size, 31 * size, ZU - 2.4);
++/* (THEIR SHADE IS IN THEIR PAINT, 28 Dec 2026, a blind judge of the first cut: "flat, unshaded paper-white strips with a flat brown board between them", "an even denture row from corner to corner": each tooth darker at its two sides and up to its gum, the row darker from the eye teeth back, the lower row a fifth darker than the upper that shades it, the tongue and the bag as dark as the inside of a mouth) */
 +/* a tooth: how wide, how tall, how far its edge stands from the row's own line (up is away from the bite), how round its edge's corners are and in what way; the paint a little darker and warmer from the front ones back */
 +const UP = [[8.6, 9.8, 0, 0.9, 5, 1], [6.7, 8.8, 0.55, 1.2, 3.4, 0.97], [7.6, 9.6, 0.05, 1.25, 1.9, 0.92], [7.0, 8.0, 0.55, 1.4, 1.7, 0.86], [6.8, 7.4, 0.9, 1.3, 1.7, 0.82]], DO = [[5.3, 8.2, 0, 0.5, 5, 1], [5.9, 8.4, 0.05, 0.6, 4, 0.98], [6.9, 9.2, 0.05, 1.0, 1.9, 0.92], [7.0, 7.8, 0.45, 1.3, 1.7, 0.86], [7.0, 7.4, 0.8, 1.2, 1.7, 0.82]];
-+const ENAM = [0.96, 0.86, 0.70], GUM = [0.330, 0.115, 0.102], US = [0, 0.07, 0.22, 0.5, 0.78, 0.93, 1], VS = [0, 0.06, 0.16, 0.34, 0.62, 1.04];
++const ENAM = [0.92, 0.815, 0.655], GUM = [0.330, 0.115, 0.102], US = [0, 0.07, 0.22, 0.5, 0.78, 0.93, 1], VS = [0, 0.06, 0.16, 0.34, 0.62, 1.04];
 +function row(TH, A, y0, sg, how, dim) { let s = 0; const necks = []; for (const side of [1, -1]) { s = 0; TH.forEach(([w0, h0, lift, r, pw, tone], q) => { const w = w0 * size, h = h0 * size, c = s + w / 2; s += w; necks.push([side * c, w, h, lift]); const g = VS.map((v, i) => US.map((u) => { const e = 2 * u - 1, nar = 1.008 - 0.060 * sst(0.5, 1.04, v), a = A(side * (c + e * w / 2 * nar)), edge = r * Math.abs(e) ** pw * (1 - sst(0, 0.34, v)), y = y0 + sg * (lift * size + edge + v * h), swell = 0.85 * (1 - Math.abs(e) ** 2.4) * (0.55 + 0.45 * sst(0, 0.3, v)) - 0.35 * (1 - sst(0, 0.12, v)) - 0.5 * sst(0.55, 1, v), p = [a.x + a.n[0] * swell, y, a.z + a.n[2] * swell], tx = [a.n[2], 0, -a.n[0]], nn = unit([a.n[0] + tx[0] * 0.5 * side * e, sg * (-0.45 * (1 - sst(0, 0.2, v)) + 0.28 * sst(0.5, 1, v)), a.n[2] + tx[2] * 0.5 * side * e]);
-+      const paint = mul(mix(ENAM, [ENAM[0] * 0.93, ENAM[1] * 0.80, ENAM[2] * 0.66], sst(0.45, 1, v)), tone * dim * (1 - 0.46 * sst(10.5, 27, Math.abs(a.x - XM) * 26 / HW)) * (1 - 0.22 * Math.abs(e) ** 9) * (1 - 0.10 * (1 - sst(0, 0.1, v)))); return add(p, nn, paint, how(p)); }));
++      const paint = mul(mix(ENAM, [ENAM[0] * 0.93, ENAM[1] * 0.80, ENAM[2] * 0.66], sst(0.45, 1, v)), tone * dim * (1 - 0.60 * sst(7, 23, Math.abs(a.x - XM) * 26 / HW)) * (1 - 0.30 * Math.abs(e) ** 5) * (1 - 0.40 * sst(0.10, 0.62, v)) * (1 - 0.10 * (1 - sst(0, 0.1, v)))); return add(p, nn, paint, how(p)); }));
 +      const back = US.map((u) => { const e = 2 * u - 1, a = A(side * (c + e * w / 2 * 0.985)), d = q < 2 ? 2.2 : 3.4, y = y0 + sg * (lift * size + r * Math.abs(e) ** pw + 0.5), p = [a.x - a.n[0] * d, y, a.z - a.n[2] * d]; return add(p, unit([a.n[0] * 0.2, -sg * 0.9, a.n[2] * 0.4]), mul(ENAM, tone * dim * 0.55), how(p)); }), deep = US.map((u) => { const e = 2 * u - 1, a = A(side * (c + e * w / 2 * 0.985)), d = q < 2 ? 4.2 : 5.6, p = [a.x - a.n[0] * d, y0 + sg * (lift * size + h * 0.6), a.z - a.n[2] * d]; return add(p, unit([-a.n[0], -sg * 0.3, -a.n[2] + 0.4]), mul(ENAM, tone * dim * 0.30), how(p)); });
 +      const flip = (side < 0) !== (sg < 0); for (let i = 0; i + 1 < VS.length; i++) for (let j = 0; j + 1 < US.length; j++) quad(g[i][j], g[i][j + 1], g[i + 1][j], g[i + 1][j + 1], flip); for (let j = 0; j + 1 < US.length; j++) { quad(back[j], back[j + 1], g[0][j], g[0][j + 1], flip); quad(deep[j], deep[j + 1], back[j], back[j + 1], flip); } }); }
 +  /* its gum: over the necks a hair before the teeth, between two of them coming down to a point, then on up under the lip */
 +  necks.sort((a, c) => a[0] - c[0]); const s0 = necks[0][0] - necks[0][1] / 2, s1 = necks[9][0] + necks[9][1] / 2, NG = 61, G = [[0, 0.30, 0.95], [1.1, 0.95, 1.0], [3.6, 1.25, 0.86], [8.0, 0.9, 0.60], [12.5, -0.4, 0.38]], g = G.map(([up, out, k]) => Array.from({ length: NG }, (_, i) => { const q = s0 + (s1 - s0) * i / (NG - 1), t = necks.reduce((a, c) => Math.abs(c[0] - q) < Math.abs(a[0] - q) ? c : a), e = Math.min(1, Math.abs(q - t[0]) / (t[1] / 2)), a = A(q), nk = t[3] * size + t[2] * 0.93 - 1.9 * e ** 2.6 * (up < 4 ? 1 - up / 4 : 0), y = y0 + sg * (nk + up), o = out + 0.35 * (1 - e * e) * (up < 4 ? 1 : 0) - (up === 0 ? 0.25 * e ** 2 : 0), p = [a.x + a.n[0] * o, y, a.z + a.n[2] * o]; return add(p, unit([a.n[0], sg * (up < 1 ? -0.35 : 0.1), a.n[2]]), mul(GUM, k * dim * (1 - 0.35 * sst(0.5, 1, Math.abs(q) / s1))), how(p)); })); for (let r = 0; r + 1 < G.length; r++) for (let i = 0; i + 1 < NG; i++) quad(g[r][i], g[r][i + 1], g[r + 1][i], g[r + 1][i + 1], sg < 0); }
-+if (opt('teeth', 1)) { row(UP, AU, yU, 1, upper, 1); row(DO, AL, yB, -1, (p) => lower(p), 0.94); }
++if (opt('teeth', 1)) { row(UP, AU, yU, 1, upper, 1); row(DO, AL, yB, -1, (p) => lower(p), 0.80); }
 +/* the tongue: its tip behind the lower front teeth, its back a low hill, a furrow down the middle */
-+{ const NU = 13, VT = [-0.10, 0, 0.08, 0.2, 0.36, 0.55, 0.78, 1], z0 = ZU - 2.4 - 5.2, g = VT.map((v) => Array.from({ length: NU }, (_, i) => { const u = (i / (NU - 1)) * 2 - 1, hw = (v < 0 ? 8.5 : 9 + 10.5 * sst(0, 0.45, v)) * size, y = yB + (v < 0 ? -7 : -3.4 + 5.6 * sst(-0.02, 0.42, v) - 5 * sst(0.55, 1.1, v)) - 4.6 * Math.abs(u) ** 2.6 - 0.8 * Math.exp(-((u / 0.13) ** 2)) * sst(0.05, 0.3, v), z = z0 - Math.max(0, v) * 38 - (v < 0 ? 2 : 0) - 5 * u * u * (1 - sst(0, 0.4, v)), p = [XM + u * hw, y, z], c = mul(mix([0.400, 0.150, 0.135], [0.150, 0.045, 0.040], sst(0.1, 0.85, Math.max(0, v))), 1 - 0.25 * Math.abs(u) ** 3); return add(p, unit([0.55 * u, 0.75, 0.75 * (1 - sst(0.1, 0.5, v)) + 0.15]), c, lower(p, 0.96)); })); for (let r = 0; r + 1 < VT.length; r++) for (let i = 0; i + 1 < NU; i++) quad(g[r][i], g[r][i + 1], g[r + 1][i], g[r + 1][i + 1], false); }
++{ const NU = 13, VT = [-0.10, 0, 0.08, 0.2, 0.36, 0.55, 0.78, 1], z0 = ZU - 2.4 - 5.2, g = VT.map((v) => Array.from({ length: NU }, (_, i) => { const u = (i / (NU - 1)) * 2 - 1, hw = (v < 0 ? 8.5 : 9 + 10.5 * sst(0, 0.45, v)) * size, y = yB + (v < 0 ? -7 : -3.4 + 5.6 * sst(-0.02, 0.42, v) - 5 * sst(0.55, 1.1, v)) - 4.6 * Math.abs(u) ** 2.6 - 0.8 * Math.exp(-((u / 0.13) ** 2)) * sst(0.05, 0.3, v), z = z0 - Math.max(0, v) * 38 - (v < 0 ? 2 : 0) - 5 * u * u * (1 - sst(0, 0.4, v)), p = [XM + u * hw, y, z], c = mul(mix([0.310, 0.110, 0.098], [0.090, 0.026, 0.023], sst(0.05, 0.7, Math.max(0, v))), 1 - 0.35 * Math.abs(u) ** 3); return add(p, unit([0.55 * u, 0.75, 0.75 * (1 - sst(0.1, 0.5, v)) + 0.15]), c, lower(p, 0.96)); })); for (let r = 0; r + 1 < VT.length; r++) for (let i = 0; i + 1 < NU; i++) quad(g[r][i], g[r][i + 1], g[r + 1][i], g[r + 1][i + 1], false); }
 +/* NOTHING OF IT COMES OUT THROUGH THE SKIN: the bag and the gums stand at least `clear` millimetres behind whatever skin is before them at rest (the fold under a lower lip lies six millimetres back from the lip) */
 +const CLEAR = opt('clear', 2.6), skinAt = (() => { const g = new Map(), key = (x, y) => Math.floor(x / 2) + ',' + Math.floor(y / 2); for (let i = 0; i < n; i++) if (Math.abs(P[i * 3] - XM) < HW + 16 && Math.abs(P[i * 3 + 1] - YL) < 40 && P[i * 3 + 2] > ZL - 34) { const k = key(P[i * 3], P[i * 3 + 1]); (g.get(k) || g.set(k, []).get(k)).push(i); } return (x, y) => { let lo = 1e9, any = -1e9; for (let a = -1; a < 2; a++) for (let c = -1; c < 2; c++) { let top = -1e9; for (const i of g.get((Math.floor(x / 2) + a) + ',' + (Math.floor(y / 2) + c)) || []) top = Math.max(top, P[i * 3 + 2]); if (top > -1e8) { lo = Math.min(lo, top); any = 1; } } return any > 0 ? lo : 1e9; }; })();
 +let moved = 0; for (let i = 0; i < V.length; i++) { const ring = i < NBAG ? Math.floor(i % (RING.length * NCOL) / NCOL) : 9; if (C[i][1] > 0.2 || (i >= NBAG && i < NBAG + rim[0].length + rim[1].length)) continue; const z = skinAt(V[i][0], V[i][1]) - (ring === 0 ? 0.8 : ring === 1 ? 1.7 : CLEAR); if (V[i][2] > z) { moved = Math.max(moved, V[i][2] - z); V[i][2] = z; } }

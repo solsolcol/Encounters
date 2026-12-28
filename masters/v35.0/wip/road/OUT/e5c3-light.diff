@@ -12,7 +12,7 @@ index 218fe75c..94ad999a 100644
  | `filmLife.<film>.shots`, a stage's `filmHim(on, t)`, `ctx.rollShots(name, film, end)` | v35.0 (Chad's R291 and R295, 28 Dec 2026: "a total upgrade that follows the until dawn style"; the hundred-and-eleventh seam's own): AN OLDER FILM SHOT AGAIN. A whole film as a cut list, `[{ t, <kind>, ...how }, ...]`, each shot until the next one's `t`; kinds `eyes` (his own: the film's own picture), `face`, `over`, `two`, `thing`, `wide`, `with`; the film's own lens, clock, words, sounds and state run on under them untouched. What the director writes is his exactly, and he is told what is wrong with it; what he does not write is worked out by the finale's rules (nothing solid and nobody in the way, nobody cut by an edge or growing out of a head, both eyes, the eyes a third of the way down, the line between two not crossed). `key`: the light on them (the lamp he carries, stood where it is to come from, and put back: no program the more); `torch` a share of that lamp; `out`, `stand`: somebody left out of one picture, or stood aside for it. Every word: the head of `src/films/shots.mjs`; how it is used, seen and checked: docs/V35.0-SHOTS.md. `filmHim(true, t)` is called before a picture that is not his own eyes is worked out, `(false, t)` when it is drawn. `rollShots`: for a stage's `preroll` (107), every shot of a film staged and drawn once under the curtain. Tools: tools/films/plan.mjs (numbers, no card), board.sh (pictures). fixturetest shotsAbsent, shotsKinds, shotsKept, shotsWords, shotsRolled | — (the film is drawn as it was, the same to the last bit) |
  | a briefing's `demo: 'bowl'` / `demo: 'circle'` | v29.0: two more pictures (v18.2's rule), named by a chapter for kinds keeping their own: `bowl` for the steady kind (a brass bowl of water from above, the candle's light drifting out of the ring at its middle, the ring going red, a fingertip drawing it back; e5c1's KEEP THE WATER STILL), `circle` for the hands-on kind's circling step (a man sitting cross-legged from above, a fingertip circling him once, a white thread laid behind it, a spark where its ends meet; its CLOSE THE CIRCLE); shell.html #evDemo.bowl, #evDemo.circle; the fixture's `stage.eventDemos`; fixturetest bowlDemo, circleDemo | — (`steady`, `twist`) |
 diff --git a/masters/v31.0/parts/a_head.js b/masters/v31.0/parts/a_head.js
-index e854c145..4a6d1f7d 100644
+index ea5d5187..647fc5e8 100644
 --- a/masters/v31.0/parts/a_head.js
 +++ b/masters/v31.0/parts/a_head.js
 @@ -182,7 +182,7 @@
@@ -26,17 +26,18 @@ index e854c145..4a6d1f7d 100644
         white-blue mist. Its own two sounds: chapter 4's, copied under this chapter's names (u53vison, u53visoff: v7.1), as
 diff --git a/masters/v31.0/parts/c_castlight.js b/masters/v31.0/parts/c_castlight.js
 new file mode 100644
-index 00000000..b7a65797
+index 00000000..61bd4804
 --- /dev/null
 +++ b/masters/v31.0/parts/c_castlight.js
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,84 @@
 +    /* ================================================================ THE HOTEL'S OWN LIGHT, ON ITS PEOPLE (masters/v31.0/parts/c_castlight.js; v35.0, 28 Dec 2026, Chad's R291: "All the improvements in graphics and more"; R238 to R242; docs/V35.0-E5C3.md)
 +       Every lamp of this hotel is traced on every wall by now (b_worldl_light.js), and its people stood under three even lights still: thirteen strangers who saw the films: "pasted on", "no shadows on the lift's walls", "his face as bright as before under dead lamps", "sharp orange-lit head on a blue dawn street". Now whoever stands somewhere
 +       takes the light of that spot, out of the very volumes the walls read, as the lamps burn in that picture: a tube that dies takes its light off him in the same moment as off the wall behind him; and the lamp that gives his face most is taken out of it and comes from where it hangs, so a face has a lit side and a shaded one, as bright as a wall
 +       that looks the same way (the finale's light, src/light: ctx.lib.light and its `cube`). The street the same, from the same sums its road is lit by. A soft shade under every shoe, and on a wall somebody stands against. No lamp is added to any scene (v9.4), nothing of a take, a film or a save knows of it; a place whose volume never lands has the
 +       chapter's own even light on its people, as it was. `TONE53`: how much of a lamp's own colour a skin and a shirt take: a wall under a green tube is a green wall, a face under it is still a face */
-+    const LIGHT53 = (() => {
++    const PLIT53 = (() => {
 +    if (!(ctx.lib && ctx.lib.light)) return null;
++    const ONLIT53 = ['intro', 'opening'];
 +    const TONE53 = 0.5, _cbA = new Float64Array(18), S53 = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }, SIX53 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 +    const at53 = (x, z) => (x > 100 ? '2' : z > 30 ? 'L' : z < -30 ? '5' : '3');
 +    /* one volume at a point: `out` its six sides (red, green, blue each). `gi` one lamp of it alone, else all of them as they burn */
@@ -57,7 +58,8 @@ index 00000000..b7a65797
 +    const hall53 = (x, y, z, n) => { const d = Math.max(0.02, z - 62.5), [g, v] = pane53(d, cl53(0.05, 2.6, 2.5 - y)); return (1 - S53(3.6, 6.6, Math.abs(x))) * (n ? Math.max(0, n[1]) * g * 0.62 + Math.max(0, -n[2]) * v * 0.80 : v * 0.80); };
 +    const mart53 = (x, y, z, n) => { const d = Math.max(0.02, 74.5 - z), [g, v] = pane53(d, cl53(0.05, 2.9, 2.75 - y)); return (1 - S53(3.4, 5.5 + d * 0.9, Math.abs(x + 1.75))) * (n ? Math.max(0, n[1]) * g * 0.62 + Math.max(0, n[2]) * v * 0.55 : v * 0.55); };
 +    const flood53 = (x, y, z, n) => { const lx = 1.2 - x, ly = 2.87 - y, lz = 64.75 - z, d2 = lx * lx + ly * ly + lz * lz, l = 1 / Math.sqrt(d2 + 1e-4), c = (ly * 0.685 - lz * 0.7285) * l; return c < 0.74 ? 0 : S53(0.80, 0.965, c) * (n ? Math.max(0, (n[0] * lx + n[1] * ly + n[2] * lz) * l) : 1) / (d2 + 0.3); };
-+    const bulb53 = (B, x, y, z) => { const d2 = (B.x - x) ** 2 + (B.y - y) ** 2 + (B.z - z) ** 2; return d2 > 9 ? 0 : RLU.uStN.value.w * RLU.uStS.value.z * B.w * (1 - S53(4, 9, d2)) / (d2 + 0.004); };
++    /* (the little house's bulbs are strung all round its eaves and along its rail, on both sides of whoever stands before it: the sums have them as a few points inside it, which is right for the paving and too little for a face) */
++    const bulb53 = (B, x, y, z) => { const d2 = (B.x - x) ** 2 + (B.y - y) ** 2 + (B.z - z) ** 2; return d2 > 9 ? 0 : 2.2 * RLU.uStN.value.w * RLU.uStS.value.z * B.w * (1 - S53(4, 9, d2)) / (d2 + 0.004); };
 +    /* (seen from inside the lit hall the street is darker, and so is whoever stands in it) */
 +    const seen53 = (z) => { const S = RLU.uStS.value; return S.y < 0.999 && z > S.x && z < 100 ? 1 + (S.y - 1) * S53(0.3, 3.4, z - S.x) : 1; };
 +    function streetAt53(x, y, z, out) { const N = RLU.uStN.value, O = RLU.uStO.value; if (!(N.x + N.w > 0)) return 1; const sk = seen53(z), add = (s, c, w) => { if (!(w > 0)) return; const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; for (let i = 0; i < 3; i++) out[s * 3 + i] += (l + (c[i] - l) * TONE53) * w * sk; };
@@ -65,8 +67,13 @@ index 00000000..b7a65797
 +      for (const B of RLU.uLL.value) if (B.w > 0) { const w = bulb53(B, x, y, z); if (w > 0) { const lx = B.x - x, ly = B.y - y, lz = B.z - z, il = 1 / Math.sqrt(lx * lx + ly * ly + lz * lz + 1e-5); for (let s = 0; s < 6; s++) { const n = SIX53[s]; add(s, WARM53, w * Math.max(0, (n[0] * lx + n[1] * ly + n[2] * lz) * il) / Math.max(1e-6, sk)); } } }
 +      return N.y * sk; }
 +    /* THE SIX SIDES OF LIGHT AT A SPOT, and what is left there of the chapter's own even light (src/light: `cube`) */
++    /* (the hall's own door: whoever goes in or out of it goes from one light into the other over a step, never in one picture) */
++    const door53 = (x, z) => (z > LB.z1 - 0.15 && z < 100 && x < 100 ? S53(LB.z1 - 0.15, LB.z1 + 0.45, z) : 0), _cbB = new Float64Array(18);
 +    function cube53(x, y, z, out) {
-+      if (!RLP.on) return 1; const at = at53(x, z); if (at === 'L' && z > LB.z1 + 0.06) return streetAt53(x, y, z, out);
++      if (!RLP.on) return 1; const w = door53(x, z); if (w >= 1) return streetAt53(x, y, z, out); const a = inside53(x, y, w > 0 ? Math.min(z, LB.z1 - 0.13) : z, out); if (!(w > 0)) return a;
++      _cbB.fill(0); const b = streetAt53(x, y, Math.max(z, LB.z1 + 0.07), _cbB); for (let i = 0; i < 18; i++) out[i] += (_cbB[i] - out[i]) * w; return a + (b - a) * w; }
++    function inside53(x, y, z, out) {
++      const at = at53(x, z);
 +      let sw = 0, keep = 0; const K = rlKeep(); for (const p of RLIN[at] || []) { const V = p && RLVOL[p]; if (!V) continue; const q = RLAT[p], w = inAt53(V, q.d, x, z); if (w < 0.002) continue; volAt53(V, q.d, x, y, z, _cbA, -1); sw += w; keep += w * Math.min(1, q.keep * K);
 +        const a = q.w[3] * TONE53, m = 1 - a; for (let s = 0; s < 6; s++) { const r = _cbA[s * 3], g = _cbA[s * 3 + 1], b = _cbA[s * 3 + 2], l = 0.2126 * r + 0.7152 * g + 0.0722 * b; out[s * 3] += (l * q.w[0] * m + r * a) * q.k * w; out[s * 3 + 1] += (l * q.w[1] * m + g * a) * q.k * w; out[s * 3 + 2] += (l * q.w[2] * m + b * a) * q.k * w; } }
 +      if (!(sw > 0)) return 1; const on = Math.min(1, sw); for (let i = 0; i < 18; i++) out[i] *= on / sw; for (const B of RLU.uLH.value) if (B.w > 0 && (B.x - x) ** 2 + (B.z - z) ** 2 < 12) near53(out, [B.x, B.y, B.z], x, y, z, WARM53, B.w * on, 0.12, TONE53);
@@ -86,7 +93,7 @@ index 00000000..b7a65797
 +      const bs = [-40, LB.z1 + 0.06, 40, 99], st = (n, o) => L.push(Object.assign({ name: 'street ' + n, box: bs }, o)); const N = () => RLU.uStN.value, O = () => RLU.uStO.value, out = () => (at53(_camW.x, _camW.z) === 'L' ? 1 : 0);
 +      for (let i = -3; i <= 3; i++) { const X = 6 + 12 * i; st('lamp' + i, { at: [X, 8.3, 70.3], c: 0xffbf6e, k: () => N().x * out(), e: (x, y, z) => { const d0 = ((x + 60) % 12 + 12) % 12 - 6, a = Math.round((x - d0 - X) / 12); return a === 0 ? sod53(x, y, z, 0) * N().x * seen53(z) : a === (d0 > 0 ? -1 : 1) ? sod53(x, y, z, 1) * N().x * seen53(z) : 0; } }); }
 +      st('hall', { at: [LOB.x, 1.4, 62.5], wide: 4.6, win: true, c: 0xffe6c0, k: () => N().z * out(), e: (x, y, z) => hall53(x, y, z) * N().z * seen53(z) }); st('mart', { at: [-1.75, 1.5, 74.5], wide: 4.4, win: true, c: 0xeaf4ff, k: () => O().x * out(), e: (x, y, z) => mart53(x, y, z) * O().x * seen53(z) }); st('flood', { at: [1.2, 2.87, 64.75], c: 0xffdca0, k: () => O().y * out(), e: (x, y, z) => flood53(x, y, z) * O().y * seen53(z) });
-+      st('shrine', { at: [LOB.x + 3.4, 1.76, LOB.z + 4.2], size: 0.3, c: 0xffcf8a, k: () => N().w * out(), e: (x, y, z) => RLU.uLL.value.reduce((s, B) => s + (B.w > 0 ? bulb53(B, x, y, z) : 0), 0) });
++      st('shrine', { at: [LOB.x + 3.02, 1.45, LOB.z + 4.2], size: 0.3, c: 0xffcf8a, k: () => N().w * out(), e: (x, y, z) => RLU.uLL.value.reduce((s, B) => s + (B.w > 0 ? bulb53(B, x, y, z) : 0), 0) });
 +      return L; })();
 +    /* ---- the walls somebody may stand against: the corridors', the cars', the rooms' and the hall's; none where a door stands open */
 +    function wall53(x, z, out) {
@@ -100,11 +107,15 @@ index 00000000..b7a65797
 +    /* (`lamps` is asked first of all, before anybody is lit: the place is put in order for the lens of this very picture (its volumes summed as its lamps burn now), or whoever stands where a cut goes would have the last place's light for one picture) */
 +    const out53 = ctx.lib.light(THREE, { who: { desmond: { P: () => cast.desmond }, pim: { P: () => cast.pim, hair: 0.28 }, lily: { P: () => cast.lily },
 +        zavier: { P: () => cast.zavier || null, rim: 0.8, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74], red: [2.12, 0.72] } },
-+      lamps: () => { worldTick(camera); return LAMPS53; }, own: (x) => owned.push(x), cube: cube53, wall: wall53, ground: (x, z) => flatGround(x, z), place: (x, z) => (z > LB.z1 + 0.06 && z < 100 ? 'street' : ''), places: { '': { lit: 1, follow: 0.6, low: 0.5, high: 2.6, key: 0, round: 1, fill: 0.85, grey: 0.3, near: 0.05, side: 0, colour: 0.6, soft: 1, edge: 1.6, wrap: 0.5, cheek: 0.32, jaw: 0.9, black: 2.4, cloth: 0.5, satin: 0.5, red: 2.15, split: 0.8, behind: 0.3, faint: 0.5 },
-+        street: { lit: 1, follow: 0.65, low: 0.5, high: 2.4, key: 1, round: 1, fill: 0.9, grey: 0.3, near: 0.05, side: 0, colour: 0.7, soft: 1, edge: 1.8, wrap: 0.4, cheek: 0.42, jaw: 0.8, black: 2.6, cloth: 0.5, satin: 0.4, red: 2.1, split: 0.8, behind: 0.6, faint: 0.45 } }, numbers: { back: [0.2, 0.1, 0.2, 0.3], nose: 0.6 }, blobs: false });
++      /* (28 Dec 2026: the opening goes live first; a film whose name is not in here, and play, are as they were, bit for bit, until each of them is) */
++      today: (f) => !ONLIT53.includes(f),
++      lamps: () => { worldTick(camera); return LAMPS53; }, own: (x) => owned.push(x), cube: cube53, wall: wall53, ground: (x, z) => flatGround(x, z), place: (x, z) => { const v = door53(x, z); return v <= 0 ? 'hotel' : v >= 1 ? 'street' : ['street', 'hotel', v]; }, places: { hotel: { lit: 1.45, follow: 0.6, low: 0.5, high: 2.6, key: 1, round: 1, fill: 0.75, grey: 0.3, near: 0.05, side: 0, colour: 0.85, soft: 1, edge: 1.6, wrap: 0.5, cheek: 0.32, jaw: 0.9, black: 4.5, cloth: 0.5, satin: 0.5, red: 2.15, split: 0.8, behind: 0.3, faint: 0.5, own: 0.6 },
++        street: { lit: 1.5, follow: 0.65, low: 0.5, high: 2.4, key: 1, round: 1, fill: 0.75, grey: 0.3, near: 0.05, side: 0, colour: 1, soft: 1, edge: 1.8, wrap: 0.4, cheek: 0.42, jaw: 0.8, black: 5.5, cloth: 0.5, satin: 0.4, red: 2.1, split: 0.8, behind: 0.6, faint: 0.45, own: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.3], nose: 0.6 }, blobs: false,
++      /* (a picture whose light is its story: his face before the little house, gold and low, in its light alone; in at the hall's door, out of a dark street into the light; and the PICTURE OF A WELCOME: he stands in the open door, the corridor behind him, and it is the lamp of his room that has him) */
++      shots: (() => { const W = [[5.91, 9.76, { lit: 1.3, own: 0.8, fill: 0.66 }], [16.35, 18.21, { lit: 1.8, own: 0.9 }], [OP53.room - 0.55, OP53.window - 0.3, { lit: 1.6, own: 1, colour: 1 }]]; return { intro: W, opening: W }; })() });
 +    return out53; })();
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 18a1e247..31b8ecb0 100644
+index e68dcf2c..cee5996d 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -325,7 +325,7 @@
@@ -116,7 +127,7 @@ index 18a1e247..31b8ecb0 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 4 chapters 4 and 5 and episode 5 chapters 1 and 2 tuned it):
         offered from the fifth floor (the plan's 6); the force a wall of dark smoke edged in the Pee's violet, his breath a pale
         white-blue mist. Its own two sounds: chapter 4's, copied under this chapter's names (u53vison, u53visoff: v7.1), as
-@@ -7661,6 +7661,79 @@
+@@ -7669,6 +7669,90 @@
      /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
         (episode 4 chapter 4's R51; v14.15) */
      function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
@@ -125,8 +136,9 @@ index 18a1e247..31b8ecb0 100644
 +       takes the light of that spot, out of the very volumes the walls read, as the lamps burn in that picture: a tube that dies takes its light off him in the same moment as off the wall behind him; and the lamp that gives his face most is taken out of it and comes from where it hangs, so a face has a lit side and a shaded one, as bright as a wall
 +       that looks the same way (the finale's light, src/light: ctx.lib.light and its `cube`). The street the same, from the same sums its road is lit by. A soft shade under every shoe, and on a wall somebody stands against. No lamp is added to any scene (v9.4), nothing of a take, a film or a save knows of it; a place whose volume never lands has the
 +       chapter's own even light on its people, as it was. `TONE53`: how much of a lamp's own colour a skin and a shirt take: a wall under a green tube is a green wall, a face under it is still a face */
-+    const LIGHT53 = (() => {
++    const PLIT53 = (() => {
 +    if (!(ctx.lib && ctx.lib.light)) return null;
++    const ONLIT53 = ['intro', 'opening'];
 +    const TONE53 = 0.5, _cbA = new Float64Array(18), S53 = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }, SIX53 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 +    const at53 = (x, z) => (x > 100 ? '2' : z > 30 ? 'L' : z < -30 ? '5' : '3');
 +    /* one volume at a point: `out` its six sides (red, green, blue each). `gi` one lamp of it alone, else all of them as they burn */
@@ -147,7 +159,8 @@ index 18a1e247..31b8ecb0 100644
 +    const hall53 = (x, y, z, n) => { const d = Math.max(0.02, z - 62.5), [g, v] = pane53(d, cl53(0.05, 2.6, 2.5 - y)); return (1 - S53(3.6, 6.6, Math.abs(x))) * (n ? Math.max(0, n[1]) * g * 0.62 + Math.max(0, -n[2]) * v * 0.80 : v * 0.80); };
 +    const mart53 = (x, y, z, n) => { const d = Math.max(0.02, 74.5 - z), [g, v] = pane53(d, cl53(0.05, 2.9, 2.75 - y)); return (1 - S53(3.4, 5.5 + d * 0.9, Math.abs(x + 1.75))) * (n ? Math.max(0, n[1]) * g * 0.62 + Math.max(0, n[2]) * v * 0.55 : v * 0.55); };
 +    const flood53 = (x, y, z, n) => { const lx = 1.2 - x, ly = 2.87 - y, lz = 64.75 - z, d2 = lx * lx + ly * ly + lz * lz, l = 1 / Math.sqrt(d2 + 1e-4), c = (ly * 0.685 - lz * 0.7285) * l; return c < 0.74 ? 0 : S53(0.80, 0.965, c) * (n ? Math.max(0, (n[0] * lx + n[1] * ly + n[2] * lz) * l) : 1) / (d2 + 0.3); };
-+    const bulb53 = (B, x, y, z) => { const d2 = (B.x - x) ** 2 + (B.y - y) ** 2 + (B.z - z) ** 2; return d2 > 9 ? 0 : RLU.uStN.value.w * RLU.uStS.value.z * B.w * (1 - S53(4, 9, d2)) / (d2 + 0.004); };
++    /* (the little house's bulbs are strung all round its eaves and along its rail, on both sides of whoever stands before it: the sums have them as a few points inside it, which is right for the paving and too little for a face) */
++    const bulb53 = (B, x, y, z) => { const d2 = (B.x - x) ** 2 + (B.y - y) ** 2 + (B.z - z) ** 2; return d2 > 9 ? 0 : 2.2 * RLU.uStN.value.w * RLU.uStS.value.z * B.w * (1 - S53(4, 9, d2)) / (d2 + 0.004); };
 +    /* (seen from inside the lit hall the street is darker, and so is whoever stands in it) */
 +    const seen53 = (z) => { const S = RLU.uStS.value; return S.y < 0.999 && z > S.x && z < 100 ? 1 + (S.y - 1) * S53(0.3, 3.4, z - S.x) : 1; };
 +    function streetAt53(x, y, z, out) { const N = RLU.uStN.value, O = RLU.uStO.value; if (!(N.x + N.w > 0)) return 1; const sk = seen53(z), add = (s, c, w) => { if (!(w > 0)) return; const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; for (let i = 0; i < 3; i++) out[s * 3 + i] += (l + (c[i] - l) * TONE53) * w * sk; };
@@ -155,8 +168,13 @@ index 18a1e247..31b8ecb0 100644
 +      for (const B of RLU.uLL.value) if (B.w > 0) { const w = bulb53(B, x, y, z); if (w > 0) { const lx = B.x - x, ly = B.y - y, lz = B.z - z, il = 1 / Math.sqrt(lx * lx + ly * ly + lz * lz + 1e-5); for (let s = 0; s < 6; s++) { const n = SIX53[s]; add(s, WARM53, w * Math.max(0, (n[0] * lx + n[1] * ly + n[2] * lz) * il) / Math.max(1e-6, sk)); } } }
 +      return N.y * sk; }
 +    /* THE SIX SIDES OF LIGHT AT A SPOT, and what is left there of the chapter's own even light (src/light: `cube`) */
++    /* (the hall's own door: whoever goes in or out of it goes from one light into the other over a step, never in one picture) */
++    const door53 = (x, z) => (z > LB.z1 - 0.15 && z < 100 && x < 100 ? S53(LB.z1 - 0.15, LB.z1 + 0.45, z) : 0), _cbB = new Float64Array(18);
 +    function cube53(x, y, z, out) {
-+      if (!RLP.on) return 1; const at = at53(x, z); if (at === 'L' && z > LB.z1 + 0.06) return streetAt53(x, y, z, out);
++      if (!RLP.on) return 1; const w = door53(x, z); if (w >= 1) return streetAt53(x, y, z, out); const a = inside53(x, y, w > 0 ? Math.min(z, LB.z1 - 0.13) : z, out); if (!(w > 0)) return a;
++      _cbB.fill(0); const b = streetAt53(x, y, Math.max(z, LB.z1 + 0.07), _cbB); for (let i = 0; i < 18; i++) out[i] += (_cbB[i] - out[i]) * w; return a + (b - a) * w; }
++    function inside53(x, y, z, out) {
++      const at = at53(x, z);
 +      let sw = 0, keep = 0; const K = rlKeep(); for (const p of RLIN[at] || []) { const V = p && RLVOL[p]; if (!V) continue; const q = RLAT[p], w = inAt53(V, q.d, x, z); if (w < 0.002) continue; volAt53(V, q.d, x, y, z, _cbA, -1); sw += w; keep += w * Math.min(1, q.keep * K);
 +        const a = q.w[3] * TONE53, m = 1 - a; for (let s = 0; s < 6; s++) { const r = _cbA[s * 3], g = _cbA[s * 3 + 1], b = _cbA[s * 3 + 2], l = 0.2126 * r + 0.7152 * g + 0.0722 * b; out[s * 3] += (l * q.w[0] * m + r * a) * q.k * w; out[s * 3 + 1] += (l * q.w[1] * m + g * a) * q.k * w; out[s * 3 + 2] += (l * q.w[2] * m + b * a) * q.k * w; } }
 +      if (!(sw > 0)) return 1; const on = Math.min(1, sw); for (let i = 0; i < 18; i++) out[i] *= on / sw; for (const B of RLU.uLH.value) if (B.w > 0 && (B.x - x) ** 2 + (B.z - z) ** 2 < 12) near53(out, [B.x, B.y, B.z], x, y, z, WARM53, B.w * on, 0.12, TONE53);
@@ -176,7 +194,7 @@ index 18a1e247..31b8ecb0 100644
 +      const bs = [-40, LB.z1 + 0.06, 40, 99], st = (n, o) => L.push(Object.assign({ name: 'street ' + n, box: bs }, o)); const N = () => RLU.uStN.value, O = () => RLU.uStO.value, out = () => (at53(_camW.x, _camW.z) === 'L' ? 1 : 0);
 +      for (let i = -3; i <= 3; i++) { const X = 6 + 12 * i; st('lamp' + i, { at: [X, 8.3, 70.3], c: 0xffbf6e, k: () => N().x * out(), e: (x, y, z) => { const d0 = ((x + 60) % 12 + 12) % 12 - 6, a = Math.round((x - d0 - X) / 12); return a === 0 ? sod53(x, y, z, 0) * N().x * seen53(z) : a === (d0 > 0 ? -1 : 1) ? sod53(x, y, z, 1) * N().x * seen53(z) : 0; } }); }
 +      st('hall', { at: [LOB.x, 1.4, 62.5], wide: 4.6, win: true, c: 0xffe6c0, k: () => N().z * out(), e: (x, y, z) => hall53(x, y, z) * N().z * seen53(z) }); st('mart', { at: [-1.75, 1.5, 74.5], wide: 4.4, win: true, c: 0xeaf4ff, k: () => O().x * out(), e: (x, y, z) => mart53(x, y, z) * O().x * seen53(z) }); st('flood', { at: [1.2, 2.87, 64.75], c: 0xffdca0, k: () => O().y * out(), e: (x, y, z) => flood53(x, y, z) * O().y * seen53(z) });
-+      st('shrine', { at: [LOB.x + 3.4, 1.76, LOB.z + 4.2], size: 0.3, c: 0xffcf8a, k: () => N().w * out(), e: (x, y, z) => RLU.uLL.value.reduce((s, B) => s + (B.w > 0 ? bulb53(B, x, y, z) : 0), 0) });
++      st('shrine', { at: [LOB.x + 3.02, 1.45, LOB.z + 4.2], size: 0.3, c: 0xffcf8a, k: () => N().w * out(), e: (x, y, z) => RLU.uLL.value.reduce((s, B) => s + (B.w > 0 ? bulb53(B, x, y, z) : 0), 0) });
 +      return L; })();
 +    /* ---- the walls somebody may stand against: the corridors', the cars', the rooms' and the hall's; none where a door stands open */
 +    function wall53(x, z, out) {
@@ -190,14 +208,18 @@ index 18a1e247..31b8ecb0 100644
 +    /* (`lamps` is asked first of all, before anybody is lit: the place is put in order for the lens of this very picture (its volumes summed as its lamps burn now), or whoever stands where a cut goes would have the last place's light for one picture) */
 +    const out53 = ctx.lib.light(THREE, { who: { desmond: { P: () => cast.desmond }, pim: { P: () => cast.pim, hair: 0.28 }, lily: { P: () => cast.lily },
 +        zavier: { P: () => cast.zavier || null, rim: 0.8, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74], red: [2.12, 0.72] } },
-+      lamps: () => { worldTick(camera); return LAMPS53; }, own: (x) => owned.push(x), cube: cube53, wall: wall53, ground: (x, z) => flatGround(x, z), place: (x, z) => (z > LB.z1 + 0.06 && z < 100 ? 'street' : ''), places: { '': { lit: 1, follow: 0.6, low: 0.5, high: 2.6, key: 0, round: 1, fill: 0.85, grey: 0.3, near: 0.05, side: 0, colour: 0.6, soft: 1, edge: 1.6, wrap: 0.5, cheek: 0.32, jaw: 0.9, black: 2.4, cloth: 0.5, satin: 0.5, red: 2.15, split: 0.8, behind: 0.3, faint: 0.5 },
-+        street: { lit: 1, follow: 0.65, low: 0.5, high: 2.4, key: 1, round: 1, fill: 0.9, grey: 0.3, near: 0.05, side: 0, colour: 0.7, soft: 1, edge: 1.8, wrap: 0.4, cheek: 0.42, jaw: 0.8, black: 2.6, cloth: 0.5, satin: 0.4, red: 2.1, split: 0.8, behind: 0.6, faint: 0.45 } }, numbers: { back: [0.2, 0.1, 0.2, 0.3], nose: 0.6 }, blobs: false });
++      /* (28 Dec 2026: the opening goes live first; a film whose name is not in here, and play, are as they were, bit for bit, until each of them is) */
++      today: (f) => !ONLIT53.includes(f),
++      lamps: () => { worldTick(camera); return LAMPS53; }, own: (x) => owned.push(x), cube: cube53, wall: wall53, ground: (x, z) => flatGround(x, z), place: (x, z) => { const v = door53(x, z); return v <= 0 ? 'hotel' : v >= 1 ? 'street' : ['street', 'hotel', v]; }, places: { hotel: { lit: 1.45, follow: 0.6, low: 0.5, high: 2.6, key: 1, round: 1, fill: 0.75, grey: 0.3, near: 0.05, side: 0, colour: 0.85, soft: 1, edge: 1.6, wrap: 0.5, cheek: 0.32, jaw: 0.9, black: 4.5, cloth: 0.5, satin: 0.5, red: 2.15, split: 0.8, behind: 0.3, faint: 0.5, own: 0.6 },
++        street: { lit: 1.5, follow: 0.65, low: 0.5, high: 2.4, key: 1, round: 1, fill: 0.75, grey: 0.3, near: 0.05, side: 0, colour: 1, soft: 1, edge: 1.8, wrap: 0.4, cheek: 0.42, jaw: 0.8, black: 5.5, cloth: 0.5, satin: 0.4, red: 2.1, split: 0.8, behind: 0.6, faint: 0.45, own: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.3], nose: 0.6 }, blobs: false,
++      /* (a picture whose light is its story: his face before the little house, gold and low, in its light alone; in at the hall's door, out of a dark street into the light; and the PICTURE OF A WELCOME: he stands in the open door, the corridor behind him, and it is the lamp of his room that has him) */
++      shots: (() => { const W = [[5.91, 9.76, { lit: 1.3, own: 0.8, fill: 0.66 }], [16.35, 18.21, { lit: 1.8, own: 0.9 }], [OP53.room - 0.55, OP53.window - 0.3, { lit: 1.6, own: 1, colour: 1 }]]; return { intro: W, opening: W }; })() });
 +    return out53; })();
      /* ================================================================ THE PLAY (masters/v31.0/parts/c_play.js: the plan's 5 and
         6, its 7)
         THE PHASES (the plan's 5: each a save): room -> knock -> fifth -> retreat -> lift.
 diff --git a/src/light/index.mjs b/src/light/index.mjs
-index 72ca5c98..7c800210 100644
+index 72ca5c98..e77fe776 100644
 --- a/src/light/index.mjs
 +++ b/src/light/index.mjs
 @@ -16,6 +16,10 @@
@@ -211,7 +233,15 @@ index 72ca5c98..7c800210 100644
       run     (x, z, dx, dz) => metres: how far the shade somebody throws may run along the ground from there that way (none said: a metre and a third all round them, a room's): a street lamp's is long, and a kerb or grass ends it
      shadeOrder   when that shade is drawn among the see-through things (none said: 2): after the light a chapter has painted on its ground, or it lies under it unseen
      blobs   true: the chapter's own round shade stays under them beside this one (out of doors at night, where a shade thrown behind somebody is not seen under their feet)
-@@ -94,11 +98,11 @@ export function lightLib(THREE, ENG) {
+@@ -55,6 +59,7 @@ export const PLACE = {
+   read: null,       // [low, round] for a face large enough in the picture to be read (a tenth of its height and more; nothing under a twentieth): `low` and `round` are never less there. Somebody far off between two lamps is a dark figure; who is spoken to, or decides, is seen, whatever the hour
+   over: null,       // how much of a difference stays above the place's own light (null: `follow`): two people in one torch's beam, one near, one far, are not equally bright
+   shade: 0.6,       // where shades may run (`run`): how dark one is at the feet, when all the light there comes from one way
++  own: 0,           // where a place has its own traced light (`cube`): how much of the chapter's key light counts all the same, as a lamp of its own: 0 in play (the walls have it all), more in a film whose pictures are each lit for a face
+   glare: 1,         // IN PLAY, how much of a torch's light falls on somebody (`torch` is the same in a film)
+   black: 1          // how much of the soft light on them black hair gives back (it shines of nothing: R288): more where it stands against a black night and a head would be a hole in it
+ };
+@@ -94,11 +99,11 @@ export function lightLib(THREE, ENG) {
    function begin(K) {
      const OWN = [], own = (x) => { OWN.push(x); if (K.own) K.own(x); return x; }, S = { K, X: {}, OWN, quiet: false, last: null, places: {} };
      const L = S.L = liftedOf(THREE, { RLU: { uEv: { value: null } }, EVGLSL: 'vec3 evAt(vec3 d, float r, float s) { return vec3(0.0); }\n', plKind: (p) => p, own, root: ENG.scene, body: (X, o) => bodyWay(X, o),
@@ -225,7 +255,7 @@ index 72ca5c98..7c800210 100644
          const d = l.dir ? spot(l.dir) : null; if (d) { const n = Math.hypot(d[0], d[1], d[2]) || 1; q.dir = [d[0] / n, d[1] / n, d[2] / n]; if (!l.sun) { const a = val(l.cone == null ? 40 : l.cone) / 2; q.cos = [Math.cos(Math.min(180, a + (l.soft == null ? a * 0.6 : l.soft)) * D2R), Math.cos(a * 0.6 * D2R)]; } } if (l.cv !== l.c) { l.cv = l.c; if (Array.isArray(l.c)) _c.setRGB(...l.c); else _c.set(l.c == null ? 0xffffff : l.c); const n = Math.max(1e-6, lum(_c.r, _c.g, _c.b)); l.cn = [_c.r / n, _c.g / n, _c.b / n]; } q.c = typeof l.c === 'function' ? norm(l.c()) : l.cn; out.push(q); }
        return out; }
      const norm = (c) => { if (Array.isArray(c)) _c.setRGB(...c); else _c.set(c); const n = Math.max(1e-6, lum(_c.r, _c.g, _c.b)); return [_c.r / n, _c.g / n, _c.b / n]; };
-@@ -145,7 +149,7 @@ export function lightLib(THREE, ENG) {
+@@ -145,7 +150,7 @@ export function lightLib(THREE, ENG) {
      /* the ground under them and how it climbs; a step within reach is no slope */
      function groundAt(X, x, z) { const G = X.gr || (X.gr = [0, 0, 0, 1e9, 1e9]), f = X.who.ground || K.ground; if (!f) { G[0] = X.group.matrixWorld.elements[13]; G[1] = G[2] = 0; return G; } if (Math.abs(x - G[3]) + Math.abs(z - G[4]) < 0.02) return G; G[3] = x; G[4] = z; const y = f(x, z, X.P); G[0] = y == null ? X.group.matrixWorld.elements[13] : y; if (y == null) { G[1] = G[2] = 0; return G; } const r = 0.42, q = (a, b) => { const d = b - a; return Math.abs(d) > 0.24 ? 0 : d / (2 * r); }; G[1] = q(f(x - r, z, X.P), f(x + r, z, X.P)); G[2] = q(f(x, z - r, X.P), f(x, z + r, X.P)); return G; }
      /* ---- WHAT LIGHTS THEM NOW */
@@ -234,7 +264,7 @@ index 72ca5c98..7c800210 100644
      function placed(X, x, z, id, t, nat) {
        const q = K.place ? K.place(x, z, X.P) : '', a = Array.isArray(q) ? q[0] : q || '', b = Array.isArray(q) && q[2] < 1 ? q[1] : '', m = b ? c01(q[2]) : 1, A0 = rowOf(a); let R = X.row || (X.row = {}); if (b) { const B0 = rowOf(b); for (const k in PLACE) { const u = val(A0[k], x, z), v = val(B0[k], x, z); R[k] = typeof u === 'number' && typeof v === 'number' ? v + (u - v) * m : k === 'hue' && (u || v) ? nat.map((h, i) => (v ? v[i] : h) + ((u ? u[i] : h) - (v ? v[i] : h)) * m) : k === 'read' && (u || v) ? [0, 1].map(i => { const f = i ? 'round' : 'low', q = v ? v[i] : +val(B0[f], x, z), w = u ? u[i] : +val(A0[f], x, z); return q + (w - q) * m; }) : m >= 0.5 ? u : v; } } else for (const k in PLACE) R[k] = val(A0[k], x, z);
        const Q = K.shots && K.shots[id]; if (Q) for (const [t0, t1, o] of Q) if (t >= t0 && t < t1) Object.assign(R, o); return X.pl = R; }
-@@ -156,31 +160,44 @@ export function lightLib(THREE, ENG) {
+@@ -156,31 +161,44 @@ export function lightLib(THREE, ENG) {
        const U = X.U, W = X.who; X.head.updateWorldMatrix(true, false); if (!X.under) X.hips.updateWorldMatrix(true, false); _hd.setFromMatrixPosition(X.head.matrixWorld); _hp.setFromMatrixPosition(X.hips.matrixWorld); { const n = X.bone.neck; if (n) { if (!X.under) n.updateWorldMatrix(true, false); _v.setFromMatrixPosition(n.matrixWorld); } else _v.copy(_hd).y -= 0.12; U.ax.value.copy(_v); U.ay.value.copy(_hd).sub(_v); } if (!due) { if (X.H) HEADS.eyes(X.H, X.look); face(X, U); if (X.floor) L.plFloor(X, U, false, 1); else if (X.plF && X.plF.q) X.plF.q.visible = false; return; } const hx = _hd.x, hy = _hd.y + 0.06, hz = _hd.z, R = placed(X, hx, hz, id, t, natural(B)), RD = R.read, big = RD ? sm(0.045, 0.10, 0.12 * S.p5 / Math.max(0.3, Math.hypot(L._flC.x - hx, L._flC.y - hy, L._flC.z - hz))) : 0, gy = groundAt(X, _hp.x, _hp.z)[0]; L._plh.copy(_hd); if (big > 0) { R.low = Math.max(R.low, R.low + (RD[0] - R.low) * big); R.round = Math.max(R.round, R.round + (RD[1] - R.round) * big); }
        const Y = [Math.max(hy, _hp.y + 0.05), _hp.y, Math.min(_hp.y - 0.05, gy + 0.12)];
        /* the even light there, and how strong it is on a face: the measure of everything else (`EVEN`) */
@@ -250,7 +280,7 @@ index 72ca5c98..7c800210 100644
 +          if (l.glow) continue; if (h === 2) { const u = Math.max(0, O.y) * e; up3 += u; if (!win && sn < SL.length) { const q = SL[sn++]; q[0] = O.x; q[1] = O.y; q[2] = O.z; q[3] = e; } if (!had) for (let i = 0; i < 3; i++) bk[i] += c[i] * u * R.floor; if (e > best) { best = e; bx = O.x; by = O.y; bz = O.z; } }
            if (h === 0 && e > 0.004 && n < KEPT.length) { const k = KEPT[n++], m = R.colour * warm; const D = Math.min(O.d, 200); k.at[0] = hx + O.x * D; k.at[1] = hy + O.y * D; k.at[2] = hz + O.z * D; k.e = e; k.win = win; k.wide = 0; k.c[0] = 1 + (c[0] - 1) * m; k.c[1] = 1 + (c[1] - 1) * m; k.c[2] = 1 + (c[2] - 1) * m; const l1 = lum(...k.c); for (let i = 0; i < 3; i++) k.c[i] /= l1; } } };
 -      if (R.key > 0) for (const f of B.far) { f.far = true; one(f, s * R.key, f.c, false); } if (R.key < 1) for (const f of B.far) { const e = f.k * s * (1 - R.key) * ro * 0.5; for (let h = 0; h < 3; h++) for (let d = 0; d < 6; d++) for (let i = 0; i < 3; i++) { A[h][d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); if (h === 0) AH[d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); } }
-+      if (R.key > 0) for (const f of B.far) { f.far = true; f.add = true; one(f, s * R.key * keep, f.c, false); } if (R.key < 1) for (const f of B.far) { const e = f.k * s * (1 - R.key) * ro * keep * 0.5; for (let h = 0; h < 3; h++) for (let d = 0; d < 6; d++) for (let i = 0; i < 3; i++) { A[h][d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); if (h === 0) AH[d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); } }
++      if (R.key > 0) for (const f of B.far) { f.far = true; f.add = true; one(f, s * R.key * (keep + (1 - keep) * R.own), f.c, false); } if (R.key < 1) for (const f of B.far) { const e = f.k * s * (1 - R.key) * ro * keep * 0.5; for (let h = 0; h < 3; h++) for (let d = 0; d < 6; d++) for (let i = 0; i < 3; i++) { A[h][d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); if (h === 0) AH[d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); } }
        let beam = 0; for (const l of B.near) { if (!l.dir) { one(l, s, l.c, false); continue; } const away = sm(1.8, 4, Math.hypot(l.at[0] - _hp.x, l.at[1] - _hp.y, l.at[2] - _hp.z)), q = R.beam * S.play * away; beam = Math.max(beam, q); if (q > 0.999) continue; if (away >= 1) { one(l, s * (1 - q), l.c, false); continue; }
          /* (close by, a torch on somebody's back lights their head as well, though the head stands outside its round: the most of it anywhere on them) */
          const dir = l.dir, k = coneAt(l, hx, hy, hz) * away + Math.max(coneAt(l, hx, hy, hz), coneAt(l, (hx + _hp.x) / 2, (hy + _hp.y) / 2, (hz + _hp.z) / 2), coneAt(l, _hp.x, _hp.y, _hp.z)) * (1 - away); l.dir = null; try { one(l, s * (1 - q) * k * (l.stood ? 1 : R.torch + (R.glare - R.torch) * S.play), l.c, false);      // (`stood`: a picture's own lamp, src/films `key`: no torch in a hand, and counted whole)
@@ -287,7 +317,7 @@ index 72ca5c98..7c800210 100644
      /* the eyes, the nose, the way up of a head: from a moving face's own irises where it has one, else from the skin's own measures */
      function face(X, U) {
        const H = X.H, Fc = X.P && X.P.face, E = U.eb.value; U.h.value.set(_hd.x, _hd.y + 0.08, _hd.z, X.who.hair || X.hairR || 0.24); if (!H || !H.eye) { E[0].set(0, -999, 0, 0); E[1].set(0, -999, 0, 0); U.up.value.w = 0; U.na.value.w = 0; return; } const M = _m.multiplyMatrices(H.bone.matrixWorld, H.inv), lk = X.look; _v.copy(H.u).transformDirection(M); U.up.value.set(_v.x, _v.y, _v.z, X.who.fringe ? X.who.fringe[0] : 0); _w.crossVectors(_v, lk.f).normalize();
-@@ -196,9 +213,9 @@ export function lightLib(THREE, ENG) {
+@@ -196,9 +214,9 @@ export function lightLib(THREE, ENG) {
      const inView = (X) => { const g = X.group.matrixWorld.elements; X.hips.updateWorldMatrix(true, false); const e = X.hips.matrixWorld.elements; BALL.center.set(e[12], e[13], e[14]); BALL.radius = 1.35 + Math.min(2, Math.hypot(e[12] - g[12], e[14] - g[14]) * 0); return VIEW.intersectsSphere(BALL); };
      /* laid, one person: their paints for the other light's; and given back */
      function wear(X, all) { for (const o of pieces(X)) { if (!all && !o.visible) continue; const m = o.material, t = paintOf(X, o); if (t === m) continue; X.on.push(o, m, t); o.material = t; } }
@@ -299,7 +329,7 @@ index 72ca5c98..7c800210 100644
        /* under the curtain: every one of them in their other paint at once, for whoever makes the programs and the first drawings ready */
        all(fn) { const got = []; try { for (const n in S.X) { const X = S.X[n]; if (!X.group && !find(X, 1e9)) continue; got.push(X); X.group.updateWorldMatrix(true, true); if (!X.plF) { L.plFloor(X, X.U, false, 1, true); } if (X.plF && X.plF.q) X.plF.q.visible = true; wear(X, true); } } catch (e) { fail(S, '', e); return; } try { fn(); } finally { for (const X of got) giveBack(X); } } });
      const U0 = (X) => { const U = X.U; let s = U.k.value.z + U.y.value.x; for (const v of [U.l0.value, U.l1.value, U.d0.value, U.d1.value, U.bc.value[0], U.bc.value[1], U.a.value[0], U.c.value[3]]) s += v.x + v.y + v.z; return s < Infinity ? s : -Infinity; };
-@@ -220,7 +237,7 @@ export function lightLib(THREE, ENG) {
+@@ -220,7 +238,7 @@ export function lightLib(THREE, ENG) {
      covered() { const now = performance.now() / 1000; for (const S of sets) for (const n in S.X) { try { S.find(S.X[n], now); } catch (e) { fail(S, n, e); } } },
      /* the curtain's own work, once more with everybody in the other light: fn makes the programs and draws what is hidden */
      warm(fn) { for (const S of sets) S.all(fn); },

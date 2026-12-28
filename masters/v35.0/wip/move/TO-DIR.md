@@ -80,3 +80,20 @@ At Desmond's first word they turn, one after another, and go; 0.86 metres a seco
 FACES: Desmond looks back to the two behind him 13.0 to 14.5 ("Come, come."), then at the ground and not again ("I also don't see."); Jason's face comes round over his shoulder to Zavier 16.7 to 20.8 while he goes on walking; from "Walk first." one after another all eyes on the ground; Auntie Lily once round for her boy 24.9 to 26.6; Jason once more up behind him 26.2 to 27.6.
 SO: Desmond and Jason: a lens that goes before them (`with`, 'before'), 2.2 to 2.6 m; your wide at T.walk (22.38) seven metres further on: from about (11.7, 1.5, 11.8) back to (11.0, 1.2, 3.0), the lamp behind us at (10.9, 6.2, 19.2) on their faces: Rose passes at 27.8, Zavier and the boy last at 32.7; "ten backs going into the light" is right as it stands: at 31 they are 4 to 9 m from the lamp, under it at 34.
 ENDING D's shafts are thinner since the pictures of 14:10.
+
+## 28 Dec, 15:12 UTC · MOVE: WHAT THEY DO WITH THEIR ARMS (your point 10; MAIN: "nothing finer")
+LOOK FIRST: ag/move/films/dir1/sheet.jpg (eight of your own lenses on the supper, arms laid) and ag/move/films/way1/*.jpg (the whole ring at twelve moments). Nobody hangs his arms any more unless he is about to speak or walks.
+TAKE: ag/move/ways.tar, laid over your tree as it stood at 15:10 (only my files are in it: c_yways.js NEW, c_yphone.js, c_yfilm.js, c_yhome.js, c_ygait.js, a_head.js, y_endings.js, c_zzface.js, the nine bodies p54*.glb). If you have touched c_yfilm.js since: `bash ag/move/join3.sh` merges mine onto your tree as it is, into ag/move/wt/j3 (it writes nothing of yours).
+THE NAMES (arms alone, over any stand; each looked at from before, beside, behind):
+  JASON     Fold (arms folded) · Front (hands together before him, a schoolboy) · Phone
+  MEI LING  Elbow (one hand at the other elbow) · Fold
+  DESMOND   Phone (it lies on his palm, lit, his eyes go down to it) · Fold · Hip
+  RAVI      Hip (a hand on his belt) · Phone (left hand)
+  MALA      Elbow · Front · Hip
+  LILY      Front (hands together before the belly) · Elbow
+  RYAN      Elbow (he holds himself) · Front
+  BENNY     Hip · Front (both hands on his belly)       ROSE  Front · Elbow
+WHO DOES WHAT WHEN is one table, c_yways.js `ARMS54W.open` (rows: from which second, to which, the way; 1 there with the cut, 2 gone with the cut); a line of their own lets the arms go a second before it. As it stands: JASON folded; from "Jason. Night time," on like a schoolboy till "Auntie, Brother is here what."; then folded. MEI LING at her elbow, folded after "Then you want to do what?". DESMOND reads his telephone till Jason has said "Old Changi Hospital", folded after his No's, and folded again in the middle.
+  RAVI's hand on his belt all evening; MALA elbow, after the cut hands together; LILY hands together wherever she does not talk with them; THE BOY holds his elbow from the first picture on, says "Enough, Auntie. Very full." without letting go (his talking take threw an open hand at her: gone), and lets go when he has said "Nothing, Auntie.".
+  Change a second or a way there as you like: it is yours once it lies in your tree. The fence (who has no telephone in the hand) and the village at the endings have theirs too.
+NOT DONE: a cup, a bag, a hand on a chair's back (each needs its thing in the hand; say which one picture wants it and I make that one). MASTER ZAVIER is HIM's: the tool (ag/move/kit/armset.mjs) gives his body Front or Fold in two minutes if he is asked.

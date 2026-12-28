@@ -1,0 +1,15 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 7c7ec690..40f7d632 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -774,7 +774,9 @@ for (const f of readdirSync(join(DIR, 'assets')).filter(f => /^faces-\w+\.json$/
+   let lips = 0; for (const [k, q] of Object.entries(J.lines)) {
+     if (!reg.has(k)) { errs.push(`ERR ${f}: '${k}' is no line of the registry`); continue; }
+     if (q.t) { lips++; const s = q.s && q.s.secs; if (s && reg.get(k) && Math.abs(s - reg.get(k)) > 0.35) errs.push(`ERR ${f}: '${k}' has a face ${s} s long for a take of ${reg.get(k)} s: make the file again (masters/v34.0/faces/engine/pack.mjs)`); } }
+-  const who = [...new Set(Object.keys(J.lines).map(k => k.slice(0, 4)))], said = [...reg.keys()].filter(k => who.includes(k.slice(0, 4)) && new RegExp(`\\b${k}\\b`).test(src) && !J.lines[k]);
++  /* (`unseen`, in the chapter's own page of faces, masters/v34.0/faces/chapters/<key>.json: the lines of somebody whose face moves that nobody ever sees them say: a thought, or his own lines in play, where the player is behind his eyes) */
++  const pg = join(DIR, 'masters/v34.0/faces/chapters', key + '.json'), un = existsSync(pg) && JSON.parse(readFileSync(pg, 'utf8')).unseen, unseen = un ? new RegExp(un) : null;
++  const who = [...new Set(Object.keys(J.lines).map(k => k.slice(0, 4)))], said = [...reg.keys()].filter(k => who.includes(k.slice(0, 4)) && new RegExp(`\\b${k}\\b`).test(src) && !J.lines[k] && !(unseen && unseen.test(k)));
+   if (said.length) errs.push(`ERR ${f}: no face for ${said.length} line(s) the chapter says: ${said.join(', ')}`);
+   for (const m of src.matchAll(/\[\s*'([a-z ]+)',\s*0?\.\d+\s*\]/g)) if (/MOOD/.test(src.slice(Math.max(0, m.index - 1800), m.index)) && !(J.feel || {})[m[1]]) errs.push(`ERR ${f}: a scene's mood '${m[1]}' is no feeling it holds`);
+   console.log(`faces: ${f}: ${Object.keys(J.lines).length} lines, ${lips} with lips, ${Object.keys(J.feel || {}).length} feelings`);

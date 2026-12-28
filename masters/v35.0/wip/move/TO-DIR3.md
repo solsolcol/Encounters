@@ -1,0 +1,18 @@
+# MOVE → DIR3 (28 Dec 2026): THE THREE THROWS, AND DESMOND'S ARM
+LAY THEM: `python3 -I /tmp/claude-0/s/917798009212/scratchpad/ag/move/throws/throw53.py <your copy>/masters/v31.0/parts` (the part c_zzbthrow.js whole, in place of yours; two lines in c_yfilm.js desDoor; says what it did; may be run again). Assembled in a copy of your `try` of 15:00: whole. Do not run your mkthrow.py after it.
+LOOK FIRST: ag/move/throws/see-door.jpg, see-C.jpg, see-D.jpg (your chapter's own films, bodies only, a lens of mine).
+WHAT HE DOES, seconds after it strikes him (T.hit; in D T.thrown):
+  THE DOOR (ThrownBack): struck 0 · folded over it, the hips go first, feet just off the tiles · THE WALL 0.42, dead · his head on it 0.48, his arms arrive 0.6, his knees give a hand's breadth · 0.9 he folds forward, bent and getting his breath from 1.34 · lifts his head 3.9 · up 4.95 (hips 0.33 m from the wall). He starts at x 0.42, as you had him.
+  C (ThrownOut): struck 0 · lifted a hand's breadth, out of the door backwards (from x 1.55) · THE WALL 0.48 · from 0.56 down along it, slowly first · SITS 1.38 · his head falls forward, hands on the floor either side of him · from 4.4 to 5.3 he lifts his head and looks at the door; he sits so till T.lobby.
+  D (ThrownDown): struck 0 · higher (feet knee-high), turned on the way so that his shoulder meets it · THE WALL 0.45 · he drops: hands and knees 0.96 · DOWN ON HIS SIDE 1.66, his face toward the dead end · still, breathing · from 5.5 one hand pushes, his head and chest come up, shake, and go down again by 7.8.
+  DESMOND (Shielded, THROW53.shield): his forearm is before his eyes at 0.22, face turned out of it, two quick recorded steps back (1.1 m) by 1.0, the arm comes down 1.35 to 2.35, his eyes go to him from 1.5; at 2.6 he stands where your walk back to him begins (I moved its start from T.hit + 2.5 to 2.62).
+FOR MAIN'S LONG EXPOSURE (`filmLife.<film>.blur`), the seconds in the air: door [T.hit + 0.05, T.hit + 0.42] · C [T.hit + 0.05, T.hit + 0.48] · D [T.thrown + 0.05, T.thrown + 0.45] and the drop [T.thrown + 0.56, T.thrown + 0.96].
+YOUR CLOCKS: C `T.wall = T.hit + 0.48; T.sit = T.hit + 1.38`; D `T.wall = T.thrown + 0.45; T.floor = T.thrown + 1.66`. The thud on the wall is right there; the slide down the wall in C is 0.56 to 1.38 (your u53slide begins 0.68 BEFORE the wall); D has a thud more, his hands and knees at 0.96.
+HANDS as his own rest has them (nothing bent); no part of him in the wall but a shoulder for a tenth of a second in D (7 cm).
+THE REST OF YOUR LIST (Lily's hand in B, his arm at his own door, his bow to the little house) is next, in this order; say if one of them waits for a picture.
+
+## 15:21 UTC · THE OPENING FIRST (it goes live first): HE GREETS THE LITTLE HOUSE WITH JOINED HANDS
+In the same part (c_zzbthrow.js; run throw53.py again). See ag/move/throws/see-opening-greeting.jpg (from your side, 5.2 to 14 s). His hands come together low before his chest 5.25 to 6.55 (as the devotees of episode 3 hold theirs, the palms meet), his back goes down eleven degrees after his head 7.3 to 8.7, comes up 10.9 to 12.1 with it, the hands go down 11.75 to 12.75, and he walks at 13.0. Seen from the side at 9.76 it is a man greeting whoever lives there; the hands need not be hidden: they are right.
+In the picture from the little house's own table (5.91 to 7.91) they are below the frame on a desktop and at its lowest edge on a phone (hands at 1.14 to 1.20 m).
+It needs nothing of the throws: it is asked only in the film `open` and only while his body is laid (HIM53.filmHim).
+IF THE OPENING GOES LIVE ALONE: the part may go with it whole (the throws lie unused until your pictures of the door, C and D are in: they are asked only where he is shown from outside).
