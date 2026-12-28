@@ -78,7 +78,7 @@ index 308230d9..aa1e0672 100644
   ]
  }
 diff --git a/masters/v27.0/assemble.py b/masters/v27.0/assemble.py
-index 1747c14d..ea5f6f0f 100644
+index 2a868340..cbff220e 100644
 --- a/masters/v27.0/assemble.py
 +++ b/masters/v27.0/assemble.py
 @@ -91,6 +91,14 @@ EDITS = [
@@ -154,7 +154,7 @@ index 00752261..d800de8c 100644
        for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
        if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
 diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
-index f3b40983..5f2eac57 100644
+index f3b40983..db8ee83a 100644
 --- a/masters/v27.0/parts/c_ufilm.js
 +++ b/masters/v27.0/parts/c_ufilm.js
 @@ -38,16 +38,23 @@
@@ -324,7 +324,7 @@ index f3b40983..5f2eac57 100644
         the wave home; the dark room; black. Every place a function of the film's clock (seven of them round her chair, each
         a fixed spot by its slot: v6.4) */
 -    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.52, -0.42], [0.02, 0.90]];
-+    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [-0.20, 0.50]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
++    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [0.10, -0.46], [-0.20, 0.50]];      // (v35.0: the sixth at her other shoulder: behind her at the left it crawled in bedroom 3's door, and held there it was drawn over her face from the first second to the last; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
      FILMS.lost = {
        begin(api) {
          FM.whole = false;
@@ -690,10 +690,10 @@ index d831f389..8097271f 100644
      D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
    };
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 7dc3b5f0..92fc1dc2 100644
+index 1c570cf7..790ef67a 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
-@@ -2316,9 +2316,9 @@
+@@ -2331,9 +2331,9 @@
      function headDampLay(P) {
        const H = P.hd; if (!H) return;
        let best = null, bw = 0, cut = 0;
@@ -705,7 +705,7 @@ index 7dc3b5f0..92fc1dc2 100644
        if (NOGARB) { const L = H.bones; for (let j = 0; j < L.length; j++) { const b = L[j]; _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); } }
        else H.bones.forEach((b, j) => { _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); });
        H.bones[0].updateWorldMatrix(false, true);
-@@ -2357,16 +2357,19 @@
+@@ -2372,16 +2372,19 @@
          S.forEach((R, j) => { R.M[name] = new THREE.Quaternion(acc[j][0], acc[j][1], acc[j][2], acc[j][3]).normalize(); }); }
        P.shd = { S, take: Object.assign({}, D), on: false };
      }
@@ -728,7 +728,7 @@ index 7dc3b5f0..92fc1dc2 100644
          R.cl.quaternion.slerp(_sdq2, k);
          /* the upper arm: the same turn against the collar bone's parent as before (old collar * old arm = new collar * new arm) */
          R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);
-@@ -5606,6 +5609,9 @@
+@@ -5627,6 +5630,9 @@
        cast.phoB.home = { x: AT.phoB.x, z: AT.phoB.z, ry: phoBRy };
      }
      buildCast();
@@ -738,7 +738,7 @@ index 7dc3b5f0..92fc1dc2 100644
      /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
         whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
         the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
-@@ -5837,7 +5843,8 @@
+@@ -5858,7 +5864,8 @@
        whenReady(spirits.appa, (P) => { put(P, AT.appa.x, AT.appa.z, faceTo(AT.appa.x, AT.appa.z, CHAIR.x, CHAIR.z)); P.group.visible = true; P.alpha = 1; if (P.fx) P.fx.set('uAlpha', 1); rest(P, 0); });
        spirits.wander.forEach((P, i) => whenReady(P, (Q) => {
          const C = CORNERS[i]; Q.alpha = 1; if (Q.fx) Q.fx.set('uAlpha', 1);
@@ -748,7 +748,7 @@ index 7dc3b5f0..92fc1dc2 100644
        whenReady(spirits.large, (P) => { P.group.visible = false; });
      }
      spiritsHome();
-@@ -6540,6 +6547,7 @@
+@@ -6561,6 +6568,7 @@
      function shapeOf(i, large) {
        const P = large ? spirits.large : spirits.wander[i]; if (!P || !P.ready) return null;
        P.group.visible = true; P.gone = false; P.alpha = 1; if (P.fx) { P.fx.set('uAlpha', 1); P.fx.set('uFill', large ? SPIRIT.large.fill : SPIRIT.wander.fill); }
@@ -756,7 +756,7 @@ index 7dc3b5f0..92fc1dc2 100644
        return P;
      }
      let wanderNext = 2;
-@@ -7384,9 +7392,10 @@
+@@ -7405,9 +7413,10 @@
        const B = P.bow; if (!B) return 0;
        P.group.updateWorldMatrix(true, false); _bwp.set(h[0], h[1] + 0.012, h[2]);
        const y = B.sh.y - B.piv.y, z = B.sh.z - B.piv.z;
@@ -768,7 +768,7 @@ index 7dc3b5f0..92fc1dc2 100644
        return B.max;
      }
      function bowSet(P, deg) { const B = P.bow; if (!B) return; B.a.setEffectiveWeight(Math.max(0, Math.min(1, deg / B.max))); }
-@@ -7478,7 +7487,7 @@
+@@ -7499,7 +7508,7 @@
        shadesOff();
        play.fanK = 1; play.fanTo = 1; play.scareSeed = SCARE_SEED; play.scareAt = 0; play.scared = new Set(); play.doorTo = -0.12; play.doorK = -0.12;
        play.fogged = false; play.fogAt = 0; fogK = 0; fogTo = 0; lampK = 0; lampTo = 0; crownK = 0; crownTo = 0; oppLooked = ''; wanderNext = 2;
@@ -777,7 +777,7 @@ index 7dc3b5f0..92fc1dc2 100644
        DEC.on = false; DEC.p1 = null; DEC.at = null; DEC.eye = null;
        for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
        if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
-@@ -7630,16 +7639,23 @@
+@@ -7651,16 +7660,23 @@
        let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
        const A = K[i], B = K[i + 1];
        if (!B || B.cut) { shot(v3(A.eye), v3(A.at), A.fp, A.fd, A.roll || 0); FM.shot = A.name || ''; return; }
@@ -803,7 +803,7 @@ index 7dc3b5f0..92fc1dc2 100644
  
      /* WHERE EVERYONE IS AT THE TURNING POINT (the trance's last frame is where every ending begins) */
      /* (18 Nov: from 1.12, 4.45 her face was a profile in every close shot of the trance; here she is three quarters to him,
-@@ -7660,6 +7676,12 @@
+@@ -7681,6 +7697,12 @@
         sofa's end to R1 while the take travelled too, so his body ran five metres and through the wall, and the armchair
         stood across that line; every hold of the take's end at R1 put him three metres past it) */
      const RS = { x: 3.70, z: 4.00, ry: -1.621 }, R1 = { x: 0.82, z: 3.42 };
@@ -816,7 +816,7 @@ index 7dc3b5f0..92fc1dc2 100644
      /* ENDING C'S LENSES (18 Nov, re-staged from its photographs: aimed at R1, his face came to a phone's edge; and once
         he knelt, from over his shoulder, his head hid her face through the cry, the light and her eyes opening). His head
         where the decision holds him, measured (tools/probes/e4c4who.mjs: 0.88, 1.44, 3.45); the eye he speaks to him from;
-@@ -7669,7 +7691,8 @@
+@@ -7690,7 +7712,8 @@
      /* where Ravi kneels at her side in C and D: a little behind her left hand, so from her front left (C's two-shot) and
         from where he keeps his place (D) the kneeling son's head stands clear of her face (it hid it when he knelt level
         with her); and Grandmaster Pho's head as he bows over her with his hand on her head (measured: e4c4who.mjs) */
@@ -826,7 +826,7 @@ index 7dc3b5f0..92fc1dc2 100644
      /* (R80, Chad, 18 Nov: "in some outcome ending cutscenes, ravi's head blocks grandmaster pho when the camera tries to
         show pho talking with his voicelines". Stood where he had knelt, KNEEL_R, Ravi's head was 0.02 m from the line from
         ending D's lens to his teacher's face and 0.07 m from ending C's: mine, from builds 21p and 21q. Build 21t moved HIM
-@@ -7706,15 +7729,17 @@
+@@ -7727,15 +7750,17 @@
         take runs from its start; `kt(td)` the kneel take's moment once down (its first 4.2 s by default). `from` is the
         take and moment he stands in before he goes, so the walk begins out of it */
      function walkKneel(P, t, t0, A, B, ryEnd, from, o = {}) {
@@ -847,7 +847,7 @@ index 7dc3b5f0..92fc1dc2 100644
          return;
        }
        put(P, B.x, B.z, ryEnd);
-@@ -7722,10 +7747,24 @@
+@@ -7743,10 +7768,24 @@
        const td = t - kAt, k = smo(c01(td / down));
        pose(P, 'kneelhold', o.kt ? o.kt(td) : Math.min(4.2, td), false, 'Idle_3', 1 - k, idleT(kAt - t0));
      }
@@ -872,7 +872,7 @@ index 7dc3b5f0..92fc1dc2 100644
      /* the picture the decision opens over (the trance's last, every ending's first). A phone's frame is a third of a desk's
         width: from where he stands, Ravi at R1 is 67 degrees round from her face and cannot share it, so a phone holds
         her, the thing on her back and his teacher's bowed head over her (what he must choose about); a desk holds them all */
-@@ -7778,29 +7817,30 @@
+@@ -7799,29 +7838,30 @@
          filmBed.on = true; for (const k in filmBed) if (k !== 'on') filmBed[k] = 0; filmBed.dark = BED.dark;      // the dark room under every silence
        },
        frame(t) {
@@ -910,7 +910,7 @@ index 7dc3b5f0..92fc1dc2 100644
          visionAt(t, TR.open, 1.6);
          goddess(smo(c01((t - TR.open - 0.6) / 6)));
          /* THE LENS: her face (three quarters, a pace off); a turn to Mala for her two lines; back to her as the vision
-@@ -7810,17 +7850,18 @@
+@@ -7831,17 +7871,18 @@
          const RV = (tk, y) => { const h = RUSH_AT(tk); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], y, RS.z + 0.9987 * h[0] - 0.05 * h[1]]; };
          track(t, [
            { t: 0, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.01, 0.99, CHAIR.z - 0.05], fp: 46, fd: 40 },
@@ -939,16 +939,16 @@ index 7dc3b5f0..92fc1dc2 100644
            { t: TR.end, name: 'end', eye: S_EYE, at: END_AIM, fp: PLAY_FOV, fd: PLAY_FOV }
          ]);
        },
-@@ -7844,7 +7885,7 @@
+@@ -7865,7 +7906,7 @@
         head, his chant already broken off; Mala's gasp at the lamp; Ravi's "Amma..."; her eyes turned to him; his sight shut,
         the wave home; the dark room; black. Every place a function of the film's clock (seven of them round her chair, each
         a fixed spot by its slot: v6.4) */
 -    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.52, -0.42], [0.02, 0.90]];
-+    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [-0.20, 0.50]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
++    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [0.10, -0.46], [-0.20, 0.50]];      // (v35.0: the sixth at her other shoulder: behind her at the left it crawled in bedroom 3's door, and held there it was drawn over her face from the first second to the last; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
      FILMS.lost = {
        begin(api) {
          FM.whole = false;
-@@ -7869,7 +7910,9 @@
+@@ -7890,7 +7931,9 @@
          whenReady(cast.mala, (P) => { pose(P, 'kneelhold', pingOf(t, 2.5, 1.0, 6.0)); lookNow(P, AMMA_FACE, 1, 0.9); });
          whenReady(cast.ravi, (P) => { pose(P, 'Idle_3', 3 + t * 0.35, true); lookNow(P, AMMA_FACE, 1, 0.9); });
          whenReady(spirits.oppress, (P) => { oppRide(P); pose(P, 'cling', 2 + t * 0.3); });
@@ -959,7 +959,7 @@ index 7dc3b5f0..92fc1dc2 100644
          goddess(0);
          visionAt(t, 0.05, 0.9, LO.shut, 1.0);
          /* (18 Nov, photographed on build 19: from S_EYE, 0.9 m off, the lens looked 10 to 17 cm past her face and a phone
-@@ -7946,8 +7989,10 @@
+@@ -7967,8 +8010,10 @@
         wide: D's lens widened through the rise to hold it, C's a little; both within 0.81 now) */
      const RISE_OFF = { B: [0.20, -0.20, 0.15], C: [0.05, -0.10, 0.10], D: [0.15, 0.10, 0.10] };
      function riseAim(tau, off) {
@@ -972,7 +972,7 @@ index 7dc3b5f0..92fc1dc2 100644
      }
      function ammaRise(t, t0) { whenReady(cast.amma, (P) => { put(P, CHAIR.x, CHAIR.z, CHAIR.ry);
        pose(P, 'rise', t - t0 < 4.9 ? Math.max(0, t - t0) : pingOf(t - t0 - 4.9, 4.6, 0.3, 3.0), false, 'trance', 1 - smo(c01((t - t0) / 0.4)), pingOf(t, 8.2, 1.5, 3.2)); }); }
-@@ -7967,12 +8012,14 @@
+@@ -7988,12 +8033,14 @@
        whenReady(spirits.oppress, (P) => {
          if (t >= torn + 1.2) { P.group.visible = false; return; }
          P.group.visible = true; oppRide(P);
@@ -990,7 +990,7 @@ index 7dc3b5f0..92fc1dc2 100644
          if (P.fx) P.fx.set('uAlpha', t < torn ? 1 : 1 - smo(c01((t - torn - 0.3) / 0.9))); });
      }
      /* the green shapes still in the room ease and go as the merit is dedicated */
-@@ -7986,7 +8033,7 @@
+@@ -8007,7 +8054,7 @@
          whenReady(cast.pho, (P) => { P.group.visible = false; });
          whenReady(cast.mala, (P) => { put(P, MALA_T.x, MALA_T.z, faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z)); });
          whenReady(cast.ravi, (P) => { put(P, R1.x, R1.z, RAVI_RY); });
@@ -999,7 +999,7 @@ index 7dc3b5f0..92fc1dc2 100644
          filmBed.on = true; for (const q in filmBed) if (q !== 'on') filmBed[q] = 0; filmBed.dark = BED.dark;      // the dark room under every silence
        },
        frame(k, t, api) {
-@@ -8113,10 +8160,11 @@
+@@ -8134,10 +8181,11 @@
         hand up beside her face is not used); after a line she eases into her stand, alive, and turns to her mother */
      const MALA_LAMPT = (t) => pingOf(t, 5.3, 0.15, 3.6);
      /* her talking take for a line: `into` and `out` 0..1 as it begins and ends, over her stand (or her lamp before it) */
@@ -1013,7 +1013,7 @@ index 7dc3b5f0..92fc1dc2 100644
        return true;
      }
  
-@@ -8127,6 +8175,7 @@
+@@ -8148,6 +8196,7 @@
           His teacher, after; his own thought */
        A(t, E) {
          const RG = { x: R1.x + 0.05, z: R1.z - 0.05 };                       // Ravi, held
@@ -1021,7 +1021,7 @@ index 7dc3b5f0..92fc1dc2 100644
          ammaRise(t, E.rise); if (t < E.rise) ammaTrance(t);
          /* standing, she looks back over her shoulder for her son: held back, behind her (her face turned to him and to
             us; a neck's reach, the rest of the turn is his to see), and calls him ("Ravi?" at E.call: 18 Nov, photographed,
-@@ -8150,11 +8199,10 @@
+@@ -8171,11 +8220,10 @@
            if (t < E.still) { put(P, RG.x, RG.z, RAVI_RY); pose(P, 'struggle', Math.min(5.9, t * 5.9 / E.still)); }
            else if (t < E.go) { const w = smo(c01((t - E.still) / 0.6)); put(P, RG.x + DS[0] * w, RG.z + DS[1] * w, RAVI_RY);
              pose(P, 'Idle_3', 3 + (t - E.still) * 0.4, true, 'struggle', 1 - w, 5.9); }
@@ -1037,7 +1037,7 @@ index 7dc3b5f0..92fc1dc2 100644
              const into = smo(c01((t - E.go) / 0.4)), outOf = smo(c01((t - E.go - T + 0.3) / 0.5));
              if (outOf <= 0) pose(P, 'Walking', sA / 1.29, true, 'Idle_3', 1 - into, 3 + (E.go - E.still) * 0.4);
              else pose(P, 'Idle_3', 3 + (t - E.go) * 0.4, true, 'Walking', 1 - outOf, sA / 1.29);
-@@ -8165,20 +8213,20 @@
+@@ -8186,20 +8234,20 @@
          /* (R66: at her lamp, breathing; on her cry turned to the two men, calling to them with her talking take, its right hand
             opened to them, for the line's length; then into her stand, turned back to her mother, her eyes on her as she rises) */
          whenReady(cast.mala, (P) => {
@@ -1063,7 +1063,7 @@ index 7dc3b5f0..92fc1dc2 100644
            { t: E.open, name: 'held', eye: A_EYE[1], at: [CHAIR.x + 0.08, 1.1, CHAIR.z], fp: 62, fd: 56 },
            { t: E.rise + 1.9, name: 'her', eye: A_EYE[1], at: [CHAIR.x + 0.02, 1.28, CHAIR.z + 0.24], fp: 58, fd: 53 },
            /* (v35.0: her daughter leans to her as she says it, and from where he had stood the two faces were laid one on the other. He steps round as she begins, has them face to face with a hand between (on a phone from above her wrist up, for her own take rests that hand in the folds of her sari; on a desktop the empty chair beside them and his teacher beyond it, whole), and is behind her brother again as their mother looks round for him) */
-@@ -8202,6 +8250,7 @@
+@@ -8223,6 +8271,7 @@
           teacher; his own thought */
        B(t, E) {
          const B_FLOOR = [S_EYE[0] + 0.1, 0.42, S_EYE[2] + 0.2];        // his eyes, on the floor
@@ -1071,7 +1071,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* where it is when it is struck (over him on the floor), and where it is flung to: straight up from there and a
             little back, out through the ceiling, clear of her, of his teacher and of her son */
          /* (R112, build 50: build 49, photographed on a phone, held his teacher while the thing at her side sat 27 to 36
-@@ -8230,7 +8279,7 @@
+@@ -8251,7 +8300,7 @@
            if (f > 0.001) whenReady(cast.amma, (P) => { put(P, CHAIR.x, CHAIR.z, CHAIR.ry); pose(P, 'trance', pingOf(t, 8.2, 1.5, 3.2), false, 'wsit', 0.7 * f, 2.8); });
            else ammaTrance(t); }
          const off = t >= E.push && t < E.back;
@@ -1080,7 +1080,7 @@ index 7dc3b5f0..92fc1dc2 100644
          sprayB(t, E, B_SPRAY0);
          whenReady(spirits.oppress, (P) => {
            if (t >= E.hit + 1.35) { P.group.visible = false; P.group.scale.setScalar(1); return; }
-@@ -8270,7 +8319,7 @@
+@@ -8291,7 +8340,7 @@
            if (P.fx) P.fx.set('uAlpha', t < E.hit + 0.25 ? 1 : 1 - smo(c01((t - E.hit - 0.25) / 1.0)));
            bFlash(P, t, E); });
          goddess(t < E.falter ? 1 : t < E.back ? 0.35 : lp(0.35, 1, smo(c01((t - E.back) / 1.2))) * (1 - smo(c01((t - E.open + 1.6) / 1.5))));
@@ -1089,7 +1089,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* Mala: crying out as the water goes at her mother ("What are you doing?"), and at the falter ("Amma!"); her scream
             let go once her mother is up, and her eyes down to him on the floor ("Are you alright?") */
          /* (R68's law here too: her three lines each her talking take for its length, over her stand between them, alive;
-@@ -8282,8 +8331,8 @@
+@@ -8303,8 +8352,8 @@
                && !malaCall(P, t, E.Rm, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', idle)
                && !malaCall(P, t, E.ok, SECS.ml4B3 || 1.6, 'Stand_and_Chat', 'Idle_3', idle)) {
              if (st <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', idle, true); }
@@ -1100,7 +1100,7 @@ index 7dc3b5f0..92fc1dc2 100644
          visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
          /* THE LENS: the throw (a lurch at her), on the thing as the water strikes it; held on it as it tears up and wails;
             it fills his eyes; down on the floor, looking up at it over him with his teacher beyond; up after it as it is
-@@ -8291,14 +8340,14 @@
+@@ -8312,14 +8361,14 @@
          const B_AB = lp3(B_HOVER, [cast.phoB.home.x, 1.5, cast.phoB.home.z], 0.4);   // the thing over him, and his teacher beyond
          track(t, [
            { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
@@ -1120,7 +1120,7 @@ index 7dc3b5f0..92fc1dc2 100644
            /* (19 Nov: her rise followed, RISE_HEAD: from the floor her head went off a phone's left edge as she leaned) */
            { t: E.rise, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.14, 1.10, CHAIR.z + 0.06], fp: 66, fd: 58, roll: 0.08 },
            { t: E.rise + 0.8, name: 'rise', eye: B_FLOOR, at: () => riseAim(t - E.rise, RISE_OFF.B), fp: 66, fd: 58, roll: 0.07 },
-@@ -8314,21 +8363,23 @@
+@@ -8335,21 +8384,23 @@
             threw his head back behind its own raised robe, and from the floor he read headless; this cast's thrust keeps his
             head up and forward, 1.34 m, over his hands: tools/probes/takepath.mjs) */
          if (t >= E.push - 0.05 && t < E.back) whenReady(cast.phoB, (P) => {
@@ -1149,7 +1149,7 @@ index 7dc3b5f0..92fc1dc2 100644
          if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
          phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
          oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
-@@ -8336,24 +8387,27 @@
+@@ -8357,24 +8408,27 @@
             kneels, his eyes turning from him to her; Mala comes round to her other side and kneels too: walkKneel) */
          whenReady(cast.ravi, (P) => {
            if (t < E.kneel) { rushHeld(P, t); lookNow(P, CR_EYE, smo(c01((t - 0.5) / 0.8)), 0.8); }
@@ -1185,7 +1185,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* she looks at her son before she stands */
          /* (19 Nov, photographed on build 28 at 17.0 s: held on her kneeling son's head through her rise, the look turned
             her head down and sideways into her lap as she leaned forward to stand, a neck's reach on a body bent double.
-@@ -8364,7 +8418,7 @@
+@@ -8385,7 +8439,7 @@
          visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
          track(t, [
            { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
@@ -1194,7 +1194,7 @@ index 7dc3b5f0..92fc1dc2 100644
            /* (19 Nov, build 29 at 5.8 s: followed, his head was 0.72 m from the lens as he set off, the edge of his face past a
               phone's: his eyes now step back from half a second before he moves, over 1.6 s, so he passes at 0.91 m. The eye
               is the same function of the clock in both keys it spans, so the look's timing is the walk's and the step's its own) */
-@@ -8381,8 +8435,10 @@
+@@ -8402,8 +8456,10 @@
               her son's face is not sliced by a phone's right edge through his line, build 28 at 21.0 s) */
            { t: E.rise + 0.8, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
            { t: E.rise + 3.4, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
@@ -1207,7 +1207,7 @@ index 7dc3b5f0..92fc1dc2 100644
            { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
            { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
          ]);
-@@ -8392,7 +8448,7 @@
+@@ -8413,7 +8469,7 @@
           his teacher, without looking up: "Ravi. Hold her hand." He does. The cry is heard; the light; she opens her eyes
           and stands. His teacher; his own thought */
        D(t, E) {
@@ -1216,7 +1216,7 @@ index 7dc3b5f0..92fc1dc2 100644
          if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
          phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
          oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
-@@ -8400,16 +8456,16 @@
+@@ -8421,16 +8477,16 @@
             "Hold her hand" round to her side and down onto his knees: walkKneel, its two legs) */
          whenReady(cast.ravi, (P) => {
            const RX = rushXZ(P, 2.5), R2 = { x: RX.x - 0.12, z: RX.z + 0.18 }, r2 = faceTo(R2.x, R2.z, CHAIR.x, CHAIR.z);
@@ -1236,7 +1236,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* (R68: at her lamp, breathing, through the cry and the light; as her mother's eyes open, into her stand and turned to
             her; her "Unbelievable... Amma, you're on your feet!" (R55) her talking take for its length; her eyes on her mother's face as it rises) */
          whenReady(cast.mala, (P) => {
-@@ -8417,7 +8473,7 @@
+@@ -8438,7 +8494,7 @@
            if (!malaCall(P, t, E.ml, SECS.ml4R1 || 3.5, 'Stand_and_Chat', 'Idle_3', idle)) {
              if (k <= 0.001) pose(P, 'lightlamp', MALA_LAMPT(t)); else pose(P, 'Idle_3', idle, true, 'lightlamp', 1 - k, MALA_LAMPT(E.open)); }
            if (k > 0) P.group.rotation.y = lpA(faceTo(MALA_T.x, MALA_T.z, CHAIR.x, CHAIR.z), MALA_TO_HER, k);
@@ -1245,7 +1245,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* his sight held open through the cry and the light, as in every ending (R59, Chad, 18 Nov evening: "i think
             option D outcome cutscene turns off spirit vision prematurely?": it closed at 0.2 s, and the thing torn from her
             back and the light were never seen), and home to him before she stands (R55, R65: "when auntie is about to stand
-@@ -8546,7 +8602,7 @@
+@@ -8567,7 +8623,7 @@
        phoTalk(c, CL.z1, 'ph4z1');
        /* (his dedication said with his eyes on her and a little lowered; his word to the family to her son. 18 Nov: every
           look in the close went to AMMA_FACE, her face SEATED, a chest's height once she stands) */
@@ -1254,7 +1254,7 @@ index 7dc3b5f0..92fc1dc2 100644
        /* the family about her: Mala at her right hand (the ash), Ravi at her left */
        whenReady(cast.mala, (P) => { put(P, MALA_C.x, MALA_C.z, faceTo(MALA_C.x, MALA_C.z, STAND.x, STAND.z));
          pose(P, 'Idle_3', 3 + c * 0.3, true); lookNow(P, HER_HEAD(), 1, 0.9);
-@@ -8656,7 +8712,7 @@
+@@ -8677,7 +8733,7 @@
        return me;
      })();
      void KOLAM;
@@ -1263,7 +1263,7 @@ index 7dc3b5f0..92fc1dc2 100644
      const O_EYE = [0.98, 1.62, 3.32];                                         // where he stops, at her left side
      FILMS.open = {
        begin(api) {
-@@ -8684,10 +8740,10 @@
+@@ -8705,10 +8761,10 @@
          /* Ravi: behind the grille, then in her doorway, his welcome; then aside, in the room */
          whenReady(cast.ravi, (P) => {
            if (!inside) { put(P, RAVI_DOOR.x, t < T.blk1 ? RAVI_DOOR.z + 0.25 : RAVI_DOOR.z, Math.PI);
@@ -1276,7 +1276,7 @@ index 7dc3b5f0..92fc1dc2 100644
          /* her: in her chair before her goddess; her head turning to him (past his teacher) as the room's sound drops */
          whenReady(cast.amma, (P) => { pose(P, 'wsit', pingOf(t, 2.0, 3.6, 12)); if (t > T.look) lookNow(P, 'lens', smo(c01((t - T.look) / 2.0)), 0.85, 0.05); });   // (R82: a neck's reach)
          /* the one on her back, seen only in the flicker; its face turned to him with hers */
-@@ -8707,8 +8763,8 @@
+@@ -8728,8 +8784,8 @@
               while he speaks, to its middle, before he turns to the corridor) */
            { t: 0, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
            { t: T.est + 0.4, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
@@ -1287,7 +1287,7 @@ index 7dc3b5f0..92fc1dc2 100644
            /* (18 Nov, photographed on build 19: from behind his teacher's shoulder the gate and Ravi behind it were his
               back; from here, nearer the parapet and further back, his teacher stands at the right in profile and Ravi's
               face is behind the grille in the middle) */
-@@ -8947,7 +9003,7 @@
+@@ -8968,7 +9024,7 @@
    function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
  
    /* THE FILMS' CLOCKS (c_ufilm.js draws to them): the trance's, each ending's, and the close's, every one from its start */
@@ -1296,7 +1296,7 @@ index 7dc3b5f0..92fc1dc2 100644
    /* the loss's (her life run out: c_ufilm.js FILMS.lost): her cry, his teacher's hand lifted, Mala's gasp, Ravi's word, her
       eyes to him, his sight shut, black */
    const LO = { cry: 0.35, lift: 1.4, gasp: 2.2, rv: 3.0, turn: 3.1, shut: 5.0, black: 6.1, end: 7.0 };
-@@ -8964,7 +9020,7 @@
+@@ -8985,7 +9041,7 @@
      A: { grab: 0.0, rv: 0.3, cry: 0.9, scream: 2.95, torn: 6.1, white: 6.3, open: 7.6, sight: 7.75, sightFor: 1.0, rise: 9.0, R1: 9.7, Rm: 12.2, call: 16.05, still: 13.2, go: 17.85, rv2: 18.15, ph: 23.25, q: 30.41, close: 34.41 },
      /* (R112, Chad, 19 Nov: ending B told plainly: the water seen striking the thing; its frenzy and its wail; his teacher's
         "Go away, now!" BEFORE his light strikes it; it flung away and gone. No white-out, no second tearing: 2.5 s shorter) */
@@ -1328,7 +1328,7 @@ index 00000000..7c3cf102
 +    {"film": "endD", "kind": "snap", "who": "p4oppress 1", "note": "hips", "t0": 7.47, "t1": 8.5, "worst": 22, "why": "torn from her back: it was so before at 7.63 to 8.5 s, seven times as hard (140)"}
 +]
 diff --git a/tools/filmcheck/e4c4/baseline-phone.json b/tools/filmcheck/e4c4/baseline-phone.json
-index 6e50f2de..9fbcfd0b 100644
+index 6e50f2de..8d820337 100644
 --- a/tools/filmcheck/e4c4/baseline-phone.json
 +++ b/tools/filmcheck/e4c4/baseline-phone.json
 @@ -1,153 +1,82 @@
@@ -1337,7 +1337,7 @@ index 6e50f2de..9fbcfd0b 100644
 - "at": "2026-12-25T07:22:30.452Z",
 - "sha1": "811f4e4ddb64280f9dc0e0caafd6d0338d435d58",
 + "at": "2026-12-28T07:56:55.509Z",
-+ "sha1": "9080f6e231e063ee02e2a659ea460c87e2426006",
++ "sha1": "a5204f133b3308f2bb061dac6d084eba1ac05a7a",
   "who": {"her":[-0.147,3.902]},
   "faults": [
 -  {"film":"endA","kind":"skin","who":"mala","t0":0.03,"t1":2.73,"n":28,"worst":6,"note":"points of the body inside the solid at x -0.9, z 4.0","seen":25,"take":"lightlamp"},
@@ -1853,7 +1853,7 @@ index 6e50f2de..9fbcfd0b 100644
   "other": [
    "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
 diff --git a/tools/filmcheck/e4c4/baseline.json b/tools/filmcheck/e4c4/baseline.json
-index 6d4a0c5e..c9e97067 100644
+index 6d4a0c5e..784b2e94 100644
 --- a/tools/filmcheck/e4c4/baseline.json
 +++ b/tools/filmcheck/e4c4/baseline.json
 @@ -1,153 +1,82 @@
@@ -1862,7 +1862,7 @@ index 6d4a0c5e..c9e97067 100644
 - "at": "2026-12-25T07:22:30.540Z",
 - "sha1": "811f4e4ddb64280f9dc0e0caafd6d0338d435d58",
 + "at": "2026-12-28T07:55:36.163Z",
-+ "sha1": "9080f6e231e063ee02e2a659ea460c87e2426006",
++ "sha1": "a5204f133b3308f2bb061dac6d084eba1ac05a7a",
   "who": {"her":[-0.147,3.902]},
   "faults": [
 -  {"film":"endA","kind":"skin","who":"mala","t0":0.03,"t1":2.73,"n":28,"worst":6,"note":"points of the body inside the solid at x -0.9, z 4.0","seen":27,"take":"lightlamp"},
@@ -2441,3 +2441,9 @@ index 00000000..f6bcdb9d
 +  {"chapter": "e4c4", "seg": "ending C", "kind": "lens", "from": 15.7, "to": 29.2, "why": "a phone has the mother and her daughter side by side once both stand, and goes on to her daughter as she speaks: today her face is behind her mother's head for all of her line"},
 +  {"chapter": "e4c4", "seg": "ending C", "kind": "body", "who": "p4mala", "from": 6.0, "to": 39.0, "why": "she gets up and comes round out of the 35 cm between her mother's chair and the wall, in which she stood for nineteen seconds up to 12 cm deep in the wall, and speaks beside her mother with an open hand; and the shoulders, head and feet by the people's library"}
 +]
+diff --git a/farm-with/lost30.sh b/farm-with/lost30.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/lost30.sh
+@@ -0,0 +1,1 @@
++export OUTW=0 SHOT=400 CHFILE=$PWD/src/chapters/e4/e4c4.js; mkdir -p /root/move/films/lost; node tools/gpu/recany.mjs /root/move/films/lost/c30 e4c4:lost; DESK=1 node tools/gpu/recany.mjs /root/move/films/lost/c30 e4c4:lost; cd /root/move/films/lost; find c30 -name page -o -name small | xargs rm -rf; /root/home.sh /root/move/films/lost/c30
