@@ -1,0 +1,562 @@
+[
+ {
+  "scene": "open",
+  "head": "THE FLAT (the opening film): two people who have done this many times",
+  "lines": [
+   {
+    "key": "q4o1",
+    "who": "q4",
+    "text": "Training began the next morning. Open. Close. Every day, for months.",
+    "today": true,
+    "secs": 6.65
+   },
+   {
+    "key": "q4o2",
+    "who": "q4",
+    "text": "When Grandmaster Pho came to Singapore, a family asked him to see their mother.",
+    "today": true,
+    "secs": 4.65
+   },
+   {
+    "key": "rv4o1",
+    "who": "rv",
+    "text": "Grandmaster. Thank you for coming. Please, come in.",
+    "today": true,
+    "secs": 2.6
+   },
+   {
+    "key": "ml4o1",
+    "who": "ml",
+    "tag": "polite",
+    "text": "Come in, come in. Sorry, the lift is so slow. You want some water?",
+    "where": "opening film: at the door, from behind her brother",
+    "today": false
+   },
+   {
+    "key": "q4o3",
+    "who": "q4",
+    "tag": "polite",
+    "text": "I'm okay, thank you.",
+    "where": "opening film: at the door",
+    "today": false
+   },
+   {
+    "key": "rv4o2",
+    "who": "rv",
+    "tag": "uneasy",
+    "text": "Grandmaster, I'll be honest. We've had a lot of people come.",
+    "where": "opening film: in the hall, low, so that she does not hear",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "history",
+  "head": "HER STORY (play; each at the thing that is looked at, as today)",
+  "lines": [
+   {
+    "key": "rv4h1",
+    "who": "rv",
+    "text": "Seven years. She just... stopped walking properly. First a cane, then this chair.",
+    "today": true,
+    "secs": 8.33
+   },
+   {
+    "key": "q4h4",
+    "who": "q4",
+    "tag": "gentle",
+    "text": "Did she fall?",
+    "where": "play, history: to Ravi",
+    "today": false
+   },
+   {
+    "key": "rv4h3",
+    "who": "rv",
+    "tag": "puzzled",
+    "text": "No. That's the thing. One morning she just said her legs were heavy.",
+    "where": "play, history: Ravi",
+    "today": false
+   },
+   {
+    "key": "rv4h2",
+    "who": "rv",
+    "text": "Neurologist, orthopaedic, the MRI, the nerve tests. Everything normal. They said maybe her age.",
+    "today": true,
+    "secs": 6.73
+   },
+   {
+    "key": "q4h1",
+    "who": "q4",
+    "text": "She saw the doctors first. All of them.",
+    "today": true,
+    "secs": 3.61
+   },
+   {
+    "key": "ml4h1",
+    "who": "ml",
+    "text": "We went everywhere. Temple priests, a Chinese medium, an ustaz, a Thai monk in Golden Mile. Everyone tried. Everyone said something different. Nothing changed.",
+    "today": true,
+    "secs": 14.65
+   },
+   {
+    "key": "rv4h4",
+    "who": "rv",
+    "tag": "bitter",
+    "text": "And every one of them said can. Confirm can.",
+    "where": "play, history: Ravi, from across the room",
+    "today": false
+   },
+   {
+    "key": "ml4h2",
+    "who": "ml",
+    "text": "That's Amma. For twenty years, at the festival, Amman came to her. Kali Amman. Everyone came to ask her.",
+    "today": true,
+    "secs": 9.61
+   },
+   {
+    "key": "ml4h4",
+    "who": "ml",
+    "tag": "proud",
+    "text": "People still stop me downstairs. How's your mother? When is she coming back?",
+    "where": "play, history: at the photograph",
+    "today": false
+   },
+   {
+    "key": "ml4h3",
+    "who": "ml",
+    "text": "After Appa passed, she stopped. She said she was tired. She never went back.",
+    "today": true,
+    "secs": 7.61
+   },
+   {
+    "key": "q4h2",
+    "who": "q4",
+    "text": "Her husband. The garland is fresh.",
+    "today": true,
+    "secs": 3.53
+   },
+   {
+    "key": "am4h1",
+    "who": "am",
+    "text": "You can see it, can't you?",
+    "today": true,
+    "secs": 1.81
+   },
+   {
+    "key": "q4h5",
+    "who": "q4",
+    "tag": "gentle",
+    "text": "Not yet, Amma. What does it feel like?",
+    "where": "play, history: down beside her chair",
+    "today": false
+   },
+   {
+    "key": "am4h2",
+    "who": "am",
+    "tag": "weary",
+    "text": "Like carrying a big child on my back. All day.",
+    "where": "play, history: Amma",
+    "today": false
+   },
+   {
+    "key": "q4h3",
+    "who": "q4",
+    "text": "Seven years. Every doctor. Many practitioners. And she served Kali Amman, until her husband died.",
+    "today": true,
+    "secs": 9.77
+   },
+   {
+    "key": "ph4h1",
+    "who": "ph",
+    "text": "Good. Now you know her story. Always learn the story first, before you use your Spirit Vision.",
+    "today": true,
+    "secs": 6.81
+   }
+  ]
+ },
+ {
+  "scene": "blessing",
+  "head": "BEFORE THE BLESSING (play)",
+  "lines": [
+   {
+    "key": "ph4b0",
+    "who": "ph",
+    "text": "Please light her lamp. Let her goddess see what we do.",
+    "today": true,
+    "secs": 4.86
+   },
+   {
+    "key": "rv4b1",
+    "who": "rv",
+    "tag": "anxious",
+    "text": "Will it hurt her?",
+    "where": "play, the blessing: as the lamp is lit",
+    "today": false
+   },
+   {
+    "key": "q4b1",
+    "who": "q4",
+    "tag": "calm",
+    "text": "Stand where she can see you.",
+    "where": "play, the blessing: to Ravi",
+    "today": false
+   },
+   {
+    "key": "ph4k1",
+    "who": "ph",
+    "text": "Over many years, Amma served as Mae Kali's medium. She helped many people.",
+    "today": true,
+    "secs": 5.85
+   }
+  ]
+ },
+ {
+  "scene": "trance",
+  "head": "THE TRANCE (the film)",
+  "lines": [
+   {
+    "key": "ml4t1",
+    "who": "ml",
+    "text": "Amma?",
+    "today": true,
+    "secs": 1.13
+   },
+   {
+    "key": "ml4t2",
+    "who": "ml",
+    "text": "It's Amman.",
+    "today": true,
+    "secs": 1.45
+   },
+   {
+    "key": "rv4t1",
+    "who": "rv",
+    "text": "Stop it! You're hurting her!",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "ml4t3",
+    "who": "ml",
+    "tag": "urgent",
+    "text": "Ravi, wait. Look at her face.",
+    "where": "film: the trance: her hand on his arm; he pulls it off",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · HE HOLDS HER SON BACK",
+  "lines": [
+   {
+    "key": "rv4A1",
+    "who": "rv",
+    "text": "Let go of me! Amma! Amma!",
+    "today": true,
+    "secs": 2.51
+   },
+   {
+    "key": "ml4A1",
+    "who": "ml",
+    "text": "Stop it! Both of you, stop!",
+    "today": true,
+    "secs": 2.27
+   },
+   {
+    "key": "am4A1",
+    "who": "am",
+    "text": "Ravi?",
+    "today": true,
+    "secs": 0.72
+   },
+   {
+    "key": "rv4A2",
+    "who": "rv",
+    "text": "Amma...",
+    "today": true,
+    "secs": 0.61
+   },
+   {
+    "key": "q4A2",
+    "who": "q4",
+    "tag": "ashamed",
+    "text": "Ravi. I'm sorry. I should have talked to you.",
+    "where": "ending A: he has let go of him",
+    "today": false
+   },
+   {
+    "key": "rv4A3",
+    "who": "rv",
+    "tag": "exhausted",
+    "text": "It's okay. Just... it's my mother.",
+    "where": "ending A: Ravi, his eyes on her",
+    "today": false
+   },
+   {
+    "key": "ph4A1",
+    "who": "ph",
+    "text": "You protected the blessing. You forgot her son. His fear was only love.",
+    "today": true,
+    "secs": 6.61
+   },
+   {
+    "key": "q4A1",
+    "who": "q4",
+    "text": "I saw a man in the way. He was her son.",
+    "today": true,
+    "secs": 3.53
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE THROWS THE WATER HIMSELF",
+  "lines": [
+   {
+    "key": "ml4B1",
+    "who": "ml",
+    "text": "What are you doing?",
+    "today": true,
+    "secs": 1.62
+   },
+   {
+    "key": "ph4B0",
+    "who": "ph",
+    "text": "Go away, now!",
+    "today": true,
+    "secs": 1.19
+   },
+   {
+    "key": "ml4B2",
+    "who": "ml",
+    "text": "Amma!",
+    "today": true,
+    "secs": 1.01
+   },
+   {
+    "key": "ml4B3",
+    "who": "ml",
+    "text": "Are you alright?",
+    "today": true,
+    "secs": 1.38
+   },
+   {
+    "key": "q4B2",
+    "who": "q4",
+    "tag": "shaken",
+    "text": "I'm okay. Is she okay?",
+    "where": "ending B: on the floor, to Mala",
+    "today": false
+   },
+   {
+    "key": "ml4B4",
+    "who": "ml",
+    "tag": "shaken",
+    "text": "She's okay. You scared all of us.",
+    "where": "ending B: Mala",
+    "today": false
+   },
+   {
+    "key": "ph4B1",
+    "who": "ph",
+    "text": "Your part was the holy water, and keeping the spirits away from her. The work was mine. Today you were lucky.",
+    "today": true,
+    "secs": 9.13
+   },
+   {
+    "key": "q4B1",
+    "who": "q4",
+    "text": "I saw it, and thought it was mine to fight.",
+    "today": true,
+    "secs": 3.21
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE TELLS HIM WHAT HE SEES",
+  "lines": [
+   {
+    "key": "q4C0",
+    "who": "q4",
+    "text": "She's not being hurt. It's leaving her. Stay with her. Hold her hand.",
+    "today": true,
+    "secs": 6.41
+   },
+   {
+    "key": "rv4C2",
+    "who": "rv",
+    "tag": "frightened",
+    "text": "You're sure?",
+    "where": "ending C: Ravi, half turned to his mother",
+    "today": false
+   },
+   {
+    "key": "q4C2",
+    "who": "q4",
+    "tag": "gentle",
+    "text": "That's what I see. Go on.",
+    "where": "ending C: to Ravi",
+    "today": false
+   },
+   {
+    "key": "rv4C1",
+    "who": "rv",
+    "text": "I'm here, Amma. I'm right here.",
+    "today": true,
+    "secs": 2.58
+   },
+   {
+    "key": "am4C1",
+    "who": "am",
+    "text": "My boy.",
+    "today": true,
+    "secs": 1.25
+   },
+   {
+    "key": "ph4C1",
+    "who": "ph",
+    "text": "You saw what was there, and you told him only what you knew. Nothing more.",
+    "today": true,
+    "secs": 5.13
+   },
+   {
+    "key": "q4C1",
+    "who": "q4",
+    "text": "I didn't promise him anything. I told him what I saw.",
+    "today": true,
+    "secs": 3.69
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · HE KEEPS TO HIS PART",
+  "lines": [
+   {
+    "key": "ph4D0",
+    "who": "ph",
+    "text": "Ravi. Hold her hand.",
+    "today": true,
+    "secs": 2.24
+   },
+   {
+    "key": "rv4D1",
+    "who": "rv",
+    "text": "Okay. Okay. I've got you, Amma.",
+    "today": true,
+    "secs": 2.98
+   },
+   {
+    "key": "am4D1",
+    "who": "am",
+    "tag": "tender",
+    "text": "Your hand is so cold, Ravi.",
+    "where": "ending D: Amma, her eyes opening",
+    "today": false
+   },
+   {
+    "key": "rv4D2",
+    "who": "rv",
+    "tag": "tearful",
+    "text": "I know, Amma. I know.",
+    "where": "ending D: Ravi",
+    "today": false
+   },
+   {
+    "key": "ph4D1",
+    "who": "ph",
+    "text": "You kept your place. That is where it starts. But there were two people afraid in this room, and you are the one who could see.",
+    "today": true,
+    "secs": 11.05
+   },
+   {
+    "key": "q4D1",
+    "who": "q4",
+    "text": "I kept to my part. Next time I'll see the people too.",
+    "today": true,
+    "secs": 4.25
+   }
+  ]
+ },
+ {
+  "scene": "close",
+  "head": "SHE STANDS (every ending's last scene)",
+  "lines": [
+   {
+    "key": "q4R1",
+    "who": "q4",
+    "text": "Oh my god, she's standing!",
+    "today": true,
+    "secs": 2.17
+   },
+   {
+    "key": "rv4R1",
+    "who": "rv",
+    "text": "Amma... you're standing. After all these years!",
+    "today": true,
+    "secs": 4.59
+   },
+   {
+    "key": "ml4R1",
+    "who": "ml",
+    "text": "Unbelievable... Amma, you're on your feet!",
+    "today": true,
+    "secs": 3.53
+   },
+   {
+    "key": "ph4z0",
+    "who": "ph",
+    "text": "May all beings, without limit, without end, have a share in the merit just now made: those I have seen, and those I have never seen.",
+    "today": true,
+    "secs": 10.56
+   },
+   {
+    "key": "ml4z1",
+    "who": "ml",
+    "text": "Slowly, Amma. Slowly.",
+    "today": true,
+    "secs": 2.56
+   },
+   {
+    "key": "am4z1",
+    "who": "am",
+    "text": "Thank you, Mother.",
+    "today": true,
+    "secs": 1.18
+   },
+   {
+    "key": "am4z2",
+    "who": "am",
+    "tag": "tender",
+    "text": "They haven't eaten, Mala. Where is my big pot?",
+    "where": "the close: Amma, looking to the kitchen",
+    "today": false
+   },
+   {
+    "key": "rv4z1",
+    "who": "rv",
+    "tag": "laughing",
+    "text": "Amma, sit down first!",
+    "where": "the close: Ravi, laughing and crying",
+    "today": false
+   },
+   {
+    "key": "am4z3",
+    "who": "am",
+    "tag": "amused",
+    "text": "Seven years I am sitting.",
+    "where": "the close: Amma",
+    "today": false
+   },
+   {
+    "key": "ph4z1",
+    "who": "ph",
+    "text": "Keep seeing her doctors. What happened tonight is what happened tonight. It is not a promise.",
+    "today": true,
+    "secs": 6.63
+   }
+  ]
+ }
+]

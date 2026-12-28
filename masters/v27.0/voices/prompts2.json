@@ -1,0 +1,232 @@
+{
+ "ml4o1": {
+  "who": "ml",
+  "voice": "PIuCDYHMakaExG7GFyLU",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[polite] Come in, come in. Sorry, the lift is so slow. You want some water?",
+  "say": "Come in, come in. Sorry, the lift is so slow. You want some water?",
+  "where": "opening film: at the door, from behind her brother"
+ },
+ "q4o3": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[polite] I'm okay, thank you.",
+  "say": "I'm okay, thank you.",
+  "where": "opening film: at the door"
+ },
+ "rv4o2": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[uneasy] Grandmaster, I'll be honest. We've had a lot of people come.",
+  "say": "Grandmaster, I'll be honest. We've had a lot of people come.",
+  "where": "opening film: in the hall, low, so that she does not hear"
+ },
+ "q4h4": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[gentle] Did she fall?",
+  "say": "Did she fall?",
+  "where": "play, history: to Ravi"
+ },
+ "rv4h3": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[puzzled] No. That's the thing. One morning she just said her legs were heavy.",
+  "say": "No. That's the thing. One morning she just said her legs were heavy.",
+  "where": "play, history: Ravi"
+ },
+ "rv4h4": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[bitter] And every one of them said can. Confirm can.",
+  "say": "And every one of them said can. Confirm can.",
+  "where": "play, history: Ravi, from across the room"
+ },
+ "ml4h4": {
+  "who": "ml",
+  "voice": "PIuCDYHMakaExG7GFyLU",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[proud] People still stop me downstairs. How's your mother? When is she coming back?",
+  "say": "People still stop me downstairs. How's your mother? When is she coming back?",
+  "where": "play, history: at the photograph"
+ },
+ "q4h5": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[gentle] Not yet, Amma. What does it feel like?",
+  "say": "Not yet, Amma. What does it feel like?",
+  "where": "play, history: down beside her chair"
+ },
+ "am4h2": {
+  "who": "am",
+  "voice": "cyzr0852QKE5DHnjiRWw",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "history",
+  "prompt": "[weary] Like carrying a big child on my back. All day.",
+  "say": "Like carrying a big child on my back. All day.",
+  "where": "play, history: Amma"
+ },
+ "rv4b1": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "blessing",
+  "prompt": "[anxious] Will it hurt her?",
+  "say": "Will it hurt her?",
+  "where": "play, the blessing: as the lamp is lit"
+ },
+ "q4b1": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "blessing",
+  "prompt": "[calm] Stand where she can see you.",
+  "say": "Stand where she can see you.",
+  "where": "play, the blessing: to Ravi"
+ },
+ "ml4t3": {
+  "who": "ml",
+  "voice": "PIuCDYHMakaExG7GFyLU",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "trance",
+  "prompt": "[urgent] Ravi, wait. Look at her face.",
+  "say": "Ravi, wait. Look at her face.",
+  "where": "film: the trance: her hand on his arm; he pulls it off"
+ },
+ "q4A2": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[ashamed] Ravi. I'm sorry. I should have talked to you.",
+  "say": "Ravi. I'm sorry. I should have talked to you.",
+  "where": "ending A: he has let go of him"
+ },
+ "rv4A3": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[exhausted] It's okay. Just... it's my mother.",
+  "say": "It's okay. Just... it's my mother.",
+  "where": "ending A: Ravi, his eyes on her"
+ },
+ "q4B2": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[shaken] I'm okay. Is she okay?",
+  "say": "I'm okay. Is she okay?",
+  "where": "ending B: on the floor, to Mala"
+ },
+ "ml4B4": {
+  "who": "ml",
+  "voice": "PIuCDYHMakaExG7GFyLU",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[shaken] She's okay. You scared all of us.",
+  "say": "She's okay. You scared all of us.",
+  "where": "ending B: Mala"
+ },
+ "rv4C2": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[frightened] You're sure?",
+  "say": "You're sure?",
+  "where": "ending C: Ravi, half turned to his mother"
+ },
+ "q4C2": {
+  "who": "q4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[gentle] That's what I see. Go on.",
+  "say": "That's what I see. Go on.",
+  "where": "ending C: to Ravi"
+ },
+ "am4D1": {
+  "who": "am",
+  "voice": "cyzr0852QKE5DHnjiRWw",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[tender] Your hand is so cold, Ravi.",
+  "say": "Your hand is so cold, Ravi.",
+  "where": "ending D: Amma, her eyes opening"
+ },
+ "rv4D2": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[tearful] I know, Amma. I know.",
+  "say": "I know, Amma. I know.",
+  "where": "ending D: Ravi"
+ },
+ "am4z2": {
+  "who": "am",
+  "voice": "cyzr0852QKE5DHnjiRWw",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[tender] They haven't eaten, Mala. Where is my big pot?",
+  "say": "They haven't eaten, Mala. Where is my big pot?",
+  "where": "the close: Amma, looking to the kitchen"
+ },
+ "rv4z1": {
+  "who": "rv",
+  "voice": "mnlHLlgagNmPlvf52KvT",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[laughing] Amma, sit down first!",
+  "say": "Amma, sit down first!",
+  "where": "the close: Ravi, laughing and crying"
+ },
+ "am4z3": {
+  "who": "am",
+  "voice": "cyzr0852QKE5DHnjiRWw",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[amused] Seven years I am sitting.",
+  "say": "Seven years I am sitting.",
+  "where": "the close: Amma"
+ }
+}

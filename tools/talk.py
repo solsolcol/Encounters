@@ -4,12 +4,20 @@
   python3 -I tools/talk.py v32.0            the whole talk as a script, to be read aloud
   python3 -I tools/talk.py v32.0 --write    script/talk2.json (its order, for whoever shoots it) and voices/prompts2.json (for whoever voices it)
 It refuses a line of today that is missing or out of its order, a key used twice, a new line that wears an old line's key, and a feeling that is more than one."""
-import importlib.util, json, os, sys
+import importlib.util, json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(v):
     p = os.path.join(R, 'masters', v, 'script', 'talk2.py'); s = importlib.util.spec_from_file_location('talk2_' + v.replace('.', '_'), p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+def lines_now(v, m):
+    """the chapter's lines of today: its own script/lines.json, or, where a chapter is older than that file, its rows in the voice registry (src/voicelines.js; `CH` in its talk2.py says whose), their acting tag set aside"""
+    p = os.path.join(R, 'masters', v, 'script', 'lines.json')
+    if os.path.exists(p) and not getattr(m, 'CH', None): return json.load(open(p, encoding='utf-8'))
+    js = "const fs=require('fs'),vm=require('vm'),w={};vm.runInContext(fs.readFileSync('src/voicelines.js','utf8'),vm.createContext({window:w,console}));console.log(JSON.stringify(w.__VOICE__.LINES.filter(r=>r.ch===process.argv[1]).map(r=>({key:r.id,who:r.who,text:r.text,secs:r.secs,where:r.where}))))"
+    L = json.loads(subprocess.run(['node', '-e', js, m.CH], capture_output=True, text=True, cwd=R, check=True).stdout)
+    for r in L: r['text'] = re.sub(r'\s*\[[^\]]*\]\s*', ' ', r['text'] or '').strip().replace('Grandmaster Puu', 'Grandmaster Pho')
+    return dict(lines=L)
 def main(v, write):
-    m = load(v); D = json.load(open(os.path.join(R, 'masters', v, 'script', 'lines.json'), encoding='utf-8')); L = {r['key']: r for r in D['lines']}; seen, new, words, out, P = set(), 0, 0, [], {}
+    m = load(v); D = lines_now(v, m); L = {r['key']: r for r in D['lines']}; seen, new, words, out, P = set(), 0, 0, [], {}
     wps = 2.6; tot = 0
     for sc, head, rows in m.S:
         o = dict(scene=sc, head=head, lines=[]); out.append(o); print('\n## ' + sc.upper() + ' · ' + head); today = []; secs = 0
