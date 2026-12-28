@@ -1,0 +1,542 @@
+diff --git a/farm-with/e5c4-3.json b/farm-with/e5c4-3.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e5c4-3.json
+@@ -0,0 +1,30 @@
++[
++ {
++  "chapter": "e5c4",
++  "kind": "seen",
++  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 213619 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
++  "sign": "gone",
++  "why": "which of a body's own files draws it: the nine have a head that moves (docs of F-CAST, 25 Dec 2026): a face near enough to be read is drawn by the moving one (the skin Buffer N, the lashes, the mouth), past 2.5 m on the lighter body with a hole where the face is (hole N); the same person, the same place, the same moment (R167: a face never drops; R196: they speak with their lips)"
++ },
++ {
++  "chapter": "e5c4",
++  "kind": "seen",
++  "who": "Buffer 11972 < e5c4|Buffer 14047 < e5c4|Buffer 189163 < e5c4|Buffer 193364 < e5c4|Buffer 193852 < e5c4|Buffer 194297 < e5c4|Buffer 196096 < e5c4|Buffer 196743 < e5c4|Buffer 197180 < e5c4|Buffer 200575 < e5c4|Buffer 203594 < e5c4|Buffer 203642 < e5c4|Buffer 205297 < e5c4|Buffer 205996 < e5c4|Buffer 2136 < e5c4|Buffer 213619 < e5c4|Buffer 216875 < e5c4|Buffer 220312 < e5c4|Buffer 221816 < e5c4|Buffer 233158 < e5c4|Buffer 236667 < e5c4|Buffer 2472 < e5c4|Buffer 36056 < e5c4|Buffer 38201 < e5c4|Buffer 39101 < e5c4|Buffer 41264 < e5c4|Buffer 41472 < e5c4|Buffer 41590 < e5c4|Buffer 4443 < e5c4|Buffer 45025 < SmartRigArmature|Buffer 4518 < e5c4|Buffer 4563 < e5c4|Buffer 4578 < e5c4|Buffer 4593 < e5c4|Buffer 46099 < SmartRigArmature|Buffer 4653 < e5c4|Buffer 4668 < e5c4|Buffer 47053 < e5c4|Buffer 4728 < e5c4|Buffer 4923 < e5c4|Buffer 51559 < e5c4|Buffer 57015 < e5c4|char1 30823 < Armature|char1 31233 < Armature|char1 31361 < Armature|char1 31522 < Armature|char1 33276 < Armature|char1 33784 < Armature|char1 37790 < Armature|hole 30823 < Armature|hole 31233 < Armature|hole 31361 < Armature|hole 31522 < Armature|hole 33276 < Armature|hole 33784 < Armature|hole 37790 < Armature|hole 45025 < SmartRigArmature|hole 46099 < SmartRigArmature",
++  "why": "which of a body's own files draws it: the nine have a head that moves (docs of F-CAST, 25 Dec 2026): a face near enough to be read is drawn by the moving one (the skin Buffer N, the lashes, the mouth), past 2.5 m on the lighter body with a hole where the face is (hole N); the same person, the same place, the same moment (R167: a face never drops; R196: they speak with their lips)"
++ },
++ {
++  "chapter": "e5c4",
++  "kind": "body",
++  "who": "p54ryan|p54jason|p53lily|p54benny|p54meiling|p54rose|p53desmond|p4mala|p4ravi",
++  "most": 3,
++  "why": "whoever speaks nods a little with their own words (src/faces/cast.mjs headBeat, half of what the finale's people do), by less than a centimetre or two at the head; and Benny's arm in his fall, which is kept off his body as he goes, by two at the elbow (R196: people speak with their faces and their heads)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "mover",
++  "who": "group < e5c4 #10",
++  "most": 2,
++  "why": "the shadow on the ground under Benny as he goes down goes with him: seven millimetres"
++ }
++]
+diff --git a/farm-with/standard.json b/farm-with/standard.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/standard.json
+@@ -0,0 +1,501 @@
++{
++ "about": "THE FACE STANDARD (R166 of docs/V33.0-E5C5-PLAN.md; docs/FACE-STANDARD.md). What a face in this game is brought to, and what tools/face/facecheck refuses. Lengths in mm on the person's own scale; light as a share of their cheek's, in linear light. `from` says whose number it is: Chad's own pick (his message), or the source in docs/research/V33.0-EYELIDS.md.",
++ "target": {
++  "man": {
++   "eye_high": 8.4,
++   "eye_wide": 23.7,
++   "lid_edge_light": 0.16,
++   "lid_thick": [
++    1.7,
++    1.1
++   ],
++   "lashes": {
++    "LASH": 0.9,
++    "LASHN": 2.6,
++    "LASHW": 1.5,
++    "LASHA": 0.58,
++    "LASHLINE": 1.9,
++    "LASHLA": 0.6,
++    "LASHENDS": 0.04,
++    "LASHSPAN": "0.03,1.05",
++    "LASHTAPER": 0.75,
++    "LASHFADE": 0.75
++   },
++   "shade": {
++    "TALLLIDR": 1.8,
++    "TALLSHADE": 0.58,
++    "TALLREACH": 1.1,
++    "TALLLOW": 0.32
++   },
++   "under_keep": null,
++   "from": "Master Zavier as Chad picked him, build 168: eye height R136 and R139, width R143 to R146 and R150, shade R140 to R147, lashes R138 and R147; approved from the side R165"
++  },
++  "woman": {
++   "eye_high": 9.2,
++   "eye_wide": 22.0,
++   "lid_edge_light": 0.56,
++   "lid_thick": [
++    1.0,
++    0.9
++   ],
++   "lashes": {
++    "LASH": 1.0,
++    "LASHN": 2.1,
++    "LASHW": 1.15,
++    "LASHA": 0.6,
++    "LASHLINE": 1.3,
++    "LASHLA": 0.7,
++    "LASHENDS": 0.04,
++    "LASHSPAN": "0.03,1.03",
++    "LASHTAPER": 0.7,
++    "LASHFADE": 0.75
++   },
++   "shade": {
++    "TALLLIDR": 1.8,
++    "TALLSHADE": 0.3,
++    "TALLREACH": 0.75,
++    "TALLLOW": 0.2
++   },
++   "under_keep": 0.35,
++   "from": "Cheryl as she stands in build 168 (her eyes 10.1 and 9.9 high, 23.2 and 22.0 wide, never changed; a little under them, so a natural face is left alone); her lashes and the skin under her eyes: main's reading of 23 Dec 2026"
++  }
++ },
++ "shared": {
++  "almond": {
++   "TALLALMOND": 1,
++   "TALLALMPEAK": 0.46,
++   "TALLALMQ": 1.0,
++   "from": "R151"
++  },
++  "eyes_alike": {
++   "high": 0.5,
++   "wide": 1.0,
++   "from": "R139: why are left and right eyes not the same size"
++  },
++  "eye_depth": {
++   "aim": 9.6,
++   "from": "outer corner to the front of the eye 10 to 11 mm, SD about 2.5 (van den Bosch 1999); 10.2 on Zavier, 9.0 on Cheryl, approved R165"
++  },
++  "over_eyes_light": {
++   "none_from": 0.76,
++   "whole_at": 0.6,
++   "from": "R132: his was 0.6 and read as punched; hers at 0.79 never did"
++  },
++  "over_eyes_slope": {
++   "none_to": 15,
++   "whole_at": 22,
++   "most": 0.8,
++   "from": "R132: his 20 to 25 degrees down, hers 10 to 17"
++  },
++  "under_eyes_light": {
++   "to": 0.8,
++   "from": "a real under-eye is about 0.8 of the cheek (R165, item 15)"
++  },
++  "brow_gap": {
++   "most": 2.1,
++   "from": "R152: his brows' heads stood 4.4 and 2.2 mm short of the inner corners, 2.1 and none after"
++  }
++ },
++ "caps": {
++  "lift": 2.0,
++  "lift_over_drawn": 1.0,
++  "widen_each_corner": 2.5,
++  "forward": 3.8,
++  "corner_back": 3.2,
++  "brow_in": 2.5,
++  "lid_shade": 0.7,
++  "keep_brow_before_eye": 1.5,
++  "fold_hangs": 1.8,
++  "keep_nose_before_eye": 2.0,
++  "from": "about what Zavier's own picks changed him by (1.8 raised, 2.3 and 2.1 wider, 3.8 forward, 2.5 at the brow, 0.70 shade): past that a face is another person's. The corner back further than his 1.0: a woman with a low root to her nose cannot have her eye brought further forward. The brow and the root of the nose must still stand before the eye (Cheryl's least: 1.5 and 7.7), or the ball is a bulge. An eye whose painted lash line was taken off may go to 1.0 over the height it was DRAWN at (the night clerk: drawn 7.2 and 6.8 high, 5.7 and 5.4 left of it)"
++ },
++ "limits": {
++  "shapes": {
++   "what": "all eleven shapes, in their order, on the face, the mouth and the lashes",
++   "unit": "wrong",
++   "most": 0,
++   "from": "c_zface.js drives them by place"
++  },
++  "sheets": {
++   "what": "lids that close as skin over a ball",
++   "unit": "missing",
++   "most": 0,
++   "from": "R123, R128 to R135"
++  },
++  "two_sets": {
++   "what": "one set of lashes, never a second one painted on the lid",
++   "unit": "too many",
++   "most": 0,
++   "from": "R165: the lashes go missing as he blinks"
++  },
++  "eye_high": {
++   "what": "the open eye, high (the smaller one)",
++   "unit": "mm",
++   "least": 8.0,
++   "from": "R136: his open eyes look very small"
++  },
++  "eyes_alike": {
++   "what": "the two eyes, high, against one another",
++   "unit": "mm",
++   "most": 0.8,
++   "from": "R139: left and right not the same size"
++  },
++  "eye_wide": {
++   "what": "the open eye, wide (the smaller one)",
++   "unit": "mm",
++   "least": 20.0,
++   "from": "R143, R150: wider"
++  },
++  "eyes_alike_wide": {
++   "what": "the two eyes, wide, against one another",
++   "unit": "mm",
++   "most": 1.8,
++   "from": "R139"
++  },
++  "depth": {
++   "what": "the front of the eye before its outer corner",
++   "unit": "mm",
++   "least": 6.2,
++   "from": "R162: so bad from the side"
++  },
++  "depth_most": {
++   "what": "the same, the greater",
++   "unit": "mm",
++   "most": 11.5,
++   "from": "a bulging eye"
++  },
++  "ball": {
++   "what": "how round the eye stands in its opening",
++   "unit": "mm",
++   "least": 0.7,
++   "from": "R162: a flat plate in a hollow"
++  },
++  "foremost": {
++   "what": "the eye stands before its lower lid",
++   "unit": "mm",
++   "least": 0.3,
++   "from": "R162"
++  },
++  "hood": {
++   "what": "a fold hanging over the lid, its step",
++   "unit": "mm",
++   "most": 2.8,
++   "from": "R166: Ryan, a peak over the eye"
++  },
++  "hole": {
++   "what": "background seen through the face",
++   "unit": "sq mm",
++   "most": 0.05,
++   "from": "an opening behind the lid"
++  },
++  "inside": {
++   "what": "the inside of the skin seen round the eye",
++   "unit": "sq mm",
++   "most": 0.6,
++   "from": "the same"
++  },
++  "lash_root": {
++   "what": "the lashes rooted on the lid's edge, at every state",
++   "unit": "mm off",
++   "most": 1.2,
++   "from": "R123: not mounted at the right spot"
++  },
++  "lash_even": {
++   "what": "the lash line one even curve, at every state",
++   "unit": "mm",
++   "most": 0.5,
++   "from": "the night clerk, 23 Dec 2026: his shut lids' lashes stood along a lower edge read in waves (0.6 to 1.2); the approved faces 0.2 to 0.4"
++  },
++  "lash_off": {
++   "what": "the roots standing off the skin",
++   "unit": "mm",
++   "most": 2.2,
++   "from": "R123"
++  },
++  "lash_sunk": {
++   "what": "the roots sunk in the skin",
++   "unit": "mm",
++   "most": 1.2,
++   "from": "R123"
++  },
++  "lash_kept": {
++   "what": "of the open eye's lashes, how much is there through the blink",
++   "unit": "share",
++   "least": 0.45,
++   "from": "R165"
++  },
++  "lash_much": {
++   "what": "lashes on the open eye",
++   "unit": "sq mm",
++   "least": 8,
++   "from": "R138: he looks like he has none"
++  },
++  "lash_reach": {
++   "what": "the lashes run out to both corners",
++   "unit": "of the eye short",
++   "most": 0.08,
++   "from": "R147: cut off abruptly"
++  },
++  "lash_brown": {
++   "what": "the lashes are brown",
++   "unit": "warmth",
++   "least": 0.05,
++   "from": "no blue, no grey"
++  },
++  "lash_dark": {
++   "what": "the lashes are dark",
++   "unit": "of white",
++   "most": 0.42,
++   "from": "the same"
++  },
++  "dots": {
++   "what": "bright points on a closing lid",
++   "unit": "sq mm",
++   "most": 0.05,
++   "from": "a dotted line"
++  },
++  "outline": {
++   "what": "a dark outline on a closing lid",
++   "unit": "sq mm",
++   "most": 0.4,
++   "from": "R130, R131: that black outline"
++  },
++  "lid_tone": {
++   "what": "the shut lid against the cheek",
++   "unit": "times",
++   "least": 0.55,
++   "from": "R132: punched"
++  },
++  "lid_tone_high": {
++   "what": "the same, the paler",
++   "unit": "times",
++   "most": 1.2,
++   "from": "a pale patch"
++  },
++  "lid_red": {
++   "what": "the shut lid redder than the skin right over it",
++   "unit": "times",
++   "most": 1.07,
++   "from": "25 Dec 2026, a judge of her asleep: pale ovals laid on the eyes, pinker than the skin round them"
++  },
++  "lid_rough": {
++   "what": "the shut lid's shape, crumpled",
++   "unit": "of 100",
++   "most": 2.5,
++   "from": "R128: crumpled"
++  },
++  "over_eyes": {
++   "what": "the skin over the eyes against the cheek",
++   "unit": "times",
++   "least": 0.6,
++   "from": "R132: punched"
++  },
++  "under_eyes": {
++   "what": "the skin under the eyes against the cheek",
++   "unit": "times",
++   "least": 0.7,
++   "from": "R165: under the eyes"
++  },
++  "white": {
++   "what": "dark cracks on the white of the eye",
++   "unit": "share",
++   "most": 0.03,
++   "from": "a brown crack"
++  },
++  "nostril": {
++   "what": "what is shut in under the nose is dark, against the cheek",
++   "unit": "times",
++   "most": 0.45,
++   "from": "a pale drop at his nostril"
++  },
++  "brow_gap": {
++   "what": "the brows' heads short of the inner corners",
++   "unit": "mm",
++   "most": 1.0,
++   "from": "R152: more inwards"
++  },
++  "mouth_shut": {
++   "what": "the mouth shut at rest: teeth or lining seen",
++   "unit": "sq mm",
++   "most": 0.9,
++   "from": "teeth, a white line"
++  },
++  "teeth": {
++   "what": "the teeth's own white",
++   "unit": "of white",
++   "most": 0.6,
++   "from": "a white line"
++  },
++  "mouth_hole": {
++   "what": "a hole behind the open lips",
++   "unit": "sq mm",
++   "most": 6.0,
++   "from": "through the mouth"
++  },
++  "seam": {
++   "what": "the face's rim moves off the body",
++   "unit": "mm",
++   "most": 0.02,
++   "from": "a crack round the face"
++  },
++  "light": {
++   "what": "the light of a mixed feeling against the skin's own direction, the hundredth worst point",
++   "unit": "degrees",
++   "most": 12.0,
++   "from": "a hard grey band over each eye, a second eyebrow, on her fear (24 Dec 2026)"
++  },
++  "between": {
++   "what": "the skin between the two brows, against a brow's own darkness",
++   "unit": "of a brow",
++   "most": 0.1,
++   "from": "R179: brows that read as one"
++  },
++  "pinholes": {
++   "what": "dark dots on the skin of a face that moves, five faces, three turns, three sizes, drawn as the chip draws them",
++   "unit": "dots",
++   "most": 4,
++   "from": "rows of black pinholes above her lip (24 Dec 2026)"
++  },
++  "threads": {
++   "what": "triangles of skin that still join the open lips",
++   "unit": "",
++   "most": 0,
++   "from": "red threads across an open mouth (24 Dec 2026)"
++  }
++ },
++ "moving": {
++  "about": "what the chapter's code must hold (read by facecheck --code off its c_cast.js and c_zface.js; the motion check's kind `face` reads it as it plays, on every build)",
++  "blink_down_s": [
++   0.06,
++   0.15
++  ],
++  "blink_up_s": [
++   0.15,
++   0.55
++  ],
++  "blink_longest_wait_s": 8.0,
++  "glint_share_of_the_look": 0.5,
++  "full_face_within_m": 7.0,
++  "lips_most_a_second": 12.2,
++  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open 0.08 later and then a slow last third; ours since 25 Dec 2026, held against them picture by picture: down in 0.075, shut a thirtieth, two thirds open again in 0.18, the rest by 0.40; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: one place lays them, no look nobody asked for, never past the mark, set at once only on a cut or a seek, NO random darts, ever; HOW they go: since build 178, for R186 and R197 (`extremely rigid and stiff looking`, `barely animation at all`): the wait of 0.3 s and the slow spring of build 169 brought them to the thing a second after they were asked, behind the head; now they go the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, and then hold the thing in the room while the head comes round (docs/research/V34.0-HIGGSFIELD-FACES.md section 6); full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
++  "gaze_deg_a_second_most": 110,
++  "gaze_go_s": 0.12,
++  "gaze_go_s_a_degree": 0.014,
++  "motion_check": "tools/filmcheck/page.js, kind `face`: over 130 degrees a second in the head, or their line of sight IN THE ROOM over 3 degrees there and back within 0.6 s with both ways faster than 10 degrees a second, or off what they look at by over 3 degrees for over 0.8 s, is a fault"
++ },
++ "known": {
++  "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse",
++  "d91f6859b546e5dd": {
++   "file": "p4malahf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.48 mm, at least 8)",
++    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (1.48 sq mm, at most 0.4)",
++    "lid_tone": "dark lids as delivered (R200) (0.48 times, at least 0.55)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (2.58 of 100, at most 2.5)",
++    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.55 times, at least 0.6)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.36 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
++    "light": "the light of a mixed fear, the hundredth worst point: 16 degrees where 12 are asked; no hard edge in the near pictures (17.21 degrees, at most 12)",
++    "pinholes": "the check opens her mouth, and her file carries no movement of a voice: she says nothing in this chapter and her lips never part (c_zzface.js MUTE54; finish.sh) (109.00 dots, at most 4)"
++   }
++  },
++  "9221f4c377756255": {
++   "file": "p4ravihf.glb",
++   "limits": {
++    "inside": "seven tenths of a square millimetre at the rim of an eye, not seen in the near pictures (0.72 sq mm, at most 0.6)",
++    "lid_tone": "dark lids as delivered (R200) (0.48 times, at least 0.55)",
++    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.36 times, at least 0.6)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.46 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
++    "mouth_shut": "his moustache over the lips as delivered; he says nothing in this chapter and his lips never part (c_zzface.js) (14.81 sq mm, at most 0.9)",
++    "seam": "his jaw's rim under the collar, moved only by an open jaw: his never opens here (2.39 mm, at most 0.02)",
++    "light": "the light of a mixed fear, the hundredth worst point: 16 degrees where 12 are asked; no hard edge in the near pictures (12.19 degrees, at most 12)",
++    "pinholes": "the check opens his mouth, and his file carries no movement of a voice: he says nothing in this chapter and his lips never part (c_zzface.js MUTE54; finish.sh) (5.00 dots, at most 4)"
++   }
++  },
++  "6c4050d9f5ca1e52": {
++   "file": "p53desmondhf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.54 mm, at least 8)",
++    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.03 mm, at most 2.8)",
++    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.20 sq mm, at most 0.05)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.42 of 100, at most 2.5)",
++    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.65 times, at least 0.7)"
++   }
++  },
++  "a7283a9cb1c5904f": {
++   "file": "p53lilyhf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.80 mm, at least 8)",
++    "dots": "a few bright points on a closing lid, a sixth of a second in a blink (0.42 sq mm, at most 0.05)",
++    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (0.87 sq mm, at most 0.4)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.12 of 100, at most 2.5)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.62 times, at least 0.7)",
++    "between": "the frown lines painted between the brows as delivered (R200) (0.64 of a brow, at most 0.1)"
++   }
++  },
++  "418654b78aab01d0": {
++   "file": "p54bennyhf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (6.07 mm, at least 8)",
++    "eyes_alike": "the two eyes as delivered (R200) (1.14 mm, at most 0.8)",
++    "ball": "a flat, narrow eye as delivered (R200) (0.23 mm, at least 0.7)",
++    "foremost": "a flat, narrow eye as delivered (R200) (-0.00 mm, at least 0.3)",
++    "lid_red": "the lid's own skin as delivered, a hair redder than the skin over it (1.08 times, at most 1.07)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.94 of 100, at most 2.5)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.76 times, at most 0.45)",
++    "between": "the frown lines painted between the brows as delivered (R200) (0.44 of a brow, at most 0.1)"
++   }
++  },
++  "b2951728d9a72a98": {
++   "file": "p54jasonhf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (5.78 mm, at least 8)",
++    "ball": "a flat, narrow eye as delivered (R200) (0.17 mm, at least 0.7)",
++    "foremost": "a flat, narrow eye as delivered (R200) (0.06 mm, at least 0.3)",
++    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (0.97 sq mm, at most 0.4)",
++    "lid_red": "the lid's own skin as delivered, a hair redder than the skin over it (1.07 times, at most 1.07)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (4.45 of 100, at most 2.5)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.68 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.64 times, at most 0.45)"
++   }
++  },
++  "f6e1f7a505201f4f": {
++   "file": "p54meilinghf.glb",
++   "limits": {
++    "eyes_alike": "the two eyes as delivered (R200) (0.96 mm, at most 0.8)",
++    "dots": "a few bright points on a closing lid, a sixth of a second in a blink (0.07 sq mm, at most 0.05)",
++    "lid_red": "the lid's own skin as delivered, a hair redder than the skin over it (1.09 times, at most 1.07)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (2.56 of 100, at most 2.5)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.58 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.46 times, at most 0.45)",
++    "light": "two hundredths of a degree over the limit: her list of movements is kept in shares of a thousandth (12.02 degrees, at most 12)"
++   }
++  },
++  "d8d4a7083a465160": {
++   "file": "p54rosehf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (5.52 mm, at least 8)",
++    "ball": "a flat, narrow eye as delivered (R200) (0.40 mm, at least 0.7)",
++    "foremost": "a flat, narrow eye as delivered (R200) (0.15 mm, at least 0.3)",
++    "inside": "six tenths of a square millimetre at the rim of an eye, not seen in the near pictures (0.60 sq mm, at most 0.6)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (5.86 of 100, at most 2.5)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.67 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.73 times, at most 0.45)",
++    "between": "the frown lines painted between the brows as delivered (R200) (0.54 of a brow, at most 0.1)"
++   }
++  },
++  "f52e7ba41765cf6c": {
++   "file": "p54ryanhf.glb",
++   "limits": {
++    "inside": "three quarters of a square millimetre at the outer rim of his left eye, seen only from 45 degrees aside while the lid is shut (a sixth of a second in a blink); nothing of it seen in the near pictures, half a metre off, in six films (28 Dec 2026) (0.77 sq mm, at most 0.6)",
++    "outline": "the painted line of the delivered eye's upper lashes, seen only while the lid comes down (1.05 sq mm, at most 0.4)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.61 of 100, at most 2.5)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.64 times, at least 0.7)",
++    "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.79 times, at most 0.45)",
++    "light": "the light of a strong anger at the outer end of his right lid, where the shelf over the eye was made one skin (ryanhead.py): one point in 250 more than 30 degrees off; drawn as the chip draws it no edge is seen (anger, fear, half a blink), and he is never angry here (18.24 degrees, at most 12)"
++   }
++  }
++ }
++}
+\ No newline at end of file
