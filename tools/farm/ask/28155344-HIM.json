@@ -1,0 +1,52 @@
+{
+ "id": "28155344-HIM",
+ "by": "HIM",
+ "commit": "ac11b4b3e7057d7b1c6149fb88d5ab8776943150",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "open2, motion",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; for f in desk phone; do for h in 0 1; do echo \"-- $f him=$h\"; [ $h = 1 ] && export HIM=1 || unset HIM; PLAIN=1 PAGES=3 CH=e5c3 FRAME=$f node tools/filmcheck/filmcheck.mjs 2>&1 | grep \"NEW\\|new,\\|NOT\\|PASS\\|Error\" | cut -c1-170; done; done",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, words and faces",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; for f in phone desk; do node tools/hud/saidtest.mjs --jobs 3 --frame $f --out $FARM_OUT/$f e5c3 2>&1 | tail -4 | cut -c1-240; done; node tools/hud/saidbox.mjs $FARM_OUT/box.json 2>&1 | tail -2 | cut -c1-200; node tools/hud/saidface.mjs $FARM_OUT/phone $FARM_OUT/desk $FARM_OUT/box.json 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, chapter data and engine",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; node chaptertest.mjs 2>&1 | tail -8 | cut -c1-240; node fixturetest.mjs 2>&1 | tail -4 | cut -c1-240",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, net e5c3",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; node tools/net/net.mjs check e5c3 --words 60 2>&1 | tail -70 | cut -c1-260",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, net e5c4",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; node tools/net/net.mjs check e5c4 --words 40 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, net e5c5",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; node tools/net/net.mjs check e5c5 --words 40 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "assets browser"
+  },
+  {
+   "name": "open2, inventory e5c3",
+   "run": "bash farm-with/nearmake.sh > $FARM_OUT/near.txt 2>&1 || { tail -5 $FARM_OUT/near.txt; exit 1; }; grep \"near body\" $FARM_OUT/near.txt; node tools/inventory.mjs e5c3 --run --brief 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28155344-HIM.patch"
+}
