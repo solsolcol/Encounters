@@ -11,6 +11,8 @@ SETS['inD']={'lily':(296.5,-1.6,1.25,34),'ryan':(296.98,-1.96,1.45,23),'rose':(2
 SETS['balA']={'lily':(300.52,2.08,1.25,-9),'ryan':(299.75,3.45,1.0,90),'zavier':(300.78,2.38,1.52,-44)}
 SETS['balB']=dict(SETS['balA'],rose=(299.37,1.96,1.27,11)); SETS['balD']=dict(SETS['balB'],benny=(298.65,1.7,1.41,23),meiling=(301.42,1.85,1.36,-29))
 SETS['later']={'zavier':(299.0,-.7,1.52,10),'stool':(299.76,3.47,.35,90)}
+SETS['sup']=dict(SETS['ring'],benny=(-1.94,97.3,1.03,0),rose=(-1.94,98.7,.96,180),ravi=(-.95,102.2,1.42,200),mala=(-1.5,102.4,1.31,100),zavier=(1.72,97.55,1.52,290))
+SETS['sup']['lily']=(1.49,96.71,1.25,300)
 def see(st,L,A,vd,vp,show=True):
     P=SETS[st]; f=[A[0]-L[0],A[2]-L[2]]; h=math.hypot(*f); f=[f[0]/h,f[1]/h]; r=(-f[1],f[0]); pit=math.degrees(math.atan2(A[1]-L[1],h)); out=[]
     hd=math.degrees(2*math.atan(math.tan(math.radians(vd/2))*16/9)); hp=math.degrees(2*math.atan(math.tan(math.radians(vp/2))*390/844))
