@@ -1,0 +1,22 @@
+{
+ "id": "28072846-DESKde",
+ "by": "DESKde",
+ "commit": "433b9c81fcabbe34da9bab1352e952120cdc18a4",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "m e4c5 desk",
+   "run": "PLAIN=1 CH=e4c5 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "m e4c5 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e4c5 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28072846-DESKde.patch"
+}
