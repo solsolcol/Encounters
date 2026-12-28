@@ -20,8 +20,8 @@ ed('b_worldl_light.js',[
  ("if (!V) { T[i].value = rlNo; continue; } T[i].value = V.tex; W[i] = 1;","RLNOW[i] = V || null; if (!V) { T[i].value = rlNo; continue; } T[i].value = V.tex; W[i] = 1;"),
  ("    /* what stays of a look's own even light, over each place's share:",cube+"    /* what stays of a look's own even light, over each place's share:")])
 ed('b_world.js',[("plantAside, chairB, lightTable,","plantAside, chairB, lightTable, lightCube, wallNear,")])
-ed('c_yfilm.js',[("[D.x + 1.2, 1.25, D.z - 0.3], { fp: 64, fd: 54 }),","[D.x + 0.25, 1.30, D.z - 0.35], { fp: 64, fd: 54 }),"),("[D.x + 0.5, 1.35, D.z - 0.1], { fp: 66, fd: 56 }),","[D.x + 0.05, 1.32, D.z + 0.02], { fp: 66, fd: 56 }),")])
 P
+git diff --quiet HEAD -- $P/c_yfilm.js $P/z_shots.js $P/z_tail.js || { echo 'STOP: a file of DIR3s is changed'; exit 1; }
 $S/ag/hotel/w/asm.sh; git add -N $P 2>/dev/null; git diff --binary HEAD -- $P src/chapters/e5/e5c3.js docs/inventory/allow.json > $S/ag/hotel/OUT/thing.diff; git diff --stat HEAD -- $P src/chapters docs/inventory | cat; wc -c < $S/ag/hotel/OUT/thing.diff; cp src/chapters/e5/e5c3.js $S/ag/hotel/w/thing.e5c3.js
 # my larger piece laid back
 git reset -q -- masters 2>/dev/null || true; for f in $(ls $B); do cmp -s $B/$f $P/$f || { rm -f $P/$f; cp $B/$f $P/$f; }; done; $S/ag/hotel/w/asm.sh | head -1 | cut -c1-60

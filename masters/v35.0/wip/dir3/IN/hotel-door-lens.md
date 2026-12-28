@@ -1,0 +1,4 @@
+FROM HOTEL, 15:28 UTC, 28 Dec. A PROPOSAL FOR YOUR FILE, c_yfilm.js, to take or leave. I have changed nothing of yours.
+The thing at the door now comes as one torn body of black smoke with something like a face in it. With the lens as it is, on a phone, half of it is past the left edge at 4.46 to 4.62.
+In svDoorFilm's film, the keys at T.force and T.hit look at [D.x + 1.2, 1.25, D.z - 0.3] and [D.x + 0.5, 1.35, D.z - 0.1]. Looking at [D.x + 0.25, 1.30, D.z - 0.35] and [D.x + 0.05, 1.32, D.z + 0.02] puts the face in the middle of a phone's picture.
+WRITTEN SO IT DOES NOT PASS: the motion check says "door NEW lens, 4.00 to 5.33, x22, worst 62.48 degrees a second changed in a frame". The turn needs a longer ease before T.force (or a cut). Pictures with that lens: ag/hotel/w/t1/t1/door_04.*-p.jpg

@@ -1,0 +1,3 @@
+#!/bin/bash
+# checks.sh <chapter> ... : motion on both pages, lips' times, the net, here, one after another; w/checks-<ch>.txt
+S=/tmp/claude-0/s/917798009212/scratchpad; cd $S/ag/heads2/t270; for C in "$@"; do O=../w/checks-$C.txt; : > $O; for F in phone desk; do [ $F = phone ] && export FRAME=phone || unset FRAME; PLAIN=1 PAGES=2 CH=$C ENC_DIST=dist OUT=$S/ag/heads2/w/fc/$C-$F.json nice timeout 900 node tools/filmcheck/filmcheck.mjs 2>&1 | grep "NEW\|PASSED\|  !" | cut -c1-260 | sed "s/^/$C $F /" >> $O; done; unset FRAME; node tools/face/lates.mjs $C 2>&1 | grep "FAULT\|PASSED" | cut -c1-240 | sed "s/^/$C lates /" >> $O; nice timeout 900 node tools/net/net.mjs check $C 2>&1 | tail -4 | cut -c1-260 | sed "s/^/$C net /" >> $O; echo CHECKED >> $O; done

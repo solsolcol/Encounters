@@ -6,7 +6,7 @@ i = F.index("edit('c_ymorning.js', ["); j = F.index('\n])', i); FL = []; exec('d
 def edit(f, L):
     p = R + f; s = open(p, encoding='utf-8').read(); n = 0
     for a, b in L:
-        if b in s: continue
+        if (b and b in s) or (not b and a not in s): continue
         assert s.count(a) == 1, (f, s.count(a), a[:140]); s = s.replace(a, b); n += 1
     open(p + '.new', 'w', encoding='utf-8').write(s); import os; os.replace(p + '.new', p); print(f, n, 'joins')
 edit('a_head.js', [("  const PRESETS = { VILLAGE, ROAD, TREE, HILL, HILLFILM, MORNING };", """  /* (28 Dec 2026: the same morning in the room behind his front door, before anybody has drawn a curtain: the day stands at one end of it, and a candle burns) */
@@ -20,11 +20,9 @@ edit('c_yfilm.js', [
  ("hairFilm(t < T.walk, t < T.hold ? 0 : t > T.hold + 0.01 ? 1 : WLK.hairOff, t);", "hairFilm(t < T.walk || (t >= T.zv54A4 + 6.6 && t < T.village), t < T.hold ? 0 : t > T.hold + 0.01 ? 1 : WLK.hairOff, t);      // (and once more, nothing of it left on him, for the torch he let fall: it lies there still as they go)"),
  ("const tipAt = { jason: T.js54C1 - 0.2, meiling: T.ry54C2 + 0.4, rose: T.ry54C2 + 0.9, benny: T.ry54C2 + 1.4, desmond: T.up - 0.2, lily: T.up + 0.3, ravi: T.ry54C2 + 1.9, mala: T.up + 0.1 };", "const tipAt = tipAC(T), drawn = DRAWN(T);"),
  ("const CWAYS = (() => { const back = (m) => { const f = faceIn(STATION.turn.line.s); return [-Math.sin(f) * m, -Math.cos(f) * m]; }, go = T.zv54C3 + 4.35, GO = CGO,", "const CWAYS = (() => { const go = T.zv54C3 + 5.6, GO = CGO,"),
- ("if (n === 'jason') { acts.push({ t: T.js54C1 - 0.6, go: [jB], v: 1.2, up: 0.7, down: 0.8 }, { t: T.ry54C3 + 0.75, step: back(0.34), secs: 1.05 }); s0 = STATION.turn.line.s + 3.2 - 0.34; d0 = jA.d * 0.5; }", "if (n === 'jason') { acts.push({ t: T.js54C1 - 0.6, go: [jB], v: 1.2, up: 0.7, down: 0.8 }); s0 = STATION.turn.line.s + 3.2; d0 = jA.d * 0.5; }\n          /* (28 Dec 2026, c_yac.js: they stood on one spot while he told them; \"with every word, all of them looked harder\": each comes nearer to it, slowly, on the word that has caught them) */\n          { const [t0, far] = drawn[n], pts = []; for (let m = 0.6; m < far - 0.2; m += 0.6) pts.push(roadPos(s0 + m, lp(d0, d0 * 0.76, m / far))); d0 *= 0.76; s0 += far; pts.push(roadPos(s0, d0)); acts.push({ t: t0, go: pts, v: 0.9, up: 1.0, down: 0.9 }); }"),
+ ("if (n === 'jason') { acts.push({ t: T.js54C1 - 0.6, go: [jB], v: 1.2, up: 0.7, down: 0.8 }, { t: T.ry54C3 + 0.75, step: back(0.34), secs: 1.05 }); s0 = STATION.turn.line.s + 3.2 - 0.34; d0 = jA.d * 0.5; }", "if (n === 'jason') { acts.push({ t: T.js54C1 - 0.6, go: [jB], v: 1.2, up: 0.7, down: 0.8 }); s0 = STATION.turn.line.s + 3.2; d0 = jA.d * 0.5; }\n          /* (28 Dec 2026, c_yzac.js: they stood on one spot while he told them; \"with every word, all of them looked harder\": each comes nearer to it, slowly, on the word that has caught them) */\n          { const [t0, far] = drawn[n], pts = []; for (let m = 0.6; m < far - 0.2; m += 0.6) pts.push(roadPos(s0 + m, lp(d0, d0 * 0.76, m / far))); d0 *= 0.76; s0 += far; pts.push(roadPos(s0, d0)); acts.push({ t: t0, go: pts, v: 0.9, up: 1.0, down: 0.9 }); }"),
  ("          if (n === 'meiling') acts.push({ t: T.ry54C2 + 0.95, step: back(0.3), secs: 1.05 }); if (n === 'rose') acts.push({ t: T.ry54C2 + 2.0, step: back(0.3), secs: 1.05 });\n", ""),
  ("          if (n === 'lily') { acts.push({ t: T.ry54C3 + 0.55, go: [roadPos(q.s + 0.75, q.d)], v: 0.95, up: 0.5, down: 0.6 }); s0 += 0.75; }\n", ""),
- ("const td = T.zv54C3 + 0.6 + 0.3 * ((i * 3) % 8) + (n === 'jason' ? 0.4 : 0), up =", "const td = downAC(n, T), up ="),
- ("lookMix(P1, [[crownPt(), up], [[side[0], 1.55, side[2]], him]], 0.9); });", "{ const g = P1.group, a = g.rotation.y; lookMix(P1, [[crownPt(), up], [[g.position.x + Math.sin(a) * 1.1, 0.15, g.position.z + Math.cos(a) * 1.1], him]], 0.95); } });"),
  ("if (t >= T.walk) { rest.onFrame(t); if (T.village != null && t < T.village) cEight(t); return; }", "if (t >= T.walk) { rest.onFrame(t); if (T.village != null && t < T.village) { cEight(t); boyAC(T, t); } return; }"),
  ("pourAt: () => POUR.at", "pourAt: (k) => pourOf(k).at"),
 ])
@@ -39,7 +37,7 @@ if 'pourOf(k)' not in body:
     def one(x, y):
         global body; assert body.count(x) == 1, (body.count(x), x[:90]); body = body.replace(x, y)
     one("      M0.dipper.visible = false;\n", "      M0.dipper.visible = seen && pouring;      // (28 Dec 2026, A and C: seen past Master Zavier's shoulder, his back before his hands: the bowl's rim, and the water out of it)\n")
-    one("const DIP = [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08];", "const DIP = seen ? [head[0] + 0.17, head[1] + 0.20, head[2]] : [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08];")
+    one("const DIP = [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08];", "const DIP = [head[0] + 0.16, head[1] + 0.27, head[2] - 0.08]; if (seen) { DIP[0] = head[0] + 0.17; DIP[1] = head[1] + 0.20; DIP[2] = head[2]; }")
     one("const top = 2.05,", "const top = seen ? DIP[1] - 0.035 : 2.05,")
     s = s[:a] + body + s[b:]; open(R + 'c_ymorning.js.new', 'w', encoding='utf-8').write(s); import os; os.replace(R + 'c_ymorning.js.new', R + 'c_ymorning.js'); print('c_ymorning.js: the pour')
 edit('c_ymorning.js', FL + [
@@ -56,3 +54,9 @@ if "himLooksAC('A', T)" not in s:
     i = s.index("          A: (T) => [[T.zv54A3 - 0.35"); j = s.index('\n', i); s = s[:i] + "          A: (T) => himLooksAC('A', T)," + s[j:]
     i = s.index("C: (T) => [[T.later, T.later + 2.6"); j = s.index('...himAltar54(T)] }', i); s = s[:i] + "C: (T) => himLooksAC('C', T) }" + s[j + len('...himAltar54(T)] }'):]
     open(p + '.new', 'w', encoding='utf-8').write(s); import os; os.replace(p + '.new', p); print('c_zzahim.js: his looks')
+edit('c_ymorning.js', [
+ ("      morningTorch(true);\n","      if (!isAC(k)) morningTorch(true);      // (A and C, 28 Dec 2026: every morning picture of theirs is taken from outside his eyes, and the lamp he carries is what lights it: src/films/shots.mjs `key`)\n"),
+ ("const go = (n, j, a, way, b, turn, t0)","const goers = isAC(k) ? names.slice().sort((p, q) => firstOut(k, p) - firstOut(k, q)) : names, go = (n, j, a, way, b, turn, t0)"),
+ ("waysApart(names.map((n, j) => go(n, j, PL('leave', n)","waysApart(goers.map((n, j) => go(n, j, PL('leave', n)"),
+ ("journeyF(P, t >= later && W.out ? W.out[n] : W.in[n], t); });","journeyF(P, t >= later && W.out ? W.out[n] : W.in[n], t); if (outAC(k, T, t)) hideF(P); });"),
+])

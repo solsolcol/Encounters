@@ -11,4 +11,4 @@ f=open(D+'w/farm.diff','rb').read().decode('utf-8','replace'); k=f.index('diff -
 E
 rm -f src/chapters/e5/e5c3.js; python3 -I tools/assemble.py --chapter e5c3 2>&1 | tail -2 | cut -c1-200; node --check src/chapters/e5/e5c3.js && timeout 40 node chaptertest.mjs e5c3 2>&1 | tail -3 | cut -c1-300
 sed -i 's# assets/faces-e5c3.json"# assets/faces-e5c3.json chaptertest.mjs"#' $D/w/opendiff.sh; bash $D/w/opendiff.sh 2>&1 | tail -2 | cut -c1-100
-rm -f $D/w/on.tgz; tar czf $D/w/on.tgz src/main.js src/people src/films masters/v31.0/parts masters/v31.0/assemble.py build.py assets/faces-e5c3.json chaptertest.mjs; ls -la $D/w/on.tgz | awk '{print $5}'
+rm -f $D/w/on.tgz; tar czf $D/w/on.tgz src/faces/lids.mjs src/main.js src/people src/films masters/v31.0/parts masters/v31.0/assemble.py build.py assets/faces-e5c3.json chaptertest.mjs; ls -la $D/w/on.tgz | awk '{print $5}'

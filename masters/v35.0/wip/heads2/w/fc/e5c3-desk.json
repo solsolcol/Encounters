@@ -1,8 +1,8 @@
 {
  "chapter": "e5c3",
- "asset": "e5c3.e0ffff0d32.js",
- "sha1": "116529b6ef86b66dfd7697dc9cf390bc495d4663",
- "at": "2026-12-28T14:48:14.441Z",
+ "asset": "e5c3.7525b0c3b9.js",
+ "sha1": "407a5e66f72bef8f72158a4ad3734c7a0a0953bc",
+ "at": "2026-12-28T15:39:36.647Z",
  "films": {
   "open": {
    "secs": 35,
@@ -69,7 +69,20 @@
     "pim": 360,
     "lily": 644
    },
-   "faults": []
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "lily",
+     "t0": 51.23,
+     "t1": 51.23,
+     "n": 1,
+     "worst": 6.73,
+     "note": "degrees its head goes round in one picture",
+     "seen": 1,
+     "take": "Idle_3"
+    }
+   ]
   },
   "endC": {
    "secs": 64.5,
@@ -244,7 +257,7 @@
   "faces": 4243,
   "stoop": 7567
  },
- "new": 0,
+ "new": 1,
  "known": 0,
  "meant": 14,
  "dnf": 0,

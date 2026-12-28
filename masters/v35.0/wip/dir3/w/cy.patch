@@ -1,5 +1,5 @@
---- /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/w/cy.tip	2026-12-28 15:11:07.045796866 +0000
-+++ /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/tree/masters/v31.0/parts/c_yfilm.js	2026-12-28 15:00:00.182204276 +0000
+--- /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/w/cy.tip	2026-12-28 15:37:00.054598375 +0000
++++ /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/tree/masters/v31.0/parts/c_yfilm.js	2026-12-28 15:36:33.869287029 +0000
 @@ -31,0 +38,4 @@
 +    const shotF = (name, t) => SHOTS53.at(name, t, camera.aspect < 1), ownF = (name, t) => SHOTS53.eyes(name, t, camera.aspect < 1);
 +    function lightF(name) { const L = LIGHT53[name]; if (!L) { f1Look(name); return; } if (F1.lit !== name) { F1.lit = name; if (kit && kit.daylight) kit.daylight(L, 0); } }
@@ -40,11 +40,16 @@
 +        /* (v35.0: his eyes end on what he came for, clear of the window's post: "we stop on a stranger's roof") */
 +        keyAt(T.window + 1.94, 'window', [WORLD_AT.spawn.x + 0.95, EYE, WORLD_AT.spawn.z - 0.10], [WORLD_AT.spawn.x + 12.2, 2.20, WORLD_AT.spawn.z - 4.2], { fp: 58, fd: 46 }),
 +        keyAt(T.end, 'window', [WORLD_AT.spawn.x + 0.55, EYE, WORLD_AT.spawn.z + 0.10], [WORLD_AT.spawn.x + 11.8, 2.22, WORLD_AT.spawn.z - 3.9], { fp: 62, fd: 50 })
-@@ -84 +126,2 @@
+@@ -84 +126,4 @@
 -        if (t < T.lift) standF(cast.pim, STATION.lobby.pim.x, STATION.lobby.pim.z, STATION.lobby.pim.ry, t); else hideF(cast.pim);
-+        /* (v35.0: she is met once before it matters: her eyes come up out of her book, she knows him, she nods) */
-+        if (t < T.lift + 0.67) { lookBack(cast.pim); standF(cast.pim, STATION.lobby.pim.x, STATION.lobby.pim.z, STATION.lobby.pim.ry, t); if (t > 16.4) { const up = smo(c01((t - 18.42) / 0.55)), nod = 0.13 * Math.exp(-Math.pow((t - 19.32) / 0.17, 2)); lookNow(cast.pim, atHim(lpZ(LOB.x - 3.70, LOB.x + 0.48, up), lpZ(0.95, 1.62, up) - (0.8 + 4.2 * up) * nod, lpZ(LOB.z - 3.88, LOB.z - 4.0, up)), 1, 0.8, 0.02);      /* (the picture turns her 44 degrees: what she looks at here is turned back by as much) */ } } else hideF(cast.pim);
-@@ -91 +134,12 @@
++        /* (v35.0: she is met once before it matters: her head comes up out of her book as he pushes the door; she knows him; she nods; and her eyes go from him along the board of keys) */
++        if (t < T.lift + 0.67) { lookBack(cast.pim); standF(cast.pim, STATION.lobby.pim.x, STATION.lobby.pim.z, STATION.lobby.pim.ry, t);
++          if (t > 14.9) { const up = smo(c01((t - 16.8) / 0.6)), off = smo(c01((t - 18.8) / 0.5)), nod = 0.13 * Math.exp(-Math.pow((t - 18.42) / 0.17, 2)), hz = Math.max(Z - 0.4, Z + 2.4 - 1.32 * Math.max(0, t - 16.9)), to = (a, b, c) => lpZ(lpZ(a, b, up), c, off);
++            lookNow(cast.pim, atHim(to(X - 3.86, X + 0.45, X - 3.2), to(1.08, 1.60, 1.63) - (0.8 + 5.6 * up) * (1 - off) * nod, to(Z - 3.70, hz, Z - 4.62)), 1, 0.8, 0.02); } } else hideF(cast.pim);
+@@ -88 +133 @@
+-        WORLD.liftNum(t < T.lift + 0.9 ? '1' : t < T.lift + 1.8 ? '2' : '3', t < T.lift + 2.8 ? 1 : 0);
++        WORLD.liftNum(t < T.lift + 0.9 ? '1' : t < T.lift + 1.8 ? '2' : '3', t < T.lift + 2.8 ? 1 : 0, t >= T.lift + 2.25 && t < T.room - 0.53 ? '5' : '');      // (v35.0: and by itself, on a click of its own, the lamp of the fifth floor: somebody up there calls it)
+@@ -91 +136,12 @@
 -        WORLD.liftDoors(3, t < T.lift + 3.0 ? 0 : t < T.room ? smo(c01((t - T.lift - 3.0) / 2.2)) : 1); WORLD.doorOpen(3, 304, 0);
 +        WORLD.liftDoors(3, t < T.lift + 3.0 ? 0 : t < T.room ? smo(c01((t - T.lift - 3.0) / 2.2)) : 1);
 +        /* (v35.0, z_shots.js: the picture of a welcome) his own door opens on the latch, he stands in it and comes in, and it closes behind him; and the fifth-floor window, whose light sinks once and comes back */
@@ -55,16 +60,16 @@
 +        if (WORLD.doorGlass) WORLD.doorGlass(smo(c01((t - 16.45) / 0.8)) * (1 - smo(c01((t - 17.95) / 1.1))));
 +        glassTown(t >= T.window - 0.3 && t < T.window + 1.95);
 +        /* (v35.0, z_shots.js: his head is down before the little house; as it comes up its light swells by a third and stays: he is answered) */
-+        { const k = smo(c01((t - 10.95) / 0.8)) * (1 - smo(c01((t - 14.8) / 1.5))); WORLD.light('shrine', k > 0.002 ? 1 + 0.4 * k : null); if (t >= 9.76 && t < 12.36) lightF('BULBS' + (Math.round(6 * k) || '')); }
-+        /* (v35.0: "one cold blue window. Who is in there?" As he looks up at it its light goes out; it stays out) */
-+        WORLD.light('w508', t < 13.16 ? 1 : 1 - c01((t - 13.16) / 0.07));
-@@ -98,2 +152,3 @@
++        { const k = smo(c01((t - 10.95) / 0.8)) * (1 - smo(c01((t - 14.8) / 1.5))); WORLD.light('shrine', k > 0.002 ? 1 + 0.4 * k : null); if (t >= 9.0 && t < 12.05) lightF('BULBS' + (Math.round(6 * k) || '')); }
++        /* (v35.0: "one cold blue window. Who is in there?" and "whose window goes dark?" In all the front one window has a light behind it; as he looks up at it, it goes out; it stays out. The front's other lamps are out from the first picture; the two neighbours' only in the picture that asks one to find it) */
++        WORLD.light('w508', t < 13.2 ? 1 : 1 - c01((t - 13.2) / 0.07)); WORLD.light('others', t < 15.0 ? 0 : null); WORLD.light('next', t >= 12.05 && t < 13.75 ? 0 : null);
+@@ -98,2 +154,3 @@
 -              const t0 = T.lift + 3.35 + 0.17 * r, u2 = t - t0;
 -              const k = t < T.lift || t >= T.room ? 1 : u2 < 0 ? 0.08 : u2 < 0.75 ? (Math.sin(u2 * 47 + r) > 0.15 ? 1 : 0.1) * (u2 < 0.5 ? 0.85 : 1) : 1;
 +              /* (v35.0: seen from the corridor's far end they wake from the lift toward us, and the last three, those over us, do not: he comes out of the light toward them) */
 +              const out3 = !ownF('open', t) && t >= T.lift + 2.8 && t < T.room - 0.53, r2 = out3 ? order.length - 1 - r : r, t0 = T.lift + 3.35 + (out3 ? 0.30 : 0.17) * r2, u2 = t - t0;
 +              const k = out3 && r < 3 ? 0.04 : t < T.lift || t >= T.room ? 1 : u2 < 0 ? 0.08 : u2 < 0.75 ? (Math.sin(u2 * 47 + r) > 0.15 ? 1 : 0.1) * (u2 < 0.5 ? 0.85 : 1) : 1;
-@@ -103 +158,2 @@
+@@ -103 +160,2 @@
 -            if (t >= T.lift + 3.0 && t < T.room) f1Look(on * 2 >= F.tubes.length ? 'HALL' : 'HALLOUT'); } }
 +            /* (v35.0, z_shots.js: seen from the corridor's far end from the ding on: black, the car's light, then as light as as many tubes make it) */
 +            if (t >= T.lift + 2.8 && t < T.room - 0.53) lightF('WAKE' + Math.min(8, Math.round(8 * on / F.tubes.length))); } }

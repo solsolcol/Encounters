@@ -16,3 +16,9 @@ In the same part (c_zzbthrow.js; run throw53.py again). See ag/move/throws/see-o
 In the picture from the little house's own table (5.91 to 7.91) they are below the frame on a desktop and at its lowest edge on a phone (hands at 1.14 to 1.20 m).
 It needs nothing of the throws: it is asked only in the film `open` and only while his body is laid (HIM53.filmHim).
 IF THE OPENING GOES LIVE ALONE: the part may go with it whole (the throws lie unused until your pictures of the door, C and D are in: they are asked only where he is shown from outside).
+
+## 15:33 UTC · THE OPENING, TWO DOORS: HE OPENS THEM HIMSELF (they opened before a man with his arms hanging). Run throw53.py again (it says what it lays; it finds c_zzahim.js too)
+- THE HOTEL'S GLASS DOOR (your picture of 16.41): his right hand on the bar across the leaf, he pushes, it goes before him, his hand lets go as he is through (see-opening-glassdoor.jpg). His way there is three tenths later, for he stood in the glass as the leaf began to move (he was at the pane at 16.6): [16.0, 0.46, 63.38], [17.3, 0.42, 62.2], [19.1, 0.15, 59.7], [20.1, 0, 58.3].
+- HIS ROOM (24.91 on): he comes in with his hand on the lever and gives the leaf a push; his way a quarter of a second earlier, so that he is behind his door and not after it: [25.12, 0.42, -5.6], [25.95, 1.05, -5.58], [26.8, 2.0, -5.15], [27.55, 2.58, -4.45] (see-opening-roomdoor.jpg).
+- ENDING B, HIS OWN DOOR (24 s): he goes up to it (the mark [T.ly53B2 + 0.86, 1.46, -4.94], in place of 2.06, -4.74), draws it by its lever through half its way and lets it swing on; Auntie Lily is whole beside him in the opening (see-B-door.jpg). THE MORNING OF B: her hand goes out to his arm and comes back, her other on her belly; Desmond's hands before him (see-B-morning.jpg).
+All of it is the arm alone, reaching for where the lever is at that moment; the wrist is 12 cm short of it, the hand straight on from the forearm. Everything on your list is laid.
