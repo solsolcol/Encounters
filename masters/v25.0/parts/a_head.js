@@ -346,6 +346,7 @@
       noteWatch: 'In the dark you stood still and waited for it to show what it was.',
       noteWalk: 'In the dark you walked up to it and looked.'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'q2'
   };
 

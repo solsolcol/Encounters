@@ -353,5 +353,6 @@
       echoPerfect: 'PERFECT', echoGreat: 'GREAT', echoGood: 'GOOD', echoEarly: 'TOO EARLY', echoLate: 'MISSED', echoRun: 'x{n}', echoRound: '{h} of {n} on the beat',
       changeRoom: 'CHANGE THE ROOM'
     },
+    captions: 'play',         // (v35.0: its films write every line's words themselves; this: a line said in play where nobody can hear it, the game muted or the sound never here)
     sayPrefix: 'zv55'
   };

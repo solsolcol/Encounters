@@ -210,6 +210,7 @@
       objEquip: 'Open your bag and equip the amulet'
     },
     lines: { close: 'v3altar' },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'v3'
     /* No `voiceLine`: the opening film gives him four lines, and a fifth the
        moment the black lifts would be crowding them — chapter 2's reasoning,

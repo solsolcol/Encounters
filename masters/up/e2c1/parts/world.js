@@ -2,7 +2,7 @@
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
             assetBytes, rescueTextures, redoShadows,
             cnv, makeSoftDot, makeGrass, makeConcrete,
-            makeHellNote, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
+            makeHellNote, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
 
     const SHRINE = new THREE.Vector3(DATA.shrine.x, 0, DATA.shrine.z);
     const owned = [];

@@ -360,5 +360,6 @@
       // not the plan's: each goes when the play it stands for is built
       hotCleanse: 'Start the fight'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'q5'
   };

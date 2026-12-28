@@ -142,6 +142,7 @@
       interactTouch: 'the gap beside the bed'
     },
     lines: { near: 'v2near', close: 'v2gap', nearAt: 2.6 },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'v2'
   };
 

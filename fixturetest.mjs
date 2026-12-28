@@ -3084,6 +3084,35 @@ K.captionListReplaced = await until(() => document.getElementById('caption').que
 await p.evaluate(() => window.__enc.kit.captions(null));
 K.captionCleared = await until(() => !document.getElementById('caption').classList.contains('on') && window.__enc.kit.captionNow() === null, 15000)
   .then(() => true, () => false);
+await mark('bed.said');
+/* v35.0: THE HUNDRED-AND-TWENTIETH SEAM, `captions` / kit.said (Chad's R258: "does not overwrite or draw on top of some episodes that do already have words on screen"). The fixture declares nothing: with the game muted and words there to be had, a line said shows nothing and nothing is asked. Declared: a line said where nobody hears it
+   shows its pieces one after the other, who says it under each, and goes; the chapter's own words take its place whole, are not taken down by it nor it by theirs being taken down, and nothing is written over them, nor for half a second after they are gone; a line that begins as they are cut off, or as their last words are going, comes then; a
+   minigame's window takes the words away and lets none come; in a film they stand, clear of the drawn phone, and go with the film. (A line HEARD in play shows nothing: that needs a voice, tools/hud/saidtest.mjs, every line of every chapter) */
+const capNow = () => p.evaluate(() => { const el = document.getElementById('caption'); return el.classList.contains('on') ? el.querySelector('.capMain').textContent + (el.querySelector('.capSub').classList.contains('hide') ? '' : ' // ' + el.querySelector('.capSub').textContent) : ''; });
+const capIs = (t, ms = 20000) => p.waitForFunction((t) => { const el = document.getElementById('caption'); return t === '' ? !el.classList.contains('on') : el.classList.contains('on') && el.querySelector('.capMain').textContent === t; }, t, { timeout: ms }).then(() => true, () => false);
+const SW = { a: ['Somebody', 9, 0, 'The first piece,', 4.5, 'and the second.'], b: ['Somebody else', 90, 0, 'A line that goes on and on, long enough for a phone to show it on two rows of its own.'] };
+K.saidAbsent = await p.evaluate(async (SW) => { const E = window.__enc, n = E.said().log.length; window.__saidMuted = document.getElementById('mute').classList.contains('muted'); E.said().words.chtest = SW; E.setMuted(true); E.kit.said('a'); E.kit.said('b'); await window.__clk.frames(3);
+  return E.chapter.captions === undefined && !E.said().asked.includes('chtest') && E.said().log.length === n && !document.getElementById('caption').classList.contains('on'); }, SW);
+await p.evaluate(() => { const E = window.__enc; E.chapter.captions = 'films'; E.kit.said('a'); });
+K.saidPieces = await capIs('The first piece,') && (await capNow()).endsWith(' // Somebody') && await capIs('and the second.') && await capIs('');
+await p.evaluate(() => { const E = window.__enc; E.setMuted(false); E.kit.said('b'); });      // (the sound on, and no voice of that name sounding: it never landed)
+K.saidNeverLanded = await capIs(SW.b[3]);
+K.saidOwnWins = await p.evaluate(() => { window.__enc.kit.captions(null); return window.__enc.said().now === 'b'; }) && await p.evaluate(() => { const E = window.__enc; E.kit.captions([{ at: 0, end: 60, text: 'Its own' }, { at: 61, end: 62, text: 'And more' }]); return E.said().show('b') === false; }) && await capIs('Its own')
+  && await p.evaluate(() => { window.__enc.kit.captions(null); return true; }) && await capIs('');
+await p.waitForTimeout(700);
+K.saidAfterCut = await p.evaluate(() => { window.__enc.kit.captions([{ at: 0, end: 60, text: 'Its own again' }]); return true; }) && await capIs('Its own again') && await p.evaluate(() => { const E = window.__enc, el = document.getElementById('caption'); E.kit.captions(null); return E.said().show('b') === true && E.said().now === '' && el.querySelector('.capMain').textContent !== 'A line that goes on and on, long enough for a phone to show it on two rows of its own.'; }) && await capIs(SW.b[3]);
+await p.evaluate(() => { window.__enc.said().clear(); });
+K.saidAfterOwn = await p.evaluate(() => { window.__enc.kit.captions([{ at: 0, end: 4, text: 'Its last words' }]); return true; }) && await capIs('Its last words') && await p.evaluate(() => { const E = window.__enc; return E.said().show('b') === false; });      // (asked too soon: they have more than a moment to stand)
+await p.waitForTimeout(2700);
+K.saidAfterOwn = K.saidAfterOwn && await p.evaluate(() => { const E = window.__enc, el = document.getElementById('caption'); return E.said().show('b') === true && el.querySelector('.capMain').textContent === 'Its last words'; }) && await capIs(SW.b[3]);
+K.saidUnderWindow = await p.evaluate(() => { window.__saidEv = window.__enc.kit.event({ kind: 'tap', secs: 60 }); return true; }) && await until(() => window.__enc.kit.eventActive(), 20000).then(() => true, () => false) && await capIs('') && await p.evaluate(() => { const E = window.__enc, r = E.said().show('b'); E.kit.abortEvent(); return r === false; });
+await until(() => !window.__enc.kit.eventActive(), 20000).catch(() => {});
+K.saidFilm = await p.evaluate(() => window.__enc.kit.film('phone')) && await until(() => window.__enc.cine.active(), 20000).then(() => true, () => false) && await p.evaluate(async () => { const E = window.__enc; E.cine.seek(3.1); await window.__clk.frames(2); return E.said().show('b'); }) && await capIs(SW.b[3])
+  && await p.evaluate(async () => { await window.__clk.frames(3); const q = document.getElementById('caption').getBoundingClientRect(), f = document.getElementById('filmPhone').getBoundingClientRect(); window.__saidBoxes = [q, f].map(r => [r.left, r.top, r.right, r.bottom].map(Math.round)); return f.width > 50 && q.width > 50 && q.left >= 0 && (q.right <= f.left || q.left >= f.right || q.top >= f.bottom || q.bottom <= f.top); });
+if (!K.saidFilm) console.log('said in a film', JSON.stringify(await p.evaluate(() => [window.__saidBoxes, window.__enc.said().log.slice(-3), window.__enc.getState()])));
+await p.evaluate(() => window.__enc.cine.skip());
+K.saidGoneWithFilm = await until(() => window.__enc.getState() === 'play', 20000).then(() => true, () => false) && await capIs('');
+K.saidGivenBack = await p.evaluate(() => { const E = window.__enc; E.said().clear(); delete E.chapter.captions; delete E.said().words.chtest; E.setMuted(!!window.__saidMuted); return !E.said().now; });
 await mark('bed.film');
 /* v21.0: THE TWENTY-SIXTH SEAM — kit.film. From play, a declared film runs
    (state cine, the HUD hidden); at its end the state is PLAY again, no card;

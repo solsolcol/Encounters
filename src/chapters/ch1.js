@@ -97,6 +97,7 @@
     lines: { near: 'vpile', close: 'vnote', nearAt: 8 },
     // the deck's night, and the burner's fire getting louder as you near it
     ambience: { beds: [['amb', 0.33]], atShrine: ['fire', 0.6, 16] },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'v',
     // the asset key holding this chapter's note art; the engine loads it and
     // hands it back through setNoteTexture() once it lands

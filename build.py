@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "264"
+BUILD = "265"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):
     ASSETS[f'audiopack_{_k}'] = (f'assets/audiopack_{_k}.bin', True, False)
     ASSETS[f'opuspack_{_k}'] = (f'assets/opuspack_{_k}.bin', True, False)
     HOSTED_ONLY |= {f'audiopack_{_k}', f'opuspack_{_k}'}
+# v35.0: and each chapter's WORDS beside its sounds (what every take of it says, out of src/voicelines.js: tools/said.mjs, which says what is left out and stops here where a long line's breaks were never measured)
+import subprocess as _sp
+_wp = _sp.run(['node', 'tools/said.mjs', '--packs'], capture_output=True, text=True)
+assert _wp.returncode == 0, _wp.stderr.strip()
+for _k, _p in json.loads(_wp.stdout).items():
+    _new = d / f'assets/wordpack_{_k}.new'; _new.write_text(json.dumps(_p, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); _new.replace(d / f'assets/wordpack_{_k}.json')
+    ASSETS[f'wordpack_{_k}'] = (f'assets/wordpack_{_k}.json', True, False); HOSTED_ONLY.add(f'wordpack_{_k}')
 ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
 HOSTED_ONLY.add('opuspack')
 PACK_KEYS = {k for k in ASSETS if k.endswith('pack') or 'pack_' in k}

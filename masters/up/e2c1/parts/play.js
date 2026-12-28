@@ -210,9 +210,10 @@
       if (dayClock.t < speak.until) return false;
       const start = () => {
         speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25;
-        if (onStart) onStart();
+        if (kit && kit.said) kit.said(name); if (onStart) onStart();
       };
       if (worldSfx(name, vol)) { start(); return true; }
+      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
       speak.pending = { name, vol, start, give: dayClock.t + 3 };
       speak.until = dayClock.t + 0.2;            // a breath, not the line's length
       return true;
@@ -221,7 +222,7 @@
     function runSpeak() {
       const q = speak.pending;
       if (!q || dayClock.t < speak.until) return;
-      if (dayClock.t > q.give) { speak.pending = null; return; }
+      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
       else speak.until = dayClock.t + 0.2;
     }

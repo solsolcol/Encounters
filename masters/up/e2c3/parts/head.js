@@ -111,6 +111,7 @@
       hotTorch: 'E to pick up the torch',
       hotTorchTouch: 'Tap to pick up the torch'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'n3'
   };
 

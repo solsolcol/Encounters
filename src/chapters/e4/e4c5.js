@@ -614,6 +614,7 @@
       // not the plan's: each goes when the play it stands for is built
       hotCleanse: 'Start the fight'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'q5'
   };
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
@@ -14039,7 +14040,7 @@
        have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
     function sayLine(name, vol = 1, onStart, pan) {
       if (dayClock.t < speak.until) return false;
-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); if (silent) showLine(name); if (onStart) onStart(); };
+      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
       speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };

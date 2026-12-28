@@ -268,6 +268,7 @@
       loadBody: 'Magazine on. Cock. Safety catch on. TAP (or SPACE) as each bar reaches the band. Early counts against you.',
       loadGo: 'READY'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'n4'
   };
 

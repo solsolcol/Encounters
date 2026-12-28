@@ -259,5 +259,6 @@
       visionHeld: 'Keep your eyes on the water.',
       hotLook: 'Look'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'zv51'
   };

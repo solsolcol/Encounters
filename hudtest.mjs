@@ -65,7 +65,7 @@ if (part('rewrite')) { const r = run('samedecl', ['tools/hud/samedecl.mjs']);
 if (part('states')) { const bad = [];
   for (const [ctx, sizes] of [['phone', '384x650,390x844,740x340'], ['desk', '1280x720']]) {
     const o = path.join(OUT, 'sweep-' + ctx);
-    const r = run('sweep ' + ctx, ['tools/hud/hudsweep.mjs'], { OUT: o, CTX: ctx, STATES: 'hud,film,filmPhone,filmTitle,ev_nightMap_brief', SIZES: sizes });
+    const r = run('sweep ' + ctx, ['tools/hud/hudsweep.mjs'], { OUT: o, CTX: ctx, STATES: 'hud,film,filmPhone,filmTitle,filmSaid,filmSaidPhone,filmSaidTitle,ev_nightMap_brief', SIZES: sizes });
     const file = path.join(o, ctx + '.jsonl');
     let n = 0;
     if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) {

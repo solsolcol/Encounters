@@ -326,6 +326,7 @@
       /* (v24.7: the incense's three steps, PEEK-A-BOO's and COME BACK's words went with their minigames — Chad: "no need to
          have that minigame", three times; the lighting, the peek and the climb play by themselves) */
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'z5'
   };
 
@@ -5887,7 +5888,7 @@
        stops the chapter */
     function sayLine(name, vol = 1, onStart, pan) {
       if (dayClock.t < speak.until) return false;
-      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; heard.add(name); if (onStart) onStart(); };
+      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; heard.add(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
       if ((soundOff && soundOff()) || !worldSfx) { start(); return true; }
       if (worldSfx(name, vol, 1, pan)) { start(); return true; }
       speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };

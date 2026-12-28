@@ -1,6 +1,6 @@
   function build(ctx) {
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
-            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
+            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
 
     const world = new THREE.Group(); scene.add(world);
     const owned = [], madeTex = [], rigs = [], solids = [], boxes = [];

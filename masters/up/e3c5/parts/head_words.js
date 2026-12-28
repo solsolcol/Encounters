@@ -167,6 +167,7 @@
       /* (v24.7: the incense's three steps, PEEK-A-BOO's and COME BACK's words went with their minigames — Chad: "no need to
          have that minigame", three times; the lighting, the peek and the climb play by themselves) */
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'z5'
   };
 

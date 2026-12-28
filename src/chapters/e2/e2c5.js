@@ -159,6 +159,7 @@
       hotStores: 'Hand in your torch',
       hotOffice: 'Sign your clearance form'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'n5'
   };
 
@@ -171,7 +172,7 @@
   function build(ctx) {
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
+            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
 
     const owned = [];
     let alive = true;
@@ -994,8 +995,9 @@
     function sayLine(name, vol = 1, onStart) {
       if (!worldSfx) return false;
       if (dayClock.t < speak.until) return false;
-      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
+      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
       if (worldSfx(name, vol)) { start(); return true; }
+      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
       speak.pending = { name, vol, start, give: dayClock.t + 3 };
       speak.until = dayClock.t + 0.2;
       return true;
@@ -1003,7 +1005,7 @@
     function runSpeak() {
       const q = speak.pending;
       if (!q || dayClock.t < speak.until) return;
-      if (dayClock.t > q.give) { speak.pending = null; return; }
+      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
       else speak.until = dayClock.t + 0.2;
     }

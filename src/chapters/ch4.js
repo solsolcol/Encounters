@@ -142,6 +142,7 @@
        when interacting with the chair"). */
     lines: { near: 'v4near', act: 'v4sit', nearAt: 3.2 },
     voiceLine: 'v4voice',
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'v4'
   };
 

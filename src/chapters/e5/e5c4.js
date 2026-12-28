@@ -840,6 +840,7 @@
       /* (the decision's thing to press, Ryan himself, if he steps back from the question: mine) */
       hotPanel: 'Decide'
     },
+    captions: 'play',         // (v35.0: its films write every line's words themselves; this: a line said in play where nobody can hear it, the game muted or the sound never here)
     sayPrefix: 'zv54'
   };
   /* ================================================================ THE NINE WHO WALK BEHIND HIM: THEIR ROLES (masters/v32.0/
@@ -9286,7 +9287,7 @@
        beat chained on a line never stops */
     function sayLine(name, vol = 1, onStart, pan) {
       if (dayClock.t < speak.until) return false;
-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
+      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
       if (!VOICED.has(name)) { start(true); return true; }
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
       { const src = worldSfx(name, vol, 1, pan); if (src) { speak.src = src; speak.name = name; start(false); return true; } }

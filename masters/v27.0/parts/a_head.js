@@ -295,5 +295,6 @@
       noteNerve: 'You kept your Spirit Vision open too long. Your teacher closed it for you.',
       noteKept: 'You kept the green spirits away from her family.'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'q4'
   };

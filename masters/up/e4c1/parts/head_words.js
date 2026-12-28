@@ -177,6 +177,7 @@
       endAline: 'I don\'t know what I saw.',
       endDline: 'Some things I don\'t need to understand today.'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'q1'
   };
 

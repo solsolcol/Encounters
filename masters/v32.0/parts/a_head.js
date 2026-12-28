@@ -307,5 +307,6 @@
       /* (the decision's thing to press, Ryan himself, if he steps back from the question: mine) */
       hotPanel: 'Decide'
     },
+    captions: 'play',         // (v35.0: its films write every line's words themselves; this: a line said in play where nobody can hear it, the game muted or the sound never here)
     sayPrefix: 'zv54'
   };

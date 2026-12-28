@@ -274,6 +274,7 @@
       noteLost: 'Lost track of where you were while your body danced.',
       noteIncense: 'Lit incense at the medium\'s urn before you sat.'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'z3'
   };
 

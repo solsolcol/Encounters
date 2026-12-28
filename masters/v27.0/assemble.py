@@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC2 = os.path.join(ROOT, 'masters/v27.0/pinned/e4c3.js')
 OUT = os.path.join(ROOT, 'src/chapters/e4/e4c4.js')
 PARTS_DIR = os.path.join(os.path.dirname(__file__), 'parts')
-E4C3_SHA1 = '7a8c4f42ecef78fb03407470ab57576f86b1301c'      # chapter 3 as of v26.18 build 22 (live, deploy 6afc5a02afd87bfe8bd9386b)
+E4C3_SHA1 = 'b1aa3e99feaa40bb4e3f77b30a2828373c589d90'      # chapter 3 as of v26.18 build 22 (live, deploy 6afc5a02afd87bfe8bd9386b)
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [

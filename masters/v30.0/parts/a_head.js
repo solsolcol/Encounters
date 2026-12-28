@@ -269,5 +269,6 @@
       /* (the decision's thing to press, the amulet set on the table between them; mine) */
       hotAmulet: 'The amulet'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'zv52'
   };

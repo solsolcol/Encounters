@@ -146,6 +146,7 @@
     },
     lines: { near: 'n1near', close: 'n1near', nearAt: 2.4, act: 'n1act' },
     voiceLine: 'n1voice',
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'n1'
   };
 

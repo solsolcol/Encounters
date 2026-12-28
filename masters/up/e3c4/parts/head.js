@@ -187,6 +187,7 @@
       hotNaga: 'Hold the naga crystal ball',
       notePieces: 'Let your mind open to three pieces, one after another.'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'z4'
   };
 

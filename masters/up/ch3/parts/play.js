@@ -188,7 +188,7 @@
         gift.tLine = now;
         gift.to = Math.atan2(yaw.position.x - auntie.position.x, yaw.position.z - auntie.position.z);
         auntSet(true);
-        if (worldSfx) worldSfx('v3aunt6', 1.0);
+        if (worldSfx) worldSfx('v3aunt6', 1.0); if (kit && kit.said) kit.said('v3aunt6');
       }
       const u = (now - gift.tLine) / 1000;
       if (u < GIFT_LINE) { auntie.rotation.y = turnTo(gift.from, gift.to, ease(Math.min(1, u / GIFT_TURN))); return; }

@@ -274,5 +274,6 @@
       /* (the decision's thing to press, the lift's buttons, if he steps back from the question: mine) */
       hotPanel: 'Decide'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'zv53'
   };

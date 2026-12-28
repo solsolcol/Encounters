@@ -138,6 +138,7 @@
       hotRecruit: 'Ask him',
       hotRecruit2: 'Ask the recruit beside him'
     },
+    captions: 'films',        // (v35.0: every line's words under it in the films, who says them in italics)
     sayPrefix: 'n2'
   };
 

@@ -84,6 +84,8 @@ masterz-encounters-v*.zip
 # build, in both encodings.
 assets/audiopack*.json
 assets/opuspack*.json
+assets/wordpack_*.json
+assets/wordpack_*.new
 # the backup bundle split for delivery (the whole bundle is ignored above)
 Encounters-backup.bundle.part*
 # v15: and their binary twins, which the hosted build ships

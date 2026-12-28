@@ -128,6 +128,9 @@ body.cine #caption{bottom:calc(12vh + 10px)}   /* (in a scene: over the letterbo
   body.capFit.capNow:not(.cine):not(.evopen) #caption{transition:opacity .32s var(--ease),transform .32s var(--ease)}
   body.capsOn:not(.cine):not(.evopen) #hint{bottom:calc(var(--capTop,60px) + 6px)}
 }
+/* v35.0 (the 120th seam): in a film the words of a line are fitted where something the film draws stands in their place (main.js capFitFrame): they glide aside when it comes up under them, and a new line stands there from its first frame */
+body.capFit.cine #caption{transition:opacity .32s var(--ease),transform .32s var(--ease),bottom .25s var(--ease),left .25s var(--ease)}
+body.capFit.capNow.cine #caption{transition:opacity .32s var(--ease),transform .32s var(--ease)}
 #hudflash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;
   background:radial-gradient(ellipse at center,transparent 22%,var(--fc,#63D6C8) 130%)}
 #hudflash.on{animation:hudFlash var(--fs,.55s) ease-out}

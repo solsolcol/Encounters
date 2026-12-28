@@ -1,7 +1,7 @@
   function build(ctx) {
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass,
-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
+            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
 
     const owned = [];
     let alive = true;

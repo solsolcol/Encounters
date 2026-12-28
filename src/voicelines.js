@@ -1,7 +1,9 @@
 /* voicelines — every spoken line in the game, in one place.
    ---------------------------------------------------------------------------
    The engine plays a line by its sample name (`sfx(t, 'v2wake1')`, `say('vpile')`,
-   `speak('vA')`) and never reads this file: nothing here reaches the player.
+   `speak('vA')`) and never reads this file. Since v35.0 its WORDS do reach
+   the player: the build lays them under what is said (tools/said.mjs, the
+   chapters that declare `captions`: docs/SEAMS.md).
    It exists so the WORDS of every take are written down beside the take —
    who says it, where in the game it plays, what it says, how long it runs —
    because until v5.14 they were scattered across the plan docs and eight of
@@ -12,6 +14,7 @@
      Chad's sheet, beside the GAME TEXT tab; `import` writes an edited TEXT
      back into this file and reports which lines changed, which is the list
      of takes to regenerate.
+   - `tools/said.mjs` (the build) lays every line's words on the screen.
    - `chaptertest` checks that every voice take in assets/audio/ has a row
      here and every row has a take, so the registry cannot go stale as
      chapters add lines.
@@ -28,6 +31,9 @@
      cutscene's timing can be checked against it without opening the file.
    - `where` is written for Chad, in plain words; `note` carries anything a
      regeneration must know (shouted, whispered, retired, not used).
+   - `nocap: true` marks a take said in no language, on purpose (the black
+     ajahn's chant, the Thevada's voice): its letters are for the voice, and
+     never stand on the screen.
    Import edits `text` in place with a targeted replacement and touches
    nothing else, the same promise textsync makes to the chapter files, so
    keep every text on ONE line inside double quotes.                      */
@@ -1205,7 +1211,7 @@
     { id: "md3gasp", who: "medium3", ch: "e3c3", where: "The roar: the medium, as the Hanuman comes at him (v21.8 — Chad: \"The medium upon seeing it, should appear shocked and taken aback\")",
       text: "[gasps in shock] Hah...!", secs: 1.39 },
     { id: "md3chant", who: "medium3", ch: "e3c3", where: "Play: after the roar, the medium's incantation, WHISPERED quick in a spirit tongue (invented syllables: no word in any language, on purpose; hard to make out, on purpose)",
-      text: "[whispering] ngat kiep hwang lo tsiu mong dzai ling ngok hrit pau kau ngai lo sa hwang ngai kiep lo tsiu", secs: 4.27 },
+      text: "[whispering] ngat kiep hwang lo tsiu mong dzai ling ngok hrit pau kau ngai lo sa hwang ngai kiep lo tsiu", nocap: true, secs: 4.27 },
     { id: "as3back", who: "assistant3", ch: "e3c3", where: "Play: after the roar, the assistant",
       text: "[alarmed] Wah! Everybody, step back! Step back!", secs: 2.51 },
     { id: "z3A1", who: "jamesAdult", ch: "e3c3", where: "Scene A: he asks the medium to drive it out (v21.30)",
@@ -4159,27 +4165,27 @@
     { id: "zv55q2", who: "jamesAdult", ch: "e5c5", where: "the quiet, in every ending: the instinct, his voice (the case file's own)",
       text: "[reflective] But immediately afterwards I had one extremely strong instinct. Change the room. I did not argue with it.", secs: 8.41 },
     { id: "zv55v1", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Ovaro... esseth imaral.", secs: 4.25 },
+      text: "[solemn] Ovaro... esseth imaral.", nocap: true, secs: 4.25 },
     { id: "zv55v2", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Lareth ovaro, sovaru melith.", secs: 3.45 },
+      text: "[solemn] Lareth ovaro, sovaru melith.", nocap: true, secs: 3.45 },
     { id: "zv55v3", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Evrid... evrid esseth, tavrel.", secs: 5.37 },
+      text: "[solemn] Evrid... evrid esseth, tavrel.", nocap: true, secs: 5.37 },
     { id: "zv55v4", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Imaral dovaen. Ovaro sovaru.", secs: 2.73 },
+      text: "[solemn] Imaral dovaen. Ovaro sovaru.", nocap: true, secs: 2.73 },
     { id: "zv55v5", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Melith esseth... lareth evrid.", secs: 3.77 },
+      text: "[solemn] Melith esseth... lareth evrid.", nocap: true, secs: 3.77 },
     { id: "zv55v6", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Tavrel ovaro, imaral ilvaen.", secs: 3.05 },
+      text: "[solemn] Tavrel ovaro, imaral ilvaen.", nocap: true, secs: 3.05 },
     { id: "zv55v7", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Sovaru... melith ovaro esseth.", secs: 4.17 },
+      text: "[solemn] Sovaru... melith ovaro esseth.", nocap: true, secs: 4.17 },
     { id: "zv55v9", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Lareth... imaral esseth, ovaro.", secs: 4.09 },
+      text: "[solemn] Lareth... imaral esseth, ovaro.", nocap: true, secs: 4.09 },
     { id: "zv55v10", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, an answer: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[solemn] Melith dovaen, sovaru tavrel.", secs: 3.13 },
+      text: "[solemn] Melith dovaen, sovaru tavrel.", nocap: true, secs: 3.13 },
     { id: "zv55v11", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending but C, at DON'T MOVE, speaking to the shape close: THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[calm] Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel.", secs: 8.57 },
+      text: "[calm] Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel.", nocap: true, secs: 8.57 },
     { id: "zv55v12", who: "jamesAdult", ch: "e5c5", where: "the connection, every ending, at the second DON'T MOVE (after a flinch; always in C): THE THEVADA'S VOICE through his mouth, words of no language, never captioned (the plan's 4.5 and 14: his own voice, steady, a little lower than he speaks; each answer a different take) (mine: the made-up words)",
-      text: "[calm] Esseth, esseth... evrid ovaro. Tavrel imaral.", secs: 7.87 },
+      text: "[calm] Esseth, esseth... evrid ovaro. Tavrel imaral.", nocap: true, secs: 7.87 },
     { id: "zv55a0", who: "jamesAdult", ch: "e5c5", where: "A: his answer, said to her (R96: the endings began on her reply to words nobody said)",
       text: "[firm] Cheryl, I need you to leave the room first. Wait outside, and don't come in until I come out.", secs: 6.01 },
     { id: "ch55a1", who: "cheryl55", ch: "e5c5", where: "ending A: her answer (the plan's draft)",

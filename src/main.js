@@ -4739,13 +4739,58 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
 function kitCaptionsSet(list) {
   const L = Array.isArray(list) ? list.filter(q => q && (q.text || q.sub)).map(q => ({
     at: Math.max(0, +q.at || 0), end: Math.max(0, +q.end || 0), text: String(q.text || ''), sub: String(q.sub || '') })) : [];
+  if (kitCaps && !kitCaps.said) SAID.own = performance.now();          // (v35.0: a chapter's own words stood until now)
+  if (L.length) SAID.next = null;
+  if (!L.length && kitCaps && kitCaps.said) return;                    // (and what a chapter takes down is its own, never the words of a line being said)
   kitCaps = L.length ? { t0: performance.now(), list: L, last: Math.max(...L.map(q => q.end)) } : null;
+}
+/* v35.0 · THE HUNDRED AND TWENTIETH SEAM · THE WORDS UNDER WHAT IS SAID (25 and 28 Dec 2026). `captions: 'films'` in a chapter's DATA: in its films every line's words stand while it is heard, who says them in italics under, in the finale's own box and way; and in play, WHERE NOBODY CAN HEAR IT (the game muted, as every
+   desktop begins, or its volume at nothing, or the sound never landed), a line's words come up as it is said (`kit.said(name)`, which a chapter's line queue calls as a line begins; the first episode's lines are the engine's own: say, scaredGasp, the opening line). `captions: 'play'`: the second alone, for a chapter whose films
+   write their own. With the sound on, play's screens are as they were. A chapter that declares neither: nothing is fetched, nothing is asked, nothing changes.
+   THE WORDS ARE WRITTEN ONCE, in src/voicelines.js: the build lays each such chapter's beside its sounds (assets/wordpack_<chapter>.json, tools/said.mjs), fetched as the chapter opens; one that never came shows nothing. { take: [who, seconds, at, words, at, words ...] }, or a bare 1 for a take whose words the chapter shows itself.
+   A CHAPTER'S OWN WORDS ALWAYS WIN, WHOLE (Chad, R258: "does not overwrite or draw on top of some episodes that do already have words on screen in selective moments, such as during chanting moments"): while a list of the chapter's own stands, between its entries too, nothing is written; the chapter's takes the place of a line's
+   words the moment it is set; and in a film, whose cues are all known before they come, a line's words are gone half a second before a take the chapter captions itself. A line said over a chant stays unwritten, as it was. From the chapter's last word, or
+   from where it takes its own down, half a second belongs to neither; a line that begins in that time (or as the last words, which outlast their voice by a moment to be read, are going) has its words from then on (SAID.next): Pong's four answers to the master in episode 4 chapter 1, and Grandmaster Pho's first words after his chant in
+   every ending of episode 5 chapter 1, would have had none at all.
+   AND NOTHING ELSE THAT HOLDS THE PLACE IS WRITTEN OVER ("careful that it does not clash with any other ui or hud elements or buttons"): not over a minigame's window, a fight's or a ride's own screen, a cut-in; a panel, a card, a picture, the decision and the menu are states of their own, in which no caption is painted.
+   Where the box stands in play is the caption's own row of src/hudlayout.json, as for every chapter that shows words already; in a film it rests where the finale's rests, and where something a film draws over its picture stands there (the registry's `film`: a drawn phone, titles, the Skip button on a page turned sideways) it is fitted
+   by the very logic play's is (capFitFrame); a film with a face there has all its words on the lower bar (saidLow). SAID.log says what was asked and why it was not shown, for the test that enters every such moment (tools/hud/saidtest.mjs) */
+const SAID = { words: Object.create(null), asked: Object.create(null), own: -1e9, next: null, first: Object.create(null), log: [], films: () => CH.captions === 'films' }, SAID_TAIL = 1.5;
+const saidDeaf = () => muted || !(volume > 0.001);
+const saidBusy = () => tag.on || ['evopen', 'evbrief', 'railsOn', 'cutin', 'retryopen', 'pictureopen'].some(c => document.body.classList.contains(c));
+/* a chapter's words, asked for with its sounds and as quietly; answers when they are here, or will not be (asked again with the next asking of the sounds) */
+function saidLoad(key) {
+  const a = 'wordpack_' + key, C = window.__CHAPTERS__[key]; if (!HOSTED || !C || !C.captions || !ASSET_MAP[a]) return null;
+  return SAID.asked[key] || (SAID.asked[key] = assetBytes(a, true).then(b => { SAID.words[key] = JSON.parse(new TextDecoder().decode(b)); }).catch(() => { SAID.asked[key] = null; }));
+}
+/* a film's next take that the chapter captions itself, in seconds from now */
+function saidNextOwn(W) { let n = Infinity; if (cine) for (const q of cine.stings) { if (q.fired) continue; const s = STING_SAMPLE[q.kind]; if (s && W[s[0]] === 1) n = Math.min(n, q.at - cine.t); } return n; }
+function saidShow(name) {
+  const W = SAID.words[CH_KEY], q = W && W[name], film = state === 'cine', now = performance.now(), no = (why, ok = false) => { SAID.log.push([+(now / 1000).toFixed(2), name, state, why]); if (SAID.log.length > 400) SAID.log.shift(); return ok; };
+  if (!q) return no(W ? 'no words of it' : 'no words of this chapter'); if (q === 1) return no('its own'); if (!film && state !== 'play') return no('no play and no film'); if (saidBusy()) return no('something holds the place');
+  if (film && cine.dur - cine.t < 1 && !cine.paused) return no('the film is over first');      // (said as it ends, under the card that comes: episode 2 chapter 4's last line. Its words would stand a tenth of a second)
+  const own = film ? saidNextOwn(W) - 0.5 : Infinity, last = Math.min(Math.max(q[1] + (film ? 0.3 : 0.4), 1.2), own); if (last < 0.7) return no('the chapter\'s own come next');
+  const L = []; for (let i = 2; i < q.length; i += 2) if (q[i] < last - 0.3) L.push({ at: q[i], end: Math.min(i + 2 < q.length ? q[i + 2] : last, last), text: q[i + 1], sub: q[0] });
+  const C = { t0: now, list: L, last: L[L.length - 1].end, said: name, film: film ? cine : null };
+  C.from = SAID.own + 500; if (kitCaps && !kitCaps.said) { const t = (now - kitCaps.t0) / 1000; if (kitCaps.last - t > SAID_TAIL || kitCaps.list.some(e => e.at > t)) return no('the chapter\'s own stand'); C.from = kitCaps.t0 + kitCaps.last * 1000 + 500; }
+  if (C.from > now) { if (last * 1000 - (C.from - now) < 700) return no('the chapter\'s own have just gone'); SAID.next = C; return no('after the chapter\'s own', true); }
+  kitCaps = C; SAID.next = null; return no('shown', true);
+}
+/* a line as it begins in play: its words, if it cannot be heard */
+function kitSaid(name) { if (!name || state !== 'play' || !CH.captions) return; const r = voiceLog[voiceLog.length - 1]; if (!saidDeaf() && r && r.name === name && r.t1 == null) return; saidShow(name); }
+/* the first episode's narration where nobody can hear it: said once, in its words. `waits`: its sound has not come (the chapter's pack, or the browser's own sound); eight seconds of asking, and it is written */
+function saidQuiet(name, once, waits) {
+  if (!CH.captions || state !== 'play' || kitCaps || !name) return;
+  if (waits) { const t = performance.now(), f = SAID.first[name]; if (!f || t - f[1] > 1000) { SAID.first[name] = [t, t]; return; } f[1] = t; if (t - f[0] < 8000) return; }
+  if (saidShow(name) && once) narrated[name] = true;
 }
 function captionsFrame() {
   let k = -1;
+  if (SAID.next && performance.now() >= SAID.next.from && (!kitCaps || kitCaps.said || performance.now() - kitCaps.t0 >= kitCaps.last * 1000)) { const n = SAID.next; SAID.next = null; if (state === (n.film ? 'cine' : 'play') && performance.now() - n.t0 < (n.last - 0.4) * 1000) kitCaps = n; }      // (v35.0: the chapter's own words are gone, and half a second: the line that began as they went)
+  if (kitCaps && kitCaps.said && (saidBusy() || (kitCaps.film ? state !== 'cine' && !(state === 'play' && saidDeaf()) : state !== 'play' && state !== 'inventory' && state !== 'menu'))) kitCaps = null;      // (v35.0: something has come to hold the place, or the film they were said in is over)
   if (kitCaps) {
     const t = (performance.now() - kitCaps.t0) / 1000;
-    if (t > kitCaps.last + 0.5) kitCaps = null;
+    if (t > kitCaps.last + (kitCaps.said ? 0 : 0.5)) kitCaps = null;
     else if (state === 'play' || state === 'cine') kitCaps.list.forEach((q, i) => { if (t >= q.at && t < q.end) k = i; });
   }
   /* v24.24 (two review lenses, and a frame-by-frame model of the queue): a NEW list set while the old list's entry of the
@@ -4773,7 +4818,7 @@ function captionsFrame() {
      offsetHeight ignores the rise's transform. No earlier chapter offers a spot under a caption, so none of them moves. */
   document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
   document.body.classList.add('capsOn');
-  capFit.t = -1e9;                  // (v30.0: a new line is fitted on this frame, R73)
+  capFit.t = -1e9; capFit.lineT = performance.now();                  // (v30.0: a new line is fitted on this frame, R73)
 }
 /* v30.0 · THE CAPTION ON A PHONE, FITTED (Chad, 7 Dec 2026, R67, R69 and R73 of docs/V30.0-E5C2-PLAN.md: "you can move
    that subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all";
@@ -4918,11 +4963,11 @@ samsungAsk();
 const CAP_AVOID = (() => {
   const sel = HUD_LAYOUT.fixed.slice();
   for (const row of HUD_LAYOUT.fit) { if (row.id === 'subtitle') break; sel.push(row.items || row.box); }
-  return sel.concat(['#worldLoad', '#stick', '.capAvoid']).join(',');
+  return sel.concat(HUD_LAYOUT.film || [], ['#worldLoad', '#stick', '.capAvoid']).join(',');      // (v35.0: and what a film draws over its picture, none of it there in play)
 })();
 const CAP_GAP = 8, CAP_EVERY = 120, CAP_MINW = 150, CAP_TIE = 12;
 const capFit = { on: false, t: -1e9, sig: '', place: null, ins: null, insT: -1e9, meas: null, size: new Map(), now: false,
-  warned: false, seen: 0 };
+  warned: false, seen: 0, film: false, filmed: false, lineT: -1e9, skipKey: '', skipBox: null };
 if (typeof window !== 'undefined') {
   /* (v30.0, build 37: and what was remembered of each thing's SIZE is the old page's (a button drawn at another scale):
      kept, the subtitle stood 2 px narrower than it need for three seconds after a phone was turned, and two runs of
@@ -4965,8 +5010,9 @@ const CAP_SETTLE = 700;
 function capObstacles(W, H) {
   const out = [], now = performance.now();
   for (const el of document.querySelectorAll(CAP_AVOID)) {
-    if (!capSeen(el)) continue;
-    let r = el.getBoundingClientRect();
+    let r = null;
+    if (!capSeen(el)) { if (!capFit.film || el !== skipBtn || !cine || cine.noSkip) continue; r = capSkipRest(W, H); }      // (v35.0: the Skip button comes three seconds in; its place is kept from a film's first line, or the line that stands as it comes would have to move for it)
+    if (!r) r = el.getBoundingClientRect();
     /* (the loading word spans the screen's width with its word in the middle: the word is what is drawn) */
     if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
     if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
@@ -4986,6 +5032,11 @@ function capObstacles(W, H) {
   }
   return out;
 }
+/* (v35.0) where the Skip button will stand on this page: shown, read and put away in one task, once a page size */
+function capSkipRest(W, H) {
+  if (capFit.skipKey !== W + 'x' + H) { skipBtn.classList.remove('hide'); const q = skipBtn.getBoundingClientRect(); skipBtn.classList.add('hide'); capFit.skipKey = W + 'x' + H; capFit.skipBox = { left: q.left, top: q.top, right: q.right, bottom: q.bottom, width: q.width, height: q.height }; }
+  return capFit.skipBox;
+}
 function capSize(el, mw) {
   /* (floored, never rounded: a box half a pixel wider than the stretch it was measured for touched what bounds it, and
      was lifted over it for that: tools/probes/capsizes.mjs on a 360-wide phone, 7 Dec 2026) */
@@ -5004,14 +5055,14 @@ function capSize(el, mw) {
    widest free stretch, (4, 5) the same two a little lower, down to the very foot, (3) lifted in the middle, (6) a free
    stretch however tall the words then stand, (9) none clear; then the SOFT ones (the stick): stepped aside at that same
    height when there is room, never lifted for them (kept over the faint ring when there is not) */
-function capSolve(el, W, H) {
+function capSolve(el, W, H, filmB, low) {      // (v35.0: `filmB`: in a film, how high its own rest is, over the lower black bar; `low`: this film's words stand on the bar)
   const ins = capInsets(), obs = capObstacles(W, H);
   /* (R80, 7 Dec 2026: "the subtitles box feels too low and not balanced, maybe move it slightly higher": its resting foot
      9 % of the screen's height up, between 24 and 80 px (on a phone held upright about the height the fight's main button
      stands at, so beside it the two sit level), never under the safe area; shell.html's first-frame rule the same) */
   const BMIN = Math.max(10 * hudScale.k, ins.b + 4 * hudScale.k);   // (the very foot: where it stood before R80, and the lowest it goes; v30.0: in the HUD's units, as the stylesheet's)
   /* (v30.0: the stylesheet's own clamp(24px,9vh,80px), whose px ends follow the HUD's scale since the build's rewrite) */
-  const B0 = Math.max(BMIN, Math.round(Math.min(80 * hudScale.k, Math.max(24 * hudScale.k, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
+  const B0 = Math.max(BMIN, Math.round(filmB || Math.min(80 * hudScale.k, Math.max(24 * hudScale.k, H * 0.09)))), L0 = Math.max(8, ins.l + 8), R0 = W - Math.max(8, ins.r + 8);
   const TOP = Math.max(8, ins.top + 8);
   const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820 * hudScale.k, 2 * Math.min(cx0 - L0, R0 - cx0)));
   /* (half a pixel of give: two edges that only touch do not meet) */
@@ -5062,8 +5113,12 @@ function capSolve(el, W, H) {
     return null;
   };
   let base = null;
+  /* (v35.0: a film with a face where its words rest: they stand on the lower bar, as low as the Skip button lets them) */
+  if (low) for (let b = BMIN; !base && b < B0; b += 2) if (!meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 7 };
   /* (1) its resting height, in the middle */
-  if (!meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
+  if (!base && !meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
+  /* (v35.0, in a film: a little higher in the middle before it leaves the middle: the Skip button on a page turned sideways) */
+  if (filmB) for (let b = B0 + 2; !base && b <= B0 + 28 * hudScale.k; b += 2) if (!meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 3 };
   /* (2) that height, in the widest free stretch beside what stands there */
   if (!base) { const q = stretch(B0, a.h, false); if (q) base = Object.assign(q, { kind: 2 }); }
   /* (4, 5) the same two a little lower, 4 px at a time down to the very foot: a subtitle keeps to the foot of the screen
@@ -5120,7 +5175,7 @@ function capFitClear() {
    and remembered for that line on that page, so being fitted does not change the answer (no flip between the two) */
 function capDeskNeeds(el) {
   const now = performance.now(), W = window.innerWidth, H = window.innerHeight, B = document.body;
-  const sig = el.textContent + '|' + W + 'x' + H + '|' + (B.classList.contains('tagOn') ? 1 : 0) + (document.querySelector('#tagHud .tagBtn.call:not(.hide)') ? 1 : 0);
+  const sig = el.textContent + '|' + W + 'x' + H + '|' + (capFit.film ? 'film' : '') + (B.classList.contains('tagOn') ? 1 : 0) + (document.querySelector('#tagHud .tagBtn.call:not(.hide)') ? 1 : 0);
   /* (a new line is asked at once, in the frame it is first drawn: placed before it is seen, never a frame after) */
   if (capFit.restSig === sig && now - (capFit.deskT || -1e9) < CAP_EVERY) return !!capFit.deskNeed;
   capFit.deskT = now;
@@ -5144,21 +5199,29 @@ function capDeskNeeds(el) {
   capFit.deskNeed = need;
   return need;
 }
+/* (v35.0) DO THIS FILM'S WORDS STAND LOW? Where faces stand under the words' rest and clear of it lower down, all of that film's stand on the lower bar, at one height from first to last (src/saidlow.json, worked out film by film from where every head stands while a line is up, tools/hud/saidface.mjs: `u` an upright page, `w` a wide one) */
+function saidLow() { const W = SAID.words[CH_KEY], L = W && W._low, q = L && cine && L[cine.name || '']; return !!q && q.includes(window.innerWidth > window.innerHeight ? 'w' : 'u'); }
+/* (v35.0) how high a film's words rest: the stylesheet's own place, read with the fit's writes off it */
+function capFilmRest(el) { const st = el.style, kb = st.bottom; st.bottom = ''; const b = parseFloat(getComputedStyle(el).bottom) || 0; st.bottom = kb; return b; }
 function capFitFrame() {
   const B = document.body;
-  let live = capPainted.k >= 0 && state === 'play' && !B.classList.contains('cine') && !B.classList.contains('evopen');
-  if (live && !touchFirst()) { const el0 = capPainted.el || $('caption'); live = !!el0 && capDeskNeeds(el0); }
-  if (!live) { if (capFit.on) capFitClear(); return; }
+  /* (v35.0, the 120th seam: AND IN A FILM, FOR THE WORDS OF A LINE. They rest where the finale's rest; only where something the film draws over its picture stands there are they fitted, on a phone and a desktop alike, by the same logic. A chapter's own words in a film stand where they always stood) */
+  const film = capFit.film = capPainted.k >= 0 && state === 'cine' && !!(kitCaps && kitCaps.said);
+  let live = film || (capPainted.k >= 0 && state === 'play' && !B.classList.contains('cine') && !B.classList.contains('evopen'));
+  const low = film && saidLow();
+  if (live && (film || !touchFirst())) { const el0 = capPainted.el || $('caption'); live = !!el0 && (low || capDeskNeeds(el0)); }
+  if (!live) { if (capFit.on && !(capFit.filmed && capPainted.k < 0 && performance.now() - capFit.t < 460)) capFitClear(); return; }      // (a film's: it goes where it stood, not back at its rest while it fades)
   const now = performance.now();
   if (capFit.on && now - capFit.t < CAP_EVERY) { if (capFit.now && now - capFit.t > 40) { capFit.now = false; B.classList.remove('capNow'); } return; }
   const el = capPainted.el || $('caption'); if (!el) return;
   const W = window.innerWidth, H = window.innerHeight;
-  const fresh = !capFit.on || capFit.sig !== el.textContent;
+  const fresh = film ? now - capFit.lineT < 60 : !capFit.on || capFit.sig !== el.textContent;      // (v35.0: in a film a line already standing glides aside when something comes up under it)
+  if (film && !fresh && !capFit.on) B.classList.add('capFit');
   if (fresh) { B.classList.add('capNow'); capFit.now = true; capFit.place = null; }
   const keep = el.style.maxWidth;
-  const p = capSolve(el, W, H);
+  const p = capSolve(el, W, H, film ? capFilmRest(el) : 0, low);
   if (!capFit.on || p !== capFit.place || el.style.maxWidth !== keep || fresh) capFitApply(el, p);
-  capFit.place = p; capFit.on = true; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
+  capFit.place = p; capFit.on = true; capFit.filmed = film; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
   B.classList.add('capFit');
 }
 /* v30.0 · THE HUD'S PLACING LOGIC (docs/HUD-LAYOUT-PLAN.md §8; Chad, 7 Dec 2026, R82: "a powerful collision and clipping
@@ -5839,6 +5902,16 @@ function hudFitTopSig() {
   for (const row of HUD_LAYOUT.fit) { if (row.band !== 'top' || !row.box) continue; const bx = document.querySelector(row.box); if (bx && hudFitSeen(bx)) s += row.id + ':' + (bx.textContent || '') + ';'; }
   return s;
 }
+/* (v35.0, the 120th seam) PLAY'S OWN THINGS COME FIRST. The words of a line in play are a row of this logic like any subtitle, and what is placed after them (the badge that says what a tap would do, the refusal, the prompt, the hint) goes up over them. On a page turned sideways with her banner up there is not always room between the two: where one of
+   those then lies over something that it stands clear of without the words, the words go, in the very task that would have shown them (Chad, R258: "does not clash with any other ui or hud elements or buttons on both desktop and mobile and all kinds of scenarios"). Asked once a line and page */
+const SAID_AFTER = HUD_LAYOUT.fit.slice(HUD_LAYOUT.fit.findIndex(q => q.id === 'subtitle') + 1).map(q => q.id);
+function saidRoom(now, B) {
+  if (kitCaps.film || capPainted.k < 0 || capPainted.list !== kitCaps) return; const lies = () => SAID_AFTER.filter(id => hudFit.over[id]).length, n = lies(), key = hudFit.page + capPainted.k + SAID_AFTER.map(id => hudFit.over[id] || '').join('|');
+  if (!n || kitCaps.room === key) return; kitCaps.room = key; const el = capPainted.el, had = B.classList.contains('capsOn');
+  el.style.display = 'none'; if (had) B.classList.remove('capsOn'); hudFit.sig = ''; hudFitRead(now, B); const without = lies(); el.style.display = '';
+  if (without < n) { SAID.log.push([+(now / 1000).toFixed(2), kitCaps.said, state, 'no room for it on this page']); kitCaps = null; capPainted.k = -1; capPainted.list = null; el.classList.remove('on'); }
+  else { if (had) B.classList.add('capsOn'); hudFit.sig = ''; hudFitRead(now, B); }
+}
 function hudFitNow(now) {
   hudFit.t = now;
   const B = document.body;
@@ -5877,6 +5950,7 @@ function hudFitNow(now) {
     }
   }
   hudFitRead(now, B);
+  if (kitCaps && kitCaps.said) saidRoom(now, B);      // (v35.0, seam 120)
   hudFit.heldSig = hudFitTopSig();
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
@@ -12658,7 +12732,7 @@ function kitReset() {
   gwave.on = false; gwave.R = 0; gwave.M = 0;                     // v27.0 (seam 57): nor a wave still going out
   objReset();                       // v8.7: and the beats queued against the old objective
   kitFlashReq = null;
-  kitCaps = null;                   // v21.30: and no caption left up from the run before
+  kitCaps = null; SAID.next = null; // v21.30: and no caption left up from the run before
   popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
   mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
   if (lifeC) { lifeC = null; LIFE.forget(); }   // v35.0 (seam 111): nor a hand still on the lens
@@ -14631,6 +14705,7 @@ const KIT = {
   haptic,
   flash: kitFlashSet,              // v8.7: one wash of colour over the screen
   captions: kitCaptionsSet,        // v21.30: the thirtieth seam — a voice's words at the bottom of the screen, and what they mean
+  said: kitSaid,                   // v35.0: the hundred and twentieth — a line has begun in play: its words, where it cannot be heard
   ledger: kitLedger,               // v24.0: S43 — his stock book: write a fact or a meaning, read it back (the forty-third seam)
   rain: kitRain,                   // v24.0: S45 — rain round the lens, k 0…1 eased over secs (the forty-fifth seam)
   lens: kitLens,                   // v26.0: the play lens eased to a chapter's angle, and given back (the forty-seventh seam)
@@ -16843,6 +16918,7 @@ function queueVoice() {
        buffer is the fallback. sndBuf() also kicks the decode if the pack
        arrived after voiceDecode() looked. */
     const buf = voiceBuf || (CH.voiceLine ? sndBuf(CH.voiceLine) : null);
+    { const n = CH.voiceLine || 'voice', W = SAID.words[CH_KEY]; if (saidDeaf() && W && W[n]) saidQuiet(n, false); }          // (v35.0: a chapter with an opening line of its own; `voice` is the first one's)
     if (state !== 'play' || muted || !actx
         || actx.state !== 'running' || !sfxOut()) { voicePending = false; return; }
     /* v5.30: a buffer still DECODING is waited for, not given up on. The
@@ -17462,7 +17538,7 @@ function packParse(b) {
 }
 function packLoad(chapterKey) {
   if (chapterKey && !HOSTED) return Promise.resolve();
-  return packCodecReady.then(() => {
+  const words = chapterKey ? saidLoad(chapterKey) : null, sounds = packCodecReady.then(() => {          // (v35.0: and the words of its lines, if it shows them)
     const key = (packFormat === 'opus' ? 'opuspack' : 'audiopack')
               + (chapterKey ? '_' + chapterKey : '');
     if (packLoaded[key]) return packLoaded[key];
@@ -17484,6 +17560,7 @@ function packLoad(chapterKey) {
         delete packLoaded[key];
       }));
   });
+  return words ? sounds.then(() => words) : sounds;
 }
 packLoad();                                  // the shared sounds
 packLoad(CH_KEY);                            // and the booting chapter's own
@@ -17701,6 +17778,7 @@ function stopBed() {
 function say(name, opts) {
   const once = !(opts && opts.again);
   if (once && narrated[name]) return;
+  if (saidDeaf()) saidQuiet(name, once);          // (v35.0)
   /* v5.30 (Chad: his lines "will quickly stack on top of each other
      instead of waiting for the previous one to end"): a line also waits
      while ANY voice is live — a cutscene's last line finishing under the
@@ -17711,7 +17789,7 @@ function say(name, opts) {
   if (muted || narSrc || voiceSrc || state === 'cine'
       || liveVoices.size > 0 || voicePending) { sndBuf(name); return; }
   const buf = sndBuf(name);
-  if (!buf || !actx || actx.state !== 'running') return;
+  if (!buf || !actx || actx.state !== 'running') { if (!packJson || !packJson[name] || !actx || actx.state !== 'running') saidQuiet(name, once, true); return; }
   if (once) narrated[name] = true;
   narSrc = mkVoice(name, buf);
   narSrc.onended = () => { narSrc = null; };
@@ -17763,6 +17841,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
 let scareIdx = Math.floor(Math.random() * VSCARES.length);
 function scaredGasp() {
   // a scare three seconds late reads wrong, so this one is dropped, not held
+  if (saidDeaf() && CH.captions && !liveVoices.size) { saidQuiet(VSCARES[scareIdx++ % VSCARES.length], false); return; }          // (v35.0)
   if (muted || narSrc || voiceSrc || liveVoices.size > 0 || state !== 'play') return;
   const name = VSCARES[scareIdx++ % VSCARES.length];
   const buf = sndBuf(name);
@@ -23459,6 +23538,7 @@ let cineVoices = [];
    player ended the scene, and a sentence carrying on past that is the bug
    this list was written for. */
 function stopCineVoices(keepSpeech = false) {
+  if (!keepSpeech) { SAID.next = null; if (kitCaps && kitCaps.said) kitCaps = null; }          // (v35.0: a line cut off takes its words with it)
   if (actx) {
     const t = actx.currentTime;
     for (const s of cineVoices) {
@@ -23488,6 +23568,7 @@ function sting(kind, vol = 1) {
   if (kind === 'gwail') pulseSpike(0.8);
   const rec = { kind, how: '' };
   stingLog.push(rec); if (stingLog.length > 300) stingLog.shift();
+  if (cine && SAID.films() && STING_SAMPLE[kind] && isVoice(STING_SAMPLE[kind][0])) saidShow(STING_SAMPLE[kind][0]);      // (v35.0: heard or not, on the cue's own moment)
   if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; const q = sndAsk && STING_SAMPLE[kind]; if (q) sndAsk.push([q[0], !!packBufs[q[0]], state]); return; }
   if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
   const smp = STING_SAMPLE[kind];
@@ -27291,6 +27372,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                  /* v5.30: every voice source so far, with start and end —
                     two of his overlapping is the bug, and this is the proof */
                  voices: () => voiceLog.map(r => ({ ...r })),
+                 said: () => ({ log: SAID.log.slice(), words: SAID.words, asked: Object.keys(SAID.asked), now: (kitCaps && kitCaps.said) || '', show: saidShow, clear: () => { kitCaps = SAID.next = null; SAID.own = -1e9; } }),   // v35.0 (seam 120): what was asked to be written, and why it was not (tools/hud/saidtest.mjs); `show`: a line begun, for a page with no voice of its own; `clear`: none, as at first
                  inv: () => ({ gear: { ...inv.gear }, bag: [...inv.bag],
                                held: inv.held?.id || null, open: inv.open }),
                  pulse: () => ({ bpm: Math.round(curBpm),
