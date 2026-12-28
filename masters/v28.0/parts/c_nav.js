@@ -269,7 +269,7 @@
         const b = navBody(P), stands = b[2] >= NAV5.standY;
         const e = film ? navFrame.put.get(P) : (navPlayWalk.has(P) ? { walk: true, to: navPlayWalk.get(P) } : null);
         const may = stands && (!film || !!e), walking = may && !!(e && e.walk);
-        list.push({ P, x: b[0], z: b[1], f: footOf(P), ry: P.group.rotation.y, may, walking, e, rank: may ? (walking ? 2 : 1) : 0 });
+        list.push({ P, x: b[0], z: b[1], f: footOf(P), ry: P.group.rotation.y, may, walking, e, rank: may ? (walking ? 2 : 1) : 0, g0: film && may ? [P.group.position.x, P.group.position.z] : null });
       }
       list.sort((p, q) => p.rank - q.rank);         // (stable: within a rank, the order the chapter made them)
       const done = [];
@@ -309,6 +309,21 @@
         }
         if (easeOn) navLimbEase(list, want);
       }
+      if (film && navFrame.t != null && navFrame.f !== FILMS5.together) navGlide(list);
+    }
+    /* (v35.0) GONE OVER TO, NEVER SET. What the settle asks of each of a film's people in this picture (off the solids, off each other,
+       off an arm) is followed as a weight on a spring, on the film's own clock: asked whole in one picture, his teacher stood 12 cm
+       further in the lift from one picture to the next, and Ton 43 cm further at the gate. A cut (the film's own place for him half a
+       metre off), a seek, another film: where its picture asks, at once. The Naga's film is as it was */
+    const navGl = new Map();
+    function navGlide(list) {
+      const T = navFrame.t, Fm = navFrame.f, W = 8.5;
+      for (const it of list) { if (!it.g0) continue; const g = it.P.group.position, wx = g.x - it.g0[0], wz = g.z - it.g0[1], s = navGl.get(it.P);
+        if (!s || s.f !== Fm || T < s.t || T - s.t > 0.25 || Math.hypot(it.g0[0] - s.px, it.g0[1] - s.pz) > 0.5) { navGl.set(it.P, { x: wx, z: wz, vx: 0, vz: 0, t: T, f: Fm, px: it.g0[0], pz: it.g0[1] }); continue; }
+        const dt = T - s.t, e = Math.exp(-W * dt), qx = (s.vx + W * (s.x - wx)) * dt, qz = (s.vz + W * (s.z - wz)) * dt;
+        const nx = wx + (s.x - wx + qx) * e, nz = wz + (s.z - wz + qz) * e; s.vx = (s.vx - W * qx) * e; s.vz = (s.vz - W * qz) * e; s.x = nx; s.z = nz; s.t = T; s.px = it.g0[0]; s.pz = it.g0[1];
+        const mx = it.g0[0] + nx - g.x, mz = it.g0[1] + nz - g.z; if (Math.abs(mx) + Math.abs(mz) < 1e-6) continue;
+        g.x += mx; g.z += mz; const cs = navCarry.get(it.P); if (cs) for (const c of cs) if (c.parent === world) { c.position.x += mx; c.position.z += mz; } }
     }
     /* THE ARMS' MOVE, EASED IN A FILM (R79, Chad, 24 Nov 2026: "his hand movement causes collision to ton, and because of
        that, ton jerks repeatedly to clear the collision but ends up vibrating"). A film puts its people again in every

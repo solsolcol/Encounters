@@ -74,7 +74,7 @@
        -19 to -32 dBFS through its first second, and the piece goes on at its own quiet opening (-29 to -44 between its
        notes), about 9 dB under its ending, under the voices. The fade below takes it down with the film's last second) */
     sfx(T.door + 0.6 + 36.0, 'u5m3room', 0.7);
-    sfx(T.walk + 0.4, 'u5step1', 0.18); sfx(T.walk + 1.0, 'u5step2', 0.2); sfx(T.walk + 1.6, 'u5step1', 0.22); sfx(T.walk + 2.2, 'u5step2', 0.24);
+    sfx(T.walk - 0.2, 'u5step2', 0.16); sfx(T.walk + 0.4, 'u5step1', 0.18); sfx(T.walk + 1.0, 'u5step2', 0.2); sfx(T.walk + 1.6, 'u5step1', 0.22); sfx(T.walk + 2.2, 'u5step2', 0.24);
     sfx(T.walk + 2.8, 'u5step1', 0.26); sfx(T.walk + 3.4, 'u5step2', 0.28); sfx(T.walk + 4.0, 'u5step1', 0.3); sfx(T.walk + 4.6, 'u5step2', 0.32);
     sfx(T.walk + 5.2, 'u5step1', 0.34); sfx(T.walk + 5.8, 'u5step2', 0.36);   // his steps down his court, nearer
     sfx(T.walk + 6.4, 'u5step1', 0.38); sfx(T.walk + 7.0, 'u5step2', 0.4);     // (R46: two more, the court longer)
@@ -404,7 +404,7 @@
   }
 
   /* THE COLLECTOR, THE FILM IN (the plan's 4.7): the card on black; the room in daylight; the pieces laid; his words */
-  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.4], ['@end']]);
+  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.85], ['@end']]);
   /* (the laugh is heard for 1.15 s from its mark, u5colaugh's sound from 0.15 to 1.30 s of its file: his next line waits
      0.2 s past it, so his voice is never over his own laugh) */
   function filmCollector(c, s, api) {

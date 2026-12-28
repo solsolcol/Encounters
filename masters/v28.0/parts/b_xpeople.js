@@ -19,6 +19,10 @@
        stand; each talks in his own take (headturn to be measured before a film directs it). Grandmaster Pho, Ton and the
        collector are cast by their builders (the play, the fight, the films): their stations are marked in STATION. */
     const cast = {};
+    /* (v35.0) THE FINALE'S FEET AND NECKS FOR THE FOUR WHO WALK IN THIS CHAPTER'S FILMS (docs/SEAMS.md, seam 112): a foot that is down stays down, who turns or
+       shifts takes steps, the head goes first and the hips last. Their ways, starts, stops, turns and paces are their own (fmWalk): only what is left is asked for.
+       Never in play, and never in the Naga's film, which is Chad's to the picture */
+    if (ctx.lib && ctx.lib.people) ctx.lib.people(THREE, { who: Object.fromEntries(['pho', 'ton', 'jun', 'koh'].map(n => [n, { P: () => cast[n], not: n === 'ton' ? ['play', 'together', 'bagtied'] : ['play', 'together'], pace: false, soft: false, ease: false, turns: 230 }])) });
     cast.koh = mkPerson('p5koh', STATION.hunt.koh.x, STATION.hunt.koh.z, STATION.hunt.koh.ry, { take: 'Idle_3', phase: 0.35,
       talk: 'Talk_with_Hands_Open', skins: { 0: 'p5kohh', 2: 'p5kohm' }, blobW: 0.85, blobD: 0.65 });
     /* (R75's debug: HIS CHATTING TAKE HELD ON HIS MARK, as a standing take's travel is (v25.5, episode 4 chapter 2's

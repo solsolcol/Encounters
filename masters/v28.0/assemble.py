@@ -108,6 +108,10 @@ EDITS = [
         twinLog.push(i, tw[0]); mine++;"""),
     # (the world's: b_xpeople.js copies chapter 4's people) the bodies this chapter made are keyed p5: its sheets' rules are theirs
     ("const NOMIP = /^p4/;", "const NOMIP = /^p5/;"),
+    # (v35.0: between two takes a collar bone's middle is between theirs: the heavier one's was taken, and as a walk came in over a rest Ton's hand
+    #  leapt 9 cm in the picture their weights crossed. The fight, Chad's message by message, keeps the heavier one's)
+    ("    function shouldersLay(P) {\n      const H = P.shd; if (!H) return;\n", "    const _sdm = new THREE.Quaternion();\n    function shouldersLay(P) {\n      const H = P.shd; if (!H) return;\n"),
+    ("        _sdq.copy(R.M[best]).invert().premultiply(R.cl.quaternion);", "        _sdm.copy(R.M[best]); if (!(typeof FS5 !== 'undefined' && FS5.on)) { let sw = bw; for (const n in H.take) { const w = P.w[n] || 0; if (n === best || !(w > 0) || !R.M[n]) continue; sw += w; _sdm.slerp(R.M[n], w / sw); } }\n        _sdq.copy(_sdm).invert().premultiply(R.cl.quaternion);"),
 ]
 
 AT = ['open', 'walk', 'devotee', 'hunt', 'prepare', 'fight', 'bagtied', 'table', 'endA', 'endB', 'endC', 'endD', 'close', 'card']
