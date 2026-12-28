@@ -1,0 +1,21 @@
+{
+ "id": "28115221-MAINK2",
+ "by": "MAINK2",
+ "commit": "fa2db905a5449d7ef726bfaf3d276f950a6d390d",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "later ch4 ch5",
+   "run": "node farm-with/waylook.mjs ch4 ch5 --ways list --at opening=8,12,20 --nopic | grep -v PLAYS",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "later e5c2",
+   "run": "node farm-with/waylook.mjs e5c2 --ways list --at opening=8,12,20 --nopic | grep -v PLAYS",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28115221-MAINK2.patch"
+}
