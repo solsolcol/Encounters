@@ -1,0 +1,105 @@
+{
+ "id": "28150715-MAINFLYm",
+ "by": "MAINFLY",
+ "commit": "75d5b1b4700db69f6241227e5c5e97d4d0961634",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "flies e2c4",
+   "run": "PLAIN=1 FLIES=1 CH=e2c4 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e2c5",
+   "run": "PLAIN=1 FLIES=1 CH=e2c5 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e3c1",
+   "run": "PLAIN=1 FLIES=1 CH=e3c1 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e3c2",
+   "run": "PLAIN=1 FLIES=1 CH=e3c2 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e3c3",
+   "run": "PLAIN=1 FLIES=1 CH=e3c3 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e3c4",
+   "run": "PLAIN=1 FLIES=1 CH=e3c4 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e3c5",
+   "run": "PLAIN=1 FLIES=1 CH=e3c5 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e4c1",
+   "run": "PLAIN=1 FLIES=1 CH=e4c1 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e4c2",
+   "run": "PLAIN=1 FLIES=1 CH=e4c2 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e4c3",
+   "run": "PLAIN=1 FLIES=1 CH=e4c3 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e4c4",
+   "run": "PLAIN=1 FLIES=1 CH=e4c4 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e4c5",
+   "run": "PLAIN=1 FLIES=1 CH=e4c5 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e5c1",
+   "run": "PLAIN=1 FLIES=1 CH=e5c1 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e5c2",
+   "run": "PLAIN=1 FLIES=1 CH=e5c2 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e5c4",
+   "run": "PLAIN=1 FLIES=1 CH=e5c4 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "flies e5c5",
+   "run": "PLAIN=1 FLIES=1 CH=e5c5 FRAME=phone node tools/filmcheck/filmcheck.mjs | grep -v KNOWN",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ]
+}
