@@ -1,0 +1,93 @@
+{
+ "id": "28230655-PROPS",
+ "by": "PROPS",
+ "commit": "5466196e2872334e515e90c895c2b38ac87af363",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "p3 ch1 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch1; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs ch1 $FARM_OUT/ch1 opening=26,32 play=1 > $FARM_OUT/ch1/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs ch1 $FARM_OUT/ch1 opening=26,32 play=1 > $FARM_OUT/ch1/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/ch1/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch1/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 ch2 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch2; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs ch2 $FARM_OUT/ch2 opening=22 play=1 > $FARM_OUT/ch2/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs ch2 $FARM_OUT/ch2 opening=22 play=1 > $FARM_OUT/ch2/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/ch2/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch2/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 ch4 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch4; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs ch4 $FARM_OUT/ch4 opening=22 play=1 > $FARM_OUT/ch4/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs ch4 $FARM_OUT/ch4 opening=22 play=1 > $FARM_OUT/ch4/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/ch4/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch4/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 ch5 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch5; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs ch5 $FARM_OUT/ch5 opening=9,22 play=1 > $FARM_OUT/ch5/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs ch5 $FARM_OUT/ch5 opening=9,22 play=1 > $FARM_OUT/ch5/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/ch5/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch5/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c1 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c1; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 opening=8,30,34,40,56 play=1 > $FARM_OUT/e2c1/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 opening=8,30,34,40,56 play=1 > $FARM_OUT/e2c1/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c1/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c1/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c1 A",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c1; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 A=10 D=14 > $FARM_OUT/e2c1/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 A=10 D=14 > $FARM_OUT/e2c1/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c1/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c1/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c2 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c2; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c2 $FARM_OUT/e2c2 opening=22 play=1 > $FARM_OUT/e2c2/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c2 $FARM_OUT/e2c2 opening=22 play=1 > $FARM_OUT/e2c2/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c2/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c2/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c2 A",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c2; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c2 $FARM_OUT/e2c2 A=12 > $FARM_OUT/e2c2/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c2 $FARM_OUT/e2c2 A=12 > $FARM_OUT/e2c2/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c2/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c2/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c5 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c5; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 opening=9,22 play=1 > $FARM_OUT/e2c5/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 opening=9,22 play=1 > $FARM_OUT/e2c5/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c5/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c5/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c5 A",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c5; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 A=12 C=18 > $FARM_OUT/e2c5/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 A=12 C=18 > $FARM_OUT/e2c5/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c5/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c5/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e3c3 opening",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e3c3; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e3c3 $FARM_OUT/e3c3 opening=14,22 > $FARM_OUT/e3c3/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e3c3 $FARM_OUT/e3c3 opening=14,22 > $FARM_OUT/e3c3/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e3c3/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e3c3/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c5 opening desk",
+   "run": "bash -c 'export DESK=1; mkdir -p $FARM_OUT/e2c5; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 opening=9 play=1 > $FARM_OUT/e2c5/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c5 $FARM_OUT/e2c5 opening=9 play=1 > $FARM_OUT/e2c5/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c5/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c5/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e2c1 opening desk",
+   "run": "bash -c 'export DESK=1; mkdir -p $FARM_OUT/e2c1; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 opening=34 play=1 > $FARM_OUT/e2c1/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 opening=34 play=1 > $FARM_OUT/e2c1/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e2c1/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c1/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  },
+  {
+   "name": "p3 e3c3 opening desk",
+   "run": "bash -c 'export DESK=1; mkdir -p $FARM_OUT/e3c3; (OPTQ=place:0,props:0 ENC_DIST=dist node tools/place/see.mjs e3c3 $FARM_OUT/e3c3 opening=22 > $FARM_OUT/e3c3/log0.txt 2>&1 &) ; ENC_DIST=dist node tools/place/see.mjs e3c3 $FARM_OUT/e3c3 opening=22 > $FARM_OUT/e3c3/log1.txt 2>&1; for i in $(seq 1 90); do grep -q DONE $FARM_OUT/e3c3/log0.txt && break; sleep 4; done; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e3c3/log1.txt | head -4'",
+   "mins": 28,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28230655-PROPS.patch"
+}
