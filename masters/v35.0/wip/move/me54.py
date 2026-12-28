@@ -13,4 +13,9 @@ rep("      for (const n of NINE) { const weak = (t) =>","""      /* (at the supp
       const HEAD = name === 'open' ? ringAims(T) : null;
       for (const n of NINE) { if (HEAD && HEAD[n] && HEAD[n].length) { const L = [[-1e4, 'ahead']]; for (const e of HEAD[n]) { const at = e.to == null || e.to === 'road' || e.to === 'us' ? 'ahead' : e.to; if (L[L.length - 1][1] !== at) L.push([Math.max(e.t, L[L.length - 1][0] + 0.05), at]); } M[n] = { seq: L }; continue; }
         const weak = (t) =>""",'seq')
+# (ending D: from the second each has come round to Uncle Benny on the road their eyes are on him, till the village; they had looked "ahead", which swings with a head that is ahead of its body: four glances there and back. Only where MOVE's c_yfilm.js beside this file says when: SEES54)
+import os
+yf=os.path.join(os.path.dirname(os.path.abspath(p)),'c_yfilm.js')
+if os.path.exists(yf) and 'SEES54' in open(yf,encoding='utf-8').read():
+    rep("        M[n] = { seq: L }; }\n","        if (name === 'D' && SEES54[n] != null) { const s = SEES54[n], e = T.village, was = L.filter(q => q[0] <= e).pop(); L.splice(0, L.length, ...L.filter(q => q[0] < s), [s, 'benny'], [e, was ? was[1] : 'ahead'], ...L.filter(q => q[0] > e)); }      // (they have seen him go down: him, till the village)\n        M[n] = { seq: L }; }\n",'D')
 open(p,'w',encoding='utf-8').write(s); print('laid')

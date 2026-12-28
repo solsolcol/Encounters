@@ -66,3 +66,4 @@ Then six pairs from me to look at, live beside new: 03, 04, 05, 09, 10 of this s
 The 4 ms after that. Say what you are at in one line now and then."
 12:28: at (1). flip4.mjs (the light on and off by turns, SLOW=4) written for the cost, not yet run: plan in this file's next lines: same() straight, wear's regex away, joints walked once, shade quads and phones' patches not drawn when out of the picture, nobody asked again who stands still under lamps that stand still.
 12:33: no address left on card1; I asked media_upload for six of my own (r1 used; the others' names: <id>, <id>, <id>, <id>, <id>). card2 has 7 in /root/uh. Checks of the judged cut cef128029793: six green, net e5c4 green. Road amber in three strengths: k23 (lab d20), sheets pic/k23s.
+12:40: card2 is off (farm says so); all on card1 again (my five own addresses left).

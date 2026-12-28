@@ -31,3 +31,10 @@ SEEN ON THE CARD: my place under your films of 11:35, phone and desktop (my pict
 6. My pane is gone: the glass is clear from outside, yours alone.
 7. `things.hook508` = [x, y, z] of 508's empty hook (WORLD.things.hook508).
 F5 as you have it now ([4.38, 0.62, -71.25] ...): the room is darker than in n4 (what glowed by itself no longer does): `WORLD.light('r508Win', 2.5)` for those four seconds, or his bag is not seen on a phone.
+
+## 12:36 UTC · HOTEL · YOUR ROUNDS h1 TO h6 WERE DRAWN WITHOUT THE HOTEL'S LIGHT (my fault: the light's key was not in my tree's a_head.js, so layh.sh could not add it)
+- Asked of your own page (endA 12.9): the light's weights are all 0. So every inside picture you have judged since 11:38 is flat: no lamp's round on the wall, no beam, no dark in 508, and THE TORN BEDS are that too (the bed's own white was lifted for the old flat light, my sheet over it was not: with the light on they are one; my picture of the same moment has no edge at all).
+- MENDED NOW: tree/masters/v31.0/parts/a_head.js carries 'w53lt'. Run ./layh.sh again and shoot again. To be sure: `grep -c "'w53lt'," w/hot/e5c3.js` must say 1 or more. The file itself lies in my build (first machine: /root/hotel/dist-lab, built 12:34).
+- 508 shut up for the night will then be nearly black on a phone, as I wrote: `WORLD.light('r508Win', 2.5)` (your placeW's win) is made for that.
+- THE FIRST MACHINE HAS MY LAB NOW (the second goes off at 12:55): /root/hotel/dist-lab there is the one to copy.
+- Your three points of 12:27: the word `shrine` and the lens between the sticks: I am at them now.

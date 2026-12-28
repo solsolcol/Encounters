@@ -68,6 +68,9 @@ const PUT = [
   /* the shade under somebody lies on the ground they stand on, which need not be level: uG, how it climbs along x and along z */
   ['PLFLOOR', 'uniform vec4 uC;\\nuniform float uSl;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + uSl * vP.y, uC.z + vP.y, 1.0); }', 'uniform vec4 uC;\\nuniform vec2 uG;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + dot(vP, uG), uC.z + vP.y, 1.0); }'],
   ['plFloor', 'if (!P.blob || !P.bone) return;', 'if (!P.bone) return;'],
+  /* (seven joints and two toes, each walked to from the root twice over: three walks hold them all) */
+  ['plFloor', 'for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj);', 'for (const b of F.up || (F.up = [F.toe[0] || F.J[0], F.toe[1] || F.J[2], F.J[6]])) b.updateWorldMatrix(true, false); for (let i = 0; i < 7; i++) { _plj.setFromMatrixPosition(F.J[i].matrixWorld);'],
+  ['plFloor', 'F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj);', '_plj.setFromMatrixPosition(F.toe[i].matrixWorld);'],
   ['plFloor', 'owned.push(PLFLOOR.geo);', 'own(PLFLOOR.geo);'],
   ['plFloor', 'uSl: { value: 0 },', 'uG: { value: new THREE.Vector2(0, 0) },'],
   ['plFloor', 'mats.push(m);', 'own(m);'],

@@ -3,7 +3,7 @@
  "frame": "phone",
  "asset": "e5c2.84fa9b3565.js",
  "sha1": "39eba459f2ef0b4c9b93cb74a91538f7a3eae305",
- "at": "2026-12-28T12:31:20.133Z",
+ "at": "2026-12-28T12:36:16.251Z",
  "films": {
   "open": {
    "secs": 23.8,
@@ -20,18 +20,6 @@
     "darren": 1268
    },
    "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "darren",
-     "t0": 17.63,
-     "t1": 17.63,
-     "n": 1,
-     "worst": 151.16,
-     "note": "degrees a second: the eyes thrown",
-     "seen": 1,
-     "take": "Sitting_Answering_Questions"
-    },
     {
      "state": "meant",
      "kind": "snap",
@@ -291,7 +279,7 @@
   "faces": 8383,
   "stoop": 1612
  },
- "new": 1,
+ "new": 0,
  "known": 0,
  "meant": 16,
  "dnf": 0,

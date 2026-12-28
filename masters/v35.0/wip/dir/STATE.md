@@ -1,7 +1,6 @@
-# DIR · STATE (28 Dec 2026, 12:00 UTC)
-MY COPY ag/dir/tree is rebuilt on 6810bff9 (build 266); its INDEX holds everybody's pieces (MOVE t3 + HEADS + HIM t3 + ROAD 11:12); `git diff` + z_shots.js are mine: z_shots.js, z_tail.js, docs; and stand-ins in c_yfilm.js (RINGFIRST, looks, level), b_zvillage.js (table turned), c_zzahim.js (marks/looks open), c_ymorning.js (stool), told to their owners in OUT/PLACES-OPENING.md.
-THE OPENING: fourth staging, b13 seen whole on both screens: handed over 12:00 (OUT/silent-opening, OUT/PLACES-OPENING.md) for the third pair of readers.
-FENCE, TURN, A to D: b12 (light by side and height, no strengths) seen whole; mends laid after it (z_shots of 11:52: fence 2 from the boy's side on both screens; poster out of A2 and C1, kept in D4; A7 the walk home from behind the others' backs; B3 four faces from in front; C10 he turns round to them; D9 and D10 where Uncle Benny now lies; D11, D12). NEXT: their numbers (plan/end*.txt), board b14, look, hand over film by film.
-NEWER THAN MY INDEX, to be taken in: ROAD light.diff 11:49; HIM t5 11:43; LENS OUT/lens-2.diff, lens-3.diff, village-table.diff; MOVE t2 11:42.
-SAVED: ag/dir/save/now/z_shots-*.js.
-THEN: docs 7.2 to 7.8; keep.mjs --write z_found.js after 4 and 5; e5c2 and e5c1 the same way.
+# DIR · STATE (28 Dec 2026, 12:41 UTC)
+MY COPY ag/dir/tree (6810bff9): its INDEX holds everybody's newest (HIM t5 12:28, MOVE t3 12:15 with people/now, ROAD 12:14's c_castlight + light/index, LENS all.diff 12:20, HEADS' tree 11:40 to 12:12: nine heads, cast/mix/skin/c_zzface joined by hand); `git diff` + z_shots.js are mine: z_shots.js, z_tail.js, docs; and stand-ins: c_yfilm.js (RINGFIRST, HECOMES/HEGOES, looks, RINGGIVE = Desmond into the middle, talkOf without the take at ry54o2), c_yhome.js (Lily's turns), b_zvillage.js + b_worldv_village.js (the table straight again, the supper on it). HIM carries my marks of 12:24 already.
+THE OPENING: FIFTH STAGING (MAIN's seven decisions after the third pair): b15 seen: right. Frames mended for the page's true width (half width: phone .462, desktop 1.778 x tan(fov/2): the bars take the rest): b16 (opening, fence, turn) running on card 2: /root/dir/run16.log.
+NEXT: look at b16; OUT/silent-opening; PLACES-OPENING.md anew (the fifth staging) + lines to MOVE, HIM, LENS, HEADS (black tab under the lip); fence; turn; A to D.
+SAVED: ag/dir/save/1235, save/1225.
+CARD 2 (session fd5c31cb..): /root/dir: set.sh <commit> <link> (lays my pack), run.sh <tag> <films> (builds, boards side by side, links last). w/upl.py <media id> <file> sends a pack to an address from the session's record.
