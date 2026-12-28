@@ -1,0 +1,778 @@
+[
+ {
+  "scene": "open",
+  "head": "THE SHOPHOUSE (the opening film)",
+  "lines": [
+   {
+    "key": "zv51o1",
+    "who": "zv",
+    "text": "Case four.",
+    "today": true,
+    "secs": 1.15
+   },
+   {
+    "key": "zv51o2",
+    "who": "zv",
+    "text": "A man asked us to come and see his colleague. He said she was not herself.",
+    "today": true,
+    "secs": 5.51
+   },
+   {
+    "key": "mk51o1",
+    "who": "mk",
+    "text": "Thank you for coming, Grandmaster. She said you can come up.",
+    "today": true,
+    "secs": 3.91
+   },
+   {
+    "key": "ph51o1",
+    "who": "ph",
+    "text": "Show us the way.",
+    "today": true,
+    "secs": 1.42
+   },
+   {
+    "place": "THE STAIRS, Marcus ahead, Grandmaster Pho between them"
+   },
+   {
+    "key": "zv51o4",
+    "who": "zv",
+    "tag": "calm",
+    "text": "How long has she been like this?",
+    "where": "the opening, the stairs: to Marcus, low",
+    "today": false
+   },
+   {
+    "key": "mk51o3",
+    "who": "mk",
+    "tag": "worried",
+    "text": "A month, maybe. She comes to work, she looks at her phone, she goes home. She doesn't tell me things anymore.",
+    "where": "the opening, the stairs: over his shoulder",
+    "today": false
+   },
+   {
+    "key": "zv51o5",
+    "who": "zv",
+    "tag": "concerned",
+    "text": "Does she know why we're here?",
+    "where": "the opening, the stairs",
+    "today": false
+   },
+   {
+    "key": "mk51o4",
+    "who": "mk",
+    "tag": "uneasy",
+    "text": "I told her you're friends of mine.",
+    "where": "the opening, the stairs: he stops before the last step",
+    "today": false
+   },
+   {
+    "key": "mk51o2",
+    "who": "mk",
+    "text": "Grace? They're here.",
+    "today": true,
+    "secs": 2.22
+   },
+   {
+    "key": "gr51o1",
+    "who": "gr",
+    "text": "Come in. Sorry about the mess.",
+    "today": true,
+    "secs": 2.65
+   },
+   {
+    "key": "gr51o2",
+    "who": "gr",
+    "tag": "embarrassed",
+    "text": "I wanted to clean up. I don't know where the time went.",
+    "where": "the opening, the landing: she steps back to let them in",
+    "today": false
+   },
+   {
+    "key": "zv51o3",
+    "who": "zv",
+    "text": "She had let us in. But something kept turning her back to the door.",
+    "today": true,
+    "secs": 4.57
+   }
+  ]
+ },
+ {
+  "scene": "room",
+  "head": "HER ROOM (play; each at the thing that is looked at, as today)",
+  "lines": [
+   {
+    "key": "zv51r1",
+    "who": "zv",
+    "text": "Every time it lit up, she leaned toward the door.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "ph51r1",
+    "who": "ph",
+    "text": "Don't look at what it says. Look at what it does to her.",
+    "today": true,
+    "secs": 4.38
+   },
+   {
+    "key": "gr51r4",
+    "who": "gr",
+    "tag": "defensive",
+    "text": "It's only him. He's just checking on me.",
+    "where": "play, the room: after he has looked at her phone",
+    "today": false
+   },
+   {
+    "key": "zv51r2",
+    "who": "zv",
+    "text": "In the glass, she was facing the stairs.",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "ph51r2",
+    "who": "ph",
+    "text": "The glass shows where she is being pulled.",
+    "today": true,
+    "secs": 3.28
+   },
+   {
+    "key": "zv51r3",
+    "who": "zv",
+    "text": "Her hands never stopped. Like she was already leaving.",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "mk51r3",
+    "who": "mk",
+    "tag": "worried",
+    "text": "Grace, did you eat today?",
+    "where": "play, the room: after he has looked at her hands",
+    "today": false
+   },
+   {
+    "key": "gr51r5",
+    "who": "gr",
+    "tag": "annoyed",
+    "text": "I'm fine, Marcus.",
+    "where": "play, the room: to Marcus, not looking at him",
+    "today": false
+   },
+   {
+    "key": "ph51r3",
+    "who": "ph",
+    "text": "She is not weak. She is tired of being pulled.",
+    "today": true,
+    "secs": 3.84
+   },
+   {
+    "key": "zv51r4",
+    "who": "zv",
+    "text": "Something in her bag. Wrapped in cloth, tied with red cord.",
+    "today": true,
+    "secs": 4.49
+   },
+   {
+    "key": "ph51r4",
+    "who": "ph",
+    "text": "Ask her where she got it.",
+    "today": true,
+    "secs": 1.84
+   },
+   {
+    "key": "zv51r5",
+    "who": "zv",
+    "text": "Grace, the little packet in your bag. Where is it from?",
+    "today": true,
+    "secs": 4.19
+   },
+   {
+    "key": "gr51r1",
+    "who": "gr",
+    "text": "He gave it to me. He said it would keep me safe.",
+    "today": true,
+    "secs": 3.72
+   },
+   {
+    "key": "mk51r1",
+    "who": "mk",
+    "text": "That was around when she changed.",
+    "today": true,
+    "secs": 2.45
+   },
+   {
+    "key": "gr51r6",
+    "who": "gr",
+    "tag": "defensive",
+    "text": "I didn't change.",
+    "where": "play, the room: to Marcus",
+    "today": false
+   },
+   {
+    "key": "mk51r4",
+    "who": "mk",
+    "tag": "sad",
+    "text": "You made me promise. You said, don't let me go back to him.",
+    "where": "play, the room: to Grace",
+    "today": false
+   },
+   {
+    "key": "gr51r7",
+    "who": "gr",
+    "tag": "confused",
+    "text": "...I said that?",
+    "where": "play, the room: she looks at him for the first time",
+    "today": false
+   },
+   {
+    "key": "zv51r6",
+    "who": "zv",
+    "text": "A thread. From her chest to the door.",
+    "today": true,
+    "secs": 3.29
+   },
+   {
+    "key": "gr51r2",
+    "who": "gr",
+    "text": "I should go.",
+    "today": true,
+    "secs": 1.28
+   },
+   {
+    "key": "gr51r8",
+    "who": "gr",
+    "tag": "anxious",
+    "text": "He's waiting for me.",
+    "where": "play, the room: standing, the first time",
+    "today": false
+   },
+   {
+    "key": "zv51r7",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "Let him wait five minutes.",
+    "where": "play, the room: to Grace, the first time she stands",
+    "today": false
+   },
+   {
+    "key": "mk51r2",
+    "who": "mk",
+    "text": "Grace, please.",
+    "today": true,
+    "secs": 1.53
+   },
+   {
+    "key": "ph51r5",
+    "who": "ph",
+    "text": "Sit. A little longer.",
+    "today": true,
+    "secs": 2.24
+   },
+   {
+    "key": "gr51r3",
+    "who": "gr",
+    "text": "I should go.",
+    "today": true,
+    "secs": 1.18
+   }
+  ]
+ },
+ {
+  "scene": "keepsake",
+  "head": "THE KEEPSAKE (the film): his open hand, and a silence",
+  "lines": [
+   {
+    "key": "ph51k1",
+    "who": "ph",
+    "text": "May I hold it? Only for a while.",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "gr51k1",
+    "who": "gr",
+    "tag": "frightened",
+    "text": "If I give it to you, he'll know.",
+    "where": "film, the keepsake: the packet in both her hands",
+    "today": false
+   },
+   {
+    "key": "mk51k1",
+    "who": "mk",
+    "tag": "gentle",
+    "text": "I'm right here, okay? I'm not going anywhere.",
+    "where": "film, the keepsake: from where he stands, across the room",
+    "today": false
+   },
+   {
+    "key": "ph51k2",
+    "who": "ph",
+    "text": "Hold the water. Whatever happens, keep it still.",
+    "today": true,
+    "secs": 3.85
+   }
+  ]
+ },
+ {
+  "scene": "cord",
+  "head": "THE CORD (the film): it is over, and she is tired and herself",
+  "lines": [
+   {
+    "key": "ph51c1",
+    "who": "ph",
+    "text": "It's alright. It's finished.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "gr51c2",
+    "who": "gr",
+    "text": "It's quiet now. I feel like myself again.",
+    "today": true,
+    "secs": 3.49
+   },
+   {
+    "key": "gr51c3",
+    "who": "gr",
+    "tag": "embarrassed",
+    "text": "Did I say anything stupid?",
+    "where": "film, the cord: to Marcus, wiping her face",
+    "today": false
+   },
+   {
+    "key": "mk51c2",
+    "who": "mk",
+    "tag": "amused",
+    "text": "You said you were fine. About ten times.",
+    "where": "film, the cord: to Grace",
+    "today": false
+   },
+   {
+    "key": "zv51c1",
+    "who": "zv",
+    "text": "For the first time all evening, she let it ring.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "gr51c4",
+    "who": "gr",
+    "tag": "hesitant",
+    "text": "He'll call again tomorrow.",
+    "where": "film, the cord: the phone face down before her",
+    "today": false
+   },
+   {
+    "key": "zv51c3",
+    "who": "zv",
+    "tag": "kind",
+    "text": "Then let it ring. Call Marcus.",
+    "where": "film, the cord: to Grace",
+    "today": false
+   },
+   {
+    "key": "ph51c2",
+    "who": "ph",
+    "text": "Rest tonight. Tomorrow, stay close to people who listen to you.",
+    "today": true,
+    "secs": 5.37
+   },
+   {
+    "key": "ph51c3",
+    "who": "ph",
+    "text": "Don't let her meet him alone. A friend is medicine too.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "mk51c1",
+    "who": "mk",
+    "text": "I won't. Thank you, Grandmaster.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "gr51c1",
+    "who": "gr",
+    "text": "Thank you.",
+    "today": true,
+    "secs": 1.09
+   },
+   {
+    "key": "ph51c4",
+    "who": "ph",
+    "text": "For your altar.",
+    "today": true,
+    "secs": 1.21
+   },
+   {
+    "key": "ph51c5",
+    "who": "ph",
+    "text": "You held it well.",
+    "today": true,
+    "secs": 1.75
+   },
+   {
+    "key": "zv51c2",
+    "who": "zv",
+    "text": "My part was small. I only held the water.",
+    "today": true,
+    "secs": 2.97
+   }
+  ]
+ },
+ {
+  "scene": "barrier",
+  "head": "THE THREAD (the film; every ending comes through it)",
+  "lines": [
+   {
+    "key": "ph51x1",
+    "who": "ph",
+    "text": "The one who made the spell felt it break. He is sending it back, to find out who helped her.",
+    "today": true,
+    "secs": 6.86
+   },
+   {
+    "key": "zv51x2",
+    "who": "zv",
+    "tag": "scared",
+    "text": "To find out who? Me?",
+    "where": "film, the barrier: to the phone",
+    "today": false
+   },
+   {
+    "key": "ph51x2",
+    "who": "ph",
+    "text": "Get the white thread from your bag. Sit on the floor, in the middle of the room.",
+    "today": true,
+    "secs": 5.34
+   },
+   {
+    "key": "zv51x3",
+    "who": "zv",
+    "tag": "pained",
+    "text": "Okay. I've got it. I'm sitting down.",
+    "where": "film, the barrier: the thread in his hand",
+    "today": false
+   },
+   {
+    "key": "ph51x3",
+    "who": "ph",
+    "text": "Close it.",
+    "today": true,
+    "secs": 0.73
+   },
+   {
+    "key": "ph51x4",
+    "who": "ph",
+    "text": "Good. Now stay inside. Whatever you hear, stay inside.",
+    "today": true,
+    "secs": 4.64
+   },
+   {
+    "key": "ph51x5",
+    "who": "ph",
+    "text": "It's gone. Breathe.",
+    "today": true,
+    "secs": 2.19
+   },
+   {
+    "key": "zv51x1",
+    "who": "zv",
+    "text": "Who was it?",
+    "today": true,
+    "secs": 1.05
+   },
+   {
+    "key": "ph51x6",
+    "who": "ph",
+    "text": "Who it was does not matter tonight. Rest. I will come in the morning.",
+    "today": true,
+    "secs": 7.45
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · CALL HIM AT ONCE",
+  "lines": [
+   {
+    "key": "ph51A1",
+    "who": "ph",
+    "text": "I'm here. Tell me what you feel.",
+    "today": true,
+    "secs": 2.72
+   },
+   {
+    "key": "zv51A1",
+    "who": "zv",
+    "text": "My head... it's like something's crushing it from every side.",
+    "today": true,
+    "secs": 4.81
+   },
+   {
+    "key": "ph51A2",
+    "who": "ph",
+    "text": "Listen to me, and do exactly what I say.",
+    "today": true,
+    "secs": 3.27
+   },
+   {
+    "key": "zv51A2",
+    "who": "zv",
+    "tag": "pained",
+    "text": "I'm listening, Master.",
+    "where": "ending A: on the phone",
+    "today": false
+   },
+   {
+    "key": "ph51A3",
+    "who": "ph",
+    "text": "You called at once. That is the first protection: knowing when something is more than you.",
+    "today": true,
+    "secs": 6.89
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · LET HIM SLEEP",
+  "lines": [
+   {
+    "key": "zv51B1",
+    "who": "zv",
+    "text": "It's three in the morning. He worked all evening. Let him sleep.",
+    "today": true,
+    "secs": 4.25
+   },
+   {
+    "key": "zv51B2",
+    "who": "zv",
+    "text": "I told myself I could carry it till morning.",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "zv51B5",
+    "who": "zv",
+    "tag": "pained",
+    "text": "Ten more minutes. If it doesn't stop, then I'll call.",
+    "where": "ending B: on the sofa, to himself; the clock behind him",
+    "today": false
+   },
+   {
+    "key": "zv51B6",
+    "who": "zv",
+    "tag": "exhausted",
+    "text": "...Okay. Okay. I'm calling.",
+    "where": "ending B: he feels for the phone",
+    "today": false
+   },
+   {
+    "key": "ph51B1",
+    "who": "ph",
+    "text": "How long has it been like this?",
+    "today": true,
+    "secs": 2.09
+   },
+   {
+    "key": "zv51B3",
+    "who": "zv",
+    "text": "Since three.",
+    "today": true,
+    "secs": 1.29
+   },
+   {
+    "key": "ph51B2",
+    "who": "ph",
+    "text": "Forty minutes. Why did you wait?",
+    "today": true,
+    "secs": 2.76
+   },
+   {
+    "key": "zv51B4",
+    "who": "zv",
+    "text": "I didn't want to wake you.",
+    "today": true,
+    "secs": 1.61
+   },
+   {
+    "key": "ph51B3",
+    "who": "ph",
+    "text": "You held the water for her. Now let me hold it for you.",
+    "today": true,
+    "secs": 4.57
+   },
+   {
+    "key": "ph51B4",
+    "who": "ph",
+    "text": "A student who won't wake his teacher is protecting the wrong person.",
+    "today": true,
+    "secs": 4.89
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · IT'S ONLY A MIGRAINE",
+  "lines": [
+   {
+    "key": "zv51C1",
+    "who": "zv",
+    "text": "It's a migraine. That's all it is.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "zv51C4",
+    "who": "zv",
+    "tag": "irritated",
+    "text": "Too little sleep, too much coffee. Take two and lie down.",
+    "where": "ending C: at the sink, to himself",
+    "today": false
+   },
+   {
+    "key": "zv51C2",
+    "who": "zv",
+    "text": "The pills did nothing. It was still pressing.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "ph51C1",
+    "who": "ph",
+    "text": "Tell me.",
+    "today": true,
+    "secs": 0.92
+   },
+   {
+    "key": "zv51C3",
+    "who": "zv",
+    "text": "It's just a migraine, I think. It won't stop.",
+    "today": true,
+    "secs": 3.45
+   },
+   {
+    "key": "ph51C2",
+    "who": "ph",
+    "text": "This is not a headache. A headache does not follow you home.",
+    "today": true,
+    "secs": 4.54
+   },
+   {
+    "key": "ph51C3",
+    "who": "ph",
+    "text": "Don't believe too fast. Don't dismiss too fast either. Look first. Then ask.",
+    "today": true,
+    "secs": 7.29
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · GO AND SEE WHO IT IS",
+  "lines": [
+   {
+    "key": "zv51D1",
+    "who": "zv",
+    "text": "Who's doing this?",
+    "today": true,
+    "secs": 1.29
+   },
+   {
+    "key": "zv51D3",
+    "who": "zv",
+    "tag": "angry",
+    "text": "You want to know who helped her? Come and look at me, then.",
+    "where": "ending D: to the dark window",
+    "today": false
+   },
+   {
+    "key": "ph51D1",
+    "who": "ph",
+    "text": "I'm here.",
+    "today": true,
+    "secs": 0.93
+   },
+   {
+    "key": "zv51D2",
+    "who": "zv",
+    "text": "It's outside. It's looking for me.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "ph51D2",
+    "who": "ph",
+    "text": "Then stop looking for it. Sit down. Now.",
+    "today": true,
+    "secs": 4.01
+   },
+   {
+    "key": "ph51D3",
+    "who": "ph",
+    "text": "You went to a stranger's door and knocked. It answered.",
+    "today": true,
+    "secs": 4.39
+   },
+   {
+    "key": "ph51D4",
+    "who": "ph",
+    "text": "Curiosity is not courage.",
+    "today": true,
+    "secs": 2.39
+   }
+  ]
+ },
+ {
+  "scene": "dawn",
+  "head": "BREAKFAST (every ending's last scene)",
+  "lines": [
+   {
+    "key": "ph51w1",
+    "who": "ph",
+    "text": "Eat first. You fought all night, even sitting still.",
+    "today": true,
+    "secs": 3.93
+   },
+   {
+    "key": "zv51w1",
+    "who": "zv",
+    "text": "I only held the water.",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "ph51w2",
+    "who": "ph",
+    "text": "That was enough for it to find you. There is no 'only'. Whoever helps becomes part of it.",
+    "today": true,
+    "secs": 7.37
+   },
+   {
+    "key": "ph51w3",
+    "who": "ph",
+    "text": "Before we help anyone, we protect ourselves. From now on, we prepare first.",
+    "today": true,
+    "secs": 6.31
+   },
+   {
+    "key": "mk51w1",
+    "who": "mk",
+    "tag": "relieved",
+    "text": "Morning. Just to tell you, she slept. The whole night. She's eating toast in front of me now. She says thank you, to both of you.",
+    "where": "the dawn: a voice note from Marcus, out of the phone on the table",
+    "today": false
+   },
+   {
+    "key": "zv51w2",
+    "who": "zv",
+    "text": "I had thought I was only there to assist my teacher.",
+    "today": true,
+    "secs": 3.05
+   }
+  ]
+ }
+]
