@@ -1,0 +1,17 @@
+{
+ "id": "28144732-LENS",
+ "by": "LENS",
+ "commit": "00adfdabde1d55a65402f795345cbad71a8e3b8f",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "fixture lens-6",
+   "run": "node fixturetest.mjs",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28144732-LENS.patch"
+}
