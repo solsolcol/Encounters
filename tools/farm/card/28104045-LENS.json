@@ -1,0 +1,15 @@
+{
+ "id": "28104045-LENS",
+ "by": "LENS",
+ "commit": "18133362f0d2ab32465cdbb6a1f49d192eacb3b9",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "board before",
+   "run": "bash tools/films/board.sh e5c4 opening",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28104045-LENS.patch"
+}

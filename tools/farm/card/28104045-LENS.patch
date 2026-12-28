@@ -1,0 +1,556 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 7c7ec690..ff4dbab1 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -918,6 +918,7 @@ if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(
+ for (const [key, ch] of Object.entries(chapters)) { const L = ch.filmLife; if (!L || typeof L !== 'object') continue; let n = 0; const KIND = ['eyes', 'face', 'over', 'two', 'thing', 'wide', 'with'];
+   for (const [film, D] of Object.entries(L)) { if (film === 'found' || !D || !Array.isArray(D.shots)) continue; let was = -1; for (const C of D.shots) { n++; const ks = KIND.filter(k => C && C[k] != null && !(k === 'with' && (C.over != null || C.near != null)));      /* (`with` beside `over`: who else belongs in it) */ if (!C || !Number.isFinite(C.t)) { errs.push(`${key}: filmLife.${film}: a shot with no second to begin at (t: ${C && C.t})`); continue; } if (ks.length !== 1) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s is ${ks.length ? ks.join(' and ') : 'of no kind'}`); if (C.t < was) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s stands after one that begins later`); was = C.t; }
+     if (D.shots.length && Number.isFinite(D.shots[0].t) && D.shots[0].t > 0.01) errs.push(`${key}: filmLife.${film}: its first shot begins at ${D.shots[0].t.toFixed(2)} s: say what the film opens on (eyes: true)`);
++    if (film === 'intro' && D.shots.length && !/rollShots\(\s*['"]intro['"]/.test(readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(key) ? key.slice(0, 2) : '', key + '.js'), 'utf8'))) errs.push(`${key}: its opening is shot again and nothing draws its shots under the curtain, so a phone may stop at a cut: its stage's preroll, yield* ctx.rollShots('intro', <the film>, <its end>)`);
+     for (const pg of ['phone', 'desk']) { const F = ((L.found || {})[film] || {})[pg] || {}, miss = D.shots.filter(C => C && Number.isFinite(C.t) && ['face', 'over', 'two', 'thing'].some(k => C[k] != null) && !C.eye && (!C.only || C.only === (pg === 'phone' ? 'phone' : 'desktop')) && !F[C.t.toFixed(2)]); if (miss.length) errs.push(`${key}: filmLife.${film}: ${miss.length} shots whose place on a ${pg === 'phone' ? 'phone' : 'desktop'} was not found beforehand (${miss.slice(0, 4).map(C => C.t.toFixed(2)).join(', ')} s): node tools/films/keep.mjs ${key} --write <its parts>/z_found.js`); } }
+   if (n) console.log(`${key}: ${n} shots in its films' own lists`); }
+ 
+diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
+index 9694ae84..f0b20870 100644
+--- a/docs/V35.0-SHOTS.md
++++ b/docs/V35.0-SHOTS.md
+@@ -34,6 +34,7 @@ What a director reaches for, and how it is said:
+ | everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp |
+ | somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
+ | a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
++| a light that stands in the place (a stall, a street lamp, a candle) | `key: { at: [x, y, z], k, color }`: from there, `far` (2.4) metres along the line from their eyes to it and never beyond it, and it goes on coming from there as they move; said once a film, every picture of a scene is lit from one side of the room |
+ | a silhouette | `key: 0, torch: 0` before something bright |
+ | somebody left out while they are spoken of | do not name them: only the solver's `!` says that somebody is cut by an edge |
+ | a rule broken on purpose | `as: 'said'`: drawn as written, still told |
+@@ -66,13 +67,14 @@ What a director reaches for, and how it is said:
+ | a mouth stands in the lowest fifth | the words are laid there: lift the lens's look (`y`), or leave it |
+ | a game is open under this picture | his own eyes there, or `game: true` |
+ | no lamp of his burns here to light them with | `key` stands the lamp he carries where the light is to come from: a chapter where he has none lights its people by its own means |
++| ... is 0.13 of the picture's height and not 0.24: from 14 m no lens is long enough | the longest is 5 degrees: stand nearer, or ask for less |
+ 
+ ## 4. What a chapter gives
+ 
+ - `stage.filmHead(name)`: the group of whoever is named (or a place).
+ - `stage.filmCut(name, how)`: at `'draw'` every body's level is chosen by the lens that is laid now (the engine's camera stands there then): near ones whole (v26.5). What a chapter hides by distance is asked of the camera that draws, never of `yaw.position`.
+ - `stage.filmHim(on, t)`: Master Zavier's body, in every picture that is not his own eyes.
+-- `preroll: function* (info) { if (info && info.intro) yield* ctx.rollShots('intro', film, end); }`: every shot of the opening drawn once under the curtain (seam 107), so that no cut is the first time a phone draws from there.
++- `preroll: function* (info) { if (info && info.intro) yield* ctx.rollShots('intro', film, end); }`: every shot of the opening drawn once under the curtain (seam 107), so that no cut is the first time a phone draws from there. `film` is the chapter's OWN film by its own name (episode 5 chapter 4: `FILMSAPI.films.open(OP54)`): asked for by a wrong name and guarded in silence, the pilot's curtain drew nothing for two hours. Three nets since: chaptertest (the stage never asks for it), the motion check (it asks as the curtain does, and what is still owed stops the build), and the engine's own word on the console as the film begins (`rollOwed`).
+ 
+ ## 5. What checks it
+ 
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 1c229daf..2061090e 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -747,13 +747,18 @@ K.renderSeam = await p.evaluate(() => {
+         const u = await play({ life: { shots: [{ t: 0, face: 'a', side: 0, up: 0, far: 0.9, as: 'said' }, { t: 0.6, face: 'a' }] } }, [0.3, 0.9]); BL.splice(BL.indexOf(W), 1); R.words._said = r3([dist(u.o[0.3].m, at)]); R.words.asWritten = dist(u.o[0.3].m, at) < 0.03; R.words.wall = same(u.o[0.9].m, u.o[0.9].own) && u.o[0.9].him === false; R.words._notes = u.notes.map(n => n.t + ' ' + n.why); R.words.told = u.notes.some(n => n.t === 0 && /solid/.test(n.why)) && u.notes.some(n => n.t === 0.6 && /his own eyes/.test(n.why)); }
+       /* (over somebody who is not there: the other alone, one shot from its first picture to its last, never found again at every frame; the first cut's fault, found by the motion check) */
+       { const u = await play({ life: { shots: [{ t: 0, over: 'nobody', on: 'a' }] } }, [0.3, 0.6, 0.9, 1.5]), v = Object.values(u.o); R.words._alone = v.map(x => x.n); R.words.alone = v.every(x => x.n === v[0].n && !same(x.m, x.own)) && u.notes.some(n => /nobody is not there: a alone/.test(n.why)); }
++      /* a light that stands in the place: on the line from their eyes to it, so many metres along, never beyond it; and a face asked for larger than the longest lens draws it from there is told */
++      { const far = [FA.p[0] + 3, FA.p[1] + 1.2, FA.p[2] + 1], by = [FA.p[0] + 0.6, FA.p[1] + 0.3, FA.p[2]], u = await play({ life: { shots: [{ t: 0, face: 'a', size: 0.3, key: { at: far, k: 1, far: 1.5 } }, { t: 1, face: 'a', size: 0.3, key: { at: by, k: 2 } }, { t: 2, face: 'a', size: 0.3, eye: [FA.p[0], FA.p[1], FA.p[2] + 20] }] } }, [0.5, 1.5, 2.5]), want = (P, f) => { const w = P.map((v, i) => v - FA.p[i]), l = Math.hypot(...w), g = Math.min(f, l); return [w.map((v, i) => FA.p[i] + v / l * g), g * g]; }, a1 = want(far, 1.5), a2 = want(by, 2.4), near = (q, w) => Math.hypot(...q.map((v, i) => v - w[i])) < 0.02;
++        R.words._at = [r3(u.o[0.5].at), r3(a1[0]), +u.o[0.5].lamp[0].toFixed(3), r3(u.o[1.5].at), r3(a2[0]), +u.o[1.5].lamp[0].toFixed(3)]; R.words.at = near(u.o[0.5].at, a1[0]) && Math.abs(u.o[0.5].lamp[0] - a1[1]) < 0.02 && near(u.o[1.5].at, a2[0]) && Math.abs(u.o[1.5].lamp[0] - 2 * a2[1]) < 0.02 && u.after; R.words.tooFar = E.life().notes.some(n => /no lens is long enough/.test(n.why)); }
+       /* marks: where they are told to stand for the whole film, his own eyes' pictures too, by so much and no more whatever the film does; back to the film's places when it says; and nowhere but in the picture */
+       { const G = a.G.position, at = [], h = E.renderer.render; E.renderer.render = function (s, c) { if (s === E.scene && c === cam && !this.getRenderTarget()) at.push([G.x, G.z, a.G.rotation.y]); return h.apply(this, arguments); }; const u = await play({ life: { shots: [{ t: 0, eyes: true }, { t: 0.6, face: 'a', stand: { a: [0.1, 0, 0] } }], marks: { a: [0.95, -0.5, 10], until: 2, over: 1 } } }, [0.3, 0.9, 1.5, 3.5]), q = Object.values(u.o); E.renderer.render = h; R.words._marks = q.map(x => [+x.ax.toFixed(4), x.left[0]]);
+         R.words.marks = Math.abs(q[0].ax - 0.95) < 1e-9 && Math.abs(q[1].ax - 1.05) < 1e-9 && Math.abs(q[2].ax - 1.05) < 1e-9 && Math.abs(q[3].ax - 0.55) < 1e-9 && q.every(x => x.left[0] === 0.45) && same(q[0].m, q[0].own) && at.some(v => Math.abs(v[2] - 0.95 - 10 * RAD) < 1e-9) && a.G.rotation.y === 0.95 && G.z === -0.3 && u.after; }
+       const cutShort = await play(D, AT, 2.1); R.kept.leftHalfway = !!cutShort && cutShort.after && LV().every((v, i) => v === lamp0[i]) && a.G.position.x === 0.45 && b.G.visible === true && cam.fov === f0;
+       /* under the curtain: each of the list's shots staged once by the film, drawn twice, through its own lens; and all of it back */
+       { C.filmLife = D; const m0 = own(), got = [], log = []; const F = { begin() { log.push('begin'); }, frame(t) { log.push(+t.toFixed(2)); E.yaw.rotation.y += 0.3; E.yaw.position.x += 0.2; }, end() { log.push('end'); } }; for (const v of S.rollShots('life', F, 4.4)) { got.push([v === 'all', E.life().laid, r3(Array.from(cam.matrixWorld.elements).slice(12, 15))]); } R.rolled._log = log; R.rolled.each = same(log, ['begin', 0.04, 0.64, 1.24, 1.84, 2.44, 3.04, 3.64, 'end']) && got.length === 14 && got.every((g, i) => g[0] === (i % 2 === 1) && g[1] === (i > 1)); R.rolled.lens = Math.abs(got[2][2][0] - o[0.9].m[12]) < 0.02 && got[10][2][0] > 2.4; R.rolled.back = same(own(), m0) && !E.life().laid && cam.fov === f0 && LV().every((v, i) => v === lamp0[i]) && him[him.length - 1] !== true;
+-        const n = [...S.rollShots('another', F, 4.4)].length; R.rolled.nothing = n === 0; }
++        const n = [...S.rollShots('another', F, 4.4)].length; R.rolled.nothing = n === 0;
++        /* and an opening that is shot again owes it until it is done, a chapter that shoots nothing again owes nothing */
++        const none = E.rollOwed(true); C.filmLife = { intro: D.life }; const owes = E.rollOwed(true), all = [...S.rollShots('intro', F, 4.4)].length; R.rolled.owed = none === null && /under the curtain/.test(owes || '') && all === 14 && E.rollOwed(true) === null; C.filmLife = D; }
+     } finally { E.renderer.render = raw; if (had) { /* (never: the fixture declares none) */ } else delete C.filmLife; S.filmHead = was[0]; S.filmHim = was[1]; cam.remove(lamp); cam.remove(lamp.target); for (const q of [a, b]) { E.scene.remove(q.G); q.g.dispose(); } }
+     return R; }).catch(e => ({ threw: String(e && e.stack || e).slice(0, 600) }));
+   const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.shotsAbsent = good(shotsProof.absent); K.shotsKinds = good(shotsProof.kinds); K.shotsKept = good(shotsProof.kept); K.shotsWords = good(shotsProof.words); K.shotsRolled = good(shotsProof.rolled); if (!(K.shotsAbsent && K.shotsKinds && K.shotsKept && K.shotsWords && K.shotsRolled)) console.log('shots proof parts:', JSON.stringify(shotsProof)); }
+diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
+index db0c048a..b3f80ece 100644
+--- a/masters/v32.0/parts/c_cast.js
++++ b/masters/v32.0/parts/c_cast.js
+@@ -248,11 +248,13 @@
+       back: ['desmond', 'jason', 'ravi', 'benny', 'mala', 'meiling', 'rose', 'lily', 'ryan']
+     };
+     const ROW = 1.55, SIDE = 0.55;
++    /* (28 Dec 2026, Chad's R295: they walk as friends do, in pairs, not as a file on parade: each a little before or behind, nearer or further from the one beside: metres back from the row, metres across; nobody by more than two hands) */
++    const LOOSE = [[0, 0.06], [0.3, -0.14], [0.1, 0.02], [-0.16, -0.2], [0.2, 0.16], [-0.1, 0.02], [0.12, -0.06], [0.36, -0.16], [0.08, 0.2]];
+     /* where the i-th of a line of n stands when the line's head is at s and it runs `dir` along the road (-1: toward the
+        village, the walk in; 1: toward the hospital, the walk back): its s, its d, and the turn that faces it along the walk */
+     function lineSpot(i, n, s, dir) {
+       const row = Math.floor(i / 2), alone = (i === n - 1) && (n % 2 === 1);
+-      const sp = s + dir * row * ROW, d = alone ? 0 : (i % 2 === 0 ? -SIDE : SIDE);
++      const J = LOOSE[i % LOOSE.length], sp = s + dir * (row * ROW + J[0]), d = (alone ? 0 : (i % 2 === 0 ? -SIDE : SIDE)) + J[1];
+       return { s: sp, d, ry: dir < 0 ? faceIn(sp) : faceOut(sp) };
+     }
+     function lineStand(order, s, dir, skip) {
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+index a2223789..cfae6dbf 100644
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -130,12 +130,17 @@
+        pavement under the tube lights, the stalls behind them. ONE LONG TAKE: his eyes go from speaker to speaker as a
+        person's would. Ryan half a step outside the ring, looking past the car park at the dark line of trees. At its end
+        his eyes turn from the light to the road */
++    /* THEY STAND AS FRIENDS DO AFTER SUPPER (28 Dec 2026, Chad's R291 and R295; docs/V35.0-E5C4.md 7). Until today: an even horseshoe, one to a place, a metre and a half apart, each square to its middle: set for his own eyes, and from anywhere else a line-up. Now twos and threes, an arm's length inside a pair, two metres from one to the
++       next, half turned to each other: Auntie Rose and Uncle Benny; the old couple by the tables' corner; Mei Ling and Jason nearest the light; Desmond by himself; and at the kerb, a step from everybody, half behind his aunt, the boy: the only one of the ten who stands turned to the dark. One set of marks, for his eyes and for every
++       other lens. RINGAT: metres from the ring's middle toward the tables, metres to the road's side, and where each is turned to in degrees (0 the tables, 90 the road, 180 the dark) */
++    const rad54 = (d) => d * Math.PI / 180;
++    const RINGAT = { benny: [-0.15, -2.02, 75], rose: [0.7, -1.82, 130], lily: [-0.28, 1.58, 265], ryan: [-0.4, 2.43, 168], jason: [3.9, 0.73, 205], meiling: [3.75, -0.07, 140], desmond: [1.9, 1.18, 262], ravi: [2.95, -1.87, 165], mala: [2.25, -2.32, 90] };
++    /* whom each one is with while nobody has said anything to them (and how much of the way the head goes) */
++    const RINGWITH = { benny: ['rose', 0.6], rose: ['benny', 0.7], jason: ['meiling', 0.6], meiling: ['jason', 0.7], ravi: ['mala', 0.5], mala: ['benny', 0.7], desmond: ['jason', 0.6] };
+     const RING = (() => {
+-      const c = roadPos(RS.ring, 0), me = roadPos(RS.ring + 2.9, 0.3), a0 = Math.atan2(c[0] - me[0], c[1] - me[1]);
++      const c = roadPos(RS.ring, 0), me = roadPos(RS.ring + 2.9, 0.3);
+       const order = ['benny', 'rose', 'lily', 'ryan', 'jason', 'meiling', 'desmond', 'ravi', 'mala'], at = {};
+-      order.forEach((n, i) => { const a = a0 - 1.75 + 3.5 * i / (order.length - 1), r = n === 'ryan' ? 2.95 : 2.15 + (i % 2) * 0.3;
+-        const x = c[0] + Math.sin(a) * r, z = c[1] + Math.cos(a) * r;
+-        at[n] = { x, z, ry: n === 'ryan' ? faceIn(RS.ring) - 0.5 : Math.atan2(c[0] - x, c[1] - z) }; });
++      order.forEach((n) => { const [a, d, deg] = RINGAT[n], [x, z] = roadPos(RS.ring - a, d); at[n] = { x, z, ry: rad54(deg) }; });
+       return { c, me, at, order };
+     })();
+     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
+@@ -184,9 +189,9 @@
+                     stag: [0, 0.25, 0.1, 0, 0.35, 0.05, 0.2, 0.3, 0.15] };
+     const rtEase = (x) => x * x * x * (x * (x * 6 - 15) + 10), rtD = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rtDeg = 180 / Math.PI;
+     /* where a turn looks: his eyes, or a face in the ring */
+-    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : [RING.at[to].x, 1.55, RING.at[to].z];
+-    /* a look's direction against where n stood (rel), the body's share of it, and where the face ends up (body and head) */
+-    const rtRel = (n, yaw) => rtD(yaw - RING.at[n].ry);
++    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : to === 'road' ? P3(RS.ring + 36, 0.8, 1.5) : [RING.at[to].x, 1.55, RING.at[to].z];
++    /* a look's direction against where n stands turned to at that moment (rel; ringBase, c_yhome.js), the body's share of it, and where the face ends up (body and head) */
++    const rtRel = (ry0, yaw) => rtD(yaw - ry0);
+     const rtBody = (rel) => Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
+     const rtFace = (rel) => { const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
+     /* each one's turns as keys { t, to } (to null: back to rest): each line an interval, the latest begun one ruling while it
+@@ -195,15 +200,20 @@
+     function ringAims(T) {
+       if (RT_AIMS.has(T)) return RT_AIMS.get(T);
+       const I = {}; for (const n of RING.order) I[n] = [];
++      /* (28 Dec 2026: each is with somebody when nobody speaks to them. His aunt: with the old couple's joke; then with "Brother"; then with Jason, whom she does not trust an inch) */
++      for (const n in RINGWITH) I[n].push({ a: -3, b: 1e6, to: RINGWITH[n][0], soft: RINGWITH[n][1] });
++      I.lily.push({ a: -3, b: T.ly54o1 - 0.5, to: 'benny', soft: 0.8 }, { a: T.ry54o1 + 0.4, b: T.js54o1 - 0.2, to: 'me', soft: 0.9 }, { a: T.js54o1 - 0.2, b: 1e6, to: 'jason', soft: 0.8 });
+       for (const key of SAID.open) { const to = RING_TO[key]; if (T[key] == null || !to || !LINES[key]) continue; const w = WHO_KEY[LINES[key][0]];
+         if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to }); }
+       if (T.js54o4 != null && T.ds54o2 != null) { const a = T.js54o4 + RTURN.look, b = T.ds54o2 + (SECS.ds54o2 || 2.5) + RTURN.tail;
+-        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i], b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
++        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i] * 2.2, b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
++      /* (28 Dec 2026, R295: "Old Changi Hospital. Down the road only.": every look in this film goes to what is spoken of, and the picture is taken from behind their backs: they look down the road, a little one after another. Not the boy: he has been looking out there all evening) */
++      if (T.js54o2 != null) RING.order.forEach((n, i) => { if (n !== 'ryan' && n !== 'jason') I[n].push({ a: T.js54o2 + 0.75 + RTURN.stag[i] * 1.6, b: T.js54o2 + 2.9 + RTURN.stag[i] * 1.4, to: 'road' }); });
+       const A = {};
+       for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
+         let cur = null;
+         for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || e.a > best.a)) best = e;
+-          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to }); cur = to; } }
++          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to, soft: best && best.soft }); cur = to; } }
+         A[n] = K.filter((e, i) => !(e.to == null && K[i + 1] && K[i + 1].to != null && K[i + 1].t - e.t < RTURN.glide)); }
+       RT_AIMS.set(T, A); return A;
+     }
+@@ -215,10 +225,10 @@
+        far the face and the body go (faceRate, bodyRate), so a long turn is slower, never snappier */
+     function ringTurn(n, t, T) {
+       const K = ringAims(T)[n]; if (!K || !K.length || t < K[0].t) return null;
+-      const q = RING.at[n]; let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
++      const q = RING.at[n], ry0 = ringBase(n, t, T); let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
+       for (let i = 0; i < K.length; i++) { const e = K[i]; if (t < e.t) break;
+         const x = Math.min(t, i + 1 < K.length ? K[i + 1].t : t) - e.t, look = k > 0.002;
+-        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(n, Math.atan2(g[0] - q.x, g[2] - q.z)), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
++        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(ry0, Math.atan2(g[0] - q.x, g[2] - q.z)) * (e.soft || 1), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
+           const fT = rtFace(rel), bT = rtBody(rel), f0 = look ? face : 0;
+           const dH = Math.max(RTURN.minH, 1.875 * Math.abs(fT - f0) * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minB, 1.875 * Math.abs(bT - body) * rtDeg / RTURN.bodyRate);
+           const uH = c01(x / dH), uP = rtEase(uH);
+@@ -226,7 +236,7 @@
+           body = lp(body, bT, rtEase(c01(x / dB))); k = lp(k, 1, uH); }
+         else { const dH = Math.max(RTURN.minOut, 1.875 * Math.abs(face) * k * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minOut, 1.875 * Math.abs(body) * rtDeg / RTURN.bodyRate);
+           body = lp(body, 0, rtEase(c01(x / dB))); k = lp(k, 0, c01(x / dH)); } }
+-      const a = q.ry + face;
++      const a = ry0 + face;
+       return { body, k, tp: [q.x + Math.sin(a) * dist, y, q.z + Math.cos(a) * dist] };
+     }
+     /* the body turned by dB about its own hips, not the spot it was put on (a take holds the hips off it) */
+@@ -248,9 +258,9 @@
+       g.position.x += _rtA.x - _rtB.x; g.position.z += _rtA.z - _rtB.z; g.updateWorldMatrix(true, true);
+     }
+     function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n];
+-        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0;
+-          standTalkF(P, q.x, q.z, q.ry + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
+-          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, q.ry, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
++        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0, ry0 = ringBase(n, t, T);
++          standTalkF(P, q.x, q.z, ry0 + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
++          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, ry0, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
+         else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
+     function picOpen(T) {
+       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
+@@ -260,7 +270,9 @@
+         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'ring'), eye, w ? headOf(RING.at[w]) : mid, { fp: 64, fd: 54 })); }
+       /* (at T.turn his eyes went to Ryan for a third of a second and back to Auntie Lily, whose line it is: a twitch. They go to her, and with Ryan's own line to him; then round to the road) */
+       if (!keys.some(K => K.t > T.turn && K.t < T.turn + 0.6)) keys.push(keyAt(T.turn, 'ring', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
+-      keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
++      /* (R295: his eyes stay with the boy until he has answered and looked away again, and only then come round to the road: they had left him while he still spoke) */
++      keys.push(keyAt(T.road - 0.9, 'to ryan', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
++      keys.push(keyAt(T.road + 1.25, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
+       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
+       keys.sort((a, b) => a.t - b.t);
+       return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
+@@ -273,9 +285,10 @@
+        One slow take. Play takes it at the stair's foot, turned back toward the village */
+     const FENCE = (() => {
+       const order = ['jason', 'rose', 'benny', 'meiling', 'lily', 'desmond', 'ryan', 'ravi', 'mala'], at = {};
+-      const spots = [[-3.2, 1.3], [-4.6, 0.2], [-4.0, 2.0], [-2.4, -0.2], [-5.6, 1.2], [-6.6, 0.3], [-6.2, 2.1], [-7.6, 1.1], [-8.2, 0.0]];
+-      order.forEach((n, i) => { const [x, z] = roadPos(RS.stair + spots[i][0], spots[i][1]), top = roadPos(RS.stair, XS.left - 6);
+-        at[n] = { x, z, ry: Math.atan2(top[0] - x, top[1] - z) }; });
++      /* (28 Dec 2026: the same twos as at the supper, who had been set down here and there: metres along the road from the stair's foot, metres across it, and how far each is turned from looking up at it, degrees. The boy has turned half away, back down the road) */
++      const FENCEAT = { jason: [-2.6, 0.9, -12], meiling: [-3.35, 0.55, 12], rose: [-5.3, 0.35, -12], benny: [-6.1, 0.6, 12], desmond: [-4.4, -1.6, 6], lily: [-8.0, 0.3, -10], ryan: [-8.75, 0.75, 64], ravi: [-7.2, 2.4, 10], mala: [-7.95, 2.15, 16] };
++      order.forEach((n) => { const [a, d, deg] = FENCEAT[n], [x, z] = roadPos(RS.stair + a, d), top = roadPos(RS.stair, XS.left - 6);
++        at[n] = { x, z, ry: Math.atan2(top[0] - x, top[1] - z) + rad54(deg) }; });
+       return { at, order };
+     })();
+     function fenceF(t) { for (const n of FENCE.order) { const q = FENCE.at[n]; standF(cast[n], q.x, q.z, q.ry, t + FENCE.order.indexOf(n) * 0.43); } }
+@@ -307,7 +320,7 @@
+       }
+       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, turn: true }));
+       keys.sort((a, b) => a.t - b.t);
+-      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
++      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); fenceLooks(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
+     }
+     /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
+        the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
+@@ -628,7 +641,7 @@
+       return stubFilm('endA', keys, rest.looks, (t) => {
+         WLK.ft = t; if (t > T.hold + 0.01) wkAfter(t - T.hold);
+         if (t < T.walk) { if (t >= tGo) { for (const n of others) journeyF(cast[n], LW[n], t); } else lineF(others, TL.s, TL.dir, t); wkRyan(t, T); }
+-        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); hideF(cast.ryan); morningOff(); }
++        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); homeBoy('A', T, t); morningOff(); }      // (28 Dec 2026: the boy walks home at his side, where he had been hidden: every picture was his eyes')
+         else rest.onFrame(t);
+       }, (t) => {
+         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
+@@ -1221,8 +1234,8 @@
+       const looks = [[0, 'TREE']]; if (T.walk != null) looks.push([T.walk, 'ROAD']); if (T.village != null) looks.push([T.village, 'VILLAGE']); looks.push([T.morning, 'MORNING']);
+       const onFrame = (t) => {
+         if (t < (T.walk != null ? T.walk : T.morning)) turnF(t);
+-        else if (t < (T.village != null ? T.village : T.morning)) { for (const n of NINE) hideF(cast[n]); }
+-        else if (t < T.morning) lineF(LINE.in, RS.spawn - 0.5, -1, t);
++        else if (t < (T.village != null ? T.village : T.morning)) homeF(k, T, t);      // (28 Dec 2026: all of them walk home before him: they had been hidden)
++        else if (t < T.morning) villageF(k, T, t);
+         else morningFrame(k, T, t);
+         if (t < T.morning) morningOff();
+       };
+diff --git a/masters/v32.0/parts/z_shots.js b/masters/v32.0/parts/z_shots.js
+new file mode 100644
+index 00000000..2ef5e54c
+--- /dev/null
++++ b/masters/v32.0/parts/z_shots.js
+@@ -0,0 +1,167 @@
++  /* ================================================================ THE FILMS SHOT AGAIN (masters/v32.0/parts/z_shots.js; 28 Dec 2026, Chad's R291: "a total upgrade that follows the until dawn style that was done in ep 5 chp 5, the cinematic framing, cinematography, finding angles, zoomed out, zoomed in, over the shoulder"; R295: "The shots
++     must all make cinematic and storytelling sense ... trying to bring the story to life"). Each film as a cut list over the film itself, which runs on underneath untouched (src/films/shots.mjs has the language). THE STORY COMES FIRST: docs/V35.0-E5C4.md 7 has the chapter's grammar, each film's page and every picture's reason; `why` is that reason in a line.
++     The grammar in five words a rule: every look is answered, but Ryan's. Together, or alone: held. Nearer is less free. From above: what looks back. Near the tree the lens stands still.
++     ONE LENS STANDS BEFORE THE BOY in the turn and in every answer (BOY54): in A a man comes and turns him round; in B he stands between; in C he comes and looks too; in D nobody comes, ten lights do. And one lens stands before his own door every morning (DOOR54): who is standing in it */
++  const SHOTS54 = (() => {
++    /* ONE LENS BEFORE THE BOY: beside him the lit poster on the shelter ("Eat together. Talk more."), behind him the path, the lamp, the others. BRANCH: where it sits. DOOR: his own door, every morning */
++    const BOY = [[10.1, 1.45, -21.35], [9.8, 1.45, -21.3]], BRANCH = [6.97, 12.0, -27.6], DOOR = { wide: [297.3, 1.6, 2.1], at: [296.12, 1.2, -2.6], fov: [60, 46] };
++    /* and in his flat: his face as they stand before him, the altar behind it; his face over the boy's wet head, from outside the rail; the boy's face, from the rail */
++    const ATDOOR = [297.5, 1.52, -1.85], RAIL = { wide: [299.0, 1.45, 4.3], at: [300.68, 1.42, 2.5], fov: [36, 26] }, STOOL = [301.1, 1.12, 3.8];
++    /* THE LIGHT ON THEM: the place's own (src/light), and in the near pictures a lamp stood where the storyboard measured that a face needs it (keys=1; written down in z_found.js). Written here by hand only where a wide picture wants the sky's light on them from behind. What light he carries is out of every picture that is not his own eyes */
++    const LAMP = 0xffe0b0, MOON = 0xc9d8ff, PHONE = 0xe2ebff, lit = (L) => L.map(q => q.eyes ? q : Object.assign({ torch: 0 }, q));
++    const FN_ = (a, d, y) => { const [x, z] = roadPos(RS.stair + a, d); return [x, y, z]; };      // (at the hospital: metres along the road from the stair's foot, across it, up)
++    const SKY = { side: -115, up: 42, k: 2.2, color: MOON, wide: 60, far: 14 };
++    const SHOTS = {
++      /* ---------------------------------------------------------------- A GOOD EVENING. Ten people after supper talk themselves into a walk in the dark; and there is one among them nobody is watching. He is at the edge of the picture before anybody has noticed him, soft, looking out of it */
++      open: (O) => [
++        { t: 0, wide: [5.72, 1.5, 80.9], at: [[0.1, 1.7, 98.0], [-0.3, 2.1, 98.0]], fov: [46, 27], to: { eye: [4.75, 1.5, 85.3], at: [[0.1, 1.55, 98.0], [-0.2, 1.75, 98.0]], fov: [42, 24] }, hand: 0.6, key: { side: 14, up: 26, k: 1.3, color: LAMP, wide: 50, far: 12 }, why: 'along a look, from its far end: out of the dark, slowly nearer to a bright place full of people. All of them are with somebody; one, at the kerb, looks straight at us' },
++        { t: O.bn54o1 - 0.25, only: 'desktop', wide: [9.0, 1.5, 97.45], at: [-2.0, 1.22, 96.93], fov: 8.2, to: { at: [-2.0, 1.27, 96.72], fov: 7.8 }, starts: O.ly54o1 - O.bn54o1 - 0.6, ends: O.ly54o1 - O.bn54o1 + 1.8, focus: 'benny', rack: [[O.ly54o1 - O.bn54o1 - 0.2, 'lily'], [O.ly54o1 - O.bn54o1 + 2.6, 'ryan']], soft: 3, why: 'ONE PICTURE. The old couple\'s joke, seen past somebody\'s shoulder. Then his aunt turns round, "Ryan, enough or not?", and the focus comes back with her: the shoulder is his. He was in the picture all the time' },
++        { t: O.bn54o1 - 0.25, only: 'phone', wide: [-2.3, 1.45, 99.55], at: [-1.98, 1.36, 96.87], fov: 25, focus: 'benny', out: ['mala', 'ravi'], why: 'the old couple\'s joke: him, over her shoulder. She is waiting for him to finish' },
++        { t: O.rs54o1 - 0.12, only: 'phone', wide: [-2.04, 1.42, 95.12], at: [-1.98, 1.33, 97.72], fov: 18.5, focus: 'rose', out: ['mala', 'ravi'], why: 'and she has counted' },
++        { t: O.ly54o1 - 0.2, only: 'phone', wide: [5.0, 1.46, 97.35], at: [1.8, 1.36, 96.68], fov: 21, to: { at: [1.8, 1.4, 96.6] }, starts: 2.0, ends: 4.0, focus: 'lily', rack: [[2.6, 'ryan']], why: 'his aunt turns round to him; on "so quiet" the focus comes from her to him: the shoulder was his' },
++        { t: O.ry54o1 - 0.1, face: 'ryan', eye: [1.15, 1.5, 94.55], size: [0.27, 0.3], x: [0, -0.12], out: ['lily'], why: 'the first person alone in the film, from out there, where he looks. Polite; then his eyes go back past us, while she is already showing him to "Brother"' },
++        { t: O.ly54o2 + 1.0, wide: [-0.2, 1.4, 96.3], at: [[1.6, 1.33, 96.63], [1.6, 1.37, 96.64]], fov: [36, 23], focus: 'lily', rack: [[1.6, 'ryan']], why: 'her moment: she is proud of him and wants him to belong. Over her shoulder he is looking the other way' },
++        { t: O.zv54o2 - 0.2, only: 'phone', face: 'zavier', eye: [3.6, 1.55, 98.66], size: 0.29, why: 'the first of his face: kind; and he has seen where the boy looks' },
++        { t: O.zv54o2 - 0.2, only: 'desktop', over: 'ryan', on: 'zavier', size: 0.2, far: 1.9, why: 'the first of his face: kind; and he has seen where the boy looks' },
++        { t: O.js54o1 - 0.25, only: 'desktop', two: ['meiling', 'jason'], cut: 'waist', why: 'the two in the light: nobody means any harm' },
++        { t: O.js54o1 - 0.25, only: 'phone', over: 'meiling', on: 'jason', eye: [-1.9, 1.5, 99.4], fov: 30, out: ['ravi', 'mala'], why: 'the two in the light, he past her: nobody means any harm' },
++        { t: O.ml54o1 - 0.12, only: 'phone', over: 'jason', on: 'meiling', size: 0.17, why: 'and she asks him' },
++        { t: O.js54o2 - 0.1, only: 'desktop', wide: [0.3, 1.82, 103.4], at: [0.45, 1.36, 88.0], fov: 38, to: { eye: [0.32, 1.78, 102.7] }, why: 'the word opens the other side: from behind all their backs, for the first time, the road. One after another they look round at it. The boy at the kerb has been looking there all evening' },
++        { t: O.js54o2 - 0.1, only: 'phone', wide: [2.9, 1.56, 100.2], at: [2.02, 1.36, 88.6], fov: 34, to: { eye: [2.82, 1.55, 99.6] }, why: 'the word, over the boy\'s back: the road, a lamp, and the next one a long way off. He has been looking there all evening' },
++        { t: O.ds54o1 - 0.1, only: 'desktop', wide: [1.2, 1.5, 102.55], at: [1.05, 1.32, 98.9], fov: 18, focus: 'desmond', why: 'fear is allowed here, and it is funny. Behind him, soft, where nobody looks, his aunt and the boy' },
++        { t: O.ds54o1 - 0.1, only: 'phone', over: 'jason', on: 'desmond', size: 0.16, out: ['lily'], why: 'fear is allowed here, and it is funny' },
++        { t: O.js54o3 - 0.15, only: 'desktop', over: 'desmond', on: 'jason', with: ['meiling'], size: 0.19, why: 'all teeth: how such things begin' },
++        { t: O.js54o3 - 0.15, only: 'phone', wide: [1.27, 1.55, 97.2], at: [0.72, 1.3, 100.89], fov: 26, focus: 'jason', out: ['lily'], why: 'all teeth, past the one who is afraid: how such things begin' },
++        { t: O.ly54o3 - 0.15, wide: [[-0.5, 1.42, 97.64], [0.2, 1.42, 98.24]], at: [[1.7, 1.31, 96.67], [1.86, 1.38, 96.64]], fov: [28, 23], focus: 'lily', rack: [[4.3, 'ryan']], why: 'THE RULE, said to Jason, no cut. Behind her, his back to all of it, the one who should hear it: on "don\'t anyhow point" the focus leaves her and goes to him. He is looking down the road' },
++        { t: O.js54o4 - 0.15, only: 'desktop', eyes: true, why: 'every face turns to us, one after another: it falls on him. One does not turn' },
++        { t: O.js54o4 - 0.15, only: 'phone', wide: [0.2, 1.62, 94.1], at: [0.62, 1.42, 100.9], fov: 40, to: { at: [1.69, 1.42, 96.35], fov: 44 }, starts: 0.9, ends: 3.6, focus: null, out: ['zavier'], why: 'out of his own eyes: every face turns to him, one after another, and his look goes along them to the last: his aunt has turned; the boy has not' },
++        { t: O.zv54o3 - 0.15, face: 'zavier', size: [0.21, 0.26], side: -22, push: 1.35, why: 'he makes up his mind, and does not like it' },
++        { t: O.zv54o4 - 0.1, wide: [0.29, 1.6, 102.6], at: [0.2, 1.42, 94.1], fov: [40, 28], to: { eye: [0.25, 1.56, 97.6], at: [0.2, 1.46, 94.1] }, starts: 0.5, ends: 7.4, why: 'we are one of those he says it to: from between their backs, forward, until at "behind me" nobody stands between us and him' },
++        { t: O.ds54o2 - 0.4, wide: [1.99, 1.42, 97.1], at: [[1.13, 1.46, 98.92], [1.02, 1.49, 98.9]], fov: [31, 20.5], focus: 'desmond', why: 'already in the middle, between the two who talked him into it. The last laugh for a while' },
++        { t: O.turn - 0.15, face: 'ryan', eye: [1.69, 1.47, 94.79], size: [0.34, 0.4], push: 1.06, why: 'the nearest of the film, still; her voice from outside it. His eyes come to her for as long as the lie takes, and go back' },
++        { t: O.road + 0.35, eyes: true, why: 'his own eyes go where the boy\'s were: the road. Where the lens stood in the first picture there is nothing' }
++      ],
++      /* ---------------------------------------------------------------- NOTHING TO SEE. They came to see something, there is nothing to see, and that is when they stop being careful. Of the ten only two do not look at it: he, who stands with his back to it; and the boy, who looks back down the road */
++      fence: (F) => [
++        { t: 0, eyes: true, why: 'the place itself: his torch goes up the stair to the fence, the wall, the name' },
++        { t: F.js54f1 - 0.2, wide: [FN_(-5.4, -7.6, 3.0), FN_(-5.4, -5.9, 2.7)], at: [FN_(-6.0, 0.6, 1.1), FN_(-5.55, 0.6, 1.05)], fov: [50, 33], key: { side: -40, up: 10, k: 2.6, color: PHONE, wide: 75, far: 7 }, why: 'from the stair: faces turned up at it by twos and threes, let down. The boy is not looking at it' },
++        { t: F.bn54f1 - 0.25, wide: [FN_(-4.1, -1.45, 1.36), FN_(-5.7, -2.0, 1.34)], at: [FN_(-5.75, 0.5, 1.4), FN_(-5.72, 0.5, 1.42)], fov: [31, 21], focus: 'benny', push: 1.18, out: ['desmond'], why: 'the one kind move of the film: he sees a hospital, where people were looked after; and she, who knows all his stories, listens to this one' },
++        { t: F.ml54f1 - 0.2, wide: [-3.7, 1.6, -174.4], at: [-22.7, 12.4, -157.4], fov: [10, 7], torch: 1, why: 'her look, answered: the board, the line they do not cross' },
++        { t: F.zv54f1 - 0.15, wide: [[2.6, 1.4, -178.4], [2.6, 1.4, -178.4]], at: [-6.3, 2.75, -171.0], fov: [60, 48], key: SKY, why: 'he stands between them and it, small under it' },
++        { t: F.js54f2 - 0.15, wide: [-22.9, 13.7, -157.7], at: [-0.2, 0.4, -172.3], fov: [30, 20], hand: 0, key: Object.assign({}, SKY, { side: 150, far: 18 }), why: 'FROM UP THERE: small lights at the bottom of a dark slope, a thin voice. Dead still. Nobody answers' },
++        { t: F.zv54f2 - 0.15, face: 'zavier', size: [0.2, 0.24], side: 18, push: 1.5, why: 'eleven seconds on one face: he feels it, and does not tell them' },
++        { t: F.js54f3 - 0.15, only: 'desktop', wide: FN_(-2.95, -1.75, 1.36), at: FN_(-2.97, 0.7, 1.4), fov: 22, focus: 'jason', why: 'one way to take it' },
++        { t: F.js54f3 - 0.15, only: 'phone', over: 'meiling', on: 'jason', size: 0.18, why: 'one way to take it' },
++        { t: F.ds54f1 - 0.15, wide: FN_(-2.3, -2.95, 1.46), at: [FN_(-4.45, -1.6, 1.46), FN_(-4.75, -1.4, 1.42)], fov: [26, 21], focus: 'desmond', why: 'the other way to take it; behind him, soft, the boy, who still looks down the road' },
++        { t: F.zv54f4 - 0.15, wide: [4.5, 1.5, -180.8], at: [-1.7, 3.0, -172.9], fov: [62, 48], key: SKY, why: 'how small they are under it; and home is to the left' },
++        { t: F.back + 0.05, face: 'zavier', size: [0.24, 0.29], eye: [-4.15, 1.6, -172.95], out: ['jason', 'meiling'], why: 'something makes him look back: we see him see it before we see it' },
++        { t: F.vision, eyes: true, why: 'his sight opens: red smoke from the ground to the roof; and he turns them home' }
++      ],
++      /* ---------------------------------------------------------------- THE BOY SAYS IT. His back; then from where it sits; then his face; then the face of the one who knows that look from the inside. Nothing moves in any of them */
++      turn: (T) => [
++        { t: 0, eyes: true, why: 'the boy\'s back on the path under the great limb: said without a face; then, the chapter\'s own cut, from above, through the leaves' },
++        { t: T.back, face: 'ryan', size: [0.28, 0.32], eye: BOY, hand: 0, why: 'at last his face, from in front: lifted past us' },
++        { t: T.zv54t1 + 2.3, face: 'zavier', size: [0.22, 0.27], side: 20, push: 1.35, why: 'he had that look himself once: so it falls on him' },
++        { t: T.stop - 0.45, eyes: true, why: 'the question: the boy' }
++      ],
++      /* ---------------------------------------------------------------- A · DON'T LOOK. JUST WALK. Not knowing what it is, he knows what not to do; and he brings them home by keeping their eyes on the ground. Nobody in it looks back: we do, and see the tree behind them, and nothing happens */
++      A: (T) => [
++        { t: 0, eyes: true, why: 'he says it to the boy\'s back' },
++        { t: T.ry54A1 - 0.1, wide: BOY, at: [[10.95, 1.42, -19.25], [11.0, 1.4, -19.2]], fov: [52, 38], hand: 0, focus: 'ryan', rack: [[6.0, 'zavier']], why: 'ONE PICTURE: the boy\'s face, held by it; behind him, small, the man who said it comes up the path, is there, and turns him round. The boy\'s back is to us, and to it' },
++        { t: T.hold - 0.25, eyes: true, why: 'the walk is the player\'s: his eyes, on the ground' },
++        { t: T.ds54A1 - 0.12, two: ['desmond', 'jason'], eye: [11.4, 1.6, -11.4], cut: 'waist', out: ['ryan'], why: 'two ways to be afraid: one will not look, one cannot help wanting to' },
++        { t: T.zv54A3 - 0.15, two: ['zavier', 'ryan'], eye: [11.25, 1.5, -8.3], cut: 'waist', out: ['desmond', 'jason'], why: '"Walk first." Behind them, for us to see and not for them, the tree' },
++        { t: T.walk, with: 'zavier', from: 'before', far: [2.5, 2.3], aside: -0.35, out: ['desmond', 'jason'], why: 'we go home with the two of them, backwards, the tree behind them all the way: nobody looks round, and nothing comes' },
++        { t: T.zv54A4 + 7.6, wide: [10.3, 1.2, -17.5], at: [9.7, 1.3, 8.0], fov: [24, 16], hand: 0, why: '"And most importantly, we left.": from where it stays. Ten backs going into the light' },
++        { t: T.village, two: ['lily', 'ryan'], cut: 'chest', out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
++        { t: T.zv54A5 - 0.15, wide: [1.35, 1.72, 76.7], at: [[-0.1, 1.3, 83.4], [-0.35, 1.3, 83.4]], fov: [50, 34], why: 'past him, who still stands between them and the dark: all of them look at him, the boy too' },
++        Object.assign({ t: T.morning, why: 'the morning after, one is ill: the door, who stands in it' }, DOOR),
++        { t: T.ly54A2 - 0.2, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.5], cut: 'chest', focus: 'lily', rack: [[2.7, 'ryan'], [5.2, 'lily']], why: 'her worry before, his fever behind it' },
++        { t: T.zv54A7 - 0.2, wide: [[296.6, 1.55, 1.1], [296.95, 1.55, 1.0]], at: [[296.62, 1.3, -2.2], [296.5, 1.3, -2.2]], fov: [36, 24], focus: 'ryan', why: 'past his shoulder, they come in: the first thing he asks is a doctor' },
++        { t: T.zv54A8 - 0.15, face: 'zavier', eye: ATDOOR, size: [0.19, 0.23], why: 'and he means it' },
++        { t: T.altar, wide: [295.52, 1.2, 0.98], at: [297.1, 1.38, 0.45], fov: [48, 36], focus: null, why: 'what he does because he was taught it: the bowl and the candle before him, his face over them' },
++        { t: T.balcony, face: 'ryan', size: [0.24, 0.28], eye: STOOL, out: ['lily'], why: 'the boy\'s face under the water; his eyes open on "I really saw something". Held through "I know.": he is believed' },
++        Object.assign({ t: T.zv54A11 - 0.15, focus: 'zavier', why: 'his face over the boy\'s wet head: he does not know, and says so' }, RAIL),
++        { t: T.ry54A6 - 0.15, wide: [300.2, 1.4, -0.9], at: [[300.25, 1.2, 3.0], [300.3, 1.22, 3.0]], fov: [44, 28], out: ['lily'], push: 0.94, why: 'the two of them, and the morning between them: where the night had put the dark. It asks nothing more' },
++        Object.assign({ t: T.later, why: 'the same door: he stands in it upright, and looks back to say thank you' }, DOOR),
++        { t: T.zv54A13 - 0.3, wide: [300.0, 1.5, 4.95], at: [299.3, 1.2, 0.2], fov: [50, 38], push: 1.12, why: 'alone in the room with what it left on him; before him the stool where the boy sat' },
++        { t: T.zv54A14 - 0.25, eyes: true, why: 'what he looks at: trees, by daylight, and nothing in them' }
++      ],
++      /* ---------------------------------------------------------------- B · EVERYBODY STOP. He does the right thing for one of them, in the wrong place, and sees only that one. All that matters happens behind the boy's back, soft */
++      B: (T) => [
++        { t: 0, wide: [11.25, 1.8, -1.3], at: [11.3, 1.2, -12], fov: [50, 36], why: '"Stay where you are": from behind them all: he goes to the boy; and one after another they go after him' },
++        { t: T.go + 4.75, over: 'zavier', on: 'ryan', eye: [10.9, 1.66, -21.55], size: [0.17, 0.21], focus: 'ryan', rack: [[7.0, 'ravi']], why: 'he stands between it and the boy, close, and sees only him: the breath, the gold, "...Brother?". It worked. And behind, soft, eight people come and stand; the focus goes to them as their faces tip up' },
++        { t: T.ml54B1 - 0.2, only: 'desktop', wide: [11.6, 1.5, -19.8], at: [8.0, 1.35, -19.9], fov: [56, 38], focus: 'rose', why: 'past the boy, who is himself again: the others are not. "Got something ah?" "Where? Where?"' },
++        { t: T.ml54B1 - 0.2, only: 'phone', face: 'meiling', size: 0.2, side: 20, why: '"Got something ah?"' },
++        { t: T.js54B1 - 0.15, only: 'phone', two: ['jason', 'rose'], cut: 'waist', why: '"Where? Where?"' },
++        { t: T.zv54B3 - 0.1, wide: BRANCH, at: [9.7, 0.2, -18.6], fov: [36, 27], hand: 0, why: 'FROM ABOVE, once: what he had not seen: eight faces turned up to it, and two that are not' },
++        { t: T.zv54B4 - 0.15, face: 'zavier', size: [0.24, 0.29], side: 25, why: 'now he has' },
++        { t: T.walk, with: 'zavier', from: 'behind', far: [3.4, 3.0], aside: [0.35, 0.6], key: 0, why: 'home, fast; and one after another they look round, past him, past us, at what is behind us' },
++        { t: T.village, only: 'desktop', two: ['rose', 'benny'], cut: 'chest', out: ['meiling', 'jason'], why: 'the two of the joke. Nobody laughs' },
++        { t: T.village, only: 'phone', face: 'rose', size: 0.2, side: -18, why: 'the one who counted plates' },
++        { t: T.bn54B1 - 0.15, only: 'phone', over: 'rose', on: 'benny', size: 0.18, why: 'and the one who laughed at it' },
++        { t: T.zv54B5 - 0.2, face: 'zavier', size: [0.22, 0.27], side: -20, why: 'he has no answer for them' },
++        { t: T.morning, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.4], cut: 'chest', stand: { rose: [0.31, -0.52, 0] }, focus: 'lily', rack: [[T.rs54B3 - T.morning - 0.1, 'rose']], why: 'the same door; and behind the two of them somebody else says "I also."' },
++        { t: T.zv54B6 - 0.2, face: 'zavier', eye: ATDOOR, size: [0.18, 0.22], why: 'both; and a doctor for both' },
++        { t: T.altar, wide: [295.52, 1.2, 0.98], at: [297.1, 1.38, 0.45], fov: [48, 36], focus: null, why: 'the same bowl: now for two' },
++        { t: T.balcony, face: 'ryan', size: [0.24, 0.28], eye: STOOL, out: ['lily', 'rose'], why: 'the boy under the water, and her voice over him: why is he still ill?' },
++        { t: T.ly54B2 + 2.3, face: 'lily', eye: [300.95, 1.35, 4.2], size: [0.19, 0.24], out: ['ryan'], why: 'she has a right to ask it; and his answer begins on her face' },
++        Object.assign({ t: T.balcony + 7.85, focus: 'zavier', push: 1.12, why: 'he answers her, not himself: "I should have got all of you out first."' }, RAIL),
++        { t: T.zv54B8 - 0.2, wide: [300.0, 1.5, 4.95], at: [299.9, 1.15, 1.6], fov: [54, 42], why: 'all four of them, the day going on: what one good act in the wrong place costs' },
++        Object.assign({ t: T.later, why: 'the same door; three go' }, DOOR),
++        { t: T.zv54B10 - 0.2, eyes: true, why: 'the trees, by daylight' }
++      ],
++      /* ---------------------------------------------------------------- C · WHAT DO YOU SEE? A question is a pointing finger. Each word turns another face up, and the last is his own */
++      C: (T) => [
++        { t: 0, wide: BOY, at: [[10.95, 1.42, -19.25], [11.0, 1.4, -19.2]], fov: [52, 38], hand: 0, focus: 'ryan', rack: [[4.2, 'zavier']], why: 'the same picture of the boy; the man comes up behind him, stands beside him, and looks where he looks' },
++        { t: T.ry54C1 - 0.15, face: 'ryan', size: [0.26, 0.31], eye: [10.35, 1.42, -21.0], hand: 0, why: 'he is asked, so he tells: "Like somebody sitting."' },
++        { t: T.js54C1 - 0.2, wide: [11.3, 1.5, -13.6], at: [[11.6, 1.4, -9.0], [11.75, 1.4, -9.0]], fov: [46, 32], focus: 'jason', rack: [[2.0, 'lily']], why: 'the first face goes up: Jason comes to see. Behind him she calls him back, and it is too late' },
++        { t: T.zv54C2 - 0.15, face: 'zavier', size: [0.26, 0.31], side: 20, why: 'he cannot leave it: "Sitting how?"' },
++        { t: T.ry54C2 - 0.1, two: ['meiling', 'rose'], cut: 'chest', out: ['benny', 'ravi', 'mala', 'lily', 'desmond'], why: '"Legs hanging down." "Long.": who hears it, and looks. Mei Ling the one word, Auntie Rose the other' },
++        { t: T.ry54C2 + 1.75, wide: [10.35, 1.4, -21.0], at: [11.05, 1.5, -19.6], fov: [34, 24], hand: 0, why: '"The head is like this.": he shows it' },
++        { t: T.up - 0.12, eyes: true, why: 'and his own eyes go up' },
++        { t: T.up + 1.36, wide: BRANCH, at: [11.3, 0.4, -16.5], fov: [36, 27], hand: 0, why: 'FROM ABOVE, once: "It\'s looking at me." All of them look into the lens' },
++        { t: T.zv54C3 - 0.12, face: 'zavier', size: [0.26, 0.31], side: 18, why: 'he hears himself: "Eyes down."' },
++        { t: T.zv54C4 - 0.1, wide: [13.6, 0.22, -6.6], at: [11.2, 0.35, -6.2], fov: [52, 36], why: 'where eyes are safe: feet, going home' },
++        { t: T.walk, with: 'zavier', from: 'before', far: [2.5, 2.3], aside: -0.35, why: 'he does not look at any of them' },
++        { t: T.village, only: 'desktop', wide: [1.95, 1.45, 80.4], at: [0.12, 1.4, 84.0], fov: 24, focus: 'jason', rack: [[T.ml54C1 - T.village - 0.1, 'meiling'], [T.rs54C1 - T.village - 0.1, 'rose']], out: ['benny', 'ravi', 'mala'], why: 'ONE PICTURE, three who say what they saw: he nothing, she the legs, and then the nearest of them, the hair. It comes closer with each of them' },
++        { t: T.village, only: 'phone', over: 'meiling', on: 'jason', size: 0.18, why: 'he saw nothing' },
++        { t: T.ml54C1 - 0.12, only: 'phone', face: 'meiling', size: 0.22, side: -16, why: 'she saw the legs' },
++        { t: T.rs54C1 - 0.12, only: 'phone', face: 'rose', size: 0.26, side: -16, why: 'she saw the hair' },
++        { t: T.zv54C5 - 0.15, two: ['meiling', 'rose'], cut: 'chest', out: ['ryan', 'lily', 'jason', 'benny'], push: 1.12, why: 'the two who only heard it. Now they are the ones who look back down the road; and nothing shows us what is there' },
++        Object.assign({ t: T.morning, why: 'the same door' }, DOOR),
++        { t: T.ly54C2 + 1.4, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.5], cut: 'chest', focus: 'ryan', rack: [[2.6, 'lily']], why: 'he has gone on saying it all night; it has her now too' },
++        { t: T.zv54C6 - 0.15, face: 'zavier', eye: ATDOOR, size: [0.19, 0.23], why: 'a doctor, today' },
++        { t: T.altar, wide: [295.52, 1.2, 0.98], at: [297.1, 1.38, 0.45], fov: [48, 36], focus: null, why: 'the bowl, the candle, his face over them' },
++        { t: T.balcony, face: 'ryan', size: [0.24, 0.28], eye: STOOL, out: ['lily'], why: 'the boy under the water; "Last night I asked you what you saw."' },
++        { t: T.zv54C7 + 5.4, face: 'zavier', eye: [299.15, 1.22, 3.05], size: [0.24, 0.29], push: 1.15, why: '"I should not have asked.": he says it to the boy, at the boy\'s own height' },
++        { t: T.zv54C7 + 11.2, face: 'ryan', size: [0.26, 0.3], eye: STOOL, out: ['lily'], why: 'and the boy takes it in: "Not even me. You walk." "Okay, Brother."' },
++        { t: T.later, wide: [300.0, 1.5, 4.95], at: [299.3, 1.2, 0.2], fov: [50, 38], push: 1.12, why: 'alone, with what he had not known' },
++        { t: T.zv54C9 - 0.2, eyes: true, why: 'the trees, by daylight' }
++      ],
++      /* ---------------------------------------------------------------- D · IT'S A TREE. He calls it nothing, to make them brave, and ten lights go up. They find nothing. Then it is not sitting any more: the next picture is at their own height, behind their backs */
++      D: (T) => [
++        { t: 0, face: 'zavier', size: [0.17, 0.21], side: 8, why: 'the only one who has decided what it is; behind him one torch after another comes on' },
++        { t: T.beams - 0.1, eyes: true, why: 'the tree under ten lights (Chad\'s own picture): nothing' },
++        { t: T.bn54D1 - 0.1, wide: [8.0, 9.4, -25.2], at: [11.2, 0.6, -9.0], fov: [42, 30], hand: 0, why: 'FROM ABOVE, once: ten lights in its eyes. "Ya, nothing what."' },
++        { t: T.ry54D1 - 0.1, wide: BOY, at: [[10.95, 1.45, -19.25], [11.0, 1.43, -19.2]], fov: [52, 38], hand: 0, why: 'the same picture of the boy: nobody comes to him. Ten lights go over his head' },
++        { t: T.ry54D2 - 0.12, face: 'ryan', size: [0.3, 0.35], eye: [10.4, 1.45, -21.1], hand: 0, why: '"It\'s not sitting anymore."' },
++        { t: T.rs54D1 - 0.35, wide: [10.95, 1.4, -1.5], at: [[10.85, 1.3, -8.0], [11.1, 1.3, -8.0]], fov: [54, 40], hand: 0, why: 'AND WE ARE DOWN HERE, at their own height, behind their backs. Auntie Rose turns round' },
++        { t: T.zv54D2 - 0.1, wide: [10.1, 1.4, 4.4], at: [11.2, 1.3, -5.0], fov: [54, 40], why: 'they run past us, and when they are past he is there, too far off, calling' },
++        { t: T.walk + 0.4, wide: [8.5, 0.55, 3.4], at: [10.5, 0.75, 5.4], fov: [54, 42], why: 'Uncle Benny is down. The one who laughs at everything is the one who turns back' },
++        { t: T.zv54D3 - 0.1, wide: [10.35, 0.62, 7.3], at: [10.5, 0.95, 3.2], fov: [52, 40], out: ['mala', 'ravi', 'desmond'], why: 'the two on the ground; and over them, where he has stopped, the one who told them it was nothing' },
++        { t: T.village, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.17, 0.2], why: 'she calls him to account, before all of them' },
++        { t: T.zv54D4 - 0.15, over: 'lily', on: 'zavier', size: [0.21, 0.26], why: 'he meant well' },
++        { t: T.ly54D2 - 0.15, face: 'lily', size: [0.24, 0.29], side: -14, out: ['ryan'], why: '"Now all scared."' },
++        Object.assign({ t: T.morning, stand: { rose: [-0.02, -0.25, 0], meiling: [0.12, 0.1, 0] }, why: 'the same door, and how many stand in it' }, DOOR),
++        { t: T.zv54D6 - 0.15, wide: [299.6, 1.55, 1.9], at: [296.4, 1.15, -1.5], fov: [58, 44], why: 'the whole room full of what one word did' },
++        { t: T.altar, wide: [295.52, 1.2, 0.98], at: [297.1, 1.38, 0.45], fov: [48, 36], focus: null, why: 'the bowl, again, and again' },
++        { t: T.balcony, face: 'ryan', size: [0.25, 0.29], eye: STOOL, out: ['lily', 'benny', 'rose', 'meiling'], why: '"Is it my fault?" And "No." is on the boy\'s face too' },
++        Object.assign({ t: T.zv54D7 + 1.2, focus: 'zavier', out: ['benny', 'rose', 'meiling'], why: 'he takes it off the boy and puts it on himself' }, RAIL),
++        { t: T.zv54D7 + 5.0, face: 'ryan', size: [0.27, 0.31], eye: STOOL, out: ['lily', 'benny', 'rose', 'meiling'], why: 'and we see it leave the boy\'s face' },
++        { t: T.later, wide: [300.0, 1.5, 4.95], at: [299.3, 1.2, 0.2], fov: [50, 38], push: 1.12, why: 'evening before they are all seen to; the stool is empty' },
++        { t: T.zv54D9 - 0.2, face: 'zavier', size: [0.24, 0.3], side: 20, push: 1.1, why: '"because I could not see it"' }
++      ]
++    };
++    return { open: (O) => lit(SHOTS.open(O)), fence: (F) => lit(SHOTS.fence(F)), turn: (T) => lit(SHOTS.turn(T)), A: (T) => lit(SHOTS.A(T)), B: (T) => lit(SHOTS.B(T)), C: (T) => lit(SHOTS.C(T)), D: (T) => lit(SHOTS.D(T)) };
++  })();
+diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
+index 6355a54d..559b3ad2 100644
+--- a/masters/v32.0/parts/z_tail.js
++++ b/masters/v32.0/parts/z_tail.js
+@@ -96,18 +96,18 @@
+   const LIFE54 = (() => {
+     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+     return {
+-      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [
+         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+         [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+       ] },
+-      fence: N(1.1),
+-      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
+-      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
+-      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]] }),
+-      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]] }),
+-      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]] })
++      fence: Object.assign(N(1.1), { shots: SHOTS54.fence(FN54) }),
++      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]], shots: SHOTS54.turn(TN54) },
++      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]], shots: SHOTS54.A(E.A) }),
++      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]], shots: SHOTS54.B(E.B) }),
++      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]], shots: SHOTS54.C(E.C) }),
++      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]], shots: SHOTS54.D(E.D) })
+     };
+   })();
+ 
+diff --git a/src/films/shots.mjs b/src/films/shots.mjs
+index 59ee790f..4c2f6ad8 100644
+--- a/src/films/shots.mjs
++++ b/src/films/shots.mjs
+@@ -91,6 +91,9 @@ export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads()
+   /* (the least wrong of the places found; nothing where all of them have a wall before them and the director has not said that is how it is to be) */
+   const kept = (C, t, b, who) => { if (b && (b.stop !== 2 || said(C) || C.eye)) return true; say(C, t, 'no place sees ' + who + (b ? ': something solid is before every one of them' : '') + '; his own eyes instead'); return false; };
+ 
++  /* (asked for larger than the longest lens draws them from there: said, or the director looks for it in the picture) */
++  const tooFar = (C, t, who, size, d, tall) => { const w = PLACE.FACE * tall / (2 * BARS * size * Math.max(0.2, d)), h = Math.tan(2.5 * RAD); if (C.fov == null && w < h * 0.98) say(C, t, who + ' is ' + (size * w / h).toFixed(2) + ' of the picture\'s height and not ' + size + ': from ' + d.toFixed(1) + ' m no lens is long enough, stand nearer'); };
++
+   /* ---------------------------------------------------------------- ONE FACE */
+   function faceShot(C, name, m, t) {
+     if (C.near) return overShot(Object.assign({}, C, { over: C.near, on: name, side: C.side != null ? C.side : C.edge === 'right' ? -1 : C.edge === 'left' ? 1 : null }), m, t);
+@@ -102,7 +105,7 @@ export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads()
+     if (C.eye) { const q = place(C.eye); T.push([0, q[0], q[1], q[2], 0]); } else for (const q of Z ? [Z.q] : free) for (const h of up != null || said(C) ? [up || 0] : Z ? [Z.h] : [0, 0.12, -0.1]) for (const k of sd != null || Z ? [0] : [0, 10, -10, 22, -22, 36, -36, 50, -50, 66, -66]) { const a = sd != null ? sd : Z ? Z.a : Math.max(-78, Math.min(78, a0 + k)), f = far * q; T.push([Math.abs(k) / 60 + Math.abs(q - 1) * 0.8 + Math.abs(h - (up || 0)) * 1.5, E.x + Math.sin(y + a * RAD) * f, E.y + h, E.z + Math.cos(y + a * RAD) * f, a, q, h]); }
+     let best = null; for (const [dev, x, yy, z, a, q, h] of T) { const d = Math.hypot(x - E.x, yy - E.y, z - E.z), fov = fovFor(size, d, H.tall), [yaw, pitch] = aimed(x, yy, z, E), stop = between(E, x, yy, z, [H]), s = B ? sideOf(E, B.p, x, z) : 0, bad = wrong(camOf(x, yy, z, yaw, pitch, fov), [H]), cross = keep && s && s !== keep;
+       const score = stop * 4 + bad * 1.5 + (cross ? 0.7 : 0) + dev * 0.5 + (Math.abs(a) > 60 ? (Math.abs(a) - 60) / 30 : 0); if (!best || score < best.score) best = { score, stop, bad, cross, x, y: yy, z, a, d, q, h }; if (score < 0.02 || said(C)) break; }
+-    if (!kept(C, t, best, name)) return null; tell(C, t, best, [name, B && B.n].filter(Boolean)); if (B) lineSet(name, B.n, E, B.p, best.x, best.z, t); last = { who: name, with: B ? B.n : null, t };
++    if (!kept(C, t, best, name)) return null; tell(C, t, best, [name, B && B.n].filter(Boolean)); tooFar(C, t, name, size, best.d, H.tall); if (B) lineSet(name, B.n, E, B.p, best.x, best.z, t); last = { who: name, with: B ? B.n : null, t };
+     return { stop: best.stop, kind: 'face', seed: { kind: 'face', q: best.q, h: best.h, a: best.a }, C, H, E, name, size, d: best.d, x: best.x, y: best.y, z: best.z, sd: C.x != null ? pick(C.x) : null, how: ['face', 'side', Math.round(best.a), 'far', +best.d.toFixed(2), 'wrong', +best.bad.toFixed(2)] };
+   }
+ 
+@@ -123,7 +126,7 @@ export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads()
+       const la = Math.hypot(x - Ac.x, z - Ac.z) || 1, front = (fN.x * (x - Ac.x) + fN.z * (z - Ac.z)) / (la * (Math.hypot(fN.x, fN.z) || 1)), cutOff = front > 0 && n && n[1] + 0.04 * N.tall / (n[2] * h) > BARS;
+       all.push({ score: Math.max(0, share - want - 0.02) * 6 + Math.max(0, 0.05 - ear) * 8 + Math.max(0, -0.12 - high) * 2.5 + (cross ? 0.7 : 0) + Math.abs(b - 1.15) * 0.1 + (X0 != null ? 0 : (Math.abs(xF) - (nr ? 0.3 : 0.24)) * 0.8) + Math.max(0, 0.1 - gap) * 2 + (gap < 0.02 ? 1.2 : 0) + (n && n[2] < ROOM ? 1.2 : 0) + 0.9 * Math.max(0, front + 0.25) + (cutOff ? 0.5 : 0) + Math.abs(up - 0.02) * 0.6, Q, cross, share, ear, high, gap, front, cutOff, x, y, z, d, s, xF, b, c, up }); }
+     all.sort((a, b) => a.score - b.score); let best = null; for (const q of all) { if (best && q.score >= best.score) break; q.stop = between(E, q.x, q.y, q.z, mine); q.bad = q.stop === 2 && best ? 9 : wrong(q.Q, mine); q.score += q.stop * 4 + q.bad * 1.5; if (!best || q.score < best.score) best = q; }
+-    if (!kept(C, t, best, C.on)) return null; tell(C, t, best, [C.on, C.over]); if (best.gap < 0.02) say(C, t, C.over + ' covers part of ' + C.on + '\'s face'); if (best.ear < 0.03) say(C, t, C.over + (best.share < 0.02 ? ' is not in the picture' : ': a shoulder only, no head')); if (best.share > want + 0.08) say(C, t, C.over + ' takes ' + Math.round(best.share * 100) + ' % of the picture'); if (best.front > 0.1) { const c = (fN.x * dx + fN.z * dz) / (Math.hypot(fN.x, fN.z) || 1); say(C, t, C.over + ' is not looking at ' + C.on + ' (' + Math.round(Math.acos(Math.max(-1, c)) / RAD) + ' degrees off): the lens sees his or her face, not the back of a head (stand: turns them)'); } if (best.cutOff) say(C, t, 'the face of ' + C.over + ' is cut through the eyes by the upper bar');
++    if (!kept(C, t, best, C.on)) return null; tell(C, t, best, [C.on, C.over]); tooFar(C, t, C.on, size, best.d, H.tall); if (best.gap < 0.02) say(C, t, C.over + ' covers part of ' + C.on + '\'s face'); if (best.ear < 0.03) say(C, t, C.over + (best.share < 0.02 ? ' is not in the picture' : ': a shoulder only, no head')); if (best.share > want + 0.08) say(C, t, C.over + ' takes ' + Math.round(best.share * 100) + ' % of the picture'); if (best.front > 0.1) { const c = (fN.x * dx + fN.z * dz) / (Math.hypot(fN.x, fN.z) || 1); say(C, t, C.over + ' is not looking at ' + C.on + ' (' + Math.round(Math.acos(Math.max(-1, c)) / RAD) + ' degrees off): the lens sees his or her face, not the back of a head (stand: turns them)'); } if (best.cutOff) say(C, t, 'the face of ' + C.over + ' is cut through the eyes by the upper bar');
+     lineSet(C.over, C.on, A, E, best.x, best.z, t); last = { who: C.on, with: C.over, t };
+     return { stop: best.stop, kind: 'over', seed: { kind: 'over', s: best.s, xF: best.xF, up: best.up, b: best.b }, C, H, N, E, near: as == null && !own && !said(C) ? { N, c: Ac.clone(), a: 0, b: 0 } : null, name: C.on, size, d: best.d, x: best.x, y: best.y, z: best.z, sd: best.xF, how: ['over', 'far', +best.b.toFixed(2), 'aside', +(best.c * best.s).toFixed(2), 'up', best.up, 'near one', Math.round(best.share * 100) + ' % of the picture', 'wrong', +best.bad.toFixed(2)] };
+   }
+@@ -235,8 +238,9 @@ export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads()
+   function keyed(X, K1, KS, force) {
+     const m = X.C.key === undefined && Array.isArray(KS) ? KS.find(q => Math.abs(q[0] - X.of.t) < 0.06) : null, O = force != null ? Object.assign({}, typeof X.C.key === 'object' ? X.C.key : null, { k: force }) : X.C.key !== undefined ? X.C.key : m ? { k: m[1], side: m[2] } : X.kind === 'wide' || X.kind === 'thing' ? null : K1; if (!O) return null;      // (a film's own light is for its faces: a wide picture or a thing has one only where it says so)
+     const k = typeof O === 'number' ? { side: O } : O, e = X.kind === 'two' ? (X.G || X.E) : X.kind === 'with' ? X.q.p : X.E;
+-    if (!X.key || X.key.of !== O.k) { const H = X.H || (X.P && X.P[0][0]), f0 = H && HD.seen(H) ? eyesOf(H).f : null, yw = Math.atan2(X.x - e.x, X.z - e.z), to = f0 && f0.x * Math.cos(yw) - f0.z * Math.sin(yw) < 0 ? -1 : 1, a = yw + (pick(k.side) == null ? 42 * to : pick(k.side)) * RAD, u = (pick(k.up) == null ? 28 : pick(k.up)) * RAD, f = pick(k.far) || 2.4; X.key = { of: O.k, d: [Math.sin(a) * Math.cos(u) * f, Math.sin(u) * f, Math.cos(a) * Math.cos(u) * f], f, k: k.k == null ? 1 : +k.k, wide: (k.wide || 28) * RAD, color: k.color, at: [0, 0, 0], to: [0, 0, 0] }; }
+-    const Z = X.key; ['x', 'y', 'z'].forEach((n, i) => { Z.to[i] = e[n] - (i === 1 ? 0.06 : 0); Z.at[i] = e[n] + Z.d[i]; }); return Z;
++    if (!X.key || X.key.of !== O.k) { const H = X.H || (X.P && X.P[0][0]), f0 = H && HD.seen(H) ? eyesOf(H).f : null, yw = Math.atan2(X.x - e.x, X.z - e.z), to = f0 && f0.x * Math.cos(yw) - f0.z * Math.sin(yw) < 0 ? -1 : 1, a = yw + (pick(k.side) == null ? 42 * to : pick(k.side)) * RAD, u = (pick(k.up) == null ? 28 : pick(k.up)) * RAD, f = pick(k.far) || 2.4; X.key = { of: O.k, A: Array.isArray(k.at) ? place(k.at) : null, f0: f, d: [Math.sin(a) * Math.cos(u) * f, Math.sin(u) * f, Math.cos(a) * Math.cos(u) * f], f, k: k.k == null ? 1 : +k.k, wide: (k.wide || 28) * RAD, color: k.color, at: [0, 0, 0], to: [0, 0, 0] }; }
++    /* (`at`: the light stands in the PLACE, a stall, a street lamp, a candle: on the line from their eyes to it, so far along and never beyond it, and it goes on coming from there as they move or the lens does: DIR's, 28 Dec 2026) */
++    const Z = X.key; if (Z.A) { const w = [Z.A[0] - e.x, Z.A[1] - e.y, Z.A[2] - e.z], l = Math.hypot(...w) || 1; Z.f = Math.min(Z.f0, l); for (let i = 0; i < 3; i++) Z.d[i] = w[i] / l * Z.f; } ['x', 'y', 'z'].forEach((n, i) => { Z.to[i] = e[n] - (i === 1 ? 0.06 : 0); Z.at[i] = e[n] + Z.d[i]; }); return Z;
+   }
+   return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
+ }
+diff --git a/src/main.js b/src/main.js
+index cb558aca..f65abbde 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -3367,6 +3367,10 @@ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0
+   cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } },
+   him: (on, t) => { if (stage && typeof stage.filmHim === 'function') try { stage.filmHim(on, t); } catch (err) { console.warn('filmHim', err); } } });      // (v35.0, R291: his body, for a picture that is not his own eyes)
+ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
++/* (28 Dec 2026) WHOSE OPENING HAS BEEN DRAWN UNDER THE CURTAIN (ctx.rollShots, below). The first film shot again asked its own chapter for its frames by a wrong name, and a guard went by without a word: the curtain drew none of its 25 shots, and nothing said so until a probe asked. So an opening that is shot again and was
++   not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
++const LIFE_ROLLED = new WeakSet();
++function rollOwed(any) { return (any || OPT.preroll) && CH.filmLife && !LIFE_ROLLED.has(CH.filmLife) && (LIFE.list(CH.filmLife, 'intro') || []).length ? CH_KEY + ': its opening is shot again (filmLife.intro.shots) and none of its shots was drawn under the curtain: its stage\'s preroll, `yield* ctx.rollShots(\'intro\', <the film>, <its end>)`' : null; }
+ function lifeLay() {
+   const now = performance.now() / 1000, L = CH.filmLife;
+   if (state === 'cine' && cine) {
+@@ -14973,7 +14977,7 @@ const CHCTX = {
+     const at = yaw.position.clone(), own = camera.position.clone(), was = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov], F = { name, t: 0, dark: true };
+     try {
+       if (film.begin) film.begin(null, null); LIFE.begin(name, LIFE.declOf(CH.filmLife, name), CH.filmLife.found && CH.filmLife.found[name]); lifeFilm = F; gradeSync();
+-      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
++      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); if (name === 'intro') LIFE_ROLLED.add(CH.filmLife); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
+     } finally {
+       LIFE.forget(); lifeFilm = null; gradeSync(); if (grade.film === 2) { grade.to = null; gradeSync(); } kitFocus(null, { secs: 0 });
+       try { if (film.end) film.end(); } catch (err) { console.warn('rollShots: ' + name + ' could not be put back', err); }
+@@ -25024,7 +25028,7 @@ function enterWorld(place, opts = {}) {
+     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
+        stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
+     whenWorldReady(() => {
+-      pre.intro = false;
++      pre.intro = false; { const w = rollOwed(); if (w) console.warn(w); }
+       /* v14.16: and again once the world is ready. The pack wait above gives
+          up at 12 s, and a chapter's LINES live in its own pack now (the bus
+          tables no longer pin them to the shared one) — so on a slow
+@@ -27021,6 +27025,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
++  rollOwed: (any) => rollOwed(any),
+   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
+   lifeKept: (name) => LIFE.kept(CH.filmLife, name),
+   lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+index e439204e..23a4587c 100644
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -82,6 +82,7 @@ const twice = new Set(), LIMIT = GAME ? 900 : PLANT ? 400 : 120, one = async (f,
+   let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT + ' s')), LIMIT * 1000))])); } catch (e) { if (GAME && !twice.has(f) && /closed|destroyed|disconnect|ECONN|crash/i.test(e.message)) { twice.add(f); order.push(f); log(f.padEnd(9), 'its browser died: played again in another'); return; } dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
+   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes; for (const [k, n, bad, h, h0, kn, k1, on] of d.stance || []) { const s = stances[k] || (stances[k] = { n: 0, bad: 0, h: [], h0: 9, k: [], k1: 0, o: [], films: [] }); s.o.push([on, n]); s.n += n; s.bad += bad; s.h.push([h, n]); s.h0 = Math.min(s.h0, h0); s.k.push([kn, n]); s.k1 = Math.max(s.k1, k1); if (bad) s.films.push(f + ' ' + bad.toFixed(1)); }
++  if (d.owed) { errs++; log(f.padEnd(9), 'NOT DRAWN UNDER THE CURTAIN:', d.owed); }
+   if (d.absent && d.absent.length) { dnf++; console.log('        ' + f.padEnd(9) + 'NOT READ: ' + d.absent.join(', ') + ' never landed'); }      // (in every chapter and the finale: on a machine with thirty browsers open the gate of chapter 1 of episode 5 PASSED with Grandmaster Pho nowhere in its eight films, and the finale was read with nobody in it, "0 new": 25 Dec 2026)
+   for (const k in d.stood || {}) { if (stood[k] && String(stood[k]) !== String(d.stood[k])) { errs++; log(f.padEnd(9), k + ' STOOD ELSEWHERE as the chapter began (' + stood[k] + ', and ' + d.stood[k] + ' in this film\'s page): two pages of one chapter are not the same'); } stood[k] = d.stood[k]; } for (const k in d.looked || {}) looked[k] = (looked[k] || 0) + d.looked[k]; for (const k of d.must || []) must.add(k); done[f] = { secs: d.secs, frames: d.frames, ...(d.cuts ? { cuts: d.cuts } : {}), ...(d.waits ? { waits: d.waits } : {}), ...(d.absent && d.absent.length ? { absent: d.absent } : {}), ...(d.read ? { read: d.read } : {}), faults: rows, ...(PLANT ? { planted: d.planted || false } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant' + (d.absent && d.absent.length ? ' (never landed, so not read: ' + d.absent.join(', ') + ')' : ''));
+   for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? (f.length < 9 ? f.padEnd(9) : f + ' ') : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
+diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
+index 5426fa34..e3e236f4 100644
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -244,6 +244,8 @@
+   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
+     if (!SPIRIT(w)) for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+   if (X.end) X.end();
++  /* (28 Dec 2026) AN OPENING SHOT AGAIN IS DRAWN UNDER THE CURTAIN: asked here as the curtain asks it (this check opens a chapter with no curtain), and what is still owed after it is said, and stops the build: the first one asked for its film by a wrong name, and nothing told */
++  const owed = (() => { const E = SHOTS && LNAME === 'intro' ? window.__enc : null; if (!E || !E.rollOwed || !E.rollOwed(true)) return undefined; try { const S = E.stage; if (S && S.preroll) for (const v of S.preroll({ intro: true })); } catch (e) { return 'its opening could not be drawn under the curtain: ' + e.message; } return E.rollOwed(true) || undefined; })();
+   /* (23 Dec 2026, R125's debug) WHO STOOD IN PLAY STANDS THERE STILL when a film that gives play back to the very same place is over: either vision of her room took Cheryl out of it for good, from build 121 to 169 */
+   for (const n in WAS) { const P = CAST[n], d = Math.hypot(P.group.position.x - WAS[n][0], P.group.position.z - WAS[n][1]); if (P.hidden || !P.group.visible) fault('gone', n, END, 1, 'not there any more as play takes over'); else if (d > 0.03) fault('gone', n, END, d, 'metres from where play had them'); }
+   { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4 && !(GP && GP.boom())) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
+@@ -251,7 +253,7 @@
+      place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
+   const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
+   if (GP) for (const f of F) if (f.take) { const r = R.find(r => r.t > f.t0 - 0.006); f.take = String(f.who).split(' and ').map(n => r && r.P[n] && r.P[n].c || '').join(' and '); }      // (the take that was on them then: most kinds are read when the film is over)
+-  return JSON.stringify({ film: NAME, looked: LOOKED, must: C.must, secs: +END.toFixed(1), frames: R.length, ms: Math.round(((GP ? GP.now() : performance.now()) - t00) / R.length * 10) / 10, faults: F, lens, absent: [...new Set([...LACK, ...lost(false)])], read: Object.fromEntries(who.map(w => [w, [...SEENAT.values()].filter(S => S && S[w]).length]).filter(e => e[1])), cuts: GP ? GP.cuts : undefined, stood: GP ? GP.stood : undefined, waits: GP ? GP.hand.waits || undefined : undefined, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
++  return JSON.stringify({ film: NAME, owed, looked: LOOKED, must: C.must, secs: +END.toFixed(1), frames: R.length, ms: Math.round(((GP ? GP.now() : performance.now()) - t00) / R.length * 10) / 10, faults: F, lens, absent: [...new Set([...LACK, ...lost(false)])], read: Object.fromEntries(who.map(w => [w, [...SEENAT.values()].filter(S => S && S[w]).length]).filter(e => e[1])), cuts: GP ? GP.cuts : undefined, stood: GP ? GP.stood : undefined, waits: GP ? GP.hand.waits || undefined : undefined, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
+   };
+   if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
+   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
