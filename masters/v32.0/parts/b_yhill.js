@@ -265,16 +265,16 @@
                                          [ST + 7.0, dB2 + 2.4, 2.8, -1.5], [ST + 8.6, dB2 + 1.0, 2.1, -1.35]]
           .map(([s, d, size, sink]) => { const p = P3h(s, d, sink); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
         if (have('w54rain')) { const t = P3h(ST + 7.8, dB2 + 1.6, -0.3); HILL54.far.push(stand('w54rain', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.4,
-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
+          done: (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m, g); } })); }
         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
+          done: (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m, g); } })); }
         /* (R7, 17 Dec 2026, beside his photograph again: the shrubs at the stair's head still read as smooth round domes on the
            crest, where the real growth is a thicket of young trees. Two of the five are young angsanas now, each its own size
            and turn (the draws of `q` as they were); the other three sunk to their last quarter, broken tops at their feet) */
         const youngAt = [[ST + 3.6, dB2 + 1.9, 0.36], [ST + 7.0, dB2 + 2.4, 0.46]];
         if (have('w54ang')) youngAt.forEach(([s0, d0, sc], i) => { const t = P3h(s0, d0, -0.3), it = list[i === 0 ? 1 : 3];
           HILL54.far.push(stand('w54ang', t[0], t[1], t[2], it.ry, { parent: gR, s: sc,
-            done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); });
+            done: (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m, g); } })); });
         many('w5shrub', [list[0], list[2], list[4]].map(o => Object.assign({}, o, { y: o.y - 0.3 * o.s })), gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
       flush(gR);
 
@@ -348,7 +348,7 @@
         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
            comes within 45 m of the hilltop) */
         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
-        const farDim = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        const farDim = (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m, g); };          // (leaves that are leaves: b_worldz_light.js)
         /* (build 80's picture by day from the stair's foot, and the fence film's by night: the crowns over the slope's top a
            heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
            stair's foot wears the road's own body; the rest their far one) */

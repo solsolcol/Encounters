@@ -228,6 +228,7 @@
         x.fillStyle = '#0b0f0b';
         for (let i = 0; i < W; i++) { const t0 = top[i] > clo[i] + 2 ? clo[i] + 8 : top[i]; if (t0 < H) x.fillRect(i, t0, 1, H - t0); }
         for (let i = 0; i < W; i += 9) if (top[i] > clo[i] + 6) { const q = 10 + r2() * 14; blob2(i + (r2() - 0.5) * 6, clo[i] + q * 0.7, q); } }
+      leafEdge54(x, W, H, seed + 31337, true);
       /* the crowns' tops, where the lit sky reaches the leaves: only inside the shape */
       x.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < 2600; i++) { const px = r() * W, py = H * (0.06 + r() * 0.6), q = 3 + r() * 9;
@@ -246,7 +247,7 @@
     function wTreeClump54(seed) {
       const W = 512, H = 512, [c, x] = wCanvas(W, H), r = rng(seed);
       x.clearRect(0, 0, W, H);
-      const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.55);     // 0 at either side, 1 across the middle
+      const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.8);     // 0 at either side, 1 across the middle
       x.fillStyle = '#0b0f0b';
       x.beginPath(); x.moveTo(0, H);
       for (let i = 0; i <= 64; i++) { const u = i / 64; x.lineTo(u * W, H * (1 - 0.8 * env(u))); }
@@ -256,6 +257,7 @@
         x.beginPath(); x.ellipse(px, top + qr * 0.6, qr, qr * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill();
         for (let k = 0; k < 7; k++) { const q2 = qr * (0.28 + r() * 0.34), bx = Math.min(W - q2 - 2, Math.max(q2 + 2, px + (r() - 0.5) * qr * 1.9));
           x.beginPath(); x.ellipse(bx, Math.min(H - 2, top + qr * (0.3 + r() * 1.1)), q2, q2 * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill(); } }
+      leafEdge54(x, W, H, seed + 31337, false);
       x.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < 900; i++) { const px = r() * W, py = H * (0.04 + r() * 0.62), q2 = 3 + r() * 9;
         x.fillStyle = `rgba(${40 + r() * 26},${52 + r() * 30},${40 + r() * 20},${0.05 + r() * 0.1})`; x.beginPath(); x.ellipse(px, py, q2, q2 * 0.6, 0, 0, 6.2832); x.fill(); }
@@ -323,24 +325,27 @@
       const mLineW = night(M({ map: wPic(wPaint54(54106), 0.24, 1.0), roughness: 0.7 }), 0.62);
       const mLineY = night(M({ map: wPic(wPaint54(54107), 0.24, 1.0), color: 0xe8b21c, roughness: 0.7 }), 0.5);
       const mDrain = night(M({ map: wPic(wConcrete(54108), 1.6, 1.6), roughness: 0.92 }), 0.42);
-      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.25, metalness: 0.1 });
+      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.72, metalness: 0.1 });          // (28 Dec 2026: at 0.25 it threw the night's own low light back as a white strip down the trench, seen looking along it at 127 m)
       const mRail = M({ color: 0x244a30, roughness: 0.5, metalness: 0.35 });
       const mPost = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
       const mMesh = night(M({ map: wPic(wMesh54(), 0.4, 0.4), alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.7, metalness: 0.3 }), 0.7);
-      const mHedgeW = night(M({ map: wPic(wLeaves54(54109), 1.6, 1.6), roughness: 1 }), 0.8);
+      for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.3, night: 0.45 });
+      const mHedgeW = hedge54(wPic(wLeaves54(54109), 1.6, 1.6), 1.6, 1.6);
       const mUnder = night(M({ map: wPic(wLeaves54(54110, [15, 22, 13], 0.015), 2.6, 2.6), roughness: 1 }), 0.5);
       const mLitter = night(M({ map: wPic(wLitter54(54111), 1, 1), alphaTest: 0.5, roughness: 1 }), 0.62);
+      lampLit(mUnder, { k: 1.1, night: 0.45 });
       /* (the nearest wall a third darker than it was painted: 12 m from the path, his torch does not reach it, and at its
          full brightness its leaves stood as a pattern of pale dots behind every trunk he looked past: 14 Dec 2026) */
-      const wallA = B({ map: wPic(wTreeWall54(54112, 46, true), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
+      const wallA = forest54(wPic(wTreeWall54(54112, 46, true), 40, 10.2), 40, 10.2, 0x9aa09a);                  // (v35.0: his torch finds its leaves)
       const wallB = B({ map: wPic(wTreeWall54(54113, 60, true), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
       const wallC = B({ map: wPic(wTreeWall54(54114, 54, true), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
-      const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+      const wallEnd = forest54(wPic(wTreeClump54(54115), 12, 14), 12, 14, 0xc4c8c4);
       const wallEndB = B({ map: wPic(wTreeClump54(54117), 12, 21), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
       /* (a wall's picture is laid once up its height and many times along it: laid to wrap both ways, its top edge took
          the picture's bottom row, the trunks' dark feet, and stood as a line one pixel thick across the sky above every
          wall whose ribbon is exactly its picture's height: seen over the chalets' side, 14 Dec 2026) */
       for (const m of [wallA, wallB, wallC, wallEnd, wallEndB]) { m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }
+      { const E54 = [46, HE(186), HE(234), HE(258)]; ends54(wallA, E54, 40, 10.2); ends54(wallB, E54, 52, 16.4); ends54(wallC, [114, L1 + 8, 0, 0], 46, 13.3); }
       const MC = { wall: night(M({ map: wPic(wWeather('#cfc8b8', 54115), 3.0, 3.0), roughness: 0.9 }), 0.5), roof: night(M({ map: wPic(wTile54(54116), 2.0, 2.0), roughness: 0.85, side: THREE.DoubleSide }), 0.55),
                    dark: M({ color: 0x100e0d, roughness: 1 }), pane: B({ color: 0x06070a }), lamp: B({ color: 0xb8823c }) };
 
@@ -379,7 +384,7 @@
         ribbon(mDrain, a, b, -5.3, -5.3, -0.7, 0, { swap: true }); ribbon(mDrain, a, b, -6.0, -6.0, -0.7, 0, { swap: true, flip: true });
         ribbon(mDrainBed, a, b, -6.0, -5.3, -0.7);
         /* (its two ends: a headwall across the trench, where it goes into a pipe under the hill's foot) */
-        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); if (e === a) quad(mDrain, p0, p1, p2, p3); else quad(mDrain, p1, p0, p3, p2); }
+        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); quad(mDrain, p0, p1, p2, p3); quad(mDrain, p1, p0, p3, p2); }          // (both ways round, 28 Dec 2026: each stood with its back to the trench, and one looked past it into the violet under the world, at 18, 127, 138 and 268 m: C21, 8)
         let prev = null;
         for (let s = a; s <= b + 1e-6; s += 2.4) { const p = at3(s, -5.12);
           bar(mRail, [p[0], 0, p[2]], [p[0], 1.08, p[2]], 0.03, 6);
@@ -411,7 +416,7 @@
           const [x, z] = roadPos(t, d), ry = qr() * 6.2832, sz = 1.4 + qr() * 0.8; SH.push({ x, y: rampY(t, d) - 0.12 - 0.18 * sz, z, ry, s: sz }); }
         /* (the size of the bank's own clumps: the first form stood two seedlings at the forecourt's edge) */
         for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 3.2 + qr() * 1.3 }); }
-        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
+        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
         /* (the simpoh air has no ring of soil: its stems go five centimetres a metre of its height into the slope, and it leans
            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
@@ -424,7 +429,7 @@
          footway, 14 Dec 2026. Its second was three long stretches of 30 plants each, crotons among them at 18,778
          triangles a bush: 480,000 triangles of undergrowth, in a frame of 1.3 million, and the crotons the brightest thing
          on the road. Counted the same day; this is a third of it) */
-      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; } };
+      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
         const STR = []; for (const [a0, b0] of BANKS) { const NB = Math.max(1, Math.round((b0 - a0) / 30)); for (let kb = 0; kb < NB; kb++) STR.push([a0 + (b0 - a0) * kb / NB, a0 + (b0 - a0) * (kb + 1) / NB]); }
         for (const [a, b] of STR) { const sh = [], ba = [], pa = [];
           /* (nothing of the bank grows through THE TREE's roots: a plant drawn inside their reach stands just past
@@ -473,6 +478,8 @@
           prev = p; } }
       ribbon(mHedgeW, VIL54.park, L1, 11.75, 11.75, 0, 1.9, { swap: true });
       ribbon(mHedgeW, VIL54.park, L1, 11.75, 12.75, 1.9, 1.9);
+      const mShoot = lampLit(night(M({ map: wPic(wShoots54(54190), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), 0.30), { k: 0.9, thin: 0.5, olive: 0.2, night: 0.15 }); mShoot.map.wrapT = THREE.ClampToEdgeWrapping; mShoot.map.needsUpdate = true;
+      ribbon(mShoot, VIL54.park, L1, 11.78, 11.78, 1.62, 2.22, { swap: true }); ribbon(mShoot, VIL54.park + 1.1, L1, 12.5, 12.5, 1.66, 2.26, { swap: true });          // (its short ones behind the hedge's own face, only the tall ones over it)
       ribbon(mLawn, VIL54.park, L1, 12.75, 46, 0, 0, { step: 6 });
       /* (R90's pictures: the hedge is a face and a top with no ground under it; at the car park's corner, where its face begins
          half a metre behind the fence, the game's background showed through the mesh as a lilac sliver. Ground under it) */
@@ -667,8 +674,8 @@
         /* (a lifted colour was not enough: the scene's own light is a night's, and the tufts in a pool still stood black on
            it. Each lamp's tufts have a material of their own that GLOWS a little in the lamp's colour, and the lamp's own
            dimming drives it (b_world.js lampK: `Lp.tuft`), so a lamp that dies or stutters takes its grass with it) */
-        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5);
-          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x6e5a3c, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); TUFT54[s] = m; return [q[0], q[1], m]; });
+        { const tm = pic(wTuft(54188)), mTuft = lampLit(night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5), { k: 0.45 });
+          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x9a9a86, emissive: 0x7c6a2a, emissiveMap: tm, emissiveIntensity: 0.55 }); lampLit(m, { k: 0.45 }); TUFT54[s] = m; return [q[0], q[1], m]; });
           for (const [dE, n] of [[-XS.foot - 0.05, 330], [XS.foot + 0.05, 330], [XS.kerb - 0.22, 240]]) for (let k = 0; k < n; k++) {
             const s = VIL54.fore + 1.5 + r2() * (L1 - VIL54.fore - 5), d = dE + (r2() - 0.5) * 0.14, w = 0.24 + r2() * 0.3, h = 0.07 + r2() * 0.12, a = r2() * 3.1416, c = roadPos(s, d), cx = Math.cos(a) * w / 2, cz = Math.sin(a) * w / 2, u0 = Math.floor(r2() * 4) / 4, lean = (r2() - 0.5) * 0.06;
             const P = [[c[0] - cx, 0, c[1] - cz], [c[0] + cx, 0, c[1] + cz], [c[0] + cx + lean, h, c[1] + cz + lean], [c[0] - cx + lean, h, c[1] - cz + lean]], U = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]];
@@ -693,11 +700,11 @@
           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
           /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
              grown has one of each: b_world.js lampSet) */
-          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
+          LAMPS.push({ s, i, x: hx, z: hz, k: 1, lit: LAMPU.uLmp.value[i], st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
-            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
-            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });
-        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); } }); }
+            head: halo54(glow(hx, 6.82, hz, 1.7, 0xffb060, 0.95, 'lamps', gR), 5.2),
+            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), halo54(glow(hx, 6.8, hz, 7.0, 0xff8a30, 0.16, 'lamps', gR), 15), beam54(hx, hz)] }); });
+        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); if (mt.isMeshStandardMaterial) lampLit(mt, { k: 1.1, dark: 0.6, fine: true }); } }); }
 
       /* ---- THE ROAD'S OLD TREES (real models, never built in code: v24.20): rain trees, the wide umbrellas this road is
          known for, and angsanas between them, in the left verge and behind the chalets' hedge. Each stood by itself (one
@@ -707,8 +714,8 @@
          roughness of 1 was not enough: the models' own gloss sheet multiplies it back down, and the fourth pictures still
          had orange glints on every leaf over his head; the sheet is let go on these copies (the files untouched), after
          the copied `stand` has read it for its lift) */
-      const dim = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { const mt = o.material; mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0;
-        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } } });
+      const dim = (k, fern) => (m, g) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { const mt = o.material; mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0;
+        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } if (mt.isMeshStandardMaterial) leafy(o, g.position, fern); } });
       /* `near`: the same tree's fuller model (the yard's own rain tree, 112,118 triangles to the road tree's 34,787: one
          tree in two remeshes), drawn for the one tree he stands by (within about 16 m: the rain trees stand 33 m apart, so
          never two at once), where the lighter one's leaves are shards as long as a forearm (seen in the first pictures, 14
@@ -727,7 +734,7 @@
          them threefold (bronzeLift), diffuse light and all; a far body without that lift stood a third less green beside
          its own model in the same view, measured 14 Dec 2026, though its colours by surface are the model's to the
          third decimal) */
-      const farDim = (m) => { dim(0.36)(m); m.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = 3; }); };
+      const farEnv = (m) => m.traverse(o => { if (o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = 3; }), farDim = (m, g) => { dim(0.36)(m, g); farEnv(m); };
       const tree = (key, s, d, size, solid, near, rHd = 16, y0 = 0, rMid = 45, rq = q) => { const [x, z] = roadPos(s, d), ry = rq() * 6.2832, g = stand(key, x, y0, z, ry, { parent: gR, s: size, done: dim(0.36) });
         const hd = near ? stand(near, x, y0, z, ry, { parent: gR, s: size, done: dim(0.36) }) : null; if (hd) hd.visible = false;
         const ff = FAR54[key] && have(FAR54[key]) ? stand(FAR54[key], x, y0, z, ry, { parent: gR, s: size, done: farDim }) : null; if (ff) ff.visible = false;
@@ -757,7 +764,9 @@
       { const qc = rng(54170);
         const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
         for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
-        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4); }
+        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
+        /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
+        for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
         tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
@@ -776,8 +785,8 @@
          rain tree drawn large at its place, a real tree (v4.7) */
       { const [tx, tz] = roadPos(RS.tree, RS.treeD);
         if (have(WK.tree)) { const ry = faceIn(RS.tree) + Math.PI;
-          things.tree = place('tree', WK.tree, tx, 0, tz, ry, { parent: gR, done: dim(0.36) });
-          const ff = have(WK.treeFar) ? stand(WK.treeFar, tx, 0, tz, ry, { parent: gR, done: farDim }) : null; if (ff) ff.visible = false;
+          const fern = fernAt54(tx, tz, ry); things.tree = place('tree', WK.tree, tx, 0, tz, ry, { parent: gR, done: dim(0.36, fern) });
+          const ff = have(WK.treeFar) ? stand(WK.treeFar, tx, 0, tz, ry, { parent: gR, done: (m, g) => { dim(0.36, fern)(m, g); farEnv(m); } }) : null; if (ff) ff.visible = false;
           ROADTREES.push({ g: things.tree, hd: null, ff, x: tx, z: tz, on: true, onHd: false, onMid: true, wG: true, wHd: false, wFf: false, rHd: 0, rMid: 70 });
           solidBox(3.4, 2.4, 3.4, tx, 1.2, tz); }
         else things.tree = place('tree', RTHD.r, tx, 0, tz, 0.6, { parent: gR, s: 19, done: dim(0.36) });

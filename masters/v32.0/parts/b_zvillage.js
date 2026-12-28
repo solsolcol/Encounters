@@ -582,7 +582,7 @@
         for (const [s, kind, tint] of CARS) { const key = kind === 'c' ? 'w54carfar' : 'w54suvfar'; if (!have(key)) continue;
           const [x, z] = VP(s, 30.6), R = roadAt(Math.max(0, s));
           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (q() < 0.3 ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
-      { const farDimV = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+      { const farDimV = (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m, g); };
         /* (build 79's opening, at the ring after dinner: the tree over the hall's corner against the sky was a heap of jagged
            shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
            stand wears the road's own body (20,000), the rest their far one) */
@@ -602,7 +602,7 @@
          The car park's hedge a hedge of real plants; cars in its near row. A random stream of their own, so nothing else
          here moves */
       { const qv = rng(54160);
-        const farDimE = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
+        const farDimE = (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m, g); };
         const TR = [];
         for (let z = 74; z <= 152; z += 9.5) TR.push([-48 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
         for (let z = 79; z <= 147; z += 13) TR.push([-60 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
@@ -615,6 +615,8 @@
         for (let z = 70; z <= 168; z += 14) TR.push([-82 + (qv() - 0.5) * 8, z + (qv() - 0.5) * 6]);
         for (const [x, z] of TR) { const r = qv() < 0.55, key = r ? 'w54rainfar' : 'w54angfar', sz = r ? 12 + qv() * 3 : 1.2 + qv() * 0.3, ry = qv() * 6.2832; if (!have(key)) continue;
           stand(key, x, -0.2, z, ry, { parent: gV, s: sz, done: farDimE }); }
+        /* (28 Dec 2026: and tall ones behind the block, their crowns over its roof: from the road, a hundred metres off and more, its parapet stood across the end of everything as a dark band ruled with a ruler) */
+        for (const [x, z, s, ry] of [[-19, 163, 1.85, 0.4], [-8, 168, 2.1, 2.1], [4.5, 162, 1.7, 3.6], [15, 167, 2.05, 5.0], [28, 163, 1.8, 1.2], [41, 167, 2.0, 2.8]]) if (have('w54angfar')) stand('w54angfar', x, -0.3, z, ry, { parent: gV, s, done: farDimE });
         /* THE CAR PARK'S HEDGE: ixora, as a car park's hedge on this island is, the game's own bush (the road bank's w5shrub),
            close set along the planting strip, each its own size and turn; in runs of ten, so what is out of sight is not drawn */
         { const L = [];

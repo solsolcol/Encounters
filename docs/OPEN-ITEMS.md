@@ -581,12 +581,13 @@ LISTED, NOT TOUCHED:
    of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it. DONE 16 Dec 2026: sheet v178 carries it (1.02 s), with
    build 101's shorter game instructions (`e5c4.words.rgBrief`); 16,416 cells read back, 0 mismatched.
 SINCE 24 DEC 2026 (the road looked at every 20 m, four ways, on a phone and a computer; no fault in play, and his hands on it: nothing touched):
-8. SMALL VIOLET HOLES IN THE GROUND at both ends of the open drain beside the footway (18, 127, 138 and 268 m along the road). Cost: one line, one build.
+8. SMALL VIOLET HOLES IN THE GROUND at both ends of the open drain beside the footway (18, 127, 138 and 268 m along the road). Cost: one line, one build. DONE 28 Dec 2026 (v35.0, the road at night).
 9. THE BLACK WALL OF FOREST behind the bank begins with a bare straight edge at 46 m, and by the hospital's steps (263 to 283 m) its ends stand like
-   black boards. Cost: three more clumps of trees, no credits, one build.
-10. ACROSS THE ROAD, from 143 m on, the far trees' tops are smooth round humps with straight cut sides. Cost: that one picture painted again, one build.
+   black boards. Cost: three more clumps of trees, no credits, one build. DONE 28 Dec 2026 (v35.0): its last metres are let go in the shape of crowns.
+10. ACROSS THE ROAD, from 143 m on, the far trees' tops are smooth round humps with straight cut sides. Cost: that one picture painted again, one build. DONE 28 Dec 2026 (v35.0): fourteen of the road's own trees stand before them.
 11. HIS TORCH LIGHTS THE BUSHES ON THE BANK BUT HARDLY THE SLOPE UNDER THEM, so they look as if they float, and the grass stays black where a lamp lights
-   the ground round it. Cost: the bank's own light set again and the whole road photographed again, the largest of these.
+   the ground round it. Cost: the bank's own light set again and the whole road photographed again, the largest of these. DONE IN PART 28 Dec 2026
+   (v35.0): the lamps' light lies on the bank's slope, its plants, the grass, the hedge and the trees; the slope between two lamps is still dark.
 
 ### C22 · Episode 5 chapter 5 (S1·20, the season finale), what stands on a default until his word (18 Dec 2026, build 121)
 
