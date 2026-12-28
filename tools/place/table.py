@@ -8,7 +8,7 @@ def src(c):
     for p in (f'src/chapters/{c}.js', f'src/chapters/{c[:2]}/{c}.js'):
         if os.path.exists(f'{R}/{p}'): return open(f'{R}/{p}', encoding='utf-8').read()
     return ''
-RULE = [('-', r"label|sign|poster|notice|paperT|calendar|photo|picture|screen|glow|lamp|bulb|tube|light|neon|led|glass|water|smoke|flame|fire|ember|skin|hair|eye|face|hand|proxy|shadow|blob|decal|text|book|card|clock|dial|flag|banner|amulet|gold|buddha|statue|candle|incense|flower|leaf|plant|food|note|tv|phone|logo|plate|board(?!s)|print"), ('grass', r"grass|turf|lawn|field"), ('laterite', r"laterite|soil|earth|mud|dirt|bank|berm"), ('sand', r"sand|gravel"), ('asphalt', r"tarmac|asphalt|road|lane|carpark|parking|street|\blot"), ('rooftile', r"roof"), ('shutter', r"shutter|shut\b|matShut|roller"), ('corrugated', r"zinc|corrug|awning|canopy"), ('brick', r"brick"), ('marble', r"marble"), ('terrazzo', r"terrazzo|terraz"),
+RULE = [('asphalt', r"asph"), ('concrete', r"conc"), ('-', r"label|sign|poster|notice|paperT|calendar|photo|picture|screen|glow|lamp|bulb|tube|light|neon|led|glass|water|smoke|flame|fire|ember|skin|hair|eye|face|hand|proxy|shadow|blob|decal|text|book|card|clock|dial|flag|banner|amulet|gold|buddha|statue|candle|incense|flower|leaf|plant|food|note|tv|phone|logo|plate|board(?!s)|print"), ('grass', r"grass|turf|lawn|field"), ('laterite', r"laterite|soil|earth|mud|dirt|bank|berm"), ('sand', r"sand|gravel"), ('asphalt', r"tarmac|asphalt|road|lane|carpark|parking|street|\blot"), ('rooftile', r"roof"), ('shutter', r"shutter|shut\b|matShut|roller"), ('corrugated', r"zinc|corrug|awning|canopy"), ('brick', r"brick"), ('marble', r"marble"), ('terrazzo', r"terrazzo|terraz"),
     ('planks', r"parquet|floorboard|woodfloor|decking|platform"), ('bigtiles', r"floortile|tilefloor|\btile|tiles|ceramic"), ('wood', r"wood|door|timber|teak|plank|cabinet|cupboard|drawer|wardrobe|desk|shelf|shelves|table|bench|bed(?!d)|stool|chair|jamb|architrave|counter"), ('cement', r"cement|screed|apron|kerb|curb|slab|pave|pavement|step|stair|drain"), ('concrete', r"concrete|pillar|column|beam|block|parapet|ledge|\bcTex"), ('linen', r"cloth|sheet|curtain|blanket|mattress|pillow|cushion|towel|linen|drape|canvas|tent|tarp|fabric"), ('leather', r"leather|sofa|couch|vinyl"), ('carpet', r"carpet|rug|\bmat\b|doormat"), ('bark', r"bark|trunk"), ('metal', r"steel|metal|iron|pole|rail|pipe|locker|gate|fridge|fan|alum|chrome|cage|grille|burner|tin|drum|bin|car\b|truck"), ('wall', r"wall|plaster|paint|ceil|skirt|band|white|cream|hall|partition|dado|cornice|flat|room")]
 tot = 0
 for c in CH:
@@ -25,12 +25,14 @@ for c in CH:
         if kind == 'rooftile' and (lay == 'dn' or lum > 190): kind = 'plaster'
         if kind == 'wood' and lum > 175: kind = 'stucco'
         if kind in ('grass', 'laterite', 'sand', 'asphalt') and lay != 'up': kind = 'plaster'
+        if kind in (None, 'bigtiles', 'terrazzo', 'planks', 'marble') and mp and lay == 'up' and re.search(r'floor|tile|ter|walk|pave|ground|sq\b|foot|board', n, re.I) and q['big'] > 2: o[k] = 'cement v=0.3 n=0.5 w=0.25'; continue      # (a floor with a picture of its own keeps it: what it gets is the wear, the scuffs and where it shines)
+        if kind is None and mp and lay == 'side' and re.search(r'tile|facade|corr|boards|louv', n, re.I) and q['big'] > 2: o[k] = 'plaster v=0.4 n=0.5 w=0.2'; continue
         if kind is None or kind == '-':
             if q['big'] > 2.5: ask.append((q['a'] * q['looks'], k, q['a'], lay, '', 'none' if kind else '?'))
             continue
         o[k] = kind + (' v=0.45' if mp and kind in ('wall', 'plaster', 'cement', 'concrete', 'terrazzo', 'bigtiles', 'planks', 'wood', 'asphalt', 'grass') else '') + (' v=0.35' if kind == 'metal' and float(me) >= 0.5 else '')
         if q['big'] > 6: ask.append((q['a'] * q['looks'], k, q['a'], lay, '', '= ' + o[k]))
-    T['chapters'][c] = o; tot += len(o); ask.sort(reverse=True)
+    T['chapters'][c] = o; tot += len(o); ask = [a for a in ask if not a[5].startswith('=')]; ask.sort(reverse=True)
     if SHOW:
         print(f'== {c}: {len(o)} of {len(P)} paints dressed')
         for w, k, a, l, n, v in ask[:SHOW]: print('  %-34s %7.0f m2 %-4s %-22s %s' % (k, a, l, v, n))

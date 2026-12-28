@@ -1,0 +1,14 @@
+{
+ "e2c5": {
+  "matTarmac|ffffff/0.95/0/m": "asphalt bare=5984334",
+  "matDark|23262a/0.95/0": "concrete",
+  "matShut|ffffff/0.6/0.35/m": "shutter"
+ },
+ "ch1": {
+  "matGround|ffffff/0.92/0.02/m": "cement v=0.5 n=0.8",
+  "c9b58c/1/0": "sand"
+ },
+ "ch3": {
+  "matTarmac|9c9a94/0.95/0.01/m": "asphalt v=0.5"
+ }
+}
