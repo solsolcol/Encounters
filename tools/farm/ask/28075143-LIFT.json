@@ -1,0 +1,17 @@
+{
+ "id": "28075143-LIFT",
+ "by": "LIFT",
+ "commit": "189912d5d94c69c6764b0a2f05e67194427a9aa8",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift ch2 and 7 more",
+   "run": "PIECES_ARE=c7cabb6f5892 python3 -I farm-with/lift.py ch2,ch3,ch5,e3c1,e3c3,e3c4,e2c2,e2c5 farm-with/e-people-library.diff farm-with/g-people-move.diff --only motion,net,inventory,gate,chaptertest",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28075143-LIFT.patch"
+}
