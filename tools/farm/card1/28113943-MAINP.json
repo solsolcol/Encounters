@@ -1,0 +1,27 @@
+{
+ "id": "28113943-MAINP",
+ "by": "MAINP",
+ "commit": "8910b747cf74a58bb4b3d7ded816e335e0492bb7",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "plant lamp",
+   "run": "PLANT=lamp node waystest.mjs e5c5 ch2 --ways list",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "plant thing",
+   "run": "PLANT=thing node waystest.mjs e5c5 ch2 --ways list",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "plant wall",
+   "run": "PLANT=wall node waystest.mjs e5c5 ch2 --ways list",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28113943-MAINP.patch"
+}
