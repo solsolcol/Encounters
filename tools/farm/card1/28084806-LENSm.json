@@ -1,0 +1,21 @@
+{
+ "id": "28084806-LENSm",
+ "by": "LENS",
+ "commit": "6aac7fa46d7920432a7e8b36c43ea959f2325a7a",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e4c1 ch4",
+   "run": "node tools/net/net.mjs check e4c1 ch4",
+   "mins": 25,
+   "want": "build"
+  },
+  {
+   "name": "net e3c4 e3c5",
+   "run": "node tools/net/net.mjs check e3c4 e3c5",
+   "mins": 25,
+   "want": "build"
+  }
+ ],
+ "patch": "28084806-LENSm.patch"
+}
