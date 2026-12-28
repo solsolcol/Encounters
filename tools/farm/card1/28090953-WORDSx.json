@@ -1,0 +1,15 @@
+{
+ "id": "28090953-WORDSx",
+ "by": "WORDSx",
+ "commit": "80d41dc25d2eae61b5c682aeb775f58f95e82349",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture words",
+   "run": "node fixturetest.mjs",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28090953-WORDSx.patch"
+}
