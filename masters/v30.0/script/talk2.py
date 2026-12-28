@@ -51,7 +51,7 @@ S = [
   ('+', 'dr52ea4', 'nervous', "Two weeks. What if it comes before that?", 'A: after the voice note'),
   ('+', 'zv52ea5', 'reassuring', "He told it he's coming. It will wait, and so will we.", 'A: to Darren'),
   ('=', 'dr52ea1'),
-  ('+', 'zv52ea6', 'gentle', "You're not pretending now.", 'A: to Darren'),
+  ('+', 'zv52ea6', 'gentle', "At least now you've said it.", 'A: to Darren'),
   ('=', 'dr52ea2'), ('=', 'zv52ea1'),
   ('+', 'dr52ea5', 'sleepy', "You're not going home?", 'A: already lying down on the bench'),
   ('+', 'zv52ea7', 'warm', "I'm staying. Pass me that chair.", 'A: to Darren'),

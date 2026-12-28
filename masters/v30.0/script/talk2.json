@@ -1,0 +1,798 @@
+[
+ {
+  "scene": "open",
+  "head": "THE DOOR (the opening film's end): Darren lets him in",
+  "lines": [
+   {
+    "key": "zv52o1",
+    "who": "zv",
+    "text": "This was my third year under Grandmaster Pho.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "dr52o1",
+    "who": "dr",
+    "text": "Thanks for coming, bro. I know it's late.",
+    "today": true,
+    "secs": 2.54
+   },
+   {
+    "key": "zv52o3",
+    "who": "zv",
+    "text": "No problem. What's going on?",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "dr52o4",
+    "who": "dr",
+    "text": "Come in first. Help me close up, then we talk.",
+    "today": true,
+    "secs": 3.19
+   },
+   {
+    "key": "zv52o9",
+    "who": "zv",
+    "tag": "amused",
+    "text": "You called me out at this hour to stack chairs?",
+    "where": "the street: at the door, going in",
+    "today": false
+   },
+   {
+    "key": "dr52o9",
+    "who": "dr",
+    "tag": "joking",
+    "text": "Free labour what. I pay you in kopi.",
+    "where": "the street: at the door, letting him past",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "close",
+  "head": "CLOSING UP (play; each at the thing that is pressed, as today)",
+  "lines": [
+   {
+    "key": "dr52o2",
+    "who": "dr",
+    "text": "Business okay lah. Slow this week.",
+    "today": true,
+    "secs": 2.6
+   },
+   {
+    "key": "zv52o4",
+    "who": "zv",
+    "text": "Still better than before, right?",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "dr52o5",
+    "who": "dr",
+    "text": "Ya. Three years ago I almost closed down already.",
+    "today": true,
+    "secs": 3.19
+   },
+   {
+    "key": "zv52o10",
+    "who": "zv",
+    "tag": "curious",
+    "text": "And now look. What did you do?",
+    "where": "closing up: as the chairs go up",
+    "today": false
+   },
+   {
+    "key": "dr52o10",
+    "who": "dr",
+    "tag": "evasive",
+    "text": "Luck, I guess.",
+    "where": "closing up: he wipes a counter that is clean already",
+    "today": false
+   },
+   {
+    "key": "zv52o5",
+    "who": "zv",
+    "text": "That amulet by your till. Where's it from?",
+    "today": true,
+    "secs": 3.45
+   },
+   {
+    "key": "dr52o6",
+    "who": "dr",
+    "text": "That one? Long story lah.",
+    "today": true,
+    "secs": 2.25
+   },
+   {
+    "key": "zv52o11",
+    "who": "zv",
+    "tag": "calm",
+    "text": "I've got time.",
+    "where": "closing up: the amulet by the till",
+    "today": false
+   },
+   {
+    "key": "dr52o11",
+    "who": "dr",
+    "tag": "awkward",
+    "text": "Another day, okay?",
+    "where": "closing up: the amulet by the till; he turns away",
+    "today": false
+   },
+   {
+    "key": "zv52o6",
+    "who": "zv",
+    "text": "There was something around him. Faint. I could almost hear it.",
+    "today": true,
+    "secs": 5.13
+   },
+   {
+    "key": "dr52o7",
+    "who": "dr",
+    "text": "Thanks. Sit, sit.",
+    "today": true,
+    "secs": 1.29
+   }
+  ]
+ },
+ {
+  "scene": "turn",
+  "head": "THE TURN (the film): two cups at the one table still down",
+  "lines": [
+   {
+    "key": "zv52o12",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Okay. The chairs are done. What is it?",
+    "where": "the turn: at the table",
+    "today": false
+   },
+   {
+    "key": "dr52o12",
+    "who": "dr",
+    "tag": "nervous",
+    "text": "It's nothing serious. Maybe I'm just tired.",
+    "where": "the turn: he looks into his cup",
+    "today": false
+   },
+   {
+    "key": "dr52o3",
+    "who": "dr",
+    "text": "Can I tell you something a bit weird? Sometimes I feel... off. Like I'm not really there. I lose time. Ten, fifteen minutes. My mum keeps telling me to see someone. You know about these things, right?",
+    "today": true,
+    "secs": 17.81
+   },
+   {
+    "key": "zv52o13",
+    "who": "zv",
+    "tag": "concerned",
+    "text": "Lose time how? You fall asleep?",
+    "where": "the turn: to Darren",
+    "today": false
+   },
+   {
+    "key": "dr52o13",
+    "who": "dr",
+    "tag": "uneasy",
+    "text": "No. I'm standing there making coffee, and then the cup is cold, and I'm still holding it.",
+    "where": "the turn: to Master Zavier",
+    "today": false
+   },
+   {
+    "key": "zv52o7",
+    "who": "zv",
+    "text": "How long has this been happening?",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "dr52o8",
+    "who": "dr",
+    "text": "Few months. Since...",
+    "today": true,
+    "secs": 1.56
+   },
+   {
+    "key": "zv52o2",
+    "who": "zv",
+    "text": "While we were still talking, it happened in front of me.",
+    "today": true,
+    "secs": 3.85
+   },
+   {
+    "key": "zv52o8",
+    "who": "zv",
+    "text": "Darren? Darren!",
+    "today": true,
+    "secs": 1.93
+   }
+  ]
+ },
+ {
+  "scene": "call",
+  "head": "THE CALL (the film: as it is; one line more as he comes back)",
+  "lines": [
+   {
+    "key": "zv52c1",
+    "who": "zv",
+    "text": "Forty-five minutes later it was still there, and I was completely spent. Like I'd just run five kilometres.",
+    "today": true,
+    "secs": 6.89
+   },
+   {
+    "key": "zv52c2",
+    "who": "zv",
+    "text": "In the end I had no choice but to video call Pho in Thailand.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "zv52c4",
+    "who": "zv",
+    "text": "Master, sorry to call so late. Something's got hold of my friend. I can't get it out.",
+    "today": true,
+    "secs": 5.77
+   },
+   {
+    "key": "ph52c1",
+    "who": "ph",
+    "text": "Turn the phone. Let me see him.",
+    "today": true,
+    "secs": 2.66
+   },
+   {
+    "key": "ph52c2",
+    "who": "ph",
+    "text": "Okay. It's gone. I told it, when I come back, I will settle with it. Whatever it thinks he owes.",
+    "today": true,
+    "secs": 8.47
+   },
+   {
+    "key": "zv52c5",
+    "who": "zv",
+    "text": "Thank you, Master.",
+    "today": true,
+    "secs": 1.31
+   },
+   {
+    "key": "dr52c1",
+    "who": "dr",
+    "text": "What... what happened?",
+    "today": true,
+    "secs": 1.62
+   },
+   {
+    "key": "zv52c6",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "It's okay. It's gone. Don't get up yet.",
+    "where": "the call: to Darren, on the floor",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "sit",
+  "head": "SIT WITH HIM (play)",
+  "lines": [
+   {
+    "key": "zv52s1",
+    "who": "zv",
+    "text": "Hey. You okay?",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "dr52s2",
+    "who": "dr",
+    "text": "Ya... okay. Just very thirsty.",
+    "today": true,
+    "secs": 3.53
+   },
+   {
+    "key": "dr52s3",
+    "who": "dr",
+    "text": "Thanks, bro.",
+    "today": true,
+    "secs": 0.65
+   },
+   {
+    "key": "dr52s5",
+    "who": "dr",
+    "tag": "embarrassed",
+    "text": "Did I say anything? Just now.",
+    "where": "sit with him: the glass empty in his hands",
+    "today": false
+   },
+   {
+    "key": "zv52s5",
+    "who": "zv",
+    "tag": "calm",
+    "text": "You did. A lot.",
+    "where": "sit with him",
+    "today": false
+   },
+   {
+    "key": "dr52s6",
+    "who": "dr",
+    "tag": "scared",
+    "text": "What did I say?",
+    "where": "sit with him",
+    "today": false
+   },
+   {
+    "key": "zv52s6",
+    "who": "zv",
+    "tag": "serious",
+    "text": "I don't know. I never heard that language before.",
+    "where": "sit with him",
+    "today": false
+   },
+   {
+    "key": "zv52s2",
+    "who": "zv",
+    "text": "Darren. Pho says you promised it something. You know what he means?",
+    "today": true,
+    "secs": 5.37
+   },
+   {
+    "key": "dr52s1",
+    "who": "dr",
+    "text": "There's something I didn't tell you. Three years ago the shop almost closed down. A friend brought me to see this master, and he made me this. I asked for one thing, to keep the shop going. After that, business came back. I said I'd go back and thank him properly. Make an offering. I never went.",
+    "today": true,
+    "secs": 18.31
+   },
+   {
+    "key": "zv52s7",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "Three years, Darren.",
+    "where": "sit with him: after the confession",
+    "today": false
+   },
+   {
+    "key": "dr52s7",
+    "who": "dr",
+    "tag": "ashamed",
+    "text": "I know. Every month I told myself, next month. Then the shop got busy.",
+    "where": "sit with him: he cannot look up",
+    "today": false
+   },
+   {
+    "key": "zv52s3",
+    "who": "zv",
+    "text": "Can I look at it?",
+    "today": true,
+    "secs": 1.41
+   },
+   {
+    "key": "zv52s4",
+    "who": "zv",
+    "text": "It's still tied to you. Right into your chest.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "dr52s8",
+    "who": "dr",
+    "tag": "scared",
+    "text": "Bro, don't say it like that.",
+    "where": "the thread: his hand on his own chest",
+    "today": false
+   },
+   {
+    "key": "dr52s4",
+    "who": "dr",
+    "text": "So what do I do now?",
+    "today": true,
+    "secs": 2.19
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · KEEP IT SAFE TILL PHO IS BACK",
+  "lines": [
+   {
+    "key": "zv52ea3",
+    "who": "zv",
+    "tag": "calm",
+    "text": "We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
+    "where": "A: as he wraps it",
+    "today": false
+   },
+   {
+    "key": "dr52ea3",
+    "who": "dr",
+    "tag": "worried",
+    "text": "That's all?",
+    "where": "A: Darren",
+    "today": false
+   },
+   {
+    "key": "zv52ea4",
+    "who": "zv",
+    "tag": "calm",
+    "text": "For tonight, that's all.",
+    "where": "A: the top shelf",
+    "today": false
+   },
+   {
+    "key": "ph52ea1",
+    "who": "ph",
+    "text": "Okay. Good. Keep it up there. Don't open it, don't pray to it. Two weeks, I'm back. Then we go together.",
+    "today": true,
+    "secs": 10.2
+   },
+   {
+    "key": "dr52ea4",
+    "who": "dr",
+    "tag": "nervous",
+    "text": "Two weeks. What if it comes before that?",
+    "where": "A: after the voice note",
+    "today": false
+   },
+   {
+    "key": "zv52ea5",
+    "who": "zv",
+    "tag": "reassuring",
+    "text": "He told it he's coming. It will wait, and so will we.",
+    "where": "A: to Darren",
+    "today": false
+   },
+   {
+    "key": "dr52ea1",
+    "who": "dr",
+    "text": "Three years I just pretended it wasn't there.",
+    "today": true,
+    "secs": 3.05
+   },
+   {
+    "key": "zv52ea6",
+    "who": "zv",
+    "tag": "gentle",
+    "text": "At least now you've said it.",
+    "where": "A: to Darren",
+    "today": false
+   },
+   {
+    "key": "dr52ea2",
+    "who": "dr",
+    "text": "Sorry ah, for tonight.",
+    "today": true,
+    "secs": 1.9
+   },
+   {
+    "key": "zv52ea1",
+    "who": "zv",
+    "text": "Don't be sorry. Go and sleep.",
+    "today": true,
+    "secs": 2.09
+   },
+   {
+    "key": "dr52ea5",
+    "who": "dr",
+    "tag": "sleepy",
+    "text": "You're not going home?",
+    "where": "A: already lying down on the bench",
+    "today": false
+   },
+   {
+    "key": "zv52ea7",
+    "who": "zv",
+    "tag": "warm",
+    "text": "I'm staying. Pass me that chair.",
+    "where": "A: to Darren",
+    "today": false
+   },
+   {
+    "key": "zv52ea2",
+    "who": "zv",
+    "text": "I had the connection. I could receive the signal. I simply did not have the translator yet.",
+    "today": true,
+    "secs": 6.89
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · CALL THE MAN WHO MADE IT",
+  "lines": [
+   {
+    "key": "dr52eb2",
+    "who": "dr",
+    "tag": "nervous",
+    "text": "What do I even tell him? It's been three years.",
+    "where": "B: his phone in his hand",
+    "today": false
+   },
+   {
+    "key": "zv52eb3",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Start with sorry.",
+    "where": "B: to Darren",
+    "today": false
+   },
+   {
+    "key": "am52eb1",
+    "who": "am",
+    "text": "Hello? ... Ah, it's you. Long time. Okay, come on Saturday. Bring what you promised.",
+    "today": true,
+    "secs": 10.01
+   },
+   {
+    "key": "dr52eb3",
+    "who": "dr",
+    "tag": "relieved",
+    "text": "He wasn't angry at all.",
+    "where": "B: the call ended",
+    "today": false
+   },
+   {
+    "key": "zv52eb4",
+    "who": "zv",
+    "tag": "warm",
+    "text": "He sounded happy to hear from you.",
+    "where": "B: to Darren",
+    "today": false
+   },
+   {
+    "key": "ph52eb1",
+    "who": "ph",
+    "text": "He called the master already? I told the spirit I will settle it. Let me talk to it first. After that, he can go.",
+    "today": true,
+    "secs": 8.52
+   },
+   {
+    "key": "zv52eb1",
+    "who": "zv",
+    "text": "Okay. I'll tell him.",
+    "today": true,
+    "secs": 1.29
+   },
+   {
+    "key": "zv52eb5",
+    "who": "zv",
+    "tag": "embarrassed",
+    "text": "Darren. Pho wants to settle it first. Before you go.",
+    "where": "B: the phone still in his hand",
+    "today": false
+   },
+   {
+    "key": "dr52eb4",
+    "who": "dr",
+    "tag": "confused",
+    "text": "But I just told him Saturday.",
+    "where": "B: Darren",
+    "today": false
+   },
+   {
+    "key": "zv52eb6",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "I know. I should have asked Pho before you called.",
+    "where": "B: to Darren",
+    "today": false
+   },
+   {
+    "key": "dr52eb1",
+    "who": "dr",
+    "text": "Sorry uncle, can I come a bit later? My friend's teacher wants to help first.",
+    "today": true,
+    "secs": 5.24
+   },
+   {
+    "key": "am52eb2",
+    "who": "am",
+    "text": "No problem. Come when you're ready.",
+    "today": true,
+    "secs": 2.09
+   },
+   {
+    "key": "zv52eb2",
+    "who": "zv",
+    "text": "I'd asked Pho to step in, and then I tried to go around him. I should have let him finish first.",
+    "today": true,
+    "secs": 6.25
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · THROW IT AWAY",
+  "lines": [
+   {
+    "key": "zv52ec6",
+    "who": "zv",
+    "tag": "firm",
+    "text": "You don't want it anymore, right? Then we throw it. Tonight.",
+    "where": "C: at the back door",
+    "today": false
+   },
+   {
+    "key": "dr52ec4",
+    "who": "dr",
+    "tag": "unsure",
+    "text": "Can, ah? Just like that?",
+    "where": "C: in the lane, the amulet in his hand",
+    "today": false
+   },
+   {
+    "key": "dr52ec1",
+    "who": "dr",
+    "text": "Okay. Throw already. I don't want this thing in my shop anymore.",
+    "today": true,
+    "secs": 3.79
+   },
+   {
+    "key": "dr52ec2",
+    "who": "dr",
+    "text": "Eh... bro... I feel like vomiting.",
+    "today": true,
+    "secs": 3.57
+   },
+   {
+    "key": "zv52ec2",
+    "who": "zv",
+    "text": "Darren? Hey. Look at me.",
+    "today": true,
+    "secs": 2.49
+   },
+   {
+    "key": "zv52ec3",
+    "who": "zv",
+    "text": "No. We can't leave it in there.",
+    "today": true,
+    "secs": 2.57
+   },
+   {
+    "key": "ph52ec1",
+    "who": "ph",
+    "text": "Don't throw it. Throwing doesn't settle anything, it only makes it angry. Bring it in. Put it somewhere high and clean. Don't touch it again until I come back.",
+    "today": true,
+    "secs": 10.61
+   },
+   {
+    "key": "zv52ec4",
+    "who": "zv",
+    "text": "Okay. Bringing it in now.",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "dr52ec3",
+    "who": "dr",
+    "text": "My hands still cannot stop shaking.",
+    "today": true,
+    "secs": 2.16
+   },
+   {
+    "key": "dr52ec5",
+    "who": "dr",
+    "tag": "weak",
+    "text": "The moment the lid closed, bro. The very moment.",
+    "where": "C: on the bench",
+    "today": false
+   },
+   {
+    "key": "zv52ec7",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "I know. I saw. I'm sorry.",
+    "where": "C: beside him",
+    "today": false
+   },
+   {
+    "key": "zv52ec5",
+    "who": "zv",
+    "text": "I'm here. Just close your eyes.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "zv52ec1",
+    "who": "zv",
+    "text": "I should never have told him to throw it away.",
+    "today": true,
+    "secs": 2.41
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · CHALLENGE IT",
+  "lines": [
+   {
+    "key": "zv52ed0",
+    "who": "zv",
+    "text": "Whatever you are, leave him alone. Go back to wherever you came from.",
+    "today": true,
+    "secs": 4.81
+   },
+   {
+    "key": "dr52ed1",
+    "who": "dr",
+    "text": "Eh... is it gone? Feels lighter already.",
+    "today": true,
+    "secs": 3.28
+   },
+   {
+    "key": "zv52ed3",
+    "who": "zv",
+    "tag": "proud",
+    "text": "I think so. Close up. Go home and sleep.",
+    "where": "D: the café still again",
+    "today": false
+   },
+   {
+    "key": "dr52ed3",
+    "who": "dr",
+    "tag": "unsure",
+    "text": "You sure? Pho said don't fight it.",
+    "where": "D: Darren",
+    "today": false
+   },
+   {
+    "key": "zv52ed4",
+    "who": "zv",
+    "tag": "confident",
+    "text": "I'm sure.",
+    "where": "D: to Darren, his bag on his shoulder already",
+    "today": false
+   },
+   {
+    "key": "dr52ed2",
+    "who": "dr",
+    "text": "Bro, I don't feel so good. I think it's...",
+    "today": true,
+    "secs": 3.2
+   },
+   {
+    "key": "zv52ed2",
+    "who": "zv",
+    "text": "Darren? Darren!",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "ph52ed1",
+    "who": "ph",
+    "text": "You fought it? It was only waiting for what he promised. I already told it I will settle. Now it is angry, and it went for him.",
+    "today": true,
+    "secs": 10.01
+   },
+   {
+    "key": "ph52ed2",
+    "who": "ph",
+    "text": "Stay with him tonight. When I come back, we settle it properly.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "dr52ed4",
+    "who": "dr",
+    "tag": "weak",
+    "text": "You said you were sure.",
+    "where": "D: Darren, his eyes his own again",
+    "today": false
+   },
+   {
+    "key": "zv52ed5",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "I know.",
+    "where": "D: beside him on the floor",
+    "today": false
+   },
+   {
+    "key": "zv52ed1",
+    "who": "zv",
+    "text": "I had the ability, and no understanding. I took on something I was not ready for, and Darren was the one who paid for it.",
+    "today": true,
+    "secs": 8.17
+   }
+  ]
+ }
+]

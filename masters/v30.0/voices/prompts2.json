@@ -1,0 +1,422 @@
+{
+ "zv52o9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[amused] You called me out at this hour to stack chairs?",
+  "say": "You called me out at this hour to stack chairs?",
+  "where": "the street: at the door, going in"
+ },
+ "dr52o9": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[joking] Free labour what. I pay you in kopi.",
+  "say": "Free labour what. I pay you in kopi.",
+  "where": "the street: at the door, letting him past"
+ },
+ "zv52o10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[curious] And now look. What did you do?",
+  "say": "And now look. What did you do?",
+  "where": "closing up: as the chairs go up"
+ },
+ "dr52o10": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[evasive] Luck, I guess.",
+  "say": "Luck, I guess.",
+  "where": "closing up: he wipes a counter that is clean already"
+ },
+ "zv52o11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[calm] I've got time.",
+  "say": "I've got time.",
+  "where": "closing up: the amulet by the till"
+ },
+ "dr52o11": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[awkward] Another day, okay?",
+  "say": "Another day, okay?",
+  "where": "closing up: the amulet by the till; he turns away"
+ },
+ "zv52o12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "turn",
+  "prompt": "[calm] Okay. The chairs are done. What is it?",
+  "say": "Okay. The chairs are done. What is it?",
+  "where": "the turn: at the table"
+ },
+ "dr52o12": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "turn",
+  "prompt": "[nervous] It's nothing serious. Maybe I'm just tired.",
+  "say": "It's nothing serious. Maybe I'm just tired.",
+  "where": "the turn: he looks into his cup"
+ },
+ "zv52o13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "turn",
+  "prompt": "[concerned] Lose time how? You fall asleep?",
+  "say": "Lose time how? You fall asleep?",
+  "where": "the turn: to Darren"
+ },
+ "dr52o13": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "turn",
+  "prompt": "[uneasy] No. I'm standing there making coffee, and then the cup is cold, and I'm still holding it.",
+  "say": "No. I'm standing there making coffee, and then the cup is cold, and I'm still holding it.",
+  "where": "the turn: to Master Zavier"
+ },
+ "zv52c6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "call",
+  "prompt": "[gentle] It's okay. It's gone. Don't get up yet.",
+  "say": "It's okay. It's gone. Don't get up yet.",
+  "where": "the call: to Darren, on the floor"
+ },
+ "dr52s5": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[embarrassed] Did I say anything? Just now.",
+  "say": "Did I say anything? Just now.",
+  "where": "sit with him: the glass empty in his hands"
+ },
+ "zv52s5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[calm] You did. A lot.",
+  "say": "You did. A lot.",
+  "where": "sit with him"
+ },
+ "dr52s6": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[scared] What did I say?",
+  "say": "What did I say?",
+  "where": "sit with him"
+ },
+ "zv52s6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[serious] I don't know. I never heard that language before.",
+  "say": "I don't know. I never heard that language before.",
+  "where": "sit with him"
+ },
+ "zv52s7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[gentle] Three years, Darren.",
+  "say": "Three years, Darren.",
+  "where": "sit with him: after the confession"
+ },
+ "dr52s7": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[ashamed] I know. Every month I told myself, next month. Then the shop got busy.",
+  "say": "I know. Every month I told myself, next month. Then the shop got busy.",
+  "where": "sit with him: he cannot look up"
+ },
+ "dr52s8": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "sit",
+  "prompt": "[scared] Bro, don't say it like that.",
+  "say": "Bro, don't say it like that.",
+  "where": "the thread: his hand on his own chest"
+ },
+ "zv52ea3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
+  "say": "We don't open it, and we don't throw it away. We put it somewhere high and clean, and we wait for Pho.",
+  "where": "A: as he wraps it"
+ },
+ "dr52ea3": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[worried] That's all?",
+  "say": "That's all?",
+  "where": "A: Darren"
+ },
+ "zv52ea4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] For tonight, that's all.",
+  "say": "For tonight, that's all.",
+  "where": "A: the top shelf"
+ },
+ "dr52ea4": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[nervous] Two weeks. What if it comes before that?",
+  "say": "Two weeks. What if it comes before that?",
+  "where": "A: after the voice note"
+ },
+ "zv52ea5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[reassuring] He told it he's coming. It will wait, and so will we.",
+  "say": "He told it he's coming. It will wait, and so will we.",
+  "where": "A: to Darren"
+ },
+ "zv52ea6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[gentle] At least now you've said it.",
+  "say": "At least now you've said it.",
+  "where": "A: to Darren"
+ },
+ "dr52ea5": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[sleepy] You're not going home?",
+  "say": "You're not going home?",
+  "where": "A: already lying down on the bench"
+ },
+ "zv52ea7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[warm] I'm staying. Pass me that chair.",
+  "say": "I'm staying. Pass me that chair.",
+  "where": "A: to Darren"
+ },
+ "dr52eb2": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[nervous] What do I even tell him? It's been three years.",
+  "say": "What do I even tell him? It's been three years.",
+  "where": "B: his phone in his hand"
+ },
+ "zv52eb3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[calm] Start with sorry.",
+  "say": "Start with sorry.",
+  "where": "B: to Darren"
+ },
+ "dr52eb3": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[relieved] He wasn't angry at all.",
+  "say": "He wasn't angry at all.",
+  "where": "B: the call ended"
+ },
+ "zv52eb4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[warm] He sounded happy to hear from you.",
+  "say": "He sounded happy to hear from you.",
+  "where": "B: to Darren"
+ },
+ "zv52eb5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[embarrassed] Darren. Pho wants to settle it first. Before you go.",
+  "say": "Darren. Pho wants to settle it first. Before you go.",
+  "where": "B: the phone still in his hand"
+ },
+ "dr52eb4": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[confused] But I just told him Saturday.",
+  "say": "But I just told him Saturday.",
+  "where": "B: Darren"
+ },
+ "zv52eb6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[ashamed] I know. I should have asked Pho before you called.",
+  "say": "I know. I should have asked Pho before you called.",
+  "where": "B: to Darren"
+ },
+ "zv52ec6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[firm] You don't want it anymore, right? Then we throw it. Tonight.",
+  "say": "You don't want it anymore, right? Then we throw it. Tonight.",
+  "where": "C: at the back door"
+ },
+ "dr52ec4": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[unsure] Can, ah? Just like that?",
+  "say": "Can, ah? Just like that?",
+  "where": "C: in the lane, the amulet in his hand"
+ },
+ "dr52ec5": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[weak] The moment the lid closed, bro. The very moment.",
+  "say": "The moment the lid closed, bro. The very moment.",
+  "where": "C: on the bench"
+ },
+ "zv52ec7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[ashamed] I know. I saw. I'm sorry.",
+  "say": "I know. I saw. I'm sorry.",
+  "where": "C: beside him"
+ },
+ "zv52ed3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[proud] I think so. Close up. Go home and sleep.",
+  "say": "I think so. Close up. Go home and sleep.",
+  "where": "D: the café still again"
+ },
+ "dr52ed3": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[unsure] You sure? Pho said don't fight it.",
+  "say": "You sure? Pho said don't fight it.",
+  "where": "D: Darren"
+ },
+ "zv52ed4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[confident] I'm sure.",
+  "say": "I'm sure.",
+  "where": "D: to Darren, his bag on his shoulder already"
+ },
+ "dr52ed4": {
+  "who": "dr",
+  "voice": "O3B4h9iVPqH69Lunrme0",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[weak] You said you were sure.",
+  "say": "You said you were sure.",
+  "where": "D: Darren, his eyes his own again"
+ },
+ "zv52ed5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[ashamed] I know.",
+  "say": "I know.",
+  "where": "D: beside him on the floor"
+ }
+}
