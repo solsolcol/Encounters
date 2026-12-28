@@ -1,0 +1,22 @@
+{
+ "id": "28100624-LENS",
+ "by": "LENS",
+ "commit": "1a03b3187557f9a397ef0f0174fd76edb86a0cc5",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "sound with LENS",
+   "run": "node runtests.mjs sound",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "sound with LENS again",
+   "run": "node runtests.mjs sound",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28100624-LENS.patch"
+}
