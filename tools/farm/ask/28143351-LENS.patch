@@ -2074,10 +2074,48 @@ z`Jc?Ml*PUs&5oUF^ZJ(+Ydw^2B+jXC_jd!}ARt06R3`KbgPsgD(fiJzq0lyacsZ-P
 hHON+Y>27-gh^?(+30PoPSj?vSZ=d4<V|1Lt005B^q|5*S
 
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
-index 30768763..743f0103 100644
+index 30768763..8f1b7e69 100644
 --- a/masters/v32.0/parts/b_worldv_village.js
 +++ b/masters/v32.0/parts/b_worldv_village.js
-@@ -327,6 +327,44 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -227,12 +227,12 @@
+     /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
+        for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
+     function taxi54v(g, m) {
+-      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.030, 0.082, 0.235) }, uTxL: { value: 0.30 } };
++      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: 0.30 } };
+       m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
+           sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
+   float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
+-  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l), body); }`)
++  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l) * mix(vec3(0.62, 0.58, 0.50), vec3(1.0), smoothstep(0.24, 0.74, vTx.y + 0.05 * sin(vTx.z * 9.0 + 2.0 * sin(vTx.x * 7.0)))), body); }`)
+             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
+       const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
+       /* its number: letters no car here can have (the last one is never given) */
+@@ -242,7 +242,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+        tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
+        Ten flats a floor, and the same ten turned about for the other half */
+     function blockNight54v(seed) {
+-      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
++      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed), q3 = rng(seed + 71); x.clearRect(0, 0, W, H);
+       const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
+       for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
+         for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
+@@ -255,9 +255,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+             if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
+           /* its window */
+           { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
+-            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
+-              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
+-            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
++            if (st < 0.21) { /* (DIR's readers, 28 Dec 2026: "a flat even grid of the same dim windows": an old bulb, a white tube, a television in the dark, a lamp on a table: each its own strength, its lamp at its own height, a blind down as far as somebody left it) */
++              const kind = Math.floor(q3() * 4), T = [[255, 186, 104], [222, 234, 250], [146, 172, 240], [255, 212, 156]][kind], bo = [0.95, 1.05, 0.50, 0.72][kind] * (0.72 + 0.4 * q3()), lu = 0.2 + 0.6 * q3(), lv = [0.16, 0.04, 0.80, 0.62][kind], bl = q3() < 0.55 ? 0.12 + 0.50 * q3() : 0, g = x.createRadialGradient(wx + ww * lu, wy + wh * 0.5, 4, wx + ww * lu, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},${0.32 * bo})`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
++              x.fillStyle = col(T, 0.34 * bo); x.fillRect(wx, wy, ww, wh); { const g2 = x.createRadialGradient(wx + ww * lu, wy + wh * lv, 2, wx + ww * lu, wy + wh * lv, ww * 0.95); g2.addColorStop(0, `rgba(${T.map(v => Math.min(255, v + 30)).join(',')},${Math.min(1, bo)})`); g2.addColorStop(0.35, `rgba(${T.join(',')},${0.62 * bo})`); g2.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g2; x.fillRect(wx, wy, ww, wh); } if (bl) { x.fillStyle = col([T[0], T[1] * 0.92, T[2] * 0.82], 0.46 * bo); x.fillRect(wx, wy, ww, wh * bl); x.fillStyle = 'rgba(20,16,12,0.5)'; x.fillRect(wx, wy + wh * bl - 1.5, ww, 1.5); } x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h * (0.5 + q3()), 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); }
++            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = (0.17 + 0.40 * kw) * (0.36 + 1.05 * q3()); fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
+             x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
+           /* washing on a line under the corridor's roof; plants along the parapet */
+           if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
+@@ -327,6 +328,44 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
      }
      /* ---------------------------------------------- THE BANK BY THE FORECOURT (the same judge: "a flat black cut-out with a ruler-straight top against the sky; the flowering bushes hang in front of it, no stem, no contact with the ground; paving meets grass in one dead-straight line"). Its slope was a dark sheet no lamp reached, its crest a ruled edge, and the bushes on it were
         lit. The slope takes the lamps' light now as the bushes do; ferns, creepers and big leaves stand on it in four rows, the last along its crest against the sky; and where the paving ends the grass has come over it */
@@ -2089,7 +2127,7 @@ index 30768763..743f0103 100644
 +      m.customProgramCacheKey = () => 'sign54v'; m.needsUpdate = true;
 +      const u0 = 0.066, x0 = -6.4, x1 = 2.2 - 8.6 * u0, y0 = 3.22, y1 = 5.58, g = new THREE.BufferGeometry(); owned.push(g);
 +      g.setAttribute('position', new THREE.Float32BufferAttribute([x1, y0, Z, x0, y0, Z, x0, y1, Z, x1, y1, Z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([u0, 1, 1, 1, 1, 0, u0, 0], 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-+      const q = new THREE.Mesh(g, m); parent.add(q); return q; }
++      const q = new THREE.Mesh(g, m); q.name = 'the village: a picture'; parent.add(q); return q; }
 +    /* THE HALL'S BEAMS: "blank glaring white that stops in a hard line on columns half as bright". The columns' own paint, as old, in the same lamps' light; toward the street as dark as they are */
 +    function beams54v(H) {
 +      const t = wPic(wWeather('#d5cfbf', 54791), 2.6, 1.7), mI = lit54v({ map: t, roughness: 0.75 }, 0.30, 0.52), mO = lit54v({ map: t, roughness: 0.75 }, 0.115, 0.40), zc = (H.z0 + H.zs) / 2, L = H.cols, a = L[0], b = L[L.length - 1];
@@ -2114,11 +2152,11 @@ index 30768763..743f0103 100644
 +        bar(mK, [x + 0.10, y - 0.147, z + 0.03], [x + 0.055, y - 0.30, z + 0.135], 0.0122, 6); bar(mB, [x + 0.055, y - 0.30, z + 0.135], [x + 0.045, y - 0.385, z + 0.145], 0.011, 8); bar(mB, [x + 0.012, y + 0.235, z - 0.09], [x + 0.012, y + 0.13, z - 0.09], 0.013, 8); } }
 +    /* one of two scooters of one make is another colour (HOTEL's way in the chapter before) */
 +    function repaint54(m, rgb) { m.traverse(q => { if (!q.isMesh || !q.material || !q.material.map) return; const mt = q.material, was = mt.onBeforeCompile, key = mt.customProgramCacheKey(), u = { value: new THREE.Vector3(...rgb) }; mt.onBeforeCompile = function (sh, rn) { was.call(this, sh, rn); sh.uniforms.uMt = u; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uMt;').replace('#include <map_fragment>', '#include <map_fragment>\n{ float mo = max(diffuseColor.g, diffuseColor.b), rd = smoothstep(0.35, 0.75, (diffuseColor.r - mo) / max(diffuseColor.r, 0.02)); diffuseColor.rgb = mix(diffuseColor.rgb, uMt * (0.25 + 1.6 * diffuseColor.r) + 0.5 * vec3(mo), rd); }'); }; mt.customProgramCacheKey = () => 'moto54|' + key; mt.needsUpdate = true; }); }
-+    /* THE BANK'S SHRUBS: "one yellow-flowered shrub repeated, its flowers bright with no lamp near". Three that differ, of the one model: the simpoh air as it is, its flowers no lighter than the leaves they stand among; a taller, narrower one out of flower, its leaves bluer; a low wide one gone brown at the edges. Dealt so that no two neighbours are alike */
-+    const WILD54 = [['', 'mix(diffuseColor.rgb, vec3(0.155, 0.135, 0.070) * (0.5 + 0.9 * l), y)'], ['transformed.y *= 1.34; transformed.xz *= 0.76;', 'mix(diffuseColor.rgb * vec3(0.70, 0.88, 1.10), vec3(0.040, 0.062, 0.034), y)'], ['transformed.y *= 0.64; transformed.xz *= 1.20;', 'mix(diffuseColor.rgb * vec3(1.42, 1.02, 0.62), vec3(0.072, 0.048, 0.020), y)']];
-+    function wild54v(mt, k) { const [V, C] = WILD54[k], was = mt.onBeforeCompile, key = mt.customProgramCacheKey(); mt.onBeforeCompile = function (sh, r) { was.call(this, sh, r); if (V) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V); sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-+{ float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), y = smoothstep(0.05, 0.22, min(diffuseColor.r, diffuseColor.g) - 1.4 * diffuseColor.b); diffuseColor.rgb = ${C}; }`); }; mt.customProgramCacheKey = () => 'wild54v|' + V + C + '|' + key; mt.needsUpdate = true; }
-+    function bushes54v(key, list, parent, size, done) { if (key !== 'w54bush') return many(key, list, parent, size, done); const K = [[], [], []]; list.forEach((it, i) => K[[0, 1, 2, 1, 0, 2, 0, 2, 1][i % 9]].push(it)); K.forEach((L, k) => many(key, L, parent, size, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color && mt.isMeshStandardMaterial) wild54v(mt, k); done(ims); })); }
++    /* THE BANK'S SHRUBS: "one yellow-flowered shrub repeated, its flowers bright with no lamp near". Three that differ, of the one model: the simpoh air as it is, its flowers no lighter than the leaves they stand among; a taller, narrower one out of flower, its leaves bluer; a low wide one gone brown at the edges. Which of them a shrub is, is where it stands: no drawing is added */
++    const WILDV54 = '#ifdef USE_INSTANCING\n{ float a = fract(dot(floor(instanceMatrix[3].xz * 8.0), vec2(0.38196601, 0.27639320))); vWk = a < 0.36 ? 0.0 : a < 0.70 ? 1.0 : 2.0; if (vWk > 1.5) { transformed.y *= 0.64; transformed.xz *= 1.20; } else if (vWk > 0.5) { transformed.y *= 1.34; transformed.xz *= 0.76; } }\n#else\nvWk = 0.0;\n#endif',
++      WILDF54 = '{ vec3 c = diffuseColor.rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), y = smoothstep(0.05, 0.22, min(c.r, c.g) - 1.4 * c.b); diffuseColor.rgb = vWk < 0.5 ? mix(c, vec3(0.155, 0.135, 0.070) * (0.5 + 0.9 * l), y) : vWk < 1.5 ? mix(c * vec3(0.70, 0.88, 1.10), vec3(0.040, 0.062, 0.034), y) : mix(c * vec3(1.42, 1.02, 0.62), vec3(0.072, 0.048, 0.020), y); }';
++    function wild54v(mt) { const was = mt.onBeforeCompile, key = mt.customProgramCacheKey(); mt.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.vertexShader = 'varying float vWk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + WILDV54); sh.fragmentShader = 'varying float vWk;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + WILDF54); }; mt.customProgramCacheKey = () => 'wild54v|' + WILDV54 + WILDF54 + '|' + key; mt.needsUpdate = true; }
++    function bushes54v(key, list, parent, size, done) { many(key, list, parent, size, (ims) => { if (key === 'w54bush') for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color && mt.isMeshStandardMaterial) wild54v(mt); done(ims); }); }
      function wUnder54v(seed) {
        const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, w, g, y = 0) => { x.fillStyle = `rgb(${g * (0.60 + y) | 0},${g | 0},${g * 0.40 | 0})`; for (const o of [-W, 0, W]) { if (px + o < -90 || px + o > W + 90) continue; x.save(); x.translate(px + o, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.5, -w, L, 0); x.quadraticCurveTo(L * 0.5, w, 0, 0); x.fill(); x.restore(); } }, high = (u) => 0.50 + 0.22 * Math.sin(u * 12.566 + 1.1) + 0.16 * Math.sin(u * 31.416 + 4.0) + 0.10 * Math.sin(u * 69.115 + 2.0);
        x.fillStyle = '#0a0f08'; for (let i = 0; i < W; i += 4) { const h = H * (0.16 + 0.26 * high(i / W)); x.fillRect(i, H - h * (0.8 + r() * 0.4), 4, H); }
@@ -2283,10 +2321,48 @@ index 00000000..f4a1e73f
 +cs = np.convolve(np.pad(cut.astype(float), 40, mode='edge'), np.ones(81) / 81.0, 'valid'); w = 0.34 * n; t = np.clip((np.arange(n)[None, :] - (cs[:, None] - w / 2)) / w, 0, 1); t = (t * t * (3 - 2 * t))[..., None]
 +res = np.concatenate([R * (1 - t) + L * t, a[:, n:W - n]], 1); Image.fromarray((np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8)).save(out, 'WEBP', quality=94, method=6); print(res.shape, 'cut', cut.min(), cut.max(), 'ends differ by', round(float(np.abs(res[:, 0] - res[:, -1]).mean() * 255), 2))
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 1f1daab1..938f4db5 100644
+index 1f1daab1..c8859bb4 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -5275,6 +5275,44 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -5175,12 +5175,12 @@
+     /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
+        for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
+     function taxi54v(g, m) {
+-      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.030, 0.082, 0.235) }, uTxL: { value: 0.30 } };
++      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: 0.30 } };
+       m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
+           sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
+   float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
+-  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l), body); }`)
++  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l) * mix(vec3(0.62, 0.58, 0.50), vec3(1.0), smoothstep(0.24, 0.74, vTx.y + 0.05 * sin(vTx.z * 9.0 + 2.0 * sin(vTx.x * 7.0)))), body); }`)
+             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
+       const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
+       /* its number: letters no car here can have (the last one is never given) */
+@@ -5190,7 +5190,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+        tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
+        Ten flats a floor, and the same ten turned about for the other half */
+     function blockNight54v(seed) {
+-      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
++      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed), q3 = rng(seed + 71); x.clearRect(0, 0, W, H);
+       const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
+       for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
+         for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
+@@ -5203,9 +5203,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+             if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
+           /* its window */
+           { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
+-            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
+-              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
+-            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
++            if (st < 0.21) { /* (DIR's readers, 28 Dec 2026: "a flat even grid of the same dim windows": an old bulb, a white tube, a television in the dark, a lamp on a table: each its own strength, its lamp at its own height, a blind down as far as somebody left it) */
++              const kind = Math.floor(q3() * 4), T = [[255, 186, 104], [222, 234, 250], [146, 172, 240], [255, 212, 156]][kind], bo = [0.95, 1.05, 0.50, 0.72][kind] * (0.72 + 0.4 * q3()), lu = 0.2 + 0.6 * q3(), lv = [0.16, 0.04, 0.80, 0.62][kind], bl = q3() < 0.55 ? 0.12 + 0.50 * q3() : 0, g = x.createRadialGradient(wx + ww * lu, wy + wh * 0.5, 4, wx + ww * lu, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},${0.32 * bo})`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
++              x.fillStyle = col(T, 0.34 * bo); x.fillRect(wx, wy, ww, wh); { const g2 = x.createRadialGradient(wx + ww * lu, wy + wh * lv, 2, wx + ww * lu, wy + wh * lv, ww * 0.95); g2.addColorStop(0, `rgba(${T.map(v => Math.min(255, v + 30)).join(',')},${Math.min(1, bo)})`); g2.addColorStop(0.35, `rgba(${T.join(',')},${0.62 * bo})`); g2.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g2; x.fillRect(wx, wy, ww, wh); } if (bl) { x.fillStyle = col([T[0], T[1] * 0.92, T[2] * 0.82], 0.46 * bo); x.fillRect(wx, wy, ww, wh * bl); x.fillStyle = 'rgba(20,16,12,0.5)'; x.fillRect(wx, wy + wh * bl - 1.5, ww, 1.5); } x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h * (0.5 + q3()), 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); }
++            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = (0.17 + 0.40 * kw) * (0.36 + 1.05 * q3()); fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
+             x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
+           /* washing on a line under the corridor's roof; plants along the parapet */
+           if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
+@@ -5275,6 +5276,44 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
      }
      /* ---------------------------------------------- THE BANK BY THE FORECOURT (the same judge: "a flat black cut-out with a ruler-straight top against the sky; the flowering bushes hang in front of it, no stem, no contact with the ground; paving meets grass in one dead-straight line"). Its slope was a dark sheet no lamp reached, its crest a ruled edge, and the bushes on it were
         lit. The slope takes the lamps' light now as the bushes do; ferns, creepers and big leaves stand on it in four rows, the last along its crest against the sky; and where the paving ends the grass has come over it */
@@ -2298,7 +2374,7 @@ index 1f1daab1..938f4db5 100644
 +      m.customProgramCacheKey = () => 'sign54v'; m.needsUpdate = true;
 +      const u0 = 0.066, x0 = -6.4, x1 = 2.2 - 8.6 * u0, y0 = 3.22, y1 = 5.58, g = new THREE.BufferGeometry(); owned.push(g);
 +      g.setAttribute('position', new THREE.Float32BufferAttribute([x1, y0, Z, x0, y0, Z, x0, y1, Z, x1, y1, Z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([u0, 1, 1, 1, 1, 0, u0, 0], 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-+      const q = new THREE.Mesh(g, m); parent.add(q); return q; }
++      const q = new THREE.Mesh(g, m); q.name = 'the village: a picture'; parent.add(q); return q; }
 +    /* THE HALL'S BEAMS: "blank glaring white that stops in a hard line on columns half as bright". The columns' own paint, as old, in the same lamps' light; toward the street as dark as they are */
 +    function beams54v(H) {
 +      const t = wPic(wWeather('#d5cfbf', 54791), 2.6, 1.7), mI = lit54v({ map: t, roughness: 0.75 }, 0.30, 0.52), mO = lit54v({ map: t, roughness: 0.75 }, 0.115, 0.40), zc = (H.z0 + H.zs) / 2, L = H.cols, a = L[0], b = L[L.length - 1];
@@ -2323,15 +2399,15 @@ index 1f1daab1..938f4db5 100644
 +        bar(mK, [x + 0.10, y - 0.147, z + 0.03], [x + 0.055, y - 0.30, z + 0.135], 0.0122, 6); bar(mB, [x + 0.055, y - 0.30, z + 0.135], [x + 0.045, y - 0.385, z + 0.145], 0.011, 8); bar(mB, [x + 0.012, y + 0.235, z - 0.09], [x + 0.012, y + 0.13, z - 0.09], 0.013, 8); } }
 +    /* one of two scooters of one make is another colour (HOTEL's way in the chapter before) */
 +    function repaint54(m, rgb) { m.traverse(q => { if (!q.isMesh || !q.material || !q.material.map) return; const mt = q.material, was = mt.onBeforeCompile, key = mt.customProgramCacheKey(), u = { value: new THREE.Vector3(...rgb) }; mt.onBeforeCompile = function (sh, rn) { was.call(this, sh, rn); sh.uniforms.uMt = u; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uMt;').replace('#include <map_fragment>', '#include <map_fragment>\n{ float mo = max(diffuseColor.g, diffuseColor.b), rd = smoothstep(0.35, 0.75, (diffuseColor.r - mo) / max(diffuseColor.r, 0.02)); diffuseColor.rgb = mix(diffuseColor.rgb, uMt * (0.25 + 1.6 * diffuseColor.r) + 0.5 * vec3(mo), rd); }'); }; mt.customProgramCacheKey = () => 'moto54|' + key; mt.needsUpdate = true; }); }
-+    /* THE BANK'S SHRUBS: "one yellow-flowered shrub repeated, its flowers bright with no lamp near". Three that differ, of the one model: the simpoh air as it is, its flowers no lighter than the leaves they stand among; a taller, narrower one out of flower, its leaves bluer; a low wide one gone brown at the edges. Dealt so that no two neighbours are alike */
-+    const WILD54 = [['', 'mix(diffuseColor.rgb, vec3(0.155, 0.135, 0.070) * (0.5 + 0.9 * l), y)'], ['transformed.y *= 1.34; transformed.xz *= 0.76;', 'mix(diffuseColor.rgb * vec3(0.70, 0.88, 1.10), vec3(0.040, 0.062, 0.034), y)'], ['transformed.y *= 0.64; transformed.xz *= 1.20;', 'mix(diffuseColor.rgb * vec3(1.42, 1.02, 0.62), vec3(0.072, 0.048, 0.020), y)']];
-+    function wild54v(mt, k) { const [V, C] = WILD54[k], was = mt.onBeforeCompile, key = mt.customProgramCacheKey(); mt.onBeforeCompile = function (sh, r) { was.call(this, sh, r); if (V) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V); sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-+{ float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), y = smoothstep(0.05, 0.22, min(diffuseColor.r, diffuseColor.g) - 1.4 * diffuseColor.b); diffuseColor.rgb = ${C}; }`); }; mt.customProgramCacheKey = () => 'wild54v|' + V + C + '|' + key; mt.needsUpdate = true; }
-+    function bushes54v(key, list, parent, size, done) { if (key !== 'w54bush') return many(key, list, parent, size, done); const K = [[], [], []]; list.forEach((it, i) => K[[0, 1, 2, 1, 0, 2, 0, 2, 1][i % 9]].push(it)); K.forEach((L, k) => many(key, L, parent, size, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color && mt.isMeshStandardMaterial) wild54v(mt, k); done(ims); })); }
++    /* THE BANK'S SHRUBS: "one yellow-flowered shrub repeated, its flowers bright with no lamp near". Three that differ, of the one model: the simpoh air as it is, its flowers no lighter than the leaves they stand among; a taller, narrower one out of flower, its leaves bluer; a low wide one gone brown at the edges. Which of them a shrub is, is where it stands: no drawing is added */
++    const WILDV54 = '#ifdef USE_INSTANCING\n{ float a = fract(dot(floor(instanceMatrix[3].xz * 8.0), vec2(0.38196601, 0.27639320))); vWk = a < 0.36 ? 0.0 : a < 0.70 ? 1.0 : 2.0; if (vWk > 1.5) { transformed.y *= 0.64; transformed.xz *= 1.20; } else if (vWk > 0.5) { transformed.y *= 1.34; transformed.xz *= 0.76; } }\n#else\nvWk = 0.0;\n#endif',
++      WILDF54 = '{ vec3 c = diffuseColor.rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), y = smoothstep(0.05, 0.22, min(c.r, c.g) - 1.4 * c.b); diffuseColor.rgb = vWk < 0.5 ? mix(c, vec3(0.155, 0.135, 0.070) * (0.5 + 0.9 * l), y) : vWk < 1.5 ? mix(c * vec3(0.70, 0.88, 1.10), vec3(0.040, 0.062, 0.034), y) : mix(c * vec3(1.42, 1.02, 0.62), vec3(0.072, 0.048, 0.020), y); }';
++    function wild54v(mt) { const was = mt.onBeforeCompile, key = mt.customProgramCacheKey(); mt.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.vertexShader = 'varying float vWk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + WILDV54); sh.fragmentShader = 'varying float vWk;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + WILDF54); }; mt.customProgramCacheKey = () => 'wild54v|' + WILDV54 + WILDF54 + '|' + key; mt.needsUpdate = true; }
++    function bushes54v(key, list, parent, size, done) { many(key, list, parent, size, (ims) => { if (key === 'w54bush') for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color && mt.isMeshStandardMaterial) wild54v(mt); done(ims); }); }
      function wUnder54v(seed) {
        const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, w, g, y = 0) => { x.fillStyle = `rgb(${g * (0.60 + y) | 0},${g | 0},${g * 0.40 | 0})`; for (const o of [-W, 0, W]) { if (px + o < -90 || px + o > W + 90) continue; x.save(); x.translate(px + o, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.5, -w, L, 0); x.quadraticCurveTo(L * 0.5, w, 0, 0); x.fill(); x.restore(); } }, high = (u) => 0.50 + 0.22 * Math.sin(u * 12.566 + 1.1) + 0.16 * Math.sin(u * 31.416 + 4.0) + 0.10 * Math.sin(u * 69.115 + 2.0);
        x.fillStyle = '#0a0f08'; for (let i = 0; i < W; i += 4) { const h = H * (0.16 + 0.26 * high(i / W)); x.fillRect(i, H - h * (0.8 + r() * 0.4), 4, H); }
-@@ -5865,7 +5903,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -5865,7 +5904,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
             its own way only a little, as a bush that grew there; each stands where the ixora stood) */
          if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
            it.y += 0.13 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
@@ -2340,7 +2416,7 @@ index 1f1daab1..938f4db5 100644
        /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
           the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
           each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
-@@ -5894,7 +5932,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -5894,7 +5933,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
            for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.4);
            const [mx, mz] = roadPos((a + b) / 2, -8.5), St = { x: mx, z: mz, on: true, ims: [], w: [] }; ROADBUSH.push(St);
            const keep = (k) => (ims) => { toneDown(k)(ims); for (const im of [].concat(ims)) { St.ims.push(im); St.w.push(St.on); im.visible = St.on; } };
@@ -2349,7 +2425,7 @@ index 1f1daab1..938f4db5 100644
        /* (the two walls of forest stop where the hill's own slope opens to the road, and stand again round the bend past
           it; between them the hill's trees are its own: b_yhill.js) */
        /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.
-@@ -6722,15 +6760,15 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -6722,15 +6761,15 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
      /* ---------------------------------------------- the pictures made for it (props/keys.json): each loaded once, its faces
         unseen until it lands (v4.7); the curtain waits for them (parsePend) */
      const VPIC = new Map();
@@ -2368,7 +2444,7 @@ index 1f1daab1..938f4db5 100644
              for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; } }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
        F.mats.push(m); if (F.tx) { m.map = F.tx; m.visible = true; }
        return m;
-@@ -7010,7 +7048,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7010,7 +7049,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        const mAwnUnder = lit({ map: wPic(wDeck54(54346), 2.4, 2.4), roughness: 0.85, side: THREE.DoubleSide }, 0.36, 0.5);
        const mRedSteel = lit({ color: 0x9a2a24, roughness: 0.6, metalness: 0.3 }, 0.18, 0.7);
        const mYellow = lit({ color: 0xd8b01c, roughness: 0.5, metalness: 0.3 }, 0.3, 0.8);
@@ -2377,7 +2453,7 @@ index 1f1daab1..938f4db5 100644
        const mShade = lit({ color: 0xb8bcc0, roughness: 0.32, metalness: 0.7, side: THREE.DoubleSide }, 0.22, 0.85);
        const mBulb = B({ color: 0xfff4e4, toneMapped: false });
        const mStool = lit({ color: 0x4a2a1e, roughness: 0.55 }, 0.26, 0.85);
-@@ -7024,9 +7062,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7024,9 +7063,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
        for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
        colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
@@ -2388,7 +2464,7 @@ index 1f1daab1..938f4db5 100644
  
        /* ---- THE BANDS: a box of red sheet round the hall at each height, drawn as its four faces and its two caps (each
           cap a ring of four strips, so no corner is drawn twice) */
-@@ -7119,6 +7155,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7119,6 +7156,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
           market's, shut: roller shutters, the dark boards over them, its counters standing out on its floor */
        vPicZ(pStallA, H.zs, H.x1 - 11, H.x1, 0, 880 * 11 / 2240, 880 / 960, gV);
        vPicZ(pStallB, H.zs, xF, xF + 11, 0, 865 * 11 / 2240, 865 / 960, gV);
@@ -2396,7 +2472,7 @@ index 1f1daab1..938f4db5 100644
        vquadZ(mShutM, H.zs, H.x0, xF, 0, 2.62, -1);
        vquadZ(mHead, H.zs - 0.02, H.x0, xF, 2.62, 3.05, -1);
        vquadZ(mUpper, H.zs, H.x0, xF, 3.05, 4.24, -1);
-@@ -7184,10 +7221,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7184,10 +7222,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        /* ---- THE CENTRE'S SIGN standing on the awning's edge at the road's corner (props/stallboards.py: the real one's green
           wave and blue letters; the picture clear outside it, cut there), and its two flood lamps on their arms over it */
        pName.alphaTest = 0.5; pName.needsUpdate = true;
@@ -2409,7 +2485,7 @@ index 1f1daab1..938f4db5 100644
  
        /* ---- ON THE FORECOURT: the brick planter round its big tree (the tree is the list's, below), two lamps on their
           twin heads, the two motorbikes by the hall's front, two wheeled bins */
-@@ -7204,7 +7241,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7204,7 +7242,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          pool(lx, 0.04, lz, 11, 11, 0xf4ead4, 0.22, { look: 'lamps', parent: gV }); }
        flush(gV);
        const dimV = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(k); } });
@@ -2418,7 +2494,7 @@ index 1f1daab1..938f4db5 100644
        if (have('w52bin')) { stand('w52bin', -18.9, 0, H.z0 - 0.9, 0.1, { parent: gV, done: dimV(0.6) }); stand('w52bin', -18.0, 0, H.z0 - 0.95, -0.08, { parent: gV, done: dimV(0.55) }); }
  
        /* ================================================ THE CROSSING'S TWO BEACONS: a banded pole, an amber globe that
-@@ -7324,7 +7361,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7324,7 +7362,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
           way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
           the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
        { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
@@ -2427,7 +2503,7 @@ index 1f1daab1..938f4db5 100644
          quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
          for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
          quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);
-@@ -7360,8 +7397,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7360,8 +7398,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
         sky was one flat gradient, no cloud, nothing lit from below). A PHOTOGRAPH OF A NIGHT SKY over this coast (w54sky,
         made for it and toned for the game's night: masters/v32.0/props/sky.py): broken low cloud, its undersides lit a
         dirty amber by the city and the airport, blue-black between with a few stars. Laid on a dome round the lens (it
@@ -2439,7 +2515,7 @@ index 1f1daab1..938f4db5 100644
         just after the engine's gradient dome and before everything else (no depth: the world stands in front of it), as
         episode 5 chapter 3's was. The next morning's flat keeps the engine's own morning sky.
         ITS SHARE BY THE LOOK (the head's presets): the village's edge brightest (its own lights lift the haze), the road,
-@@ -7370,7 +7408,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7370,7 +7409,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
      SKY54.g.name = 'the night sky (CP5.4)'; world.add(SKY54.g);
      const SKY_K = { VILLAGE: 0.92, ROAD: 0.8, TREE: 0.62, HILL: 0.72, MORNING: 0 };
      {
@@ -2448,7 +2524,7 @@ index 1f1daab1..938f4db5 100644
        const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [], col = [];
        /* (R89, 16 Dec 2026: where the ground ended, the picture's rows UNDER the horizon showed as a lilac strip. Rows at the
           horizon itself now, and everything under it darkened toward the night's ground: a tenth of the picture by a degree
-@@ -7381,7 +7419,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7381,7 +7420,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        for (const e of ELS) { const k = kUnder(e);
          for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
            pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
@@ -2457,6 +2533,48 @@ index 1f1daab1..938f4db5 100644
        /* (wound so its faces look in at the lens: drawn front-sided, as chapter 3's was after its first form was culled
           from inside and never seen) */
        for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
+diff --git a/tools/net/allow/e5c4-village.json b/tools/net/allow/e5c4-village.json
+index a9837c8f..d58d41de 100644
+--- a/tools/net/allow/e5c4-village.json
++++ b/tools/net/allow/e5c4-village.json
+@@ -70,5 +70,37 @@
+   "who": "Buffer 6 < the village's edge",
+   "sign": "changed",
+   "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js blockNight54v; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing: \"a wall of switched-off televisions\"): the flats across the junction at eleven at night: the same pane before the same wall, its picture a corridor lit in pools, doors, curtains and one window in five awake, ten flats a floor and the same ten turned about"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 444 < the village's edge",
++  "sign": "changed",
++  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the white ducts over the stalls no longer brighter than what they hang from"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the night sky* < the night sky*",
++  "sign": "changed",
++  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the night's sky goes round without a mirror (\"a horned face over the block\"): the same picture, its one end going over into its other (masters/v32.0/props/skywrap.py)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 2586 < the village's edge|Buffer 384 < the village's edge|the village: a picture* < the village's edge",
++  "sign": "gone",
++  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the same things in other batches: the hall's beams are in the columns' own paint and light now, so the batch they shared with the columns is smaller; the centre's sign from where its first letter begins, as the hall lights it, no lamp on it"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the village: a picture* < the village's edge",
++  "sign": "changed",
++  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the centre's sign, as the hall lights it"
+  }
+ ]
 diff --git a/farm-with/looks2.js b/farm-with/looks2.js
 new file mode 100644
 --- /dev/null

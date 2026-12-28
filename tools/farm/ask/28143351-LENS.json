@@ -1,7 +1,7 @@
 {
- "id": "28141825-LENS",
+ "id": "28143351-LENS",
  "by": "LENS",
- "commit": "d3bc90a2cfb28ff3fe6c0204c2c190efd48dc2b1",
+ "commit": "3af06734da1718a14ef6b58ae047ef43505dc986",
  "rank": 4,
  "stay": 1,
  "jobs": [
@@ -18,12 +18,6 @@
    "want": "build browser"
   },
   {
-   "name": "third motion e5c4",
-   "run": "CH=e5c4 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e5c4 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
-   "mins": 35,
-   "want": "build browser"
-  },
-  {
    "name": "third net e5c4",
    "run": "node tools/net/net.mjs check e5c4",
    "mins": 35,
@@ -31,10 +25,10 @@
   },
   {
    "name": "third inventory e5c4",
-   "run": "node tools/inventory.mjs check e5c4",
+   "run": "node tools/inventory.mjs e5c4 --run --brief",
    "mins": 35,
    "want": "build browser"
   }
  ],
- "patch": "28141825-LENS.patch"
+ "patch": "28143351-LENS.patch"
 }
