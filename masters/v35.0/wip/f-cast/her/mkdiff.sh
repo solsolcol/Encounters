@@ -1,3 +1,0 @@
-# mkdiff.sh : her parcel as one diff over the commit in base.txt
-cd /home/user/Encounters; W=$(cd "$(dirname "$0")" && pwd); T=$W/tree; H=$(cat $W/base.txt); export GIT_INDEX_FILE=$W/idx; rm -f $W/idx; git read-tree $H; (cd $T && find . -type f | sed 's#^\./##' | grep -v __pycache__) | while read -r f; do m=$(git ls-tree $H -- "$f" | cut -d' ' -f1); b=$(git hash-object -w "$T/$f"); o=$(git ls-tree $H -- "$f" | awk '{print $3}'); [ "$b" = "$o" ] && continue; git update-index --add --cacheinfo ${m:-100644},$b,"$f"; done
-git diff --cached --binary $H > $W/parcel.diff; git diff --cached --stat $H | cat; rm -f $W/idx; sha256sum $W/parcel.diff | cut -c1-12

@@ -1,3 +1,0 @@
-# runzoom.sh <tag> <DESK 1|''> <game folder> <extra js file or -> <what=second ...> : her head enlarged at these moments
-T=$1; D=$2; G=$3; X=$4; shift 4; source /root/env.sh; cd /root/fcast/her; node door1.mjs $G $G/dist ch-$T.js > /dev/null; ( [ "$X" = - ] || cat "$X"; cat zoom.js ) > ev-$T.js
-cd $G; ENC_DIST=$G/dist CHFILE=/root/fcast/her/ch-$T.js DESK=$D LEAD=24 OUT=/tmp/zz-$T EVAL=/root/fcast/her/ev-$T.js timeout 900 node tools/gpu/hsame.mjs e5c5 "$@" > /root/fcast/her/$T.txt 2>&1; cd /root/fcast/her; rm -rf out-$T; /root/faceenv/mpenv/bin/python -I zoomout.py $T.txt out-$T; tail -n 1 $T.txt | cut -c1-160; echo RUN_DONE

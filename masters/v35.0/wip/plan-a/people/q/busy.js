@@ -1,1 +1,0 @@
-await PLAY('FILM', () => {}, 0, 0.3); return (globalThis.__X || []).map(X => X.name + ': ' + (X.clips ? [...X.clips].map(([n, a]) => a[1] && a[1].own ? n + ' [step ' + a[1].own[0] + ', up ' + a[1].own[1] + ', round ' + a[1].own[2] + ']' + (a[1].busy ? ' ITS OWN' : '') : null).filter(Boolean).join('; ') : 'nothing read')).join('\n');

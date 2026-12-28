@@ -1,5 +1,0 @@
-cd /root/pla; . env.sh; python3 - <<'E'
-p='/root/pla/tree/src/people/index.mjs'; s=open(p).read(); a="if (!n || ww < 0.04) { n = S.n && S.m > 0.01 ? S.n :"; assert s.count(a)==1
-s=s.replace(a,"if (!n || ww < 0.04) { const own = X.cur && v > 0.25 && (X.w[X.cur] || 0) > 0.5 ? gaitOf(THREE, X, X.cur) : null; n = own && own.pace > 0.3 && own.steps > 1 ? null : S.n && S.m > 0.01 ? S.n :"); open(p,'w').write(s)
-E
-node --check tree/src/people/index.mjs && ./mk.sh | tail -n 1; cp tree/src/people/*.mjs /workspace/pla-people/; for i in $(seq 1 20); do [ $(ls out/tp-n14-*.json 2>/dev/null | wc -l) -ge 20 ] && break; sleep 2; done; ls out/tp-n14-*.json 2>/dev/null | wc -l; python3 tpread.py was3 n14 e4c4 e4c5 e4c3 | grep -v "not yet" | cut -c1-240;  python3 tpread.py was4 n14 e4c2 e2c5 ch1 e3c4 e4c1 e3c3 e3c5 ch5 ch3 e2c3 ch2 e3c1 e3c2 e2c4 e2c2 e2c1 ch4 2>&1 | grep -v "not yet" | cut -c1-240

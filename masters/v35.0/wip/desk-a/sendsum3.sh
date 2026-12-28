@@ -1,3 +1,0 @@
-#!/bin/sh
-# sendsum.sh <n> : every file of the sum that is not the tip's, in one parcel, up by my address r<n>; the machine lays it with laysum3.py
-cd "$(dirname "$0")"; R=/home/user/Encounters; H=$(cat base.txt); rm -f sum.list; for f in $(cd sum; ls masters/v33.0/parts/*.js src/faces/*.mjs src/*.js src/*.json shell.html build.py masters/v34.0/faces/act/* assets/faces-e5c5.json assets/w55worn.glb masters/v33.0/people/calm.sh tools/carriage.mjs 2>/dev/null); do [ -f sum/$f ] || continue; git -C $R show $H:$f 2>/dev/null | cmp -s - sum/$f || echo $f >> sum.list; done; cat sum.list | tr '\n' ' '; echo; tar czf sum3.tgz -C sum $(cat sum.list) -C ../up2 laysum3.py; ls -la sum3.tgz | awk '{print $5}'; python3 -I put.py $1 sum3.tgz

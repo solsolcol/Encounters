@@ -1,3 +1,0 @@
-import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import draco from 'draco3dgltf';
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }); await MeshoptDecoder.ready;
-for (const f of process.argv.slice(2)) { const d = await io.read(f), r = d.getRoot(); const sk = r.listSkins()[0], J = sk.listJoints().map(j => j.getName()); console.log(f.split('/').pop(), J.length, 'joints;', J.filter(n => /hand|thumb|index|pinky|finger/i.test(n)).join(' ').slice(0, 300), '| takes', r.listAnimations().map(a => a.getName()).join(', ').slice(0, 300)); }

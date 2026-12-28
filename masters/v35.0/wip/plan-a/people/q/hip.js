@@ -1,3 +1,0 @@
-const out = [], V = new THREE.Vector3(); let last = null, lv = null;
-await PLAY('FILM', (t, W) => { const p = W.WHO, B = p.B2 || (p.B2 = (() => { const b = {}; p.group.traverse(o => { if (o.isBone || o.type === 'Bone') b[o.name.replace(/^.*[:|]/, '').replace(/^mixamorig/, '')] = o; }); return b; })()); const P3 = (o) => new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), h = P3(B.Hips), v = last ? h.clone().sub(last).multiplyScalar(30) : null, j = v && lv ? v.clone().sub(lv).length() * 100 : 0; last = h; lv = v; out.push([t.toFixed(2), 'x', h.x.toFixed(3), 'z', h.z.toFixed(3), 'jolt', j.toFixed(0), 'g', (p.group.rotation.y * 57.3).toFixed(0)].join(' ')); }, FROM, TO);
-return out.join('\n');

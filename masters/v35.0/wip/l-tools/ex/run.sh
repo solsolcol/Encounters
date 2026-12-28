@@ -1,2 +1,0 @@
-# run.sh <chapter> <desk|phone> <tag> [times] : a chapter stepped so many times in plain Node with my copy of the check
-D=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-tools/ex; cd $D/tree; [ $2 = phone ] && export FRAME=phone; for i in $(seq 1 ${4:-1}); do OUT=$D/$1-$2-$3$i.json PLAIN=1 PAGES=${PAGES:-3} CH=$1 ENC_DIST=${DIST:-/home/user/e55-s235a} timeout 600 node tools/filmcheck/filmcheck.mjs > $D/$1-$2-$3$i.txt 2>&1; echo "$1 $2 $3$i: $(tail -n 1 $D/$1-$2-$3$i.txt | cut -c1-150)"; done

@@ -1,1 +1,0 @@
-const [X, T] = FILM('open'); X.frame(36.2); const h = (() => { let q = null; cast.marcus.group.traverse(o => { if (o.isBone && !q && /head$/i.test(o.name)) q = o; }); return q; })(); return 'land ' + T.land + ' | head ' + NDC(h) + ' | yaw ' + YAW();

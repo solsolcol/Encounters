@@ -1,2 +1,0 @@
-import * as THREE from '/home/user/Encounters/node_modules/three/build/three.module.js'; import fs from 'node:fs';
-const s = fs.readFileSync(process.argv[2], 'utf8'), a = s.indexOf('const PLDIR'), b = s.indexOf('\n', s.indexOf('const PLBEGIN')); const f = new Function('THREE', s.slice(a, b) + '; return PLBEGIN;'); const g = f(THREE); const i = g.indexOf('SpotLight spotLight'); console.log(g.slice(i, i + 2900)); console.log('decl', g.includes('vec3 plBd = vec3(0.0)'), 'spot', (g.match(/plBd \+=/g) || []).length);

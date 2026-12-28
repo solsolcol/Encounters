@@ -1,3 +1,0 @@
-#!/bin/sh
-# mkdiff.sh : the change as git writes it, against the commit it was cut on (base.txt)
-cd /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-speed/see; B=$(cat base.txt); rm -f see.diff; for f in $(cd t; find . -type f | sed 's#^\./##' | sort); do git -C /home/user/Encounters show $B:$f > /tmp/hs.a 2>/dev/null && A=/tmp/hs.a || A=/dev/null; cmp -s $A t/$f && continue; git diff --no-index --no-color $A t/$f 2>/dev/null | sed "1,/^+++/{s#^--- a.*#--- a/$f#;s#^+++ b.*#+++ b/$f#;s#^diff --git.*#diff --git a/$f b/$f#}" | sed "s#^--- a//dev/null#--- /dev/null#" >> see.diff; done; grep -c "^diff" see.diff; wc -c see.diff

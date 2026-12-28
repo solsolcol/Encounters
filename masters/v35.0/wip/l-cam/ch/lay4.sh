@@ -1,8 +1,0 @@
-#!/bin/bash
-# lay4.sh <the mover's parts folder>: chapter 4 on the mover's newest parts: base.js, mine.js, hand7/e5c4-life.diff (mine alone, over his) and hand7/e5c4-all.diff (tip -> his and mine, with both lists, for the checks)
-S=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad; L=$S/ag/l-cam; R=/home/user/Encounters; T=origin/claude/vigilant-maxwell-frsy11; M=${1:-$S/ag/e5c4-move/out/parts.11}; C=$L/ch/e5c4
-diff -rq $M $C/base > /dev/null || { rm -rf $C/base; cp -r $M $C/base; }; bash $L/ch/mk2.sh e5c4 | tail -1; cd $R; timeout 100 python3 -I tools/assemble.py --chapter e5c4 --parts $C/base --out $C/base.js 2>&1 | tail -1 | cut -c1-150; node --check $C/mine.js || exit 1
-rm -rf $L/k4; mkdir -p $L/k4/t $L/k4/a $L/k4/b; git archive $T src/chapters/e5/e5c4.js masters/v32.0/parts tools/filmcheck/e5c4 tools/net/allow docs/inventory/e5c4.json | tar x -C $L/k4/t; for d in a b; do mkdir -p $L/k4/$d/masters/v32.0 $L/k4/$d/src/chapters/e5; done
-cp -r $C/base $L/k4/a/masters/v32.0/parts; cp -r $C/parts $L/k4/b/masters/v32.0/parts; cp $C/base.js $L/k4/a/src/chapters/e5/e5c4.js; cp $C/mine.js $L/k4/b/src/chapters/e5/e5c4.js
-cd $L/k4; git diff --no-index --no-prefix a b > $L/hand7/e5c4-life.diff; cp -r t w; rm -rf w/masters/v32.0/parts; cp -r $C/parts w/masters/v32.0/parts; cp $C/mine.js w/src/chapters/e5/e5c4.js; cp $L/allow/e5c4-2.json w/tools/net/allow/
-rm -rf x; mkdir x; mv t x/a; mv w x/b; cd x; git diff --no-index --no-prefix a b > $L/hand7/e5c4-all.diff; for f in e5c4-life e5c4-all; do echo "$f: $(grep -c '^diff' $L/hand7/$f.diff) files, $(wc -c < $L/hand7/$f.diff) bytes"; done; rm -rf /tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-cam/k4; sha1sum $C/mine.js $C/base.js | cut -c1-12
