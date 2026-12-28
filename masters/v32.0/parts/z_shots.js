@@ -4,8 +4,9 @@
      (`eye`: where the lens stands; `size`: brow to chin, a share of the picture's height, [a phone's, a desktop's]: src/films/shots.mjs) */
   const SHOTS54 = {
     open: (O) => [
-      { t: 0, wide: [[0.3, 5.6, 88.4], [1.0, 3.5, 88.7]], at: [[-0.12, 0.9, 96.9], [-0.15, 1.0, 97.6]], fov: [56, 37], to: { eye: [[0.3, 4.5, 89.4], [0.9, 3.0, 89.7]] }, focus: null, why: 'ten people standing in a loose circle after supper, the lit stalls behind them; he is the one with his back to us' },
-      { t: O.bn54o1 - 0.25, wide: [[0.1, 1.52, 95.3], [-0.35, 1.5, 95.85]], at: [[-2.34, 1.42, 96.87], [-2.3, 1.36, 96.92]], fov: [42, 30], focus: ['benny', 'rose'], why: 'Uncle Benny, and his wife beside him' },
+      { t: 0, wide: [[0.1, 6.0, 87.6], [1.0, 3.5, 88.7]], at: [[-0.12, 0.9, 96.7], [-0.15, 1.0, 97.6]], fov: [62, 37], to: { eye: [[0.1, 5.0, 88.3], [0.9, 3.0, 89.7]] }, focus: null, why: 'ten people standing in a loose circle after supper, the lit stalls behind them; he is the one with his back to us' },
+      { t: O.bn54o1 - 0.25, only: 'desktop', wide: [-0.35, 1.5, 95.85], at: [-2.3, 1.36, 96.92], fov: 30, focus: ['benny', 'rose'], why: 'Uncle Benny, and his wife beside him' },
+      { t: O.bn54o1 - 0.25, only: 'phone', face: 'benny', eye: [-0.2, 1.5, 97.3], size: 0.2, to: 'rose', why: 'Uncle Benny, to his wife' },
       { t: O.rs54o1 - 0.1, face: 'rose', eye: [-0.95, 1.5, 96.05], size: [0.19, 0.2], to: 'benny', why: 'her answer' },
       { t: O.ly54o1 - 0.1, face: 'lily', eye: [-0.12, 1.5, 98.3], size: [0.22, 0.21], to: 'ryan', why: 'an aunt looks after her nephew' },
       { t: O.ry54o1 - 0.15, face: 'ryan', eye: [-1.12, 1.5, 97.78], size: [0.25, 0.27], to: 'lily', why: 'the boy, polite, somewhere else' },
@@ -26,7 +27,7 @@
       { t: O.ly54o3 + 3.95, only: 'phone', face: 'jason', eye: [0.2, 1.5, 96.9], size: 0.2, to: 'lily', why: '"Don\'t anyhow point": to whom it is said' },
       { t: O.ly54o3 + 5.55, face: 'lily', eye: [-0.05, 1.5, 98.1], size: [0.28, 0.29], to: 'jason', why: 'and her last word' },
       { t: O.js54o4 - 0.1, face: 'jason', eye: [-1.18, 1.5, 97.92], size: [0.22, 0.21], to: 'lily', why: '"Auntie, Brother is here what."' },
-      { t: O.js54o4 + 1.65, wide: [[0.3, 4.5, 89.4], [0.85, 1.72, 92.4]], at: [[-0.12, 0.9, 96.9], [-0.1, 1.35, 98.4]], fov: [56, 38], focus: null, why: 'all of them turn and look at him: the whole circle' },
+      { t: O.js54o4 + 1.65, wide: [[0.1, 5.0, 88.3], [0.85, 1.72, 92.4]], at: [[-0.12, 0.9, 96.7], [-0.1, 1.35, 98.4]], fov: [62, 38], focus: null, why: 'all of them turn and look at him: the whole circle' },
       { t: O.zv54o3 - 0.15, face: 'zavier', eye: [0.35, 1.52, 96.3], size: [0.3, 0.34], push: 1.08, why: 'it is his to say: his thought' },
       { t: O.zv54o4 - 0.1, face: 'zavier', eye: [0.6, 1.5, 96.7], size: [0.24, 0.24], to: 'jason', why: '"Okay. Outside only. Public road."' },
       { t: O.zv54o4 + 3.7, only: 'desktop', wide: [0.2, 1.5, 96.9], at: [0.24, 1.4, 99.24], fov: 26, focus: ['jason', 'meiling'], why: '"Nobody goes past any fence.": to whom it is said' },
