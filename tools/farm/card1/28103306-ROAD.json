@@ -1,0 +1,15 @@
+{
+ "id": "28103306-ROAD",
+ "by": "ROAD",
+ "commit": "d60892764954a0e5347732edef0c728b118b0edc",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/road/tr && cp farm-with/trees2.py farm-with/tmoms.js /root/road/tr/ && cp farm-with/stubs54.json /root/road/tr/stubs.json",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28103306-ROAD.patch"
+}
