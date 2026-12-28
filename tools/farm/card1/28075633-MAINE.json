@@ -1,0 +1,15 @@
+{
+ "id": "28075633-MAINE",
+ "by": "MAINE",
+ "commit": "e45822fa945645c25c7017a4c6a86c710ade8097",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e5c2 call 2",
+   "run": "bash farm-with/e5c2pics3.sh",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28075633-MAINE.patch"
+}
