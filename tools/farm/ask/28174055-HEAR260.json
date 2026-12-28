@@ -1,0 +1,21 @@
+{
+ "id": "28174055-HEAR260",
+ "by": "HEAR26.0",
+ "commit": "deaf648d1d94a17d039845c81e24a8af998d348f",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "heard 1 of 2",
+   "run": "git sparse-checkout add '/masters/v26.0/voices/raw/*.mp3' && ls masters/v26.0/voices/raw | wc -l && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part v26.0 q3p2 q3p3 q3m2 tn3m3 q3c4 ds3c2 ds3c4 tn3n2 q3h1 q3b1 tn3A2 q3B6 q3C5 q3z2",
+   "mins": 20,
+   "want": "assets"
+  },
+  {
+   "name": "heard 2 of 2",
+   "run": "git sparse-checkout add '/masters/v26.0/voices/raw/*.mp3' && ls masters/v26.0/voices/raw | wc -l && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part v26.0 tn3a3 tn3a4 tn3d2 q3u4 tn3c3 q3c5 ds3c3 q3n1 tn3h3 q3A4 tn3B1 tn3B2 tn3C1",
+   "mins": 20,
+   "want": "assets"
+  }
+ ]
+}
