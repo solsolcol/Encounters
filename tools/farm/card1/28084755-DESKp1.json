@@ -1,0 +1,15 @@
+{
+ "id": "28084755-DESKp1",
+ "by": "DESKp1",
+ "commit": "4c156ee6bf8f538fcd58da5f5144d91dc16dd419",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "pics new ch2",
+   "run": "STILL=0.2 BLIND=1 OUTW=0 SHOT=3 DPR=2 node farm-with/filmpart.mjs $FARM_OUT/new ch2:endB=15.4-17.0#2 ch2:endB=17.4-19.4#1",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28084755-DESKp1.patch"
+}
