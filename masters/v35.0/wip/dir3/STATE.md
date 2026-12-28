@@ -47,3 +47,16 @@ NEXT: look at h2; silent2.py for all seven; message to MAIN; then motion check, 
 - p55zavn does not open in e5c3 (TO-HIM 13:01): p55zavh stands in for it.
 - GitHub's motion check: `w/farm3.sh` makes w/farm.diff, then farm.py ask ... (words of 28125329-DIR3: 17 new, all HIM's but B 40.80, mended).
 - NEXT: h9 home, three folders, message; the readers' answers -> mends; the diff over the newest tip (e5c3's page is in the tip already: docs/V35.0-E5C3.md; over.mjs, shots.mjs and page.js were changed there too); keep.mjs; saidtest, saidface.
+
+## 13:40 UTC
+- THIRTEEN READERS ARE IN: IN/decisions-1.md, IN/decisions-2.md (MAIN's decisions, film by film), their words beside. ORDER NOW: door, C, D, the opening, B, the lift, A; each folder handed over as it is ready (two fresh readers each).
+- NEW PART: masters/v31.0/parts/c_zzbthrow.js (made by w/mkthrow.py: the three throws' bodies from library takes as numbers, laid over HIM's at a picture; MOVE makes better ones later). Lists of door, C, D: w/n1b.py laid them (z_shots.js); staging: w/n1.py (c_yfilm.js: desDoor, besideF, lit5, the door that closes by itself, NUM1-5, GOLD, SILL lights). HIS MARKS: w/himeng/parts/c_zzahim.js itself (mine now; told to HIM at the end).
+- ROUND n1 on the card (door endC endD), asked 13:36.
+- STILL TO WRITE: the opening, B, the lift, A by decisions-1/-2; THE KEY 214 on the counter; two feet under 304's door; HER picture anew (lens at the counter's door end); LENS has `into: 'eyes'` (ag/lens/tree/src/films: his cheek passed, no cut) for C at 508's door.
+- TO-HOTEL.md 13:40: number on the wall, numbers on her board, r508Sit, w508Hem, cups, van, a lamp.
+
+## 13:50 UTC
+- ALL SEVEN FILMS REWRITTEN by decisions-1/-2: w/n1.py, n1b.py (door, C, D), w/n2.py (c_yfilm.js: noSight, keyLaid, plate214, footLight, sparksF, the talk on the telephone, the opening's clocks), w/n3.py (lists of open, lift, A, B; HER from the counter's door end; KEY; FRONT; his marks). Backups w/*.14h05.bak, w/*.14h10.bak.
+- c_zzbthrow.js is MADE by w/mkthrow.py (edit that, never the part).
+- ROUND n2 on the card since 13:47 (all seven).
+- NEXT: look at n2 whole; faults; silent folders in the order door, C, D, opening, B, lift, A; message to MAIN for each; then motion check on GitHub, docs 7, diff.

@@ -1,0 +1,34 @@
+{
+ "1": {
+  "still": "phone C 05-eyes--3",
+  "new": "X"
+ },
+ "2": {
+  "still": "desk C 06-eyes--1",
+  "new": "Y"
+ },
+ "3": {
+  "still": "phone C 06-eyes--1",
+  "new": "Y"
+ },
+ "4": {
+  "still": "desk D 05-eyes--1",
+  "new": "Y"
+ },
+ "5": {
+  "still": "phone D 05-eyes--1",
+  "new": "X"
+ },
+ "6": {
+  "still": "desk D 03-eyes--1",
+  "new": "X"
+ },
+ "7": {
+  "still": "phone D 03-eyes--1",
+  "new": "Y"
+ },
+ "8": {
+  "still": "desk D 06-eyes--1",
+  "new": "X"
+ }
+}

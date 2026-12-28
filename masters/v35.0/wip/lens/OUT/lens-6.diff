@@ -1,5 +1,38 @@
+diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
+index bc3eafb2..dacb3cea 100644
+--- a/docs/V35.0-SHOTS.md
++++ b/docs/V35.0-SHOTS.md
+@@ -22,7 +22,7 @@ filmLife: { intro: { look: 'night', hand: 0.6, focus: true, torch: 0, shots: [
+ 
+ MARKS, beside `shots`: `marks: { lily: [x, z, turn], ryan: [...], until: 74, over: 3 }`: where somebody stands for the whole film, his own eyes' pictures too (so nobody jumps between two pictures): from where the film has them as it begins, carried along whatever they do in it; from `until` they go back to the film's own places in `over` seconds. Where the film's own places are a table in the chapter (e5c4's RING), changing the table is better: who looks at whom comes right by itself.
+ 
+-Seven kinds: `eyes`, `face`, `over`, `two`, `thing`, `wide`, `with`. Each stands until the next one's `t`; a number for each kind of screen is `[a phone's, a desktop's]`. The film's own `hand`, `breath`, `float`, `look`, `focus`, `blows` and `still` lie under every shot. Where a film gives play back to his eyes, its last shot is `eyes`.
++Eight kinds: `eyes`, `into`, `face`, `over`, `two`, `thing`, `wide`, `with`. Each stands until the next one's `t`; a number for each kind of screen is `[a phone's, a desktop's]`. The film's own `hand`, `breath`, `float`, `look`, `focus`, `blows` and `still` lie under every shot. Where a film gives play back to his eyes, its last shot is `eyes`, and best the lens is seen to become them: `into: 'eyes'` (four readers of an opening that cut from nine people to an empty road, 28 Dec 2026: "Where did everybody go?").
+ 
+ What a director reaches for, and how it is said:
+ 
+@@ -31,7 +31,9 @@ What a director reaches for, and how it is said:
+ | a picture that stands still for ten seconds | the shot, with nothing else (`hand: 0`: not even the hand) |
+ | a move that begins when something happens | `push: 1.3, starts: 2.5, ends: 7` (seconds into the shot; slowly begun, slowly ended) |
+ | somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `take: [0.4, 0.3]`: how much of the picture they may cover (nothing said: a quarter of a phone's, a sixth of a desktop's; he stays that edge as he turns, the lens stepping aside with him) |
+-| everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp |
++| the lens becomes his eyes (a film that goes over into play; the beginning of a long look of his own) | `{ t, into: 'eyes', from: 'shoulder', secs: 2.4 }`: behind his shoulder, he soft at the edge; past his cheek; onto the film's own eyes, and no cut: from there it is `eyes`, or play. `from: 'left'` / `'right'`, `far`, `aside`, `up`, `take`, `at` (whom he sees), `fov` if they are to be yours. Under 1.8 s it is a jolt. He is let go of (`filmHim(false)`) in the picture in which nothing of his head and shoulders is left, and the focus opens with it. His head is to look where the film's lens looks, his hands down (proofs: into, intoLetGo, intoNoCut, intoPlay) |
++| it leaves his eyes (a film that begins in play, or after them) | `{ t, into: 'shoulder', secs: 2 }` (or `'left'`, `'right'`): backwards, and it stays there to the shot's end (proof: outOf) |
++| everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp. In a middle shot (a head under a third of the picture's height) the far room is a third less soft and what stands a metre or two behind them keeps its shape, so that nobody looks pasted on it; `band: 0.4`: so many metres left sharp behind and before them, if you want another (proof: band) |
+ | somebody standing before whoever is in focus | nothing to say: whoever, or whatever, stands nearer than the focus spreads over what is behind it, as a lens spreads it, in every kind of shot (kit.focus's `edge` 2; proof: focusFront) |
+ | somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
+ | a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
+@@ -39,7 +41,7 @@ What a director reaches for, and how it is said:
+ | a silhouette | `key: 0, torch: 0` before something bright |
+ | somebody left out while they are spoken of | do not name them: only the solver's `!` says that somebody is cut by an edge |
+ | a rule broken on purpose | `as: 'said'`: drawn as written, still told |
+-| what he alone feels (`kit.press`, `kit.edge`, `kit.chill` with `cine`) | nothing to say: drawn in his own `eyes` alone, gone on the frame the lens stands outside him, back with the next `eyes`; the chapter's own numbers go on underneath (proof: feltInside) |
++| what he alone feels (`kit.press`, `kit.edge`, `kit.chill` with `cine`) | nothing to say: drawn in his own `eyes` alone, gone on the frame the lens stands outside him, back with the next `eyes`; the chapter's own numbers go on underneath (proof: feltInside). In a film shot again the three are ONE thing (main.js sightPass; four readers of the old layers: "a fuzzy oval whose rim is lighter than the picture, blue, then magenta: a diving mask"): at the edge light is only ever taken away: the colour asked for is what is left of the light that is there, what is soft has lost its little lights, the darkness closes unevenly and breathes with the heart, and the darker the picture the less there is of it (proofs: sight, sightAsEver) |
+ | the focus going from one to the other | `rack: [[1.4, 'ryan']]` |
+ | the line between two crossed | write the side: `side`, `aside` or `eye` (it is told, and drawn) |
+ 
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 6f75bd15..2e959303 100644
+index 6f75bd15..ddff60a4 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -753,6 +753,31 @@ K.renderSeam = await p.evaluate(() => {
@@ -29,7 +62,7 @@ index 6f75bd15..2e959303 100644
 +        E.renderer.render = function (s, c) { const r = h.apply(this, arguments); if (!this.getRenderTarget() && s !== E.scene && E.getState() === 'cine' && s.children.length === 1 && s.children[0].material && s.children[0].material.uniforms && s.children[0].material.uniforms.kC) read.push(grab()); else if (!this.getRenderTarget() && s === E.scene && c === cam) last = E.getState() === 'cine' && !read.stop ? grab() : last; return r; }; let last = null;
 +        const vis = (id) => !document.getElementById(id).classList.contains('hide'), K0 = E.stage && window.__enc.kit, ask = (k) => { K0.chill(k ? 0.9 : 0, { secs: 0, cine: true }); K0.edge(k ? { color: [190, 20, 16], k: 0.5, secs: 0.01, cine: true } : null); }, run = async (life, t) => { if (life === undefined) delete C.filmLife; else C.filmLife = life; await until(() => E.getState() === 'play'); E.kit.film('life'); await until(() => E.getState() === 'cine'); ask(1); E.cine.seek(t); await frames(6); await new Promise(r => setTimeout(r, 60)); await frames(3); const o = { layers: ['chillBlur', 'chillTint', 'edgeGlow'].map(vis), filter: E.renderer.domElement.style.filter, sight: E.sight(), n: read.length, was: last, now: read[read.length - 1] }; ask(0); await frames(2); E.cine.skip(); await until(() => E.getState() === 'play'); await frames(2); return o; };
 +        const n0 = E.sight().drawn, old = await run(undefined, 0.6), nOld = E.sight().drawn, L2 = { life: { shots: [{ t: 0, eyes: true }, { t: 1.2, face: 'a' }] } }, own = await run(L2, 0.6), nOwn = E.sight().drawn, other = await run(L2, 1.5), nOther = E.sight().drawn; E.renderer.render = h; const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], share = (f) => { let a = 0, b = 0; pts.forEach((p, i) => { if (f(p)) { a += lum(own.was[i]); b += lum(own.now[i]); } }); return b / Math.max(1e-6, a); };
-+        const mid = share(([x, y]) => Math.hypot(x - 0.5, y - 0.5) < 0.12), corner = share(([x, y]) => Math.min(x, 1 - x) < 0.08 && Math.min(y, 1 - y) < 0.12), lighter = own.now ? Math.max(...own.now.map((c, i) => Math.max(...c.map((v, k) => v - own.was[i][k])))) : 99; R.words._sight = [old.layers, old.filter, nOld - n0, own.layers, own.filter, nOwn - nOld, nOther - nOwn, own.sight, +mid.toFixed(3), +corner.toFixed(3), lighter, E.sight().held];
++        const mid = share(([x, y]) => Math.hypot(x - 0.5, y - 0.5) < 0.12), corner = share(([x, y]) => Math.min(x, 1 - x) < 0.08 && Math.min(y, 1 - y) < 0.12), lighter = own.now ? Math.max(...own.now.map((c, i) => lum(c) - lum(own.was[i]))) : 99; R.words._sight = [old.layers, old.filter, nOld - n0, own.layers, own.filter, nOwn - nOld, nOther - nOwn, own.sight, +mid.toFixed(3), +corner.toFixed(3), lighter, E.sight().held];
 +        R.words.sightAsEver = old.layers.every(v => v) && old.filter !== '' && nOld === n0; R.words.sight = own.layers.every(v => !v) && own.filter === '' && nOwn > nOld && nOther === nOwn && other.layers.every(v => !v) && lighter <= 1 && mid > 0.7 && corner < 0.8 && corner < mid - 0.1 && E.sight().held === false; }
        const cutShort = await play(D, AT, 2.1); R.kept.leftHalfway = !!cutShort && cutShort.after && LV().every((v, i) => v === lamp0[i]) && a.G.position.x === 0.45 && b.G.visible === true && cam.fov === f0;
        /* under the curtain: each of the list's shots staged once by the film, drawn twice, through its own lens; and all of it back */
@@ -287,7 +320,7 @@ index 4d55b61a..43a12e15 100644
 +  return { open, frame, pass, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
  }
 diff --git a/src/main.js b/src/main.js
-index 569e2853..9ad5ee3e 100644
+index 569e2853..4d37a6a4 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -2929,7 +2929,7 @@ function chillTick() {
@@ -299,7 +332,7 @@ index 569e2853..9ad5ee3e 100644
  }
  /* written only when a value moves (the signature), and taken off entirely at 0: a layer that is not shown is not
     composited, and the canvas carries no filter at all */
-@@ -3086,6 +3086,64 @@ function pressPass(band) {
+@@ -3086,6 +3086,63 @@ function pressPass(band) {
      press.drawn++;
    } catch (err) { press.ok = false; pressFree(); renderer.autoClear = true; console.warn('press: off for this session', err); }
  }
@@ -325,20 +358,19 @@ index 569e2853..9ad5ee3e 100644
 +  if (abs(d.x) > hs.x || abs(d.y) > hs.y) { gl_FragColor = vec4(textureLod(map, vUv, 0.0).rgb, 1.0); return; }
 +  vec2 m = clamp(1.0 - (hs - abs(d)) / L, 0.0, 1.0), mm = m * m, n = d / L;
 +  float e = pow(pow(m.x, 3.0) + pow(m.y, 3.0), 1.0 / 3.0);
-+  /* its border: eaten in here, drawn back there, going on by itself */
-+  float b = e + 0.44 * (vn(n * 1.25 + vec2(3.1, t * 0.10)) - 0.5) + 0.22 * (vn(n * 2.9 + vec2(-t * 0.15, 7.7)) - 0.5) + 0.09 * (vn(n * 6.7 + vec2(t * 0.21, -t * 0.13)) - 0.5) + 0.035 * sin(t * 1.25) + 0.10 * beat;
-+  float g = mix(0.34, 1.0, smoothstep(0.02, 0.17, vL));      // (the darker the picture, the less of it)
-+  vec2 sp = clamp(p + sg * 0.20 * min(1.0, kP * (1.0 + 0.15 * beat)) * L * mm, lo, hi);
++  /* its border: eaten in here, drawn back there, going on by itself; and so wide a falling off that there is nowhere it begins (the first cut had one: a torn green edge on a lit wall) */
++  float b = e + 0.34 * (vn(n * 0.8 + vec2(3.1, t * 0.10)) - 0.5) + 0.10 * (vn(n * 1.9 + vec2(-t * 0.15, 7.7)) - 0.5) + 0.035 * sin(t * 1.25) + 0.10 * beat;
++  float g = mix(0.30, 1.0, smoothstep(0.02, 0.17, vL));      // (the darker the picture, the less of it)
++  vec2 sp = clamp(p + sg * 0.20 * min(1.0, kP * (1.0 + 0.15 * beat)) * L * mm, lo, hi); vec3 Y = vec3(0.2126, 0.7152, 0.0722);
 +  vec3 was = textureLod(map, sp / res, 0.0).rgb, col = was;
 +  if (kC > 0.0) {
-+    float w = smoothstep(0.62 - 0.42 * kC, 1.12 - 0.34 * kC, b) * min(1.0, 0.35 + kC);
-+    if (w > 0.01) { float r = w * (4.0 + 13.0 * kC) * pr, a0 = h21(floor(p)) * 6.2831853; vec3 s = col; for (int i = 0; i < 10; i++) { float a = float(i) * 2.39996323 + a0, q = r * sqrt((float(i) + 0.5) / 10.0); s += textureLod(map, clamp(sp + vec2(cos(a), sin(a)) * q, lo, hi) / res, 0.0).rgb; } col = mix(col, min(col, s / 11.0), w); }      // (what is soft has lost its lights: nothing is spread over the dark beside them)
-+    float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-+    col = min(col, mix(col, vec3(lum), min(1.0, 0.30 * kC + 0.55 * w))) * mix(vec3(1.0), cT, w * min(1.0, 0.45 + 0.4 * kC)) * (1.0 - 0.10 * kC - g * 0.38 * w * kC);
++    float w = smoothstep(0.12 - 0.20 * kC, 1.35 - 0.25 * kC, b) * min(1.0, 0.35 + kC);
++    if (w > 0.02) { float r = w * (4.0 + 13.0 * kC) * pr, a0 = h21(floor(p)) * 6.2831853; vec3 s = col; for (int i = 0; i < 10; i++) { float a = float(i) * 2.39996323 + a0, q = r * sqrt((float(i) + 0.5) / 10.0); s += textureLod(map, clamp(sp + vec2(cos(a), sin(a)) * q, lo, hi) / res, 0.0).rgb; } col = mix(col, min(col, s / 11.0), w); }      // (what is soft has lost its lights: nothing is spread over the dark beside them)
++    col = mix(col, vec3(dot(col, Y)), min(1.0, 0.25 * kC + 0.80 * w)) * mix(vec3(1.0), cT, w * min(1.0, 0.55 + 0.6 * kC)) * (1.0 - 0.08 * kC - g * 0.18 * w * kC);
 +  }
-+  if (kR > 0.0) col *= mix(vec3(1.0), rT, smoothstep(0.30, 1.0, b) * min(1.0, 1.15 * kR)) * (1.0 - g * 0.35 * kR * smoothstep(0.55, 1.15, b));
-+  if (kP > 0.0) { float k = min(1.0, kP * (1.0 + 0.15 * beat)), v1 = 1.16 - 0.30 * k, a = smoothstep(v1 - 0.50 - 0.34 * k, v1, b); float lum = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = min(col, mix(col, vec3(lum), a * 0.5)); col *= 1.0 - g * min(1.0, 0.45 + 0.75 * k) * a * a * (1.5 - 0.5 * a); }
-+  gl_FragColor = vec4(min(col, was), 1.0);
++  if (kR > 0.0) col *= mix(vec3(1.0), rT, smoothstep(0.15, 1.25, b) * min(1.0, 1.15 * kR)) * (1.0 - g * 0.35 * kR * smoothstep(0.4, 1.3, b));
++  if (kP > 0.0) { float k = min(1.0, kP * (1.0 + 0.15 * beat)), a = smoothstep(0.18 - 0.15 * k, 1.45 - 0.25 * k, b); col = mix(col, vec3(dot(col, Y)), 0.5 * a) * (1.0 - g * min(1.0, 0.42 + 0.62 * k) * a); }
++  gl_FragColor = vec4(min(col, vec3(max(was.r, max(was.g, was.b)))), 1.0);
 +}`;
 +const sight = { tex: null, mesh: null, scene: null, cam: null, w: 0, h: 0, ok: true, check: false, drawn: 0, k: null, lum: null };
 +const sightOn = () => state === 'cine' && !!cine && !!CH.filmLife && LIFE.again;
@@ -364,7 +396,7 @@ index 569e2853..9ad5ee3e 100644
  function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; press.cine = false; press.tint = null; press.beatK = 0.15; press.flare = 0; pressFree(); }
  /* v33.0 · THE FILM'S LOOK (the ninety-fourth seam; R32 and R33 of episode 5 chapter 5, Chad, 21 Dec 2026: "How to improve the
     latest chapter further to reach the real AAA quality of until dawn? I'm talking in all aspects ..."; his "do all of it except
-@@ -12568,7 +12626,7 @@ function edgeTick() {
+@@ -12568,7 +12625,7 @@ function edgeTick() {
    const el = edgeG.el || (edgeG.el = $('edgeGlow')); if (!el) return;
    const now = performance.now(), dt = edgeG.last ? Math.min(0.25, (now - edgeG.last) / 1000) : 0; edgeG.last = now;
    if (edgeG.k !== edgeG.to) edgeG.k = edgeG.to > edgeG.k ? Math.min(edgeG.to, edgeG.k + dt / edgeG.secs) : Math.max(edgeG.to, edgeG.k - dt / edgeG.secs);
@@ -373,7 +405,7 @@ index 569e2853..9ad5ee3e 100644
    if (show !== edgeG.on) { edgeG.on = show; el.classList.toggle('hide', !show); }
    if (!show) { if (edgeG.k === 0 && edgeG.to === 0) edgeG.last = 0; return; }
    const sig = edgeG.color + ' ' + edgeG.k.toFixed(2);
-@@ -15042,7 +15100,7 @@ const CHCTX = {
+@@ -15042,7 +15099,7 @@ const CHCTX = {
      const L = CH.filmLife && LIFE.list(CH.filmLife, name); if (!L || !L.length || !film) return;
      const at = yaw.position.clone(), own = camera.position.clone(), was = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov], F = { name, t: 0, dark: true };
      try {
@@ -382,7 +414,7 @@ index 569e2853..9ad5ee3e 100644
        for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); if (name === 'intro') LIFE_ROLLED.add(CH.filmLife); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
      } finally {
        LIFE.forget(); lifeFilm = null; gradeSync(); if (grade.film === 2) { grade.to = null; gradeSync(); } kitFocus(null, { secs: 0 });
-@@ -26711,7 +26769,8 @@ function tick(now = 0) {
+@@ -26711,7 +26768,8 @@ function tick(now = 0) {
    } else vmScene.updateMatrixWorld();    // nothing to draw, but whatever reads a hand's matrix reads it fresh
    }
    if (OPT.lightMem) lightMemTick();      // v15: a compile on screen is remembered for the next curtain
@@ -392,7 +424,7 @@ index 569e2853..9ad5ee3e 100644
    if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
    if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
    } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
-@@ -27108,7 +27167,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -27108,7 +27166,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
    lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
    lifeKept: (name) => LIFE.kept(CH.filmLife, name),
    lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
@@ -401,7 +433,7 @@ index 569e2853..9ad5ee3e 100644
                   /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
                      proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
                   chapterCard: (then, afterFilm, over) => playChapterCard(then || (() => {}), !!afterFilm, !!over),
-@@ -27181,6 +27240,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -27181,6 +27239,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                   focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, edge: focus.edge, nears: focus.nears, light: focus.light, left: focus.left, edges: focus.edges, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
                   grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                   tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)

@@ -11,6 +11,8 @@ def rep(a,b,w):
     s=s.replace(a,b)
 i=s.index('    function stubFilm('); j=s.index('      return {\n',i); s=s[:j]+"      return { keys,      // (`keys`: where his own eyes are at any moment: c_zzahim.js)\n"+s[j+len('      return {\n'):]
 if 'stalls54v' in o and 'stalls54v' not in s: rep("(t) => { ringF(t, T); }, null, waistBack);","(t) => { ringF(t, T); stalls54v(t, T); }, null, () => { stalls54v(null); waistBack(); });",'stalls')
+m=[l for l in o.split('\n') if l.strip().startswith("if (T.past != null) keys.push(keyAt(T.past, 'hand'")]
+if m and m[0] not in s: rep("      return stubFilm('fence', keys, [[0, 'HILL']],", m[0]+"\n      return stubFilm('fence', keys, [[0, 'HILL']],", 'past')
 open(p,'w',encoding='utf-8').write(s); print('mine joined')
 PY
 cp $D/$P/c_castlight.js $W/$P/c_castlight.js; python3 $S/ag/move/phone54.py $W/$P/c_castlight.js; cp $D/$P/a_*.js $D/$P/b_*.js $D/$P/c_cast.js $W/$P/ 2>/dev/null; python3 $S/ag/move/me54.py $W/$P/c_zzface.js; rm -f $W/$P/a_*.js $W/$P/b_*.js $W/$P/c_cast.js; node --check $W/$P/c_yhome.js 2>/dev/null; cd $W && tar cf $S/ag/move/mini2.tar $(find . -type f | sed 's#^\./##' | sort) && tar tvf $S/ag/move/mini2.tar | awk '{print $3,$6}'

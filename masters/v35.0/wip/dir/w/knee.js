@@ -1,5 +1,0 @@
-const FN = FILM('open'), film = FN[0], T = FN[1], P = cast.zavier, o = [], A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), E = window.__enc, dur = T.end;
-const bone = (re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }, w = (b, v) => { b.updateWorldMatrix(true, false); return b.getWorldPosition(v); };
-const kn = (s) => { const h = w(bone(new RegExp('^' + s + 'UpLeg$')), A).clone(), k = w(bone(new RegExp('^' + s + 'Leg$')), B).clone(), a = w(bone(new RegExp('^' + s + 'Foot$')), C).clone(); return [Math.round(180 - k.clone().sub(h).angleTo(a.clone().sub(k)) * 57.3), +a.x.toFixed(2), +a.z.toFixed(2)]; };
-for (let t = 27.0; t < 32.5; t += 1 / 30) { film.frame(t); E.lifeAt('intro', t, dur); if (Math.round(t * 30) % 6 === 0) { try { o.push([+t.toFixed(2), +P.group.position.x.toFixed(2), +P.group.position.z.toFixed(2), Math.round(P.group.rotation.y * 57.3), kn('Left'), kn('Right')]); } catch (e) { return 'ERR ' + e.message + ' ' + Object.keys(P.bone).slice(0, 12).join(','); } } E.lifeAt('intro', t, dur, true); }
-return o.map(r => r.join(' | ')).join('\n');
