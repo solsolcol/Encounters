@@ -1,0 +1,15 @@
+{
+ "id": "28114415-ROAD",
+ "by": "ROAD",
+ "commit": "8b9c5d03ac1814bb03285f1616def6b25e6f6e1c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "road n18",
+   "run": "ls",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28114415-ROAD.patch"
+}
