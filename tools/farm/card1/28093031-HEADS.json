@@ -1,0 +1,15 @@
+{
+ "id": "28093031-HEADS",
+ "by": "HEADS",
+ "commit": "269dd21a328377a73a861ab2e5a135d3a4645aa6",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/heads/in && cp  farm-with/near.txt /root/heads/in/ && ls -la /root/heads/in | tail -3",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28093031-HEADS.patch"
+}
