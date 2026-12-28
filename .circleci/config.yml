@@ -1,0 +1,24 @@
+# THE FARM'S SECOND YARD (R310 and R312 of docs/V33.0-E5C5-PLAN.md, 28 Dec 2026: "Can you find even more free machines to run on"; "I connected circleci to github"): up to thirty more machines, lent to an open project for nothing,
+# beside GitHub's twenty. A machine here does exactly what one there does (tools/farm/machine.sh). Asked by tools/farm/circle.py, which lays the jobs in tools/farm/circle/<id>.json, pushes, and starts this by CircleCI's own interface.
+# A push alone starts nothing (no id, no workflow). It reads the repository and nothing else: no secret, no deploy, nothing written back.
+version: 2.1
+parameters:
+  id: { type: string, default: "" }
+  at: { type: string, default: "" }
+  n: { type: integer, default: 1 }
+jobs:
+  machine:
+    machine: { image: "ubuntu-2404:current" }
+    resource_class: large
+    parallelism: << pipeline.parameters.n >>
+    steps:
+      - run: { name: the ask, command: "mkdir -p /tmp/farm/farm && cd /tmp/farm/farm && git init -q . && git remote add origin https://github.com/solsolcol/encounters && git sparse-checkout set --no-cone '/tools/farm/' && (for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin << pipeline.parameters.at >> && break; sleep 3; done) && git checkout -q FETCH_HEAD && echo << pipeline.parameters.id >> > /tmp/farm/id" }
+      - restore_cache: { keys: [ "farm-1-" ] }
+      - run: { name: the job, command: "bash /tmp/farm/farm/tools/farm/circle.sh", no_output_timeout: 60m }
+      - run: { name: what is kept, command: "[ -e /tmp/farm/hadcache ] || touch /tmp/farm/keep", when: always }
+      - save_cache: { key: "farm-1-<< pipeline.parameters.at >>", paths: [ ~/enc/.git, ~/.enc-kept, ~/.cache/ms-playwright ] }
+      - store_artifacts: { path: /tmp/farm/out, destination: out }
+workflows:
+  farm:
+    when: << pipeline.parameters.id >>
+    jobs: [ machine ]
