@@ -21,7 +21,7 @@ class Lock:
     def __init__(s, p): s.p = p
     def __enter__(s): s.p.parent.mkdir(parents=True, exist_ok=True); s.f = open(s.p, 'w'); fcntl.flock(s.f, fcntl.LOCK_EX); return s
     def __exit__(s, *a): s.f.close()
-SPARSE = '/*\n' + ''.join(f'!/masters/**/*.{e}\n' for e in 'mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4'.split())
+SPARSE = '/*\n' + ''.join(f'!/masters/**/*.{e}\n' for e in 'mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4'.split()) + '!/masters/v35.0/wip/\n'      # (28 Dec 2026: what the helpers' unfinished work is saved into: no test reads it, and with three whole copies of the project in it by a slip, 70,000 files, eleven asks stood at 100 % of a core each for forty minutes laying it out)
 
 def base():
     """the tree every ask's copy begins from: the whole project but the heavy sources, the newest commit, its packages, built once (what the build remembers)"""

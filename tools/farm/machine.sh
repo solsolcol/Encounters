@@ -20,7 +20,7 @@ say "$FARM_NAME · $(nproc) cores, $(free -g | awk 'NR==2 {print $2}') GB, $(lsc
 (want browser && [ "${FARM_DRAW:-}" != swift ] && sudo -n sh -c 'apt-get update -qq && apt-get install -y -qq mesa-vulkan-drivers' > "$OUT/mesa.txt" 2>&1) &
 # (the project's store, the browser and what the build remembers are kept between runs: farm.yml, the cache. The store is only ever added to; the files are laid out fresh)
 if [ -d "$W/.git" ]; then cd "$W" && rm -f .git/index .git/*.lock .git/shallow.lock && say "its store was kept ($(du -sm .git | cut -f1) MB)"; else git init -q "$W" && cd "$W" && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git config gc.auto 0; fi
-git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4; do echo "!/masters/**/*.$e"; done; want build || want assets || echo '!/assets/'; } > .git/info/sparse-checkout
+git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4; do echo "!/masters/**/*.$e"; done; echo '!/masters/v35.0/wip/'; want build || want assets || echo '!/assets/'; } > .git/info/sparse-checkout      # (wip: the helpers' saved work, which no test reads)
 for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$FARM_COMMIT" 2>> "$OUT/machine.txt" && break; sleep 4; done
 git -c advice.detachedHead=false checkout -q -f FETCH_HEAD 2>> "$OUT/machine.txt" || tell "NOT RUN: the commit $FARM_COMMIT could not be fetched" 0
 say "the project: $(git log -1 --format='%h %s' | cut -c1-90) ($(du -sm --exclude=.git . | cut -f1) MB)"

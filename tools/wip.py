@@ -13,7 +13,7 @@ def lane(d):
     got, day = [], time.time() - 36 * 3600
     hand = (d / 'HANDOVER.md').read_text(encoding='utf-8', errors='replace') if (d / 'HANDOVER.md').is_file() else ''      # (a patch that carries a model is kept where its hand-over names it: not its twenty older cuts)
     for p, ds, fs in os.walk(d):
-        ds[:] = [x for x in ds if x not in SKIP and x != 'site-packages' and not os.path.islink(os.path.join(p, x)) and not os.path.exists(os.path.join(p, x, 'pyvenv.cfg'))]      # (a helper's own Python is not its work: 70 files of one lay in the branch, 28 Dec 2026)
+        ds[:] = [x for x in ds if x not in SKIP and x != 'site-packages' and not os.path.islink(os.path.join(p, x)) and not os.path.exists(os.path.join(p, x, 'pyvenv.cfg')) and not (os.path.exists(os.path.join(p, x, '.git')) or os.path.exists(os.path.join(p, x, 'build.py')) and os.path.exists(os.path.join(p, x, 'shell.html')))]      # (a helper's own Python is not its work: 70 files of one lay in the branch, 28 Dec 2026; and a WHOLE COPY OF THE PROJECT is not, whatever it is called: `tree4`, `tree2` and `t6` lay there with 70,658 files between them, and every test that laid the project out stood still over them)
         for f in fs:
             q = Path(p) / f; e = q.suffix
             try: st = q.lstat()

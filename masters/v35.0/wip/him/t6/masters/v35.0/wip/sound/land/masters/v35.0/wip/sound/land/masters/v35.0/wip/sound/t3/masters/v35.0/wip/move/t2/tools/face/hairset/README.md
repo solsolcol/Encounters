@@ -1,6 +1,0 @@
-# A head laid beside the live game's, and given to a judge (R275 to R288, 25 and 26 Dec 2026)
-Hair reflects nothing in the finale since build 255 (Chad: "You could have just made it non reflective"); the tools that weighed its shine against real people's went with the shine (they are in git: 9ae52eb2). What is left serves any change to a head.
-1. `ENC_DIST=<build> EVAL=tools/face/hairset/plain.js OUT=<folder> CHROMIUM_PATH=... node tools/gpu/hsame.mjs e5c5 opening=16,75 A=24.6 C=147.5 knock=12.6 mirror=2.2 > <log>` (`DESK=1` for a computer): every head near the lens cut out of the picture at its full points, time held still; it says too which of the page's programs did not compile (a shader that fails is silent anywhere else).
-2. `python3 tools/gpu/livesnap.py <build> <folder>`: the live game itself, taken down beside a build, for the same shots of what is live. THE SAME LIST OF MOMENTS IN THE SAME ORDER on both: a place's light eases from the moment before.
-3. `livenew.py`: the hair of both in numbers. `pairs.py`: shuffled pairs for a judge, the key kept outside the folder it is given.
-4. Each picture is then LOOKED AT at full size, whatever the numbers and the judge said, and Chad is shown it early.

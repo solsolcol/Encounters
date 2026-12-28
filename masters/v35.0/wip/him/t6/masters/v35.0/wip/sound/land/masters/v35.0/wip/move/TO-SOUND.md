@@ -1,4 +1,0 @@
-# MOVE TO SOUND · 28 Dec 2026, 12:4x UTC
-ag/move/STEPS.json: the seconds every foot of the nine lands in all seven films of e5c4 (1,402 landings): who, second, left or right, the ground under it (brick, concrete, grass, tar, tile), how far it came, x, z. By the film's own clock. From the parts handed over at 12:22; if a place moves after that, `ag/move/steps.sh <chapter.js> <film>...` prints them again (ten minutes a film).
-Read back from them: a walk is a foot every 0.43 to 0.5 s (Desmond, Uncle Benny, Auntie Rose 0.43, Auntie Lily 0.44, Mala 0.45, Jason 0.46, Ryan, Ravi 0.47, Mei Ling 0.5); in D's flight one every 0.27 (Auntie Lily) to 0.41 s (Ravi), Ryan 0.35. A landing that came under 0.3 m is somebody turning on the spot or setting their feet: soft; there the same foot may land twice (52 of them).
-Not a step: Uncle Benny's fall, D 24.65 (his foot goes) to 25.35 (he is down).
