@@ -8,7 +8,8 @@ R = Path(__file__).resolve().parent.parent; LOW, MUCH = 700, 300
 def free(p=R): s = os.statvfs(p); return s.f_bavail * s.f_frsize // 1048576
 def own(d):
     """MB of the files that lie nowhere else"""
-    n, seen, st = 0, {}, [str(d)]; dev = os.lstat(d).st_dev
+    n, seen, st = 0, {}, [str(d)]; dev = os.lstat(d).st_dev if os.path.lexists(d) else None      # (None: gone since the list was made, a helper's own temporary folder, 28 Dec 2026)
+    if dev is None: return 0
     while st:
         try: it = list(os.scandir(st.pop()))
         except OSError: continue
