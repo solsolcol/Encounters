@@ -198,24 +198,6 @@
     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
       ['COFFEE SHOP', '#a8141a', 1], ['CLINIC', '#1f7a70', 0], ['LAUNDRY', '#3a66b0', 0], ['BAKERY', '#a26a1c', 0], ['MONEY CHANGER', '#1c1c1c', 0], ['BEER GARDEN', '#1e5a2c', 1], ['HARDWARE', '#8a2a1a', 0],
       ['SUNDRIES', '#5a3c8a', 0], ['PHOTO STUDIO', '#2a2a2a', 0], ['24 HR MART', '#0c7a3c', 1], ['TRAVEL', '#1a4c8a', 0], ['OPTICIAN', '#6a1c3c', 0], ['BARBER', '#2c2c5a', 0]];
-    function wBlockShops54(seed, lit) {
-      const W = 2048, H = 128, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, sy = H * 0.2;
-      if (lit) x.clearRect(0, 0, W, H); else { x.fillStyle = '#2b2a28'; x.fillRect(0, 0, W, H); }
-      for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm, pw = 3.8 * pm, [word, ground, open] = SHOPS54[b];
-        if (!lit) {
-          x.fillStyle = '#6f7074'; x.fillRect(px + 4, sy, pw - 8, H - sy);                                              // the shutter, its slats
-          for (let y = sy; y < H; y += 5) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(px + 4, y, pw - 8, 1.6); x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(px + 4, y + 2, pw - 8, 1); }
-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(px + 3, 2, pw - 6, sy - 4);
-          x.fillStyle = 'rgba(236,232,220,0.75)'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14);
-          x.fillStyle = '#1c1b1a'; x.fillRect(px - 2, 0, 4, H); }
-        else if (open) {
-          const g = x.createLinearGradient(0, sy, 0, H); g.addColorStop(0, 'rgba(238,244,232,0.98)'); g.addColorStop(1, 'rgba(206,214,196,0.98)'); x.fillStyle = g; x.fillRect(px + 5, sy + 2, pw - 10, H - sy - 2);
-          for (let k = 0; k < 16; k++) { x.fillStyle = `rgba(${40 + r() * 170},${40 + r() * 150},${30 + r() * 130},0.85)`; x.fillRect(px + 8 + r() * (pw - 22), sy + 10 + r() * (H - sy - 26), 4 + r() * 12, 5 + r() * 16); }   // goods on shelves, far off
-          x.fillStyle = 'rgba(30,30,30,0.85)'; x.fillRect(px + pw * 0.5 - 1.5, sy + 2, 3, H - sy);
-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4);
-          x.fillStyle = '#fffbe8'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14); } }
-      return c;
-    }
     /* A BEACON'S POLE at the crossing: black and white bands */
     function wBeacon54() { const [c, x] = wCanvas(16, 128); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#e8e8e2' : '#141414'; x.fillRect(0, i * 16, 16, 16); } return c; }
 
@@ -254,8 +236,7 @@
          stretched over the whole face. Each now repeats once) */
       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
       const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
-      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
-      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+      const mShops = B({ map: tex(done(THREE, shopsNight54v(54763), false)), toneMapped: false });      // (28 Dec 2026: the covered way's own lamps on them, and shops that are shops: b_worldv_village.js)
       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
@@ -267,7 +248,7 @@
          the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
          part lays those from VIL54.fore on); a kerb stone along the pavers' end */
       ribbon(mPavers, RS.front, VIL54.fore, H.x0, XS.kerb - 0.15, 0, 0, { step: 2 });
-      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 });
+      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 }); edge54v(H.x0, XS.foot, XS.kerb - 0.15);
       /* the lawn beyond the forecourt's left edge and round behind the hall; the hall's floor; the grating along its front */
       ribbon(mLawnV, RS.front, VIL54.fore, -44, H.x0, 0, 0, { step: 4 });
       floor(mLawnV, -44, H.z0, H.x0, 128, 0);
@@ -354,7 +335,7 @@
          more half way down each side; the beam over the front, down both sides, and back from each front column */
       const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
-      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5);
+      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
       boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
       for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
       for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
@@ -542,7 +523,7 @@
          winks (villageTick), as every zebra crossing on this island has them */
       for (const [x, z, i] of [[XS.kerb - 0.5, 121.3, 0], [XS.far + 0.5, 125.1, 1]]) {
         post(mBeacon, x, z, 0.04, 0, 2.3, 8); geo(mAmber, new THREE.SphereGeometry(0.15, 12, 8), new THREE.Matrix4().makeTranslation(x, 2.44, z));
-        const G = glow(x, 2.44, z, 1.5, 0xffa21c, 0.8, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
+        const G = glow(x, 2.44, z, 1.15, 0xff9a14, 0.40, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
       flush(gV);
 
       /* ================================================ ACROSS THE ROAD: the planting strip and its clipped hedge, open at
@@ -655,10 +636,10 @@
          way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
          the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
       { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
-        quadUV(mShops, [X1, 0.1, ZS], [X0, 0.1, ZS], [X0, 3.5, ZS], [X1, 3.5, ZS]); quadUV(mShopsLit, [X1, 0.1, ZS - 0.03], [X0, 0.1, ZS - 0.03], [X0, 3.5, ZS - 0.03], [X1, 3.5, ZS - 0.03]);
+        shops54v(mShops, X0, X1, ZS);
         quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
-        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); quadUV(mBlockLit, [X1, G0, ZF - 0.05], [X0, G0, ZF - 0.05], [X0, TOP, ZF - 0.05], [X1, TOP, ZF - 0.05]);
+        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);
         vquadZ(mBlockPlain, ZF, X0, X1, TOP, TOP + 0.9, -1);                                                                       // the parapet
         /* (its two ends painted, CP5.3: each the picture above, the corridor's end at the street side) */
         { const mEndB = night(M({ map: wPic(wBlockEnd54(54331), 1, 1), roughness: 0.9, side: THREE.DoubleSide }), 0.42);

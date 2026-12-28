@@ -421,7 +421,7 @@
            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
           it.y += 0.13 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
-        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
+        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); bank54v(B0); }      // (28 Dec 2026: b_worldv_village.js)
       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
          the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
          each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
@@ -826,8 +826,10 @@
            nothing at 92 as he walked: every one is drawn as far as the road is seen, its far body past 45 m: 17 trees, at most about
            seven more far bodies at a time than before, 6,652 or 5,621 triangles each) */
         T.on = T.on ? d2r < 330 * 330 : d2r < 320 * 320;
-        T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd);
-        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid);
+        /* (28 Dec 2026, LENS: and a long lens brings a tree nearer only so far. In the opening's pictures down the road, by lenses of 26 to 40 degrees, every tree to 80 m was drawn in its middle body and THE TREE, 212,000 triangles, from the village, 130 m off in the dark: a million triangles for the road alone. Past 1.3 times its own distance a tree has its far body whatever the lens, unless it is a zoom of
+           2.2 or more: those are the ones his R40 was about) */
+        const cap = zf >= 2.2 ? Infinity : 1.3; T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd) && d2r < (T.rHd * cap) ** 2;
+        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid) && d2r < (T.rMid * cap + (T.onMid ? 4 : 0)) ** 2;
         shown(T.g, T, 'wG', T.on && T.onMid && !T.onHd); if (T.hd) shown(T.hd, T, 'wHd', T.onHd); if (T.ff) shown(T.ff, T, 'wFf', T.on && !T.onMid); }
       for (const St of ROADBUSH) { const dx = St.x - cam.x, dz = St.z - cam.z, d2 = dx * dx + dz * dz;
         St.on = St.on ? d2 < 70 * 70 : d2 < 63 * 63;

@@ -60,6 +60,14 @@
   "seg": "*",
   "kind": "thing",
   "who": "Buffer 6 < the village's edge",
+  "sign": "gone",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the shops under the flats were two panes, the shut ones and before them the open ones on clear glass, and the flats' night a third laid whole and turned about for its other half: the shops are one picture now, in the covered way's own light, and the flats' other half begins four doors on (a judge, 28 Dec 2026: \"one set mirrored\", \"a black strip of shutters\")"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Buffer 6 < the village's edge",
   "sign": "changed",
   "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js blockNight54v; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing: \"a wall of switched-off televisions\"): the flats across the junction at eleven at night: the same pane before the same wall, its picture a corridor lit in pools, doors, curtains and one window in five awake, ten flats a floor and the same ten turned about"
  }
