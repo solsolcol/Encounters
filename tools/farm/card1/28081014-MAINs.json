@@ -1,0 +1,15 @@
+{
+ "id": "28081014-MAINs",
+ "by": "MAINs",
+ "commit": "05a18d0da03a10c517ecd2331f2e2ddabd025ef3",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "sound",
+   "run": "grep -o 'autoplay[^ ]*' /root/env.sh; node farm-with/soundprobe.mjs",
+   "mins": 8,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28081014-MAINs.patch"
+}
