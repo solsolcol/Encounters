@@ -1,0 +1,17 @@
+{
+ "id": "28072942-DESKr",
+ "by": "DESKr",
+ "commit": "1219920e392feef35c7d1282e4ad398d109ee788",
+ "rank": 4,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lists e2c2 e2c5",
+   "run": "bash farm-with/rebase.sh e2c2 e2c5; ls $FARM_OUT",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28072942-DESKr.patch"
+}
