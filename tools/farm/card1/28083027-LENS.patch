@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
-index 6355a54d..1e0acebb 100644
+index 6355a54d..c9a7f23a 100644
 --- a/masters/v32.0/parts/z_tail.js
 +++ b/masters/v32.0/parts/z_tail.js
 @@ -93,10 +93,63 @@
@@ -63,12 +63,12 @@ index 6355a54d..1e0acebb 100644
      const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
      return {
 -      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
-+      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, shots: OPEN54, cut: [
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 394c3570..c10ceddc 100644
+index 394c3570..9b4ef7c1 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -14876,10 +14876,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
@@ -132,12 +132,12 @@ index 394c3570..c10ceddc 100644
      const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
      return {
 -      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
-+      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, shots: OPEN54, cut: [
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 5e39db41..88f06b97 100644
+index 5e39db41..a6ae7efb 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -18,6 +18,8 @@
@@ -145,7 +145,7 @@ index 5e39db41..88f06b97 100644
                wherever they look afterwards. Where a wall or somebody stands between, or anybody else would be cut by the picture's edge, it goes round to the next of its places; where nothing sees them the film's own picture stays. What light he carries stays in his hand: a torch is never brought near with the lens. If the person goes, or the film goes on to another place, it is over
                there and then. The stage is told, if it has a filmCut(name, how): 'soon' (0.8 s before), 'on', 'draw' (as each of its pictures is about to be drawn, the engine's camera standing where it is taken from: whoever chooses a body's level of detail by the lens chooses again), 'off'
 +     shots    [{ t, face: 'lily', size: 0.3 }, ...]: THE FILM SHOT AGAIN (R291, 28 Dec 2026): a whole cut list laid over it, each picture from a lens of its own until the next one's second; `eyes: true` is the film's own picture. The language and what it knows: shots.mjs. Where a film has `shots`, its `cut` is not read. Everything else a
-+              film says here (hand, float, focus, look, blows, still) lies under them. If the stage has a `filmHim`, it is told before and after each picture that is not his own eyes: he stands where they are
++              film says here (hand, float, focus, look, blows, still) lies under them; `torch: 0`: what light he carries is not in them (never dark by a lamp the less, so no program is made anew). If the stage has a `filmHim`, it is told before and after each picture that is not his own eyes: he stands where they are
       look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
       still    [[from, to], ...]: held perfectly still (a letter being read, a photograph looked at)
       blows    [[when, how hard], ...]: something strikes: the lens is thrown and the hand is less steady after
@@ -182,11 +182,14 @@ index 5e39db41..88f06b97 100644
    const setAt = (t) => { let o = S.steps[0][1]; for (let i = 1; i < S.steps.length && S.steps[i][0] <= t; i++) o = S.steps[i][1]; return o; };
    /* inside one of the windows: 1, its edges eased */
    const within = (W, t, e) => { let k = 0; for (const [a, b] of Array.isArray(W) ? W : []) k = Math.max(k, smo(c01((t - a + e) / e)) * smo(c01((b + e - t) / e))); return k; };
-@@ -106,12 +119,13 @@ export function filmLife(THREE, K) {
+@@ -105,13 +118,15 @@ export function filmLife(THREE, K) {
+   /* how wide the added picture's lens is: as wide as makes the face so large */
    const cutFov = (X) => { const nar = camera.aspect < 1, sz = Array.isArray(X.C.size) ? X.C.size[nar ? 0 : 1] : X.C.size || 0.3; return Math.max(8, Math.min(75, 2 * Math.atan(PLACE.FACE * X.H.tall / (2 * BARS * sz * Math.hypot(X.x - X.E.x, X.y - X.E.y, X.z - X.E.z))) * 180 / Math.PI)); };
    /* WHAT LIGHT HE CARRIES (a torch is hung on the engine's lens) stays where the film has it, whatever is laid on the lens: an added picture stands a metre from a face, and with the torch in it that face was burnt as by a flash (the same judge) */
-   const lights = []; function lightsStay() { lights.length = 0; for (const l of camera.children) if (l.isLight) for (const o of l.target && l.target.parent === camera ? [l, l.target] : [l]) { if (o.matrixAutoUpdate) o.updateMatrix(); o.matrixWorld.multiplyMatrices(M0, o.matrix); lights.push([o, o.matrixWorldAutoUpdate]); o.matrixWorldAutoUpdate = false; } }
+-  const lights = []; function lightsStay() { lights.length = 0; for (const l of camera.children) if (l.isLight) for (const o of l.target && l.target.parent === camera ? [l, l.target] : [l]) { if (o.matrixAutoUpdate) o.updateMatrix(); o.matrixWorld.multiplyMatrices(M0, o.matrix); lights.push([o, o.matrixWorldAutoUpdate]); o.matrixWorldAutoUpdate = false; } }
 -  const tell = (C, how) => { if (K.cue && (S.told === null || S.told[0] !== C || S.told[1] !== how)) { S.told = [C, how]; K.cue(C.on, how); } };
++  const lights = []; function lightsStay(k = 1) { lights.length = 0; if (k !== 1) for (const l of camera.children) if (l.isLight) { lights.push([l, l.matrixWorldAutoUpdate, l.intensity]); l.intensity *= k; }
++    for (const l of camera.children) if (l.isLight) for (const o of l.target && l.target.parent === camera ? [l, l.target] : [l]) { if (o.matrixAutoUpdate) o.updateMatrix(); o.matrixWorld.multiplyMatrices(M0, o.matrix); lights.push([o, o.matrixWorldAutoUpdate]); o.matrixWorldAutoUpdate = false; } }
 +  const tell = (C, how) => { if (K.cue && (S.told === null || S.told[0] !== C || S.told[1] !== how)) { S.told = [C, how]; K.cue(whoOf(C), how); } };
  
    /* laid on the lens as this frame's picture is about to be drawn. c: { t, dur (its end), event (a minigame is open), now (the wall's clock, seconds) } */
@@ -198,7 +201,7 @@ index 5e39db41..88f06b97 100644
      const first = S.n === 0, dt = first ? 0 : t - S.t, gap = first || dt < -1e-3 || dt > 0.35, wd = Math.max(0, Math.min(0.25, c.now - S.wall)), O = setAt(t); S.wall = c.now;
      camera.updateWorldMatrix(true, false); const m = camera.matrixWorld.elements, b = { x: m[12], y: m[13], z: m[14], bx: m[8], by: m[9], bz: m[10], fov: camera.fov }, w = S.b;
      /* A CUT: the lens is further than it could have gone by itself since the last picture. (A pan too quick for this is taken for one, which nobody can see: the whole picture is moving) */
-@@ -119,8 +133,9 @@ export function filmLife(THREE, K) {
+@@ -119,8 +134,9 @@ export function filmLife(THREE, K) {
      if (!cut) { const da = Math.acos(Math.max(-1, Math.min(1, b.bx * w.bx + b.by * w.by + b.bz * w.bz))) * 180 / Math.PI, dp = Math.hypot(b.x - w.x, b.y - w.y, b.z - w.z); const g = Math.min(0.12, step); own = da * Math.PI / 180; cut = dp > 0.12 + 9 * g || da > 4 + 200 * g || Math.abs(b.fov - w.fov) > 2 + 60 * g;      // (after a stall it is given no more than an eighth of a second's way)
        if (!cut && dt > 1e-4) { const go = Math.max(dp / dt / 0.05, da / dt / 1.2); S.stand += (1 - smo(c01(go)) - S.stand) * (1 - Math.exp(-dt / 0.35)); } }
      /* (one jump after another is not a row of cuts: it is one quick turn of the lens, and the same hand holds it through) */
@@ -210,7 +213,7 @@ index 5e39db41..88f06b97 100644
      if (cut && !(S.whip && !first && dt >= -1e-3)) { S.n = dt < -1e-3 ? 1 : S.n + 1; S.H = handOf(S.name + '|' + S.n); S.flo = 0; S.stand = first ? 0 : 1; S.who = null; if (N.cuts.length < 400) N.cuts.push([S.name, +t.toFixed(3)]); } S.whip = cut && !first;
      /* how he goes: the pace of the lens over the ground, which way, the steps taken, and whether it already rises and falls by itself (a film that bobs is not bobbed twice) */
      if (cut || gap) { S.v = 0; S.vy = 0; S.nods = 0; } else if (dt > 1e-4) { const dx = b.x - w.x, dz = b.z - w.z, ds = Math.hypot(dx, dz), v = ds / dt, vy = (b.y - w.y) / dt, k = 1 - Math.exp(-dt / 0.22); S.v += (v - S.v) * k; S.vy += (vy - S.vy) * (1 - Math.exp(-dt / 0.4)); S.nods += (Math.abs(vy - S.vy) - S.nods) * (1 - Math.exp(-dt / 0.4));
-@@ -139,7 +154,9 @@ export function filmLife(THREE, K) {
+@@ -139,7 +155,9 @@ export function filmLife(THREE, K) {
  
      const R = { x: b.x, y: b.y, z: b.z, yaw: Math.atan2(b.bx, b.bz), pitch: Math.asin(Math.max(-1, Math.min(1, -b.by))), roll: 0 }, y0 = R.yaw, p0 = R.pitch; let fov = camera.fov;
      /* THE ADDED PICTURE: from its own lens, those eyes where they should stand in it; a nod is followed late and in part, as the finale follows one */
@@ -221,7 +224,7 @@ index 5e39db41..88f06b97 100644
        fov = cutFov(X); const h2 = Math.tan(fov * Math.PI / 360), cy = Math.cos(X.yaw), sy = Math.sin(X.yaw), cp = Math.cos(X.pitch), sp = Math.sin(X.pitch), dx = e.p.x - X.x, dy = e.p.y - X.y, dz = e.p.z - X.z, z = Math.max(0.2, -(dx * sy * cp - dy * sp + dz * cy * cp)), x = dx * cy - dz * sy, up = dx * sy * sp + dy * cp + dz * cy * sp;
        /* (he keeps his side of the picture, as far over as leaves his head whole however he turns; and a head that has gone further than a hand's breadth from there is followed, as a hand follows it, a third of a second late: a quick look is his own, and nobody wanders about in his own picture) */
        const w2 = h2 * camera.aspect, gx = e.f.x * cy - e.f.z * sy, k1 = (T) => 1 - Math.exp(-step / T); X.g = X.eye ? X.g + (gx - X.g) * k1(0.35) : gx;
-@@ -178,9 +195,10 @@ export function filmLife(THREE, K) {
+@@ -178,9 +196,10 @@ export function filmLife(THREE, K) {
      if (O.focus && K.focus) {
        let at = 'face'; if (X) at = X.C.focus === false ? null : 'face'; else if (Array.isArray(O.focus)) { at = null; for (const [ta, what] of O.focus) if (t >= ta) at = what; } else if (O.focus !== true) at = O.focus; const own = IS(at) && !Array.isArray(at) ? at : null; if (own) at = own.on === undefined ? 'face' : own.on;
        let z = null; if (at === 'face') z = p || X ? S.d : null; else if (typeof at === 'number') z = at; else if (at != null) { const g = Array.isArray(at) ? at : K.head && K.head(at), h = g && g.isObject3D ? S.heads.find(q => HD.seen(q) && under(q.bone, g)) : null, q = g && put(h ? HD.eyes(h, h._e || (h._e = {})).p : spot(g), m, th, tw); z = q ? q[2] : null; }
@@ -234,34 +237,37 @@ index 5e39db41..88f06b97 100644
      } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
  
      /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */
-@@ -189,17 +207,17 @@ export function filmLife(THREE, K) {
+@@ -189,17 +208,19 @@ export function filmLife(THREE, K) {
      if (X) Mr.makeRotationY(R.yaw).multiply(Mq.makeRotationX(R.pitch)).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z);
      else { Mr.makeRotationAxis(ax.set(Math.cos(y0), 0, -Math.sin(y0)), dp).premultiply(Mq.makeRotationY(dy)); Mq.copy(camera.matrixWorld).setPosition(0, 0, 0); Mr.multiply(Mq).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z); }
      if (fov !== camera.fov) { S.lens = camera.fov; PJ.copy(camera.projectionMatrix); PI.copy(camera.projectionMatrixInverse); camera.fov = fov; camera.updateProjectionMatrix(); }
 -    camera.matrixWorldAutoUpdate = false; camera.matrixWorld.copy(Mr); camera.matrixWorldInverse.copy(Mr).invert(); lightsStay(); S.laid = true; N.lays++; if (X && K.cue) K.cue(X.C.on, 'draw'); return true;
-+    camera.matrixWorldAutoUpdate = false; camera.matrixWorld.copy(Mr); camera.matrixWorldInverse.copy(Mr).invert(); lightsStay(); S.laid = true; N.lays++; if (X && K.cue) K.cue(whoOf(X.C), 'draw'); return true;
++    camera.matrixWorldAutoUpdate = false; camera.matrixWorld.copy(Mr); camera.matrixWorldInverse.copy(Mr).invert(); lightsStay(X && X.shot ? (X.C.torch != null ? X.C.torch : O.torch != null ? O.torch : 1) : 1); S.laid = true; N.lays++; if (X && K.cue) K.cue(whoOf(X.C), 'draw'); return true;
    }
    /* taken off: the lens to the last bit as the film had it */
 -  function off() { if (!S.laid) return; for (const [o, a] of lights) o.matrixWorldAutoUpdate = a; lights.length = 0; camera.matrixWorldAutoUpdate = true; camera.matrixWorld.copy(M0); camera.matrixWorldInverse.copy(I0); if (S.lens != null) { camera.fov = S.lens; camera.projectionMatrix.copy(PJ); camera.projectionMatrixInverse.copy(PI); S.lens = null; } S.laid = false; }
-+  function off() { undress(); if (!S.laid) return; for (const [o, a] of lights) o.matrixWorldAutoUpdate = a; lights.length = 0; camera.matrixWorldAutoUpdate = true; camera.matrixWorld.copy(M0); camera.matrixWorldInverse.copy(I0); if (S.lens != null) { camera.fov = S.lens; camera.projectionMatrix.copy(PJ); camera.projectionMatrixInverse.copy(PI); S.lens = null; } S.laid = false; }
++  function off() { undress(); if (!S.laid) return; for (let i = lights.length - 1; i >= 0; i--) { const [o, a, v] = lights[i]; o.matrixWorldAutoUpdate = a; if (v !== undefined) o.intensity = v; } lights.length = 0; camera.matrixWorldAutoUpdate = true; camera.matrixWorld.copy(M0); camera.matrixWorldInverse.copy(I0); if (S.lens != null) { camera.fov = S.lens; camera.projectionMatrix.copy(PJ); camera.projectionMatrixInverse.copy(PI); S.lens = null; } S.laid = false; }
    /* a film's look, the same object each time it is asked for (the engine reads a new one as a new look) */
    const looks = new Map();
    function lookOf(L, name, t = 0) { const D = declOf(L, name); if (!D) return null; let O = D; for (const [a, o] of Array.isArray(D.at) ? D.at : []) if (t >= a && IS(o)) O = Object.assign({}, D, o); if (!(O.look || O.focus)) return null; const src = O.look || 'plain', key = typeof src === 'string' ? src : JSON.stringify(src); let o = looks.get(key); if (o === undefined) { o = lookFrom(src); looks.set(key, o); } return o; }
    const asksLook = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.look || D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && (a[1].look || a[1].focus)))); }), asksFocus = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && !!(D.focus || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1].focus))); });
++  /* a film's shots as this screen has them, for whoever photographs or steps them */
++  const listed = (D) => (D && D.shots ? windowsOf(D.shots, camera.aspect < 1, Infinity).map(([a, b, C], i) => ({ i, t0: a, t1: b, kind: kindOf(C), who: whoOf(C) || null, why: C.why || null })) : null);
    /* (under the curtain) does any film ask whom it looks at: then everybody is read there */
 -  const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
-+  const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut', 'shots'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
-   return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
+-  return { begin, lay, off, declOf, lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
 -    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: S.shot.C.on || null, sd: +S.shot.sd.toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
-+    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), notes: SH.notes.slice(), shots: S.D && S.D.shots ? { all: windowsOf(S.D.shots, camera.aspect < 1, Infinity).map(([a, b, C], i) => ({ i, t0: a, t1: b, kind: kindOf(C), who: whoOf(C) || null, why: C.why || null })), now: S.shot && S.shot.shot ? { t0: S.shot.t0, how: S.shot.how, d: S.shot.d, x: S.shot.x, y: S.shot.y, z: S.shot.z, now: S.shot.now } : null } : null, out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: whoOf(S.shot.C) || null, sd: +(S.shot.sd || 0).toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
++  const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut', 'shots'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
++  return { begin, lay, off, declOf, list: (L, name) => listed(declOf(L, name)), lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
++    report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), notes: SH.notes.slice(), shots: S.D && S.D.shots ? { all: listed(S.D), now: S.shot && S.shot.shot ? { t0: S.shot.t0, how: S.shot.how, d: S.shot.d, x: S.shot.x, y: S.shot.y, z: S.shot.z, now: S.shot.now } : null } : null, out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: whoOf(S.shot.C) || null, sd: +(S.shot.sd || 0).toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
  }
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..ad5ff80a
+index 00000000..91f348b7
 --- /dev/null
 +++ b/src/films/shots.mjs
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,202 @@
 +/* shots.mjs · AN OLDER FILM SHOT AGAIN AS A FILM (Chad's R291, 28 Dec 2026: "Just slightly adding camera wobble or tweaking some angles is not good enough. I asked for a total upgrade that follows the until dawn style that was done in ep 5 chp 5, the cinematic framing, cinematography, finding angles, zoomed out, zoomed in,
 +   over the shoulder, etc, all kinds of movie like angles and framing"; R295: "The shots must all make cinematic and storytelling sense ... Think of yourself as an auteur"). An older film is one long look out of his own eyes. Here a film says what it is SHOT as, a cut list. The film itself runs on underneath, its clock, words,
 +   sounds, people and state untouched (over.mjs lays these pictures on the lens while they are drawn, and takes them off again).
@@ -279,7 +285,7 @@ index 00000000..ad5ff80a
 +   HOW, for any of them
 +     push 1.2: so much nearer by its end (0.85 draws back) · slide, rise: metres · arc: degrees round · pan: a name or a place it has turned to by its end · starts, ends: the seconds into the shot between which the move goes, slowly begun and slowly ended (neither: evenly, all through, under way at the cut: the finale's creeps)
 +     x, y: where the eyes (or the thing) stand in the picture, -1 to 1 · eye: [x, y, z]: the lens stands there · fov · roll: degrees · focus: a name, a place, null (nothing said: whom it looks at) · rack: [[seconds into the shot, name], ...] · blur · soft: how strong, 0 to 1 · hand: a share of the film's hand
-+     out: ['desmond']: not drawn in this picture · stand: { lily: [dx, dz, turn] }: moved for this picture alone · only: 'phone' | 'desktop': on the other kind of screen the shot before it runs on · as: 'said': the rules are off, it is drawn as it is written · why: the director's reason (the storyboard prints it)
++     torch: 0: what light he carries is out for this picture (a share of it; the film's own `torch` for all of them) · out: ['desmond']: not drawn in this picture · stand: { lily: [dx, dz, turn] }: moved for this picture alone · only: 'phone' | 'desktop': on the other kind of screen the shot before it runs on · as: 'said': the rules are off, it is drawn as it is written · why: the director's reason (the storyboard prints it)
 +   WHAT IT KNOWS WHERE NOTHING IS WRITTEN (the finale's own rules: docs/V33.0-E5C5-SHOTS.md, docs/research/V34.0-LENS.md, c_yfilm.js frameFace, TIGHT): nobody and nothing solid between the lens and whom it looks at; nobody within half a metre of it who is not meant to be; nobody else cut by an edge, no head growing out of a
 +   head, no headless shoulders behind; both eyes of a face; the eyes a third of the way down, room before them; the line between two who talk is not crossed. It takes the least wrong and tells what is wrong (`notes`). Only where something solid stands right before the lens do his own eyes stay on the screen instead */
 +import { c01, smo, lp, turnTo, onBend, PLACE } from './hand.mjs';
@@ -304,7 +310,9 @@ index 00000000..ad5ff80a
 +  const under = (o, top) => { for (let q = o; q; q = q.parent) if (q === top) return true; return false; };
 +  const headOf = (name) => { if (typeof name !== 'string') return null; const g = K.group(name); return g && g.isObject3D ? K.heads().find(h => HD.seen(h) && under(h.bone, g)) || null : null; };
 +  const eyesOf = (H) => HD.eyes(H, H._e || (H._e = {}));
-+  const read = () => { folk = []; for (const h of K.heads()) if (HD.seen(h)) { const e = eyesOf(h); folk.push({ h, p: e.p.clone(), f: e.f.clone(), tall: h.tall }); } };
++  const read = () => { folk = []; for (const h of K.heads()) if (HD.seen(h)) { const e = eyesOf(h); folk.push({ h, p: e.p.clone(), c: midOf(e, h.tall), f: e.f.clone(), tall: h.tall }); } };
++  /* (the middle of a head, and of the body under it, stands behind its eyes: seen from the side it reaches a hand's length back from them and hardly at all before them) */
++  const midOf = (e, tall) => { const l = Math.hypot(e.f.x, e.f.z) || 1; return new THREE.Vector3(e.p.x - e.f.x / l * 0.085 * tall, e.p.y, e.p.z - e.f.z / l * 0.085 * tall); };
 +  /* where a name or a place is now: somebody's eyes, a thing's middle, the place itself */
 +  function spotOf(w, out) { if (Array.isArray(w)) return out.set(w[0], w[1], w[2]); const H = headOf(w); if (H) return out.copy(eyesOf(H).p); const g = w != null && K.group(w); if (!g) return null; if (Array.isArray(g)) return out.set(g[0], g[1], g[2]); if (!g.isObject3D) return null; g.updateWorldMatrix(true, false); return out.setFromMatrixPosition(g.matrixWorld); }
 +
@@ -323,8 +331,8 @@ index 00000000..ad5ff80a
 +
 +  /* HOW WRONG A PICTURE IS, for whoever is not meant to be in it: cut by a side edge, a head half behind another, the top of a head over a bar, shoulders with no head on them (0: nobody). `mine`: those it is of */
 +  function wrong(Q, mine, most = 9) {
-+    let bad = 0; const asp = camera.aspect, F = folk.filter(q => mine.includes(q.h)).map(q => [see(Q, q.p.x, q.p.y + 0.03, q.p.z), q.tall]).filter(q => q[0]);
-+    for (const { h, p: o, tall } of folk) { if (mine.includes(h)) continue; let m = 0;
++    let bad = 0; const asp = camera.aspect, F = folk.filter(q => mine.includes(q.h)).map(q => [see(Q, q.c.x, q.c.y + 0.03, q.c.z), q.tall]).filter(q => q[0]);
++    for (const { h, c: o, tall } of folk) { if (mine.includes(h)) continue; let m = 0;
 +      for (const [d, r] of BODY) { const s = see(Q, o.x, o.y + d * tall, o.z); if (!s || s[2] < 0.3 || s[2] > most) continue; const q = r * tall / (s[2] * Q.w); if (Math.abs(s[1]) > BARS + 0.1 * tall / (s[2] * Q.h)) continue; const lo = s[0] - q, hi = s[0] + q; if (lo < -1 && hi > -1) m = Math.max(m, Math.min(hi, 1) + 1); if (hi > 1 && lo < 1) m = Math.max(m, 1 - Math.max(lo, -1)); }
 +      const T = see(Q, o.x, o.y + 0.03, o.z); if (T && T[2] > 0.3 && T[2] < most) { const u = tall / (T[2] * Q.h), top = T[1] + 0.17 * u;
 +        if (Math.abs(T[0]) < 1 && Math.abs(T[1]) < BARS && top > BARS) m = Math.max(m, 0.6 * (top - BARS) / (0.3 * u)); else if (T[1] >= BARS && Math.abs(T[0]) < 1 + 0.12 * u / asp && T[1] - 0.42 * u < BARS) m = Math.max(m, 0.5);
@@ -360,35 +368,38 @@ index 00000000..ad5ff80a
 +  /* ---------------------------------------------------------------- OVER A SHOULDER. Nothing written: the near one's head and shoulder at one edge, a fifth of the width (a phone's: a quarter); the other's face clear of them on the other side, at its size */
 +  function overShot(C, m, t) {
 +    const N = headOf(C.over), H = headOf(C.on); if (!H) return say(C, t, C.on + ' is not there'), null; if (!N) { say(C, t, C.over + ' is not there: ' + C.on + ' alone'); return faceShot(Object.assign({}, C, { near: null, side: null, far: null, size: C.size || SIZES.over }), C.on, m, t); }
-+    const A = eyesOf(N).p.clone(), E = eyesOf(H).p.clone(), D = Math.hypot(E.x - A.x, E.z - A.z), size = pick(C.size, SIZES.over); if (D < 0.4) return say(C, t, C.over + ' and ' + C.on + ' stand in one place'), null;
++    const eN = eyesOf(N), A = eN.p.clone(), Ac = midOf(eN, N.tall), fN = eN.f.clone(), E = eyesOf(H).p.clone(), D = Math.hypot(E.x - A.x, E.z - A.z), size = pick(C.size, SIZES.over); if (D < 0.4) return say(C, t, C.over + ' and ' + C.on + ' stand in one place'), null;
 +    const dx = (E.x - A.x) / D, dz = (E.z - A.z) / D, keep = lineFor(C.over, C.on, t), nr = nar(), want = nr ? 0.27 : 0.2, X0 = pick(C.x), as = pick(C.aside), mine = [H, N, ...(Array.isArray(C.with) ? C.with : []).map(headOf).filter(Boolean)], S = as != null ? [Math.sign(as) || 1] : C.side != null ? [Math.sign(pick(C.side)) || 1] : X0 ? [Math.sign(X0)] : [1, -1];
-+    let best = null; const own = place(C.eye); for (const s of S) for (const up of own || C.up != null ? [pick(C.up) || 0] : [0.03, 0.1, -0.04]) for (const b of own ? [0] : C.far != null ? [pick(C.far)] : [0.62, 0.78, 0.95, 1.15, 1.4]) for (const c of own ? [0] : as != null ? [Math.abs(as)] : [0.2, 0.26, 0.32, 0.38, 0.45, 0.53, 0.62]) {
++    let best = null; const own = place(C.eye); for (const s of S) for (const up of own || C.up != null ? [pick(C.up) || 0] : [0.03, 0.12, 0.21, 0.3, -0.05]) for (const b of own ? [0] : C.far != null ? [pick(C.far)] : [0.62, 0.78, 0.95, 1.15, 1.4]) for (const c of own ? [0] : as != null ? [Math.abs(as)] : [0.2, 0.26, 0.32, 0.38, 0.45, 0.53, 0.62]) {
 +      const x = own ? own[0] : A.x - dx * b - dz * c * s, z = own ? own[2] : A.z - dz * b + dx * c * s, y = own ? own[1] : A.y + up, xF = X0 != null ? X0 : (nr ? 0.3 : 0.25) * s, d = Math.hypot(x - E.x, y - E.y, z - E.z), fov = C.fov != null ? pick(C.fov) : fovFor(size, d, H.tall), h = Math.tan(fov * RAD / 2), w = h * camera.aspect, [a, p] = aimed(x, y, z, E), Q = camOf(x, y, z, a + Math.atan(xF * w), p, fov);
-+      const n = see(Q, A.x, A.y + 0.02, A.z), f = see(Q, E.x, E.y, E.z); if (!f) continue; const r = n ? 0.125 * N.tall / (n[2] * w) : 0, inner = n ? n[0] + r * s : -9 * s, share = (1 + inner * s) / 2, gap = (f[0] - inner) * s - 0.085 * H.tall / (f[2] * w), stop = between(E, x, y, z, mine), side = sideOf(A, E, x, z), cross = keep && side && side !== keep, bad = wrong(Q, mine);
-+      const score = stop * 4 + Math.abs(share - want) * 2.2 + bad * 1.5 + (cross ? 0.7 : 0) + Math.abs(b - 0.78) * 0.12 + Math.max(0, 0.12 - gap) * 1.5 + (gap < 0.02 ? 1.2 : 0) + (share < 0.04 || (n && n[2] < ROOM) ? 1.2 : 0); if (!best || score < best.score) best = { score, stop, bad, cross, share, gap, x, y, z, d, s, xF, b, c }; }
-+    if (!kept(C, t, best, C.on)) return null; tell(C, t, best, [C.on, C.over]); if (best.gap < 0.02) say(C, t, C.over + ' covers part of ' + C.on + '\'s face'); if (best.share < 0.04) say(C, t, C.over + ' is not in the picture');
++      const n = see(Q, Ac.x, Ac.y + 0.02, Ac.z), f = see(Q, E.x, E.y, E.z); if (!f) continue; const r = n ? 0.115 * N.tall / (n[2] * w) : 0, inner = n ? n[0] + r * s : -9 * s, share = (1 + inner * s) / 2, gap = (f[0] - inner) * s - 0.085 * H.tall / (f[2] * w), stop = between(E, x, y, z, mine), side = sideOf(A, E, x, z), cross = keep && side && side !== keep, bad = wrong(Q, mine);
++      /* (the near one is seen from behind: whoever of them looks elsewhere is taken from the side that sees the back of the head; and no head is cut through the eyes by the upper bar) */
++      const la = Math.hypot(x - Ac.x, z - Ac.z) || 1, front = (fN.x * (x - Ac.x) + fN.z * (z - Ac.z)) / (la * (Math.hypot(fN.x, fN.z) || 1)), crown = n ? n[1] + 0.15 * N.tall / (n[2] * h) : 0, whole = n ? c01((BARS - crown + 0.27 * N.tall / (n[2] * h)) / (0.27 * N.tall / (n[2] * h))) : 1;
++      const score = stop * 4 + Math.abs(share - want) * 2.2 + bad * 1.5 + (cross ? 0.7 : 0) + Math.abs(b - 0.78) * 0.12 + Math.max(0, 0.12 - gap) * 1.5 + (gap < 0.02 ? 1.2 : 0) + (share < 0.04 || (n && n[2] < ROOM) ? 1.2 : 0) + 0.9 * Math.max(0, front + 0.25) + 0.7 * Math.max(0, 0.86 - whole) + Math.abs(up - 0.05) * 0.4; if (!best || score < best.score) best = { score, stop, bad, cross, share, gap, front, whole, x, y, z, d, s, xF, b, c, up }; }
++    if (!kept(C, t, best, C.on)) return null; tell(C, t, best, [C.on, C.over]); if (best.gap < 0.02) say(C, t, C.over + ' covers part of ' + C.on + '\'s face'); if (best.share < 0.04) say(C, t, C.over + ' is not in the picture'); if (best.front > 0.1) { const c = (fN.x * dx + fN.z * dz) / (Math.hypot(fN.x, fN.z) || 1); say(C, t, C.over + ' is not looking at ' + C.on + ' (' + Math.round(Math.acos(Math.max(-1, c)) / RAD) + ' degrees off): the lens sees his or her face, not the back of a head (stand: turns them)'); } if (best.whole < 0.6) say(C, t, 'the head of ' + C.over + ' is cut through by the upper bar');
 +    lineSet(C.over, C.on, A, E, best.x, best.z, t); last = { who: C.on, with: C.over, t };
-+    return { kind: 'over', C, H, N, E, name: C.on, size, d: best.d, x: best.x, y: best.y, z: best.z, sd: best.xF, how: ['over', 'far', +best.b.toFixed(2), 'aside', +(best.c * best.s).toFixed(2), 'near one', Math.round(best.share * 100) + ' % of the width', 'wrong', +best.bad.toFixed(2)] };
++    return { kind: 'over', C, H, N, E, name: C.on, size, d: best.d, x: best.x, y: best.y, z: best.z, sd: best.xF, how: ['over', 'far', +best.b.toFixed(2), 'aside', +(best.c * best.s).toFixed(2), 'up', best.up, 'near one', Math.round(best.share * 100) + ' % of the width', 'wrong', +best.bad.toFixed(2)] };
 +  }
 +
 +  /* ---------------------------------------------------------------- TWO OR MORE. Every head and every body down to the cut inside the picture. Nothing written: the bearing from which their faces are the largest, seen, and clear of one another; on a phone that is a bearing along them, one nearer than the other, never side by side in small */
-+  function boxOf(Q, P, cut) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const [H, e, floor] of P) for (const [dy, r] of [[0.16, 0.06], [0.03, 0.12], [-0.28, 0.24], [-Math.min(cut, 0.6), 0.27], [-cut, cut > 1.4 ? 0.18 : 0.25]]) { const s = see(Q, e.x, cut > 1.6 && dy < -1.4 ? floor : e.y + dy * H.tall, e.z); if (!s || s[2] < 0.35) return null; const q = r * H.tall / (s[2] * Q.w); x0 = Math.min(x0, s[0] - q); x1 = Math.max(x1, s[0] + q); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); } return [x0, x1, y0, y1]; }
++  function boxOf(Q, P, cut) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const [H, , floor, e] of P) for (const [dy, r] of [[0.16, 0.06], [0.03, 0.12], [-0.28, 0.24], [-Math.min(cut, 0.6), 0.27], [-cut, cut > 1.4 ? 0.18 : 0.25]]) { const s = see(Q, e.x, cut > 1.6 && dy < -1.4 ? floor : e.y + dy * H.tall, e.z); if (!s || s[2] < 0.35) return null; const q = r * H.tall / (s[2] * Q.w); x0 = Math.min(x0, s[0] - q); x1 = Math.max(x1, s[0] + q); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); } return [x0, x1, y0, y1]; }
 +  function groupShot(C, m, t) {
-+    const names = C.two.filter(n => headOf(n) || (say(C, t, n + ' is not there'), false)), P = names.map(n => { const H = headOf(n), e = eyesOf(H).p.clone(), g = K.group(n); return [H, e, g && g.isObject3D ? (g.updateWorldMatrix(true, false), g.matrixWorld.elements[13]) : e.y - 1.6 * H.tall]; }); if (!P.length) return null; if (P.length === 1) return faceShot(Object.assign({}, C, { size: C.size || [0.13, 0.16] }), names[0], m, t);
++    const names = C.two.filter(n => headOf(n) || (say(C, t, n + ' is not there'), false)), P = names.map(n => { const H = headOf(n), e = eyesOf(H).p.clone(), g = K.group(n), mid = midOf(eyesOf(H), H.tall); return [H, e, g && g.isObject3D ? (g.updateWorldMatrix(true, false), g.matrixWorld.elements[13]) : e.y - 1.6 * H.tall, mid]; }); if (!P.length) return null; if (P.length === 1) return faceShot(Object.assign({}, C, { size: C.size || [0.13, 0.16] }), names[0], m, t);
 +    const cn = pick(C.cut || (typeof C.from === 'string' ? C.from : null), 'waist'), cut = CUTS[cn] || CUTS.waist, G = new THREE.Vector3(); for (const [, e] of P) G.add(e); G.divideScalar(P.length); const mine = P.map(p => p[0]), up = pick(C.up, UPS[cn]);
 +    /* (the way they face on the whole; two who face each other, or stand every way: across the line between the two furthest apart) */
 +    let fx = 0, fz = 0; for (const [H] of P) { const y = HD.heading(H); fx += Math.sin(y); fz += Math.cos(y); } let A = P[0][1], B = P[1][1], far = 0; for (const [, p] of P) for (const [, q] of P) { const d = Math.hypot(p.x - q.x, p.z - q.z); if (d > far) { far = d; A = p; B = q; } }
 +    const across = Math.hypot(fx, fz) < 0.75 * P.length, ax = Math.atan2(B.z - A.z, -(B.x - A.x)), face = across ? (Math.cos(turnTo(ax, Math.atan2(m[12] - G.x, m[14] - G.z))) >= 0 ? ax : ax + Math.PI) : Math.atan2(fx, fz), keep = P.length === 2 ? lineFor(names[0], names[1], t) : 0, sd = pick(C.side), own = place(C.eye), D0 = pick(C.far), fovs = C.fov != null ? [pick(C.fov)] : D0 != null || own ? [null] : FOVS.two[nar() ? 0 : 1];
-+    const T = own ? [null] : sd != null ? [sd] : Array.from({ length: across ? 24 : 13 }, (_, i) => (across ? i * 15 - 180 : i * 15 - 90)); let best = null;
++    const ROUND = Array.from({ length: across ? 24 : 13 }, (_, i) => (across ? i * 15 - 180 : i * 15 - 90)); let best = null;
 +    /* the picture from a bearing, so far off, through such a lens: turned until they stand in its middle, their crowns under the upper bar, the cut at the lower */
-+    const from = (a, d, fov) => { const b = face + (a || 0) * RAD, x = own ? own[0] : G.x + Math.sin(b) * d, y = own ? own[1] : G.y + up, z = own ? own[2] : G.z + Math.cos(b) * d; let [yaw, pitch] = aimed(x, y, z, G), Q = camOf(x, y, z, yaw, pitch, fov), g; const hi = 0.955 * BARS, lo = -0.985 * BARS; for (let i = 0; i < 3; i++) { g = boxOf(Q, P, cut); if (!g) return null; if (i === 2) break; yaw -= Math.atan(((g[0] + g[1]) / 2 - (pick(C.x) || 0)) * Q.w); pitch += Math.atan((cut > 1.6 ? (g[2] + g[3]) / 2 - (hi + lo) / 2 : g[3] - hi - (pick(C.y) || 0)) * Q.h); Q = camOf(x, y, z, yaw, pitch, fov); }
++    const from = (a, d, fov) => { const b = face + (a || 0) * RAD, x = own ? own[0] : G.x + Math.sin(b) * d, y = own ? own[1] : G.y + up, z = own ? own[2] : G.z + Math.cos(b) * d; let [yaw, pitch] = aimed(x, y, z, G), Q = camOf(x, y, z, yaw, pitch, fov), g; const hi = 0.955 * BARS, lo = -0.985 * BARS; for (let i = 0; i < 3; i++) { g = boxOf(Q, P, cut); if (!g) return null; if (i === 2) break; yaw -= Math.atan(((g[0] + g[1]) / 2 - (pick(C.x) || 0)) * Q.w); /* (their eyes at the height the finale gives faces of that size, or where it is written; never a crown under the upper bar; from the feet up: in the middle) */ let ey = 0, sz = 0; for (const [H, e] of P) { const s = see(Q, e.x, e.y, e.z); if (!s) return null; ey += s[1] / P.length; sz += PLACE.FACE * H.tall / (2 * s[2] * Q.h * BARS) / P.length; } pitch += Math.atan((cut > 1.6 ? (g[2] + g[3]) / 2 - (hi + lo) / 2 : Math.max(g[3] - hi, ey - (C.y != null ? pick(C.y) * BARS : BARS * (1 - 2 * onBend(PLACE.EYEAT, sz))))) * Q.h); Q = camOf(x, y, z, yaw, pitch, fov); }
 +      return { Q, d, fits: g[0] > -0.95 && g[1] < 0.95 && g[3] < 0.97 * BARS && g[2] > -BARS - 0.02 }; };
-+    for (const a of T) for (let fi = 0; fi < fovs.length; fi++) { let got = null; const fv = fovs[fi], d0 = own ? 1 : D0;
++    const find = (T) => { let best = null; for (const a of T) for (let fi = 0; fi < fovs.length; fi++) { let got = null; const fv = fovs[fi], d0 = own ? 1 : D0;
 +      if (d0 != null && fv != null) got = from(a, d0, fv); else if (d0 != null) { for (let f = 12; f < 84; f *= 1.06) { got = from(a, d0, f) || got; if (got && got.fits) break; } } else for (let d = Math.max(0.8, far * 0.45 + 0.5); d < 12; d *= 1.07) { const q = from(a, d, fv); if (q) got = q; if (q && q.fits) break; } if (!got) continue; const Q = got.Q, stop = Math.max(...P.map(([, e]) => between(e, Q.x, Q.y, Q.z, mine)));
 +      /* how well each face is seen: turned to the lens (three quarters is best, a profile half, the back of a head nothing), how large, and not behind another's */
 +      let seen = 0, least = 9, sum = 0, hid = 0; const F = P.map(([H, e]) => { const o = eyesOf(H), s = see(Q, e.x, e.y, e.z), l = Math.hypot(Q.x - e.x, Q.z - e.z) || 1, c = (o.f.x * (Q.x - e.x) + o.f.z * (Q.z - e.z)) / l, z = PLACE.FACE * H.tall / (2 * s[2] * Q.h * BARS); seen += smo(c01((c + 0.25) / 0.85)); least = Math.min(least, z); sum += z; return [s, 0.11 * H.tall / (s[2] * Q.h)]; });
 +      for (let i = 0; i < F.length; i++) for (let j = 0; j < F.length; j++) if (i !== j && F[i][0][2] < F[j][0][2]) { const d = Math.hypot((F[i][0][0] - F[j][0][0]) * camera.aspect, F[i][0][1] - F[j][0][1]); hid += c01((F[i][1] * 1.25 + F[j][1] - d) / (2 * F[j][1])); }
-+      const side = P.length === 2 ? sideOf(P[0][1], P[1][1], Q.x, Q.z) : 0, cross = keep && side && side !== keep, bad = wrong(Q, mine), score = stop * 4 - 1.1 * seen / P.length - 5 * Math.min(0.24, sum / F.length) - 3 * Math.min(0.2, least) + 1.6 * hid + bad * 1.4 + (cross ? 0.7 : 0) + fi * 0.06 + (got.fits ? 0 : 0.8); if (!best || score < best.score) best = { score, stop, bad, cross, hid, fits: got.fits, seen: seen / P.length, Q, a, d: got.d, least }; }
++      const side = P.length === 2 ? sideOf(P[0][1], P[1][1], Q.x, Q.z) : 0, cross = keep && side && side !== keep, bad = wrong(Q, mine), score = stop * 4 - 1.1 * seen / P.length - 5 * Math.min(0.24, sum / F.length) - 3 * Math.min(0.2, least) + 1.6 * hid + bad * 1.4 + (cross ? 0.7 : 0) + fi * 0.06 + (got.fits ? 0 : 0.8); if (!best || score < best.score) best = { score, stop, bad, cross, hid, fits: got.fits, seen: seen / P.length, Q, a, d: got.d, least, mean: sum / F.length }; } return best; };
++    best = find(own ? [null] : sd != null ? [sd] : ROUND); if (!own && sd != null && D0 == null && best && best.mean < 0.13 && cut < 1) { const b = find(ROUND); if (b && !b.stop && b.mean > 1.3 * best.mean) say(C, t, 'small on this page (their faces ' + best.mean.toFixed(2) + '): from side ' + b.a + ', one behind the other, ' + b.mean.toFixed(2)); }
 +    if (!kept(C, t, best, names.join(' and '))) return null; tell(C, t, best, names); if (best.hid > 0.15) say(C, t, 'one face stands over another (' + best.hid.toFixed(2) + ')'); if (!best.fits) say(C, t, 'they are not all in it down to the ' + cn); if (best.seen < 0.35) say(C, t, 'they are seen from behind');
 +    const Q = best.Q; if (P.length === 2) lineSet(names[0], names[1], P[0][1], P[1][1], Q.x, Q.z, t); last = { who: names[0], with: names[1], t };
 +    return { kind: 'two', C, P, E: G, name: names[0], cut: cn, x: Q.x, y: Q.y, z: Q.z, yaw: Q.yaw, pitch: Q.pitch, fov: Q.fov, size: best.least, how: ['two', 'side', best.a, 'far', +Math.hypot(Q.x - G.x, Q.z - G.z).toFixed(2), 'fov', Math.round(Q.fov), 'smallest face', +best.least.toFixed(3), 'wrong', +best.bad.toFixed(2)] };
@@ -434,7 +445,9 @@ index 00000000..ad5ff80a
 +    const size = PLACE.FACE * H.tall / (2 * s[2] * h * BARS), ga = Math.min(1, Math.abs(F.g)), q = H.tall / (s[2] * w); if (X.sd == null) X.sd = -Math.sign(F.g) * Math.min(ga * (nr ? 0.42 : 0.3), nr ? 0.28 : 0.24);
 +    /* (their side of the picture is theirs for the whole shot, as far over as leaves the head whole however they turn; a face that fills the picture is cut boldly, both eyes well in; written: exactly there) */
 +    const back = (F.g * X.sd < 0 ? 0.085 * ga + Math.hypot(0.115 * ga, 0.09 * Math.sqrt(1 - ga * ga)) : 0.1) * q, room = lp(0.9 - back, Math.max(0, 0.78 - 0.032 * q), smo(c01((size - 0.36) / 0.08))), want = C.x != null ? pick(C.x) : Math.sign(X.sd) * Math.min(Math.abs(X.sd), Math.max(-0.2, room)); F.at = F.at === null || whole ? want : F.at + (want - F.at) * k(0.4);
-+    const yw = C.y != null ? pick(C.y) * BARS : BARS * (1 - 2 * onBend(PLACE.EYEAT, size)), f = onBend(PLACE.FOLLOW, size); X.yaw = y0 - (Math.atan(F.m[0]) - Math.atan(F.at * w) + f * F.d[0]); X.pitch = p0 + Math.atan(F.m[1]) - Math.atan(yw * h) + f * 0.8 * F.d[1]; X.d = s[2]; X.now = size; return fov;
++    /* (and nobody is let further from their place than a hand's breadth of the picture, a phone's narrow one above all: past that the lens goes with them) */
++    const yw = C.y != null ? pick(C.y) * BARS : BARS * (1 - 2 * onBend(PLACE.EYEAT, size)), f = onBend(PLACE.FOLLOW, size), least = (v, l) => l * Math.tanh(v / l), ax = Math.atan(F.m[0]) + f * F.d[0], ay = Math.atan(F.m[1]) + f * 0.8 * F.d[1], ex = Math.atan(l[0]) - ax, ey = Math.atan(l[1]) - ay;
++    X.yaw = y0 - (ax + ex - least(ex, (nr ? 0.13 : 0.09) * w) - Math.atan(F.at * w)); X.pitch = p0 + ay + ey - least(ey, 0.09 * h) - Math.atan(yw * h); X.d = s[2]; X.now = size; return fov;
 +  }
 +  /* the picture at t: the lens's place, its look (X.x, X.y, X.z, X.yaw, X.pitch), how far off what it looks at is (X.d); back: how wide it is */
 +  function frame(X, t, dt, whole) {
@@ -453,12 +466,12 @@ index 00000000..ad5ff80a
 +  /* what the focus is on at t: { z: metres before the lens, id, k: how strong, blur }, or null: sharp throughout. Whom it looks at; or by name; or gone to another at a moment of the shot */
 +  function focus(X, t, fov) {
 +    const C = X.C; let w = C.focus; for (const [a, n] of C.rack || []) if (t - X.t0 >= a) w = n; if (w === null || w === false) return null; if (w === undefined && C.soft == null && (X.kind === 'wide' || (X.kind === 'two' && (X.cut === 'full' || X.cut === 'knees')))) return null;
-+    let z = X.d, id = 'shot' + X.t0; if (w !== undefined) { const p = spotOf(w, W), s = p && see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), p.x, p.y, p.z); if (s) { z = s[2]; id = typeof w === 'string' ? w : JSON.stringify(w); } } const k = X.kind === 'face' || X.kind === 'over' ? 0.45 + 0.55 * c01((X.size - 0.1) / 0.16) : X.kind === 'two' ? 0.4 : X.kind === 'thing' ? 1 : X.kind === 'with' ? 0.35 : 0.6; return { z, id, k: C.soft != null ? C.soft : k, blur: C.blur };
++    let z = X.d, id = 'shot' + X.t0; if (w !== undefined) { const p = spotOf(w, W), s = p && see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), p.x, p.y, p.z); if (s) { z = s[2]; id = typeof w === 'string' ? w : JSON.stringify(w); } } const k = X.kind === 'face' || X.kind === 'over' ? 0.45 + 0.55 * c01((X.size - 0.1) / 0.16) : X.kind === 'two' ? 0.4 : X.kind === 'thing' ? 1 : X.kind === 'with' ? 0.35 : 0.6; return { z, id, k: C.soft != null ? C.soft : k, blur: C.blur != null ? C.blur : X.kind === 'over' ? 2.5 : null };      // (a shoulder before the lens is softer than a room behind a face)
 +  }
 +  return { open, frame, focus, along, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
 +}
 diff --git a/src/main.js b/src/main.js
-index 61b87c1c..5cdf5c3c 100644
+index 61b87c1c..cb74f368 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -3349,7 +3349,8 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
@@ -471,9 +484,19 @@ index 61b87c1c..5cdf5c3c 100644
  let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
  function lifeLay() {
    const now = performance.now() / 1000, L = CH.filmLife;
+@@ -26907,6 +26908,9 @@ async function skelLab(key, o = {}) {
+ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
++  /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
++  lifeShots: (name) => LIFE.list(CH.filmLife, name),
++  lifeAt: (name, t, dur, off) => { if (off || !CH.filmLife) { LIFE.off(); return null; } const D = LIFE.declOf(CH.filmLife, name); if (LIFE.name !== name || LIFE.of !== CH.filmLife) { LIFE.begin(name, D); LIFE.of = CH.filmLife; } if (!D) return null; LIFE.lay({ t, dur, event: false, now: t, black: false }); const e = camera.matrixWorld.elements; return { at: [e[12], e[13], e[14]], back: [e[8], e[9], e[10]], m: Array.from(e), fov: camera.fov, aspect: camera.aspect, laid: LIFE.laid, other: LIFE.other }; },
+                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
+                     proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
+                  chapterCard: (then, afterFilm, over) => playChapterCard(then || (() => {}), !!afterFilm, !!over),
 diff --git a/tools/films/board.mjs b/tools/films/board.mjs
 new file mode 100644
-index 00000000..3ccad7ec
+index 00000000..1a5f58c4
 --- /dev/null
 +++ b/tools/films/board.mjs
 @@ -0,0 +1,30 @@
@@ -497,7 +520,7 @@ index 00000000..3ccad7ec
 +  for (const film of FILMS.split(',').sort((a, b) => (b === 'opening') - (a === 'opening'))) { const D = path.join(OUT, film, kind); fs.mkdirSync(D, { recursive: true });
 +    if (film === 'opening') { if (first !== 'cine') { log(kind, CH, 'has no opening'); continue; } } else { await fresh(); if (names.includes(film)) { await phase((WAY[CH] || {})[film]); let ok = await p.evaluate(k => window.__enc.kit.film(k), film); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), film); } }
 +      else { const i = 'ABCDEF'.indexOf(film); if (i < 0) { log(kind, film + ': no such film of', CH, '(' + names.join(', ') + ', A to D)'); continue; } await phase(END[CH]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), i); } if (!(await until('E.cine.active()', 8))) { log(kind, film, 'did not begin'); continue; } }
-+    await roll(2); const dur = await p.evaluate(() => window.__enc.cine.dur()), L = await p.evaluate(() => { const s = window.__enc.life().shots; return s ? s.all : null; }); if (!L) { log(kind, film, 'declares no shots'); continue; } const pics = []; let live = true;
++    await roll(2); const dur = await p.evaluate(() => window.__enc.cine.dur()), L = await p.evaluate(n => window.__enc.lifeShots(n), film === 'opening' ? 'intro' : /^[A-F]$/.test(film) ? 'end' + film : film); if (!L) { log(kind, film, 'declares no shots'); continue; } const pics = []; let live = true;
 +    for (const s of L) { if (only && !only.has(s.i + 1)) continue; const t1 = Math.min(s.t1 == null ? dur : s.t1, dur), len = t1 - s.t0, at = len < 0.7 ? [s.t0 + len / 2] : len < 1.3 ? [s.t0 + 0.08, t1 - 0.08] : [s.t0 + 0.08, s.t0 + len / 2, t1 - 0.08];
 +      for (let j = 0; j < at.length && live; j++) { live = await p.evaluate(t => window.__run(t), at[j]); if (!live) break; const q = await p.evaluate(() => { const s = window.__shot(), E = window.__enc, L = E.life(); return { pic: s.pic, bars: s.bars, black: s.black, broken: s.broken.slice(0, 4), t: E.cine.t(), now: L.shots && L.shots.now, fov: s.cam[16], tris: s.tris, calls: s.calls, said: window.__said.slice() }; });
 +        const f = String(s.i + 1).padStart(2, '0') + '-' + s.kind + '-' + (s.who || '') + '-' + (j + 1) + '.jpg', v = q.said.filter(r => TEXT.has(r[1])).filter(r => r[0] <= q.t + 0.05).pop(), l = v && TEXT.get(v[1]); fs.writeFileSync(path.join(D, f), Buffer.from(q.pic, 'base64')); if (q.broken.length) log(kind, f, 'DRAWN WITH A NUMBER THAT IS NONE:', q.broken.join(' | '));
@@ -517,6 +540,33 @@ index 00000000..7bc4bb54
 +# board.sh <chapter> <film>[,<film>] [shots=..] · on the rented card, asked by farm.py: the storyboard (board.mjs), its sheets (sheets.py), and all of it sent home; the last line is the link (curl -sSf -o b.tar <link>; tar xf b.tar)
 +O=${FARM_OUT:-/tmp}/board; mkdir -p $O; OUT=$O node tools/films/board.mjs "$@"; R=$?; PY=/root/mp/bin/python; [ -x $PY ] || PY=python3
 +for d in $O/*/; do [ -f ${d}board.json ] && $PY tools/films/sheets.py ${d%/}; done; [ -x /root/home.sh ] && (cd $O && /root/home.sh .); exit $R
+diff --git a/tools/films/plan.js b/tools/films/plan.js
+new file mode 100644
+index 00000000..ab5f110b
+--- /dev/null
++++ b/tools/films/plan.js
+@@ -0,0 +1,7 @@
++/* plan.js · asked by plan.mjs inside the chapter (tools/filmcheck/ask.mjs): each shot of a film's list, its lens and whom it has in it, by numbers, with nothing drawn */
++const E = window.__enc, o = __OPT, [film, T] = FILM(o.film), dur = o.dur || T.end || T.dur, out = { dur, shots: [], notes: [] }, name = o.name, who = {}; for (const n in cast) if (cast[n] && cast[n].head) who[cast[n].head.id] = n;
++const read = (t, first) => { film.frame(t); const L = E.lifeAt(name, t, dur), R = E.life(), a = L && L.m, h = L && Math.tan(L.fov * Math.PI / 360), w = h * (L ? L.aspect : 1), P = []; if (!L) return null; for (const f of R.faces) { const dx = f[1] - a[12], dy = f[2] - a[13], dz = f[3] - a[14], z = -(dx * a[8] + dy * a[9] + dz * a[10]); if (z < 0.1) continue; const x = (dx * a[0] + dy * a[1] + dz * a[2]) / (z * w), y = (dx * a[4] + dy * a[5] + dz * a[6]) / (z * h); if (Math.abs(x) > 1.35 || Math.abs(y) > 1.2) continue; const l = Math.hypot(dx, dz), turned = Math.round(Math.acos(Math.max(-1, Math.min(1, -(f[5] * dx + f[7] * dz) / (l * Math.hypot(f[5], f[7]))))) * 57.3); P.push([who[f[0]] || '#' + f[0], +x.toFixed(2), +(y / 0.78).toFixed(2), +(0.19 * f[4] / (2 * z * h * 0.78)).toFixed(3), +z.toFixed(2), turned]); }
++  P.sort((p, q) => p[4] - q[4]); const s = R.shots; E.lifeAt(name, t, dur, true); return { t: +t.toFixed(2), at: L.at.map(v => +v.toFixed(2)), look: [Math.round(Math.atan2(-a[8], -a[10]) * 57.3), Math.round(Math.asin(-a[9]) * 57.3)], fov: +L.fov.toFixed(1), other: L.other, how: s && s.now ? s.now.how.join(' ') : null, P, all: first && s ? s.all : null }; };
++let t = 0; const first = read(0, true), all = first && first.all; if (!all) return JSON.stringify({ none: true });
++for (const s of all) { const t1 = Math.min(s.t1 == null ? dur : s.t1, dur), len = t1 - s.t0, q = { i: s.i + 1, t0: s.t0, t1, kind: s.kind, who: s.who, why: s.why, at: [] }; for (const u of len < 1.3 ? [s.t0 + Math.min(0.08, len / 2)] : [s.t0 + 0.08, t1 - 0.08]) { for (; t < u - 0.034; t += 1 / 30) { film.frame(t); E.lifeAt(name, t, dur); E.lifeAt(name, t, dur, true); } t = u; q.at.push(read(u)); } out.shots.push(q); }
++out.notes = E.life().notes; return JSON.stringify(out);
+diff --git a/tools/films/plan.mjs b/tools/films/plan.mjs
+new file mode 100644
+index 00000000..45996986
+--- /dev/null
++++ b/tools/films/plan.mjs
+@@ -0,0 +1,8 @@
++/* plan.mjs · THE STORYBOARD BY NUMBERS, IN A QUARTER OF A MINUTE AND WITH NO CARD: each shot of a film's list on a phone's page and a desktop's: where its lens stands and looks, who is in the picture (where their eyes stand, how large the face is, how far off, how far turned from the lens: 0 full face, 90 a profile), and what the solver says is wrong. For writing a list; board.mjs is for judging it
++     CHFILE=src/chapters/e5/e5c4.js ENC_DIST=<a build that has this tree's engine> node tools/films/plan.mjs <chapter> <film's name in filmLife> [the table's name for it: open] */
++import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
++const ME = path.dirname(fileURLToPath(import.meta.url)), [, , CH, NAME = 'intro', AS = NAME === 'intro' ? 'open' : NAME] = process.argv, src = fs.readFileSync(path.join(ME, 'plan.js'), 'utf8').replace('__OPT', JSON.stringify({ film: AS, name: NAME })), f = path.join(fs.mkdtempSync('/tmp/plan-'), 'plan.js'); fs.writeFileSync(f, src);
++const one = (side) => new Promise(r => { let o = ''; const p = spawn('node', [path.join(ME, '../filmcheck/ask.mjs'), f], { env: { ...process.env, CH, FRAME: side } }); p.stdout.on('data', d => { o += d; }); p.stderr.on('data', d => { o += d; }); p.on('close', () => { const l = o.split('\n').find(l => l.startsWith('{')); if (!l) { console.log(side, o.slice(0, 1500)); r(null); } else r(JSON.parse(l)); }); });
++const [A, B] = await Promise.all([one('phone'), one('desk')]), say = (q) => q ? `lens ${q.at.join(' ')} looks ${q.look.join('/')} fov ${q.fov}${q.other ? '' : ' (HIS EYES)'} ${q.how || ''}\n            ${q.P.map(p => `${p[0]} ${p[3]} at ${p[1]},${p[2]} ${p[4]} m turned ${p[5]}`).join(' · ')}` : 'nothing';
++if (!A || !B || A.none) { console.log('no shots declared for', NAME); process.exit(1); }
++for (const s of A.shots) { const d = B.shots.find(q => q.t0 === s.t0); console.log(`\n${s.i}. ${s.t0.toFixed(2)} to ${s.t1.toFixed(2)} s · ${s.kind} ${s.who || ''}${s.why ? ' · ' + s.why : ''}`); for (const [n, q, R] of [['phone', s, A], ['desk', d, B]]) { if (!q) continue; q.at.forEach((a, i) => console.log(`  ${n.padEnd(5)} ${i ? 'end' : '   '} ${say(a)}`)); for (const m of R.notes.filter(m => Math.abs(m.t - q.t0) < 0.02)) console.log('        ! ' + m.why); } }
 diff --git a/tools/films/sheets.py b/tools/films/sheets.py
 new file mode 100644
 index 00000000..b64567dd
