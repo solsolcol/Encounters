@@ -112,6 +112,19 @@ index 0eb9fb18..a6268427 100644
      sayPrefix: 'v3'
      /* No `voiceLine`: the opening film gives him four lines, and a fifth the
         moment the black lifts would be crowding them — chapter 2's reasoning,
+diff --git a/masters/up/ch3/parts/play.js b/masters/up/ch3/parts/play.js
+index ea24ed84..07d0f16e 100644
+--- a/masters/up/ch3/parts/play.js
++++ b/masters/up/ch3/parts/play.js
+@@ -188,7 +188,7 @@
+         gift.tLine = now;
+         gift.to = Math.atan2(yaw.position.x - auntie.position.x, yaw.position.z - auntie.position.z);
+         auntSet(true);
+-        if (worldSfx) worldSfx('v3aunt6', 1.0);
++        if (worldSfx) worldSfx('v3aunt6', 1.0); if (kit && kit.said) kit.said('v3aunt6');
+       }
+       const u = (now - gift.tLine) / 1000;
+       if (u < GIFT_LINE) { auntie.rotation.y = turnTo(gift.from, gift.to, ease(Math.min(1, u / GIFT_TURN))); return; }
 diff --git a/masters/up/ch4/parts/head.js b/masters/up/ch4/parts/head.js
 index 3b028999..c569425e 100644
 --- a/masters/up/ch4/parts/head.js
@@ -696,7 +709,7 @@ index bcf6f629..7356cdfd 100644
    };
  
 diff --git a/src/chapters/ch3.js b/src/chapters/ch3.js
-index 48dabab2..2957186e 100644
+index 48dabab2..e7081f0d 100644
 --- a/src/chapters/ch3.js
 +++ b/src/chapters/ch3.js
 @@ -210,6 +210,7 @@
@@ -707,6 +720,15 @@ index 48dabab2..2957186e 100644
      sayPrefix: 'v3'
      /* No `voiceLine`: the opening film gives him four lines, and a fifth the
         moment the black lifts would be crowding them — chapter 2's reasoning,
+@@ -2348,7 +2349,7 @@
+         gift.tLine = now;
+         gift.to = Math.atan2(yaw.position.x - auntie.position.x, yaw.position.z - auntie.position.z);
+         auntSet(true);
+-        if (worldSfx) worldSfx('v3aunt6', 1.0);
++        if (worldSfx) worldSfx('v3aunt6', 1.0); if (kit && kit.said) kit.said('v3aunt6');
+       }
+       const u = (now - gift.tLine) / 1000;
+       if (u < GIFT_LINE) { auntie.rotation.y = turnTo(gift.from, gift.to, ease(Math.min(1, u / GIFT_TURN))); return; }
 diff --git a/src/chapters/ch4.js b/src/chapters/ch4.js
 index 14f705ec..7ceabcea 100644
 --- a/src/chapters/ch4.js
@@ -1176,7 +1198,7 @@ index d941f7d8..3ad80131 100644
    {
     "panel": "#decide .panel",
 diff --git a/src/main.js b/src/main.js
-index f29c08c6..d143fdda 100644
+index f29c08c6..d993c8e2 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -4720,13 +4720,57 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
@@ -1361,7 +1383,32 @@ index f29c08c6..d143fdda 100644
    B.classList.add('capFit');
  }
  /* v30.0 · THE HUD'S PLACING LOGIC (docs/HUD-LAYOUT-PLAN.md §8; Chad, 7 Dec 2026, R82: "a powerful collision and clipping
-@@ -12638,7 +12700,7 @@ function kitReset() {
+@@ -5820,6 +5882,16 @@ function hudFitTopSig() {
+   for (const row of HUD_LAYOUT.fit) { if (row.band !== 'top' || !row.box) continue; const bx = document.querySelector(row.box); if (bx && hudFitSeen(bx)) s += row.id + ':' + (bx.textContent || '') + ';'; }
+   return s;
+ }
++/* (v35.0, the 120th seam) PLAY'S OWN THINGS COME FIRST. The words of a line in play are a row of this logic like any subtitle, and what is placed after them (the badge that says what a tap would do, the refusal, the prompt, the hint) goes up over them. On a page turned sideways with her banner up there is not always room between the two: where one of
++   those then lies over something that it stands clear of without the words, the words go, in the very task that would have shown them (Chad, R258: "does not clash with any other ui or hud elements or buttons on both desktop and mobile and all kinds of scenarios"). Asked once a line and page */
++const SAID_AFTER = HUD_LAYOUT.fit.slice(HUD_LAYOUT.fit.findIndex(q => q.id === 'subtitle') + 1).map(q => q.id);
++function saidRoom(now, B) {
++  if (kitCaps.film || capPainted.k < 0 || capPainted.list !== kitCaps) return; const lies = () => SAID_AFTER.filter(id => hudFit.over[id]).length, n = lies(), key = hudFit.page + capPainted.k + SAID_AFTER.map(id => hudFit.over[id] || '').join('|');
++  if (!n || kitCaps.room === key) return; kitCaps.room = key; const el = capPainted.el, had = B.classList.contains('capsOn');
++  el.style.display = 'none'; if (had) B.classList.remove('capsOn'); hudFit.sig = ''; hudFitRead(now, B); const without = lies(); el.style.display = '';
++  if (without < n) { SAID.log.push([+(now / 1000).toFixed(2), kitCaps.said, state, 'no room for it on this page']); kitCaps = null; capPainted.k = -1; capPainted.list = null; el.classList.remove('on'); }
++  else { if (had) B.classList.add('capsOn'); hudFit.sig = ''; hudFitRead(now, B); }
++}
+ function hudFitNow(now) {
+   hudFit.t = now;
+   const B = document.body;
+@@ -5858,6 +5930,7 @@ function hudFitNow(now) {
+     }
+   }
+   hudFitRead(now, B);
++  if (kitCaps && kitCaps.said) saidRoom(now, B);      // (v35.0, seam 120)
+   hudFit.heldSig = hudFitTopSig();
+   const cost = performance.now() - now;
+   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
+@@ -12638,7 +12711,7 @@ function kitReset() {
    gwave.on = false; gwave.R = 0; gwave.M = 0;                     // v27.0 (seam 57): nor a wave still going out
    objReset();                       // v8.7: and the beats queued against the old objective
    kitFlashReq = null;
@@ -1370,7 +1417,7 @@ index f29c08c6..d143fdda 100644
    popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
    mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
    if (lifeC) { lifeC = null; LIFE.forget(); }   // v35.0 (seam 111): nor a hand still on the lens
-@@ -14611,6 +14673,7 @@ const KIT = {
+@@ -14611,6 +14684,7 @@ const KIT = {
    haptic,
    flash: kitFlashSet,              // v8.7: one wash of colour over the screen
    captions: kitCaptionsSet,        // v21.30: the thirtieth seam — a voice's words at the bottom of the screen, and what they mean
@@ -1378,7 +1425,7 @@ index f29c08c6..d143fdda 100644
    ledger: kitLedger,               // v24.0: S43 — his stock book: write a fact or a meaning, read it back (the forty-third seam)
    rain: kitRain,                   // v24.0: S45 — rain round the lens, k 0…1 eased over secs (the forty-fifth seam)
    lens: kitLens,                   // v26.0: the play lens eased to a chapter's angle, and given back (the forty-seventh seam)
-@@ -16809,6 +16872,7 @@ function queueVoice() {
+@@ -16809,6 +16883,7 @@ function queueVoice() {
         buffer is the fallback. sndBuf() also kicks the decode if the pack
         arrived after voiceDecode() looked. */
      const buf = voiceBuf || (CH.voiceLine ? sndBuf(CH.voiceLine) : null);
@@ -1386,7 +1433,7 @@ index f29c08c6..d143fdda 100644
      if (state !== 'play' || muted || !actx
          || actx.state !== 'running' || !sfxOut()) { voicePending = false; return; }
      /* v5.30: a buffer still DECODING is waited for, not given up on. The
-@@ -17428,7 +17492,7 @@ function packParse(b) {
+@@ -17428,7 +17503,7 @@ function packParse(b) {
  }
  function packLoad(chapterKey) {
    if (chapterKey && !HOSTED) return Promise.resolve();
@@ -1395,7 +1442,7 @@ index f29c08c6..d143fdda 100644
      const key = (packFormat === 'opus' ? 'opuspack' : 'audiopack')
                + (chapterKey ? '_' + chapterKey : '');
      if (packLoaded[key]) return packLoaded[key];
-@@ -17450,6 +17514,7 @@ function packLoad(chapterKey) {
+@@ -17450,6 +17525,7 @@ function packLoad(chapterKey) {
          delete packLoaded[key];
        }));
    });
@@ -1403,7 +1450,7 @@ index f29c08c6..d143fdda 100644
  }
  packLoad();                                  // the shared sounds
  packLoad(CH_KEY);                            // and the booting chapter's own
-@@ -17667,6 +17732,7 @@ function stopBed() {
+@@ -17667,6 +17743,7 @@ function stopBed() {
  function say(name, opts) {
    const once = !(opts && opts.again);
    if (once && narrated[name]) return;
@@ -1411,7 +1458,7 @@ index f29c08c6..d143fdda 100644
    /* v5.30 (Chad: his lines "will quickly stack on top of each other
       instead of waiting for the previous one to end"): a line also waits
       while ANY voice is live — a cutscene's last line finishing under the
-@@ -17677,7 +17743,7 @@ function say(name, opts) {
+@@ -17677,7 +17754,7 @@ function say(name, opts) {
    if (muted || narSrc || voiceSrc || state === 'cine'
        || liveVoices.size > 0 || voicePending) { sndBuf(name); return; }
    const buf = sndBuf(name);
@@ -1420,7 +1467,7 @@ index f29c08c6..d143fdda 100644
    if (once) narrated[name] = true;
    narSrc = mkVoice(name, buf);
    narSrc.onended = () => { narSrc = null; };
-@@ -17729,6 +17795,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
+@@ -17729,6 +17806,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
  let scareIdx = Math.floor(Math.random() * VSCARES.length);
  function scaredGasp() {
    // a scare three seconds late reads wrong, so this one is dropped, not held
@@ -1428,7 +1475,7 @@ index f29c08c6..d143fdda 100644
    if (muted || narSrc || voiceSrc || liveVoices.size > 0 || state !== 'play') return;
    const name = VSCARES[scareIdx++ % VSCARES.length];
    const buf = sndBuf(name);
-@@ -23425,6 +23492,7 @@ let cineVoices = [];
+@@ -23425,6 +23503,7 @@ let cineVoices = [];
     player ended the scene, and a sentence carrying on past that is the bug
     this list was written for. */
  function stopCineVoices(keepSpeech = false) {
@@ -1436,7 +1483,7 @@ index f29c08c6..d143fdda 100644
    if (actx) {
      const t = actx.currentTime;
      for (const s of cineVoices) {
-@@ -23454,6 +23522,7 @@ function sting(kind, vol = 1) {
+@@ -23454,6 +23533,7 @@ function sting(kind, vol = 1) {
    if (kind === 'gwail') pulseSpike(0.8);
    const rec = { kind, how: '' };
    stingLog.push(rec); if (stingLog.length > 300) stingLog.shift();
@@ -1444,7 +1491,7 @@ index f29c08c6..d143fdda 100644
    if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; const q = sndAsk && STING_SAMPLE[kind]; if (q) sndAsk.push([q[0], !!packBufs[q[0]], state]); return; }
    if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
    const smp = STING_SAMPLE[kind];
-@@ -27252,6 +27321,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -27252,6 +27332,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                   /* v5.30: every voice source so far, with start and end —
                      two of his overlapping is the bug, and this is the proof */
                   voices: () => voiceLog.map(r => ({ ...r })),
@@ -1454,42 +1501,42 @@ index f29c08c6..d143fdda 100644
                   pulse: () => ({ bpm: Math.round(curBpm),
 diff --git a/src/saidcuts.json b/src/saidcuts.json
 new file mode 100644
-index 00000000..f30e22ae
+index 00000000..a9d7dc34
 --- /dev/null
 +++ b/src/saidcuts.json
 @@ -0,0 +1,199 @@
 +{
-+ "aj1A": [8.2,4.98],
-+ "aj1C": [6.43,2.31],
-+ "aj1D2": [9.33,4.62],
++ "aj1A": [8.2,5.1],
++ "aj1C": [6.43,2.6],
++ "aj1D2": [9.33,5.68],
 + "as3A": [7.81,3.66],
-+ "au1sell": [11.38,3.62],
++ "au1sell": [11.38,4.02],
 + "bn54f1": [6.01,2.42],
-+ "ch55a3": [6.01,2.1],
++ "ch55a3": [6.01,2.3],
 + "ch55b4": [7.05,2.18],
 + "ch55b6": [8.77,6.26],
 + "ch55c3": [10.97,6.32],
 + "ch55c4": [6.78,3.4],
 + "ch55c5": [6.33,3.38],
 + "ch55d3": [5.5,2.14],
-+ "ch55h1": [7.37,1.44],
++ "ch55h1": [7.37,2.3],
 + "ch55h4": [7.69,3.5],
 + "ch55k0": [5.53,3.6],
-+ "ck55a1": [5.76,3.22],
-+ "ck55b1": [5.86,3.22],
++ "ck55a1": [5.76,4.22],
++ "ck55b1": [5.86,4.74],
 + "co5t2": [10.81,5.44],
-+ "dr52o3": [17.81,6.64,12.52],
++ "dr52o3": [17.81,6.64,12.84],
 + "dr52s1": [18.31,4.84,8.54,13.82],
 + "ds53u1": [13.36,5.44,9.24],
 + "e1extra": [9.8,5.7],
 + "e1rope": [6.53,4.5],
-+ "e2A": [9.92,4.28],
-+ "e5A1": [8.75,3.4],
++ "e2A": [9.92,5.26],
++ "e5A1": [8.75,3.78],
 + "e5A3": [8.75,4.02],
-+ "e5A4": [9.4,3.18,8.42],
-+ "e5B2": [12.36,3.36,7.66],
++ "e5A4": [9.4,3.18,7.6],
++ "e5B2": [12.36,3.68,7.66],
 + "e5B3": [7.71,2.72],
-+ "e5C": [8.12,3.89],
++ "e5C": [8.12,4.44],
 + "e5D1": [10.42,5.12],
 + "e5D3": [7,4.24],
 + "e5turn": [4.83,2.38],
@@ -1510,7 +1557,7 @@ index 00000000..f30e22ae
 + "n1pro2": [6.84,1.82],
 + "n1pro3": [6.27,3.1],
 + "n1rope": [5.72,2.6],
-+ "n2pro2": [7.71,4.82],
++ "n2pro2": [7.71,4.38],
 + "n3press": [6.35,2.6],
 + "n3pro2": [7.24,2.84],
 + "n3pro3": [6.35,4.04],
@@ -1518,28 +1565,28 @@ index 00000000..f30e22ae
 + "n4dawn": [9.48,5.56],
 + "n5close": [11.47,4.66],
 + "n5pro2": [7.55,4.82],
-+ "ow3C2": [14.21,5.64,9.52],
-+ "ow3gift1": [9.69,5.22],
-+ "ow3masters": [7.37,2.82],
-+ "ow5give": [13.17,6.58],
-+ "ow5monk": [22.6,6.81,11.82,18.48],
-+ "ow5never": [10.76,3.36],
-+ "ow5promise": [17.03,7.49,14.08],
-+ "ow5red": [7.39,2.84],
-+ "ow5shy": [9.72,4.38],
-+ "ow5wrong": [9.38,3.26],
-+ "ow5yin": [17.63,4.74,10.84],
++ "ow3C2": [14.21,6.7,10.36],
++ "ow3gift1": [9.69,6.26],
++ "ow3masters": [7.37,3.66],
++ "ow5give": [13.17,7.62],
++ "ow5monk": [22.6,7.44,12.66,18.74],
++ "ow5never": [10.76,4.3],
++ "ow5promise": [17.03,7.76,14.08],
++ "ow5red": [7.39,2.98],
++ "ow5shy": [9.72,4.1],
++ "ow5wrong": [9.38,3.3],
++ "ow5yin": [17.63,6.64,11.96],
 + "pg1Ank": [7.08,3.58],
 + "pg1Apy": [8.65,4.48],
 + "pg1Atk": [7.69,4.26],
 + "pg1read": [7.81,4.72],
-+ "pg2A1": [5.16,2.53],
++ "pg2A1": [5.16,2.48],
 + "pg2c2": [13.9,6.12,10.52],
 + "ph3n1": [8.73,4.82],
 + "ph3n3": [11.37,2.8,7.16],
 + "ph4B1": [9.13,5.5],
 + "ph4D1": [11.05,5.4],
-+ "ph4b2": [7.78,4.3],
++ "ph4b2": [7.78,3.66],
 + "ph4h0": [7.53,5.82],
 + "ph4h1": [6.81,2.6],
 + "ph4k4": [6.17,2.96],
@@ -1547,7 +1594,7 @@ index 00000000..f30e22ae
 + "ph4s3": [8.45,5.78],
 + "ph4s4": [9.77,5.12],
 + "ph4z0": [10.56,7.5],
-+ "ph4z1": [6.63,2.08],
++ "ph4z1": [6.63,2.34],
 + "ph51x1": [6.86,3.3],
 + "ph52c2": [8.47,6.54],
 + "ph52ea1": [10.2,6.76],
@@ -1564,11 +1611,11 @@ index 00000000..f30e22ae
 + "ph5fh": [8.57,3.2],
 + "ph5fi": [7.5,4.3],
 + "ph5h3": [7.29,4.52],
-+ "ph5t4": [8.27,2.66],
++ "ph5t4": [8.27,2.08],
 + "ph5w5": [8.23,5.06],
-+ "pm53A2": [8.65,4.52],
++ "pm53A2": [8.65,3.62],
 + "q1pro1": [7.45,5.6],
-+ "q1pro2": [6.01,3.56],
++ "q1pro2": [6.01,3.54],
 + "q2B1": [8.83,4.28],
 + "q2C3": [8.49,3.36],
 + "q2K1": [10.01,6.9],
@@ -1585,8 +1632,8 @@ index 00000000..f30e22ae
 + "q4h3": [9.77,6.12],
 + "q5C1": [6.73,3.08],
 + "q5o1": [9.05,4.76],
-+ "rv4h2": [6.73,3.7],
-+ "t4neg": [6.43,4.02],
++ "rv4h2": [6.73,4.14],
++ "t4neg": [6.43,4.08],
 + "t5teachA": [10.11,6.16],
 + "tn5b1": [7.13,3.82],
 + "to4D1": [6.9,4.6],
@@ -1597,12 +1644,12 @@ index 00000000..f30e22ae
 + "yk4show": [13.61,8.82],
 + "z1close": [13.32,9.02],
 + "z1pro3": [6.92,3.24],
-+ "z1trance": [9.29,4.1],
++ "z1trance": [9.29,4.04],
 + "z2D1": [7.55,4.14],
 + "z2close": [8.44,2.88],
 + "z3A2": [15.31,4.42,10.3],
 + "z3A4": [9.09,4.22],
-+ "z3A5": [7,3.26],
++ "z3A5": [7,3.7],
 + "z3B5": [8.75,3.62],
 + "z3C2": [9.33,6.96],
 + "z3C5": [12.59,8.3],
@@ -1615,11 +1662,11 @@ index 00000000..f30e22ae
 + "z4B2": [7.39,2.78],
 + "z4look2": [12.56,7.14],
 + "z4pro1": [7.97,5.52],
-+ "z5B6": [7.24,2.66],
++ "z5B6": [7.24,2.84],
 + "z5D4": [12.75,6.94],
 + "z5D5": [9.56,7.06],
-+ "z5epi0": [12.2,5.56],
-+ "z5epi1": [8.15,4.78],
++ "z5epi0": [12.2,5.54],
++ "z5epi1": [8.15,4.62],
 + "z5out": [7.63,5.08],
 + "z5yinq": [11.31,7.72],
 + "zv52c1": [6.89,4.9],
@@ -1792,13 +1839,13 @@ index 00000000..778ff468
 +if (WRITE) { fs.writeFileSync(FILE, j); console.log('src/saidlow.json: ' + Object.values(next).reduce((n, q) => n + Object.keys(q).length, 0) + ' films whose words stand low'); } else { const same = JSON.stringify(JSON.parse(j)) === JSON.stringify(now); console.log(same ? 'src/saidlow.json says the same' : 'src/saidlow.json SAYS OTHERWISE: ' + j.replace(/\n/g, ' ')); process.exit(same ? 0 : 1); }
 diff --git a/tools/hud/saidtest.mjs b/tools/hud/saidtest.mjs
 new file mode 100644
-index 00000000..1a230b0e
+index 00000000..e8fcfb23
 --- /dev/null
 +++ b/tools/hud/saidtest.mjs
 @@ -0,0 +1,85 @@
 +/* saidtest.mjs · THE WORDS UNDER WHAT IS SAID, HELD TO WHAT IS HEARD (v35.0, 28 Dec 2026; Chad's R258 and R259; docs/SEAMS.md, `captions`). The built game in plain Node (tools/net's page: no browser, nothing drawn, every sound its own true length, our clock), one chapter a process:
 +   the opening, every film, every ending, every phase of play and every thing that can be pressed, stepped twenty times a second; at each step the words that stand at the foot of the screen, who is speaking, and what else holds the page. What it knows is made from the lists (the chapter's own films, the registry of takes), never from a memory of what is in them.
-+     ENC_DIST=<a build> node tools/hud/saidtest.mjs [--jobs 4] [--sound on|muted|never] [--out <folder>] [--only "ending A"] [keys]
++     ENC_DIST=<a build> node tools/hud/saidtest.mjs [--jobs 4] [--sound on|muted|never] [--frame phone|desk] [--out <folder>] [--base <the same of the build before>] [--only "ending A"] [keys]        (--judge: what stands in --out already, held again)
 +   IT FAILS ON: a line of a film heard without its words, words other than the line's own, words standing where nobody speaks, two texts at once, words under a minigame's window or a fight, a chapter's own words changed (against --base <the folder of the build before>), play's screen changed for whoever hears it.
 +   IT CANNOT SEE where the box stands, or over what: that is the HUD's net (tools/hud/states.mjs) and tools/hud/saidface.mjs. */
 +import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fork, execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url'; import zlib from 'node:zlib';
@@ -1809,7 +1856,7 @@ index 00000000..1a230b0e
 +  const flags = new Set(['--jobs', '--sound', '--out', '--only', '--frame', '--base']), keys = A.filter((a, i) => !a.startsWith('--') && !flags.has(A[i - 1])), run = keys.length ? KEYS.filter(k => keys.some(q => k === q || (q.length < 4 && k.startsWith(q)) || (q === 'e1' && /^ch/.test(k)))) : KEYS;
 +  fs.mkdirSync(OUT, { recursive: true }); const { shelf } = await import('../net/net.mjs'), PAGE = shelf(), JOBS = +opt('jobs', Math.max(1, os.cpus().length - 1)), Q = [...run]; let bad = 0;
 +  const one = (k) => new Promise(ok => { const c = fork(ME, ['--one', k, '--sound', SOUND, '--out', OUT, '--frame', FRAME, ...(ONLY ? ['--only', ONLY.join(',')] : [])], { env: { ...process.env, ENC_DIST: DIST, NET_PAGE: PAGE }, execArgv: ['--max-old-space-size=3500'], stdio: ['ignore', 'pipe', 'pipe', 'ipc'] }); let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); const kill = setTimeout(() => c.kill('SIGKILL'), 1000 * +(process.env.SAID_SECS || 1500)); c.on('close', code => { clearTimeout(kill); if (code) bad++; process.stdout.write(o); if (code) console.log(k + ': ended with ' + code); ok(); }); });
-+  await Promise.all(Array.from({ length: JOBS }, async () => { while (Q.length) await one(Q.shift()); }));
++  if (!A.includes('--judge')) await Promise.all(Array.from({ length: JOBS }, async () => { while (Q.length) await one(Q.shift()); }));      // (--judge: what stands in --out already, held again)
 +  const LEFT = JSON.parse(execFileSync('node', [path.join(ROOT, 'tools/said.mjs'), '--left'], { maxBuffer: 1 << 26 }).toString()), BASE = opt('base'), n = { lines: 0, own: 0, over: 0, held: 0, left: 0, kept: 0, play: 0, card: 0 }; let faults = 0;
 +  for (const k of run) { const f = path.join(OUT, k + '.json'); if (!fs.existsSync(f)) { faults++; console.log(k + ': no answer'); continue; } const d = JSON.parse(fs.readFileSync(f, 'utf8')), b = BASE && fs.existsSync(path.join(BASE, k + '.json')) ? JSON.parse(fs.readFileSync(path.join(BASE, k + '.json'), 'utf8')) : null; for (const t of judge(k, d, b, LEFT[k] || {}, n)) { faults++; console.log(k + ' ' + t); } }
 +  console.log(`${run.length} chapters, sound ${SOUND}: ${n.lines} lines of films and ${n.play} of play with their words; ${n.own} the chapter's own to show; ${n.over} said over the chapter's own words, unwritten as they were; ${n.held} under a window or a fight; ${n.card} begun as the film ended, under its card; ${n.left} with no word in them` + (BASE ? `; ${n.kept} of the chapters' own texts as they were` : '') + ': ' + (faults ? faults + ' FAULTS' : 'nothing wrong')); process.exit(faults || bad ? 1 : 0);
@@ -1882,20 +1929,22 @@ index 00000000..1a230b0e
 +say(key, SOUND, Object.keys(segs).length + ' parts', Object.values(segs).reduce((a, s) => a + s.voice.length, 0) + ' voices', Object.values(segs).reduce((a, s) => a + s.cap.filter(c => c[2]).length, 0) + ' texts', ((Date.now() - T0) / 1000).toFixed(0) + ' s', errs.length ? '| ' + errs.slice(0, 6).join(' | ') : '', P.errs.length ? '| page: ' + P.errs.length + ' ' + P.errs[0].slice(0, 200) : '');
 +process.exit(0);
 diff --git a/tools/hud/states.mjs b/tools/hud/states.mjs
-index 42fc36f2..919c231d 100644
+index 42fc36f2..b8fb4fc5 100644
 --- a/tools/hud/states.mjs
 +++ b/tools/hud/states.mjs
-@@ -56,6 +56,9 @@ const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.positi
+@@ -56,6 +56,11 @@ const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.positi
     off again the moment anything sets it */
  const HINT_ON = `{ const h = document.getElementById('hint'); h.classList.remove('hide'); if (window.__hintHold) window.__hintHold.disconnect(); window.__hintHold = new MutationObserver(() => { if (h.classList.contains('hide')) h.classList.remove('hide'); }); window.__hintHold.observe(h, { attributes: true, attributeFilter: ['class'] }); }`;
  const HINT_OFF = `{ if (window.__hintHold) { window.__hintHold.disconnect(); window.__hintHold = null; } document.getElementById('hint').classList.add('hide'); }`;
 +/* (the 120th seam's words for a page that has none of its own: a line as long as any piece of a real one, and a short one, each standing for as long as its state is read; the fixture declares the seam while the state is up, and is given back as it was) */
-+const SAID_ON = `window.__wasMuted = document.getElementById('mute').classList.contains('muted'); E.said().clear(); E.chapter.captions = 'films'; E.said().words.chtest = { net_long: ['The auntie at the stall', 6000, 0, 'For the first time in my life I had found the teacher who could guide me to the real answers,'], net_short: ['Pong', 6000, 0, 'Strong, right?'] };`;
++const SAID_ON = `window.__wasMuted = document.getElementById('mute').classList.contains('muted'); E.said().clear(); E.chapter.captions = 'films'; E.said().words.chtest = { net_long: ['The auntie at the stall', 6000, 0, 'For the first time in my life I had found the teacher who could guide me to the real answers,'], net_mid: ['Zavier', 6000, 0, "Someone's been burning offerings. Is it Seventh Month already?"], net_short: ['Pong', 6000, 0, 'Strong, right?'] };`;
++/* (up, or taken away because on this page a thing of play's own would lose its place to them: main.js saidRoom) */
++const SAID_SETTLED = `(document.getElementById('caption').classList.contains('on') || ((E.said().log.slice(-1)[0] || [])[3] || '').startsWith('no room'))`;
 +const SAID_OFF = `E.said().clear(); E.setMuted(!!window.__wasMuted); delete E.chapter.captions; delete E.said().words.chtest;`;
  const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hide')`, HIDDEN = (id) => `document.getElementById('${id}').classList.contains('hide')`;
  /* THE REFUSAL'S WORDS HELD UP WHILE THEIR STATE IS READ (9 Dec 2026, docs/HUD-LAYOUT-PLAN.md section 6.1 row 43). The
     game takes them away 2.2 s after it raises them. A state that raises them (a refused shot; a hold of his sight,
-@@ -174,6 +177,18 @@ export const STATES = {
+@@ -174,6 +179,21 @@ export const STATES = {
                 off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
    filmTitle: { grid: 'few', on: `K.film('titles'); E.cine.seek(1.0);`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide')`,
                 off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
@@ -1909,14 +1958,17 @@ index 42fc36f2..919c231d 100644
 +                   off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
 +  said: { on: `${SAID_ON} E.setMuted(true); K.objective(${J(OBJ2)}, { complete: false }); K.said('net_short');`, wait: `document.getElementById('caption').classList.contains('on')`, off: `K.objective(null, { complete: false }); ${SAID_OFF}` },
 +  saidFull: { on: `${SAID_ON} E.setMuted(true); K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); K.health({ label: 'Her', k: 0.6, at: () => ({ x: 0, y: 1.5, z: 4 }) }); K.bar(0.5); K.waypoint({ x: 0, y: 1, z: 0 }); K.said('net_long'); ${STAND(2.2)}`,
-+              wait: `document.getElementById('caption').classList.contains('on') && !document.getElementById('interact').classList.contains('hide')`,
-+              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); K.health(null); K.bar(null); K.waypoint(null); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact') },
++              wait: `${SAID_SETTLED} && !document.getElementById('interact').classList.contains('hide')`,
++              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); K.health(null); K.bar(null); K.waypoint(null); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact'), fresh: true },
++  /* (and what the first two episodes really show at once: her banner, the badge at the thing he has come to, a line said) */
++  saidGhost: { on: `${SAID_ON} E.setMuted(true); K.presence(1); K.said('net_mid'); ${STAND(2.2)}`, wait: `${SAID_SETTLED} && !document.getElementById('interact').classList.contains('hide') && !!document.querySelector('#haunt:not(.hide)')`,
++               off: `K.presence(0); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact'), fresh: true },
    hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
                off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
  };
 diff --git a/tools/said.mjs b/tools/said.mjs
 new file mode 100644
-index 00000000..f2014b59
+index 00000000..fb506946
 --- /dev/null
 +++ b/tools/said.mjs
 @@ -0,0 +1,84 @@
@@ -1980,8 +2032,8 @@ index 00000000..f2014b59
 +  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) for (let i0 = 0; i0 < i; i0++) for (let j0 = 0; j0 < j; j0++) { const g = F[i0][j0]; if (!g || (i0 === 0) !== (j0 === 0)) continue; const dw = pts[i - 1].w - (i0 ? pts[i0 - 1].w : 0), ds = sp[j - 1] - (j0 ? sp[j0 - 1] : 0), c = g[0] + Math.abs(ds - dw) + skipP[i - 1] - skipP[i0] + skipQ[j - 1] - skipQ[j0] - dur(j - 1) * pts[i - 1].k * 1.2 + (pts[i - 1].k ? 0 : 0.5); if (!F[i][j] || c < F[i][j][0]) F[i][j] = [c, [i0, j0]]; }
 +  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const g = F[i][j]; if (!g || (i === 0) !== (j === 0)) continue; const c = g[0] + Math.abs((S - (j ? sp[j - 1] : 0)) - (S - (i ? pts[i - 1].w : 0))) + skipP[n] - skipP[i] + skipQ[m] - skipQ[j]; if (!end || c < end[0]) end = [c, i, j]; }
 +  const on = new Map(); for (let [, i, j] = end; i > 0;) { on.set(i - 1, j - 1); const g = F[i][j][1]; i = g[0]; j = g[1]; }
-+  /* (and where the words were heard by a recogniser, tools/saidheard.py: the pause that begins as the piece's last word ends) */
-+  if (heard && heard[r.id] && heard[r.id].length === P.length - 1) { const out = []; let from = 0; heard[r.id].forEach(([e, b], c) => { let t = null; if (e !== null) { let q = null; for (const [p1, q1] of Q) if (Math.abs(p1 - e) < 0.6 && (!q || Math.abs(p1 - e) < Math.abs(q[0] - e))) q = [p1, q1]; if (q && (b === null || q[1] > b - 0.8)) t = q[1] - 0.06; } if (t === null) t = b !== null ? b - 0.06 : null; if (t === null) return; out[c] = +Math.min(Math.max(t, from + 0.5), T - 0.4).toFixed(2); from = out[c]; }); if (out.filter(x => x !== undefined).length === P.length - 1) return out; }
++  /* (and where the words were heard by a recogniser, tools/saidheard.py: the pause that ends as the next piece's first word begins) */
++  if (heard && heard[r.id] && heard[r.id].length === P.length - 1) { const out = []; let from = 0; heard[r.id].forEach(([e, b], c) => { let q = null, best = 0.75; for (const [p1, q1] of Q) { if (e !== null && q1 < e - 0.05) continue; const off = b !== null && (e === null || b - e > 0.25) ? Math.abs(q1 - b) : Math.abs(p1 - (e ?? b)); if (off < best) { best = off; q = q1; } } const t = q !== null ? q - 0.06 : b !== null ? b - 0.06 : e; if (t === null) return; out[c] = +Math.min(Math.max(t, from + 0.5), T - 0.4).toFixed(2); from = out[c]; }); if (out.filter(x => x !== undefined).length === P.length - 1) return out; }
 +  const real = (s) => { let t = s; for (const [p, q] of Q) if (p < t - 1e-9) t += q - p; return t; }, out = []; let from = 0;
 +  pts.forEach((p, i) => { if (!p.cut) return; let t; if (on.has(i)) t = Q[on.get(i)][1] - 0.06; else { let l = i - 1, h = i + 1; while (l >= 0 && !on.has(l)) l--; while (h < n && !on.has(h)) h++; const w0 = l >= 0 ? pts[l].w : 0, s0 = l >= 0 ? sp[on.get(l)] : 0, w1 = h < n ? pts[h].w : S, s1 = h < n ? sp[on.get(h)] : S; t = real(s0 + (s1 - s0) * (p.w - w0) / Math.max(0.01, w1 - w0)); } t = Math.min(Math.max(t, from + 0.5), T - 0.4); out.push(+t.toFixed(2)); from = t; });
 +  return out; }

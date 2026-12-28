@@ -1,0 +1,4 @@
+# HIM · Master Zavier in the picture of the older films (R291, plan section 8 point 3)
+BASE: tree = the tip b6212da6 (to be laid: HEADS' tree as it stood, so that my piece is over theirs; index of my tree = that base, so `git diff` in my tree is my own change alone).
+READ (08:03 to 08:20): the finale's own code for him (c_cast.js TAKES.zavier, c_zface.js SELF55/SKIN55), the engine's src/faces, HEADS' c_zzface.js (I join theirs: a tenth face), e5c4's machinery (mkPerson, pose, put, lookNow, f1Track, stubFilm), LENS' CONTRACT.md (stage.filmHim(true, t) before a picture not his eyes; false after).
+DESIGN: src/people/him.mjs (engine, `ctx.lib.him`): the driver, from the film's lens alone. Chapter's part: masters/v32.0/parts/c_zzahim.js: his body by mkPerson, his takes, his face joined to HEADS' cast.

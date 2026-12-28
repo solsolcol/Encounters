@@ -1,0 +1,3 @@
+const o = {}; o.STATION = STATION; o.RS = RS; o.LINE = LINE; o.HILLTOP = typeof HILLTOP !== 'undefined' ? HILLTOP : null; o.TURNAT = TURNAT; o.FENCE = FENCE.at; o.MORNAT = { stool: MORNAT.stool, door: MORNAT.door, inside: MORNAT.inside }; o.HX = HX; o.LIV = typeof LIV !== 'undefined' ? LIV : null; o.BALC = typeof BALC !== 'undefined' ? BALC : null; o.HIS = HIS;
+o.at = {}; for (const [n, s, d] of [['lampA', 118, 0], ['ryan', 126.5, -0.2], ['tree', 136, -5], ['limb0', 128, 0], ['limb1', 145, 0], ['lampB', 154, 0], ['stair', RS.stair, 0], ['stairL', RS.stair, -3], ['hill', RS.hill, 0]]) { const p = roadPos(s, d), R = roadAt(s); o.at[n] = [+p[0].toFixed(2), +p[1].toFixed(2), +R.tx.toFixed(3), +R.tz.toFixed(3)]; }
+return JSON.stringify(o);

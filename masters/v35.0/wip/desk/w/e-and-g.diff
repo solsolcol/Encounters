@@ -12,10 +12,10 @@ index a9c488c9..dec5e22c 100644
  | event kind `seesaw` / its `good` | v29.0: THE SEESAW (R67, the eighty-second seam): a plank tipping on a pivot, a tap on a half of the screen pushing that side down, a flip without warning; scored on the share of the time near level, lost resting on the ground. R110 (Chad, 2 Dec 2026: "react to each good move with a soft sound and a glow"): `good: { sound, vol, rate }` answers a GOOD tap (on the high side of a plank not yet level) with the chapter's sound, a little higher the nearer level, and a gold burst at the tapped end (`good`, `goodL`/`goodR`, `gp0`/`gp1` taking turns); absent, every tap clicks as before and no class is set (fixturetest seesawGood, seesawGoodAbsent). e5c1's breaking | — (a click) |
  | event kind `tug` | v30.0: THE TUG OF WAR (the eighty-third seam; e5c2's PULL IT OUT, plan §6, approved 4 Dec 2026): a line of light from his grip at the screen's foot to the point the chapter gives (`at`: a world point projected every frame, or a screen one), a knot on it that is how far out the thing has come, his STRENGTH on a bar under it; a hold (a finger anywhere, one finger's; the mouse; E or Space) draws the knot out, slower near `cap`, never past it (it cannot be won); every `gap0`..`gap1` s (seeded) the line darkens and trembles for `warn` s and three drawn frames at least, then YANKS (the knot taken back `yankBack`): held through, `yankCost` of strength torn and `cost` of `costStat` paid through evCut; let go in time, answered at once with a soft sound and a gold burst at the grip (`good`, as the seesaw's), `gain` if named; strength drains while held (`drain`; `rest` gives some back let go, 0 by default) and its end ('spent') always comes, `secs` of wall time ending it otherwise ('time'); a press inside `guard` of START is none; `onLevel(tm, ts, held, state, info)` every frame, `onWarn`, `onYank`, `onGood`, `onIdle`; answers `{ score: kept, kept, strength, pulls, yanks, letGo, heldThrough, furthest, paid, secs, ended }`; its briefing low, no panel while it runs (its words at the grip); its own picture (`tug`); docs/V30.0-E5C2-SEAMS.md; fixturetest tugAbsent, tugDemo, tugBriefLow, tugGuard, tugCap, tugLine, tugHeldThrough, tugPaidThroughEvCut, tugGood, tugSpent, tugNeverLocks, tugKey, tugFollows, tugAborted. e5c2 | — |
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 74683932..04a76630 100644
+index b5675191..b2f5d33b 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
-@@ -719,14 +719,14 @@ K.renderSeam = await p.evaluate(() => {
+@@ -722,14 +722,14 @@ K.renderSeam = await p.evaluate(() => {
      L.forEach((b, i) => { const [hx, hy, hz] = half(b.name), e = b.matrixWorld.elements; for (const u of [0, 0.35, 0.65, 1]) for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 1], [0, -1]]) { pt.push(e[12] + x * hx, e[13] - u * hy, e[14] + z * hz); si.push(i, 0, 0, 0); sw.push(1, 0, 0, 0); } }); g.setAttribute('position', new T.Float32BufferAttribute(pt, 3)); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4));
      const mat = new T.MeshBasicMaterial({ color: 0x8899aa }), body = new T.SkinnedMesh(g, mat), model = new T.Group(), who = new T.Group(); body.frustumCulled = false; body.add(B.Hips); model.add(body); who.add(model); who.updateMatrixWorld(true); body.bind(new T.Skeleton(L)); const mixer = new T.AnimationMixer(model), Q = new T.Quaternion(), X = new T.Vector3(1, 0, 0), KEY = 24, tm = [], tr = {};
      for (let i = 0; i <= KEY; i++) { tm.push(i / KEY); for (const [s, off] of [['Left', 0], ['Right', 0.5]]) { const u = (i / KEY + off) % 1, z = u < 0.6 ? 0.3 - u : -0.3 + 0.6 * (u - 0.6) / 0.4, y = u < 0.6 ? 0 : 0.09 * Math.sin(Math.PI * (u - 0.6) / 0.4), hy = 0.84 * 0.97 - y, d = Math.min(0.839, Math.hypot(z, hy)), a = Math.acos(d / 0.84), up = -Math.atan2(z, hy) - a; for (const [b, v] of [['UpLeg', up], ['Leg', 2 * a], ['Foot', -up - 2 * a]]) (tr[s + b] = tr[s + b] || []).push(...Q.setFromAxisAngle(X, v).toArray()); } }
@@ -36,7 +36,7 @@ index 74683932..04a76630 100644
      /* how far the foot it stands on (of the two that are low, the one that goes least) goes while it walks */
      const slid = (S) => { let a = 0; for (let i = 1; i < S.length; i++) { if (S[i].t < 0.6 || S[i].t > 2.45) continue; const d = [0, 1].filter(k => S[i].drawn[k][1] < 0.055 && S[i - 1].drawn[k][1] < 0.055).map(k => Math.hypot(S[i].drawn[k][0] - S[i - 1].drawn[k][0], S[i].drawn[k][2] - S[i - 1].drawn[k][2])); if (d.length) a += Math.min(...d); } return a; };
      try { const a = await run(null), b = await run({}), c = await run({ carried: () => true }), d = await run({ in: ['another'] }); const f0 = E.people().frames;
-@@ -734,10 +734,13 @@ K.renderSeam = await p.evaluate(() => {
+@@ -737,10 +737,13 @@ K.renderSeam = await p.evaluate(() => {
        R.laid._slid = [slid(a.S), slid(b.S), slid(c.S)].map(v => +v.toFixed(3)); R.laid.footHeld = slid(a.S) > 0.2 && slid(b.S) < 0.09;      // (a foot that lands is braked in a frame or two, never stopped dead)
        R.laid.carriedLetBe = slid(c.S) > 0.2; R.laid.takenOff = b.S.every(x => x.exact) && c.S.every(x => x.exact) && b.left.laid === false;
        const bow1 = b.S.findIndex(x => x.t >= 3.5), un = b.S.findIndex(x => x.t >= 4.5); R.laid._bent = [a.S[bow1].bent, b.S[bow1].bent, b.S[bow1 + 8].bent, a.S[un].bent, b.S[un].bent].map(v => +v.toFixed(2)); R.laid.eased = a.S[bow1].bent > 0.8 && b.S[bow1].bent < 0.3 && b.S[bow1 + 8].bent > 0.8; R.laid.neverAcrossACut = Math.abs(b.S[un].bent - a.S[un].bent) < 0.02;
@@ -309,7 +309,7 @@ index 5ad15c45..9340bd2b 100644
         Mixamo file — e3c2's v19.7 finding), so her turn to him at the rise
         skated her across her mat on her knees: each take's knee midpoint is
 diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
-index e1a019c2..ce07f04a 100644
+index 67397d9d..976d7b7d 100644
 --- a/src/chapters/e3/e3c4.js
 +++ b/src/chapters/e3/e3c4.js
 @@ -5582,6 +5582,8 @@

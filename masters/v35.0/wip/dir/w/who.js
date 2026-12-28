@@ -1,0 +1,5 @@
+const out = {}; const FN = globalThis.__FN || ['open'];
+const v = new THREE.Vector3(), q = new THREE.Quaternion();
+const read = () => { const R = {}; for (const n in cast) { const P = cast[n]; if (!P || !P.group || !P.group.visible || !P.head) continue; P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(v); const h = [v.x, v.y, v.z].map(a => +a.toFixed(2)); P.head.getWorldQuaternion(q); const f = new THREE.Vector3(0, 0, 1); if (P.headRest) f.applyQuaternion(P.headRest); f.applyQuaternion(q); R[n] = [...h, Math.round(Math.atan2(f.x, f.z) * 57.3), Math.round(P.group.rotation.y * 57.3)]; } return R; };
+const __ASK = { open: [1, 20, 45, 60, 80, 85] };
+return (async () => { const o = {}; for (const [fn, ts] of Object.entries(__ASK)) { const [film, T] = FILM(fn); o[fn] = {}; for (const t of ts) { film.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(v); const e = [v.x, v.y, v.z].map(a => +a.toFixed(2)); o[fn][t] = { eye: e, yaw: YAW(), fov: +camera.fov.toFixed(1), who: read() }; } } return JSON.stringify(o); })();

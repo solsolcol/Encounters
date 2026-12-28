@@ -18,5 +18,17 @@
  "MOVE": {
   "agent": "ac4ee9a6c451a6e2d",
   "folder": "move"
+ },
+ "LENS": {
+  "agent": "a559f2bf1dc62409a",
+  "folder": "lens"
+ },
+ "DIR": {
+  "agent": "a5d67aedaee9ee5f2",
+  "folder": "dir"
+ },
+ "HIM": {
+  "agent": "a904164164f0fe065",
+  "folder": "him"
  }
 }

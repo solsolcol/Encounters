@@ -1,0 +1,39 @@
+# THE LANGUAGE A FILM IS SHOT IN (LENS, 28 Dec 2026, 08:10 UTC; changes are dated lines at the foot)
+
+`filmLife.<film>.shots` in the chapter's z_tail.js: the whole film as a cut list, over the film as it stands (its clock, words, sounds, people and state run on underneath, untouched). What else the film's `filmLife` says (look, hand, float, focus, blows, still) lies under every shot.
+Each shot runs until the next one's `t`; the last until the film ends. Numbers that differ by screen are [a phone's, a desktop's]. Metres, degrees, seconds of the film's clock (so write `T.ll54o1 - 0.2`, not a bare number, where a shot begins on a line).
+
+```js
+open: { look: 'night', hand: 0.6, float: 1, focus: true, shots: [
+  // his own eyes: the film's own picture
+  { t: 0, eyes: true },
+  // the whole place, from a lens stood by hand; `to` is where the lens has come to as the shot ends
+  { t: 3.2, wide: [[2.1, 0.5, 9.0], [4.0, 0.5, 8.2]], at: [0, 1.3, 2.0], fov: [62, 38], to: { eye: [2.1, 1.1, 8.0] } },
+  // one face. size: brow to chin, a share of the picture's height (0.12 waist up, 0.2 chest, 0.3 near, 0.42 very near, 0.6 the eyes). side: degrees round from straight before them, + to THEIR left hand's side
+  { t: 7.0, face: 'lily', size: [0.26, 0.33], side: 25, push: 1.2 },
+  // a long lens from far off: the same face, the background large and soft behind it
+  { t: 10.0, face: 'ryan', size: [0.3, 0.38], far: 3.2, side: -30, up: -0.1, at: 'left' },
+  // over the shoulder of one at the other
+  { t: 13.0, over: 'zavier', on: 'lily', size: [0.15, 0.2] },
+  // two or more in one picture, all whole down to the cut: 'chest' | 'waist' | 'knees' | 'full'
+  { t: 16.0, two: ['lily', 'ryan'], cut: 'waist', slide: 0.25 },
+  // a thing: a place or a name filmHead knows; r its radius in metres, fill how much of the picture's height it takes; side: degrees round from where his own eyes see it; up: metres over it
+  { t: 19.0, thing: [1.2, 0.02, 3.4], r: 0.12, fill: 0.4, up: 0.5, side: 40 },
+  // going along with somebody who walks
+  { t: 21.0, with: 'zavier', from: 'behind', far: 2.0, up: 0.1, aside: 0.4 },
+] }
+```
+
+HOW (any kind): `push` 1.2 so much nearer by the end (0.85 draws back); `slide` metres to the lens's right; `rise` metres; `arc` degrees round whom it looks at; `pan` a name or place it has turned to by the end; `starts: 2.5, ends: 7` the seconds INTO the shot between which the move goes, begun slowly and ended slowly, the picture standing still before and after (only `starts`: from there to the end; neither: evenly, all through, already under way at the cut);
+`roll` degrees; `focus` a name, a place or null (nothing said: whom it looks at); `rack: [[1.4, 'ryan']]` the focus goes to him 1.4 s into the shot; `blur` 1.8 is the finale's; `hand` a share of the film's hand; `out: ['desmond']` not drawn in this one picture; `stand: { lily: [0.2, 0, 15] }` she stands 0.2 m along x and is turned 15 degrees in this one picture (a film's cheat, put back);
+`only: 'phone' | 'desktop'` (on the other screen the shot before it runs on); `why: '...'` the director's reason, one line: the storyboard prints it under the picture beside the line being said; `to: 'ryan'` on a face: whom that person is talking to, if it is not whoever was seen last (it settles which side of the line the lens stands).
+
+THE DIRECTOR DIRECTS (Chad's R295). EVERY NUMBER CAN BE SAID, AND WHAT IS SAID IS HIS, EXACTLY: the solver never changes a number that is written, it only tells what is wrong with it. Beside those above: `x`, `y` where the eyes (or the thing) stand in the picture, -1 to 1 across, -1 to 1 up (the picture the film's bars leave); on `over`: `far` metres behind the near one's eyes, `aside` metres to the side (+ to the lens's right);
+on `two`: `far`, `up`, `side`, `fov`; on anything: `eye` [x, y, z] and `fov`. `as: 'said'` turns the rules off for that picture: a face half out of the frame, somebody's back, a dark head across half the picture, somebody small and alone, a wall between: it is drawn as it is written, and still told. One word more for depth: `near: 'ryan'` on a face or a thing: the lens stands so that he is in the picture before it, soft, at an edge (`edge: 'left' | 'right'`).
+A still picture may be as long as you like: no move is ever added, only the hand the film has (hand: 0: not even that). No list is ever made by itself: only what is written is drawn.
+
+THE SOLVER decides what is not said: it looks for a place with nothing solid and nobody in between, nobody cut by an edge or growing out of a head, the face turned to be seen, the eyes at the finale's height in the picture with room before them, on the same side of the line between two who talk as the shot before. Of what is not said it takes the least wrong and tells what is wrong with it (`E.life().notes`, and beside each picture of the storyboard). Only where something solid stands right before the lens, and the shot is not `as: 'said'`, his own eyes' picture stays instead, and it says so.
+
+FOR HIM (Master Zavier's body): his name is 'zavier': `stage.filmHead('zavier')` answers his group. The engine calls, if the stage has it, `stage.filmHim(true, t)` before a picture that is not his own eyes is worked out (the engine's camera still stands where the film's own eyes are then: read it there; he must be posed, visible and his matrices up to date when it returns) and `stage.filmHim(false, t)` when it has been drawn. In his own eyes' pictures and in play it is never called, so he is not there. A seek may come at any t: his place is worked out from the lens as it stands (whole after a jump), eased between neighbouring moments.
+
+STORYBOARD: tools/films/board.mjs <chapter> <film> (how to ask for it: below, once it runs).
