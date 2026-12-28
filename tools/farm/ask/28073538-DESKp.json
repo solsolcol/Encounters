@@ -1,0 +1,17 @@
+{
+ "id": "28073538-DESKp",
+ "by": "DESKp",
+ "commit": "71bc828a54418a93c8baab7061e19abc5de960a1",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "fxp tip",
+   "run": "node farm-with/fxpeople-tip.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28073538-DESKp.patch"
+}
