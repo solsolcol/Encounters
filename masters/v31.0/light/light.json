@@ -1,0 +1,11 @@
+{
+ "about": "the light of episode 5 chapter 3's hotel, traced as the finale's is (masters/v33.0/light): which places, by whose lamps, into one file; the parts read it in masters/v31.0/parts/b_worldl_light.js (v35.0, 28 Dec 2026)",
+ "boxes": {
+  "room": [0.95, -0.05, -6.55, 6.12, 2.7, -2.25],
+  "hall": [-1.16, -0.05, -17.25, 1.16, 2.7, 3.36],
+  "car": [-0.95, -0.05, 3.18, 0.95, 2.5, 5.06],
+  "carl": [-0.95, -0.05, 49.1, 0.95, 2.5, 51.02],
+  "lobby": [-5.25, -0.05, 50.9, 5.25, 3.35, 62.7]
+ },
+ "walls": { "lamps": "masters/v31.0/light/places.py", "file": "w53lt", "grain": "1.4", "coarse": "1.7", "places": ["room", "hall", "car", "carl", "lobby"] }
+}

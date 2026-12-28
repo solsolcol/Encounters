@@ -88,5 +88,29 @@
   "key": "w53fsky",
   "file": "assets/w53fsky.webp",
   "note": "(R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens"
+ },
+ {
+  "group": "v35.0: the hotel stands up to the film's lens (docs/V35.0-E5C3.md)",
+  "key": "w53signs",
+  "file": "assets/w53signs.webp",
+  "note": "every printed thing on the hotel's walls and desk on one sheet: the notice, the calendar, the rates, the key numbers, the way out, the stickers on the glass; Thai drawn here (masters/v31.0/props/signs/signs.py)"
+ },
+ {
+  "group": "v35.0: the hotel stands up to the film's lens (docs/V35.0-E5C3.md)",
+  "key": "w53petals",
+  "file": "assets/w53petals.glb",
+  "note": "where a petal stands on the spirit house's marigolds: 8,400 points (masters/v31.0/props/petals)"
+ },
+ {
+  "group": "v35.0: the hotel stands up to the film's lens (docs/V35.0-E5C3.md)",
+  "key": "w53alms",
+  "file": "assets/w53alms.glb",
+  "note": "the monks on their walk for alms, far down the street in ending A's last picture: Chad's own monk (monkshop, met in episode 3) at the size he is seen from there, his walk alone (masters/v31.0/props/alms)"
+ },
+ {
+  "group": "v35.0: the hotel stands up to the film's lens (docs/V35.0-E5C3.md)",
+  "key": "w53lt",
+  "file": "assets/w53lt.glb",
+  "note": "the hotel's own light, traced off its walls, floors and lamps, each lamp apart: a room, a corridor, the lift's cars, the hall (masters/v31.0/light)"
  }
 ]

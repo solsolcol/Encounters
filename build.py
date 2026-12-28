@@ -1101,6 +1101,11 @@ ASSETS = {
     'w53fsign':     ('assets/w53fsign.webp', True, False),     # the hotel's lit blade sign: Rung Rueang (a common word, no real hotel's mark) over HOTEL (R10)
     'w53ffascia':   ('assets/w53ffascia.webp', True, False),     # the hotel's name along its canopy over the door: in Thai and RUNG RUEANG HOTEL (R10)
     'w53fsky':      ('assets/w53fsky.webp', True, False),     # (R11) the chapter's night sky: the clouds over the town lit orange from below, faint stars overhead, laid on a dome round the lens
+    # e5c3 (props): v35.0: the hotel stands up to the film's lens (docs/V35.0-E5C3.md)
+    'w53signs':     ('assets/w53signs.webp', True, False),     # every printed thing on the hotel's walls and desk on one sheet: the notice, the calendar, the rates, the key numbers, the way out, the stickers on the glass; Thai drawn here (masters/v31.0/props/signs/signs.py)
+    'w53petals':    ('assets/w53petals.glb', True, False),     # where a petal stands on the spirit house's marigolds: 8,400 points (masters/v31.0/props/petals)
+    'w53alms':      ('assets/w53alms.glb', True, False),     # the monks on their walk for alms, far down the street in ending A's last picture: Chad's own monk (monkshop, met in episode 3) at the size he is seen from there, his walk alone (masters/v31.0/props/alms)
+    'w53lt':        ('assets/w53lt.glb', True, False),     # the hotel's own light, traced off its walls, floors and lamps, each lamp apart: a room, a corridor, the lift's cars, the hall (masters/v31.0/light)
     # <<< e5c3 keys: the rows end <<<
     # >>> e5c4 keys: written by masters/v32.0/keys.py from its table (edit the table, not these rows) >>>
     # e5c4 (people): people
@@ -1423,7 +1428,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
            'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
            'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
-           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky',
+           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh',

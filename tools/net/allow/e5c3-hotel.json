@@ -1,0 +1,143 @@
+[
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Buffer * < the street and the lobby|Buffer * < the third floor|Buffer * < the fifth floor|Buffer * < room 214",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). A place's still pieces are one made thing for each paint, known by nothing but its count of points: every paint something was laid beside has another count: the hall's painted back wall with its skirting, notices and the lift's own steel front, the counter and what a night clerk has on it, the key board of five floors, the corridors' call plates, linings, conduits and stained tile, the rooms' switches, hooks and leaves, the hotel's front, the kerb and the road's patches"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Buffer * < the street and the lobby|Buffer * < the third floor|Buffer * < the fifth floor|Buffer * < room 214",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). A place's still pieces are one made thing for each paint, known by nothing but its count of points: every paint something was laid beside has another count, so the old count is 'gone'. What they held stands in the new ones (the inventory's own look at the room's space: no lump of it stands empty; tools/inventory.mjs e5c3 --run)"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "a curtain *",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the curtains hang in folds that can lift at the hem, in the places of the flat panels"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Plane 18 < room 214|Plane 18 < the fifth floor|Plane 26 < the third floor",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the flat curtain panels: each has its folded cloth in its place ('a curtain')"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "mover",
+"who": "group < the fifth floor*",
+"most": 36,
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). 508's two curtains as they are blown: they billow from the hem and no longer swing round their rail like a board"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the sheet as it was laid *",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). a cloth with folds over the flat top of each made bed"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the marigolds' petals *|the smoke of the joss sticks *",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the little house before the door: marigolds petal by petal, smoke from three sticks"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Buffer * < spiritNK",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the figure in the little house: the camera flash caught on its scan held back at run time; the file is untouched (v12.4)"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the one lit window on the fifth floor *",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). 508's window as the road sees it, a sheet of its own so it can go out"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "body",
+"who": "e4dog",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the door now, a still of his own skin ('the soi dog, asleep')"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Buffer 19267 < 0",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the same dog: his old clone"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the soi dog, asleep *|Plane 4 < dog",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the dog by the door and his shade"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the street: a building's face *",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the hotel's own front: one flat photograph with a square hole became the photograph cut round its windows, their reveals, frames and panes"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "the street: a building's face *",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the flat sheet of the hotel's front, its cut one in its place"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Buffer * < a leaf of the hotel's glass door|Buffer * < a chair of the breakfast corner|Buffer * < the key of 214 on its hook|Buffer * < plantLift|Buffer * < the desk fan's blades|Plane 4 < room 214|Plane 4 < the fifth floor|Plane 4 < the third floor",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). what a film moves stands apart: the leaves of the glass door, two chairs, 214's key, a plant, the small fan's blades; and the shades under what stands on the floors"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "Cylinder 64 < the third floor*|Cylinder 64 < the fifth floor*",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the corridors' tubes: a lit one is white, one that is out is dark grey glass"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "paint",
+"who": "Cylinder 64 < the third floor*|Cylinder 64 < the fifth floor*",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the corridors' tubes: a lit one is white, one that is out is dark grey glass"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "paint",
+"who": "Buffer 12 < the third floor*|Buffer 12 < the fifth floor*|Buffer 12 < the street and the lobby*",
+"sign": "gone",
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the red number over the lift: its glass now has a housing round it, so the two quads are another count of points; what it says and when is the same"
+},
+{
+"chapter": "e5c3",
+"seg": "*",
+"kind": "thing",
+"who": "* < moto2|* < moto3|* < plantL",
+"most": 19,
+"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). no two alike (two blind judges: \"two identical red motorbikes at one angle, two identical plants\"): the second bike stands a hand's breadth aside, turned, in a dark blue; the left plant is a younger one, turned; nothing of play touches either"
+}
+]
