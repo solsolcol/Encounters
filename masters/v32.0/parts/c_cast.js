@@ -204,11 +204,11 @@
             sh.uniforms.uNt54 = U.uNt54; sh.fragmentShader = 'uniform vec3 uNt54;\n' + sh.fragmentShader.replace(at, 'outgoingLight *= uNt54;\n' + at); };
           m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':nt54'; }; m.needsUpdate = true; } }); }
     for (const n of NINE) whenReady(cast[n], () => nightOwn(cast[n]));
-    let nightN54 = 0;
+    let nightN54 = 0, nightWho54 = NINE;      // (nightWho54: whom this tick is for: the nine; Master Zavier alone as a picture of him is taken, c_zzahim.js)
     /* (run by the world's tick before every drawing, in play and in a film alike: b_world.js worldTick) */
     function nightTick() {
       const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
-      for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+      for (const n of nightWho54) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }

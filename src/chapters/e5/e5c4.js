@@ -9560,11 +9560,11 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
             sh.uniforms.uNt54 = U.uNt54; sh.fragmentShader = 'uniform vec3 uNt54;\n' + sh.fragmentShader.replace(at, 'outgoingLight *= uNt54;\n' + at); };
           m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':nt54'; }; m.needsUpdate = true; } }); }
     for (const n of NINE) whenReady(cast[n], () => nightOwn(cast[n]));
-    let nightN54 = 0;
+    let nightN54 = 0, nightWho54 = NINE;      // (nightWho54: whom this tick is for: the nine; Master Zavier alone as a picture of him is taken, c_zzahim.js)
     /* (run by the world's tick before every drawing, in play and in a film alike: b_world.js worldTick) */
     function nightTick() {
       const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
-      for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+      for (const n of nightWho54) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }
@@ -10757,8 +10757,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : [RING.at[to].x, 1.55, RING.at[to].z];
     /* a look's direction against where n stood (rel), the body's share of it, and where the face ends up (body and head) */
     const rtRel = (n, yaw) => rtD(yaw - RING.at[n].ry);
-    const rtBody = (rel) => Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
-    const rtFace = (rel) => { const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
+    /* (28 Dec 2026, R302, now that the camera goes from one to the next: whoever LISTENS looks at whoever speaks, as people in a circle do: `soft`, his head alone, no further than half a neck's reach, a little after the first word and each in his own time; his feet and shoulders stay as they stood) */
+    const RHEAR = { reach: 0.5, late: 0.22, tail: 0.15 };
+    const rtBody = (rel, soft) => soft ? 0 : Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
+    const rtFace = (rel, soft) => { if (soft) return Math.max(-RHEAR.reach, Math.min(RHEAR.reach, rel)); const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
     /* each one's turns as keys { t, to } (to null: back to rest): each line an interval, the latest begun one ruling while it
        runs; a return followed within RTURN.glide by a new turn is dropped. Made once a clock */
     const RT_AIMS = new WeakMap();
@@ -10766,14 +10768,17 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       if (RT_AIMS.has(T)) return RT_AIMS.get(T);
       const I = {}; for (const n of RING.order) I[n] = [];
       for (const key of SAID.open) { const to = RING_TO[key]; if (T[key] == null || !to || !LINES[key]) continue; const w = WHO_KEY[LINES[key][0]];
-        if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to }); }
+        if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to });
+        /* (the others to whoever speaks; Ryan only where he is spoken to: he keeps to the trees) */
+        if (w && I[w]) RING.order.forEach((n, i) => { if (n !== w && (n !== 'ryan' || to === 'ryan')) I[n].push({ a: T[key] + RHEAR.late + RTURN.stag[i] * 1.6, b: T[key] + (SECS[key] || 2.5) + RHEAR.tail + RTURN.stag[i], to: w, soft: true }); }); }
+      if (T.zv54o2 != null) RING.order.forEach((n, i) => I[n].push({ a: T.zv54o2 + (n === 'ryan' ? 0.05 : 0.15 + RTURN.stag[i]), b: T.zv54o2 + (SECS.zv54o2 || 1.4) + 0.35 + RTURN.stag[i], to: 'me', soft: true }));
       if (T.js54o4 != null && T.ds54o2 != null) { const a = T.js54o4 + RTURN.look, b = T.ds54o2 + (SECS.ds54o2 || 2.5) + RTURN.tail;
         RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i], b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
       const A = {};
       for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
         let cur = null;
-        for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || e.a > best.a)) best = e;
-          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to }); cur = to; } }
+        for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || (!e.soft && best.soft) || (!!e.soft === !!best.soft && e.a > best.a))) best = e;      // (what he says himself stands over whom he listens to)
+          const to = best ? best.to : null, soft = !!(best && best.soft); if (to !== cur) { K.push({ t, to, soft }); cur = to; } }
         A[n] = K.filter((e, i) => !(e.to == null && K[i + 1] && K[i + 1].to != null && K[i + 1].t - e.t < RTURN.glide)); }
       RT_AIMS.set(T, A); return A;
     }
@@ -10789,7 +10794,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       for (let i = 0; i < K.length; i++) { const e = K[i]; if (t < e.t) break;
         const x = Math.min(t, i + 1 < K.length ? K[i + 1].t : t) - e.t, look = k > 0.002;
         if (e.to != null) { const g = rtPt(e.to), rel = rtRel(n, Math.atan2(g[0] - q.x, g[2] - q.z)), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
-          const fT = rtFace(rel), bT = rtBody(rel), f0 = look ? face : 0;
+          const fT = rtFace(rel, e.soft), bT = rtBody(rel, e.soft), f0 = look ? face : 0;
           const dH = Math.max(RTURN.minH, 1.875 * Math.abs(fT - f0) * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minB, 1.875 * Math.abs(bT - body) * rtDeg / RTURN.bodyRate);
           const uH = c01(x / dH), uP = rtEase(uH);
           if (look) { face = lp(face, fT, uP); dist = lp(dist, gd, uP); y = lp(y, g[1], uP); } else { face = fT; dist = gd; y = g[1]; }
