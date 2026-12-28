@@ -1,0 +1,17 @@
+{
+ "id": "28162242-ROAD",
+ "by": "ROAD",
+ "commit": "92649fc1d2eb81acab3df71f56c5ad1bb57ed626",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net opening-on-tip",
+   "run": "node tools/net/net.mjs check e5c3 --build dist --words 500",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28162242-ROAD.patch"
+}
