@@ -1,3 +1,0 @@
-# fo.sh <key>: films of the chapter as it stands on the tip (o) and as the patch makes it (n), side by side, one tar home
-K=$1; shift; J=$(ls src/chapters/*/$K.js); git show HEAD:$J > /tmp/$K.old.js; cmp -s /tmp/$K.old.js $J && echo "OLD AND NEW ARE THE SAME"; export OUTW=0 SHOT=400; D=/root/move/films/$K-pairs; rm -rf "${D:?}"; mkdir -p $D
-for q in "$@"; do ( w=${q%%:*}; r=${q#*:}; f=${r%%:*}; s=${r##*:}; [ $w = o ] && export CHFILE=/tmp/$K.old.js || export CHFILE=$PWD/$J; [ $s = desk ] && export DESK=1; node tools/gpu/recany.mjs $D/$w $K:$f ) & done; wait; cd $D; find . -name page -o -name small | xargs rm -rf; find . -type f | xargs ls -la | awk '{print $5,$9}'; /root/home.sh $D

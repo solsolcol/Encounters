@@ -17,15 +17,17 @@ const PUT = [
   ['plHook', "(wet ? PLNOSE : ", "(wet || nose ? PLNOSE : "],
   /* the nose's own shade stays on the face, the jaw's on the neck: with a head bowed the first fell on a chest as a round spot, and the second took the orange leaves printed on a shirt for skin (episode 5 chapter 4's Ryan and Jason) */
   /* the edge from a lamp behind somebody lies on what faces the lens, never on the inside of a sleeve or a back seen through an armpit (bodies whose shade was never traced: white flakes at Auntie Lily's arm, 28 Dec 2026) */
-  ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * lid_ * plPass(d) : 0.0);'],
+  /* THE EDGE ON THE SKIN OF A BODY NOBODY TRACED (28 Dec 2026, readers of the opening: "a jagged white line along her jaw", "a glowing white band on her wrist"): under half of it, and none along the jaw's own line, where the skin folds from the face to the neck and its few corners made the light a torn strip */
+  ['PLGLSL', 'plNw = 0.0, plNk = 1.0;', 'plNw = 0.0, plNk = 1.0, plJb = 0.0;'],
+  ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * (1.0 - plJb) * lid_ * plPass(d) : 0.0);'],
   ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
-  ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk;'],
+  ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk; plJb = plSk * uPlSt.w * smoothstep(0.045, 0.012, s_) * (1.0 - smoothstep(0.085, 0.115, ax_));'],
   /* and the inside of a collar, close round the neck, has the neck's dark: where nobody traced it, it was the brightest line of a shirt (28 Dec 2026) */
   ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor'],
   /* on a body nobody traced (uPlSt.w) the lamp behind lies on the rim alone: a sleeve's inside and the crest of a trouser had a white line of it */
   /* the edge's own shine a fifth of it on a body nobody traced, and none on the front of a face: it stood there as a white wire along nose, forehead and ear (a judge, 28 Dec 2026) */
   ['PLEDGE', '(0.03 + uPlNk.z * g_) * smoothstep(-0.05, 0.45, n0)', '(0.03 + uPlNk.z * g_) * mix(1.0, 0.2 * ff_, uPlSt.w) * smoothstep(-0.05, 0.45, n0)'],
-  ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_) * mix(0.5, 1.0, max(plSk, hk_)), uPlSt.w) * clamp('],
+  ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_) * mix(mix(0.5, 0.45, plSk), 1.0, hk_), uPlSt.w) * clamp('],
   /* under the ears a dark paint is hair only where it is no colour: a navy collar and a green shirt near a nape went grey (28 Dec 2026) */
   ['PLGLSL', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()); }', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()) * mix(1.0, smoothstep(0.62, 0.86, c.r / max(max(c.g, c.b), 1e-4)), smoothstep(0.0, -0.06, vPlW.y - uPlH.y)); }'],
   /* a chapter whose own paint has a law for its hair already (index.mjs `locks`: hair 2) keeps that law whole: nothing of this one's, but no lamp's shine on it either, out to the last strand (white dots round a crown, 28 Dec 2026) */

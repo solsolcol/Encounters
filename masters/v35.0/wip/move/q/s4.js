@@ -1,2 +1,0 @@
-const out = []; for (const [fn, ts] of [['open', [1, 45]], ['fence', [3, 45]], ['endA', [22, 26, 33, 45, 60, 75]]]) { const [film] = FILM(fn); for (const t of ts) { film.frame(t - 0.04); film.frame(t); const r = []; for (const n in cast) { const P = cast[n]; if (P && P.ready && P.group.visible) { const q = NDC(P.group.position.x, P.group.position.y + 0.9, P.group.position.z); r.push(n.slice(0, 5) + ' ' + q[0] + ',' + q[1]); } } out.push(fn + ' ' + t + ' near ' + camera.near.toFixed(1) + ' ' + r.join(' | ')); } }
-return out.join('\n');

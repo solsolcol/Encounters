@@ -1,8 +1,8 @@
 diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
-index f0b20870..a89b4a48 100644
+index f0b20870..e8add262 100644
 --- a/docs/V35.0-SHOTS.md
 +++ b/docs/V35.0-SHOTS.md
-@@ -32,6 +32,7 @@ What a director reaches for, and how it is said:
+@@ -32,12 +32,14 @@ What a director reaches for, and how it is said:
  | a move that begins when something happens | `push: 1.3, starts: 2.5, ends: 7` (seconds into the shot; slowly begun, slowly ended) |
  | somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `take: [0.4, 0.3]`: how much of the picture they may cover (nothing said: a quarter of a phone's, a sixth of a desktop's; he stays that edge as he turns, the lens stepping aside with him) |
  | everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp |
@@ -10,7 +10,14 @@ index f0b20870..a89b4a48 100644
  | somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
  | a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
  | a light that stands in the place (a stall, a street lamp, a candle) | `key: { at: [x, y, z], k, color }`: from there, `far` (2.4) metres along the line from their eyes to it and never beyond it, and it goes on coming from there as they move; said once a film, every picture of a scene is lit from one side of the room |
-@@ -85,3 +86,8 @@ What a director reaches for, and how it is said:
+ | a silhouette | `key: 0, torch: 0` before something bright |
+ | somebody left out while they are spoken of | do not name them: only the solver's `!` says that somebody is cut by an edge |
+ | a rule broken on purpose | `as: 'said'`: drawn as written, still told |
++| what he alone feels (`kit.press`, `kit.edge`, `kit.chill` with `cine`) | nothing to say: drawn in his own `eyes` alone, gone on the frame the lens stands outside him, back with the next `eyes`; the chapter's own numbers go on underneath (proof: feltInside) |
+ | the focus going from one to the other | `rack: [[1.4, 'ryan']]` |
+ | the line between two crossed | write the side: `side`, `aside` or `eye` (it is told, and drawn) |
+ 
+@@ -85,3 +87,8 @@ What a director reaches for, and how it is said:
  ## 6. What it costs
  
  Nothing where nothing is declared. Declared: at a cut one place is set out from what was found beforehand; one lens a frame after that. A light is the lamp that is there already, moved: no program is made anew. A near picture draws near bodies: a film's cost is counted per shot (`tris`, `calls` in board.json).
@@ -20,10 +27,10 @@ index f0b20870..a89b4a48 100644
 +- Two people a metre apart leave a shoulder little room on a phone: he covers what he is to frame, or is a strip at the edge. Give him `take`, or 1.4 m between them.
 +- A near one who turns round while the lens looks past him shows his face, soft and large, for a second: turn him before the shot begins or cut on the turn.
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 2061090e..1a6fe56a 100644
+index 2061090e..76bb728c 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
-@@ -5392,6 +5392,19 @@ K.gradeSeam = await (async () => {
+@@ -5392,6 +5392,25 @@ K.gradeSeam = await (async () => {
      try { const none = await ask(null), was = await ask(F), n1 = E.focus().edges, now = await ask({ ...F, edge: true }), f = E.focus(), n2 = f.edges, again = await ask(F), n3 = E.focus().edges; let same = 0; for (let i = 0; i < was.length; i++) if (was[i] !== again[i]) same++;
        return { never: n0, notAsked: n1 - n0, asked: n2 - n1, on: f.edge, after: n3 - n2, side: [off(none, was), off(none, now)], room: [rough(none), rough(was), rough(now)], same, err: gl.getError() }; }
      finally { K.focus(null, { secs: 0 }); window.__clk.go(); for (const m of own) { sc.remove(m); m.geometry.dispose(); m.material.dispose(); } tx.dispose(); } }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
@@ -40,11 +47,17 @@ index 2061090e..1a6fe56a 100644
 +      return { rad: +RAD.toFixed(1), n: q.n, step: q.step.map(s => +(s / q.n).toFixed(1)), line: q.line.map(s => +(s / q.n).toFixed(1)), mid: +(q.mid / q.n).toFixed(1), hi: +(q.hi / q.n).toFixed(1), lo: +(q.lo / q.n).toFixed(1), inside: q.inside, off: q.off, notAsked: n1 - n0, asked: n2 - n1, err: gl.getError() }; }
 +    finally { K.focus(null, { secs: 0 }); window.__clk.go(); for (const m of own) { sc.remove(m); m.geometry.dispose(); m.material.dispose(); } tx.dispose(); } }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
 +  R.focusFront = !ft.bad && ft.n > 20 && ft.hi - ft.lo > 60 && ft.step[0] > 0.8 * (ft.hi - ft.lo) && ft.step[1] > 0.6 * ft.step[0] && ft.step[2] < 0.35 * ft.step[0] && ft.line[2] < 0.16 * ft.step[0] && ft.mid - ft.lo > 0.35 * (ft.hi - ft.lo) && ft.mid - ft.lo < 0.75 * (ft.hi - ft.lo) && ft.inside < 12 && ft.off === 0 && ft.notAsked === 0 && ft.asked >= 3 && ft.err === 0; console.log('focusFront', JSON.stringify(ft));
++  /* (28 Dec 2026) WHAT HE FEELS IS NOT SEEN FROM OUTSIDE HIM. The cold, the glow at the edges and the pressing-in, all asked for in this film: there while the film has no shots of its own; gone in a picture taken of the room, on the very frame; there again in his own eyes; their own numbers the same all through; and let go, all as it was */
++  const ou = await p.evaluate(async () => { const E = window.__enc, K = E.kit, frs = (n) => window.__clk.frames(n), ids = ['chillBlur', 'chillTint', 'edgeGlow'], read = () => ({ shown: ids.map(id => { const e = document.getElementById(id); return !e.classList.contains('hide') && e.style.visibility !== 'hidden'; }), press: E.press().live, k: [E.press().k, E.stakes().edge.k] });
++    window.__clk.hold(); K.chill(0.8, { secs: 0, cine: true }); K.press(0.8, { secs: 0, cine: true }); K.edge({ color: '255,40,30', k: 1, secs: 0.01, cine: true }); window.__clk.step(40); await frs(6); window.__clk.hold(); await frs(2);
++    const C = E.chapter, had = C.filmLife, out = {}; try { out.none = read(); for (const [n, shots] of [['room', [{ t: 0, wide: [1.2, 1.5, 1.2], at: [0, 1, 0] }]], ['eyes', [{ t: 0, eyes: true }]], ['again', [{ t: 0, wide: [1.2, 1.5, 1.2], at: [0, 1, 0] }]]]) { C.filmLife = { '*': { shots } }; E.lifeAgain(); await frs(1); out[n] = read(); } } finally { if (had === undefined) delete C.filmLife; else C.filmLife = had; E.lifeAgain(); }
++    await frs(2); out.after = read(); K.chill(0, { secs: 0, cine: false }); K.press(0, { secs: 0, cine: false }); K.edge(null); window.__clk.step(40); await frs(30); await window.__clk.go(); out.gone = read(); return out; }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
++  { const all = (o, v) => !!o && o.shown.every(x => x === v) && o.press === v; R.feltInside = !ou.bad && all(ou.none, true) && all(ou.room, false) && all(ou.eyes, true) && all(ou.again, false) && ou.room.k.every((k, i) => Math.abs(k - ou.none.k[i]) < 0.02) && ou.after.press === true && ou.gone.shown.every(x => !x); if (!R.feltInside) console.log('feltInside', JSON.stringify(ou)); }
    R.focusEdge = !ed.bad && ed.never === 0 && ed.notAsked === 0 && ed.asked >= 3 && ed.on === true && ed.after === 0 && ed.side[1] < 0.12 && ed.side[1] < 0.6 * ed.side[0] && ed.room[1] < 0.5 * ed.room[0] && ed.room[2] < 1.15 * ed.room[1] + 0.5 && ed.same === 0 && ed.err === 0;
    if (!R.focusEdge) console.log('focusEdge', JSON.stringify(ed));
    await p.evaluate(() => window.__enc.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 })); await fr(2);
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 3c438315..fbce1654 100644
+index 3c438315..02134870 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -211,7 +211,7 @@ export function filmLife(THREE, K) {
@@ -56,6 +69,15 @@ index 3c438315..fbce1654 100644
      } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
  
      /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */
+@@ -232,7 +232,7 @@ export function filmLife(THREE, K) {
+   const listed = (D) => (D && D.shots ? windowsOf(D.shots, camera.aspect < 1, Infinity).map(([a, b, C], i) => ({ i, t0: a, t1: b, kind: kindOf(C), who: whoOf(C) || null, why: C.why || null, lit: C.key !== undefined })) : null);
+   /* (under the curtain) does any film ask whom it looks at: then everybody is read there */
+   const asksHeads = (L) => IS(L) && Object.keys(L).some(k => { const D = declOf(L, k === '*' ? 'intro' : k); return !!D && ['float', 'focus', 'keep', 'place', 'cut', 'shots'].some(n => D[n] || (Array.isArray(D.at) && D.at.some(a => a[1] && a[1][n]))); });
+-  return { begin, lay, off, tryKey: (k) => { force = k; }, tellAll: SH.tellAll, kept: (L, name) => { const D = declOf(L, name); return D && Array.isArray(D.shots) ? D.shots.map(C => [C.t, SH.keptOf(C)]) : null; }, declOf, list: (L, name) => listed(declOf(L, name)), lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, get shotAt() { return S.shot && S.shot.shot ? S.shot.t0 : null; }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
++  return { begin, lay, off, outside: () => !!(S.D && S.D.shots && S.shot), tryKey: (k) => { force = k; }, tellAll: SH.tellAll, kept: (L, name) => { const D = declOf(L, name); return D && Array.isArray(D.shots) ? D.shots.map(C => [C.t, SH.keptOf(C)]) : null; }, declOf, list: (L, name) => listed(declOf(L, name)), lookOf, asksLook, asksFocus, warm: (L) => (asksHeads(L) ? HD.warm() : 0), get name() { return S.name; }, get laid() { return S.laid; }, get other() { return !!(S.laid && S.shot); }, get shotAt() { return S.shot && S.shot.shot ? S.shot.t0 : null; }, forget: () => { off(); if (S.told && S.told[1] !== 'off') tell(S.told[0], 'off'); S = FRESH(); },
+     report: () => ({ film: S.name, on: !!S.D, lays: N.lays, films: N.films, n: S.n, cuts: N.cuts.slice(-60), opens: N.opens.slice(), notes: SH.notes.slice(), shots: S.D && S.D.shots ? { all: listed(S.D), now: S.shot && S.shot.shot ? { t0: S.shot.t0, how: S.shot.how, d: S.shot.d, x: S.shot.x, y: S.shot.y, z: S.shot.z, now: S.shot.now, yaw: S.shot.yaw, pitch: S.shot.pitch, fov: S.shot.fovNow, of: S.shot.P ? S.shot.P.map(q => q[0].bone.id) : S.shot.H ? [S.shot.H.bone.id] : [] } : null } : null, out: S.out.slice(), kh: S.kh, kb: S.kb, ev: S.ev, stand: S.stand, flo: S.flo, nz: S.nz, v: S.v, ph: S.ph, nods: S.nods, heads: S.heads.length, who: S.who ? S.who.bone.name + '#' + S.who.bone.id : null, eyes: (a => (a ? { q: a.q, size: a.size } : null))(S.all.find(a => a.H === S.who)), shot: S.shot ? { how: S.shot.how, size: S.shot.C.size, on: whoOf(S.shot.C) || null, sd: +(S.shot.sd || 0).toFixed(3), tried: S.shot.tried, eye: S.shot.eye } : null, pl: S.pl.slice(0, 2), d: S.d, pull: S.pull, keep: S.keep, laid: S.laid, faces: S.D ? S.heads.filter(h => HD.seen(h)).map(h => { const e = HD.eyes(h, h._r || (h._r = {})); return [h.bone.id, ...[e.p.x, e.p.y, e.p.z, h.tall, e.f.x, e.f.y, e.f.z].map(v => +v.toFixed(4))]; }) : [] }) };
+ }
+ export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 index 4c2f6ad8..4d55b61a 100644
 --- a/src/films/shots.mjs
@@ -72,9 +94,18 @@ index 4c2f6ad8..4d55b61a 100644
    /* where the light on them stands (`key`), found once as the shot begins, from where the lens stood then: a lamp does not go with a lens. Back: { at, to, k, f, wide, color } */
    function keyed(X, K1, KS, force) {
 diff --git a/src/main.js b/src/main.js
-index f65abbde..ab84699e 100644
+index f65abbde..63f1e8cc 100644
 --- a/src/main.js
 +++ b/src/main.js
+@@ -3042,7 +3042,7 @@ function pressTick() {
+   press.beat *= Math.exp(-dt * 5.5);
+ }
+ function pressFree() { if (press.tex) press.tex.dispose(); press.tex = null; press.w = press.h = 0; }
+-function pressLive() { return CHILL_LIVE(state) || (press.cine && state === 'cine'); }
++function pressLive() { return CHILL_LIVE(state) || (press.cine && state === 'cine' && !lifeOut); }
+ /* after both passes: the frame copied, then drawn back pressed. `band` is the letterbox's band while a film's passes are
+    scissored to it (its edges are the edges it presses from) */
+ function pressPass(band) {
 @@ -3247,7 +3247,7 @@ const GRADE_FRAG = `
  uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
  uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
@@ -130,7 +161,21 @@ index f65abbde..ab84699e 100644
      }
    }
    vec3 own = col;
-@@ -3398,7 +3404,7 @@ function gradeBuild() {
+@@ -3371,7 +3377,12 @@ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that
+    not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
+ const LIFE_ROLLED = new WeakSet();
+ function rollOwed(any) { return (any || OPT.preroll) && CH.filmLife && !LIFE_ROLLED.has(CH.filmLife) && (LIFE.list(CH.filmLife, 'intro') || []).length ? CH_KEY + ': its opening is shot again (filmLife.intro.shots) and none of its shots was drawn under the curtain: its stage\'s preroll, `yield* ctx.rollShots(\'intro\', <the film>, <its end>)`' : null; }
+-function lifeLay() {
++/* (28 Dec 2026, DIR's ask) WHAT HE FEELS IS NOT SEEN FROM OUTSIDE HIM. The cold at the edges of his sight (kit.chill), the glow there (kit.edge) and the picture pressed in (kit.press) are his own senses; asked for in a film that is shot again, they lay over a picture of his face as well, and over one from high above him. In such a film, on any picture that is not his own eyes, they are not
++   drawn, and are there again with the next that is: their own numbers go on underneath, untouched. Written as the lens is laid, in the very frame of the cut. A film with no shots of its own never comes here with anything but `false` */
++let lifeOut = false;
++function lifeOutSet(on) { if (on === lifeOut) return; lifeOut = on; for (const id of ['chillBlur', 'chillTint', 'edgeGlow']) { const e = document.getElementById(id); if (e) e.style.visibility = on ? 'hidden' : ''; } }
++function lifeLay() { const r = lifeLaid(); lifeOutSet(state === 'cine' && !!cine && LIFE.outside()); return r; }
++function lifeLaid() {
+   const now = performance.now() / 1000, L = CH.filmLife;
+   if (state === 'cine' && cine) {
+     if (lifeC !== cine) { lifeC = cine; LIFE.begin(cine.name || '', LIFE.declOf(L, cine.name), L.found && L.found[cine.name]); }
+@@ -3398,7 +3409,7 @@ function gradeBuild() {
                  black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                  vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                  shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
@@ -139,7 +184,7 @@ index f65abbde..ab84699e 100644
                  cNear: { value: 0.08 }, cFar: { value: 160 } },
      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
      fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
-@@ -3462,7 +3468,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' ||
+@@ -3462,7 +3473,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' ||
     pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
     drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
  const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
@@ -148,7 +193,7 @@ index f65abbde..ab84699e 100644
  const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
  function kitFocus(o, opts = {}) {
    gradeSync();
-@@ -3474,14 +3480,14 @@ function kitFocus(o, opts = {}) {
+@@ -3474,14 +3485,14 @@ function kitFocus(o, opts = {}) {
    if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
    if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
    if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
@@ -165,7 +210,7 @@ index f65abbde..ab84699e 100644
  /* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110, src/faces/skin.mjs) STANDS IN THE DEPTH WHERE THE PICTURE HAS IT: the one plain material laid over this drawing knows nothing of the list and drew every talking face with its mouth shut, and the city showed sharp in a strip along
     the chin and between the lips. Such a face is given its own depth material (fxDepth) while the pass draws, and its paint again after it. No such face in the world: nothing is swapped or made. `focusSkins(true)` returns what `focusSkins(false, that)` puts back. Proven by fixturetest (focusFace) */
  function focusSkins(on, was) {
-@@ -3512,15 +3518,36 @@ function focusEdgeBuild() {
+@@ -3512,15 +3523,36 @@ function focusEdgeBuild() {
    if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
    focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
  }
@@ -206,7 +251,7 @@ index f65abbde..ab84699e 100644
  }
  function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
  /* the depth of the world as this frame's lens sees it, at half size: what is see-through, a sprite, or draws its own picture
-@@ -3659,7 +3686,6 @@ function gradePass(band) {
+@@ -3659,7 +3691,6 @@ function gradePass(band) {
        /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
           desktop soften alike, eased in and out by the pull */
        U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
@@ -214,7 +259,33 @@ index f65abbde..ab84699e 100644
        if (focus.edge) focusEdgePass(U);
      }
      U.focusOn.value = fl ? (focus.edge === 2 ? 3 : focus.edge ? 2 : 1) : 0;
-@@ -27099,7 +27125,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -3869,7 +3900,7 @@ function smearPass() {
+   } catch (err) { smear.ok = false; smearFree(); console.warn('smear: off for this session', err); }
+ }
+ function coldOff() {
+-  chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false);
++  chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false); lifeOutSet(false);
+   kitPulse = null;
+   smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree();
+ }
+@@ -26577,7 +26608,7 @@ function tick(now = 0) {
+   const sD = performance.now();            // v33.0 (R109): the drawing's own time
+   const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;
+   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
+-  if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
++  if (CH.filmLife) lifeLay(); else if (lifeOut) lifeOutSet(false);                // v35.0 (seam 111): a hand on the lens, for this one picture
+   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
+   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
+      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
+@@ -27026,6 +27057,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
+   rollOwed: (any) => rollOwed(any),
++  lifeAgain: () => { lifeC = null; },      // (the tests': a film's declaration read again while it plays)
+   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
+   lifeKept: (name) => LIFE.kept(CH.filmLife, name),
+   lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
+@@ -27099,7 +27131,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                   },
                   /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                   shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)

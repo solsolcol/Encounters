@@ -1,3 +1,0 @@
-# pr.sh <key> <o|n>:<film>:<screen> ... : more pairs of films (o: as on the tip, n: as the patch makes it) into /root/move/films/<key>-pairs2, sent home
-K=$1; shift; J=$(ls src/chapters/*/$K.js); git show HEAD:$J > /tmp/$K.old2.js; export OUTW=0 SHOT=400; D=/root/move/films/$K-pairs2; mkdir -p $D
-for q in "$@"; do ( w=${q%%:*}; r=${q#*:}; f=${r%%:*}; s=${r##*:}; [ $w = o ] && export CHFILE=/tmp/$K.old2.js || export CHFILE=$PWD/$J; [ $s = desk ] && export DESK=1; node tools/gpu/recany.mjs $D/$w $K:$f ) & done; wait; cd $D; find . -name page -o -name small | xargs rm -rf; find . -type f | xargs ls -la | awk '{print $5,$9}'; /root/home.sh $D

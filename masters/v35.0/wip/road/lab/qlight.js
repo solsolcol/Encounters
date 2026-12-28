@@ -1,6 +1,0 @@
-const v = new THREE.Vector3(), R1 = (a) => a.map(x => +x.toFixed(2));
-const read = () => { const R = {}; for (const n in cast) { const P = cast[n]; if (!P || !P.group || !P.group.visible || !P.head) continue; P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(v); const x = P.group.position.x, z = P.group.position.z, s = roadNear(x, z); R[n] = [...R1([v.x, v.y, v.z]), 's' + s.s.toFixed(1), 'd' + s.d.toFixed(1)]; } return R; };
-const o = { VZ0, HALL54, RS: Object.fromEntries(Object.entries(RS).filter(([k, x]) => typeof x === 'number' || Array.isArray(x))), LAMPS: LAMPS.map(l => ({ s: l.s, x: +l.x.toFixed(2), z: +l.z.toFixed(2), st: l.st, k: l.k, w: l.lit && l.lit.w, lx: l.lit && +l.lit.x.toFixed(2), lz: l.lit && +l.lit.z.toFixed(2) })) };
-const ASK = { open: [10, 60, 84], fence: [9.2, 30, 60], turn: [1, 12], endA: [3, 14, 30, 45, 80, 110], endB: [3, 15, 24, 40, 60, 80], endC: [3, 12, 20, 40, 70, 100], endD: [3, 8, 12, 21, 29, 45, 60, 80] };
-for (const [fn, ts] of Object.entries(ASK)) { let film; try { film = FILM(fn)[0]; } catch (e) { o[fn] = String(e.message); continue; } o[fn] = {}; for (const t of ts) { film.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(v); o[fn][t] = { eye: R1([v.x, v.y, v.z]), yaw: YAW(), who: read() }; } }
-return JSON.stringify(o);

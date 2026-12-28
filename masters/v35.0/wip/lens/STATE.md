@@ -1,7 +1,6 @@
-# LENS (28 Dec 2026, 12:00 UTC): where it stands
-- IN THE BRANCH: the engine (build 264); lens-2 laid by MAIN (goes with the next build).
-- READY, NOT YET SENT: OUT/lens-3.diff + COMMIT-lens-3.txt (the soft one in front, any shot): proof focusFront with two planted faults found, the finale's opening 680 pictures the same to the last point; the whole fixturetest running (28115322-LENS 01, card2; that run had the proof before `line`).
-- READY: OUT/village.diff + COMMIT-village.txt (all but the supper's table): motion check both frames 0 new, inventory nothing gone, net THE SAME with its reasons (tools/net/allow/e5c4-village.json), walk passed. OUT/village-table.diff + COMMIT-village-table.txt goes in WITH DIR's places (turned table, setAt(-1.6, 98.2, Math.PI / 2)).
-- WAITING: card1: 28115104 (what it costs, picture by picture, inside DIR's whole copy), 28115109 (a pair with the focus alone changed), 28115816 (the opening before / after with the turned table); github: 28115840 (net, walk with the table), 28115845 (net without it).
-- NEXT: look at 28115816 full size (desk 02, phone 02 03, 20 the taxi's number), pairs for the judge, message to main; then DIR's ask of 11:40 (press, edge, chill are what HE feels: nought on any picture that is not `eyes`).
-- Scripts: w/tip.sh (my copy onto the branch: lens-2 if owed, lens-3, village), w/split.sh (cuts the two village pieces), w/whole.sh (DIR's whole copy on card1; COSTS=1, FOCUS=1), w/allow.py (reasons), w/ftest.mjs + plant3.sh (the focus's proof alone).
+# LENS · STATE (28 Dec 2026, 12:23 UTC)
+Tree: ag/lens/tree = the tip + lens-2 + lens-3 (the soft one in front, what he feels in his own eyes) + the village, all in the index.
+HANDED OVER: OUT/village.diff, OUT/village-table.diff (with DIR's places), OUT/lens-3.diff (= lens-34) + COMMIT words.
+RUNNING: card1 28121334 (pairs for the judge: the whole copy bare / lived in, last cut).
+NOW: THE DEPTH OF THE SOFT FOCUS, LIGHT (MAIN 12:16: 4.2 M triangles on a phone, 1.6 wanted): (A) what stands so far off that its softness is the far end's own: not drawn a second time; (B) each body by its lightest list (geometry.userData.lists, own), agreed with HEADS. Measure: w/who.mjs, w/who.sh.
+THEN: the stallholder left out at MAIN's word. saidFilm red once in 28115322, not in 28120244: a hurry of the machine's.

@@ -5,7 +5,7 @@ s=open(R+'masters/v32.0/parts/z_tail.js',encoding='utf-8').read(); i=s.find('OP5
 D=json.load(open(R+'masters/v32.0/script/lines.json',encoding='utf-8')) if __import__('os').path.exists(R+'masters/v32.0/script/lines.json') else None
 L={r['key']:r for r in (D['lines'] if D else [])}
 c=open(R+'src/chapters/e5/e5c4.js',encoding='utf-8').read()
-m=re.search(r'SECS = \{(.*?)\};',c,re.S); SECS={k:float(v) for k,v in re.findall(r"(\w+):\s*([0-9.]+)",m[1])} if m else {}
+SECS={k:float(v) for k,v in re.findall(r"'(\w\w54\w+)':\s*([0-9.]+)",c)}
 seq=re.findall(r"\['(@?\w+)'(?:,\s*([0-9.]+))?\]|\[([0-9.]+)\]",a[a.find('tl('):a.find(']]);')+2]); print('')
 t=1.2; T={}
 for n,g,w in seq:

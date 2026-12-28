@@ -1,74 +1,42 @@
 {
  "01": {
-  "moment": "the turn, 10.6 s, desktop",
-  "new": "Y"
- },
- "02": {
-  "moment": "ending A, 80 s, desktop: the morning",
-  "new": "Y"
- },
- "03": {
-  "moment": "the fence, 11.5 s, desktop",
-  "new": "X"
- },
- "04": {
-  "moment": "the fence, 34 s, phone",
-  "new": "X"
- },
- "05": {
-  "moment": "ending A, 14 s, phone",
-  "new": "X"
- },
- "06": {
-  "moment": "the opening, 43 s, desktop",
-  "new": "X"
- },
- "07": {
-  "moment": "the fence, 9.2 s, phone: a face under his torch",
-  "new": "Y"
- },
- "08": {
-  "moment": "ending C, 33 s, desktop",
-  "new": "Y"
- },
- "09": {
-  "moment": "ending A, 30 s, desktop",
-  "new": "Y"
- },
- "10": {
-  "moment": "the opening, 66 s, desktop: all of them before the hall",
-  "new": "X"
- },
- "11": {
   "moment": "the opening, 21.5 s, phone: a face before the stalls",
   "new": "Y"
  },
- "12": {
-  "moment": "play, the way back, looking round, phone",
+ "02": {
+  "moment": "the opening, 66 s, desktop: all of them before the hall",
+  "new": "X"
+ },
+ "03": {
+  "moment": "the turn, 14.5 s, phone",
   "new": "Y"
  },
- "13": {
-  "moment": "ending B, 15.2 s, phone: a face under his torch",
+ "04": {
+  "moment": "the fence, 11.5 s, desktop",
   "new": "Y"
  },
- "14": {
+ "05": {
   "moment": "ending D, 33 s, desktop",
   "new": "X"
  },
- "15": {
-  "moment": "ending B, 32 s, phone",
-  "new": "Y"
- },
- "16": {
+ "06": {
   "moment": "the opening, 26 s, phone",
-  "new": "Y"
- },
- "17": {
-  "moment": "ending C, 20 s, phone",
   "new": "X"
  },
- "18": {
-  "moment": "the turn, 14.5 s, phone",
+ "07": {
+  "moment": "the opening as DIR shot it, 47 s, desktop: he looks down at the boy",
   "new": "Y"
+ },
+ "08": {
+  "moment": "the opening as DIR shot it, 60 s, phone: his face",
+  "new": "Y"
+ },
+ "09": {
+  "moment": "play, the way back, looking round, phone",
+  "new": "Y"
+ },
+ "10": {
+  "moment": "ending A, 30 s, desktop",
+  "new": "X"
  }
 }

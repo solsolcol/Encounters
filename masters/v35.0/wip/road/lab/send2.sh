@@ -1,3 +1,0 @@
-#!/bin/bash
-# send2.sh <what> : my tree and the lab's files to the card
-R=/tmp/claude-0/s/917798009212/scratchpad/ag/road; L=$R/lab; cd $R/tree && git add -N masters/v32.0/parts src/light tools/light tools/net/allow tools/gpu 2>/dev/null; git diff --binary HEAD -- masters src docs/SEAMS.md fixturetest.mjs tools/light tools/gpu tools/net/allow > ../road.wip.diff; cd /home/user/Encounters && timeout 200 python3 -I tools/farm/farm.py ask "road $1" 'ls farm-with' --light --patch $R/road.wip.diff --with $L/lab.sh,$L/light_engine.py,$L/sight_warm.py,$L/light_lay.py,$L/c_castlight.js,$L/light_num.json,$L/lightlab.mjs,$L/labh.sh,$L/both7.sh,$L/moments.js,$L/sets.js,$L/grid.py,$L/rl.mjs,$L/v2.json,$L/gpu54.js,$L/gpu.json --by ROAD --on card1 2>&1 | grep -v '^$' | tail -3

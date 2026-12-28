@@ -1,0 +1,52 @@
+import os,json,re
+def edit(f, reps):
+    s=open(f,encoding='utf-8').read()
+    for a,b in reps:
+        assert s.count(a)==1,(f,s.count(a),a[:140]); s=s.replace(a,b)
+    open(f+'.t','w',encoding='utf-8').write(s); os.replace(f+'.t',f)
+P='masters/v30.0/parts/'
+# ---- the engine: films that are objects and not functions, a line's own looks, nobody nods while something has him, lies or sleeps
+edit('src/faces/folk.mjs',[
+ ("['says', 'keeps', 'startle', 'glint', 'place', 'stance', 'skin', 'cry', 'onFilm']","['says', 'keeps', 'startle', 'glint', 'place', 'stance', 'skin', 'cry', 'onFilm', 'times']"),
+ ("  { const [films, list, end] = K.films, put = (X, name, T) => { if (!X || !X.frame) return X; const f0 = X.frame; X.frame = function (t) { before(); film = { name, T, t, n: 0, X };",
+  "  { const [films, list, end] = K.films, put = (X, name, T0_) => { if (!X || !X.frame) return X; const f0 = X.frame; X.frame = function (t) { before(); film = { name, T: typeof T0_ === 'function' ? T0_() : T0_, t, n: 0, X };"),
+ ("for (const n of list) if (typeof films[n] === 'function') films[n] = lay(films[n], n); if (end)","for (const n of list) if (typeof films[n] === 'function') films[n] = lay(films[n], n); else if (films[n]) put(films[n], n, (K.times || {})[n]); if (end)"),
+ ("       moods, awake, says, keeps, startle, murmur, glint, place, stance, lights, skin,      as cast.mjs takes them (`moods.play`: a function of who)",
+  "       moods, awake, says, keeps, startle, murmur, glint, place, stance, lights, skin,      as cast.mjs takes them (`moods.play`: a function of who). With a `place` a line's own `Looks` (its note) move the speaker's eyes while he says it, over `to`\n       times: { open: () => OP52, .. },      the clocks of films that are objects and not functions;      who: { darren: { re, murmur } },      whatever cast.mjs is to be told of one of them besides"),
+ ("if (w === n) put(t0 - 0.12, toOf(k)); else if","if (w === n) { const lk = looksOf(k); if (lk) for (const [d, at] of lk) put(t0 + d, seenAs(at, n)); else put(t0 - 0.12, toOf(k)); } else if"),
+ ("  function plan(name, T) {","  /* (a line's own looks: [seconds from its start, what], the thing by the name its note gives it; him, her, the lens: whom it is said to) */\n  const looksOf = (k) => { if (!K.place) return null; const l = book.line(k); return l && l.look && l.look.length ? l.look : null; }, seenAs = (at, n) => (/^(him|her|the lens|lens)$/.test(at) || !K.place(at, n) ? 'me' : placeName(() => K.place(at, n), at, n, 0));\n  function plan(name, T) {"),
+ ("const w = whoSays(k); at = w === n ? 'me' :","const w = whoSays(k), lk = w === n ? looksOf(k) : null; at = lk ? seenAs(lk.reduce((a, q) => (q[0] <= u ? q[1] : a), lk[0][1]), n) : w === n ? 'me' :"),
+ ("const S = plan(film.name, film.T)[n].seq; let i = 0;","const free = P.faceDoze ? 0 : (1 - c01(P.faceTaken || 0)) * (1 - c01(P.faceShut || 0)); if (free < 0.01) return; const S = plan(film.name, film.T)[n].seq; let i = 0;"),
+ ("to = Math.atan2(_h.x, _h.z), e = [_a.x, _a.y + 0.06, _a.z];\n","to = Math.atan2(_h.x, _h.z), e = [_a.x, _a.y + 0.06, _a.z]; if (Math.abs(up) > 0.85) return;      // (whoever lies, or whom something has, or who sleeps, meets nobody half way)\n"),
+ ("    if (Math.abs(v[0]) + Math.abs(v[1]) < 0.003) return;","    v[0] *= free; v[1] *= free; if (Math.abs(v[0]) + Math.abs(v[1]) < 0.003) return;")])
+# ---- the glow: nothing of the body itself hides it
+s=open('src/vision.js',encoding='utf-8').read()
+for a,b in [("uDepth: { value: V.depth }, uRes: { value: new THREE.Vector2(Math.max(2, V.w >> 1), Math.max(2, V.h >> 1)) }\n    };","uDepth: { value: V.depth }, uRes: { value: new THREE.Vector2(Math.max(2, V.w >> 1), Math.max(2, V.h >> 1)) }\n    };\n    /* (`slack`, metres, v35.0, Darren of episode 5 chapter 2, two blind judges: \"the purple is torn into hard-edged flakes over face, neck and shirt, a drawing fault and not a vision\". A body has two surfaces, a lighter and a fuller one, some millimetres apart, and the glow is laid on one while the world draws the other: wherever the world's lay a millimetre\n       nearer it was hidden. What lies no further behind than the slack hides nothing. Absent: every word as it was) */\n    if (o.slack) U.uSlack = { value: o.slack * 0.08 };"),
+ ("sh.fragmentShader = 'varying vec3 vSvWorld;\\nuniform vec3 uColor, uEye;","sh.fragmentShader = (o.slack ? 'uniform float uSlack;\\n' : '') + 'varying vec3 vSvWorld;\\nuniform vec3 uColor, uEye;"),
+ ("sv_wd + 0.00002 ? uXray : 1.0;","sv_wd + 0.00002${o.slack ? ' + uSlack / max(0.04, dot(vSvWorld - uEye, vSvWorld - uEye))' : ''} ? uXray : 1.0;"),
+ ("m.customProgramCacheKey = () => 'spiritvision2';","m.customProgramCacheKey = () => 'spiritvision2' + (o.slack ? 's' : '');")]:
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+open('src/vision.js.t','w',encoding='utf-8').write(s); os.replace('src/vision.js.t','src/vision.js')
+# ---- his part
+edit(P+'c_cast.js',[
+ ("    const DARREN_REST = 'Chair_Sit_Idle_M';\n","    const DARREN_REST = 'Chair_Sit_Idle_M';\n    /* (v35.0, R291) HIS FULL BODY IS THE ONE WHOSE FACE MOVES, `p52darrenhf` (c_zface.js); where its file is not in the build, the full body as it was */\n    const FULL52 = have('p52darrenhf') ? 'p52darrenhf' : 'p52darrenh';\n"),
+ ("skins: { 0: 'p52darrenh' }","skins: { 0: FULL52 }"),
+ ("flicker: 0.22, xray: 0.25 });","flicker: 0.22, xray: 0.25, slack: 0.03 });"),("flicker: 0.08, xray: 0.35 });","flicker: 0.08, xray: 0.35, slack: 0.03 });"),
+ ("      faceJoin(); peopleTick(wdt, st !== 'cine'); faceTick(wdt, st);\n      if (st !== 'cine') { peopleLevels(); lodTick(); }\n","      if (FACES52) FACES52.before(); peopleTick(wdt, st !== 'cine');                // (his face: c_zface.js)\n      if (st !== 'cine') { if (FACES52) FACES52.near(); peopleLevels(); if (FACES52) FACES52.mid(); lodTick(); }\n      faceTick(wdt, st);\n"),
+ ("    /* (v34.0, 24 Dec 2026) the expression engine, and this chapter's lines for it: fetched under the curtain like a model; lost for good after three tries, his face keeps its moods, looks and blinks and only its lips are still */\n    const FACE = ctx.faces; let FB52 = FACE.book({}), faceIn = false; FACE.load('p52faces').then(b => { FB52 = b; faceIn = true; }, () => { faceIn = true; });\n",""),
+ ("function worldReady() { faceJoin(); eyesLoad(); return faceIn && parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)); }","function worldReady() { eyesLoad(); return parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES52 || FACES52.stand()); }")])
+s=open(P+'c_play.js',encoding='utf-8').read(); assert s.count('FC52.say(')==5; s=s.replace('FC52.say(','faceSay('); open(P+'c_play.js.t','w',encoding='utf-8').write(s); os.replace(P+'c_play.js.t',P+'c_play.js')
+edit(P+'d_play.js',[("      hand: HAND52,\n","      hand: HAND52,\n      filmCut: (n, how) => { if (FACES52) FACES52.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES52) FACES52.mid(); },      // (a picture laid over a film, taken by another lens: whose face moves and who stands there whole is chosen anew by it)\n")])
+edit('masters/v30.0/assemble.py',[
+ ("Object.assign(mesh.userData, sm.userData); }\"),\n    (\"showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }\",\n     \"showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }\"),\n",
+  "Object.assign(mesh.userData, sm.userData); }\"\n     # a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands\n     \"\\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }\"),\n    # a full body with a face that moves is opened in its turn, not all at once (src/faces/folk.mjs `turn`)\n    (\"      parseOnce(key).then(({ scene: src }) => {\\n        if (!alive || !P.model) return;\\n        const made = [];\", \"      (i === 0 && FACES52 && /hf$/.test(key) ? FACES52.turn(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\\n        if (!alive || !P.model) return;\\n        const made = [], kept = i === 0 && FACES52 && /hf$/.test(key) ? FACES52.kept(src) : null;\"),\n"),
+ ("    (\"let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\",\n     \"let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; }\\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\"),\n",""),
+ ("a fuller body's pieces keep their movements' names and what\n    # the file says of the head; a face large enough to be read is always the full body's (R167); and which cut a film stands in, so that eyes are there already after one\n","a fuller body's pieces keep their movements' names and what\n    # the file says of the head\n")])
+# ---- keys
+f='masters/v30.0/people/keys.json'; J=json.load(open(f))
+for q in J:
+    if q['key']=='p52darrenh': q.update(key='p52darrenhf',file='p52darrenhf.glb',note="Darren's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p52darrenh.glb itself, at rest the same man (his fringe painted as the hair it is, his nostrils dark, his shirt's neck whole), with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh darren); no takes of its own: bound at run time to p52darren's bones by name; drawn whenever he is near enough to be read (c_zface.js)")
+    if q['key']=='p52faces': q['note']="what Darren's face does on every line of the chapter: his lips from his own words, and from what speaks through him, his brows and lids from his lines' notes, how he listens; masters/v34.0/faces/chapter.sh e5c2 (notes/e5c2.txt)"
+    if q['key']=='p52darrenheyes': q['note']="p52darrenhf's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)"
+open(f,'w').write('[\n'+',\n'.join(' '+json.dumps(q,ensure_ascii=False) for q in J)+'\n]\n')
+J=json.load(open('masters/v30.0/chapter.json')); print('ahead' in J)
