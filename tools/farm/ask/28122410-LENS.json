@@ -1,0 +1,23 @@
+{
+ "id": "28122410-LENS",
+ "by": "LENS",
+ "commit": "60e0686df00416f6aa8550abc10826ca5910558a",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c4 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 3 intro=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 3 intro=0-43.5#1 intro=43.5-#2",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28122410-LENS.patch"
+}

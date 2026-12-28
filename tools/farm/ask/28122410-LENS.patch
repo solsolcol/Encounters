@@ -1,0 +1,744 @@
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 83d899e6..4ab44bdf 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -76,6 +76,14 @@
+   }
+  ],
+  "e5c4": [
++  {
++   "what": "prop gone: file w5shrub 5931 many stock:w5shrub<the village's edge: 5 -> 1",
++   "his": "R291 of docs/V33.0-E5C5-PLAN.md (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: the car park's hedge was 49 copies of one round bush in five drawings (two readers of the opening, 28 Dec 2026: \"hedges of identical green balls\"). It has grown into one clipped hedge along the same line (hedge54v of masters/v32.0/parts/b_worldv_village.js), and five of the bushes themselves still stand in it, in one drawing"
++  },
++  {
++   "what": "space empty now: 121 x 1 x 67 m round 140.5, -0.5, 92.5, painted #b3b3b3",
++   "his": "R291 (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): the two lawns behind the car park ran on for 122 m under the sea, to the horizon, and hid the water: they end at the beach, 78 m off, and the strait with its ships and the lights of the far side is seen where they were (shore54v). Nobody can walk there"
++  },
+   {
+    "what": "shots gone from opening: 2 -> 1",
+    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
+diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
+new file mode 100644
+index 00000000..da6bd09d
+--- /dev/null
++++ b/masters/v32.0/parts/b_worldv_village.js
+@@ -0,0 +1,283 @@
++    /* ================================================================ THE VILLAGE, LIVED IN (masters/v32.0/parts/b_worldv_village.js; 28 Dec 2026, Chad's R291, "a total upgrade", and R295, "bring the story to life").
++       Two readers saw the opening's pictures without a word of it and said what they took for card: "an eating place where nobody eats, sits, cooks or holds anything"; "hedges of identical green balls throughout"; "sky in flat pinkish patches, like painted card"
++       behind the old couple; "a toy taxi, blue to the wheels, no lights, no driver". One function answers each, called by one line from the village, the sky or the opening film:
++         supper54v   what ten people have left on the tables nearest them, a tray somebody has begun to stack, a table half wiped with the cloth still on it, stools stacked for the night, a mop in its pail
++         stalls54v   the place closes while they talk: a shutter that stands half down goes the rest of the way behind Jason while he says it is not even ten, and a stall's light goes out on "Then you want to do what?"
++         hedge54v    a clipped hedge that is alive: one body grown together, its top broken, three greens in it, a gap where a bush has died, a flower here and there
++         inland54v   behind the forecourt, where the ground ended in a ruled line: trees, and through them a block of flats with its corridor lights, a road's lamps
++         sky54v, shore54v   the low sky by the city's side and by the sea's; small clouds where the sky is far; the water, and the anchorage's lights lying on it
++         taxi54v     a car that is painted blue, not dipped in it: glass, tyres, wheels, lamps its own; its tail lamps on, its sign a sign
++       No lamp is added and no model (his v29.0 word: what is simple enough is made here, turned and bevelled, held to the real thing). What stood here stands here still */
++    const lit54v = (o, e, k) => { const m = M(Object.assign({ roughness: 0.6 }, o)); m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map || null; if (!m.map) m.emissive.copy(m.color); m.emissiveIntensity = e; m.color.multiplyScalar(k); return m; };
++    const _v5m = new THREE.Matrix4(), _v5q = new THREE.Quaternion(), _v5e = new THREE.Euler(), _v5p = new THREE.Vector3(), _v5s = new THREE.Vector3();
++    const put54v = (x, y, z, ry = 0, rx = 0, rz = 0, s = 1) => _v5m.compose(_v5p.set(x, y, z), _v5q.setFromEuler(_v5e.set(rx, ry, rz, 'YXZ')), _v5s.set(s, s, s));
++    /* a turned thing whose picture is a strip of a sheet: from its foot, up its outside, over its rim and in, along the strip's height; once round across it. R = [u0, v0, u1, v1] */
++    function turned54v(mat, prof, M4, n, R) {
++      const g = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(1e-4, r), h)), n), L = [0], np = prof.length, u = g.attributes.uv;
++      for (let i = 1; i < np; i++) L.push(L[i - 1] + Math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]));
++      for (let i = 0; i <= n; i++) for (let j = 0; j < np; j++) u.setXY(i * np + j, R[0] + (R[2] - R[0]) * i / n, R[1] + (R[3] - R[1]) * L[j] / L[np - 1]);
++      geo(mat, g, M4); }
++    /* any other shape, its own picture laid in one place of the sheet */
++    function piece54v(mat, g, M4, R) { const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, R[0] + (R[2] - R[0]) * Math.min(1, Math.max(0, u.getX(i))), R[1] + (R[3] - R[1]) * Math.min(1, Math.max(0, u.getY(i)))); geo(mat, g, M4); }
++
++    /* ---------------------------------------------- WHAT IS LEFT OF SUPPER. One sheet for all of it, so every dish on every table is one drawing */
++    const TW54 = 512, tw54 = (x, y, w, h) => [x / TW54, 1 - (y + h) / TW54, (x + w) / TW54, 1 - y / TW54];
++    const TWR = { bowl: tw54(0, 0, 512, 96), plate: tw54(0, 100, 512, 72), plateO: tw54(0, 176, 512, 72), cup: tw54(0, 252, 512, 72), saucer: tw54(0, 328, 512, 36), stick: tw54(2, 372, 20, 60), steel: tw54(28, 372, 20, 60), tray: tw54(56, 372, 88, 60), rim: tw54(150, 372, 20, 60), white: tw54(176, 372, 20, 60), pack: tw54(204, 372, 92, 60), cloth: tw54(304, 372, 92, 60), tissue: tw54(404, 372, 60, 60) };
++    function wTable54v(seed) {
++      const [c, x] = wCanvas(TW54, TW54), r = rng(seed); x.fillStyle = '#d9d5ca'; x.fillRect(0, 0, TW54, TW54);
++      /* (a strip's rows from its top down: the inside's middle, up to the rim, down the outside, the foot) */
++      const rows = (y, h, L) => { for (const [a, b, col] of L) { x.fillStyle = col; x.fillRect(0, y + a * h, TW54, Math.max(1, (b - a) * h)); } };
++      const smear = (y0, y1, col, n, w, hh) => { for (let i = 0; i < n; i++) { x.fillStyle = col; x.globalAlpha = 0.25 + r() * 0.5; const px = r() * TW54, py = y0 + r() * (y1 - y0), a = w * (0.3 + r()); for (const o of [-TW54, 0, TW54]) { x.beginPath(); x.ellipse(px + o, py, a, hh * (0.4 + r() * 0.8), 0, 0, 6.2832); x.fill(); } } x.globalAlpha = 1; };
++      /* the noodle bowl: what is left of the soup, oil on it, a line where it stood higher; an orange band under its rim */
++      rows(0, 96, [[0, 1, '#e4e0d4'], [0, 0.27, '#6d4524'], [0.27, 0.30, '#a08565'], [0.30, 0.49, '#ddd6c5'], [0.515, 0.53, '#efece2'], [0.56, 0.60, '#b9502c'], [0.62, 0.635, '#b9502c'], [0.87, 1, '#c9c4b6']]);
++      smear(1, 25, '#c08a3a', 26, 34, 2.2); smear(2, 24, '#3f6a2c', 20, 7, 1.3); smear(3, 24, '#a8321c', 10, 8, 1.3); smear(30, 46, '#a5835c', 18, 20, 2.4);
++      /* a white plate with a blue line, and an orange one, as such stalls have: sauce dragged about, rice, a bone or two */
++      rows(100, 72, [[0, 1, '#e6e4dc'], [0.44, 0.47, '#5c7f9c'], [0.72, 1, '#cbc7bb']]); smear(101, 128, '#7a4a20', 26, 40, 3.4); smear(101, 126, '#a5381c', 9, 22, 2.4); smear(102, 126, '#f4f1e6', 60, 5, 1.0); smear(103, 122, '#8f6b3e', 6, 16, 3.0);
++      rows(176, 72, [[0, 1, '#c2672f'], [0.72, 1, '#a4531f']]); smear(177, 203, '#5b2f12', 30, 42, 3.2); smear(178, 203, '#f0e6cf', 70, 5, 1.0); smear(178, 200, '#e0b04a', 7, 18, 2.6);
++      /* a thick kopi cup, green under its rim; the ring the kopi left, its dregs */
++      rows(252, 72, [[0, 1, '#e8e5db'], [0, 0.13, '#2a1509'], [0.13, 0.17, '#5b3a20'], [0.17, 0.42, '#d8cdb8'], [0.24, 0.27, '#a98b67'], [0.53, 0.58, '#2f5a45'], [0.60, 0.615, '#2f5a45'], [0.88, 1, '#cfcabd']]); smear(262, 280, '#8a6a48', 14, 16, 2.0);
++      rows(328, 36, [[0, 1, '#e4e1d7'], [0.40, 0.46, '#2f5a45'], [0.8, 1, '#c9c5b8']]); smear(329, 340, '#5b3a20', 5, 30, 1.8);
++      const sw = (q, col) => { x.fillStyle = col; x.fillRect(q[0] * TW54, (1 - q[3]) * TW54, (q[2] - q[0]) * TW54, (q[3] - q[1]) * TW54); return [q[0] * TW54, (1 - q[3]) * TW54, (q[2] - q[0]) * TW54, (q[3] - q[1]) * TW54]; };
++      sw(TWR.stick, '#7c2f1c'); { const g = x.createLinearGradient(0, 372, 0, 432); g.addColorStop(0, '#d5d8da'); g.addColorStop(0.5, '#84888b'); g.addColorStop(1, '#b9bcbe'); x.fillStyle = g; x.fillRect(28, 372, 20, 60); }
++      { const [a, b, w, h] = sw(TWR.tray, '#6a4630'); for (let i = 0; i < 700; i++) { x.fillStyle = r() < 0.5 ? 'rgba(255,220,180,0.05)' : 'rgba(0,0,0,0.07)'; x.fillRect(a + r() * w, b + r() * h, 2, 1); } } sw(TWR.rim, '#7a5239'); sw(TWR.white, '#e9e7df');
++      { const [a, b, w, h] = sw(TWR.pack, '#cfdfe6'); for (let i = 0; i < 16; i++) { const px = a + r() * w, py = b + r() * h; x.fillStyle = i % 3 ? '#8fb3c4' : '#d79aa6'; for (let k = 0; k < 5; k++) { x.beginPath(); x.arc(px + Math.cos(k * 1.257) * 3.4, py + Math.sin(k * 1.257) * 3.4, 2.1, 0, 6.2832); x.fill(); } } x.fillStyle = 'rgba(255,255,255,0.5)'; x.fillRect(a, b + 8, w, 2); x.fillRect(a, b + 40, w, 1.5); }
++      { const [a, b, w, h] = sw(TWR.cloth, '#b9c6cc'); x.fillStyle = 'rgba(70,104,128,0.55)'; for (let i = 0; i < 8; i++) { x.fillRect(a + i * w / 8, b, w / 18, h); x.fillRect(a, b + i * h / 6, w, h / 14); } }
++      { const [a, b, w, h] = sw(TWR.tissue, '#eceae4'); for (let i = 0; i < 40; i++) { x.strokeStyle = 'rgba(120,120,120,0.16)'; x.beginPath(); x.moveTo(a + r() * w, b + r() * h); x.lineTo(a + r() * w, b + r() * h); x.stroke(); } }
++      return c; }
++    const PROF54 = { bowl: [[0.001, 0], [0.036, 0], [0.040, 0.007], [0.064, 0.021], [0.084, 0.044], [0.0925, 0.0635], [0.0915, 0.065], [0.0895, 0.0635], [0.081, 0.046], [0.071, 0.032], [0.045, 0.0318], [0.001, 0.0318]],
++      plate: [[0.001, 0], [0.062, 0], [0.066, 0.004], [0.108, 0.0165], [0.1165, 0.0195], [0.1155, 0.0212], [0.107, 0.0186], [0.072, 0.0078], [0.001, 0.0066]],
++      cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
++      saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
++    /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
++    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
++      const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
++      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
++        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
++        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18 * f, TWR.saucer);
++          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16 * f, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5 * f, 9 * f, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
++        /* two chopsticks, laid across a bowl or on the table beside it */
++        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5 * f).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
++        /* a spoon and a fork, left on the plate */
++        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
++        pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
++        /* a tissue somebody has used */
++        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position, sd = lx * 37 + lz * 91; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.66 + 0.40 * Math.pow(Math.abs(Math.sin(X * 78 + Y * 41 + sd + 1.9 * Math.sin(Z * 62 + sd))), 1.6) + 0.20 * Math.abs(Math.sin(Z * 128 - X * 57 + 2.3 * Math.sin(Y * 91 + sd * 2))) + 0.05 * Math.sin(X * 410 + Z * 367 + Y * 289) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k * 1.12, Y * k * 0.62, Z * k * 0.92); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
++      return D; }
++    /* (o: { H, night, lit }: the hall, and the village's own two ways to tone a thing) */
++    function supper54v(o) {
++      const H = o.H, q = rng(54720), sheet = tex(done(THREE, wTable54v(54721), false)); sheet.anisotropy = 4;
++      const mIn = lit54v({ map: sheet, roughness: 0.34 }, 0.25, 0.85), mOut = lit54v({ map: sheet, roughness: 0.34 }, 0.075, 0.46), mMid = lit54v({ map: sheet, roughness: 0.34 }, 0.125, 0.62);
++      /* (the shade under a dish: whole to two thirds of the way out, then gone by the edge) */
++      const mSh = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(64, 64), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.52, 'rgba(255,255,255,0.9)'); g.addColorStop(0.72, 'rgba(255,255,255,0.36)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; })(), false)), color: 0x0c0906, transparent: true, opacity: 0.55, depthWrite: false }); mSh.polygonOffset = true; mSh.polygonOffsetFactor = -1;
++      const Y = 0.7728, tab = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry); return (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; }, z1 = H.z0 + 1.7, z2 = H.z0 + 4.3, X = (k) => 0.4 - k * 2.85;
++      /* THE TWO TABLES THEY SAT AT, the hall's front row by the road's corner: noodles, rice, kopi, the tissue packet that keeps a table in this country */
++      dishes54v(mIn, mSh, tab(X(0), z1, 0), Y, q).bowl(-0.36, 0.20).sticks(-0.36, 0.20, 0.5, 0.062).plate(0.34, 0.19, 0, true).spoon(0.33, 0.18, 0.9).bowl(0.30, -0.19).sticks(0.12, -0.24, 1.35).cup(-0.02, 0.24, 2.2).cup(-0.30, -0.21, 0.6).pack(0.02, -0.02, 0.4).tissue(0.44, 0.05).tissue(0.36, 0.22, 0.02);
++      dishes54v(mIn, mSh, tab(X(1), z1, 0), Y, q).plate(-0.35, 0.18).spoon(-0.36, 0.17, 2.4).plate(0.36, 0.20, 0, true).spoon(0.35, 0.21, 0.4).bowl(-0.33, -0.18).sticks(-0.31, -0.18, 2.1, 0.062).cup(0.10, 0.23, 1.2, false).cup(0.31, -0.17, 3.0).tissue(-0.08, 0.10).tissue(-0.10, -0.20);
++      /* the next one: somebody has begun to clear. A tray, plates stacked on it, two bowls one in the other, the chopsticks gathered */
++      { const at = tab(X(2), z1, 0), D = dishes54v(mIn, mSh, at, Y, q), [x, z] = at(-0.22, 0.02), a = 0.12; quadUV(mSh, [x - 0.27, Y + 0.0008, z + 0.21], [x + 0.27, Y + 0.0008, z + 0.21], [x + 0.27, Y + 0.0008, z - 0.21], [x - 0.27, Y + 0.0008, z - 0.21]);
++        piece54v(mIn, new THREE.BoxGeometry(0.42, 0.005, 0.30), put54v(x, Y + 0.006, z, a), TWR.tray);
++        for (const [w, d, ox, oz, rx, rz] of [[0.43, 0.010, 0, 0.152, 0.35, 0], [0.43, 0.010, 0, -0.152, -0.35, 0], [0.010, 0.31, 0.212, 0, 0, -0.35], [0.010, 0.31, -0.212, 0, 0, 0.35]]) piece54v(mIn, new THREE.BoxGeometry(w, 0.022, d), put54v(x + ox * Math.cos(a) + oz * Math.sin(a), Y + 0.016, z - ox * Math.sin(a) + oz * Math.cos(a), a, rx, rz), TWR.rim);
++        for (let i = 0; i < 6; i++) D.plate(-0.30 + (q() - 0.5) * 0.012, 0.02 + (q() - 0.5) * 0.012, 0.0095 + i * 0.0112, i % 3 === 1); D.bowl(-0.115, -0.02, 0.0095).bowl(-0.112, -0.018, 0.034).sticks(-0.14, 0.13, 0.05, 0.012).sticks(-0.13, 0.115, 0.12, 0.014).cup(0.26, 0.12, 1.0).tissue(0.34, -0.12).tissue(-0.11, -0.02, 0.085); }
++      /* the one after it is half wiped: the cloth where it was put down, the arcs it left still wet under the lamps */
++      { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
++        const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
++      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
++      /* the two further out, in the dark: a cup nobody took back, a plate */
++      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
++      /* wet arcs under a cloth: light laid on the laminate, nothing else */
++      { const [c, x] = wCanvas(256, 160), r = rng(54722); x.clearRect(0, 0, 256, 160); x.lineCap = 'round'; for (let i = 0; i < 46; i++) { const y = 20 + r() * 120, a = r() * 0.5, w = 60 + r() * 80; x.strokeStyle = `rgba(255,252,240,${0.03 + r() * 0.10})`; x.lineWidth = 2 + r() * 9; x.beginPath(); x.ellipse(128 + (r() - 0.5) * 60, y + 60, w, 62, a - 0.25, Math.PI * 1.15, Math.PI * (1.6 + r() * 0.3)); x.stroke(); }
++        for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,252,240,${0.05 + r() * 0.2})`; x.beginPath(); x.ellipse(20 + r() * 216, 16 + r() * 128, 1 + r() * 3, 0.8 + r() * 2, r() * 3, 0, 6.2832); x.fill(); }
++        const mW = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff6e6 }); mW.polygonOffset = true; mW.polygonOffsetFactor = -2;
++        const w0 = X(3), y = Y + 0.0012; quadUV(mW, [w0 - 0.58, y, z1 + 0.35], [w0 + 0.40, y, z1 + 0.35], [w0 + 0.40, y, z1 - 0.35], [w0 - 0.58, y, z1 - 0.35]); }
++      /* STACKED FOR THE NIGHT, by the front's second column: plastic stools one in the other, red, and a blue one that got in; the mop stood in its pail against the column's other side */
++      { const mR = lit54v({ color: 0xa81f1a, roughness: 0.38 }, 0.26, 0.8), mB = lit54v({ color: 0x1f4f86, roughness: 0.38 }, 0.26, 0.8);
++        const stool = (m, x, y, z, a) => { lathe(m, [[0.158, 0.405], [0.170, 0.412], [0.172, 0.432], [0.164, 0.446], [0.120, 0.450], [0.022, 0.446], [0.020, 0.440]], x, y, z, 18); for (let k = 0; k < 4; k++) { const b = a + k * Math.PI / 2, c = Math.cos(b), s = Math.sin(b); geo(m, new THREE.BoxGeometry(0.052, 0.42, 0.012).rotateX(-0.09), new THREE.Matrix4().makeRotationY(Math.PI / 2 - b).setPosition(x + c * 0.158, y + 0.208, z + s * 0.158)); } };
++        for (const [x, z, n, bl] of [[-4.02, H.z0 + 0.62, 8, 5], [-4.44, H.z0 + 0.50, 6, -1]]) { const a = q() * 1.5; for (let i = 0; i < n; i++) stool(i === bl ? mB : mR, x + (q() - 0.5) * 0.010, i * 0.046, z + (q() - 0.5) * 0.010, a + (q() - 0.5) * 0.06); pool(x, 0.021, z, 0.62, 0.62, 0x000000, 0.42, { add: false, parent: gR }); }
++        const px = -2.92, pz = H.z0 + 0.46, mP = lit54v({ color: 0xc79a1e, roughness: 0.45 }, 0.24, 0.75), mW = M({ color: 0x23201a, roughness: 0.12 }), mS = lit54v({ color: 0x8d8a80, roughness: 0.95 }, 0.22, 0.7), mD = lit54v({ color: 0x7d8488, roughness: 0.45, metalness: 0.3 }, 0.20, 0.8);
++        lathe(mP, [[0.001, 0], [0.118, 0], [0.122, 0.006], [0.146, 0.262], [0.154, 0.266], [0.155, 0.276], [0.148, 0.279], [0.141, 0.268], [0.128, 0.13]], px, 0.012, pz, 20); lathe(mW, [[0.001, 0.19], [0.134, 0.19]], px, 0.012, pz, 16);
++        { const g = new THREE.TorusGeometry(0.150, 0.0032, 5, 16, Math.PI).rotateY(0.5).rotateX(1.18).translate(0, 0.268, 0); geo(mSteelOf54v(), g, put54v(px, 0.012, pz)); }
++        /* (the pole leans on the column; the head hangs over the pail's lip, most of it in the water) */
++        bar(mD, [px + 0.02, 0.24, pz + 0.01], [px - 0.27, 1.42, pz - 0.20], 0.0125, 8); lathe(mS, [[0.001, 0.32], [0.020, 0.31], [0.034, 0.28], [0.030, 0.25]], px, 0.012, pz, 10);
++        for (let i = 0; i < 26; i++) { const a = i * 0.2417 * 6.2832 + q() * 0.3, r0 = 0.02, r1 = 0.10 + q() * 0.045, out = i % 5 === 0; bar(mS, [px + Math.cos(a) * r0, 0.30, pz + Math.sin(a) * r0], [px + Math.cos(a) * r1, out ? 0.292 : 0.205 + q() * 0.03, pz + Math.sin(a) * r1], 0.0074, 5); if (out) bar(mS, [px + Math.cos(a) * r1, 0.292, pz + Math.sin(a) * r1], [px + Math.cos(a) * 0.178, 0.17 + q() * 0.05, pz + Math.sin(a) * 0.178], 0.0072, 5); }
++        pool(px, 0.021, pz, 0.6, 0.6, 0x000000, 0.42, { add: false, parent: gR }); pool(px + 0.42, 0.022, pz - 0.05, 0.95, 0.5, 0xfff4e2, 0.10, { parent: gR }); }
++    }
++    let _v5st = null; const mSteelOf54v = () => _v5st || (_v5st = lit54v({ color: 0x8e9296, roughness: 0.35, metalness: 0.7 }, 0.16, 1));
++
++    /* ---------------------------------------------- THE PLACE CLOSES. The stalls are two pictures of four; what closes one is done in the picture itself: over its opening, from the top, the shut stall's own shutter (the fourth of the four), its bottom rail wherever it has come
++       to, its slats going down with it; its room and its board on their own light, which can go out while the hall's stays on the wall round them. S down 0..1 of the opening, L its light. No drawing is added */
++    const SHUT54 = [{ S: new THREE.Vector4(0, 0, 0, 1), L: new THREE.Vector4(1, 1, 1, 1) }, { S: new THREE.Vector4(0, 0, 0, 1), L: new THREE.Vector4(1, 1, 1, 1) }];
++    const SHUTAT54 = [ /* each stall's opening across, the openings' top and foot; the boards across, their top and foot; how far down each stands in the picture */
++      { o: [[0.0190, 0.2455], [0.2765, 0.4915], [0.5200, 0.7400], [0.7720, 0.9835]], y: [0.3475, 0.9170], b: [[0.0105, 0.2520], [0.2685, 0.5020], [0.5145, 0.7520], [0.7665, 0.9940]], by: [0.2040, 0.3450], s0: [0, 0.374, 0, 1] },
++      { o: [[0.0200, 0.2370], [0.2675, 0.4850], [0.5165, 0.7335], [0.7635, 0.9845]], y: [0.3400, 0.8985], b: [[0.0135, 0.2455], [0.2630, 0.4900], [0.5115, 0.7415], [0.7590, 0.9905]], by: [0.2010, 0.3370], s0: [0, 0.325, 0, 1] }];
++    function stallPic54v(m, k) {
++      const A = SHUTAT54[k], U = { uShS: { value: SHUT54[k].S }, uShL: { value: SHUT54[k].L } }, f = (v) => v.toFixed(4), v2 = (L) => L.map(([a, b]) => `vec2(${f(a)}, ${f(b)})`), pick = (L, i = 0) => (i === L.length - 1 ? L[i] : `(i == ${i} ? ${L[i]} : ${pick(L, i + 1)})`);
++      const TXT = `#ifdef USE_MAP
++{ vec2 uv = vMapUv; int i = int(clamp(uv.x, 0.0, 0.9999) * 4.0); vec2 O = ${pick(v2(A.o))}, Bd = ${pick(v2(A.b))}; float dn = ${pick(['uShS.x', 'uShS.y', 'uShS.z', 'uShS.w'])}, L = ${pick(['uShL.x', 'uShL.y', 'uShL.z', 'uShL.w'])}, d0 = ${pick(A.s0.map(f))};
++  float ix = step(O.x, uv.x) * step(uv.x, O.y), op = ix * step(${f(A.y[0])}, uv.y) * step(uv.y, ${f(A.y[1])}), lo = mix(${f(A.y[0])}, ${f(A.y[1])}, dn), sh = op * step(uv.y, lo) * step(d0 + 0.001, dn);
++  vec2 q = mix(uv, vec2(${f(A.o[3][0])} + (uv.x - O.x) / (O.y - O.x) * ${f(A.o[3][1] - A.o[3][0])}, ${f(A.y[1])} - (lo - uv.y)), sh); vec4 c = textureGrad(map, q, dFdx(uv), dFdy(uv));
++  float inside = op * (1.0 - step(uv.y, lo) * step(0.01, dn)), bd = step(Bd.x, uv.x) * step(uv.x, Bd.y) * step(${f(A.by[0])}, uv.y) * step(uv.y, ${f(A.by[1])});
++  c.rgb *= mix(1.0, mix(0.045, 1.0, L), inside) * mix(1.0, mix(0.11, 1.0, L), bd) * mix(1.0, mix(0.74, 1.0, L), (1.0 - inside) * (1.0 - bd)) * (1.0 - 0.45 * inside * step(d0 + 0.001, dn) * smoothstep(0.035, 0.0, uv.y - lo));
++  diffuseColor *= c; }
++#endif`;
++      SHUT54[k].S.fromArray(A.s0); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.fragmentShader = 'uniform vec4 uShS; uniform vec4 uShL;\n' + sh.fragmentShader.replace('#include <map_fragment>', TXT); if (!sh.fragmentShader.includes('uShS.x')) throw new Error('e5c4: three writes its picture otherwise now: b_worldv_village.js'); };
++      m.customProgramCacheKey = () => 'stall54v|' + TXT; m.needsUpdate = true; return m; }
++    /* the opening's clock (null: as the evening goes on, from the film's end and in play): the fishball stall's shutter from where it stands half down to the ground while he says "Not even ten o'clock. So early go home"; on her "Then you want to do what?" its board goes, and the nasi padang's
++       light (a phone has that one behind her); its shutter is down by the time the hall is seen again, on a cut. (A tube going out: gone, back for a blink, gone) */
++    function stalls54v(t, T) {
++      const j = T ? T.js54o1 + 0.65 : 0, m = T ? T.ml54o1 + 0.5 : 0, cut = T ? T.js54o4 - 0.2 : 0, all = t == null || !T, u = all ? 1 : c01((t - j) / 2.35), dn = u < 1 ? u * (0.86 + 0.14 * u) : 1, blink = (a) => all || t >= a + 0.17 ? 0 : t < a ? 1 : t < a + 0.06 ? 0 : 0.55;
++      SHUT54[0].S.y = 0.374 + (1 - 0.374) * dn; SHUT54[0].L.y = blink(m); SHUT54[1].L.z = blink(m + 0.28); SHUT54[1].S.z = all || t >= cut ? 1 : 0; }
++
++    /* ---------------------------------------------- THE CAR PARK'S HEDGE. Forty-nine bushes, each a ball a metre through, set out in a row. They have grown together: one body along the strip, clipped by hand and not lately, in the road's own living leaves (b_worldz_light.js hedge54), its section and its top their own at every
++       hand's breadth, its shoots over it; three greens by the metre; a gap where one died, and what came up there since; the ixora's flowers here and there. VP(t, d) the village's own way to a place along the road's line */
++    function hedge54v(VP, runs, parent) {
++      const q = rng(54730), mL = hedge54(wPic((() => { const [c, x] = wCanvas(4, 4); x.fillStyle = '#20301c'; x.fillRect(0, 0, 4, 4); return c; })(), 1.6, 1.6), 1.6, 1.6);
++      mL.userData.lmd54.x = 0.80; mL.userData.wlc54.set(0.033, 0.069, 0.021, 0.45); mL.userData.wls54.z = 3.3; mL.userData.wls54.w = 0.42;      // (no street lamp reaches it: the road's hedge lives by its lamps and his torch, this one by the sky and the hall over the way)
++      { const was = mL.onBeforeCompile, key = mL.customProgramCacheKey; mL.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `{ float a = sin(vLw.z * 1.31 + 1.7 * sin(vLw.z * 0.47)) * 0.5 + 0.5, b = sin(vLw.z * 4.1 + vLw.y * 5.3 + 2.0 * sin(vLw.z * 1.9)) * 0.5 + 0.5; diffuseColor.rgb *= mix(mix(vec3(0.72, 0.86, 0.95), vec3(1.38, 1.20, 0.66), a * a), vec3(1.0), 0.35 + 0.4 * b) * mix(0.34, 1.12, smoothstep(0.05, 0.75, vLw.y)) * (1.0 + 0.8 * smoothstep(26.0, 9.0, distance(vLw.xz, vec2(-3.0, 105.0))) * smoothstep(12.75, 12.2, vLw.x)); }\n#include <normal_fragment_maps>`); }; mL.customProgramCacheKey = () => 'hedge54v|' + key.call(mL); }
++      const mS = B({ map: wPic(wShoots54(54731), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, color: 0x5d6b52 });      // (unlit: a shoot has light through it from every side; lit by the sky alone they stood as black flies over the leaves)
++      mS.map.wrapT = THREE.ClampToEdgeWrapping; mS.map.needsUpdate = true;
++      mS.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSh54;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSh54 = (modelMatrix * vec4(transformed, 1.0)).xyz;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSh54;').replace('#include <map_fragment>', `#include <map_fragment>
++        { float a = sin(vSh54.z * 1.31 + 1.7 * sin(vSh54.z * 0.47)) * 0.5 + 0.5; diffuseColor.rgb *= mix(vec3(0.92, 0.96, 0.94), vec3(1.75, 1.22, 0.72), a * a); }`); }; mS.customProgramCacheKey = () => 'shoots54v';      // (the same patches of older and younger leaves as the hedge under them)
++      const mSoil = M({ color: 0x0b0c08, roughness: 1 }), D0 = 12.6, SEC = [[-0.45, 0], [-0.49, 0.24], [-0.50, 0.52], [-0.485, 0.76], [-0.40, 0.915], [-0.15, 0.965], [0.15, 0.965], [0.40, 0.915], [0.485, 0.76], [0.50, 0.52], [0.49, 0.24], [0.45, 0]];
++      const n1 = (t, a, b) => Math.sin(t * a + b + 1.4 * Math.sin(t * a * 0.37 + b * 2.1)), spots = [];
++      for (const [ta, tb, tall] of runs) { const G = [];
++        const M0 = Math.max(3, Math.round((tb - ta) / 0.27)), TS = []; for (const a of [88, 70, 50, 30, 14]) TS.push([ta - 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]); for (let i = 0; i <= M0; i++) TS.push([ta + (tb - ta) * i / M0, 1]); for (const a of [14, 30, 50, 70, 88]) TS.push([tb + 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]);
++        const N = TS.length - 1;
++        for (const [t, f] of TS) { const e = Math.min(1, (t - ta) / 0.55, (tb - t) / 0.55), end = 0.93 + 0.07 * Math.sqrt(Math.max(0, e)), h = tall * end * (0.80 + 0.20 * f) * (1 + 0.030 * n1(t, 0.9, 0.6) + 0.034 * n1(t, 5.3, 2.2) + 0.042 * n1(t, 11.0, 4.0)), w = end * f * (1 + 0.045 * n1(t, 1.3, 3.1) + 0.045 * n1(t, 6.1, 1.0)), lean = 0.04 * n1(t, 0.9, 5.0);
++          G.push(SEC.map(([o, y], k) => { const j = 1 + 0.085 * n1(t * 1.0 + k * 0.71, 4.7, k * 1.9) + 0.06 * n1(t + k, 13.0, k * 0.8), d = D0 + (o * w * j + lean * y), [x, z] = VP(t + (f < 1 ? 0.03 : 0.05) * n1(t + k * 1.3, 7.0, k), d); return [x, y * h * (y > 0.7 ? j : 1), z, t]; })); }
++        /* (each corner's own lean, from its neighbours) */
++        const nm = (i, k) => { const a = G[Math.max(0, i - 1)][k], b = G[Math.min(N, i + 1)][k], c = G[i][Math.max(0, k - 1)], d = G[i][Math.min(SEC.length - 1, k + 1)], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
++        const mid = nm(N >> 1, 5), sg = mid[1] < 0 ? -1 : 1, Bt = batchOf(mL), vv = [0]; for (let k = 1; k < SEC.length; k++) vv.push(vv[k - 1] + Math.hypot(SEC[k][0] - SEC[k - 1][0], SEC[k][1] - SEC[k - 1][1]));
++        const put = (i, k) => { const p = G[i][k], n = nm(i, k); Bt.p.push(p[0], p[1], p[2]); Bt.n.push(n[0] * sg, n[1] * sg, n[2] * sg); Bt.u.push(p[3], vv[k]); };
++        for (let i = 0; i < N; i++) for (let k = 0; k < SEC.length - 1; k++) for (const [a, b] of sg > 0 ? [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] : [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) put(i + a, k + b);
++        /* what stands up out of it: short shoots along the front of its top, its middle, its back */
++        for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]]) for (let i = 3; i < N - 3; i++) { const a = G[i][k], b = G[i + 1][k], up = 0.10 + 0.05 * n1(a[3], 3.3, k); const y0 = a[1] + dy, y1 = b[1] + dy; const S = batchOf(mS), P = [[a[0], y0, a[2]], [b[0], y1, b[2]], [b[0], b[1] + up, b[2]], [a[0], a[1] + up, a[2]]], u0 = a[3] + sh, u1 = b[3] + sh, V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]], nn = nm(i, k); for (const j of [0, 1, 2, 0, 2, 3]) { S.p.push(...P[j]); S.n.push(nn[0] * sg * 0.5, 0.8, nn[2] * sg * 0.5); S.u.push(V[j][0], V[j][1]); } }
++        for (let i = 0; i < N; i++) { const so = (i, sd) => sd * (0.13 + 0.50 * TS[i][1] + 0.055 * n1(TS[i][0], 5.1, 1.7 + sd) + 0.03 * n1(TS[i][0], 13.0, sd)), [x0, z0] = VP(TS[i][0], D0 + so(i, -1)), [x1, z1] = VP(TS[i][0], D0 + so(i, 1)), [x2, z2] = VP(TS[i + 1][0], D0 + so(i + 1, 1)), [x3, z3] = VP(TS[i + 1][0], D0 + so(i + 1, -1)); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
++        for (let i = 6; i < N - 6; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
++      /* the ixora's flowers: a head of small red-orange ones, thirty of them in the whole hedge */
++      { const [c, x] = wCanvas(64, 64), r = rng(54732); x.clearRect(0, 0, 64, 64); for (let i = 0; i < 34; i++) { const a = r() * 6.2832, d = Math.sqrt(r()) * 25, px = 32 + Math.cos(a) * d, py = 32 + Math.sin(a) * d * 0.86, g = 90 + r() * 60; x.fillStyle = `rgb(${200 + r() * 40 | 0},${g * 0.62 | 0},${g * 0.26 | 0})`; for (let k = 0; k < 4; k++) { const b = k * 1.5708 + a; x.beginPath(); x.ellipse(px + Math.cos(b) * 2.6, py + Math.sin(b) * 2.6, 2.7, 1.7, b, 0, 6.2832); x.fill(); } }
++        const mF = lampLit(M({ map: tex(done(THREE, c, false)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1 }), { k: 0.8, thin: 0.4, night: 0.8 }); mF.color.multiplyScalar(0.62);
++        for (const [p, n] of spots) { const s = 0.034 + q() * 0.026, tx = n[2], tz = -n[0], l = Math.hypot(tx, tz) || 1, T = [tx / l, 0, tz / l], U = [n[1] * T[2], n[2] * T[0] - n[0] * T[2], -n[1] * T[0]], C = [p[0] + n[0] * 0.03, p[1] + n[1] * 0.03, p[2] + n[2] * 0.03], at = (a, b) => [C[0] + (T[0] * a + U[0] * b) * s, C[1] + (T[1] * a + U[1] * b) * s, C[2] + (T[2] * a + U[2] * b) * s]; quadUV(mF, at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)); } }
++    }
++
++    /* ---------------------------------------------- BEHIND THE FORECOURT, inland. Its far trees stood on sticks against the open sky, and the ground ended behind them as ruled. A hundred metres off now the dark of more trees, and through and over it what such a place has behind it: a block of flats, a lamp at every few doors of its corridors, a window
++       here and there; the lamps of a road. Seen through a long lens it is points of light, soft, which is what a night is made of. One picture, 128 m of it, never repeated */
++    function inland54v(parent) {
++      const W = 2048, HH = 256, LM = 128, [c, x] = wCanvas(W, HH), r = rng(54740), pm = W / LM, Yp = (h) => HH - h * pm, box = (m, y, w, h, col) => { x.fillStyle = col; x.fillRect(m * pm, Yp(y + h), w * pm, h * pm); }; x.clearRect(0, 0, W, HH);
++      const spot = (m, h, col, s, a = 1) => { const px = m * pm, py = Yp(h), R = 30 * s, g = x.createRadialGradient(px, py, 0, px, py, R); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.16, `rgba(${col},${0.9 * a})`); g.addColorStop(0.3, `rgba(${col},${0.26 * a})`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(px - R, py - R, R * 2, R * 2); };
++      const blob = (m, h, a, col) => { x.fillStyle = col; x.beginPath(); x.ellipse(m * pm, Yp(h), a * pm, a * pm * (0.6 + r() * 0.3), 0, 0, 6.2832); x.fill(); };
++      /* TWO BLOCKS OF FLATS on their open ground floors, as every block here stands: columns, tubes under the slab, a lift lobby brighter than the rest, somebody's notice board; over it a corridor a floor, its parapet, a lamp every other door, a window with somebody still up */
++      for (const [m0, w, fl] of [[8, 26, 5], [45, 58, 5]]) { box(m0, 0, w, 3 + fl * 2.7, '#15191d');
++        for (let m = m0, i = 0; m < m0 + w - 1; m += 3.6, i++) { const k = 0.35 + r() * 0.65, lob = i % 7 === 3; box(m, 0.1, 3.6, 2.75, lob ? '#b9ab7e' : `rgb(${62 + 74 * k | 0},${64 + 72 * k | 0},${50 + 52 * k | 0})`); const g = x.createLinearGradient(0, Yp(2.8), 0, Yp(0.1)); g.addColorStop(0, 'rgba(255,255,240,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0.5)'); x.fillStyle = g; x.fillRect(m * pm, Yp(2.85), 3.6 * pm, 2.75 * pm);
++          if (r() < 0.8 || lob) { spot(m + 1.8, 2.62, lob ? '255,240,205' : '226,240,214', lob ? 1.0 : 0.62, 0.9); box(m + 1.0, 2.58, 1.6, 0.11, lob ? '#fff6dc' : '#eef8e4'); } if (r() < 0.3) box(m + 0.7 + r(), 0.9, 1.3, 0.9, r() < 0.5 ? '#7c3b2c' : '#355a6a'); box(m, 0, 0.42, 2.9, '#1b1e20'); }
++        for (let f = 0; f < fl; f++) { const y = 3.0 + f * 2.7; box(m0, y, w, 1.05, '#2b2f31'); box(m0, y + 1.05, w, 1.65, '#1a1e21'); for (let m = m0 + 0.6; m < m0 + w - 1.2; m += 3.1) { const a = r(); if (a < 0.55) { spot(m + 0.5, y + 2.45, '224,236,214', 0.36, 0.8); box(m, y + 2.4, 1.0, 0.09, '#e6efdc'); } if (r() < 0.3) box(m + 1.3, y + 1.15, 1.15, 1.1, r() < 0.62 ? '#d69c50' : r() < 0.5 ? '#9fb6c8' : '#3a4a52'); } } }
++      /* the dark of trees: round the blocks and between them whole; before them only their crowns, hanging into the top, and a trunk here and there */
++      const D = ['#080b08', '#0a0e0a'], crown = (m) => 9.4 + 2.0 * Math.sin(m * 0.13 + 0.9) + 1.5 * Math.sin(m * 0.29 + 2.0) + 0.8 * Math.sin(m * 0.71);
++      for (let m = 0; m < LM; m += 0.25) { const open = (m > 9 && m < 32) || (m > 47 && m < 101), h = crown(m), lo = open ? 4.7 + 0.9 * Math.sin(m * 0.41) + 0.6 * Math.sin(m * 1.07 + 1.0) : 0; box(m, lo, 0.3, h - lo, D[0]); if (!open) continue; }
++      for (let i = 0; i < 420; i++) { const m = r() * LM, open = (m > 9 && m < 32) || (m > 47 && m < 101); if (open && r() < 0.5) blob(m, 4.7 + 0.9 * Math.sin(m * 0.41) + 0.6 * Math.sin(m * 1.07 + 1.0) + (r() - 0.6) * 1.1, 0.25 + r() * 0.7, D[i & 1]); else blob(m, crown(m) + (r() - 0.62) * 1.5, 0.5 + r() * 1.1, D[i & 1]); }
++      for (const [m, w] of [[14.5, 0.34], [27, 0.42], [52, 0.36], [63.4, 0.5], [77.5, 0.38], [90.6, 0.44], [98, 0.3]]) box(m, 0, w, 6, D[0]);
++      /* what grows along its foot, never a line; two cars standing before it */
++      for (const [m, col] of [[57.5, '#14181c'], [71.2, '#191c20'], [84.8, '#121519'], [22, '#15181c']]) { x.fillStyle = col; x.beginPath(); x.ellipse((m + 2.1) * pm, Yp(0.66), 2.15 * pm, 0.62 * pm, 0, 0, 6.2832); x.fill(); x.beginPath(); x.ellipse((m + 2.2) * pm, Yp(1.05), 1.25 * pm, 0.55 * pm, 0, 0, 6.2832); x.fill(); } spot(57.7, 0.75, '255,56,36', 0.32, 0.8); spot(61.4, 0.75, '255,56,36', 0.32, 0.8);
++      for (let i = 0; i < 520; i++) { const m = r() * LM; blob(m, 0.05 + r() * (0.62 + 0.42 * Math.sin(m * 0.33) + 0.25 * Math.sin(m * 1.3)), 0.22 + r() * 0.42, D[i & 1]); } box(0, 0, LM, 0.5, D[0]);
++      leafEdge54(x, W, HH, 54741, false); x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 700; i++) { const m = r() * LM; x.fillStyle = `rgba(${34 + r() * 24},${46 + r() * 26},${34 + r() * 16},${0.04 + r() * 0.08})`; x.beginPath(); x.ellipse(m * pm, Yp(5 + r() * (crown(m) - 5)), 4 + r() * 9, 2 + r() * 5, 0, 0, 6.2832); x.fill(); }
++      /* the lamps of the road between, sodium, at their own height */
++      for (const [m, h, s] of [[4.5, 6.6, 0.9], [38.5, 6.9, 1], [55, 7.0, 0.9], [74, 6.8, 1], [93, 7.0, 0.95], [106, 6.7, 0.9], [120, 6.8, 0.9]]) spot(m, h, '255,170,88', s); for (const [m, h, s] of [[36.6, 1.2, 0.4], [40.1, 3.3, 0.45], [104.2, 1.3, 0.5], [105.5, 1.3, 0.5], [111, 3.4, 0.4]]) spot(m, h, '255,214,150', s);
++      x.globalCompositeOperation = 'source-over'; const t = tex(done(THREE, c, false)); t.anisotropy = 4; t.wrapS = THREE.MirroredRepeatWrapping; const m = B({ map: t, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false }); m.fog = false; m.color.multiplyScalar(0.86);
++      /* (a shallow bow of it west of everything, its middle behind the planter's tree) */
++      const N = 20, pos = [], uv = [], idx = []; for (let i = 0; i <= N; i++) { const u = i / N * 1.42, z = 166 - 128 * u, px = -104 + 13 * Math.pow(Math.min(1, Math.abs(u - 0.5) * 2), 2); for (const [y, v] of [[-0.3, 0], [15.7 * (1 + 0.75 * smo(c01((u - 1.0) / 0.14))), 1]]) {      /* (toward the hill the trees are old ones, twice as tall) */ pos.push(px, y, z); uv.push(u, v); } if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
++      const g = new THREE.BufferGeometry(); owned.push(g); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const o = new THREE.Mesh(g, m); o.name = 'the village: inland, beyond its trees'; o.matrixAutoUpdate = false; o.updateMatrix(); parent.add(o); }
++
++    /* ---------------------------------------------- THE LOW SKY. The sky's one photograph is seventy degrees tall; near the ground a long lens saw ten of them, one flat dirty orange all the way round. Clouds are small where they are far: the same photograph again there, five times as fine; and the glow is the CITY's, on
++       one side: over the sea it is night. uSkA the city's colour and where it stops being seen (the height of a look, its sine), uSkB the night's over the water and how strongly the sea's side is dark, uSkC how much cloud, how even, and the whole's strength */
++    const SKYU54 = { uSkA: { value: new THREE.Vector4(0.112, 0.066, 0.041, 0.33) }, uSkB: { value: new THREE.Vector4(0.0125, 0.0165, 0.0290, 0.88) }, uSkC: { value: new THREE.Vector4(6.0, 0.42, 1.7, 1.0) } };
++    function sky54v(m) { m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, SKYU54); sh.vertexShader = 'varying vec3 vSk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSk = position;');
++        sh.fragmentShader = 'varying vec3 vSk; uniform vec4 uSkA; uniform vec4 uSkB; uniform vec4 uSkC;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++#ifdef USE_MAP
++{ vec3 d = normalize(vSk); vec2 h = normalize(d.xz); float city = 0.5 + 0.5 * dot(h, vec2(-0.55, 0.835)), sea = smoothstep(0.10, 0.92, h.x), lo = (1.0 - smoothstep(0.35 * uSkA.w, uSkA.w, d.y)) * uSkC.w;
++  vec2 q = vec2(1.0 - abs(1.0 - mod(vMapUv.x * 2.6 + 0.13, 2.0)), 0.28 + abs(mod(3.4 * max(d.y, 0.0) + 0.30, 0.76) - 0.38)); vec2 gx = vec2(dFdx(vMapUv.x) * 2.6, 3.4 * dFdx(d.y)), gy = vec2(dFdy(vMapUv.x) * 2.6, 3.4 * dFdy(d.y)); float cl = dot(textureGrad(map, q, gx, gy).rgb, vec3(0.40, 0.42, 0.18));
++  vec3 far = mix(uSkB.rgb, uSkA.rgb, pow(city, uSkC.z) * (1.0 - uSkB.w * sea)) * (uSkC.y + uSkC.x * cl) * mix(1.0, 0.62, smoothstep(0.02, 0.24, d.y));
++  diffuseColor.rgb = mix(diffuseColor.rgb * mix(vec3(1.0), vec3(0.50, 0.62, 0.95), 0.85 * sea * uSkC.w), far * vColor.rgb * diffuse, lo); }
++#endif`); if (!sh.fragmentShader.includes('uSkA.w, d.y')) throw new Error('e5c4: three writes its colours otherwise now: b_worldv_village.js'); };
++      m.customProgramCacheKey = () => 'sky54v'; m.needsUpdate = true; return m; }
++    /* THE FAR SHORE PAINTED AGAIN, twice as fine: the island lower and further, its line of trees; the strait, which was a black strip, a night sea: the sky's last light on it, small waves, and under every light its own long reflection, broken; the anchorage as it is seen from that beach, lamps in clusters, no two rows alike.
++       And the lamps' own glow, a second picture laid on it (one drawing; it is a hundred and twenty-eight metres off, and stands behind whatever is nearer). `far` the band as it stood: thirty to a hundred and fifty degrees round, from a degree and a half under the horizon to four over it */
++    function shore54v(far, parent) {
++      const W = 4096, H = 232, A0 = 30, A1 = 150, E0 = -1.5, E1 = 4, [c, x] = wCanvas(W, H), [k, y] = wCanvas(2048, 116), r = rng(54750), X = (d) => (d - A0) / (A1 - A0) * W, Y = (e) => (E1 - e) / (E1 - E0) * H; x.clearRect(0, 0, W, H); y.clearRect(0, 0, 2048, 116);
++      { const g = x.createLinearGradient(0, Y(0.06), 0, H); g.addColorStop(0, '#1a1f2a'); g.addColorStop(0.12, '#11151e'); g.addColorStop(1, '#070a10'); x.fillStyle = g; x.fillRect(0, Y(0.05), W, H); }
++      for (let i = 0; i < 2600; i++) { const e = -1.5 * Math.pow(r(), 1.6), w = 3 + (0.3 - e) * 26 * r(); x.fillStyle = r() < 0.5 ? `rgba(70,80,98,${0.05 + r() * 0.11})` : `rgba(0,2,6,${0.10 + r() * 0.2})`; x.fillRect(r() * W, Y(e), w, 1 + (e < -0.7 ? r() * 1.2 : 0)); }
++      const hill = (d) => { const u = (d - 50) / 84, v = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, u)))), 0.45); return v * (1.02 + 0.34 * Math.sin(u * 7.3 + 0.6) + 0.20 * Math.sin(u * 17.1 + 2.1) + 0.07 * Math.sin(u * 41 + 0.3)); };
++      x.fillStyle = '#10141c'; for (let d = 30.5; d < 54; d += 0.03) { const h = 0.30 + 0.14 * Math.sin(d * 0.8) + 0.03 * r(); x.fillRect(X(d), Y(h), 2, Y(0.03) - Y(h)); }
++      x.fillStyle = '#0a0d12'; for (let d = 50; d < 134; d += 0.03) { const h = hill(d); if (h > 0.02) x.fillRect(X(d), Y(h + r() * 0.045), 2, Y(0.03) - Y(h) + 4); } for (let i = 0; i < 900; i++) { const d = 51 + r() * 82, h = hill(d); if (h < 0.3) continue; x.beginPath(); x.ellipse(X(d), Y(h - 0.02), 2.5 + r() * 5, 1.6 + r() * 2.6, 0, 0, 6.2832); x.fill(); }
++      /* a lamp: its point, its glow, and its reflection drawn out toward us in broken strokes */
++      const lamp = (d, e, col, s = 1, wet = 1) => { const px = X(d), py = Y(e); x.fillStyle = `rgb(${col})`; x.beginPath(); x.arc(px, py, 1.5 * Math.sqrt(s) + 0.5, 0, 6.2832); x.fill(); const gx = px / 2, gy = py / 2, R = 15 * Math.sqrt(s), g = y.createRadialGradient(gx, gy, 0, gx, gy, R); g.addColorStop(0, `rgba(${col},0.85)`); g.addColorStop(0.22, `rgba(${col},0.26)`); g.addColorStop(1, `rgba(${col},0)`); y.fillStyle = g; y.fillRect(gx - R, gy - R, R * 2, R * 2);
++        if (wet) for (let i = 0, f = 0.02; f < 0.35 + 0.9 * s; f += 0.028 + r() * 0.03, i++) { const a = (0.62 * s / (0.6 + s)) * Math.exp(-f * 1.7) * (0.35 + r() * 0.65); x.fillStyle = `rgba(${col},${a.toFixed(3)})`; const w = 2.2 + f * 9 * r(); x.fillRect(px - w / 2 + (r() - 0.5) * (1 + f * 7), Y(-f), w, 1.3); } };
++      const WARM = '255,178,98', PALE = '255,236,206', COOL = '206,226,238';
++      for (let i = 0; i < 40; i++) { const d = 31 + Math.pow(r(), 0.8) * 21; lamp(d, 0.20 + r() * 0.16, r() < 0.7 ? WARM : r() < 0.6 ? PALE : COOL, 0.12 + r() * r() * 0.5, r() < 0.7 ? 1 : 0); }
++      for (const [d, e, col, s] of [[63.2, 0.16, WARM, 0.35], [63.9, 0.15, WARM, 0.25], [77.9, 0.13, WARM, 0.5], [78.6, 0.12, PALE, 0.3], [91.3, 0.17, WARM, 0.22], [108.0, 0.15, WARM, 0.4], [112.4, 0.2, WARM, 0.3], [112.7, 0.17, PALE, 0.2], [124.5, 0.14, WARM, 0.35]]) lamp(d, e, col, s);
++      { const M0 = 86; x.fillStyle = '#0a0d12'; x.fillRect(X(M0) - 0.8, Y(hill(M0) + 0.78), 1.6, Y(hill(M0)) - Y(hill(M0) + 0.78)); lamp(M0, hill(M0) + 0.80, '255,58,38', 0.5, 0); }
++      /* ships at anchor: a long low hull and its house aft, floodlit in places and dark in others */
++      const ship = (d, len, h, k) => { const at = (u, e) => [X(d + len * u), Y(e)], box = (u0, u1, e0, e1, col) => { const [a, b] = at(u0, e1), [a1, b1] = at(u1, e0); x.fillStyle = col; x.fillRect(a, b, a1 - a, b1 - b); }; box(0, 1, 0.0, 0.34 * h, '#07090d'); box(0.02, 0.98, 0.31 * h, 0.35 * h, '#15181e'); box(0.80, 0.93, 0.3 * h, 0.98 * h, '#0c0f14'); for (const u of [0.18, 0.37, 0.55, 0.70]) { box(u, u + 0.008, 0.34 * h, 0.74 * h, '#0b0e13'); box(u, u + 0.07, 0.70 * h, 0.73 * h, '#0b0e13'); }
++        for (let e = 0.42; e < 0.95; e += 0.125) for (let u = 0.812; u < 0.925; u += 0.017) if (r() < 0.45) { const [a, b] = at(u, e * h); x.fillStyle = r() < 0.75 ? 'rgba(255,220,164,0.9)' : 'rgba(210,228,238,0.8)'; x.fillRect(a, b, 1.6, 1.5); }
++        const L = [[0.865, 1.16, PALE, 1.0], [0.03, 0.70, PALE, 0.7], [0.985, 0.42, WARM, 0.35], [0.80, 0.60, WARM, 0.55], [0.93, 0.56, WARM, 0.4]]; for (let i = 0, u = 0.06 + r() * 0.1; u < 0.76; i++, u += 0.05 + r() * r() * 0.26) if (r() < k) L.push([u, 0.40 + r() * r() * 0.42, r() < 0.62 ? WARM : r() < 0.7 ? PALE : COOL, 0.08 + r() * r() * 0.55]); L.push([0.90, 0.80, d < 85 ? '255,64,44' : '70,226,130', 0.28]); for (const [u, e, col, s] of L) lamp(d + len * u, e * h, col, s, s > 0.3 ? 1 : 0); };
++      ship(68.8, 6.6, 1.5, 0.75); ship(95.2, 7.4, 1.62, 0.6); ship(56.6, 2.7, 0.66, 0.8); ship(104.8, 3.3, 0.78, 0.9); ship(117.0, 4.4, 1.0, 0.5); ship(83.4, 1.9, 0.5, 0.9); ship(129.6, 3.0, 0.7, 0.7); ship(43.0, 3.6, 0.8, 0.6);
++      const t = tex(done(THREE, c, false)), t2 = tex(done(THREE, k, false)); t.anisotropy = t2.anisotropy = 4; const o = far.material; if (o.map) o.map.dispose(); o.map = t; o.needsUpdate = true;
++      const mG = B({ map: t2, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false }); mG.fog = false; const g = new THREE.Mesh(far.geometry, mG); g.name = 'the far shore: its lamps\' glow'; g.renderOrder = -997; g.frustumCulled = false; parent.add(g); return g; }
++
++    /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
++       for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
++    function taxi54v(g, m) {
++      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.030, 0.082, 0.235) }, uTxL: { value: 0.30 } };
++      m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
++          sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
++float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
++  float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
++  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l), body); }`)
++            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
++      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
++      /* its number: letters no car here can have (the last one is never given) */
++      { const [c, x] = wCanvas(256, 96); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 96); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 88); x.fillStyle = '#17181a'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 51, 234); const gr = x.createLinearGradient(0, 0, 0, 96); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 96);
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.150), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.774, 2.101); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++    /* ---------------------------------------------- THE FLATS ACROSS THE JUNCTION, at eleven at night. (Two readers of the opening, 28 Dec 2026: "flats like a wall of switched-off televisions": every bay was its own black box with one pale light in it, the same in all sixty.) What such a block shows: a common corridor is ONE wall, cream, lit in pools by a
++       tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
++       Ten flats a floor, and the same ten turned about for the other half */
++    function blockNight54v(seed) {
++      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
++      const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
++      for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
++        for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
++        const L = (m) => { let s = 0; for (const [p, k] of LA) s += k / (1 + Math.pow((m - p) / 1.75, 2)); return Math.min(1.15, s); };
++        for (let px = 0; px < W; px += 4) { const k = 0.085 + 0.50 * L(px / pm), g = x.createLinearGradient(0, yo, 0, yo + ho); g.addColorStop(0, col([206, 196, 166], k * 1.12)); g.addColorStop(0.5, col([200, 188, 158], k)); g.addColorStop(1, col([172, 160, 134], k * 0.62)); x.fillStyle = g; x.fillRect(px, yo, 4, ho); x.fillStyle = col([188, 186, 172], k * 0.8); x.fillRect(px, yo, 4, 5); }
++        for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(20,18,14,${0.04 + r() * 0.08})`; x.fillRect(r() * W, yo + r() * ho * 0.5, 6 + r() * 40, 4 + r() * 30); }
++        for (let b = 0; b < 10; b++) { const p = b * 3.8, X = (m) => (p + m) * pm, kd = 0.20 + 0.62 * L(p + 0.95), kw = 0.20 + 0.62 * L(p + 2.55);
++          /* its door, behind its gate */
++          { const D = [[84, 58, 40], [58, 70, 76], [104, 44, 36], [76, 74, 66]][Math.floor(r() * 4)], yd = yo + 0.055 * fh; x.fillStyle = col(D, kd * 0.72); x.fillRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); x.strokeStyle = col([190, 184, 166], kd * 0.55); x.lineWidth = 1.6; x.strokeRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); for (let q = 1; q < 6; q++) { x.beginPath(); x.moveTo(X(0.5 + q * 0.15), yd); x.lineTo(X(0.5 + q * 0.15), yo + ho); x.stroke(); }
++            if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
++          /* its window */
++          { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
++            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
++              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
++            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
++            x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
++          /* washing on a line under the corridor's roof; plants along the parapet */
++          if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
++          if (r() < 0.42) { const m0 = 0.4 + r() * 2.2, n = 3 + Math.floor(r() * 5); for (let q = 0; q < n * 7; q++) { const m = m0 + r() * n * 0.17, h = r() * 0.42 * fh / 2.9; x.fillStyle = col([58, 84, 46], 0.18 + 0.5 * L(p + m) * r()); x.beginPath(); x.ellipse(X(m), yo + ho - h, 2 + r() * 4.5, 1.5 + r() * 3.5, r() * 3, 0, 6.2832); x.fill(); } } }
++        /* a pole of washing put out over the parapet, here and there: the street's light on it */
++        for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
++        for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
++      for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
++      const t = tex(done(THREE, c, false)); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(2, 1); t.anisotropy = 4; return t;
++    }
++
++    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
++       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
++    function footing54v() {
++      const r = rng(54760), HB = 0.306, n2 = (x, y) => Math.sin(x * 11.3 + 2.1 * Math.sin(y * 7.7)) * 0.5 + Math.sin(y * 17.9 + 1.7 * Math.sin(x * 13.1)) * 0.3 + Math.sin((x + y) * 41.0 + 2 * Math.sin(x * 29)) * 0.2, [c2, y] = wCanvas(192, 192), I = y.createImageData(192, 192);
++      for (let j = 0; j < 192; j++) for (let i = 0; i < 192; i++) { const a = ((i + 0.5) / 192 - 0.5) * 1.40, b = ((j + 0.5) / 192 - 0.5) * 1.40, d = Math.hypot(Math.max(0, Math.abs(a) - HB + 0.03), Math.max(0, Math.abs(b) - HB + 0.03)), w = 0.215 + 0.075 * n2(a * 1.7 + 1.2, b * 1.7), e = Math.min(1, Math.max(0, 1 - d / w)), earth = 0.66 * e * e * (3 - 2 * e) * (0.80 + 0.20 * r()), dark = Math.min(1, 0.90 * Math.exp(-d * d / 0.0060) + 0.34 * Math.exp(-d * d / 0.030)), al = 1 - (1 - earth) * (1 - dark), g = (1 - dark) * (0.75 + 0.5 * r()), k = (j * 192 + i) * 4;
++        I.data[k] = 46 * g; I.data[k + 1] = 33 * g; I.data[k + 2] = 18 * g; I.data[k + 3] = 255 * al; } y.putImageData(I, 0, 0);
++      const mD = B({ map: tex(done(THREE, c2, false)), transparent: true, depthWrite: false, opacity: 0.92 }), pos = [], uv = [], ix = [];
++      for (const s of RS.lamps) { const o = roadPos(s, 1.956), A = roadAt(s), U = [A.tx, A.tz], W = [-A.tz, A.tx], at = (u, v, h) => [o[0] + U[0] * u + W[0] * v, h, o[1] + U[1] * u + W[1] * v], Q = (h) => [at(-0.7, -0.7, h), at(0.7, -0.7, h), at(0.7, 0.7, h), at(-0.7, 0.7, h)], e = Q(0.024), up = (e[1][2] - e[0][2]) * (e[2][0] - e[0][0]) - (e[1][0] - e[0][0]) * (e[2][2] - e[0][2]) > 0;
++        const n = pos.length / 3; for (const p of Q(0.037)) pos.push(...p); uv.push(0, 0, 1, 0, 1, 1, 0, 1); ix.push(...(up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]).map(i => n + i));
++        const mt = TUFT54[s]; if (!mt) continue; const Bt = batchOf(mt); for (let i = 0; i < 15; i++) { const k = i % 4, along = (r() - 0.5) * 0.70, off = HB + 0.015 + r() * 0.07, u = k < 2 ? along : (k === 2 ? off : -off), v = k < 2 ? (k ? off : -off) : along, w = 0.17 + r() * 0.17, h = 0.06 + r() * 0.10, a = (k < 2 ? 0 : 1.5708) + (r() - 0.5) * 0.9, cu = Math.cos(a) * w / 2, cv = Math.sin(a) * w / 2, u0 = Math.floor(r() * 4) / 4, lu = k < 2 ? 0 : Math.sign(u) * 0.03, lv = k < 2 ? Math.sign(v) * 0.03 : 0;
++          const P = [at(u - cu, v - cv, 0), at(u + cu, v + cv, 0), at(u + cu + lu, v + cv + lv, h), at(u - cu + lu, v - cv + lv, h)], T = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]]; for (const j of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[j][0], P[j][1], P[j][2]); Bt.n.push(0, 1, 0); Bt.u.push(T[j][0], T[j][1]); } } }
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); const m = new THREE.Mesh(g, mD); m.name = 'the lamps, their shade'; m.renderOrder = 4; gR.add(m);
++    }
++    function wTaxiSign54v() { const [c, x] = wCanvas(128, 40); x.fillStyle = '#0a0d0b'; x.fillRect(0, 0, 128, 40); const [d, y] = wCanvas(64, 20); y.fillStyle = '#fff'; y.font = 'bold 17px Arial, Helvetica, sans-serif'; y.textAlign = 'center'; y.textBaseline = 'middle'; y.fillText('TAXI', 32, 11); const I = y.getImageData(0, 0, 64, 20).data; for (let j = 0; j < 20; j++) for (let i = 0; i < 64; i++) { const a = I[(j * 64 + i) * 4 + 3]; if (a > 110) { x.fillStyle = '#58ff8c'; x.beginPath(); x.arc(i * 2 + 1, j * 2 + 1, 0.95, 0, 6.2832); x.fill(); } } return c; }
+diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
+index fa38299b..e2918714 100644
+--- a/masters/v32.0/parts/b_xroad.js
++++ b/masters/v32.0/parts/b_xroad.js
+@@ -683,6 +683,7 @@
+             for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
+       }
+ 
++      footing54v();      // (28 Dec 2026: each lamp's block let into the ground: b_worldv_village.js)
+       flush(gR);
+ 
+       /* ---- THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the kerbside verge, its arm over the road;
+@@ -767,9 +768,9 @@
+         for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
+         /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
+         for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
+-      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
++      for (const [s, d, k] of [[20, 12.6, 'r'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
+-        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
++        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand a rain tree, in its fuller body near by: the opening ends under it, and the angsana's leaves hung there as torn shards)
+       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
+          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
+          before each now) */
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 8bdc80d3..70d7259f 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -193,20 +193,6 @@
+       { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
+       return c;
+     }
+-    /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
+-       at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
+-    function wBlockLit54(seed) {
+-      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, fh = H / 3;
+-      x.clearRect(0, 0, W, H);
+-      for (let f = 0; f < 3; f++) { const y0 = f * fh;
+-        for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm;
+-          if (r() < 0.82) { const cx = px + 1.9 * pm, g = x.createRadialGradient(cx, y0 + fh * 0.14, 1, cx, y0 + fh * 0.3, 1.9 * pm);
+-            g.addColorStop(0, 'rgba(226,236,224,0.5)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(px, y0 + fh * 0.1, 3.8 * pm, fh * 0.55);
+-            x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(cx - 0.55 * pm, y0 + fh * 0.115, 1.1 * pm, 2.4); }
+-          if (r() < 0.24) { const warm = r() < 0.7; x.fillStyle = warm ? 'rgba(255,214,150,0.95)' : 'rgba(170,200,255,0.9)'; x.fillRect(px + 1.86 * pm, y0 + fh * 0.21, 1.38 * pm, fh * 0.26);
+-            x.fillStyle = 'rgba(40,30,20,0.5)'; for (let k = 0; k < 5; k++) x.fillRect(px + 1.86 * pm, y0 + fh * (0.22 + k * 0.05), 1.38 * pm, 1.2); } } }
+-      return c;
+-    }
+     /* ITS ROW OF SHOPS behind the covered way (76 m by 3.4 m): twenty fronts, most shuttered for the night, a board over
+        each; and on clear glass the few still open, their boards lit (plain trade words, no real shop's name: v9.3) */
+     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
+@@ -267,7 +253,7 @@
+          face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+          stretched over the whole face. Each now repeats once) */
+       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
++      const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
+       const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+       const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
+@@ -275,6 +261,7 @@
+       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
+       const mAmber = B({ color: 0xffa21c, toneMapped: false });
+       const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
++      stallPic54v(pStallA, 0); stallPic54v(pStallB, 1); stalls54v(null);      // (28 Dec 2026: a stall can close, in its own picture: b_worldv_village.js)
+ 
+       /* ================================================ THE GROUND
+          the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
+@@ -293,7 +280,7 @@
+          showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
+       floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
+       floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
+-      floor(mLawnV, 46.02, 60, 200, 106, -0.03); floor(mLawnV, 64.02, 106, 200, 127.8, -0.03);
++      floor(mLawnV, 46.02, 60, 78, 106, -0.03); floor(mLawnV, 64.02, 106, 78, 127.8, -0.03);      // (28 Dec 2026: it ends at the beach, 78 m off: beyond is the strait, b_worldv_village.js shore54v)
+       /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
+       floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
+       for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
+@@ -495,15 +482,16 @@
+       /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
+          their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
+          the forecourt */
+-      const setAt = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry);
+-        rbox(mTop, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
++      const setAt = (x, z, ry, top = mTop, hs = 0.482) => { const c = Math.cos(ry), s = Math.sin(ry);
++        rbox(top, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
+         lathe(mSteel, [[0.25, 0], [0.25, 0.018], [0.06, 0.05], [0.045, 0.3], [0.045, 0.7], [0.16, 0.74]], x, 0, z, 12);
+         for (const [lx, lz] of [[-0.36, 0.7], [0.36, 0.7], [-0.36, -0.7], [0.36, -0.7]]) { const sx = x + lx * c + lz * s, sz = z - lx * s + lz * c;
+-          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
+-          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
++          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, hs - 0.482, sz, 14);
++          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, hs - 0.042]], sx, 0, sz, 8);
+           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
+       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
+-      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
++      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
++      supper54v({ H });
+       flush(gV);
+       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
+       { const fan0 = new THREE.Group();
+@@ -624,7 +612,9 @@
+              brown disc, a row of balls set out on a lawn) */
+           for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
+           const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
+-          for (let i = 0; i < L.length; i += 10) many('w5shrub', L.slice(i, i + 10), gV, 1, dimH); }
++          /* (28 Dec 2026, two readers of the opening: "hedges of identical green balls". They have grown into one hedge now, b_worldv_village.js; of the bushes themselves five still break its line, in the road's own living leaves, and a young one stands in the gap where one died) */
++          hedge54v(VP, [[-21.4, IN0 - 0.45, 0.92], [IN1 + 0.45, 18.75, 0.89], [20.0, P0 - 0.6, 0.95]], gV);
++          const own = [[4, 0.86], [13, 0.92], [21, 0.84], [34, 0.42], [41, 0.9]].filter(([i]) => L[i]).map(([i, s]) => Object.assign({}, L[i], { s, y: s < 0.5 ? -0.05 : -0.02 })); many('w5shrub', own, gV, 1, (ims) => { dimH(ims); for (const im of [].concat(ims)) leafy(im, { x: 12.6, z: 100 }); }); }
+         /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
+            the far row's (the nearest 16 m from the footway) */
+         for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
+@@ -632,6 +622,8 @@
+           const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
+           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
+ 
++      inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
++
+       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
+          shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
+          game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
+@@ -650,9 +642,8 @@
+         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
+         flush(gV);
+         if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
+-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m) => m.traverse(o => { if (!o.isMesh) return; for (const mt of [].concat(o.material)) if (mt && mt.color) mt.color.setRGB(0.1, 0.24, 0.62); }) });
+-          const mTaxiSign = B({ map: tex(done(THREE, (() => { const [c, x2] = wCanvas(128, 48); x2.fillStyle = '#f2ecd2'; x2.fillRect(0, 0, 128, 48);
+-            x2.fillStyle = '#1c1c1c'; x2.font = 'bold 30px Arial, Helvetica, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText('TAXI', 64, 26); return c; })(), false)), color: 0xd8d4c0 });
++          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
++          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
+           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
+           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);
+diff --git a/masters/v32.0/parts/b_zzsky.js b/masters/v32.0/parts/b_zzsky.js
+index ac54eb69..02b4182e 100644
+--- a/masters/v32.0/parts/b_zzsky.js
++++ b/masters/v32.0/parts/b_zzsky.js
+@@ -30,7 +30,7 @@
+       for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
+       const g = new THREE.BufferGeometry(); owned.push(g);
+       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); m.vertexColors = true;
++      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); m.vertexColors = true; sky54v(m);      // (28 Dec 2026: near the ground, the city's side and the sea's: b_worldv_village.js)
+       const band = new THREE.Mesh(g, m); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; SKY54.g.add(band);
+       /* the cap: the picture's top row's own colour (sky.py prints it: 9, 11, 20), drawn as the band is (unlit) */
+       const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);
+@@ -89,7 +89,7 @@
+       const g = new THREE.BufferGeometry(); owned.push(g);
+       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+       m.side = THREE.DoubleSide;                                     // (seen from inside, whichever way it winds)
+-      const far = new THREE.Mesh(g, m); far.name = 'the far shore'; far.renderOrder = -998; far.frustumCulled = false; SKY54.g.add(far); SKY54.far = far; }
++      const far = new THREE.Mesh(g, m); far.name = 'the far shore'; far.renderOrder = -998; far.frustumCulled = false; SKY54.g.add(far); SKY54.far = far; shore54v(far, SKY54.g); }
+     const _skyC = new THREE.Color();
+     function skyShare(k) { SKY54.k = k; if (SKY54.mat) SKY54.mat.color.setScalar(k);
+       if (SKY54.cap) SKY54.cap.color.copy(_skyC.setRGB(9 / 255, 11 / 255, 20 / 255, THREE.SRGBColorSpace)).multiplyScalar(k); }
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+index a2223789..e03d937c 100644
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -263,7 +263,7 @@
+       keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
+       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
+       keys.sort((a, b) => a.t - b.t);
+-      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
++      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); stalls54v(t, T); }, null, () => stalls54v(null));
+     }
+ 
+     /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is
+diff --git a/tools/net/allow/e5c4-village.json b/tools/net/allow/e5c4-village.json
+new file mode 100644
+index 00000000..9664885c
+--- /dev/null
++++ b/tools/net/allow/e5c4-village.json
+@@ -0,0 +1,66 @@
++[
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the village: inland* < the village's edge|its number* < the village's edge|stock:w5shrub* < the village's edge|Buffer * < the village's edge|Plane * < the village's edge",
++  "sign": "new",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): what a supper leaves on the hall's tables, stools stacked, a mop in its pail; one clipped hedge where 49 copies of a round bush stood (five of the bushes still in it); behind the forecourt's trees two blocks of flats on their lit ground floors; the taxi's own number"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "output_unwrapped 36670 < the village's edge|Buffer 12 < the village's edge|Buffer 66 < the village's edge|Buffer 4 < the village's edge",
++  "sign": "changed",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the taxi painted (dark glass, black tyres, grey rims, a white plate, red lamps) where the whole of it was dipped in one blue, its sign lit green; the hall's pictures of its stalls, which can close now; the two forecourt tables' tops in the night's own light"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 16602 < the village's edge|Buffer 2112 < the village's edge|Buffer 32256 < the village's edge|stock:w5shrub 5931* < the village's edge",
++  "sign": "gone",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the same things in other batches: the hall's steel and stools as they were with the stacked stools and the pail beside them; the hedge's bushes in one drawing (five of them) and one hedge"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the far shore* < the night sky*",
++  "sign": "changed",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the strait beyond the car park: water, ships at anchor and the far side's lamps, where a black shape with four white points stood against a flat brown sky"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the far shore: its lamps' glow* < the night sky*",
++  "sign": "new",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the glow round those lamps"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the lamps, their shade* < the road|Buffer * < the road|Plane * < the road|w54anghd* < w54anghd*",
++  "sign": "new",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each street lamp's block let into the ground: earth round it, the dark it stands in, grass against its sides in that lamp's own tufts; the taxi's red on the road behind it; the angsana over the taxi stand in its fuller body near by"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road",
++  "sign": "gone",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each lamp's tufts of grass, the same ones with fifteen more against its block"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 6 < the village's edge",
++  "sign": "changed",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js blockNight54v; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing: \"a wall of switched-off televisions\"): the flats across the junction at eleven at night: the same pane before the same wall, its picture a corridor lit in pools, doors, curtains and one window in five awake, ten flats a floor and the same ten turned about"
++ }
++]
+diff --git a/farm-with/filmpart.mjs b/farm-with/filmpart.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/filmpart.mjs
+@@ -0,0 +1,177 @@
++/* recany.mjs · ANY CHAPTER'S FILMS AS A PLAYER GETS THEM, AND WHAT HE SEES IN PLAY (Chad's R238 to R242, 24 Dec 2026: "Whatever you do for the older chapters need to be clearly superior and better to what currently exists"): the BEFORE that everything new is laid beside.
++     node tools/gpu/recany.mjs <out folder> <chapter>:<film> [...]        a film by the engine's own names: intro, any of the chapter's `films` (fence, trance ...), endA to endD; `play`: the stills of play
++     node tools/gpu/recany.mjs <out folder> <chapter>:*                   all of it, in one page
++     node tools/gpu/recany.mjs <out folder> @<list>                       the next line of a list several recorders share, until it is empty (<list>.halt: everybody goes home after the film in hand)
++     ENC_DIST=<a build> [DESK=1] [OUTW=390 the small copy's width, 0 none] [SHOT=3 seconds between two pictures of the whole page] [FPS=30] [MAX=400 seconds of one film at the most] [ONLY=<phase,...> for play] [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>]
++     source tools/gpu/env.sh on a rented card (testlib.mjs)
++   rec.mjs knows the finale alone, and SEEKS its films. Here a film is PLAYED, by whatever plays it in the game: Start for the opening, kit.film for a film from play, a press on the choice for an ending; from the phase play has it in (WAY, END below); the chapter begun again before each.
++   THE CLOCK. Everything the page reads (performance.now, Date.now, the frames' own stamps, setTimeout and setInterval) is one clock that this tool moves 1/FPS of a second a picture, so a body, a light, a timer and the film go on together however long a picture takes; it stands still while a model or a picture is still landing. Chances fall the same every
++   time (CHANCE). The page's own CSS (a caption fading in) still runs on the wall's.
++   WHAT IS KEPT, in <out>/<chapter>/: <film>-<phone|desk>.mp4, the canvas as the game draws it with the film's black (or white) and its two bars laid in; the small copy (small/); page/<film>-<screen>-<seconds>.jpg, the WHOLE PAGE as the player sees it (captions, bars, buttons), every SHOT seconds; <film>-<screen>.json (its length by the game, the
++   film's own second of every picture, what went wrong). Whatever is there already is not made again.
++   A FILM THAT WAITS ON HIS HAND goes on as a good player would (HAND: START after a second and a half, then a finger held, tapping, or going round): episode 3 chapter 5's stamp, episode 5 chapter 1's circle, episode 5 chapter 4's ending A. No sound is loaded (rec.mjs's own way): films run on their clock, not on the voices. */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn, execSync } from 'node:child_process'; import { LAUNCH, PAGE } from '../testlib.mjs'; import { lookOf, assetOf } from '../tools/gpu/open.mjs'; import { swapAssets } from '../tools/probes/swap.mjs';
++const [, , OUT, ...WANT] = process.argv, DIST = process.env.ENC_DIST || 'dist', DESK = !!process.env.DESK, SCR = DESK ? 'desk' : 'phone', FPS = +(process.env.FPS || 30), OUTW = +(process.env.OUTW ?? (DESK ? 640 : 390)), SHOT = +(process.env.SHOT || 3), MAX = +(process.env.MAX || 400), GPU = !!process.env.REAL_GPU, T0 = Date.now(), EVERY = +(process.env.EVERY || 1), BLIND = !!process.env.BLIND, STILL = +(process.env.STILL || 0), FOUT = FPS / EVERY; let FROM = 0, TO = 1e9, PART = '';      // (each film of the list with its own: `<chapter>:<film>=<from>-<to>#<part>`)
++const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), sleep = (ms) => new Promise(r => setTimeout(r, ms)); fs.mkdirSync(OUT, { recursive: true });
++/* from which phase play begins each film (the chapter's own code: where kit.film is called), and which phase opens the question. A phase is given as a save writes it */
++const WAY = { e3c3: { trance: 'trance', roar: 'called' }, e3c4: { merit: 'yinDone', runout: 'hanHold:done' }, e3c5: { made: 'counter', card: 'counter:yin,m.red,m.shy,m.little,give', home: 'counter:yin,m.red,m.shy,m.little,give,card,vow', red: 'open1', shy: 'open2', little: 'open3' }, e4c1: { storm: 'storm' },
++  e4c2: { call: 'night', visit: 'visit', exam: 'clearing:k,b,tA', clear: 'clearing:k,b,tA,x' }, e4c3: { festival: 'place', between: 'check', tell: 'knelt', answers: 'knelt' }, e4c4: { trance: 'bless', lost: 'bless' }, e4c5: { devotee: 'walk', prepare: 'hunt', together: 'fight', bagtied: 'fight', collector: 'table' },
++  e5c1: { keepsake: 'room:w,l,p,g,h,k,v', cord: 'breaking', home: 'breaking' }, e5c2: { turn: 'close:a,b,k,m,v', call: 'tug', teach: 'tug' }, e5c3: { door: 'room', lift: 'retreat' }, e5c4: { fence: 'in', turn: 'tree' }, e5c5: { knock: 'room', knockB: 'room', glimpse1: 'room', glimpse2: 'hers', glimpse3: 'hers', mirror: 'hers', mirrorB: 'hers' } };
++const END = { e2c1: 'decide', e2c2: 'encik', e2c3: 'decide', e2c4: 'decide', e2c5: 'decide', e3c1: 'decide', e3c2: 'decide', e3c3: 'decide', e3c4: 'decide', e3c5: 'decide', e4c1: 'decide', e4c2: 'decide', e4c3: 'decide', e4c4: 'kept', e4c5: 'ask', e5c1: 'ask', e5c2: 'ask:e', e5c3: 'lift', e5c4: 'turn', e5c5: 'ask' };
++/* the phases play is photographed in, in order; null: as the chapter begins */
++const PLAY = { e2c1: [null, 'fallin', 'punish', 'standby', 'free', 'lightsout', 'night'], e2c2: [null, 'ask:recruit4', 'encik'], e2c3: [null, 'gear', 'look:', 'pressure'], e2c4: [null, 'load', 'line', 'serial', 'moment', 'cease'], e2c5: [null, 'talk', 'spot', 'clear:'],
++  e3c1: [null, 'stall', 'shoes', 'wai', 'present', 'bless', 'go', 'wait', 'seat', 'yant', 'turn'], e3c2: [null, 'book', 'place', 'chant', 'fight', 'peak'], e3c3: [null, 'browse', 'owner', 'gift', 'wear', 'join', 'chant', 'trance', 'arrive', 'wait', 'called'], e3c4: [null, 'yin', 'yinKeeper', 'yinHold', 'yinDone', 'han', 'hanHold', 'tray', 'trayHold'],
++  e3c5: [null, 'counter', 'care', 'sit', 'open1', 'open2', 'open3', 'after'], e4c1: [null, 'arrive', 'called', 'consult', 'items', 'work', 'storm'], e4c2: [null, 'shop', 'night', 'visit', 'clearing', 'clearing:k,b,tA'], e4c3: [null, 'arrive', 'baisri', 'tables', 'place', 'festival', 'seen', 'check', 'dawn', 'hall', 'knelt', 'told', 'breath', 'taught'],
++  e4c4: [null, 'history', 'sight', 'bless'], e4c5: [null, 'walk', 'hunt', 'fight', 'table'], e5c1: [null, 'room', 'breaking', 'night', 'night:u'], e5c2: [null, 'close', 'safe', 'tug', 'sit'], e5c3: [null, 'room', 'knock', 'fifth', 'retreat'], e5c4: [null, 'in', 'fence', 'back', 'tree'] };
++const HAND = { 'e3c5:red': 'tap', 'e5c1:endB': 'round', 'e5c1:endA': 'round', 'e5c1:endC': 'round', 'e5c1:endD': 'round' };      // (any other wait: the finger held)
++
++/* ---- in the page, before anything of the game's: one clock, one row of chances, the pictures' door */
++const DRIVE = () => {
++  const P = performance, now0 = P.now.bind(P), date0 = Date.now.bind(Date), raf0 = window.requestAnimationFrame.bind(window), st0 = window.setTimeout.bind(window), ct0 = window.clearTimeout.bind(window), C = (window.__clk = { on: false, vt: 0, base: 0, now0 });
++  P.now = () => (C.on ? C.vt : now0()); Date.now = () => (C.on ? Math.round(C.base + C.vt) : date0());
++  const T = new Map(); let nid = 1048576; const call = (e) => { try { if (typeof e.fn === 'function') e.fn(...e.a); else (0, eval)(String(e.fn)); } catch (x) { st0(() => { throw x; }, 0); } };      // (what a timer throws is a page error still)
++  const fire = (id) => { const e = T.get(id); if (!e) return; if (e.every) { e.due = P.now() + e.every; arm(id, e); } else T.delete(id); call(e); }, arm = (id, e) => { if (!C.on) e.real = st0(() => fire(id), Math.max(0, e.due - now0())); };
++  const make = (fn, ms, every, a) => { const id = nid++, w = Math.max(0, +ms || 0), e = { fn, a, due: P.now() + w, every: every ? Math.max(1, w) : 0, real: 0 }; T.set(id, e); arm(id, e); return id; };
++  window.setTimeout = (fn, ms, ...a) => make(fn, ms, false, a); window.setInterval = (fn, ms, ...a) => make(fn, ms, true, a); window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e) { ct0(e.real); T.delete(id); } else ct0(id); };
++  let gate = false, held = [], hid = 0, screen = 0; window.requestAnimationFrame = (f) => { if (!gate) return raf0((t) => { if (gate) held.push([++hid, f]); else f(t); }); held.push([++hid, f]); return hid; }; const caf0 = window.cancelAnimationFrame.bind(window); window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); caf0(id); };
++  const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
++  window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } return f.apply(this, arguments); }; };
++  /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
++  /* (25 Dec 2026, PLAN-B: it begins at one and the same hour in every run, an hour and the film's own second, not wherever the machine's stood: whoever breathes, sways or flickers by the page's clock stood at another point of it each time, and two recordings of one build were not the same picture) */
++  window.__virtual = (at) => { if (C.on) return; const n = now0(), B = 3600000 + (at || 0) * 1000; C.base = 1.79e12 - 3600000; C.vt = B; C.on = true; for (const e of T.values()) { ct0(e.real); e.due += B - n; } };
++  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
++  const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
++  /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
++  const landed = async (ms = 20000) => { const t = now0(); let q = 0; while (now0() - t < ms) { if (pending()) q = 0; else if (++q > 3) return true; await wait0(50); } return false; };
++  const hand = { how: 'hold', st: null, said: [] }; window.__hand = hand;
++  const press = () => { const E = window.__enc, v = E.evState && E.evState(), H = hand; if (!v || v.done === true) { if (H.st && H.st.down) { try { E.evRelease(); } catch { /* it is gone */ } } H.st = null; return; } if (!H.st) { H.st = { t: C.vt, down: false, a: 0, n: 0 }; H.said.push(v.kind); }
++    const S = H.st, secs = (C.vt - S.t) / 1000, host = document.getElementById('event'), pe = (k, x, y) => host.dispatchEvent(new PointerEvent(k, { clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, buttons: k === 'pointerup' ? 0 : 1 }));
++    if (document.body.classList.contains('evbrief')) { if (secs > 1.5) { const r = document.getElementById('evBtn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; E.evPress(x, y); E.evRelease(); S.t = C.vt; } return; }
++    if (secs < 0.5) return; if (H.how === 'tap') { if (secs > 0.5 + S.n * 0.35) { E.evPress(); E.evRelease(); S.n++; } return; }
++    if (H.how === 'round') { const x = innerWidth / 2, y = innerHeight * 0.56, R = Math.min(innerWidth, innerHeight) * 0.24; if (!S.down) { S.down = true; E.evPress(x + R, y); return; } S.a += 2 * Math.PI / 3 / 30; pe('pointermove', x + R * Math.cos(S.a), y + R * Math.sin(S.a)); return; } if (!S.down) { S.down = true; E.evPress(); } };
++  /* one step of the clock: the timers that fall due, each at its own moment, then the frames */
++  const step = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
++  /* the page let go on by itself: on the wall's clock (`__real`, before the clock is taken), or `secs` of this one, as quickly as it draws */
++  window.__real = (ms, until) => new Promise(done => { const t0 = now0(), go = () => raf0((t) => { frame(t); if (until()) return done(true); if (now0() - t0 > ms) return done(false); go(); }); go(); });
++  window.__fast = async (secs, until, by = 1 / 30) => { for (let t = 0, i = 0; t < secs; t += by, i++) { if (until && until()) return true; step(by * 1000); await tick(); if (i % 10 === 9 && pending()) await landed(); } return !!(until && until()); }; window.__landed = landed;
++  /* the pictures' door (open.mjs's): a worker that holds one private file open; a picture handed to it is written at its own place and its buffer comes back */
++  const door = async (name) => { const code = `let h; onmessage = async (e) => { const m = e.data; try { if (m.open) { const r = await navigator.storage.getDirectory(), f = await r.getFileHandle(m.open, { create: true }); h = await f.createSyncAccessHandle(); h.truncate(0); postMessage({ ok: 1 }); } else if (m.buf) { h.write(new Uint8Array(m.buf), { at: m.at }); postMessage({ buf: m.buf }, [m.buf]); } else { h.flush(); h.close(); postMessage({ ok: 2 }); } } catch (x) { postMessage({ bad: String(x), ok: 3 }); } };`;
++    const w = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))), pool = [], wait = []; let bad = null, ok = null, made = 0; w.onmessage = ({ data: d }) => { if (d.bad) bad = d.bad; if (d.buf) { const g = wait.shift(); if (g) g(d.buf); else pool.push(d.buf); } else if (ok) ok(); };
++    const say = (m) => new Promise(r => { ok = r; w.postMessage(m); }), sure = () => { if (bad) throw new Error('the pictures\' file: ' + bad); }; await say({ open: name }); sure();
++    return { buf: (n) => pool.length ? pool.pop() : made < 4 ? (made++, new ArrayBuffer(n)) : new Promise(r => wait.push(r)), back: (b) => pool.push(b), put: (buf, at) => w.postMessage({ buf, at }, [buf]), close: async () => { await say({ close: 1 }); w.terminate(); sure(); } }; };
++  const tints = new Map(), rgb = (s) => { if (!s) return [0, 0, 0]; if (!tints.has(s)) { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = s; c.fillRect(0, 0, 1, 1); tints.set(s, [...c.getImageData(0, 0, 1, 1).data].slice(0, 3)); } return tints.get(s); };
++  /* THE PICTURE LEAVES THE CARD AS THE ENCODER WANTS IT (planes of brightness and colour, 1.5 bytes a point in place of 4, the right way up), with the film's black or white and its two bars, the page's own layers read as they stand, laid in on the card. Read as plain colours a picture was 5.3 MB, handed from process to
++     process to file to encoder: two thirds of the rented machine's processor went to the kernel for that alone (24 Dec 2026) */
++  let Q = null; const yuv = (gl, W, H) => { const sh = (k, t) => { const o = gl.createShader(k); gl.shaderSource(o, '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n' + t); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('the recorder\'s own shader: ' + gl.getShaderInfoLog(o)); return o; }, g = gl.createProgram();
++    gl.attachShader(g, sh(gl.VERTEX_SHADER, 'void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
++    gl.attachShader(g, sh(gl.FRAGMENT_SHADER, `uniform sampler2D t; uniform ivec2 s, bars; uniform vec4 fade; out vec4 o;
++      vec3 at(int x, int y) { if (y < bars.x || y >= s.y - bars.y) return vec3(0.0); if (fade.a > 0.999) return fade.rgb; return mix(texelFetch(t, ivec2(x, s.y - 1 - y), 0).rgb, fade.rgb, fade.a); }
++      float lum(int x, int y) { return (16.0 + dot(at(x, y), vec3(65.481, 128.553, 24.966))) / 255.0; }
++      float col(int i, vec3 k) { int w = s.x / 2, x = (i % w) * 2, y = (i / w) * 2; return (128.0 + dot((at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) * 0.25, k)) / 255.0; }
++      void main() { ivec2 p = ivec2(gl_FragCoord.xy); int x = p.x * 4; if (p.y < s.y) { o = vec4(lum(x, p.y), lum(x + 1, p.y), lum(x + 2, p.y), lum(x + 3, p.y)); return; }
++        int n = (p.y - s.y) * s.x + x, u = s.x * s.y / 4; vec3 k = n < u ? vec3(-37.797, -74.203, 112.0) : vec3(112.0, -93.786, -18.214); if (n >= u) n -= u; o = vec4(col(n, k), col(n + 1, k), col(n + 2, k), col(n + 3, k)); }`)); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw new Error('the recorder\'s own shader does not link');
++    const tex = (f, w, h) => { const o = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, o); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); return o; }, a = tex(gl.RGB8, W, H), b = tex(gl.RGBA8, W / 4, H * 3 / 2), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b, 0);
++    return { gl, W, H, g, a, fb, vao: gl.createVertexArray(), u: Object.fromEntries(['t', 's', 'bars', 'fade'].map(n => [n, gl.getUniformLocation(g, n)])) }; };
++  const planes = (E, buf, W, H, drawn) => { const gl = E.renderer.getContext(); if (W % 4 || H % 4) throw new Error('a screen of ' + W + ' x ' + H + ' cannot be read in planes: both must be whole fours'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); if (!Q || Q.gl !== gl || Q.W !== W || Q.H !== H) { Q = yuv(gl, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
++    const f = document.getElementById('cineFade'), a = f ? Math.max(0, Math.min(1, +(f.style.opacity || 0))) : 0, c = a > 0 ? rgb(f.style.background || f.style.backgroundColor) : [0, 0, 0], k = H / innerHeight; let nt = 0, nb = 0; if (document.body.classList.contains('cine')) { const t = document.getElementById('barTop').getBoundingClientRect(), b = document.getElementById('barBot').getBoundingClientRect(); nt = Math.max(0, Math.min(H, Math.round(t.bottom * k))); nb = Math.max(0, Math.min(H, Math.round((innerHeight - b.top) * k))); }
++    gl.bindTexture(gl.TEXTURE_2D, Q.a); if (drawn && a < 0.999) gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, Q.fb); gl.viewport(0, 0, W / 4, H * 3 / 2); for (const x of [gl.BLEND, gl.DEPTH_TEST, gl.CULL_FACE, gl.SCISSOR_TEST, gl.STENCIL_TEST, gl.RASTERIZER_DISCARD, gl.SAMPLE_ALPHA_TO_COVERAGE]) gl.disable(x); gl.colorMask(true, true, true, true); gl.bindSampler(0, null);
++    gl.useProgram(Q.g); gl.bindVertexArray(Q.vao); gl.uniform1i(Q.u.t, 0); gl.uniform2i(Q.u.s, W, H); gl.uniform2i(Q.u.bars, nt, nb); gl.uniform4f(Q.u.fade, c[0] / 255, c[1] / 255, c[2] / 255, drawn ? a : 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.pixelStorei(gl.PACK_ALIGNMENT, 4); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.readPixels(0, 0, W / 4, H * 3 / 2, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(buf)); gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); E.renderer.resetState(); };
++  const R = (window.__rec = { D: null, n: 0, open: async (name) => { R.D = await door(name); R.n = 0; }, close: async () => { await R.D.close(); R.D = null; },
++    one: async (fps) => { step(1000 / fps); await tick(); },
++    /* the film goes on to second `to` with nothing drawn, then `m` pictures are drawn and not kept (what eases from picture to picture has some) */
++    skip: async (to, fps, m) => { const E = window.__enc, t0 = now0(); let n = 0; window.__blind = true; while (E.cine.active() && E.cine.t() < to - (m + 0.5) / fps) { step(1000 / fps); if (++n % 10 === 9) { await tick(); if (pending()) await landed(8000); } } window.__blind = false; const t1 = now0(); for (let i = 0; i < m && E.cine.active(); i++) { step(1000 / fps); await tick(); } return { n, blind: t1 - t0, settle: now0() - t1, t: E.cine.active() ? E.cine.t() : -1 }; },
++    /* up to `n` pictures of the film that is playing; stops when it is over */
++    go: async (n, fps, every, until) => { const E = window.__enc, gl = E.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, N = W * H * 3 / 2, o = { W, H, n: 0, t: [], over: false, undrawn: 0, waited: 0, ms: 0 }, t0 = now0(); for (let i = 0; i < n; i++) { if (!E.cine.active() || E.cine.t() >= until - 0.001) { o.over = true; break; } if (i % 3 === 0 && pending()) { const w = now0(); await landed(8000); o.waited += now0() - w; }
++        const buf = await R.D.buf(N); for (let k = 1; k < every; k++) { window.__blind = true; step(1000 / fps); window.__blind = false; } const s0 = screen; step(1000 / fps); if (!E.cine.active()) { o.over = true; R.D.back(buf); break; }      // (between the drawing and the reading nothing is waited for, or the browser takes the canvas away)
++        const drawn = screen !== s0; if (!drawn && +(document.getElementById('cineFade').style.opacity || 0) < 0.999) o.undrawn++;
++        planes(E, buf, W, H, drawn); R.D.put(buf, R.n++ * N); o.n++; o.t.push(+E.cine.t().toFixed(3)); await tick(); }
++      o.ms = now0() - t0; return o; } });
++  let a = 1; window.__chance = (n) => { a = Math.imul(n, 2654435761) | 0; }; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
++  document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#barTop,#barBot{transition:none!important}'; document.head.appendChild(s); });      // (the bars slide in by the page's own CSS, on the wall's clock: they stand in their place from the film's first picture)
++};
++
++const PROF = path.join(fs.existsSync('/dev/shm') ? '/dev/shm' : os.tmpdir(), 'enc-any-' + process.pid), PARTS = PROF + '-parts'; fs.mkdirSync(PARTS, { recursive: true }); process.on('exit', () => { for (const d of [PROF, PARTS]) fs.rmSync(d, { recursive: true, force: true }); }); for (const x of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(x, () => process.exit(143));
++const ctx = await chromium.launchPersistentContext(PROF, { ...LAUNCH, ...lookOf() }); await ctx.addInitScript(DRIVE); await ctx.addInitScript(`window.__blind0 = ${BLIND}`);
++await ctx.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));      // (deaf: no sound is fetched or unpacked)
++const once = (a) => new Promise(ok => { const c = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'pipe'], env: { ...process.env, MALLOC_MMAP_THRESHOLD_: '536870912', MALLOC_TRIM_THRESHOLD_: '4294967296', MALLOC_TOP_PAD_: '67108864' } }); let e = '';      // (its own memory kept from picture to picture)
++  c.stderr.on('data', d => { e += d; }); c.on('close', x => ok(x ? String(e).split('\n')[0].slice(0, 200) || 'ffmpeg ' + x : '')); }); let SEQ = 0;
++/* the card's memory is shared with every page that is open on it: a press that finds none left waits and asks again, and after a minute goes to the processor */
++const run = async (a) => { let e = ''; for (let i = 0; i < 12; i++) { e = await once(a); if (!e) return; if (!/nvenc|memory|device/i.test(e)) break; await sleep(5000); } if (a.includes('hevc_nvenc')) { const b = []; for (let i = 0; i < a.length; i++) { if (a[i] === '-c:v' && a[i + 1] === 'hevc_nvenc') { b.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20'); while (i < a.length && a[i] !== '-g') i++; i--; continue; } if (a[i] === '-tag:v') { i++; continue; } b.push(a[i]); } e = await once(b); if (!e) return; } throw new Error('ffmpeg: ' + e); };
++const big = (d) => { let o = []; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) o = o.concat(big(f)); else if (/File System/.test(d) && fs.statSync(f).size > 262144) o.push(f); } } catch { /* a folder just gone */ } return o; };
++const code = (cq) => GPU ? ['-c:v', 'hevc_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', String(cq), '-b:v', '0', '-bf', '3', '-spatial_aq', '1', '-temporal_aq', '1', '-tag:v', 'hvc1'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(cq - 4)];
++
++/* THE CARD'S MEMORY IS WHAT RUNS OUT FIRST (24 Dec 2026: twenty-one pages on an L40S's 46 GB: contexts lost, the game's pages opening themselves again, no room for the encoder): a page is opened only where there is room for it and for the others that are being opened; at most DOORS at once */
++const DOORS = +(process.env.DOORS || 7), ROOM = +(process.env.ROOM || 3600), DOOR = '/dev/shm/enc-any-door-', FREE = '/dev/shm/enc-any-free', free = () => { let at = 0, v = 0; try { at = fs.statSync(FREE).mtimeMs; v = +fs.readFileSync(FREE, 'utf8'); } catch { /* nobody has asked yet */ } if (Date.now() - at < 2500 && v > 0) return v; try { fs.writeFileSync(FREE, String(v || 1)); v = +execSync('nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits').toString().trim().split('\n')[0]; fs.writeFileSync(FREE, String(v)); return v; } catch { return 1e9; } };      // (asked once for everybody every two and a half seconds: twenty waiting recorders asking each for itself took a quarter of the machine)
++const door = async () => { if (!GPU) return () => {}; for (;;) { let mine = '', others = 0; for (let i = 0; i < DOORS; i++) { const d = DOOR + i; try { const o = +fs.readFileSync(d, 'utf8'); if (o === process.pid || fs.existsSync('/proc/' + o)) { others++; continue; } fs.rmSync(d, { force: true }); } catch { /* nobody's */ } if (!mine) try { fs.writeFileSync(d, String(process.pid), { flag: 'wx' }); mine = d; } catch { others++; } }
++  if (mine) { if (free() > ROOM * (others + 1) + 2500) return () => fs.rmSync(mine, { force: true }); fs.rmSync(mine, { force: true }); } await sleep(1000 + Math.random() * 1500); } };
++async function fresh(key, box) {
++  const shut = await door(); try { return await opened(key, box); } finally { shut(); }
++}
++async function opened(key, box) {
++  const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
++  if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
++  await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); const f = E.cine.active() ? E.cine.t() : 0, k = Math.ceil(f * 30 + 0.5) / 30; window.__virtual(f); if (E.cine.active()) { E.cine.resume(); await window.__fast(k - f, null, k - f); } return ok && E.getState(); });
++  if (!got) throw new Error('it did not begin'); return p;
++}
++/* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"
++   does: every prop, person, order and number put back, in play, at the start). The opening film needs a page of its own; so does whatever follows a page that went wrong. FRESH=1: a page of its own for every film */
++let HELD = null; const drop = async () => { const h = HELD; HELD = null; if (h) await h.p.close().catch(() => {}); };
++async function page(key, name, errs) {
++  if (HELD && HELD.key === key && name !== 'intro' && !process.env.FRESH) { HELD.box.errs = errs; const ok = await Promise.race([sleep(90000), HELD.p.evaluate(async () => { const E = window.__enc; if (E.renderer.getContext().isContextLost()) return false; window.__blind = window.__blind0; window.__chance(7); if (E.cine.active()) E.cine.skip(); await window.__fast(0.2); E.restart(); await window.__fast(4, () => false); await window.__landed(); return E.getState() === 'play'; })]).catch(() => false); if (ok) return { p: HELD.p, again: true }; log(key, name, 'the page in hand is no good any more: another'); }
++  await drop(); const box = { errs }, p = await fresh(key, box); HELD = { key, p, box }; return { p, again: false };
++}
++/* past the opening, into play, everything landed */
++async function play(p) { const st = await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) E.cine.skip(); const ok = await window.__fast(90, () => E.getState() === 'play'); await window.__landed(); await window.__fast(3); await window.__landed(); return [ok, E.getState()]; }); if (st[1] !== 'play') throw new Error('play did not begin: ' + st[1]); }
++async function phase(p, ph) { return p.evaluate(async (ph) => { const E = window.__enc; if (ph !== null) { if (!E.stage.applyPhase) return 'no phases'; E.stage.applyPhase(ph); } await window.__fast(1.2, () => E.cine.active()); await window.__landed(); return E.getState(); }, ph); }
++
++async function film(key, name) {
++  const dir = path.join(OUT, key), out = path.join(dir, name + '-' + SCR + (PART && '-p' + PART)); fs.mkdirSync(path.join(dir, 'page'), { recursive: true }); fs.mkdirSync(path.join(dir, 'small'), { recursive: true }); const errs = [], t0 = Date.now(), how = HAND[key + ':' + name] || 'hold'; let from = '', bad = true;
++  try {
++    const { p, again } = await page(key, name, errs); if (name !== 'intro') { if (!again) await play(p);
++      if (/^end[A-D]$/.test(name)) { const ph = END[key]; if (ph) { from = ph; const s = await phase(p, ph); if (s === 'cine') await p.evaluate(() => window.__enc.cine.skip()); }
++        else await p.evaluate(() => { const E = window.__enc, Y = E.yaw, S = E.chapter && (E.chapter.shrine || (E.chapter.data && E.chapter.data.shrine)); if (S) { const dx = Y.position.x - S.x, dz = Y.position.z - S.z, d = Math.hypot(dx, dz) || 1, r = Math.min(d, 1.5); Y.position.x = S.x + dx / d * r; Y.position.z = S.z + dz / d * r; Y.rotation.y = Math.atan2(dx, dz); } });
++        const open = await p.evaluate(async (i) => { const E = window.__enc; let own = await window.__fast(45, () => E.getState() === 'decide' || E.cine.active()); if (E.cine.active()) { E.cine.skip(); own = await window.__fast(45, () => E.getState() === 'decide'); } if (E.getState() !== 'decide') { E.decide(); await window.__fast(1); } if (E.getState() !== 'decide') return 'the question did not open: ' + E.getState(); await window.__fast(2); await window.__landed(); const b = [...document.querySelectorAll('#choices button.choice')][i]; if (!b) return 'no such choice'; b.click(); const ok = await window.__fast(8, () => E.cine.active()); return ok ? (own ? '' : 'opened by hand') : 'its scene did not begin: ' + E.getState(); }, 'ABCD'.indexOf(name[3]));
++        if (/did not|no such/.test(open)) throw new Error(open); from += open ? ' (' + open + ')' : ''; }
++      else { const ph = (WAY[key] || {})[name]; from = ph || 'play'; if (ph) await phase(p, ph); const ok = await p.evaluate(async (n) => { const E = window.__enc; if (E.cine.active()) return 'began by itself'; for (let i = 0; i < 40; i++) { if (E.kit.film(n, { layFirst: true, onDone() {} })) return ''; await window.__fast(0.25); if (E.cine.active()) return 'began by itself'; } return 'NO'; }, name); if (ok === 'NO') throw new Error('kit.film refused ' + name + ' in ' + from); if (ok) from += ' (' + ok + ')'; } }
++    const dur = await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; return window.__enc.cine.dur(); }, how), ready = ((Date.now() - t0) / 1000).toFixed(0), sk = await p.evaluate(([a, f, on]) => (a > 0.5 ? window.__rec.skip(a, f, 12) : ((window.__blind = false), null)), [STILL ? 0 : FROM, FPS, BLIND]), at = [], parts = [], smalls = [], N1 = Math.max(1, Math.round(SHOT * FOUT)), sum = { ms: 0, waited: 0, undrawn: 0 }; let over = false, line = Promise.resolve(), left = 0, size = null, shot = 0; log(key, name, SCR, 'STANDS READY after', ready, 's' + (sk ? ', blind to ' + sk.t.toFixed(1) + ' s of it: ' + sk.n + ' steps, ' + (sk.blind / Math.max(1, sk.n)).toFixed(0) + ' ms each; the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : ''));
++    const picture = async () => { const s = at.length ? at[at.length - 1] : 0; await p.screenshot({ path: path.join(dir, 'page', name + '-' + SCR + '-' + (over ? 'z-after' : s.toFixed(1).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 86, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 }); shot++; };      // (the last one: what the film hands over to)
++    /* STILLS (STILL=3: a picture of the whole page every three seconds of the film, at the screen's own size): everything between them is played undrawn, two pictures are drawn for each and the second is kept. What a judge of light, framing and faces needs, at a tenth of the drawing */
++    if (STILL) { let blind = 0; size = await p.evaluate(() => { const c = window.__enc.renderer.getContext(); return [c.drawingBufferWidth, c.drawingBufferHeight]; }); const to = async (t) => { const r = await p.evaluate(([a, f, m]) => window.__rec.skip(a, f, m), [t, FPS, +(process.env.DRAWN || 2)]); sum.ms += r.settle; blind += r.blind; return r.t; };
++      for (let k = Math.max(1, Math.ceil(FROM / STILL - 1e-6)); k * STILL < TO - 1e-6; k++) { const t = await to(k * STILL); if (t < 0) { over = true; break; } at.push(+t.toFixed(3)); await picture(); } if (!over && TO > 9e8) { await to(1e9); over = true; } if (over) { await p.evaluate(async (f) => { window.__blind = false; for (let i = 0; i < 2; i++) await window.__rec.one(f); }, FPS); await picture(); } log(key, name, SCR, at.length, 'stills of', size.join('x') + ',', (sum.ms / Math.max(1, at.length)).toFixed(0), 'ms of drawing each; played undrawn', (blind / 1000).toFixed(0), 's'); }
++    while (!STILL && !over && at.length < MAX * FPS && !(at.length > 60 * FPS && at[at.length - 1] - at[at.length - 60 * FPS] < 0.01)) { const had = new Set(big(PROF)), id = SEQ++; let n = 0; await p.evaluate(n => window.__rec.open(n), 'any-' + id + '.raw');
++      for (let k = 0; k < 3 && !over; k++) { const r = await p.evaluate(([n, f, e, u]) => window.__rec.go(n, f, e, u), [N1, FPS, EVERY, TO]); n += r.n; at.push(...r.t); over = r.over; size = [r.W, r.H]; if (r.n) log(key, name, SCR, 'to', r.t[r.t.length - 1].toFixed(1), 's:', r.n, 'pictures of', size.join('x') + ',', (r.ms / r.n).toFixed(0), 'ms each'); for (const x in sum) sum[x] += r[x]; if (r.n) await picture(); }
++      await p.evaluate(() => window.__rec.close()); if (!n) break; const raw = big(PROF).find(x => !had.has(x)); if (!raw || fs.statSync(raw).size !== n * size[0] * size[1] * 3 / 2) throw new Error('the pictures are not whole: ' + raw);
++      const q = path.join(PARTS, id + '.mp4'), s = path.join(PARTS, id + '-s.mp4'); parts.push([q, n]); smalls.push([s, n]); left++; const vf = OUTW ? '[0:v]split=2[v][b];[b]scale=' + OUTW + ':-2:flags=area[s]' : '[0:v]null[v]';
++      line = line.then(() => run(['-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', size[0] + 'x' + size[1], '-r', String(FOUT), '-i', raw, '-filter_complex', vf, '-map', '[v]', ...code(24), '-g', '60', '-video_track_timescale', '15360', q, ...(OUTW ? ['-map', '[s]', ...code(29), '-g', '60', '-video_track_timescale', '15360', s] : [])])).then(() => { fs.rmSync(raw, { force: true }); left--; }); line.catch(() => {}); if (left > 3) await line; }
++    await line; const join = async (L, f) => { const l = f + '.list'; fs.writeFileSync(l, L.map(([q, n]) => "file '" + q + "'\nduration " + (n / FOUT).toFixed(6)).join('\n') + '\n'); await run(['-f', 'concat', '-safe', '0', '-i', l, '-c', 'copy', ...(GPU ? ['-tag:v', 'hvc1'] : []), '-video_track_timescale', '15360', '-movflags', '+faststart', f]); fs.rmSync(l); for (const [q] of L) fs.rmSync(q, { force: true }); };
++    if (!at.length && !(STILL && over)) throw new Error('not one picture'); if (!STILL) await join(parts, out + '.mp4'); if (OUTW && !STILL) await join(smalls, path.join(dir, 'small', name + '-' + SCR + '.mp4')); const hand = await p.evaluate(() => window.__hand.said);
++    fs.writeFileSync(out + '.json', JSON.stringify({ key, film: name, screen: SCR, from, again, asset: assetOf(DIST, key), fps: FOUT, still: STILL, part: PART, secs: +dur.toFixed(2), n: at.length, w: size[0], h: size[1], shots: shot, waits: hand, undrawn: sum.undrawn, whole: over, errs, at }));
++    log(key, name, 'DONE', at.length, 'pictures, from', at[0], 'to', at[at.length - 1], 'of', size.join('x'), '· the film stood ready after', ready, 's' + (sk ? ' · blind to ' + sk.t.toFixed(1) + ': ' + sk.n + ' steps in ' + (sk.blind / 1000).toFixed(1) + ' s (' + (sk.blind / Math.max(1, sk.n)).toFixed(1) + ' ms each), the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : '') + ' · film of', dur.toFixed(1) + ' s,', (sum.ms / at.length).toFixed(1), 'ms each,', ((Date.now() - t0) / 1000).toFixed(0) + ' s in all', from ? 'from ' + from : '', hand.length ? 'his hand: ' + hand.join() : '', sum.undrawn ? sum.undrawn + ' NOT DRAWN' : '', over ? '' : 'CUT AT ' + MAX + ' s', errs.length ? 'ERRORS ' + errs.length + ': ' + errs[0] : ''); bad = false;
++  } catch (x) { const lost = /destroyed|context|Target|crash/i.test(x.message) || errs.some(e => /VALIDATE_STATUS|context lost/i.test(e)), T = out + '.tries', n = (fs.existsSync(T) ? +fs.readFileSync(T, 'utf8') : 0) + 1; if (lost && n < 5) { fs.writeFileSync(T, String(n)); if (AGAIN) AGAIN(key + ':' + name); log(key, name, 'its graphics were taken away: again later (' + n + ')'); return; }
++    fs.writeFileSync(out + '.bad', String(x.message) + '\n' + errs.join('\n') + '\n'); log(key, name, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 220), errs[0] || ''); } finally { if (bad) await drop(); }
++}
++
++/* WHAT HE SEES IN PLAY: each phase as it begins, and from before each thing that may be touched in it */
++async function stills(key) {
++  const dir = path.join(OUT, key, 'play'); fs.mkdirSync(dir, { recursive: true }); const errs = [], rows = [], only = process.env.ONLY && process.env.ONLY.split(',');
++  for (const ph of PLAY[key] || [null]) { if (only && !only.includes(String(ph))) continue; const name = String(ph === null ? 'start' : ph).replace(/[^a-zA-Z0-9]+/g, '_').replace(/_$/, '') || 'start', done = path.join(dir, name + '-' + SCR + '.json'); if (fs.existsSync(done)) continue; let ok = false; const e0 = errs.length;
++    try { const { p, again } = await page(key, 'play', errs); if (!again) await play(p); if (ph !== null) await phase(p, ph); await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) { E.cine.skip(); await window.__fast(6, () => E.getState() === 'play'); } await window.__fast(3); await window.__landed(); await window.__fast(0.2); });
++      const pic = (n) => p.screenshot({ path: path.join(dir, n + '-' + SCR + '.jpg'), type: 'jpeg', quality: 88, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 });
++      await pic(name + '-00begin');
++      /* (the first order comes when the line before it has been said: waited for, three quarters of a minute at the most) */
++      await p.evaluate(async () => { const E = window.__enc; window.__on = () => { const h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; return (Array.isArray(L) ? L : []).filter(s => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }).length; }; await window.__fast(45, () => window.__on() > 0 || E.getState() !== 'play'); await window.__fast(1.5); await window.__landed(); await window.__fast(0.1); }); await pic(name + '-00order');
++      const spots = await p.evaluate(() => { const E = window.__enc, h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; const on = (s) => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }; const o = (Array.isArray(L) ? L : []).filter(on).map(s => ({ id: String(s.id), x: s.pos.x, y: s.pos.y ?? 1, z: s.pos.z, r: +(typeof s.r === 'function' ? s.r() : s.r) || 0, label: String(typeof s.label === 'function' ? s.label() : s.label || '') })); return { state: E.getState(), at: E.yaw.position.toArray(), ry: E.yaw.rotation.y, obj: String((document.getElementById('objective') || {}).innerText || '').split('\n').map(t => t.trim()).filter(t => t && !/^(objective|✓|0:00)$/i.test(t)).join(' '), o }; });
++      let i = 0; for (const s of spots.o.slice(0, 10)) { const ok = await p.evaluate(async (s) => { const E = window.__enc, Y = E.yaw, P = E.pitch, me = [Y.position.x, Y.position.z], R = Math.max(0.7, Math.min(1.5, (s.r || 1.8) * 0.75)), a0 = Math.atan2(me[0] - s.x, me[1] - s.z); let best = null;
++            for (const r of [R, R * 0.8, R * 1.2]) for (let k = 0; k < 24 && !best; k++) { const a = a0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 12, x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r; if (!E.collideAt(x, z)) best = { x, z }; } if (!best) return false;
++            Y.position.x = best.x; Y.position.z = best.z; const dx = s.x - best.x, dz = s.z - best.z; Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); P.rotation.x = Math.max(-1.1, Math.min(0.5, Math.atan2(s.y - Y.position.y, Math.hypot(dx, dz)))); await window.__fast(0.5); Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); return E.getState() === 'play'; }, s); if (!ok) { rows.push(name + ' ' + s.id + ': no place to stand'); continue; } await pic(name + '-' + String(++i).padStart(2, '0') + s.id.replace(/[^a-zA-Z0-9]+/g, '_')); }
++      fs.writeFileSync(done, JSON.stringify({ key, phase: ph, screen: SCR, state: spots.state, at: spots.at, facing: spots.ry, objective: spots.obj, spots: spots.o, errs: errs.slice(e0) })); log(key, 'play', name, spots.state, spots.o.length, 'things to touch', i, 'photographed', JSON.stringify(spots.obj).slice(0, 90), errs.length > e0 ? 'ERRORS: ' + errs[e0] : ''); ok = true;
++    } catch (x) { log(key, 'play', name, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 200), errs[e0] || ''); fs.writeFileSync(path.join(dir, name + '-' + SCR + '.bad'), String(x.message)); } finally { if (!ok) await drop(); } }
++}
++const LIST = /^@/.test(WANT[0] || '') ? WANT[0].slice(1) : '', AGAIN = LIST ? (j) => fs.appendFileSync(LIST, j + '\n') : null;      // (put back at the list's end)
++const NEXT = !/^@/.test(WANT[0] || '') ? () => WANT.shift() : () => { const L = WANT[0].slice(1), K = L + '.lock'; for (;;) { try { fs.mkdirSync(K); break; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); } } try { if (fs.existsSync(L + '.halt')) return undefined; const l = fs.readFileSync(L, 'utf8').split(/\s+/).filter(Boolean), w = l.shift();      /* (<list>.halt: everybody goes home after the film in hand) */ fs.writeFileSync(L, l.join('\n') + '\n'); return w; } finally { fs.rmdirSync(K); } };
++/* `<chapter>:*` is all of it, in one page: its opening, its films from play, its four endings, and play itself */
++const all = (key) => ['intro', ...Object.keys(WAY[key] || {}), 'endA', 'endB', 'endC', 'endD', 'play'];
++async function one(key, name) { if (name === 'play') return stills(key); if (fs.existsSync(path.join(OUT, key, name + '-' + SCR + (PART && '-p' + PART) + '.json'))) return log(key, name, 'is there already'); let hung = null, late = false; await Promise.race([film(key, name), new Promise(r => { hung = setTimeout(() => { late = true; r(); }, 600000); })]); clearTimeout(hung); if (late) { log(key, name, 'DID NOT FINISH: ten minutes'); fs.writeFileSync(path.join(OUT, key, name + '-' + SCR + '.bad'), 'ten minutes\n'); await drop(); } }
++for (let q; (q = NEXT());) { const m = /^(\w+):([\w*]+)(?:=([\d.]*)-([\d.]*))?(?:#(\w+))?$/.exec(q); if (!m) { log('not understood:', q); continue; } FROM = +(m[3] || process.env.FROM || 0); TO = +(m[4] || (m[3] === undefined && process.env.TO) || 1e9); PART = m[5] || process.env.PART || ''; for (const n of m[2] === '*' ? all(m[1]) : [m[2]]) { await one(m[1], n); if (LIST && fs.existsSync(LIST + '.halt')) break; } }
++await drop(); await ctx.close().catch(() => {}); log('ALL DONE'); process.exit(0);
+diff --git a/farm-with/filmjob.sh b/farm-with/filmjob.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/filmjob.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++# filmjob.sh <chapter> <phone|desk> <seconds between stills, or 0 for the moving film at 15 pictures a second> <film>=<from>-<to>#<part> ... : what ONE of the farm's machines films, one film after the other in one page (film.py asks it; filmpart.mjs films). One page: two side by side gain a tenth, four nothing
++K=$1 S=$2; export STILL=$3; shift 3; . farm-with/encoder.sh; O=$FARM_OUT/film; mkdir -p "$O"; export OUTW=0 BLIND=1 SHOT=3; [ "$STILL" = 0 ] && export EVERY=2; if [ "$S" = desk ]; then export DESK=1 DPR=1; else export DPR=2; fi
++have() { local f=${1%%=*} n=${1##*#}; [ -f "$O/$K/$f-$S-p$n.json" ]; }
++for go in 1 2 3; do L=(); for x in "$@"; do have "$x" || L+=("$K:$x"); done; [ ${#L[@]} = 0 ] && break; node farm-with/filmpart.mjs "$O" "${L[@]}" 2>&1 | grep -v "ALL DONE\|STANDS READY" | cut -c1-420; done      # (a page lost on the way: what is missing once more, in a new browser)
++B=0; for x in "$@"; do have "$x" || { echo "NOT MADE: $x"; B=1; }; done; exit $B
+diff --git a/farm-with/encoder.sh b/farm-with/encoder.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/encoder.sh
+@@ -0,0 +1,2 @@
++# encoder.sh · GitHub's machines have no ffmpeg (24 Dec 2026: 443 seconds of drawing lost for want of it): one ready-made file from pip, 30 MB, 4 seconds, with x264. Sourced: `. farm-with/encoder.sh`
++command -v ffmpeg > /dev/null || { D=${RUNNER_TEMP:-/tmp}/ff; mkdir -p "$D/bin" && (cd "$D" && for i in 1 2 3; do python3 -m pip download -q --no-deps --only-binary=:all: imageio-ffmpeg==0.6.0 -d . > pip.txt 2>&1 && break; sleep 3; done; python3 -m zipfile -e imageio_ffmpeg*.whl x && cp x/imageio_ffmpeg/binaries/ffmpeg-linux* bin/ffmpeg && chmod +x bin/ffmpeg); export PATH=$D/bin:$PATH; }; ffmpeg -version 2> /dev/null | head -1 | cut -c1-60
