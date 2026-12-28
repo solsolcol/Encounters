@@ -75,14 +75,6 @@
   "chapter": "e5c4",
   "seg": "*",
   "kind": "thing",
-  "who": "Buffer 444 < the village's edge",
-  "sign": "changed",
-  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the white ducts over the stalls no longer brighter than what they hang from"
- },
- {
-  "chapter": "e5c4",
-  "seg": "*",
-  "kind": "thing",
   "who": "the night sky* < the night sky*",
   "sign": "changed",
   "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the night's sky goes round without a mirror (\"a horned face over the block\"): the same picture, its one end going over into its other (masters/v32.0/props/skywrap.py)"
