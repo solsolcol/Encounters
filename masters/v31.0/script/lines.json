@@ -133,16 +133,16 @@
       "who": "zv",
       "at": "up",
       "where": "in the lift going up",
-      "text": "Did you see anything?",
-      "secs": 1.45
+      "text": "Did you hear anything?",
+      "secs": 1.29
     },
     {
       "key": "ds53u3",
       "who": "ds",
       "at": "up",
       "where": "in the lift going up",
-      "text": "No. That's the worst part. If I saw something, at least I'd know what it was.",
-      "secs": 5.89
+      "text": "No. Nothing. That's why I'm so scared.",
+      "secs": 3.67
     },
     {
       "key": "zv53u3",
@@ -157,8 +157,8 @@
       "who": "ds",
       "at": "up",
       "where": "in the lift going up",
-      "text": "Everything's okay. It's a nice room, you know. That's what I cannot understand.",
-      "secs": 4.81
+      "text": "Everything okay. Nothing wrong with the room. That's what I cannot understand.",
+      "secs": 4.65
     },
     {
       "key": "ds53u2",
@@ -173,8 +173,8 @@
       "who": "zv",
       "at": "up",
       "where": "in the lift, the doors open on the fifth floor",
-      "text": "You did the right thing.",
-      "secs": 1.21
+      "text": "It's okay. The bag can wait.",
+      "secs": 2.09
     },
     {
       "key": "ds53f1",
@@ -189,24 +189,24 @@
       "who": "zv",
       "at": "fifth",
       "where": "before the door of 508",
-      "text": "Stay behind me. And if I tell you to go, you go. Don't wait for me.",
-      "secs": 5.93
+      "text": "Okay. You stand behind me. If I say go, you just go.",
+      "secs": 5.29
     },
     {
       "key": "ds53f2",
       "who": "ds",
       "at": "fifth",
       "where": "before the door of 508",
-      "text": "Why would you tell me to go?",
-      "secs": 2.29
+      "text": "Huh? Go where?",
+      "secs": 1.8
     },
     {
       "key": "zv53f2",
       "who": "zv",
       "at": "fifth",
       "where": "before the door of 508",
-      "text": "Just stay behind me.",
-      "secs": 1.73
+      "text": "Downstairs. Don't wait for me.",
+      "secs": 2.09
     },
     {
       "key": "zv53d1",
