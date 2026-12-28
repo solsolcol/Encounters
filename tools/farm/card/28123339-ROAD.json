@@ -1,0 +1,15 @@
+{
+ "id": "28123339-ROAD",
+ "by": "ROAD",
+ "commit": "f200d3d78396e411f44a2430e463e710f91a3e95",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "road pictures",
+   "run": "bash farm-with/pics.sh j24",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28123339-ROAD.patch"
+}
