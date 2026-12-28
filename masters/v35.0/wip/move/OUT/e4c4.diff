@@ -135,7 +135,7 @@ index 00752261..d800de8c 100644
        for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
        if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
 diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
-index f3b40983..1554ae67 100644
+index f3b40983..8ae8976e 100644
 --- a/masters/v27.0/parts/c_ufilm.js
 +++ b/masters/v27.0/parts/c_ufilm.js
 @@ -38,16 +38,23 @@
@@ -506,7 +506,7 @@ index f3b40983..1554ae67 100644
           The cry; the thing forced from her back; she opens her eyes, looks at her son, and stands, holding his hand */
        C(t, E) {
 -        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 };
-+        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 }; stoolTo(t < 2 ? 1 : t < E.kneel + 1.0 ? 2 : 4);
++        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.46, z: CHAIR.z + 0.26 }; stoolTo(t < 2 ? 1 : t < E.kneel + 1.0 ? 2 : 4);
          if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
          phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
          oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
@@ -562,8 +562,8 @@ index f3b40983..1554ae67 100644
 -          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.28, CHAIR.z + 0.34], fp: 58, fd: 52 },
 +          /* (v35.0: a phone has the two women, side by side: her daughter comes to stand beside her as the lens comes to rest) */
 +          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.26, 1.21, 4.274] : [CHAIR.x, 1.22, CHAIR.z + 0.30]), fp: 58, fd: 52 },
-+          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.26, 1.24, 4.274], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.27, 4.337], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
-+          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.27, 4.337] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
++          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.26, 1.24, 4.274], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.25, 4.334], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
++          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.29, 4.346] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
            { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
            { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
          ]);
@@ -670,7 +670,7 @@ index d831f389..8097271f 100644
      D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
    };
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 7dc3b5f0..90d33061 100644
+index 7dc3b5f0..c6edbbb9 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -2316,9 +2316,9 @@
@@ -1125,7 +1125,7 @@ index 7dc3b5f0..90d33061 100644
           The cry; the thing forced from her back; she opens her eyes, looks at her son, and stands, holding his hand */
        C(t, E) {
 -        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 };
-+        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.48, z: CHAIR.z + 0.2 }; stoolTo(t < 2 ? 1 : t < E.kneel + 1.0 ? 2 : 4);
++        const KR = KNEEL_R, KM = { x: CHAIR.x - 0.46, z: CHAIR.z + 0.26 }; stoolTo(t < 2 ? 1 : t < E.kneel + 1.0 ? 2 : 4);
          if (t < E.rise) ammaTrance(t); else ammaRise(t, E.rise);
          phoBless(t, 1 - smo(c01((t - E.rise + 0.4) / 0.8)));
          oppressAt(t, E.cry, E.torn); goddess(t < E.torn ? 1 : 1 - smo(c01((t - E.torn) / 1.5)));
@@ -1181,8 +1181,8 @@ index 7dc3b5f0..90d33061 100644
 -          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.28, CHAIR.z + 0.34], fp: 58, fd: 52 },
 +          /* (v35.0: a phone has the two women, side by side: her daughter comes to stand beside her as the lens comes to rest) */
 +          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.26, 1.21, 4.274] : [CHAIR.x, 1.22, CHAIR.z + 0.30]), fp: 58, fd: 52 },
-+          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.26, 1.24, 4.274], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.27, 4.337], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
-+          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.27, 4.337] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
++          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.26, 1.24, 4.274], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.25, 4.334], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
++          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.29, 4.346] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
            { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
            { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
          ]);
