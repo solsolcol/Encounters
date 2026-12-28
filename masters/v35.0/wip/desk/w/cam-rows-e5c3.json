@@ -1,0 +1,116 @@
+[
+ {
+  "chapter": "e5c3",
+  "seg": "opening|film lift|ending A|ending B|ending C|ending D",
+  "kind": "look",
+  "why": "the hand of somebody behind the lens (filmLife, z_tail.js LIFE53; Chad's R244): the film look and the soft focus that belong to it, on the picture alone; none at 508's door, in the town at his window, in 508 or in the throw. The film's own lens, every body, word, sound and second stand as they were"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "opening",
+  "kind": "lens",
+  "from": 15.8,
+  "to": 19.5,
+  "most": 175,
+  "why": "the hotel through the glass: one of the lobby's pillars stood down the middle of the picture, between the lens and the counter she reads at; the lens is a step to the left and past it from the first picture, on the same three things, for the same seconds"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "opening",
+  "kind": "mover",
+  "from": 15,
+  "to": 19.6,
+  "most": 175,
+  "why": "the hotel through the glass: one of the lobby's pillars stood down the middle of the picture, between the lens and the counter she reads at; the lens is a step to the left and past it from the first picture, on the same three things, for the same seconds; what is hung on the lens goes with it"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "opening",
+  "kind": "mover",
+  "from": 24.9,
+  "to": 27.1,
+  "most": 10,
+  "why": "what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C|ending D",
+  "kind": "lens",
+  "from": 0,
+  "to": 5.3,
+  "most": 15,
+  "why": "Desmond in the car, the ending's first picture: the lens a hand's breadth further back and three degrees wider, or his hair touches a phone's side as he sways"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C|ending D",
+  "kind": "mover",
+  "from": 0,
+  "to": 1.1,
+  "most": 15,
+  "why": "Desmond in the car, the ending's first picture: the lens a hand's breadth further back and three degrees wider, or his hair touches a phone's side as he sways"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending C|ending D",
+  "kind": "mover",
+  "from": 0,
+  "to": 88,
+  "most": 20,
+  "why": "what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "film lift",
+  "kind": "lens",
+  "from": 5,
+  "to": 16.6,
+  "most": 46,
+  "why": "the lift down: it begins as it always has, over his shoulder at the buttons, 1.35 s of it, then the number falling over the doors; on his face the lens is 6 cm further back and as much wider, or his hair touches a phone's side"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "film lift",
+  "kind": "mover",
+  "from": 4.9,
+  "to": 16.6,
+  "most": 35,
+  "why": "the lift down: it begins as it always has, over his shoulder at the buttons, 1.35 s of it, then the number falling over the doors; on his face the lens is 6 cm further back and as much wider, or his hair touches a phone's side; what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending B",
+  "kind": "lens",
+  "from": 30.7,
+  "to": 33.9,
+  "most": 43,
+  "why": "Pim before the sofa: the lens a step round to her other side, no nearer: the dark television on the wall stood behind her hair like a hat; she turns to him there, and Auntie Lily behind her is whole on a desktop"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending B",
+  "kind": "body",
+  "from": 29.9,
+  "to": 34.1,
+  "most": 14,
+  "why": "Pim before the sofa: the lens a step round to her other side, no nearer: the dark television on the wall stood behind her hair like a hat; she turns to him there, and Auntie Lily behind her is whole on a desktop"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending B",
+  "kind": "mover",
+  "from": 0,
+  "to": 45.1,
+  "most": 43,
+  "why": "Pim before the sofa: the lens a step round to her other side, no nearer: the dark television on the wall stood behind her hair like a hat; she turns to him there, and Auntie Lily behind her is whole on a desktop; what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "ending A",
+  "kind": "lens",
+  "from": 22.6,
+  "to": 30.3,
+  "most": 3,
+  "why": "room 214, Desmond through a long lens: two and a half degrees wider on a phone, or his head goes to the picture's side and back"
+ }
+]

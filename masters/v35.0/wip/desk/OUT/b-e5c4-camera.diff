@@ -243,10 +243,10 @@ index 6af576ec..394c3570 100644
  })();
 diff --git a/tools/net/allow/e5c4-2.json b/tools/net/allow/e5c4-2.json
 new file mode 100644
-index 00000000..433a46f4
+index 00000000..233862ff
 --- /dev/null
 +++ b/tools/net/allow/e5c4-2.json
-@@ -0,0 +1,163 @@
+@@ -0,0 +1,201 @@
 +[
 + {
 +  "chapter": "e5c4",
@@ -408,6 +408,44 @@ index 00000000..433a46f4
 +  "from": 50.6,
 +  "to": 56.2,
 +  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "film turn",
++  "kind": "lens",
++  "from": 0,
++  "to": 6.5,
++  "most": 5,
++  "why": "the turn (c_yfilm.js picTurn): the lens stands where it stood and begins on the old tree, 21 degrees to the left of him, and comes the last of the way to him by a second and a half (it went from up the path half round past a tree trunk nobody should look at, and was on him at 2.2 s); a hair wider on him until the cut from above. A blind judge took it, pair 1"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "film turn",
++  "kind": "mover",
++  "who": "group #3",
++  "from": 1.8,
++  "to": 3.2,
++  "most": 3,
++  "why": "the lens's own pivot, up and down: with it"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "film turn",
++  "kind": "seen",
++  "who": "Buffer 205996 < e5c4|char1 33784 < Armature",
++  "from": 1,
++  "to": 1.6,
++  "why": "the lens is on Ryan a fifth of a second sooner, and he is drawn from his full body from then on"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending A|ending B|ending D",
++  "kind": "mover",
++  "who": "group #3|group #6",
++  "from": 0,
++  "to": 131.5,
++  "most": 23,
++  "why": "what goes with the lens in the doorway's shot, the next morning: its own pivot, up and down, and the sky and its stars, which stand round wherever it is (22 cm to the left in ending B, as the lens is)"
 + }
 +]
 \ No newline at end of file

@@ -306,28 +306,13 @@ index 769055af..29c695c4 100644
      scenes: [scEndA, scEndB, scEndC, scEndD]
    });
  })();
-diff --git a/tools/net/allow/e5c3-2.json b/tools/net/allow/e5c3-2.json
-index 1600038c..416d6a37 100644
---- a/tools/net/allow/e5c3-2.json
-+++ b/tools/net/allow/e5c3-2.json
-@@ -1,18 +1,116 @@
- [
--  {"chapter": "e5c3", "seg": "film lift", "kind": "lens", "from": 0, "to": 17, "why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240)"},
--  {"chapter": "e5c3", "seg": "film lift", "kind": "mover", "who": "group*", "from": 2, "to": 17, "why": "the ride down seen: the shut doors with Desmond in them, his face as he asks, the number over his shoulder (R240): the pivots, the hand light and the badge that go with the lens"},
--  {"chapter": "e5c3", "seg": "film lift", "kind": "seen", "who": "Plane 4*", "from": 1, "to": 17, "why": "the reflection in the shut doors comes and goes"},
--  {"chapter": "e5c3", "seg": "ending C", "kind": "lens", "from": 45, "to": 65, "why": "the 5 whole at the end, not cut by the bar (R10 of e5c3)"},
--  {"chapter": "e5c3", "seg": "ending C", "kind": "mover", "who": "group #*", "from": 14, "to": 65, "why": "the lens's pivot"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "who": "Buffer 1068*|Buffer 48 *|Buffer 660*|Buffer 132*|Buffer 264*|Buffer 480*|Buffer 804*|Buffer 924*", "why": "the lift's metal in one picture 2.4 m wide: the same finger marks stood stamped side by side"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "who": "Buffer 196096*", "why": "the hollows of Desmond's nose dark inside (they held two pale beads)"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "sign": "gone", "who": "Buffer 1068 < the third floor|Buffer 804 < the fifth floor|Buffer 132 < the third floor|Buffer 132 < the fifth floor|Buffer 2016 < the third floor|Buffer 2016 < the fifth floor|Buffer 510 < the third floor|Buffer 510 < the fifth floor", "why": "the corridor's two call buttons on each floor face whoever waits, a ring round each and which way it calls (they lay on their backs in the wall), and the car's metal in one picture 2.4 m wide: each floor's still pieces are one made thing a paint, so the old one goes and the same with more in it stands for it (new, below); nothing of the floor is missing (tools/inventory.mjs)"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "sign": "new", "who": "Buffer 1374 < the third floor|Buffer 1374 < the fifth floor|Buffer 144 < the third floor|Buffer 144 < the fifth floor|Buffer 4836 < the fifth floor|Buffer 5100 < the third floor|Buffer 576 < the third floor|Buffer 576 < the fifth floor|Buffer 6 < the third floor*|Buffer 6 < the fifth floor*", "why": "the corridor's two call buttons on each floor face whoever waits, a ring round each and which way it calls (they lay on their backs in the wall), and the car's metal in one picture 2.4 m wide"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "sign": "gone", "who": "Buffer 264 < the street and the lobby|Buffer 432 < the street and the lobby|Buffer 690 < the street and the lobby", "why": "the board of keys behind the counter: each tag hangs from a hook screwed to the board, a ring over it, the key beside its tag, the room's number on it (eight coloured slips stood in the air 3 cm before the board); the lobby's still pieces are one made thing a paint: the old one goes, the same with more in it stands for it (new, below)"},
--  {"chapter": "e5c3", "seg": "*", "kind": "thing", "sign": "new", "who": "Buffer 4296 < the street and the lobby|Buffer 5760 < the street and the lobby|Buffer 6768 < the street and the lobby|Buffer 822 < the street and the lobby|Buffer 6 < the street and the lobby*", "why": "the board of keys behind the counter: each tag hangs from a hook screwed to the board, a ring over it, the key beside its tag, the room's number on it (eight coloured slips stood in the air 3 cm before the board)"},
--  {"chapter": "e5c3", "seg": "*", "kind": "paint", "who": "Buffer 6 < the third floor*|Buffer 6 < the fifth floor*|Buffer 6 < the street and the lobby*", "why": "which way each call button calls, and the rooms' numbers on the tags: small painted signs"},
--  {"chapter": "e5c3", "seg": "*", "kind": "seen", "who": "the name on her badge*", "why": "Pim's badge says her name: the letters come and go with the badge itself"},
--  {"chapter": "e5c3", "seg": "ending B", "kind": "mover", "who": "Buffer 4 < his breath, gold*", "why": "Grandmaster Pho's gold breath over the two on the sofa lies on their faces and shoulders, 24 cm higher, and thinner: it burnt Auntie Lily's blouse yellow (R29 of docs/V31.0-E5C3-PLAN.md: the gold itself is Chad's ask and stays)"},
--  {"chapter": "e5c3", "seg": "ending B", "kind": "seen", "who": "Buffer 4 < his breath, gold*", "why": "Grandmaster Pho's gold breath over the two on the sofa lies on their faces and shoulders, 24 cm higher, and thinner"},
--  {"chapter": "e5c3", "seg": "ending B", "kind": "paint", "who": "Buffer 4 < his breath, gold*", "why": "Grandmaster Pho's gold breath over the two on the sofa lies on their faces and shoulders, 24 cm higher, and thinner"}
+diff --git a/tools/net/allow/e5c3-3.json b/tools/net/allow/e5c3-3.json
+new file mode 100644
+index 00000000..982e0f8f
+--- /dev/null
++++ b/tools/net/allow/e5c3-3.json
+@@ -0,0 +1,71 @@
++[
 + {
 +  "chapter": "e5c3",
 +  "seg": "opening|film lift|ending A|ending B|ending C|ending D",
@@ -340,8 +325,8 @@ index 1600038c..416d6a37 100644
 +  "kind": "lens",
 +  "from": 15.8,
 +  "to": 19.5,
-+  "most": 175,
-+  "why": "the hotel through the glass: one of the lobby's pillars stood down the middle of the picture, between the lens and the counter she reads at; the lens is a step to the left and past it from the first picture, on the same three things, for the same seconds"
++  "most": 215,
++  "why": "the hotel through the glass: one of the lobby's pillars stood down the middle of the picture, between the lens and the counter she reads at; the lens is a step to the left and past it from the first picture, on the same three things, for the same seconds (and, after the judge, past the tall plant inside the door and to where the counter's high ledge does not hide her: 2.1 m from where it was by the end)"
 + },
 + {
 +  "chapter": "e5c3",
@@ -349,7 +334,7 @@ index 1600038c..416d6a37 100644
 +  "kind": "mover",
 +  "from": 15,
 +  "to": 19.6,
-+  "most": 175,
++  "most": 215,
 +  "why": "the hotel through the glass: one of the lobby's pillars stood down the middle of the picture, between the lens and the counter she reads at; the lens is a step to the left and past it from the first picture, on the same three things, for the same seconds; what is hung on the lens goes with it"
 + },
 + {
@@ -367,44 +352,8 @@ index 1600038c..416d6a37 100644
 +  "kind": "lens",
 +  "from": 0,
 +  "to": 5.3,
-+  "most": 15,
++  "most": 17,
 +  "why": "Desmond in the car, the ending's first picture: the lens a hand's breadth further back and three degrees wider, or his hair touches a phone's side as he sways"
-+ },
-+ {
-+  "chapter": "e5c3",
-+  "seg": "ending C|ending D",
-+  "kind": "mover",
-+  "from": 0,
-+  "to": 1.1,
-+  "most": 15,
-+  "why": "Desmond in the car, the ending's first picture: the lens a hand's breadth further back and three degrees wider, or his hair touches a phone's side as he sways"
-+ },
-+ {
-+  "chapter": "e5c3",
-+  "seg": "ending C|ending D",
-+  "kind": "mover",
-+  "from": 0,
-+  "to": 88,
-+  "most": 20,
-+  "why": "what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
-+ },
-+ {
-+  "chapter": "e5c3",
-+  "seg": "film lift",
-+  "kind": "lens",
-+  "from": 5,
-+  "to": 16.6,
-+  "most": 46,
-+  "why": "the lift down: it begins as it always has, over his shoulder at the buttons, 1.35 s of it, then the number falling over the doors; on his face the lens is 6 cm further back and as much wider, or his hair touches a phone's side"
-+ },
-+ {
-+  "chapter": "e5c3",
-+  "seg": "film lift",
-+  "kind": "mover",
-+  "from": 4.9,
-+  "to": 16.6,
-+  "most": 35,
-+  "why": "the lift down: it begins as it always has, over his shoulder at the buttons, 1.35 s of it, then the number falling over the doors; on his face the lens is 6 cm further back and as much wider, or his hair touches a phone's side; what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
 + },
 + {
 +  "chapter": "e5c3",
@@ -432,14 +381,5 @@ index 1600038c..416d6a37 100644
 +  "to": 45.1,
 +  "most": 43,
 +  "why": "Pim before the sofa: the lens a step round to her other side, no nearer: the dark television on the wall stood behind her hair like a hat; she turns to him there, and Auntie Lily behind her is whole on a desktop; what always turns its face to the lens (the glows, the number's plate, whoever is spoken to) turns to where the lens stands now: nothing of it goes anywhere"
-+ },
-+ {
-+  "chapter": "e5c3",
-+  "seg": "ending A",
-+  "kind": "lens",
-+  "from": 22.6,
-+  "to": 30.3,
-+  "most": 3,
-+  "why": "room 214, Desmond through a long lens: two and a half degrees wider on a phone, or his head goes to the picture's side and back"
 + }
- ]
++]
