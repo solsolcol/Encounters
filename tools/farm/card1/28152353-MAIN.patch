@@ -1,0 +1,501 @@
+diff --git a/masters/v31.0/parts/z_tail.js b/masters/v31.0/parts/z_tail.js
+index f17dc632..275c89a0 100644
+--- a/masters/v31.0/parts/z_tail.js
++++ b/masters/v31.0/parts/z_tail.js
+@@ -140,15 +140,17 @@
+      never in the walked corridor, in 508 or in the throw. The town in his window is his (R16, R20, R23): no look on it.
+      The focus is on whoever is near; and once on a thing nobody points at: the spirit house with its bulbs, the hotel gone soft behind it. (A pull from there through to the lobby's glass was tried: on a phone's page the glass is not in that picture, and nothing in it was left sharp.) */
+   const LIFE53 = (() => {
++    /* (28 Dec 2026, Chad's R299: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur") `blur`: his own eyes thrown, the place streaking as he flies: at the door, and out of 508 in C and in D, from the blow until the wall has him. The corridor's walls are a metre and a half off */
++    const thrown = { k: 1.4, far: 1.6 };
+     const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
+     return {
+       intro: { hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[O.glass, { look: 'film' }], [O.lift, { look: 'film', hand: 0.3, float: 0 }], [O.room, { look: 'film' }], [O.window, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
+-      door: 0,
++      door: { blur: [[DR53.hit, DR53.hit + 0.6, thrown]] },
+       lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
+       endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
+       endB: { hand: 0.6, float: 1, focus: true, place: 6, look: 'film' },
+-      endC: Object.assign({}, talk, { at: [[C.up, still], [C.lobby, talk]] }),
+-      endD: Object.assign({}, talk, { at: [[X.up, still], [X.lobby, talk]] })
++      endC: Object.assign({}, talk, { blur: [[C.hit, C.wall + 0.15, thrown]], at: [[C.up, still], [C.lobby, talk]] }),
++      endD: Object.assign({}, talk, { blur: [[X.thrown, X.wall + 0.15, thrown]], at: [[X.up, still], [X.lobby, talk]] })
+     };
+   })();
+ 
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index 18a1e247..e50b8266 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -10861,15 +10861,17 @@
+      never in the walked corridor, in 508 or in the throw. The town in his window is his (R16, R20, R23): no look on it.
+      The focus is on whoever is near; and once on a thing nobody points at: the spirit house with its bulbs, the hotel gone soft behind it. (A pull from there through to the lobby's glass was tried: on a phone's page the glass is not in that picture, and nothing in it was left sharp.) */
+   const LIFE53 = (() => {
++    /* (28 Dec 2026, Chad's R299: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur") `blur`: his own eyes thrown, the place streaking as he flies: at the door, and out of 508 in C and in D, from the blow until the wall has him. The corridor's walls are a metre and a half off */
++    const thrown = { k: 1.4, far: 1.6 };
+     const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
+     return {
+       intro: { hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[O.glass, { look: 'film' }], [O.lift, { look: 'film', hand: 0.3, float: 0 }], [O.room, { look: 'film' }], [O.window, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
+-      door: 0,
++      door: { blur: [[DR53.hit, DR53.hit + 0.6, thrown]] },
+       lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
+       endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
+       endB: { hand: 0.6, float: 1, focus: true, place: 6, look: 'film' },
+-      endC: Object.assign({}, talk, { at: [[C.up, still], [C.lobby, talk]] }),
+-      endD: Object.assign({}, talk, { at: [[X.up, still], [X.lobby, talk]] })
++      endC: Object.assign({}, talk, { blur: [[C.hit, C.wall + 0.15, thrown]], at: [[C.up, still], [C.lobby, talk]] }),
++      endD: Object.assign({}, talk, { blur: [[X.thrown, X.wall + 0.15, thrown]], at: [[X.up, still], [X.lobby, talk]] })
+     };
+   })();
+ 
+diff --git a/src/films/over.mjs b/src/films/over.mjs
+index 02134870..90c31130 100644
+--- a/src/films/over.mjs
++++ b/src/films/over.mjs
+@@ -22,6 +22,7 @@
+               film says here (hand, float, focus, look, blows, still) lies under them; `torch: 0`: what light he carries is not in them, `key`: it stands where they are lit from (never dark by a lamp the less, so no program is made anew). If the stage has a `filmHim`, it is told before and after each picture that is not his own eyes: he stands where they are
+      look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
+      still    [[from, to], ...]: held perfectly still (a letter being read, a photograph looked at)
++     blur     [[from, to, k or { k, who: ['zavier'], far }], ...]: MOTION BLUR while somebody is thrown: their body along its own way, and the lens's own flight (streak.mjs, the hundred-and-twenty-fifth seam)
+      blows    [[when, how hard], ...]: something strikes: the lens is thrown and the hand is less steady after
+      throw    how far a blow throws it (1; 0: only the unsteadiness)
+      at       [[when, { ... }], ...]: from then on these numbers instead of the film's own
+@@ -31,7 +32,7 @@ import { LOOKS, lookFrom } from './looks.mjs';
+ import { headsOf } from './heads.mjs';
+ import { shotsOf, windowsOf, kindOf, nameOf, namesOf } from './shots.mjs';
+ 
+-const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
++const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
+ /* what is declared for one film: its own over '*'; null: nothing */
+ export function declOf(L, name) {
+   if (!IS(L) || !name) return null; const own = Object.prototype.hasOwnProperty.call(L, name) ? L[name] : undefined; if (own === 0 || own === false || own === null) return null;
+diff --git a/src/films/streak.mjs b/src/films/streak.mjs
+new file mode 100644
+index 00000000..dc9f3dbe
+--- /dev/null
++++ b/src/films/streak.mjs
+@@ -0,0 +1,155 @@
++/* streak.mjs · MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam; Chad's R299, 28 Dec 2026: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur for cinematic effect").
++   What a film camera writes down while its shutter stands open, and nothing else: every point of the picture is drawn out along the way IT has gone since the picture before. Two things go:
++     THE LENS: thrown, it is his own eyes that fly: the place runs out from where he is going, its edges the longest, worked out from the lens's own movement between two pictures (and, where the film's soft focus has drawn how far everything stands, from that);
++     SOMEBODY (`who`): their body, each limb along its own way (their bones now and one picture ago: a small picture of how each point of them moved), soft at its two ends, over a place that stays as sharp as it was.
++   Not the finale's long exposure (kit.smear: the pictures before laid over this one, for a fall in slow motion): a throw is over in half a second, and at a phone's thirty pictures a second old pictures laid over one another are three men standing in a row.
++   HOW LONG: the shutter of a film camera at 24 pictures a second, open for the whole of one (1/24 s; a camera's usual is half of it, and a throw asks for the more), times `k`; no streak longer than nine hundredths of the picture's height. On the film's own clock, so a picture sought is the picture played (the one before it drawn first); nothing across a cut.
++   Declared by film, `filmLife: { <film>: { blur: [[from, to, k or { k, who: ['zavier'], far }], ...] } }` (`far`: how far off the place is taken to stand, metres, 2.6), or asked for in play, kit.streak({ on, k, secs, far }). ABSENT: nothing is made, read or drawn, bit for bit as before (the fixture: streakAbsent) */
++const OPEN = 1 / 24, MOST = 0.09, FAR = 2.6, STEPS = 14, SOON = 0.2, JUMP = 26, WHIP = 28;      // (JUMP metres, WHIP radians a second: further than anybody is thrown: a cut)
++
++const QUAD_V = `uniform mat4 was; uniform vec2 cone; varying vec2 vUv; varying vec4 vWas;
++void main() { vUv = uv; vWas = was * vec4(position.xy * cone, -1.0, 0.0); gl_Position = vec4(position.xy, 0.0, 1.0); }`;
++const QUAD_F = `#include <packing>
++uniform sampler2D map, moved, depthTex; uniform vec2 res; uniform vec4 from; uniform float open, far, most, lod, seed, bodies, deep, cNear, cFar; uniform vec4 box;
++varying vec2 vUv; varying vec4 vWas;
++const int N = ${STEPS};
++vec3 at(vec2 u, float l) { vec3 c = textureLod(map, clamp(u, box.xy, box.zw), l).rgb; return c * c; }      // (light is added as light: a lamp's streak stays a lamp's)
++vec3 went(vec2 u) { vec4 t = texture2D(moved, u); return vec3((t.rg - 0.5) * 2.0 * most / max(t.b, 0.02), t.b); }
++void main() {
++  vec2 sq = vec2(res.y / res.x, 1.0); vec3 c0 = at(vUv, 0.0), place = c0;
++  float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy + seed, vec2(0.06711056, 0.00583715)))) - 0.5;
++  float d = far; if (deep > 0.5) d = min(60.0, -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(depthTex, vUv)), cNear, cFar));
++  vec4 q = vWas * d + from; q.w = max(q.w, 0.08 * d);
++  vec2 v = (vUv - (q.xy / q.w * 0.5 + 0.5)) / sq * open; float l = length(v); if (l > most) { v *= most / l; l = most; }
++  if (l * res.y > 0.8) {
++    float L = max(0.0, log2(l * res.y / float(N)) - 0.5), n = 0.0; vec3 s = vec3(0.0);
++    for (int i = 0; i < N; i++) { vec2 u = vUv + v * sq * ((float(i) + 0.5 + j) / float(N) - 0.5); float w = bodies > 0.5 ? 1.0 - texture2D(moved, u).b : 1.0; s += at(u, L) * w; n += w; }
++    if (n > 0.05) place = s / n;
++  }
++  vec3 o = place;
++  if (bodies > 0.5) {
++    vec3 me = went(vUv); vec4 nb = textureLod(moved, vUv, lod); vec2 w = me.z > 0.5 ? me.xy : nb.b > 0.004 ? (nb.rg - 0.5) * 2.0 * most / nb.b : vec2(0.0);
++    l = length(w); if (l > most) { w *= most / l; l = most; } if (me.z > 0.5) o = c0;
++    if (l * res.y > 0.8) {
++      float L = max(0.0, log2(l * res.y / float(N)) - 0.5), a = 0.0, h = 0.0; vec3 f = vec3(0.0), g = vec3(0.0);
++      for (int i = 0; i < N; i++) {
++        float k = (float(i) + 0.5 + j) / float(N) - 0.5; vec2 u = vUv + w * sq * k; vec3 b = went(u), c = at(u, L);
++        float on = b.z * clamp((0.5 * length(b.xy) - abs(k) * l) * res.y * 0.5 + 1.0, 0.0, 1.0), off = 1.0 - b.z;      // (is that point of them going fast enough to have been here while the shutter stood open?)
++        f += c * on; a += on; g += c * off; h += off;
++      }
++      vec3 under = me.z > 0.5 ? (h > 0.5 ? g / h : c0) : place; o = mix(under, f / max(a, 1e-3), min(1.0, a / float(N)));
++    }
++  }
++  gl_FragColor = vec4(sqrt(o), 1.0);
++}`;
++/* how each point of somebody moved since the picture before: across and up, in shares of the picture's height, for as long as the shutter stands open */
++const BODY_V = `#include <common>
++#include <skinning_pars_vertex>
++uniform mat4 wasVP, wasM; varying vec4 vNow, vWas;
++#ifdef USE_SKINNING
++uniform highp sampler2D wasBones;
++mat4 wasBone(const in float i) { int s = textureSize(wasBones, 0).x, j = int(i) * 4, x = j % s, y = j / s; return mat4(texelFetch(wasBones, ivec2(x, y), 0), texelFetch(wasBones, ivec2(x + 1, y), 0), texelFetch(wasBones, ivec2(x + 2, y), 0), texelFetch(wasBones, ivec2(x + 3, y), 0)); }
++#endif
++void main() {
++  vec3 transformed = position; vec4 w0 = vec4(position, 1.0);
++  #include <skinbase_vertex>
++  #include <skinning_vertex>
++  #ifdef USE_SKINNING
++  vec4 b0 = bindMatrix * vec4(position, 1.0); w0 = vec4((wasBone(skinIndex.x) * b0 * skinWeight.x + wasBone(skinIndex.y) * b0 * skinWeight.y + wasBone(skinIndex.z) * b0 * skinWeight.z + wasBone(skinIndex.w) * b0 * skinWeight.w).xyz, 1.0);
++  #endif
++  vNow = projectionMatrix * viewMatrix * modelMatrix * vec4(transformed, 1.0); vWas = wasVP * wasM * w0; gl_Position = vNow;
++}`;
++const BODY_F = `#include <packing>
++uniform float open, asp, most, deep, cNear, cFar; uniform sampler2D depthTex; uniform vec2 size; varying vec4 vNow, vWas;
++void main() {
++  if (deep > 0.5) { float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(depthTex, gl_FragCoord.xy / size)), cNear, cFar); if (vNow.w > z + 0.06 + 0.02 * z) discard; }      // (what stands before them is not streaked with them)
++  vec2 v = (vNow.xy / vNow.w - vWas.xy / max(vWas.w, 1e-3)) * 0.5 * vec2(asp, 1.0) * open; float l = length(v); if (l > most) v *= most / l;
++  gl_FragColor = vec4(v / (2.0 * most) + 0.5, 1.0, 1.0);
++}`;
++
++export function streakOf(THREE, { renderer, camera, head }) {
++  const S = { ok: true, err: 0, drawn: 0, moved: 0, tris: 0, on: false, px: 0, said: '' }, M = () => new THREE.Matrix4(), D2 = new THREE.Vector2(), C0 = new THREE.Color();
++  const lens = [{ vp: M(), p: new THREE.Vector3(), q: new THREE.Quaternion(), fov: 0 }, { vp: M(), p: new THREE.Vector3(), q: new THREE.Quaternion(), fov: 0 }];      // (the picture before, this one)
++  let t0 = -1, t1 = -1, cut = true, tex = null, quad = null, vt = null, w = 0, h = 0, check = true; const bones = new Map(), folk = new Map();
++  const say = (e, how) => { S.ok = false; S.err = e; free(); console.warn('streak: ' + how + '; off for this session', e); };
++
++  /* what a film's rows say at its second t: { k, who, far }, `k` 0 while it is only coming (somebody's bones are kept from a fifth of a second before) */
++  function rowAt(rows, t) {
++    if (!Array.isArray(rows)) return null;
++    for (const [a, b, o] of rows) if (t >= a - SOON && t < b) { const O = o !== null && typeof o === 'object' ? o : { k: o }; return { k: t < a ? 0 : O.k === undefined ? 1 : +O.k, who: O.who || null, far: O.far || FAR }; }
++    return null;
++  }
++
++  function quadMade() {
++    if (quad) return; const mat = new THREE.ShaderMaterial({ vertexShader: QUAD_V, fragmentShader: QUAD_F, depthTest: false, depthWrite: false, toneMapped: false,
++      uniforms: { map: { value: null }, moved: { value: null }, depthTex: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, was: { value: M() }, cone: { value: new THREE.Vector2(1, 1) }, from: { value: new THREE.Vector4(0, 0, 0, 1) }, open: { value: 1 }, far: { value: FAR }, most: { value: MOST }, lod: { value: 5 }, seed: { value: 0 }, bodies: { value: 0 }, deep: { value: 0 }, cNear: { value: 0.08 }, cFar: { value: 160 } } });
++    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); mesh.frustumCulled = false; quad = { mesh, U: mat.uniforms, scene: new THREE.Scene(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) }; quad.scene.add(mesh); quad.scene.matrixWorldAutoUpdate = false;
++  }
++  const bodyMat = () => new THREE.ShaderMaterial({ vertexShader: BODY_V, fragmentShader: BODY_F, toneMapped: false, side: THREE.DoubleSide, uniforms: { wasVP: { value: null }, wasM: { value: M() }, wasBones: { value: null }, open: { value: 1 }, asp: { value: 1 }, most: { value: MOST }, deep: { value: 0 }, depthTex: { value: null }, size: { value: new THREE.Vector2(1, 1) }, cNear: { value: 0.08 }, cFar: { value: 160 } } });
++  const stage = { scene: new THREE.Scene(), any: 0 }; stage.scene.matrixWorldAutoUpdate = false;
++
++  /* one skeleton's bones, now and a picture ago (twins share theirs) */
++  function bonesOf(sk) { let b = bones.get(sk); if (!b) { const n = Math.ceil(Math.sqrt(sk.bones.length * 4) / 4) * 4, size = Math.max(4, n), a = new Float32Array(size * size * 4), tx = new THREE.DataTexture(a, size, size, THREE.RGBAFormat, THREE.FloatType); b = { was: a, tx, now: new Float32Array(sk.bones.length * 16), seen: -1, last: -1, at: new THREE.Vector3(), from: new THREE.Vector3() }; bones.set(sk, b); } return b; }
++  /* everything of somebody that is drawn: their skins, and what is solid and hangs on them; never a card of light */
++  function each(who, f) { for (const n of who || []) { const g = n && n.isObject3D ? n : head ? head(n) : null; if (!g || !g.isObject3D) continue; let up = true; for (let q = g; q; q = q.parent) if (!q.visible) up = false; if (up) g.traverseVisible(o => { if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.blending === THREE.AdditiveBlending || (!o.isSkinnedMesh && m.transparent)) return; f(o); }); } }
++  function twinOf(o) {
++    let T = folk.get(o); if (T && T.geo === o.geometry) return T; if (T) { stage.scene.remove(T.mesh); T.mesh.geometry.dispose(); T.mesh.material.dispose(); }
++    /* (its own list of the same points: where they are and whose bones carry them, and nothing else, so one small program does for every body) */
++    const g = new THREE.BufferGeometry(), A = o.geometry.attributes; g.setIndex(o.geometry.index); for (const k of o.isSkinnedMesh ? ['position', 'skinIndex', 'skinWeight'] : ['position']) g.setAttribute(k, A[k]);
++    const mat = bodyMat(), mesh = o.isSkinnedMesh ? new THREE.SkinnedMesh(g, mat) : new THREE.Mesh(g, mat); if (o.isSkinnedMesh) { mesh.bindMode = o.bindMode; mesh.skeleton = o.skeleton; mesh.bindMatrix.copy(o.bindMatrix); }
++    mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.matrixWorldAutoUpdate = false; mesh.visible = false; stage.scene.add(mesh); T = { geo: o.geometry, mesh, U: mat.uniforms, was: M(), now: M(), seen: -1, last: -1 }; folk.set(o, T); return T;
++  }
++  /* what the lens and they are in this picture, and what they were in the one before (`t` the film's clock, or play's) */
++  function keep(t, who) {
++    const on = t1 >= 0 && t > t1 + 1e-5 && t - t1 < 0.25, again = t1 >= 0 && Math.abs(t - t1) <= 1e-5; if (on) { const a = lens[0]; lens[0] = lens[1]; lens[1] = a; t0 = t1; } else if (!again) t0 = -1;
++    const L = lens[1]; L.vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); camera.matrixWorld.decompose(L.p, L.q, V3); L.fov = camera.fov;
++    each(who, o => { const T = twinOf(o), sk = o.isSkinnedMesh ? o.skeleton : null, b = sk && sk.boneMatrices ? bonesOf(sk) : null;
++      if (on) { T.was.copy(T.now); T.last = T.seen; if (b && b.seen !== t) { b.was.set(b.now); b.tx.needsUpdate = true; b.last = b.seen; b.from.copy(b.at); } }
++      T.now.copy(o.matrixWorld); if (o.isSkinnedMesh) { T.now.multiply(o.bindMatrixInverse); if (T.mesh.skeleton !== o.skeleton) T.mesh.skeleton = o.skeleton; } T.seen = t; if (b) { if (b.seen !== t || again) { b.now.set(sk.boneMatrices.subarray(0, b.now.length)); b.at.setFromMatrixPosition(sk.bones[0].matrixWorld); } b.seen = t; } });
++    t1 = t; const dt = t1 - t0; cut = t0 < 0 || lens[0].p.distanceTo(L.p) > JUMP * dt || lens[0].q.angleTo(L.q) > WHIP * dt || Math.abs(lens[0].fov - L.fov) > 90 * dt;
++  }
++  const V3 = new THREE.Vector3(), V4 = new THREE.Vector4(), VA = new THREE.Vector3(), VB = new THREE.Vector3();
++
++  /* after the world is drawn, before his own hands are. `deep`: how far everything stands (the soft focus's picture of it, drawn in this very frame), or null */
++  function draw(t, A, deep) {
++    if (!S.ok) return false; S.on = true; keep(t, A.who); const dt = t1 - t0, open = OPEN * A.k / dt;
++    renderer.getDrawingBufferSize(D2); const W = D2.x | 0, H = D2.y | 0; if (W < 2 || H < 2) return false;
++    const sc = renderer.getScissorTest(), ac = renderer.autoClear, rt = renderer.getRenderTarget(), see = renderer.encSee, seen = camera.encSeen; let n = 0;
++    try {
++      const gl = renderer.getContext(); quadMade(); const U = quad.U;
++      if (!tex || w !== W || h !== H) { if (tex) tex.dispose(); if (vt) vt.dispose(); vt = null; tex = new THREE.FramebufferTexture(W, H); tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; w = W; h = H; check = true; }
++      if (cut) return false;
++      /* who flies: each of them once more, small, as how they moved */
++      stage.any = 0; for (const T of folk.values()) T.mesh.visible = false;
++      each(A.who, o => { const T = folk.get(o); if (!T || T.seen !== t || Math.abs(T.last - t0) > 1e-4) return; if (o.isSkinnedMesh) { const b = bones.get(o.skeleton); if (!b || Math.abs(b.last - t0) > 1e-4 || b.at.distanceTo(b.from) > JUMP * dt) return; T.U.wasBones.value = b.tx; } else { VA.setFromMatrixPosition(T.now); VB.setFromMatrixPosition(T.was); if (VA.distanceTo(VB) > JUMP * dt) return; }
++        T.mesh.matrixWorld.copy(o.matrixWorld); if (o.isSkinnedMesh) T.mesh.bindMatrixInverse.copy(o.bindMatrixInverse); T.mesh.geometry.drawRange = o.geometry.drawRange; T.U.wasM.value.copy(T.was); T.U.wasVP.value = lens[0].vp; T.U.open.value = open; T.U.asp.value = W / H; T.U.deep.value = deep ? 1 : 0; T.U.depthTex.value = deep; T.U.size.value.set(W >> 1, H >> 1); T.U.cNear.value = camera.near; T.U.cFar.value = camera.far; T.mesh.visible = true; n++; });
++      if (n) {
++        if (!vt) vt = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true });
++        renderer.encSee = null; camera.encSeen = null; const cc = renderer.getClearColor(C0), ca = renderer.getClearAlpha(); renderer.setScissorTest(false); renderer.setRenderTarget(vt); renderer.setClearColor(0x000000, 1); renderer.state.buffers.color.setMask(true); renderer.state.buffers.color.setClear(0.5, 0.5, 0, 1); renderer.clear(true, true, false);
++        renderer.autoClear = false; renderer.render(stage.scene, camera); renderer.setRenderTarget(rt); renderer.setClearColor(cc, ca); renderer.setScissorTest(sc); renderer.encSee = see; camera.encSeen = seen; S.moved++;
++      }
++      if (A.k <= 0) return false;      // (still coming: all of it made and drawn once by now, none of it seen)
++      if (check) gl.getError(); renderer.copyFramebufferToTexture(tex); const tp = renderer.properties.get(tex); if (tp && tp.__webglTexture) { renderer.state.bindTexture(gl.TEXTURE_2D, tp.__webglTexture); gl.generateMipmap(gl.TEXTURE_2D); renderer.state.unbindTexture(); }
++      if (check) { check = false; const e = gl.getError(); if (e !== gl.NO_ERROR) { say(e, 'this drawing buffer cannot be copied (' + e + ')'); return false; } }
++      const m = U.was.value.multiplyMatrices(lens[0].vp, camera.matrixWorld), E = m.elements, tan = Math.tan(camera.fov * Math.PI / 360) / (camera.zoom || 1);
++      U.from.value.set(E[12], E[13], E[14], E[15]); U.cone.value.set(tan * camera.aspect, tan); U.map.value = tex; U.moved.value = n ? vt.texture : null; U.bodies.value = n ? 1 : 0; U.res.value.set(W, H); U.box.value.set(0.5 / W, 0.5 / H, 1 - 0.5 / W, 1 - 0.5 / H); U.open.value = open; U.far.value = A.far; U.lod.value = Math.max(1, Math.log2(0.5 * MOST * H / 2) + 0.6); U.seed.value = (U.seed.value + 5.588238) % 64; U.deep.value = deep ? 1 : 0; U.depthTex.value = deep; U.cNear.value = camera.near; U.cFar.value = camera.far;
++      if (sc) { const b = renderer.getScissor(V4), s = renderer.getPixelRatio(), hh = H / s; U.box.value.y = Math.max(U.box.value.y, b.y / hh + 1 / H); U.box.value.w = Math.min(U.box.value.w, (b.y + b.w) / hh - 1 / H); }      // (never out from under a film's bars)
++      renderer.autoClear = false; renderer.render(quad.scene, quad.cam); S.drawn++; return true;
++    } catch (e) { say(e, 'it failed'); return false; }
++    finally { renderer.autoClear = ac; renderer.setRenderTarget(rt); renderer.setScissorTest(sc); renderer.encSee = see; camera.encSeen = seen; }
++  }
++  /* nobody flies any more: what it kept is let go, its two small programs stay */
++  function rest() { S.on = false; t0 = t1 = -1; cut = true; if (tex) tex.dispose(); if (vt) vt.dispose(); tex = vt = null; w = h = 0; for (const b of bones.values()) b.tx.dispose(); bones.clear(); for (const T of folk.values()) { stage.scene.remove(T.mesh); T.mesh.geometry.dispose(); T.mesh.material.dispose(); } folk.clear(); }
++  function free() { rest(); if (quad) { quad.mesh.geometry.dispose(); quad.mesh.material.dispose(); quad = null; } }
++  return { S, rowAt, draw, rest, free, warm };
++
++  /* its two programs, made under the curtain, for a chapter that has a throw */
++  function warm(bodies) {
++    if (!S.ok) return; const t = new THREE.WebGLRenderTarget(2, 2), rt = renderer.getRenderTarget(), sc = renderer.getScissorTest();
++    try {
++      quadMade(); quad.U.bodies.value = 0; quad.U.open.value = 0; quad.U.map.value = null; const ac = renderer.autoClear; renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); renderer.autoClear = false; try { renderer.render(quad.scene, quad.cam); } finally { renderer.autoClear = ac; }
++      if (bodies) { const b = new THREE.Bone(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -1, 0.01, 0, -1, 0, 0.01, -1], 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Uint16Array(12), 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 4));
++        const m = new THREE.SkinnedMesh(g, bodyMat()), o = new THREE.Mesh(g, bodyMat()), s = new THREE.Scene(); m.add(b); m.bind(new THREE.Skeleton([b])); s.add(m, o); renderer.setScissorTest(false); renderer.setRenderTarget(t); renderer.render(s, camera); renderer.setRenderTarget(rt); m.skeleton.dispose(); g.dispose(); m.material.dispose(); o.material.dispose(); }
++    } catch { /* it costs a hitch later, never the chapter */ } finally { renderer.setRenderTarget(rt); renderer.setScissorTest(sc); t.dispose(); }
++  }
++}
+diff --git a/src/main.js b/src/main.js
+index 569e2853..62a8eb39 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -9,6 +9,7 @@ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE
+ import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
+ import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
+ import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
++import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
+ import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+ /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
+    ship at full detail (every triangle of the scan, "ALL amulets must always
+@@ -1425,7 +1426,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -3377,6 +3378,19 @@ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0
+   boxes: () => BLOCKERS,
+   cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } },
+   him: (on, t) => { if (stage && typeof stage.filmHim === 'function') try { stage.filmHim(on, t); } catch (err) { console.warn('filmHim', err); } } });      // (v35.0, R291: his body, for a picture that is not his own eyes)
++/* v35.0 · THE HUNDRED-AND-TWENTY-FIFTH SEAM: MOTION BLUR ON WHOEVER IS THROWN (Chad's R299, 28 Dec 2026: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur for cinematic effect"). All of how is in src/films/streak.mjs. A film says when, `filmLife.<film>.blur: [[from, to, k or { k, who, far }], ...]`; play asks for it,
++   kit.streak({ on: a body or its name, k, secs, far }), and kit.streak(null) takes it back. Laid on the drawn world before his own hands and the film's look are. ABSENT: bit for bit as before (the fixture: streak*); `?opt=streak:0` draws nothing of it */
++const STREAK = streakOf(THREE, { renderer, camera, head: who => (typeof who === 'function' ? who(stage) : stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null) });      // (a name the stage knows, or how to find them on it)
++let streakPlay = null, depthAt = -1;      // (depthAt: the frame the soft focus's picture of how far everything stands was drawn in: once a frame, whoever asks first)
++function kitStreak(o) { streakPlay = o ? { who: o.on ? [].concat(o.on) : null, k: o.k === undefined ? 1 : Math.max(0, +o.k || 0), far: o.far || 2.6, until: performance.now() + 1000 * Math.max(0.05, o.secs || 0.5) } : null; }
++function streakFrame(sight = false) {
++  let A = null, t = 0;
++  if (state === 'cine' && cine) { const D = CH.filmLife ? LIFE.declOf(CH.filmLife, cine.name) : null; if (D && D.blur) { t = cine.t; A = STREAK.rowAt(D.blur, t); } }
++  if (!A && streakPlay) { const now = performance.now(); if (now < streakPlay.until && (state === 'play' || state === 'cine')) { t = now / 1000; A = streakPlay; } else streakPlay = null; }
++  if (!A || !OPT.streak) { if (STREAK.S.on) STREAK.rest(); return; }
++  let deep = null; if (!sight && A.k > 0 && focusLive()) { const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(); focusDepthPass(); depthAt = framesDrawn; renderer.setClearColor(cc, ca); deep = focus.rt.texture; }
++  STREAK.draw(t, A, deep);
++}
+ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
+ /* (28 Dec 2026) WHOSE OPENING HAS BEEN DRAWN UNDER THE CURTAIN (ctx.rollShots, below). The first film shot again asked its own chapter for its frames by a wrong name, and a guard went by without a word: the curtain drew none of its 25 shots, and nothing said so until a probe asked. So an opening that is shot again and was
+    not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
+@@ -3636,6 +3650,7 @@ function focusDepthPass() {
+    shown and every light kept as it stands, into a target of its own: the shot that first asks for the focus has nothing
+    left to make. Only for a chapter with a film look (the focus rides it); every other chapter never comes here. */
+ function focusWarm() {
++  if (CH.filmLife) { const R = Object.values(CH.filmLife).flatMap(D => (D && Array.isArray(D.blur) ? D.blur : [])); if (R.length && OPT.streak) STREAK.warm(R.some(r => r[2] && r[2].who)); }      // (seam 125: a throw's two small programs)
+   if (CH.filmLife) { LIFE.warm(CH.filmLife); if (LIFE.asksLook(CH.filmLife)) gradeBuild(); }      // (seam 111: whoever a film may look at is read under the cover, and a film's look has its program made there)
+   if (!gradeDeclOf(CH) && !(CH.filmLife && LIFE.asksFocus(CH.filmLife))) return;
+   focusEdgeWarm();
+@@ -3716,7 +3731,7 @@ function gradePass(band) {
+     const fl = focusLive();
+     if (fl) {
+       const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+-      focusDepthPass(); renderer.setClearColor(cc, ca);
++      if (depthAt !== framesDrawn) focusDepthPass(); renderer.setClearColor(cc, ca);
+       if (focus.at) { camera.getWorldPosition(_fov); focus.cur = Math.max(0.1, Math.hypot(focus.at[0] - _fov.x, focus.at[1] - _fov.y, focus.at[2] - _fov.z)); } else focus.cur = focus.dist;
+       U.depthTex.value = focus.rt.texture; U.fDist.value = focus.cur; U.fRange.value = focus.range;
+       /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
+@@ -3933,7 +3948,7 @@ function smearPass() {
+ function coldOff() {
+   chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false); lifeOutSet(false);
+   kitPulse = null;
+-  smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree();
++  smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree(); streakPlay = null; STREAK.rest();
+ }
+ function handsOff() {
+   const was = hands.was > 0 || hands.k > 0;
+@@ -14794,6 +14809,7 @@ const KIT = {
+   chill: kitChill,                 // v22.0: the cold at the edges of his sight — blur, blue, dim (the thirty-third seam)
+   pulse: kitPulseSet,              // v22.0: his heart taken over — rate, rhythm, heard and felt, on the monitor (the thirty-fourth)
+   buzz: kitBuzz,                   // v28.0: the phone buzzed by a chapter, in play or a film (the seventy-second seam)
++  streak: kitStreak,               // v35.0: motion blur on whoever is thrown, in play (the hundred-and-twenty-fifth)
+   smear: kitSmear,                 // v22.0: the picture lagging behind his eyes (the thirty-fifth)
+   press: kitPress,                 // v29.0: the picture pressed in from every edge (the eighty-first seam)
+   grade: kitGrade,                 // v33.0: the film's look eased to a moment's own (the ninety-fourth seam)
+@@ -26690,9 +26706,11 @@ function tick(now = 0) {
+       renderer.render(scene, camera);
+     }
+     if (!drawHands) vmScene.updateMatrixWorld();
++    if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame(true);      // v35.0 (seam 125): thrown while his sight is open, the picture his sight has drawn runs out with him
+   } else {
+   if (vis.fx && vis.fx.idle) vis.fx.idle();
+   renderer.render(scene, camera);
++  if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame();      // v35.0 (seam 125): motion blur on whoever is thrown
+ 
+   // second pass: the viewmodel gets its own fresh depth buffer, so the hands
+   // can never poke through a wall however close you stand to one — v15: and
+diff --git a/farm-with/filmpart.mjs b/farm-with/filmpart.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/filmpart.mjs
+@@ -0,0 +1,177 @@
++/* recany.mjs · ANY CHAPTER'S FILMS AS A PLAYER GETS THEM, AND WHAT HE SEES IN PLAY (Chad's R238 to R242, 24 Dec 2026: "Whatever you do for the older chapters need to be clearly superior and better to what currently exists"): the BEFORE that everything new is laid beside.
++     node tools/gpu/recany.mjs <out folder> <chapter>:<film> [...]        a film by the engine's own names: intro, any of the chapter's `films` (fence, trance ...), endA to endD; `play`: the stills of play
++     node tools/gpu/recany.mjs <out folder> <chapter>:*                   all of it, in one page
++     node tools/gpu/recany.mjs <out folder> @<list>                       the next line of a list several recorders share, until it is empty (<list>.halt: everybody goes home after the film in hand)
++     ENC_DIST=<a build> [DESK=1] [OUTW=390 the small copy's width, 0 none] [SHOT=3 seconds between two pictures of the whole page] [FPS=30] [MAX=400 seconds of one film at the most] [ONLY=<phase,...> for play] [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>]
++     source tools/gpu/env.sh on a rented card (testlib.mjs)
++   rec.mjs knows the finale alone, and SEEKS its films. Here a film is PLAYED, by whatever plays it in the game: Start for the opening, kit.film for a film from play, a press on the choice for an ending; from the phase play has it in (WAY, END below); the chapter begun again before each.
++   THE CLOCK. Everything the page reads (performance.now, Date.now, the frames' own stamps, setTimeout and setInterval) is one clock that this tool moves 1/FPS of a second a picture, so a body, a light, a timer and the film go on together however long a picture takes; it stands still while a model or a picture is still landing. Chances fall the same every
++   time (CHANCE). The page's own CSS (a caption fading in) still runs on the wall's.
++   WHAT IS KEPT, in <out>/<chapter>/: <film>-<phone|desk>.mp4, the canvas as the game draws it with the film's black (or white) and its two bars laid in; the small copy (small/); page/<film>-<screen>-<seconds>.jpg, the WHOLE PAGE as the player sees it (captions, bars, buttons), every SHOT seconds; <film>-<screen>.json (its length by the game, the
++   film's own second of every picture, what went wrong). Whatever is there already is not made again.
++   A FILM THAT WAITS ON HIS HAND goes on as a good player would (HAND: START after a second and a half, then a finger held, tapping, or going round): episode 3 chapter 5's stamp, episode 5 chapter 1's circle, episode 5 chapter 4's ending A. No sound is loaded (rec.mjs's own way): films run on their clock, not on the voices. */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn, execSync } from 'node:child_process'; import { LAUNCH, PAGE } from '../testlib.mjs'; import { lookOf, assetOf } from '../tools/gpu/open.mjs'; import { swapAssets } from '../tools/probes/swap.mjs';
++const [, , OUT, ...WANT] = process.argv, DIST = process.env.ENC_DIST || 'dist', DESK = !!process.env.DESK, SCR = DESK ? 'desk' : 'phone', FPS = +(process.env.FPS || 30), OUTW = +(process.env.OUTW ?? (DESK ? 640 : 390)), SHOT = +(process.env.SHOT || 3), MAX = +(process.env.MAX || 400), GPU = !!process.env.REAL_GPU, T0 = Date.now(), EVERY = +(process.env.EVERY || 1), BLIND = !!process.env.BLIND, STILL = +(process.env.STILL || 0), FOUT = FPS / EVERY; let FROM = 0, TO = 1e9, PART = '';      // (each film of the list with its own: `<chapter>:<film>=<from>-<to>#<part>`)
++const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), sleep = (ms) => new Promise(r => setTimeout(r, ms)); fs.mkdirSync(OUT, { recursive: true });
++/* from which phase play begins each film (the chapter's own code: where kit.film is called), and which phase opens the question. A phase is given as a save writes it */
++const WAY = { e3c3: { trance: 'trance', roar: 'called' }, e3c4: { merit: 'yinDone', runout: 'hanHold:done' }, e3c5: { made: 'counter', card: 'counter:yin,m.red,m.shy,m.little,give', home: 'counter:yin,m.red,m.shy,m.little,give,card,vow', red: 'open1', shy: 'open2', little: 'open3' }, e4c1: { storm: 'storm' },
++  e4c2: { call: 'night', visit: 'visit', exam: 'clearing:k,b,tA', clear: 'clearing:k,b,tA,x' }, e4c3: { festival: 'place', between: 'check', tell: 'knelt', answers: 'knelt' }, e4c4: { trance: 'bless', lost: 'bless' }, e4c5: { devotee: 'walk', prepare: 'hunt', together: 'fight', bagtied: 'fight', collector: 'table' },
++  e5c1: { keepsake: 'room:w,l,p,g,h,k,v', cord: 'breaking', home: 'breaking' }, e5c2: { turn: 'close:a,b,k,m,v', call: 'tug', teach: 'tug' }, e5c3: { door: 'room', lift: 'retreat' }, e5c4: { fence: 'in', turn: 'tree' }, e5c5: { knock: 'room', knockB: 'room', glimpse1: 'room', glimpse2: 'hers', glimpse3: 'hers', mirror: 'hers', mirrorB: 'hers' } };
++const END = { e2c1: 'decide', e2c2: 'encik', e2c3: 'decide', e2c4: 'decide', e2c5: 'decide', e3c1: 'decide', e3c2: 'decide', e3c3: 'decide', e3c4: 'decide', e3c5: 'decide', e4c1: 'decide', e4c2: 'decide', e4c3: 'decide', e4c4: 'kept', e4c5: 'ask', e5c1: 'ask', e5c2: 'ask:e', e5c3: 'lift', e5c4: 'turn', e5c5: 'ask' };
++/* the phases play is photographed in, in order; null: as the chapter begins */
++const PLAY = { e2c1: [null, 'fallin', 'punish', 'standby', 'free', 'lightsout', 'night'], e2c2: [null, 'ask:recruit4', 'encik'], e2c3: [null, 'gear', 'look:', 'pressure'], e2c4: [null, 'load', 'line', 'serial', 'moment', 'cease'], e2c5: [null, 'talk', 'spot', 'clear:'],
++  e3c1: [null, 'stall', 'shoes', 'wai', 'present', 'bless', 'go', 'wait', 'seat', 'yant', 'turn'], e3c2: [null, 'book', 'place', 'chant', 'fight', 'peak'], e3c3: [null, 'browse', 'owner', 'gift', 'wear', 'join', 'chant', 'trance', 'arrive', 'wait', 'called'], e3c4: [null, 'yin', 'yinKeeper', 'yinHold', 'yinDone', 'han', 'hanHold', 'tray', 'trayHold'],
++  e3c5: [null, 'counter', 'care', 'sit', 'open1', 'open2', 'open3', 'after'], e4c1: [null, 'arrive', 'called', 'consult', 'items', 'work', 'storm'], e4c2: [null, 'shop', 'night', 'visit', 'clearing', 'clearing:k,b,tA'], e4c3: [null, 'arrive', 'baisri', 'tables', 'place', 'festival', 'seen', 'check', 'dawn', 'hall', 'knelt', 'told', 'breath', 'taught'],
++  e4c4: [null, 'history', 'sight', 'bless'], e4c5: [null, 'walk', 'hunt', 'fight', 'table'], e5c1: [null, 'room', 'breaking', 'night', 'night:u'], e5c2: [null, 'close', 'safe', 'tug', 'sit'], e5c3: [null, 'room', 'knock', 'fifth', 'retreat'], e5c4: [null, 'in', 'fence', 'back', 'tree'] };
++const HAND = { 'e3c5:red': 'tap', 'e5c1:endB': 'round', 'e5c1:endA': 'round', 'e5c1:endC': 'round', 'e5c1:endD': 'round' };      // (any other wait: the finger held)
++
++/* ---- in the page, before anything of the game's: one clock, one row of chances, the pictures' door */
++const DRIVE = () => {
++  const P = performance, now0 = P.now.bind(P), date0 = Date.now.bind(Date), raf0 = window.requestAnimationFrame.bind(window), st0 = window.setTimeout.bind(window), ct0 = window.clearTimeout.bind(window), C = (window.__clk = { on: false, vt: 0, base: 0, now0 });
++  P.now = () => (C.on ? C.vt : now0()); Date.now = () => (C.on ? Math.round(C.base + C.vt) : date0());
++  const T = new Map(); let nid = 1048576; const call = (e) => { try { if (typeof e.fn === 'function') e.fn(...e.a); else (0, eval)(String(e.fn)); } catch (x) { st0(() => { throw x; }, 0); } };      // (what a timer throws is a page error still)
++  const fire = (id) => { const e = T.get(id); if (!e) return; if (e.every) { e.due = P.now() + e.every; arm(id, e); } else T.delete(id); call(e); }, arm = (id, e) => { if (!C.on) e.real = st0(() => fire(id), Math.max(0, e.due - now0())); };
++  const make = (fn, ms, every, a) => { const id = nid++, w = Math.max(0, +ms || 0), e = { fn, a, due: P.now() + w, every: every ? Math.max(1, w) : 0, real: 0 }; T.set(id, e); arm(id, e); return id; };
++  window.setTimeout = (fn, ms, ...a) => make(fn, ms, false, a); window.setInterval = (fn, ms, ...a) => make(fn, ms, true, a); window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e) { ct0(e.real); T.delete(id); } else ct0(id); };
++  let gate = false, held = [], hid = 0, screen = 0; window.requestAnimationFrame = (f) => { if (!gate) return raf0((t) => { if (gate) held.push([++hid, f]); else f(t); }); held.push([++hid, f]); return hid; }; const caf0 = window.cancelAnimationFrame.bind(window); window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); caf0(id); };
++  const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
++  window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } return f.apply(this, arguments); }; };
++  /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
++  /* (25 Dec 2026, PLAN-B: it begins at one and the same hour in every run, an hour and the film's own second, not wherever the machine's stood: whoever breathes, sways or flickers by the page's clock stood at another point of it each time, and two recordings of one build were not the same picture) */
++  window.__virtual = (at) => { if (C.on) return; const n = now0(), B = 3600000 + (at || 0) * 1000; C.base = 1.79e12 - 3600000; C.vt = B; C.on = true; for (const e of T.values()) { ct0(e.real); e.due += B - n; } };
++  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
++  const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
++  /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
++  const landed = async (ms = 20000) => { const t = now0(); let q = 0; while (now0() - t < ms) { if (pending()) q = 0; else if (++q > 3) return true; await wait0(50); } return false; };
++  const hand = { how: 'hold', st: null, said: [] }; window.__hand = hand;
++  const press = () => { const E = window.__enc, v = E.evState && E.evState(), H = hand; if (!v || v.done === true) { if (H.st && H.st.down) { try { E.evRelease(); } catch { /* it is gone */ } } H.st = null; return; } if (!H.st) { H.st = { t: C.vt, down: false, a: 0, n: 0 }; H.said.push(v.kind); }
++    const S = H.st, secs = (C.vt - S.t) / 1000, host = document.getElementById('event'), pe = (k, x, y) => host.dispatchEvent(new PointerEvent(k, { clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, buttons: k === 'pointerup' ? 0 : 1 }));
++    if (document.body.classList.contains('evbrief')) { if (secs > 1.5) { const r = document.getElementById('evBtn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; E.evPress(x, y); E.evRelease(); S.t = C.vt; } return; }
++    if (secs < 0.5) return; if (H.how === 'tap') { if (secs > 0.5 + S.n * 0.35) { E.evPress(); E.evRelease(); S.n++; } return; }
++    if (H.how === 'round') { const x = innerWidth / 2, y = innerHeight * 0.56, R = Math.min(innerWidth, innerHeight) * 0.24; if (!S.down) { S.down = true; E.evPress(x + R, y); return; } S.a += 2 * Math.PI / 3 / 30; pe('pointermove', x + R * Math.cos(S.a), y + R * Math.sin(S.a)); return; } if (!S.down) { S.down = true; E.evPress(); } };
++  /* one step of the clock: the timers that fall due, each at its own moment, then the frames */
++  const step = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
++  /* the page let go on by itself: on the wall's clock (`__real`, before the clock is taken), or `secs` of this one, as quickly as it draws */
++  window.__real = (ms, until) => new Promise(done => { const t0 = now0(), go = () => raf0((t) => { frame(t); if (until()) return done(true); if (now0() - t0 > ms) return done(false); go(); }); go(); });
++  window.__fast = async (secs, until, by = 1 / 30) => { for (let t = 0, i = 0; t < secs; t += by, i++) { if (until && until()) return true; step(by * 1000); await tick(); if (i % 10 === 9 && pending()) await landed(); } return !!(until && until()); }; window.__landed = landed;
++  /* the pictures' door (open.mjs's): a worker that holds one private file open; a picture handed to it is written at its own place and its buffer comes back */
++  const door = async (name) => { const code = `let h; onmessage = async (e) => { const m = e.data; try { if (m.open) { const r = await navigator.storage.getDirectory(), f = await r.getFileHandle(m.open, { create: true }); h = await f.createSyncAccessHandle(); h.truncate(0); postMessage({ ok: 1 }); } else if (m.buf) { h.write(new Uint8Array(m.buf), { at: m.at }); postMessage({ buf: m.buf }, [m.buf]); } else { h.flush(); h.close(); postMessage({ ok: 2 }); } } catch (x) { postMessage({ bad: String(x), ok: 3 }); } };`;
++    const w = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))), pool = [], wait = []; let bad = null, ok = null, made = 0; w.onmessage = ({ data: d }) => { if (d.bad) bad = d.bad; if (d.buf) { const g = wait.shift(); if (g) g(d.buf); else pool.push(d.buf); } else if (ok) ok(); };
++    const say = (m) => new Promise(r => { ok = r; w.postMessage(m); }), sure = () => { if (bad) throw new Error('the pictures\' file: ' + bad); }; await say({ open: name }); sure();
++    return { buf: (n) => pool.length ? pool.pop() : made < 4 ? (made++, new ArrayBuffer(n)) : new Promise(r => wait.push(r)), back: (b) => pool.push(b), put: (buf, at) => w.postMessage({ buf, at }, [buf]), close: async () => { await say({ close: 1 }); w.terminate(); sure(); } }; };
++  const tints = new Map(), rgb = (s) => { if (!s) return [0, 0, 0]; if (!tints.has(s)) { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = s; c.fillRect(0, 0, 1, 1); tints.set(s, [...c.getImageData(0, 0, 1, 1).data].slice(0, 3)); } return tints.get(s); };
++  /* THE PICTURE LEAVES THE CARD AS THE ENCODER WANTS IT (planes of brightness and colour, 1.5 bytes a point in place of 4, the right way up), with the film's black or white and its two bars, the page's own layers read as they stand, laid in on the card. Read as plain colours a picture was 5.3 MB, handed from process to
++     process to file to encoder: two thirds of the rented machine's processor went to the kernel for that alone (24 Dec 2026) */
++  let Q = null; const yuv = (gl, W, H) => { const sh = (k, t) => { const o = gl.createShader(k); gl.shaderSource(o, '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n' + t); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('the recorder\'s own shader: ' + gl.getShaderInfoLog(o)); return o; }, g = gl.createProgram();
++    gl.attachShader(g, sh(gl.VERTEX_SHADER, 'void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
++    gl.attachShader(g, sh(gl.FRAGMENT_SHADER, `uniform sampler2D t; uniform ivec2 s, bars; uniform vec4 fade; out vec4 o;
++      vec3 at(int x, int y) { if (y < bars.x || y >= s.y - bars.y) return vec3(0.0); if (fade.a > 0.999) return fade.rgb; return mix(texelFetch(t, ivec2(x, s.y - 1 - y), 0).rgb, fade.rgb, fade.a); }
++      float lum(int x, int y) { return (16.0 + dot(at(x, y), vec3(65.481, 128.553, 24.966))) / 255.0; }
++      float col(int i, vec3 k) { int w = s.x / 2, x = (i % w) * 2, y = (i / w) * 2; return (128.0 + dot((at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) * 0.25, k)) / 255.0; }
++      void main() { ivec2 p = ivec2(gl_FragCoord.xy); int x = p.x * 4; if (p.y < s.y) { o = vec4(lum(x, p.y), lum(x + 1, p.y), lum(x + 2, p.y), lum(x + 3, p.y)); return; }
++        int n = (p.y - s.y) * s.x + x, u = s.x * s.y / 4; vec3 k = n < u ? vec3(-37.797, -74.203, 112.0) : vec3(112.0, -93.786, -18.214); if (n >= u) n -= u; o = vec4(col(n, k), col(n + 1, k), col(n + 2, k), col(n + 3, k)); }`)); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw new Error('the recorder\'s own shader does not link');
++    const tex = (f, w, h) => { const o = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, o); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); return o; }, a = tex(gl.RGB8, W, H), b = tex(gl.RGBA8, W / 4, H * 3 / 2), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b, 0);
++    return { gl, W, H, g, a, fb, vao: gl.createVertexArray(), u: Object.fromEntries(['t', 's', 'bars', 'fade'].map(n => [n, gl.getUniformLocation(g, n)])) }; };
++  const planes = (E, buf, W, H, drawn) => { const gl = E.renderer.getContext(); if (W % 4 || H % 4) throw new Error('a screen of ' + W + ' x ' + H + ' cannot be read in planes: both must be whole fours'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); if (!Q || Q.gl !== gl || Q.W !== W || Q.H !== H) { Q = yuv(gl, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
++    const f = document.getElementById('cineFade'), a = f ? Math.max(0, Math.min(1, +(f.style.opacity || 0))) : 0, c = a > 0 ? rgb(f.style.background || f.style.backgroundColor) : [0, 0, 0], k = H / innerHeight; let nt = 0, nb = 0; if (document.body.classList.contains('cine')) { const t = document.getElementById('barTop').getBoundingClientRect(), b = document.getElementById('barBot').getBoundingClientRect(); nt = Math.max(0, Math.min(H, Math.round(t.bottom * k))); nb = Math.max(0, Math.min(H, Math.round((innerHeight - b.top) * k))); }
++    gl.bindTexture(gl.TEXTURE_2D, Q.a); if (drawn && a < 0.999) gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, Q.fb); gl.viewport(0, 0, W / 4, H * 3 / 2); for (const x of [gl.BLEND, gl.DEPTH_TEST, gl.CULL_FACE, gl.SCISSOR_TEST, gl.STENCIL_TEST, gl.RASTERIZER_DISCARD, gl.SAMPLE_ALPHA_TO_COVERAGE]) gl.disable(x); gl.colorMask(true, true, true, true); gl.bindSampler(0, null);
++    gl.useProgram(Q.g); gl.bindVertexArray(Q.vao); gl.uniform1i(Q.u.t, 0); gl.uniform2i(Q.u.s, W, H); gl.uniform2i(Q.u.bars, nt, nb); gl.uniform4f(Q.u.fade, c[0] / 255, c[1] / 255, c[2] / 255, drawn ? a : 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.pixelStorei(gl.PACK_ALIGNMENT, 4); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.readPixels(0, 0, W / 4, H * 3 / 2, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(buf)); gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); E.renderer.resetState(); };
++  const R = (window.__rec = { D: null, n: 0, open: async (name) => { R.D = await door(name); R.n = 0; }, close: async () => { await R.D.close(); R.D = null; },
++    one: async (fps) => { step(1000 / fps); await tick(); },
++    /* the film goes on to second `to` with nothing drawn, then `m` pictures are drawn and not kept (what eases from picture to picture has some) */
++    skip: async (to, fps, m) => { const E = window.__enc, t0 = now0(); let n = 0; window.__blind = true; while (E.cine.active() && E.cine.t() < to - (m + 0.5) / fps) { step(1000 / fps); if (++n % 10 === 9) { await tick(); if (pending()) await landed(8000); } } window.__blind = false; const t1 = now0(); for (let i = 0; i < m && E.cine.active(); i++) { step(1000 / fps); await tick(); } return { n, blind: t1 - t0, settle: now0() - t1, t: E.cine.active() ? E.cine.t() : -1 }; },
++    /* up to `n` pictures of the film that is playing; stops when it is over */
++    go: async (n, fps, every, until) => { const E = window.__enc, gl = E.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, N = W * H * 3 / 2, o = { W, H, n: 0, t: [], over: false, undrawn: 0, waited: 0, ms: 0 }, t0 = now0(); for (let i = 0; i < n; i++) { if (!E.cine.active() || E.cine.t() >= until - 0.001) { o.over = true; break; } if (i % 3 === 0 && pending()) { const w = now0(); await landed(8000); o.waited += now0() - w; }
++        const buf = await R.D.buf(N); for (let k = 1; k < every; k++) { window.__blind = true; step(1000 / fps); window.__blind = false; } const s0 = screen; step(1000 / fps); if (!E.cine.active()) { o.over = true; R.D.back(buf); break; }      // (between the drawing and the reading nothing is waited for, or the browser takes the canvas away)
++        const drawn = screen !== s0; if (!drawn && +(document.getElementById('cineFade').style.opacity || 0) < 0.999) o.undrawn++;
++        planes(E, buf, W, H, drawn); R.D.put(buf, R.n++ * N); o.n++; o.t.push(+E.cine.t().toFixed(3)); await tick(); }
++      o.ms = now0() - t0; return o; } });
++  let a = 1; window.__chance = (n) => { a = Math.imul(n, 2654435761) | 0; }; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
++  document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#barTop,#barBot{transition:none!important}'; document.head.appendChild(s); });      // (the bars slide in by the page's own CSS, on the wall's clock: they stand in their place from the film's first picture)
++};
++
++const PROF = path.join(fs.existsSync('/dev/shm') ? '/dev/shm' : os.tmpdir(), 'enc-any-' + process.pid), PARTS = PROF + '-parts'; fs.mkdirSync(PARTS, { recursive: true }); process.on('exit', () => { for (const d of [PROF, PARTS]) fs.rmSync(d, { recursive: true, force: true }); }); for (const x of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(x, () => process.exit(143));
++const ctx = await chromium.launchPersistentContext(PROF, { ...LAUNCH, ...lookOf() }); await ctx.addInitScript(DRIVE); await ctx.addInitScript(`window.__blind0 = ${BLIND}`);
++await ctx.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));      // (deaf: no sound is fetched or unpacked)
++const once = (a) => new Promise(ok => { const c = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'pipe'], env: { ...process.env, MALLOC_MMAP_THRESHOLD_: '536870912', MALLOC_TRIM_THRESHOLD_: '4294967296', MALLOC_TOP_PAD_: '67108864' } }); let e = '';      // (its own memory kept from picture to picture)
++  c.stderr.on('data', d => { e += d; }); c.on('close', x => ok(x ? String(e).split('\n')[0].slice(0, 200) || 'ffmpeg ' + x : '')); }); let SEQ = 0;
++/* the card's memory is shared with every page that is open on it: a press that finds none left waits and asks again, and after a minute goes to the processor */
++const run = async (a) => { let e = ''; for (let i = 0; i < 12; i++) { e = await once(a); if (!e) return; if (!/nvenc|memory|device/i.test(e)) break; await sleep(5000); } if (a.includes('hevc_nvenc')) { const b = []; for (let i = 0; i < a.length; i++) { if (a[i] === '-c:v' && a[i + 1] === 'hevc_nvenc') { b.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20'); while (i < a.length && a[i] !== '-g') i++; i--; continue; } if (a[i] === '-tag:v') { i++; continue; } b.push(a[i]); } e = await once(b); if (!e) return; } throw new Error('ffmpeg: ' + e); };
++const big = (d) => { let o = []; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) o = o.concat(big(f)); else if (/File System/.test(d) && fs.statSync(f).size > 262144) o.push(f); } } catch { /* a folder just gone */ } return o; };
++const code = (cq) => GPU ? ['-c:v', 'hevc_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', String(cq), '-b:v', '0', '-bf', '3', '-spatial_aq', '1', '-temporal_aq', '1', '-tag:v', 'hvc1'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(cq - 4)];
++
++/* THE CARD'S MEMORY IS WHAT RUNS OUT FIRST (24 Dec 2026: twenty-one pages on an L40S's 46 GB: contexts lost, the game's pages opening themselves again, no room for the encoder): a page is opened only where there is room for it and for the others that are being opened; at most DOORS at once */
++const DOORS = +(process.env.DOORS || 7), ROOM = +(process.env.ROOM || 3600), DOOR = '/dev/shm/enc-any-door-', FREE = '/dev/shm/enc-any-free', free = () => { let at = 0, v = 0; try { at = fs.statSync(FREE).mtimeMs; v = +fs.readFileSync(FREE, 'utf8'); } catch { /* nobody has asked yet */ } if (Date.now() - at < 2500 && v > 0) return v; try { fs.writeFileSync(FREE, String(v || 1)); v = +execSync('nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits').toString().trim().split('\n')[0]; fs.writeFileSync(FREE, String(v)); return v; } catch { return 1e9; } };      // (asked once for everybody every two and a half seconds: twenty waiting recorders asking each for itself took a quarter of the machine)
++const door = async () => { if (!GPU) return () => {}; for (;;) { let mine = '', others = 0; for (let i = 0; i < DOORS; i++) { const d = DOOR + i; try { const o = +fs.readFileSync(d, 'utf8'); if (o === process.pid || fs.existsSync('/proc/' + o)) { others++; continue; } fs.rmSync(d, { force: true }); } catch { /* nobody's */ } if (!mine) try { fs.writeFileSync(d, String(process.pid), { flag: 'wx' }); mine = d; } catch { others++; } }
++  if (mine) { if (free() > ROOM * (others + 1) + 2500) return () => fs.rmSync(mine, { force: true }); fs.rmSync(mine, { force: true }); } await sleep(1000 + Math.random() * 1500); } };
++async function fresh(key, box) {
++  const shut = await door(); try { return await opened(key, box); } finally { shut(); }
++}
++async function opened(key, box) {
++  const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
++  if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
++  await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); const f = E.cine.active() ? E.cine.t() : 0, k = Math.ceil(f * 30 + 0.5) / 30; window.__virtual(f); if (E.cine.active()) { E.cine.resume(); await window.__fast(k - f, null, k - f); } return ok && E.getState(); });
++  if (!got) throw new Error('it did not begin'); return p;
++}
++/* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"
++   does: every prop, person, order and number put back, in play, at the start). The opening film needs a page of its own; so does whatever follows a page that went wrong. FRESH=1: a page of its own for every film */
++let HELD = null; const drop = async () => { const h = HELD; HELD = null; if (h) await h.p.close().catch(() => {}); };
++async function page(key, name, errs) {
++  if (HELD && HELD.key === key && name !== 'intro' && !process.env.FRESH) { HELD.box.errs = errs; const ok = await Promise.race([sleep(90000), HELD.p.evaluate(async () => { const E = window.__enc; if (E.renderer.getContext().isContextLost()) return false; window.__blind = window.__blind0; window.__chance(7); if (E.cine.active()) E.cine.skip(); await window.__fast(0.2); E.restart(); await window.__fast(4, () => false); await window.__landed(); return E.getState() === 'play'; })]).catch(() => false); if (ok) return { p: HELD.p, again: true }; log(key, name, 'the page in hand is no good any more: another'); }
++  await drop(); const box = { errs }, p = await fresh(key, box); HELD = { key, p, box }; return { p, again: false };
++}
++/* past the opening, into play, everything landed */
++async function play(p) { const st = await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) E.cine.skip(); const ok = await window.__fast(90, () => E.getState() === 'play'); await window.__landed(); await window.__fast(3); await window.__landed(); return [ok, E.getState()]; }); if (st[1] !== 'play') throw new Error('play did not begin: ' + st[1]); }
++async function phase(p, ph) { return p.evaluate(async (ph) => { const E = window.__enc; if (ph !== null) { if (!E.stage.applyPhase) return 'no phases'; E.stage.applyPhase(ph); } await window.__fast(1.2, () => E.cine.active()); await window.__landed(); return E.getState(); }, ph); }
++
++async function film(key, name) {
++  const dir = path.join(OUT, key), out = path.join(dir, name + '-' + SCR + (PART && '-p' + PART)); fs.mkdirSync(path.join(dir, 'page'), { recursive: true }); fs.mkdirSync(path.join(dir, 'small'), { recursive: true }); const errs = [], t0 = Date.now(), how = HAND[key + ':' + name] || 'hold'; let from = '', bad = true;
++  try {
++    const { p, again } = await page(key, name, errs); if (name !== 'intro') { if (!again) await play(p);
++      if (/^end[A-D]$/.test(name)) { const ph = END[key]; if (ph) { from = ph; const s = await phase(p, ph); if (s === 'cine') await p.evaluate(() => window.__enc.cine.skip()); }
++        else await p.evaluate(() => { const E = window.__enc, Y = E.yaw, S = E.chapter && (E.chapter.shrine || (E.chapter.data && E.chapter.data.shrine)); if (S) { const dx = Y.position.x - S.x, dz = Y.position.z - S.z, d = Math.hypot(dx, dz) || 1, r = Math.min(d, 1.5); Y.position.x = S.x + dx / d * r; Y.position.z = S.z + dz / d * r; Y.rotation.y = Math.atan2(dx, dz); } });
++        const open = await p.evaluate(async (i) => { const E = window.__enc; let own = await window.__fast(45, () => E.getState() === 'decide' || E.cine.active()); if (E.cine.active()) { E.cine.skip(); own = await window.__fast(45, () => E.getState() === 'decide'); } if (E.getState() !== 'decide') { E.decide(); await window.__fast(1); } if (E.getState() !== 'decide') return 'the question did not open: ' + E.getState(); await window.__fast(2); await window.__landed(); const b = [...document.querySelectorAll('#choices button.choice')][i]; if (!b) return 'no such choice'; b.click(); const ok = await window.__fast(8, () => E.cine.active()); return ok ? (own ? '' : 'opened by hand') : 'its scene did not begin: ' + E.getState(); }, 'ABCD'.indexOf(name[3]));
++        if (/did not|no such/.test(open)) throw new Error(open); from += open ? ' (' + open + ')' : ''; }
++      else { const ph = (WAY[key] || {})[name]; from = ph || 'play'; if (ph) await phase(p, ph); const ok = await p.evaluate(async (n) => { const E = window.__enc; if (E.cine.active()) return 'began by itself'; for (let i = 0; i < 40; i++) { if (E.kit.film(n, { layFirst: true, onDone() {} })) return ''; await window.__fast(0.25); if (E.cine.active()) return 'began by itself'; } return 'NO'; }, name); if (ok === 'NO') throw new Error('kit.film refused ' + name + ' in ' + from); if (ok) from += ' (' + ok + ')'; } }
++    const dur = await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; return window.__enc.cine.dur(); }, how), ready = ((Date.now() - t0) / 1000).toFixed(0), sk = await p.evaluate(([a, f, on]) => (a > 0.5 ? window.__rec.skip(a, f, 12) : ((window.__blind = false), null)), [STILL ? 0 : FROM, FPS, BLIND]), at = [], parts = [], smalls = [], N1 = Math.max(1, Math.round(SHOT * FOUT)), sum = { ms: 0, waited: 0, undrawn: 0 }; let over = false, line = Promise.resolve(), left = 0, size = null, shot = 0; log(key, name, SCR, 'STANDS READY after', ready, 's' + (sk ? ', blind to ' + sk.t.toFixed(1) + ' s of it: ' + sk.n + ' steps, ' + (sk.blind / Math.max(1, sk.n)).toFixed(0) + ' ms each; the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : ''));
++    const picture = async () => { const s = at.length ? at[at.length - 1] : 0; await p.screenshot({ path: path.join(dir, 'page', name + '-' + SCR + '-' + (over ? 'z-after' : s.toFixed(1).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 86, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 }); shot++; };      // (the last one: what the film hands over to)
++    /* STILLS (STILL=3: a picture of the whole page every three seconds of the film, at the screen's own size): everything between them is played undrawn, two pictures are drawn for each and the second is kept. What a judge of light, framing and faces needs, at a tenth of the drawing */
++    if (STILL) { let blind = 0; size = await p.evaluate(() => { const c = window.__enc.renderer.getContext(); return [c.drawingBufferWidth, c.drawingBufferHeight]; }); const to = async (t) => { const r = await p.evaluate(([a, f, m]) => window.__rec.skip(a, f, m), [t, FPS, +(process.env.DRAWN || 2)]); sum.ms += r.settle; blind += r.blind; return r.t; };
++      for (let k = Math.max(1, Math.ceil(FROM / STILL - 1e-6)); k * STILL < TO - 1e-6; k++) { const t = await to(k * STILL); if (t < 0) { over = true; break; } at.push(+t.toFixed(3)); await picture(); } if (!over && TO > 9e8) { await to(1e9); over = true; } if (over) { await p.evaluate(async (f) => { window.__blind = false; for (let i = 0; i < 2; i++) await window.__rec.one(f); }, FPS); await picture(); } log(key, name, SCR, at.length, 'stills of', size.join('x') + ',', (sum.ms / Math.max(1, at.length)).toFixed(0), 'ms of drawing each; played undrawn', (blind / 1000).toFixed(0), 's'); }
++    while (!STILL && !over && at.length < MAX * FPS && !(at.length > 60 * FPS && at[at.length - 1] - at[at.length - 60 * FPS] < 0.01)) { const had = new Set(big(PROF)), id = SEQ++; let n = 0; await p.evaluate(n => window.__rec.open(n), 'any-' + id + '.raw');
++      for (let k = 0; k < 3 && !over; k++) { const r = await p.evaluate(([n, f, e, u]) => window.__rec.go(n, f, e, u), [N1, FPS, EVERY, TO]); n += r.n; at.push(...r.t); over = r.over; size = [r.W, r.H]; if (r.n) log(key, name, SCR, 'to', r.t[r.t.length - 1].toFixed(1), 's:', r.n, 'pictures of', size.join('x') + ',', (r.ms / r.n).toFixed(0), 'ms each'); for (const x in sum) sum[x] += r[x]; if (r.n) await picture(); }
++      await p.evaluate(() => window.__rec.close()); if (!n) break; const raw = big(PROF).find(x => !had.has(x)); if (!raw || fs.statSync(raw).size !== n * size[0] * size[1] * 3 / 2) throw new Error('the pictures are not whole: ' + raw);
++      const q = path.join(PARTS, id + '.mp4'), s = path.join(PARTS, id + '-s.mp4'); parts.push([q, n]); smalls.push([s, n]); left++; const vf = OUTW ? '[0:v]split=2[v][b];[b]scale=' + OUTW + ':-2:flags=area[s]' : '[0:v]null[v]';
++      line = line.then(() => run(['-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', size[0] + 'x' + size[1], '-r', String(FOUT), '-i', raw, '-filter_complex', vf, '-map', '[v]', ...code(24), '-g', '60', '-video_track_timescale', '15360', q, ...(OUTW ? ['-map', '[s]', ...code(29), '-g', '60', '-video_track_timescale', '15360', s] : [])])).then(() => { fs.rmSync(raw, { force: true }); left--; }); line.catch(() => {}); if (left > 3) await line; }
++    await line; const join = async (L, f) => { const l = f + '.list'; fs.writeFileSync(l, L.map(([q, n]) => "file '" + q + "'\nduration " + (n / FOUT).toFixed(6)).join('\n') + '\n'); await run(['-f', 'concat', '-safe', '0', '-i', l, '-c', 'copy', ...(GPU ? ['-tag:v', 'hvc1'] : []), '-video_track_timescale', '15360', '-movflags', '+faststart', f]); fs.rmSync(l); for (const [q] of L) fs.rmSync(q, { force: true }); };
++    if (!at.length && !(STILL && over)) throw new Error('not one picture'); if (!STILL) await join(parts, out + '.mp4'); if (OUTW && !STILL) await join(smalls, path.join(dir, 'small', name + '-' + SCR + '.mp4')); const hand = await p.evaluate(() => window.__hand.said);
++    fs.writeFileSync(out + '.json', JSON.stringify({ key, film: name, screen: SCR, from, again, asset: assetOf(DIST, key), fps: FOUT, still: STILL, part: PART, secs: +dur.toFixed(2), n: at.length, w: size[0], h: size[1], shots: shot, waits: hand, undrawn: sum.undrawn, whole: over, errs, at }));
++    log(key, name, 'DONE', at.length, 'pictures, from', at[0], 'to', at[at.length - 1], 'of', size.join('x'), '· the film stood ready after', ready, 's' + (sk ? ' · blind to ' + sk.t.toFixed(1) + ': ' + sk.n + ' steps in ' + (sk.blind / 1000).toFixed(1) + ' s (' + (sk.blind / Math.max(1, sk.n)).toFixed(1) + ' ms each), the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : '') + ' · film of', dur.toFixed(1) + ' s,', (sum.ms / at.length).toFixed(1), 'ms each,', ((Date.now() - t0) / 1000).toFixed(0) + ' s in all', from ? 'from ' + from : '', hand.length ? 'his hand: ' + hand.join() : '', sum.undrawn ? sum.undrawn + ' NOT DRAWN' : '', over ? '' : 'CUT AT ' + MAX + ' s', errs.length ? 'ERRORS ' + errs.length + ': ' + errs[0] : ''); bad = false;
++  } catch (x) { const lost = /destroyed|context|Target|crash/i.test(x.message) || errs.some(e => /VALIDATE_STATUS|context lost/i.test(e)), T = out + '.tries', n = (fs.existsSync(T) ? +fs.readFileSync(T, 'utf8') : 0) + 1; if (lost && n < 5) { fs.writeFileSync(T, String(n)); if (AGAIN) AGAIN(key + ':' + name); log(key, name, 'its graphics were taken away: again later (' + n + ')'); return; }
++    fs.writeFileSync(out + '.bad', String(x.message) + '\n' + errs.join('\n') + '\n'); log(key, name, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 220), errs[0] || ''); } finally { if (bad) await drop(); }
++}
++
++/* WHAT HE SEES IN PLAY: each phase as it begins, and from before each thing that may be touched in it */
++async function stills(key) {
++  const dir = path.join(OUT, key, 'play'); fs.mkdirSync(dir, { recursive: true }); const errs = [], rows = [], only = process.env.ONLY && process.env.ONLY.split(',');
++  for (const ph of PLAY[key] || [null]) { if (only && !only.includes(String(ph))) continue; const name = String(ph === null ? 'start' : ph).replace(/[^a-zA-Z0-9]+/g, '_').replace(/_$/, '') || 'start', done = path.join(dir, name + '-' + SCR + '.json'); if (fs.existsSync(done)) continue; let ok = false; const e0 = errs.length;
++    try { const { p, again } = await page(key, 'play', errs); if (!again) await play(p); if (ph !== null) await phase(p, ph); await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) { E.cine.skip(); await window.__fast(6, () => E.getState() === 'play'); } await window.__fast(3); await window.__landed(); await window.__fast(0.2); });
++      const pic = (n) => p.screenshot({ path: path.join(dir, n + '-' + SCR + '.jpg'), type: 'jpeg', quality: 88, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 });
++      await pic(name + '-00begin');
++      /* (the first order comes when the line before it has been said: waited for, three quarters of a minute at the most) */
++      await p.evaluate(async () => { const E = window.__enc; window.__on = () => { const h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; return (Array.isArray(L) ? L : []).filter(s => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }).length; }; await window.__fast(45, () => window.__on() > 0 || E.getState() !== 'play'); await window.__fast(1.5); await window.__landed(); await window.__fast(0.1); }); await pic(name + '-00order');
++      const spots = await p.evaluate(() => { const E = window.__enc, h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; const on = (s) => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }; const o = (Array.isArray(L) ? L : []).filter(on).map(s => ({ id: String(s.id), x: s.pos.x, y: s.pos.y ?? 1, z: s.pos.z, r: +(typeof s.r === 'function' ? s.r() : s.r) || 0, label: String(typeof s.label === 'function' ? s.label() : s.label || '') })); return { state: E.getState(), at: E.yaw.position.toArray(), ry: E.yaw.rotation.y, obj: String((document.getElementById('objective') || {}).innerText || '').split('\n').map(t => t.trim()).filter(t => t && !/^(objective|✓|0:00)$/i.test(t)).join(' '), o }; });
++      let i = 0; for (const s of spots.o.slice(0, 10)) { const ok = await p.evaluate(async (s) => { const E = window.__enc, Y = E.yaw, P = E.pitch, me = [Y.position.x, Y.position.z], R = Math.max(0.7, Math.min(1.5, (s.r || 1.8) * 0.75)), a0 = Math.atan2(me[0] - s.x, me[1] - s.z); let best = null;
++            for (const r of [R, R * 0.8, R * 1.2]) for (let k = 0; k < 24 && !best; k++) { const a = a0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 12, x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r; if (!E.collideAt(x, z)) best = { x, z }; } if (!best) return false;
++            Y.position.x = best.x; Y.position.z = best.z; const dx = s.x - best.x, dz = s.z - best.z; Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); P.rotation.x = Math.max(-1.1, Math.min(0.5, Math.atan2(s.y - Y.position.y, Math.hypot(dx, dz)))); await window.__fast(0.5); Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); return E.getState() === 'play'; }, s); if (!ok) { rows.push(name + ' ' + s.id + ': no place to stand'); continue; } await pic(name + '-' + String(++i).padStart(2, '0') + s.id.replace(/[^a-zA-Z0-9]+/g, '_')); }
++      fs.writeFileSync(done, JSON.stringify({ key, phase: ph, screen: SCR, state: spots.state, at: spots.at, facing: spots.ry, objective: spots.obj, spots: spots.o, errs: errs.slice(e0) })); log(key, 'play', name, spots.state, spots.o.length, 'things to touch', i, 'photographed', JSON.stringify(spots.obj).slice(0, 90), errs.length > e0 ? 'ERRORS: ' + errs[e0] : ''); ok = true;
++    } catch (x) { log(key, 'play', name, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 200), errs[e0] || ''); fs.writeFileSync(path.join(dir, name + '-' + SCR + '.bad'), String(x.message)); } finally { if (!ok) await drop(); } }
++}
++const LIST = /^@/.test(WANT[0] || '') ? WANT[0].slice(1) : '', AGAIN = LIST ? (j) => fs.appendFileSync(LIST, j + '\n') : null;      // (put back at the list's end)
++const NEXT = !/^@/.test(WANT[0] || '') ? () => WANT.shift() : () => { const L = WANT[0].slice(1), K = L + '.lock'; for (;;) { try { fs.mkdirSync(K); break; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); } } try { if (fs.existsSync(L + '.halt')) return undefined; const l = fs.readFileSync(L, 'utf8').split(/\s+/).filter(Boolean), w = l.shift();      /* (<list>.halt: everybody goes home after the film in hand) */ fs.writeFileSync(L, l.join('\n') + '\n'); return w; } finally { fs.rmdirSync(K); } };
++/* `<chapter>:*` is all of it, in one page: its opening, its films from play, its four endings, and play itself */
++const all = (key) => ['intro', ...Object.keys(WAY[key] || {}), 'endA', 'endB', 'endC', 'endD', 'play'];
++async function one(key, name) { if (name === 'play') return stills(key); if (fs.existsSync(path.join(OUT, key, name + '-' + SCR + (PART && '-p' + PART) + '.json'))) return log(key, name, 'is there already'); let hung = null, late = false; await Promise.race([film(key, name), new Promise(r => { hung = setTimeout(() => { late = true; r(); }, 600000); })]); clearTimeout(hung); if (late) { log(key, name, 'DID NOT FINISH: ten minutes'); fs.writeFileSync(path.join(OUT, key, name + '-' + SCR + '.bad'), 'ten minutes\n'); await drop(); } }
++for (let q; (q = NEXT());) { const m = /^(\w+):([\w*]+)(?:=([\d.]*)-([\d.]*))?(?:#(\w+))?$/.exec(q); if (!m) { log('not understood:', q); continue; } FROM = +(m[3] || process.env.FROM || 0); TO = +(m[4] || (m[3] === undefined && process.env.TO) || 1e9); PART = m[5] || process.env.PART || ''; for (const n of m[2] === '*' ? all(m[1]) : [m[2]]) { await one(m[1], n); if (LIST && fs.existsSync(LIST + '.halt')) break; } }
++await drop(); await ctx.close().catch(() => {}); log('ALL DONE'); process.exit(0);
