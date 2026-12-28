@@ -177,105 +177,6 @@ index 6f87fc1f..456edc15 100644
  /* v35.0 · THE FINALE'S BODIES FOR ANYBODY (the hundred-and-twelfth seam, `ctx.lib.people`; R238 to R242) — a body of twenty bones with a stand and a walk of a metre a second, slid along at three quarters of that by a film of the check's own, stepped a fifteenth of a second at a time. Nobody named: nothing is ever laid. Named: after every frame each of its
     joints, its group and its hips are what the film made them, to the last bit; the foot it stands on as drawn stays where it came down, where the film has it slide; a jump of pose is gone into, but never across a cut; somebody a chapter says is carried is let be; behind a card nothing is laid; one who rocks from foot to foot stands still where the chapter asks for it and nowhere else, an arm that stands off the side comes in to it by the shoulder and the elbow alone, and one whose take is held by the hips, its group drawn back under it, is not thrown; when it is let go nothing is left; and one whose takes throw as they are read, or whose arm comes out as no number, is given back and let go for good, said once, the film going on over it as it was made */
  { const peopleProof = await p.evaluate(async () => {
-diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
-index 21d7001f..bd07c45b 100644
---- a/masters/v32.0/parts/d_play.js
-+++ b/masters/v32.0/parts/d_play.js
-@@ -98,6 +98,8 @@
-       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
-          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-       ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
-+      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
-+      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady() || !FILMSAPI || !FILMSAPI.open) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.open(OP54), OP54.end); }; })(),
-       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
-               dist: pileDist, screen: pileScreen, inView: pileInView,
-               hits: pointerHitsPile, interact: interactPile,
-diff --git a/masters/v32.0/parts/z_found.js b/masters/v32.0/parts/z_found.js
-new file mode 100644
-index 00000000..696dbcce
---- /dev/null
-+++ b/masters/v32.0/parts/z_found.js
-@@ -0,0 +1,2 @@
-+  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
-+  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
-diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
-index 6355a54d..d7831c09 100644
---- a/masters/v32.0/parts/z_tail.js
-+++ b/masters/v32.0/parts/z_tail.js
-@@ -93,10 +93,63 @@
-      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
-      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
-      The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
-+  /* THE OPENING SHOT AGAIN (R291; DIR's list) */
-+  const OPEN54 = (() => { const O = OP54; return [
-+    /* 1  Where: the whole lit front of the hawker centre across the wet road, ten people small on its forecourt; the lens comes over the parked taxi's roof and down toward them. Zavier's thought. */
-+    { t: 0, wide: [15.5, 2.6, 88.5], at: [-1.5, 2.2, 101.5], fov: [58, 44], to: { eye: [11.2, 1.7, 91.2], at: [-0.8, 1.7, 99.0], fov: [44, 34] } },
-+    /* 2  Uncle Benny, full and happy, and Auntie Rose who will answer him: the two of them, the stalls bright behind */
-+    { t: O.bn54o1 - 0.25, two: ['benny', 'rose'], from: 'chest', side: 24, push: 1.06 },
-+    /* 3  Her answer past his shoulder: "You ate two plates." */
-+    { t: O.rs54o1 - 0.15, over: 'benny', on: 'rose', size: [0.22, 0.26] },
-+    /* 4  Auntie Lily looks for the boy */
-+    { t: O.ly54o1 - 0.2, face: 'lily', size: [0.22, 0.25], side: -30 },
-+    /* 5  and finds him: past her shoulder, a step behind everybody, looking away */
-+    { t: O.ly54o1 + 2.5, over: 'lily', on: 'ryan', size: [0.17, 0.2] },
-+    /* 6  The first we see of him near: polite, and not here */
-+    { t: O.ry54o1 - 0.1, face: 'ryan', size: [0.26, 0.31], side: 26, push: 1.08 },
-+    /* 7  The first of Zavier: his back, and the two of them before him, she presenting the boy */
-+    { t: O.ly54o2 - 0.15, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.13, 0.17] },
-+    /* 8  His face: the hall's light on it, the dark road behind him */
-+    { t: O.zv54o2 - 0.25, face: 'zavier', size: [0.24, 0.29], side: 24 },
-+    /* 9  Jason, phone out, the night too short for him: from a little below */
-+    { t: O.js54o1 - 0.3, two: ['jason', 'meiling'], from: 'chest', side: 14, up: -0.18 },
-+    /* 10 Mei Ling asks for it */
-+    { t: O.ml54o1 - 0.15, over: 'jason', on: 'meiling', size: [0.22, 0.26] },
-+    /* 11 "Old Changi Hospital." On his face, larger than anybody's yet */
-+    { t: O.js54o2 - 0.15, face: 'jason', size: [0.29, 0.34], side: -18, up: -0.12 },
-+    /* 12 "Down the road only." THE FIRST TIME WE LOOK THE OTHER WAY: from behind their backs, all of them dark against it, Zavier facing us, and behind him the footway going down to the trees, a lamp every forty metres. It draws back and up, slowly */
-+    { t: O.js54o2 + 1.75, wide: [-1.1, 1.75, 101.4], at: [0.9, 1.35, 88.0], fov: [62, 48], to: { eye: [-1.4, 2.25, 103.0], at: [1.0, 1.3, 86.0], fov: [62, 48] } },
-+    /* 13 Desmond has been in one hotel too many */
-+    { t: O.ds54o1 - 0.1, face: 'desmond', size: [0.27, 0.32], side: 12, push: 1.1 },
-+    /* 14 Jason, past him, all teeth */
-+    { t: O.js54o3 - 0.15, over: 'desmond', on: 'jason', size: [0.2, 0.24] },
-+    /* 15 THE WARNING. Auntie Lily, and the lens goes in on her as she says it, so slowly that it is there before one sees it */
-+    { t: O.ly54o3 - 0.15, face: 'lily', size: [0.2, 0.23], side: 14, push: 1.55 },
-+    /* 16 "...don't anyhow point, don't anyhow say": and the one who will, not listening. In profile, the dark before his face */
-+    { t: O.ly54o3 + 4.55, face: 'ryan', size: [0.24, 0.29], side: 62, at: 'left' },
-+    /* 17 "Auntie, Brother is here what.": everybody turns to him. Over his shoulder, from low, all of them */
-+    { t: O.js54o4 - 0.15, over: 'zavier', on: 'jason', with: ['lily', 'meiling', 'desmond'], size: [0.08, 0.1], up: -0.1 },
-+    /* 18 His thought, on him alone, slowly nearer; the lamps of the road soft behind his ear */
-+    { t: O.zv54o3 - 0.35, face: 'zavier', size: [0.24, 0.28], side: -22, push: 1.35 },
-+    /* 19 "Okay. Outside only.": from among them, between two shoulders, as they see him */
-+    { t: O.zv54o4 - 0.1, over: 'meiling', on: 'zavier', size: [0.17, 0.21] },
-+    /* 20 "Nobody goes past any fence.": who has to hear it, and is grinning */
-+    { t: O.zv54o4 + 2.95, two: ['jason', 'meiling'], from: 'chest', side: -20 },
-+    /* 21 "And all of you walk behind me.": him, a little from below: they will */
-+    { t: O.zv54o4 + 5.0, face: 'zavier', size: [0.26, 0.31], side: 16, up: -0.14 },
-+    /* 22 "...I walk in the middle." Desmond between the couple, already in the middle */
-+    { t: O.ds54o2 - 0.35, two: ['desmond', 'ravi', 'mala'], from: 'waist', side: 10 },
-+    /* 23 From out there, where he looks: the lit hall far off at the end of the dark road, ten people in it the size of a finger; her question near in our ears */
-+    { t: O.turn - 0.15, wide: [2.2, 2.3, 40.0], at: [-0.6, 1.9, 98.0], fov: [16, 11], to: { eye: [2.2, 2.3, 40.8], at: [-0.6, 1.9, 98.0], fov: [14, 9.5] } },
-+    /* 24 THE NEAREST OF THE FILM: his face as he says "Nothing, Auntie.": his eyes come back from it, and go again */
-+    { t: O.ry54o2 - 0.35, face: 'ryan', size: [0.36, 0.43], side: 30, push: 1.06 },
-+    /* 25 Zavier's own eyes: the road */
-+    { t: O.road, eyes: true }
-+  ]; })();
-   const LIFE54 = (() => {
-     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
-     return {
--      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
-+      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
-         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
-         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
-         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
-@@ -115,7 +168,7 @@
-     build,
-     intro,
-     films: { fence: filmFence, turn: filmTurn },
--    filmLife: LIFE54,
-+    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
-     scenes: [scEndA, scEndB, scEndC, scEndD]
-   });
- })();
 diff --git a/src/chapters/chtest.js b/src/chapters/chtest.js
 index a76f40b6..fef5aaf5 100644
 --- a/src/chapters/chtest.js
@@ -288,102 +189,6 @@ index a76f40b6..fef5aaf5 100644
        /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
           drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
           step as CLOSE THE CIRCLE ('circle') */
-diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index cf4cd751..5e98537f 100644
---- a/src/chapters/e5/e5c4.js
-+++ b/src/chapters/e5/e5c4.js
-@@ -14680,6 +14680,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
-       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
-          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-       ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
-+      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
-+      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady() || !FILMSAPI || !FILMSAPI.open) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.open(OP54), OP54.end); }; })(),
-       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
-               dist: pileDist, screen: pileScreen, inView: pileInView,
-               hits: pointerHitsPile, interact: interactPile,
-@@ -14902,6 +14904,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
-     };
-   }
-   const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');
-+  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
-+  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
-   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v32.0/parts/z_tail.js:
-      the plan's 8 and 13): the opening, the fence and the turn; their pictures are the stage's (c_yfilm.js, reached as
-      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
-@@ -15030,10 +15034,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
-      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
-      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
-      The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
-+  /* THE OPENING SHOT AGAIN (R291; DIR's list) */
-+  const OPEN54 = (() => { const O = OP54; return [
-+    /* 1  Where: the whole lit front of the hawker centre across the wet road, ten people small on its forecourt; the lens comes over the parked taxi's roof and down toward them. Zavier's thought. */
-+    { t: 0, wide: [15.5, 2.6, 88.5], at: [-1.5, 2.2, 101.5], fov: [58, 44], to: { eye: [11.2, 1.7, 91.2], at: [-0.8, 1.7, 99.0], fov: [44, 34] } },
-+    /* 2  Uncle Benny, full and happy, and Auntie Rose who will answer him: the two of them, the stalls bright behind */
-+    { t: O.bn54o1 - 0.25, two: ['benny', 'rose'], from: 'chest', side: 24, push: 1.06 },
-+    /* 3  Her answer past his shoulder: "You ate two plates." */
-+    { t: O.rs54o1 - 0.15, over: 'benny', on: 'rose', size: [0.22, 0.26] },
-+    /* 4  Auntie Lily looks for the boy */
-+    { t: O.ly54o1 - 0.2, face: 'lily', size: [0.22, 0.25], side: -30 },
-+    /* 5  and finds him: past her shoulder, a step behind everybody, looking away */
-+    { t: O.ly54o1 + 2.5, over: 'lily', on: 'ryan', size: [0.17, 0.2] },
-+    /* 6  The first we see of him near: polite, and not here */
-+    { t: O.ry54o1 - 0.1, face: 'ryan', size: [0.26, 0.31], side: 26, push: 1.08 },
-+    /* 7  The first of Zavier: his back, and the two of them before him, she presenting the boy */
-+    { t: O.ly54o2 - 0.15, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.13, 0.17] },
-+    /* 8  His face: the hall's light on it, the dark road behind him */
-+    { t: O.zv54o2 - 0.25, face: 'zavier', size: [0.24, 0.29], side: 24 },
-+    /* 9  Jason, phone out, the night too short for him: from a little below */
-+    { t: O.js54o1 - 0.3, two: ['jason', 'meiling'], from: 'chest', side: 14, up: -0.18 },
-+    /* 10 Mei Ling asks for it */
-+    { t: O.ml54o1 - 0.15, over: 'jason', on: 'meiling', size: [0.22, 0.26] },
-+    /* 11 "Old Changi Hospital." On his face, larger than anybody's yet */
-+    { t: O.js54o2 - 0.15, face: 'jason', size: [0.29, 0.34], side: -18, up: -0.12 },
-+    /* 12 "Down the road only." THE FIRST TIME WE LOOK THE OTHER WAY: from behind their backs, all of them dark against it, Zavier facing us, and behind him the footway going down to the trees, a lamp every forty metres. It draws back and up, slowly */
-+    { t: O.js54o2 + 1.75, wide: [-1.1, 1.75, 101.4], at: [0.9, 1.35, 88.0], fov: [62, 48], to: { eye: [-1.4, 2.25, 103.0], at: [1.0, 1.3, 86.0], fov: [62, 48] } },
-+    /* 13 Desmond has been in one hotel too many */
-+    { t: O.ds54o1 - 0.1, face: 'desmond', size: [0.27, 0.32], side: 12, push: 1.1 },
-+    /* 14 Jason, past him, all teeth */
-+    { t: O.js54o3 - 0.15, over: 'desmond', on: 'jason', size: [0.2, 0.24] },
-+    /* 15 THE WARNING. Auntie Lily, and the lens goes in on her as she says it, so slowly that it is there before one sees it */
-+    { t: O.ly54o3 - 0.15, face: 'lily', size: [0.2, 0.23], side: 14, push: 1.55 },
-+    /* 16 "...don't anyhow point, don't anyhow say": and the one who will, not listening. In profile, the dark before his face */
-+    { t: O.ly54o3 + 4.55, face: 'ryan', size: [0.24, 0.29], side: 62, at: 'left' },
-+    /* 17 "Auntie, Brother is here what.": everybody turns to him. Over his shoulder, from low, all of them */
-+    { t: O.js54o4 - 0.15, over: 'zavier', on: 'jason', with: ['lily', 'meiling', 'desmond'], size: [0.08, 0.1], up: -0.1 },
-+    /* 18 His thought, on him alone, slowly nearer; the lamps of the road soft behind his ear */
-+    { t: O.zv54o3 - 0.35, face: 'zavier', size: [0.24, 0.28], side: -22, push: 1.35 },
-+    /* 19 "Okay. Outside only.": from among them, between two shoulders, as they see him */
-+    { t: O.zv54o4 - 0.1, over: 'meiling', on: 'zavier', size: [0.17, 0.21] },
-+    /* 20 "Nobody goes past any fence.": who has to hear it, and is grinning */
-+    { t: O.zv54o4 + 2.95, two: ['jason', 'meiling'], from: 'chest', side: -20 },
-+    /* 21 "And all of you walk behind me.": him, a little from below: they will */
-+    { t: O.zv54o4 + 5.0, face: 'zavier', size: [0.26, 0.31], side: 16, up: -0.14 },
-+    /* 22 "...I walk in the middle." Desmond between the couple, already in the middle */
-+    { t: O.ds54o2 - 0.35, two: ['desmond', 'ravi', 'mala'], from: 'waist', side: 10 },
-+    /* 23 From out there, where he looks: the lit hall far off at the end of the dark road, ten people in it the size of a finger; her question near in our ears */
-+    { t: O.turn - 0.15, wide: [2.2, 2.3, 40.0], at: [-0.6, 1.9, 98.0], fov: [16, 11], to: { eye: [2.2, 2.3, 40.8], at: [-0.6, 1.9, 98.0], fov: [14, 9.5] } },
-+    /* 24 THE NEAREST OF THE FILM: his face as he says "Nothing, Auntie.": his eyes come back from it, and go again */
-+    { t: O.ry54o2 - 0.35, face: 'ryan', size: [0.36, 0.43], side: 30, push: 1.06 },
-+    /* 25 Zavier's own eyes: the road */
-+    { t: O.road, eyes: true }
-+  ]; })();
-   const LIFE54 = (() => {
-     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
-     return {
--      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
-+      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
-         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
-         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
-         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
-@@ -15052,7 +15109,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
-     build,
-     intro,
-     films: { fence: filmFence, turn: filmTurn },
--    filmLife: LIFE54,
-+    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
-     scenes: [scEndA, scEndB, scEndC, scEndD]
-   });
- })();
 diff --git a/src/films/heads.mjs b/src/films/heads.mjs
 index 11d47095..a5079b61 100644
 --- a/src/films/heads.mjs
@@ -560,7 +365,7 @@ index 5e39db41..3c438315 100644
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..a0b85d95
+index 00000000..59ee790f
 --- /dev/null
 +++ b/src/films/shots.mjs
 @@ -0,0 +1,242 @@
@@ -795,7 +600,7 @@ index 00000000..a0b85d95
 +    let z = X.d, id = 'shot' + X.t0; if (w !== undefined) { const p = spotOf(w, W), s = p && see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), p.x, p.y, p.z); if (s) { z = s[2]; id = typeof w === 'string' ? w : JSON.stringify(w); } } let range = null; if (X.kind === 'two' && w === undefined) { let lo = 1e3, hi = 0; const Q = camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov); for (const [H] of X.P) { const p = eyesOf(H).p, s = see(Q, p.x, p.y, p.z); if (s) { lo = Math.min(lo, s[2]); hi = Math.max(hi, s[2]); } } if (hi > 0) { z = 2 / (1 / lo + 1 / hi); range = Math.max(0.15 + 0.1 * z, hi - z + 0.12, z - lo + 0.12); } }      // (every face of a group is sharp; `focus` a name: that one alone)
 +    /* (how far off the one stands over whose shoulder it looks: his soft edge spreads over whoever is sharp behind him) */
 +    let near = 0; if (X.kind === 'over' && HD.seen(X.N)) { const e = eyesOf(X.N), c = midOf(e, X.N.tall), s = see(camOf(X.x, X.y, X.z, X.yaw, X.pitch, fov), c.x, c.y, c.z); if (s && s[2] < z - 0.2) near = s[2]; }
-+    return { z, id, range, near, k: C.soft != null ? C.soft : X.kind === 'with' ? 0.7 : 1, blur: C.blur != null ? C.blur : Math.log2(OPENING * 800 / (2 * Math.tan(fov * RAD / 2))) };
++    return { z, id, range, near, k: C.soft != null ? C.soft : X.kind === 'with' ? 0.7 : 1, blur: C.blur != null ? C.blur : Math.log2((X.kind === 'over' ? 1.5 : 1) * OPENING * 800 / (2 * Math.tan(fov * RAD / 2))) };      // (over a shoulder the lens is opened half as wide again: he is an edge, not a second face)
 +  }
 +  /* where the light on them stands (`key`), found once as the shot begins, from where the lens stood then: a lamp does not go with a lens. Back: { at, to, k, f, wide, color } */
 +  function keyed(X, K1, KS, force) {
@@ -807,7 +612,7 @@ index 00000000..a0b85d95
 +  return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
 +}
 diff --git a/src/main.js b/src/main.js
-index 0c182a5e..6e8246e4 100644
+index 0c182a5e..7995271f 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -3247,7 +3247,7 @@ const GRADE_FRAG = `
@@ -819,7 +624,26 @@ index 0c182a5e..6e8246e4 100644
  varying vec2 vUv;
  #include <packing>
  /* the grain, and the turn of the soft focus's gathering: one number a pixel. (24 Dec 2026, evening: two judges saw a faint WOVEN pattern in the darkest parts. The old number was made of the pixel's place times 123.34 and 456.21, so it came back every
-@@ -3291,6 +3291,7 @@ void main() {
+@@ -3272,7 +3272,9 @@ void main() {
+      of it on the other. Here what is soft is written down first (FOCUS_EDGE, at the depth's own size): how soft each place is, beyond the focus or nearer than it, nothing of it within a texel of anything that is sharp; so nothing sharp is ever gathered into what is soft, and an outline is the picture as it was drawn. The hair's breadth of the room beside an outline is written down
+      apart (its third number, its softness in the fourth), and there each point is asked whose it is, by its colour between the sharp thing's beside it and the soft room's behind: the room's is soft up to the very outline (a lit window beside his hair is no spark), the sharp thing's stays, a point of both is both. Asked for by kit.focus's "edge"; a film without it is softened as below, to the last bit */
+   if (focusOn > 1.5) {
+-    vec4 f0 = texture2D(cocTex, uv); float lone = smoothstep(0.35, 0.65, f0.b), rc = max(max(f0.r, f0.g), lone * f0.a / max(f0.b, 0.01)) * fBlur;
++    vec4 f0 = texture2D(cocTex, uv);
++    if (focusOn > 2.5) { vec2 tx = 0.75 / vec2(textureSize(cocTex, 0)); f0.r = max(f0.r, max(max(texture2D(cocTex, uv + vec2(tx.x, 0.0)).r, texture2D(cocTex, uv - vec2(tx.x, 0.0)).r), max(texture2D(cocTex, uv + vec2(0.0, tx.y)).r, texture2D(cocTex, uv - vec2(0.0, tx.y)).r))); }      // (28 Dec 2026: beside somebody soft in front the room's softness, read between two of its points, fell to nothing for one of the picture's: a light rim all round his head)
++    float lone = smoothstep(0.35, 0.65, f0.b), rc = max(max(f0.r, f0.g), lone * f0.a / max(f0.b, 0.01)) * fBlur;
+     if (rc > 0.5) {
+       float L = max(0.0, log2(rc / 3.0)), sp = gh(floor(p), 11.0) * 6.2831853, own = 1.0 - lone, rm = max(rc, 4.0 * lone); bool beyond = f0.r >= f0.g;
+       vec3 pic = col, acc = textureLod(map, uv, L).rgb * own; float wsum = own;
+@@ -3280,6 +3282,7 @@ void main() {
+         float fi = float(i), rr = rm * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
+         vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi), s = texture2D(cocTex, su).rg * fBlur;
+         float w = smoothstep(0.25, 1.0, max(s.r, s.g)) * (beyond && s.g > s.r ? smoothstep(rr - 1.0, rr + 1.0, s.g) : 1.0);
++        if (focusOn > 2.5 && fNear > 0.75 && s.g > s.r) w = 0.0;      // (whoever is soft in front is laid on by himself, below: gathered here too he would be there twice)
+         acc += textureLod(map, su, L).rgb * w; wsum += w;
+       }
+       vec3 room = wsum > 0.01 ? acc / wsum : pic; float much = smoothstep(0.5, 2.0, rc);
+@@ -3291,6 +3294,7 @@ void main() {
            if (r < best) { best = r; a = k; d = e; }
          }
          a *= mix(1.0, smoothstep(0.7, 0.95, a), smoothstep(0.35, 0.65, nr));      // (more than a point away from the sharp thing the outline cannot be: only its very colour is let stand there, a hair's tip)
@@ -827,7 +651,7 @@ index 0c182a5e..6e8246e4 100644
          room = mix(room, mix(room + d * a, pic, smoothstep(0.55, 0.95, a)), lone);
        }
        col = mix(pic, room, much);
-@@ -3315,6 +3316,16 @@ void main() {
+@@ -3315,6 +3319,16 @@ void main() {
        col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
      }
    }
@@ -844,7 +668,7 @@ index 0c182a5e..6e8246e4 100644
    vec3 own = col;
    if (glow > 0.0) {
      vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
-@@ -3349,12 +3360,14 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
+@@ -3349,12 +3363,14 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
     ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
  const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
    solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)
@@ -861,7 +685,7 @@ index 0c182a5e..6e8246e4 100644
      return LIFE.lay({ t: cine.t, dur: cine.dur, event: evActive(), now, black: cine.dark });
    }
    if (state === 'play' && L.play && !tag.on) {      // (the breath alone, and only where a chapter asks for it: a mark and a tap are read from the lens as it is)
-@@ -3378,7 +3391,7 @@ function gradeBuild() {
+@@ -3378,7 +3394,7 @@ function gradeBuild() {
                  black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                  vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                  shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
@@ -870,7 +694,7 @@ index 0c182a5e..6e8246e4 100644
                  cNear: { value: 0.08 }, cFar: { value: 160 } },
      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
      fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
-@@ -3454,7 +3467,7 @@ function kitFocus(o, opts = {}) {
+@@ -3454,7 +3470,7 @@ function kitFocus(o, opts = {}) {
    if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
    if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
    if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
@@ -879,7 +703,7 @@ index 0c182a5e..6e8246e4 100644
    focus.on = true; focus.to = 1; focus.secs = secs; if (secs <= 0) focus.k = 1; focus.last = performance.now();
    return true;
  }
-@@ -3477,7 +3490,7 @@ function focusTick() {
+@@ -3477,7 +3493,7 @@ function focusTick() {
  }
  /* (v35.0: what is soft, and how much, written down at the depth's own size for an outline kept: red beyond the focus, green nearer than it, in parts of the largest circle; nothing within a texel of what is sharp: the room's own places there are named in blue, their softness in the fourth) */
  const FOCUS_EDGE = `
@@ -888,7 +712,7 @@ index 0c182a5e..6e8246e4 100644
  #include <packing>
  void main() {
    ivec2 p = ivec2(gl_FragCoord.xy), m = textureSize(depthTex, 0) - 1; vec2 own = vec2(0.0); bool sharp = false;
-@@ -3485,10 +3498,11 @@ void main() {
+@@ -3485,10 +3501,11 @@ void main() {
      float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texelFetch(depthTex, clamp(p + ivec2(i, j), ivec2(0), m), 0)), cNear, cFar), d = 1.0 / fDist - 1.0 / max(z, 0.05), c = clamp(abs(d) - fRange / (fDist * fDist), 0.0, 1.0);
      if (c * fBlur < 0.5) sharp = true; if (i == 0 && j == 0) own = d > 0.0 ? vec2(c, 0.0) : vec2(0.0, c);
    }
@@ -901,7 +725,7 @@ index 0c182a5e..6e8246e4 100644
    focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
  }
  function focusEdgeDraw(rt) {
-@@ -3498,7 +3512,7 @@ function focusEdgeDraw(rt) {
+@@ -3498,7 +3515,7 @@ function focusEdgeDraw(rt) {
  function focusEdgeWarm() { const t = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false }); try { focusEdgeBuild(); focusEdgeDraw(t); } catch { /* it costs a hitch later, never the chapter */ } finally { t.dispose(); } }
  function focusEdgePass(U) {
    focusEdgeBuild(); if (!focus.er || focus.er.width !== focus.w || focus.er.height !== focus.h) { if (focus.er) focus.er.dispose(); focus.er = new THREE.WebGLRenderTarget(focus.w, focus.h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
@@ -910,7 +734,7 @@ index 0c182a5e..6e8246e4 100644
    focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture;
  }
  function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
-@@ -3638,9 +3652,10 @@ function gradePass(band) {
+@@ -3638,9 +3655,10 @@ function gradePass(band) {
        /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
           desktop soften alike, eased in and out by the pull */
        U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
@@ -922,7 +746,7 @@ index 0c182a5e..6e8246e4 100644
      let y0 = 0, y1 = h;
      if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
      U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
-@@ -14873,6 +14888,20 @@ const CHCTX = {
+@@ -14873,6 +14891,20 @@ const CHCTX = {
    cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
    getState: () => state,           // `state` is declared below; read at call time
    prerolling: () => pre.on,        // v35.0 (25 Dec 2026): true while a film's shots are drawn once under the curtain (seam 107): what is hidden then may rest as it does in the film itself
@@ -943,7 +767,7 @@ index 0c182a5e..6e8246e4 100644
    startDecision,                   // a hoisted declaration, so naming it here is safe
    /* the thirteenth leak (v4.91): a chapter's WORLD may make a noise outside a
       cutscene — footsteps in the kitchen, a chair dragged in an empty room.
-@@ -26907,6 +26936,11 @@ async function skelLab(key, o = {}) {
+@@ -26907,6 +26939,11 @@ async function skelLab(key, o = {}) {
  window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
    people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
    life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
@@ -980,7 +804,7 @@ index cf3991e7..5426fa34 100644
    /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
 diff --git a/tools/films/board.mjs b/tools/films/board.mjs
 new file mode 100644
-index 00000000..452c1de5
+index 00000000..66e70d4d
 --- /dev/null
 +++ b/tools/films/board.mjs
 @@ -0,0 +1,44 @@
@@ -1019,7 +843,7 @@ index 00000000..452c1de5
 +    for (const s of L) { if (only && !only.has(s.i + 1)) continue; const t1 = Math.min(s.t1 == null ? dur : s.t1, dur), len = t1 - s.t0, at = len < 0.7 ? [s.t0 + len / 2] : len < 1.3 ? [s.t0 + 0.08, t1 - 0.08] : [s.t0 + 0.08, s.t0 + len / 2, t1 - 0.08];
 +      if (sharp) await p.evaluate(() => window.__enc.lifeKey(null));
 +      for (let j = 0; j < at.length && live; j++) { live = await p.evaluate(t => window.__run(t), at[j]); if (!live) break;
-+        if (sharp && j === 0 && !s.lit && ['face', 'over', 'two'].includes(s.kind)) { const look = async (k) => { const q = await p.evaluate(k => { const E = window.__enc; E.lifeKey(k); const s = window.__shot(), L = E.life(); return { pic: s.pic, bars: s.bars, now: L.shots && L.shots.now, faces: L.faces }; }, k); return stops(q); }, a = await look(0); if (a && Math.log2(a.back / a.face) > 1) { const want = a.back / Math.SQRT2, one = await look(1), two = await look(2.2); let k = 2.2; if (one && one.face >= want) k = Math.max(0.4, Math.log(want / a.face) / Math.max(1e-6, Math.log(one.face / a.face))); else if (one && two && two.face >= want) k = 1 + 1.2 * Math.log(want / one.face) / Math.max(1e-6, Math.log(two.face / one.face)); k = +Math.min(2.2, k).toFixed(2); await p.evaluate(k => window.__enc.lifeKey(k), k); lit.push([+s.t0.toFixed(2), k, +Math.log2(a.back / a.face).toFixed(1)]); log(kind, film, 'shot', s.i + 1, 'its faces', Math.log2(a.back / a.face).toFixed(1), 'stops darker than what stands behind them: k', k); } else await p.evaluate(() => window.__enc.lifeKey(0)); } const q = await p.evaluate(() => { const s = window.__shot(), E = window.__enc, L = E.life(); return { pic: s.pic, bars: s.bars, black: s.black, broken: s.broken.slice(0, 4), t: E.cine.t(), now: L.shots && L.shots.now, fov: s.cam[16], tris: s.tris, calls: s.calls, said: window.__said.slice() }; });
++        if (sharp && j === 0 && !s.lit && ['face', 'over', 'two'].includes(s.kind)) { const look = async (k) => { const q = await p.evaluate(k => { const E = window.__enc; E.lifeKey(k); const s = window.__shot(), L = E.life(); return { pic: s.pic, bars: s.bars, now: L.shots && L.shots.now, faces: L.faces }; }, k); return stops(q); }, was = await look(null); if (was && Math.log2(was.back / was.face) > 1) { const a = await look(0) || was, want = a.back / Math.SQRT2, one = await look(1), two = await look(2.2); let k = 2.2; if (one && one.face >= want) k = Math.max(0.4, Math.log(want / a.face) / Math.max(1e-6, Math.log(one.face / a.face))); else if (one && two && two.face >= want) k = 1 + 1.2 * Math.log(want / one.face) / Math.max(1e-6, Math.log(two.face / one.face)); k = +Math.min(2.2, k).toFixed(2); await p.evaluate(k => window.__enc.lifeKey(k), k); lit.push([+s.t0.toFixed(2), k, +Math.log2(a.back / a.face).toFixed(1)]); log(kind, film, 'shot', s.i + 1, 'its faces', Math.log2(a.back / a.face).toFixed(1), 'stops darker than what stands behind them: k', k); } else await p.evaluate(() => window.__enc.lifeKey(null)); } const q = await p.evaluate(() => { const s = window.__shot(), E = window.__enc, L = E.life(); return { pic: s.pic, bars: s.bars, black: s.black, broken: s.broken.slice(0, 4), t: E.cine.t(), now: L.shots && L.shots.now, fov: s.cam[16], tris: s.tris, calls: s.calls, said: window.__said.slice() }; });
 +        const f = String(s.i + 1).padStart(2, '0') + '-' + s.kind + '-' + (s.who || '') + '-' + (j + 1) + '.jpg', v = q.said.filter(r => TEXT.has(r[1])).filter(r => r[0] <= q.t + 0.05).pop(), l = v && TEXT.get(v[1]); fs.writeFileSync(path.join(D, f), Buffer.from(q.pic, 'base64')); if (q.broken.length) log(kind, f, 'DRAWN WITH A NUMBER THAT IS NONE:', q.broken.join(' | '));
 +        pics.push({ file: kind + '/' + f, i: s.i + 1, n: j + 1, of: at.length, kind: s.kind, who: s.who, why: s.why, t: +q.t.toFixed(2), t0: s.t0, t1, bars: q.bars, black: q.black, how: q.now ? q.now.how : null, d: q.now && q.now.d, size: q.now && q.now.now, tris: q.tris, calls: q.calls, line: l && q.t < v[0] + (l.secs || 3) + 0.4 ? { who: (WHOSE[l.who] || {}).name || l.who, text: l.text, id: l.id, into: +(q.t - v[0]).toFixed(1) } : null }); } if (!live) break; }
 +    const notes = await p.evaluate(() => window.__enc.life().notes); R[film] = { film, dur, pics, notes, lit, said: (await p.evaluate(() => window.__said.splice(0))).filter(r => TEXT.has(r[1])).map(([t, k]) => [t, k, TEXT.get(k).text, TEXT.get(k).secs]) }; log(kind, film, pics.length, 'pictures of', L.length, 'shots;', notes.length, 'words of the solver'); for (const n of notes) log(kind, ' ', n.t, n.kind, n.who || '', '·', n.why); }
@@ -1134,15 +958,3 @@ index 00000000..b64567dd
 +                        if y < (i // cols + 1) * (h + cap) - 18: D.text((x + 4, y), l, font=F, fill=c); y += 20
 +            S.save(f"{d}/sheet-{side}-{n // 6 + 1:02d}.jpg", quality=90)
 +        print(d, side, len(P), 'pictures,', -(-len(P) // 6), 'sheets')
-diff --git a/farm-with/e1.js b/farm-with/e1.js
-new file mode 100644
---- /dev/null
-+++ b/farm-with/e1.js
-@@ -0,0 +1,1 @@
-+{ intro: { edge: 1 } }
-diff --git a/farm-with/e2.js b/farm-with/e2.js
-new file mode 100644
---- /dev/null
-+++ b/farm-with/e2.js
-@@ -0,0 +1,1 @@
-+{ intro: { edge: 2 } }
