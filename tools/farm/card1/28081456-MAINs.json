@@ -1,0 +1,15 @@
+{
+ "id": "28081456-MAINs",
+ "by": "MAINs",
+ "commit": "e7fdcf4a6466c48a952cdf74ac6fecef2bd1599f",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "sound4",
+   "run": "REAL_GPU=1 node farm-with/soundprobe.mjs",
+   "mins": 8,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28081456-MAINs.patch"
+}
