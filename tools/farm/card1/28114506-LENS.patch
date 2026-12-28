@@ -2,7 +2,7 @@ diff --git a/farm-with/whole.sh b/farm-with/whole.sh
 new file mode 100644
 --- /dev/null
 +++ b/farm-with/whole.sh
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,17 @@
 +#!/bin/bash
 +# the director's whole copy as it stands on this machine (everybody's bodies, faces, light, places), my own copy of it: once with the bare village, once with it lived in; the opening of each on both screens
 +set -e; A=/root/lens/whole; H=$PWD; mkdir -p /root/lens $FARM_OUT/board; exec 8>>/root/dir/go.lock; flock 8; rm -rf $A; mkdir -p $A; tar -C /root/dir/enc --exclude=./dist --exclude=./node_modules --exclude=./.git -cf - . | tar -C $A -xf -; flock -u 8
@@ -10,7 +10,7 @@ new file mode 100644
 +grep -c "" $P/z_shots.js; python3 - <<'PY'
 +import re; p='masters/v32.0/parts/c_yfilm.js'; s=open(p,encoding='utf-8').read(); s=s.replace(" stalls54v(t, T); }, null, () => stalls54v(null));"," });"); open(p,'w',encoding='utf-8').write(s)
 +PY
-+one() { python3 -I tools/assemble.py --chapter e5c4 | tail -1 | cut -c1-90; rm -rf dist; ENC_NOZIP=1 npm run build > /tmp/lens-b.log 2>&1 || true; tail -n 1 /tmp/lens-b.log; grep -A3 REFUSED /tmp/lens-b.log | head -5 | cut -c1-200; [ -d dist ] || mv dist.refused dist; for v in opening; do OUT=$FARM_OUT/board/$1 ENC_DIST=$PWD/dist node tools/films/board.mjs e5c4 $v; done; }
++one() { python3 -I tools/assemble.py --chapter e5c4 | tail -1 | cut -c1-90; rm -rf dist; ENC_NOZIP=1 npm run build > /tmp/lens-b.log 2>&1 || true; tail -n 1 /tmp/lens-b.log; grep -A3 REFUSED /tmp/lens-b.log | head -5 | cut -c1-200; [ -d dist ] || mv dist.refused dist; if [ -n "$COSTS" ]; then mv dist dist-$1; [ $1 = after ] && { cp $H/farm-with/tris.mjs tools/films/zz-tris.mjs; for d in before after before after; do echo "== $d"; ENC_DIST=$PWD/dist-$d node tools/films/zz-tris.mjs; done; }; return 0; fi; for v in opening; do OUT=$FARM_OUT/board/$1 ENC_DIST=$PWD/dist node tools/films/board.mjs e5c4 $v; done; }
 +rm -f $P/b_worldv_village.js; for f in b_zvillage.js b_zzsky.js b_xroad.js; do cp $H/farm-with/was-$f $P/$f; done; python3 - <<'PY'
 +p='masters/v32.0/parts/b_zvillage.js'; s=open(p,encoding='utf-8').read(); a="setAt(-12.4, H.z0 - 6.8, -0.2);"; assert s.count(a)==1; open(p,'w',encoding='utf-8').write(s.replace(a,a+" setAt(-1.6, 98.2, 0);"))
 +PY
@@ -18,7 +18,21 @@ new file mode 100644
 +for f in b_worldv_village.js b_zvillage.js b_zzsky.js b_xroad.js; do cp $H/farm-with/$f $P/$f; done; python3 - <<'PY'
 +p='masters/v32.0/parts/c_yfilm.js'; s=open(p,encoding='utf-8').read(); a="[[0, 'VILLAGE']], (t) => { ringF(t, T); });"; assert s.count(a)==1,s.count(a); open(p,'w',encoding='utf-8').write(s.replace(a,"[[0, 'VILLAGE']], (t) => { ringF(t, T); stalls54v(t, T); }, null, () => stalls54v(null));"))
 +PY
-+one after; cd $H; for d in $FARM_OUT/board/*/*/; do [ -f ${d}board.json ] && /root/mp/bin/python tools/films/sheets.py ${d%/}; done; (cd $FARM_OUT/board && /root/home.sh .)
++if [ -f $H/farm-with/lens-3.diff ]; then git init -q . 2>/dev/null; git apply --whitespace=nowarn $H/farm-with/lens-3.diff && echo 'the focus piece is laid' || { echo 'THE FOCUS PIECE DOES NOT FIT HIS COPY'; patch -p1 --dry-run < $H/farm-with/lens-3.diff | grep -i fail; }; fi
++one after; [ -z "$COSTS" ] || exit 0; cd $H; for d in $FARM_OUT/board/*/*/; do [ -f ${d}board.json ] && /root/mp/bin/python tools/films/sheets.py ${d%/}; done; (cd $FARM_OUT/board && /root/home.sh .)
+diff --git a/farm-with/tris.mjs b/farm-with/tris.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/tris.mjs
+@@ -0,0 +1,8 @@
++/* what a picture of the opening is made of: every shot's middle, all the frame's drawings together (the picture, the soft focus's depth), and how long Start waits for the film */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs'; const b = await chromium.launch(LAUNCH), S = +(process.env.SLOW || 4), out = {};
++for (const side of ['phone', 'desk']) { const W = []; let rows = null; for (let k = 0; k < 2; k++) { const x = await b.newContext(side === 'desk' ? { viewport: { width: 1280, height: 720 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await x.newPage(); p.setDefaultTimeout(300000); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 160)));
++    await p.goto(PAGE + '?ch=e5c4', { waitUntil: 'load' }); await p.waitForFunction(() => !!window.__enc && !!window.__enc.stage); const cdp = await x.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: S }); const t0 = Date.now(); await p.evaluate(() => { if (window.__enc.setMuted) window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++    await p.waitForFunction(() => window.__enc.cine.active() && window.__enc.cine.t() > 0.1, null, { polling: 50 }); W.push(+((Date.now() - t0) / 1000).toFixed(1)); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
++    if (!k) rows = await p.evaluate(async () => { const E = window.__enc, L0 = E.lifeShots('intro') || [], L = L0.length ? L0 : Array.from({ length: 14 }, (_, i) => ({ t0: 1 + i * 6 })), R = E.renderer, o = [], raf = () => new Promise(r => requestAnimationFrame(r)); for (let i = 0; i < L.length; i++) { const t = (L[i].t0 + (L[i + 1] ? L[i + 1].t0 : L[i].t0 + 3)) / 2; E.cine.seek(t); await raf(); await raf(); R.info.autoReset = false; R.info.reset(); await raf(); await raf(); const n = R.info.render.frame; o.push([i + 1, +t.toFixed(1), Math.round(R.info.render.triangles / 2000), Math.round(R.info.render.calls / 2)]); R.info.autoReset = true; } return o; }); await x.close(); }
++  console.log(side, 'Start to the film at a quarter speed', W.join(' and '), 's; each shot [its number, second, thousand triangles a frame, drawings a frame]:', JSON.stringify(rows)); }
++await b.close();
 diff --git a/farm-with/was-b_zvillage.js b/farm-with/was-b_zvillage.js
 new file mode 100644
 --- /dev/null
@@ -1726,19 +1740,19 @@ new file mode 100644
 +      cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
 +      saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
 +    /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
-+    function dishes54v(m, mSh, at, y, q) {
++    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
 +      const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
-+      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20, TWR.bowl); return D; },
-+        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22, o ? TWR.plateO : TWR.plate); return D; },
-+        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18, TWR.saucer);
-+          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5, 9, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
++      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
++        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
++        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18 * f, TWR.saucer);
++          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16 * f, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5 * f, 9 * f, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
 +        /* two chopsticks, laid across a bowl or on the table beside it */
-+        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
++        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5 * f).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
 +        /* a spoon and a fork, left on the plate */
-+        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7, 5).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
++        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
 +        pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
 +        /* a tissue somebody has used */
-+        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.62 + 0.62 * Math.abs(Math.sin(p.getX(i) * 311 + p.getY(i) * 197 + p.getZ(i) * 251)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.7, p.getZ(i) * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
++        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.60 + 0.34 * Math.abs(Math.sin(X * 171 + 1.6 * Math.sin(Z * 143) + 0.4)) + 0.26 * Math.abs(Math.sin(Z * 263 + Y * 121 + 2.1 * Math.sin(X * 97))) + 0.10 * Math.abs(Math.sin(Y * 497 + X * 383 + Z * 211)) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k, Y * k * 0.7, Z * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
 +      return D; }
 +    /* (o: { H, night, lit }: the hall, and the village's own two ways to tone a thing) */
 +    function supper54v(o) {
@@ -1761,7 +1775,7 @@ new file mode 100644
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
 +      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
 +         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -1915,7 +1929,7 @@ new file mode 100644
 +      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
 +      /* its number: letters no car here can have (the last one is never given) */
 +      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
-+        const at = (u, v) => { const p = P(u, v, 2.099); return [p.x, p.y, p.z]; }; quadUV(M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 }), at(-0.195, 0.703), at(0.195, 0.703), at(0.195, 0.825), at(-0.195, 0.825)); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.122), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.764, 2.099); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
 +    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 +       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
 +    function footing54v(night) {
