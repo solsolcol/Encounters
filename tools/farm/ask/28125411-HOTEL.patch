@@ -14930,6 +14930,65 @@ index 48bf6c3d..00e3dcbc 100644
             # <<< e5c3 keys <<<
             # >>> e5c4 keys (masters/v32.0/keys.py) >>>
             'p54ryan', 'p54jason', 'p54ryanh', 'p54jasonh', 'p54benny', 'p54rose', 'p54meiling', 'p54bennyh',
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 83d899e6..6d129236 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -43,6 +43,54 @@
+   {
+    "what": "prop gone: Buffer 432 the street and the lobby<e5c3: 1 -> 0",
+    "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: the lobby's still pieces are one made thing for each paint, and what was added is in it now: the hooks, rings and keys the eight room tags hang from. No space that was filled is empty (the guard's own cubes)"
++  },
++  {
++   "what": "person gone in as play begins: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "person gone in fifth: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "person gone in knock: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "person gone in lift: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "person gone in retreat: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "person gone in room: e4dog",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the hotel's door now, a still made of his own skin (so no longer counted among those who move)"
++  },
++  {
++   "what": "e4dog is seen 0 s in opening where it was 6",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the same dog: he is seen by the door in the opening, a still of his own skin"
++  },
++  {
++   "what": "prop gone: Plane 26 the third floor<e5c3: 2 -> 0",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the room's two curtains, flat sheets, hang in folds in the same places ('a curtain', two)"
++  },
++  {
++   "what": "prop gone: Plane 18 the fifth floor<e5c3: 2 -> 0",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the room's two curtains, flat sheets, hang in folds in the same places ('a curtain', two)"
++  },
++  {
++   "what": "prop gone: Plane 18 room 214<e5c3: 2 -> 0",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the room's two curtains, flat sheets, hang in folds in the same places ('a curtain', two)"
++  },
++  {
++   "what": "prop gone: Plane 4 the street and the lobby<e5c3: 71 -> 41",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: the round glows of the little house's strings of bulbs, a card each, are one field of glows now, and every bulb is there itself on its wire"
++  },
++  {
++   "what": "prop gone: Box 24 the street and the lobby<e5c3: 3 -> 2",
++   "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: one joined batch of 24 points (the clock's two hands stand as they stood): its paint has more in it now"
+   }
+  ],
+  "ch4": [
 diff --git a/masters/v31.0/light/light.json b/masters/v31.0/light/light.json
 new file mode 100644
 index 00000000..500a7fa8
@@ -15061,7 +15120,7 @@ index 03eb4a00..c9f075d6 100644
      };
  
 diff --git a/masters/v31.0/parts/b_world.js b/masters/v31.0/parts/b_world.js
-index dba396bf..696c5142 100644
+index dba396bf..cb2e61de 100644
 --- a/masters/v31.0/parts/b_world.js
 +++ b/masters/v31.0/parts/b_world.js
 @@ -110,7 +110,7 @@
@@ -15069,7 +15128,7 @@ index dba396bf..696c5142 100644
         metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
         warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
 -    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-+    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };      // (v35.0: a sheet that is drawn once and sent to the graphics once is drawn by the processor: on the graphics card each had to be fetched back first, a quarter of a second of the wait in all)
++    const wCanvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d', { willReadFrequently: true })]; };      // (v35.0: a sheet that is drawn once and sent to the graphics once is drawn by the processor: on the graphics card each had to be fetched back first, a quarter of a second of the wait in all)
      const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
      /* soft spots over a ground, wrapping with no seam */
      function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
@@ -15601,10 +15660,10 @@ index dba396bf..696c5142 100644
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
 diff --git a/masters/v31.0/parts/b_worldh_hall.js b/masters/v31.0/parts/b_worldh_hall.js
 new file mode 100644
-index 00000000..7c1e0f9a
+index 00000000..62b750ed
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worldh_hall.js
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,290 @@
 +    /* ================================================================ THE HALL DRESSED (masters/v31.0/parts/b_worldh_hall.js; 28 Dec 2026, his R291). The films of this chapter are shot again from places nobody had ever stood in: across the road, over the counter, straight on the lift for eighteen seconds. Its back wall was brushed steel from
 +       wall to wall, its counter a box of planks, the wall behind the woman at the desk bare. Here is what such a hall has: a two-star house in a small Thai town, thirty years old and looked after.
 +       Functions only (this part stands after b_world.js, whose code calls them before anything at this level has run). No lamp is added (v15.1); what is printed was drawn into one picture here (masters/v31.0/props/signs), the Thai with it (R49); no brand, no emblem, no portrait, no year. */
@@ -15662,10 +15721,12 @@ index 00000000..7c1e0f9a
 +      for (const o of [0, 256]) { x.fillStyle = 'rgb(224,222,214)'; x.fillRect(0, o, 512, 5); if (o) x.fillRect(0, o - 5, 512, 5); else x.fillRect(0, 507, 512, 5); }
 +      return c;
 +    }
++    /* a small bulb as the eye sees it burning: white at its middle, amber where its glass turns away (one colour all over, it was a pearl button to a lens that stands before it) */
++    function bulbGlass() { const m = B({ color: 0xffffff }); m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBf;').replace('#include <project_vertex>', '#include <project_vertex>\nvBf = abs(dot(normalize(normalMatrix * normal), normalize(-mvPosition.xyz)));'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBf;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(1.10, 0.36, 0.07), vec3(4.6, 3.0, 1.5), smoothstep(0.35, 0.95, vBf));'); }; m.customProgramCacheKey = () => 'bulb53'; return m; }
 +    function kit53() { if (kit53.v) return kit53.v; const S = sheet53(); return kit53.v = { S,
 +      ven: mCounterWood, venL: M({ ...ven53(0x7a5232, 1.2, true), roughness: 0.46, emissive: 0x080503 }), stone: M({ color: 0x2a2724, roughness: 0.18, metalness: 0.1, emissive: 0x040404 }), ink: M({ color: 0x1c1b1a, roughness: 0.5 }), rubber: M({ color: 0x141414, roughness: 0.85 }), cream: M({ color: 0xc9c2ae, roughness: 0.42, emissive: 0x0c0b09 }),
 +      paint: M({ ...wall53(0xa9a88e, 1.4), roughness: 0.42, emissive: 0x080806 }), red: M({ color: 0x9c1c18, roughness: 0.36, emissive: 0x0a0101 }), cloth: M({ color: 0x4a1714, roughness: 0.92, emissive: 0x0a0302, side: THREE.DoubleSide }), gold: M({ color: 0xb98c3c, roughness: 0.42, metalness: 0.55, emissive: 0x1a1206 }), chrome: M({ color: 0xb4b8bc, roughness: 0.22, metalness: 0.85, emissive: 0x0c0c0d }),
-+      glassy: M({ color: 0xaebfc4, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false }), blade: M({ color: 0x3a6d92, roughness: 0.2, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }), leaf: null, bulb: B({ color: 0xffd9a0 }) }; }
++      glassy: M({ color: 0xaebfc4, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false }), blade: M({ color: 0x3a6d92, roughness: 0.2, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }), leaf: null, bulb: bulbGlass() }; }
 +    /* a picture frame round a cell on a wall in a plane x: its wood, its mount, the cell a little back in it */
 +    function frameX(n, x, y, z, w, h, f, wood, b = 0.022, mount = 0) { const K = kit53(), d = 0.018, X = x + f * d / 2; rbox(wood, X, y + h / 2 + mount + b / 2, z, d, b, w + 2 * (mount + b), 0.003); rbox(wood, X, y - h / 2 - mount - b / 2, z, d, b, w + 2 * (mount + b), 0.003); for (const s of [-1, 1]) rbox(wood, X, y, z + s * (w / 2 + mount + b / 2), d, h + 2 * mount, b, 0.003);
 +      if (mount) boxW(K.cream, x + f * 0.004, y, z, 0.008, h + 2 * mount, w + 2 * mount, f > 0 ? 4 : 8); cellX(K.S.solid, n, x + f * (mount ? 0.0095 : 0.006), y, z, w, h, f); }
@@ -15895,10 +15956,10 @@ index 00000000..7c1e0f9a
 +    function doorGlass(k, which = 'r') { const G = things.glassDoor; if (!G) return; const a = c01(k) * 78 * DEG; for (const n of ['l', 'r']) { const on = which === 'both' || which === n; G[n].g.rotation.y = on ? -G[n].s * a : 0; } }
 diff --git a/masters/v31.0/parts/b_worldl_light.js b/masters/v31.0/parts/b_worldl_light.js
 new file mode 100644
-index 00000000..82c1b84c
+index 00000000..df5938c3
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worldl_light.js
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,140 @@
 +    /* ================================================================ THE HOTEL'S REAL LIGHT (masters/v31.0/parts/b_worldl_light.js; 28 Dec 2026, his R291: "a total upgrade ... All the improvements in graphics and more")
 +       The finale's own way (masters/v33.0/parts/b_world.js, "THE HOTEL'S REAL LIGHT"; masters/v33.0/light), brought here: until now every wall, floor and bed of this hotel was lit by one even light from above and one from the side, the same in every corner of every room, with a glow painted beside each lamp. Now each place's
 +       light is TRACED off its own walls, floor, beds and lamps (export.js takes the place out of the game, bake.cpp follows every lamp through all its bounces, packppl.mjs lays them all in one file, w53lt.glb): at every point of a grid how much light comes from each of six sides, EACH LAMP APART. So a tube that dies takes its
@@ -15963,7 +16024,8 @@ index 00000000..82c1b84c
 +      + 'irradiance += stLamps(vRLp, sn) * uStN.x + stHall(vRLp, sn) * uStN.z + stMart(vRLp, sn) * uStO.x + stFlood(vRLp, sn) * uStO.y; }\n'
 +      + 'if (uStS.y < 0.999 && vRLp.z > uStS.x && vRLp.z < 100.0) { float sk = mix(1.0, uStS.y, smoothstep(0.3, 3.4, vRLp.z - uStS.x)); reflectedLight.directDiffuse *= sk; reflectedLight.directSpecular *= sk; irradiance *= sk;\n#ifdef RE_IndirectSpecular\niblIrradiance *= sk; radiance *= sk;\n#endif\n}\nif (vRLp.z > 62.56 && vRLp.z < 100.0 && uStN.w > 0.0) { vec3 sn = inverseTransformDirection(normal, viewMatrix), sv = normalize(cameraPosition - vRLp); for (int i = 0; i < 4; i++) { vec4 B = uLL[i]; if (B.w <= 0.0) continue; vec3 L = B.xyz - vRLp; float d2 = dot(L, L); if (d2 > 9.0) continue; float il = inversesqrt(d2 + 1e-5), nl = dot(sn, L) * il; if (nl <= 0.0) continue; vec3 E = uLC * (uStN.w * uStS.z * B.w * nl / (d2 + 0.004)) * smoothstep(9.0, 4.0, d2); irradiance += E;\n'
 +      + 'float rr = max(material.roughness, 0.22), e = min(180.0, 2.0 / (rr * rr * rr * rr) - 1.0), nh = max(0.0, dot(sn, normalize(L * il + sv))); reflectedLight.directSpecular += E * material.specularColor * (e + 8.0) * 0.0398 * 0.6 * pow(nh, e); } }\n'
-+      + '{ vec3 rw = uRLw; if (rw.x > 0.0) rw.x *= rlIn(vRLp, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(vRLp, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(vRLp, uRLlo[2], uRLhi[2]) * smoothstep(0.050, 0.072, (uRLc.x - vRLp.z) * uRLc.y);\n'
++      /* (whose light a face is in is asked a hand's breadth before it, never at it: a shut door's leaf stands inside the wall, where two places end, and its face to a dark corridor shone by itself) */
++      + '{ vec3 rw = uRLw, rf = vRLp + inverseTransformDirection(normal, viewMatrix) * 0.045; if (rw.x > 0.0) rw.x *= rlIn(rf, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(rf, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(rf, uRLlo[2], uRLhi[2]) * smoothstep(0.050, 0.072, (uRLc.x - rf.z) * uRLc.y);\n'
 +      + '  float on = min(1.0, rw.x + rw.y + rw.z); if (on > 0.001) { float rsw = rw.x + rw.y + rw.z, rk = (rw.x * uRLk[0].y + rw.y * uRLk[1].y + rw.z * uRLk[2].y) / rsw, rsp = (rw.x * uRLk[0].z + rw.y * uRLk[1].z + rw.z * uRLk[2].z) / rsw; vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, rk, on);\n'
 +      /* (a paint's own faint glow was there to stand in for a room's light, and a placed model's share of the sky was tripled for the same reason: where the real light is they give way, or a lift's shut doors and a made bed shine in the dark; what really glows, a lamp's shade, a screen, a red figure, is left) */
 +      + 'if (max(emissive.r, max(emissive.g, emissive.b)) < 0.012) totalEmissiveRadiance *= mix(1.0, 0.25, on);\n'
@@ -16145,7 +16207,7 @@ index 00000000..8db9e663
 +      p.needsUpdate = true; P.q.geometry.computeVertexNormals(); }
 diff --git a/masters/v31.0/parts/b_worlds_street.js b/masters/v31.0/parts/b_worlds_street.js
 new file mode 100644
-index 00000000..1cf1fb2f
+index 00000000..c730aa24
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worlds_street.js
 @@ -0,0 +1,173 @@
@@ -16254,9 +16316,9 @@ index 00000000..1cf1fb2f
 +      const q = new THREE.Mesh(g, m); q.renderOrder = 2; parent.add(q); const rec = { q, m, o0: 0.62, look }; pools.push(rec); return rec; }
 +
 +    /* SMOKE FROM A JOSS STICK: a thread that goes straight up a hand's length, then wanders and comes apart; a ribbon always turned to the lens, moved by the scene's own clock (a pure sum of it). `L` [x, y, z] the embers */
-+    function smoke53(L, parent) { const N = 34, p = [], u = [], a = [], ix = []; L.forEach(([x, y, z], i) => { const b = p.length / 3; for (let j = 0; j <= N; j++) for (const s of [0, 1]) { p.push(x, y, z); u.push(s, j / N); a.push(i * 2.1 + 0.4); } for (let j = 0; j < N; j++) { const k = b + j * 2; ix.push(k, k + 1, k + 3, k, k + 3, k + 2); } });
++    function smoke53(L, parent) { const N = 50, p = [], u = [], a = [], ix = []; L.forEach(([x, y, z], i) => { const b = p.length / 3; for (let j = 0; j <= N; j++) for (const s of [0, 1]) { p.push(x, y, z); u.push(s, Math.pow(j / N, 1.5)); a.push(i * 2.1 + 0.4); } for (let j = 0; j < N; j++) { const k = b + j * 2; ix.push(k, k + 1, k + 3, k, k + 3, k + 2); } });
 +      const g = new THREE.BufferGeometry(); owned.push(g); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('aS', new THREE.Float32BufferAttribute(a, 1)); g.setIndex(ix); const U = ALMS53.smoke = { value: 0 }, m = B({ color: 0xc8b49c, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, opacity: 0.34 });
-+      m.onBeforeCompile = (sh) => { sh.uniforms.uSmT = U; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aS; uniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <begin_vertex>', 'float sm = uv.y, sa = aS, st = uSmT; vec2 so = sm * sm * vec2(0.085 * sin(st * 0.62 - sm * 4.6 + sa) + 0.030 * sin(st * 1.7 - sm * 12.0 + sa * 2.3), 0.060 * sin(st * 0.51 - sm * 4.0 + sa * 1.7)) + smoothstep(0.12, 0.5, sm) * vec2(0.010 * sin(st * 2.9 - sm * 24.0 + sa), 0.0); vec3 transformed = position + vec3(so.x + 0.05 * sm * sm, sm * 0.62, so.y); vec3 sw = (modelMatrix * vec4(transformed, 1.0)).xyz; vec3 sd = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - sw)); transformed += sd * (uv.x - 0.5) * (0.0022 + 0.040 * sm * sm + 0.006 * sm); vSm = uv; vSa = sa;');
++      m.onBeforeCompile = (sh) => { sh.uniforms.uSmT = U; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aS; uniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <begin_vertex>', 'float sm = uv.y, sa = aS, st = uSmT; vec2 so = sm * sm * vec2(0.085 * sin(st * 0.62 - sm * 4.6 + sa) + 0.030 * sin(st * 1.7 - sm * 12.0 + sa * 2.3), 0.060 * sin(st * 0.51 - sm * 4.0 + sa * 1.7)) + smoothstep(0.12, 0.5, sm) * vec2(0.010 * sin(st * 2.9 - sm * 24.0 + sa), 0.0) + smoothstep(0.0, 0.16, sm) * vec2(0.0042 * sin(st * 2.3 - sm * 41.0 + sa * 1.3) + 0.0030 * sin(st * 1.1 - sm * 17.0 + sa), 0.0030 * sin(st * 1.9 - sm * 33.0 + sa)); vec3 transformed = position + vec3(so.x + 0.05 * sm * sm, sm * 0.62, so.y); vec3 sw = (modelMatrix * vec4(transformed, 1.0)).xyz; vec3 sd = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - sw)); transformed += sd * (uv.x - 0.5) * (0.0022 + 0.040 * sm * sm + 0.006 * sm); vSm = uv; vSa = sa;');
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <color_fragment>', '#include <color_fragment>\n{ float sx = abs(vSm.x - 0.5) * 2.0, sf = (1.0 - sx * sx), sh1 = 0.62 + 0.38 * sin(vSm.y * 19.0 - uSmT * 2.1 + vSa * 3.0 + sin(vSm.x * 5.0 + vSm.y * 7.0)); diffuseColor.a *= sf * sf * smoothstep(0.0, 0.05, vSm.y) * (1.0 - smoothstep(0.30, 1.0, vSm.y)) * mix(1.0, sh1, smoothstep(0.15, 0.5, vSm.y)); }'); }; m.customProgramCacheKey = () => 'smoke53';
 +      const q = new THREE.Mesh(g, m); q.name = 'the smoke of the joss sticks'; q.frustumCulled = false; q.renderOrder = 3; parent.add(q); const rec = { q, m, o0: 0.34, look: 'spirit' }; pools.push(rec); return rec; }
 +
@@ -16799,7 +16861,7 @@ index 00000000..02ec016c
 +if '--png' in sys.argv: bg = Image.new('RGBA', out.size, (90, 110, 130, 255)); bg.alpha_composite(out); bg.convert('RGB').save(sys.argv[sys.argv.index('--png') + 1])
 +f = os.path.join(ROOT, 'assets', 'w53signs.webp'); out.save(f + '.new', 'WEBP', quality=84, method=6, exact=False); os.replace(f + '.new', f); json.dump(CELLS, open(os.path.join(HERE, 'cells.json'), 'w'), separators=(',', ':')); print(f, os.path.getsize(f), 'bytes', len(CELLS), 'cells')
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 788a2386..a691287a 100644
+index 788a2386..6abf4292 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -344,7 +344,7 @@
@@ -16835,7 +16897,7 @@ index 788a2386..a691287a 100644
         metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
         warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
 -    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-+    const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };      // (v35.0: a sheet that is drawn once and sent to the graphics once is drawn by the processor: on the graphics card each had to be fetched back first, a quarter of a second of the wait in all)
++    const wCanvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d', { willReadFrequently: true })]; };      // (v35.0: a sheet that is drawn once and sent to the graphics once is drawn by the processor: on the graphics card each had to be fetched back first, a quarter of a second of the wait in all)
      const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
      /* soft spots over a ground, wrapping with no seam */
      function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
@@ -17365,7 +17427,7 @@ index 788a2386..a691287a 100644
                      clock: wallClockAt, fanAt, mistAt, tv508, mist508, FLOORS, ROOMS,
                      place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
-@@ -5014,6 +4974,705 @@
+@@ -5014,6 +4974,708 @@
      return t;
    }
    function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
@@ -17426,10 +17488,12 @@ index 788a2386..a691287a 100644
 +      for (const o of [0, 256]) { x.fillStyle = 'rgb(224,222,214)'; x.fillRect(0, o, 512, 5); if (o) x.fillRect(0, o - 5, 512, 5); else x.fillRect(0, 507, 512, 5); }
 +      return c;
 +    }
++    /* a small bulb as the eye sees it burning: white at its middle, amber where its glass turns away (one colour all over, it was a pearl button to a lens that stands before it) */
++    function bulbGlass() { const m = B({ color: 0xffffff }); m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBf;').replace('#include <project_vertex>', '#include <project_vertex>\nvBf = abs(dot(normalize(normalMatrix * normal), normalize(-mvPosition.xyz)));'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBf;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(vec3(1.10, 0.36, 0.07), vec3(4.6, 3.0, 1.5), smoothstep(0.35, 0.95, vBf));'); }; m.customProgramCacheKey = () => 'bulb53'; return m; }
 +    function kit53() { if (kit53.v) return kit53.v; const S = sheet53(); return kit53.v = { S,
 +      ven: mCounterWood, venL: M({ ...ven53(0x7a5232, 1.2, true), roughness: 0.46, emissive: 0x080503 }), stone: M({ color: 0x2a2724, roughness: 0.18, metalness: 0.1, emissive: 0x040404 }), ink: M({ color: 0x1c1b1a, roughness: 0.5 }), rubber: M({ color: 0x141414, roughness: 0.85 }), cream: M({ color: 0xc9c2ae, roughness: 0.42, emissive: 0x0c0b09 }),
 +      paint: M({ ...wall53(0xa9a88e, 1.4), roughness: 0.42, emissive: 0x080806 }), red: M({ color: 0x9c1c18, roughness: 0.36, emissive: 0x0a0101 }), cloth: M({ color: 0x4a1714, roughness: 0.92, emissive: 0x0a0302, side: THREE.DoubleSide }), gold: M({ color: 0xb98c3c, roughness: 0.42, metalness: 0.55, emissive: 0x1a1206 }), chrome: M({ color: 0xb4b8bc, roughness: 0.22, metalness: 0.85, emissive: 0x0c0c0d }),
-+      glassy: M({ color: 0xaebfc4, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false }), blade: M({ color: 0x3a6d92, roughness: 0.2, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }), leaf: null, bulb: B({ color: 0xffd9a0 }) }; }
++      glassy: M({ color: 0xaebfc4, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false }), blade: M({ color: 0x3a6d92, roughness: 0.2, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }), leaf: null, bulb: bulbGlass() }; }
 +    /* a picture frame round a cell on a wall in a plane x: its wood, its mount, the cell a little back in it */
 +    function frameX(n, x, y, z, w, h, f, wood, b = 0.022, mount = 0) { const K = kit53(), d = 0.018, X = x + f * d / 2; rbox(wood, X, y + h / 2 + mount + b / 2, z, d, b, w + 2 * (mount + b), 0.003); rbox(wood, X, y - h / 2 - mount - b / 2, z, d, b, w + 2 * (mount + b), 0.003); for (const s of [-1, 1]) rbox(wood, X, y, z + s * (w / 2 + mount + b / 2), d, h + 2 * mount, b, 0.003);
 +      if (mount) boxW(K.cream, x + f * 0.004, y, z, 0.008, h + 2 * mount, w + 2 * mount, f > 0 ? 4 : 8); cellX(K.S.solid, n, x + f * (mount ? 0.0095 : 0.006), y, z, w, h, f); }
@@ -17721,7 +17785,8 @@ index 788a2386..a691287a 100644
 +      + 'irradiance += stLamps(vRLp, sn) * uStN.x + stHall(vRLp, sn) * uStN.z + stMart(vRLp, sn) * uStO.x + stFlood(vRLp, sn) * uStO.y; }\n'
 +      + 'if (uStS.y < 0.999 && vRLp.z > uStS.x && vRLp.z < 100.0) { float sk = mix(1.0, uStS.y, smoothstep(0.3, 3.4, vRLp.z - uStS.x)); reflectedLight.directDiffuse *= sk; reflectedLight.directSpecular *= sk; irradiance *= sk;\n#ifdef RE_IndirectSpecular\niblIrradiance *= sk; radiance *= sk;\n#endif\n}\nif (vRLp.z > 62.56 && vRLp.z < 100.0 && uStN.w > 0.0) { vec3 sn = inverseTransformDirection(normal, viewMatrix), sv = normalize(cameraPosition - vRLp); for (int i = 0; i < 4; i++) { vec4 B = uLL[i]; if (B.w <= 0.0) continue; vec3 L = B.xyz - vRLp; float d2 = dot(L, L); if (d2 > 9.0) continue; float il = inversesqrt(d2 + 1e-5), nl = dot(sn, L) * il; if (nl <= 0.0) continue; vec3 E = uLC * (uStN.w * uStS.z * B.w * nl / (d2 + 0.004)) * smoothstep(9.0, 4.0, d2); irradiance += E;\n'
 +      + 'float rr = max(material.roughness, 0.22), e = min(180.0, 2.0 / (rr * rr * rr * rr) - 1.0), nh = max(0.0, dot(sn, normalize(L * il + sv))); reflectedLight.directSpecular += E * material.specularColor * (e + 8.0) * 0.0398 * 0.6 * pow(nh, e); } }\n'
-+      + '{ vec3 rw = uRLw; if (rw.x > 0.0) rw.x *= rlIn(vRLp, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(vRLp, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(vRLp, uRLlo[2], uRLhi[2]) * smoothstep(0.050, 0.072, (uRLc.x - vRLp.z) * uRLc.y);\n'
++      /* (whose light a face is in is asked a hand's breadth before it, never at it: a shut door's leaf stands inside the wall, where two places end, and its face to a dark corridor shone by itself) */
++      + '{ vec3 rw = uRLw, rf = vRLp + inverseTransformDirection(normal, viewMatrix) * 0.045; if (rw.x > 0.0) rw.x *= rlIn(rf, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(rf, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(rf, uRLlo[2], uRLhi[2]) * smoothstep(0.050, 0.072, (uRLc.x - rf.z) * uRLc.y);\n'
 +      + '  float on = min(1.0, rw.x + rw.y + rw.z); if (on > 0.001) { float rsw = rw.x + rw.y + rw.z, rk = (rw.x * uRLk[0].y + rw.y * uRLk[1].y + rw.z * uRLk[2].y) / rsw, rsp = (rw.x * uRLk[0].z + rw.y * uRLk[1].z + rw.z * uRLk[2].z) / rsw; vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, rk, on);\n'
 +      /* (a paint's own faint glow was there to stand in for a room's light, and a placed model's share of the sky was tripled for the same reason: where the real light is they give way, or a lift's shut doors and a made bed shine in the dark; what really glows, a lamp's shade, a screen, a red figure, is left) */
 +      + 'if (max(emissive.r, max(emissive.g, emissive.b)) < 0.012) totalEmissiveRadiance *= mix(1.0, 0.25, on);\n'
@@ -18000,9 +18065,9 @@ index 788a2386..a691287a 100644
 +      const q = new THREE.Mesh(g, m); q.renderOrder = 2; parent.add(q); const rec = { q, m, o0: 0.62, look }; pools.push(rec); return rec; }
 +
 +    /* SMOKE FROM A JOSS STICK: a thread that goes straight up a hand's length, then wanders and comes apart; a ribbon always turned to the lens, moved by the scene's own clock (a pure sum of it). `L` [x, y, z] the embers */
-+    function smoke53(L, parent) { const N = 34, p = [], u = [], a = [], ix = []; L.forEach(([x, y, z], i) => { const b = p.length / 3; for (let j = 0; j <= N; j++) for (const s of [0, 1]) { p.push(x, y, z); u.push(s, j / N); a.push(i * 2.1 + 0.4); } for (let j = 0; j < N; j++) { const k = b + j * 2; ix.push(k, k + 1, k + 3, k, k + 3, k + 2); } });
++    function smoke53(L, parent) { const N = 50, p = [], u = [], a = [], ix = []; L.forEach(([x, y, z], i) => { const b = p.length / 3; for (let j = 0; j <= N; j++) for (const s of [0, 1]) { p.push(x, y, z); u.push(s, Math.pow(j / N, 1.5)); a.push(i * 2.1 + 0.4); } for (let j = 0; j < N; j++) { const k = b + j * 2; ix.push(k, k + 1, k + 3, k, k + 3, k + 2); } });
 +      const g = new THREE.BufferGeometry(); owned.push(g); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('aS', new THREE.Float32BufferAttribute(a, 1)); g.setIndex(ix); const U = ALMS53.smoke = { value: 0 }, m = B({ color: 0xc8b49c, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, opacity: 0.34 });
-+      m.onBeforeCompile = (sh) => { sh.uniforms.uSmT = U; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aS; uniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <begin_vertex>', 'float sm = uv.y, sa = aS, st = uSmT; vec2 so = sm * sm * vec2(0.085 * sin(st * 0.62 - sm * 4.6 + sa) + 0.030 * sin(st * 1.7 - sm * 12.0 + sa * 2.3), 0.060 * sin(st * 0.51 - sm * 4.0 + sa * 1.7)) + smoothstep(0.12, 0.5, sm) * vec2(0.010 * sin(st * 2.9 - sm * 24.0 + sa), 0.0); vec3 transformed = position + vec3(so.x + 0.05 * sm * sm, sm * 0.62, so.y); vec3 sw = (modelMatrix * vec4(transformed, 1.0)).xyz; vec3 sd = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - sw)); transformed += sd * (uv.x - 0.5) * (0.0022 + 0.040 * sm * sm + 0.006 * sm); vSm = uv; vSa = sa;');
++      m.onBeforeCompile = (sh) => { sh.uniforms.uSmT = U; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aS; uniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <begin_vertex>', 'float sm = uv.y, sa = aS, st = uSmT; vec2 so = sm * sm * vec2(0.085 * sin(st * 0.62 - sm * 4.6 + sa) + 0.030 * sin(st * 1.7 - sm * 12.0 + sa * 2.3), 0.060 * sin(st * 0.51 - sm * 4.0 + sa * 1.7)) + smoothstep(0.12, 0.5, sm) * vec2(0.010 * sin(st * 2.9 - sm * 24.0 + sa), 0.0) + smoothstep(0.0, 0.16, sm) * vec2(0.0042 * sin(st * 2.3 - sm * 41.0 + sa * 1.3) + 0.0030 * sin(st * 1.1 - sm * 17.0 + sa), 0.0030 * sin(st * 1.9 - sm * 33.0 + sa)); vec3 transformed = position + vec3(so.x + 0.05 * sm * sm, sm * 0.62, so.y); vec3 sw = (modelMatrix * vec4(transformed, 1.0)).xyz; vec3 sd = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - sw)); transformed += sd * (uv.x - 0.5) * (0.0022 + 0.040 * sm * sm + 0.006 * sm); vSm = uv; vSa = sa;');
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSmT; varying vec2 vSm; varying float vSa;').replace('#include <color_fragment>', '#include <color_fragment>\n{ float sx = abs(vSm.x - 0.5) * 2.0, sf = (1.0 - sx * sx), sh1 = 0.62 + 0.38 * sin(vSm.y * 19.0 - uSmT * 2.1 + vSa * 3.0 + sin(vSm.x * 5.0 + vSm.y * 7.0)); diffuseColor.a *= sf * sf * smoothstep(0.0, 0.05, vSm.y) * (1.0 - smoothstep(0.30, 1.0, vSm.y)) * mix(1.0, sh1, smoothstep(0.15, 0.5, vSm.y)); }'); }; m.customProgramCacheKey = () => 'smoke53';
 +      const q = new THREE.Mesh(g, m); q.name = 'the smoke of the joss sticks'; q.frustumCulled = false; q.renderOrder = 3; parent.add(q); const rec = { q, m, o0: 0.34, look: 'spirit' }; pools.push(rec); return rec; }
 +
@@ -18071,3 +18136,145 @@ index 788a2386..a691287a 100644
      /* ================================================================ THE CHAPTER'S SHARED CAST (masters/v31.0/parts/c_cast.js)
         Three people made here end to end his way (the plan's 4; R35 to R55 of episode 5 chapter 1: a reference in his A pose,
         measured; Meshy's model with no pose setting; rigged at Meshy with NO finger bones; Meshy's own takes on each one's
+diff --git a/tools/net/allow/e5c3-hotel.json b/tools/net/allow/e5c3-hotel.json
+new file mode 100644
+index 00000000..fe99c883
+--- /dev/null
++++ b/tools/net/allow/e5c3-hotel.json
+@@ -0,0 +1,135 @@
++[
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer * < the street and the lobby|Buffer * < the third floor|Buffer * < the fifth floor|Buffer * < room 214",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). A place's still pieces are one made thing for each paint, known by nothing but its count of points: every paint something was laid beside has another count: the hall's painted back wall with its skirting, notices and the lift's own steel front, the counter and what a night clerk has on it, the key board of five floors, the corridors' call plates, linings, conduits and stained tile, the rooms' switches, hooks and leaves, the hotel's front, the kerb and the road's patches"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer * < the street and the lobby|Buffer * < the third floor|Buffer * < the fifth floor|Buffer * < room 214",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). A place's still pieces are one made thing for each paint, known by nothing but its count of points: every paint something was laid beside has another count, so the old count is 'gone'. What they held stands in the new ones (the inventory's own look at the room's space: no lump of it stands empty; tools/inventory.mjs e5c3 --run)"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "a curtain *",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the curtains hang in folds that can lift at the hem, in the places of the flat panels"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Plane 18 < room 214|Plane 18 < the fifth floor|Plane 26 < the third floor",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the flat curtain panels: each has its folded cloth in its place ('a curtain')"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "group < the fifth floor*",
++"most": 36,
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). 508's two curtains as they are blown: they billow from the hem and no longer swing round their rail like a board"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the sheet as it was laid *",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). a cloth with folds over the flat top of each made bed"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the marigolds' petals *|the smoke of the joss sticks *",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the little house before the door: marigolds petal by petal, smoke from three sticks"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer * < spiritNK",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the figure in the little house: the camera flash caught on its scan held back at run time; the file is untouched (v12.4)"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the one lit window on the fifth floor *",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). 508's window as the road sees it, a sheet of its own so it can go out"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "body",
++"who": "e4dog",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the dog was drawn six floors tall behind the hotel, where no picture ever showed him; he sleeps by the door now, a still of his own skin ('the soi dog, asleep')"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer 19267 < 0",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the same dog: his old clone"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the soi dog, asleep *|Plane 4 < dog",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the dog by the door and his shade"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the street: a building's face *",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the hotel's own front: one flat photograph with a square hole became the photograph cut round its windows, their reveals, frames and panes"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the street: a building's face *",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the flat sheet of the hotel's front, its cut one in its place"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer * < a leaf of the hotel's glass door|Buffer * < a chair of the breakfast corner|Buffer * < the key of 214 on its hook|Buffer * < plantLift|Buffer * < the desk fan's blades|Plane 4 < room 214|Plane 4 < the fifth floor|Plane 4 < the third floor",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). what a film moves stands apart: the leaves of the glass door, two chairs, 214's key, a plant, the small fan's blades; and the shades under what stands on the floors"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Cylinder 64 < the third floor*|Cylinder 64 < the fifth floor*",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the corridors' tubes: a lit one is white, one that is out is dark grey glass"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Cylinder 64 < the third floor*|Cylinder 64 < the fifth floor*",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the corridors' tubes: a lit one is white, one that is out is dark grey glass"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Buffer 12 < the third floor*|Buffer 12 < the fifth floor*|Buffer 12 < the street and the lobby*",
++"sign": "gone",
++"why": "the place dressed for a lens that stands anywhere in it (docs/V35.0-E5C3.md; R291, R242: nothing removed, only added or mended). the red number over the lift: its glass now has a housing round it, so the two quads are another count of points; what it says and when is the same"
++}
++]
+\ No newline at end of file
