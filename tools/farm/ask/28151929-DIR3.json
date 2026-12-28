@@ -1,0 +1,46 @@
+{
+ "id": "28151929-DIR3",
+ "by": "DIR3",
+ "commit": "2dd2314de1b95483e9974c350a1a7a3b80563f18",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "opening, net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --words 60 2>&1 | tail -70 | cut -c1-260",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "opening, net e5c4",
+   "run": "node tools/net/net.mjs check e5c4 --words 40 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "opening, net e5c5",
+   "run": "node tools/net/net.mjs check e5c5 --words 40 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "opening, inventory e5c3",
+   "run": "node tools/inventory.mjs e5c3 --run --brief 2>&1 | tail -30 | cut -c1-260",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "opening, every chapter and the engine",
+   "run": "node chaptertest.mjs 2>&1 | tail -8 | cut -c1-240; node fixturetest.mjs 2>&1 | tail -6 | cut -c1-240",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "opening, faces on the lines",
+   "run": "node tools/hud/saidface.mjs e5c3 2>&1 | tail -8 | cut -c1-240",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28151929-DIR3.patch"
+}
