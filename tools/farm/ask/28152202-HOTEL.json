@@ -1,0 +1,40 @@
+{
+ "id": "28152202-HOTEL",
+ "by": "HOTEL",
+ "commit": "ea604340089b5cce6a23e5c6d64dc27fd5c0174a",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "thing net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 300",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "thing inventory e5c3",
+   "run": "node tools/inventory.mjs e5c3 --run",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "thing motion phone e5c3",
+   "run": "PLAIN=1 CH=e5c3 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "thing motion desk e5c3",
+   "run": "PLAIN=1 CH=e5c3 FRAME=desk node tools/filmcheck/filmcheck.mjs",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "thing text",
+   "run": "node chaptertest.mjs",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28152202-HOTEL.patch"
+}
