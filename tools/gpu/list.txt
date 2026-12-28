@@ -81,7 +81,7 @@ assets/e4buddha.a92a9300fa.glb
 assets/e4buffalo.1726a6060a.glb
 assets/e4c1.380aa56f43.js
 assets/e4c2.8b4ca51f53.js
-assets/e4c3.b2ad25333e.js
+assets/e4c3.00dca48e73.js
 assets/e4c4.92a11477d9.js
 assets/e4c5.b01e74e040.js
 assets/e4calc.82bdc6aae7.glb
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.76ed9cdebd.js
+assets/game.830b7f5993.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
