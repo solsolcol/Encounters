@@ -1,0 +1,15 @@
+{
+ "id": "28111255-LENS",
+ "by": "LENS",
+ "commit": "cf958d8f7aea19f8688faf13f37328c83f139d2f",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "village 5",
+   "run": "bash farm-with/both.sh",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28111255-LENS.patch"
+}
