@@ -1,0 +1,15 @@
+{
+ "id": "28123625-MAINB10",
+ "by": "MAINB10",
+ "commit": "16a0baf76988df02b7bd9a3ff4accac79a15c639",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28123625-MAINB10.patch"
+}
