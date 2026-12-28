@@ -1,7 +1,7 @@
 {
- "id": "28152548-HIM",
+ "id": "28154213-HIM",
  "by": "HIM",
- "commit": "2a188b5f16b02f2df058e4d1ab4029d487e85a37",
+ "commit": "52cb06f63dc60852f4182729eb95ffb279c8f5d0",
  "rank": 1,
  "jobs": [
   {
@@ -11,5 +11,5 @@
    "want": ""
   }
  ],
- "patch": "28152548-HIM.patch"
+ "patch": "28154213-HIM.patch"
 }
