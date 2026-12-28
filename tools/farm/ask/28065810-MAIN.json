@@ -1,0 +1,70 @@
+{
+ "id": "28065810-MAIN",
+ "by": "MAIN",
+ "commit": "bf216a9e88cd4ad5f923e3988bd8a9895e4e56fa",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "motion check ch3",
+   "run": "CH=ch3 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=ch3 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check ch5",
+   "run": "CH=ch5 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=ch5 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e2c1",
+   "run": "CH=e2c1 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e2c1 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e2c3",
+   "run": "CH=e2c3 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e2c3 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory ch3",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs ch3 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory ch5",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs ch5 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e2c1",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e2c1 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e2c3",
+   "run": "grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e2c3 --run --brief",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28065810-MAIN.patch"
+}
