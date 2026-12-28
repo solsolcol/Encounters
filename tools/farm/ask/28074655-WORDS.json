@@ -1,0 +1,17 @@
+{
+ "id": "28074655-WORDS",
+ "by": "WORDS",
+ "commit": "c7d0d00d9778c872186a439b8e92c106d7415153",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "words heard",
+   "run": "python3 -m pip install -q --break-system-packages faster-whisper numpy || python3 -m pip install -q faster-whisper numpy; . tools/farm/encoder.sh; mkdir -p $FARM_OUT; python3 tools/saidheard.py $FARM_OUT/heard.json | tail -3",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28074655-WORDS.patch"
+}
