@@ -1,0 +1,17 @@
+{
+ "id": "28072633-LIFT",
+ "by": "LIFT",
+ "commit": "3e787ef590ad2d8511f2a6a433c36342409ca098",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift e3c4 and 8 more",
+   "run": "PIECES_ARE=2cc4a03d0e61 python3 -I farm-with/lift.py e3c4,e3c5,e4c3,e4c4,e4c5,e5c1,e5c2,e5c3,e5c4 farm-with/f-opening-chapters.diff --only 'net,gate,chaptertest,inventory,table of seams'",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28072633-LIFT.patch"
+}
