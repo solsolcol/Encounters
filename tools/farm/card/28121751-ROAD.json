@@ -1,0 +1,15 @@
+{
+ "id": "28121751-ROAD",
+ "by": "ROAD",
+ "commit": "539908f2ec915cfe82fbc28afca717871d2fe614",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e5c4 with the light",
+   "run": "node tools/net/net.mjs check e5c4 --build dist --words 80 --jobs 3",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28121751-ROAD.patch"
+}
