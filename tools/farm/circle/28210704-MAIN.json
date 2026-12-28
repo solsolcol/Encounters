@@ -1,0 +1,19 @@
+{
+"id": "28210704-MAIN",
+"by": "MAIN",
+"commit": "7cdfd1918d2947f46d9ca74390604dcba1b7130d",
+"jobs": [
+{
+"name": "hello one",
+"run": "nproc; free -g; ls dist | head -3; mkdir -p $FARM_OUT/one; echo hi > $FARM_OUT/one/a.txt",
+"mins": 5,
+"want": "build browser"
+},
+{
+"name": "hello two",
+"run": "node -v; mkdir -p $FARM_OUT/two; echo ho > $FARM_OUT/two/a.txt",
+"mins": 5,
+"want": "build browser"
+}
+]
+}
