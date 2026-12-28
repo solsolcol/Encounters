@@ -1,0 +1,27 @@
+{
+ "id": "28073956-MOVE",
+ "by": "MOVE",
+ "commit": "53a0f30d256e8b9a71592a0292cb8e19241b0bbd",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "films e4c4 26",
+   "run": "mkdir -p /root/move/films/26; OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/26 e4c4:endC & DESK=1 OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/26 e4c4:endC; wait",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "moves e4c4 26",
+   "run": "mkdir -p /root/move/out /root/move/lists/26; for f in desk phone; do export FRAME=$f; CH=e4c4 PLAIN=1 PAGES=6 LIST=1 OUT=/root/move/out/26-$f.json node tools/filmcheck/filmcheck.mjs > /root/move/out/26-$f.txt 2>&1; echo \"== $f\"; grep \" NEW \" /root/move/out/26-$f.txt | cut -c1-230; tail -n 1 /root/move/out/26-$f.txt | cut -c1-300; CH=e4c4 PLAIN=1 PAGES=6 OUT=/root/move/out/26r-$f.json node tools/filmcheck/filmcheck.mjs --rebase 2>&1 | tail -n 2 | cut -c1-300; done; cp tools/filmcheck/e4c4/*.json /root/move/lists/26/",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c4 26",
+   "run": "node tools/net/net.mjs check e4c4 --words 600 --moments > /root/move/out/net26.txt 2>&1; tail -n 8 /root/move/out/net26.txt | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28073956-MOVE.patch"
+}
