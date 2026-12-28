@@ -1,0 +1,4 @@
+#!/bin/bash
+# carry.sh : the lab's own files to the card's /root/road/dl (a small job of the first machine's), and the ask's name
+S=/tmp/claude-0/s/917798009212/scratchpad; cd $S/ag/road/lab; rm -rf dlsend; mkdir -p dlsend; for f in lib/index.mjs lib/lifted.mjs c_castlight.js light_num.json light_lay.py lightlab.mjs labd.sh $@; do cp $f dlsend/$(echo $f | tr '/' '='); done
+cd /home/user/Encounters && L=$(ls $S/ag/road/lab/dlsend/* | tr '\n' ',' | sed 's/,$//'); timeout 200 python3 -I tools/farm/farm.py ask "carry the lab's files" 'mkdir -p /root/road/dl/lib; for f in farm-with/*; do n=$(basename $f | tr = /); cp $f /root/road/dl/$n; done; date +%s > /root/road/dl/at; sha1sum /root/road/dl/lib/index.mjs | cut -c1-8 > /root/road/dl/is' --with "$L" --light --by ROAD --on card1 --twice 2>&1 | grep "ASKED\|refus" | cut -c1-120; sha1sum $S/ag/road/lab/lib/index.mjs | cut -c1-8

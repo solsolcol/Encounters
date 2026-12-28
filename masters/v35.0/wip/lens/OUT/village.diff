@@ -472,10 +472,10 @@ index a2223789..e03d937c 100644
      /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is
 diff --git a/tools/net/allow/e5c4-village.json b/tools/net/allow/e5c4-village.json
 new file mode 100644
-index 00000000..d9724a51
+index 00000000..9664885c
 --- /dev/null
 +++ b/tools/net/allow/e5c4-village.json
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,66 @@
 +[
 + {
 +  "chapter": "e5c4",
@@ -532,5 +532,13 @@ index 00000000..d9724a51
 +  "who": "Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road",
 +  "sign": "gone",
 +  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each lamp's tufts of grass, the same ones with fifteen more against its block"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer 6 < the village's edge",
++  "sign": "changed",
++  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js blockNight54v; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing: \"a wall of switched-off televisions\"): the flats across the junction at eleven at night: the same pane before the same wall, its picture a corridor lit in pools, doors, curtains and one window in five awake, ten flats a floor and the same ten turned about"
 + }
 +]

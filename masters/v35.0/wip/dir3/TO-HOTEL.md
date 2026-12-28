@@ -60,3 +60,9 @@ SEEN 11:50 (your n4 place under my newest films, all seven, both screens: ag/dir
  5. THE LITTLE HOUSE FROM BEHIND (the opening, 17.2 to 20.1, from inside the hall): its small bulbs do not show from there, and it is the one thing that should glow in that dark. A string of them along its back eave.
  6. HIS WINDOW FROM OUTSIDE: your pane gives everything back alike and the temple is a pale ghost. For the two pictures (opening 29.45, A 30.2) I lay my own sheet over it, where the temple is the one bright thing, and hide yours by its name for those seconds. If you make yours so (the lit temple gold, the town a third of it), say so and mine goes.
  7. 508's EMPTY HOOK: say where it hangs (`things.hook508 = [x, y, z]`): her eyes go to it at "five oh eight" (HEADS).
+
+## 12:27 UTC · seen in your place of 12:10 (all seven films, w/h5 and w/h5o)
+- THE BEDS from low (A 11 to 15 s, D 34.4 s; pictures w/h5/pairs/endA-12.90.jpg, endD-34.40.jpg): where the white sheet meets the grey the edge is still torn like paper, all along the top. From above (the picture of a welcome) it is right.
+- A NEW WORD, please: `WORLD.light('shrine', k)` (1 if nothing is said): the little house's bulb in the niche and its string. In the opening he bows to it, and as his head comes up its light swells by a third and stays (12.0 to 12.9 s), then goes back while nobody sees it (15.5 to 17). My film says it already; nothing answers yet.
+- A NEW LENS of the opening, 5.9 to 7.9 s: from the little house's own table at (3.42, 1.44, 64.12), toward (3.36, 1.60, 64.86), 64 degrees on a phone, 44 on a desktop: between the incense sticks, out over the road. Their thin smoke in front of his face, if it can be had, would finish it.
+- 41.0 in B, the hall from over the road: fine. The chair is right.

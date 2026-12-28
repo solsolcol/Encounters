@@ -27,6 +27,8 @@ const PUT = [
   /* on a body nobody traced (uPlSt.w) the lamp behind lies on the rim alone: a sleeve's inside and the crest of a trouser had a white line of it */
   /* the edge's own shine a fifth of it on a body nobody traced, and none on the front of a face: it stood there as a white wire along nose, forehead and ear (a judge, 28 Dec 2026) */
   ['PLEDGE', '(0.03 + uPlNk.z * g_) * smoothstep(-0.05, 0.45, n0)', '(0.03 + uPlNk.z * g_) * mix(1.0, 0.2 * ff_, uPlSt.w) * smoothstep(-0.05, 0.45, n0)'],
+  /* (and on hair: none on a strand thinner than a point of the picture, where a whole point took it: "tiny white specks") */
+  ['PLEDGE', 'uPlNm.y * st_ * ho_ * (0.2 + 0.8 * g_)', 'uPlNm.y * st_ * ho_ * (1.0 - smoothstep(0.18, 0.45, plRw)) * (0.2 + 0.8 * g_)'],
   ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_) * mix(mix(0.5, 0.45, plSk), 1.0, hk_), uPlSt.w) * clamp('],
   /* under the ears a dark paint is hair only where it is no colour: a navy collar and a green shirt near a nape went grey (28 Dec 2026) */
   ['PLGLSL', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()); }', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()) * mix(1.0, smoothstep(0.62, 0.86, c.r / max(max(c.g, c.b), 1e-4)), smoothstep(0.0, -0.06, vPlW.y - uPlH.y)); }'],

@@ -1,0 +1,58 @@
+{
+ "1": {
+  "still": "phone 02-wide--2",
+  "new": "Y"
+ },
+ "2": {
+  "still": "desk 02-wide--1",
+  "new": "Y"
+ },
+ "3": {
+  "still": "phone 03-wide--2",
+  "new": "Y"
+ },
+ "4": {
+  "still": "desk 05-wide--1",
+  "new": "X"
+ },
+ "5": {
+  "still": "phone 06-over-jason-1",
+  "new": "Y"
+ },
+ "6": {
+  "still": "desk 09-wide--1",
+  "new": "Y"
+ },
+ "7": {
+  "still": "phone 12-wide--2",
+  "new": "X"
+ },
+ "8": {
+  "still": "desk 10-wide--2",
+  "new": "X"
+ },
+ "9": {
+  "still": "phone 14-wide--1",
+  "new": "X"
+ },
+ "10": {
+  "still": "desk 11-wide--1",
+  "new": "X"
+ },
+ "11": {
+  "still": "phone 17-face-ryan-2",
+  "new": "Y"
+ },
+ "12": {
+  "still": "desk 14-face-ryan-2",
+  "new": "Y"
+ },
+ "13": {
+  "still": "desk 13-wide--2",
+  "new": "Y"
+ },
+ "14": {
+  "still": "phone 16-wide--2",
+  "new": "Y"
+ }
+}

@@ -1,0 +1,2 @@
+# up.sh <n> : the pack for the machine: my diff, the nine heads, his lighter body, his loose hairs, the book of the lines, and DIR's copy merged with mine (dm)
+H=/tmp/claude-0/s/917798009212/scratchpad/ag/heads; cd $H/tree; sh ../scratch/mkcard.sh; rm -rf ../scratch/up; mkdir ../scratch/up; cp ../final/*.glb assets/faces-e5c4.json ../scratch/up/; cp ../scratch/card.diff ../scratch/up/h6.diff; cp ../near/near.txt ../scratch/up/; cp -r ../scratch/dm ../scratch/up/dm; tar cf ../scratch/heads-$1.tar -C ../scratch/up .; ls -la ../scratch/heads-$1.tar | awk '{print $5}'

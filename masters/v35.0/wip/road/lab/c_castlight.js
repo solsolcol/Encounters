@@ -36,15 +36,17 @@
     }
     /* ---- THE LAMPS, where each hangs, its colour, how much it gives (src/light/index.mjs says what each word is) */
     const lampFall54 = { p: null, k: 0, m: null };          // (the torch at Ryan's feet: c_zgame.js says where it lies, and whether it is there)
-    const LAMPS54 = [...LAMPS.map(l => ({ name: 'road' + l.s, at: () => (l.lit ? [l.lit.x, l.lit.y, l.lit.z] : [l.x, 6.55, l.z]), c: 0xffa24a, k: () => 85 * (l.lit ? l.lit.w : 1), reach: 34 })),
+    /* (the lamps' colour as it lies on the pavement, measured there beside them: something white on somebody has the concrete's own hue) */
+    const SOD54 = 0xffc574;
+    const LAMPS54 = [...LAMPS.map(l => ({ name: 'road' + l.s, at: () => (l.lit ? [l.lit.x, l.lit.y, l.lit.z] : [l.x, 6.55, l.z]), c: SOD54, k: () => 85 * (l.lit ? l.lit.w : 1), reach: 34 })),
       /* (the hall is a wall of light, bay after bay between its pillars: the nearest is on the side of somebody where it stands, the far ones make it wide) */ ...HALL54.cols.slice(0, -1).map((x, i) => ({ name: 'hall' + i, at: [(x + HALL54.cols[i + 1]) / 2, 2.3, HALL54.z0 + 0.6], along: [1.6, 0, 0], c: 0xfbf4ea, k: 30, reach: 60 })), { name: 'sign', at: [-2.7, 5.9, HALL54.z0 - 2.95], along: [2.2, 0, 0], c: 0xfff2dc, k: 16, reach: 26 },
       { name: 'fore1', at: [-11, 5.3, 97.5], c: 0xfff0d8, k: 90, reach: 34 }, { name: 'fore2', at: [-33.6, 5.3, 98], c: 0xfff0d8, k: 90, reach: 34 },
-      ...[roadPos(14, 24.18), [roadPos(0, 24.18)[0], VZ0 + 12]].map(([x, z], i) => ({ name: 'park' + i, at: [x, 6.7, z], c: 0xffa24a, k: 85, reach: 34 })),
-      ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xdfe8ff, k: () => (PHN54.list[i] ? 1.5 * PHN54.list[i].k : 0), size: 0.6, reach: 5 })),
+      ...[roadPos(14, 24.18), [roadPos(0, 24.18)[0], VZ0 + 12]].map(([x, z], i) => ({ name: 'park' + i, at: [x, 6.7, z], c: SOD54, k: 85, reach: 34 })),
+      ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xffe0b6, k: () => (PHN54.list[i] ? PHN54.list[i].k : 0), size: 0.6, reach: 1.7, glow: true })),
       /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
       { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
       { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
-    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, black: 1.3, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
+    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54, clean: /ryan|jason|meiling|mala/.test(n) }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, black: 1.3, rim: 0.5, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
       place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
       places: @PLACES@, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, blobs: true, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
     if (LIGHT54) phonesMake54();
