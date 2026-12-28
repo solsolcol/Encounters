@@ -1,0 +1,45 @@
+{
+ "id": "28224210-PROPS",
+ "by": "PROPS",
+ "commit": "5466196e2872334e515e90c895c2b38ac87af363",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "l2 e2c1",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c1; ENC_DIST=dist node tools/place/see.mjs e2c1 $FARM_OUT/e2c1 opening=22,25,28 C=6 D=6 > $FARM_OUT/e2c1/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c1/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "l2 ch1",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch1; ENC_DIST=dist node tools/place/see.mjs ch1 $FARM_OUT/ch1 opening=24,26,28,30,32 > $FARM_OUT/ch1/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch1/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "l2 e3c1",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e3c1; ENC_DIST=dist node tools/place/see.mjs e3c1 $FARM_OUT/e3c1 opening=4,7,10,13 play=1 A=6 > $FARM_OUT/e3c1/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e3c1/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "l2 e3c3",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e3c3; ENC_DIST=dist node tools/place/see.mjs e3c3 $FARM_OUT/e3c3 opening=14,18,22,26 B=30 > $FARM_OUT/e3c3/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e3c3/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "l2 e2c4",
+   "run": "bash -c 'mkdir -p $FARM_OUT/e2c4; ENC_DIST=dist node tools/place/see.mjs e2c4 $FARM_OUT/e2c4 opening=1,10,18 play=1 D=2 > $FARM_OUT/e2c4/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/e2c4/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "l2 ch3",
+   "run": "bash -c 'mkdir -p $FARM_OUT/ch3; ENC_DIST=dist node tools/place/see.mjs ch3 $FARM_OUT/ch3 opening=6,20,28 play=1 > $FARM_OUT/ch3/log1.txt 2>&1; grep -h \"PAGEERROR\\|CONSOLE\\|BROKEN\\|DONE\" $FARM_OUT/ch3/log1.txt | head -4'",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28224210-PROPS.patch"
+}
