@@ -1,4 +1,4 @@
---- /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/w/cy.tip	2026-12-28 15:37:00.054598375 +0000
+--- /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/w/cy.tip	2026-12-28 15:56:47.004736774 +0000
 +++ /tmp/claude-0/s/917798009212/scratchpad/ag/dir3/tree/masters/v31.0/parts/c_yfilm.js	2026-12-28 15:36:33.869287029 +0000
 @@ -31,0 +38,4 @@
 +    const shotF = (name, t) => SHOTS53.at(name, t, camera.aspect < 1), ownF = (name, t) => SHOTS53.eyes(name, t, camera.aspect < 1);

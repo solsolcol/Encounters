@@ -31,24 +31,25 @@
       + '    float f0 = min(1.0 - length(q.xz - w) / ((0.16 + 0.27 * sin(3.1416 * clamp(0.10 + h * 0.86, 0.0, 1.0))) * wide), (1.04 - h) * 2.6);\n'
       + '    float u = clamp(q.x / 1.9, 0.0, 1.0), e = clamp((0.34 - q.x) / 0.34, 0.0, 1.0), o = sqrt(max(1e-3, 1.0 - e * e));\n'
       + '    float f1 = min(1.0 - length(vec2((q.y - mix(1.00, 1.14, u)) / mix(1.0, 0.44, u), (q.z + sin(q.x * 2.4 - T * 5.0) * 0.08 * u) / (mix(0.46, 0.20, u) * wide))) / o, (1.0 - u) * 1.8);\n'
-      + '    f = mix(f0, f1, r);\n  }\n'
+      + '    f = mix(f0, f1, r) + 0.42 * uFc * exp(-sq(q.z / (0.30 * wide)) - sq((q.y - 1.40) / 0.40)) * (1.0 - smoothstep(0.35, 0.95, q.x));\n  }\n'
       + '  fr = 0.0; if (f < -0.95) { hot = 0.0; return 0.0; }\n  float a = n3(s * 0.42 + v * 0.42), b = n3(s.zxy * 0.95 + v.zxy * 0.90 + a * 0.45), c = n3(s.yzx * 2.30 + v.yzx * 1.9 + b * 0.35), n = a * 0.44 + b * 0.32 + c * 0.24;\n'
       + '  float d = smoothstep(0.06, 0.52, f + (n - 0.5) * mix(1.9, 2.4, r));\n'
       /* (its front has something like a face in it, dimly lit from under and from one side by its own red, half eaten by the smoke: two hollows, sunk cheeks, a mouth that opens too far as it comes; no line round anything, so that one is never sure what one saw) */
       + '  if (uFc > 0.0 && uK.y < 0.5 && q.x < 0.75) { float g = mix(1.0, wide, 0.85), ey, mo, ov, e2, m2, o2; vec2 z = vec2(q.z + (n - 0.5) * 0.14 * g, q.y + (a - 0.5) * 0.15 + (b - 0.5) * 0.07); float h = face(z, r, g, ey, mo, ov), h2 = face(z + vec2(-0.030 * g, -0.045), r, g, e2, m2, o2);\n'
-      + '    fr = clamp(0.14 + 3.6 * (h - h2), 0.0, 1.5) * (1.0 - smoothstep(0.55, 1.0, ov + (n - 0.5) * 0.4)) * (1.0 - 0.97 * smoothstep(0.10, 0.70, ey)) * (1.0 - 0.99 * smoothstep(0.10, 0.60, mo)) * (0.35 + 1.3 * n) * (0.35 + 0.65 * smoothstep(0.28, 0.60, 0.55 * b + 0.45 * c)) * (1.0 - smoothstep(0.15, 0.75, q.x)) * uFc; }\n'
+      + '    fr = clamp(0.46 + 2.4 * (h - h2), 0.0, 1.5) * (1.0 - smoothstep(0.55, 1.0, ov + (n - 0.5) * 0.4)) * (1.0 - 0.97 * smoothstep(0.10, 0.70, ey)) * (1.0 - 0.99 * smoothstep(0.10, 0.60, mo)) * (0.35 + 1.3 * n) * (0.35 + 0.65 * smoothstep(0.28, 0.60, 0.55 * b + 0.45 * c)) * (1.0 - smoothstep(0.15, 0.75, q.x)) * uFc; }\n'
       /* (blood red along the cracks of it, and only where it is deep) */
       + '  float m = n3(s.yxz * 0.60 + v.yxz * 0.7 + a * 0.5); hot = pow(1.0 - abs(2.0 * m - 1.0), 3.0) * smoothstep(0.20, 0.95, f + (a - 0.5) * 0.8) * (1.0 - 0.92 * uFc);\n  return d; }\n'
       + 'void main() {\n  vec3 rd = normalize(vW - cameraPosition), g = cameraPosition - uF.xyz; vec2 w = uD.xy;\n'
       + '  vec3 o = vec3(-dot(g.xz, w), g.y, g.z * w.x - g.x * w.y), d = vec3(-dot(rd.xz, w), rd.y, rd.z * w.x - rd.x * w.y); d += vec3(lessThan(abs(d), vec3(1e-5))) * 2e-5;\n'
       + '  vec3 t0 = (uLo - o) / d, t1 = (uHi - o) / d, mn = min(t0, t1), mx = max(t0, t1); float a = max(max(mn.x, mn.y), max(mn.z, 0.04)), b = min(min(mx.x, mx.y), mx.z);\n'
       /* (the world before it: a wall, a door\'s frame, a bed) */
-      + '  float zb = 1e3; if (uK.w > 0.5) { float z = texture(uDepth, gl_FragCoord.xy / uRes).r * 2.0 - 1.0; zb = projectionMatrix[3][2] / (z + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); b = min(b, zb); }\n'
-      + '  if (b <= a) discard;\n  float st = (b - a) / 28.0, j = 0.15 + 0.7 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec4 c = vec4(0.0);\n'
+      + '  float zb = 1e3, j = 0.15 + 0.7 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (uK.w > 0.5) { float z = 0.0; for (int i = 0; i < 6; i++) { float w0 = 1.0472 * (float(i) + 1.43 * j), r0 = uRes.y * (i % 2 == 0 ? 0.014 : 0.007); z += texture(uDepth, (gl_FragCoord.xy + vec2(cos(w0), sin(w0)) * r0) / uRes).r; }\n'
+      + '    zb = projectionMatrix[3][2] / (z / 3.0 - 1.0 + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); b = min(b, zb); }\n'
+      + '  if (b <= a) discard;\n  float st = (b - a) / 28.0; vec4 c = vec4(0.0);\n'
       + '  for (int i = 0; i < 28; i++) { float t = a + st * (float(i) + j), hot, fr; vec3 q = o + d * t; float k = body(q, hot, fr); if (k <= 0.002) continue;\n'
       /* (it thins out where it meets a floor, a bed, a curtain, and before its own box ends: cut there, it had a ruler's edge in endings C and D) */
       + '    k *= smoothstep(0.10, 0.42, t) * (1.0 - smoothstep(uK.z - 0.35, uK.z + 0.35, t)) * smoothstep(0.0, uK.y < 0.5 ? 0.22 : 0.05, zb - t); if (uK.y < 0.5) { vec3 e = min(q - uLo, uHi - q); k *= smoothstep(0.0, 0.20, min(min(e.x, e.z), uHi.y - q.y)); }\n'
-      + '    float al = 1.0 - exp(-k * st * 8.5); vec3 col = mix(vec3(0.050, 0.012, 0.014), vec3(0.010, 0.006, 0.008), k) + vec3(0.56, 0.026, 0.020) * hot + vec3(0.30, 0.050, 0.020) * min(1.4, hot * hot * hot) + vec3(0.405, 0.063, 0.046) * fr; c.rgb += (1.0 - c.a) * al * col; c.a += (1.0 - c.a) * al; if (c.a > 0.985) break; }\n'
+      + '    float al = 1.0 - exp(-k * st * 8.5); vec3 col = mix(vec3(0.050, 0.012, 0.014), vec3(0.010, 0.006, 0.008), k) + vec3(0.56, 0.026, 0.020) * hot + vec3(0.30, 0.050, 0.020) * min(1.4, hot * hot * hot) + vec3(0.485, 0.064, 0.047) * fr; c.rgb += (1.0 - c.a) * al * col; c.a += (1.0 - c.a) * al; if (c.a > 0.985) break; }\n'
       + '  if (c.a < 0.003) discard; oC = c * uK.x; }';
     /* a body of smoke: 'thing', 'door' */
     function smokeVol(name) {
@@ -75,11 +76,11 @@
       + '  float e = 1.0 - exp(-t * (1.5 + 1.9 * aS.y)), w = 0.022 + uE.x * e * (0.55 + 0.45 * e); vec3 p = uA.xyz + d * uB.w * (0.42 + 0.72 * aS.z) * e + s * c.x * w + u * c.y * w * 0.72;\n'
       + '  return p + 0.075 * e * vec3(sin(t * 5.1 + 40.0 * aR.y), 0.9 * sin(t * 6.3 + 40.0 * aR.z) + 0.6 * e, sin(t * 4.7 + 40.0 * aR.w)); }\n'
       + 'void main() { float T = uA.w, life = uE.z * (0.55 + 0.75 * aR.w), t, k;\n'
-      + '  if (uE.w > 0.5) { t = fract(T / life + aS.x) * life; k = aR.w > 0.34 ? 0.0 : sin(3.1416 * t / life); } else { t = T - aS.x * uE.y; k = t <= 0.0 || t >= life ? 0.0 : min(1.0, t / 0.05) * pow(1.0 - t / life, 0.9) * (0.62 + 0.38 * sin(t * 21.0 + 50.0 * aR.z)); }\n'
+      + '  if (uE.w > 0.5) { t = fract(T / life + aS.x) * life; k = aR.w > 0.34 ? 0.0 : sin(3.1416 * t / life); } else { t = T - aS.x * uE.y; k = t <= 0.0 || t >= life || aR.y > 0.32 ? 0.0 : min(1.0, t / 0.05) * pow(1.0 - t / life, 0.9) * (0.62 + 0.38 * sin(t * 21.0 + 50.0 * aR.z)); }\n'
       + '  vQ = vec3(0.0); vA = 0.0; if (k <= 0.002) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }\n'
       + '  mat4 VP = projectionMatrix * viewMatrix; vec4 c1 = VP * vec4(at(t), 1.0), c0 = VP * vec4(at(max(0.0, t - (uE.w > 0.5 ? 0.022 : 0.0065))), 1.0); if (c1.w < 0.06 || c0.w < 0.06) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }\n'
       + '  vec2 h = uV * 0.5, a = c1.xy / c1.w * h, b = c0.xy / c0.w * h, g = a - b; float l = length(g); vec2 dir = l > 0.01 ? g / l : vec2(1.0, 0.0);\n'
-      + '  float r = mix(0.0010, 0.0030, aR.x * aR.x * aR.x), px = max(0.85, 2.2 * r * projectionMatrix[1][1] * h.y / c1.w); k *= min(1.0, 1.9 * r * projectionMatrix[1][1] * h.y / c1.w + 0.30);\n'
+      + '  float r = mix(0.0007, 0.0019, aR.x * aR.x * aR.x), px = max(0.85, 2.2 * r * projectionMatrix[1][1] * h.y / c1.w); k *= min(1.0, 1.9 * r * projectionMatrix[1][1] * h.y / c1.w + 0.30);\n'
       + '  float e = min(min(l, uV.y * 0.09) * 0.5 / px, uE.w > 0.5 ? 9.0 : 1.1); vQ = vec3(position.x * (1.0 + e), position.y, e); vA = k * uC.w * mix(1.0, 0.72, min(1.0, e * 0.12)) * smoothstep(0.10, 0.45, c1.w);\n'
       + '  vec2 p = (a + b) * 0.5 + (dir * vQ.x + vec2(-dir.y, dir.x) * vQ.y) * px; gl_Position = vec4(p / h * c1.w, c1.z, c1.w); }';
     const SPKF = 'precision highp float;\nuniform vec4 uC;\nuniform sampler2D uDepth;\nuniform vec3 uRes;\nin vec3 vQ;\nin float vA;\nout vec4 oC;\nvoid main() { if (uRes.z > 0.5 && gl_FragCoord.z > texture(uDepth, gl_FragCoord.xy / uRes.xy).r + 0.00002) discard; vec2 q = vec2(max(abs(vQ.x) - vQ.z, 0.0), vQ.y); float r = dot(q, q); if (r >= 1.0) discard; float i = (1.0 - r) * (1.0 - r), a = min(1.0, vA * i); oC = vec4(mix(uC.rgb, vec3(1.0, 0.97, 0.86), 0.55 * i * i * min(1.0, vA)) * a, a); }';
@@ -96,7 +97,7 @@
     const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nin vec3 vW;\nout vec4 oC;\n'
       + 'float n3(vec3 p) { return texture(tN, p).r; }\nfloat sq(float x) { return x * x; }\nfloat ridge(float m) { return pow(1.0 - abs(2.0 * m - 1.0), 2.6); }\n'
       + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0), rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
-      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - 0.05 * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
+      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - (0.05 + 0.14 * uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
       + '  float a = n3(vec3((p.x - fr * 0.78) * 0.62, p.y * 0.93 - T * 0.14, p.z * 0.93 + 0.2)), b = n3(vec3((p.x - fr * 0.66) * 1.75 + a * 0.35, p.z * 2.45 + a * 0.5, p.y * 2.45 - T * 0.25)), n = a * 0.54 + b * 0.46;\n'
       + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 2.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
       /* (threads: thin sheets of it, drawn out along the way he blows) */
@@ -108,7 +109,7 @@
       + '  if (uW.w > 0.0) { float x = abs(rd.x) < 1e-5 ? 1e-5 : rd.x, l = (uW.x - cameraPosition.x) / x, m = (uW.y - cameraPosition.x) / x; if (l > 0.02) zb = min(zb, l); vec3 h = cameraPosition + rd * m; if (m > 0.02 && (abs(h.z - uW.z) > uW.w || h.y > 2.06)) zb = min(zb, m); }\n'
       + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-1.7 * T)), tl = uB.w * 0.90 * (1.0 - exp(-1.7 * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = 0.1 + 0.8 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec4 c = vec4(0.0);\n'
       + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06, 0.30, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * 8.5);\n'
-      + '    c.rgb += (1.0 - c.a) * al * mix(vec3(0.88, 0.55, 0.16), vec3(1.0, 0.84, 0.44), min(1.0, k * 0.9)); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
+      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.90, 0.58, 0.17), vec3(1.0, 0.85, 0.46), min(1.0, k * 0.9)), vec3(1.0, 0.68, 0.24), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
       + '  if (c.a < 0.003) discard; oC = vec4(c.rgb, c.a * uK.y) * uK.x; }';
     function plumeMake(name, vis) {
       if (!SMK.box) { SMK.box = new THREE.BoxGeometry(1, 1, 1); SMK.box.deleteAttribute('uv'); SMK.box.deleteAttribute('normal'); owned.push(SMK.box); }
@@ -119,8 +120,8 @@
     /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through */
     function plumeLay(V, T, from, dir, reach, k, gentle, wall) {
       if (!V) return; const on = k > 0.004 && T > 0.01 && T < 1.5; V.q.visible = on; if (!on) return; const U = V.U, lo = U.uLo.value, hi = U.uHi.value, dr = V.a.set(dir[0], dir[1], dir[2]).normalize(), sd = V.b.set(-dr.z, 0, dr.x).normalize(), up = V.c.crossVectors(sd, dr);
-      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + 0.05 * fr * fr, rm);
-      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : 0.45, V.vis && SMK.dep ? 1 : 0, gentle); if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
+      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + (0.05 + 0.14 * gentle) * fr * fr, rm);
+      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
       const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2; V.q.position.set(from[0] + dr.x * cx + up.x * cy, from[1] + dr.y * cx + up.y * cy, from[2] + dr.z * cx + up.z * cy); V.q.quaternion.setFromRotationMatrix(V.m4.makeBasis(dr, up, sd)); V.q.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
       /* (the lens inside its box, close to his face: the box's far side is drawn then, whatever stands before it) */
       if (!V.vis) { const e = camera.matrixWorld.elements, x = e[12] - from[0], y = e[13] - from[1], z = e[14] - from[2], a = x * dr.x + y * dr.y + z * dr.z, b = x * up.x + y * up.y + z * up.z, c = x * sd.x + z * sd.z, inn = a > lo.x - 0.12 && a < hi.x + 0.12 && b > lo.y - 0.12 && b < hi.y + 0.12 && Math.abs(c) < rm + 0.12; V.q.material.side = inn ? THREE.BackSide : THREE.FrontSide; V.q.material.depthTest = !inn; }

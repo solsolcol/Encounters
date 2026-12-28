@@ -80,3 +80,11 @@
 - Then EIGHT pairs of those very places in OUT/judge2 (letters X/Y, key judge2-key.json) for a judge.
 - THE WAIT'S CURE (code written, builds at home, chapter sha bc570b46b6de): skin.mjs (fxOpen far-first, fxIris, fxTake/fxMade/fxOpenAll, fxFront), ahead.mjs (aheadKept), index.mjs (kept, edge), cast.mjs (KI), c_zzface.js (headOpen54, BESIDE54, edges on the lighter bodies, forceSinglePass on lids, ballOf54). NOT YET measured on the card.
 - ALSO ASKED (after): Pim's loose strands draw as thin black wires; "275 shapes, room for 80" in DIR's copy: a list longer than the room must be said by chaptertest or facecheck.
+
+## 28 Dec, 15:55 UTC
+- The judge took the eight pairs (OUT/judge2): the new face every time; one fault left: Mei Ling's front teeth from aside. Mended: `~out` (tools/face/mouthnew.mjs --out=4.5, src/faces/head.mjs hdMouthLay): the teeth come 3.8 to 5.3 mm forward as the lips part; looked at from fifty and seventy degrees on both sides, all seven speakers (pic/prof9.png).
+- The nine files of now: ag/heads/final (15:47), sums OUT/files.sha256; made by masters/v32.0/people/finish.sh from ag/heads/nine (four new steps in it: eyewhole.py + eyes.json, necktone.py for Lily, --out).
+- My tree stands on a2b6d1ba (build 270 and the farm's own commits) with the piece laid over it, uncommitted; to go to a newer tip: git diff --binary HEAD > x; git checkout -f --detach <tip>; git apply --3way x; tools/assemble.py --chapter e5c4; git reset -q -- node_modules.
+- On the rented machine /root/heads: go7.sh waits for MAIN's filming, then builds (mk8), takes the judge's moments (jp5 g7), facecheck with passes (fc2), the chapter's checks (chk c17), the wait (wt), the finale's (chk5 d17), the page's memory (pm). Before the new teeth, on 268: motion check both frames nothing new, net THE SAME (e5c4-3.json rewritten), inventory nothing gone (tools/inventory.mjs mended: a list is not a body), chaptertest errors none.
+- The wait at a quarter speed, 268 against mine: the page's own work 37.1 s to 38.2; the first picture 48.0 s to 58.3 because nine heads came two by two: six at a time now (c_zzface.js headLine54), to be measured.
+- `final/` is written by rename only (os.replace): its files are linked into LENS', HIM's, DIR's and heads2's trees.

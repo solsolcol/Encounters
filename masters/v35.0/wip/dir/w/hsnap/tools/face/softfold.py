@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+# softfold.py <head .glb> <out .glb> --at=<x,y;x,y ...> [--r=5.5] [--to=12] [--k=0.9] · A HARD FOLD OF THE SKIN LIT AS SOFT SKIN (HEADS, 28 Dec 2026)
+#   WHY: Mei Ling's cheek ends beside each corner of her mouth in a step of her own mesh, a millimetre high, one sheet of skin over the other: as delivered it is lit like a cut, and once her lips part and her teeth show, that is where the eye goes (MAIN, of picture s3).
+#   WHAT IS DONE: the light alone. Round each place named (millimetres of the head's own measure, seen from in front) every point looks the way the skin round it looks on the whole, both sheets of the fold alike, so that the step has no edge of light; not a point of it moves and no paint is touched (R200).
+#   FACE_ND: the folder whose node_modules hold gltf-transform and meshoptimizer; a python with numpy and scipy. The file must still carry its movements as movements (before listpack.mjs)
+import sys,os,json,subprocess,tempfile,numpy as np; from scipy.spatial import cKDTree
+ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..')); ND=os.environ.get('FACE_ND','/home/user/deps'); opt=lambda k,d: next((a.split('=',1)[1] for a in sys.argv if a.startswith('--'+k+'=')),d); SRC,OUT=[os.path.abspath(a) for a in sys.argv[1:3]]; R,TO,KK=float(opt('r',5.5)),float(opt('to',12)),float(opt('k',0.9)); AT=[tuple(map(float,q.split(','))) for q in opt('at','').split(';')]
+D=tempfile.mkdtemp(prefix='softfold-')+'/'; subprocess.run(['cp',ROOT+'/tools/face/facedump.mjs',ND+'/facedump.mjs'],check=True); subprocess.run(['node','facedump.mjs',SRC,D],cwd=ND,stdout=subprocess.DEVNULL,check=True); subprocess.run(['node',ROOT+'/tools/face/faceraw.mjs',SRC,D],stdout=subprocess.DEVNULL,check=True)
+X=json.load(open(D+'raw.json')); raw=open(D+'raw.bin','rb').read(); SC=json.load(open(D+'index.json'))['scale']*1000; g=lambda k,c: (lambda t,o,n: np.frombuffer(raw,np.float32 if t=='f' else np.uint32,n,o).reshape(-1,c).copy())(*X['arrays'][k]); V=g('face_pos',3)*SC; N=g('face_nor',3).astype(float); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9); sst=lambda a,b,x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+k=np.zeros(len(V))
+for x,y in AT: d=np.hypot(V[:,0]-x,(V[:,1]-y)*0.72); z=np.median(V[d<3,2]) if (d<3).any() else 0; k=np.maximum(k,KK*(1-sst(R,TO,d))*(np.abs(V[:,2]-z)<14))      # (a little longer up and down than it is wide, as such a fold lies)
+i=np.where(k>0.02)[0]
+if len(i)<30: sys.exit('softfold: nothing of the skin lies there (%d points)'%len(i))
+near=np.where(cKDTree(V[i]).query(V,distance_upper_bound=9)[0]<9)[0]; tr=cKDTree(V[near]); M=N[i].copy()
+for n,(q,j) in enumerate(zip(tr.query_ball_point(V[i],7.5),i)): q=near[q]; w=np.exp(-((V[q]-V[j])**2).sum(1)/(2*2.6**2))*np.maximum((N[q]*N[j]).sum(1)+0.6,0); M[n]=(N[q]*w[:,None]).sum(0)      # (what looks quite another way, the inside of the lip, has no say)
+M/=np.maximum(np.linalg.norm(M,axis=1,keepdims=True),1e-9); O=N[i]*(1-k[i,None])+M*k[i,None]; O/=np.maximum(np.linalg.norm(O,axis=1,keepdims=True),1e-9); json.dump({'face':{'at':i.tolist(),'nor':np.round(O,5).ravel().tolist()}},open(D+'mend.json','w')); print('softfold: %d points, turned by %.0f degrees on the middle one, %.0f at the most'%(len(i),np.degrees(np.arccos(np.clip(np.median((O*N[i]).sum(1)),-1,1))),np.degrees(np.arccos(np.clip((O*N[i]).sum(1).min(),-1,1)))))
+subprocess.run(['node',ROOT+'/tools/face/skinmend.mjs',SRC,OUT,'--face='+D+'mend.json'],check=True,env={**os.environ,'ENC_DEPS':ND}); subprocess.run(['rm','-rf',D])

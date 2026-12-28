@@ -12,8 +12,16 @@ m=rd(O+'src/main.js'); x=rd(PX+'src/main.js')
 imp=[l for l in x.split('\n') if "from './people/himself.mjs'" in l][0]; L=m.split('\n'); i=max(k for k,l in enumerate(L[:40]) if l.startswith('import ')); L.insert(i+1,imp); m='\n'.join(L)
 lib=[l for l in x.split('\n') if l.startswith('  lib: {') and 'himself' in l][0]; old=[l for l in m.split('\n') if l.startswith('  lib: { people:')]; assert len(old)==1; m=one(m,old[0],lib); wr(O+'src/main.js',m)
 for f in ('himself','himsit','him'): wr(O+'src/people/%s.mjs'%f,rd(PX+'src/people/%s.mjs'%f).replace('p55zavn','p55zavh'))
+# (the camera's newest language, joined to what the tip has since: three ways, over the commit it was written on)
+M_='/home/user/Encounters'; B0='2dd2314de1b95483e9974c350a1a7a3b80563f18'
 for f in ('shots','over','heads'):
-    if os.path.exists(PX+'src/films/%s.mjs'%f): wr(O+'src/films/%s.mjs'%f,rd(PX+'src/films/%s.mjs'%f))
+    q='src/films/%s.mjs'%f
+    if os.path.exists(PX+q):
+        g=lambda c: subprocess.run(['git','-C',M_,'show',c+':'+q],capture_output=True,text=True).stdout
+        H_=open(D+'w/open.base').read().strip(); t0,t1,mine=g(B0),g(H_),rd(PX+q)
+        if t0==t1: wr(O+q,mine); continue
+        for n,v in (('a',t1),('o',t0),('b',mine)): open(D+'w/mf.'+n,'w',encoding='utf-8').write(v)
+        r=subprocess.run(['git','merge-file','-p',D+'w/mf.a',D+'w/mf.o',D+'w/mf.b'],capture_output=True,text=True); assert r.returncode==0,(f,'two ways',r.returncode); wr(O+q,r.stdout); print(f,'joined to the tip')
 # ---- the chapter's rows
 a=rd(P+'a_head.js'); ax=rd(PX+'masters/v31.0/parts/a_head.js'); a=one(a,"      'e4dog', 'e4buddha', 'w4garland'\n","      'e4dog', 'e4buddha', 'w4garland',\n      /* Master Zavier himself, for the pictures of the opening that are not his own eyes (c_zzahim.js; declared in `reuseInEpisode`) */\n      'p53faces', 'p55zav', 'p55zavh', 'p55zavsk'\n")
 g=[l for l in a.split('\n') if l.strip().startswith('w4garland: "the jasmine')][0]; assert g.rstrip().endswith('" },'); rows=[l for l in ax.split('\n') if re.match(r'\s+p55zav(h|sk)?: "',l)]; assert len(rows)==3; a=one(a,g,g.rstrip()[:-3]+',\n'+'\n'.join(rows)); wr(P+'a_head.js',a)

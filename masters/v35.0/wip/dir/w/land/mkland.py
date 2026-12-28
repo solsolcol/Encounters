@@ -14,6 +14,17 @@ def copy(r):
     a=T+r; b=L+r; os.makedirs(os.path.dirname(b),exist_ok=True)
     if os.path.lexists(b): os.remove(b)
     shutil.copy2(a,b)
+# (a text file others have changed since my copy's ground: theirs and mine laid together, never mine over theirs)
+G0=subprocess.run(['git','rev-parse','HEAD'],cwd=T,capture_output=True,text=True).stdout.strip(); merged=[]
+def lay(r):
+    if not os.path.exists(L+r): copy(r); return
+    was=subprocess.run(['git','show',G0+':'+r],cwd=L,capture_output=True); tip=subprocess.run(['git','show','HEAD:'+r],cwd=L,capture_output=True)
+    if tip.returncode or was.returncode or was.stdout==tip.stdout: copy(r); return
+    if tip.stdout==open(T+r,'rb').read(): return
+    w=D+'w/land/m3/'; os.makedirs(w,exist_ok=True); open(w+'a','wb').write(open(T+r,'rb').read()); open(w+'o','wb').write(was.stdout); open(w+'b','wb').write(tip.stdout)
+    q=subprocess.run(['git','merge-file','-p',w+'a',w+'o',w+'b'],capture_output=True)
+    if q.returncode==1 and r=='tools/filmcheck/page.js' and q.stdout.count(b'flies, study, owed')==1: q=subprocess.run(['git','merge-file','-p','--theirs',w+'a',w+'o',w+'b'],capture_output=True)      # (one line both of us gave a word to: the tip's has both words)
+    assert q.returncode==0,(r,'does not merge',q.returncode); merged.append(r); os.path.lexists(L+r) and os.remove(L+r); open(L+r,'wb').write(q.stdout)
 # the live parts kept aside once (what stands in land/ before me)
 if not os.path.isdir(LIVE): shutil.copytree(L+P,LIVE); shutil.copy2(L+'build.py',LIVE+'build.py.txt'); shutil.copy2(L+'src/main.js',LIVE+'main.js.txt')
 # ---- 1. files as they are in my copy
@@ -23,10 +34,10 @@ n=0
 for r in changed:
     if SKIP.match(r) or not os.path.exists(T+r): continue
     if re.search(r'\.(glb|webp|mp3|ogg|npy|gz)$',r): link(r)
-    else: copy(r)
+    else: lay(r)
     n+=1
 for r in ['src/films/hear.mjs','tools/films/heard.mjs','tools/films/listen.mjs','tools/films/ways.js','docs/FACE-STANDARD.md','docs/ANIMATION-LIBRARY.md','docs/animlib.json','docs/animlib-notes.json']: copy(r)
-print(n,'files as they are')
+print(n,'files as they are; laid together with the tip\'s:',merged)
 # ---- 2. the opening's sounds, and no other
 OPENS=['u54bins','u54plate','u54stool','u54shut','u54tube','u54car','u54cloth2','u54zin','u54ryin1','u54stir','u54ryout2','u54st1','u54st2','u54st3','u54st4','u54st5']
 for s in OPENS: link('assets/audio/%s.mp3'%s); link('assets/audio-opus/%s.ogg'%s)
@@ -58,7 +69,10 @@ wr(L+P+'a_head.js',a)
 for f in ('a_roles.js','c_play.js','d_play.js','c_zzface.js'): copy(P+f)
 # (the village: the supper's own table, and the sign that goes as the laugh ends)
 v=rd(LIVE+'b_worldv_village.js'); vt=rd(T+P+'b_worldv_village.js'); i=vt.index("      /* THE SUPPER'S OWN TABLE"); j=vt.index('\n',vt.index('dishes54v(mMid, mSh, tab(-1.6, 98.2',i))+1; blk=vt[i:j]
-prev=vt[:i].rstrip('\n').split('\n')[-1]; assert v.count(prev)==1,('the line before the table',v.count(prev),prev[:120]); k_=v.index(prev)+len(prev)+1; v=v[:k_]+blk+v[k_:]; v=one(v,"m = T ? T.ml54o1 + 0.5 : 0","m = T ? T.ml54o1 - 0.25 : 0"); wr(L+P+'b_worldv_village.js',v)
+prev=vt[:i].rstrip('\n').split('\n')[-1]; assert v.count(prev)==1,('the line before the table',v.count(prev),prev[:120]); k_=v.index(prev)+len(prev)+1; v=v[:k_]+blk+v[k_:]
+# (HIS STOOL, one of the stacked ones pulled up to that table's end)
+q="        for (const [x, z, n, bl] of [[-4.02, H.z0 + 0.62, 8, 5]"; assert v.count(q)==1 and vt.count(q)==1; i=vt.index('\n',vt.index(q))+1; j=vt.index('\n',vt.index('stool(mR, -1.6, 0, 99.05',i))+1; k_=v.index('\n',v.index(q))+1; v=v[:k_]+vt[i:j]+v[k_:]
+v=one(v,"m = T ? T.ml54o1 + 0.5 : 0","m = T ? T.ml54o1 - 0.25 : 0"); wr(L+P+'b_worldv_village.js',v)
 z=rd(LIVE+'b_zvillage.js'); zt=rd(T+P+'b_zvillage.js'); i=zt.index("      /* (28 Dec 2026: THE SUPPER'S OWN TABLE"); j=zt.index('\n',zt.index('setAt(-1.6, 98.2',i))+1; blk=zt[i:j]; prev=zt[:i].rstrip('\n').split('\n')[-1]; assert z.count(prev)==1,(z.count(prev),prev[:160]); k_=z.index(prev)+len(prev)+1; z=z[:k_]+blk+z[k_:]; wr(L+P+'b_zvillage.js',z)
 # (the cast: faces and his own light; the five's new stands and the changed ways are the opening's alone)
 c=rd(T+P+'c_cast.js'); cl=rd(LIVE+'c_cast.js'); i=c.index('    /* (28 Dec 2026: these five rested with both hands'); j=c.index("    const TWO54 = ["); j=c.index('\n',j)+1; c=c[:i]+c[j:]
@@ -84,6 +98,17 @@ for q in ("    fade(0.3, 1.5, 1, 0); ","    fade(T.black + 0.85, T.end - 0.08, 0
     l=[x for x in tt.split('\n') if x.startswith(q)][0]; o=[x for x in t.split('\n') if x.startswith("    fade(0.4, 2.2, 1, 0); " if '0.3, 1.5' in q else "    fade(T.black, T.end - 0.2, 0, 1);")]; assert len(o)>=1,q; t=one(t,o[0],l)
 t=one(t,"      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [","      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [")
 f=re.findall(r'^    filmLife: .*\n',t,re.M); assert len(f)==1; t=t.replace(f[0],f[0]+"    filmSound: SOUND54(OP54),      // (what each picture of the opening is heard as: z_sound.js)\n"); wr(L+P+'z_tail.js',t)
+# ---- 4b. THE FACES AND THE LIGHT: what the faces lane needs of the light (its own two changes laid over whatever light the tip has; the frozen copy of its tree: w/hsnap on w/hsnap.base)
+tip=lambda r: subprocess.run(['git','show','HEAD:'+r],cwd=L,capture_output=True,text=True).stdout
+s=tip('src/light/index.mjs')
+if 'hairline' not in s:
+    s=one(s,"has a law for its hair already, sheen,","has a law for its hair already, hairline: true (a moving face whose own piece carries the edge of the hair too: dark paint on it is hair as on the rest; which dark paint is not, an eye, a brow, the chapter says in its own words), sheen,")
+    s=one(s,"hair = !(mouth || lash || lids) &&","hair = !(mouth || lash || (lids && !X.who.hairline)) &&"); s=one(s,"t.needsUpdate = true; X.twins.set(m, t);","t.needsUpdate = true; if (Object.prototype.hasOwnProperty.call(m, 'onBeforeRender')) t.onBeforeRender = m.onBeforeRender; X.twins.set(m, t);")
+wr(L+'src/light/index.mjs',s)
+s=tip(P+'c_castlight.js')
+if 'hairline: true' not in s: s=one(s,"locks: (m) => !!m.userData.hr54","hairline: true")
+wr(L+P+'c_castlight.js',s)
+print('the light holds the faces\' two words')
 # ---- 5. the staging: a part of its own
 for f in ('c_yfilm.js',): wr(L+P+f,rd(LIVE+f))
 for f in ('c_yopen.js','c_yhome.js','c_ygait.js','c_yways.js','c_yphone.js'):

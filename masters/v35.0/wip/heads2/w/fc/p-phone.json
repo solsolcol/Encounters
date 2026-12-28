@@ -1,0 +1,375 @@
+{
+ "chapter": "e5c3",
+ "frame": "phone",
+ "asset": "e5c3.2c44d61771.js",
+ "sha1": "3cf9c62681594ebd98c263c01241dad9aec8c060",
+ "at": "2026-12-28T15:52:55.605Z",
+ "films": {
+  "open": {
+   "secs": 35,
+   "frames": 1048,
+   "read": {
+    "pim": 181,
+    "zavier": 762
+   },
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 7.7,
+     "t1": 7.73,
+     "n": 2,
+     "worst": 83.69,
+     "note": "per cent of the eye shut, and no blink: half closed",
+     "seen": 2,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 10.17,
+     "t1": 11.63,
+     "n": 45,
+     "worst": 93.52,
+     "note": "per cent of the eye shut, and no blink: half closed",
+     "seen": 45,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 14.6,
+     "t1": 14.6,
+     "n": 1,
+     "worst": 4.15,
+     "note": "degrees off what they look at: the eyes do not hold it",
+     "seen": 1,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "pim",
+     "t0": 15.9,
+     "t1": 15.9,
+     "n": 1,
+     "worst": 16.8,
+     "note": "head",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "pim",
+     "t0": 15.87,
+     "t1": 15.9,
+     "n": 2,
+     "worst": 15.31,
+     "note": "hips",
+     "seen": 2,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 1581.52,
+     "note": "head",
+     "seen": 0,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 1567.94,
+     "note": "hips",
+     "seen": 0,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "pim",
+     "t0": 14.93,
+     "t1": 14.93,
+     "n": 1,
+     "worst": 21.99,
+     "note": "degrees its head goes round in one picture",
+     "seen": 0,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "pim",
+     "t0": 15.87,
+     "t1": 15.87,
+     "n": 1,
+     "worst": 6,
+     "note": "degrees its head goes round in one picture",
+     "seen": 1,
+     "take": "Idle_3"
+    },
+    {
+     "state": "NEW",
+     "kind": "spin",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 667.77,
+     "note": "",
+     "seen": 0,
+     "take": "Rest_In"
+    }
+   ]
+  },
+  "door": {
+   "secs": 25.4,
+   "frames": 763,
+   "read": {},
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.8,
+     "t1": 5.23,
+     "n": 11,
+     "worst": 1.11,
+     "note": "its way, m/s changed in a frame",
+     "seen": 11,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 4.8,
+     "t1": 5.33,
+     "n": 16,
+     "worst": 68.38,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 16,
+     "take": ""
+    }
+   ]
+  },
+  "lift": {
+   "secs": 19.1,
+   "frames": 573,
+   "read": {
+    "desmond": 293,
+    "pim": 15
+   },
+   "faults": []
+  },
+  "endA": {
+   "secs": 56.9,
+   "frames": 1706,
+   "read": {
+    "desmond": 594,
+    "pim": 596
+   },
+   "faults": []
+  },
+  "endB": {
+   "secs": 61.3,
+   "frames": 1840,
+   "read": {
+    "desmond": 195,
+    "pim": 360,
+    "lily": 552
+   },
+   "faults": []
+  },
+  "endC": {
+   "secs": 64.5,
+   "frames": 1935,
+   "read": {
+    "desmond": 145,
+    "pim": 165
+   },
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.1,
+     "t1": 32.6,
+     "n": 6,
+     "worst": 3.79,
+     "note": "its way, m/s changed in a frame",
+     "seen": 6,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.1,
+     "t1": 32.57,
+     "n": 13,
+     "worst": 46.5,
+     "note": "its zoom",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.13,
+     "t1": 33.87,
+     "n": 26,
+     "worst": 131.3,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 26,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 37.17,
+     "t1": 37.37,
+     "n": 5,
+     "worst": 32.9,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  },
+  "endD": {
+   "secs": 87.5,
+   "frames": 2625,
+   "read": {
+    "desmond": 652,
+    "pim": 193
+   },
+   "faults": [
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 25.67,
+     "t1": 26.13,
+     "n": 15,
+     "worst": 60.19,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 15,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 31.5,
+     "t1": 32,
+     "n": 16,
+     "worst": 191.2,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 16,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 32.5,
+     "t1": 34.67,
+     "n": 45,
+     "worst": 207.95,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 45,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 14,
+     "worst": 8.8,
+     "note": "its way, m/s changed in a frame",
+     "seen": 14,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 33.37,
+     "t1": 33.83,
+     "n": 13,
+     "worst": 65.87,
+     "note": "its zoom",
+     "seen": 13,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.5,
+     "n": 2,
+     "worst": 1.17,
+     "note": "its way, m/s changed in a frame",
+     "seen": 2,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 35.47,
+     "t1": 35.8,
+     "n": 9,
+     "worst": 107.07,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 9,
+     "take": ""
+    },
+    {
+     "state": "meant",
+     "kind": "lens",
+     "who": "the camera",
+     "t0": 38.77,
+     "t1": 38.97,
+     "n": 5,
+     "worst": 34.63,
+     "note": "its look, degrees/s changed in a frame",
+     "seen": 5,
+     "take": ""
+    }
+   ]
+  }
+ },
+ "looked": {
+  "doors": 84,
+  "walls": 3883,
+  "seats": 0,
+  "car": 0,
+  "faces": 1968,
+  "stoop": 7977
+ },
+ "new": 10,
+ "known": 0,
+ "meant": 14,
+ "dnf": 0,
+ "errors": 0
+}

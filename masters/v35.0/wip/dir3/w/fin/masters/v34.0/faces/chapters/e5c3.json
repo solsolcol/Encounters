@@ -1,0 +1,12 @@
+{
+ "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). Master Zavier alone so far (28 Dec 2026, R291): the finale's own head and marks, for the pictures that are not his own eyes; only the lines he says aloud have rows",
+ "unseen": "^zv53(?!(A1|A2|A3|A5|C1|C2|C3|C5|D1|D2|D4|D5|D9|l2)$)",
+ "heads": {
+  "zavier": {
+   "lines": "zv",
+   "glb": "p55zavh",
+   "marks": "masters/v33.0/src/people/face-zavier/lm3d-tall.npy",
+   "mouth": "0.87"
+  }
+ }
+}

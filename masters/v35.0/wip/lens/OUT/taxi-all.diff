@@ -1,0 +1,126 @@
+diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
+index 1629da89..a2b0d806 100644
+--- a/masters/v32.0/parts/b_worldv_village.js
++++ b/masters/v32.0/parts/b_worldv_village.js
+@@ -228,18 +228,18 @@
+ 
+     /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
+        for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
+-    function taxi54v(g, m) {
+-      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: 0.30 } };
++    function taxi54v(g, m, parked = false) {      // (`parked`: nobody waits in it: its tail lamps are out, and no red lies on the ground behind it)
++      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: parked ? 0 : 0.30 } };
+       m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
+           sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
+   float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
+   float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l) * mix(vec3(0.62, 0.58, 0.50), vec3(1.0), smoothstep(0.24, 0.74, vTx.y + 0.05 * sin(vTx.z * 9.0 + 2.0 * sin(vTx.x * 7.0)))), body); }`)
+             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
+-      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
++      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); if (!parked) for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
+       /* its number: letters no car here can have (the last one is never given) */
+       { const [c, x] = wCanvas(256, 96); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 96); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 88); x.fillStyle = '#17181a'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 51, 234); const gr = x.createLinearGradient(0, 0, 0, 96); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 96);
+-        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.150), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.774, 2.101); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.150), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.774, 2.101); pl.name = 'its number'; g.add(pl); } if (!parked) { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
+     /* ---------------------------------------------- THE FLATS ACROSS THE JUNCTION, at eleven at night. (Two readers of the opening, 28 Dec 2026: "flats like a wall of switched-off televisions": every bay was its own black box with one pale light in it, the same in all sixty.) What such a block shows: a common corridor is ONE wall, cream, lit in pools by a
+        tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
+        Ten flats a floor, and the same ten turned about for the other half */
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 51b72a95..9caca316 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -18,7 +18,7 @@
+          THE ROAD goes on past the hall's side to the village's street, 23 m on: a zebra crossing with its two amber
+            beacons, the junction, and across it a four-storey block of flats over a row of shops behind a covered way.
+          ACROSS THE ROAD: the car park behind a clipped hedge, its bays, its two lamps, cars in its far row; a taxi
+-           stand on the kerb with one taxi waiting; past the car park the dark line of trees Ryan looks at.
++           stand on the kerb, empty at this hour, its one taxi in the car park, its driver at his supper; past the car park the dark line of trees Ryan looks at.
+        He walks none of it: the road's own walls keep him this side of the hall's front line (b_world.js). It is seen
+        from the forecourt (the opening's eye stands 12 m from the stalls), from the road beside it, and from down the
+        road as the lit thing he leaves behind. EVERYTHING HERE IS PLACED IN THE WORLD'S OWN METRES: the road's first
+@@ -605,8 +605,11 @@
+       inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
+ 
+       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
+-         shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
+-         game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
++         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, its roof
++         sign lit: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
++         opening begins and ends on a road with nobody on it, and there it was the one coloured thing (five readers, one after
++         another: "whose taxi, and why?"). The bay is empty now, as it is at that hour; the taxi stands in the car park's near
++         row, by the way in, nose to the hedge, its lamps out: its driver is at his supper like everybody */
+       { const s = 21, mSign = night(M({ map: tex(done(THREE, wSignBoard('#1a4f9c', '#f4f4ee', 'TAXI', null, 54331, 'bold 62px Arial, Helvetica, sans-serif'), false)), roughness: 0.5 }), 0.75);
+         const pp = at3(s + 3.4, 10.7), R = roadAt(s), t = [R.tx, R.tz], n = [-R.tz, R.tx];
+         bar(mPostV, [pp[0], 0, pp[2]], [pp[0], 2.9, pp[2]], 0.035, 8);
+@@ -621,8 +624,8 @@
+         const i0 = RD1 - 2.4, i1 = RD1 - 0.14, a = s - 6, b = s + 6;
+         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
+         flush(gV);
+-        if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
+-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
++        if (have('e4sedanfar')) { const [x, z] = VP(3.75, 16.4), Rt = roadAt(3.75), ry = Math.atan2(-Rt.tz, Rt.tx);
++          const g = stand('e4sedanfar', x, 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m, true) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+           const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
+           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
+           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index 593c3106..9aae7e65 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -5176,18 +5176,18 @@
+ 
+     /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
+        for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
+-    function taxi54v(g, m) {
+-      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: 0.30 } };
++    function taxi54v(g, m, parked = false) {      // (`parked`: nobody waits in it: its tail lamps are out, and no red lies on the ground behind it)
++      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: parked ? 0 : 0.30 } };
+       m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
+           sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
+   float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
+   float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l) * mix(vec3(0.62, 0.58, 0.50), vec3(1.0), smoothstep(0.24, 0.74, vTx.y + 0.05 * sin(vTx.z * 9.0 + 2.0 * sin(vTx.x * 7.0)))), body); }`)
+             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
+-      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
++      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); if (!parked) for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
+       /* its number: letters no car here can have (the last one is never given) */
+       { const [c, x] = wCanvas(256, 96); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 96); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 88); x.fillStyle = '#17181a'; x.font = 'bold 54px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 51, 234); const gr = x.createLinearGradient(0, 0, 0, 96); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 96);
+-        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.150), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.774, 2.101); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.150), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.774, 2.101); pl.name = 'its number'; g.add(pl); } if (!parked) { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
+     /* ---------------------------------------------- THE FLATS ACROSS THE JUNCTION, at eleven at night. (Two readers of the opening, 28 Dec 2026: "flats like a wall of switched-off televisions": every bay was its own black box with one pale light in it, the same in all sixty.) What such a block shows: a common corridor is ONE wall, cream, lit in pools by a
+        tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
+        Ten flats a floor, and the same ten turned about for the other half */
+@@ -6754,7 +6754,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+          THE ROAD goes on past the hall's side to the village's street, 23 m on: a zebra crossing with its two amber
+            beacons, the junction, and across it a four-storey block of flats over a row of shops behind a covered way.
+          ACROSS THE ROAD: the car park behind a clipped hedge, its bays, its two lamps, cars in its far row; a taxi
+-           stand on the kerb with one taxi waiting; past the car park the dark line of trees Ryan looks at.
++           stand on the kerb, empty at this hour, its one taxi in the car park, its driver at his supper; past the car park the dark line of trees Ryan looks at.
+        He walks none of it: the road's own walls keep him this side of the hall's front line (b_world.js). It is seen
+        from the forecourt (the opening's eye stands 12 m from the stalls), from the road beside it, and from down the
+        road as the lit thing he leaves behind. EVERYTHING HERE IS PLACED IN THE WORLD'S OWN METRES: the road's first
+@@ -7341,8 +7341,11 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+       inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
+ 
+       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
+-         shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
+-         game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
++         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, its roof
++         sign lit: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
++         opening begins and ends on a road with nobody on it, and there it was the one coloured thing (five readers, one after
++         another: "whose taxi, and why?"). The bay is empty now, as it is at that hour; the taxi stands in the car park's near
++         row, by the way in, nose to the hedge, its lamps out: its driver is at his supper like everybody */
+       { const s = 21, mSign = night(M({ map: tex(done(THREE, wSignBoard('#1a4f9c', '#f4f4ee', 'TAXI', null, 54331, 'bold 62px Arial, Helvetica, sans-serif'), false)), roughness: 0.5 }), 0.75);
+         const pp = at3(s + 3.4, 10.7), R = roadAt(s), t = [R.tx, R.tz], n = [-R.tz, R.tx];
+         bar(mPostV, [pp[0], 0, pp[2]], [pp[0], 2.9, pp[2]], 0.035, 8);
+@@ -7357,8 +7360,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+         const i0 = RD1 - 2.4, i1 = RD1 - 0.14, a = s - 6, b = s + 6;
+         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
+         flush(gV);
+-        if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
+-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
++        if (have('e4sedanfar')) { const [x, z] = VP(3.75, 16.4), Rt = roadAt(3.75), ry = Math.atan2(-Rt.tz, Rt.tx);
++          const g = stand('e4sedanfar', x, 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m, true) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+           const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
+           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
+           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);

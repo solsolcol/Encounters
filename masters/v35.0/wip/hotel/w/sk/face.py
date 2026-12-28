@@ -72,7 +72,7 @@ def draw(t,face,W=195,H=330,at_look=None,fov=64,steps=28,T0=4.17,force=4.35,hit=
         if SOFT: kk=kk*ss(0,.22,zb-tt)
         al=1-np.exp(-kk*st*8.5); col=mix(np.array([.050,.012,.014]),np.array([.010,.006,.008]),kk[...,None])+np.array([.56,.026,.020])*hot[...,None]+np.array([.30,.050,.020])*np.minimum(1.4,hot**3)[...,None]
         col=col+np.asarray(fr*.92 if np.ndim(fr) else np.zeros(al.shape))[...,None]*COL; C+=((1-A)*al)[...,None]*col; A+=(1-A)*al
-    bg=np.full(rd.shape,.86); bg[(rd[...,1]<0)]*=.94; out=bg*(1-A*k)[...,None]+C*k; out=np.clip(out,0,1)**(1/1.25)
+    bg=np.full(rd.shape,.86); bg[(rd[...,1]<0)]*=.94; out=bg*(1-A*k)[...,None]+C*k; out=np.clip(out,0,1)
     return Image.fromarray((out*255).astype(np.uint8))
 BASE=dict(wx=.20,wy=.20,ew=.066,eh=.062,sl=.18,mh=.23,mw=.040,b0=.40,ch=.20,br=.14,cn=.18,no=.45,w0=.30,w1=.62,wf=.30,n0=.25,n1=1.5)
 def one(a):
@@ -89,5 +89,5 @@ def sheet(fn,rows,ts,W=234,H=396,kw={}):
     o.save(fn,quality=92); print(fn,o.size)
 R0=dict(K=2.6,am=.22,lx=-.030,ly=-.045,ew=.058,eh=.056,sl=.10,mh=.235,mw=.036,wx=.14,wy=.15,w0=.28,w1=.60,wf=.35,n0=.35,n1=1.3,col=[.46,.055,.040])
 if __name__=='__main__':
-    ts=(4.40,4.50,4.56,4.62,4.66,4.70)
-    sheet('/tmp/claude-0/s/917798009212/scratchpad/ag/hotel/w/sk/face2.jpg',[R0,dict(R0,K=4.0,am=.10,col=[.40,.075,.055]),dict(R0,K=3.2,am=.14,lx=.045,ly=.020,ew=.066,eh=.064,col=[.50,.035,.028])],ts)
+    ts=(4.46,4.56,4.62,4.66,4.70)
+    sheet('/tmp/claude-0/s/917798009212/scratchpad/ag/hotel/w/sk/face3.jpg',[dict(R0,K=2.4,am=.42,col=[.52,.066,.048]),dict(R0,K=2.0,am=.60,col=[.50,.085,.064],mh=.25),dict(R0,K=3.0,am=.46,lx=-.018,ly=-.050,col=[.60,.075,.055],ew=.064,eh=.062,mh=.25,wf=.55)],ts,W=280,H=474)
