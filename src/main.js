@@ -16554,7 +16554,7 @@ function soundAsk() {
   if (actx.state === 'running') { const gone = soundLostAt ? performance.now() - soundLostAt : 0; soundRan = true; soundLostAt = 0; if (gone > 600) stopLiveVoices(); return; }
   if (!soundRan || muted || document.hidden || actx.state === 'closed') return;
   if (!soundLostAt) soundLostAt = performance.now();
-  if (!soundAskT) soundAskT = setTimeout(() => { soundAskT = 0; if (!document.hidden) { resumeAudio(); soundAsk(); } }, 1000);
+  if (!soundAskT) soundAskT = setTimeout(() => { soundAskT = 0; if (!document.hidden && !muted) { resumeAudio(); soundAsk(); } }, 1000);      // (and not where he has turned it off in that second)
 }
 /* v35.0 (25 Dec 2026, H-OWED): THE SCREEN'S OWN BUTTONS ANSWER THE OTHER THUMB. A browser makes no click of a tap made while another finger is on the glass (docs/LEARNINGS.md, measured), so with the left thumb walking him, or the right one looking round, the
    bag, the menu, the sound and the torch were dead to the other; the eye, FIRE and a chapter's `down` buttons had their own answer. A tap on one of the four (within seven tenths of a second, on the spot) with another finger down at any moment of it is its click.
