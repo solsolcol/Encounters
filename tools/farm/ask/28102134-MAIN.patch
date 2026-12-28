@@ -1,0 +1,13 @@
+diff --git a/soundtest.mjs b/soundtest.mjs
+index 1f2258f7..2abb3945 100644
+--- a/soundtest.mjs
++++ b/soundtest.mjs
+@@ -98,7 +98,7 @@ if (!(await audio()).muted) {
+     /* A LINE, ASKED AS EVERY CHAPTER ASKS FOR ONE (sayLine: once, and again on the first frame 0.2 s later by its own clock), is said once; a sound that is no voice, asked again that much later, is another blow, and sounds */
+     const frame = () => new Promise(q => setTimeout(q, 16));
+     { const n = cold(['vscare1', 'vscare2', 'vscare3', 'vscare4', 'vgasp', 'vghost', 'vscoff', 'vpant']), t = performance.now(); let at = E.snd(n, 0.01) ? 0 : null, next = 200; while (at === null && performance.now() - t < 4000) { await frame(); if (performance.now() - t >= next) { if (E.snd(n, 0.01)) at = Math.round(performance.now() - t); else next = performance.now() - t + 200; } } await wait(700); r.line = { n, at, began: began(n, t, performance.now()) }; }
+-    { const n = cold(['paper', 'matchbad', 'beathit', 'beatmiss', 'matchdone']), t = performance.now(); let at = !!E.snd(n, 0.01), first = []; while (!at && !first.length && performance.now() - t < 900) { await frame(); first = B.filter(q => q[0] >= t); } const t1 = first.length ? first[0][0] : t; while (performance.now() < Math.max(t + 200, t1 + 180)) await frame(); const two = !!E.snd(n, 0.01); await wait(500); r.blows = { n, at, two, began: began(n, t, performance.now()) }; }
++    { const n = cold(['paper', 'matchbad', 'beathit', 'beatmiss', 'matchdone']), t = performance.now(); let at = !!E.snd(n, 0.01), first = []; while (!at && !first.length && performance.now() - t < 900) { await frame(); first = B.filter(q => q[0] >= t); } const t1 = first.length ? first[0][0] : t; while (performance.now() < Math.max(t + 200, t1 + 180)) await frame(); const two = !!E.snd(n, 0.01); await wait(500); r.blows = { n, at, two, began: began(n, t, performance.now()), all: B.filter(q => q[0] >= t).map(q => [Math.round(q[0] - t), +q[1].toFixed(3)]).slice(0, 12), t1: Math.round(t1 - t) }; }
+     S.start = s0; O.start = o0; still = false; window.requestAnimationFrame = raf0; for (const f of kept) raf0.call(window, f);
+     return r;
+   });
