@@ -1,5 +1,5 @@
 diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
-index 0b8174f4..01ae3011 100644
+index e92b5fe9..e4feb018 100644
 --- a/docs/inventory/allow.json
 +++ b/docs/inventory/allow.json
 @@ -1,5 +1,37 @@
@@ -54,7 +54,7 @@ index 32d1df79..b50354d1 100644
                      place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
 diff --git a/masters/v31.0/parts/b_worldl_light.js b/masters/v31.0/parts/b_worldl_light.js
-index 674a20e1..18a80d5d 100644
+index 674a20e1..4dccf9a4 100644
 --- a/masters/v31.0/parts/b_worldl_light.js
 +++ b/masters/v31.0/parts/b_worldl_light.js
 @@ -29,8 +29,10 @@
@@ -79,12 +79,13 @@ index 674a20e1..18a80d5d 100644
        + '#ifdef RE_IndirectSpecular\n    iblIrradiance *= kp * (1.0 - 0.8 * on); { vec3 rr = inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix), rs = (material.roughness < 0.62 ? rlAll(rp + rr * 0.25, rr, rw) * uRLp.z : rE) * RECIPROCAL_PI;      /* (only what is polished looks up what it gives back) */ radiance = mix(radiance, rs * uRLp.y * (0.55 + 0.45 * min(radiance * 2.2, vec3(2.5))), on * rsp); if (rn.y > 0.9 && material.roughness < 0.6 && vRLp.y < 0.3) radiance += ptGlass(vRLp, rr, material.roughness); }\n#endif\n  } }\n#endif\n';
      function rlHook(sh) { if (sh.skinning) return; for (const k in RLU) sh.uniforms[k] = RLU[k];
        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRLp;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 rlq = vec4(transformed, 1.0);\n#ifdef USE_BATCHING\nrlq = batchingMatrix * rlq;\n#endif\n#ifdef USE_INSTANCING\nrlq = instanceMatrix * rlq;\n#endif\nvRLp = (modelMatrix * rlq).xyz; }');
-@@ -126,13 +128,46 @@
+@@ -126,13 +128,47 @@
          const S = RLU.uPS.value, zc = zl - s * 0.92; S[3].set(X, CAR.h - 0.03, zc, 1); S[4].set(X, 0, zc, 0); S[5].set(X, 0, zc, 0); ptWho(RLU.uPM.value[1], X, zl, true); } }
  
      /* every drawing: the places the lens can stand in, each with its lamps as they burn, then what falls through the openings */
 -    function rlTick(at) { if (!RLP.on) return; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
-+    function rlTick(at) { if (!RLP.on) return; if (!SV.gw || !SV.gw.visible) RLU.uBR.value.w = 0; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
++    function rlTick(at) { { const v = kit && kit.vision ? kit.vision() : null; mGlass.depthWrite = !!(v && v.r > 0.01); }      /* (while his sight is open a window's glass is a thing at its own distance: the town a hundred metres behind it was further than his sight had reached, and stood in the bleached picture in its own colours, a brown strip between 508's curtains) */
++      if (!RLP.on) return; if (!SV.gw || !SV.gw.visible) RLU.uBR.value.w = 0; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
        for (let i = 0; i < 3; i++) { const V = RLVOL[L[i]]; if (!V) continue; ok++; rlWant(V, at); rlMix(V); const q = RLAT[V.p]; RLU.uRLt.value[i].set(q.w[0], q.w[1], q.w[2], q.w[3]); RLU.uRLk.value[i].set(q.k, Math.min(1, q.keep * K), q.s); }
        { const H = RLU.uLH.value; H[0].w = H[1].w = 0; if (ok) { if (at === 'L') { H[0].set(LOB.x - 3.95, 1.50, LOB.z - 5.6, RLNEAR.desk * lightK('desk')); H[1].set(LOB.x - 4.80, 2.45, LOB.z - 4.0, RLNEAR.shelf * lightK('shelf')); } else { const R = ROOMS[at === '3' ? 'r304' : at === '5' ? 'r508' : 'r214']; if (R && R.lampAt) H[0].set(R.lampAt[0], R.lampAt[1], R.lampAt[2], RLNEAR.room * lightK(R.look + 'Lamp')); } } }
        if (at === 'L') RLU.uRLc.value.set(LB.z0, 1); else if (FLOORS[+at]) RLU.uRLc.value.set(FLOORS[+at].P.z + COR.zl, -1);
@@ -130,10 +131,10 @@ index 674a20e1..18a80d5d 100644
      function lightTable() { return { RLP, RLAT, RLG, RLPT, RLNEAR, RLU, ST53 }; }
 diff --git a/masters/v31.0/parts/b_worldx_smoke.js b/masters/v31.0/parts/b_worldx_smoke.js
 new file mode 100644
-index 00000000..8705f5fb
+index 00000000..63cb9048
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worldx_smoke.js
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,135 @@
 +    /* ================================================================ THE THING'S SMOKE, AND HIS BREATH (masters/v31.0/parts/b_worldx_smoke.js; v35.0, his R291; his own words for both: R14, R22, R24: "some sort of red and black smoke entity", "make the blowing effect more golden")
 +       Thirteen readers of the films shot again saw "ink blots on a blown-out wall, soft round blobs, like spray paint" where the thing comes at him, and of his breath "a yellow smear on the left wall, gone". Both were round puffs laid beside one another (fifty-six and sixteen of them), and a round puff stays a round puff however many there are.
 +       THE THING IS ONE BODY NOW: a smoke with a depth, walked through from the eye a hand's breadth at a time (two dozen steps at half the picture's size, in his Spirit Vision alone), its edge eaten away by the same smoke's own turning, so that it is torn and never round; drawn out behind it along its way as it rushes; blood red only deep in its cracks;
@@ -171,7 +172,7 @@ index 00000000..8705f5fb
 +      + '    float f1 = min(1.0 - length(vec2((q.y - mix(1.00, 1.14, u)) / mix(1.0, 0.44, u), (q.z + sin(q.x * 2.4 - T * 5.0) * 0.08 * u) / (mix(0.46, 0.20, u) * wide))) / o, (1.0 - u) * 1.8);\n'
 +      + '    f = mix(f0, f1, r) + 0.42 * uFc * exp(-sq(q.z / (0.30 * wide)) - sq((q.y - 1.40) / 0.40)) * (1.0 - smoothstep(0.35, 0.95, q.x));\n  }\n'
 +      + '  fr = 0.0; if (f < -0.95) { hot = 0.0; return 0.0; }\n  float a = n3(s * 0.42 + v * 0.42), b = n3(s.zxy * 0.95 + v.zxy * 0.90 + a * 0.45), c = n3(s.yzx * 2.30 + v.yzx * 1.9 + b * 0.35), n = a * 0.44 + b * 0.32 + c * 0.24;\n'
-+      + '  float d = smoothstep(0.06, 0.52, f + (n - 0.5) * mix(1.9, 2.4, r));\n'
++      + '  float d = smoothstep(0.06, 0.52, f + (n - 0.5) * mix(1.9, 2.4, r)) * mix(1.0, smoothstep(0.10, 0.92, q.y + (b - 0.5) * 0.75), smoothstep(0.32, 0.60, uFc));\n'
 +      /* (its front has something like a face in it, dimly lit from under and from one side by its own red, half eaten by the smoke: two hollows, sunk cheeks, a mouth that opens too far as it comes; no line round anything, so that one is never sure what one saw) */
 +      + '  if (uFc > 0.0 && uK.y < 0.5 && q.x < 0.75) { float g = mix(1.0, wide, 0.85), ey, mo, ov, e2, m2, o2; vec2 z = vec2(q.z + (n - 0.5) * 0.14 * g, q.y + (a - 0.5) * 0.15 + (b - 0.5) * 0.07); float h = face(z, r, g, ey, mo, ov), h2 = face(z + vec2(-0.030 * g, -0.045), r, g, e2, m2, o2);\n'
 +      + '    fr = clamp(0.46 + 2.4 * (h - h2), 0.0, 1.5) * (1.0 - smoothstep(0.55, 1.0, ov + (n - 0.5) * 0.4)) * (1.0 - 0.97 * smoothstep(0.10, 0.70, ey)) * (1.0 - 0.99 * smoothstep(0.10, 0.60, mo)) * (0.35 + 1.3 * n) * (0.35 + 0.65 * smoothstep(0.28, 0.60, 0.55 * b + 0.45 * c)) * (1.0 - smoothstep(0.15, 0.75, q.x)) * uFc; }\n'
@@ -232,12 +233,15 @@ index 00000000..8705f5fb
 +      if (!S) return; const on = k > 0.004 && (kind === 1 || (T >= 0 && T < blow + life * 1.3)); S.q.visible = on; if (!on) return; const U = S.U; U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dir[0], dir[1], dir[2], reach); U.uE.value.set(wide, blow, life, kind); U.uC.value.set(col[0], col[1], col[2], k);
 +      { const W = (typeof innerWidth === 'number' && innerWidth > 0 ? innerWidth : 390) * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1) * (S.vis ? 0.5 : 1); U.uV.value.set(W, W / Math.max(0.2, camera.aspect)); if (S.vis && SMK.dep) U.uRes.value.set(SMK.dep.uRes.value.x, SMK.dep.uRes.value.y, 1); } }
 +    /* THE BREATH ITSELF, walked through from the eye as the smoke is: `uA` his lips and how long ago he began, `uB` the way and how far it can go, `uK` its strength, how far it hides what is behind it, whether the world's depth is known (his open sight), how gentle; `uW` the corridor's two walls and 508's open doorway (the middle, half its width; 0: no walls here): what goes in at the door is seen through the door alone */
-+    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform float uTh;\nin vec3 vW;\nout vec4 oC;\n'
++    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform vec4 uTh;\nin vec3 vW;\nout vec4 oC;\n'
 +      + 'float n3(vec3 p) { return texture(tN, p).r; }\nfloat sq(float x) { return x * x; }\nfloat ridge(float m) { return pow(1.0 - abs(2.0 * m - 1.0), 2.6); }\nfloat by() { ivec2 p = ivec2(gl_FragCoord.xy) & 1; return p.y == 0 ? (p.x == 0 ? 0.125 : 0.625) : (p.x == 0 ? 0.875 : 0.375); }\nvec4 four(vec4 c) { vec2 s = vec2(ivec2(gl_FragCoord.xy) & 1) - 0.5; c -= dFdx(c) * s.x; return c - dFdy(c) * s.y; }\n'
-+      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0), rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
-+      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - (0.05 + 0.14 * uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
++      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0);\n'
++      /* (its light on what it is blown over: broad and even, no threads) */
++      + '  if (uTh.z > 0.5) { float q = length(p.yz) / (0.09 + 0.19 * min(1.0, x / 0.9)); return exp(-q * q) * smoothstep(0.12, 0.50, x) * (1.0 - smoothstep(fr - 0.10, fr + 0.28, p.x)) * smoothstep(0.0, 0.12, T) * exp(-3.6 * max(0.0, T - 0.42)); }\n'
++      + '  float rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
++      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - 0.05 * (1.0 - uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
 +      + '  float a = n3(vec3((p.x - fr * 0.78) * 0.62, p.y * 0.93 - T * 0.14, p.z * 0.93 + 0.2)), b = n3(vec3((p.x - fr * 0.66) * 1.75 + a * 0.35, p.z * 2.45 + a * 0.5, p.y * 2.45 - T * 0.25)), n = a * 0.54 + b * 0.46;\n'
-+      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
++      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42 - 0.20 * uK.w));\n'
 +      /* (threads: thin sheets of it, drawn out along the way he blows) */
 +      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.34 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.65 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
 +      + 'void main() {\n  vec3 rd = normalize(vW - cameraPosition), g = cameraPosition - uA.xyz, dr = uB.xyz, sd = normalize(cross(dr, vec3(0.0, 1.0, 0.0))), up = cross(sd, dr);\n'
@@ -245,21 +249,21 @@ index 00000000..8705f5fb
 +      + '  vec3 t0 = (uLo - o) / d, t1 = (uHi - o) / d, mn = min(t0, t1), mx = max(t0, t1); float a = max(max(mn.x, mn.y), max(mn.z, 0.05)), b = min(min(mx.x, mx.y), mx.z), zb = 1e3, T = uA.w;\n'
 +      + '  if (uK.z > 0.5) { float z = texture(uDepth, gl_FragCoord.xy / uRes).r * 2.0 - 1.0; zb = projectionMatrix[3][2] / (z + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); }\n'
 +      + '  if (uW.w > 0.0) { float x = abs(rd.x) < 1e-5 ? 1e-5 : rd.x, l = (uW.x - cameraPosition.x) / x, m = (uW.y - cameraPosition.x) / x; if (l > 0.02) zb = min(zb, l); vec3 h = cameraPosition + rd * m; if (m > 0.02 && (abs(h.z - uW.z) > uW.w || h.y > 2.06)) zb = min(zb, m); }\n'
-+      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-1.7 * T)), tl = uB.w * 0.90 * (1.0 - exp(-1.7 * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = by(); vec4 c = vec4(0.0);\n'
-+      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.26 * uK.w, 0.30 + 0.50 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh);\n'
-+      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.76, 0.34), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
-+      + '  c = four(c); if (c.a < 0.003) discard; oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
-+    function plumeMake(name, vis) {
++      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-uTh.y * T)), tl = uB.w * 0.90 * (1.0 - exp(-min(uTh.y, 2.6) * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = by(); vec4 c = vec4(0.0);\n'
++      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (uK.w > 0.0 && uTh.z < 0.5) { float y = o.y + d.y * t; k *= mix(1.0, smoothstep(-0.17, -0.02, y) * (1.0 - smoothstep(0.07, 0.21, y)), uK.w); } if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.50 * uK.w, 0.30 + 0.72 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh.x);\n'
++      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.68, 0.22), 0.9 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
++      + '  c = four(c); if (c.a < 0.003) discard; if (uTh.z > 0.5) { oC = vec4(vec3(1.0, 0.57, 0.20) * min(1.0, c.a * uK.x), 1.0); return; } oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
++    function plumeMake(name, vis, light = false) {
 +      if (!SMK.box) { SMK.box = new THREE.BoxGeometry(1, 1, 1); SMK.box.deleteAttribute('uv'); SMK.box.deleteAttribute('normal'); owned.push(SMK.box); }
-+      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: 8.5 }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
-+      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
-+      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
++      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: new THREE.Vector4(8.5, 1.7, light ? 1 : 0, 0) }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
++      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: light ? THREE.DstColorFactor : THREE.OneFactor, blendDst: light ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
++      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = light ? 4 : 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, light, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
 +    }
-+    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it) */
++    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it). Made with `light` it is not the mist but its light on the one it goes over: what is there, made brighter and warmer (skin takes it, black hair stays black) */
 +    function plumeLay(V, T, from, dir, reach, k, gentle, wall, thick) {
 +      if (!V) return; const on = k > 0.004 && T > 0.01 && T < 1.5; V.q.visible = on; if (!on) return; const U = V.U, lo = U.uLo.value, hi = U.uHi.value, dr = V.a.set(dir[0], dir[1], dir[2]).normalize(), sd = V.b.set(-dr.z, 0, dr.x).normalize(), up = V.c.crossVectors(sd, dr);
-+      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + (0.05 + 0.14 * gentle) * fr * fr, rm);
-+      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value = thick; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
++      const sp = gentle ? 6 : 1.7, fr = reach * (1 - Math.exp(-sp * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-Math.min(sp, 2.6) * Math.max(0, T - 0.55))) - 0.03), rm = V.light ? 0.80 : (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; if (V.light) { lo.set(0.10, -rm, -rm); hi.set(fr + 0.28, rm, rm); } else { lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + 0.05 * (1 - gentle) * fr * fr, rm); }
++      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.0 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value.x = thick; U.uTh.value.y = sp; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
 +      const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2; V.q.position.set(from[0] + dr.x * cx + up.x * cy, from[1] + dr.y * cx + up.y * cy, from[2] + dr.z * cx + up.z * cy); V.q.quaternion.setFromRotationMatrix(V.m4.makeBasis(dr, up, sd)); V.q.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
 +      /* (the lens inside its box, close to his face: the box's far side is drawn then, whatever stands before it) */
 +      if (!V.vis) { const e = camera.matrixWorld.elements, x = e[12] - from[0], y = e[13] - from[1], z = e[14] - from[2], a = x * dr.x + y * dr.y + z * dr.z, b = x * up.x + y * up.y + z * up.z, c = x * sd.x + z * sd.z, inn = a > lo.x - 0.12 && a < hi.x + 0.12 && b > lo.y - 0.12 && b < hi.y + 0.12 && Math.abs(c) < rm + 0.12; V.q.material.side = inn ? THREE.BackSide : THREE.FrontSide; V.q.material.depthTest = !inn; }
@@ -267,10 +271,10 @@ index 00000000..8705f5fb
 +    /* THE LIGHT OF HIS BREATH on what it passes (the paint's own program, uBR in b_worldl_light.js): it goes with the thick of the sparks, and is out with them */
 +    function breathLight(T, from, dir, reach, k) { const B = RLU.uBR.value; if (!(k > 0) || !(T >= 0 && T < 1.5)) { B.w = 0; return; } const e = 1 - Math.exp(-Math.max(0, T - 0.10) * 2.3), s = reach * 0.78 * e; B.set(from[0] + dir[0] * s, from[1] + dir[1] * s + 0.02, from[2] + dir[2] * s, 0.62 * k * Math.min(1, T / 0.14) * Math.pow(Math.max(0, 1 - T / 1.5), 1.2)); }
 diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
-index 8c1e2b75..526bf651 100644
+index d851ad55..aaed4464 100644
 --- a/masters/v31.0/parts/c_play.js
 +++ b/masters/v31.0/parts/c_play.js
-@@ -884,64 +884,19 @@
+@@ -901,64 +901,19 @@
      const BREATH_GOLD_VIS = 0xffe49a;
      const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3(),
                   gw: null, gold: [] };
@@ -335,11 +339,11 @@ index 8c1e2b75..526bf651 100644
 -        const sp = new THREE.Sprite(m); sp.frustumCulled = false; sp.visible = false; SV.gw.add(sp);
 -        SV.gold.push({ sp, u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
 -      }
-+      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); for (const S of [SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
++      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); SV.goldL = plumeMake('its light on the one he blesses', false, true); for (const S of [SV.goldL, SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
      }
      goldMake();
      /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
-@@ -960,15 +915,11 @@
+@@ -977,15 +932,11 @@
        SVF.fxDoor = ctx.spirit(SVF.door, { color: ENT_RED, fill: 0.16, rim: 0.7, power: 1.6, flicker: 0.4, xray: 0.4 });
        SVF.fxWall = ctx.spirit(SVF.wall, { color: ENT_RED, fill: 0.2, rim: 0.65, power: 1.5, flicker: 0.45, xray: 0.4 });
        if (!SVF.fxDoor || !SVF.fxWall) { SVF.door.visible = SVF.wall.visible = false; SVF.door = SVF.wall = null; }
@@ -359,7 +363,7 @@ index 8c1e2b75..526bf651 100644
      /* his breath going out as he blows (blow(): from the lens, along where he looks, level) */
      function svBreath() {
        if (!SV.g) return;
-@@ -976,38 +927,21 @@
+@@ -993,38 +944,21 @@
        SV.bd.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())); SV.bd.y = 0;
        if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize(); SV.breathT = 0;
      }
@@ -387,10 +391,10 @@ index 8c1e2b75..526bf651 100644
 -      f.sp.material.opacity = Math.max(0, Math.min(1, a * near)); f.sp.visible = f.sp.material.opacity > 0.004;
 -    }
 -    /* 508's door in the vision: shut, a thin dark seeping out under it and up its face; open, a dark mass in its doorway; k its
-+      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) breathLight(-1); return; }
++      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) { if (SV.goldL) SV.goldL.q.visible = false; breathLight(-1); } return; }
 +      const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
 +      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
-+      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
++      plumeLay(V, T, from, dir, soft ? 1.35 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); if (w) plumeLay(SV.goldL, T, from, dir, 1.35, soft ? 0.70 * k : 0, 1, null, 3.4); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
 +    }
 +    /* (the puffs' own hand, which the films still name) */
 +    function goldPut() {}
@@ -410,7 +414,7 @@ index 8c1e2b75..526bf651 100644
        /* (R24: "Its current shape is weird": the hard-edged egg the vision's own spirit drew in the doorway, photographed, was it;
           kept registered, so the vision still draws its spirits' layer (R14: it draws it only while one is registered), never
           drawn) */
-@@ -1017,18 +951,17 @@
+@@ -1034,18 +968,17 @@
         smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black with a blood red
         through it and embers of a brighter red, every puff rising and turning about its middle. `at` where it stands
         ({ x, z }), k its strength (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
@@ -438,7 +442,7 @@ index 8c1e2b75..526bf651 100644
      }
      function svTick(wdt) {
        if (!SV.g) return;
-@@ -1050,14 +983,14 @@
+@@ -1067,14 +1000,14 @@
           flicker as it shows and going as it goes; thrown back by a blow, it goes back to the door fading; reaching him, it
           passes through him and is gone */
        const A = back.app;
@@ -459,10 +463,10 @@ index 8c1e2b75..526bf651 100644
      function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
  
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 18a1e247..49f17003 100644
+index 2dd7e3f2..a3714ec5 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
-@@ -4960,7 +4960,7 @@
+@@ -4974,7 +4974,7 @@
      function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
      /* (the world's hotspots are the play's: c_play.js hotspots) */
      function worldHotspots(list) { return list; }
@@ -471,7 +475,7 @@ index 18a1e247..49f17003 100644
                      clock: wallClockAt, fanAt, mistAt, tv508, mist508, FLOORS, ROOMS,
                      place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                      state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],
-@@ -5302,8 +5302,10 @@
+@@ -5316,8 +5316,10 @@
        /* THE STREET'S OWN LAMPS, the same way (no lamp of the scene's): uStN how strong the sodium row burns, what stays of the even light out there, how much of the hall's own light comes out through its glass, how bright the little house's bulbs are; uLL its bulbs (x, y, z, strength); uLC their colour */
        uStN: { value: new THREE.Vector4(0, 1, 0, 0) }, uStO: { value: new THREE.Vector4(0, 0, 0, 0) }, uLL: { value: rlV4(4) }, uRLc: { value: new THREE.Vector2(0, 0) }, uLC: { value: new THREE.Vector3(1.0, 0.70, 0.36) },
        /* the lamps with a shade in the place itself (the one between the beds; the counter's and the shelf's two): the grid gives their light round a room, but a hand's breadth from one it is too coarse for a pillow's fold or a counter's edge: a share of each, worked out where it falls */
@@ -484,7 +488,7 @@ index 18a1e247..49f17003 100644
        + 'vec3 rlTap(highp sampler3D T, vec3 p, vec3 lo, vec3 hi, vec3 n, vec3 d) { vec3 u = clamp((p - lo) / (hi - lo), 0.0, 1.0), q = (0.5 + u * (n - 1.0)) / n, w = d * d; float x = d.x > 0.0 ? 0.0 : 1.0, y = d.y > 0.0 ? 2.0 : 3.0, z = d.z > 0.0 ? 4.0 : 5.0;\n'
        + '  vec3 c = vec3(0.0); if (w.x > 0.004) c += textureLod(T, vec3(q.xy, (x + q.z) / 6.0), 0.0).rgb * w.x; if (w.y > 0.004) c += textureLod(T, vec3(q.xy, (y + q.z) / 6.0), 0.0).rgb * w.y; if (w.z > 0.004) c += textureLod(T, vec3(q.xy, (z + q.z) / 6.0), 0.0).rgb * w.z; return c; }\n'
        /* (a place's light ends in the middle of its own walls; the lift's car, whose doors stand in the wall it is seen through, at their inner face: uRLc its wall and which way its floor lies) */
-@@ -5340,7 +5342,7 @@
+@@ -5354,7 +5356,7 @@
        + '  float on = min(1.0, rw.x + rw.y + rw.z); if (on > 0.001) { float rsw = rw.x + rw.y + rw.z, rk = (rw.x * uRLk[0].y + rw.y * uRLk[1].y + rw.z * uRLk[2].y) / rsw, rsp = (rw.x * uRLk[0].z + rw.y * uRLk[1].z + rw.z * uRLk[2].z) / rsw; vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, rk, on);\n'
        /* (a paint's own faint glow was there to stand in for a room's light, and a placed model's share of the sky was tripled for the same reason: where the real light is they give way, or a lift's shut doors and a made bed shine in the dark; what really glows, a lamp's shade, a screen, a red figure, is left) */
        + 'if (max(emissive.r, max(emissive.g, emissive.b)) < 0.012) totalEmissiveRadiance *= mix(1.0, 0.25, on);\n'
@@ -493,12 +497,13 @@ index 18a1e247..49f17003 100644
        + '#ifdef RE_IndirectSpecular\n    iblIrradiance *= kp * (1.0 - 0.8 * on); { vec3 rr = inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix), rs = (material.roughness < 0.62 ? rlAll(rp + rr * 0.25, rr, rw) * uRLp.z : rE) * RECIPROCAL_PI;      /* (only what is polished looks up what it gives back) */ radiance = mix(radiance, rs * uRLp.y * (0.55 + 0.45 * min(radiance * 2.2, vec3(2.5))), on * rsp); if (rn.y > 0.9 && material.roughness < 0.6 && vRLp.y < 0.3) radiance += ptGlass(vRLp, rr, material.roughness); }\n#endif\n  } }\n#endif\n';
      function rlHook(sh) { if (sh.skinning) return; for (const k in RLU) sh.uniforms[k] = RLU[k];
        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRLp;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 rlq = vec4(transformed, 1.0);\n#ifdef USE_BATCHING\nrlq = batchingMatrix * rlq;\n#endif\n#ifdef USE_INSTANCING\nrlq = instanceMatrix * rlq;\n#endif\nvRLp = (modelMatrix * rlq).xyz; }');
-@@ -5399,13 +5401,46 @@
+@@ -5413,13 +5415,47 @@
          const S = RLU.uPS.value, zc = zl - s * 0.92; S[3].set(X, CAR.h - 0.03, zc, 1); S[4].set(X, 0, zc, 0); S[5].set(X, 0, zc, 0); ptWho(RLU.uPM.value[1], X, zl, true); } }
  
      /* every drawing: the places the lens can stand in, each with its lamps as they burn, then what falls through the openings */
 -    function rlTick(at) { if (!RLP.on) return; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
-+    function rlTick(at) { if (!RLP.on) return; if (!SV.gw || !SV.gw.visible) RLU.uBR.value.w = 0; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
++    function rlTick(at) { { const v = kit && kit.vision ? kit.vision() : null; mGlass.depthWrite = !!(v && v.r > 0.01); }      /* (while his sight is open a window's glass is a thing at its own distance: the town a hundred metres behind it was further than his sight had reached, and stood in the bleached picture in its own colours, a brown strip between 508's curtains) */
++      if (!RLP.on) return; if (!SV.gw || !SV.gw.visible) RLU.uBR.value.w = 0; rlLoad(); const L = RLIN[at] || [], T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], K = rlKeep(); let ok = 0;
        for (let i = 0; i < 3; i++) { const V = RLVOL[L[i]]; if (!V) continue; ok++; rlWant(V, at); rlMix(V); const q = RLAT[V.p]; RLU.uRLt.value[i].set(q.w[0], q.w[1], q.w[2], q.w[3]); RLU.uRLk.value[i].set(q.k, Math.min(1, q.keep * K), q.s); }
        { const H = RLU.uLH.value; H[0].w = H[1].w = 0; if (ok) { if (at === 'L') { H[0].set(LOB.x - 3.95, 1.50, LOB.z - 5.6, RLNEAR.desk * lightK('desk')); H[1].set(LOB.x - 4.80, 2.45, LOB.z - 4.0, RLNEAR.shelf * lightK('shelf')); } else { const R = ROOMS[at === '3' ? 'r304' : at === '5' ? 'r508' : 'r214']; if (R && R.lampAt) H[0].set(R.lampAt[0], R.lampAt[1], R.lampAt[2], RLNEAR.room * lightK(R.look + 'Lamp')); } } }
        if (at === 'L') RLU.uRLc.value.set(LB.z0, 1); else if (FLOORS[+at]) RLU.uRLc.value.set(FLOORS[+at].P.z + COR.zl, -1);
@@ -542,7 +547,7 @@ index 18a1e247..49f17003 100644
      /* what stays of a look's own even light, over each place's share: the looks of 508 in the dark are a twentieth as bright already */
      /* (the numbers above, for whoever sets them from pictures: tools/probes/lab.mjs, `pre: 'W.lightTable().RLAT.lob.k = 2'`) */
      function lightTable() { return { RLP, RLAT, RLG, RLPT, RLNEAR, RLU, ST53 }; }
-@@ -5722,6 +5757,138 @@
+@@ -5736,6 +5772,141 @@
        if (day) RLU.uStO.value.set(0.5, 0, 0, 0); else RLU.uStO.value.set(ST53.mart * lightK('street'), ST53.flood * lightK('street'), 0, 0); const sl = lightK('street'), hall = lightK('lobby') * (1 - 0.55 * hallNightK()), sp = shrineK(); if (day) RLU.uStN.value.set(8, 1, 0.12 * hall, 0.30 * sp); else RLU.uStN.value.set(ST53.lamp * sl, ST53.keep, ST53.hall * hall, ST53.shrine * sp); { const L = RLU.uLL.value, x = LOB.x + 3.4, z = LOB.z + 3.9; L[0].set(x, 1.722, z + 0.075, 0.095); L[1].set(x - 0.24, 1.80, z + 0.50, 0.19); L[2].set(x + 0.24, 1.80, z + 0.50, 0.19); L[3].set(x, 1.80, z - 0.56, 0.16); }
        if (ALMS53.smoke) ALMS53.smoke.value = ALMS53.t % 1000; almsTick(day); }
      const ST53 = { lamp: 140, keep: 0.42, hall: 1.15, shrine: 0.72, mart: 3.6, flood: 84 };      // (the street by night: its lamps' strength, what stays of the even light, the hall's light on the forecourt, the little house's bulbs; set from pictures)
@@ -583,7 +588,7 @@ index 18a1e247..49f17003 100644
 +      + '    float f1 = min(1.0 - length(vec2((q.y - mix(1.00, 1.14, u)) / mix(1.0, 0.44, u), (q.z + sin(q.x * 2.4 - T * 5.0) * 0.08 * u) / (mix(0.46, 0.20, u) * wide))) / o, (1.0 - u) * 1.8);\n'
 +      + '    f = mix(f0, f1, r) + 0.42 * uFc * exp(-sq(q.z / (0.30 * wide)) - sq((q.y - 1.40) / 0.40)) * (1.0 - smoothstep(0.35, 0.95, q.x));\n  }\n'
 +      + '  fr = 0.0; if (f < -0.95) { hot = 0.0; return 0.0; }\n  float a = n3(s * 0.42 + v * 0.42), b = n3(s.zxy * 0.95 + v.zxy * 0.90 + a * 0.45), c = n3(s.yzx * 2.30 + v.yzx * 1.9 + b * 0.35), n = a * 0.44 + b * 0.32 + c * 0.24;\n'
-+      + '  float d = smoothstep(0.06, 0.52, f + (n - 0.5) * mix(1.9, 2.4, r));\n'
++      + '  float d = smoothstep(0.06, 0.52, f + (n - 0.5) * mix(1.9, 2.4, r)) * mix(1.0, smoothstep(0.10, 0.92, q.y + (b - 0.5) * 0.75), smoothstep(0.32, 0.60, uFc));\n'
 +      /* (its front has something like a face in it, dimly lit from under and from one side by its own red, half eaten by the smoke: two hollows, sunk cheeks, a mouth that opens too far as it comes; no line round anything, so that one is never sure what one saw) */
 +      + '  if (uFc > 0.0 && uK.y < 0.5 && q.x < 0.75) { float g = mix(1.0, wide, 0.85), ey, mo, ov, e2, m2, o2; vec2 z = vec2(q.z + (n - 0.5) * 0.14 * g, q.y + (a - 0.5) * 0.15 + (b - 0.5) * 0.07); float h = face(z, r, g, ey, mo, ov), h2 = face(z + vec2(-0.030 * g, -0.045), r, g, e2, m2, o2);\n'
 +      + '    fr = clamp(0.46 + 2.4 * (h - h2), 0.0, 1.5) * (1.0 - smoothstep(0.55, 1.0, ov + (n - 0.5) * 0.4)) * (1.0 - 0.97 * smoothstep(0.10, 0.70, ey)) * (1.0 - 0.99 * smoothstep(0.10, 0.60, mo)) * (0.35 + 1.3 * n) * (0.35 + 0.65 * smoothstep(0.28, 0.60, 0.55 * b + 0.45 * c)) * (1.0 - smoothstep(0.15, 0.75, q.x)) * uFc; }\n'
@@ -644,12 +649,15 @@ index 18a1e247..49f17003 100644
 +      if (!S) return; const on = k > 0.004 && (kind === 1 || (T >= 0 && T < blow + life * 1.3)); S.q.visible = on; if (!on) return; const U = S.U; U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dir[0], dir[1], dir[2], reach); U.uE.value.set(wide, blow, life, kind); U.uC.value.set(col[0], col[1], col[2], k);
 +      { const W = (typeof innerWidth === 'number' && innerWidth > 0 ? innerWidth : 390) * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1) * (S.vis ? 0.5 : 1); U.uV.value.set(W, W / Math.max(0.2, camera.aspect)); if (S.vis && SMK.dep) U.uRes.value.set(SMK.dep.uRes.value.x, SMK.dep.uRes.value.y, 1); } }
 +    /* THE BREATH ITSELF, walked through from the eye as the smoke is: `uA` his lips and how long ago he began, `uB` the way and how far it can go, `uK` its strength, how far it hides what is behind it, whether the world's depth is known (his open sight), how gentle; `uW` the corridor's two walls and 508's open doorway (the middle, half its width; 0: no walls here): what goes in at the door is seen through the door alone */
-+    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform float uTh;\nin vec3 vW;\nout vec4 oC;\n'
++    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform vec4 uTh;\nin vec3 vW;\nout vec4 oC;\n'
 +      + 'float n3(vec3 p) { return texture(tN, p).r; }\nfloat sq(float x) { return x * x; }\nfloat ridge(float m) { return pow(1.0 - abs(2.0 * m - 1.0), 2.6); }\nfloat by() { ivec2 p = ivec2(gl_FragCoord.xy) & 1; return p.y == 0 ? (p.x == 0 ? 0.125 : 0.625) : (p.x == 0 ? 0.875 : 0.375); }\nvec4 four(vec4 c) { vec2 s = vec2(ivec2(gl_FragCoord.xy) & 1) - 0.5; c -= dFdx(c) * s.x; return c - dFdy(c) * s.y; }\n'
-+      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0), rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
-+      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - (0.05 + 0.14 * uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
++      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0);\n'
++      /* (its light on what it is blown over: broad and even, no threads) */
++      + '  if (uTh.z > 0.5) { float q = length(p.yz) / (0.09 + 0.19 * min(1.0, x / 0.9)); return exp(-q * q) * smoothstep(0.12, 0.50, x) * (1.0 - smoothstep(fr - 0.10, fr + 0.28, p.x)) * smoothstep(0.0, 0.12, T) * exp(-3.6 * max(0.0, T - 0.42)); }\n'
++      + '  float rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
++      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - 0.05 * (1.0 - uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
 +      + '  float a = n3(vec3((p.x - fr * 0.78) * 0.62, p.y * 0.93 - T * 0.14, p.z * 0.93 + 0.2)), b = n3(vec3((p.x - fr * 0.66) * 1.75 + a * 0.35, p.z * 2.45 + a * 0.5, p.y * 2.45 - T * 0.25)), n = a * 0.54 + b * 0.46;\n'
-+      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
++      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42 - 0.20 * uK.w));\n'
 +      /* (threads: thin sheets of it, drawn out along the way he blows) */
 +      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.34 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.65 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
 +      + 'void main() {\n  vec3 rd = normalize(vW - cameraPosition), g = cameraPosition - uA.xyz, dr = uB.xyz, sd = normalize(cross(dr, vec3(0.0, 1.0, 0.0))), up = cross(sd, dr);\n'
@@ -657,21 +665,21 @@ index 18a1e247..49f17003 100644
 +      + '  vec3 t0 = (uLo - o) / d, t1 = (uHi - o) / d, mn = min(t0, t1), mx = max(t0, t1); float a = max(max(mn.x, mn.y), max(mn.z, 0.05)), b = min(min(mx.x, mx.y), mx.z), zb = 1e3, T = uA.w;\n'
 +      + '  if (uK.z > 0.5) { float z = texture(uDepth, gl_FragCoord.xy / uRes).r * 2.0 - 1.0; zb = projectionMatrix[3][2] / (z + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); }\n'
 +      + '  if (uW.w > 0.0) { float x = abs(rd.x) < 1e-5 ? 1e-5 : rd.x, l = (uW.x - cameraPosition.x) / x, m = (uW.y - cameraPosition.x) / x; if (l > 0.02) zb = min(zb, l); vec3 h = cameraPosition + rd * m; if (m > 0.02 && (abs(h.z - uW.z) > uW.w || h.y > 2.06)) zb = min(zb, m); }\n'
-+      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-1.7 * T)), tl = uB.w * 0.90 * (1.0 - exp(-1.7 * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = by(); vec4 c = vec4(0.0);\n'
-+      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.26 * uK.w, 0.30 + 0.50 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh);\n'
-+      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.76, 0.34), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
-+      + '  c = four(c); if (c.a < 0.003) discard; oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
-+    function plumeMake(name, vis) {
++      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-uTh.y * T)), tl = uB.w * 0.90 * (1.0 - exp(-min(uTh.y, 2.6) * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = by(); vec4 c = vec4(0.0);\n'
++      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (uK.w > 0.0 && uTh.z < 0.5) { float y = o.y + d.y * t; k *= mix(1.0, smoothstep(-0.17, -0.02, y) * (1.0 - smoothstep(0.07, 0.21, y)), uK.w); } if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.50 * uK.w, 0.30 + 0.72 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh.x);\n'
++      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.68, 0.22), 0.9 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
++      + '  c = four(c); if (c.a < 0.003) discard; if (uTh.z > 0.5) { oC = vec4(vec3(1.0, 0.57, 0.20) * min(1.0, c.a * uK.x), 1.0); return; } oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
++    function plumeMake(name, vis, light = false) {
 +      if (!SMK.box) { SMK.box = new THREE.BoxGeometry(1, 1, 1); SMK.box.deleteAttribute('uv'); SMK.box.deleteAttribute('normal'); owned.push(SMK.box); }
-+      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: 8.5 }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
-+      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
-+      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
++      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: new THREE.Vector4(8.5, 1.7, light ? 1 : 0, 0) }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
++      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: light ? THREE.DstColorFactor : THREE.OneFactor, blendDst: light ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
++      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = light ? 4 : 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, light, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
 +    }
-+    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it) */
++    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it). Made with `light` it is not the mist but its light on the one it goes over: what is there, made brighter and warmer (skin takes it, black hair stays black) */
 +    function plumeLay(V, T, from, dir, reach, k, gentle, wall, thick) {
 +      if (!V) return; const on = k > 0.004 && T > 0.01 && T < 1.5; V.q.visible = on; if (!on) return; const U = V.U, lo = U.uLo.value, hi = U.uHi.value, dr = V.a.set(dir[0], dir[1], dir[2]).normalize(), sd = V.b.set(-dr.z, 0, dr.x).normalize(), up = V.c.crossVectors(sd, dr);
-+      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + (0.05 + 0.14 * gentle) * fr * fr, rm);
-+      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value = thick; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
++      const sp = gentle ? 6 : 1.7, fr = reach * (1 - Math.exp(-sp * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-Math.min(sp, 2.6) * Math.max(0, T - 0.55))) - 0.03), rm = V.light ? 0.80 : (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; if (V.light) { lo.set(0.10, -rm, -rm); hi.set(fr + 0.28, rm, rm); } else { lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + 0.05 * (1 - gentle) * fr * fr, rm); }
++      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.0 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value.x = thick; U.uTh.value.y = sp; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
 +      const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2; V.q.position.set(from[0] + dr.x * cx + up.x * cy, from[1] + dr.y * cx + up.y * cy, from[2] + dr.z * cx + up.z * cy); V.q.quaternion.setFromRotationMatrix(V.m4.makeBasis(dr, up, sd)); V.q.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
 +      /* (the lens inside its box, close to his face: the box's far side is drawn then, whatever stands before it) */
 +      if (!V.vis) { const e = camera.matrixWorld.elements, x = e[12] - from[0], y = e[13] - from[1], z = e[14] - from[2], a = x * dr.x + y * dr.y + z * dr.z, b = x * up.x + y * up.y + z * up.z, c = x * sd.x + z * sd.z, inn = a > lo.x - 0.12 && a < hi.x + 0.12 && b > lo.y - 0.12 && b < hi.y + 0.12 && Math.abs(c) < rm + 0.12; V.q.material.side = inn ? THREE.BackSide : THREE.FrontSide; V.q.material.depthTest = !inn; }
@@ -681,7 +689,7 @@ index 18a1e247..49f17003 100644
      /* ================================================================ THE CHAPTER'S SHARED CAST (masters/v31.0/parts/c_cast.js)
         Three people made here end to end his way (the plan's 4; R35 to R55 of episode 5 chapter 1: a reference in his A pose,
         measured; Meshy's model with no pose setting; rigged at Meshy with NO finger bones; Meshy's own takes on each one's
-@@ -8547,64 +8714,19 @@
+@@ -8578,64 +8749,19 @@
      const BREATH_GOLD_VIS = 0xffe49a;
      const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3(),
                   gw: null, gold: [] };
@@ -746,11 +754,11 @@ index 18a1e247..49f17003 100644
 -        const sp = new THREE.Sprite(m); sp.frustumCulled = false; sp.visible = false; SV.gw.add(sp);
 -        SV.gold.push({ sp, u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
 -      }
-+      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); for (const S of [SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
++      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); SV.goldL = plumeMake('its light on the one he blesses', false, true); for (const S of [SV.goldL, SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
      }
      goldMake();
      /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
-@@ -8623,15 +8745,11 @@
+@@ -8654,15 +8780,11 @@
        SVF.fxDoor = ctx.spirit(SVF.door, { color: ENT_RED, fill: 0.16, rim: 0.7, power: 1.6, flicker: 0.4, xray: 0.4 });
        SVF.fxWall = ctx.spirit(SVF.wall, { color: ENT_RED, fill: 0.2, rim: 0.65, power: 1.5, flicker: 0.45, xray: 0.4 });
        if (!SVF.fxDoor || !SVF.fxWall) { SVF.door.visible = SVF.wall.visible = false; SVF.door = SVF.wall = null; }
@@ -770,7 +778,7 @@ index 18a1e247..49f17003 100644
      /* his breath going out as he blows (blow(): from the lens, along where he looks, level) */
      function svBreath() {
        if (!SV.g) return;
-@@ -8639,38 +8757,21 @@
+@@ -8670,38 +8792,21 @@
        SV.bd.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())); SV.bd.y = 0;
        if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize(); SV.breathT = 0;
      }
@@ -798,10 +806,10 @@ index 18a1e247..49f17003 100644
 -      f.sp.material.opacity = Math.max(0, Math.min(1, a * near)); f.sp.visible = f.sp.material.opacity > 0.004;
 -    }
 -    /* 508's door in the vision: shut, a thin dark seeping out under it and up its face; open, a dark mass in its doorway; k its
-+      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) breathLight(-1); return; }
++      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) { if (SV.goldL) SV.goldL.q.visible = false; breathLight(-1); } return; }
 +      const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
 +      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
-+      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
++      plumeLay(V, T, from, dir, soft ? 1.35 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); if (w) plumeLay(SV.goldL, T, from, dir, 1.35, soft ? 0.70 * k : 0, 1, null, 3.4); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
 +    }
 +    /* (the puffs' own hand, which the films still name) */
 +    function goldPut() {}
@@ -821,7 +829,7 @@ index 18a1e247..49f17003 100644
        /* (R24: "Its current shape is weird": the hard-edged egg the vision's own spirit drew in the doorway, photographed, was it;
           kept registered, so the vision still draws its spirits' layer (R14: it draws it only while one is registered), never
           drawn) */
-@@ -8680,18 +8781,17 @@
+@@ -8711,18 +8816,17 @@
         smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black with a blood red
         through it and embers of a brighter red, every puff rising and turning about its middle. `at` where it stands
         ({ x, z }), k its strength (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
@@ -849,7 +857,7 @@ index 18a1e247..49f17003 100644
      }
      function svTick(wdt) {
        if (!SV.g) return;
-@@ -8713,14 +8813,14 @@
+@@ -8744,14 +8848,14 @@
           flicker as it shows and going as it goes; thrown back by a blow, it goes back to the door fading; reaching him, it
           passes through him and is gone */
        const A = back.app;
@@ -871,10 +879,10 @@ index 18a1e247..49f17003 100644
  
 diff --git a/tools/net/allow/e5c3-thing.json b/tools/net/allow/e5c3-thing.json
 new file mode 100644
-index 00000000..2a4e7dee
+index 00000000..e5d53c36
 --- /dev/null
 +++ b/tools/net/allow/e5c3-thing.json
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,84 @@
 +[
 +{
 +"chapter": "e5c3",
@@ -950,5 +958,12 @@ index 00000000..2a4e7dee
 +"kind": "seen",
 +"who": "the sparks in his breath 4 *",
 +"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "ending B",
++"kind": "seen",
++"who": "its light on the one he blesses 24 *",
++"why": "(his R24, \"make the blowing effect more golden\"; a blind judge, 28 Dec 2026: \"nothing seems to be happening\") the light of his breath on Desmond and on Lily as it goes over each of them: what is there made brighter and warmer for half a second, no lamp the more (b_worldx_smoke.js plumeMake, light)"
 +}
 +]
