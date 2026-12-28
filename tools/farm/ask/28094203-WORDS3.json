@@ -1,0 +1,23 @@
+{
+ "id": "28094203-WORDS3",
+ "by": "WORDS3",
+ "commit": "9f168af8c045af417d5d3d30439a11fd7960f436",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e3c3 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e3c3 phone 1.5 endD=12.75-21#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e3c3 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e3c3 desk 1.5 endD=12.75-21#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28094203-WORDS3.patch"
+}
