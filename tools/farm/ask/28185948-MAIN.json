@@ -1,0 +1,116 @@
+{
+ "id": "28185948-MAIN",
+ "by": "MAIN",
+ "commit": "fbd419c28bfa858ef4066db838acb36af83e1dd2",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "m2 00",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=0.000-4.833#00'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 01",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=4.833-9.633#01'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 02",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=9.633-14.467#02'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 03",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=14.467-19.300#03'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 04",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=19.300-24.100#04'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 05",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=24.100-28.933#05'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 06",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=28.933-33.767#06'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 07",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=33.767-38.567#07'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 08",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=38.567-43.400#08'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 09",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=43.400-48.233#09'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 10",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=48.233-53.033#10'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 11",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=53.033-57.867#11'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 12",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=57.867-62.700#12'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 13",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=62.700-67.500#13'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 14",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=67.500-72.333#14'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 15",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=72.333-77.167#15'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 16",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=77.167-81.967#16'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m2 17",
+   "run": "bash -c '. tools/farm/encoder.sh; mkdir -p farm-with; cp tools/farm/filmpart.mjs farm-with/; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node farm-with/filmpart.mjs $FARM_OUT e5c4:intro=81.967-86.800#17'",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
