@@ -1,0 +1,17 @@
+{
+ "id": "28144216-DIR3",
+ "by": "DIR3",
+ "commit": "6810bff90d5b947b2a1f5ef43b407f1fccdb7ef3",
+ "rank": 4,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "trace",
+   "run": "HIM=1 CH=e5c3 FRAME=desk node tools/filmcheck/ask.mjs farm-with/askm_.js",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28144216-DIR3.patch"
+}
