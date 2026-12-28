@@ -1,0 +1,23 @@
+{
+ "id": "28094143-WORDS2",
+ "by": "WORDS2",
+ "commit": "e4f40e9323b27ee2dbe9f9e350fedcdcdd0fe096",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c2 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c2 phone 1.5 endC=26.25-33#1 teach=17.25-28#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c2 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c2 desk 1.5 endC=26.25-33#1 teach=17.25-28#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28094143-WORDS2.patch"
+}
