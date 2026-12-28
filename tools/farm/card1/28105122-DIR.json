@@ -1,0 +1,15 @@
+{
+ "id": "28105122-DIR",
+ "by": "DIR",
+ "commit": "bf9dd532ade57b16dacb4edd5e35ee908755e001",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "board b8",
+   "run": "KEYS=1 bash /root/dir/go2.sh b8 opening ",
+   "mins": 25,
+   "want": "browser"
+  }
+ ],
+ "patch": "28105122-DIR.patch"
+}
