@@ -1,0 +1,33 @@
+{
+ "id": "28212913-FACES",
+ "by": "FACES",
+ "commit": "369e07edbc0e1ded3495aa888a5d15bd182e3da5",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "hotel2 A",
+   "run": "bash farm-with/look.sh e5c3 A=8,10,12,16,18,20,24,46",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "hotel2 B",
+   "run": "NOCHECK=1 bash farm-with/look.sh e5c3 B=6,10,24,30,34,38,42",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "hotel2 D",
+   "run": "NOCHECK=1 bash farm-with/look.sh e5c3 D=10,54,58,62",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "hotel2 lift",
+   "run": "NOCHECK=1 bash farm-with/look.sh e5c3 lift=5,9,12",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28212913-FACES.patch"
+}
