@@ -1,0 +1,1227 @@
+[
+ {
+  "scene": "open",
+  "head": "THE HALL, before anybody goes up (new: between the glass and the lift). He has the group's keys; Desmond, Auntie Lily and two more aunties with their bags; Pim behind the counter",
+  "lines": [
+   {
+    "key": "zv53o1",
+    "who": "zv",
+    "text": "By then I had been cultivating for ten years.",
+    "today": true
+   },
+   {
+    "key": "zv53o2",
+    "who": "zv",
+    "text": "We had organised a temple trip with devotees. Some were on a tight budget, so we stayed at a simple two-star hotel.",
+    "today": true
+   },
+   {
+    "key": "zv53o4",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Okay everybody, your keys are here. Breakfast is from six, and the van leaves at six thirty.",
+    "where": "the opening: in the hall, to the group",
+    "today": false
+   },
+   {
+    "key": "ly53o1",
+    "who": "ly",
+    "tag": "complaining playfully",
+    "text": "Six thirty! Aiyo, so early. I'm an old lady, you know.",
+    "where": "the opening: in the hall, taking her key",
+    "today": false
+   },
+   {
+    "key": "zv53o5",
+    "who": "zv",
+    "tag": "amused",
+    "text": "You said that yesterday, Auntie. And you were the first one down.",
+    "where": "the opening: in the hall, to Auntie Lily",
+    "today": false
+   },
+   {
+    "key": "ly53o2",
+    "who": "ly",
+    "tag": "laughing",
+    "text": "Breakfast is free what. Of course I come down first.",
+    "where": "the opening: in the hall, going to the lift",
+    "today": false
+   },
+   {
+    "key": "pm53o1",
+    "who": "pm",
+    "tag": "polite",
+    "text": "Two more key. Three oh four. And... five oh eight.",
+    "where": "the opening: at the counter, the last two keys",
+    "today": false
+   },
+   {
+    "key": "ds53o1",
+    "who": "ds",
+    "tag": "cheerful",
+    "text": "Fifth floor? Okay, I'll take that one. Nice and quiet up there.",
+    "where": "the opening: at the counter, taking 508",
+    "today": false
+   },
+   {
+    "key": "pm53o2",
+    "who": "pm",
+    "tag": "hesitant",
+    "text": "It's the last room. Sorry.",
+    "where": "the opening: at the counter; she does not let go of the key at once",
+    "today": false
+   },
+   {
+    "key": "ds53o2",
+    "who": "ds",
+    "tag": "friendly, puzzled",
+    "text": "Sorry for what? It's got a bed, right?",
+    "where": "the opening: at the counter",
+    "today": false
+   },
+   {
+    "key": "pm53o3",
+    "who": "pm",
+    "tag": "quietly",
+    "text": "Two bed.",
+    "where": "the opening: at the counter",
+    "today": false
+   },
+   {
+    "key": "ds53o3",
+    "who": "ds",
+    "tag": "cheerful",
+    "text": "Then it's perfect. Good night, brother. If I'm not down by six fifteen, come and bang on my door.",
+    "where": "the opening: walking backwards to the lift",
+    "today": false
+   },
+   {
+    "key": "zv53o6",
+    "who": "zv",
+    "tag": "warm",
+    "text": "Okay. Good night, Desmond.",
+    "where": "the opening: in the hall",
+    "today": false
+   },
+   {
+    "key": "zv53o3",
+    "who": "zv",
+    "text": "Everyone got their rooms and settled in.",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "room",
+  "head": "HIS ROOM (play: as it is)",
+  "lines": [
+   {
+    "key": "zv53r1",
+    "who": "zv",
+    "text": "Finally back in my room, time to take a shower and turn in early tonight..",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "knock",
+  "head": "HIS DOOR, Desmond in the corridor (play: said while they stand there)",
+  "lines": [
+   {
+    "key": "ds53k1",
+    "who": "ds",
+    "text": "Brother! Sorry, sorry, so late. Can you come? Something feels weird in my room.",
+    "today": true
+   },
+   {
+    "key": "zv53k2",
+    "who": "zv",
+    "tag": "concerned",
+    "text": "Desmond? Slow down. What do you mean, weird?",
+    "where": "at his door, to Desmond",
+    "today": false
+   },
+   {
+    "key": "ds53k2",
+    "who": "ds",
+    "tag": "embarrassed, shaken",
+    "text": "I don't know how to say it. You'll laugh at me.",
+    "where": "at his door",
+    "today": false
+   },
+   {
+    "key": "zv53k3",
+    "who": "zv",
+    "tag": "calm",
+    "text": "I won't laugh.",
+    "where": "at his door",
+    "today": false
+   },
+   {
+    "key": "ds53k3",
+    "who": "ds",
+    "tag": "frightened, low",
+    "text": "It's like somebody is standing right behind me. The whole time. I turn around, and there's nobody.",
+    "where": "at his door",
+    "today": false
+   },
+   {
+    "key": "zv53k1",
+    "who": "zv",
+    "text": "Okay. Okay, let's go and see.",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "up",
+  "head": "THE LIFT, GOING UP (play)",
+  "lines": [
+   {
+    "key": "zv53u1",
+    "who": "zv",
+    "text": "When did it start?",
+    "today": true
+   },
+   {
+    "key": "ds53u1",
+    "who": "ds",
+    "text": "The moment I opened the door. I put my bag down, sat on the bed, and then... I cannot explain. Like I'm not supposed to be in there. Aircon is on, but my whole body is hot. Then cold.",
+    "today": true
+   },
+   {
+    "key": "zv53u2",
+    "who": "zv",
+    "tag": "serious",
+    "text": "Did you see anything?",
+    "where": "in the lift going up",
+    "today": false
+   },
+   {
+    "key": "ds53u3",
+    "who": "ds",
+    "tag": "uneasy",
+    "text": "No. That's the worst part. If I saw something, at least I'd know what it was.",
+    "where": "in the lift going up",
+    "today": false
+   },
+   {
+    "key": "zv53u3",
+    "who": "zv",
+    "tag": "calm",
+    "text": "And the room itself? Lights, water, everything okay?",
+    "where": "in the lift going up",
+    "today": false
+   },
+   {
+    "key": "ds53u4",
+    "who": "ds",
+    "tag": "baffled",
+    "text": "Everything's okay. It's a nice room, you know. That's what I cannot understand.",
+    "where": "in the lift going up",
+    "today": false
+   },
+   {
+    "key": "ds53u2",
+    "who": "ds",
+    "text": "I didn't even take my bag. I just came to find you.",
+    "today": true
+   },
+   {
+    "key": "zv53u4",
+    "who": "zv",
+    "tag": "reassuring",
+    "text": "You did the right thing.",
+    "where": "in the lift, the doors open on the fifth floor",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "fifth",
+  "head": "THE CORRIDOR, two metres short of 508 (play)",
+  "lines": [
+   {
+    "key": "ds53f1",
+    "who": "ds",
+    "text": "You open, brother. I don't want to go in already.",
+    "today": true
+   },
+   {
+    "key": "zv53f1",
+    "who": "zv",
+    "tag": "serious",
+    "text": "Stay behind me. And if I tell you to go, you go. Don't wait for me.",
+    "where": "before the door of 508",
+    "today": false
+   },
+   {
+    "key": "ds53f2",
+    "who": "ds",
+    "tag": "nervous",
+    "text": "Why would you tell me to go?",
+    "where": "before the door of 508",
+    "today": false
+   },
+   {
+    "key": "zv53f2",
+    "who": "zv",
+    "tag": "quietly",
+    "text": "Just stay behind me.",
+    "where": "before the door of 508",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "door",
+  "head": "THE DOOR OPENS (the film; the blow, the chant through him, his first breath; then, he is hurt and it stays on him)",
+  "lines": [
+   {
+    "key": "zv53e1",
+    "who": "zv",
+    "text": "For the first time, I'm not able to make out fully what it is.",
+    "today": true
+   },
+   {
+    "key": "zv53d1",
+    "who": "zv",
+    "text": "It did not welcome me. It was chasing me away.",
+    "today": true
+   },
+   {
+    "key": "zv53d2",
+    "who": "zv",
+    "text": "I was not choosing the words; they simply came out.",
+    "today": true
+   },
+   {
+    "key": "ds53d1",
+    "who": "ds",
+    "text": "Brother...!",
+    "today": true
+   },
+   {
+    "key": "ds53d2",
+    "who": "ds",
+    "tag": "panicking",
+    "text": "Are you hurt? Can you stand? Hold on to me.",
+    "where": "the door film: Desmond pulling him up",
+    "today": false
+   },
+   {
+    "key": "zv53d3",
+    "who": "zv",
+    "tag": "breathless, urgent",
+    "text": "Don't look inside.",
+    "where": "the door film",
+    "today": false
+   },
+   {
+    "key": "ds53d3",
+    "who": "ds",
+    "tag": "terrified",
+    "text": "I'm not looking. I'm not looking!",
+    "where": "the door film",
+    "today": false
+   },
+   {
+    "key": "zv53d4",
+    "who": "zv",
+    "tag": "urgent, low",
+    "text": "The lift. Go.",
+    "where": "the door film, into the retreat",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "lift",
+  "head": "THE LIFT, GOING DOWN (the film: two men in a lit box, nobody else)",
+  "lines": [
+   {
+    "key": "zv53l1",
+    "who": "zv",
+    "text": "The moment the doors closed, the pressure was gone.",
+    "today": true
+   },
+   {
+    "key": "ds53l1",
+    "who": "ds",
+    "text": "Brother... what was that?",
+    "today": true
+   },
+   {
+    "key": "zv53l2",
+    "who": "zv",
+    "text": "I don't know. But whatever it is, it doesn't want us there.",
+    "today": true
+   },
+   {
+    "key": "ds53l2",
+    "who": "ds",
+    "tag": "shaken",
+    "text": "I was sitting on that bed, you know. I even took my shoes off.",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "zv53l3",
+    "who": "zv",
+    "tag": "serious",
+    "text": "Did you say anything in there? Touch anything?",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "ds53l3",
+    "who": "ds",
+    "tag": "frightened, defensive",
+    "text": "No! I only said, wah, so cold. That's all. Is that bad?",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "zv53l4",
+    "who": "zv",
+    "tag": "calm",
+    "text": "No. That's not bad.",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "ds53l4",
+    "who": "ds",
+    "tag": "worried",
+    "text": "Then why is your hand shaking?",
+    "where": "the lift going down; he looks down at it, we do not",
+    "today": false
+   },
+   {
+    "key": "zv53l5",
+    "who": "zv",
+    "tag": "out of breath, honest",
+    "text": "It hit me harder than I thought. Give me a minute.",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "ds53l5",
+    "who": "ds",
+    "tag": "gently",
+    "text": "Take your time. ...My bag is still inside.",
+    "where": "the lift going down",
+    "today": false
+   },
+   {
+    "key": "zv53l6",
+    "who": "zv",
+    "tag": "tired, firm",
+    "text": "Leave it. We'll ask the hotel.",
+    "where": "the lift, the doors open on the hall",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · THEY CHANGE THE ROOM. At the counter; she has the other key in her hand before he has finished asking",
+  "lines": [
+   {
+    "key": "zv53A1",
+    "who": "zv",
+    "text": "Sorry, miss. Room five oh eight. Can we change his room?",
+    "today": true
+   },
+   {
+    "key": "pm53A1",
+    "who": "pm",
+    "text": "Two one four. Second floor.",
+    "today": true
+   },
+   {
+    "key": "ds53A6",
+    "who": "ds",
+    "tag": "incredulous",
+    "text": "You're not going to ask us what's wrong with it?",
+    "where": "A: at the counter, to Pim",
+    "today": false
+   },
+   {
+    "key": "pm53A3",
+    "who": "pm",
+    "tag": "careful",
+    "text": "You sleep there already? Or not yet?",
+    "where": "A: at the counter, to Desmond",
+    "today": false
+   },
+   {
+    "key": "ds53A7",
+    "who": "ds",
+    "tag": "puzzled",
+    "text": "Not yet. I only sat down on the bed.",
+    "where": "A: at the counter",
+    "today": false
+   },
+   {
+    "key": "pm53A5",
+    "who": "pm",
+    "tag": "relieved",
+    "text": "Okay. Good.",
+    "where": "A: at the counter",
+    "today": false
+   },
+   {
+    "key": "ds53A15",
+    "who": "ds",
+    "tag": "uneasy",
+    "text": "Why is that good?",
+    "where": "A: at the counter; she does not answer it",
+    "today": false
+   },
+   {
+    "key": "pm53A2",
+    "who": "pm",
+    "text": "Five oh eight I close tonight. Your bag, tomorrow morning I ask the boy bring down for you.",
+    "today": true
+   },
+   {
+    "key": "ds53A16",
+    "who": "ds",
+    "tag": "puzzled",
+    "text": "Tomorrow? He can't go up and get it now?",
+    "where": "A: at the counter",
+    "today": false
+   },
+   {
+    "key": "pm53A4",
+    "who": "pm",
+    "tag": "quietly, firm",
+    "text": "Tomorrow. When the sun is up.",
+    "where": "A: at the counter",
+    "today": false
+   },
+   {
+    "key": "ds53A1",
+    "who": "ds",
+    "text": "Brother, you're not going back up there, right?",
+    "today": true
+   },
+   {
+    "key": "zv53A2",
+    "who": "zv",
+    "text": "No. No need.",
+    "today": true
+   },
+   {
+    "key": "ds53A8",
+    "who": "ds",
+    "tag": "relieved, half joking",
+    "text": "Good. Because I'm not going with you.",
+    "where": "A: walking to the lift",
+    "today": false
+   },
+   {
+    "place": "ROOM 214. Desmond on the edge of the bed, shoes on"
+   },
+   {
+    "key": "ds53A9",
+    "who": "ds",
+    "tag": "nervous",
+    "text": "Can you check this one first?",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "zv53A8",
+    "who": "zv",
+    "tag": "calm",
+    "text": "I already did. When we came in.",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "ds53A10",
+    "who": "ds",
+    "tag": "anxious",
+    "text": "And?",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "zv53A9",
+    "who": "zv",
+    "tag": "warm, amused",
+    "text": "The aircon is noisy. That's all that's wrong with it.",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "ds53A11",
+    "who": "ds",
+    "tag": "curious",
+    "text": "I thought you'd do something. You know, chase it out.",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "zv53A10",
+    "who": "zv",
+    "tag": "thoughtful",
+    "text": "It's not hurting anybody, as long as nobody goes in.",
+    "where": "A: room 214",
+    "today": false
+   },
+   {
+    "key": "ds53A2",
+    "who": "ds",
+    "text": "Thank you, brother. Really.",
+    "today": true
+   },
+   {
+    "key": "zv53A3",
+    "who": "zv",
+    "text": "Go and sleep. Van is at six thirty.",
+    "today": true
+   },
+   {
+    "key": "ds53A12",
+    "who": "ds",
+    "tag": "sheepish",
+    "text": "Can I leave the light on?",
+    "where": "A: room 214, Zavier at the door",
+    "today": false
+   },
+   {
+    "key": "zv53A11",
+    "who": "zv",
+    "tag": "warm, honest",
+    "text": "Leave it on. I'm leaving mine on too.",
+    "where": "A: room 214, the door closing",
+    "today": false
+   },
+   {
+    "place": "HIS WINDOW"
+   },
+   {
+    "key": "zv53A4",
+    "who": "zv",
+    "text": "There was no reason to challenge whatever was in there. We informed the hotel, changed rooms, and that was the end of it.",
+    "today": true
+   },
+   {
+    "place": "DAWN, by the little house"
+   },
+   {
+    "key": "ds53A13",
+    "who": "ds",
+    "tag": "cheerful",
+    "text": "I slept like a baby, you know.",
+    "where": "A: dawn",
+    "today": false
+   },
+   {
+    "key": "zv53A12",
+    "who": "zv",
+    "tag": "warm",
+    "text": "You look better. Did you get your bag?",
+    "where": "A: dawn",
+    "today": false
+   },
+   {
+    "key": "ds53A14",
+    "who": "ds",
+    "tag": "amused, uneasy",
+    "text": "The boy brought it down. He put it on the floor and ran. Didn't even wait for a tip.",
+    "where": "A: dawn",
+    "today": false
+   },
+   {
+    "key": "ds53A4",
+    "who": "ds",
+    "text": "Brother. Last night. The chanting. That was you?",
+    "today": true
+   },
+   {
+    "key": "zv53A5",
+    "who": "zv",
+    "text": "Not really.",
+    "today": true
+   },
+   {
+    "key": "ds53A5",
+    "who": "ds",
+    "text": "Then who?",
+    "today": true
+   },
+   {
+    "key": "zv53A6",
+    "who": "zv",
+    "text": "Some things stay between me and my teacher.",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE TELLS EVERYBODY. The counter, then the telephone comes out before he has thought",
+  "lines": [
+   {
+    "key": "zv53A1",
+    "who": "zv",
+    "text": "Sorry, miss. Room five oh eight. Can we change his room?",
+    "today": true
+   },
+   {
+    "key": "pm53A1",
+    "who": "pm",
+    "text": "Two one four. Second floor.",
+    "today": true
+   },
+   {
+    "key": "ds53B2",
+    "who": "ds",
+    "tag": "uneasy",
+    "text": "You're telling everybody? Now?",
+    "where": "B: at the counter, seeing him type",
+    "today": false
+   },
+   {
+    "key": "zv53B3",
+    "who": "zv",
+    "tag": "tense",
+    "text": "They should know. What if it comes down here?",
+    "where": "B: at the counter, typing",
+    "today": false
+   },
+   {
+    "key": "ds53B3",
+    "who": "ds",
+    "tag": "doubtful",
+    "text": "Brother, it's past midnight. They're all asleep. Nobody felt anything.",
+    "where": "B: at the counter",
+    "today": false
+   },
+   {
+    "key": "zv53B4",
+    "who": "zv",
+    "tag": "anxious, decided",
+    "text": "They can at least wear their amulets.",
+    "where": "B: at the counter; he sends it",
+    "today": false
+   },
+   {
+    "place": "HIS ROOM. The answers"
+   },
+   {
+    "key": "ly53B1",
+    "who": "ly",
+    "text": "Brother ah, what happened? Got something in the hotel is it? Now I cannot sleep already.",
+    "today": true
+   },
+   {
+    "key": "vn53B1",
+    "who": "vn",
+    "text": "My amulet I leave in Singapore leh. How?",
+    "today": true
+   },
+   {
+    "key": "vn53B2",
+    "who": "vn",
+    "tag": "panicky",
+    "text": "Brother, is it serious? Should we all change hotel?",
+    "where": "B: another voice note",
+    "today": false
+   },
+   {
+    "key": "zv53B5",
+    "who": "zv",
+    "tag": "flustered",
+    "text": "No, no. Nobody needs to change hotel. Please, everybody, go back to sleep.",
+    "where": "B: into his phone",
+    "today": false
+   },
+   {
+    "key": "ly53B2",
+    "who": "ly",
+    "text": "Brother, sorry. Can I sit with you downstairs? I scared to sleep alone.",
+    "today": true
+   },
+   {
+    "key": "zv53B6",
+    "who": "zv",
+    "tag": "reassuring",
+    "text": "Auntie, there's nothing on this floor. You're safe here.",
+    "where": "B: at his door",
+    "today": false
+   },
+   {
+    "key": "ly53B5",
+    "who": "ly",
+    "tag": "frightened, reasonable",
+    "text": "Then why did you tell us to wear our amulets?",
+    "where": "B: at his door",
+    "today": false
+   },
+   {
+    "key": "zv53B7",
+    "who": "zv",
+    "tag": "caught out, gentle",
+    "text": "...Okay. Let's go down. I'll sit with you.",
+    "where": "B: at his door",
+    "today": false
+   },
+   {
+    "place": "THE HALL, past midnight"
+   },
+   {
+    "key": "pm53B1",
+    "who": "pm",
+    "text": "I make Milo for the aunties.",
+    "today": true
+   },
+   {
+    "key": "zv53B8",
+    "who": "zv",
+    "tag": "embarrassed",
+    "text": "Thank you. I'm sorry about all this.",
+    "where": "B: the hall, to Pim",
+    "today": false
+   },
+   {
+    "key": "pm53B2",
+    "who": "pm",
+    "tag": "dry, tired",
+    "text": "Now everybody awake.",
+    "where": "B: the hall",
+    "today": false
+   },
+   {
+    "key": "ds53B4",
+    "who": "ds",
+    "tag": "sleepy, amused",
+    "text": "I was finally sleeping, you know. Then my phone went off twenty times.",
+    "where": "B: the hall, coming out of the lift in his slippers",
+    "today": false
+   },
+   {
+    "key": "ly53B6",
+    "who": "ly",
+    "tag": "pleading",
+    "text": "Brother, do something for us lah. Then maybe I can sleep.",
+    "where": "B: the hall, on the sofa",
+    "today": false
+   },
+   {
+    "key": "ly53B4",
+    "who": "ly",
+    "text": "Thank you, brother.",
+    "today": true
+   },
+   {
+    "key": "ds53B1",
+    "who": "ds",
+    "text": "Thanks ah, brother. Feel better already.",
+    "today": true
+   },
+   {
+    "place": "DAWN"
+   },
+   {
+    "key": "ly53B3",
+    "who": "ly",
+    "text": "Next time you tell us earlier, okay? Then everybody bring.",
+    "today": true
+   },
+   {
+    "key": "zv53B9",
+    "who": "zv",
+    "tag": "regretful, warm",
+    "text": "You're right, Auntie. I should have said it in Singapore. Not in the middle of the night.",
+    "where": "B: dawn",
+    "today": false
+   },
+   {
+    "key": "ly53B7",
+    "who": "ly",
+    "tag": "teasing",
+    "text": "In Singapore I would have brought three.",
+    "where": "B: dawn, going to the van",
+    "today": false
+   },
+   {
+    "key": "zv53B2",
+    "who": "zv",
+    "text": "Protection is not about going looking for encounters; it is about being ready for one you never intended to have.",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE GOES BACK TO ASK IT. In the lift, its doors open on the hall",
+  "lines": [
+   {
+    "key": "ds53C1",
+    "who": "ds",
+    "text": "Brother, you're going back?",
+    "today": true
+   },
+   {
+    "key": "zv53C8",
+    "who": "zv",
+    "tag": "earnest",
+    "text": "I just want to talk to it.",
+    "where": "C: in the lift",
+    "today": false
+   },
+   {
+    "key": "ds53C2",
+    "who": "ds",
+    "tag": "disbelieving",
+    "text": "Talk to it? It just threw you across the corridor!",
+    "where": "C: in the lift",
+    "today": false
+   },
+   {
+    "key": "zv53C9",
+    "who": "zv",
+    "tag": "thoughtful",
+    "text": "Maybe nobody ever asked it what it wants.",
+    "where": "C: in the lift",
+    "today": false
+   },
+   {
+    "key": "ds53C3",
+    "who": "ds",
+    "tag": "pleading",
+    "text": "It wants us out. You said so yourself.",
+    "where": "C: in the lift, half out of it",
+    "today": false
+   },
+   {
+    "key": "zv53C10",
+    "who": "zv",
+    "tag": "calm",
+    "text": "Five minutes.",
+    "where": "C: in the lift",
+    "today": false
+   },
+   {
+    "key": "zv53C1",
+    "who": "zv",
+    "text": "Wait for me here.",
+    "today": true
+   },
+   {
+    "place": "THE FIFTH FLOOR. He walks to it alone, his hands where it can see them"
+   },
+   {
+    "key": "zv53C11",
+    "who": "zv",
+    "tag": "softly",
+    "text": "It's only me. I came alone.",
+    "where": "C: near 508's open door",
+    "today": false
+   },
+   {
+    "key": "zv53C2",
+    "who": "zv",
+    "text": "Whoever is in here. We didn't come to disturb you. If you need something, tell me.",
+    "today": true
+   },
+   {
+    "key": "zv53C12",
+    "who": "zv",
+    "tag": "gently",
+    "text": "If somebody hurt you in here... I can ask my teacher to help you.",
+    "where": "C: in 508, after he has waited for an answer",
+    "today": false
+   },
+   {
+    "key": "zv53C5",
+    "who": "zv",
+    "text": "Okay... okay. I'm going.",
+    "today": true
+   },
+   {
+    "key": "zv53g7",
+    "who": "zv",
+    "text": "Agh!",
+    "today": true
+   },
+   {
+    "key": "zv53g8",
+    "who": "zv",
+    "text": "Ohh... ugh...",
+    "today": true
+   },
+   {
+    "place": "THE HALL. He comes out of the lift holding the wall"
+   },
+   {
+    "key": "ds53C4",
+    "who": "ds",
+    "tag": "alarmed",
+    "text": "Brother! Sit down, sit down. What happened?",
+    "where": "C: the hall",
+    "today": false
+   },
+   {
+    "key": "zv53C13",
+    "who": "zv",
+    "tag": "winded",
+    "text": "Give me a second.",
+    "where": "C: the hall, sitting down",
+    "today": false
+   },
+   {
+    "key": "ds53C5",
+    "who": "ds",
+    "tag": "hushed",
+    "text": "Did it say anything?",
+    "where": "C: the hall",
+    "today": false
+   },
+   {
+    "key": "zv53C14",
+    "who": "zv",
+    "tag": "shaken",
+    "text": "It screamed.",
+    "where": "C: the hall",
+    "today": false
+   },
+   {
+    "key": "pm53C1",
+    "who": "pm",
+    "text": "Your room also want to change?",
+    "today": true
+   },
+   {
+    "key": "zv53C3",
+    "who": "zv",
+    "text": "No. I'm okay.",
+    "today": true
+   },
+   {
+    "key": "zv53C6",
+    "who": "zv",
+    "text": "The way a person died can leave behind anger, resentment, confusion or attachment.",
+    "today": true
+   },
+   {
+    "key": "zv53C4",
+    "who": "zv",
+    "text": "Some presences may be hostile. You cannot assume every presence can be reasoned with.",
+    "today": true
+   },
+   {
+    "key": "zv53C7",
+    "who": "zv",
+    "text": "I should have just walked away.",
+    "today": true
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · HE GOES BACK TO CLEAR IT. In the lift",
+  "lines": [
+   {
+    "key": "ds53D1",
+    "who": "ds",
+    "text": "Brother, please, don't...",
+    "today": true
+   },
+   {
+    "key": "zv53D10",
+    "who": "zv",
+    "tag": "proud, stubborn",
+    "text": "I've been doing this for ten years. I'm not going to run from a hotel room.",
+    "where": "D: in the lift",
+    "today": false
+   },
+   {
+    "key": "ds53D2",
+    "who": "ds",
+    "tag": "exasperated",
+    "text": "Nobody said you ran! You got me out. That's enough.",
+    "where": "D: in the lift",
+    "today": false
+   },
+   {
+    "key": "zv53D11",
+    "who": "zv",
+    "tag": "stubborn",
+    "text": "And tomorrow somebody else sleeps in there?",
+    "where": "D: in the lift",
+    "today": false
+   },
+   {
+    "key": "ds53D3",
+    "who": "ds",
+    "tag": "pleading",
+    "text": "Then tell them to lock it!",
+    "where": "D: in the lift, half out of it",
+    "today": false
+   },
+   {
+    "key": "zv53D1",
+    "who": "zv",
+    "text": "Wait here. I'll be quick.",
+    "today": true
+   },
+   {
+    "place": "508. He walks in as if it were his"
+   },
+   {
+    "key": "zv53D2",
+    "who": "zv",
+    "text": "It's quiet.",
+    "today": true
+   },
+   {
+    "key": "zv53D12",
+    "who": "zv",
+    "tag": "challenging",
+    "text": "That's it? You had so much to say just now.",
+    "where": "D: in 508, into the dark",
+    "today": false
+   },
+   {
+    "key": "zv53D9",
+    "who": "zv",
+    "text": "Where are you!",
+    "today": true
+   },
+   {
+    "key": "zv53g6",
+    "who": "zv",
+    "text": "Aaargh!",
+    "today": true
+   },
+   {
+    "key": "zv53g5",
+    "who": "zv",
+    "text": "Aaaghh... nnnghh...",
+    "today": true
+   },
+   {
+    "place": "THE HALL"
+   },
+   {
+    "key": "ds53D4",
+    "who": "ds",
+    "text": "Brother? What happened up there? You’re shaking.",
+    "today": true
+   },
+   {
+    "key": "zv53D4",
+    "who": "zv",
+    "text": "It threw me out. Straight into the wall.",
+    "today": true
+   },
+   {
+    "key": "ds53D6",
+    "who": "ds",
+    "tag": "upset",
+    "text": "I told you. I told you, don't go!",
+    "where": "D: the hall",
+    "today": false
+   },
+   {
+    "key": "zv53D13",
+    "who": "zv",
+    "tag": "ashamed",
+    "text": "I know.",
+    "where": "D: the hall",
+    "today": false
+   },
+   {
+    "key": "ds53D7",
+    "who": "ds",
+    "tag": "quietly",
+    "text": "Did you clear it?",
+    "where": "D: the hall",
+    "today": false
+   },
+   {
+    "key": "zv53D14",
+    "who": "zv",
+    "tag": "defeated",
+    "text": "No.",
+    "where": "D: the hall",
+    "today": false
+   },
+   {
+    "key": "pm53D1",
+    "who": "pm",
+    "text": "Five oh eight I lock already. Your friend, I give two one four.",
+    "today": true
+   },
+   {
+    "place": "THE NEXT MORNING, by the van"
+   },
+   {
+    "key": "ds53D5",
+    "who": "ds",
+    "text": "Brother, you sure you can go today? You look very pale.",
+    "today": true
+   },
+   {
+    "key": "zv53D5",
+    "who": "zv",
+    "text": "I'm okay. Let's go.",
+    "today": true
+   },
+   {
+    "key": "ds53D8",
+    "who": "ds",
+    "tag": "gently",
+    "text": "You don't have to act in front of me, you know.",
+    "where": "D: the next morning",
+    "today": false
+   },
+   {
+    "key": "zv53D15",
+    "who": "zv",
+    "tag": "rueful",
+    "text": "...My back hurts.",
+    "where": "D: the next morning",
+    "today": false
+   },
+   {
+    "key": "ds53D9",
+    "who": "ds",
+    "tag": "warm",
+    "text": "Give me your bag.",
+    "where": "D: the next morning",
+    "today": false
+   },
+   {
+    "key": "zv53D6",
+    "who": "zv",
+    "text": "There was no reason to challenge whatever was in there.",
+    "today": true
+   },
+   {
+    "key": "zv53D3",
+    "who": "zv",
+    "text": "Cultivation is not about proving how powerful you are.",
+    "today": true
+   },
+   {
+    "key": "zv53D7",
+    "who": "zv",
+    "text": "It is about developing the wisdom and the control to know when an ability should, and should not, be used.",
+    "today": true
+   },
+   {
+    "key": "zv53D8",
+    "who": "zv",
+    "text": "Last night, I learnt that the hard way.",
+    "today": true
+   }
+  ]
+ }
+]
