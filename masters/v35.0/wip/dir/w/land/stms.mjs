@@ -1,0 +1,4 @@
+// stms.mjs <live> <tree> <open.json>: the loose lines of my chapter that the live one has not, and whether they touch a name the opening's part carries
+import fs from 'node:fs'; import { read } from './deps.mjs'; const [, , LF, NF, OJ] = process.argv, L = read(LF), N = read(NF), d = JSON.parse(fs.readFileSync(OJ, 'utf8')), have = new Set(d.out.flatMap(o => o.names));
+const norm = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').replace(/\s+/g, ' ').trim(); const old = new Set(L.stm.map(s => norm(s.text || L.src.slice(s.a, s.b))));
+for (const s of N.stm) { const t = norm(s.text || N.src.slice(s.a, s.b)); if (old.has(t)) continue; const u = [...s.uses].filter(x => have.has(x)); console.log((u.length ? 'TOUCHES ' + u.join(' ') : 'touches nothing of it'), '|', t.slice(0, 260)); }

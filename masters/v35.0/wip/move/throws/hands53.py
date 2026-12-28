@@ -10,7 +10,7 @@ def lay(D, say):
         if new in s: say.append(w+': there'); return
         for a in olds:
             if s.count(a)==1: s=s.replace(a,new); say.append(w+': laid'); return
-        raise SystemExit(f'{w}: his way there is another one now; found none of {len(olds)}')
+        say.append(f'{w}: HIS WAY THERE IS ANOTHER ONE NOW (left as it is; look at him behind that door)')
     G='[16.7, 0.46, 63.0], [17.3, 0.42, 62.25], [19.05, 0.15, 59.75], [20.1, 0, 58.3]]'
     # (the opening as it was cut till 15:40: he comes along from the street; and the final cut: past her shoulder, from 15.0 on)
     if '[13.0, 3.35, 64.85]' in s: rep(['[13.0, 3.35, 64.85], [15.9, 0.5, 63.2], [17.05, 0.5, 62.15], [18.9, 0.15, 59.7], [20.0, 0, 58.3]]','[13.0, 3.35, 64.85], [16.0, 0.46, 63.38], [17.3, 0.42, 62.2], [19.1, 0.15, 59.7], [20.1, 0, 58.3]]'],'[13.0, 3.35, 64.85], [16.2, 0.52, 63.38], '+G,'he comes to the glass door as it opens')

@@ -1,16 +1,16 @@
 {
  "chapter": "e5c3",
  "frame": "phone",
- "asset": "e5c3.931295f531.js",
- "sha1": "6baeff1c887a5f32184f941c2d1b27826b977a09",
- "at": "2026-12-28T17:10:34.464Z",
+ "asset": "e5c3.e8453514c3.js",
+ "sha1": "70f5ee38e06315c4785eadb2346ff72289e892b0",
+ "at": "2026-12-28T17:25:19.853Z",
  "films": {
   "open": {
    "secs": 35,
    "frames": 1048,
    "read": {
     "pim": 182,
-    "zavier": 755
+    "zavier": 746
    },
    "faults": [
     {
@@ -268,7 +268,7 @@
   "walls": 3881,
   "seats": 0,
   "car": 0,
-  "faces": 4364,
+  "faces": 4361,
   "stoop": 7976
  },
  "new": 0,

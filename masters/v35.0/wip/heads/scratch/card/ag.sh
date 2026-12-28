@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; while [ ! -f ../go10.done ]; do sleep 2; done; for c in ${1:-e5c3 e5c2 e5c1 e4c5 e4c4 e4c3}; do node tools/net/net.mjs against $c --build /root/heads/q/dist --from /root/heads/p/dist > ../ag-$c.txt 2>&1; echo "against p, $c: exit $? · $(tail -1 ../ag-$c.txt | cut -c1-120)" >> ../ag.txt; done; bash ../pm.sh; echo OK > ../ag.done

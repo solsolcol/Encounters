@@ -1,6 +1,0 @@
-exec(open('/tmp/claude-0/s/917798009212/scratchpad/ag/heads/scratch/edit14.py').read().split('# 1 ·')[0])
-s=open('masters/v32.0/parts/c_zzface.js',encoding='utf8').read(); i=s.index("    /* ONE HEAD AFTER ANOTHER (28 Dec 2026)."); j=s.index("    let headLine54 = [Promise.resolve(), Promise.resolve()];",i)+len("    let headLine54 = [Promise.resolve(), Promise.resolve()];")
-new="""    /* SIX HEADS AT A TIME (28 Dec 2026). While a head's file held its movements it was 40 to 60 MB opened, and nine at once stood at 1,083 MB in a phone's page; they came two by two, and those five turns were the last thing the first picture waited for. A file keeps its list now (tools/face/listpack.mjs) and opened is what a full body always was, so they come nearly together, as the full
-       bodies did; a second core opens one list at a time (src/faces/ahead.mjs). (`parsePend`: a head that waits its turn is still awaited, by the curtain too) */
-    let headLine54 = Array.from({ length: 6 }, () => Promise.resolve());"""
-s=s[:i]+new+s[j:]; a="headLine54 = [headLine54[1], laid]; return r; }"; assert s.count(a)==1; s=s.replace(a,"headLine54 = [...headLine54.slice(1), laid]; return r; }"); open('masters/v32.0/parts/c_zzface.js','w',encoding='utf8').write(s)

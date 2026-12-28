@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads; for b in ${1:-q}; do python3 -I in/uplog.py q/tools/probes/startwait.mjs q/tools/probes/uplog.mjs; mkdir -p wu/$b; (cd q; CH=e5c4 SLOW=${SLOW:-1} FROM=e5c3 LIMIT=900 ENC_DIST=/root/heads/$b/dist OUT=/root/heads/wu/$b timeout 900 node tools/probes/uplog.mjs 2>&1 | grep -E "ON FROM" | cut -c1-300 > ../wu/$b.txt); done; echo UP_DONE >> wu/done

@@ -21,11 +21,11 @@ s=one(s,"lily: [-8.0, 0.3, -10], ryan: [-8.75, 0.75, 64]","lily: [-8.0, 0.3, -10
 s=cut(s,"    /* (JASON WOULD GO UP: he sets one foot for the stair","desmond: (T, q) => [{ t: T.js54f2 + 0.4, face: q.ry - 1.05 }, { t: T.zv54f2 + 1.3, face: q.ry }] };\n",
 """    /* WHAT THEY DO BEFORE THEY GO HOME (28 Dec 2026, to the talk written again whole, R300). JASON cannot stand still: he comes round to Uncle Benny's shoulder to ask it ("Got see anything or not, that time?"), has his laugh, and goes back to the stair; sets one foot for it, and "We stop here. Nobody goes up."; he calls from there, and at his name comes off it. DESMOND has turned his back to the house before
        the second joke, and looks at the road home: he asks about the curtain so; half round as Jason shouts; and round to Master Zavier for "Can go?". At "flowers" they stop, all of them; the first who moves is AUNTIE LILY: she comes to her boy, and her hand is on his arm. UNCLE BENNY turns to the boy to say his line; AUNTIE ROSE has turned for home before he says it */
-    const FJB = [1.17, -171.12], FACTS = {
-      jason: (T, q) => [{ t: T.bn54f1 + 0.5, go: [[-0.45, -173.95], [0.85, -172.5], [1.32, -171.7], FJB], v: 1.35, up: 0.5, down: 0.8, then: -1.25 }, { t: T.laugh + 0.8, go: [[1.3, -171.75], [0.8, -172.6], [-0.4, -173.95], [q.x, q.z]], v: 1.3, up: 0.6, down: 0.8, then: q.ry },
+    const FJB = [1.26, -171.08], FACTS = {
+      jason: (T, q) => [{ t: T.bn54f1 + 0.5, go: [[-0.45, -173.95], [0.85, -172.5], [1.42, -171.66], FJB], v: 1.35, up: 0.5, down: 0.8, then: -1.25 }, { t: T.laugh + 0.8, go: [[1.3, -171.75], [0.8, -172.6], [-0.4, -173.95], [q.x, q.z]], v: 1.3, up: 0.6, down: 0.8, then: q.ry },
         { t: T.zv54f1 - 0.6, step: [-0.44, 0.10], secs: 0.75 }, { t: T.ly54f1 + 0.45, step: [0.44, -0.10], secs: 0.9 }],
       desmond: (T, q) => [{ t: T.js54f4 + 0.9, face: 0.42 }, { t: T.js54f2 + 0.45, face: 1.7 }, { t: T.zv54f2 + 1.3, face: 0.42 }, { t: T.js54f3 - 0.3, face: -2.55 }],
-      lily: (T) => [{ t: T.ly54f2 - 1.55, face: 1.10 }], benny: (T) => [{ t: T.ry54f2 - 0.6, face: 0.70 }], rose: (T) => [{ t: T.bn54f3 - 1.0, face: 0.62 }] };
+      lily: (T) => [{ t: T.ly54f2 - 1.55, face: 1.10 }, { t: T.ly54f2 - 1.45, step: [0.16, 0.05], secs: 0.95 }], benny: (T) => [{ t: T.ry54f2 - 0.6, face: 0.70 }], rose: (T) => [{ t: T.bn54f3 - 1.0, face: 0.62 }] };
     const FTAKES = {
       jason: (T) => [['Tell_4', T.js54f4 - 0.35, T.bn54f2 - 0.3, 2.3], ['Away_1', T.js54f5 - 0.25, T.js54f5 + 2.9], ['Tell_2', T.js54f3 - 0.75, T.ds54f1 + 0.2, 0.3]],
       benny: (T) => [['Tell_3', T.bn54f1 + 0.1, T.js54f4 - 0.7], ['Listen_F1', T.js54f4 - 0.1, T.laugh + 1.9, 0, 0.8]],
