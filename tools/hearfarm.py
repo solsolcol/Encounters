@@ -13,6 +13,7 @@ if W == 'ask':
         if K[i::n]: c += ['heard %d of %d' % (i + 1, n), "git sparse-checkout add '/masters/%s/voices/raw/*.mp3' && ls masters/%s/voices/raw | wc -l && { command -v ffmpeg > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /tmp/apt.log 2>&1 || tail -n 3 /tmp/apt.log; } && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part %s %s" % (v, v, v, ' '.join(K[i::n]))]      # (the farm leaves every sound under masters/ out of what it lays there: this chapter's takes are asked for, by the files' own name: a folder's name alone loses against the rule that leaves every .mp3 out)
     sys.exit(subprocess.run([sys.executable, '-I', R + '/tools/farm/farm.py', 'ask', *c, '--want', 'assets', '--on', 'github', '--mins', '20', '--by', by]).returncode if c else 0)
 if W == 'join':
+    subprocess.run([sys.executable, '-I', R + '/tools/farm/farm.py', 'files', sys.argv[3]], timeout=170, stdout=subprocess.DEVNULL)      # (what they left there is fetched first: `ask` brings the words home, not the files)
     d = os.path.join('/tmp/enc-farm', sys.argv[3]); res = json.load(open(out)) if os.path.exists(out) else {}; n = 0
     for a, _, F in os.walk(d):
         for f in F:
