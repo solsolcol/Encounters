@@ -1,0 +1,15 @@
+{
+ "id": "28120330-MAINF",
+ "by": "MAINF",
+ "commit": "aaf4d9b2d59ac6faa23e2ba73cf09e89d05b95d6",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture straight",
+   "run": "node fixturetest.mjs 2>&1 | tail -n 40",
+   "mins": 14,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28120330-MAINF.patch"
+}
