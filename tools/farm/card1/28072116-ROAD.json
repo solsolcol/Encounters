@@ -1,0 +1,15 @@
+{
+ "id": "28072116-ROAD",
+ "by": "ROAD",
+ "commit": "668567a85316674428c6352f1bae00f531e8af58",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "road look",
+   "run": "mkdir -p /root/road/lab && cp farm-with/* /root/road/lab/ && cp src/chapters/e5/e5c4.js /root/road/new.js && . /root/env.sh && (ENC_DIST=/root/road/old CHFILE=/root/road/new.js node farm-with/rl.mjs /root/road/n2 farm-with/v2.json > /root/road/n2.log 2>&1 & ENC_DIST=/root/road/old node farm-with/rl.mjs /root/road/o2 farm-with/v2.json > /root/road/o2.log 2>&1 & wait); tail -3 /root/road/n2.log /root/road/o2.log",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28072116-ROAD.patch"
+}
