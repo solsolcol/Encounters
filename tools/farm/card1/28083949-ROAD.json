@@ -1,0 +1,15 @@
+{
+ "id": "28083949-ROAD",
+ "by": "ROAD",
+ "commit": "c38bd2eec7caaeb656daeacd2014ff67b206628a",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "road take 15",
+   "run": "ls farm-with",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28083949-ROAD.patch"
+}
