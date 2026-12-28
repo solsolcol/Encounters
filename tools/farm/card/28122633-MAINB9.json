@@ -1,0 +1,33 @@
+{
+ "id": "28122633-MAINB9",
+ "by": "MAINB9",
+ "commit": "02b26d1ddb4bdceb0f2a26d1ae9200ec88152a38",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "finale motion phone",
+   "run": "node tools/filmcheck/filmcheck.mjs",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "net two",
+   "run": "node tools/net/net.mjs check e5c5 e5c3 e4c5 ch1",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "warm",
+   "run": "node tools/warm/warm.mjs e5c4",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28122633-MAINB9.patch"
+}
