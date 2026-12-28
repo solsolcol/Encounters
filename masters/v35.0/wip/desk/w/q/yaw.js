@@ -1,4 +1,0 @@
-const out = [], yawOf = (o) => { const q = new THREE.Quaternion(); o.getWorldQuaternion(q); const v = new THREE.Vector3(0, 0, 1).applyQuaternion(q); return Math.atan2(v.x, v.z) * 57.3; };
-await PLAY('endA', (t, W) => { const p = W['towkay 1'], B = p.B4 || (p.B4 = (() => { const b = {}; p.group.traverse(o => { if (o.isBone) b[o.name.replace(/^.*mixamorig\d*:?/, '').replace(/_\d+$/, '')] = o; }); return b; })()); p.group.updateWorldMatrix(true, true);
-  const H = new THREE.Vector3().setFromMatrixPosition(B.Hips.matrixWorld); out.push([t.toFixed(2), 'group ' + (p.group.rotation.y * 57.3).toFixed(0), 'hips ' + yawOf(B.Hips).toFixed(0), 'chest ' + yawOf(B.Spine02 || B.Spine2).toFixed(0), 'head ' + yawOf(B.Head).toFixed(0), 'at ' + H.x.toFixed(2) + ' ' + H.z.toFixed(2), 'group at ' + p.group.position.x.toFixed(2) + ' ' + p.group.position.z.toFixed(2)].join('  ')); }, 38.6, 40.2);
-return out.filter((l, i) => i < 14 || i % 4 === 0).join('\n');

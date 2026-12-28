@@ -9,11 +9,13 @@ def edit(f,L):
         t=t.replace(a,b)
     open(R+f,'w',encoding='utf-8').write(t); print(f,len(L),'edits')
 edit('b_xroad.js',[
+ ("for (let t = 124; t <= L1 - 4; t += 14.5) one(","for (let t = 124; t <= L1 - 4; t += 17) one("),
+ ("const mHedgeW = night(M({ map: wPic(wLeaves54(54109), 1.6, 1.6), roughness: 1 }), 0.8);","const mHedgeW = hedge54(wPic(wLeaves54(54109), 1.6, 1.6), 1.6, 1.6);"),
  ("      const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });","      const wallEnd = forest54(wPic(wTreeClump54(54115), 12, 14), 12, 14, 0xc4c8c4);"),
  ("m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }\n      const MC =","m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; }\n      { const E54 = [46, HE(186), HE(234), HE(258)]; ends54(wallA, E54, 40, 10.2); ends54(wallB, E54, 52, 16.4); ends54(wallC, [114, L1 + 8, 0, 0], 46, 13.3); }\n      const MC ="),
  ("const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.55);","const env = (u) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.8);"),
  ("      sheen54(mRoad);\n",""),
- ("for (const m of [mHedgeW, mUnder]) lampLit(m, { k: 1.4 });","hedge54(mHedgeW, 1.6, 1.6); lampLit(mUnder, { k: 1.4 });"),
+ ("for (const m of [mHedgeW, mUnder]) lampLit(m, { k: 1.4 });","lampLit(mUnder, { k: 1.4 });"),
  ("const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.25, metalness: 0.1 });","const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.72, metalness: 0.1 });          // (28 Dec 2026: at 0.25 it threw the night's own low light back as a white strip down the trench, seen looking along it at 127 m)"),
  ("if (e === a) quad(mDrain, p0, p1, p2, p3); else quad(mDrain, p1, p0, p3, p2); }","quad(mDrain, p0, p1, p2, p3); quad(mDrain, p1, p0, p3, p2); }          // (both ways round, 28 Dec 2026: each stood with its back to the trench, and one looked past it into the violet under the world, at 18, 127, 138 and 268 m: C21, 8)"),
  ("const mShoot = lampLit(night(M({ map: wPic(wShoots54(54190), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), 0.8), { k: 1.3 });","const mShoot = lampLit(night(M({ map: wPic(wShoots54(54190), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), 0.30), { k: 0.9, thin: 0.5, olive: 0.2 });"),
@@ -28,7 +30,7 @@ edit('b_xroad.js',[
  ("head: halo54(glow(hx, 6.70, hz, 1.7, 0xffb060, 0.95, 'lamps', gR), 5.2),","head: halo54(glow(hx, 6.82, hz, 1.7, 0xffb060, 0.95, 'lamps', gR), 5.2),"),
  ("halo54(glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.16, 'lamps', gR), 15), beam54(hx, hz)]","halo54(glow(hx, 6.8, hz, 7.0, 0xff8a30, 0.16, 'lamps', gR), 15), beam54(hx, hz)]"),
  ("if (mt.isMeshStandardMaterial) lampLit(mt, { k: 0.45, dark: 0.45 }); } }); }","if (mt.isMeshStandardMaterial) lampLit(mt, { k: 1.1, dark: 0.6 }); } }); }"),
- ("if (mt.isMeshStandardMaterial) leafy(mt); } });","if (mt.isMeshStandardMaterial) leafy(mt, o.geometry, g.position, fern); } });"),
+ ("if (mt.isMeshStandardMaterial) leafy(mt); } });","if (mt.isMeshStandardMaterial) leafy(o, g.position, fern); } });"),
 ])
 y=open(R+'b_yhill.js',encoding='utf-8').read(); a="done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } })"
 assert y.count(a)==3,y.count(a); y=y.replace(a,"done: (m, g) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m, g); }")
