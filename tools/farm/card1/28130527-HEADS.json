@@ -1,0 +1,15 @@
+{
+ "id": "28130527-HEADS",
+ "by": "HEADS",
+ "commit": "69d1efb312291b2d2c4d971c9af5215caa956759",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/heads/in && cp  farm-with/listpack.mjs /root/heads/in/ && ls -la /root/heads/in | tail -3",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28130527-HEADS.patch"
+}
