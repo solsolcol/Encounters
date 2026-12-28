@@ -11,14 +11,6 @@
   "chapter": "e5c4",
   "seg": "*",
   "kind": "thing",
-  "who": "Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road",
-  "sign": "changed",
-  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the tufts of grass round each lamp, green in its light where they stood black and orange"
- },
- {
-  "chapter": "e5c4",
-  "seg": "*",
-  "kind": "thing",
   "who": "Buffer 2004 < the road|Buffer 744 < the road|Buffer 84 < the road|Buffer 816 < the road",
   "sign": "changed",
   "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the chalets' clipped hedge, the bank's nearest wall of far trees and the clumps before its ends take the lamps' light and his torch on leaves; the drain's wet bed no longer a white strip"
