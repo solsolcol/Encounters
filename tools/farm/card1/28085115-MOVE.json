@@ -1,0 +1,33 @@
+{
+ "id": "28085115-MOVE",
+ "by": "MOVE",
+ "commit": "30d7f24e4c8ee8f17093b9bf64fe29ee74ae9492",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e4c3 w1 desk",
+   "run": "bash farm-with/mo.sh e4c3 desk w1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c3 w1 phone",
+   "run": "bash farm-with/mo.sh e4c3 phone w1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c3 w1 rest",
+   "run": "bash farm-with/re.sh e4c3 w1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c3 w1 seen",
+   "run": "bash farm-with/se.sh e4c3 w1",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28085115-MOVE.patch"
+}
