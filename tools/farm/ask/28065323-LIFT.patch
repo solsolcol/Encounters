@@ -1,0 +1,661 @@
+diff --git a/farm-with/lift.py b/farm-with/lift.py
+new file mode 100644
+--- /dev/null
++++ b/farm-with/lift.py
+@@ -0,0 +1,232 @@
++#!/usr/bin/env python3
++"""lift.py · THE LIFT DESK (25 Dec 2026, v35.0; Chad's R238 to R242: the older chapters go in one after another, each made of pieces by several hands on the same files, and nothing of theirs may be lost on the way). ONE COMMAND lays the pieces in their order on the branch's last pushed commit, in a copy
++of its own, puts the chapter together, builds it, asks everything at once, and says ONE PAGE: green, or what stopped it and which piece brought it. Nothing is merged.
++
++    sh tools/lift.sh <chapter> <piece> [<piece> ...] [--said <words for the commit>] [--only a,b] [--skip a,b] [--tip <commit>] [--on card2 | github] [--fast]
++    sh tools/lift.sh <chapter>,<chapter>,... <piece> ...     several chapters in one parcel: laid and built once, each chapter asked for itself, one page
++    sh tools/lift.sh --lay <chapter> <the same pieces> [--sha1 <the page's>]        the reader's own hand: the same pieces laid by the same code in THIS tree, nothing committed; the chapter that comes out must be the one the desk asked
++
++  WHERE          never on the working machine: from there the whole desk is sent away as one job, to the second rented machine while it takes asks (3 to 7 minutes; the line it ends with says how its page is read), else to GitHub (15 to 30, and the page comes home by itself). Two built desks left standing on the working machine
++                 came to 1.4 GB and filled its disk, twice in one hour (25 Dec 2026)
++  A PIECE is     <file.diff>        laid with git apply: by what stands round a change, never by a line's number. An assembled chapter in it is left out where its parts are in it too: the assembler makes that file
++                 'run:<command>'    a recipe, run after the pieces before it ('run:bash masters/v32.0/people/stand.sh': bodies made again, no file to carry about)
++                 beside a piece: <the same name>.said   the lines its commit must carry (`Gone, meant: a, b (why)`), read by themselves; --said gives more
++  ASKED          the build with its nine checks (every chapter the very file its parts make, namescan, clashscan, inventory of the source ...), the merge gate, chaptertest, askscan, the table of seams, the motion check on both frames (plain Node), the net with the chapter's allow files, the inventory with its stage as it
++                 runs, the faces on their lines, the words on the page, the ways into the chapter: side by side, as many as the machine has memory and cores for
++  WHO BROUGHT IT what is red is asked again of the tip as it is; what was not there before, of the pieces one more each time: every finding is told with the first piece it was seen with, and what stood there before any piece is told as today's own. (--fast: not done)
++  WHAT IS LEFT   on that machine, $FARM_OUT/lift/<chapter>/: page.md, <chapter>.lift.diff (all pieces as one, words only), assets/ (bodies made or changed), words/ (each check's whole words)
++The copy: git's objects are shared with the job's tree and never written to, assets by hard links, eighty megabytes while it works, laid in two seconds, taken away at the end."""
++import sys, os, re, json, time, shlex, shutil, subprocess, threading, pathlib, hashlib, filecmp
++R = pathlib.Path(os.environ.get('LIFT_REPO') or pathlib.Path(__file__).resolve().parents[1]); A = sys.argv[1:]; T0 = time.time(); LOCK = threading.Lock()
++def opt(n, d=None):
++    if n not in A: return d
++    i = A.index(n); v = A[i + 1]; del A[i:i + 2]; return v
++def flag(n): return n in A and (A.remove(n) or True)
++THERE = os.environ.get('FARM_OUT')      # (a farm's machine says where a job may leave things; the working machine has no such word)
++TIP, SAID, ONLY, SKIP, ON, SHA = opt('--tip'), opt('--said', ''), opt('--only'), opt('--skip', ''), opt('--on'), opt('--sha1'); FAST, LAY = flag('--fast'), flag('--lay')
++if len(A) < 2 or A[0].startswith('-'): print(__doc__); sys.exit(2)
++KEYS, PIECES = [k for k in A[0].split(',') if k], A[1:]; KEY = KEYS[0] if len(KEYS) == 1 else f'{KEYS[0]} and {len(KEYS) - 1} more'; L = pathlib.Path(THERE or '/tmp/enc-lift').resolve() / 'lift' / re.sub(r'\W+', '-', KEY); WORDS = L / 'words'; YARD = R.parent if os.environ.get('GITHUB_ACTIONS') else L; DESK = R if LAY else YARD / 'lift.desk'; SAID = SAID.replace('\\n', '\n'); MINE = threading.local(); MANY = (os.cpu_count() or 4) >= 16      # (MANY: a machine with cores to spare: the steps stand side by side, each on a desk of its own)
++def desk(): return getattr(MINE, 'desk', DESK)
++def say(*a): print(f'{time.time() - T0:5.0f}s', *a, flush=True)
++def sh(*c, cwd=None, env=None, inp=None, ok=True, secs=600):
++    r = subprocess.run([str(x) for x in c], cwd=cwd or desk(), env={**os.environ, **(env or {})}, input=inp, capture_output=True, text=True, timeout=secs)
++    if ok and r.returncode: stop(' '.join(str(x) for x in c)[:120] + ' did not go', (r.stdout + r.stderr).strip())
++    return r
++def stop(what, words=''):
++    p = [f'# The lift desk · {KEY}: STOPPED', '', f'**{what}**', '', *['    ' + l[:220] for l in words.split('\n')[-14:]]]; print('\n'.join(p)); LAY or (L.mkdir(parents=True, exist_ok=True), (L / 'page.md').write_text('\n'.join(p) + '\n', encoding='utf-8'), away(DESK)); sys.exit(1)
++def away(*P):
++    """only what a desk laid itself: its copies, by their name, and its own folder"""
++    for p in P:
++        if p.name.startswith('lift.desk') or L in p.parents: shutil.rmtree(p, ignore_errors=True)
++def git(*c, **k): return sh('git', *c, **k).stdout
++def short(p): return p if str(p).startswith('run:') else os.path.basename(str(p).rstrip('/'))
++def sha1(p): return hashlib.sha1(pathlib.Path(p).read_bytes()).hexdigest()[:12]
++
++# ---- the copy
++def lay_desk():
++    away(DESK, WORDS, L / 'assets')
++    free = shutil.disk_usage(R).free
++    if free < 1.5 * 2 ** 30: stop(f'{free / 2 ** 30:.1f} GB are free on this disk, and a desk does not begin under 1.5')
++    DESK.mkdir(parents=True); WORDS.mkdir(parents=True); g = pathlib.Path(git('rev-parse', '--path-format=absolute', '--git-common-dir', cwd=R).strip()); tip = git('rev-parse', 'HEAD', cwd=R).strip()
++    git('init', '-q', '.'); (DESK / '.git/lift').write_text(tip); (DESK / '.git/objects/info/alternates').write_text(str(g / 'objects') + '\n')
++    if (g / 'shallow').exists(): shutil.copy(g / 'shallow', DESK / '.git/shallow')
++    git('update-ref', '--no-deref', 'HEAD', tip)
++    for c in (('gc.auto', '0'), ('user.name', 'the lift desk'), ('user.email', 'lift@desk'), ('advice.updateSparsePath', 'false'), ('core.logAllRefUpdates', 'false'), ('sparse.expectFilesOutsideOfPatterns', 'true')): git('config', *c)      # (the last: assets/ lies here by our hand; unsaid, a checkout sweeps it away)
++    for l in filter(None, git('config', '--local', '--get-regexp', r'^(remote\.origin\.(url|promisor|partialclonefilter)|extensions\.partialclone)$', cwd=R, ok=False).split('\n')): git('config', *l.split(' ', 1)); l.startswith('extensions') and git('config', 'core.repositoryformatversion', '1')      # (where the project was cloned without its older files, git fetches one when it is asked for: here too)
++    (DESK / '.git/info/exclude').write_text('node_modules\ndist\ndist.refused\nassets\nbundle.js\nhellnote.html\nwrapped.html\n__pycache__\n'); git('sparse-checkout', 'set', '--no-cone', '/*', '!/*/', '/src/', '/tools/', '!/tools/farm/ask/', '!/tools/farm/card/', '!/tools/farm/card1/', '/docs/inventory/', '/masters/v34.0/faces/cast/run/', '/masters/**/voices/phone.json', '/masters/**/sound/breath/MADE.json'); git('read-tree', '-m', '-u', 'HEAD')
++    sh('cp', '-al', R / 'assets', DESK / 'assets')      # (hard links, nothing copied)
++    for f in filter(None, git('diff', '--name-only', tip, '--', 'assets', cwd=R).split('\n')): from_git(f, tip, R)      # (the tip's own bytes, where the working copy has gone on)
++    modules(); sh('python3', '-I', 'tools/assemble.py', '--same', '--brief')      # (this brings the chapters' parts in, too)
++    return tip
++def modules():
++    """node_modules is the repository's, a link to each package; its .cache is the desk's own: what one build keeps there is renamed into place, and of two builds side by side in one folder the second found its file gone (25 Dec 2026: two steps of a desk gave no answer)"""
++    m = desk() / 'node_modules'; m.mkdir(exist_ok=True)
++    for f in (R / 'node_modules').iterdir():
++        if f.name == '.cache': shutil.copytree(f, m / '.cache', copy_function=shutil.copy2, dirs_exist_ok=True)
++        elif not (m / f.name).is_symlink(): (m / f.name).symlink_to(f.resolve())
++def from_git(f, at, where=None):
++    (desk() / f).unlink(missing_ok=True); b = subprocess.run(['git', 'show', f'{at}:{f}'], cwd=where or desk(), capture_output=True)
++    if b.returncode: return
++    (desk() / f).parent.mkdir(parents=True, exist_ok=True); q = R / f
++    if q.exists() and q.read_bytes() == b.stdout: os.link(q, desk() / f)
++    else: (desk() / f).write_bytes(b.stdout)
++def new_assets():
++    """what the desk's assets have that the repository's have not: another file under a name, or a new name"""
++    out = []
++    for d, _, fs in os.walk(desk() / 'assets'):
++        for f in fs:
++            p = os.path.join(d, f); r = os.path.relpath(p, desk()); q = R / r
++            if not q.exists() or (q.stat().st_ino != os.stat(p).st_ino and not filecmp.cmp(p, q, shallow=False)): out.append(r)
++    made = set(sh('git', 'check-ignore', '--stdin', cwd=R, inp='\n'.join(out) + '\n', ok=False).stdout.split('\n')) if out else (); return sorted(r for r in out if r not in made)      # (the packs of sound a build lays there are nobody's piece)
++
++# ---- the pieces
++def outs(): return {J['out']: (J.get('key'), str(f.parent.relative_to(desk())) + '/') for f in [*(desk() / 'masters').glob('*/chapter.json'), *(desk() / 'masters/up').glob('*/chapter.json')] for J in [json.loads(f.read_text(encoding='utf-8'))]}
++def out_of(key=None):
++    key = key or KEYS[0]; q = next(((o, h) for o, (k, h) in outs().items() if k == key), None); return q or stop(f'no chapter.json tells of {key}')
++def whole(base):
++    """one mark for what the desk made: the chapter's own, or of several one of them all"""
++    S = [sha1(base / out_of(k)[0]) for k in KEYS]; return S[0] if len(S) == 1 else hashlib.sha1(' '.join(S).encode()).hexdigest()[:12]
++def apply(d, k):
++    t = pathlib.Path(d).read_text(encoding='utf-8', errors='replace'); F = set(re.findall(r'^\+\+\+ b/([^\t\n]+)', t, re.M)) | set(re.findall(r'^--- a/([^\t\n]+)', t, re.M))
++    if not F: stop(f'piece {k}, {short(d)}: no diff is in it')
++    x = ['--exclude=' + o for o, (_, h) in outs().items() if o in F and any(f.startswith(h) and re.match(r'(parts|pinned|script)/|chapter\.json$|assemble\.py$', f[len(h):]) for f in F)]; r = sh('git', 'apply', '--check', '--whitespace=nowarn', *x, d, ok=False)
++    if r.returncode: stop(f'piece {k}, {short(d)}, DOES NOT LIE on the tip' + (f' with the {k - 1} before it' if k > 1 else '') + ': it is to be cut again', r.stderr)
++    git('apply', '--whitespace=nowarn', *x, d)
++def recipe(c, k):
++    """a recipe runs in the copy. A file made again in the old one's place would be the repository's own (they are one file until then): those it names are copied first, and that nothing of the repository's has changed is looked at after it"""
++    t = c + '\n' + '\n'.join((DESK / w).read_text(encoding='utf-8', errors='replace') for w in re.findall(r'[\w./-]+\.(?:sh|py|mjs|js)\b', c) if (DESK / w).is_file())
++    for n in set(re.findall(r'\w+', t)):
++        for f in (DESK / 'assets').glob(n + '.*'):
++            if f.is_file() and os.stat(f).st_nlink > 1: b = f.read_bytes(); f.unlink(); f.write_bytes(b)
++    was = git('status', '--porcelain', '--', 'assets', cwd=R); r = sh('bash', '-c', c, ok=False, secs=1800)
++    if not LAY and git('status', '--porcelain', '--', 'assets', cwd=R) != was: stop(f'piece {k}, run:{c}, WROTE INTO THE REPOSITORY\'S OWN assets/: put them back with git, and mend the recipe (a new file beside the old one, then mv)')
++    if r.returncode: stop(f'piece {k}, run:{c}, did not run', r.stdout + r.stderr)
++def lay(k, p):
++    said = ''; was = set(git('status', '--porcelain', '-uall').split('\n'))
++    if p.startswith('run:'): recipe(p[4:], k)
++    else:
++        q = pathlib.Path(p).resolve(); q.is_file() or stop(f'piece {k}: {p} is not there'); s = q.with_suffix('.said'); said = s.read_text(encoding='utf-8').strip() if s.exists() else ''; apply(q, k)
++    N = [] if LAY else new_assets(); F = [l[3:] for l in git('status', '--porcelain', '-uall').split('\n') if l and l not in was] if LAY else [l[3:] for l in git('status', '--porcelain', '-uall').split('\n') if l] + N; r = sh('python3', '-I', 'tools/assemble.py', '--touched', inp='\n'.join(F) + '\n', ok=False)
++    if r.returncode: stop(f'piece {k}, {short(p)}: the chapter could not be put together', r.stdout + r.stderr)
++    if LAY: return {'piece': short(p), 'files': len(F), 'said': said}
++    git('add', '-A', '--sparse', '--', *[f for f in ('src', 'tools', 'docs', 'masters', 'build.py', 'wrap.py', 'shell.html') if (DESK / f).exists()]); git('add', '-u'); N and (git('update-index', '--no-skip-worktree', '--', *[f for f in N if git('ls-files', '--', f)]), git('add', '--sparse', '-f', '--', *N))
++    git('commit', '-q', '--allow-empty', '-m', '\n'.join((f'piece {k}: {short(p)}', '', f'Chapters: {", ".join(KEYS)} (the lift)', said, SAID if k == len(PIECES) else ''))); return {'piece': short(p), 'files': len(git('show', '--name-only', '--format=', 'HEAD').split()), 'commit': git('rev-parse', 'HEAD').strip(), 'said': said}
++def stand_at(at):
++    """the copy as it was with the first pieces: git's files, and the bodies"""
++    tip = (desk() / '.git/lift').read_text(); was = set(new_assets()); git('checkout', '-q', '-f', at)
++    for f in was | set(new_assets()) | set(filter(None, git('diff', '--name-only', tip, at, '--', 'assets').split('\n'))): from_git(f, at)
++
++# ---- the build, and what is asked of it
++def build(tag=''):
++    t = time.time(); r = sh('node', 'tools/build.mjs', env={'ENC_DISTLINK': '1', 'ENC_NOZIP': '1'}, ok=False, secs=900); w = r.stdout + r.stderr; (WORDS / f'build{tag}.txt').write_text(w, encoding='utf-8')
++    for f in ('hellnote.html', 'wrapped.html', 'bundle.js'): (desk() / f).unlink(missing_ok=True)      # (the single file twice over: two hundred megabytes nobody asks for here)
++    return r.returncode, time.time() - t, [l.strip()[:200] for l in w.split('\n') if re.search(r'REFUSED|FAILED|[Ee]rror', l)][:20] if r.returncode else []
++MOVE = 'node tools/filmcheck/filmcheck.mjs'
++def asks():
++    """name: (the command, gigabytes, seconds at the most)"""
++    has = lambda p: (desk() / p).exists(); n = 4 if MANY and len(KEYS) < 4 else 2; tip = (desk() / '.git/lift').read_text()
++    Q = {'merge gate': (f'python3 -I tools/mergegate.py {tip} --to HEAD', 0.2, 300), 'chaptertest': ('node chaptertest.mjs', 0.4, 300), 'faces on their lines': ('node tools/face/lates.mjs', 0.6, 300), 'words on the page': ('node runtests.mjs text', 1.4, 900)}
++    for k in KEYS:      # (each chapter for itself; of several, its name stands behind the check's)
++        of = f' · {k}' if len(KEYS) > 1 else ''; Q[f'asked for and not there{of}'] = (f'node tools/askscan.mjs --ch {k}', 0.6, 300)
++        if has(out_of(k)[1] + 'parts/a_twins.js'): Q[f'table of seams{of}'] = (f'node tools/twins.mjs {k}', 1.0, 300)
++        if k == 'e5c5' or has(f'tools/filmcheck/films/{k}.js'): Q[f'motion, desktop{of}'] = (f'PLAIN=1 CH={k} PAGES={n} {MOVE}', 2.4, 1500); Q[f'motion, phone{of}'] = (f'PLAIN=1 FRAME=phone CH={k} PAGES={n} {MOVE}', 2.4, 1500)
++        Q[f'net{of}'] = (f'node tools/net/net.mjs check {k} --moments --all --words 400', 2.6, 1500); Q[f'inventory{of}'] = (f'node tools/inventory.mjs {k} --run --brief', 1.6, 900)
++        if k != 'ch1': Q[f'ways in{of}'] = (f'NODE_OPTIONS=--import=$PWD/tools/farm/nodraw.mjs node waystest.mjs {k} --nopic', 1.6, 1500)      # (chapter 1 is the title's own world: there is one way into it)
++    return {k: v for k, v in Q.items() if (not ONLY or any(o.strip() in k for o in ONLY.split(','))) and not any(s.strip() and s.strip() in k for s in SKIP.split(','))}
++flat = lambda l: re.sub(r'\s+', ' ', l.strip())
++def finds(n, w):
++    """what a check found, a line each"""
++    W = w.split('\n')
++    if n.startswith('motion'): F = [flat(re.sub(r'\bNEW\b\s+', '', l, count=1)) for l in W if re.match(r'\s{6,}(?:\w+ +)?NEW +\S', l)] + [flat(l) for l in W if 'DID NOT FINISH' in l]
++    elif n.startswith('net'): F = [flat(l) for l in W if re.match(r'\s{4}\S', l) and not l.strip().startswith('and ')]
++    elif n.startswith('ways in'):      # (NOT <chapter> <where> by <the way in>: what differs; and what else differs there, a line each under it)
++        F, at = [], ''
++        for l in W:
++            m = re.match(r'\s*\d+s NOT (?:the same )?(.+? by [^:]+): (.*)', l)
++            if m: at = m[1]; F.append(f'{at}: {flat(m[2])}')
++            elif at and re.match(r'\s{8}\S', l): F.append(f'{at}: {flat(l)}')
++            else: at = ''
++    elif n.startswith(('merge gate', 'inventory')): F = [flat(re.sub(r'^\s*(GONE|SHORTENED)\s+', '', l)) for l in W if re.match(r'\s+(GONE|SHORTENED)\b', l)] or [flat(l) for l in W if l.startswith('STOP')]
++    else: F = [flat(l) for l in W if re.search(r'\b(FAIL\w*|STOP|RED|NEW|GONE|REFUSED|Error|ERROR|false)\b', l)][:40]
++    return [f[:220] for f in F] or ['it stopped: ' + (flat([l for l in W if l.strip()][-1])[:180] if w.strip() else 'not a word')]
++def same(n, a, b):
++    """is it the same finding? A fault of a film may come a little sooner or later, or be a little larger"""
++    if a == b: return True
++    q = [re.match(r'(.*?) (\d+\.\d+) to (\d+\.\d+) x\d+ worst \S+ (.*)', x) for x in (a, b)]
++    if n.startswith('motion') and all(q): return q[0][1] == q[1][1] and abs(float(q[0][2]) - float(q[1][2])) < 1.5
++    return re.sub(r'\d+(\.\d+)?', '#', a) == re.sub(r'\d+(\.\d+)?', '#', b)
++def told(out, n, x, secs, w, tag):
++    (WORDS / (re.sub(r'\W+', '-', n) + tag + '.txt')).write_text(w, encoding='utf-8'); F = finds(n, w) if x else []; V = [flat(l) for l in w.split('\n') if l.strip()]
++    with LOCK: out[n] = {'x': x, 'secs': secs, 'finds': F, 'last': (V[-1] if V else '')[:170]}
++    say(('ok ' if not x else 'RED ') + n + (f' · with {tag[1:]} pieces' if tag else '') + f' · {secs:.0f} s · ' + (out[n]['last'] if not x else f'{len(F)} found'))
++def ask(Q, tag=''):
++    """side by side, as many as there is memory and there are cores for"""
++    out, on, left, K = {}, {}, dict(Q), desk(); room = lambda: next(int(l.split()[1]) / 1e6 for l in open('/proc/meminfo') if l.startswith('MemAvailable'))
++    def one(n, c, gb, secs):
++        MINE.desk = K; t = time.time()
++        try: r = sh('bash', '-c', c, env={'ENC_DIST': str(K / 'dist'), 'NODRAW': '1'}, ok=False, secs=secs); x, w = r.returncode, r.stdout + r.stderr
++        except subprocess.TimeoutExpired: x, w = 124, f'it was not done in {secs} s'
++        told(out, n, x, time.time() - t, w, tag); on.pop(n)
++    while left or on:
++        for n, v in list(left.items()):
++            with LOCK: busy = len(on)
++            if busy and (busy >= max(2, os.cpu_count() or 4) or v[1] > room() - 0.8): continue
++            left.pop(n); on[n] = v[1]; threading.Thread(target=one, args=(n, *v), daemon=True).start(); time.sleep(1.5 if v[1] > 1 else 0.1)      # (one that is starting has not taken its memory yet)
++        time.sleep(0.4)
++    return out
++# ---- the desk's work
++def main():
++    say(f'{KEY}: {len(PIECES)} pieces'); tip = lay_desk(); say(f'the copy is laid on {tip[:8]}'); P = []; n = len(PIECES)
++    for k, p in enumerate(PIECES, 1): P.append(lay(k, p)); say(f'piece {k} lies: {P[-1]["piece"]} ({P[-1]["files"]} files)')
++    x, secs, F = build(); say(f'built in {secs:.0f} s' if not x else 'THE BUILD IS REFUSED: ' + '; '.join(F[:3])); D = L / f'{KEY}.lift.diff'; D.write_text(git('diff', tip, 'HEAD', '--', '.', ':(exclude)assets'), encoding='utf-8'); N = new_assets(); made = DESK / out_of()[0]
++    for f in N: (L / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(DESK / f, L / f)
++    got = {'the build': {'x': x, 'secs': secs, 'finds': F, 'last': ''}, **({} if x else ask(asks()))}; red = {m: v for m, v in got.items() if v['x']}; at, more = {}, []
++    if red and not FAST:
++        all_ = asks()
++        def step(k, M):
++            """the checks M asked again with the first k pieces, where the machine has the cores on a desk of its own beside the others"""
++            if MANY:      # (a copy of its own, not links: what is written INTO a file that two share is written into both. Only assets/, which nothing writes into, is shared; dist/ it builds)
++                Y = YARD / f'lift.desk.{k}'; away(Y); Y.mkdir(parents=True); sh('bash', '-c', f'tar cf - --exclude=./assets --exclude=./dist . | tar xf - -C {shlex.quote(str(Y))} && cp -al assets {shlex.quote(str(Y))}/', cwd=DESK); MINE.desk = Y
++            stand_at(P[k - 1]['commit'] if k else tip); q = at.setdefault(k, {}); bx, bs, bf = build(f'.{k}') if x or any(not m.startswith(('merge gate', 'chaptertest', 'asked for', 'table of seams')) for m in M) else (0, 0, []); q['the build'] = {'x': bx, 'finds': bf}; bx or q.update(ask({m: all_[m] for m in M if m in all_}, f'.{k}')); MANY and away(MINE.desk)
++        say('who brought it: first the tip as it is, for ' + ', '.join(red)); step(0, red); MINE.__dict__.pop('desk', None); more = [m for m, v in red.items() if any(not any(same(m, f, g) for g in at[0].get(m, {}).get('finds', [])) for f in v['finds'])]
++        if more and n > 1:
++            say('not there before: some of ' + ', '.join(more) + ': the pieces one more each time'); U = [threading.Thread(target=step, args=(k, more)) for k in range(1, n)]; [(u.start(), MANY or u.join()) for u in U]; [u.join() for u in U]
++        if not MANY: stand_at(P[-1]['commit'])
++    dumb = lambda k, m: not at.get(k, {}).get(m) or (at[k][m]['finds'] or [''])[0].startswith(('it stopped', 'it was not done')) and not red[m]['finds'][0].startswith(('it stopped', 'it was not done'))
++    def who(m, f):
++        """with how many pieces a finding was first seen: 0 today's own, -1 not known (a step gave no answer)"""
++        for k in range(n):
++            if k and m not in more: return n
++            if dumb(k, m): return -1
++            if any(same(m, f, g) for g in at[k][m]['finds']): return k
++        return n
++    fresh = {m: [f for f in v['finds'] if FAST or who(m, f)] for m, v in red.items()}; green = not any(fresh.values()); ok = [m for m in got if not got[m]['x'] and m != 'the build']
++    b = lambda c, at, f: sum(1 for _ in json.loads(sh('git', 'show', f'{at}:tools/filmcheck/{c}/{f}.json', ok=False).stdout or '{"faults":[]}').get('faults', [])); known = [f'{c + ", " if len(KEYS) > 1 else ""}{w} {b(c, tip, f)} -> {b(c, "HEAD", f)}' for c in KEYS if (DESK / f'tools/filmcheck/{c}').exists() for w, f in (('a desktop', 'baseline'), ('a phone', 'baseline-phone'))]
++    p = [f'# The lift desk · {KEY}: {"GREEN" if green else "RED"}', '', f'{n} pieces on {tip[:8]}, {time.time() - T0:.0f} s. ' + ('The chapter: ' if len(KEYS) == 1 else 'The chapters: ') + ', '.join(f'`{out_of(c)[0]}` sha1 {sha1(DESK / out_of(c)[0])}' for c in KEYS) + '.' + (f' Known faults of its films: {", ".join(known)}.' if known else ''), '']
++    p += [f'{k}. {q["piece"]}: lies, {q["files"]} files' for k, q in enumerate(P, 1)] + ['', '**Green:** ' + '; '.join((['the build and its nine checks'] if not x else []) + [m + (f' ({got[m]["last"]})' if m.startswith(('net', 'inventory', 'motion')) and len(KEYS) == 1 else '') for m in ok]) + '.']
++    if red:
++        p += ['', '**Red' + (', and all of it stood before any piece' if green else '') + ':**']
++        for m, v in red.items():
++            S, most = fresh[m] or v['finds'], 10 if fresh[m] else 2; p += [f'- {m}: ' + (f'{len(fresh[m])} brought by the pieces' + (f' (and {len(v["finds"]) - len(fresh[m])} that stood before any)' if len(v['finds']) > len(fresh[m]) else '') if fresh[m] and not FAST else f'{len(v["finds"])}' + ('' if FAST else ', every one of them there before any piece (today\'s own)'))] + [f'    - {f}' + ('' if FAST or not who(m, f) else ' · who brought it is not known: a step gave no answer' if who(m, f) < 0 else f' · **piece {who(m, f)}, {P[who(m, f) - 1]["piece"]}**') for f in S[:most]] + ([f'    - and {len(S) - most} more: words/'] if len(S) > most else [])
++    p += ['', f'**To lay:** `sh tools/lift.sh --lay {A[0]} <the pieces> --sha1 {whole(DESK)}`; as one diff there: `{D}` ({D.stat().st_size} bytes)' + (f'; {len(N)} files of assets/ made or changed: ' + ', '.join(f'{os.path.basename(f)} {sha1(DESK / f)}' for f in N[:12]) if N else '') + '.', '', 'Its commit carries:', '', f'    Chapters: {", ".join(KEYS)} (the lift)', *['    ' + l for q in P for l in q['said'].split('\n') if l], *['    ' + l for l in SAID.split('\n') if l]]
++    (L / 'page.md').write_text('\n'.join(p) + '\n', encoding='utf-8'); print('\n' + '\n'.join(p)); print(f'\n(every word: {WORDS}/)'); away(DESK); sys.exit(0 if green else 1)
++def lay_it():
++    """the reader's own hand, in this tree: the pieces must meet nothing that is not committed, and the chapter must be the desk's"""
++    T = {f for p in PIECES if not p.startswith('run:') for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', pathlib.Path(p).read_text(encoding='utf-8', errors='replace'), re.M)}; dirty = [f for f in (l[3:] for l in git('status', '--porcelain', '-uall').split('\n') if l) if f in T or f in {out_of(k)[0] for k in KEYS}]
++    if dirty: stop('these the pieces touch, and they are changed here already: ' + ', '.join(dirty[:8]))
++    P = [lay(k, p) for k, p in enumerate(PIECES, 1)]; [say(f'piece {k} lies: {q["piece"]} ({q["files"]} files)') for k, q in enumerate(P, 1)]; made = whole(R); say(f'{", ".join(out_of(k)[0] for k in KEYS)}: {made}' + ('' if not SHA else ', the one the desk asked' if made == SHA else f', AND NOT THE DESK\'S {SHA}: another tip, other pieces or another order'))
++    print('\nIts commit carries:\n\n' + '\n'.join([f'    Chapters: {", ".join(KEYS)} (the lift)', *['    ' + l for q in P for l in q['said'].split('\n') if l]])); sys.exit(1 if SHA and made != SHA else 0)
++def send():
++    """the whole desk away as one job, this file and the pieces with it"""
++    W, c = [pathlib.Path(__file__).resolve()], []
++    for p in PIECES:
++        if p.startswith('run:'): c.append(p); continue
++        q = pathlib.Path(p).resolve(); q.is_file() or sys.exit(f'{p} is not there (a piece is a .diff, or a recipe: run:...)'); W += [f for f in (q, q.with_suffix('.said')) if f.exists()]; c.append('farm-with/' + q.name)
++    if len({f.name for f in W}) < len(W): sys.exit('two pieces have one name: ' + ', '.join(f.name for f in W))
++    card = pathlib.Path('/tmp/enc-farm/card2.json'); on = ON or ('card2' if card.exists() and not json.loads(card.read_text()).get('held') else 'github'); key = hashlib.sha1(b''.join(f.read_bytes() for f in W)).hexdigest()[:12]; o = [*(['--fast'] if FAST else []), *[x for n, v in (('--said', SAID), ('--only', ONLY), ('--skip', SKIP)) if v for x in (n, v)]]
++    r = subprocess.Popen([str(x) for x in (sys.executable, '-I', R / 'tools/farm/farm.py', 'ask', f'lift {KEY}', f'PIECES_ARE={key} python3 -I farm-with/{W[0].name} ' + ' '.join(shlex.quote(x) for x in (A[0], *c, *o)), '--with', ','.join(map(str, W)), '--on', on, '--want', 'assets browser', '--mins', '60', '--by', 'LIFT', '--rank', '0.5', *(['--commit', TIP] if TIP else []))], cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); w = ''
++    for l in r.stdout: w += l; print(l, end='', flush=True)
++    m = re.search(r'words in (\S+)', w); f = pathlib.Path(m[1]) / (re.sub(r'[^\w.-]', '_', f'lift {KEY}') + '.txt') if m else None; x = r.wait()
++    if f and f.exists(): t = f.read_text(encoding='utf-8'); print('\n' + (t[t.index('# The lift desk'):] if '# The lift desk' in t else t[-3000:]))
++    sys.exit(x)
++lay_it() if LAY else main() if THERE else send()
+diff --git a/farm-with/b-e5c4-camera.diff b/farm-with/b-e5c4-camera.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/b-e5c4-camera.diff
+@@ -0,0 +1,413 @@
++diff --git a/docs/V35.0-E5C4.md b/docs/V35.0-E5C4.md
++index 9f28ea90..f698be7c 100644
++--- a/docs/V35.0-E5C4.md
+++++ b/docs/V35.0-E5C4.md
++@@ -42,4 +42,5 @@ From blind judges who did not know which version was new, seen in both versions
++ - [ ] PEOPLE SMILE where they should be afraid (endings D 18 and 48 s, B 20 s, opening 49 s), and in nearly every wide picture they stand with their arms held off the body, palms open.
++ - [ ] Ryan's eyelids are strips of pale plaster near (ending A 112 s). Auntie Lily leans back from the ankles and her blouse has torn wedges at both armpits (opening 17 and 49 s).
++ - [ ] The fall is a man sitting back in the air with no stumble (ending D 24.6 s); the old man's sleeve goes through the boy's arm (D 54.6 s); the torch's light leaves two men at one stroke (turn, 0.8 s).
++-- [ ] Two glitches of one picture each: it brightens (ending D 24.6 s) and the bowl vanishes just before the cut (ending C 80.5 s). At the balcony on a phone the town's picture ends in mid sky with a straight edge (ending C 80.6 s): a small step of the lens to the left hides it.
+++- [ ] Two glitches of one picture each: it brightens (ending D 24.6 s) and the bowl vanishes just before the cut (ending C 80.5 s). (At the balcony the town's picture ended in mid sky with a straight edge, ending C 80.6 s: mended with the camera, the picture's wall turned along the way they look.)
+++- [ ] FROM THE BLIND JUDGE OF ITS CAMERA (25 Dec 2026, 06:14: the new one in all six pairs that differ, both controls called the same), seen in BOTH versions: "his pale peach eyelids: the worst fault of the whole set" (Ryan, near, when he looks down: F-CAST's nine heads); "orange cut blocks under the grass" (the tufts along the path at the old tree: the place's lane); "flat lighting, nobody throws a shadow" (the hawker centre and his flat: H-LIGHT's piece).
++diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
++index a803ea7d..a2223789 100644
++--- a/masters/v32.0/parts/c_yfilm.js
+++++ b/masters/v32.0/parts/c_yfilm.js
++@@ -355,11 +355,12 @@
++     }
++     function picTurn(T) {
++       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
++-      const ahead = P3(STATION.turn.line.s - 3, 0.2, 1.3);
+++      /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
+++      const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
++       const keys = [
++-        keyAt(0, 'ahead', eye, ahead, { cut: true, fp: 66, fd: 56 }),
++-        /* (half round, back down the path: on him a third of a second before he speaks. It was done in 0.3 s from the film's first frame) */
++-        keyAt(T.ry54t1 - 0.3, 'ryan', eye, rface, { fp: 56, fd: 46, turn: true }),
+++        /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
+++        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
+++        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
++         keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
++         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
++            plumb line so his face is seen and not the top of his head) */
++diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
++index aab2b7de..f9e91220 100644
++--- a/masters/v32.0/parts/c_ymorning.js
+++++ b/masters/v32.0/parts/c_ymorning.js
++@@ -77,10 +77,12 @@
++          behind everything of the flat. Unseen until its picture lands (v4.7) */
++       const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
++         const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
++-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
++-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
++-        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
++-        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+++        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head: the wall it is on is turned that way by 14 degrees, and its two ends go into the haze) */
+++        const TO = 14 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
+++        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N - TO, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+++          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+++        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(ends, 4)); geo.setIndex(idx);
+++        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
++         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
++         if (!have('w54view')) waiting.add('w54view');
++         else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
++@@ -166,7 +168,10 @@
++       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
++       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
++          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
++-      const doorClose = [HX - 3.8, EYE, -0.55];
+++      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
+++      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
+++      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
+++      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
++       keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
++       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
++       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
++@@ -178,8 +183,9 @@
++       /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
++          picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
++       const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
++-      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
++-      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
+++      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
+++      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
++       /* the altar: the bowl, the candle, the Buddha; a slow push in */
++       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
++       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
++diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
++index 8b63a24f..21d7001f 100644
++--- a/masters/v32.0/parts/d_play.js
+++++ b/masters/v32.0/parts/d_play.js
++@@ -124,6 +124,13 @@
++       /* (a probe's handle on the script as the chapter holds it) */
++       script: { SECS, LINES, SAID, VOICED },
++       films: FILMSAPI,
+++      /* (v35.0, the hundred-and-eleventh seam: the close pictures laid over the opening, z_tail.js LIFE54) whom such a picture is of; and as each is drawn, everybody's body is chosen by ITS lens (v26.5: the full one near it) */
+++      filmHead: (n) => (cast[n] ? cast[n].group : null),
+++      filmCut: (() => { const v = new THREE.Vector3(), out = [], seen = new Set(); return (n, how) => { if (how === 'on') seen.clear(); if (how !== 'draw') return; lodTick();
+++        /* (through so long a lens everybody within six metres reads as near: only whoever stands in that picture is given a full body, and keeps it while it lasts; the others keep the one they have) */
+++        const th = Math.tan((camera.fov || 72) * Math.PI / 360), tw = th * camera.aspect; out.length = 0;
+++        for (const P of people) { if (!P.ready || P.driver || P.force != null || !P.group.visible || seen.has(P)) continue; const g = P.group.position, d = -v.set(g.x, g.y + 1.2, g.z).applyMatrix4(camera.matrixWorldInverse).z; if (d > 0.3 && Math.abs(v.x) < d * tw + 0.35) { seen.add(P); continue; } P.force = Math.max(1, P.lvNow); out.push(P); }
+++        peopleLevels(); for (const P of out) P.force = null; }; })(),
++       hotspots: worldHotspots(hotspots),
++       updateNotes, updatePile, updateFire, updateSlow,
++       snap, restore, reset, dispose
++diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
++index db1326f2..6355a54d 100644
++--- a/masters/v32.0/parts/z_tail.js
+++++ b/masters/v32.0/parts/z_tail.js
++@@ -89,10 +89,33 @@
++     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
++   }
++ 
+++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C4.md 2): the engine's
+++     hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
+++     frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
+++     The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
+++  const LIFE54 = (() => {
+++    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+++    return {
+++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
+++        [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+++        [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+++        [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+++        [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+++      ] },
+++      fence: N(1.1),
+++      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
+++      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
+++      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]] }),
+++      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]] }),
+++      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]] })
+++    };
+++  })();
+++
++   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c4 = Object.assign(DATA, {
++     build,
++     intro,
++     films: { fence: filmFence, turn: filmTurn },
+++    filmLife: LIFE54,
++     scenes: [scEndA, scEndB, scEndC, scEndD]
++   });
++ })();
++diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
++index 6af576ec..394c3570 100644
++--- a/src/chapters/e5/e5c4.js
+++++ b/src/chapters/e5/e5c4.js
++@@ -10254,11 +10254,12 @@
++     }
++     function picTurn(T) {
++       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
++-      const ahead = P3(STATION.turn.line.s - 3, 0.2, 1.3);
+++      /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
+++      const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
++       const keys = [
++-        keyAt(0, 'ahead', eye, ahead, { cut: true, fp: 66, fd: 56 }),
++-        /* (half round, back down the path: on him a third of a second before he speaks. It was done in 0.3 s from the film's first frame) */
++-        keyAt(T.ry54t1 - 0.3, 'ryan', eye, rface, { fp: 56, fd: 46, turn: true }),
+++        /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
+++        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
+++        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
++         keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
++         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
++            plumb line so his face is seen and not the top of his head) */
++@@ -11225,10 +11226,12 @@
++          behind everything of the flat. Unseen until its picture lands (v4.7) */
++       const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
++         const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
++-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
++-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
++-        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
++-        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+++        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head: the wall it is on is turned that way by 14 degrees, and its two ends go into the haze) */
+++        const TO = 14 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
+++        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N - TO, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+++          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+++        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(ends, 4)); geo.setIndex(idx);
+++        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
++         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
++         if (!have('w54view')) waiting.add('w54view');
++         else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
++@@ -11314,7 +11317,10 @@
++       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
++       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
++          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
++-      const doorClose = [HX - 3.8, EYE, -0.55];
+++      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
+++      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
+++      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
+++      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
++       keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
++       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
++       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
++@@ -11326,8 +11332,9 @@
++       /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
++          picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
++       const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
++-      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
++-      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
+++      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
+++      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
++       /* the altar: the bowl, the candle, the Buddha; a slow push in */
++       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
++       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
++@@ -14545,6 +14552,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
++       /* (a probe's handle on the script as the chapter holds it) */
++       script: { SECS, LINES, SAID, VOICED },
++       films: FILMSAPI,
+++      /* (v35.0, the hundred-and-eleventh seam: the close pictures laid over the opening, z_tail.js LIFE54) whom such a picture is of; and as each is drawn, everybody's body is chosen by ITS lens (v26.5: the full one near it) */
+++      filmHead: (n) => (cast[n] ? cast[n].group : null),
+++      filmCut: (() => { const v = new THREE.Vector3(), out = [], seen = new Set(); return (n, how) => { if (how === 'on') seen.clear(); if (how !== 'draw') return; lodTick();
+++        /* (through so long a lens everybody within six metres reads as near: only whoever stands in that picture is given a full body, and keeps it while it lasts; the others keep the one they have) */
+++        const th = Math.tan((camera.fov || 72) * Math.PI / 360), tw = th * camera.aspect; out.length = 0;
+++        for (const P of people) { if (!P.ready || P.driver || P.force != null || !P.group.visible || seen.has(P)) continue; const g = P.group.position, d = -v.set(g.x, g.y + 1.2, g.z).applyMatrix4(camera.matrixWorldInverse).z; if (d > 0.3 && Math.abs(v.x) < d * tw + 0.35) { seen.add(P); continue; } P.force = Math.max(1, P.lvNow); out.push(P); }
+++        peopleLevels(); for (const P of out) P.force = null; }; })(),
++       hotspots: worldHotspots(hotspots),
++       updateNotes, updatePile, updateFire, updateSlow,
++       snap, restore, reset, dispose
++@@ -14858,10 +14872,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
++     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
++   }
++ 
+++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C4.md 2): the engine's
+++     hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
+++     frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
+++     The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
+++  const LIFE54 = (() => {
+++    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+++    return {
+++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
+++        [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+++        [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+++        [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+++        [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+++      ] },
+++      fence: N(1.1),
+++      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
+++      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
+++      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]] }),
+++      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]] }),
+++      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]] })
+++    };
+++  })();
+++
++   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c4 = Object.assign(DATA, {
++     build,
++     intro,
++     films: { fence: filmFence, turn: filmTurn },
+++    filmLife: LIFE54,
++     scenes: [scEndA, scEndB, scEndC, scEndD]
++   });
++ })();
++diff --git a/tools/net/allow/e5c4-2.json b/tools/net/allow/e5c4-2.json
++new file mode 100644
++index 00000000..433a46f4
++--- /dev/null
+++++ b/tools/net/allow/e5c4-2.json
++@@ -0,0 +1,163 @@
+++[
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening|film fence|film turn|ending A|ending B|ending C|ending D",
+++  "kind": "look",
+++  "why": "the hand of somebody behind the lens (filmLife, z_tail.js LIFE54; Chad's R244): the film look and the soft focus that belong to it, on the picture alone. The film's own lens, every body, word, sound and second stand as they were"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "Buffer 205297 < e5c4",
+++  "sign": "new",
+++  "from": 20.8,
+++  "to": 81.1,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "char1 33276 < Armature",
+++  "sign": "new",
+++  "from": 20.8,
+++  "to": 81.1,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "Buffer 196096 < e5c4",
+++  "sign": "new",
+++  "from": 41.6,
+++  "to": 46.1,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "char1 30823 < Armature",
+++  "sign": "new",
+++  "from": 41.6,
+++  "to": 46.1,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "Buffer 221816 < e5c4",
+++  "sign": "new",
+++  "from": 52.3,
+++  "to": 57.3,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "opening",
+++  "kind": "seen",
+++  "who": "char1 37790 < Armature",
+++  "sign": "new",
+++  "from": 52.3,
+++  "to": 57.3,
+++  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "*",
+++  "kind": "thing",
+++  "who": "the view from his balcony 98 < his flat, the next morning",
+++  "sign": "changed",
+++  "why": "the town outside his window: the picture is on a curved wall that ended in the middle of the sky, a straight edge beside Ryan's head, in every shot on his balcony; the wall is turned 14 degrees along the way they look and its two ends go into the haze (the same picture, the same size)"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending A",
+++  "kind": "lens",
+++  "from": 73.0,
+++  "to": 97.2,
+++  "most": 175,
+++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending B",
+++  "kind": "lens",
+++  "from": 48.6,
+++  "to": 67.0,
+++  "most": 175,
+++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "lens",
+++  "from": 48.4,
+++  "to": 59.6,
+++  "most": 175,
+++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "char1 31522 < Armature",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "Buffer 197180 < e5c4",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "char1 31233 < Armature",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "Buffer 200575 < e5c4",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "char1 31361 < Armature",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ },
+++ {
+++  "chapter": "e5c4",
+++  "seg": "ending D",
+++  "kind": "seen",
+++  "who": "Buffer 194297 < e5c4",
+++  "sign": "new",
+++  "from": 50.6,
+++  "to": 56.2,
+++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
+++ }
+++]
++\ No newline at end of file
+diff --git a/farm-with/b-e5c4-camera.said b/farm-with/b-e5c4-camera.said
+new file mode 100644
+--- /dev/null
++++ b/farm-with/b-e5c4-camera.said
+@@ -0,0 +1,1 @@
++Films: e5c4
