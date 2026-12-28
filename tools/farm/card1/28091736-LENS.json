@@ -1,0 +1,15 @@
+{
+ "id": "28091736-LENS",
+ "by": "LENS",
+ "commit": "f300420d0eec58474cbb797dd8752fb560e3d409",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "board opening d",
+   "run": "bash tools/films/board.sh e5c4 opening with=farm-with/k15.js",
+   "mins": 15,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28091736-LENS.patch"
+}
