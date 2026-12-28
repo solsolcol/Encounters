@@ -1,0 +1,15 @@
+{
+ "id": "28115104-LENS",
+ "by": "LENS",
+ "commit": "3f15708abbe8df788815ca13ba260bca7b362cc3",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "whole, what it costs",
+   "run": "COSTS=1 bash farm-with/whole.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28115104-LENS.patch"
+}
