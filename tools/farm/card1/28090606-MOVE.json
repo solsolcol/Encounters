@@ -1,0 +1,27 @@
+{
+ "id": "28090606-MOVE",
+ "by": "MOVE",
+ "commit": "d69dba1c2f41db2018a06545d7163427f81c10b9",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e4c3 w2 both",
+   "run": "CH=e4c3 PLAIN=1 node tools/filmcheck/filmcheck.mjs 2>&1 | grep \" NEW \\|NOTHING NEW\\|NOT PASSED\" | cut -c1-230; FRAME=phone CH=e4c3 PLAIN=1 node tools/filmcheck/filmcheck.mjs 2>&1 | grep \" NEW \\|NOTHING NEW\\|NOT PASSED\" | cut -c1-230",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c3 w2 rest",
+   "run": "bash farm-with/re.sh e4c3 w2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c3 pairs b (tools/gpu/recany.mjs)",
+   "run": "bash farm-with/pr.sh e4c3 n:answers:phone n:answers:desk n:intro:desk n:between:desk",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28090606-MOVE.patch"
+}
