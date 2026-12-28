@@ -1,0 +1,21 @@
+{
+ "id": "28125847-SOUND",
+ "by": "SOUND",
+ "commit": "868e05775538f8efde0ae7a6faa4048043a3cb92",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "net",
+   "run": "node tools/net/net.mjs check e5c4",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hear proof",
+   "run": "node tools/probes/fixtureblock.mjs HEAR-PROOF",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28125847-SOUND.patch"
+}
