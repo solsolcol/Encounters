@@ -1,0 +1,23 @@
+{
+ "id": "28065735-DESKb",
+ "by": "DESKb",
+ "commit": "bdea2cacaae0ae359ba9d41260e856e4d97056e9",
+ "rank": 0.5,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c4 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 0.5 intro=53.75-54.4#1 endA=71.75-72.4#1 endB=62.75-63.4#1 endC=81.75-82.4#1 endD=56.25-56.9#1 fence=33.75-34.4#1 turn=0.75-1.4#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 0.5 intro=53.75-54.4#1 endA=71.75-72.4#1 endB=62.75-63.4#1 endC=81.75-82.4#1 endD=56.25-56.9#1 fence=33.75-34.4#1 turn=0.75-1.4#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28065735-DESKb.patch"
+}
