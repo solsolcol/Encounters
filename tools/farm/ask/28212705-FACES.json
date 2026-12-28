@@ -1,0 +1,16 @@
+{
+ "id": "28212705-FACES",
+ "by": "FACES",
+ "commit": "b1ec5bd1e6622318d15bdda68d76b1fcad0752d1",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "cafe1",
+   "run": "bash farm-with/look.sh e5c2 opening=4,8,12,16,20 turn=6,14,22,30,38 call=8,20,34,48,64 teach=6,18,30,44 A=6,18,34 B=8,24,40 C=8,22,40 D=8,28,50,68",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28212705-FACES.patch"
+}
