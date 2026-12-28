@@ -1,0 +1,57 @@
+{
+ "id": "28140048-MAIN269",
+ "by": "MAIN269",
+ "commit": "607ee3ee539ddd2aabef6e470e9acb3517eab884",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "finale motion",
+   "run": "node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "finale net",
+   "run": "node tools/net/net.mjs check e5c5",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 net",
+   "run": "node tools/net/net.mjs check e5c4",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 net",
+   "run": "node tools/net/net.mjs check e4c5",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 net",
+   "run": "node tools/net/net.mjs check e5c3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 motion",
+   "run": "node tools/filmcheck/chapter.mjs e5c3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 motion desk",
+   "run": "node tools/filmcheck/chapter.mjs e5c3 --desk",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 gone",
+   "run": "node tools/inventory.mjs e5c3 --run",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
