@@ -1,0 +1,1276 @@
+diff --git a/masters/up/ch2/parts/world_altar.js b/masters/up/ch2/parts/world_altar.js
+index dfa559cf..b7298e1f 100644
+--- a/masters/up/ch2/parts/world_altar.js
++++ b/masters/up/ch2/parts/world_altar.js
+@@ -95,6 +95,7 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+     /* -------------------------------------------------------------- dust ---
+        In the bars of streetlight, and only there. The engine drives these
+diff --git a/masters/up/ch2/parts/world_bed.js b/masters/up/ch2/parts/world_bed.js
+index 5edbbda4..cc77517f 100644
+--- a/masters/up/ch2/parts/world_bed.js
++++ b/masters/up/ch2/parts/world_bed.js
+@@ -222,7 +222,7 @@
+     door.add(doorLeaf);
+     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
+     knob.position.set(DOOR.w - 0.08, 1.02, -0.05);
+-    door.add(knob);
++    door.add(knob); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', knob: 1, at: 1.02, with: knob, paint: { leaf: matPaint } });      // (v35.0, seam 128: rails, stiles and sunk panels, its knob on both sides)
+     const DOOR_AJAR = -0.62;                   // how far open the night starts
+     const DOOR_OPEN = -1.38;                   // and how far it goes when it goes
+     door.rotation.y = DOOR_AJAR;
+@@ -305,7 +305,7 @@
+     world.add(mumDoor);
+     const mumKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
+     mumKnob.position.set(2.22, 1.02, hz0 + 0.06);
+-    world.add(mumKnob);
++    world.add(mumKnob); if (ctx.props) ctx.props.swap(mumDoor, 'leaf', { kind: 'panel', knob: 1, at: 1.02, hand: -1, with: mumKnob, paint: { leaf: matPaint } });
+ 
+     /* The batten light on the corridor ceiling. It is not a light — the hall
+        light already is — it is what a lit corridor looks like it comes from,
+diff --git a/masters/up/ch4/parts/world.js b/masters/up/ch4/parts/world.js
+index e40f4efd..be2bcb56 100644
+--- a/masters/up/ch4/parts/world.js
++++ b/masters/up/ch4/parts/world.js
+@@ -178,7 +178,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -226,7 +226,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -305,6 +305,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+diff --git a/masters/up/ch4/parts/world_things.js b/masters/up/ch4/parts/world_things.js
+index 57d7fe25..0ff9ea6e 100644
+--- a/masters/up/ch4/parts/world_things.js
++++ b/masters/up/ch4/parts/world_things.js
+@@ -345,4 +345,5 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+diff --git a/masters/up/ch5/parts/world.js b/masters/up/ch5/parts/world.js
+index eab21a45..c28247d8 100644
+--- a/masters/up/ch5/parts/world.js
++++ b/masters/up/ch5/parts/world.js
+@@ -186,7 +186,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -234,7 +234,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -313,6 +313,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+diff --git a/masters/up/ch5/parts/world_things.js b/masters/up/ch5/parts/world_things.js
+index 6d186a5e..49314963 100644
+--- a/masters/up/ch5/parts/world_things.js
++++ b/masters/up/ch5/parts/world_things.js
+@@ -351,4 +351,5 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+diff --git a/masters/up/e2c1/parts/light.js b/masters/up/e2c1/parts/light.js
+index 4741ddb4..7a9daa3a 100644
+--- a/masters/up/e2c1/parts/light.js
++++ b/masters/up/e2c1/parts/light.js
+@@ -13,7 +13,7 @@
+         bl.rotation.y = -i * 2.094; bl.rotation.z = 0.12;
+         f.add(bl);
+       }
+-      world.add(f); fans.push(f);
++      world.add(f); fans.push(f); if (ctx.props) ctx.props.put(f, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: f.children.slice(), paint: { hub: matMetal, blade3: 0x8d908b } });      // (v35.0, seam 128: pressed blades on a motor)
+     }
+     /* v7.9: PAIRED tubes, as in Chad's photograph — two lamps in one fitting
+        under a backing plate, not four lonely singles. The `tubes` array is
+@@ -24,11 +24,12 @@
+     const matTray = new THREE.MeshStandardMaterial({ color: 0xdedad0, roughness: 0.8 });
+     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
+       const tray = new THREE.Mesh(trayGeo, matTray);
+-      tray.position.set(tx, R.h - 0.012, tz); world.add(tray);
++      tray.position.set(tx, R.h - 0.012, tz); world.add(tray); const T9 = [tray];
+       for (const dz of [-0.075, 0.075]) {
+         const t = new THREE.Mesh(tubeGeo, matTube);
+-        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t);
++        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t); T9.push(t);
+       }
++      if (ctx.props) ctx.props.put(world, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, with: T9, paint: { glow: matTube, trough: matTray } });
+     }
+     /* the room's light: two points along the aisle (the phone gets one), a
+        warm-white the tubes give; `setLights(k)` is the switch */
+diff --git a/masters/up/e2c1/parts/world.js b/masters/up/e2c1/parts/world.js
+index 336e3063..bf49d22b 100644
+--- a/masters/up/e2c1/parts/world.js
++++ b/masters/up/e2c1/parts/world.js
+@@ -153,7 +153,7 @@
+     const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(DOOR_WC.w, DOOR_WC.h, 0.05), matDoor);
+     doorLeaf.position.set(DOOR_WC.w / 2, DOOR_WC.h / 2, 0);
+     doorLeaf.castShadow = !LOW; doorLeaf.receiveShadow = true;
+-    doorPivot.add(doorLeaf);
++    doorPivot.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'louvre', paint: { leaf: matDoor } });      // (v35.0, seam 128)
+     const DOOR_SHUT = 0, DOOR_AJAR = -0.35, DOOR_OPEN = -1.5;    // rotation.y, NEGATIVE swings into the block (measured, v9.1)
+     /* v8.9 (Chad): "the toilet is very buggy. When i go in, i cannot find my
+        way out. Why not just keep the toilet door open at all times so i can
+diff --git a/masters/up/e2c1/parts/world_beds.js b/masters/up/e2c1/parts/world_beds.js
+index ee015d5e..17347685 100644
+--- a/masters/up/e2c1/parts/world_beds.js
++++ b/masters/up/e2c1/parts/world_beds.js
+@@ -98,7 +98,7 @@
+ 
+     // lockers between the beds, against the wall
+     const lockers = [];
+-    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5);
++    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5), L9 = [], M9 = []; L9.seams = [];
+     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
+       const l = new THREE.Mesh(lockerGeo, matLocker);
+       l.position.set(rx < 0 ? -R.x + 0.27 : R.x - 0.27, 0.9, lz);
+@@ -109,9 +109,10 @@
+         new THREE.MeshStandardMaterial({ color: 0x2a2d2a, roughness: 0.9 }));
+       seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz);
+       seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2;
+-      world.add(seam);
++      world.add(seam); (rx < 0 ? L9 : M9).push(l); L9.seams.push(seam);
+       // v13.0: the green pack on top of each locker is gone at Chad's ask
+     }
++    if (ctx.props) { ctx.props.swap(L9, 'locker', { face: '+x', with: L9.seams, paint: { leaf: matLocker } }); ctx.props.swap(M9, 'locker', { face: '-x', paint: { leaf: matLocker } }); }      // (v35.0, seam 128)
+ 
+     /* v7.2: LOUVRED WINDOWS along the −x wall, one above each bed head — a
+        Tekong bunk is lit from both long sides, and this room was a box lit
+@@ -133,12 +134,12 @@
+       const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
+       const matTable = new THREE.MeshStandardMaterial({ color: 0xd7cfbb, roughness: 0.7 });
+       const matChair = new THREE.MeshStandardMaterial({ color: 0xb08a52, roughness: 0.8 });
+-      const top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable);
++      const T9 = [], C9 = [], top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable); T9.push(top);
+       top.position.set(TAB.x, TAB.top, TAB.z); top.castShadow = !LOW; top.receiveShadow = true;
+       world.add(top); tables.push(top);
+       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) {
+         const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), matMetal);
+-        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg);
++        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg); T9.push(lg);
+       }
+       /* three stacks of three, backs to the wall. Only the BOTTOM chair
+          carries legs — that is what a stack looks like: the ones above nest
+@@ -149,17 +150,18 @@
+       for (const sx of [-1.15, 0, 1.15]) {
+         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) {
+           const lg = new THREE.Mesh(clegGeo, matMetal);
+-          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg);
++          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg); C9.push(lg);
+         }
+         for (let i = 0; i < 3; i++) {
+           const st = new THREE.Mesh(seatGeo, matChair);
+           st.position.set(TAB.x + sx + 0.012 * i, 1.18 + i * 0.085, TAB.z); st.rotation.y = 0.025 * i;
+-          st.castShadow = !LOW; world.add(st);
++          st.castShadow = !LOW; world.add(st); C9.push(st);
+           const bk = new THREE.Mesh(backGeo, matChair);
+           bk.position.set(TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185); bk.rotation.y = 0.025 * i;
+-          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk);
++          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk); C9.push(bk);
+         }
+       }
++      if (ctx.props) { ctx.props.put(world, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: T9, inset: 0.18, paint: { top: matTable, tube: matMetal } }); ctx.props.put(world, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, with: C9, paint: { ply: matChair, tube: matMetal } }); }      // (v35.0, seam 128: bent ply on steel tube, a steel-legged table)
+     }
+ 
+     /* v7.9 (Chad's Tekong photograph): the windows are BIG and their frames
+diff --git a/masters/up/e2c1/parts/world_camp.js b/masters/up/e2c1/parts/world_camp.js
+index 4a4988b2..5cff1fcd 100644
+--- a/masters/up/e2c1/parts/world_camp.js
++++ b/masters/up/e2c1/parts/world_camp.js
+@@ -240,16 +240,17 @@
+       cap.position.set(bx, bh + 0.25, 0); world.add(cap);
+       // its floor bands and windows, on the face the line looks at
+       const matBand = new THREE.MeshStandardMaterial({ color: 0xd79a52, roughness: 0.9 });
+-      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
++      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
+       for (let f = 0; f < 3; f++) {
+         const y = 2.4 + f * 3.3;
+         const bnd = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, bw + 0.4), matBand);
+         bnd.position.set(bx - bd / 2 - 0.05, y + 1.5, 0); world.add(bnd);
+         for (let i = 0; i < 13; i++) {
+           const w = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.3, 1.6), matPane);
+-          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w);
++          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w); P9.push(w);
+         }
+       }
++      if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
+       // the grass beyond, and under the trees
+       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
+       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
+diff --git a/masters/up/e2c1/parts/world_films.js b/masters/up/e2c1/parts/world_films.js
+index 6979481b..4d595d6e 100644
+--- a/masters/up/e2c1/parts/world_films.js
++++ b/masters/up/e2c1/parts/world_films.js
+@@ -511,7 +511,7 @@
+     const matSeatA = nfm({ map: clothTex, color: 0x4a70b4, roughness: 0.9 }),
+           matSeatB = nfm({ map: clothTex, color: 0x389099, roughness: 0.9 });
+     const matHead = nfm({ map: clothTex, color: 0xd8dde2, roughness: 0.92 });     // the antimacassar every ferry seat has
+-    const ferrySeats = [];
++    const ferrySeats = [], SA = [], SB = [], S9 = [];
+     SEAT_Z.forEach((z, r) => SEAT_X.forEach((x, i) => {
+       const m = ((r + i) % 3 === 0) ? matSeatB : matSeatA;
+       const g = new THREE.Group(); g.position.set(x, 0, z); ferryRoot.add(g);
+@@ -524,8 +524,10 @@
+          the camera is looking at. */
+       fmesh(g, new THREE.BoxGeometry(0.47, 0.05, 0.14), matHead, 0, 1.135, -0.245, -0.12);
+       for (const dx of [-0.19, 0.19]) fmesh(g, seatGeo.leg, matChrome, dx, 0.21, 0.05);
+-      ferrySeats.push(g);
++      ferrySeats.push(g); (m === matSeatA ? SA : SB).push([x, 0.58, z - 0.03]); S9.push(...g.children);
+     }));
++    /* (v35.0, seam 128: they were blocks) the same seats, padded, fluted, with their shells and covers */
++    if (ctx.props) for (const [L, m] of [[SA, matSeatA], [SB, matSeatB]]) ctx.props.put(ferryRoot, [0.5, 1.16, 0.6], L, 'seat', { with: S9, fog: false, paint: { cloth: m, cover: matHead, shell: m, tube: nfm({ color: 0x4b5459, roughness: 0.4, metalness: 0.2 }) } });
+     /* ------------------------------------- and the things IN a ferry cabin
+        The shot is twenty seconds long and the eye has nothing to do in it
+        but read the room, so the room has to have something to read. Nothing
+@@ -886,15 +888,20 @@
+     fbox(paradeRoot, BLK.w, BLK.h, BLK.d, matCream, 0, BLK.h / 2, 22);
+     fbox(paradeRoot, 9.0, BLK.h + 3.2, BLK.d + 0.6, matCream, -2.0, (BLK.h + 3.2) / 2, 22);      // the stair tower
+     fbox(paradeRoot, 9.4, 0.6, BLK.d + 1.0, matGreen, -2.0, BLK.h + 3.4, 22);                    // its green cap
++    const T9 = [];
+     for (let f = 0; f < 4; f++) {
+       const y = 2.4 + f * 3.6;
+       fbox(paradeRoot, BLK.w + 0.5, 0.35, 0.4, matOchre, 0, y + 1.5, 22 - BLK.d / 2 - 0.05);     // the floor bands
+       for (let i = 0; i < 13; i++) {
+         const x = -BLK.w / 2 + 2.2 + i * 3.5;
+         if (Math.abs(x + 2.0) < 4.6) continue;                                                    // the tower's own face
+-        fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1);
++        T9.push(fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1));
+       }
+     }
++    /* (v35.0, seam 128: they were dark boxes) the bunks' windows as his photograph has them, big, black-framed, of glass louvres; the stair tower's own narrow ones at its landings; the rain's pipes and the joints of its render */
++    if (ctx.props) { const zf = 22 - BLK.d / 2, zt = zf - 0.3, cream = matCream, wall = { wall: nfm({ color: 0xdcd2bd, roughness: 0.92 }), frame: nfm({ color: 0x23272b, roughness: 0.5, metalness: 0.3 }), blade: nfm({ color: 0xa9b9bd, roughness: 0.16, metalness: 0.12 }) }; ctx.props.swap(T9, 'window', { face: '-z', kind: 'louvre', panes: 3, blades: 8, thick: 0.3, hood: 0.34, fog: false, paint: wall, room: { lit: 0.06, day: 0.9, curtain: 0, walls: [0xd4d6c8, 0xcfcab8], wide: 2 } });
++      const S = []; for (let f = 0; f < 4; f++) for (const sx of [-1, 1]) S.push([-2.0 + sx * 2.9, 4.2 + f * 3.6, zt - 0.08]); ctx.props.put(paradeRoot, [0.75, 1.9, 0.18], S, 'window', { face: '-z', kind: 'louvre', panes: 1, blades: 12, surround: 0.08, fog: false, paint: wall, room: { lit: 0, day: 0.7, curtain: 0, deep: 2.4, sill: 1.6 } });
++      ctx.props.put(paradeRoot, [0.12, BLK.h, 0.12], [-22.85, -6.75, 2.75, 22.85].map(x => [x, BLK.h / 2, zf - 0.07]), 'pipe', { face: '-z', r: 0.06, paint: { pvc: nfm({ color: 0xc9c0aa, roughness: 0.7 }) } }); }
+     fbox(paradeRoot, 2.6, 1.8, 0.2, nfm({ color: 0xb03a34, roughness: 0.8 }), -2.0, BLK.h - 1.2, 22 - BLK.d / 2 - 0.16);  // the crest plate
+     const paradeSky = paint(512, (ctx, S) => {
+       const g = ctx.createLinearGradient(0, 0, 0, S);
+diff --git a/masters/up/e2c2/parts/world.js b/masters/up/e2c2/parts/world.js
+index 5be4a763..59822209 100644
+--- a/masters/up/e2c2/parts/world.js
++++ b/masters/up/e2c2/parts/world.js
+@@ -118,9 +118,9 @@
+     const tubes = [], tubeLights = [];
+     const TUBE_I = LOW ? 8 : 5;                         // v10.1: daylight floods the hall from both sides; the tubes are fill
+     for (const z of [-4.2, 0, 4.2]) for (const x of [-6.5, -2.2, 2.2, 6.5]) {
+-      box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
++      const h9 = box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
+       const t = box(1.2, 0.03, 0.06, x, H.h - 0.11, z, matTube);
+-      tubes.push(t);
++      tubes.push(t); if (ctx.props) ctx.props.put(world, [1.3, 0.11, 0.2], [[x, H.h - 0.07, z]], 'batten', { with: [h9, t], paint: { glow: matTube } });      // (v35.0, seam 128)
+       if (Math.abs(x) < 3 && z === 0) {                  // two lights, not twelve: the sky does the rest
+         const L = new THREE.PointLight(0xfff3e0, TUBE_I, 9, 1.6);
+         L.position.set(x, H.h - 0.3, z); world.add(L); tubeLights.push(L);
+diff --git a/masters/up/e2c2/parts/world_night.js b/masters/up/e2c2/parts/world_night.js
+index eff9e986..f6083ddc 100644
+--- a/masters/up/e2c2/parts/world_night.js
++++ b/masters/up/e2c2/parts/world_night.js
+@@ -69,7 +69,8 @@
+     // the block door, hinged on the −x side; NEGATIVE swings into the block (v9.1's measurement)
+     const doorPivot = new THREE.Group();
+     doorPivot.position.set(DOOR_WC.x - DOOR_WC.w / 2, 0, R.z + R.wall / 2); pocket.add(doorPivot);
+-    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot);
++    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot); if (ctx.props) ctx.props.swap(doorPivot.children[doorPivot.children.length - 1], 'leaf', { kind: 'louvre', fog: false, paint: { leaf: pDoor } });      // (v35.0, seam 128)
++   
+     const DOOR_AJAR = -0.14, DOOR_OPEN = -0.62;
+     doorPivot.rotation.y = DOOR_AJAR;
+     /* THE BEDS — chapter 1's mkBed, primitives hidden the moment the model
+@@ -222,14 +223,14 @@
+     // lockers between the beds (v13.0: no pack on top — see e2c1)
+     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
+       const lx = rx < 0 ? -R.x + 0.27 : R.x - 0.27;
+-      pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
++      const lk = pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
+       const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 1.7), nf({ color: 0x2a2d2a, roughness: 0.9 }));
+-      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam);
++      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam); if (ctx.props) ctx.props.swap(lk, 'locker', { face: rx < 0 ? '+x' : '-x', fog: false, with: seam, paint: { leaf: pLocker } });
+     }
+     // the long table down the middle with three stacks of chairs (v7.9)
+     { const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
+       const pTable = nf({ color: 0xd7cfbb, roughness: 0.7 }), pChair = nf({ color: 0xb08a52, roughness: 0.8 });
+-      pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
++      const c0 = pocket.children.length; pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
+       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), pMetal); lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); pocket.add(lg); }
+       for (const sx of [-1.15, 0, 1.15]) {
+         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) pbox(0.035, 0.42, 0.035, TAB.x + sx + cx, 0.97, TAB.z + cz, pMetal);
+@@ -238,6 +239,7 @@
+           const bk = pbox(0.40, 0.36, 0.035, TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185, pChair); bk.rotation.y = 0.025 * i; bk.rotation.x = 0.12;
+         }
+       }
++      if (ctx.props) { const old = pocket.children.slice(c0); ctx.props.put(pocket, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: old, inset: 0.18, fog: false, paint: { top: pTable, tube: pMetal } }); ctx.props.put(pocket, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, fog: false, paint: { ply: pChair, tube: pMetal } }); }      // (v35.0, seam 128)
+     }
+     // the five windows on the −x wall, dark glass with the night's blue in it
+     { const WIN = { w: 1.30, h: 1.30, y: 1.72 };
+@@ -270,11 +272,13 @@
+       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 8), pMetal); rod.position.y = 0.12; f.add(rod);
+       const bl = new THREE.Group(); f.add(bl); bl.userData.moves = true;
+       for (let i = 0; i < 3; i++) { const b = pbox(0.62, 0.012, 0.11, Math.cos(i * 2.094) * 0.36, -0.02, Math.sin(i * 2.094) * 0.36, pBlade, bl); b.rotation.y = -i * 2.094; b.rotation.z = 0.12; }
++      if (ctx.props) ctx.props.put(bl, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: [hub, rod, ...bl.children], fog: false, paint: { hub: pMetal, blade3: pBlade } });      // (v35.0, seam 128)
+       fanBlades.push(bl);
+     }
+     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
+-      pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }));
+-      for (const dz of [-0.075, 0.075]) pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube);
++      const b9 = [pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }))];
++      for (const dz of [-0.075, 0.075]) b9.push(pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube));
++      if (ctx.props) ctx.props.put(pocket, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, fog: false, with: b9, paint: { glow: pTube, trough: 0xdedad0 } });
+     }
+     const clockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.30), pClock);
+     clockFace.position.set(DOOR_WC.x, 2.55, R.z - 0.01); clockFace.rotation.y = Math.PI; pocket.add(clockFace);
+diff --git a/masters/up/e2c2/parts/world_outside.js b/masters/up/e2c2/parts/world_outside.js
+index e5bdae9d..d1cc452c 100644
+--- a/masters/up/e2c2/parts/world_outside.js
++++ b/masters/up/e2c2/parts/world_outside.js
+@@ -34,12 +34,13 @@
+       const far = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), matBlock); far.position.set(0, bh / 2, bz); far.receiveShadow = true; world.add(far);
+       const cap = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.7, 0.5, bd + 0.7), nfm({ color: 0x8a9a7c, roughness: 0.9 })); cap.position.set(0, bh + 0.25, bz); world.add(cap);
+       const tower = new THREE.Mesh(new THREE.BoxGeometry(9, bh + 3.2, bd + 0.6), matBlock); tower.position.set(-8, (bh + 3.2) / 2, bz); world.add(tower);
+-      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
++      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
+       for (let f = 0; f < 3; f++) {
+         const y = 2.4 + f * 3.3;
+         const bnd = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.3, 0.35), matBand); bnd.position.set(0, y + 1.5, bz - bd / 2 - 0.05); world.add(bnd);
+-        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); }
++        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); if (Math.abs(w.position.x + 8) > 5.4) P9.push(w); }
+       }
++      if (ctx.props) ctx.props.swap(P9, 'window', { face: '-z', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.05, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } });      // (v35.0, seam 128)
+       const crest = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 0.2), nfm({ color: 0xb03a34, roughness: 0.8 })); crest.position.set(-8, bh - 1.2, bz - bd / 2 - 0.16); world.add(crest);
+     }
+     /* THE FLAG STAND (v9.3/v9.4's recipe, turned): a stepped plinth in front
+diff --git a/masters/up/e2c5/parts/world.js b/masters/up/e2c5/parts/world.js
+index 81920723..2d899c20 100644
+--- a/masters/up/e2c5/parts/world.js
++++ b/masters/up/e2c5/parts/world.js
+@@ -77,7 +77,7 @@
+        Two storeys of balconies with a stair tower, along the whole −z side. */
+     function mkBlock(o, storeys, balcony) {
+       const len = o.x1 - o.x0, cx = (o.x0 + o.x1) / 2;
+-      const face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
++      const RP = ctx.props, D9 = [], W9 = [], S9 = [], face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
+       walls.push(face);
+       box(len + 0.5, 0.26, 1.4, cx, o.h + 0.1, o.z - 0.45, matWhite);          // the parapet cap
+       for (let s = 0; s < storeys; s++) {
+@@ -85,8 +85,9 @@
+         box(len, 0.16, 0.2, cx, y + (o.h / storeys) - 0.5, o.z + 0.04, matBand);   // the band under each floor
+         if (!balcony) continue;
+         // the balcony rail and its uprights
+-        box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite);
+-        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite);
++        const R9 = [box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite)];
++        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) R9.push(box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite));
++        if (RP) RP.put(world, [len, 0.94, 0.05], [[cx, y + (o.h / storeys) - 0.85, o.z + 0.12]], 'rail', { post: 1.8, gap: 0.12, with: R9, paint: { tube: matWhite } });      // (v35.0, seam 128: a whole railing)
+       }
+       /* doors and louvred windows along the face. v14.1: the guard was
+          `o.x1 - 0.8`, but the widest thing this loop DRAWS is the window at
+@@ -97,11 +98,13 @@
+       for (let x = o.x0 + 1.4; x < o.x1 - 4.6; x += 3.2) {
+         for (let s = 0; s < storeys; s++) {
+           const y = 0.1 + s * (o.h / storeys);
+-          box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark);
+-          box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame);
+-          for (let k = 0; k < 5; k++) box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite);
++          D9.push(box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark));
++          W9.push(box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame));
++          for (let k = 0; k < 5; k++) S9.push(box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite));
+         }
+       }
++      /* (v35.0, seam 128: they were black rectangles) doors with their frames, slats and handles; windows of glass louvres in a surround, a bunk behind each; the rainwater's pipes at the block's two ends */
++      if (RP) { RP.swap(D9, 'door', { kind: 'louvre', kick: 0, thick: 0.1, paint: { leaf: 0x43504a, frame: 0x8f958a } }); RP.swap(W9, 'window', { kind: 'louvre', panes: 2, blades: 6, thick: 0.17, surround: 0.06, with: S9, paint: { wall: matWhite, frame: 0x858c8f }, room: { lit: 0.14, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2.6 } }); for (const px of [o.x0 + 0.35, o.x1 - 3.3]) RP.put(world, [0.1, o.h, 0.1], [[px, o.h / 2, o.z + 0.07]], 'pipe', { paint: { pvc: 0xb9b4a2 } }); }
+       // a stair tower at the +x end
+       box(3.0, o.h + 0.6, 2.6, o.x1 - 1.5, (o.h + 0.6) / 2, o.z - 1.1, matBlock);
+       return face;
+@@ -156,7 +159,8 @@
+     function mkCounter(at, kind) {
+       const g = new THREE.Group(); g.position.set(at.x, 0, at.z); world.add(g);
+       const top = box(2.6, 0.10, 0.62, 0, 0.98, 0, matSteel, g); solids.push(top);
+-      box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
++      const B9 = box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
++      if (ctx.props) ctx.props.put(g, [2.6, 1.03, 0.62], [[0, 0.515, 0]], 'counter', { with: [top, B9], paint: { top: matSteel, leaf: 0x59635a } });      // (v35.0, seam 128: boarded, its foot let in)
+       /* v14.1: THE FAKE OPENING IS GONE. Every counter used to draw a
+          2.9 x 1.55 m dark panel on the wall to suggest a hatch. The armskote
+          and the stores have a REAL hole now (see the face above), and at the
+@@ -187,14 +191,16 @@
+         // the company office: a door, a notice board beside it, a bench outside
+         // the wall's front plane is z 7.50 = local 0.60, so the door sat
+         // exactly in it and z-fought along its whole face (v14.1)
+-        box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
+-        box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
++        const O9 = box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
++        const K9 = box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
++        if (ctx.props) ctx.props.swap(O9, 'door', { kind: 'panel', face: '-z', thick: 0.1, with: K9, paint: { leaf: matWood, frame: 0x6a5138 } });
+         /* a PlaneGeometry faces +z, and the player is always on the -z side
+            of this block, so this board was back-face culled and never once
+            drawn (v14.1) */
+         const nb = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.82), matBoard);
+         nb.position.set(1.35, 1.60, 0.52); nb.rotation.y = Math.PI; g.add(nb);
+-        box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g); solids.push(box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g));
++        const N9 = [box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g), box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g)]; solids.push(N9[1]);
++        if (ctx.props) ctx.props.put(g, [1.5, 0.47, 0.36], [[0.4, 0.235, -1.15]], 'bench', { with: N9, paint: { ply: matWood } });
+         // the clearance form, face up on the counter
+         const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), matForm);
+         fm.rotation.x = -Math.PI / 2; fm.position.set(-0.55, 1.035, -0.10); g.add(fm);
+@@ -372,6 +378,8 @@
+       const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), mats);
+       m.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); m.castShadow = false; m.receiveShadow = true;
+       world.add(m);
++      /* (v35.0, seam 128) the windows drawn on that face stand on it: each in the very place and size it is drawn, its surround, its hood, its glass blades, a room behind it */
++      if (ctx.props) { const bw = Math.abs(x1 - x0) / bays, bh = h / storeys, zf = faceZ > 0 ? z1 : z0, at = []; for (let s = 0; s < storeys; s++) for (let b = 0; b < bays; b++) at.push([Math.min(x0, x1) + bw * (b + 0.5), bh * (s + 0.5234), zf + Math.sign(faceZ) * 0.09]); ctx.props.put(world, [bw * 0.64, bh * 0.46, 0.22], at, 'window', { face: faceZ > 0 ? '+z' : '-z', kind: 'louvre', panes: 3, blades: 7, hood: 0.32, paint: { wall: plain, frame: 0x7b8387 }, room: { lit: 0.07, curtain: 0.12, walls: [0xcfd3c4, 0xc9c4b2], wide: 1.6 } }); for (const px of [Math.min(x0, x1) + 0.12, Math.max(x0, x1) - 0.12]) ctx.props.put(world, [0.12, h, 0.12], [[px, h / 2, zf + Math.sign(faceZ) * 0.06]], 'pipe', { r: 0.06, face: faceZ > 0 ? '+z' : '-z', paint: { pvc: 0xb9b4a2 } }); }
+       return m;
+     }
+     block(-26, 6, 15.5, 25.5, 13.6, 4, -1);               // the barracks behind the stores block
+@@ -402,8 +410,12 @@
+         g.position.set(HX, HH, zz); world.add(g);
+       }
+       // the long wall facing the apron, and its big doors
+-      for (const dz of [-6.5, 0, 6.5]) box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark);
++      const H9 = []; for (const dz of [-6.5, 0, 6.5]) H9.push(box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark));
++      if (ctx.props) ctx.props.swap(H9, 'door', { kind: 'open', face: '-x', thick: 0.16, paint: { frame: 0x6f4a35 }, room: { wide: 6, deep: 11, sill: 0, over: 2.6, lit: 1, lamp: 0xc9d3dc, day: 1.5, curtain: 0, shine: 0, glass: 0xffffff, walls: [0xe6dcc2, 0xe6dcc2] } });      // (v35.0, seam 128: its doors stand open on a hall)
+       box(0.08, 0.9, 7.0, HX - HW / 2 - 0.03, 5.2, 0, matBand);
++      /* (v35.0, seam 128) what the wall of such a hall has and this one was too plain without: its frame standing out of the infill, a plinth, glass louvres high up over the two outer doors, the eaves' gutter and its pipes */
++      if (ctx.props) { const xf = HX - HW / 2, P = ctx.props; P.put(world, [0.36, HH, 0.2], [-10.82, -8.7, -4.3, 4.3, 8.7, 10.82].map(z => [xf - 0.09, HH / 2, z]), 'post', { face: '-x', foot: 0.5, paint: { wall: hall } }); P.put(world, [3.2, 0.95, 0.2], [[xf - 0.08, 5.2, -6.5], [xf - 0.08, 5.2, 6.5]], 'window', { face: '-x', kind: 'louvre', panes: 4, blades: 7, hood: 0.22, paint: { wall: hall, frame: 0x7b8387 }, room: { lit: 0, day: 0.8, curtain: 0, sill: 4.2, over: 1.4, deep: 9, wide: 6 } });
++        P.put(world, [HL + 1.3, 0.2, 0.18], [[xf - 0.62, HH + 0.62, 0]], 'post', { face: '-x', paint: { wall: 0x8f938c } }); P.put(world, [0.12, HH + 0.5, 0.12], [[xf - 0.14, HH / 2 + 0.25, -4.62], [xf - 0.14, HH / 2 + 0.25, 4.62]], 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }
+       sign('MULTI-PURPOSE HALL', 6.4, 0.8, '#e2dccb', '#2c4a33', HX - HW / 2 - 0.05, 5.2, 0, -Math.PI / 2);
+       // a covered linkway from the apron's end to the hall
+       box(0.18, 2.8, 0.18, 17.0, 1.4, 2.6, matWhite); box(0.18, 2.8, 0.18, 17.0, 1.4, 5.0, matWhite);
+@@ -421,7 +433,8 @@
+       road.rotation.x = -Math.PI / 2; road.position.set(GX - 3, 0.004, 0.2); road.receiveShadow = true; world.add(road);
+       box(3.2, 2.9, 3.0, GX - 2.2, 1.45, -5.2, matBlock);
+       box(3.8, 0.2, 3.6, GX - 2.2, 3.0, -5.2, matBand);
+-      box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
++      const G9 = box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
++      if (ctx.props) ctx.props.swap(G9, 'window', { kind: 'slide', panes: 2, thick: 0.14, room: { lit: 0, curtain: 0 } });
+       box(0.4, 1.1, 0.4, GX - 0.4, 0.55, -3.1, matWhite);                    // the boom's post
+       const boom = box(6.0, 0.12, 0.12, GX - 0.4, 1.0, 0.0, matWhite);
+       boom.rotation.y = Math.PI / 2;
+diff --git a/src/chapters/ch2.js b/src/chapters/ch2.js
+index 2c89af93..d25d2653 100644
+--- a/src/chapters/ch2.js
++++ b/src/chapters/ch2.js
+@@ -603,7 +603,7 @@
+     door.add(doorLeaf);
+     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
+     knob.position.set(DOOR.w - 0.08, 1.02, -0.05);
+-    door.add(knob);
++    door.add(knob); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', knob: 1, at: 1.02, with: knob, paint: { leaf: matPaint } });      // (v35.0, seam 128: rails, stiles and sunk panels, its knob on both sides)
+     const DOOR_AJAR = -0.62;                   // how far open the night starts
+     const DOOR_OPEN = -1.38;                   // and how far it goes when it goes
+     door.rotation.y = DOOR_AJAR;
+@@ -686,7 +686,7 @@
+     world.add(mumDoor);
+     const mumKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), matMetal);
+     mumKnob.position.set(2.22, 1.02, hz0 + 0.06);
+-    world.add(mumKnob);
++    world.add(mumKnob); if (ctx.props) ctx.props.swap(mumDoor, 'leaf', { kind: 'panel', knob: 1, at: 1.02, hand: -1, with: mumKnob, paint: { leaf: matPaint } });
+ 
+     /* The batten light on the corridor ceiling. It is not a light — the hall
+        light already is — it is what a lit corridor looks like it comes from,
+@@ -1029,6 +1029,7 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+     /* -------------------------------------------------------------- dust ---
+        In the bars of streetlight, and only there. The engine drives these
+diff --git a/src/chapters/ch4.js b/src/chapters/ch4.js
+index 858b1b8c..263c1df9 100644
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -326,7 +326,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -374,7 +374,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -453,6 +453,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+@@ -946,6 +947,7 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+     /* ================================================================== */
+     /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+index 4824093e..bc3ade9d 100644
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -318,7 +318,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -366,7 +366,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -445,6 +445,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+@@ -958,6 +959,7 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.095, 0]], 'fan', { chord: 0.16, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+     /* ================================================================== */
+     /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index ca8ed76b..7c5a8c02 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -363,7 +363,7 @@
+     const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(DOOR_WC.w, DOOR_WC.h, 0.05), matDoor);
+     doorLeaf.position.set(DOOR_WC.w / 2, DOOR_WC.h / 2, 0);
+     doorLeaf.castShadow = !LOW; doorLeaf.receiveShadow = true;
+-    doorPivot.add(doorLeaf);
++    doorPivot.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'louvre', paint: { leaf: matDoor } });      // (v35.0, seam 128)
+     const DOOR_SHUT = 0, DOOR_AJAR = -0.35, DOOR_OPEN = -1.5;    // rotation.y, NEGATIVE swings into the block (measured, v9.1)
+     /* v8.9 (Chad): "the toilet is very buggy. When i go in, i cannot find my
+        way out. Why not just keep the toilet door open at all times so i can
+@@ -698,7 +698,7 @@
+ 
+     // lockers between the beds, against the wall
+     const lockers = [];
+-    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5);
++    const lockerGeo = new THREE.BoxGeometry(0.5, 1.8, 0.5), L9 = [], M9 = []; L9.seams = [];
+     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
+       const l = new THREE.Mesh(lockerGeo, matLocker);
+       l.position.set(rx < 0 ? -R.x + 0.27 : R.x - 0.27, 0.9, lz);
+@@ -709,9 +709,10 @@
+         new THREE.MeshStandardMaterial({ color: 0x2a2d2a, roughness: 0.9 }));
+       seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz);
+       seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2;
+-      world.add(seam);
++      world.add(seam); (rx < 0 ? L9 : M9).push(l); L9.seams.push(seam);
+       // v13.0: the green pack on top of each locker is gone at Chad's ask
+     }
++    if (ctx.props) { ctx.props.swap(L9, 'locker', { face: '+x', with: L9.seams, paint: { leaf: matLocker } }); ctx.props.swap(M9, 'locker', { face: '-x', paint: { leaf: matLocker } }); }      // (v35.0, seam 128)
+ 
+     /* v7.2: LOUVRED WINDOWS along the −x wall, one above each bed head — a
+        Tekong bunk is lit from both long sides, and this room was a box lit
+@@ -733,12 +734,12 @@
+       const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
+       const matTable = new THREE.MeshStandardMaterial({ color: 0xd7cfbb, roughness: 0.7 });
+       const matChair = new THREE.MeshStandardMaterial({ color: 0xb08a52, roughness: 0.8 });
+-      const top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable);
++      const T9 = [], C9 = [], top = new THREE.Mesh(new THREE.BoxGeometry(TAB.len, 0.05, TAB.dep), matTable); T9.push(top);
+       top.position.set(TAB.x, TAB.top, TAB.z); top.castShadow = !LOW; top.receiveShadow = true;
+       world.add(top); tables.push(top);
+       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) {
+         const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), matMetal);
+-        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg);
++        lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); world.add(lg); T9.push(lg);
+       }
+       /* three stacks of three, backs to the wall. Only the BOTTOM chair
+          carries legs — that is what a stack looks like: the ones above nest
+@@ -749,17 +750,18 @@
+       for (const sx of [-1.15, 0, 1.15]) {
+         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) {
+           const lg = new THREE.Mesh(clegGeo, matMetal);
+-          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg);
++          lg.position.set(TAB.x + sx + cx, 0.97, TAB.z + cz); world.add(lg); C9.push(lg);
+         }
+         for (let i = 0; i < 3; i++) {
+           const st = new THREE.Mesh(seatGeo, matChair);
+           st.position.set(TAB.x + sx + 0.012 * i, 1.18 + i * 0.085, TAB.z); st.rotation.y = 0.025 * i;
+-          st.castShadow = !LOW; world.add(st);
++          st.castShadow = !LOW; world.add(st); C9.push(st);
+           const bk = new THREE.Mesh(backGeo, matChair);
+           bk.position.set(TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185); bk.rotation.y = 0.025 * i;
+-          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk);
++          bk.rotation.x = 0.12; bk.castShadow = !LOW; world.add(bk); C9.push(bk);
+         }
+       }
++      if (ctx.props) { ctx.props.put(world, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: T9, inset: 0.18, paint: { top: matTable, tube: matMetal } }); ctx.props.put(world, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, with: C9, paint: { ply: matChair, tube: matMetal } }); }      // (v35.0, seam 128: bent ply on steel tube, a steel-legged table)
+     }
+ 
+     /* v7.9 (Chad's Tekong photograph): the windows are BIG and their frames
+@@ -871,7 +873,7 @@
+         bl.rotation.y = -i * 2.094; bl.rotation.z = 0.12;
+         f.add(bl);
+       }
+-      world.add(f); fans.push(f);
++      world.add(f); fans.push(f); if (ctx.props) ctx.props.put(f, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: f.children.slice(), paint: { hub: matMetal, blade3: 0x8d908b } });      // (v35.0, seam 128: pressed blades on a motor)
+     }
+     /* v7.9: PAIRED tubes, as in Chad's photograph — two lamps in one fitting
+        under a backing plate, not four lonely singles. The `tubes` array is
+@@ -882,11 +884,12 @@
+     const matTray = new THREE.MeshStandardMaterial({ color: 0xdedad0, roughness: 0.8 });
+     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
+       const tray = new THREE.Mesh(trayGeo, matTray);
+-      tray.position.set(tx, R.h - 0.012, tz); world.add(tray);
++      tray.position.set(tx, R.h - 0.012, tz); world.add(tray); const T9 = [tray];
+       for (const dz of [-0.075, 0.075]) {
+         const t = new THREE.Mesh(tubeGeo, matTube);
+-        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t);
++        t.position.set(tx, R.h - 0.055, tz + dz); world.add(t); tubes.push(t); T9.push(t);
+       }
++      if (ctx.props) ctx.props.put(world, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, with: T9, paint: { glow: matTube, trough: matTray } });
+     }
+     /* the room's light: two points along the aisle (the phone gets one), a
+        warm-white the tubes give; `setLights(k)` is the switch */
+@@ -1184,16 +1187,17 @@
+       cap.position.set(bx, bh + 0.25, 0); world.add(cap);
+       // its floor bands and windows, on the face the line looks at
+       const matBand = new THREE.MeshStandardMaterial({ color: 0xd79a52, roughness: 0.9 });
+-      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
++      const matPane = new THREE.MeshStandardMaterial({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
+       for (let f = 0; f < 3; f++) {
+         const y = 2.4 + f * 3.3;
+         const bnd = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, bw + 0.4), matBand);
+         bnd.position.set(bx - bd / 2 - 0.05, y + 1.5, 0); world.add(bnd);
+         for (let i = 0; i < 13; i++) {
+           const w = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.3, 1.6), matPane);
+-          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w);
++          w.position.set(bx - bd / 2 - 0.08, y, -bw / 2 + 2.4 + i * 3.5); world.add(w); P9.push(w);
+         }
+       }
++      if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
+       // the grass beyond, and under the trees
+       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
+       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
+@@ -1737,7 +1741,7 @@
+     const matSeatA = nfm({ map: clothTex, color: 0x4a70b4, roughness: 0.9 }),
+           matSeatB = nfm({ map: clothTex, color: 0x389099, roughness: 0.9 });
+     const matHead = nfm({ map: clothTex, color: 0xd8dde2, roughness: 0.92 });     // the antimacassar every ferry seat has
+-    const ferrySeats = [];
++    const ferrySeats = [], SA = [], SB = [], S9 = [];
+     SEAT_Z.forEach((z, r) => SEAT_X.forEach((x, i) => {
+       const m = ((r + i) % 3 === 0) ? matSeatB : matSeatA;
+       const g = new THREE.Group(); g.position.set(x, 0, z); ferryRoot.add(g);
+@@ -1750,8 +1754,10 @@
+          the camera is looking at. */
+       fmesh(g, new THREE.BoxGeometry(0.47, 0.05, 0.14), matHead, 0, 1.135, -0.245, -0.12);
+       for (const dx of [-0.19, 0.19]) fmesh(g, seatGeo.leg, matChrome, dx, 0.21, 0.05);
+-      ferrySeats.push(g);
++      ferrySeats.push(g); (m === matSeatA ? SA : SB).push([x, 0.58, z - 0.03]); S9.push(...g.children);
+     }));
++    /* (v35.0, seam 128: they were blocks) the same seats, padded, fluted, with their shells and covers */
++    if (ctx.props) for (const [L, m] of [[SA, matSeatA], [SB, matSeatB]]) ctx.props.put(ferryRoot, [0.5, 1.16, 0.6], L, 'seat', { with: S9, fog: false, paint: { cloth: m, cover: matHead, shell: m, tube: nfm({ color: 0x4b5459, roughness: 0.4, metalness: 0.2 }) } });
+     /* ------------------------------------- and the things IN a ferry cabin
+        The shot is twenty seconds long and the eye has nothing to do in it
+        but read the room, so the room has to have something to read. Nothing
+@@ -2112,15 +2118,20 @@
+     fbox(paradeRoot, BLK.w, BLK.h, BLK.d, matCream, 0, BLK.h / 2, 22);
+     fbox(paradeRoot, 9.0, BLK.h + 3.2, BLK.d + 0.6, matCream, -2.0, (BLK.h + 3.2) / 2, 22);      // the stair tower
+     fbox(paradeRoot, 9.4, 0.6, BLK.d + 1.0, matGreen, -2.0, BLK.h + 3.4, 22);                    // its green cap
++    const T9 = [];
+     for (let f = 0; f < 4; f++) {
+       const y = 2.4 + f * 3.6;
+       fbox(paradeRoot, BLK.w + 0.5, 0.35, 0.4, matOchre, 0, y + 1.5, 22 - BLK.d / 2 - 0.05);     // the floor bands
+       for (let i = 0; i < 13; i++) {
+         const x = -BLK.w / 2 + 2.2 + i * 3.5;
+         if (Math.abs(x + 2.0) < 4.6) continue;                                                    // the tower's own face
+-        fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1);
++        T9.push(fbox(paradeRoot, 1.7, 1.5, 0.25, matWin, x, y, 22 - BLK.d / 2 - 0.1));
+       }
+     }
++    /* (v35.0, seam 128: they were dark boxes) the bunks' windows as his photograph has them, big, black-framed, of glass louvres; the stair tower's own narrow ones at its landings; the rain's pipes and the joints of its render */
++    if (ctx.props) { const zf = 22 - BLK.d / 2, zt = zf - 0.3, cream = matCream, wall = { wall: nfm({ color: 0xdcd2bd, roughness: 0.92 }), frame: nfm({ color: 0x23272b, roughness: 0.5, metalness: 0.3 }), blade: nfm({ color: 0xa9b9bd, roughness: 0.16, metalness: 0.12 }) }; ctx.props.swap(T9, 'window', { face: '-z', kind: 'louvre', panes: 3, blades: 8, thick: 0.3, hood: 0.34, fog: false, paint: wall, room: { lit: 0.06, day: 0.9, curtain: 0, walls: [0xd4d6c8, 0xcfcab8], wide: 2 } });
++      const S = []; for (let f = 0; f < 4; f++) for (const sx of [-1, 1]) S.push([-2.0 + sx * 2.9, 4.2 + f * 3.6, zt - 0.08]); ctx.props.put(paradeRoot, [0.75, 1.9, 0.18], S, 'window', { face: '-z', kind: 'louvre', panes: 1, blades: 12, surround: 0.08, fog: false, paint: wall, room: { lit: 0, day: 0.7, curtain: 0, deep: 2.4, sill: 1.6 } });
++      ctx.props.put(paradeRoot, [0.12, BLK.h, 0.12], [-22.85, -6.75, 2.75, 22.85].map(x => [x, BLK.h / 2, zf - 0.07]), 'pipe', { face: '-z', r: 0.06, paint: { pvc: nfm({ color: 0xc9c0aa, roughness: 0.7 }) } }); }
+     fbox(paradeRoot, 2.6, 1.8, 0.2, nfm({ color: 0xb03a34, roughness: 0.8 }), -2.0, BLK.h - 1.2, 22 - BLK.d / 2 - 0.16);  // the crest plate
+     const paradeSky = paint(512, (ctx, S) => {
+       const g = ctx.createLinearGradient(0, 0, 0, S);
+diff --git a/src/chapters/e2/e2c2.js b/src/chapters/e2/e2c2.js
+index a5e23ce7..d397f0d7 100644
+--- a/src/chapters/e2/e2c2.js
++++ b/src/chapters/e2/e2c2.js
+@@ -284,9 +284,9 @@
+     const tubes = [], tubeLights = [];
+     const TUBE_I = LOW ? 8 : 5;                         // v10.1: daylight floods the hall from both sides; the tubes are fill
+     for (const z of [-4.2, 0, 4.2]) for (const x of [-6.5, -2.2, 2.2, 6.5]) {
+-      box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
++      const h9 = box(1.3, 0.08, 0.2, x, H.h - 0.06, z, matFrame);
+       const t = box(1.2, 0.03, 0.06, x, H.h - 0.11, z, matTube);
+-      tubes.push(t);
++      tubes.push(t); if (ctx.props) ctx.props.put(world, [1.3, 0.11, 0.2], [[x, H.h - 0.07, z]], 'batten', { with: [h9, t], paint: { glow: matTube } });      // (v35.0, seam 128)
+       if (Math.abs(x) < 3 && z === 0) {                  // two lights, not twelve: the sky does the rest
+         const L = new THREE.PointLight(0xfff3e0, TUBE_I, 9, 1.6);
+         L.position.set(x, H.h - 0.3, z); world.add(L); tubeLights.push(L);
+@@ -777,12 +777,13 @@
+       const far = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), matBlock); far.position.set(0, bh / 2, bz); far.receiveShadow = true; world.add(far);
+       const cap = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.7, 0.5, bd + 0.7), nfm({ color: 0x8a9a7c, roughness: 0.9 })); cap.position.set(0, bh + 0.25, bz); world.add(cap);
+       const tower = new THREE.Mesh(new THREE.BoxGeometry(9, bh + 3.2, bd + 0.6), matBlock); tower.position.set(-8, (bh + 3.2) / 2, bz); world.add(tower);
+-      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 });
++      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matPane = nfm({ color: 0x2a3a44, roughness: 0.35, metalness: 0.3 }), P9 = [];
+       for (let f = 0; f < 3; f++) {
+         const y = 2.4 + f * 3.3;
+         const bnd = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.3, 0.35), matBand); bnd.position.set(0, y + 1.5, bz - bd / 2 - 0.05); world.add(bnd);
+-        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); }
++        for (let i = 0; i < 13; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.22), matPane); w.position.set(-bw / 2 + 2.4 + i * 3.5, y, bz - bd / 2 - 0.08); world.add(w); if (Math.abs(w.position.x + 8) > 5.4) P9.push(w); }
+       }
++      if (ctx.props) ctx.props.swap(P9, 'window', { face: '-z', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.05, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } });      // (v35.0, seam 128)
+       const crest = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 0.2), nfm({ color: 0xb03a34, roughness: 0.8 })); crest.position.set(-8, bh - 1.2, bz - bd / 2 - 0.16); world.add(crest);
+     }
+     /* THE FLAG STAND (v9.3/v9.4's recipe, turned): a stepped plinth in front
+@@ -939,7 +940,8 @@
+     // the block door, hinged on the −x side; NEGATIVE swings into the block (v9.1's measurement)
+     const doorPivot = new THREE.Group();
+     doorPivot.position.set(DOOR_WC.x - DOOR_WC.w / 2, 0, R.z + R.wall / 2); pocket.add(doorPivot);
+-    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot);
++    pbox(DOOR_WC.w, DOOR_WC.h, 0.05, DOOR_WC.w / 2, DOOR_WC.h / 2, 0, pDoor, doorPivot); if (ctx.props) ctx.props.swap(doorPivot.children[doorPivot.children.length - 1], 'leaf', { kind: 'louvre', fog: false, paint: { leaf: pDoor } });      // (v35.0, seam 128)
++   
+     const DOOR_AJAR = -0.14, DOOR_OPEN = -0.62;
+     doorPivot.rotation.y = DOOR_AJAR;
+     /* THE BEDS — chapter 1's mkBed, primitives hidden the moment the model
+@@ -1092,14 +1094,14 @@
+     // lockers between the beds (v13.0: no pack on top — see e2c1)
+     for (const rx of ROW_X) for (const lz of lockZs(rx)) {
+       const lx = rx < 0 ? -R.x + 0.27 : R.x - 0.27;
+-      pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
++      const lk = pbox(0.5, 1.8, 0.5, lx, 0.9, lz, pLocker);
+       const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 1.7), nf({ color: 0x2a2d2a, roughness: 0.9 }));
+-      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam);
++      seam.position.set(rx < 0 ? -R.x + 0.53 : R.x - 0.53, 0.9, lz); seam.rotation.y = rx < 0 ? Math.PI / 2 : -Math.PI / 2; pocket.add(seam); if (ctx.props) ctx.props.swap(lk, 'locker', { face: rx < 0 ? '+x' : '-x', fog: false, with: seam, paint: { leaf: pLocker } });
+     }
+     // the long table down the middle with three stacks of chairs (v7.9)
+     { const TAB = { x: 0, z: 2.55, len: 3.60, dep: 0.75, top: 0.735 };
+       const pTable = nf({ color: 0xd7cfbb, roughness: 0.7 }), pChair = nf({ color: 0xb08a52, roughness: 0.8 });
+-      pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
++      const c0 = pocket.children.length; pbox(TAB.len, 0.05, TAB.dep, TAB.x, TAB.top, TAB.z, pTable);
+       for (const lx of [-TAB.len / 2 + 0.18, TAB.len / 2 - 0.18]) for (const lz of [-0.27, 0.27]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.71, 8), pMetal); lg.position.set(TAB.x + lx, 0.355, TAB.z + lz); pocket.add(lg); }
+       for (const sx of [-1.15, 0, 1.15]) {
+         for (const cx of [-0.17, 0.17]) for (const cz of [-0.17, 0.17]) pbox(0.035, 0.42, 0.035, TAB.x + sx + cx, 0.97, TAB.z + cz, pMetal);
+@@ -1108,6 +1110,7 @@
+           const bk = pbox(0.40, 0.36, 0.035, TAB.x + sx + 0.012 * i, 1.38 + i * 0.085, TAB.z + 0.185, pChair); bk.rotation.y = 0.025 * i; bk.rotation.x = 0.12;
+         }
+       }
++      if (ctx.props) { const old = pocket.children.slice(c0); ctx.props.put(pocket, [TAB.len, 0.76, TAB.dep], [[TAB.x, 0.38, TAB.z]], 'table', { with: old, inset: 0.18, fog: false, paint: { top: pTable, tube: pMetal } }); ctx.props.put(pocket, [0.42, 0.9, 0.42], [-1.15, 0, 1.15].map(sx => [TAB.x + sx, 1.21, TAB.z, Math.PI]), 'plychair', { stack: 3, legs: 0, fog: false, paint: { ply: pChair, tube: pMetal } }); }      // (v35.0, seam 128)
+     }
+     // the five windows on the −x wall, dark glass with the night's blue in it
+     { const WIN = { w: 1.30, h: 1.30, y: 1.72 };
+@@ -1140,11 +1143,13 @@
+       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 8), pMetal); rod.position.y = 0.12; f.add(rod);
+       const bl = new THREE.Group(); f.add(bl); bl.userData.moves = true;
+       for (let i = 0; i < 3; i++) { const b = pbox(0.62, 0.012, 0.11, Math.cos(i * 2.094) * 0.36, -0.02, Math.sin(i * 2.094) * 0.36, pBlade, bl); b.rotation.y = -i * 2.094; b.rotation.z = 0.12; }
++      if (ctx.props) ctx.props.put(bl, [1.36, 0.23, 1.36], [[0, 0.045, 0]], 'fan', { with: [hub, rod, ...bl.children], fog: false, paint: { hub: pMetal, blade3: pBlade } });      // (v35.0, seam 128)
+       fanBlades.push(bl);
+     }
+     for (const [tx, tz] of [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.0], [2.6, 2.0]]) {
+-      pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }));
+-      for (const dz of [-0.075, 0.075]) pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube);
++      const b9 = [pbox(1.3, 0.035, 0.30, tx, R.h - 0.012, tz, nf({ color: 0xdedad0, roughness: 0.8 }))];
++      for (const dz of [-0.075, 0.075]) b9.push(pbox(1.2, 0.05, 0.09, tx, R.h - 0.055, tz + dz, pTube));
++      if (ctx.props) ctx.props.put(pocket, [1.3, 0.085, 0.3], [[tx, R.h - 0.0425, tz]], 'batten', { tubes: 2, fog: false, with: b9, paint: { glow: pTube, trough: 0xdedad0 } });
+     }
+     const clockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.30), pClock);
+     clockFace.position.set(DOOR_WC.x, 2.55, R.z - 0.01); clockFace.rotation.y = Math.PI; pocket.add(clockFace);
+diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
+index 4d794a90..9e55c23a 100644
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -248,7 +248,7 @@
+        Two storeys of balconies with a stair tower, along the whole −z side. */
+     function mkBlock(o, storeys, balcony) {
+       const len = o.x1 - o.x0, cx = (o.x0 + o.x1) / 2;
+-      const face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
++      const RP = ctx.props, D9 = [], W9 = [], S9 = [], face = box(len, o.h, 0.9, cx, o.h / 2, o.z - 0.45, matBlock);
+       walls.push(face);
+       box(len + 0.5, 0.26, 1.4, cx, o.h + 0.1, o.z - 0.45, matWhite);          // the parapet cap
+       for (let s = 0; s < storeys; s++) {
+@@ -256,8 +256,9 @@
+         box(len, 0.16, 0.2, cx, y + (o.h / storeys) - 0.5, o.z + 0.04, matBand);   // the band under each floor
+         if (!balcony) continue;
+         // the balcony rail and its uprights
+-        box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite);
+-        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite);
++        const R9 = [box(len, 0.08, 0.06, cx, y + (o.h / storeys) - 0.42, o.z + 0.12, matWhite)];
++        for (let x = o.x0 + 0.9; x < o.x1; x += 1.8) R9.push(box(0.06, 0.9, 0.06, x, y + (o.h / storeys) - 0.85, o.z + 0.12, matWhite));
++        if (RP) RP.put(world, [len, 0.94, 0.05], [[cx, y + (o.h / storeys) - 0.85, o.z + 0.12]], 'rail', { post: 1.8, gap: 0.12, with: R9, paint: { tube: matWhite } });      // (v35.0, seam 128: a whole railing)
+       }
+       /* doors and louvred windows along the face. v14.1: the guard was
+          `o.x1 - 0.8`, but the widest thing this loop DRAWS is the window at
+@@ -268,11 +269,13 @@
+       for (let x = o.x0 + 1.4; x < o.x1 - 4.6; x += 3.2) {
+         for (let s = 0; s < storeys; s++) {
+           const y = 0.1 + s * (o.h / storeys);
+-          box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark);
+-          box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame);
+-          for (let k = 0; k < 5; k++) box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite);
++          D9.push(box(0.95, 2.05, 0.05, x, y + 1.02, o.z + 0.03, matDark));
++          W9.push(box(1.30, 0.80, 0.05, x + 1.6, y + 1.60, o.z + 0.03, matFrame));
++          for (let k = 0; k < 5; k++) S9.push(box(1.24, 0.06, 0.07, x + 1.6, y + 1.30 + k * 0.15, o.z + 0.05, matWhite));
+         }
+       }
++      /* (v35.0, seam 128: they were black rectangles) doors with their frames, slats and handles; windows of glass louvres in a surround, a bunk behind each; the rainwater's pipes at the block's two ends */
++      if (RP) { RP.swap(D9, 'door', { kind: 'louvre', kick: 0, thick: 0.1, paint: { leaf: 0x43504a, frame: 0x8f958a } }); RP.swap(W9, 'window', { kind: 'louvre', panes: 2, blades: 6, thick: 0.17, surround: 0.06, with: S9, paint: { wall: matWhite, frame: 0x858c8f }, room: { lit: 0.14, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2.6 } }); for (const px of [o.x0 + 0.35, o.x1 - 3.3]) RP.put(world, [0.1, o.h, 0.1], [[px, o.h / 2, o.z + 0.07]], 'pipe', { paint: { pvc: 0xb9b4a2 } }); }
+       // a stair tower at the +x end
+       box(3.0, o.h + 0.6, 2.6, o.x1 - 1.5, (o.h + 0.6) / 2, o.z - 1.1, matBlock);
+       return face;
+@@ -327,7 +330,8 @@
+     function mkCounter(at, kind) {
+       const g = new THREE.Group(); g.position.set(at.x, 0, at.z); world.add(g);
+       const top = box(2.6, 0.10, 0.62, 0, 0.98, 0, matSteel, g); solids.push(top);
+-      box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
++      const B9 = box(2.6, 0.92, 0.50, 0, 0.46, 0.08, matFrame, g);
++      if (ctx.props) ctx.props.put(g, [2.6, 1.03, 0.62], [[0, 0.515, 0]], 'counter', { with: [top, B9], paint: { top: matSteel, leaf: 0x59635a } });      // (v35.0, seam 128: boarded, its foot let in)
+       /* v14.1: THE FAKE OPENING IS GONE. Every counter used to draw a
+          2.9 x 1.55 m dark panel on the wall to suggest a hatch. The armskote
+          and the stores have a REAL hole now (see the face above), and at the
+@@ -358,14 +362,16 @@
+         // the company office: a door, a notice board beside it, a bench outside
+         // the wall's front plane is z 7.50 = local 0.60, so the door sat
+         // exactly in it and z-fought along its whole face (v14.1)
+-        box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
+-        box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
++        const O9 = box(1.05, 2.15, 0.07, -0.2, 1.08, 0.545, matWood, g);
++        const K9 = box(0.07, 0.07, 0.10, 0.22, 1.05, 0.45, matSteel, g);
++        if (ctx.props) ctx.props.swap(O9, 'door', { kind: 'panel', face: '-z', thick: 0.1, with: K9, paint: { leaf: matWood, frame: 0x6a5138 } });
+         /* a PlaneGeometry faces +z, and the player is always on the -z side
+            of this block, so this board was back-face culled and never once
+            drawn (v14.1) */
+         const nb = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.82), matBoard);
+         nb.position.set(1.35, 1.60, 0.52); nb.rotation.y = Math.PI; g.add(nb);
+-        box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g); solids.push(box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g));
++        const N9 = [box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g), box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g)]; solids.push(N9[1]);
++        if (ctx.props) ctx.props.put(g, [1.5, 0.47, 0.36], [[0.4, 0.235, -1.15]], 'bench', { with: N9, paint: { ply: matWood } });
+         // the clearance form, face up on the counter
+         const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), matForm);
+         fm.rotation.x = -Math.PI / 2; fm.position.set(-0.55, 1.035, -0.10); g.add(fm);
+@@ -543,6 +549,8 @@
+       const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), mats);
+       m.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); m.castShadow = false; m.receiveShadow = true;
+       world.add(m);
++      /* (v35.0, seam 128) the windows drawn on that face stand on it: each in the very place and size it is drawn, its surround, its hood, its glass blades, a room behind it */
++      if (ctx.props) { const bw = Math.abs(x1 - x0) / bays, bh = h / storeys, zf = faceZ > 0 ? z1 : z0, at = []; for (let s = 0; s < storeys; s++) for (let b = 0; b < bays; b++) at.push([Math.min(x0, x1) + bw * (b + 0.5), bh * (s + 0.5234), zf + Math.sign(faceZ) * 0.09]); ctx.props.put(world, [bw * 0.64, bh * 0.46, 0.22], at, 'window', { face: faceZ > 0 ? '+z' : '-z', kind: 'louvre', panes: 3, blades: 7, hood: 0.32, paint: { wall: plain, frame: 0x7b8387 }, room: { lit: 0.07, curtain: 0.12, walls: [0xcfd3c4, 0xc9c4b2], wide: 1.6 } }); for (const px of [Math.min(x0, x1) + 0.12, Math.max(x0, x1) - 0.12]) ctx.props.put(world, [0.12, h, 0.12], [[px, h / 2, zf + Math.sign(faceZ) * 0.06]], 'pipe', { r: 0.06, face: faceZ > 0 ? '+z' : '-z', paint: { pvc: 0xb9b4a2 } }); }
+       return m;
+     }
+     block(-26, 6, 15.5, 25.5, 13.6, 4, -1);               // the barracks behind the stores block
+@@ -573,8 +581,12 @@
+         g.position.set(HX, HH, zz); world.add(g);
+       }
+       // the long wall facing the apron, and its big doors
+-      for (const dz of [-6.5, 0, 6.5]) box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark);
++      const H9 = []; for (const dz of [-6.5, 0, 6.5]) H9.push(box(0.06, 3.6, 3.2, HX - HW / 2 - 0.02, 1.8, dz, matDark));
++      if (ctx.props) ctx.props.swap(H9, 'door', { kind: 'open', face: '-x', thick: 0.16, paint: { frame: 0x6f4a35 }, room: { wide: 6, deep: 11, sill: 0, over: 2.6, lit: 1, lamp: 0xc9d3dc, day: 1.5, curtain: 0, shine: 0, glass: 0xffffff, walls: [0xe6dcc2, 0xe6dcc2] } });      // (v35.0, seam 128: its doors stand open on a hall)
+       box(0.08, 0.9, 7.0, HX - HW / 2 - 0.03, 5.2, 0, matBand);
++      /* (v35.0, seam 128) what the wall of such a hall has and this one was too plain without: its frame standing out of the infill, a plinth, glass louvres high up over the two outer doors, the eaves' gutter and its pipes */
++      if (ctx.props) { const xf = HX - HW / 2, P = ctx.props; P.put(world, [0.36, HH, 0.2], [-10.82, -8.7, -4.3, 4.3, 8.7, 10.82].map(z => [xf - 0.09, HH / 2, z]), 'post', { face: '-x', foot: 0.5, paint: { wall: hall } }); P.put(world, [3.2, 0.95, 0.2], [[xf - 0.08, 5.2, -6.5], [xf - 0.08, 5.2, 6.5]], 'window', { face: '-x', kind: 'louvre', panes: 4, blades: 7, hood: 0.22, paint: { wall: hall, frame: 0x7b8387 }, room: { lit: 0, day: 0.8, curtain: 0, sill: 4.2, over: 1.4, deep: 9, wide: 6 } });
++        P.put(world, [HL + 1.3, 0.2, 0.18], [[xf - 0.62, HH + 0.62, 0]], 'post', { face: '-x', paint: { wall: 0x8f938c } }); P.put(world, [0.12, HH + 0.5, 0.12], [[xf - 0.14, HH / 2 + 0.25, -4.62], [xf - 0.14, HH / 2 + 0.25, 4.62]], 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }
+       sign('MULTI-PURPOSE HALL', 6.4, 0.8, '#e2dccb', '#2c4a33', HX - HW / 2 - 0.05, 5.2, 0, -Math.PI / 2);
+       // a covered linkway from the apron's end to the hall
+       box(0.18, 2.8, 0.18, 17.0, 1.4, 2.6, matWhite); box(0.18, 2.8, 0.18, 17.0, 1.4, 5.0, matWhite);
+@@ -592,7 +604,8 @@
+       road.rotation.x = -Math.PI / 2; road.position.set(GX - 3, 0.004, 0.2); road.receiveShadow = true; world.add(road);
+       box(3.2, 2.9, 3.0, GX - 2.2, 1.45, -5.2, matBlock);
+       box(3.8, 0.2, 3.6, GX - 2.2, 3.0, -5.2, matBand);
+-      box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
++      const G9 = box(1.6, 0.9, 0.05, GX - 0.58, 1.75, -5.2, matDark);                 // its window
++      if (ctx.props) ctx.props.swap(G9, 'window', { kind: 'slide', panes: 2, thick: 0.14, room: { lit: 0, curtain: 0 } });
+       box(0.4, 1.1, 0.4, GX - 0.4, 0.55, -3.1, matWhite);                    // the boom's post
+       const boom = box(6.0, 0.12, 0.12, GX - 0.4, 1.0, 0.0, matWhite);
+       boom.rotation.y = Math.PI / 2;
+diff --git a/src/main.js b/src/main.js
+index af700ddf..7ec97834 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -10,6 +10,7 @@ import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S B
+ import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
+ import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
+ import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
++import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
+ import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
+ import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
+ import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+@@ -15103,6 +15104,8 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
+ /* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
+ window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.name = n; return m; };
+ const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
++/* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
++const PROPS = propsLib(THREE, { scene, has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
+ const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
+ const CHCTX = {
+   lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
+@@ -15179,6 +15182,7 @@ const CHCTX = {
+   seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
+   cellsOf,                            // v35.0 (R264, seam 119): a long thing's index laid stretch by stretch, so that only the stretches a lens can see are drawn
+   loadFail,                           // v15.1: a model landed but its placement threw
++  props: PROPS,                       // v35.0: a thing of the chapter's drawn by a better one (the hundred-and-twenty-eighth seam)
+   loadBeside,                         // v35.0: what a second core is still at, awaited as a file is (the hundred-and-twenty-sixth seam)
+   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
+      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
+@@ -15214,7 +15218,7 @@ function ownLamps(ch) {
+   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
+   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
+ }
+-let stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(CH_KEY), CH.build(CHCTX));         // reassigned by rebuildStage(), below
++let stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(CH_KEY), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+ let titleVideo = null;               // the title screen's backdrop, if it loads
+ 
+ /* The chapter's note ART, as opposed to the note drawn in code. A chapter
+@@ -23921,7 +23925,7 @@ function rebuildStage(next) {
+   stage.dispose();
+   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
+   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
+-  stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), ch.build(CHCTX));
++  stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
+   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
+   stage.world.add(ghost);            // she is the engine's, but rides the world
+   BLOCKERS = stage.blockers;
+@@ -26790,6 +26794,7 @@ function tick(now = 0) {
+   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
+   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
+   if (PLACE.any) PLACE.frame();              // v35.0 (seam 127): the place's own shade, for where the lens is
++  PROPS.frame();                             // v35.0 (seam 128): what a window gives back is the sky of this hour
+   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
+   visionFrame();
+   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
+@@ -27235,7 +27240,7 @@ async function skelLab(key, o = {}) {
+ }
+ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+-  placeKey: (m) => PLACE.keyOf(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
++  props: () => PROPS.told, placeKey: (m) => PLACE.keyOf(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
+   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
+   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+diff --git a/src/props/index.mjs b/src/props/index.mjs
+new file mode 100644
+index 00000000..d83a5926
+--- /dev/null
++++ b/src/props/index.mjs
+@@ -0,0 +1,32 @@
++/* index.mjs · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (28 Dec 2026, Chad's R307 and R308: "improve any objects, props, environments that were code generated and replace them with better models that fit back into the original scenes perfectly without drastic changes"): A THING OF THE CHAPTER'S, DRAWN BY A BETTER ONE, SAID IN ONE LINE.
++     ctx.props.swap(old, piece, how)      old: a mesh, or many (all of one kind are drawn as one). piece: a shape of kit.mjs ('window', 'door', ..), or a model's file ('ph_fan'). It stands exactly in the old thing's own box, turned as it was; `how.face`: which side of the old box looks at the player ('-x', '+z', ..)
++   What the old one did it goes on doing: it stays where it is, solid, tapped, moved and hidden by whoever moves and hides it (`live: true`: the new one hangs on it and goes with it); only its paint is laid aside, for one that draws nothing, and only once the new one is there. A chapter that says nothing is as it was, to the bit; `?opt=props:0` draws every old thing again.
++     how.paint: { wall: <a paint of the chapter's, or a colour>, frame: .., leaf: .. }      how.room: what stands behind the glass (rooms.mjs)      everything else goes to the shape (kit.mjs)
++     how.fog: false, for a set that stands far off in a pocket of its own, out of the chapter's fog
++     a file (`fit`: 'box' each way by itself, up to a fifth; 'h', 'w' or 'd' by that one measure): its floor on the old box's floor, its middle on its middle; `turn` in quarter turns */
++import { KIT } from './kit.mjs'; import { roomPaint } from './rooms.mjs';
++const PAINT = { wall: [0xd9d3c3, 0.92, 0], frame: [0xb9bfc1, 0.42, 0.55], blade: [0xb4c2c2, 0.18, 0.1], bar: [0x8d9295, 0.5, 0.6], leaf: [0x5b665c, 0.62, 0], steel: [0xb7bbbd, 0.32, 0.85], hub: [0xe8e6de, 0.38, 0.1], blade3: [0xe6e4dc, 0.42, 0.05], trough: [0xe9e9e4, 0.5, 0.05], glow: [0xffffff, 0.5, 0], ply: [0xb98f57, 0.42, 0], tube: [0x4c5156, 0.4, 0.6], top: [0xdcd8ca, 0.45, 0], edge: [0xa9adad, 0.35, 0.7], rubber: [0x1b1c1d, 0.85, 0], pvc: [0xd2cdbf, 0.6, 0], cloth: [0x4a70b4, 0.9, 0], cover: [0xd8dde2, 0.92, 0], shell: [0x6f7981, 0.55, 0.05] };
++const TURN = { '+z': 0, '-z': 2, '+x': 1, '-x': 3 };
++export function propsLib(THREE, { scene, load, has, off }) {
++  let made = [], run = 0; const told = { things: 0, drawn: 0, tris: 0, files: 0 }, SKY = { top: { value: new THREE.Color(0.35, 0.5, 0.75) }, low: { value: new THREE.Color(0.7, 0.75, 0.8) }, ground: { value: new THREE.Color(0.2, 0.19, 0.17) } }; let hemi = null, sky = null;
++  const none = () => { const m = new THREE.MeshBasicMaterial(); m.visible = false; m.name = 'props:aside'; m.userData.fromFile = 1; return m; }, keep = (x) => { made.push(x); return x; };
++  const paintOf = (k, how) => { const g = how.paint && how.paint[k]; if (g && g.isMaterial) return g; if (k === 'glass') return null; const d = PAINT[k] || PAINT.wall, m = keep(new THREE.MeshStandardMaterial({ color: g != null ? g : d[0], roughness: d[1], metalness: d[2] })); m.name = 'props' + k; if (how.fog === false) m.fog = false; return m; };
++  const sizeOf = (o) => { const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; return [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z, (b.max.x + b.min.x) / 2, (b.max.y + b.min.y) / 2, (b.max.z + b.min.z) / 2]; };
++  const Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
++  /* where nothing stood by itself (a window painted on a wall): `at`: [x, y, z] or [x, y, z, turn] of each one's middle, all of one size, in `host`; the wall's face at each middle less half its thickness */
++  function put(host, size, at, piece, how = {}) { if (off || !at.length) return null; const g = new THREE.BoxGeometry(...size), m = keep(none()), L = at.map(([x, y, z, ry]) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry || 0; o.parent = host; return o; }); keep(g); const out = swap(L, piece, how); for (const o of L) o.parent = null; return out; }
++  function swap(old, piece, how = {}) { const L = [].concat(old).filter(Boolean); if (off || !L.length) return null; const K = KIT[piece]; if (!K) return fromFile(L, piece, how); const sets = new Map(), t = TURN[how.face || '+z'];
++    for (const o of L) { o.updateMatrix(); const z = sizeOf(o), W = t % 2 ? z[2] : z[0], D0 = t % 2 ? z[0] : z[2], D = how.thick || D0, M0 = new THREE.Matrix4().makeTranslation(0, 0, (D - D0) / 2), key = [W.toFixed(3), z[1].toFixed(3), D.toFixed(3), how.live ? o.uuid : o.parent ? o.parent.uuid : ''].join(); if (!sets.has(key)) sets.set(key, { size: [W, z[1], D], L: [] }); sets.get(key).L.push([o, new THREE.Matrix4().compose(new THREE.Vector3(z[3], z[4], z[5]), Q.setFromAxisAngle(Y, t * Math.PI / 2), one).multiply(M0)]); told.things++; }
++    let seed = how.seed || 1; const out = []; for (const S of sets.values()) { const parts = K(THREE, S.size, how), host = how.live ? S.L[0][0] : S.L[0][0].parent || scene; for (const { mat, geo } of parts) { keep(geo); let m = paintOf(mat, how); if (!m) { geo.computeBoundingBox(); const b = geo.boundingBox; m = keep(roomPaint(THREE, Object.assign({ pw: b.max.x - b.min.x, ph: b.max.y - b.min.y, pn: how.panes || Math.max(2, Math.round((b.max.x - b.min.x) / 0.72)), seed }, how.room), SKY)); if (how.fog === false) m.fog = false; }
++        const n = S.L.length, x = n > 1 ? new THREE.InstancedMesh(geo, m, n) : new THREE.Mesh(geo, m); if (n > 1) { S.L.forEach(([o, M], i) => x.setMatrixAt(i, M.clone().premultiply(o.matrix))); x.instanceMatrix.needsUpdate = true; x.computeBoundingSphere(); keep(x); } else { const M = how.live ? S.L[0][1] : S.L[0][1].clone().premultiply(S.L[0][0].matrix); M.decompose(x.position, x.quaternion, x.scale); }
++        x.name = 'props:' + piece + ':' + mat; x.castShadow = mat !== 'glass' && L[0].castShadow; x.receiveShadow = L[0].receiveShadow; host.add(x); x.updateMatrixWorld(true); out.push(x); told.drawn++; told.tris += geo.index.count / 3 * n; } seed += S.L.length + 17; }
++    aside(how.with ? L.concat(how.with) : L); return out; }
++  const aside = (L) => { for (const o of L) if (!o.userData.propsWas) { o.userData.propsWas = 1; const m = keep(none()); o.material = Array.isArray(o.material) ? o.material.map(() => m) : m; } };
++  function fromFile(L, key, how) { if (!has(key)) return null; const r = run; return load(key).then((g) => { if (r !== run || !g) return null; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), out = [];
++      for (const o of L) { o.updateMatrix(); const z = sizeOf(o), t = (TURN[how.face || '+z'] + (how.turn || 0)) % 4, W = t % 2 ? z[2] : z[0], D = t % 2 ? z[0] : z[2], by = { w: W / s.x, h: z[1] / s.y, d: D / s.z }, f = how.fit || 'box', k = f === 'box' ? Math.cbrt(by.w * by.h * by.d) : f === 'as' ? 1 : by[f], lim = how.give == null ? 1.2 : how.give, sc = f === 'box' ? ['w', 'h', 'd'].map(q => Math.min(k * lim, Math.max(k / lim, by[q]))) : [k, k, k], x = g.clone(true), h = new THREE.Group(); x.position.set(-c.x, -b.min.y, -c.z); h.add(x); h.scale.set(...sc); h.rotation.y = t * Math.PI / 2; h.position.set(z[3], z[4] - z[1] / 2 + (how.up || 0), z[5]); if (how.top) h.position.y = z[4] + z[1] / 2 - s.y * sc[1] + (how.up || 0);
++        if (how.each) how.each(h, o); if (how.live) o.add(h); else { h.applyMatrix4(o.matrix); (o.parent || scene).add(h); } h.name = 'props:' + key; h.traverse(q => { if (q.isMesh) { q.castShadow = o.castShadow; q.receiveShadow = o.receiveShadow; told.tris += (q.geometry.index ? q.geometry.index.count : q.geometry.attributes.position.count) / 3; told.drawn++; if (how.paint && how.paint.tint != null) { q.material = keep(q.material.clone()); q.material.color.multiply(new THREE.Color(how.paint.tint)); } } }); h.updateMatrixWorld(true); out.push(h); told.things++; }
++      told.files++; aside(how.with ? L.concat(how.with) : L); return out; }); }
++  return { swap, put, told, kit: KIT, sky: (a, b, c) => { sky = [a, b, c].map(v => new THREE.Color(v)); SKY.top.value.copy(sky[0]); SKY.low.value.copy(sky[1]); SKY.ground.value.copy(sky[2]); },
++    begin() { run++; for (const m of made) if (m.dispose) m.dispose(); made = []; hemi = null; sky = null; told.things = told.drawn = told.tris = told.files = 0; },
++    /* (the light a window gives back is the sky's own at that hour: the hemisphere's two colours, read as they stand) */
++    frame() { if (!told.drawn || sky) return; if (!hemi || !hemi.parent) { hemi = null; scene.traverse(o => { if (!hemi && o.isHemisphereLight) hemi = o; }); if (!hemi) return; } const k = hemi.intensity * 0.42; SKY.top.value.copy(hemi.color).multiplyScalar(k * 0.8); SKY.low.value.copy(hemi.color).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(k); SKY.ground.value.copy(hemi.groundColor).multiplyScalar(k * 0.7); } }; }
+diff --git a/src/props/kit.mjs b/src/props/kit.mjs
+new file mode 100644
+index 00000000..a94c38cf
+--- /dev/null
++++ b/src/props/kit.mjs
+@@ -0,0 +1,79 @@
++/* kit.mjs · SHAPES MADE PROPERLY BY CODE, for what a chapter had drawn as a plain box or painted flat (28 Dec 2026, Chad's R307 and R308). A piece is given the old thing's own size and hands back its parts, each { geo, mat }: geo stands in the old thing's own box (its middle at nought, x across, y up, z out to whoever looks at it), mat is the name of one of the piece's paints.
++   Points, one normal a side, one picture-place a side, all of one kind joined: a window of four panes, its frame, its louvres and its sill are four hundred triangles, however many of them stand on a wall (drawn as one: index.mjs). */
++export class Mould { constructor(THREE) { this.T = THREE; this.p = []; this.n = []; this.u = []; this.i = []; }
++  quad(a, b, c, d, uv = [[0, 0], [1, 0], [1, 1], [0, 1]]) { const k = this.p.length / 3, e = b.map((v, i) => v - a[i]), f = d.map((v, i) => v - a[i]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], L = Math.hypot(...n) || 1; for (const q of [a, b, c, d]) { this.p.push(...q); this.n.push(n[0] / L, n[1] / L, n[2] / L); } for (const q of uv) this.u.push(...q); this.i.push(k, k + 1, k + 2, k, k + 2, k + 3); return this; }
++  /* a box by its middle and size, its edges taken off by `b` (nothing: sharp), turned `rx` about its own long way; no back where nobody looks (`back: false`) */
++  box(x, y, z, w, h, d, { b = 0, rx = 0, rz = 0, back = false, bottom = true } = {}) { const W = w / 2, H = h / 2, D = d / 2, c = Math.cos(rx), s = Math.sin(rx), cz = Math.cos(rz), sz = Math.sin(rz), at = (X, Y, Z) => { const y1 = Y * c - Z * s, z1 = Y * s + Z * c; return [x + X * cz - y1 * sz, y + X * sz + y1 * cz, z + z1]; }, B = Math.min(b, W * 0.45, H * 0.45, D * 0.45);
++    if (!(B > 0)) { this.quad(at(-W, -H, D), at(W, -H, D), at(W, H, D), at(-W, H, D)); this.quad(at(-W, H, D), at(W, H, D), at(W, H, -D), at(-W, H, -D)); if (bottom) this.quad(at(-W, -H, -D), at(W, -H, -D), at(W, -H, D), at(-W, -H, D)); this.quad(at(W, -H, D), at(W, -H, -D), at(W, H, -D), at(W, H, D)); this.quad(at(-W, -H, -D), at(-W, -H, D), at(-W, H, D), at(-W, H, -D)); if (back) this.quad(at(W, -H, -D), at(-W, -H, -D), at(-W, H, -D), at(W, H, -D)); return this; }
++    const w1 = W - B, h1 = H - B, d1 = D - B; this.quad(at(-w1, -h1, D), at(w1, -h1, D), at(w1, h1, D), at(-w1, h1, D)); this.quad(at(-w1, H, d1), at(w1, H, d1), at(w1, H, -D), at(-w1, H, -D)); if (bottom) this.quad(at(-w1, -H, -D), at(w1, -H, -D), at(w1, -H, d1), at(-w1, -H, d1)); this.quad(at(W, -h1, d1), at(W, -h1, -D), at(W, h1, -D), at(W, h1, d1)); this.quad(at(-W, -h1, -D), at(-W, -h1, d1), at(-W, h1, d1), at(-W, h1, -D));
++    this.quad(at(-w1, h1, D), at(w1, h1, D), at(w1, H, d1), at(-w1, H, d1)); if (bottom) this.quad(at(-w1, -H, d1), at(w1, -H, d1), at(w1, -h1, D), at(-w1, -h1, D)); this.quad(at(w1, -h1, D), at(W, -h1, d1), at(W, h1, d1), at(w1, h1, D)); this.quad(at(-W, -h1, d1), at(-w1, -h1, D), at(-w1, h1, D), at(-W, h1, d1)); this.quad(at(w1, H, d1), at(W, h1, d1), at(W, h1, -D), at(w1, H, -D)); this.quad(at(-W, h1, d1), at(-w1, H, d1), at(-w1, H, -D), at(-W, h1, -D)); if (back) this.quad(at(W, -H, -D), at(-W, -H, -D), at(-W, H, -D), at(W, H, -D)); return this; }
++  /* a cushion: a box whose edges are round by `r`, `n` steps to a corner, tilted `rx` about its own middle */
++  pad(x, y, z, w, h, d, r, { rx = 0, n = 3 } = {}) { const H = [w / 2, h / 2, d / 2], q = Math.min(r, ...H.map(v => v * 0.98)), c = Math.cos(rx), s = Math.sin(rx), S = []; for (let i = 0; i <= n; i++) S.push([-1, i / n]); for (let i = 0; i <= n; i++) S.push([1, i / n]); const co = (sd, t) => { const a = (1 - (sd < 0 ? t : 1 - t)) * Math.PI / 4; return [sd, Math.tan(a)]; };
++    for (let k = 0; k < 3; k++) for (const e of [1, -1]) { const u = (k + 1) % 3, v = (k + 2) % 3, b = this.p.length / 3, N = S.length; for (const [su, tu] of S) for (const [sv, tv] of S) { const [a1, m1] = co(su, tu), [a2, m2] = co(sv, tv), nn = [0, 0, 0]; nn[k] = e; nn[u] = a1 * m1; nn[v] = a2 * m2; const L = Math.hypot(...nn), P = [0, 0, 0]; nn.forEach((g, i) => { nn[i] = g / L; }); P[k] = e * (H[k] - q) + nn[k] * q; P[u] = a1 * (H[u] - q) + nn[u] * q; P[v] = a2 * (H[v] - q) + nn[v] * q; this.p.push(x + P[0], y + P[1] * c - P[2] * s, z + P[1] * s + P[2] * c); this.n.push(nn[0], nn[1] * c - nn[2] * s, nn[1] * s + nn[2] * c); this.u.push((P[u] / w) + 0.5, (P[v] / h) + 0.5); } for (let i = 0; i < N - 1; i++) for (let j = 0; j < N - 1; j++) { const g = b + i * N + j; if (e > 0) this.i.push(g, g + N, g + 1, g + 1, g + N, g + N + 1); else this.i.push(g, g + 1, g + N, g + 1, g + N + 1, g + N); } } return this; }
++  /* a round bar from a to b */
++  bar(a, b, r, n = 8) { const T = this.T, A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), L = d.length(); d.normalize(); const u = new T.Vector3(Math.abs(d.y) < 0.9 ? 0 : 1, Math.abs(d.y) < 0.9 ? 1 : 0, 0).cross(d).normalize(), v = new T.Vector3().crossVectors(d, u), k = this.p.length / 3; for (let j = 0; j <= n; j++) { const q = j / n * Math.PI * 2, c = Math.cos(q), s = Math.sin(q), N = [u.x * c + v.x * s, u.y * c + v.y * s, u.z * c + v.z * s]; for (const e of [0, L]) { this.p.push(A.x + d.x * e + N[0] * r, A.y + d.y * e + N[1] * r, A.z + d.z * e + N[2] * r); this.n.push(...N); this.u.push(j / n, e / L); } } for (let j = 0; j < n; j++) { const q = k + j * 2; this.i.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } return this; }
++  /* a shape turned round the upright through (x, z): [[radius, height], ..] from the foot up, seen from outside; hard: a crease at each point */
++  lathe(x, z, P, n = 20) { for (let i = 0; i + 1 < P.length; i++) { const [r0, y0] = P[i], [r1, y1] = P[i + 1], L = Math.hypot(r1 - r0, y1 - y0) || 1, nr = (y1 - y0) / L, ny = -(r1 - r0) / L, k = this.p.length / 3; for (let j = 0; j <= n; j++) { const a = j / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); for (const [r, y, v] of [[r0, y0, 0], [r1, y1, 1]]) { this.p.push(x + c * r, y, z + s * r); this.n.push(c * nr, ny, s * nr); this.u.push(j / n, v); } } for (let j = 0; j < n; j++) { const q = k + j * 2; this.i.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } } return this; }
++  /* a sheet bent along a line of points in y and z, `w` across and `t` thick, seen from both sides; `round`: how its two free ends are cut in at the corners */
++  bent(P, w, t, { x = 0, round = 0 } = {}) { const T = P.length, N = P.map((_, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(T - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d) || 1; return [-d[1] / L, d[0] / L]; }), W = P.map((_, i) => { const e = Math.min(i, T - 1 - i); return w / 2 - (round && e < 3 ? round * [1, 0.36, 0.08][e] : 0); }); for (const sd of [1, -1]) { const k = this.p.length / 3; P.forEach(([y, z], i) => { for (const e of [-1, 1]) { this.p.push(x + e * W[i], y + N[i][0] * t / 2 * sd, z + N[i][1] * t / 2 * sd); this.n.push(0, N[i][0] * sd, N[i][1] * sd); this.u.push(e / 2 + 0.5, i / (T - 1)); } }); for (let i = 0; i + 1 < T; i++) { const q = k + i * 2; if (sd > 0) this.i.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); else this.i.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); } }
++    for (const e of [-1, 1]) for (let i = 0; i + 1 < T; i++) { const A = (j, sd) => [x + e * W[j], P[j][0] + N[j][0] * t / 2 * sd, P[j][1] + N[j][1] * t / 2 * sd]; if (e > 0) this.quad(A(i, 1), A(i, -1), A(i + 1, -1), A(i + 1, 1)); else this.quad(A(i, -1), A(i, 1), A(i + 1, 1), A(i + 1, -1)); } return this; }
++  done() { const g = new this.T.BufferGeometry(); g.setAttribute('position', new this.T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new this.T.Float32BufferAttribute(this.n, 3)); g.setAttribute('uv', new this.T.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); return g; } }
++const ring = (M, w, h, z, d, t, b, side = t) => { M.box(0, h / 2 - t / 2, z, w, t, d, { b }); M.box(0, -h / 2 + t / 2, z, w, t, d, { b }); M.box(-w / 2 + side / 2, 0, z, side, h - t * 2, d, { b }); M.box(w / 2 - side / 2, 0, z, side, h - t * 2, d, { b }); };
++const parts = () => { const out = {}; return { M: (T, k) => out[k] = out[k] || new Mould(T), list: () => Object.entries(out).map(([mat, m]) => ({ mat, geo: m.done() })) }; };
++export const KIT = {
++  /* A PILASTER, A PLINTH, A BAND: a plain block with its edges off (`foot`: a base standing out round it; `cap`: a head) */
++  post(T, [w, h, d], { foot = 0, cap = 0, out = 0.03, b = 0.012 } = {}) { const q = parts(), W = q.M(T, 'wall'); W.box(0, 0, 0, w, h, d, { b, back: true }); if (foot) W.box(0, -h / 2 + foot / 2, out / 2, w + out * 2, foot, d + out, { b, back: true }); if (cap) W.box(0, h / 2 - cap / 2, out / 2, w + out * 2, cap, d + out, { b, back: true }); return q.list(); },
++  /* A PASSENGER'S SEAT (a ferry's, a coach's), facing +z: a fluted back between two bolsters, a pan, a headrest under its clean cover, a shell behind with a net for one's things, a steel foot. The box is the whole seat's; `lean`: how far its back is let down */
++  seat(T, [w, h, d], { lean = 0.12, pan = 0.47 } = {}) { const q = parts(), C = q.M(T, 'cloth'), H = q.M(T, 'cover'), S = q.M(T, 'shell'), F = q.M(T, 'tube'), y0 = -h / 2, zb = -d / 2 + 0.13, up = (y, z) => [y0 + pan + y * Math.cos(lean) + z * Math.sin(lean), zb - y * Math.sin(lean) + z * Math.cos(lean)], bh = h - pan - 0.17, W = w - 0.15; for (let i = 0; i < 3; i++) { const [y, z] = up(bh / 2 - 0.02, 0); C.pad((i - 1) * W / 3, y, z, W / 3 + 0.006, bh + 0.02, 0.105, 0.04, { rx: -lean }); C.pad((i - 1) * W / 3, y0 + pan - 0.035, 0.035, W / 3 + 0.006, 0.1, d - 0.14, 0.036, { n: 2 }); }
++    for (const e of [-1, 1]) { const [y, z] = up(bh / 2 - 0.03, 0.022); C.pad(e * (w / 2 - 0.045), y, z, 0.09, bh, 0.13, 0.042, { rx: -lean }); C.pad(e * (w / 2 - 0.04), y0 + pan - 0.025, 0.03, 0.08, 0.11, d - 0.15, 0.036, { n: 2 }); F.bar([e * (w / 2 - 0.08), y0 + 0.012, 0.1], [e * (w / 2 - 0.08), y0 + pan - 0.08, 0.06], 0.017, 8); F.bar([e * (w / 2 - 0.08), y0 + 0.012, -0.14], [e * (w / 2 - 0.08), y0 + pan - 0.08, -0.08], 0.017, 8); F.bar([e * (w / 2 - 0.08), y0 + 0.018, 0.12], [e * (w / 2 - 0.08), y0 + 0.018, -0.16], 0.017, 8); }
++    { const [y, z] = up(bh + 0.065, 0.004); C.pad(0, y, z, w - 0.05, 0.2, 0.125, 0.052, { rx: -lean }); const [a, b] = up(bh + 0.136, 0.002); H.pad(0, a, b, w - 0.036, 0.064, 0.139, 0.03, { rx: -lean }); } { const [y, z] = up(bh / 2 + 0.02, -0.062); S.pad(0, y, z, w - 0.03, bh + 0.12, 0.03, 0.013, { rx: -lean, n: 2 }); const [a, b] = up(bh * 0.28, -0.083); F.pad(0, a, b, w - 0.12, bh * 0.42, 0.014, 0.006, { rx: -lean, n: 1 }); const [m, o] = up(bh * 0.5, -0.09); S.bar([-w / 2 + 0.07, m, o], [w / 2 - 0.07, m, o], 0.009, 6); } return q.list(); },
++  /* A STEEL LOCKER: its carcass, two doors with a gap round each, three slits high and low, a recessed handle and a card holder, feet */
++  locker(T, [w, h, d], { doors = 2, foot = 0.05 } = {}) { const q = parts(), L = q.M(T, 'leaf'), S = q.M(T, 'steel'), K = q.M(T, 'rubber'), y0 = -h / 2 + foot, H = h - foot, y = y0 + H / 2, t = 0.018; L.box(0, y, -t / 2, w, H, d - t, { b: 0.004, back: true }); K.box(0, y, d / 2 - t + 0.001, w - 0.02, H - 0.02, 0.002); for (const e of [-1, 1]) for (const f of [-1, 1]) K.box(e * (w / 2 - 0.03), -h / 2 + foot / 2, f * (d / 2 - 0.04), 0.03, foot, 0.03); const W = (w - 0.012) / doors; for (let i = 0; i < doors; i++) { const x = (i - (doors - 1) / 2) * W, sd = i < doors / 2 ? 1 : -1; L.box(x, y, d / 2 - t / 2 + 0.002, W - 0.006, H - 0.03, t, { b: 0.004 }); for (const yy of [y + H * 0.36, y - H * 0.38]) for (let j = 0; j < 3; j++) { K.box(x, yy + j * 0.032, d / 2 + 0.0025, W * 0.5, 0.007, 0.001); L.box(x, yy + j * 0.032 + 0.008, d / 2 + 0.005, W * 0.52, 0.009, 0.008, { rx: 0.6 }); } const hx = x + sd * (W / 2 - 0.045); K.box(hx, y + 0.02, d / 2 + 0.0025, 0.032, 0.13, 0.001); S.box(hx + sd * 0.006, y + 0.02, d / 2 + 0.008, 0.012, 0.12, 0.012, { b: 0.003 }); S.box(x, y + H * 0.24, d / 2 + 0.004, 0.07, 0.036, 0.003); } return q.list(); },
++  /* A BENCH of slats on two bent steel legs */
++  bench(T, [w, h, d], { slats = 4 } = {}) { const q = parts(), P = q.M(T, 'ply'), S = q.M(T, 'tube'), W = d / slats; for (let i = 0; i < slats; i++) P.box(0, h / 2 - 0.016, -d / 2 + W * (i + 0.5), w, 0.032, W - 0.012, { b: 0.004, back: true }); for (const e of [-1, 1]) { const x = e * (w / 2 - 0.16); S.box(x, h / 2 - 0.05, 0, 0.04, 0.035, d - 0.03, { b: 0.003, back: true }); for (const f of [-1, 1]) { S.box(x, -0.03, f * (d / 2 - 0.035), 0.04, h - 0.07, 0.035, { b: 0.003, back: true }); S.box(x, -h / 2 + 0.006, f * (d / 2 - 0.035), 0.09, 0.012, 0.07, { back: true }); } S.box(x, -h * 0.22, 0, 0.03, 0.025, d - 0.09, { back: true }); } S.box(0, -h * 0.22, 0, w - 0.34, 0.025, 0.025, { back: true }); return q.list(); },
++  /* AN ALUMINIUM SLIDING WINDOW SEEN FROM INSIDE, its glass the chapter's own: the outer frame with its tracks, sashes one before the other, their latches, and before it a grille (`grille`: the bars' gap) of upright bars welded to two flats */
++  sash(T, [w, h, d], { panes = 3, grille = 0.14, far = 0.045 } = {}) { const q = parts(), F = q.M(T, 'frame'), B = q.M(T, 'bar'), t = 0.045, D = 0.07; ring(F, w, h, 0, D, t, 0.004); F.box(0, -h / 2 + t + 0.006, 0.012, w - t * 2, 0.012, 0.006); const iw = w - t * 2, ih = h - t * 2, pw = iw / panes; for (let i = 0; i < panes; i++) { const x = -iw / 2 + pw * (i + 0.5), z = i % 2 ? -0.016 : 0.014, sw = pw + 0.036, s = 0.038; for (const e of [-1, 1]) { F.box(x, e * (ih / 2 - s / 2), z, sw, s, 0.024, { b: 0.003, back: true }); F.box(x + e * (sw / 2 - s / 2), 0, z, s, ih - s * 2, 0.024, { b: 0.003, back: true }); } q.M(T, 'rubber').box(x + (i % 2 ? 1 : -1) * (sw / 2 - s / 2), -0.04, z + 0.016, 0.018, 0.1, 0.01, { b: 0.002 }); }
++    if (grille) { const N = Math.round(iw / grille), z = D / 2 + far; for (let i = 0; i <= N; i++) B.bar([-w / 2 + 0.03 + (w - 0.06) / N * i, -h / 2 + 0.01, z], [-w / 2 + 0.03 + (w - 0.06) / N * i, h / 2 - 0.01, z], 0.0065, 7); for (const y of [-h / 2 + 0.03, h * 0.12, h / 2 - 0.03]) B.box(0, y, z, w - 0.02, 0.024, 0.005, { back: true }); for (const e of [-1, 1]) for (const y of [-h / 2 + 0.03, h / 2 - 0.03]) B.box(e * (w / 2 - 0.02), y, D / 2 + far / 2, 0.02, 0.02, far, { back: true }); } return q.list(); },
++  /* A DOOR'S LEAF BY ITSELF, seen from both sides (its frame is the chapter's, and it opens): 'flush' lipped round its edge, 'panel' (rails, stiles, sunk panels: `rows` of `cols`), 'louvre' below; a lever or a knob on both sides at `hand` (1: the +x edge), hinges on the other; 'cubicle': a lavatory's board with its bolt and its edges bright */
++  leaf(T, [w, h, d], { kind = 'panel', rows = 3, cols = 2, hand = 1, knob = 0, plate = 1, at = 1.0 } = {}) { const q = parts(), L = q.M(T, 'leaf'), S = q.M(T, 'steel'), y0 = -h / 2, two = (f) => { f(1); f(-1); }; if (kind === 'flush' || kind === 'cubicle') { L.box(0, 0, 0, w, h, d, { b: 0.004, back: true }); if (kind === 'cubicle') { for (const e of [-1, 1]) S.box(e * (w / 2 - 0.004), 0, 0, 0.012, h, d + 0.006, { back: true }); S.box(0, h / 2 - 0.004, 0, w, 0.012, d + 0.006, { back: true }); S.box(0, y0 + 0.09, d / 2 + 0.001, w - 0.02, 0.16, 0.002); } else two(e => { L.box(0, y0 + 0.02, e * d / 2, w - 0.02, 0.012, 0.004, { back: true }); }); }
++    else { const s = Math.min(0.12, w * 0.15), R = kind === 'louvre' ? 2 : rows, C = kind === 'louvre' ? 1 : cols, bot = 0.2, top = 0.12, mid = 0.1, H = (h - bot - top - mid * (R - 1)) / R, W = (w - s * 2 - s * 0.8 * (C - 1)) / C; for (const e of [-1, 1]) L.box(e * (w / 2 - s / 2), 0, 0, s, h, d, { b: 0.003, back: true }); L.box(0, y0 + bot / 2, 0, w - s * 2, bot, d, { b: 0.003, back: true }); L.box(0, h / 2 - top / 2, 0, w - s * 2, top, d, { b: 0.003, back: true }); for (let i = 1; i < R; i++) L.box(0, y0 + bot + H * i + mid * (i - 0.5), 0, w - s * 2, mid, d, { b: 0.003, back: true });
++      for (let i = 0; i < R; i++) { const y = y0 + bot + (H + mid) * i + H / 2; if (kind === 'louvre' && i === 0) { const N = Math.max(5, Math.round(H / 0.05)); for (let k = 0; k < N; k++) L.box(0, y - H / 2 + H / N * (k + 0.5), 0, W, H / N * 1.3, 0.008, { rx: 0.75, back: true }); continue; } for (let k = 0; k < C; k++) { const x = (k - (C - 1) / 2) * (W + s * 0.8); if (k) L.box(x - W / 2 - s * 0.4, y, 0, s * 0.8, H, d, { b: 0.003, back: true }); L.box(x, y, 0, W, H, d * 0.34, { back: true }); two(e => { L.box(x, y, e * d * 0.19, W - 0.075, H - 0.075, d * 0.14, { b: 0.006, back: true }); }); } } }
++    const x = hand * (w / 2 - 0.062), y = y0 + at; if (kind === 'cubicle') { S.box(x, y, d / 2 + 0.008, 0.09, 0.05, 0.016, { b: 0.003 }); S.bar([x, y, -d / 2 - 0.002], [x, y, -d / 2 - 0.012], 0.02, 12); S.box(x, y, -d / 2 - 0.013, 0.006, 0.024, 0.003); S.bar([x - hand * 0.02, y + 0.16, d / 2], [x - hand * 0.02, y + 0.16, d / 2 + 0.05], 0.009, 8); } else two(e => { const z = e * d / 2; if (plate) S.box(x, y - 0.02, z + e * 0.002, 0.04, 0.17, 0.005, { b: 0.0015, back: true }); if (knob) { S.bar([x, y, z], [x, y, z + e * 0.035], 0.011, 10); const K = new Mould(T); K.lathe(0, 0, [[0.001, 0.028], [0.017, 0.031], [0.026, 0.044], [0.027, 0.055], [0.018, 0.068], [0.001, 0.072]], 16); for (let i = 0; i < K.p.length; i += 3) { S.p.push(x + K.p[i], y + K.p[i + 2] * e, z + K.p[i + 1] * e); S.n.push(K.n[i], K.n[i + 2] * e, K.n[i + 1] * e); S.u.push(0, 0); } const b = S.p.length / 3 - K.p.length / 3; for (let i = 0; i < K.i.length; i += 3) S.i.push(b + K.i[i], b + K.i[i + (e > 0 ? 2 : 1)], b + K.i[i + (e > 0 ? 1 : 2)]); } else { S.bar([x, y, z], [x, y, z + e * 0.05], 0.0085, 8); S.bar([x + hand * 0.008, y, z + e * 0.048], [x - hand * 0.112, y, z + e * 0.048], 0.0095, 8); } });
++    for (const f of [0.14, 0.5, 0.86]) S.bar([-hand * w / 2, y0 + h * f - 0.05, d / 2 + 0.002], [-hand * w / 2, y0 + h * f + 0.05, d / 2 + 0.002], 0.0065, 8); return q.list(); },
++  /* THE FRAME ROUND A DOOR OR AN OPENING: a moulded architrave standing out of the wall, given the opening's outside size */
++  trim(T, [w, h, d], { t = 0.075 } = {}) { const q = parts(), F = q.M(T, 'frame'); for (const e of [-1, 1]) { F.box(e * (w / 2 - t / 2), 0, 0, t, h, d, { b: 0.006, back: true }); F.box(e * (w / 2 - t * 0.3), 0, 0, t * 0.45, h, d + 0.014, { b: 0.005, back: true }); } F.box(0, h / 2 - t / 2, 0, w - t * 2, t, d, { b: 0.006, back: true }); F.box(0, h / 2 - t * 0.3, 0, w - t * 0.6, t * 0.45, d + 0.014, { b: 0.005, back: true }); return q.list(); },
++  /* A CEILING FAN AS THEY HANG IN EVERY FLAT AND CAMP HERE: three pressed metal blades on their arms, the motor's housing, its cap, the rod and the cup at the ceiling. [the sweep across, from the blades' foot to the ceiling, the sweep]. The turning part and the still one are told apart: `only` 'turns' | 'hangs' */
++  fan(T, [w, h], { only = '', chord = 0.135 } = {}) { const q = parts(), r = w / 2, y0 = -h / 2, H = q.M(T, 'hub'), B = q.M(T, 'blade3'); if (only !== 'turns') { H.lathe(0, 0, [[0.012, y0 + 0.14], [0.012, h / 2 - 0.05]], 10); H.lathe(0, 0, [[0.014, h / 2 - 0.075], [0.05, h / 2 - 0.05], [0.062, h / 2 - 0.012], [0.062, h / 2]], 22); H.lathe(0, 0, [[0.014, y0 + 0.2], [0.03, y0 + 0.19], [0.036, y0 + 0.155], [0.02, y0 + 0.14]], 18); }
++    if (only !== 'hangs') { H.lathe(0, 0, [[0.001, y0 - 0.005], [0.05, y0], [0.082, y0 + 0.018], [0.1, y0 + 0.045], [0.102, y0 + 0.085], [0.088, y0 + 0.112], [0.045, y0 + 0.135], [0.012, y0 + 0.142]], 28); H.lathe(0, 0, [[0.1025, y0 + 0.052], [0.1045, y0 + 0.054], [0.1045, y0 + 0.06], [0.1025, y0 + 0.062]], 28);
++      for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), R = (x, y, z) => [x * c - z * s, y, x * s + z * c], st = 9, cr = 5, k = B.p.length / 3, r0 = 0.2, C = (t) => chord * (0.72 + 0.4 * Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.62)) * (t > 0.94 ? 1 - (t - 0.94) * 5 : 1), Y = (t, v) => y0 + 0.055 + (0.24 - 0.12 * t) * C(t) * v - 0.055 * C(t) * (4 * v * v - 1); for (const sd of [1, -1]) for (let j = 0; j <= st; j++) { const t = j / st, x = r0 + (r - r0) * t; for (let m = 0; m <= cr; m++) { const v = m / cr - 0.5, z = C(t) * v, y = Y(t, v), dy = (Y(t, v + 0.01) - Y(t, v - 0.01)) / 0.02 / C(t), L = Math.hypot(1, dy), P = R(x, y + sd * 0.0012, z), N = R(0, sd / L, -sd * dy / L); B.p.push(...P); B.n.push(...N); B.u.push(t, v + 0.5); } } const row = cr + 1, all = (st + 1) * row; for (let sd = 0; sd < 2; sd++) for (let j = 0; j < st; j++) for (let m = 0; m < cr; m++) { const g = k + sd * all + j * row + m; if (sd) B.i.push(g, g + row, g + 1, g + 1, g + row, g + row + 1); else B.i.push(g, g + 1, g + row, g + 1, g + row + 1, g + row); }
++        const f = H.p.length / 3, arm = new Mould(T); arm.box(0.155, y0 + 0.052, 0, 0.15, 0.007, 0.05, { rx: 0.2, b: 0.002, back: true }); for (const z of [-0.018, 0.018]) arm.lathe(0.215, z, [[0.007, y0 + 0.05], [0.005, y0 + 0.064], [0.001, y0 + 0.066]], 8); for (let j = 0; j < arm.p.length; j += 3) { H.p.push(...R(arm.p[j], arm.p[j + 1], arm.p[j + 2])); H.n.push(...R(arm.n[j], arm.n[j + 1], arm.n[j + 2])); H.u.push(0, 0); } for (const j of arm.i) H.i.push(f + j); } } return q.list(); },
++  /* A FLUORESCENT FITTING: a white pressed trough, its two end caps, one tube or two that glow (`glow`: the paint named so is the chapter's own lit one) */
++  batten(T, [w, h, d], { tubes = 1 } = {}) { const q = parts(), P = q.M(T, 'trough'), G = q.M(T, 'glow'), L = Math.max(w, d), W = Math.min(w, d), turn = d > w, put = (m, x, y, z, a, b, c, o) => turn ? m.box(z, y, x, c, b, a, o) : m.box(x, y, z, a, b, c, o); put(P, 0, h * 0.22, 0, L, h * 0.56, W * 0.62, { b: 0.004, back: true }); for (const e of [-1, 1]) for (let i = 0; i < tubes; i++) { const z = (i - (tubes - 1) / 2) * W * 0.5; put(P, e * (L / 2 - 0.016), -h * 0.16, z, 0.026, h * 0.62, 0.034, { b: 0.004, back: true }); if (e > 0) { const a = [-L / 2 + 0.03, -h * 0.26, z], b = [L / 2 - 0.03, -h * 0.26, z]; G.bar(turn ? [a[2], a[1], a[0]] : a, turn ? [b[2], b[1], b[0]] : b, 0.0135, 10); } } return q.list(); },
++  /* A SCHOOL OR CAMP CHAIR OF BENT PLY ON STEEL TUBE, `stack` of them nested; its seat's top at `seat` over its feet, facing +z */
++  plychair(T, [w, h, d], { stack = 1, rise = 0.085, seat = 0.44, legs = 1 } = {}) { const q = parts(), P = q.M(T, 'ply'), S = q.M(T, 'tube'), y0 = -h / 2, r = 0.0105; for (let i = 0; i < stack; i++) { const y = y0 + seat + rise * i, z = -0.012 * i; P.bent([[y - 0.022, d / 2 - 0.004], [y - 0.006, d / 2 - 0.022], [y, d / 2 - 0.06], [y - 0.006, d * 0.14], [y - 0.011, -d * 0.1], [y - 0.006, -d * 0.3], [y + 0.004, -d / 2 + 0.05]].map(([a, b]) => [a, b + z]), w, 0.011, { round: 0.04 }); const b0 = y + 0.17, zb = -d / 2 + 0.035 + z; P.bent([[b0, zb + 0.012], [b0 + 0.035, zb + 0.002], [b0 + 0.09, zb - 0.008], [b0 + 0.14, zb - 0.022], [b0 + 0.18, zb - 0.036]], w * 0.94, 0.011, { round: 0.035 });
++      for (const e of [-1, 1]) { const x = e * (w / 2 - 0.03); S.bar([x, y - 0.02, d / 2 - 0.05 + z], [x, y - 0.02, -d / 2 + 0.05 + z], r, 7); S.bar([x, y - 0.02, -d / 2 + 0.052 + z], [x, b0 + 0.13, zb - 0.034], r, 7); if (!i || legs) { const foot = i ? y - 0.3 : y0; S.bar([x, y - 0.02, d / 2 - 0.055 + z], [x + e * 0.012, foot, d / 2 - 0.012 + z], r, 7); S.bar([x, y - 0.02, -d / 2 + 0.06 + z], [x + e * 0.012, foot, -d / 2 - 0.022 + z], r, 7); } } S.bar([-w / 2 + 0.03, y - 0.03, d * 0.2 + z], [w / 2 - 0.03, y - 0.03, d * 0.2 + z], r * 0.8, 6); } return q.list(); },
++  /* A TRESTLE OR MESS TABLE: a top with a bright edge, a skirt of steel under it, legs of square tube with feet, a rail between each pair */
++  table(T, [w, h, d], { top = 0.032, leg = 0.032, inset = 0.14, rail = 1 } = {}) { const q = parts(), P = q.M(T, 'top'), E = q.M(T, 'edge'), S = q.M(T, 'tube'), y1 = h / 2, y0 = -h / 2; P.box(0, y1 - top / 2, 0, w - 0.006, top, d - 0.006, { b: 0.003, back: true }); for (const e of [-1, 1]) { E.box(0, y1 - top / 2 - 0.001, e * (d / 2 - 0.002), w, top - 0.006, 0.006, { back: true }); E.box(e * (w / 2 - 0.002), y1 - top / 2 - 0.001, 0, 0.006, top - 0.006, d, { back: true }); S.box(0, y1 - top - 0.02, e * (d / 2 - 0.06), w - inset * 2, 0.04, 0.022, { back: true }); } for (const e of [-1, 1]) { const x = e * (w / 2 - inset); for (const f of [-1, 1]) { const z = f * (d / 2 - 0.06); S.box(x, (y0 + y1 - top) / 2, z, leg, h - top, leg, { b: 0.004, back: true }); q.M(T, 'rubber').box(x, y0 + 0.012, z, leg + 0.008, 0.024, leg + 0.008, { back: true }); } S.box(x, y1 - top - 0.02, 0, leg * 0.8, 0.036, d - 0.12, { back: true }); if (rail) S.box(x, y0 + h * 0.2, 0, leg * 0.7, leg * 0.7, d - 0.12, { back: true }); } return q.list(); },
++  /* A BALCONY'S OR A STAIR'S RAIL: posts, a round top, thin uprights between */
++  rail(T, [w, h, d], { gap = 0.11, post = 1.5 } = {}) { const q = parts(), S = q.M(T, 'tube'), y0 = -h / 2, n = Math.max(1, Math.round(w / post)), m = Math.round(w / gap); S.bar([-w / 2, h / 2 - 0.022, 0], [w / 2, h / 2 - 0.022, 0], 0.022, 8); S.box(0, y0 + 0.09, 0, w, 0.02, 0.012, { back: true }); S.box(0, h / 2 - 0.12, 0, w, 0.02, 0.012, { back: true }); for (let i = 0; i <= n; i++) S.box(-w / 2 + w / n * i, 0, 0, 0.034, h - 0.03, 0.034, { back: true }); for (let i = 1; i < m; i++) S.box(-w / 2 + w / m * i, (h - 0.2) / 2 + y0 + 0.09, 0, 0.011, h - 0.21, 0.011); return q.list(); },
++  /* RAINWATER DOWN A WALL: a round pipe with its sockets, brackets and shoe */
++  pipe(T, [w, h], { r = 0.05, step = 2.4 } = {}) { const q = parts(), P = q.M(T, 'pvc'), y0 = -h / 2; P.bar([0, y0 + 0.16, 0], [0, h / 2, 0], r, 12); P.bar([0, y0 + 0.18, 0], [0, y0 + 0.05, r * 1.7], r, 12); for (let y = y0 + 0.5; y < h / 2 - 0.2; y += step) { P.bar([0, y - 0.05, 0], [0, y + 0.05, 0], r * 1.16, 12); P.box(0, y + 0.3, -r * 0.6, r * 2.8, 0.03, r * 1.3, { b: 0.003 }); } return q.list(); },
++  /* A COUNTER: a worktop standing out over a body of tongued boards or ribbed steel, a recessed foot */
++  counter(T, [w, h, d], { top = 0.045, over = 0.03, kick = 0.09, board = 0.11 } = {}) { const q = parts(), P = q.M(T, 'top'), B = q.M(T, 'leaf'), K = q.M(T, 'rubber'); P.box(0, h / 2 - top / 2, 0, w, top, d, { b: 0.006, back: true }); const W = w - over * 2, D = d - over * 2, H = h - top - kick, y = h / 2 - top - H / 2; K.box(0, -h / 2 + kick / 2, 0, W - 0.08, kick, D - 0.08, { back: true }); const n = Math.max(1, Math.round(W / board)); for (let i = 0; i < n; i++) B.box(-W / 2 + W / n * (i + 0.5), y, 0, W / n - 0.004, H, D, { b: 0.004, back: true }); return q.list(); },
++  /* A WINDOW IN ITS WALL: a surround of the wall's own stuff standing out of it (`hood`: how far over the top), a sill that throws the rain off, the frame let in, its panes a hand's breadth behind, and a room behind the glass (rooms.mjs). kind: 'slide' (aluminium, two to four sashes, one behind the other), 'louvre' (glass blades in their holders), 'case' (steel casements, a fanlight over them); grille: upright bars before it */
++  window(T, [w, h, d], { kind = 'slide', panes = 0, surround = 0.09, sill = 0.06, hood = 0, grille = 0, blades = 0, transom = 0 } = {}) { const out = {}, M = (k) => out[k] = out[k] || new Mould(T), z1 = d / 2, z0 = -d / 2, s = surround, W = w - s * 2, H = h - s * 2, zF = z0 + (d - 0.05) * 0.42 + 0.012;
++    ring(M('wall'), w, h, 0, d, s, 0.008); if (sill) M('wall').box(0, -h / 2 + s * 0.35, z1 + sill / 2, w + 0.1, s * 0.7, sill, { b: 0.006 }); if (hood) M('wall').box(0, h / 2 - s * 0.3, z1 + hood / 2, w + 0.12, s * 0.75, hood, { b: 0.006 });
++    const t = 0.05, fd = 0.06; ring(M('frame'), W, H, zF, fd, t, 0.004); const iw = W - t * 2, ih = H - t * 2, n = panes || Math.max(2, Math.round(iw / 0.72)), top = transom ? Math.min(transom, ih * 0.4) : 0, bh = ih - top, by = -top / 2; if (top) { M('frame').box(0, H / 2 - t - top, zF, iw, 0.045, fd, { b: 0.003 }); }
++    if (kind === 'louvre') { const N = blades || Math.max(5, Math.round(bh / 0.115)), pw = iw / n; for (let i = 1; i < n; i++) M('frame').box(-iw / 2 + pw * i, by, zF, 0.04, bh, fd, { b: 0.003 }); for (let i = 0; i < n; i++) for (let k = 0; k < N; k++) M('blade').box(-iw / 2 + pw * (i + 0.5), by - bh / 2 + bh / N * (k + 0.5), zF + 0.005, pw - 0.05, bh / N * 1.12, 0.006, { rx: -0.62 }); }
++    else { const pw = iw / n; for (let i = 0; i < n; i++) { const x = -iw / 2 + pw * (i + 0.5), z = zF + (kind === 'slide' ? (i % 2 ? -0.014 : 0.014) : 0.006), sw = pw + (kind === 'slide' ? 0.035 : -0.012), q = 0.036; const F = M('frame'); F.box(x, by + bh / 2 - q / 2, z, sw, q, 0.026, { b: 0.003 }); F.box(x, by - bh / 2 + q / 2, z, sw, q, 0.026, { b: 0.003 }); F.box(x - sw / 2 + q / 2, by, z, q, bh - q * 2, 0.026, { b: 0.003 }); F.box(x + sw / 2 - q / 2, by, z, q, bh - q * 2, 0.026, { b: 0.003 }); if (kind === 'case') F.box(x, by, z, sw - q * 2, 0.022, 0.02); } }
++    { const G = M('glass'), zg = zF - 0.02; G.quad([-iw / 2, -ih / 2, zg], [iw / 2, -ih / 2, zg], [iw / 2, ih / 2, zg], [-iw / 2, ih / 2, zg]); }
++    if (grille) { const G = M('bar'), N = Math.max(3, Math.round(iw / grille)); for (let i = 1; i < N; i++) G.bar([-iw / 2 + iw / N * i, -ih / 2, zF + 0.055], [-iw / 2 + iw / N * i, ih / 2, zF + 0.055], 0.0065, 6); for (const y of [-0.33, 0.33]) G.box(0, ih * y, zF + 0.055, iw, 0.02, 0.006); }
++    return Object.entries(out).map(([mat, m]) => ({ mat, geo: m.done() })); },
++  /* A DOOR IN ITS FRAME: 'flush' (a painted leaf, a kick plate, a lever, a number's plate), 'louvre' (its lower half slats), 'panel' (four sunk panels), 'glass' (a glazed upper half with a room behind); two: a pair of leaves; ajar: not here (the old thing was shut or dark) */
++  door(T, [w, h, d], { kind = 'flush', two = w > 1.5, light = 0, kick = 1 } = {}) { if (kind === 'open') { const q = parts(), F = q.M(T, 'frame'), t = 0.09; F.box(0, h / 2 - t / 2, 0, w, t, d + 0.05, { b: 0.006 }); for (const e of [-1, 1]) F.box(e * (w / 2 - t / 2), -t / 2, 0, t, h - t, d + 0.05, { b: 0.006 }); q.M(T, 'glass').quad([-w / 2 + t, -h / 2, d / 2 - 0.012], [w / 2 - t, -h / 2, d / 2 - 0.012], [w / 2 - t, h / 2 - t, d / 2 - 0.012], [-w / 2 + t, h / 2 - t, d / 2 - 0.012]); return q.list(); }
++    const out = {}, M = (k) => out[k] = out[k] || new Mould(T), t = 0.055, z1 = d / 2, F = M('frame'); F.box(0, h / 2 - t / 2, 0.01, w, t, d + 0.03, { b: 0.004 }); F.box(-w / 2 + t / 2, -t / 2, 0.01, t, h - t, d + 0.03, { b: 0.004 }); F.box(w / 2 - t / 2, -t / 2, 0.01, t, h - t, d + 0.03, { b: 0.004 }); const top = light ? Math.min(light, h * 0.25) : 0, iw = w - t * 2, ih = h - t - top, n = two ? 2 : 1, lw = iw / n, z = z1 - 0.022, y0 = -h / 2; if (top) { F.box(0, h / 2 - t - top + 0.02, 0.01, iw, 0.04, d + 0.02); M('glass').quad([-iw / 2, h / 2 - t - top + 0.04, z1 - 0.03], [iw / 2, h / 2 - t - top + 0.04, z1 - 0.03], [iw / 2, h / 2 - t, z1 - 0.03], [-iw / 2, h / 2 - t, z1 - 0.03]); }
++    for (let i = 0; i < n; i++) { const x = -iw / 2 + lw * (i + 0.5), W = lw - 0.008, L = M('leaf'), side = n === 2 ? (i ? -1 : 1) : 1; const s = 0.11, put = (y, H, k) => { if (k === 'slat') { const N = Math.max(4, Math.round(H / 0.055)); for (let q = 0; q < N; q++) L.box(x, y - H / 2 + H / N * (q + 0.5), z - 0.004, W - s * 2, H / N * 1.25, 0.008, { rx: 0.7 }); } else if (k === 'sunk') { L.box(x, y, z - 0.012, W - s * 2, H, 0.012); L.box(x, y, z - 0.004, W - s * 2 - 0.09, H - 0.09, 0.012, { b: 0.005 }); } else if (k === 'pane') { M('glass').quad([x - W / 2 + s, y - H / 2, z - 0.004], [x + W / 2 - s, y - H / 2, z - 0.004], [x + W / 2 - s, y + H / 2, z - 0.004], [x - W / 2 + s, y + H / 2, z - 0.004]); } };
++      if (kind === 'flush') L.box(x, y0 + ih / 2, z, W, ih - 0.012, 0.04, { b: 0.003 }); else { L.box(x - W / 2 + s / 2, y0 + ih / 2, z, s, ih - 0.012, 0.04, { b: 0.003 }); L.box(x + W / 2 - s / 2, y0 + ih / 2, z, s, ih - 0.012, 0.04, { b: 0.003 }); for (const [y, H] of [[y0 + 0.12, 0.2], [y0 + ih * 0.47, 0.13], [y0 + ih - 0.07, 0.12]]) L.box(x, y, z, W - s * 2, H, 0.04, { b: 0.003 }); const a0 = y0 + 0.22, a1 = y0 + ih * 0.47 - 0.065, b0 = y0 + ih * 0.47 + 0.065, b1 = y0 + ih - 0.13; put((a0 + a1) / 2, a1 - a0, kind === 'panel' ? 'sunk' : 'slat'); put((b0 + b1) / 2, b1 - b0, kind === 'louvre' ? 'slat' : kind === 'glass' ? 'pane' : 'sunk'); }
++      const S = M('steel'), hx = x + side * (W / 2 - 0.065), hy = y0 + 1.0; if (kick) S.box(x, y0 + 0.11, z + 0.021, W - 0.04, 0.17, 0.002); S.box(hx, hy, z + 0.022, 0.034, 0.16, 0.006, { b: 0.002 }); S.bar([hx, hy, z + 0.02], [hx, hy, z + 0.062], 0.008, 6); S.bar([hx, hy, z + 0.058], [hx - side * 0.105, hy, z + 0.058], 0.0085, 6); for (const y of [0.22, 0.5, 0.86]) S.bar([x - side * W / 2, y0 + ih * y - 0.045, z + 0.02], [x - side * W / 2, y0 + ih * y + 0.045, z + 0.02], 0.007, 6); }
++    return Object.entries(out).map(([mat, m]) => ({ mat, geo: m.done() })); },
++};
+diff --git a/src/props/rooms.mjs b/src/props/rooms.mjs
+new file mode 100644
+index 00000000..3c69a42a
+--- /dev/null
++++ b/src/props/rooms.mjs
+@@ -0,0 +1,30 @@
++/* rooms.mjs · A ROOM BEHIND THE GLASS (28 Dec 2026): what stood in for a window was a black or grey rectangle. One flat pane is drawn as what a window really shows: a room with its own walls, floor, ceiling and a cupboard or two, seen into from wherever the lens stands (each point's line of sight is followed into a box: nothing is built, it costs one pane), curtains with their folds, a lamp
++   that is on in some of them, and over it the glass, which gives back the sky and the roofs opposite the more the flatter it is looked at, every sash a hair out of true as they are. Each window of a wall is another room (its number in the row).
++   how: { wide, deep, sill (its floor under the pane's foot), over (its ceiling above the pane's head), lit: 0..1 how many rooms have their lamp on, day: how much of the sky's light comes in, curtain: 0..1 how much is drawn, cloth: [colours], walls: [colours], lamp: colour, glass: tint, seed } */
++const V = (T, h) => new T.Color(h);
++export function roomPaint(THREE, how = {}, S) {
++  const m = new THREE.MeshBasicMaterial({ color: 0xffffff }), u = { uRm: { value: new THREE.Vector4(how.wide || 1.1, how.deep || 4.2, how.sill == null ? 0.9 : how.sill, how.over == null ? 0.35 : how.over) }, uHw: { value: new THREE.Vector4(how.lit == null ? 0 : how.lit, how.day == null ? 1 : how.day, how.curtain == null ? 0.45 : how.curtain, how.seed || 1) }, uC0: { value: V(THREE, (how.cloth || [0xd8cfb8])[0]) }, uC1: { value: V(THREE, (how.cloth || [0, 0x7f95a6])[1] || 0x7f95a6) }, uW0: { value: V(THREE, (how.walls || [0xd9d2c0])[0]) }, uW1: { value: V(THREE, (how.walls || [0, 0xb9c4bd])[1] || 0xb9c4bd) }, uLp: { value: V(THREE, how.lamp || 0xfff1d6) }, uTn: { value: V(THREE, how.glass || 0xc9d6d2) }, uGl: { value: how.shine == null ? 1 : how.shine }, uSkT: S.top, uSkH: S.low, uSkG: S.ground };
++  m.name = 'props:room'; m.userData.fromFile = 1; m.userData.room = u;      // (src/place lays nothing on it)
++  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
++    s.vertexShader = 'varying vec3 vRp; varying vec3 vRc; varying vec3 vRw; flat varying float vRs; uniform vec4 uHw;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
++      mat4 rmM = modelMatrix; vRs = uHw.w;
++      #ifdef USE_INSTANCING
++        rmM = modelMatrix * instanceMatrix; vRs = uHw.w + float( gl_InstanceID );
++      #endif
++      vRp = position; vRc = ( inverse( rmM ) * vec4( cameraPosition, 1.0 ) ).xyz; vRw = ( rmM * vec4( position, 1.0 ) ).xyz;`);
++    s.fragmentShader = `varying vec3 vRp; varying vec3 vRc; varying vec3 vRw; flat varying float vRs; uniform vec4 uRm, uHw; uniform vec3 uC0, uC1, uW0, uW1, uLp, uTn, uSkT, uSkH, uSkG; uniform float uGl;
++      float rH( float n ) { return fract( sin( n * 12.9898 + 4.137 ) * 43758.5453 ); }
++      float rN( float x ) { float i = floor( x ), f = fract( x ); return mix( rH( i ), rH( i + 1.0 ), f * f * ( 3.0 - 2.0 * f ) ); }
++      vec3 rSky( vec3 d ) { float a = atan( d.x, d.z ) * 6.0, r = 0.10 + 0.16 * rN( a ) * step( 0.35, rN( floor( a * 1.7 ) * 0.7 + 9.0 ) ) + 0.05 * rN( a * 7.0 ); vec3 c = mix( uSkH, uSkT, clamp( d.y * 1.7, 0.0, 1.0 ) ); return mix( mix( uSkG, uSkH * 0.42, 0.5 ), c, smoothstep( r - 0.012, r + 0.012, d.y ) ); }
++      vec2 rBx( vec3 o, vec3 iv, vec3 lo, vec3 hi ) { vec3 a = ( lo - o ) * iv, b = ( hi - o ) * iv, n = min( a, b ), f = max( a, b ); return vec2( max( max( n.x, n.y ), n.z ), min( min( f.x, f.y ), f.z ) ); }
++      vec3 rRoom( vec3 p, vec3 rd, vec2 hf ) { float s = floor( vRs + 0.5 ), k = rH( s * 1.31 ), lit = step( rH( s * 2.17 + 3.0 ), uHw.x ); vec3 lo = vec3( -hf.x - uRm.x * ( 0.3 + 0.7 * rH( s + 7.0 ) ), -hf.y - uRm.z, -uRm.y ), hi = vec3( hf.x + uRm.x * ( 0.3 + 0.7 * rH( s + 8.0 ) ), hf.y + uRm.w, 0.0 ), iv = 1.0 / ( rd + vec3( 1e-5 ) ), wl = mix( uW0, uW1, step( 0.5, k ) );
++        float t = rBx( p, iv, lo, hi ).y; vec3 q = p + rd * t, n = vec3( 0.0 ), c = wl; if ( q.y > hi.y - 0.002 ) { n.y = -1.0; c = vec3( 0.86, 0.85, 0.82 ); vec2 l = abs( q.xz - vec2( 0.0, -uRm.y * 0.42 ) ); c += lit * 9.0 * uLp * smoothstep( 0.62, 0.58, l.x ) * smoothstep( 0.07, 0.05, l.y ); } else if ( q.y < lo.y + 0.002 ) { n.y = 1.0; c = vec3( 0.42, 0.40, 0.37 ); } else if ( q.z < lo.z + 0.002 ) { n.z = 1.0; float dr = step( abs( q.x - mix( lo.x, hi.x, 0.25 + 0.5 * k ) ), 0.42 ) * step( q.y, lo.y + 2.03 ); c = mix( wl, wl * vec3( 0.34, 0.27, 0.22 ), dr ); } else n.x = -sign( rd.x );
++        for ( int i = 0; i < 2; i++ ) { float f = float( i ), w = 0.45 + 0.75 * rH( s * 3.1 + f ), h = i == 0 ? 1.85 : 0.75, d = 0.45 + 0.25 * rH( s * 5.3 + f ), x = mix( lo.x, hi.x - w, rH( s * 7.7 + f * 3.0 ) ), z = i == 0 ? lo.z : lo.z * ( 0.25 + 0.35 * rH( s * 9.1 ) ); vec3 a = vec3( x, lo.y, z ), b = a + vec3( w, h, d ); vec2 g = rBx( p, iv, a, b ); if ( g.x < g.y && g.x > 0.0 && g.x < t ) { t = g.x; q = p + rd * t; vec3 e = ( q - ( a + b ) * 0.5 ) / ( b - a ); vec3 ae = abs( e ); n = ae.x > ae.y && ae.x > ae.z ? vec3( sign( e.x ), 0.0, 0.0 ) : ae.y > ae.z ? vec3( 0.0, sign( e.y ), 0.0 ) : vec3( 0.0, 0.0, sign( e.z ) ); c = mix( vec3( 0.33, 0.25, 0.18 ), vec3( 0.36, 0.40, 0.42 ), step( 0.5, rH( s * 4.4 + f ) ) ) * ( 0.9 + 0.1 * step( 0.5, fract( e.x * 2.0 ) ) ); } }
++        float dp = -q.z / uRm.y; float dy = uHw.y * ( 0.05 + 0.95 * exp( -3.2 * dp ) ) * ( 0.55 + 0.45 * max( n.z + 0.35 * n.y, 0.0 ) ); vec3 L = mix( uSkH, uSkT, 0.4 ) * dy * 0.55; vec3 lp = vec3( 0.0, hi.y - 0.1, -uRm.y * 0.42 ), tl = lp - q; float d2 = dot( tl, tl ); L += lit * uLp * ( 0.25 + 2.2 * max( dot( n, tl ) / sqrt( d2 ), 0.0 ) / ( 0.6 + d2 ) );
++        vec3 e = min( q - lo, hi - q ); float ao = ( 0.45 + 0.55 * smoothstep( 0.0, 0.5, min( e.x + step( 0.5, abs( n.x ) ), e.y + step( 0.5, abs( n.y ) ) ) ) ); return c * L * ao; }
++      ` + s.fragmentShader.replace('#include <map_fragment>', `{ vec3 rd = normalize( vRp - vRc ); vec2 hf = vec2( 0.55 ); float s = floor( vRs + 0.5 ); vec3 col = rRoom( vec3( vRp.xy, 0.0 ), rd, hf );
++          float side = rH( s * 6.1 ), dw = uHw.z * ( 0.35 + 1.2 * rH( s * 8.3 ) ), blind = step( 0.86, rH( s * 11.7 ) ); vec3 pc = vec3( vRp.xy, 0.0 ) + rd * ( 0.07 / max( -rd.z, 0.05 ) ); float px = pc.x / PW + 0.5, lf = step( 0.4, side ), rt = step( side, 0.75 ), cv = max( lf * step( px, dw * 0.62 ), rt * step( 1.0 - px, dw * 0.55 ) ); float fo = sin( pc.x * 52.0 + sin( pc.x * 17.0 + s ) * 1.6 ); vec3 cl = mix( uC0, uC1, step( 0.6, rH( s * 13.1 ) ) );
++          float bl = blind * step( ( 0.35 + 0.65 * rH( s * 15.0 ) ), pc.y / PH + 0.5 ); vec3 LC = mix( uSkH, uSkT, 0.35 ) * uHw.y * 0.62 + uLp * step( rH( s * 2.17 + 3.0 ), uHw.x ) * 0.34; col = mix( col, cl * LC * ( 0.62 + 0.30 * fo ), cv * ( 1.0 - blind ) ); col = mix( col, vec3( 0.80, 0.78, 0.72 ) * LC * ( 0.55 + 0.45 * step( 0.34, fract( pc.y * 26.0 ) ) ), bl );
++          vec3 V = normalize( vRw - cameraPosition ), N = normalize( cross( dFdx( vRw ), dFdy( vRw ) ) ); float sash = floor( ( vRp.x / PW + 0.5 ) * PN ); N = normalize( N + 0.022 * vec3( rH( s + sash * 3.0 ) - 0.5, rH( s * 1.7 + sash ) - 0.5, rH( s * 2.3 + sash * 5.0 ) - 0.5 ) + 0.004 * vec3( sin( vRp.y * 9.0 + s ), sin( vRp.x * 7.0 ), 0.0 ) ); if ( dot( N, V ) > 0.0 ) N = -N; float cs = max( -dot( N, V ), 0.0 ), F = ( 0.055 + 0.945 * pow( 1.0 - cs, 5.0 ) ) * uGl; float dust = 0.02 + 0.05 * rN( vRp.x * 5.0 + s ) * rN( vRp.y * 7.0 - s );
++          diffuseColor.rgb = mix( col * uTn, rSky( reflect( V, N ) ), clamp( F, 0.0, 0.92 ) ) + dust * uSkH * uHw.y * 0.35; }`).replace(/PW\b/g, (how.pw || 1.5).toFixed(3)).replace(/PH\b/g, (how.ph || 1.2).toFixed(3)).replace(/PN\b/g, (how.pn || 2).toFixed(1)).replace('vec2( 0.55 )', `vec2( ${((how.pw || 1.5) / 2).toFixed(3)}, ${((how.ph || 1.2) / 2).toFixed(3)} )`); };
++  m.customProgramCacheKey = () => 'propsroom' + [how.pw, how.ph, how.pn].map(v => (v || 0).toFixed ? (v || 0).toFixed(3) : 0).join('|'); return m; }
+diff --git a/tools/props/lab.mjs b/tools/props/lab.mjs
+new file mode 100644
+index 00000000..6e2167f3
+--- /dev/null
++++ b/tools/props/lab.mjs
+@@ -0,0 +1,5 @@
++/* lab.mjs <out folder> <setup> [...] · THE NEW THINGS LOOKED AT BY THEMSELVES, straight on and aside, near and far, by day and by night, before any of them goes into a chapter (a page of its own, three and src/props alone)     node tools/props/lab.mjs /tmp/lab wall doors */
++import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { pathToFileURL } from 'node:url'; const R = process.cwd(), im = (f) => import(pathToFileURL(path.join(R, f)).href), { chromium } = await im('node_modules/playwright/index.mjs'), { LAUNCH } = await im('testlib.mjs'), esb = await im('node_modules/esbuild/lib/main.js');
++const [, , OUT, ...S] = process.argv; fs.mkdirSync(OUT, { recursive: true }); const js = (await (esb.build || esb.default.build)({ stdin: { contents: fs.readFileSync(path.join(R, 'tools/props/labpage.mjs'), 'utf8'), resolveDir: path.join(R, 'tools/props'), loader: 'js' }, bundle: true, write: false, format: 'iife', nodePaths: [path.join(R, 'node_modules')] })).outputFiles[0].text;
++const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; if (u === '/') { r.setHeader('content-type', 'text/html'); r.end('<body style="margin:0"><script src="/lab.js"></script>'); } else if (u === '/lab.js') r.end(js); else { const f = [process.env.LABDIR || '', path.join(R, 'assets')].filter(Boolean).map(d => path.join(d, path.basename(u))).find(f => fs.existsSync(f)); if (f) r.end(fs.readFileSync(f)); else { r.statusCode = 404; r.end(); } } }).listen(0); const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 1000, height: 1000 } })).newPage(); p.on('pageerror', e => console.log('PAGEERROR', e.message)); p.on('console', m => console.log(m.text().slice(0, 600)));
++await p.goto('http://localhost:' + srv.address().port + '/'); for (const s of S) { const L = await p.evaluate(s => window.__lab(s), s); for (const [n, d] of L) { fs.writeFileSync(path.join(OUT, s + '-' + n + '.jpg'), Buffer.from(d.split(',')[1], 'base64')); console.log(s, n); } } await b.close(); srv.close(); process.exit(0);
+diff --git a/tools/props/labpage.mjs b/tools/props/labpage.mjs
+new file mode 100644
+index 00000000..78df76ab
+--- /dev/null
++++ b/tools/props/labpage.mjs
+@@ -0,0 +1,16 @@
++import * as THREE from 'three'; import { propsLib } from '../../src/props/index.mjs'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
++const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.42; R.shadowMap.enabled = true; document.body.appendChild(R.domElement);
++const shot = (sc, eye, at, fov, w = 1000, h = 1000) => { const c = new THREE.PerspectiveCamera(fov, w / h, 0.05, 200); c.position.set(...eye); c.lookAt(...at); c.updateMatrixWorld(); R.setSize(w, h); R.render(sc, c); return R.domElement.toDataURL('image/jpeg', 0.92); };
++const world = (day) => { const sc = new THREE.Scene(); sc.background = new THREE.Color(day ? 0x9fbfd8 : 0x0a0e18); const h = new THREE.HemisphereLight(day ? 0xcfe0f0 : 0x2a3450, day ? 0x8a8272 : 0x14120f, day ? 1.6 : 0.5); sc.add(h); const s = new THREE.DirectionalLight(day ? 0xfff0d8 : 0x8fa4c8, day ? 2.4 : 0.35); s.position.set(-9, 14, 12); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -14, right: 14, top: 14, bottom: -6 }); sc.add(s); const g = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x6d6a62, roughness: 0.95 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; sc.add(g); return sc; };
++const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const load = (k) => fetch('/' + k + '.glb').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => loader.parse(b, '', g => ok(g.scene), no)));
++const SET = {
++  wall(day) { const sc = world(day), P = propsLib(THREE, { scene: sc, load, has: () => true, off: false }), wm = new THREE.MeshStandardMaterial({ color: 0xd9d1bc, roughness: 0.94 }), box = (w, h, d, x, y, z, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; sc.add(q); return q; }; box(24, 11, 1, 0, 5.5, -0.5, wm); const A = [], B = [], C = [], D = []; for (let f = 0; f < 3; f++) for (let i = 0; i < 6; i++) { const y = 2 + f * 3.3; (i < 2 ? A : i < 4 ? B : C).push(box(1.6, 1.3, 0.22, -8.4 + i * 3.3, y, 0.08, wm.clone())); }
++    for (let f = 0; f < 3; f++) D.push(box(0.95, 2.05, 0.08, 11, 1.05 + f * 3.3, 0.04, wm.clone())); P.swap(A, 'window', { kind: 'slide', paint: { wall: wm }, hood: 0.25, room: { lit: day ? 0.1 : 0.45, day: day ? 1 : 0.1 } }); P.swap(B, 'window', { kind: 'louvre', paint: { wall: wm }, room: { lit: day ? 0.1 : 0.45, day: day ? 1 : 0.1 } }); P.swap(C, 'window', { kind: 'case', grille: 0.13, transom: 0.35, paint: { wall: wm, frame: 0x5d6a5e }, room: { lit: day ? 0.1 : 0.45, day: day ? 1 : 0.1 } }); P.swap(D, 'door', { kind: 'louvre', paint: { leaf: 0x46524a } }); P.frame(); console.log(JSON.stringify(P.told)); return [['front', shot(sc, [0, 4, 19], [0, 4.6, 0], 40)], ['aside', shot(sc, [-15, 1.7, 9], [0, 3.6, 0], 45)], ['near', shot(sc, [-6.8, 1.7, 2.6], [-6.9, 2, 0], 55)], ['louvre', shot(sc, [-0.6, 1.7, 2.6], [-0.9, 2, 0], 55)], ['case', shot(sc, [6.4, 1.7, 2.6], [6.4, 2, 0], 55)]]; },
++  doors(day) { const sc = world(day), P = propsLib(THREE, { scene: sc, load, has: () => true, off: false }), wm = new THREE.MeshStandardMaterial({ color: 0xd9d1bc, roughness: 0.94 }), box = (w, h, d, x, y, z, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; sc.add(q); return q; }; box(12, 4, 1, 0, 2, -0.5, wm); ['flush', 'louvre', 'panel', 'glass'].forEach((k, i) => P.swap(box(0.95, 2.05, 0.08, -4 + i * 1.6, 1.03, 0.04, wm.clone()), 'door', { kind: k, light: i === 0 ? 0.35 : 0, paint: { leaf: [0x46524a, 0x6d7f74, 0x7a5a3c, 0x5a6a78][i] }, room: { sill: 0.9 } })); P.swap(box(3.2, 3.6, 0.08, 3.6, 1.8, 0.04, wm.clone()), 'door', { kind: 'glass', two: true, paint: { leaf: 0x56604f } }); P.frame(); return [['front', shot(sc, [0, 1.6, 7], [0, 1.6, 0], 60)], ['near', shot(sc, [-3.2, 1.5, 1.9], [-3.2, 1.2, 0], 62)]]; } };
++SET.things = (day) => { const sc = world(day), P = propsLib(THREE, { scene: sc, load, has: () => true, off: false }), box = (w, h, d, x, y, z) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial()); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; sc.add(q); return q; };
++  P.swap(box(0.86, 2, 0.04, -3.6, 1, 0), 'leaf', { kind: 'panel', paint: { leaf: 0xd8d2c4 } }); P.swap(box(0.9, 2, 0.05, -2.5, 1, 0), 'leaf', { kind: 'cubicle', paint: { leaf: 0x6f7a72 } }); P.swap(box(0.9, 2, 0.05, -1.4, 1, 0), 'leaf', { kind: 'flush', knob: 1, paint: { leaf: 0x4a2f20 } }); P.swap(box(0.9, 2, 0.05, -0.3, 1, 0), 'leaf', { kind: 'louvre', paint: { leaf: 0x5c6b62 } }); P.swap(box(1.05, 2.1, 0.08, -3.6, 1.05, 0), 'trim', { paint: { frame: 0xd8d2c4 } });
++  P.swap(box(1.4, 0.3, 1.4, 1.4, 2.6, 0), 'fan', {}); P.swap(box(1.2, 0.07, 0.12, 3, 2.7, 0), 'batten', { tubes: 1 }); P.swap(box(0.4, 0.9, 0.42, 1.2, 0.45, 0.6), 'plychair', {}); P.swap(box(0.4, 0.9, 0.42, 1.9, 0.45, 0.6), 'plychair', { stack: 3, legs: 0 }); P.swap(box(1.8, 0.74, 0.75, 3.3, 0.37, 0.4), 'table', {}); P.swap(box(2.2, 1.05, 0.06, 5.4, 0.52, 0), 'rail', {}); P.swap(box(2.2, 1.0, 0.6, -5.6, 0.5, 0), 'counter', {}); P.swap(box(0.1, 3, 0.1, -4.2, 1.5, -0.1), 'pipe', {}); P.put(sc, [0.5, 1.16, 0.6], [[-1.2, 0.58, 1.9], [-0.7, 0.58, 1.9]], 'seat', {}); P.put(sc, [0.5, 1.16, 0.6], [[0.3, 0.58, 1.9, Math.PI]], 'seat', {}); P.swap(box(0.5, 1.8, 0.5, 6.9, 0.9, 0.4), 'locker', { paint: { leaf: 0x8a8f8a } }); console.log(JSON.stringify(P.told));
++  return [['all', shot(sc, [0, 1.7, 7.5], [0, 1.25, 0], 52, 1800, 900)], ['doors', shot(sc, [-2.4, 1.4, 3.2], [-2.1, 1.05, 0], 60)], ['back', shot(sc, [-1.2, 1.4, -2.8], [-1.9, 1.05, 0], 60)], ['seat', shot(sc, [-0.3, 1.3, 4.0], [-0.4, 0.65, 1.9], 44)], ['chair', shot(sc, [1.0, 1.15, 2.2], [1.55, 0.6, 0.5], 42)], ['fan', shot(sc, [1.9, 1.3, 1.6], [1.4, 2.6, 0], 50)]]; };
++/* files: each model by itself, from in front, aside and above */
++SET.files = async (day, names) => { const out = []; for (const n of names) { const sc = world(true), g = await load(n); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); sc.add(g); const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3()), r = s.length(), c = b.getCenter(new THREE.Vector3()); for (const [k, d] of [['front', [0, 0.25, 1]], ['aside', [0.9, 0.35, 0.8]], ['under', [0.5, -0.45, 0.8]]]) { const v = new THREE.Vector3(...d).normalize().multiplyScalar(r * 1.35).add(c); if (k === 'under') g.position.y = 3, v.y += 3, c.y += 3; out.push([n + '-' + k, shot(sc, v.toArray(), c.toArray(), 45, 600, 600)]); } } return out; };
++window.__lab = async (s) => { const [n, k] = s.split(':'); return SET[n](k !== 'night', (k || '').split(',')); };
+diff --git a/tools/props/prep.mjs b/tools/props/prep.mjs
+new file mode 100644
+index 00000000..6e4da36f
+--- /dev/null
++++ b/tools/props/prep.mjs
+@@ -0,0 +1,10 @@
++/* prep.mjs <in.gltf|glb> <out.glb> <triangles, 0: all> <sheet px> [y+90] · A FREE MODEL (Poly Haven, CC0) MADE LIGHT AS THE GAME'S ARE: one node, real metres, its foot at nought and its middle over it, the parts of one paint joined, cut to the triangles asked, its sheets in webp (colour at the size said, the rest at half), packed. Prints what it is.
++     NODE_PATH=<gltf-transform, meshoptimizer, sharp> node tools/props/prep.mjs ph/ceiling_fan/ceiling_fan.gltf assets/ph_fan.glb 6000 512 */
++import { createRequire } from 'node:module'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; const D = process.env.DEPS || '/home/user/deps', im = (m) => import(pathToFileURL(createRequire(D + '/x.js').resolve(m)).href);
++const { NodeIO, getBounds } = await im('@gltf-transform/core'), { ALL_EXTENSIONS } = await im('@gltf-transform/extensions'), F = await im('@gltf-transform/functions'), { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } = await im('meshoptimizer'), sharp = (await im('sharp')).default; await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
++const [, , IN, OUT, TRI, PX, TURN] = process.argv, io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder }), doc = await io.read(IN), root = doc.getRoot(), count = () => root.listMeshes().flatMap(m => m.listPrimitives()).reduce((a, p) => a + (p.getIndices() ? p.getIndices().getCount() : p.getAttribute('POSITION').getCount()) / 3, 0);
++for (const a of root.listAnimations()) a.dispose(); await doc.transform(F.dedup(), F.flatten(), F.join({ keepNamed: false }), F.weld()); const n0 = count(), want = +TRI; if (want && n0 > want) await doc.transform(F.simplify({ simplifier: MeshoptSimplifier, ratio: want / n0, error: +process.env.ERR || 0.004, lockBorder: false }));
++{ const sc = root.listScenes()[0], b = getBounds(sc), c = [(b.min[0] + b.max[0]) / 2, b.min[1], (b.min[2] + b.max[2]) / 2], q = TURN ? Math.SQRT1_2 : 0; for (const n of sc.listChildren()) { const t = n.getTranslation(); n.setTranslation(t.map((v, i) => v - c[i])); } if (TURN) { const g = doc.createNode('turn').setRotation([0, q, 0, q]); for (const n of sc.listChildren()) { sc.removeChild(n); g.addChild(n); } sc.addChild(g); } for (const n of root.listNodes()) if (n.getMesh()) F.clearNodeTransform(n); }
++await doc.transform(F.prune({ keepAttributes: false })); for (const t of root.listTextures()) { const slots = F.listTextureSlots(t), col = slots.some(s => /baseColor|emissive/.test(s)), px = Math.max(64, col ? +PX : Math.round(+PX / 2)), im0 = t.getImage(), alpha = (await sharp(im0).metadata()).hasAlpha; t.setImage(new Uint8Array(await sharp(im0).resize(px, px, { fit: 'fill', withoutEnlargement: true }).webp({ quality: col ? 84 : 80, alphaQuality: 90 }).toBuffer())).setMimeType('image/webp'); }
++await doc.transform(F.reorder({ encoder: MeshoptEncoder, target: 'size' }), F.quantize({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12 })); doc.createExtension(ALL_EXTENSIONS.find(e => e.EXTENSION_NAME === 'EXT_meshopt_compression')).setRequired(true).setEncoderOptions({ method: 'filter' });
++for (const e of root.listExtensionsUsed()) if (e.extensionName === 'EXT_texture_webp') e.dispose(); await io.write(OUT, doc); const b = getBounds(root.listScenes()[0]), fs = await import('node:fs'); console.log(path.basename(OUT), Math.round(n0), '->', Math.round(count()), 'triangles', (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB', 'size', b.max.map((v, i) => (v - b.min[i]).toFixed(2)).join(' x '), 'paints', root.listMaterials().map(m => m.getName()).join(', '), root.listMeshes().length + ' meshes');
+diff --git a/tools/props/seen.mjs b/tools/props/seen.mjs
+new file mode 100644
+index 00000000..4a4734a4
+--- /dev/null
++++ b/tools/props/seen.mjs
+@@ -0,0 +1,34 @@
++/* seen.mjs <chapter> <out.json> · HOW MUCH OF HIS PICTURE EACH THING MADE IN CODE FILLS (28 Dec 2026, Chad's R307 and R308: "improve any objects, props, environments that were code generated and replace them with better models that fit back into the original scenes perfectly"). Every film of the chapter and the first look of every phase of its play are gone through on a phone's page;
++   every few seconds everything is drawn once in a flat colour of its own into a small picture and counted: what fills how much, for how many seconds, how large at most, where it stands and how big it is. A thing out of a file (userData.fromFile), a person, a sprite, and what one sees through are left out (they still hide what is behind them).
++     ENC_DIST=<a build> [STEP=3: seconds between two looks] node tools/props/seen.mjs ch4 /tmp/ch4.json          the table: tools/props/seen.py */
++import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; const R = process.cwd(), im = (f) => import(pathToFileURL(path.join(R, f)).href);
++const { chromium } = await im('node_modules/playwright/index.mjs'), { LAUNCH } = await im('testlib.mjs'), { hold, begin, start } = await im('tools/gpu/still.mjs'), { WAY, END, PLAY } = await im('tools/net/ways.mjs');
++const [, , CH, OUT] = process.argv, STEP = +process.env.STEP || 3, LIMIT = (+process.env.MINS || 22) * 60, T0 = Date.now(), sec = () => (Date.now() - T0) / 1000, log = (...a) => console.log(sec().toFixed(0).padStart(4) + 's', ...a);
++const IDS = () => {
++  const E = window.__enc, G = E.renderer, REAL = G.render, W = 130, H = 281; let MBM = null, SC = null, cam = null; const list = [], of = new Map(), swap = new Map(), px = new Uint8Array(W * H * 4), py = new Uint8Array(W * H * 4), U = { value: 0 }, AT = { value: null };
++  const find = () => { E.scene.traverse(o => { if (!MBM && o.material) for (const m of [].concat(o.material)) if (m.type === 'MeshBasicMaterial') MBM = m.constructor; }); };
++  const size = (o) => { const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, e = o.matrixWorld.elements, s = [0, 4, 8].map(i => Math.hypot(e[i], e[i + 1], e[i + 2])); return [(b.max.x - b.min.x) * s[0], (b.max.y - b.min.y) * s[1], (b.max.z - b.min.z) * s[2]].map(v => +v.toFixed(3)); };
++  const chain = (o) => { const n = []; for (let q = o; q && q !== E.scene; q = q.parent) if (q.name) n.push(q.name); return n.slice(0, 4).join('<'); };
++  const idOf = (o, i, m) => { const k = o.uuid + ':' + i; if (of.has(k)) return of.get(k); const PA = o.geometry.attributes.position, file = m.userData && m.userData.fromFile || PA.isInterleavedBufferAttribute || PA.array.constructor !== Float32Array, id = o.isSkinnedMesh ? 1 : file ? 2 : list.length + 3; of.set(k, id); if (id > 2) { const g = o.geometry, q = g.parameters || {}; list.push({ m: m.name || '', c: m.color ? m.color.getHexString() : '', map: m.map ? 1 : 0, r: m.roughness, k: m.metalness, lit: m.type.replace('Mesh', '').replace('Material', ''), g: g.type, p: Object.values(q).filter(v => typeof v === 'number').slice(0, 6).map(v => +v.toFixed(3)), tris: Math.round((g.index ? g.index.count : g.attributes.position.count) / 3), inst: o.isInstancedMesh ? o.count : 0, size: size(o), at: [o.matrixWorld.elements[12], o.matrixWorld.elements[13], o.matrixWorld.elements[14]].map(v => +v.toFixed(2)), name: chain(o), par: o.parent ? o.parent.uuid.slice(0, 8) : '', n: 0, s: 0, peak: 0, lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9], where: {} }); } return id; };
++  const flat = (o, i, m) => { const k = o.uuid + ':' + i, cut = m.alphaTest > 0 && m.map, key = k + (cut ? m.map.uuid : ''); let f = swap.get(key); if (f) return f; const id = idOf(o, i, m); f = new MBM({ map: cut ? m.map : null, alphaTest: cut ? m.alphaTest : 0, side: m.side, fog: false }); f.color.r = (id & 255) / 255; f.color.g = (id >> 8) / 255; f.color.b = ((id * 37 + 11) & 255) / 255; f.toneMapped = false;
++    f.onBeforeCompile = (s) => { s.uniforms.uPs = U; s.uniforms.uAt = AT; s.vertexShader = 'varying vec3 vPW;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vPW = ( inverse( viewMatrix ) * mvPosition ).xyz;'); s.fragmentShader = 'varying vec3 vPW; uniform float uPs; uniform vec3 uAt;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = uPs > 0.5 ? vec4( clamp( ( vPW - uAt ) / 64.0 + 0.5, 0.0, 1.0 ), 1.0 ) : vec4( diffuse, 1.0 );').replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '').replace('#include <fog_fragment>', ''); }; f.customProgramCacheKey = () => 'seenflat'; swap.set(key, f); return f; };
++  window.__look = (secs, where) => { if (!MBM) find(); const C = E.camera, F = document.getElementById('cineFade'), dark = document.body.classList.contains('cine') && F ? Math.min(1, +(F.style.opacity || 0)) : 0; if (dark > 0.9) return 0; const had = [], hid = []; E.scene.updateMatrixWorld(); if (!C.parent) C.updateMatrixWorld(); if (!AT.value) AT.value = C.position.clone(); AT.value.setFromMatrixPosition(C.matrixWorld);
++    E.scene.traverseVisible(o => { if (o.isSprite || o.isPoints || o.isLine || o.isLineSegments) { hid.push(o); return; } if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; const many = Array.isArray(o.material), M = many ? o.material : [o.material]; if (M.every(m => m.transparent && !(m.alphaTest > 0) || m.visible === false || m.colorWrite === false || m.opacity < 0.5)) { hid.push(o); return; } had.push([o, o.material]); });
++    const obr = []; for (const [o, m] of had) { const f = Array.isArray(m) ? m.map((q, i) => flat(o, i, q)) : flat(o, 0, m); o.material = f; obr.push([o, o.onBeforeRender]); o.onBeforeRender = () => {}; } for (const o of hid) o.visible = false;
++    const bg = E.scene.background, fog = E.scene.fog, env = E.scene.environment, au = G.autoClear, sh = G.shadowMap.enabled, cc = G.getClearColor(MBMc()), ca = G.getClearAlpha(); E.scene.background = null; E.scene.environment = null; G.shadowMap.enabled = false; G.autoClear = true; const gl = G.getContext(), pr = G.getPixelRatio(), vp = [0, 0, G.domElement.width / pr, G.domElement.height / pr], ob = E.scene.onBeforeRender, oa = E.scene.onAfterRender; E.scene.onBeforeRender = () => {}; E.scene.onAfterRender = () => {};
++    G.setRenderTarget(null); G.setClearColor(0, 1); G.setViewport(0, 0, W / pr, H / pr); G.setScissorTest(false); try { U.value = 0; REAL.call(G, E.scene, C); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); U.value = 1; REAL.call(G, E.scene, C); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, py); } finally { G.setViewport(...vp); G.setClearColor(cc, ca); E.scene.background = bg; E.scene.fog = fog; E.scene.environment = env; G.autoClear = au; G.shadowMap.enabled = sh; E.scene.onBeforeRender = ob; E.scene.onAfterRender = oa; for (const [o, m] of had) o.material = m; for (const [o, f] of obr) o.onBeforeRender = f; for (const o of hid) o.visible = true; }
++    const n = new Map(), A = AT.value; for (let i = 0; i < W * H; i++) { const id = px[i * 4] | px[i * 4 + 1] << 8; if (id < 3 || id - 3 >= list.length || px[i * 4 + 2] !== ((id * 37 + 11) & 255)) continue; n.set(id, (n.get(id) || 0) + 1); const L = list[id - 3], q = [A.x + (py[i * 4] / 255 - 0.5) * 64, A.y + (py[i * 4 + 1] / 255 - 0.5) * 64, A.z + (py[i * 4 + 2] / 255 - 0.5) * 64]; for (let k = 0; k < 3; k++) { if (q[k] < L.lo[k]) L.lo[k] = q[k]; if (q[k] > L.hi[k]) L.hi[k] = q[k]; } }
++    for (const [id, c] of n) { const L = list[id - 3], f = c / (W * H); L.n++; L.s += f * secs * (1 - dark); if (f > L.peak) { L.peak = f; L.best = where; } const w = where.split('@')[0]; L.where[w] = +((L.where[w] || 0) + f * secs).toFixed(3); } return n.size; };
++  const MBMc = () => { const c = new (E.scene.fog && E.scene.fog.color ? E.scene.fog.color.constructor : swap.values().next().value.color.constructor)(); return c; };
++  window.__seen = () => list.filter(l => l.n).map(l => ({ ...l, s: +l.s.toFixed(3), peak: +l.peak.toFixed(4), lo: l.lo.map(v => +v.toFixed(1)), hi: l.hi.map(v => +v.toFixed(1)) }));
++  window.__go = async (to) => { let was = -1, still = 0; while (E.cine.active() && E.cine.t() < to - 1 / 60) { const n = Math.max(1, Math.min(12, Math.floor((to - E.cine.t()) * 15))); await window.__roll(n, 1000 / 15, 0); const t = E.cine.t(); if (t - was < 0.01) { if (++still > 8) { E.cine.seek(Math.min(to, t + 0.5)); E.cine.resume(); still = 0; } } else still = 0; was = t; } return E.cine.active() ? E.cine.t() : -1; }; };
++const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.setDefaultTimeout(600000); let bad = 0; p.on('pageerror', e => { if (bad++ < 4) log('PAGEERROR', e.message.slice(0, 300)); }); p.on('console', m => { if (/ERROR:/.test(m.text()) && bad++ < 4) log('CONSOLE', m.text().slice(0, 400)); });
++await hold(p, CH, log); await begin(p, CH); await p.evaluate(IDS); await start(p, log); log(CH, 'open'); const state = () => p.evaluate(() => window.__enc.getState()), roll = (n) => p.evaluate(n => window.__roll(n, 1000 / 30, 0), n), until = (js, s) => p.evaluate(([js, n]) => window.__until(js, n), [js, Math.round(s * 60)]), names = await p.evaluate(() => Object.keys(window.__enc.chapter.films || {})); let secs = 0; const done = [];
++const save = async () => fs.writeFileSync(OUT, JSON.stringify({ ch: CH, secs, done, things: await p.evaluate(() => window.__seen()) }));
++const film = async (name) => { let t = 0.8, n = 0; for (;;) { const at = await p.evaluate(t => window.__go(t), t); if (at < 0 || sec() > LIMIT) break; await p.evaluate(([s, w]) => window.__look(s, w), [STEP, name + '@' + at.toFixed(1)]); secs += STEP; n++; t = at + STEP; } done.push(name + ':' + n); await save(); log(name, n, 'looks'); };
++const fresh = async () => { for (let i = 0; i < 40 && await state() !== 'play'; i++) { if (await state() === 'cine') await p.evaluate(() => { try { window.__enc.cine.resume(); window.__enc.cine.skip(); } catch { } }); await roll(20); } await p.evaluate(() => window.__enc.restart()); await roll(60); }, phase = (ph) => p.evaluate(ph => { const S = window.__enc.stage; if (ph != null && S && S.applyPhase) S.applyPhase(ph); }, ph ?? null);
++if (await state() === 'cine') await film('opening');
++for (const ph of [null, ...(PLAY[CH] || [])]) { if (sec() > LIMIT) break; await fresh(); if (ph) await phase(ph); await roll(40); if (await state() !== 'play') continue; const y0 = await p.evaluate(() => window.__enc.yaw.rotation.y); for (const [d, w] of [[0, 5], [0.9, 1.5], [-0.9, 1.5]]) { await p.evaluate(y => { window.__enc.yaw.rotation.y = y; }, y0 + d); await roll(2); if (await state() !== 'play') break; await p.evaluate(([s, w]) => window.__look(s, w), [w, 'play ' + (ph || 'first') + '@' + d]); secs += w; } } await save(); log('play looked at');
++for (const n of names) { if (sec() > LIMIT) break; await fresh(); await phase((WAY[CH] || {})[n]); let ok = await p.evaluate(k => window.__enc.kit.film(k), n); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), n); } if (!(await until('E.cine.active()', 8))) { log(n, 'did not begin'); continue; } await film(n); }
++for (let i = 0; i < 4; i++) { if (sec() > LIMIT) break; const L = 'ABCD'[i]; await fresh(); await phase(END[CH]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), i); if (!(await until('E.cine.active()', 8))) { log(L, 'did not begin'); continue; } await film(L); }
++await save(); log('DONE', secs, 's looked at'); await b.close(); process.exit(0);
+diff --git a/tools/props/seen.py b/tools/props/seen.py
+new file mode 100644
+index 00000000..923df0ea
+--- /dev/null
++++ b/tools/props/seen.py
+@@ -0,0 +1,20 @@
++#!/usr/bin/env python3
++"""seen.py <folder of seen.mjs's .json> [--top N] [--ch ch4,...] [--all] · THE TABLE: every thing made in code, over the chapters, by how much of his picture it fills (a hundredth of the picture for a second = 1). Things of one paint, one shape and one size are one row (n: how many of them). ground, sky, walls, floors and ceilings (flat, and larger than 6 m2) are told apart (F): they are src/place's."""
++import json, sys, glob, os
++A = sys.argv[1:]; D = A[0]; TOP = int(A[A.index('--top') + 1]) if '--top' in A else 60; ONLY = A[A.index('--ch') + 1].split(',') if '--ch' in A else None; ALL = '--all' in A; rows = []
++for f in sorted(glob.glob(D + '/**/*.json', recursive=True)):
++    J = json.load(open(f)); c = J.get('ch') if isinstance(J, dict) else None
++    if not c: continue
++    if ONLY and c not in ONLY: continue
++    G = {}
++    for t in J['things']:
++        z = sorted(t['size']); flat = z[1] * z[2] > 6 and z[0] < 0.4 or t['g'] in ('PlaneGeometry', 'CircleGeometry') and z[1] * z[2] > 6 or t['g'] in ('SphereGeometry', 'SkyGeometry') and z[2] > 40
++        k = (t['m'], t['c'], t['map'], t['g'], tuple(round(v, 1) for v in z)); r = G.setdefault(k, dict(t, ch=c, s=0, n=0, at=[], F=flat)); r['s'] += t['s'] * 100; r['n'] += max(1, t['inst']); r['at'].append(t['at']); r['peak'] = max(r['peak'], t['peak']); r['secs'] = J['secs']
++    rows += G.values()
++rows.sort(key=lambda r: -r['s']); n = 0
++print('ch    fill   peak  n   shape            size (m)              paint                          best at            where')
++for r in rows:
++    if r['F'] and not ALL: continue
++    n += 1
++    if n > TOP: break
++    print('%-5s %6.0f %4.0f%% %3d %-16s %-20s %-30s %-18s %s %s' % (r['ch'], r['s'], r['peak'] * 100, r['n'], r['g'].replace('Geometry', '') + ('*%d' % r['tris'] if r['tris'] > 12 else ''), 'x'.join('%.2g' % v for v in r['size']), (r['m'] or '-') + ' ' + r['c'] + ('/m' if r['map'] else ''), r.get('best', ''), ','.join('%.0f' % v for v in r['at'][0]), r['name'][:40]))
