@@ -1,0 +1,17 @@
+{
+ "id": "28174536-HOTELW",
+ "by": "HOTEL-W",
+ "commit": "7fa909fc53712c5654f5f65ca1b8bf7ed8a516a1",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "wait net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 400 > $FARM_OUT/net.txt 2>&1; R=$?; cat $FARM_OUT/net.txt; exit $R",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28174536-HOTELW.patch"
+}
