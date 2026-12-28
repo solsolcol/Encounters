@@ -1,0 +1,16 @@
+{
+ "id": "28222122-MAIN",
+ "by": "MAIN",
+ "commit": "dfdad3cb63e4bfa5389550cbb47ac39c38a2395e",
+ "rank": 4,
+ "most": 18,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "g7 ch1",
+   "run": "bash -c 'F=\"-O3 -march=native -ffast-math -fopenmp\"; g++ $F tools/place/place.cpp -o /tmp/place; g++ $F tools/place/glow.cpp -o /tmp/glow; O=$FARM_OUT/ch1; mkdir -p $O; ENC_DIST=dist timeout 600 node tools/place/colours.mjs ch1 $O/col.json > $O/col.txt 2>&1; COL=$O/col.json GLOW=/tmp/glow PLACE=/tmp/place ENC_DIST=dist timeout 2400 node --max-old-space-size=11500 --stack-size=4000 tools/place/take.mjs ch1 /tmp/w > $O/log.txt 2>&1; tail -n 1 $O/col.txt; grep light $O/log.txt | tail -n 2; node tools/place/pack.mjs /tmp/w $O/place_ch1.bin; cp /tmp/w/*.json $O/'",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
