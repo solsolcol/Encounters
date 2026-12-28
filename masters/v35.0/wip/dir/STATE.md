@@ -1,5 +1,12 @@
-# DIR · where it stands (28 Dec 2026, 08:1x UTC)
-Piece: every film of e5c4 shot again (R291), then e5c3, e5c2, e5c1. Brief: the plan's section 8; LENS' contract: ag/lens/CONTRACT.md; HIM: ag/him.
-Copy: ag/dir/tree (light: heavy files are links). Clocks of every film in seconds: `python3 ag/dir/clocks.py e5/e5c4`. Who stands where at any second: w/who.js by tools/filmcheck/ask.mjs (9 s, ENC_DIST=/home/user/e55-s259a).
-DONE: OUT/open.js, the opening's first list (25 pictures), in the provisional language.
-NOW: a page standing open on the card (/root/dir) to see what the places look like from the lenses I mean. NEXT: fence, turn, endings A to D, on paper.
+# DIR · where it stands (28 Dec 2026, 08:4x UTC)
+Piece: every film of e5c4 shot again (R291), then e5c3, e5c2, e5c1, STORY FIRST (R295: "THE DIRECTOR'S LAW", the plan's section 8). LENS' language: ag/lens/CONTRACT.md; HIM's body: ag/him; HEADS' faces: ag/heads.
+Copy: ag/dir/tree (light: heavy files are links; index = the tip b6212da6 + LENS' lens-1.diff without its z_tail and chapter: so `git diff` in it is mine alone).
+WRITTEN: docs/V35.0-E5C4.md section 7 (in my tree): the grammar, and the pages of the opening, the fence, the turn. ENDINGS A to D: designed (below), to be written there next.
+TOOLS: `python3 ag/dir/clocks.py e5/e5c4` every film's clock; ag/dir/w/places.txt who stands where at the main moments of every film; `CH=e5c4 ENC_DIST=/home/user/e55-s259a node tools/filmcheck/ask.mjs <question.js>` from my tree (9 s).
+THE CARD (/root/dir): two standing pages (p, d) that go into any film by themselves: `./run.sh <list.json> <out dir>` = every lens of the list on both screens, laid in pairs, sent home (link in <out>.home.log). A list entry: {name, film: open|fence|turn|endA..D, t, eye, at, fov: [phone, desk]} (no eye: the film's own picture).
+ENDINGS IN A LINE EACH. The four mornings share three pictures: THE DOOR (who stands in it: 1 ill, 2, 1, 4), the boy under the water, him alone in the room with the empty stool.
+ A "the lens never looks up": the boy's face from in front, held, and the man comes up behind him and turns him round (his back to it, to us); home right to left; at the balcony man and boy at one height, the morning between them.
+ B "he sees one": a close warm picture of two, and behind it, soft, eight people come and stand and look up: the focus goes to them; then once from the branch: eight faces turned up, two not.
+ C "a question is a pointing finger": each word turns a face up, a picture higher each time; Mei Ling hears "legs", Auntie Rose "long"; the boy's head tips over; Zavier's own eyes go up; then from the branch: all of them.
+ D "ten lights find nothing": the tree under the lights (Chad's R86), from the branch into ten lights; "It's not sitting anymore."; and the next picture is at their own height behind their backs, where Auntie Rose turns round and screams. Jason goes back for Uncle Benny (R88).
+NOW: sixty lenses for them being photographed (w/c.py, s4). NEXT: masters/v32.0/parts/z_shots.js, plan.mjs by numbers, the board on the card, looking.

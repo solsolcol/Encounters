@@ -22,10 +22,10 @@ index 4cd65257..8594589b 100644
  
 diff --git a/tools/net/allow/e5c4-3.json b/tools/net/allow/e5c4-3.json
 new file mode 100644
-index 00000000..5ca9543f
+index 00000000..2fa7ff81
 --- /dev/null
 +++ b/tools/net/allow/e5c4-3.json
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,83 @@
 +[
 + {
 +  "chapter": "e5c4",
@@ -99,5 +99,13 @@ index 00000000..5ca9543f
 +  "who": "Buffer 3300 < the road",
 +  "sign": "gone",
 +  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the drain's walls as they were: replaced by the same walls with thirty-six corners more, Buffer 3336"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "w54angfar_1 2556 < w54angfar",
++  "sign": "new",
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): six tall ones behind the village's block of flats, their crowns over its roof: from the road its parapet stood across the end of everything as a band ruled with a ruler"
 + }
 +]

@@ -22,7 +22,7 @@ edit('b_xroad.js',[
  ("ribbon(mShoot, VIL54.park, L1, 11.77, 11.77, 1.82, 2.42, { swap: true }); ribbon(mShoot, VIL54.park, L1, 12.5, 12.5, 1.82, 2.42, { swap: true, u0: 0 });\n      for (const [a, b] of BANKS) { ribbon(mShoot, a, b, -11.9, -11.9, 2.2, 2.8, { swap: true }); ribbon(mShoot, a, b, -10.2, -10.2, 1.62, 2.22, { swap: true }); }","ribbon(mShoot, VIL54.park, L1, 11.78, 11.78, 1.62, 2.22, { swap: true }); ribbon(mShoot, VIL54.park + 1.1, L1, 12.5, 12.5, 1.66, 2.26, { swap: true });          // (its short ones behind the hedge's own face, only the tall ones over it)"),
  ("m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x6e5a3c, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); lampLit(m, { k: 1.0 });","m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x9a9a86, emissive: 0x7c6a2a, emissiveMap: tm, emissiveIntensity: 0.55 }); lampLit(m, { k: 0.45 });"),
  ("roughness: 1 }), 0.5), { k: 1.2 });","roughness: 1 }), 0.5), { k: 0.45 });"),
- ("for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.5 });","for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.36 });"),
+ ("for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.5 });","for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.3, night: 0.45 });"),
  ("const dim = (k) => (m) => m.traverse(","const dim = (k, fern) => (m, g) => m.traverse("),
  ("things.tree = place('tree', WK.tree, tx, 0, tz, ry, { parent: gR, done: dim(0.36) });","const fern = fernAt54(tx, tz, ry); things.tree = place('tree', WK.tree, tx, 0, tz, ry, { parent: gR, done: dim(0.36, fern) });"),
  ("const ff = have(WK.treeFar) ? stand(WK.treeFar, tx, 0, tz, ry, { parent: gR, done: farDim }) : null;","const ff = have(WK.treeFar) ? stand(WK.treeFar, tx, 0, tz, ry, { parent: gR, done: (m, g) => { dim(0.36, fern)(m, g); farEnv(m); } }) : null;"),
@@ -41,4 +41,8 @@ v=open(R+'b_zvillage.js',encoding='utf-8').read()
 for n in ('farDimV','farDimE'):
     a=f"const {n} = (m) => m.traverse(o => {{ if (o.isMesh && o.material && o.material.color) {{ o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; }} }});"
     assert v.count(a)==1,(n,v.count(a)); v=v.replace(a,f"const {n} = (m, g) => {{ m.traverse(o => {{ if (o.isMesh && o.material && o.material.color) {{ o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; }} }}); leafAll(m, g); }};")
+a="        /* THE CAR PARK'S HEDGE: ixora,"
+assert v.count(a)==1; v=v.replace(a,'''        /* (28 Dec 2026: and tall ones behind the block, their crowns over its roof: from the road, a hundred metres off and more, its parapet stood across the end of everything as a dark band ruled with a ruler) */
+        for (const [x, z, s, ry] of [[-19, 163, 1.85, 0.4], [-8, 168, 2.1, 2.1], [4.5, 162, 1.7, 3.6], [15, 167, 2.05, 5.0], [28, 163, 1.8, 1.2], [41, 167, 2.0, 2.8]]) if (have('w54angfar')) stand('w54angfar', x, -0.3, z, ry, { parent: gV, s, done: farDimE });
+'''+a)
 open(R+'b_zvillage.js','w',encoding='utf-8').write(v); print('hill 4, village 2')
