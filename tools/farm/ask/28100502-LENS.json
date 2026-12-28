@@ -1,0 +1,22 @@
+{
+ "id": "28100502-LENS",
+ "by": "LENS",
+ "commit": "9106ba68dd8808970e08c80be8b6992efc8f1031",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "sound without",
+   "run": "node runtests.mjs sound",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "roll",
+   "run": "sh -c \"cp farm-with/roll.mjs tools/roll.mjs; node tools/roll.mjs\"",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28100502-LENS.patch"
+}
