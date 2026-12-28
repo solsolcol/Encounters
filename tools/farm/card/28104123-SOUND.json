@@ -1,0 +1,39 @@
+{
+ "id": "28104123-SOUND",
+ "by": "SOUND",
+ "commit": "a975e9ca9eaf19a238d300179f523fd29e56f8c1",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "csp",
+   "run": "node runtests.mjs csp",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "cine",
+   "run": "node runtests.mjs cine",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28104123-SOUND.patch"
+}
