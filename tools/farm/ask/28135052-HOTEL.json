@@ -1,0 +1,40 @@
+{
+ "id": "28135052-HOTEL",
+ "by": "HOTEL",
+ "commit": "82215fea9ba629703665a1343aa05b3b7f1899a8",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "last net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 300",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "last inventory e5c3",
+   "run": "node tools/inventory.mjs e5c3 --run",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "last motion phone e5c3",
+   "run": "PLAIN=1 CH=e5c3 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "last motion desk e5c3",
+   "run": "PLAIN=1 CH=e5c3 FRAME=desk node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "last walk e5c3",
+   "run": "node runtests.mjs walk",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28135052-HOTEL.patch"
+}
