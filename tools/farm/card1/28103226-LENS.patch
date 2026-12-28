@@ -1,0 +1,321 @@
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 7c7ec690..ff4dbab1 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -918,6 +918,7 @@ if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(
+ for (const [key, ch] of Object.entries(chapters)) { const L = ch.filmLife; if (!L || typeof L !== 'object') continue; let n = 0; const KIND = ['eyes', 'face', 'over', 'two', 'thing', 'wide', 'with'];
+   for (const [film, D] of Object.entries(L)) { if (film === 'found' || !D || !Array.isArray(D.shots)) continue; let was = -1; for (const C of D.shots) { n++; const ks = KIND.filter(k => C && C[k] != null && !(k === 'with' && (C.over != null || C.near != null)));      /* (`with` beside `over`: who else belongs in it) */ if (!C || !Number.isFinite(C.t)) { errs.push(`${key}: filmLife.${film}: a shot with no second to begin at (t: ${C && C.t})`); continue; } if (ks.length !== 1) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s is ${ks.length ? ks.join(' and ') : 'of no kind'}`); if (C.t < was) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s stands after one that begins later`); was = C.t; }
+     if (D.shots.length && Number.isFinite(D.shots[0].t) && D.shots[0].t > 0.01) errs.push(`${key}: filmLife.${film}: its first shot begins at ${D.shots[0].t.toFixed(2)} s: say what the film opens on (eyes: true)`);
++    if (film === 'intro' && D.shots.length && !/rollShots\(\s*['"]intro['"]/.test(readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(key) ? key.slice(0, 2) : '', key + '.js'), 'utf8'))) errs.push(`${key}: its opening is shot again and nothing draws its shots under the curtain, so a phone may stop at a cut: its stage's preroll, yield* ctx.rollShots('intro', <the film>, <its end>)`);
+     for (const pg of ['phone', 'desk']) { const F = ((L.found || {})[film] || {})[pg] || {}, miss = D.shots.filter(C => C && Number.isFinite(C.t) && ['face', 'over', 'two', 'thing'].some(k => C[k] != null) && !C.eye && (!C.only || C.only === (pg === 'phone' ? 'phone' : 'desktop')) && !F[C.t.toFixed(2)]); if (miss.length) errs.push(`${key}: filmLife.${film}: ${miss.length} shots whose place on a ${pg === 'phone' ? 'phone' : 'desktop'} was not found beforehand (${miss.slice(0, 4).map(C => C.t.toFixed(2)).join(', ')} s): node tools/films/keep.mjs ${key} --write <its parts>/z_found.js`); } }
+   if (n) console.log(`${key}: ${n} shots in its films' own lists`); }
+ 
+diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
+index 9694ae84..efeb7bfb 100644
+--- a/docs/V35.0-SHOTS.md
++++ b/docs/V35.0-SHOTS.md
+@@ -72,7 +72,7 @@ What a director reaches for, and how it is said:
+ - `stage.filmHead(name)`: the group of whoever is named (or a place).
+ - `stage.filmCut(name, how)`: at `'draw'` every body's level is chosen by the lens that is laid now (the engine's camera stands there then): near ones whole (v26.5). What a chapter hides by distance is asked of the camera that draws, never of `yaw.position`.
+ - `stage.filmHim(on, t)`: Master Zavier's body, in every picture that is not his own eyes.
+-- `preroll: function* (info) { if (info && info.intro) yield* ctx.rollShots('intro', film, end); }`: every shot of the opening drawn once under the curtain (seam 107), so that no cut is the first time a phone draws from there.
++- `preroll: function* (info) { if (info && info.intro) yield* ctx.rollShots('intro', film, end); }`: every shot of the opening drawn once under the curtain (seam 107), so that no cut is the first time a phone draws from there. `film` is the chapter's OWN film by its own name (episode 5 chapter 4: `FILMSAPI.films.open(OP54)`): asked for by a wrong name and guarded in silence, the pilot's curtain drew nothing for two hours. Three nets since: chaptertest (the stage never asks for it), the motion check (it asks as the curtain does, and what is still owed stops the build), and the engine's own word on the console as the film begins (`rollOwed`).
+ 
+ ## 5. What checks it
+ 
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 1c229daf..cd683fc4 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -753,7 +753,9 @@ K.renderSeam = await p.evaluate(() => {
+       const cutShort = await play(D, AT, 2.1); R.kept.leftHalfway = !!cutShort && cutShort.after && LV().every((v, i) => v === lamp0[i]) && a.G.position.x === 0.45 && b.G.visible === true && cam.fov === f0;
+       /* under the curtain: each of the list's shots staged once by the film, drawn twice, through its own lens; and all of it back */
+       { C.filmLife = D; const m0 = own(), got = [], log = []; const F = { begin() { log.push('begin'); }, frame(t) { log.push(+t.toFixed(2)); E.yaw.rotation.y += 0.3; E.yaw.position.x += 0.2; }, end() { log.push('end'); } }; for (const v of S.rollShots('life', F, 4.4)) { got.push([v === 'all', E.life().laid, r3(Array.from(cam.matrixWorld.elements).slice(12, 15))]); } R.rolled._log = log; R.rolled.each = same(log, ['begin', 0.04, 0.64, 1.24, 1.84, 2.44, 3.04, 3.64, 'end']) && got.length === 14 && got.every((g, i) => g[0] === (i % 2 === 1) && g[1] === (i > 1)); R.rolled.lens = Math.abs(got[2][2][0] - o[0.9].m[12]) < 0.02 && got[10][2][0] > 2.4; R.rolled.back = same(own(), m0) && !E.life().laid && cam.fov === f0 && LV().every((v, i) => v === lamp0[i]) && him[him.length - 1] !== true;
+-        const n = [...S.rollShots('another', F, 4.4)].length; R.rolled.nothing = n === 0; }
++        const n = [...S.rollShots('another', F, 4.4)].length; R.rolled.nothing = n === 0;
++        /* and an opening that is shot again owes it until it is done, a chapter that shoots nothing again owes nothing */
++        const none = E.rollOwed(true); C.filmLife = { intro: D.life }; const owes = E.rollOwed(true), all = [...S.rollShots('intro', F, 4.4)].length; R.rolled.owed = none === null && /under the curtain/.test(owes || '') && all === 14 && E.rollOwed(true) === null; C.filmLife = D; }
+     } finally { E.renderer.render = raw; if (had) { /* (never: the fixture declares none) */ } else delete C.filmLife; S.filmHead = was[0]; S.filmHim = was[1]; cam.remove(lamp); cam.remove(lamp.target); for (const q of [a, b]) { E.scene.remove(q.G); q.g.dispose(); } }
+     return R; }).catch(e => ({ threw: String(e && e.stack || e).slice(0, 600) }));
+   const good = (q) => !!q && Object.entries(q).every(([k, v]) => k[0] === '_' || v === true); K.shotsAbsent = good(shotsProof.absent); K.shotsKinds = good(shotsProof.kinds); K.shotsKept = good(shotsProof.kept); K.shotsWords = good(shotsProof.words); K.shotsRolled = good(shotsProof.rolled); if (!(K.shotsAbsent && K.shotsKinds && K.shotsKept && K.shotsWords && K.shotsRolled)) console.log('shots proof parts:', JSON.stringify(shotsProof)); }
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+index 21d7001f..253765f2 100644
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -98,6 +98,8 @@
+       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
+          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
+       ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
++      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
++      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP54), OP54.end); }; })(),
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+diff --git a/masters/v32.0/parts/z_found.js b/masters/v32.0/parts/z_found.js
+new file mode 100644
+index 00000000..696dbcce
+--- /dev/null
++++ b/masters/v32.0/parts/z_found.js
+@@ -0,0 +1,2 @@
++  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
++  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
+diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
+index 6355a54d..d7831c09 100644
+--- a/masters/v32.0/parts/z_tail.js
++++ b/masters/v32.0/parts/z_tail.js
+@@ -93,10 +93,63 @@
+      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
+      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
+      The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
++  /* THE OPENING SHOT AGAIN (R291; DIR's list) */
++  const OPEN54 = (() => { const O = OP54; return [
++    /* 1  Where: the whole lit front of the hawker centre across the wet road, ten people small on its forecourt; the lens comes over the parked taxi's roof and down toward them. Zavier's thought. */
++    { t: 0, wide: [15.5, 2.6, 88.5], at: [-1.5, 2.2, 101.5], fov: [58, 44], to: { eye: [11.2, 1.7, 91.2], at: [-0.8, 1.7, 99.0], fov: [44, 34] } },
++    /* 2  Uncle Benny, full and happy, and Auntie Rose who will answer him: the two of them, the stalls bright behind */
++    { t: O.bn54o1 - 0.25, two: ['benny', 'rose'], from: 'chest', side: 24, push: 1.06 },
++    /* 3  Her answer past his shoulder: "You ate two plates." */
++    { t: O.rs54o1 - 0.15, over: 'benny', on: 'rose', size: [0.22, 0.26] },
++    /* 4  Auntie Lily looks for the boy */
++    { t: O.ly54o1 - 0.2, face: 'lily', size: [0.22, 0.25], side: -30 },
++    /* 5  and finds him: past her shoulder, a step behind everybody, looking away */
++    { t: O.ly54o1 + 2.5, over: 'lily', on: 'ryan', size: [0.17, 0.2] },
++    /* 6  The first we see of him near: polite, and not here */
++    { t: O.ry54o1 - 0.1, face: 'ryan', size: [0.26, 0.31], side: 26, push: 1.08 },
++    /* 7  The first of Zavier: his back, and the two of them before him, she presenting the boy */
++    { t: O.ly54o2 - 0.15, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.13, 0.17] },
++    /* 8  His face: the hall's light on it, the dark road behind him */
++    { t: O.zv54o2 - 0.25, face: 'zavier', size: [0.24, 0.29], side: 24 },
++    /* 9  Jason, phone out, the night too short for him: from a little below */
++    { t: O.js54o1 - 0.3, two: ['jason', 'meiling'], from: 'chest', side: 14, up: -0.18 },
++    /* 10 Mei Ling asks for it */
++    { t: O.ml54o1 - 0.15, over: 'jason', on: 'meiling', size: [0.22, 0.26] },
++    /* 11 "Old Changi Hospital." On his face, larger than anybody's yet */
++    { t: O.js54o2 - 0.15, face: 'jason', size: [0.29, 0.34], side: -18, up: -0.12 },
++    /* 12 "Down the road only." THE FIRST TIME WE LOOK THE OTHER WAY: from behind their backs, all of them dark against it, Zavier facing us, and behind him the footway going down to the trees, a lamp every forty metres. It draws back and up, slowly */
++    { t: O.js54o2 + 1.75, wide: [-1.1, 1.75, 101.4], at: [0.9, 1.35, 88.0], fov: [62, 48], to: { eye: [-1.4, 2.25, 103.0], at: [1.0, 1.3, 86.0], fov: [62, 48] } },
++    /* 13 Desmond has been in one hotel too many */
++    { t: O.ds54o1 - 0.1, face: 'desmond', size: [0.27, 0.32], side: 12, push: 1.1 },
++    /* 14 Jason, past him, all teeth */
++    { t: O.js54o3 - 0.15, over: 'desmond', on: 'jason', size: [0.2, 0.24] },
++    /* 15 THE WARNING. Auntie Lily, and the lens goes in on her as she says it, so slowly that it is there before one sees it */
++    { t: O.ly54o3 - 0.15, face: 'lily', size: [0.2, 0.23], side: 14, push: 1.55 },
++    /* 16 "...don't anyhow point, don't anyhow say": and the one who will, not listening. In profile, the dark before his face */
++    { t: O.ly54o3 + 4.55, face: 'ryan', size: [0.24, 0.29], side: 62, at: 'left' },
++    /* 17 "Auntie, Brother is here what.": everybody turns to him. Over his shoulder, from low, all of them */
++    { t: O.js54o4 - 0.15, over: 'zavier', on: 'jason', with: ['lily', 'meiling', 'desmond'], size: [0.08, 0.1], up: -0.1 },
++    /* 18 His thought, on him alone, slowly nearer; the lamps of the road soft behind his ear */
++    { t: O.zv54o3 - 0.35, face: 'zavier', size: [0.24, 0.28], side: -22, push: 1.35 },
++    /* 19 "Okay. Outside only.": from among them, between two shoulders, as they see him */
++    { t: O.zv54o4 - 0.1, over: 'meiling', on: 'zavier', size: [0.17, 0.21] },
++    /* 20 "Nobody goes past any fence.": who has to hear it, and is grinning */
++    { t: O.zv54o4 + 2.95, two: ['jason', 'meiling'], from: 'chest', side: -20 },
++    /* 21 "And all of you walk behind me.": him, a little from below: they will */
++    { t: O.zv54o4 + 5.0, face: 'zavier', size: [0.26, 0.31], side: 16, up: -0.14 },
++    /* 22 "...I walk in the middle." Desmond between the couple, already in the middle */
++    { t: O.ds54o2 - 0.35, two: ['desmond', 'ravi', 'mala'], from: 'waist', side: 10 },
++    /* 23 From out there, where he looks: the lit hall far off at the end of the dark road, ten people in it the size of a finger; her question near in our ears */
++    { t: O.turn - 0.15, wide: [2.2, 2.3, 40.0], at: [-0.6, 1.9, 98.0], fov: [16, 11], to: { eye: [2.2, 2.3, 40.8], at: [-0.6, 1.9, 98.0], fov: [14, 9.5] } },
++    /* 24 THE NEAREST OF THE FILM: his face as he says "Nothing, Auntie.": his eyes come back from it, and go again */
++    { t: O.ry54o2 - 0.35, face: 'ryan', size: [0.36, 0.43], side: 30, push: 1.06 },
++    /* 25 Zavier's own eyes: the road */
++    { t: O.road, eyes: true }
++  ]; })();
+   const LIFE54 = (() => {
+     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+     return {
+-      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
+         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+@@ -115,7 +168,7 @@
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
+-    filmLife: LIFE54,
++    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index 0fd1a0a9..b35f38eb 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -14681,6 +14681,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
+          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
+       ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
++      /* (Chad's R291, 28 Dec 2026) THE OPENING IS MANY PICTURES NOW, each from a lens the phone has never drawn from, and each a cut, where a pause would show: every one of them drawn once under the curtain, while the loading word is up (the engine's hundred-and-seventh seam and its ctx.rollShots). Once, and only before the film itself */
++      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro || !worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP54), OP54.end); }; })(),
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+@@ -14903,6 +14905,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+     };
+   }
+   const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');
++  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */
++  const FILM_FOUND = {intro:{phone:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"15.70":{kind:'face',q:1.25,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-9},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.3,up:0.02,b:1.15},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.3,up:0.16,b:2.2},"50.57":{kind:'face',q:1,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:41},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:1},"80.10":{kind:'face',q:1,h:0.12,a:30}},desk:{"6.52":{kind:'two',a:24,fi:0},"11.80":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"15.70":{kind:'face',q:1,h:0,a:-30},"18.40":{kind:'over',s:-1,xF:-0.24,up:0.09,b:1.15},"20.94":{kind:'face',q:1,h:0,a:26},"23.96":{kind:'face',q:1,h:0,a:-41},"31.11":{kind:'two',a:14,fi:0},"35.03":{kind:'over',s:-1,xF:-0.24,up:0.02,b:0.55},"37.48":{kind:'face',q:1,h:-0.12,a:-18},"41.70":{kind:'face',q:1,h:0,a:12},"46.36":{kind:'over',s:1,xF:0.44,up:0.16,b:2.2},"50.57":{kind:'face',q:0.8,h:0,a:14},"55.27":{kind:'face',q:1,h:0,a:62},"58.02":{kind:'face',q:1,h:-0.1,a:31},"69.00":{kind:'two',a:-20,fi:0},"74.07":{kind:'two',a:10,fi:0},"80.10":{kind:'face',q:1,h:0.12,a:30}}}};
+   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v32.0/parts/z_tail.js:
+      the plan's 8 and 13): the opening, the fence and the turn; their pictures are the stage's (c_yfilm.js, reached as
+      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
+@@ -15031,10 +15035,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
+      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
+      The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
++  /* THE OPENING SHOT AGAIN (R291; DIR's list) */
++  const OPEN54 = (() => { const O = OP54; return [
++    /* 1  Where: the whole lit front of the hawker centre across the wet road, ten people small on its forecourt; the lens comes over the parked taxi's roof and down toward them. Zavier's thought. */
++    { t: 0, wide: [15.5, 2.6, 88.5], at: [-1.5, 2.2, 101.5], fov: [58, 44], to: { eye: [11.2, 1.7, 91.2], at: [-0.8, 1.7, 99.0], fov: [44, 34] } },
++    /* 2  Uncle Benny, full and happy, and Auntie Rose who will answer him: the two of them, the stalls bright behind */
++    { t: O.bn54o1 - 0.25, two: ['benny', 'rose'], from: 'chest', side: 24, push: 1.06 },
++    /* 3  Her answer past his shoulder: "You ate two plates." */
++    { t: O.rs54o1 - 0.15, over: 'benny', on: 'rose', size: [0.22, 0.26] },
++    /* 4  Auntie Lily looks for the boy */
++    { t: O.ly54o1 - 0.2, face: 'lily', size: [0.22, 0.25], side: -30 },
++    /* 5  and finds him: past her shoulder, a step behind everybody, looking away */
++    { t: O.ly54o1 + 2.5, over: 'lily', on: 'ryan', size: [0.17, 0.2] },
++    /* 6  The first we see of him near: polite, and not here */
++    { t: O.ry54o1 - 0.1, face: 'ryan', size: [0.26, 0.31], side: 26, push: 1.08 },
++    /* 7  The first of Zavier: his back, and the two of them before him, she presenting the boy */
++    { t: O.ly54o2 - 0.15, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.13, 0.17] },
++    /* 8  His face: the hall's light on it, the dark road behind him */
++    { t: O.zv54o2 - 0.25, face: 'zavier', size: [0.24, 0.29], side: 24 },
++    /* 9  Jason, phone out, the night too short for him: from a little below */
++    { t: O.js54o1 - 0.3, two: ['jason', 'meiling'], from: 'chest', side: 14, up: -0.18 },
++    /* 10 Mei Ling asks for it */
++    { t: O.ml54o1 - 0.15, over: 'jason', on: 'meiling', size: [0.22, 0.26] },
++    /* 11 "Old Changi Hospital." On his face, larger than anybody's yet */
++    { t: O.js54o2 - 0.15, face: 'jason', size: [0.29, 0.34], side: -18, up: -0.12 },
++    /* 12 "Down the road only." THE FIRST TIME WE LOOK THE OTHER WAY: from behind their backs, all of them dark against it, Zavier facing us, and behind him the footway going down to the trees, a lamp every forty metres. It draws back and up, slowly */
++    { t: O.js54o2 + 1.75, wide: [-1.1, 1.75, 101.4], at: [0.9, 1.35, 88.0], fov: [62, 48], to: { eye: [-1.4, 2.25, 103.0], at: [1.0, 1.3, 86.0], fov: [62, 48] } },
++    /* 13 Desmond has been in one hotel too many */
++    { t: O.ds54o1 - 0.1, face: 'desmond', size: [0.27, 0.32], side: 12, push: 1.1 },
++    /* 14 Jason, past him, all teeth */
++    { t: O.js54o3 - 0.15, over: 'desmond', on: 'jason', size: [0.2, 0.24] },
++    /* 15 THE WARNING. Auntie Lily, and the lens goes in on her as she says it, so slowly that it is there before one sees it */
++    { t: O.ly54o3 - 0.15, face: 'lily', size: [0.2, 0.23], side: 14, push: 1.55 },
++    /* 16 "...don't anyhow point, don't anyhow say": and the one who will, not listening. In profile, the dark before his face */
++    { t: O.ly54o3 + 4.55, face: 'ryan', size: [0.24, 0.29], side: 62, at: 'left' },
++    /* 17 "Auntie, Brother is here what.": everybody turns to him. Over his shoulder, from low, all of them */
++    { t: O.js54o4 - 0.15, over: 'zavier', on: 'jason', with: ['lily', 'meiling', 'desmond'], size: [0.08, 0.1], up: -0.1 },
++    /* 18 His thought, on him alone, slowly nearer; the lamps of the road soft behind his ear */
++    { t: O.zv54o3 - 0.35, face: 'zavier', size: [0.24, 0.28], side: -22, push: 1.35 },
++    /* 19 "Okay. Outside only.": from among them, between two shoulders, as they see him */
++    { t: O.zv54o4 - 0.1, over: 'meiling', on: 'zavier', size: [0.17, 0.21] },
++    /* 20 "Nobody goes past any fence.": who has to hear it, and is grinning */
++    { t: O.zv54o4 + 2.95, two: ['jason', 'meiling'], from: 'chest', side: -20 },
++    /* 21 "And all of you walk behind me.": him, a little from below: they will */
++    { t: O.zv54o4 + 5.0, face: 'zavier', size: [0.26, 0.31], side: 16, up: -0.14 },
++    /* 22 "...I walk in the middle." Desmond between the couple, already in the middle */
++    { t: O.ds54o2 - 0.35, two: ['desmond', 'ravi', 'mala'], from: 'waist', side: 10 },
++    /* 23 From out there, where he looks: the lit hall far off at the end of the dark road, ten people in it the size of a finger; her question near in our ears */
++    { t: O.turn - 0.15, wide: [2.2, 2.3, 40.0], at: [-0.6, 1.9, 98.0], fov: [16, 11], to: { eye: [2.2, 2.3, 40.8], at: [-0.6, 1.9, 98.0], fov: [14, 9.5] } },
++    /* 24 THE NEAREST OF THE FILM: his face as he says "Nothing, Auntie.": his eyes come back from it, and go again */
++    { t: O.ry54o2 - 0.35, face: 'ryan', size: [0.36, 0.43], side: 30, push: 1.06 },
++    /* 25 Zavier's own eyes: the road */
++    { t: O.road, eyes: true }
++  ]; })();
+   const LIFE54 = (() => {
+     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+     return {
+-      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, torch: 0, shots: OPEN54, cut: [
+         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+@@ -15053,7 +15110,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+     build,
+     intro,
+     films: { fence: filmFence, turn: filmTurn },
+-    filmLife: LIFE54,
++    filmLife: Object.assign(LIFE54, { found: FILM_FOUND }),      // (z_found.js: where each shot's lens stands, found beforehand)
+     scenes: [scEndA, scEndB, scEndC, scEndD]
+   });
+ })();
+diff --git a/src/main.js b/src/main.js
+index cb558aca..f65abbde 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -3367,6 +3367,10 @@ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0
+   cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } },
+   him: (on, t) => { if (stage && typeof stage.filmHim === 'function') try { stage.filmHim(on, t); } catch (err) { console.warn('filmHim', err); } } });      // (v35.0, R291: his body, for a picture that is not his own eyes)
+ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
++/* (28 Dec 2026) WHOSE OPENING HAS BEEN DRAWN UNDER THE CURTAIN (ctx.rollShots, below). The first film shot again asked its own chapter for its frames by a wrong name, and a guard went by without a word: the curtain drew none of its 25 shots, and nothing said so until a probe asked. So an opening that is shot again and was
++   not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
++const LIFE_ROLLED = new WeakSet();
++function rollOwed(any) { return (any || OPT.preroll) && CH.filmLife && !LIFE_ROLLED.has(CH.filmLife) && (LIFE.list(CH.filmLife, 'intro') || []).length ? CH_KEY + ': its opening is shot again (filmLife.intro.shots) and none of its shots was drawn under the curtain: its stage\'s preroll, `yield* ctx.rollShots(\'intro\', <the film>, <its end>)`' : null; }
+ function lifeLay() {
+   const now = performance.now() / 1000, L = CH.filmLife;
+   if (state === 'cine' && cine) {
+@@ -14973,7 +14977,7 @@ const CHCTX = {
+     const at = yaw.position.clone(), own = camera.position.clone(), was = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov], F = { name, t: 0, dark: true };
+     try {
+       if (film.begin) film.begin(null, null); LIFE.begin(name, LIFE.declOf(CH.filmLife, name), CH.filmLife.found && CH.filmLife.found[name]); lifeFilm = F; gradeSync();
+-      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
++      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); if (name === 'intro') LIFE_ROLLED.add(CH.filmLife); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
+     } finally {
+       LIFE.forget(); lifeFilm = null; gradeSync(); if (grade.film === 2) { grade.to = null; gradeSync(); } kitFocus(null, { secs: 0 });
+       try { if (film.end) film.end(); } catch (err) { console.warn('rollShots: ' + name + ' could not be put back', err); }
+@@ -25024,7 +25028,7 @@ function enterWorld(place, opts = {}) {
+     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
+        stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
+     whenWorldReady(() => {
+-      pre.intro = false;
++      pre.intro = false; { const w = rollOwed(); if (w) console.warn(w); }
+       /* v14.16: and again once the world is ready. The pack wait above gives
+          up at 12 s, and a chapter's LINES live in its own pack now (the bus
+          tables no longer pin them to the shared one) — so on a slow
+@@ -27021,6 +27025,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
++  rollOwed: (any) => rollOwed(any),
+   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
+   lifeKept: (name) => LIFE.kept(CH.filmLife, name),
+   lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+index e439204e..23a4587c 100644
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -82,6 +82,7 @@ const twice = new Set(), LIMIT = GAME ? 900 : PLANT ? 400 : 120, one = async (f,
+   let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT + ' s')), LIMIT * 1000))])); } catch (e) { if (GAME && !twice.has(f) && /closed|destroyed|disconnect|ECONN|crash/i.test(e.message)) { twice.add(f); order.push(f); log(f.padEnd(9), 'its browser died: played again in another'); return; } dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
+   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes; for (const [k, n, bad, h, h0, kn, k1, on] of d.stance || []) { const s = stances[k] || (stances[k] = { n: 0, bad: 0, h: [], h0: 9, k: [], k1: 0, o: [], films: [] }); s.o.push([on, n]); s.n += n; s.bad += bad; s.h.push([h, n]); s.h0 = Math.min(s.h0, h0); s.k.push([kn, n]); s.k1 = Math.max(s.k1, k1); if (bad) s.films.push(f + ' ' + bad.toFixed(1)); }
++  if (d.owed) { errs++; log(f.padEnd(9), 'NOT DRAWN UNDER THE CURTAIN:', d.owed); }
+   if (d.absent && d.absent.length) { dnf++; console.log('        ' + f.padEnd(9) + 'NOT READ: ' + d.absent.join(', ') + ' never landed'); }      // (in every chapter and the finale: on a machine with thirty browsers open the gate of chapter 1 of episode 5 PASSED with Grandmaster Pho nowhere in its eight films, and the finale was read with nobody in it, "0 new": 25 Dec 2026)
+   for (const k in d.stood || {}) { if (stood[k] && String(stood[k]) !== String(d.stood[k])) { errs++; log(f.padEnd(9), k + ' STOOD ELSEWHERE as the chapter began (' + stood[k] + ', and ' + d.stood[k] + ' in this film\'s page): two pages of one chapter are not the same'); } stood[k] = d.stood[k]; } for (const k in d.looked || {}) looked[k] = (looked[k] || 0) + d.looked[k]; for (const k of d.must || []) must.add(k); done[f] = { secs: d.secs, frames: d.frames, ...(d.cuts ? { cuts: d.cuts } : {}), ...(d.waits ? { waits: d.waits } : {}), ...(d.absent && d.absent.length ? { absent: d.absent } : {}), ...(d.read ? { read: d.read } : {}), faults: rows, ...(PLANT ? { planted: d.planted || false } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant' + (d.absent && d.absent.length ? ' (never landed, so not read: ' + d.absent.join(', ') + ')' : ''));
+   for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? (f.length < 9 ? f.padEnd(9) : f + ' ') : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
+diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
+index 5426fa34..e3e236f4 100644
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -244,6 +244,8 @@
+   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
+     if (!SPIRIT(w)) for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+   if (X.end) X.end();
++  /* (28 Dec 2026) AN OPENING SHOT AGAIN IS DRAWN UNDER THE CURTAIN: asked here as the curtain asks it (this check opens a chapter with no curtain), and what is still owed after it is said, and stops the build: the first one asked for its film by a wrong name, and nothing told */
++  const owed = (() => { const E = SHOTS && LNAME === 'intro' ? window.__enc : null; if (!E || !E.rollOwed || !E.rollOwed(true)) return undefined; try { const S = E.stage; if (S && S.preroll) for (const v of S.preroll({ intro: true })); } catch (e) { return 'its opening could not be drawn under the curtain: ' + e.message; } return E.rollOwed(true) || undefined; })();
+   /* (23 Dec 2026, R125's debug) WHO STOOD IN PLAY STANDS THERE STILL when a film that gives play back to the very same place is over: either vision of her room took Cheryl out of it for good, from build 121 to 169 */
+   for (const n in WAS) { const P = CAST[n], d = Math.hypot(P.group.position.x - WAS[n][0], P.group.position.z - WAS[n][1]); if (P.hidden || !P.group.visible) fault('gone', n, END, 1, 'not there any more as play takes over'); else if (d > 0.03) fault('gone', n, END, d, 'metres from where play had them'); }
+   { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4 && !(GP && GP.boom())) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
+@@ -251,7 +253,7 @@
+      place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
+   const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
+   if (GP) for (const f of F) if (f.take) { const r = R.find(r => r.t > f.t0 - 0.006); f.take = String(f.who).split(' and ').map(n => r && r.P[n] && r.P[n].c || '').join(' and '); }      // (the take that was on them then: most kinds are read when the film is over)
+-  return JSON.stringify({ film: NAME, looked: LOOKED, must: C.must, secs: +END.toFixed(1), frames: R.length, ms: Math.round(((GP ? GP.now() : performance.now()) - t00) / R.length * 10) / 10, faults: F, lens, absent: [...new Set([...LACK, ...lost(false)])], read: Object.fromEntries(who.map(w => [w, [...SEENAT.values()].filter(S => S && S[w]).length]).filter(e => e[1])), cuts: GP ? GP.cuts : undefined, stood: GP ? GP.stood : undefined, waits: GP ? GP.hand.waits || undefined : undefined, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
++  return JSON.stringify({ film: NAME, owed, looked: LOOKED, must: C.must, secs: +END.toFixed(1), frames: R.length, ms: Math.round(((GP ? GP.now() : performance.now()) - t00) / R.length * 10) / 10, faults: F, lens, absent: [...new Set([...LACK, ...lost(false)])], read: Object.fromEntries(who.map(w => [w, [...SEENAT.values()].filter(S => S && S[w]).length]).filter(e => e[1])), cuts: GP ? GP.cuts : undefined, stood: GP ? GP.stood : undefined, waits: GP ? GP.hand.waits || undefined : undefined, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
+   };
+   if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
+   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
+diff --git a/farm-with/roll.mjs b/farm-with/roll.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/roll.mjs
+@@ -0,0 +1,6 @@
++/* how the opening's shots are rolled under the curtain: how many pictures, how long, and what the first cuts cost after it */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../testlib.mjs'; const b = await chromium.launch(LAUNCH), SLOW = +(process.env.SLOW || 1);
++for (const q of ['', '&opt=preroll:0']) { const x = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await x.newPage(); p.setDefaultTimeout(400000); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 200))); p.on('console', m => { if (/preroll|rollShots/.test(m.text())) console.log('CONSOLE', m.text().slice(0, 200)); });
++  await p.goto(PAGE + '?ch=e5c4' + q, { waitUntil: 'load' }); await p.waitForFunction(() => !!window.__enc && !!window.__enc.stage); if (SLOW > 1) await (await x.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: SLOW }); const t0 = Date.now(); await p.evaluate(() => { if (window.__enc.setMuted) window.__enc.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.cine.active() && window.__enc.cine.t() > 0.2, null, { polling: 100 });
++  console.log(q || '(as it is)', 'from Start to the film', ((Date.now() - t0) / 1000).toFixed(1), 's;', JSON.stringify(await p.evaluate(() => { const E = window.__enc, r = E.preroll ? E.preroll() : null; return { roll: r, kept: (E.lifeKept('intro') || []).filter(k => k[1]).length }; }))); await x.close(); }
++await b.close();
