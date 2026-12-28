@@ -1,0 +1,15 @@
+{
+ "id": "28080638-MOVE",
+ "by": "MOVE",
+ "commit": "c960654ec25fee4f3078898233eb515a693d4a5f",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "films e4c4 lost (tools/gpu/recany.mjs)",
+   "run": "bash farm-with/lost.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28080638-MOVE.patch"
+}
