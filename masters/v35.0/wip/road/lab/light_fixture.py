@@ -2,7 +2,7 @@
 import sys
 p = sys.argv[1]; s = open(p, encoding='utf-8').read(); a = "if (!(K.peopleAbsent && K.peopleLaid)) console.log('people proof parts:', JSON.stringify(peopleProof)); }\n"
 assert s.count(a) == 1, s.count(a)
-new = r"""/* v35.0 · THE FINALE'S LIGHT ON ANYBODY (the hundred-and-eighteenth seam, `ctx.lib.light`; R238 to R242): a body of five bones and a lit skin, two metres before the lens. Nobody named: nothing is ever laid, and it is drawn with its own paint. Named, and one lamp in the table to its left: drawn with another paint and given its own back before anything else runs, its left the lit side and its right the
+new = r"""/* v35.0 · THE FINALE'S LIGHT ON ANYBODY (the hundred-and-twentieth seam, `ctx.lib.light`; R238 to R242): a body of five bones and a lit skin, two metres before the lens. Nobody named: nothing is ever laid, and it is drawn with its own paint. Named, and one lamp in the table to its left: drawn with another paint and given its own back before anything else runs, its left the lit side and its right the
    shaded one; the lamp on its right, the other way about; no light more in the scene than there was; where `today` asks, its own paint; let go, nothing is left; and a lamp that gives no number: given back for good, said once, the game going on */
 { const lightProof = await p.evaluate(async () => {
     const E = window.__enc, T = E.stage.three, lib = E.stage.lib, R = { absent: {}, laid: {} }, raw = E.renderer.render, frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), until = async (f, ms = 60000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await frames(1); return !!f(); };

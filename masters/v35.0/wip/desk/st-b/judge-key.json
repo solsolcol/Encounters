@@ -1,0 +1,72 @@
+{
+ "1": {
+  "still": "intro-desk-054.0.jpg",
+  "new": "Y",
+  "changed": 65.76
+ },
+ "2": {
+  "still": "intro-phone-054.0.jpg",
+  "new": "X",
+  "changed": 71.45
+ },
+ "3": {
+  "still": "fence-desk-034.0.jpg",
+  "new": "X",
+  "changed": 9.47
+ },
+ "4": {
+  "still": "fence-phone-034.0.jpg",
+  "new": "Y",
+  "changed": 22.03
+ },
+ "5": {
+  "still": "turn-desk-001.0.jpg",
+  "new": "X",
+  "changed": 31.09
+ },
+ "6": {
+  "still": "turn-phone-001.0.jpg",
+  "new": "Y",
+  "changed": 41.41
+ },
+ "7": {
+  "still": "endA-desk-072.0.jpg",
+  "new": "Y",
+  "changed": 13.71
+ },
+ "8": {
+  "still": "endA-phone-072.0.jpg",
+  "new": "X",
+  "changed": 38.5
+ },
+ "9": {
+  "still": "endB-desk-063.0.jpg",
+  "new": "Y",
+  "changed": 41.8
+ },
+ "10": {
+  "still": "endB-phone-063.0.jpg",
+  "new": "X",
+  "changed": 36.54
+ },
+ "11": {
+  "still": "endC-desk-082.0.jpg",
+  "new": "X",
+  "changed": 31.46
+ },
+ "12": {
+  "still": "endC-phone-082.0.jpg",
+  "new": "Y",
+  "changed": 28.38
+ },
+ "13": {
+  "still": "endD-desk-056.5.jpg",
+  "new": "Y",
+  "changed": 47.11
+ },
+ "14": {
+  "still": "endD-phone-056.5.jpg",
+  "new": "Y",
+  "changed": 43.29
+ }
+}

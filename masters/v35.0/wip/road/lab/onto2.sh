@@ -1,0 +1,5 @@
+#!/bin/sh
+# onto2.sh : piece two laid afresh on MAIN's newest commit (piece one is in it since 28 Dec): library, seam, warm, parts, chapter -> OUT/light.diff
+set -e; R=/tmp/claude-0/s/917798009212/scratchpad/ag/road; cd $R/tree; T=$(git -C /home/user/Encounters rev-parse HEAD); git reset -q; git checkout -q -f HEAD -- .; git clean -fdq masters src docs tools; git checkout -q -f --detach "$T"
+mkdir -p src/light tools/light; cp $R/lab/lib/index.mjs $R/lab/lib/lifted.mjs src/light/; cp $R/lab/lib/lift.mjs tools/light/; python3 -I $R/lab/light_engine.py .; python3 -I $R/lab/sight_warm.py .; python3 -I $R/lab/light_lay.py masters/v32.0/parts; [ -f $R/lab/after2.py ] && python3 -I $R/lab/after2.py .; python3 -I tools/assemble.py --chapter e5c4 | tail -1 | cut -c1-200; for f in src/chapters/e5/e5c4.js src/main.js src/light/index.mjs src/light/lifted.mjs tools/light/lift.mjs; do node --check $f; done
+git add -N src/light tools/light masters/v32.0/parts; git diff --binary HEAD -- masters src docs tools fixturetest.mjs > $R/OUT/light.diff; git log --oneline -1 | cut -c1-90; git diff --stat HEAD -- masters src docs tools fixturetest.mjs | tail -12; echo READ
