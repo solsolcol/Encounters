@@ -56,6 +56,11 @@ const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.positi
    off again the moment anything sets it */
 const HINT_ON = `{ const h = document.getElementById('hint'); h.classList.remove('hide'); if (window.__hintHold) window.__hintHold.disconnect(); window.__hintHold = new MutationObserver(() => { if (h.classList.contains('hide')) h.classList.remove('hide'); }); window.__hintHold.observe(h, { attributes: true, attributeFilter: ['class'] }); }`;
 const HINT_OFF = `{ if (window.__hintHold) { window.__hintHold.disconnect(); window.__hintHold = null; } document.getElementById('hint').classList.add('hide'); }`;
+/* (the 120th seam's words for a page that has none of its own: a line as long as any piece of a real one, and a short one, each standing for as long as its state is read; the fixture declares the seam while the state is up, and is given back as it was) */
+const SAID_ON = `window.__wasMuted = document.getElementById('mute').classList.contains('muted'); E.said().clear(); E.chapter.captions = 'films'; E.said().words.chtest = { net_long: ['The auntie at the stall', 6000, 0, 'For the first time in my life I had found the teacher who could guide me to the real answers,'], net_mid: ['Zavier', 6000, 0, "Someone's been burning offerings. Is it Seventh Month already?"], net_short: ['Pong', 6000, 0, 'Strong, right?'] };`;
+/* (up, or taken away because on this page a thing of play's own would lose its place to them: main.js saidRoom) */
+const SAID_SETTLED = `(document.getElementById('caption').classList.contains('on') || ((E.said().log.slice(-1)[0] || [])[3] || '').startsWith('no room'))`;
+const SAID_OFF = `E.said().clear(); E.setMuted(!!window.__wasMuted); delete E.chapter.captions; delete E.said().words.chtest;`;
 const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hide')`, HIDDEN = (id) => `document.getElementById('${id}').classList.contains('hide')`;
 /* THE REFUSAL'S WORDS HELD UP WHILE THEIR STATE IS READ (9 Dec 2026, docs/HUD-LAYOUT-PLAN.md section 6.1 row 43). The
    game takes them away 2.2 s after it raises them. A state that raises them (a refused shot; a hold of his sight,
@@ -174,6 +179,21 @@ export const STATES = {
                off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
   filmTitle: { grid: 'few', on: `K.film('titles'); E.cine.seek(1.0);`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide')`,
                off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
+  /* (v35.0, the 120th seam, 28 Dec 2026: THE WORDS OF A LINE, which any film may now hold and play too where nobody can hear it: laid by the engine's own verb, said by a name of the net's own. In a film past its phone with the Skip button up; UNDER ITS DRAWN PHONE, where they rested on it; under its titles; one that is short
+     and one as long as any piece the build makes (tools/said.mjs HARD). And in play, muted, with everything up at once) */
+  filmSaid: { grid: 'few', on: `${SAID_ON} K.film('phone'); E.cine.seek(3.3); E.said().show('net_long');`, wait: `E.getState() === 'cine' && !document.getElementById('cineSkip').classList.contains('hide') && document.getElementById('caption').classList.contains('on')`,
+              off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
+  filmSaidPhone: { grid: 'few', on: `${SAID_ON} K.film('phone'); E.cine.seek(3.1); E.said().show('net_long');`, wait: `E.getState() === 'cine' && document.querySelectorAll('#filmPhone .fpMsg').length >= 2 && document.getElementById('caption').classList.contains('on')`,
+                   off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
+  filmSaidTitle: { grid: 'few', on: `${SAID_ON} K.film('titles'); E.cine.seek(1.0); E.said().show('net_short');`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide') && document.getElementById('caption').classList.contains('on')`,
+                   off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
+  said: { on: `${SAID_ON} E.setMuted(true); K.objective(${J(OBJ2)}, { complete: false }); K.said('net_short');`, wait: `document.getElementById('caption').classList.contains('on')`, off: `K.objective(null, { complete: false }); ${SAID_OFF}` },
+  saidFull: { on: `${SAID_ON} E.setMuted(true); K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); K.health({ label: 'Her', k: 0.6, at: () => ({ x: 0, y: 1.5, z: 4 }) }); K.bar(0.5); K.waypoint({ x: 0, y: 1, z: 0 }); K.said('net_long'); ${STAND(2.2)}`,
+              wait: `${SAID_SETTLED} && !document.getElementById('interact').classList.contains('hide')`,
+              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); K.health(null); K.bar(null); K.waypoint(null); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact'), fresh: true },
+  /* (and what the first two episodes really show at once: her banner, the badge at the thing he has come to, a line said) */
+  saidGhost: { on: `${SAID_ON} E.setMuted(true); K.presence(1); K.said('net_mid'); ${STAND(2.2)}`, wait: `${SAID_SETTLED} && !document.getElementById('interact').classList.contains('hide') && !!document.querySelector('#haunt:not(.hide)')`,
+               off: `K.presence(0); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact'), fresh: true },
   hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
               off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
 };

@@ -629,6 +629,11 @@ tab of an .xlsx. At the end it names every voice line whose text changed.
 5. If the import named voice lines, regenerate those takes before the
    release — the words on the sheet and the words in the player's ears
    must not drift apart.
+   Since v35.0 the same words stand ON THE SCREEN as the line is said (the
+   120th seam, docs/SEAMS.md `captions`): the build takes them from the
+   registry by itself. A long line is broken in pieces on its own take's
+   pauses, so when its words or its take change the build stops and names
+   the command to run: `node tools/said.mjs --cuts <id>`.
 
 **After changing text in code by hand**, re-export so the sheet does not go
 stale, and hand him the refreshed sheet or update it.

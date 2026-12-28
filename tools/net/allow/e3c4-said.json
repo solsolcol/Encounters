@@ -1,0 +1,4 @@
+[
+  {"chapter": "e3c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
+  {"chapter": "e3c4", "seg": "film merit", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
+]
