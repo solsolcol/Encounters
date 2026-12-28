@@ -38,8 +38,27 @@ index 9694ae84..f0b20870 100644
  
  ## 5. What checks it
  
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 83d899e6..4ab44bdf 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -76,6 +76,14 @@
+   }
+  ],
+  "e5c4": [
++  {
++   "what": "prop gone: file w5shrub 5931 many stock:w5shrub<the village's edge: 5 -> 1",
++   "his": "R291 of docs/V33.0-E5C5-PLAN.md (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: the car park's hedge was 49 copies of one round bush in five drawings (two readers of the opening, 28 Dec 2026: \"hedges of identical green balls\"). It has grown into one clipped hedge along the same line (hedge54v of masters/v32.0/parts/b_worldv_village.js), and five of the bushes themselves still stand in it, in one drawing"
++  },
++  {
++   "what": "space empty now: 121 x 1 x 67 m round 140.5, -0.5, 92.5, painted #b3b3b3",
++   "his": "R291 (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): the two lawns behind the car park ran on for 122 m under the sea, to the horizon, and hid the water: they end at the beach, 78 m off, and the strait with its ships and the lights of the far side is seen where they were (shore54v). Nobody can walk there"
++  },
+   {
+    "what": "shots gone from opening: 2 -> 1",
+    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 1c229daf..507c2b7c 100644
+index 1c229daf..c0d21d2f 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -747,13 +747,18 @@ K.renderSeam = await p.evaluate(() => {
@@ -74,17 +93,17 @@ index 1c229daf..507c2b7c 100644
 +    const gl = E.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, shot = () => new Promise(r => { const R0 = E.renderer.render; let b = null; E.renderer.render = function () { const x = R0.apply(this, arguments); if (!this.getRenderTarget()) { b = new Uint8Array(W * 240 * 4); gl.readPixels(0, (H >> 1) - 120, W, 240, gl.RGBA, gl.UNSIGNED_BYTE, b); } return x; }; frs(1).then(() => { E.renderer.render = R0; r(b); }); });
 +    window.__clk.hold(); K.grade({ grain: 0, vignette: 0, split: 0, glow: 0 }, { secs: 0 }); const ask = async (o) => { K.focus(o, { secs: 0 }); await frs(2); return shot(); }, F = { dist: 4, range: 0.3, blur: 5 }, far = 1 / 1.5 - 1 / 4 - 0.3 / 16, RAD = far * 32 * H / 800;
 +    try { const none = await ask(null), was = await ask({ ...F, edge: true }), n1 = E.focus().nears, now = await ask({ ...F, edge: 2 }), n2 = E.focus().nears, v = (b, x, y) => b[(y * W + x) * 4 + 1], side = (y) => { for (let x = W >> 2; x < W - 8; x++) if (v(none, x, y) >= 128) return x; return null; };
-+      const q = { step: [0, 0, 0], mid: 0, inside: 0, off: 0, n: 0 }; for (let y = 8; y < 232; y += 4) { const x0 = side(y); if (x0 == null || x0 < RAD * 2 + 12) continue; q.n++; [none, was, now].forEach((b, k) => { let m = 0; for (let x = Math.round(x0 - RAD - 4); x < Math.min(W - 4, x0 + RAD + 4); x++) m = Math.max(m, Math.abs((v(b, x + 2, y) + v(b, x + 3, y)) / 2 - (v(b, x, y) + v(b, x - 1, y)) / 2)); q.step[k] += m; }); q.mid += (v(now, x0 - 1, y) + v(now, x0, y) + v(now, x0 - 1, y + 1) + v(now, x0, y + 1)) / 4;
-+        const xi = Math.min(W - 6, Math.round(x0 + RAD * 1.3 + 4)); q.inside = Math.max(q.inside, Math.abs(v(now, xi, y) - v(none, xi, y))); for (let x = 4; x < x0 - RAD * 1.3 - 24; x++) if (v(now, x, y) !== v(none, x, y)) q.off++; }
-+      return { rad: +RAD.toFixed(1), n: q.n, step: q.step.map(s => +(s / q.n).toFixed(1)), mid: +(q.mid / q.n).toFixed(1), inside: q.inside, off: q.off, notAsked: n1 - n0, asked: n2 - n1, err: gl.getError() }; }
++      const q = { step: [0, 0, 0], mid: 0, hi: 0, lo: 0, inside: 0, off: 0, n: 0 }; for (let y = 8; y < 232; y += 4) { const x0 = side(y); if (x0 == null || x0 < RAD * 2 + 12) continue; q.n++; [none, was, now].forEach((b, k) => { let m = 0; for (let x = Math.round(x0 - RAD - 4); x < Math.min(W - 4, x0 + RAD + 4); x++) m = Math.max(m, Math.abs((v(b, x + 2, y) + v(b, x + 3, y)) / 2 - (v(b, x, y) + v(b, x - 1, y)) / 2)); q.step[k] += m; }); q.mid += (v(now, x0 - 1, y) + v(now, x0, y) + v(now, x0 - 1, y + 1) + v(now, x0, y + 1)) / 4;
++        const xi = Math.min(W - 6, Math.round(x0 + RAD * 1.3 + 4)); q.inside = Math.max(q.inside, Math.abs(v(now, xi, y) - v(none, xi, y))); q.hi += v(none, xi, y); for (let k = 1; k <= 16; k++) q.lo += v(none, Math.round(x0 - RAD * 1.3 - 24 - k), y) / 16; for (let x = 4; x < x0 - RAD * 1.3 - 24; x++) if (v(now, x, y) !== v(none, x, y)) q.off++; }
++      return { rad: +RAD.toFixed(1), n: q.n, step: q.step.map(s => +(s / q.n).toFixed(1)), mid: +(q.mid / q.n).toFixed(1), hi: +(q.hi / q.n).toFixed(1), lo: +(q.lo / q.n).toFixed(1), inside: q.inside, off: q.off, notAsked: n1 - n0, asked: n2 - n1, err: gl.getError() }; }
 +    finally { K.focus(null, { secs: 0 }); window.__clk.go(); for (const m of own) { sc.remove(m); m.geometry.dispose(); m.material.dispose(); } tx.dispose(); } }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
-+  R.focusFront = !ft.bad && ft.n > 20 && ft.step[0] > 150 && ft.step[2] < 0.35 * ft.step[1] && ft.step[2] < 60 && ft.mid > 80 && ft.mid < 185 && ft.inside < 12 && ft.off === 0 && ft.notAsked === 0 && ft.asked >= 3 && ft.err === 0; console.log('focusFront', JSON.stringify(ft));
++  R.focusFront = !ft.bad && ft.n > 20 && ft.hi - ft.lo > 60 && ft.step[0] > 0.8 * (ft.hi - ft.lo) && ft.step[1] > 0.6 * ft.step[0] && ft.step[2] < 0.35 * ft.step[0] && ft.mid - ft.lo > 0.35 * (ft.hi - ft.lo) && ft.mid - ft.lo < 0.75 * (ft.hi - ft.lo) && ft.inside < 12 && ft.off === 0 && ft.notAsked === 0 && ft.asked >= 3 && ft.err === 0; console.log('focusFront', JSON.stringify(ft));
    R.focusEdge = !ed.bad && ed.never === 0 && ed.notAsked === 0 && ed.asked >= 3 && ed.on === true && ed.after === 0 && ed.side[1] < 0.12 && ed.side[1] < 0.6 * ed.side[0] && ed.room[1] < 0.5 * ed.room[0] && ed.room[2] < 1.15 * ed.room[1] + 0.5 && ed.same === 0 && ed.err === 0;
    if (!R.focusEdge) console.log('focusEdge', JSON.stringify(ed));
    await p.evaluate(() => window.__enc.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 })); await fr(2);
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
 new file mode 100644
-index 00000000..d121986d
+index 00000000..47f5f845
 --- /dev/null
 +++ b/masters/v32.0/parts/b_worldv_village.js
 @@ -0,0 +1,258 @@
@@ -139,19 +158,19 @@ index 00000000..d121986d
 +      cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
 +      saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
 +    /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
-+    function dishes54v(m, mSh, at, y, q) {
++    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
 +      const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
-+      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20, TWR.bowl); return D; },
-+        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22, o ? TWR.plateO : TWR.plate); return D; },
-+        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18, TWR.saucer);
-+          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5, 9, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
++      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
++        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
++        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18 * f, TWR.saucer);
++          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16 * f, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5 * f, 9 * f, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
 +        /* two chopsticks, laid across a bowl or on the table beside it */
-+        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
++        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5 * f).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
 +        /* a spoon and a fork, left on the plate */
-+        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7, 5).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
++        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
 +        pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
 +        /* a tissue somebody has used */
-+        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.62 + 0.62 * Math.abs(Math.sin(p.getX(i) * 311 + p.getY(i) * 197 + p.getZ(i) * 251)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.7, p.getZ(i) * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
++        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.60 + 0.34 * Math.abs(Math.sin(X * 171 + 1.6 * Math.sin(Z * 143) + 0.4)) + 0.26 * Math.abs(Math.sin(Z * 263 + Y * 121 + 2.1 * Math.sin(X * 97))) + 0.10 * Math.abs(Math.sin(Y * 497 + X * 383 + Z * 211)) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k, Y * k * 0.7, Z * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
 +      return D; }
 +    /* (o: { H, night, lit }: the hall, and the village's own two ways to tone a thing) */
 +    function supper54v(o) {
@@ -174,7 +193,7 @@ index 00000000..d121986d
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
 +      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
 +         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -328,7 +347,7 @@ index 00000000..d121986d
 +      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
 +      /* its number: letters no car here can have (the last one is never given) */
 +      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
-+        const at = (u, v) => { const p = P(u, v, 2.099); return [p.x, p.y, p.z]; }; quadUV(M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 }), at(-0.195, 0.703), at(0.195, 0.703), at(0.195, 0.825), at(-0.195, 0.825)); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.122), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.764, 2.099); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
 +    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 +       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
 +    function footing54v(night) {
@@ -480,7 +499,7 @@ index a2223789..e03d937c 100644
  
      /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index adf18e59..ac4af352 100644
+index adf18e59..fc01d8bf 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -4946,6 +4946,264 @@
@@ -538,19 +557,19 @@ index adf18e59..ac4af352 100644
 +      cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
 +      saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
 +    /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
-+    function dishes54v(m, mSh, at, y, q) {
++    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
 +      const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
-+      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20, TWR.bowl); return D; },
-+        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22, o ? TWR.plateO : TWR.plate); return D; },
-+        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18, TWR.saucer);
-+          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5, 9, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
++      const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
++        plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
++        cup(lx, lz, a = 0, dish = true) { const [x, z] = at(lx, lz), h = dish ? 0.0048 : 0; sh(x, z, dish ? 0.095 : 0.055); if (dish) turned54v(m, PROF54.saucer, put54v(x, y, z, q() * 6.28), 18 * f, TWR.saucer);
++          turned54v(m, PROF54.cup, put54v(x, y + h, z, a), 16 * f, TWR.cup); piece54v(m, new THREE.TorusGeometry(0.0165, 0.0042, 5 * f, 9 * f, Math.PI * 1.25).rotateZ(-Math.PI * 0.625).translate(0.040, 0.036, 0), put54v(x, y + h, z, a), TWR.white); return D; },
 +        /* two chopsticks, laid across a bowl or on the table beside it */
-+        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
++        sticks(lx, lz, a, h = 0) { const [x, z] = at(lx, lz); for (const s of [-1, 1]) piece54v(m, new THREE.CylinderGeometry(0.0021, 0.0036, 0.235, 5 * f).rotateZ(Math.PI / 2), put54v(x + Math.sin(a) * s * 0.008, y + h + 0.004, z + Math.cos(a) * s * 0.008, a + s * 0.05), TWR.stick); return D; },
 +        /* a spoon and a fork, left on the plate */
-+        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7, 5).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
++        spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
 +        pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
 +        /* a tissue somebody has used */
-+        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.62 + 0.62 * Math.abs(Math.sin(p.getX(i) * 311 + p.getY(i) * 197 + p.getZ(i) * 251)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.7, p.getZ(i) * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
++        tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.60 + 0.34 * Math.abs(Math.sin(X * 171 + 1.6 * Math.sin(Z * 143) + 0.4)) + 0.26 * Math.abs(Math.sin(Z * 263 + Y * 121 + 2.1 * Math.sin(X * 97))) + 0.10 * Math.abs(Math.sin(Y * 497 + X * 383 + Z * 211)) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k, Y * k * 0.7, Z * k); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
 +      return D; }
 +    /* (o: { H, night, lit }: the hall, and the village's own two ways to tone a thing) */
 +    function supper54v(o) {
@@ -573,7 +592,7 @@ index adf18e59..ac4af352 100644
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
 +      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
 +         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -727,7 +746,7 @@ index adf18e59..ac4af352 100644
 +      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
 +      /* its number: letters no car here can have (the last one is never given) */
 +      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
-+        const at = (u, v) => { const p = P(u, v, 2.099); return [p.x, p.y, p.z]; }; quadUV(M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 }), at(-0.195, 0.703), at(0.195, 0.703), at(0.195, 0.825), at(-0.195, 0.825)); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.122), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.764, 2.099); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
 +    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 +       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
 +    function footing54v(night) {
@@ -932,7 +951,7 @@ index 59ee790f..4d55b61a 100644
    return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
  }
 diff --git a/src/main.js b/src/main.js
-index cb558aca..ec66fbd1 100644
+index cb558aca..ab84699e 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -3247,7 +3247,7 @@ const GRADE_FRAG = `
@@ -979,11 +998,11 @@ index cb558aca..ec66fbd1 100644
 +  if (focusOn > 2.5) {
 +    float R = texture2D(nearTex, uv * nearUv).g * fBlur;
 +    if (R > 0.75) {
-+      vec2 tx = 0.75 / vec2(textureSize(cocTex, 0)); float g0 = texture2D(cocTex, uv).g * fBlur, g1 = max(g0, fBlur * max(max(texture2D(cocTex, uv + vec2(tx.x, 0.0)).g, texture2D(cocTex, uv - vec2(tx.x, 0.0)).g), max(texture2D(cocTex, uv + vec2(0.0, tx.y)).g, texture2D(cocTex, uv - vec2(0.0, tx.y)).g)));      // (his outline is written at half the picture's size: a point beside it is his too, or a hair's breadth of him stays standing outside)
++      ivec2 cs = textureSize(cocTex, 0); vec2 tx = 0.75 / vec2(cs); float g0 = texelFetch(cocTex, clamp(ivec2(uv * vec2(cs)), ivec2(0), cs - 1), 0).g * fBlur, g1 = max(g0, fBlur * max(max(texture2D(cocTex, uv + vec2(tx.x, 0.0)).g, texture2D(cocTex, uv - vec2(tx.x, 0.0)).g), max(texture2D(cocTex, uv + vec2(0.0, tx.y)).g, texture2D(cocTex, uv - vec2(0.0, tx.y)).g)));      // (his outline is written at half the picture's size: a point beside it is his too, or a hair's breadth of him stays standing outside)
 +      float mine = smoothstep(0.3, 0.9, g1), sp = gh(floor(p), 17.0) * 6.2831853, L = max(0.0, log2(R / 3.5)), A = 0.0, N = 1.0, nb = 0.0; vec3 F = vec3(0.0), B = vec3(0.0);
 +      if (g0 > 0.3) { A = smoothstep(0.3, 0.9, g0) * min(R * R / (g0 * g0), 20.0); F = textureLod(map, uv, min(L, max(0.0, log2(g0 / 3.5)))).rgb * A; }
 +      for (int i = 0; i < 20; i++) {
-+        float fi = float(i), rr = R * sqrt((fi + 0.5) / 20.0), aa = fi * 2.39996323 + sp; vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi); float s = texture2D(cocTex, su).g * fBlur; vec3 t = textureLod(map, su, L).rgb;
++        float fi = float(i), rr = R * sqrt((fi + 0.5) / 20.0), aa = fi * 2.39996323 + sp; vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi); float s = texelFetch(cocTex, clamp(ivec2(su * vec2(cs)), ivec2(0), cs - 1), 0).g * fBlur; vec3 t = textureLod(map, su, L).rgb;      // (point by point: read between two, his edge had a circle of its own, small, and so a great weight: a crisp line of the picture stood in the middle of what is soft)
 +        float w = s > 0.3 ? smoothstep(rr - 1.0, rr + 1.0, s) * min(R * R / (s * s), 20.0) : 0.0, n = 1.0 - smoothstep(0.3, 0.9, s); F += t * w; A += w; N += smoothstep(rr - 1.0, rr + 1.0, R); B += t * n; nb += n;
 +      }
 +      if (A > 0.0) { vec3 fore = F / A; col = mix(mix(col, nb > 0.5 ? B / nb : fore, mine), fore, min(1.0, A / N)); }
@@ -1154,3 +1173,23 @@ index 5426fa34..e3e236f4 100644
    };
    if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
    for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
+diff --git a/farm-with/ftest.mjs b/farm-with/ftest.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/ftest.mjs
+@@ -0,0 +1,8 @@
++/* the soft one in front, alone: the engine test's own piece (cut out of fixturetest.mjs as it stands), a minute instead of a quarter of an hour; and the picture kept */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE } from '../../testlib.mjs'; const src = fs.readFileSync('fixturetest.mjs', 'utf8'), cut = (a, b) => { const i = src.indexOf(a); if (i < 0) throw new Error('not there: ' + a); return src.slice(i, src.indexOf(b, i) + b.length); };
++const CLOCK = cut('const CLOCK_SRC = ', '} }; };').replace('const CLOCK_SRC = ', ''), FT = cut('const ft = await p.evaluate(', ".slice(0, 400) }));"), b = await chromium.launch(LAUNCH), p = await b.newPage({ viewport: { width: 900, height: 600 } }); p.setDefaultTimeout(200000); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 300))); p.on('console', m => { if (/shader|error/i.test(m.text())) console.log('CONSOLE', m.text().slice(0, 700)); });
++await p.addInitScript('(' + CLOCK.replace(/;$/, '') + ')()'); await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load' }); await p.waitForFunction(() => !!window.__enc && !!window.__enc.stage); await p.click('#startBtn'); await p.waitForFunction(() => window.__enc.getState() === 'play');
++await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; C.render = Object.assign({}, C.render || {}, { grade: { grain: 0, sat: 1 } }); E.kitReset(); window.__fxKit = { T: E.stage.three }; const el = document.createElement('style'); el.textContent = 'body *{visibility:hidden!important}#scene{visibility:visible!important}'; document.head.appendChild(el); });
++await p.waitForFunction(() => window.__enc.grade().drawn >= 3); console.log('film', await p.evaluate(() => window.__enc.kit.film('phone', {}) === true)); await p.waitForFunction(() => window.__enc.getState() === 'cine'); await p.evaluate(() => window.__enc.cine.seek(0.05));
++const ft = await (new Function('p', 'return (async () => { ' + FT + '; return ft; })()'))(p); console.log('focusFront', JSON.stringify(ft));
++if (process.env.OUT) await p.screenshot({ path: process.env.OUT }); await b.close();
+diff --git a/farm-with/fts.sh b/farm-with/fts.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/fts.sh
+@@ -0,0 +1,2 @@
++#!/bin/bash
++cp farm-with/ftest.mjs tools/films/zz-ftest.mjs; node tools/films/zz-ftest.mjs
