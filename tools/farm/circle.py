@@ -53,6 +53,7 @@ def wait(id_):
         p = HOME / id_ / 'files' / re.sub(r'[^\w.-]', '_', nm); m = p / 'machine.txt'; w = p / 'words.txt'; tail = lambda q: (q.read_text(errors='replace').strip().split('\n') or [''])[-1][:170] if q.exists() else 'nothing came'; e = re.search(r'ended (\d+) after (\d+)s', m.read_text()) if m.exists() else None
         print(('ok ' if e and e[1] == '0' else 'RED') + f' {e[2] if e else "?"} s {nm} · {tail(w) if e else tail(m)}', flush=True)
 def main(a):
+    raise SystemExit('circle: NOT TO BE USED. CircleCI suspended Chad\'s account on 28 Dec 2026, 21:10 UTC, minutes after our first two asks (2 machines, then 24 at once on a brand-new free account). No reason was given. Only he can settle it, with their support; nobody asks this yard again, nor looks for a way round it, unless he says so. Use tools/farm/farm.py')
     if a[0] in ('files', 'wait'): return globals()[a[0]](a[1])
     o = {'by': 'MAIN', 'mins': '40', 'want': 'build browser', 'commit': ''}; J = []; i = 1; nowait = False
     while i < len(a):
