@@ -1,0 +1,615 @@
+diff --git a/masters/v32.0/parts/b_world.js b/masters/v32.0/parts/b_world.js
+index b4c5f431..68771b88 100644
+--- a/masters/v32.0/parts/b_world.js
++++ b/masters/v32.0/parts/b_world.js
+@@ -576,7 +576,8 @@
+     function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps'), dead = Lp.st === 'dead', f = dead ? 0 : (Lp.st === 'flick' ? Lp.fk : 1);
+       Lp.pool.m.opacity = Lp.pool.o0 * k * on * f; Lp.head.m.opacity = dead ? 0 : Lp.head.o0 * (0.25 + 0.75 * k) * on * (0.3 + 0.7 * f);
+       for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f;
+-      if (Lp.tuft) Lp.tuft.emissiveIntensity = 0.55 * k * on * f; }
++      if (Lp.tuft) Lp.tuft.emissiveIntensity = 0.55 * k * on * f;
++      if (Lp.lit) Lp.lit.w = k * on * f; }                                                          // (what it throws on trees, grass, posts: b_worldz_light.js)
+     /* A LAMP'S STATE: 'on', 'dead' (nothing of it lit: its pole stands dark), or 'flick' (it burns, and every few seconds
+        stutters: lampFlick, on the wall's clock; a film's seek shows whichever instant it lands on: it is weather, not story).
+        The road grown stands one dead and one flickering down the long stretch; the way back's game puts others out */
+diff --git a/masters/v32.0/parts/b_worldz_light.js b/masters/v32.0/parts/b_worldz_light.js
+new file mode 100644
+index 00000000..2be77bf7
+--- /dev/null
++++ b/masters/v32.0/parts/b_worldz_light.js
+@@ -0,0 +1,98 @@
++    /* ================================================================ THE LAMPS' LIGHT ON WHATEVER STANDS IN IT, AND LEAVES THAT ARE LEAVES
++       (v35.0, 25 and 28 Dec 2026, his R238: "work backwards to all previous chapters and improve every single chapter with this chapter 's same level of
++       quality and polish"; the road's pictures of build 245 read beside the finale's street). WHAT WAS SEEN: a street lamp here is paint on the ground
++       and a glow at its head (v9.4: never a light), so nothing that STOOD in it was lit: the grass stood black in the bright pool, a crown was the
++       same dark green beside a lamp and forty metres from it, the poles silver as by day. And every crown was plain shards of green as long as an arm.
++       ONE PIECE FOR ALL OF IT, hooks on a material and no light added (the engine's count of lights, and so every other program, as it was):
++         lampLit(m, o)   what eight lamps throw on a thing, worked out where its corners are (eight short sums a corner, nothing a point), laid on its own
++                         paint after the scene's lights; each lamp by its own dimming (b_world.js lampK: `Lp.lit`), so the one that dies takes its light
++                         off the trees with it and the one that stutters stutters on them. k how much, dark how much of the night's own light it keeps,
++                         thin how much goes through it (a blade, a leaf)
++         leafy(m, g)     the same, and its leaves cut into small ones: one painted sheet of sprays (LEAF54) laid flat on every shard in the world's own
++                         metres, each leaf its own lean and its own shade. What is bark stays whole: BARK54 says which corners are
++         forest54, hedge54   a wall of leaves far off or clipped: the same sheet as its paint, in clumps with the dark between them
++       Nothing is taken away: the same trees, each where it stood (R241) */
++    const LAMPN = RS.lamps.length;
++    const LAMPU = { uLmp: { value: RS.lamps.map(s => { const [x, z] = roadPos(s, 3.4); return new THREE.Vector4(x, 6.55, z, 1); }) }, uLmc: { value: new THREE.Vector3(6.6, 3.75, 1.15) } };
++    /* uLfS: the sheet's scale near and far, and between how many metres a point of the picture it goes from one to the other (by the picture, not by the distance: a long lens brings a tree near, a small window sets it far);
++       uLfG: a leaf's darkest, its range, its lean, the lamps' share that goes through it; uLfO: how many sprays are let go near: inside a shard, and how many more toward its rim, so no shard ends in a straight cut edge (a shard is a flat closed thing: at its rim the corners' own leans turn away from the face, and that is read, no data needed); how many far off, where past some 90 m a crown is whole; how olive a lamp turns a leaf */
++    const LEAFU = { uLfT: { value: null }, uLfS: { value: new THREE.Vector4(0.78, 0.21, 0.016, 0.055) }, uLfG: { value: new THREE.Vector4(0.30, 1.40, 0.95, 0.62) }, uLfO: { value: new THREE.Vector4(0.02, 0.36, 0.10, 0.30) } };
++    /* WHICH CORNERS OF A ROAD TREE ARE BARK (28 Dec 2026). Told by the paint's green alone, a mossy limb was cut into leaves and one saw through it (two metres over his head at 18 and 268 m). Told now by shape and paint together, smoothed over the skin (a leaf is flat with
++       its two sides close together, a limb is round), for each of the two trees' three bodies, known by how many corners it has: run lengths, leaf first, five bits a letter. THE TREE's crown is made of thick pads, no flat shards: its own is told by the paint, as it was */
++    const BARK54 = { 37593: 'AMBCEhABWBCBBtbBCBEKDFBBDBBWrDBCHhLBjRBBOCBhVBCCBHVBbQCBPBuICBCDCHCSBBBBChEJDG3fhGBBCFBeGCHJBBUCCBCBiAOHCuZKGHipBEi6KBDDBBhnHBDBBCkSBTBQBmtPEUBBBlyLhbBHCPBBBBEBHBiQBBDGBHhQIHIFBBBEEBBNBKBJFBBKBBBBEEDBBCBGCYCHEBDIBDBBMhCECbBOBBDECBBBBIBEDJIFBteBhABh4cBBCmMBlaBKBi-UBPBqNFh4aMBBhMBnOCi0FEXGBBIBEBBBbBEBh6MBMBh5B',
++      88926: 'AhQhnQCBU1LBEDBIDBBDCBmTBBClVBJCCBCSFEDEJEodDBCbBBBCGJCFJIhXCZCCEBaBhaOBBhCBLXDhLBFhmRBCCCCDBBPMBBBRHBBBECKIjLBDBBTJDEGUFah6dbGDLiQBDGCMDCeCBChYBPBBFECVFFYDBKhRDIMBBFBCbCBhIBCPhnCHk2XBCBEB8EDSBCBiSCBFEBnqJBCCDGJCLBBBHJBDBBBBisPBBKhaJleDBBpCFKBCBEJjLDBDJVBCBBDCJFCEGBLBMFpuEBNCk3VBSBhIBuZChBBTEECiaEicDhlWBDBBDCCJBBBhOBrxGhFFDBFCBBFkehAiEhVBCFJMBiFDChCBECBXZGbFBDBRPYHDCJGBCCGCBBCTBEBFBCEDDFBDBCLBDiGECBBHchAGQGhSbGjeOBCGCBGCDJBBBMBjSBJCCDDBBBOhFDHCBLBEQCBRLKBJBFCIGEDSDhjcBCBBMJBj8SFjGL5eFDBIBBEiTBnWHFDk4OIh0EDlRBBBFBnGHBEHRFCFDNJBBk0dBCEjBBMBKBBBmJCLBBCOCikKBj2LFDBBBeCBBJBjhaBCCl+S',
++      2823: 'AQjMViLHEEiJHDMCBDEQDhxRCBNCGKBJCBD5d',
++      41540: 'sdiAhsWBCDlZDBDBBzHMBBFODDLPkEBBEGBVBBFCFBCTDJRPE3HhQsPBBBDCCLBBBBDGpNSHDUDCKFEBCLFFDDDhEBl1MBfCDBEIDBBBEBhLBmuMBlIBBBmjfhBBBEDBF3DLGNBBIFBBHFhCBNBHGEKEDOCDhBBDBCQPBSHFLBikIDh6VBaIKBECDBEKBBVCHBcBkGBEBhkUBj6aBBBCCBBHBDBCBpVDhUBBCCCDBBBm6B',
++      114045: '7ChZjmTBBEBIi5dPEBHMXTXQEHBBCDkTBBEifBGBSBBBBCCCVBGBYFdGBBJBQGBCBDEBinEhKhjTBBBIBCEDDEHBLHBGB-edBBHBHKBChADhNBjWCDBDBCDBBBBTBvocBoIBNDBBxrYBCDhGCCCRBPEtZBwGCxkNhRChChsOBidCCU2dNCCWDehDDdBBdHDBECTDBBEBCLqvGEWCGBBCTEBJEBFBSKDRLDDJBCfFtABEBBC6NBikXBIBroaCiFDWBBBICBB+TCQDBCBBBCRBzjP',
++      2556: 'cOBEiIChPGBCDBiMGbBhqBPNDMC7L' };
++    function barkOf54(g) { const n = g && g.attributes.position ? g.attributes.position.count : 0, s = BARK54[n]; if (!s) return false; if (g.attributes.aLfk) return true;
++      const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-', o = new Uint8Array(n); let i = 0, v = 0, on = true; for (const c of s) { const k = A.indexOf(c); v = v * 32 + (k & 31); if (k < 32) { if (on) o.fill(255, i, i + v); i += v; on = !on; v = 0; } }
++      g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
++    /* a sheet of sprays, 1.28 m of it, wrapping both ways: red and green hold a leaf's lean, blue its shade, alpha its shape AND its place in the pile: each spray has its own number from the back to the front, so fewer of them can be asked for near his eye, where a crown's shard is a big flat thing,
++       and all of them far off (written point by point: a canvas keeps no colour where nothing is drawn) */
++    function wLeafSheet54(seed) {
++      const W = 512, r = rng(seed), [ca, xa] = wCanvas(W, W), [cb, xb] = wCanvas(W, W); xa.fillStyle = '#000'; xa.fillRect(0, 0, W, W); xb.fillStyle = 'rgb(128,128,96)'; xb.fillRect(0, 0, W, W);
++      const lf54 = (px, py, a, L, w, sh, lv) => { const lx = 128 + Math.cos(a) * 34 + (r() - 0.5) * 70, ly = 128 + Math.sin(a) * 34 + (r() - 0.5) * 70;
++        for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const cx = px + ox, cy = py + oy; if (cx < -L || cx > W + L || cy < -L || cy > W + L) continue;
++          for (const [x, st] of [[xa, `rgb(${lv | 0},${lv | 0},${lv | 0})`], [xb, `rgb(${lx | 0},${ly | 0},${sh | 0})`]]) { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = st; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.32, -w, L, 0); x.quadraticCurveTo(L * 0.32, w, 0, 0);
++            /* (its edge dark, where it lies over the next one: a leaf is told from the leaves behind it) */
++            if (x === xb) { x.strokeStyle = `rgba(${lx | 0},${ly | 0},${(sh * 0.34) | 0},0.85)`; x.lineWidth = 2.6; x.stroke(); } x.fill();
++            if (x === xb) { x.strokeStyle = `rgba(${lx | 0},${ly | 0},${Math.min(255, sh * 1.35) | 0},0.8)`; x.lineWidth = 1.6; x.beginPath(); x.moveTo(1, 0); x.lineTo(L * 0.9, 0); x.stroke(); } x.restore(); } } };
++      /* (the sprays far down first and dark, the near ones over them and lighter: a crown has depth) */
++      let nth = 0; for (const [n, s0, s1] of [[24, 30, 74], [22, 58, 126], [18, 105, 225]]) for (let k = 0; k < n; k++) { let x = r() * W, y = r() * W, a = r() * 6.2832; const bend = (r() - 0.5) * 0.16, sh = s0 + r() * (s1 - s0), lv = 146 + 109 * (nth++) / 63;
++        for (let i = 0; i < 8; i++) { const L = 32 + r() * 18, w = L * (0.21 + r() * 0.07); for (const sd of [-1, 1]) lf54(x, y, a + sd * (0.85 + r() * 0.35), L * (1 - i * 0.045), w, sh * (0.82 + r() * 0.36), lv); x += Math.cos(a) * 17; y += Math.sin(a) * 17; a += bend; } lf54(x, y, a, 40, 10, sh, lv); }
++      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; }
++      const t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; owned.push(t); return t; }
++    const leafSheet54 = () => { if (!LEAFU.uLfT.value) LEAFU.uLfT.value = wLeafSheet54(54601); };
++    const LAMP_VC = `uniform vec4 uLmp[${LAMPN}]; varying vec2 vLmp; varying vec3 vLw;\n`;
++    const LAMP_VB = `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;
++#ifdef USE_INSTANCING
++  lw = instanceMatrix * lw; ln = mat3(instanceMatrix) * ln;
++#endif
++  lw = modelMatrix * lw; ln = mat3(modelMatrix) * ln; ln /= max(length(ln), 1e-5); vLw = lw.xyz; float a = 0.0, b = 0.0;
++  for (int i = 0; i < ${LAMPN}; i++) { vec3 d = uLmp[i].xyz - lw.xyz; float q = dot(d, d), s = sqrt(q), f = uLmp[i].w * max(0.0, 1.0 / (1.0 + q * 0.035) - 0.024) * mix(0.30, 1.0, smoothstep(-0.35, 0.35, d.y / s)); a += f * max(dot(ln, d) / s, 0.0); b += f; } vLmp = vec2(a, b); }\n`;
++    const LEAF_FC = 'uniform sampler2D uLfT; uniform vec4 uLfS; uniform vec4 uLfG; uniform vec4 uLfO; vec4 lfT = vec4(0.5, 0.5, 0.5, 1.0); float lfM = 0.0;\n';
++    function lampLit(m, o = {}) { if (!m || m.userData.lmp54) return m; m.userData.lmp54 = 1; const prev = m.onBeforeCompile, was = m.customProgramCacheKey ? m.customProgramCacheKey() : '', U = { uLmk: { value: new THREE.Vector4(o.k == null ? 1 : o.k, o.dark == null ? 1 : o.dark, o.thin || 0, o.olive || 0) } }, leaf = !!o.leaf, bark = !!o.bark, flat = !!m.flatShading, wall = o.wall || null; m.userData.lmk54 = U.uLmk.value;
++      if (wall) { U.uWlc = { value: new THREE.Vector4(...wall.col, wall.thin) }; U.uWls = { value: new THREE.Vector4(wall.w, wall.h, wall.leaf, wall.dark) }; m.userData.wlc54 = U.uWlc.value; m.userData.wls54 = U.uWls.value; }
++      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); Object.assign(sh.uniforms, LAMPU, U); if (leaf || wall) Object.assign(sh.uniforms, LEAFU);
++        sh.vertexShader = LAMP_VC + (bark ? 'attribute float aLfk; varying float vLfk;\n' : '') + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n' + LAMP_VB + (bark ? 'vLfk = aLfk;\n' : ''));
++        sh.fragmentShader = 'varying vec2 vLmp; varying vec3 vLw; uniform vec3 uLmc; uniform vec4 uLmk;\n' + (bark ? 'varying float vLfk;\n' : '') + (leaf || wall ? LEAF_FC : '') + (wall ? 'uniform vec4 uWlc; uniform vec4 uWls;\n' : '') + sh.fragmentShader;
++        /* (laid on the plane of the world each face lies nearest to; how large a point of the picture is on the leaf says which scale: cr is that point's own patch of the shard) */
++        if (leaf) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++{ float gr = (diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) / max(diffuseColor.g, 1e-5); lfM = ${bark ? 'smoothstep(0.02, 0.16, gr) * step(0.5, vLfk)' : 'smoothstep(0.10, 0.30, gr)'}; vec3 cr = cross(dFdx(vLw), dFdy(vLw)), an = abs(cr); vec2 q = an.y > max(an.x, an.z) ? vLw.xz : an.x > an.z ? vLw.zy + vec2(0.37, 0.0) : vLw.xy + vec2(0.0, 0.61);
++  float px = sqrt(length(cr)), fr = smoothstep(uLfS.z, uLfS.w, px), cut = step(0.5, lfM), rim = ${flat ? '0.3' : 'smoothstep(0.03, 0.38, 1.0 - abs(dot(normalize((vec4(vNormal, 0.0) * viewMatrix).xyz), cr / max(length(cr), 1e-12))))'}; lfT = mix(texture2D(uLfT, q * uLfS.x), texture2D(uLfT, q * uLfS.y + 0.31), fr); diffuseColor.a *= mix(1.0, lfT.a - mix(uLfO.x + uLfO.y * rim, mix(uLfO.z, -0.08, smoothstep(0.05, 0.11, px)), fr), cut); diffuseColor.rgb *= mix(1.0, uLfG.x + uLfG.y * lfT.b, lfM); }`)
++          .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + vec3(lfT.xy - 0.5, 0.0) * (uLfG.z * lfM));');
++        /* (a wall of leaves: its own picture gives its outline and, far off, its own faint colour; what a torch or a lamp throws on it falls on leaves, two sheets of them at two scales changing places from clump to clump so none is seen to come again, and between the clumps it is dark) */
++        if (wall) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++{ vec2 w = vMapUv * uWls.xy; float n = sin(w.x * 0.93 + sin(w.y * 1.31 + 0.7) * 1.6) * sin(w.y * 1.17 + sin(w.x * 0.71) * 1.9 + 1.3), c = smoothstep(-0.55, 0.65, n); vec2 v = mat2(0.80, 0.60, -0.60, 0.80) * w; lfT = mix(texture2D(uLfT, w * uWls.z), texture2D(uLfT, v * uWls.z * 0.77 + 0.43), smoothstep(-0.12, 0.12, sin(w.x * 1.7 + w.y * 0.6) + sin(w.y * 2.1 - w.x * 0.8)));
++  lfM = uWlc.w; diffuseColor.rgb = uWlc.rgb * (uLfG.x + uLfG.y * lfT.b) * mix(uWls.w, 1.0, c) * mix(0.35, 1.0, step(0.3, lfT.a)); }`).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + vec3(lfT.xy - 0.5, 0.0) * uLfG.z);');
++        /* (sodium light on a leaf: olive, never the green of noon; and a leaf that leans to the lamp takes more of it than its neighbour) */
++        sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', (leaf || wall ? 'float lfS = uLfO.w * lfM, lfW = 0.32 + 0.80 * lfT.x, lfV = uLfG.w * lfM;' : 'float lfS = uLmk.w, lfW = 1.0, lfV = uLmk.z;') + '\nvec3 lfA = mix(diffuseColor.rgb, vec3(1.12, 0.86, 0.26) * dot(diffuseColor.rgb, vec3(0.30, 0.60, 0.10)), lfS); outgoingLight = outgoingLight * uLmk.y + lfA * uLmc * (uLmk.x * lfW * mix(vLmp.x, vLmp.y, lfV));' + '\n#include <opaque_fragment>'); };
++      m.customProgramCacheKey = function () { return (leaf ? 'leaf54' + (bark ? 'b' : '') + (flat ? 'f|' : '|') : wall ? 'wall54|' : 'lamp54|') + was; }; m.needsUpdate = true; return m; }
++    /* (the cut's soft edge is given to the card's own four samples a point; the picture's own alpha is kept whole by the blend: a page's canvas with holes in it is a page showing through) */
++    function leafy(m, g) { leafSheet54(); m.alphaTest = 0.5; m.alphaToCoverage = true; m.side = THREE.DoubleSide; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.ZeroFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; return lampLit(m, { leaf: true, bark: barkOf54(g) }); }
++    /* a wall of far trees whose leaves a torch finds: its picture at its own brightness, and light on it */
++    function forest54(pic, w, h, hex) { leafSheet54(); return lampLit(M({ map: pic, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, emissive: hex, emissiveMap: pic }), { wall: { w, h, leaf: 0.62, dark: 0.10, thin: 1, col: [0.020, 0.034, 0.012] } }); }
++    /* a clipped hedge's leaves, a finger long */
++    function hedge54(m, w, h) { leafSheet54(); return lampLit(m, { k: 1.15, wall: { w, h, leaf: 1.7, dark: 0.55, thin: 0.45, col: [0.017, 0.040, 0.012] } }); }
++    /* every leaf of a model stood in the world, whichever hand toned it (the road's, the hill's, the village's) */
++    const leafAll = (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.isMeshStandardMaterial) leafy(mt, q.geometry); });
++    /* THE AIR ROUND A LAMP. Its glow was a disc with an edge, like a second moon: a small bright middle now and a long soft fall to nothing; and the light in the damp air under it, a
++       soft cone from its head to the ground, laid as a card that always faces the lens. Both dim, die and stutter with it (its own records: b_world.js lampK). A card's light stands in its ALPHA: the haze is laid on a card's
++       colour, and an additive one with a black ground stood far off as a pale board (the first cut's pictures) */
++    const airPic54 = (W, H, f) => { const [c, x] = wCanvas(W, H), I = x.createImageData(W, H), d = I.data; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const v = Math.max(0, Math.min(1, f((i + 0.5) / W * 2 - 1, (j + 0.5) / H))), k = (j * W + i) * 4; d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = Math.round(255 * v); } x.putImageData(I, 0, 0); return tex(done(THREE, c, false)); };
++    const HALO54 = airPic54(128, 128, (u, v) => { const r = Math.hypot(u, v * 2 - 1), e = Math.max(0, 1 - r); return 0.42 * Math.exp(-r * r * 120) + (0.30 * Math.exp(-r * 9) + 0.10 * Math.exp(-r * 3.2)) * e * e; });
++    const BEAM54 = airPic54(128, 128, (u, v) => { const w = 0.16 + 0.70 * v, q = u / w; return Math.exp(-q * q * 1.9) * Math.pow(1 - v, 1.15) * (1 - Math.exp(-v * 14)) / (0.34 + 1.2 * v) * 0.62 * Math.max(0, 1 - Math.pow(Math.abs(u), 6)); });
++    function halo54(rec, size) { rec.m.map = HALO54; rec.q.scale.set(size, size, 1); return rec; }
++    function beam54(x, z) { const m = new THREE.SpriteMaterial({ map: BEAM54, color: 0xffa654, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m); const q = new THREE.Sprite(m); q.center.set(0.5, 1); q.position.set(x, 6.8, z); q.scale.set(9.4, 6.96, 1); q.renderOrder = 2; gR.add(q); const rec = { q, m, o0: 0.3, look: 'lamps' }; pools.push(rec); return rec; }
++    /* A CROWN LINE HAS LEAVES: laid on a far trees' picture once its crowns stand: tufts of small leaves past the outline, here and there and never in a row, and up and down every step of it. A stream of its own, so every crown stands where it stood */
++    function leafEdge54(x, W, H, seed, wrap) { const r = rng(seed), img = x.getImageData(0, 0, W, H).data, top = new Int16Array(W); for (let i = 0; i < W; i++) { let y = 0; while (y < H && img[(y * W + i) * 4 + 3] < 128) y++; top[i] = y; }
++      const dot = (px, py, L) => { const a = r() * 6.2832; for (const ox of wrap ? [-W, 0, W] : [0]) { if (px + ox < -8 || px + ox > W + 8) continue; x.beginPath(); x.ellipse(px + ox, py, L, L * 0.45, a, 0, 6.2832); x.fill(); } }, bell = () => (r() + r() + r() - 1.5) / 1.5;
++      x.fillStyle = '#0b0f0b'; for (let i = 0; i < W * 0.17; i++) { const px = r() * W, n = 9 + r() * 22, sx = 4 + r() * 12, sy = 3 + r() * r() * 11; for (let k = 0; k < n; k++) { const qx = px + bell() * sx, t = top[((qx | 0) % W + W) % W]; if (t < H) dot(qx, t + (r() * 0.9 - 0.62) * sy, 1.5 + r() * 3.4); } }
++      for (let i = 0; i < W; i++) { const a = top[i], b = top[(i + 1) % W]; if ((i + 1 < W || wrap) && Math.abs(a - b) > 4 && a < H && b < H) for (let y = Math.min(a, b); y < Math.max(a, b); y += 2.5) dot(i + (r() - 0.5) * 11, y, 1.8 + r() * 4); }
++      /* (a crown is thin at its rim: the sky through it in a few ragged places) */
++      x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < W * 0.035; i++) { const px = r() * W, t = top[px | 0], n = 3 + r() * 7; if (t < H) for (let k = 0; k < n; k++) dot(px + bell() * 9, t + 5 + r() * 13, 0.8 + r() * 1.9); } x.globalCompositeOperation = 'source-over'; }
++    /* a ragged row of shoots, 2.4 m of it: what stands up out of a hedge's top, so it does not end in a ruled line */
++    function wShoots54(seed) { const W = 512, H = 128, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, g) => { x.fillStyle = `rgb(${g * 0.62 | 0},${g | 0},${g * 0.42 | 0})`; for (const ox of [-W, 0, W]) { x.save(); x.translate(px + ox, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.35, -L * 0.3, L, 0); x.quadraticCurveTo(L * 0.35, L * 0.3, 0, 0); x.fill(); x.restore(); } };
++      for (let k = 0; k < 120; k++) { const px = r() * W, tall = H * (0.25 + r() * r() * 0.7), n = 7 + (r() * 7 | 0), bend = (r() - 0.5) * 30, g0 = 46 + r() * 52; for (let i = 0; i < n; i++) { const u = i / (n - 1), y = H + 4 - tall * u, X = px + bend * u * u; lf(X, y, -1.57 + (i & 1 ? 1 : -1) * (0.5 + r() * 0.7), 15 + r() * 13, g0 * (0.7 + 0.5 * u)); } }
++      return c; }
+diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
+index 12e97766..0adad781 100644
+--- a/masters/v32.0/parts/b_xroad.js
++++ b/masters/v32.0/parts/b_xroad.js
+@@ -228,6 +228,7 @@
+         x.fillStyle = '#0b0f0b';
+         for (let i = 0; i < W; i++) { const t0 = top[i] > clo[i] + 2 ? clo[i] + 8 : top[i]; if (t0 < H) x.fillRect(i, t0, 1, H - t0); }
+         for (let i = 0; i < W; i += 9) if (top[i] > clo[i] + 6) { const q = 10 + r2() * 14; blob2(i + (r2() - 0.5) * 6, clo[i] + q * 0.7, q); } }
++      leafEdge54(x, W, H, seed + 31337, true);
+       /* the crowns' tops, where the lit sky reaches the leaves: only inside the shape */
+       x.globalCompositeOperation = 'source-atop';
+       for (let i = 0; i < 2600; i++) { const px = r() * W, py = H * (0.06 + r() * 0.6), q = 3 + r() * 9;
+@@ -256,6 +257,7 @@
+         x.beginPath(); x.ellipse(px, top + qr * 0.6, qr, qr * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill();
+         for (let k = 0; k < 7; k++) { const q2 = qr * (0.28 + r() * 0.34), bx = Math.min(W - q2 - 2, Math.max(q2 + 2, px + (r() - 0.5) * qr * 1.9));
+           x.beginPath(); x.ellipse(bx, Math.min(H - 2, top + qr * (0.3 + r() * 1.1)), q2, q2 * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill(); } }
++      leafEdge54(x, W, H, seed + 31337, false);
+       x.globalCompositeOperation = 'source-atop';
+       for (let i = 0; i < 900; i++) { const px = r() * W, py = H * (0.04 + r() * 0.62), q2 = 3 + r() * 9;
+         x.fillStyle = `rgba(${40 + r() * 26},${52 + r() * 30},${40 + r() * 20},${0.05 + r() * 0.1})`; x.beginPath(); x.ellipse(px, py, q2, q2 * 0.6, 0, 0, 6.2832); x.fill(); }
+@@ -323,16 +325,18 @@
+       const mLineW = night(M({ map: wPic(wPaint54(54106), 0.24, 1.0), roughness: 0.7 }), 0.62);
+       const mLineY = night(M({ map: wPic(wPaint54(54107), 0.24, 1.0), color: 0xe8b21c, roughness: 0.7 }), 0.5);
+       const mDrain = night(M({ map: wPic(wConcrete(54108), 1.6, 1.6), roughness: 0.92 }), 0.42);
+-      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.25, metalness: 0.1 });
++      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.72, metalness: 0.1 });          // (28 Dec 2026: at 0.25 it threw the night's own low light back as a white strip down the trench, seen looking along it at 127 m)
+       const mRail = M({ color: 0x244a30, roughness: 0.5, metalness: 0.35 });
+       const mPost = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
+       const mMesh = night(M({ map: wPic(wMesh54(), 0.4, 0.4), alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.7, metalness: 0.3 }), 0.7);
++      for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.5 });
+       const mHedgeW = night(M({ map: wPic(wLeaves54(54109), 1.6, 1.6), roughness: 1 }), 0.8);
+       const mUnder = night(M({ map: wPic(wLeaves54(54110, [15, 22, 13], 0.015), 2.6, 2.6), roughness: 1 }), 0.5);
+       const mLitter = night(M({ map: wPic(wLitter54(54111), 1, 1), alphaTest: 0.5, roughness: 1 }), 0.62);
++      hedge54(mHedgeW, 1.6, 1.6); lampLit(mUnder, { k: 1.4 });
+       /* (the nearest wall a third darker than it was painted: 12 m from the path, his torch does not reach it, and at its
+          full brightness its leaves stood as a pattern of pale dots behind every trunk he looked past: 14 Dec 2026) */
+-      const wallA = B({ map: wPic(wTreeWall54(54112, 46, true), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
++      const wallA = forest54(wPic(wTreeWall54(54112, 46, true), 40, 10.2), 40, 10.2, 0x9aa09a);                  // (v35.0: his torch finds its leaves)
+       const wallB = B({ map: wPic(wTreeWall54(54113, 60, true), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
+       const wallC = B({ map: wPic(wTreeWall54(54114, 54, true), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+       const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+@@ -379,7 +383,7 @@
+         ribbon(mDrain, a, b, -5.3, -5.3, -0.7, 0, { swap: true }); ribbon(mDrain, a, b, -6.0, -6.0, -0.7, 0, { swap: true, flip: true });
+         ribbon(mDrainBed, a, b, -6.0, -5.3, -0.7);
+         /* (its two ends: a headwall across the trench, where it goes into a pipe under the hill's foot) */
+-        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); if (e === a) quad(mDrain, p0, p1, p2, p3); else quad(mDrain, p1, p0, p3, p2); }
++        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); quad(mDrain, p0, p1, p2, p3); quad(mDrain, p1, p0, p3, p2); }          // (both ways round, 28 Dec 2026: each stood with its back to the trench, and one looked past it into the violet under the world, at 18, 127, 138 and 268 m: C21, 8)
+         let prev = null;
+         for (let s = a; s <= b + 1e-6; s += 2.4) { const p = at3(s, -5.12);
+           bar(mRail, [p[0], 0, p[2]], [p[0], 1.08, p[2]], 0.03, 6);
+@@ -411,7 +415,7 @@
+           const [x, z] = roadPos(t, d), ry = qr() * 6.2832, sz = 1.4 + qr() * 0.8; SH.push({ x, y: rampY(t, d) - 0.12 - 0.18 * sz, z, ry, s: sz }); }
+         /* (the size of the bank's own clumps: the first form stood two seedlings at the forecourt's edge) */
+         for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 3.2 + qr() * 1.3 }); }
+-        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
++        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
+         /* (the simpoh air has no ring of soil: its stems go five centimetres a metre of its height into the slope, and it leans
+            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
+         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
+@@ -424,7 +428,7 @@
+          footway, 14 Dec 2026. Its second was three long stretches of 30 plants each, crotons among them at 18,778
+          triangles a bush: 480,000 triangles of undergrowth, in a frame of 1.3 million, and the crotons the brightest thing
+          on the road. Counted the same day; this is a third of it) */
+-      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; } };
++      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
+         const STR = []; for (const [a0, b0] of BANKS) { const NB = Math.max(1, Math.round((b0 - a0) / 30)); for (let kb = 0; kb < NB; kb++) STR.push([a0 + (b0 - a0) * kb / NB, a0 + (b0 - a0) * (kb + 1) / NB]); }
+         for (const [a, b] of STR) { const sh = [], ba = [], pa = [];
+           /* (nothing of the bank grows through THE TREE's roots: a plant drawn inside their reach stands just past
+@@ -473,6 +477,8 @@
+           prev = p; } }
+       ribbon(mHedgeW, VIL54.park, L1, 11.75, 11.75, 0, 1.9, { swap: true });
+       ribbon(mHedgeW, VIL54.park, L1, 11.75, 12.75, 1.9, 1.9);
++      const mShoot = lampLit(night(M({ map: wPic(wShoots54(54190), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), 0.30), { k: 0.9, thin: 0.5, olive: 0.2 }); mShoot.map.wrapT = THREE.ClampToEdgeWrapping; mShoot.map.needsUpdate = true;
++      ribbon(mShoot, VIL54.park, L1, 11.78, 11.78, 1.62, 2.22, { swap: true }); ribbon(mShoot, VIL54.park + 1.1, L1, 12.5, 12.5, 1.66, 2.26, { swap: true });          // (its short ones behind the hedge's own face, only the tall ones over it)
+       ribbon(mLawn, VIL54.park, L1, 12.75, 46, 0, 0, { step: 6 });
+       /* (R90's pictures: the hedge is a face and a top with no ground under it; at the car park's corner, where its face begins
+          half a metre behind the fence, the game's background showed through the mesh as a lilac sliver. Ground under it) */
+@@ -667,8 +673,8 @@
+         /* (a lifted colour was not enough: the scene's own light is a night's, and the tufts in a pool still stood black on
+            it. Each lamp's tufts have a material of their own that GLOWS a little in the lamp's colour, and the lamp's own
+            dimming drives it (b_world.js lampK: `Lp.tuft`), so a lamp that dies or stutters takes its grass with it) */
+-        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5);
+-          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x6e5a3c, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); TUFT54[s] = m; return [q[0], q[1], m]; });
++        { const tm = pic(wTuft(54188)), mTuft = lampLit(night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5), { k: 1.2 });
++          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x9a9a86, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); lampLit(m, { k: 0.8 }); TUFT54[s] = m; return [q[0], q[1], m]; });
+           for (const [dE, n] of [[-XS.foot - 0.05, 330], [XS.foot + 0.05, 330], [XS.kerb - 0.22, 240]]) for (let k = 0; k < n; k++) {
+             const s = VIL54.fore + 1.5 + r2() * (L1 - VIL54.fore - 5), d = dE + (r2() - 0.5) * 0.14, w = 0.24 + r2() * 0.3, h = 0.07 + r2() * 0.12, a = r2() * 3.1416, c = roadPos(s, d), cx = Math.cos(a) * w / 2, cz = Math.sin(a) * w / 2, u0 = Math.floor(r2() * 4) / 4, lean = (r2() - 0.5) * 0.06;
+             const P = [[c[0] - cx, 0, c[1] - cz], [c[0] + cx, 0, c[1] + cz], [c[0] + cx + lean, h, c[1] + cz + lean], [c[0] - cx + lean, h, c[1] - cz + lean]], U = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]];
+@@ -693,11 +699,11 @@
+           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
+           /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
+              grown has one of each: b_world.js lampSet) */
+-          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
++          LAMPS.push({ s, i, x: hx, z: hz, k: 1, lit: LAMPU.uLmp.value[i], st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
+             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
+-            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
+-            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });
+-        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); } }); }
++            head: halo54(glow(hx, 6.82, hz, 1.7, 0xffb060, 0.95, 'lamps', gR), 5.2),
++            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), halo54(glow(hx, 6.8, hz, 7.0, 0xff8a30, 0.16, 'lamps', gR), 15), beam54(hx, hz)] }); });
++        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); if (mt.isMeshStandardMaterial) lampLit(mt, { k: 1.1, dark: 0.6 }); } }); }
+ 
+       /* ---- THE ROAD'S OLD TREES (real models, never built in code: v24.20): rain trees, the wide umbrellas this road is
+          known for, and angsanas between them, in the left verge and behind the chalets' hedge. Each stood by itself (one
+@@ -708,7 +714,7 @@
+          had orange glints on every leaf over his head; the sheet is let go on these copies (the files untouched), after
+          the copied `stand` has read it for its lift) */
+       const dim = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { const mt = o.material; mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0;
+-        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } } });
++        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } if (mt.isMeshStandardMaterial) leafy(mt, o.geometry); } });
+       /* `near`: the same tree's fuller model (the yard's own rain tree, 112,118 triangles to the road tree's 34,787: one
+          tree in two remeshes), drawn for the one tree he stands by (within about 16 m: the rain trees stand 33 m apart, so
+          never two at once), where the lighter one's leaves are shards as long as a forearm (seen in the first pictures, 14
+@@ -757,7 +763,9 @@
+       { const qc = rng(54170);
+         const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
+         for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
+-        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4); }
++        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
++        /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
++        for (let t = 124; t <= L1 - 4; t += 14.5) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
+       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
+         tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
+diff --git a/masters/v32.0/parts/b_yhill.js b/masters/v32.0/parts/b_yhill.js
+index 78209092..56aaf20a 100644
+--- a/masters/v32.0/parts/b_yhill.js
++++ b/masters/v32.0/parts/b_yhill.js
+@@ -265,16 +265,16 @@
+                                          [ST + 7.0, dB2 + 2.4, 2.8, -1.5], [ST + 8.6, dB2 + 1.0, 2.1, -1.35]]
+           .map(([s, d, size, sink]) => { const p = P3h(s, d, sink); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+         if (have('w54rain')) { const t = P3h(ST + 7.8, dB2 + 1.6, -0.3); HILL54.far.push(stand('w54rain', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.4,
+-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
++          done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); }
+         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
+-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
++          done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); }
+         /* (R7, 17 Dec 2026, beside his photograph again: the shrubs at the stair's head still read as smooth round domes on the
+            crest, where the real growth is a thicket of young trees. Two of the five are young angsanas now, each its own size
+            and turn (the draws of `q` as they were); the other three sunk to their last quarter, broken tops at their feet) */
+         const youngAt = [[ST + 3.6, dB2 + 1.9, 0.36], [ST + 7.0, dB2 + 2.4, 0.46]];
+         if (have('w54ang')) youngAt.forEach(([s0, d0, sc], i) => { const t = P3h(s0, d0, -0.3), it = list[i === 0 ? 1 : 3];
+           HILL54.far.push(stand('w54ang', t[0], t[1], t[2], it.ry, { parent: gR, s: sc,
+-            done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); });
++            done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); });
+         many('w5shrub', [list[0], list[2], list[4]].map(o => Object.assign({}, o, { y: o.y - 0.3 * o.s })), gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
+       flush(gR);
+ 
+@@ -348,7 +348,7 @@
+         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
+            comes within 45 m of the hilltop) */
+         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
+-        const farDim = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++        const farDim = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };          // (leaves that are leaves: b_worldz_light.js)
+         /* (build 80's picture by day from the stair's foot, and the fence film's by night: the crowns over the slope's top a
+            heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
+            stair's foot wears the road's own body; the rest their far one) */
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 65975abc..9701998c 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -582,7 +582,7 @@
+         for (const [s, kind, tint] of CARS) { const key = kind === 'c' ? 'w54carfar' : 'w54suvfar'; if (!have(key)) continue;
+           const [x, z] = VP(s, 30.6), R = roadAt(Math.max(0, s));
+           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (q() < 0.3 ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
+-      { const farDimV = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++      { const farDimV = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };
+         /* (build 79's opening, at the ring after dinner: the tree over the hall's corner against the sky was a heap of jagged
+            shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
+            stand wears the road's own body (20,000), the rest their far one) */
+@@ -602,7 +602,7 @@
+          The car park's hedge a hedge of real plants; cars in its near row. A random stream of their own, so nothing else
+          here moves */
+       { const qv = rng(54160);
+-        const farDimE = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++        const farDimE = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };
+         const TR = [];
+         for (let z = 74; z <= 152; z += 9.5) TR.push([-48 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
+         for (let z = 79; z <= 147; z += 13) TR.push([-60 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index 394c3570..4aca0e1b 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -4182,7 +4182,8 @@
+     function lampK(i, k) { const Lp = LAMPS[i]; if (!Lp) return; Lp.k = k; const on = lightK('lamps'), dead = Lp.st === 'dead', f = dead ? 0 : (Lp.st === 'flick' ? Lp.fk : 1);
+       Lp.pool.m.opacity = Lp.pool.o0 * k * on * f; Lp.head.m.opacity = dead ? 0 : Lp.head.o0 * (0.25 + 0.75 * k) * on * (0.3 + 0.7 * f);
+       for (const r of Lp.more || []) r.m.opacity = r.o0 * k * on * f;
+-      if (Lp.tuft) Lp.tuft.emissiveIntensity = 0.55 * k * on * f; }
++      if (Lp.tuft) Lp.tuft.emissiveIntensity = 0.55 * k * on * f;
++      if (Lp.lit) Lp.lit.w = k * on * f; }                                                          // (what it throws on trees, grass, posts: b_worldz_light.js)
+     /* A LAMP'S STATE: 'on', 'dead' (nothing of it lit: its pole stands dark), or 'flick' (it burns, and every few seconds
+        stutters: lampFlick, on the wall's clock; a film's seek shows whichever instant it lands on: it is weather, not story).
+        The road grown stands one dead and one flickering down the long stretch; the way back's game puts others out */
+@@ -4923,6 +4924,104 @@
+     return t;
+   }
+   function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
++    /* ================================================================ THE LAMPS' LIGHT ON WHATEVER STANDS IN IT, AND LEAVES THAT ARE LEAVES
++       (v35.0, 25 and 28 Dec 2026, his R238: "work backwards to all previous chapters and improve every single chapter with this chapter 's same level of
++       quality and polish"; the road's pictures of build 245 read beside the finale's street). WHAT WAS SEEN: a street lamp here is paint on the ground
++       and a glow at its head (v9.4: never a light), so nothing that STOOD in it was lit: the grass stood black in the bright pool, a crown was the
++       same dark green beside a lamp and forty metres from it, the poles silver as by day. And every crown was plain shards of green as long as an arm.
++       ONE PIECE FOR ALL OF IT, hooks on a material and no light added (the engine's count of lights, and so every other program, as it was):
++         lampLit(m, o)   what eight lamps throw on a thing, worked out where its corners are (eight short sums a corner, nothing a point), laid on its own
++                         paint after the scene's lights; each lamp by its own dimming (b_world.js lampK: `Lp.lit`), so the one that dies takes its light
++                         off the trees with it and the one that stutters stutters on them. k how much, dark how much of the night's own light it keeps,
++                         thin how much goes through it (a blade, a leaf)
++         leafy(m, g)     the same, and its leaves cut into small ones: one painted sheet of sprays (LEAF54) laid flat on every shard in the world's own
++                         metres, each leaf its own lean and its own shade. What is bark stays whole: BARK54 says which corners are
++         forest54, hedge54   a wall of leaves far off or clipped: the same sheet as its paint, in clumps with the dark between them
++       Nothing is taken away: the same trees, each where it stood (R241) */
++    const LAMPN = RS.lamps.length;
++    const LAMPU = { uLmp: { value: RS.lamps.map(s => { const [x, z] = roadPos(s, 3.4); return new THREE.Vector4(x, 6.55, z, 1); }) }, uLmc: { value: new THREE.Vector3(6.6, 3.75, 1.15) } };
++    /* uLfS: the sheet's scale near and far, and between how many metres a point of the picture it goes from one to the other (by the picture, not by the distance: a long lens brings a tree near, a small window sets it far);
++       uLfG: a leaf's darkest, its range, its lean, the lamps' share that goes through it; uLfO: how many sprays are let go near: inside a shard, and how many more toward its rim, so no shard ends in a straight cut edge (a shard is a flat closed thing: at its rim the corners' own leans turn away from the face, and that is read, no data needed); how many far off, where past some 90 m a crown is whole; how olive a lamp turns a leaf */
++    const LEAFU = { uLfT: { value: null }, uLfS: { value: new THREE.Vector4(0.78, 0.21, 0.016, 0.055) }, uLfG: { value: new THREE.Vector4(0.30, 1.40, 0.95, 0.62) }, uLfO: { value: new THREE.Vector4(0.02, 0.36, 0.10, 0.30) } };
++    /* WHICH CORNERS OF A ROAD TREE ARE BARK (28 Dec 2026). Told by the paint's green alone, a mossy limb was cut into leaves and one saw through it (two metres over his head at 18 and 268 m). Told now by shape and paint together, smoothed over the skin (a leaf is flat with
++       its two sides close together, a limb is round), for each of the two trees' three bodies, known by how many corners it has: run lengths, leaf first, five bits a letter. THE TREE's crown is made of thick pads, no flat shards: its own is told by the paint, as it was */
++    const BARK54 = { 37593: 'AMBCEhABWBCBBtbBCBEKDFBBDBBWrDBCHhLBjRBBOCBhVBCCBHVBbQCBPBuICBCDCHCSBBBBChEJDG3fhGBBCFBeGCHJBBUCCBCBiAOHCuZKGHipBEi6KBDDBBhnHBDBBCkSBTBQBmtPEUBBBlyLhbBHCPBBBBEBHBiQBBDGBHhQIHIFBBBEEBBNBKBJFBBKBBBBEEDBBCBGCYCHEBDIBDBBMhCECbBOBBDECBBBBIBEDJIFBteBhABh4cBBCmMBlaBKBi-UBPBqNFh4aMBBhMBnOCi0FEXGBBIBEBBBbBEBh6MBMBh5B',
++      88926: 'AhQhnQCBU1LBEDBIDBBDCBmTBBClVBJCCBCSFEDEJEodDBCbBBBCGJCFJIhXCZCCEBaBhaOBBhCBLXDhLBFhmRBCCCCDBBPMBBBRHBBBECKIjLBDBBTJDEGUFah6dbGDLiQBDGCMDCeCBChYBPBBFECVFFYDBKhRDIMBBFBCbCBhIBCPhnCHk2XBCBEB8EDSBCBiSCBFEBnqJBCCDGJCLBBBHJBDBBBBisPBBKhaJleDBBpCFKBCBEJjLDBDJVBCBBDCJFCEGBLBMFpuEBNCk3VBSBhIBuZChBBTEECiaEicDhlWBDBBDCCJBBBhOBrxGhFFDBFCBBFkehAiEhVBCFJMBiFDChCBECBXZGbFBDBRPYHDCJGBCCGCBBCTBEBFBCEDDFBDBCLBDiGECBBHchAGQGhSbGjeOBCGCBGCDJBBBMBjSBJCCDDBBBOhFDHCBLBEQCBRLKBJBFCIGEDSDhjcBCBBMJBj8SFjGL5eFDBIBBEiTBnWHFDk4OIh0EDlRBBBFBnGHBEHRFCFDNJBBk0dBCEjBBMBKBBBmJCLBBCOCikKBj2LFDBBBeCBBJBjhaBCCl+S',
++      2823: 'AQjMViLHEEiJHDMCBDEQDhxRCBNCGKBJCBD5d',
++      41540: 'sdiAhsWBCDlZDBDBBzHMBBFODDLPkEBBEGBVBBFCFBCTDJRPE3HhQsPBBBDCCLBBBBDGpNSHDUDCKFEBCLFFDDDhEBl1MBfCDBEIDBBBEBhLBmuMBlIBBBmjfhBBBEDBF3DLGNBBIFBBHFhCBNBHGEKEDOCDhBBDBCQPBSHFLBikIDh6VBaIKBECDBEKBBVCHBcBkGBEBhkUBj6aBBBCCBBHBDBCBpVDhUBBCCCDBBBm6B',
++      114045: '7ChZjmTBBEBIi5dPEBHMXTXQEHBBCDkTBBEifBGBSBBBBCCCVBGBYFdGBBJBQGBCBDEBinEhKhjTBBBIBCEDDEHBLHBGB-edBBHBHKBChADhNBjWCDBDBCDBBBBTBvocBoIBNDBBxrYBCDhGCCCRBPEtZBwGCxkNhRChChsOBidCCU2dNCCWDehDDdBBdHDBECTDBBEBCLqvGEWCGBBCTEBJEBFBSKDRLDDJBCfFtABEBBC6NBikXBIBroaCiFDWBBBICBB+TCQDBCBBBCRBzjP',
++      2556: 'cOBEiIChPGBCDBiMGbBhqBPNDMC7L' };
++    function barkOf54(g) { const n = g && g.attributes.position ? g.attributes.position.count : 0, s = BARK54[n]; if (!s) return false; if (g.attributes.aLfk) return true;
++      const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-', o = new Uint8Array(n); let i = 0, v = 0, on = true; for (const c of s) { const k = A.indexOf(c); v = v * 32 + (k & 31); if (k < 32) { if (on) o.fill(255, i, i + v); i += v; on = !on; v = 0; } }
++      g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
++    /* a sheet of sprays, 1.28 m of it, wrapping both ways: red and green hold a leaf's lean, blue its shade, alpha its shape AND its place in the pile: each spray has its own number from the back to the front, so fewer of them can be asked for near his eye, where a crown's shard is a big flat thing,
++       and all of them far off (written point by point: a canvas keeps no colour where nothing is drawn) */
++    function wLeafSheet54(seed) {
++      const W = 512, r = rng(seed), [ca, xa] = wCanvas(W, W), [cb, xb] = wCanvas(W, W); xa.fillStyle = '#000'; xa.fillRect(0, 0, W, W); xb.fillStyle = 'rgb(128,128,96)'; xb.fillRect(0, 0, W, W);
++      const lf54 = (px, py, a, L, w, sh, lv) => { const lx = 128 + Math.cos(a) * 34 + (r() - 0.5) * 70, ly = 128 + Math.sin(a) * 34 + (r() - 0.5) * 70;
++        for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const cx = px + ox, cy = py + oy; if (cx < -L || cx > W + L || cy < -L || cy > W + L) continue;
++          for (const [x, st] of [[xa, `rgb(${lv | 0},${lv | 0},${lv | 0})`], [xb, `rgb(${lx | 0},${ly | 0},${sh | 0})`]]) { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = st; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.32, -w, L, 0); x.quadraticCurveTo(L * 0.32, w, 0, 0);
++            /* (its edge dark, where it lies over the next one: a leaf is told from the leaves behind it) */
++            if (x === xb) { x.strokeStyle = `rgba(${lx | 0},${ly | 0},${(sh * 0.34) | 0},0.85)`; x.lineWidth = 2.6; x.stroke(); } x.fill();
++            if (x === xb) { x.strokeStyle = `rgba(${lx | 0},${ly | 0},${Math.min(255, sh * 1.35) | 0},0.8)`; x.lineWidth = 1.6; x.beginPath(); x.moveTo(1, 0); x.lineTo(L * 0.9, 0); x.stroke(); } x.restore(); } } };
++      /* (the sprays far down first and dark, the near ones over them and lighter: a crown has depth) */
++      let nth = 0; for (const [n, s0, s1] of [[24, 30, 74], [22, 58, 126], [18, 105, 225]]) for (let k = 0; k < n; k++) { let x = r() * W, y = r() * W, a = r() * 6.2832; const bend = (r() - 0.5) * 0.16, sh = s0 + r() * (s1 - s0), lv = 146 + 109 * (nth++) / 63;
++        for (let i = 0; i < 8; i++) { const L = 32 + r() * 18, w = L * (0.21 + r() * 0.07); for (const sd of [-1, 1]) lf54(x, y, a + sd * (0.85 + r() * 0.35), L * (1 - i * 0.045), w, sh * (0.82 + r() * 0.36), lv); x += Math.cos(a) * 17; y += Math.sin(a) * 17; a += bend; } lf54(x, y, a, 40, 10, sh, lv); }
++      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; }
++      const t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; owned.push(t); return t; }
++    const leafSheet54 = () => { if (!LEAFU.uLfT.value) LEAFU.uLfT.value = wLeafSheet54(54601); };
++    const LAMP_VC = `uniform vec4 uLmp[${LAMPN}]; varying vec2 vLmp; varying vec3 vLw;\n`;
++    const LAMP_VB = `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;
++#ifdef USE_INSTANCING
++  lw = instanceMatrix * lw; ln = mat3(instanceMatrix) * ln;
++#endif
++  lw = modelMatrix * lw; ln = mat3(modelMatrix) * ln; ln /= max(length(ln), 1e-5); vLw = lw.xyz; float a = 0.0, b = 0.0;
++  for (int i = 0; i < ${LAMPN}; i++) { vec3 d = uLmp[i].xyz - lw.xyz; float q = dot(d, d), s = sqrt(q), f = uLmp[i].w * max(0.0, 1.0 / (1.0 + q * 0.035) - 0.024) * mix(0.30, 1.0, smoothstep(-0.35, 0.35, d.y / s)); a += f * max(dot(ln, d) / s, 0.0); b += f; } vLmp = vec2(a, b); }\n`;
++    const LEAF_FC = 'uniform sampler2D uLfT; uniform vec4 uLfS; uniform vec4 uLfG; uniform vec4 uLfO; vec4 lfT = vec4(0.5, 0.5, 0.5, 1.0); float lfM = 0.0;\n';
++    function lampLit(m, o = {}) { if (!m || m.userData.lmp54) return m; m.userData.lmp54 = 1; const prev = m.onBeforeCompile, was = m.customProgramCacheKey ? m.customProgramCacheKey() : '', U = { uLmk: { value: new THREE.Vector4(o.k == null ? 1 : o.k, o.dark == null ? 1 : o.dark, o.thin || 0, o.olive || 0) } }, leaf = !!o.leaf, bark = !!o.bark, flat = !!m.flatShading, wall = o.wall || null; m.userData.lmk54 = U.uLmk.value;
++      if (wall) { U.uWlc = { value: new THREE.Vector4(...wall.col, wall.thin) }; U.uWls = { value: new THREE.Vector4(wall.w, wall.h, wall.leaf, wall.dark) }; m.userData.wlc54 = U.uWlc.value; m.userData.wls54 = U.uWls.value; }
++      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); Object.assign(sh.uniforms, LAMPU, U); if (leaf || wall) Object.assign(sh.uniforms, LEAFU);
++        sh.vertexShader = LAMP_VC + (bark ? 'attribute float aLfk; varying float vLfk;\n' : '') + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n' + LAMP_VB + (bark ? 'vLfk = aLfk;\n' : ''));
++        sh.fragmentShader = 'varying vec2 vLmp; varying vec3 vLw; uniform vec3 uLmc; uniform vec4 uLmk;\n' + (bark ? 'varying float vLfk;\n' : '') + (leaf || wall ? LEAF_FC : '') + (wall ? 'uniform vec4 uWlc; uniform vec4 uWls;\n' : '') + sh.fragmentShader;
++        /* (laid on the plane of the world each face lies nearest to; how large a point of the picture is on the leaf says which scale: cr is that point's own patch of the shard) */
++        if (leaf) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++{ float gr = (diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) / max(diffuseColor.g, 1e-5); lfM = ${bark ? 'smoothstep(0.02, 0.16, gr) * step(0.5, vLfk)' : 'smoothstep(0.10, 0.30, gr)'}; vec3 cr = cross(dFdx(vLw), dFdy(vLw)), an = abs(cr); vec2 q = an.y > max(an.x, an.z) ? vLw.xz : an.x > an.z ? vLw.zy + vec2(0.37, 0.0) : vLw.xy + vec2(0.0, 0.61);
++  float px = sqrt(length(cr)), fr = smoothstep(uLfS.z, uLfS.w, px), cut = step(0.5, lfM), rim = ${flat ? '0.3' : 'smoothstep(0.03, 0.38, 1.0 - abs(dot(normalize((vec4(vNormal, 0.0) * viewMatrix).xyz), cr / max(length(cr), 1e-12))))'}; lfT = mix(texture2D(uLfT, q * uLfS.x), texture2D(uLfT, q * uLfS.y + 0.31), fr); diffuseColor.a *= mix(1.0, lfT.a - mix(uLfO.x + uLfO.y * rim, mix(uLfO.z, -0.08, smoothstep(0.05, 0.11, px)), fr), cut); diffuseColor.rgb *= mix(1.0, uLfG.x + uLfG.y * lfT.b, lfM); }`)
++          .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + vec3(lfT.xy - 0.5, 0.0) * (uLfG.z * lfM));');
++        /* (a wall of leaves: its own picture gives its outline and, far off, its own faint colour; what a torch or a lamp throws on it falls on leaves, two sheets of them at two scales changing places from clump to clump so none is seen to come again, and between the clumps it is dark) */
++        if (wall) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++{ vec2 w = vMapUv * uWls.xy; float n = sin(w.x * 0.93 + sin(w.y * 1.31 + 0.7) * 1.6) * sin(w.y * 1.17 + sin(w.x * 0.71) * 1.9 + 1.3), c = smoothstep(-0.55, 0.65, n); vec2 v = mat2(0.80, 0.60, -0.60, 0.80) * w; lfT = mix(texture2D(uLfT, w * uWls.z), texture2D(uLfT, v * uWls.z * 0.77 + 0.43), smoothstep(-0.12, 0.12, sin(w.x * 1.7 + w.y * 0.6) + sin(w.y * 2.1 - w.x * 0.8)));
++  lfM = uWlc.w; diffuseColor.rgb = uWlc.rgb * (uLfG.x + uLfG.y * lfT.b) * mix(uWls.w, 1.0, c) * mix(0.35, 1.0, step(0.3, lfT.a)); }`).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + vec3(lfT.xy - 0.5, 0.0) * uLfG.z);');
++        /* (sodium light on a leaf: olive, never the green of noon; and a leaf that leans to the lamp takes more of it than its neighbour) */
++        sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', (leaf || wall ? 'float lfS = uLfO.w * lfM, lfW = 0.32 + 0.80 * lfT.x, lfV = uLfG.w * lfM;' : 'float lfS = uLmk.w, lfW = 1.0, lfV = uLmk.z;') + '\nvec3 lfA = mix(diffuseColor.rgb, vec3(1.12, 0.86, 0.26) * dot(diffuseColor.rgb, vec3(0.30, 0.60, 0.10)), lfS); outgoingLight = outgoingLight * uLmk.y + lfA * uLmc * (uLmk.x * lfW * mix(vLmp.x, vLmp.y, lfV));' + '\n#include <opaque_fragment>'); };
++      m.customProgramCacheKey = function () { return (leaf ? 'leaf54' + (bark ? 'b' : '') + (flat ? 'f|' : '|') : wall ? 'wall54|' : 'lamp54|') + was; }; m.needsUpdate = true; return m; }
++    /* (the cut's soft edge is given to the card's own four samples a point; the picture's own alpha is kept whole by the blend: a page's canvas with holes in it is a page showing through) */
++    function leafy(m, g) { leafSheet54(); m.alphaTest = 0.5; m.alphaToCoverage = true; m.side = THREE.DoubleSide; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.ZeroFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; return lampLit(m, { leaf: true, bark: barkOf54(g) }); }
++    /* a wall of far trees whose leaves a torch finds: its picture at its own brightness, and light on it */
++    function forest54(pic, w, h, hex) { leafSheet54(); return lampLit(M({ map: pic, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, emissive: hex, emissiveMap: pic }), { wall: { w, h, leaf: 0.62, dark: 0.10, thin: 1, col: [0.020, 0.034, 0.012] } }); }
++    /* a clipped hedge's leaves, a finger long */
++    function hedge54(m, w, h) { leafSheet54(); return lampLit(m, { k: 1.15, wall: { w, h, leaf: 1.7, dark: 0.55, thin: 0.45, col: [0.017, 0.040, 0.012] } }); }
++    /* every leaf of a model stood in the world, whichever hand toned it (the road's, the hill's, the village's) */
++    const leafAll = (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.isMeshStandardMaterial) leafy(mt, q.geometry); });
++    /* THE AIR ROUND A LAMP. Its glow was a disc with an edge, like a second moon: a small bright middle now and a long soft fall to nothing; and the light in the damp air under it, a
++       soft cone from its head to the ground, laid as a card that always faces the lens. Both dim, die and stutter with it (its own records: b_world.js lampK). A card's light stands in its ALPHA: the haze is laid on a card's
++       colour, and an additive one with a black ground stood far off as a pale board (the first cut's pictures) */
++    const airPic54 = (W, H, f) => { const [c, x] = wCanvas(W, H), I = x.createImageData(W, H), d = I.data; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const v = Math.max(0, Math.min(1, f((i + 0.5) / W * 2 - 1, (j + 0.5) / H))), k = (j * W + i) * 4; d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = Math.round(255 * v); } x.putImageData(I, 0, 0); return tex(done(THREE, c, false)); };
++    const HALO54 = airPic54(128, 128, (u, v) => { const r = Math.hypot(u, v * 2 - 1), e = Math.max(0, 1 - r); return 0.42 * Math.exp(-r * r * 120) + (0.30 * Math.exp(-r * 9) + 0.10 * Math.exp(-r * 3.2)) * e * e; });
++    const BEAM54 = airPic54(128, 128, (u, v) => { const w = 0.16 + 0.70 * v, q = u / w; return Math.exp(-q * q * 1.9) * Math.pow(1 - v, 1.15) * (1 - Math.exp(-v * 14)) / (0.34 + 1.2 * v) * 0.62 * Math.max(0, 1 - Math.pow(Math.abs(u), 6)); });
++    function halo54(rec, size) { rec.m.map = HALO54; rec.q.scale.set(size, size, 1); return rec; }
++    function beam54(x, z) { const m = new THREE.SpriteMaterial({ map: BEAM54, color: 0xffa654, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m); const q = new THREE.Sprite(m); q.center.set(0.5, 1); q.position.set(x, 6.8, z); q.scale.set(9.4, 6.96, 1); q.renderOrder = 2; gR.add(q); const rec = { q, m, o0: 0.3, look: 'lamps' }; pools.push(rec); return rec; }
++    /* A CROWN LINE HAS LEAVES: laid on a far trees' picture once its crowns stand: tufts of small leaves past the outline, here and there and never in a row, and up and down every step of it. A stream of its own, so every crown stands where it stood */
++    function leafEdge54(x, W, H, seed, wrap) { const r = rng(seed), img = x.getImageData(0, 0, W, H).data, top = new Int16Array(W); for (let i = 0; i < W; i++) { let y = 0; while (y < H && img[(y * W + i) * 4 + 3] < 128) y++; top[i] = y; }
++      const dot = (px, py, L) => { const a = r() * 6.2832; for (const ox of wrap ? [-W, 0, W] : [0]) { if (px + ox < -8 || px + ox > W + 8) continue; x.beginPath(); x.ellipse(px + ox, py, L, L * 0.45, a, 0, 6.2832); x.fill(); } }, bell = () => (r() + r() + r() - 1.5) / 1.5;
++      x.fillStyle = '#0b0f0b'; for (let i = 0; i < W * 0.17; i++) { const px = r() * W, n = 9 + r() * 22, sx = 4 + r() * 12, sy = 3 + r() * r() * 11; for (let k = 0; k < n; k++) { const qx = px + bell() * sx, t = top[((qx | 0) % W + W) % W]; if (t < H) dot(qx, t + (r() * 0.9 - 0.62) * sy, 1.5 + r() * 3.4); } }
++      for (let i = 0; i < W; i++) { const a = top[i], b = top[(i + 1) % W]; if ((i + 1 < W || wrap) && Math.abs(a - b) > 4 && a < H && b < H) for (let y = Math.min(a, b); y < Math.max(a, b); y += 2.5) dot(i + (r() - 0.5) * 11, y, 1.8 + r() * 4); }
++      /* (a crown is thin at its rim: the sky through it in a few ragged places) */
++      x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < W * 0.035; i++) { const px = r() * W, t = top[px | 0], n = 3 + r() * 7; if (t < H) for (let k = 0; k < n; k++) dot(px + bell() * 9, t + 5 + r() * 13, 0.8 + r() * 1.9); } x.globalCompositeOperation = 'source-over'; }
++    /* a ragged row of shoots, 2.4 m of it: what stands up out of a hedge's top, so it does not end in a ruled line */
++    function wShoots54(seed) { const W = 512, H = 128, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, g) => { x.fillStyle = `rgb(${g * 0.62 | 0},${g | 0},${g * 0.42 | 0})`; for (const ox of [-W, 0, W]) { x.save(); x.translate(px + ox, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.35, -L * 0.3, L, 0); x.quadraticCurveTo(L * 0.35, L * 0.3, 0, 0); x.fill(); x.restore(); } };
++      for (let k = 0; k < 120; k++) { const px = r() * W, tall = H * (0.25 + r() * r() * 0.7), n = 7 + (r() * 7 | 0), bend = (r() - 0.5) * 30, g0 = 46 + r() * 52; for (let i = 0; i < n; i++) { const u = i / (n - 1), y = H + 4 - tall * u, X = px + bend * u * u; lf(X, y, -1.57 + (i & 1 ? 1 : -1) * (0.5 + r() * 0.7), 15 + r() * 13, g0 * (0.7 + 0.5 * u)); } }
++      return c; }
+     /* ================================================================ SET B · NETHERAVON ROAD, BUILT (masters/v32.0/parts/
+        b_xroad.js; the tracker's CP5.1; the plan's 4.4 and 6.2). `roadBuild()` is called from b_world.js where the stand-in
+        road of M1 stood; everything it lays is placed by the road's own two numbers (s along, d to the right: b_world.js).
+@@ -5153,6 +5252,7 @@
+         x.fillStyle = '#0b0f0b';
+         for (let i = 0; i < W; i++) { const t0 = top[i] > clo[i] + 2 ? clo[i] + 8 : top[i]; if (t0 < H) x.fillRect(i, t0, 1, H - t0); }
+         for (let i = 0; i < W; i += 9) if (top[i] > clo[i] + 6) { const q = 10 + r2() * 14; blob2(i + (r2() - 0.5) * 6, clo[i] + q * 0.7, q); } }
++      leafEdge54(x, W, H, seed + 31337, true);
+       /* the crowns' tops, where the lit sky reaches the leaves: only inside the shape */
+       x.globalCompositeOperation = 'source-atop';
+       for (let i = 0; i < 2600; i++) { const px = r() * W, py = H * (0.06 + r() * 0.6), q = 3 + r() * 9;
+@@ -5181,6 +5281,7 @@
+         x.beginPath(); x.ellipse(px, top + qr * 0.6, qr, qr * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill();
+         for (let k = 0; k < 7; k++) { const q2 = qr * (0.28 + r() * 0.34), bx = Math.min(W - q2 - 2, Math.max(q2 + 2, px + (r() - 0.5) * qr * 1.9));
+           x.beginPath(); x.ellipse(bx, Math.min(H - 2, top + qr * (0.3 + r() * 1.1)), q2, q2 * (0.62 + r() * 0.3), 0, 0, 6.2832); x.fill(); } }
++      leafEdge54(x, W, H, seed + 31337, false);
+       x.globalCompositeOperation = 'source-atop';
+       for (let i = 0; i < 900; i++) { const px = r() * W, py = H * (0.04 + r() * 0.62), q2 = 3 + r() * 9;
+         x.fillStyle = `rgba(${40 + r() * 26},${52 + r() * 30},${40 + r() * 20},${0.05 + r() * 0.1})`; x.beginPath(); x.ellipse(px, py, q2, q2 * 0.6, 0, 0, 6.2832); x.fill(); }
+@@ -5248,16 +5349,18 @@
+       const mLineW = night(M({ map: wPic(wPaint54(54106), 0.24, 1.0), roughness: 0.7 }), 0.62);
+       const mLineY = night(M({ map: wPic(wPaint54(54107), 0.24, 1.0), color: 0xe8b21c, roughness: 0.7 }), 0.5);
+       const mDrain = night(M({ map: wPic(wConcrete(54108), 1.6, 1.6), roughness: 0.92 }), 0.42);
+-      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.25, metalness: 0.1 });
++      const mDrainBed = M({ color: 0x0c0e0c, roughness: 0.72, metalness: 0.1 });          // (28 Dec 2026: at 0.25 it threw the night's own low light back as a white strip down the trench, seen looking along it at 127 m)
+       const mRail = M({ color: 0x244a30, roughness: 0.5, metalness: 0.35 });
+       const mPost = M({ color: 0x5a5e5a, roughness: 0.55, metalness: 0.5 });
+       const mMesh = night(M({ map: wPic(wMesh54(), 0.4, 0.4), alphaTest: 0.34, side: THREE.DoubleSide, roughness: 0.7, metalness: 0.3 }), 0.7);
++      for (const m of [mRail, mPost, mMesh]) lampLit(m, { k: 0.5 });
+       const mHedgeW = night(M({ map: wPic(wLeaves54(54109), 1.6, 1.6), roughness: 1 }), 0.8);
+       const mUnder = night(M({ map: wPic(wLeaves54(54110, [15, 22, 13], 0.015), 2.6, 2.6), roughness: 1 }), 0.5);
+       const mLitter = night(M({ map: wPic(wLitter54(54111), 1, 1), alphaTest: 0.5, roughness: 1 }), 0.62);
++      hedge54(mHedgeW, 1.6, 1.6); lampLit(mUnder, { k: 1.4 });
+       /* (the nearest wall a third darker than it was painted: 12 m from the path, his torch does not reach it, and at its
+          full brightness its leaves stood as a pattern of pale dots behind every trunk he looked past: 14 Dec 2026) */
+-      const wallA = B({ map: wPic(wTreeWall54(54112, 46, true), 40, 10.2), alphaTest: 0.5, side: THREE.DoubleSide, color: 0x9aa09a });
++      const wallA = forest54(wPic(wTreeWall54(54112, 46, true), 40, 10.2), 40, 10.2, 0x9aa09a);                  // (v35.0: his torch finds its leaves)
+       const wallB = B({ map: wPic(wTreeWall54(54113, 60, true), 52, 16.4), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xb0b6b0 });
+       const wallC = B({ map: wPic(wTreeWall54(54114, 54, true), 46, 13.3), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+       const wallEnd = B({ map: wPic(wTreeClump54(54115), 12, 14), alphaTest: 0.5, side: THREE.DoubleSide, color: 0xc4c8c4 });
+@@ -5304,7 +5407,7 @@
+         ribbon(mDrain, a, b, -5.3, -5.3, -0.7, 0, { swap: true }); ribbon(mDrain, a, b, -6.0, -6.0, -0.7, 0, { swap: true, flip: true });
+         ribbon(mDrainBed, a, b, -6.0, -5.3, -0.7);
+         /* (its two ends: a headwall across the trench, where it goes into a pipe under the hill's foot) */
+-        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); if (e === a) quad(mDrain, p0, p1, p2, p3); else quad(mDrain, p1, p0, p3, p2); }
++        for (const e of [a, b]) { const p0 = at3(e, -6.1, -0.7), p1 = at3(e, -5.2, -0.7), p2 = at3(e, -5.2, 0.0), p3 = at3(e, -6.1, 0.0); quad(mDrain, p0, p1, p2, p3); quad(mDrain, p1, p0, p3, p2); }          // (both ways round, 28 Dec 2026: each stood with its back to the trench, and one looked past it into the violet under the world, at 18, 127, 138 and 268 m: C21, 8)
+         let prev = null;
+         for (let s = a; s <= b + 1e-6; s += 2.4) { const p = at3(s, -5.12);
+           bar(mRail, [p[0], 0, p[2]], [p[0], 1.08, p[2]], 0.03, 6);
+@@ -5336,7 +5439,7 @@
+           const [x, z] = roadPos(t, d), ry = qr() * 6.2832, sz = 1.4 + qr() * 0.8; SH.push({ x, y: rampY(t, d) - 0.12 - 0.18 * sz, z, ry, s: sz }); }
+         /* (the size of the bank's own clumps: the first form stood two seedlings at the forecourt's edge) */
+         for (const [t, d] of [[16.4, -10.6], [12.2, -10.2]]) { const [x, z] = roadPos(t, d); BA.push({ x, y: rampY(t, d) - 0.15, z, ry: qr() * 6.2832, s: 3.2 + qr() * 1.3 }); }
+-        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; } };
++        const dimR = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.4); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
+         /* (the simpoh air has no ring of soil: its stems go five centimetres a metre of its height into the slope, and it leans
+            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
+         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
+@@ -5349,7 +5452,7 @@
+          footway, 14 Dec 2026. Its second was three long stretches of 30 plants each, crotons among them at 18,778
+          triangles a bush: 480,000 triangles of undergrowth, in a frame of 1.3 million, and the crotons the brightest thing
+          on the road. Counted the same day; this is a third of it) */
+-      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; } };
++      { const slope = (d) => Math.max(0, 2.4 * (-6.1 - d) / 5.9), toneDown = (k) => (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0; if (mt.isMeshStandardMaterial) lampLit(mt); } };
+         const STR = []; for (const [a0, b0] of BANKS) { const NB = Math.max(1, Math.round((b0 - a0) / 30)); for (let kb = 0; kb < NB; kb++) STR.push([a0 + (b0 - a0) * kb / NB, a0 + (b0 - a0) * (kb + 1) / NB]); }
+         for (const [a, b] of STR) { const sh = [], ba = [], pa = [];
+           /* (nothing of the bank grows through THE TREE's roots: a plant drawn inside their reach stands just past
+@@ -5398,6 +5501,8 @@
+           prev = p; } }
+       ribbon(mHedgeW, VIL54.park, L1, 11.75, 11.75, 0, 1.9, { swap: true });
+       ribbon(mHedgeW, VIL54.park, L1, 11.75, 12.75, 1.9, 1.9);
++      const mShoot = lampLit(night(M({ map: wPic(wShoots54(54190), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), 0.30), { k: 0.9, thin: 0.5, olive: 0.2 }); mShoot.map.wrapT = THREE.ClampToEdgeWrapping; mShoot.map.needsUpdate = true;
++      ribbon(mShoot, VIL54.park, L1, 11.78, 11.78, 1.62, 2.22, { swap: true }); ribbon(mShoot, VIL54.park + 1.1, L1, 12.5, 12.5, 1.66, 2.26, { swap: true });          // (its short ones behind the hedge's own face, only the tall ones over it)
+       ribbon(mLawn, VIL54.park, L1, 12.75, 46, 0, 0, { step: 6 });
+       /* (R90's pictures: the hedge is a face and a top with no ground under it; at the car park's corner, where its face begins
+          half a metre behind the fence, the game's background showed through the mesh as a lilac sliver. Ground under it) */
+@@ -5592,8 +5697,8 @@
+         /* (a lifted colour was not enough: the scene's own light is a night's, and the tufts in a pool still stood black on
+            it. Each lamp's tufts have a material of their own that GLOWS a little in the lamp's colour, and the lamp's own
+            dimming drives it (b_world.js lampK: `Lp.tuft`), so a lamp that dies or stutters takes its grass with it) */
+-        { const tm = pic(wTuft(54188)), mTuft = night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5);
+-          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x6e5a3c, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); TUFT54[s] = m; return [q[0], q[1], m]; });
++        { const tm = pic(wTuft(54188)), mTuft = lampLit(night(M({ map: tm, alphaTest: 0.4, roughness: 1 }), 0.5), { k: 1.2 });
++          const pools = RS.lamps.map(s => { const q = roadPos(s, 1.6), m = M({ map: tm, alphaTest: 0.4, roughness: 1, color: 0x9a9a86, emissive: 0xb07a34, emissiveMap: tm, emissiveIntensity: 0.55 }); lampLit(m, { k: 0.8 }); TUFT54[s] = m; return [q[0], q[1], m]; });
+           for (const [dE, n] of [[-XS.foot - 0.05, 330], [XS.foot + 0.05, 330], [XS.kerb - 0.22, 240]]) for (let k = 0; k < n; k++) {
+             const s = VIL54.fore + 1.5 + r2() * (L1 - VIL54.fore - 5), d = dE + (r2() - 0.5) * 0.14, w = 0.24 + r2() * 0.3, h = 0.07 + r2() * 0.12, a = r2() * 3.1416, c = roadPos(s, d), cx = Math.cos(a) * w / 2, cz = Math.sin(a) * w / 2, u0 = Math.floor(r2() * 4) / 4, lean = (r2() - 0.5) * 0.06;
+             const P = [[c[0] - cx, 0, c[1] - cz], [c[0] + cx, 0, c[1] + cz], [c[0] + cx + lean, h, c[1] + cz + lean], [c[0] - cx + lean, h, c[1] - cz + lean]], U = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]];
+@@ -5618,11 +5723,11 @@
+           const [hx, hz] = roadPos(s, 3.4), [px, pz] = roadPos(s, 1.6);
+           /* (every part of a lamp's light is its own record's, so a lamp can be DEAD, the whole of it, or flicker: the road
+              grown has one of each: b_world.js lampSet) */
+-          LAMPS.push({ s, i, x: hx, z: hz, k: 1, st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
++          LAMPS.push({ s, i, x: hx, z: hz, k: 1, lit: LAMPU.uLmp.value[i], st: s === RS.lampDead ? 'dead' : s === RS.lampFlick ? 'flick' : 'on', fk: 1, tuft: TUFT54[s] || null,
+             pool: pool(px, 0.03, pz, 19, 19, 0xff8426, 0.6, { look: 'lamps', parent: gR }),
+-            head: glow(hx, 6.76, hz, 1.7, 0xff9c44, 0.95, 'lamps', gR),
+-            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), glow(hx, 6.7, hz, 7.0, 0xff8a30, 0.1, 'lamps', gR)] }); });
+-        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); } }); }
++            head: halo54(glow(hx, 6.82, hz, 1.7, 0xffb060, 0.95, 'lamps', gR), 5.2),
++            more: [pool(hx, 0.034, hz, 7.5, 7.5, 0xffa040, 0.4, { look: 'lamps', parent: gR }), halo54(glow(hx, 6.8, hz, 7.0, 0xff8a30, 0.16, 'lamps', gR), 15), beam54(hx, hz)] }); });
++        many('w4streetlamp', list, gR, 7.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt) { mt.metalness = 0.3; if (mt.color) mt.color.multiplyScalar(0.6); if (mt.isMeshStandardMaterial) lampLit(mt, { k: 1.1, dark: 0.6 }); } }); }
+ 
+       /* ---- THE ROAD'S OLD TREES (real models, never built in code: v24.20): rain trees, the wide umbrellas this road is
+          known for, and angsanas between them, in the left verge and behind the chalets' hedge. Each stood by itself (one
+@@ -5633,7 +5738,7 @@
+          had orange glints on every leaf over his head; the sheet is let go on these copies (the files untouched), after
+          the copied `stand` has read it for its lift) */
+       const dim = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { const mt = o.material; mt.color.multiplyScalar(k); mt.roughness = 1; mt.metalness = 0;
+-        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } } });
++        if (mt.roughnessMap || mt.metalnessMap) { mt.roughnessMap = null; mt.metalnessMap = null; mt.needsUpdate = true; } if (mt.isMeshStandardMaterial) leafy(mt, o.geometry); } });
+       /* `near`: the same tree's fuller model (the yard's own rain tree, 112,118 triangles to the road tree's 34,787: one
+          tree in two remeshes), drawn for the one tree he stands by (within about 16 m: the rain trees stand 33 m apart, so
+          never two at once), where the lighter one's leaves are shards as long as a forearm (seen in the first pictures, 14
+@@ -5682,7 +5787,9 @@
+       { const qc = rng(54170);
+         const one = (t, d) => { const k = qc() < 0.5 ? 'r' : 'a', sz = k === 'r' ? 11.5 + qc() * 2.8 : 1.25 + qc() * 0.3; tree(RT[k], t, d, sz, 0, null, 16, -0.2, 30, qc); };
+         for (let t = 31; t <= 93; t += 8.5) one(t + (qc() - 0.5) * 3, 48.5 + (qc() - 0.5) * 3);
+-        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4); }
++        for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
++        /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
++        for (let t = 124; t <= L1 - 4; t += 14.5) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
+       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
+         tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
+@@ -6016,16 +6123,16 @@
+                                          [ST + 7.0, dB2 + 2.4, 2.8, -1.5], [ST + 8.6, dB2 + 1.0, 2.1, -1.35]]
+           .map(([s, d, size, sink]) => { const p = P3h(s, d, sink); return { x: p[0], y: p[1], z: p[2], ry: q() * 6.2832, s: size }; });
+         if (have('w54rain')) { const t = P3h(ST + 7.8, dB2 + 1.6, -0.3); HILL54.far.push(stand('w54rain', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.4,
+-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
++          done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); }
+         if (have('w54ang')) { const t = P3h(ST + 4.4, dB2 + 2.0, -0.3); HILL54.far.push(stand('w54ang', t[0], t[1], t[2], q() * 6.2832, { parent: gR, s: 0.55,
+-          done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); }
++          done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); }
+         /* (R7, 17 Dec 2026, beside his photograph again: the shrubs at the stair's head still read as smooth round domes on the
+            crest, where the real growth is a thicket of young trees. Two of the five are young angsanas now, each its own size
+            and turn (the draws of `q` as they were); the other three sunk to their last quarter, broken tops at their feet) */
+         const youngAt = [[ST + 3.6, dB2 + 1.9, 0.36], [ST + 7.0, dB2 + 2.4, 0.46]];
+         if (have('w54ang')) youngAt.forEach(([s0, d0, sc], i) => { const t = P3h(s0, d0, -0.3), it = list[i === 0 ? 1 : 3];
+           HILL54.far.push(stand('w54ang', t[0], t[1], t[2], it.ry, { parent: gR, s: sc,
+-            done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }) })); });
++            done: (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; } }); leafAll(m); } })); });
+         many('w5shrub', [list[0], list[2], list[4]].map(o => Object.assign({}, o, { y: o.y - 0.3 * o.s })), gR, 1.5, (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.36); mt.roughness = 1; mt.metalness = 0; } }); }
+       flush(gR);
+ 
+@@ -6099,7 +6206,7 @@
+         /* the forecourt's far wall of trees, and the big trees round the blocks (the road trees' own far bodies: nobody
+            comes within 45 m of the hilltop) */
+         quad(wallH, L3(-84, -3, 66), L3(84, -3, 66), L3(84, 23, 66), L3(-84, 23, 66), 0, 0);
+-        const farDim = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++        const farDim = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };          // (leaves that are leaves: b_worldz_light.js)
+         /* (build 80's picture by day from the stair's foot, and the fence film's by night: the crowns over the slope's top a
+            heap of jagged shards against the sky, their far body seen from twenty to forty metres. A tree within 45 m of the
+            stair's foot wears the road's own body; the rest their far one) */
+@@ -6739,7 +6846,7 @@
+         for (const [s, kind, tint] of CARS) { const key = kind === 'c' ? 'w54carfar' : 'w54suvfar'; if (!have(key)) continue;
+           const [x, z] = VP(s, 30.6), R = roadAt(Math.max(0, s));
+           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (q() < 0.3 ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
+-      { const farDimV = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++      { const farDimV = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };
+         /* (build 79's opening, at the ring after dinner: the tree over the hall's corner against the sky was a heap of jagged
+            shards, its far body (6,000 triangles, made for 45 m and more) seen from twenty. A tree within 45 m of where the nine
+            stand wears the road's own body (20,000), the rest their far one) */
+@@ -6759,7 +6866,7 @@
+          The car park's hedge a hedge of real plants; cars in its near row. A random stream of their own, so nothing else
+          here moves */
+       { const qv = rng(54160);
+-        const farDimE = (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } });
++        const farDimE = (m) => { m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(0.34); o.material.roughness = 1; o.material.metalness = 0; if ('envMapIntensity' in o.material) o.material.envMapIntensity = 3; } }); leafAll(m); };
+         const TR = [];
+         for (let z = 74; z <= 152; z += 9.5) TR.push([-48 + (qv() - 0.5) * 3, z + (qv() - 0.5) * 3]);
+         for (let z = 79; z <= 147; z += 13) TR.push([-60 + (qv() - 0.5) * 4, z + (qv() - 0.5) * 4]);
+diff --git a/farm-with/rl.mjs b/farm-with/rl.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/rl.mjs
+@@ -0,0 +1,20 @@
++/* rl.mjs <out> <jobs.json> · e5c4's road from where a player stands, under one held clock (tools/gpu/still.mjs), a view in 2 to 3 drawn pictures; run from a project folder (at home or farm-with/rl.mjs on the farm).
++   ENC_DIST=<build> [CHFILE=<the chapter>] [DESK=1] [ONLY=f50,b45] [HIDE=1] [TORCH=0] [DRAWN=3]
++   a job: { n, s, d, turn, tip, eye, js, film, t, phase } ; js runs inside the chapter's closure before its picture; film + t: a film's second instead of a stand; { n, x, z, yaw, tip, eye } a stand by the world's own numbers */
++import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; import { createRequire } from 'node:module';
++const R = process.cwd(), at = (f) => import(pathToFileURL(path.join(R, f))), { chromium } = createRequire(path.join(R, 'package.json'))('playwright'), { LAUNCH } = await at('testlib.mjs'), { hold, begin, start } = await at('tools/gpu/still.mjs'), { openDoor } = await at('tools/lab/door.mjs');
++const [, , OUT, JOBS] = process.argv, DESK = !!process.env.DESK, DRAWN = +(process.env.DRAWN || 3); fs.mkdirSync(OUT, { recursive: true }); let L = JSON.parse(fs.readFileSync(JOBS, 'utf8')); if (process.env.ONLY) { const o = process.env.ONLY.split(','); L = L.filter(j => o.includes(j.n)); }
++const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); let errs = 0;
++const GT = !!process.env.GT, b = await chromium.launch(GT ? { ...LAUNCH, args: [...LAUNCH.args, '--enable-webgl-developer-extensions', '--enable-webgl-draft-extensions', '--enable-privileged-webgl-extension'] } : LAUNCH), ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.setDefaultTimeout(400000);
++p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 400)); }); p.on('console', m => { if (m.type() === 'error' || /THREE|shader|GL_/.test(m.text())) { if (m.type() === 'error') errs++; log('CONSOLE', m.type(), m.text().slice(0, 1200)); } });
++await hold(p, 'e5c4', log); const D = process.env.ENC_DIST || 'dist', f0 = process.env.CHFILE || path.join(D, 'assets', fs.readdirSync(D + '/assets').find(f => /^e5c4\.[0-9a-f]+\.js$/.test(f))), src = openDoor(fs.readFileSync(f0, 'utf8')); await p.route(/\/assets\/e5c4\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
++await begin(p, 'e5c4'); log('the title'); log('start:', await start(p, log)); const st = () => p.evaluate(() => window.__enc.getState()), roll = (n, dt = 1000 / 60, m = DRAWN) => p.evaluate(([n, dt, m]) => window.__roll(n, dt, m), [n, dt, m]);
++for (let i = 0; i < 60 && await st() !== 'play'; i++) { if (await st() === 'cine') await p.evaluate(() => { try { window.__enc.cine.resume(); window.__enc.cine.skip(); } catch { /* it ends by itself */ } }); await roll(20, 1000 / 60, 0); } log('in', await st());
++for (let i = 0; i < 400 && !(await p.evaluate(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } })); i++) { await roll(4, 1000 / 60, 0); await p.waitForTimeout(60); } log('stands');
++await p.evaluate(([hide, torch]) => { const E = window.__enc, D = E.stage.dbg; for (const F of D.FOL) F.held = true; D.IN.taught = true; if (hide) for (const n in D.cast) { const Q = D.cast[n]; if (Q && Q.group) Q.group.visible = false; } if (!torch && E.kit && E.kit.torchIsOn && E.kit.torchIsOn()) { const bt = document.getElementById('torchBtn'); if (bt) bt.click(); if (E.kit.torchIsOn()) E.kit.torchOn(false); } }, [!!process.env.HIDE, process.env.TORCH !== '0']); await roll(30, 1000 / 60, 0);
++let hour = 5e6; const meta = {};
++for (const v of L) { try { if (v.js) { const q = String(await p.evaluate((js) => { try { return Promise.resolve(window.__labEval(js)).then(q => typeof q === 'string' ? q : JSON.stringify(q), e => 'ERROR ' + (e && e.stack || e)); } catch (e) { return 'ERROR ' + (e && e.stack || e); } }, v.jsf ? fs.readFileSync(v.jsf, 'utf8') : v.js)); if (v.save) { fs.writeFileSync(path.join(OUT, v.save), q); log(v.n, 'saved', q.length); } else log(v.n, q.slice(0, 4000)); } if (v.s == null && v.x == null && !v.film) continue;
++  hour += 1e5; if (v.film) { if (await st() !== 'cine') { await p.evaluate(k => window.__enc.kit.film(k), v.film); for (let i = 0; i < 60 && await st() !== 'cine'; i++) await roll(10, 1000 / 60, 0); } await p.evaluate(([h, t]) => { window.__at(h); window.__even(); window.__seed(7); window.__enc.cine.seek(Math.max(0, t - 0.4)); window.__enc.cine.resume(); }, [hour, v.t]); await roll(24); }
++  else { await p.evaluate(([v, h]) => { const E = window.__enc, P = E.stage.plan; window.__at(v.at || h); window.__even(); window.__seed(7); if (v.x != null) { E.yaw.position.set(v.x, v.eye || 1.62, v.z); E.yaw.rotation.y = v.yaw || 0; } else { const q = P.roadPos(v.s, v.d || 0); E.yaw.position.set(q[0], v.eye || 1.62, q[1]); E.yaw.rotation.y = P.yawIn(v.s) - (v.turn || 0) * Math.PI / 180; } E.pitch.rotation.x = (v.tip || 0) * Math.PI / 180; }, [v, v.t0 ? 5e6 + v.t0 : hour]); await roll(v.roll || 24); }
++  const s = await p.evaluate(() => window.__shot()); fs.writeFileSync(path.join(OUT, v.n + (DESK ? '-desk' : '') + '.png'), Buffer.from(s.pic, 'base64')); meta[v.n] = { tris: s.tris, calls: s.calls }; if (GT) { const g = await p.evaluate(async () => { const E = window.__enc, R = E.renderer, gl = R.getContext(), X = gl.getExtension('EXT_disjoint_timer_query_webgl2'); if (!X) return 'no timer'; const r0 = R.getPixelRatio(), T = [], rest = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); R.setPixelRatio(r0 * 2.5); R.setSize(innerWidth, innerHeight); for (let i = 0; i < 16; i++) { const q = gl.createQuery(); gl.beginQuery(X.TIME_ELAPSED_EXT, q); R.render(E.scene, E.camera); gl.endQuery(X.TIME_ELAPSED_EXT); gl.flush(); for (let k = 0; k < 40000 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); k++) await rest(); if (i > 2) T.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(q); } R.setPixelRatio(r0); R.setSize(innerWidth, innerHeight); T.sort((a, b) => a - b); return +T[T.length >> 1].toFixed(3); }); meta[v.n].gpu = g; log('GPU', v.n, g); } log('shot', v.n, s.tris, s.calls, s.broken && s.broken.length ? 'BROKEN ' + s.broken.slice(0, 6).join(' | ') : ''); } catch (e) { errs++; log('LOST', v.n, String(e.message).slice(0, 300)); } }
++fs.writeFileSync(path.join(OUT, 'meta' + (DESK ? '-desk' : '') + '.json'), JSON.stringify(meta)); log('ERRORS', errs); await b.close(); process.exit(errs ? 1 : 0);
+diff --git a/farm-with/m4.json b/farm-with/m4.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/m4.json
+@@ -0,0 +1,1 @@
++[{"n": "f100a", "s": 100, "tip": 2, "js": "(() => { LEAFU.uLfO.value.x = 0.0; LEAFU.uLfO.value.y = 0.3; LEAFU.uLfO.value.z = 0.08; return 'near 0.0 rim 0.3 far 0.08'; })()"}, {"n": "b225a", "s": 225, "turn": 180, "tip": 2}, {"n": "b165a", "s": 165, "turn": 180, "tip": 2}, {"n": "b105a", "s": 105, "turn": 180, "tip": 2}, {"n": "f75a", "s": 75, "tip": 2}, {"n": "f200a", "s": 200, "tip": 2}, {"n": "f100b", "s": 100, "tip": 2, "js": "(() => { LEAFU.uLfO.value.x = 0.06; LEAFU.uLfO.value.y = 0.38; LEAFU.uLfO.value.z = 0.14; return 'near 0.06 rim 0.38 far 0.14'; })()"}, {"n": "b225b", "s": 225, "turn": 180, "tip": 2}, {"n": "b165b", "s": 165, "turn": 180, "tip": 2}, {"n": "b105b", "s": 105, "turn": 180, "tip": 2}, {"n": "f75b", "s": 75, "tip": 2}, {"n": "f200b", "s": 200, "tip": 2}]
+\ No newline at end of file
