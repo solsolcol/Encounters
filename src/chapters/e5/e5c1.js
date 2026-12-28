@@ -340,24 +340,26 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v29.0/keys.py (edit its table, not this list) >>> */
-      'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'w51keepsake', 'w51bag', 'w51bottle', 'w51threadreel',
-      'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf', 'w51laptop',
-      'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab', 'w51breakfast', 'w51pills',
-      'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense', 'w51kettle', 'w51jasmine',
-      'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion', 'w51frame', 'w51lamp', 'w51fridge',
-      'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped', 'w51sky',
+      'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'p51faces', 'w51keepsake', 'w51bag', 'w51bottle',
+      'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan',
+      'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
+      'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
+      'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
+      'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
+      'w51sky',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's stand-ins and reuse (masters/v29.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 chapter 5 casts him seated (his own file, look D), the white cloth over his crossed
          legs. (Grace and Marcus are their own bodies, above: PLAY put them in on 27 Nov 2026.) (Standing, at
          dawn, he is chapter 5's copy with finger bones, p5pho: the FILMS piece adds it with his standing body) */
-      'pho', 'w3pholap'
+      'pho', 'phohf', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
     /* what it takes from episode 4, declared all the same (v17.4: any reuse is declared), and what wears a role until
        its own model lands */
     reuseInEpisode: {
+      phohf: "Grandmaster Pho's own face, moving: laid over the piece of his model that holds his face, at rest the same to the point (28 Dec 2026, R307)",
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 cast him (his look D): seated on his cushion at Grace's low table",
       w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall: his seat at her table" },
     placeholders: {},
@@ -427,14 +429,15 @@
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p51grace 4eac27c1752d, p51graceh 0443c48a0981, p51marcus e280350e569e, p51marcush 3cb2310bdade, p5pho 8a60154bb391, pho df95bef025b1 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p51grace 4eac27c1752d, p51graceh 0443c48a0981, p51marcus e280350e569e, p51marcush 3cb2310bdade, p5pho 8a60154bb391, pho df95bef025b1, phohf d328ea71fc10 */
     const TWINS51 = {
       p51grace: { 0: [3864533756, [-0.6234931485946227, -1, -0.18555253761406293, 0.6234931485946227, 1, 0.18555253761406293]] },
       p51graceh: { 0: [1684318415, [-0.6233710745567187, -1, -0.1857966856898709, 0.6233710745567187, 1, 0.1857966856898709]] },
       p51marcus: { 0: [2091008610, [-0.6281319620349742, -1, -0.1706595049897763, 0.6281319620349742, 1, 0.1706595049897763]] },
       p51marcush: { 0: [3548017134, [-0.6281319620349742, -1, -0.1707815790276803, 0.6281319620349742, 1, 0.1707815790276803]] },
       p5pho: { 0: [1966196514, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [3308890672, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [542938350, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
-      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
+      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] }
     };
 
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's
@@ -1578,7 +1581,7 @@
       const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
       if (!key) return;
       if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
-      parseOnce(key).then(({ scene: src }) => {
+      (i === 0 && FACES51 && /hf$/.test(key) ? FACES51.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {
         if (!alive || !P.model) return;
         const made = [];
         src.traverse(sm => { if (!sm.isSkinnedMesh) return;
@@ -1587,7 +1590,8 @@
           let mat = sm.material;
           if (!mat.map) { let near = null; for (const q of P.lv[1]) for (const nm of [].concat(q.material)) if (nm.name === mat.name) near = nm; if (near) mat = near; }
           if (mat.map) sheetOf(P.key, mat.map);
-          const mesh = new THREE.SkinnedMesh(sm.geometry, mat);
+          const mesh = P.o.twin && i === 0 ? ctx.faces.twin(THREE, sm, mat, (g, m) => { owned.push(g); mats.push(m); }) : new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }
+          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }
           mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false; mesh.visible = false;
           P.model.add(mesh); mesh.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses), sm.bindMatrix); made.push(mesh); });
         if (!made.length) return;
@@ -7025,7 +7029,7 @@
     const CUSHION_TOP = 0.12;
     { const S0 = at0('room', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,
-        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
+        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* GRACE (the plan's 6; CAST's first throw, `p51grace`, her full body `p51graceh` within 2.2 m: v26.5) ON HER SOFA (its
@@ -7322,13 +7326,14 @@
     }
     function worldFrame(wdt, st) {
       if (st !== 'cine') talkTick5();   // (R86: Grace's speaking look, before the looks are laid)
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES51) FACES51.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zface.js)
+      if (st !== 'cine') { if (FACES51) FACES51.near(); peopleLevels(); if (FACES51) FACES51.mid(); lodTick(); }
+      if (FACES51) FACES51.play(wdt, st);
     }
     function worldReset() { worldAt = null; worldPhase('room', false); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES51 || FACES51.stand()); }
 
     /* ================================================================ A COPY OF GRACE'S BODY WITH A SKELETON OF ITS OWN
        (1 Dec 2026), never drawn in the world. Two jobs:
@@ -7489,7 +7494,7 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at whom he says it to */
     const SPEAKER = { ph: () => cast.pho, gr: () => cast.grace, mk: () => cast.marcus };
     function speakerStarts(name) {
-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      if (FACES51) FACES51.say(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !(P === cast.grace && grace5.up)) talk(P, SECS[name] || 2.5);
       /* (R86: Grace's look while she speaks is a point moved about the lens as she talks, made every frame: talkTick5) */
@@ -9637,6 +9642,7 @@
       for (let j = 1; j < K.length; j++) if (K[j].t < K[j - 1].t) { const w = (K[j - 1].name || '') + '@' + K[j - 1].t.toFixed(2) + ' > ' + (K[j].name || '') + '@' + K[j].t.toFixed(2);
         if (!f1Bad.has(w)) { f1Bad.add(w); console.error('e5c1: a film\'s camera keys run backwards in time: ' + w); } }
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+      { let c = i; while (c > 0 && !K[c].cut) c--; F1.seg = c; F1.segT = K[c].t; }      // (which of the film's pictures stands, and since when: c_zface.js)
       const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);
       if (!B || B.cut) {
         f1Lens(nar ? A.fp : A.fd);
@@ -10283,7 +10289,7 @@
        hands with his head greatly restrained, his walk his own file's. Hidden unless a film shows him; he and the seated
        cast.pho are never both drawn (a swap is made on a cut or in a shot that cannot see it: v24.12) */
     const phoStand = mkPerson('p5pho', 0, 0, 0, { take: 'Sit_to_Stand_Transition_M', hidden: true,
-      win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, skins: false, look: lookD, blobW: 0.9, blobD: 0.8,
+      win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 0.9, blobD: 0.8,
       centre: true, talk: 'Talk_with_Hands_Open', headDamp: PHO_STAND_HEAD, pace: true,
       upright: PHO_STAND_UPRIGHT, shoulders: PHO_STAND_SHOULDERS, shWin: PHO_STAND_SHWIN, armRest: PHO_ARM_REST, knees: PHO_KNEES,
       armOut: PHO_ARM_OUT });
@@ -12206,6 +12212,7 @@
     function f2Keys(K, t, nar = f2Narrow()) {
       if (!K.length) return null;
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+      { let c = i; while (c > 0 && !K[c].cut) c--; F2.seg = (K === F2.dawnKeys ? 1000 : 0) + c; F2.segT = K[c].t + (K === F2.dawnKeys && F2.E ? F2.E.d0 : 0); }      // (which picture stands, and since when: c_zface.js)
       const A = K[i], B = K[i + 1];
       if (!B || B.cut || t <= A.t) { const v = f2Val(A, nar); F2.shot = A.n || ''; return v; }
       /* (v35.0, docs/V35.0-MOTION-FIRST.md) THE LOOK GOES BY ITS ANGLE. The curve ran through the points he looks at: wherever that line passed close to his eye (round to his front door, down to the bag at his feet, from his glass to the floor)
@@ -14479,6 +14486,29 @@
     }
 
     Object.assign(FILMSAPI, { ends2: END2 });
+    /* ================================================================ THE FACES OF THIS CHAPTER (masters/v29.0/parts/c_zface.js; v35.0, 28 Dec 2026, Chad's R307: "facial animations", inside his own shots). Grandmaster Pho, seated in her room and standing at the dawn: one moving face laid on either body of his, over the piece of his model that holds
+       his face, at rest the same to the point, drawn as its own paint as he always is (look D). Whose face moves at a moment, whom the eyes go to, the lips on every sound, the blinks: the engine's (src/faces/folk.mjs). What each feels on a line: masters/v34.0/faces/notes/e5c1.txt. Where the file is not in the build everybody is drawn as before */
+    const FACED51 = [...(have('phohf') ? ['pho', 'phoS'] : []), ...(have('p51gracehf') ? ['grace'] : []), ...(have('p51marcushf') ? ['marcus'] : [])];
+    /* (an ending is one body for the four: its clock, the barrier's and the dawn's, all counted from its own first moment) */
+    const CLK51 = new WeakMap(), clock51 = (E) => { if (!E) return {}; let c = CLK51.get(E); if (!c) { c = {}; for (const q of [E.bar, E.dawn, E]) if (q) for (const k in q) if (Number.isFinite(q[k])) c[k] = q[k]; CLK51.set(E, c); } return c; };
+    /* (this chapter's clocks name a line by its place, `mk1`; the faces ask for it by its own name. The very moments its films say them at, z_tail.js) */
+    const named51 = (A, L) => Object.assign({}, A, L), T51 = {}, TIMES51 = { open: () => T51.o || (T51.o = named51(OP51, { zv51o1: OP51.o1, zv51o2: OP51.o2, mk51o1: OP51.mk1, ph51o1: OP51.ph1, mk51o2: OP51.mk2, gr51o1: OP51.gr1, zv51o3: OP51.o3 })), keepsake: () => T51.k || (T51.k = named51(KS51, { ph51k1: KS51.k1, ph51k2: KS51.k2 })),
+      cord: () => T51.c || (T51.c = named51(CD51, { ph51c1: CD51.c1, gr51c2: CD51.gr2, zv51c1: CD51.z1, ph51c2: CD51.c2, ph51c3: CD51.c3, mk51c1: CD51.m1, gr51c1: CD51.g1, ph51c4: CD51.c4, ph51c5: CD51.c5, zv51c2: CD51.z2 })), home: () => HM51 };
+    const PHO51 = { lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.25, side: 0.7, head: 0.4 };
+    const FACES51 = ctx.faces && ctx.faces.folk && FACED51.length ? ctx.faces.folk(THREE, {
+      names: FACED51, person: (n) => (n === 'phoS' ? phoStand : cast[n]), code: { pho: 'ph', grace: 'gr', marcus: 'mk' }, num: '51', load: have('p51faces') ? 'p51faces' : null, lines: LINES, secs: SECS, who: { pho: { re: /^ph51/ }, phoS: { re: /^ph51/ } }, same: { phoS: ['pho', ['open', 'A', 'B', 'C', 'D']] },
+      beside: { pho: /\(face and hands\)$/, phoS: /\(face and hands\)$/ }, unlit: { pho: phoLook, phoS: phoLook },
+      films: [FILMS1, ['open', 'keepsake', 'cord', 'home'], null, [[END2, () => F2.k, () => clock51(F2.E)]]], times: TIMES51, on: () => !!F1.film || !!F2.on, track: () => (F1.film ? [F1.seg, F1.segT] : [F2.seg, F2.segT]),
+      /* (at the dawn his film turns his head down to the cord as he ties it: his eyes go with it, not to who is before him) */
+      looks: (() => { const cord = (T) => [...(Number.isFinite(T.tie) && Number.isFinite(T.up) ? [[T.tie - 0.2, T.up, 'phoS', () => f2TieW(), 'the cord']] : []), ...(Number.isFinite(T.ph51D3) && Number.isFinite(T.ph51D4) ? [[T.ph51D3 - 0.5, T.ph51D4 - 0.2, 'phoS', () => f2TieW(), 'the cord']] : [])]; return { A: cord, B: cord, C: cord, D: cord }; })(),
+      camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g), nod: 0,      /* (their films turn their heads already, by his own direction, f1Gaze: a listener's own nod over that came on in one picture as he stepped into it) */
+      glint: () => 0.3, glintWide: true,
+      self: { pho: { seed: 3, ...PHO51 }, phoS: { seed: 3, ...PHO51 }, grace: { seed: 41, lead: 'right', shows: 0.7, blink: 4.4, apart: 1.8, low: 0.3 }, marcus: { seed: 42, lead: 'left', shows: 0.6, blink: 4.8, low: 0.3 } },
+      moods: (() => { const calm = [['calm', 0.3]], him = { pho: calm, phoS: calm }; return { open: { ...him, grace: [['tired', 0.5]], marcus: [['uneasy', 0.45]] }, keepsake: { ...him, grace: [['uneasy', 0.6]], marcus: [['concerned', 0.5]] }, cord: { ...him, grace: [['tired', 0.5]], marcus: [['concerned', 0.4]] }, home: him, A: him, B: him, C: him, D: him,
+        play: (n) => (n === 'grace' ? ['uneasy', 0.5] : n === 'marcus' ? ['concerned', 0.4] : ['calm', 0.3]) }; })()
+    }) : null;
+    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
+    const faceOf = FACES51 ? (P) => FACES51.of(P) : () => null;
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
        (masters/v29.0/parts/d_play.js: PLAY's from M6) */
     const wallClock = { t: 0 };
@@ -14590,7 +14620,7 @@
       films: FILMSAPI,
       /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE51) whom the pictures added over the evening on the sofa are of */
       filmHead: (n) => (cast[n] ? cast[n].group : null),
-      filmCut: (n, how) => { if (how === 'draw') { lodTick(); peopleLevels(); } },      // (and as each is drawn everybody's body is chosen by ITS lens: v26.5, the full one near it)
+      filmCut: (n, how) => { if (FACES51) FACES51.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES51) FACES51.mid(); },      // (and as each is drawn everybody's body is chosen by ITS lens: v26.5, the full one near it)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose

@@ -286,12 +286,15 @@ export function makeVision(THREE, renderer, opts = {}) {
       uR: { value: 0 }, uSoft: { value: 0.35 }, uEye: { value: new THREE.Vector3() }, uTime: { value: 0 },
       uDepth: { value: V.depth }, uRes: { value: new THREE.Vector2(Math.max(2, V.w >> 1), Math.max(2, V.h >> 1)) }
     };
+    /* (`slack`, metres, v35.0, Darren of episode 5 chapter 2, two blind judges: "the purple is torn into hard-edged flakes over face, neck and shirt, a drawing fault and not a vision". A body has two surfaces, a lighter and a fuller one, some millimetres apart, and the glow is laid on one while the world draws the other: wherever the world's lay a millimetre
+       nearer it was hidden. What lies no further behind than the slack hides nothing. Absent: every word as it was) */
+    if (o.slack) U.uSlack = { value: o.slack * 0.08 };
     m.uniforms = U;
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, U);
       sh.vertexShader = 'varying vec3 vSvWorld;\n' + sh.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n  vSvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = 'varying vec3 vSvWorld;\nuniform vec3 uColor, uEye;\nuniform float uFill, uRim, uPow, uXray, uFlick, uAlpha, uR, uSoft, uTime;\n'
+      sh.fragmentShader = (o.slack ? 'uniform float uSlack;\n' : '') + 'varying vec3 vSvWorld;\nuniform vec3 uColor, uEye;\nuniform float uFill, uRim, uPow, uXray, uFlick, uAlpha, uR, uSoft, uTime;\n'
         + 'uniform sampler2D uDepth;\nuniform vec2 uRes;\n'
         + sh.fragmentShader.replace(/gl_FragColor\s*=\s*vec4\(\s*normalize\(\s*normal\s*\)\s*\*\s*0\.5\s*\+\s*0\.5\s*,\s*diffuseColor\.a\s*\);/,
         `vec3 svN = normalize(normal);
@@ -304,12 +307,12 @@ export function makeVision(THREE, renderer, opts = {}) {
          vec2 sv_uv = gl_FragCoord.xy / uRes, sv_h = 0.25 / uRes;
          float sv_wd = max(max(texture2D(uDepth, sv_uv + vec2(-sv_h.x, -sv_h.y)).r, texture2D(uDepth, sv_uv + vec2(sv_h.x, -sv_h.y)).r),
                            max(texture2D(uDepth, sv_uv + vec2(-sv_h.x, sv_h.y)).r, texture2D(uDepth, sv_uv + vec2(sv_h.x, sv_h.y)).r));
-         float sv_occ = gl_FragCoord.z > sv_wd + 0.00002 ? uXray : 1.0;
+         float sv_occ = gl_FragCoord.z > sv_wd + 0.00002${o.slack ? ' + uSlack / max(0.04, dot(vSvWorld - uEye, vSvWorld - uEye))' : ''} ? uXray : 1.0;
          float sv_n = 0.85 + 0.15 * sin(uTime * 7.3 + vSvWorld.y * 11.0 + vSvWorld.x * 5.0);
          float sv_k = (uFill + uRim * sv_f) * sv_reveal * sv_occ * mix(1.0, sv_n, uFlick) * uAlpha;
          gl_FragColor = vec4(uColor * sv_k, sv_k);`);
     };
-    m.customProgramCacheKey = () => 'spiritvision2';
+    m.customProgramCacheKey = () => 'spiritvision2' + (o.slack ? 's' : '');
     V.mats.add(m);
     return m;
   }

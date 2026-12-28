@@ -123,6 +123,7 @@
       filmHead: (n) => (cast[n] ? cast[n].group : n === 'phone' ? (phone2().visible ? phone2() : null) : n === 'cup' ? FILMPLACE.cups.at : n === 'amulet' ? [TABLE.x + 0.06, 0.78, TABLE.z + 0.04] : n === 'speaker' ? [TABLE.x + 0.1, 0.77, TABLE.z - 0.12] : n === 'bin' ? [0.35, GY_LANE + 1.1, LANE.z1 - 0.5] : null),
       /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
       hand: HAND52,
+      filmCut: (n, how) => { if (FACES52) FACES52.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES52) FACES52.mid(); },      // (a picture laid over a film, taken by another lens: whose face moves and who stands there whole is chosen anew by it)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose

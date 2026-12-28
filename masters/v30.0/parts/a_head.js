@@ -188,21 +188,22 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
-      'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
-      'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
-      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
-      'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
+      'p52darren', 'p52darrenhf', 'p52darreneyes', 'p52darrenheyes', 'p52faces', 'w52counter', 'w52till', 'w52table',
+      'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
+      'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
+      'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
          stand-in, Ravi, went when Darren's own body landed: 4 Dec 2026) */
-      'pho', 'w3pholap'
+      'pho', 'phohf', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
     /* what it takes from episode 4, declared all the same (v17.4: any reuse is declared), and what wears a role until its
        own model lands */
     reuseInEpisode: {
+      phohf: "Grandmaster Pho's own face, moving: laid over the piece of his model that holds his face and hands, at rest the same to the point (28 Dec 2026, R307)",
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 and episode 5 chapter 1 cast him (his look D): seated cross-legged in his room in Thailand on the call, framed head and shoulders (the plan's 4 and 10)",
       w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him" },
     placeholders: {},

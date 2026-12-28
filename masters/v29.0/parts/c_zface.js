@@ -1,0 +1,23 @@
+    /* ================================================================ THE FACES OF THIS CHAPTER (masters/v29.0/parts/c_zface.js; v35.0, 28 Dec 2026, Chad's R307: "facial animations", inside his own shots). Grandmaster Pho, seated in her room and standing at the dawn: one moving face laid on either body of his, over the piece of his model that holds
+       his face, at rest the same to the point, drawn as its own paint as he always is (look D). Whose face moves at a moment, whom the eyes go to, the lips on every sound, the blinks: the engine's (src/faces/folk.mjs). What each feels on a line: masters/v34.0/faces/notes/e5c1.txt. Where the file is not in the build everybody is drawn as before */
+    const FACED51 = [...(have('phohf') ? ['pho', 'phoS'] : []), ...(have('p51gracehf') ? ['grace'] : []), ...(have('p51marcushf') ? ['marcus'] : [])];
+    /* (an ending is one body for the four: its clock, the barrier's and the dawn's, all counted from its own first moment) */
+    const CLK51 = new WeakMap(), clock51 = (E) => { if (!E) return {}; let c = CLK51.get(E); if (!c) { c = {}; for (const q of [E.bar, E.dawn, E]) if (q) for (const k in q) if (Number.isFinite(q[k])) c[k] = q[k]; CLK51.set(E, c); } return c; };
+    /* (this chapter's clocks name a line by its place, `mk1`; the faces ask for it by its own name. The very moments its films say them at, z_tail.js) */
+    const named51 = (A, L) => Object.assign({}, A, L), T51 = {}, TIMES51 = { open: () => T51.o || (T51.o = named51(OP51, { zv51o1: OP51.o1, zv51o2: OP51.o2, mk51o1: OP51.mk1, ph51o1: OP51.ph1, mk51o2: OP51.mk2, gr51o1: OP51.gr1, zv51o3: OP51.o3 })), keepsake: () => T51.k || (T51.k = named51(KS51, { ph51k1: KS51.k1, ph51k2: KS51.k2 })),
+      cord: () => T51.c || (T51.c = named51(CD51, { ph51c1: CD51.c1, gr51c2: CD51.gr2, zv51c1: CD51.z1, ph51c2: CD51.c2, ph51c3: CD51.c3, mk51c1: CD51.m1, gr51c1: CD51.g1, ph51c4: CD51.c4, ph51c5: CD51.c5, zv51c2: CD51.z2 })), home: () => HM51 };
+    const PHO51 = { lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.25, side: 0.7, head: 0.4 };
+    const FACES51 = ctx.faces && ctx.faces.folk && FACED51.length ? ctx.faces.folk(THREE, {
+      names: FACED51, person: (n) => (n === 'phoS' ? phoStand : cast[n]), code: { pho: 'ph', grace: 'gr', marcus: 'mk' }, num: '51', load: have('p51faces') ? 'p51faces' : null, lines: LINES, secs: SECS, who: { pho: { re: /^ph51/ }, phoS: { re: /^ph51/ } }, same: { phoS: ['pho', ['open', 'A', 'B', 'C', 'D']] },
+      beside: { pho: /\(face and hands\)$/, phoS: /\(face and hands\)$/ }, unlit: { pho: phoLook, phoS: phoLook },
+      films: [FILMS1, ['open', 'keepsake', 'cord', 'home'], null, [[END2, () => F2.k, () => clock51(F2.E)]]], times: TIMES51, on: () => !!F1.film || !!F2.on, track: () => (F1.film ? [F1.seg, F1.segT] : [F2.seg, F2.segT]),
+      /* (at the dawn his film turns his head down to the cord as he ties it: his eyes go with it, not to who is before him) */
+      looks: (() => { const cord = (T) => [...(Number.isFinite(T.tie) && Number.isFinite(T.up) ? [[T.tie - 0.2, T.up, 'phoS', () => f2TieW(), 'the cord']] : []), ...(Number.isFinite(T.ph51D3) && Number.isFinite(T.ph51D4) ? [[T.ph51D3 - 0.5, T.ph51D4 - 0.2, 'phoS', () => f2TieW(), 'the cord']] : [])]; return { A: cord, B: cord, C: cord, D: cord }; })(),
+      camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g), nod: 0,      /* (their films turn their heads already, by his own direction, f1Gaze: a listener's own nod over that came on in one picture as he stepped into it) */
+      glint: () => 0.3, glintWide: true,
+      self: { pho: { seed: 3, ...PHO51 }, phoS: { seed: 3, ...PHO51 }, grace: { seed: 41, lead: 'right', shows: 0.7, blink: 4.4, apart: 1.8, low: 0.3 }, marcus: { seed: 42, lead: 'left', shows: 0.6, blink: 4.8, low: 0.3 } },
+      moods: (() => { const calm = [['calm', 0.3]], him = { pho: calm, phoS: calm }; return { open: { ...him, grace: [['tired', 0.5]], marcus: [['uneasy', 0.45]] }, keepsake: { ...him, grace: [['uneasy', 0.6]], marcus: [['concerned', 0.5]] }, cord: { ...him, grace: [['tired', 0.5]], marcus: [['concerned', 0.4]] }, home: him, A: him, B: him, C: him, D: him,
+        play: (n) => (n === 'grace' ? ['uneasy', 0.5] : n === 'marcus' ? ['concerned', 0.4] : ['calm', 0.3]) }; })()
+    }) : null;
+    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
+    const faceOf = FACES51 ? (P) => FACES51.of(P) : () => null;

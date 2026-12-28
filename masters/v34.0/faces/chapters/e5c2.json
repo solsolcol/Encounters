@@ -1,0 +1,24 @@
+{
+ "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). ONE MAN'S FACE, TWICE: Darren's own words (dr), and what speaks through him while the Phi has him (u5: the u52phi, u52grn, u52grl, u52moan, u52retch and u52pee sounds, in no language anybody can make out: their sounds as the recogniser hears them, the wordless ones by where the voice stands: tools/face/voice/voiced.py). Whoever else speaks is never seen here with a face that moves (Master Zavier behind the lens, Grandmaster Pho and the maker on a phone): their rows are their words' own times, for how Darren listens (masters/v31.0/people/heads.sh darren) `unseen`: Master Zavier's thoughts (his eyes are the lens), and Grandmaster Pho and the maker on a telephone's screen, whose lips are the picture's own",
+ "unseen": "^(zv|ph|am)52",
+ "heads": {
+  "darren": {
+   "lines": "dr",
+   "glb": "p52darrenhf",
+   "marks": "masters/v34.0/faces/rig/eyes/darren52-lm.npy",
+   "mouth": "0.857"
+  },
+  "phi": {
+   "lines": "u5",
+   "glb": "p52darrenhf",
+   "marks": "masters/v34.0/faces/rig/eyes/darren52-lm.npy",
+   "mouth": "0.857"
+  },
+  "pho": {
+   "lines": "ph",
+   "glb": "phohf",
+   "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
+   "mouth": "0.85"
+  }
+ }
+}

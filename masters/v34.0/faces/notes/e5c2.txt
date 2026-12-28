@@ -25,6 +25,12 @@ Then from "then": uneasy, a little.
 After: 1 second.
 
 ## close
+# dr52o2 | Darren | half a laugh over a slow week: nothing he would trouble a friend with
+Feels: amused, a little; tired, a little.
+Looks: at him; at the café from "slow".
+On "lah": the smile comes.
+After: 1 second.
+
 # zv52o4 | Zavier | a friend's teasing
 Heard.
 Listening: Darren, amused, a little, from "better".
@@ -93,6 +99,9 @@ Feels: taken, clearly.
 # u52phi6 | Darren | not him, and letting go
 Feels: taken, a little.
 
+# u52pee | Darren | the murmur that never stops, under everything, for as long as it has him
+Feels: taken, a little.
+
 # u52grn1 | Darren | the breath going out of him as it takes him
 Feels: taken, a little; hurt, a little.
 
@@ -134,12 +143,12 @@ On "happened": frowns.
 After: 1.5 seconds.
 
 # ph52c2 | Pho | it is gone, and something is owed
-Heard.
+Feels: calm, a little; concerned, a trace.
 Listening: Darren, puzzled, a little, from "told".
 
 ## teach
 # ph52t2 | Pho | he teaches the other one
-Heard.
+Feels: calm, a little.
 Listening: Darren, tired, a little, from "heard".
 
 # zv52t2 | Zavier | forty-five minutes of it
@@ -147,7 +156,7 @@ Heard.
 Listening: Darren, uneasy, a little, from "pulling".
 
 # ph52t6 | Pho | the words it kept saying, in a language Darren can understand at last
-Heard.
+Feels: calm, a little; concerned, a trace.
 Listening: Darren, ashamed, clearly, from "promised".
 
 ## sit
@@ -171,9 +180,9 @@ After: 1 second.
 Heard.
 Listening: Darren, ashamed, clearly, from "promised".
 
-# dr52s1 | Darren | the confession: he cannot look up for most of it, and says the last three words to his friend's face
+# dr52s1 | Darren | the confession: he cannot look up for most of it, and the last three words he says to the table (docs/V35.0-E5C2.md: at "I never went" he cannot look at us)
 Feels: ashamed, clearly.
-Looks: at the table; at him from "tell"; at the table from "shop"; at the amulet from "made"; at the table from "asked"; at him from "business"; at the table from "thank"; at him from "never".
+Looks: at the table; at him from "tell"; at the table from "shop"; at the amulet from "made"; at the table from "asked"; at him from "business"; at the table from "thank".
 On "friend": lifts his brows.
 Then from "business": relieved, a trace; ashamed, a little.
 Then from "thank": ashamed, clearly.
@@ -197,7 +206,7 @@ After: 2 seconds.
 ## endA
 # dr52ea1 | Darren | it is easier to say now that it is on the shelf
 Feels: ashamed, a little; tired, a little.
-Looks: at the shelf; at him from "wasn't".
+Looks: at the table; at him from "wasn't".
 On "pretended": breathes out.
 After: 1.5 seconds.
 
@@ -269,5 +278,32 @@ After: 1.5 seconds.
 Behind the card.
 
 # ph52ed1 | Pho | it was only waiting for what he promised
-Heard.
+Feels: calm, a little; concerned, a trace.
 Listening: Darren, ashamed, a little, from "promised".
+
+# ph52c1 | Pho | on the telephone, his picture: he sees what has the boy
+Feels: calm, a little.
+
+# ph52t1 | Pho | the teaching: what it was, told slowly
+Feels: calm, a little.
+
+# ph52t5 | Pho | the teaching: patient, the second thing
+Feels: calm, a little.
+
+# ph52t3 | Pho | the teaching: the warning in it
+Feels: calm, a little; concerned, a trace.
+
+# ph52t4 | Pho | the teaching: goodbye, kindly
+Feels: polite, a little.
+
+# ph52ea1 | Pho | ending A: his student asked first, and he is glad of it
+Feels: calm, a little; polite, a trace.
+
+# ph52eb1 | Pho | ending B: for the boy and his mother
+Feels: concerned, a little.
+
+# ph52ec1 | Pho | ending C: stern, never angry
+Feels: calm, a little; concerned, a trace.
+
+# ph52ed2 | Pho | ending D: firm
+Feels: calm, a little; concerned, a trace.

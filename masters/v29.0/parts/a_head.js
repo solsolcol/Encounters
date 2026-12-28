@@ -184,24 +184,26 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v29.0/keys.py (edit its table, not this list) >>> */
-      'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'w51keepsake', 'w51bag', 'w51bottle', 'w51threadreel',
-      'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf', 'w51laptop',
-      'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab', 'w51breakfast', 'w51pills',
-      'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense', 'w51kettle', 'w51jasmine',
-      'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion', 'w51frame', 'w51lamp', 'w51fridge',
-      'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped', 'w51sky',
+      'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'p51faces', 'w51keepsake', 'w51bag', 'w51bottle',
+      'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan',
+      'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
+      'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
+      'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
+      'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
+      'w51sky',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's stand-ins and reuse (masters/v29.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 chapter 5 casts him seated (his own file, look D), the white cloth over his crossed
          legs. (Grace and Marcus are their own bodies, above: PLAY put them in on 27 Nov 2026.) (Standing, at
          dawn, he is chapter 5's copy with finger bones, p5pho: the FILMS piece adds it with his standing body) */
-      'pho', 'w3pholap'
+      'pho', 'phohf', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
     /* what it takes from episode 4, declared all the same (v17.4: any reuse is declared), and what wears a role until
        its own model lands */
     reuseInEpisode: {
+      phohf: "Grandmaster Pho's own face, moving: laid over the piece of his model that holds his face, at rest the same to the point (28 Dec 2026, R307)",
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 cast him (his look D): seated on his cushion at Grace's low table",
       w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall: his seat at her table" },
     placeholders: {},

@@ -514,7 +514,7 @@
     "under_eyes": "the rings painted under his eyes as delivered (R200): a man worn out, as the story has him (0.52 times, at least 0.7)"
    }
   },
-  "704477a79e673245": {
+  "2f0229a81569c9ad": {
    "file": "phohf.glb",
    "limits": {
     "eye_high": "the eye as delivered (R200, v12.4: his file, his shape): an old man's narrow eyes (5.93 mm, at least 8)",
@@ -524,7 +524,8 @@
     "nostril": "his nostrils as painted in the scan (nothing of his paint is touched) (nan times, at most 0.45)",
     "between": "the hairs between his brows, his own (0.13 of a brow, at most 0.1)",
     "pinholes": "seven dots of his own paint (moles and pores), five faces, three turns (7.00 dots, at most 4)",
-    "threads": "fourteen small triangles in the left corner of his mouth, a web no wider than 2 mm, not seen in the near pictures with his mouth open (14.00, at most 0)"
+    "threads": "fourteen small triangles in the left corner of his mouth, a web no wider than 2 mm, not seen in the near pictures with his mouth open (14.00, at most 0)",
+    "seam": "nine points of the rim, under his jaw by the neck, at a jaw wide open, which no line of his asks for (0.45 of it at the most); not seen in the near pictures (1.19 mm, at most 0.02)"
    }
   }
  }

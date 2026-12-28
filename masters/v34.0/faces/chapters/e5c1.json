@@ -1,0 +1,12 @@
+{
+ "about": "whose faces this chapter has (masters/v34.0/faces/chapters/e5c4.json says what each word means). Grandmaster Pho (his two bodies here wear the one face), Grace, Marcus",
+ "talk": "masters/v34.0/faces/talk/e5c1.json",
+ "heads": {
+  "pho": {
+   "lines": "ph",
+   "glb": "phohf",
+   "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
+   "mouth": "0.85"
+  }
+ }
+}

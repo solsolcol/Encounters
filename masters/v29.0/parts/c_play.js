@@ -75,7 +75,7 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at whom he says it to */
     const SPEAKER = { ph: () => cast.pho, gr: () => cast.grace, mk: () => cast.marcus };
     function speakerStarts(name) {
-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      if (FACES51) FACES51.say(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !(P === cast.grace && grace5.up)) talk(P, SECS[name] || 2.5);
       /* (R86: Grace's look while she speaks is a point moved about the lens as she talks, made every frame: talkTick5) */

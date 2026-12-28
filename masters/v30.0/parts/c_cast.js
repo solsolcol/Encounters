@@ -31,7 +31,7 @@
     const CUSHION_TOP = 0.12;
     { const S0 = at0('thai', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,
-        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
+        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* DARREN (the plan's 4; R8, "Darren but no apron"; R12, his second body made from the clean picture, every take Meshy's
@@ -43,6 +43,8 @@
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
     const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|TalkRest|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
+    /* (v35.0, R291) HIS FULL BODY IS THE ONE WHOSE FACE MOVES, `p52darrenhf` (c_zface.js); where its file is not in the build, the full body as it was */
+    const FULL52 = have('p52darrenhf') ? 'p52darrenhf' : 'p52darrenh';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
        and back (REST_WIN: from, length, period). Meshy's Taken (his taking-over, a text-to-motion clip) leans him back 55
@@ -69,7 +71,7 @@
     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
-        talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
+        talk: 'Sitting_Answering_Questions', skins: { 0: FULL52 }, blobW: 0.8, blobD: 0.6,
         /* (build 5: his talk's head turns laid half way back toward his rest's (the head damp Pho's talk has): at the far end
            of the talk's turn, his face up and to one side, the skin of his throat folded over (a pale two-triangle patch in
            every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
@@ -194,8 +196,8 @@
     const PEE_VIOLET = 0x6a2fb0, PHO_GOLD = 0xffd27a;
     whenReady(cast.darren, (P) => {
       if (!ctx.spiritAura) return;
-      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25 });
-      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35 });
+      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25, slack: 0.010 });
+      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35, slack: 0.010 });
       auraOf(AURA.want[0], AURA.want[1]); });
     function auraOf(dark, gold) {
       AURA.want = [dark, gold];
@@ -344,12 +346,11 @@
       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
       /* (R57: the smoke round his head in play; a film draws its own, or none) */
       if (st !== 'cine') smokeTick(wdt);
-      faceJoin(); peopleTick(wdt, st !== 'cine'); faceTick(wdt, st);
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES52) FACES52.before(); peopleTick(wdt, st !== 'cine');                // (his face: c_zface.js)
+      if (st !== 'cine') { if (FACES52) FACES52.near(); peopleLevels(); if (FACES52) FACES52.mid(); lodTick(); }
+      faceTick(wdt, st);
     }
     function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
-    /* (v34.0, 24 Dec 2026) the expression engine, and this chapter's lines for it: fetched under the curtain like a model; lost for good after three tries, his face keeps its moods, looks and blinks and only its lips are still */
-    const FACE = ctx.faces; let FB52 = FACE.book({}), faceIn = false; FACE.load('p52faces').then(b => { FB52 = b; faceIn = true; }, () => { faceIn = true; });
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15); and his face's own pieces laid on his full body as it lands, so that its programs are made there too */
-    function worldReady() { faceJoin(); eyesLoad(); return faceIn && parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { eyesLoad(); return parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES52 || FACES52.stand()); }

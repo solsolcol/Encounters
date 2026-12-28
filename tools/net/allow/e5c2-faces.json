@@ -1,0 +1,48 @@
+[
+ {
+  "chapter": "e5c2",
+  "kind": "seen",
+  "who": "Buffer * < e5c2|char1 * < Armature*|hole*",
+  "sign": "gone",
+  "why": "which of a body's own files draws it: the piece of the still body that stood there is not drawn any more, the moving one stands in its place"
+ },
+ {
+  "chapter": "e5c2",
+  "kind": "seen",
+  "who": "Buffer * < e5c2|char1 * < Armature*|hole*",
+  "why": "which of a body's own files draws it: Darren has a head that moves (HEADS2, 28 Dec 2026, Chad's R291): a face near enough to be read is drawn by the full body whose face moves (its skin, its lashes, its mouth, each a piece of its own), past two and a half metres on the lighter body with a hole where the face is (hole N); the same man, the same place, the same moment"
+ },
+ {
+  "chapter": "e5c2",
+  "kind": "thing",
+  "who": "Buffer * < e5c2|char1 * < Armature*|hole*",
+  "sign": "gone",
+  "why": "the same body under other names of its pieces: the piece of the still body that stood there is not drawn any more, the moving one stands in its place"
+ },
+ {
+  "chapter": "e5c2",
+  "kind": "thing",
+  "who": "Buffer * < e5c2|char1 * < Armature*|hole*",
+  "why": "the same body under other names of its pieces: where one skin stood, the skin, the face, the lashes and the mouth of the same body stand, at the same place"
+ },
+ {
+  "chapter": "e5c2",
+  "kind": "look",
+  "why": "the focus of his films goes to Darren's head, which goes part of the way to whom he looks at (his nod): two to three thousandths of a dioptre nearer or farther, nothing one can see"
+ },
+ {
+  "chapter": "e5c2",
+  "kind": "body",
+  "who": "*darren*",
+  "most": 2,
+  "why": "his face moves and his head goes a little with it; and on the café's floor he lies a millimetre higher: he is laid by the lowest of his skin, and the neck, sleeves and hem of his lighter body's shirt are mended (tools/cloth.py, as BODY's twenty)"
+ },
+ {
+  "chapter": "e5c2",
+  "seg": "film call|film teach",
+  "kind": "mover",
+  "who": "group #*|his phone*|Buffer 4 < the smoke*",
+  "most": 20,
+  "why": "the same millimetre: the telephone, the lens' own mount and the smoke round his head are placed by where his head lies (0 cm; the degrees are the rounding of two turns that are the same to three places: stepped side by side, 3,936 steps, no difference)"
+ }
+]

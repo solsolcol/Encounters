@@ -28,7 +28,7 @@
     const CUSHION_TOP = 0.12;
     { const S0 = at0('room', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,
-        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
+        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* GRACE (the plan's 6; CAST's first throw, `p51grace`, her full body `p51graceh` within 2.2 m: v26.5) ON HER SOFA (its
@@ -325,13 +325,14 @@
     }
     function worldFrame(wdt, st) {
       if (st !== 'cine') talkTick5();   // (R86: Grace's speaking look, before the looks are laid)
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES51) FACES51.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zface.js)
+      if (st !== 'cine') { if (FACES51) FACES51.near(); peopleLevels(); if (FACES51) FACES51.mid(); lodTick(); }
+      if (FACES51) FACES51.play(wdt, st);
     }
     function worldReset() { worldAt = null; worldPhase('room', false); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES51 || FACES51.stand()); }
 
     /* ================================================================ A COPY OF GRACE'S BODY WITH A SKELETON OF ITS OWN
        (1 Dec 2026), never drawn in the world. Two jobs:

@@ -333,21 +333,22 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
-      'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
-      'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
-      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
-      'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
+      'p52darren', 'p52darrenhf', 'p52darreneyes', 'p52darrenheyes', 'p52faces', 'w52counter', 'w52till', 'w52table',
+      'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
+      'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
+      'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
          stand-in, Ravi, went when Darren's own body landed: 4 Dec 2026) */
-      'pho', 'w3pholap'
+      'pho', 'phohf', 'w3pholap'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
     /* what it takes from episode 4, declared all the same (v17.4: any reuse is declared), and what wears a role until its
        own model lands */
     reuseInEpisode: {
+      phohf: "Grandmaster Pho's own face, moving: laid over the piece of his model that holds his face and hands, at rest the same to the point (28 Dec 2026, R307)",
       pho: "Grandmaster Pho, Chad's own model, as episode 4 chapters 3 to 5 and episode 5 chapter 1 cast him (his look D): seated cross-legged in his room in Thailand on the call, framed head and shoulders (the plan's 4 and 10)",
       w3pholap: "the white cloth over Grandmaster Pho's crossed legs, episode 4 chapter 3's hall, as episode 5 chapter 1 seats him" },
     placeholders: {},
@@ -426,7 +427,7 @@
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4deva ed9187d902ac, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbm af831755058a, e4devc e042ece5322d, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhm 1429577ea2e8, p4mala 95cd962c6406, p4malam cfb2d5523c68, p4ravi 3026cae5a726, p4ravim 5548c13b8088, p52darren f439475817f2, p52darrenh c7777743652a, p5jun d1a3b5c4a8ac, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohm 6046873dcd07, pho df95bef025b1 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4deva ed9187d902ac, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbm af831755058a, e4devc e042ece5322d, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhm 1429577ea2e8, p4mala 95cd962c6406, p4malam cfb2d5523c68, p4ravi 3026cae5a726, p4ravim 5548c13b8088, p52darren 1a7045049c58, p52darrenh c7777743652a, p52darrenhf 0294f3f484dd, p5jun d1a3b5c4a8ac, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohm 6046873dcd07, pho df95bef025b1, phohf d328ea71fc10 */
     const TWINS52 = {
       e4deva: { 0: [2855623472, [-0.5126499221778008, -1, -0.19922482985930967, 0.5126499221778008, 1, 0.19922482985930967]] },
       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
@@ -448,13 +449,15 @@
       p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
       p4ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
       p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
-      p52darren: { 0: [480443752, [-0.5377971739860226, -1, -0.1825006866664632, 0.5377971739860226, 1, 0.1825006866664632]] },
+      p52darren: { 0: [2260149616, [-0.5377971739860226, -1, -0.1825006866664632, 0.5377971739860226, 1, 0.1825006866664632]] },
       p52darrenh: { 0: [964790163, [-0.5375530259102146, -1, -0.18237861262855923, 0.5375530259102146, 1, 0.18237861262855923]] },
+      p52darrenhf: { 0: [2739856267, [-0.5375530259102146, -1, -0.18237861262855923, 0.5375530259102146, 1, 0.18237861262855923]], 1: [2710721374, [-0.08972441785943175, 0.6247138889736625, 0.01574755088961455, 0.0990020447401349, 0.8955046235541856, 0.17261268959624013]], 2: [4050743272, [-0.10550248725852229, 0.6228522598956269, -0.03387554551835689, 0.11322367015594959, 0.9185766167180394, 0.28589739677114173]], 3: [1085648086, [-0.051942503128147216, 0.8074282052064577, 0.1238746299630726, 0.05844294564653462, 0.837977233191931, 0.1511276589251381]] },
       p5jun: { 0: [1519760058, [-0.7423932615131077, -1, -0.1944639423810541, 0.7423932615131077, 1, 0.1944639423810541]] },
       p5junm: { 0: [694925017, [-0.7423932615131077, -1, -0.19409772026734215, 0.7423932615131077, 1, 0.19409772026734215]] },
       p5koh: { 0: [1462720217, [-0.6855067598498489, -1, -0.27481917783135473, 0.6855067598498489, 1, 0.27481917783135473]] },
       p5kohm: { 0: [1377143406, [-0.6851405377361369, -1, -0.2738425855281228, 0.6851405377361369, 1, 0.2738425855281228]] },
-      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
+      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] }
     };
 
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
@@ -1636,7 +1639,7 @@
       const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
       if (!key) return;
       if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
-      parseOnce(key).then(({ scene: src }) => {
+      (i === 0 && FACES52 && /hf$/.test(key) ? FACES52.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {
         if (!alive || !P.model) return;
         const made = [];
         src.traverse(sm => { if (!sm.isSkinnedMesh) return;
@@ -1645,7 +1648,8 @@
           let mat = sm.material;
           if (!mat.map) { let near = null; for (const q of P.lv[1]) for (const nm of [].concat(q.material)) if (nm.name === mat.name) near = nm; if (near) mat = near; }
           if (mat.map) sheetOf(P.key, mat.map);
-          const mesh = new THREE.SkinnedMesh(sm.geometry, mat);
+          const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }
+          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }
           mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false; mesh.visible = false;
           P.model.add(mesh); mesh.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses), sm.bindMatrix); made.push(mesh); });
         if (!made.length) return;
@@ -7816,7 +7820,7 @@
     const CUSHION_TOP = 0.12;
     { const S0 = at0('thai', 'pho');
       cast.pho = mkPerson('pho', S0.x, S0.z, S0.ry, { y: CUSHION_TOP, take: 'Sit_to_Stand_Transition_M', centre: true,
-        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: false, look: lookD, blobW: 1.05, blobD: 0.85,
+        win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] }, seat: { y: 0, over: CROSS.hips, takes: /^Sit/ }, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 1.05, blobD: 0.85,
         talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD, cross: CROSS });
       cast.pho.home = { x: S0.x, z: S0.z, ry: S0.ry, y: CUSHION_TOP }; }
     /* DARREN (the plan's 4; R8, "Darren but no apron"; R12, his second body made from the clean picture, every take Meshy's
@@ -7828,6 +7832,8 @@
        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
     const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|TalkRest|Taken|Taken2|Sit_and_Doze_Off)$/;
     const DARREN_REST = 'Chair_Sit_Idle_M';
+    /* (v35.0, R291) HIS FULL BODY IS THE ONE WHOSE FACE MOVES, `p52darrenhf` (c_zface.js); where its file is not in the build, the full body as it was */
+    const FULL52 = have('p52darrenhf') ? 'p52darrenhf' : 'p52darrenh';
     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
        and back (REST_WIN: from, length, period). Meshy's Taken (his taking-over, a text-to-motion clip) leans him back 55
@@ -7854,7 +7860,7 @@
     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
     { const S0 = at0('open', 'darren');
       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
-        talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
+        talk: 'Sitting_Answering_Questions', skins: { 0: FULL52 }, blobW: 0.8, blobD: 0.6,
         /* (build 5: his talk's head turns laid half way back toward his rest's (the head damp Pho's talk has): at the far end
            of the talk's turn, his face up and to one side, the skin of his throat folded over (a pale two-triangle patch in
            every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
@@ -7933,20 +7939,26 @@
     /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
        eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
        his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
-       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
-    const EYES = { tex: {}, orig: new Map(), want: false };
+       given back at once (the original sheets are kept, never disposed) */
+    const EYES = { tex: {}, orig: new Map(), want: false, asked: false, pend: 0 };
+    /* (24 Dec 2026: both sheets were asked for the moment the film first needed them, in the middle of the shot his eyes roll up in: two 2,048 pictures fetched, unpacked and sent to the graphics chip on screen, the whites late.
+       They come in under the curtain now, as soon as both his bodies have landed, and lie on his materials as `whites`, where the engine's warm-up finds every picture; drawn with the same filters as the sheet they stand in for) */
+    function eyesLoad() {
+      const P = cast.darren; if (EYES.asked || !P || !P.ready || !P.lv[0] || !P.lv[1]) return; EYES.asked = true;
+      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) { if (!have(key)) continue; EYES.pend++;
+        loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; const skin = P.lv[lv].flatMap(q => [].concat(q.material)).filter(m => m && m.name !== 'lid' && m.name !== 'mouth'), was = skin[0] && skin[0].map;
+          tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; if (was) { tx.minFilter = was.minFilter; tx.magFilter = was.magFilter; tx.anisotropy = was.anisotropy; tx.generateMipmaps = was.generateMipmaps; } tx.needsUpdate = true;
+          madeTex.push(tx); EYES.tex[key] = tx; for (const m of skin) m.whites = tx; if (EYES.want) darrenEyes(true); }).catch((e) => { console.warn(key + ' failed to load', e); }).finally(() => { EYES.pend--; }); }
+    }
     function darrenEyes(on) {
       EYES.want = !!on;
       const P = cast.darren; if (!P || !P.ready) return;
       for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
         const skins = P.lv[lv]; if (!skins || !skins.length) continue;
-        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
-          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
-            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
         const tx = EYES.tex[key];
-        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
+        for (const q of skins) for (const m of [].concat(q.material)) { if (!m || m.name === 'lid' || m.name === 'mouth') continue;      // (his lashes and the inside of his mouth have paint of their own)
           if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
-          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
+          const want = on && tx ? tx : EYES.orig.get(m);
           if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
       }
     }
@@ -7958,7 +7970,7 @@
        (fxTick), as the full body is added only when a film first comes close to him (the copied people's fullOn) */
     function frontFaces(P) {
       if (!P || !P.ready || !P.lv) return;
-      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
+      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.name !== 'lid' && m.name !== 'mouth' && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
     }
 
     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
@@ -7973,8 +7985,8 @@
     const PEE_VIOLET = 0x6a2fb0, PHO_GOLD = 0xffd27a;
     whenReady(cast.darren, (P) => {
       if (!ctx.spiritAura) return;
-      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25 });
-      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35 });
+      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25, slack: 0.010 });
+      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35, slack: 0.010 });
       auraOf(AURA.want[0], AURA.want[1]); });
     function auraOf(dark, gold) {
       AURA.want = [dark, gold];
@@ -8123,13 +8135,14 @@
       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
       /* (R57: the smoke round his head in play; a film draws its own, or none) */
       if (st !== 'cine') smokeTick(wdt);
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES52) FACES52.before(); peopleTick(wdt, st !== 'cine');                // (his face: c_zface.js)
+      if (st !== 'cine') { if (FACES52) FACES52.near(); peopleLevels(); if (FACES52) FACES52.mid(); lodTick(); }
+      faceTick(wdt, st);
     }
     function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
-       (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+       (episode 4 chapter 4's R51; v14.15); and his face's own pieces laid on his full body as it lands, so that its programs are made there too */
+    function worldReady() { eyesLoad(); return parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES52 || FACES52.stand()); }
     /* ================================================================ THE PLAY (masters/v30.0/parts/c_play.js: PLAY's, M6;
        the plan's 5 and 6, its 7; begun by WORDS as the skeleton's play, built by build 6)
        THE PHASES (the plan's 5: each a save; build 13 put CLOSE before them): close -> safe -> tug -> sit -> ask.
@@ -8223,7 +8236,7 @@
        beat chained on a line never stops */
     function sayLine(name, vol = 1, onStart, pan) {
       if (dayClock.t < speak.until) return false;
-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
+      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); faceSay(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
       if (!VOICED.has(name)) { start(true); return true; }
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
@@ -8266,7 +8279,7 @@
       queueFn(() => {
         const s = PHI_SECS[name] || 3.0;
         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
-        speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+        faceSay(name); speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
         phi52.until = wallClock.t + s;
       });
     }
@@ -8759,7 +8772,7 @@
       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); faceSay('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
     }
     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
@@ -8806,7 +8819,7 @@
       tugHurt(1, 'miss');
       /* (now and then it shouts at him in its own language: "Let go!") */
       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
-        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
+        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan()); faceSay('u52phi3');
           phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
@@ -9056,7 +9069,7 @@
       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
     }
     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
-    function sfx52(name, vol, pan = 0) { if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+    function sfx52(name, vol, pan = 0) { faceSay(name); if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     function soundReset() {
       for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -9456,6 +9469,7 @@
       for (let j = 1; j < K.length; j++) if (K[j].t < K[j - 1].t) { const w = (K[j - 1].name || '') + '@' + K[j - 1].t.toFixed(2) + ' > ' + (K[j].name || '') + '@' + K[j].t.toFixed(2);
         if (!f1Bad.has(w)) { f1Bad.add(w); console.error('e5c2: a film\'s camera keys run backwards in time: ' + w); } }
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; F1.segT = K[s].t; }
       const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);
       if (!B || B.cut) {
         f1Lens(nar ? A.fp : A.fd);
@@ -9664,7 +9678,8 @@
       /* (R48's debug, R34: a shiver the eye can see, as play's) */
       const a = 0.0045 * smo(c01(tk / 0.8));
       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
-      darrenEyes(tk > TAKEN_EYES);
+      /* (v34.0: his eyes GO up, under lids coming down; the whites are laid behind his shut lids, and his lids open on them, half way and trembling: c_zface.js) */
+      darrenEyes(tk > TAKEN_EYES); faceTaken(smo(c01((tk - TAKEN_EYES + 1.1) / 1.0)), tk < TAKEN_EYES + 1 ? lidsShut(tk, TAKEN_EYES - 0.06, TAKEN_EYES + 0.12, 0.16, 0.55) : 0);
     }
     const picTurn = {
       begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
@@ -9989,7 +10004,8 @@
         f1Look(thai ? 'THAI' : 'CAFE');
         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
         const P = cast.darren;
-        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift); }
+        /* (v34.0: he comes back as a sleeper does: his lids shut, his own eyes come down behind them, and they open slowly on the room) */
+        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift + 0.95); faceTaken(1 - smo(c01((t - T.lift - 0.75) / 0.35)), lidsShut(t, T.lift + 0.75, T.lift + 1.25, 0.45, 0.9)); }
         /* Grandmaster Pho in his room: his lines, his whispers (a little of his talking take), his rest between */
         f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.phoA, PHI_SECS.u52pho1, 'Sitting_Answering_Questions', 0.22],
                                         [T.phoB, PHI_SECS.u52pho2, 'Sitting_Answering_Questions', 0.22], [T.phoC, PHI_SECS.u52pho3, 'Sitting_Answering_Questions', 0.22],
@@ -10188,7 +10204,7 @@
     const DOZE_AT = (t, from) => 2.0 + (from % 12) + (t - from);
     function darrenSits(t, lines = [], asleep = 0, from = 0) {
       const P = cast.darren; if (!P || !P.ready) return;
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false);
+      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false); if (asleep > 0.5) P.faceDoze = true;
       const rT = winT(REST_WIN, t), tab = !!P.acts.TalkRest, restN = tab ? 'TalkRest' : DARREN_REST, restT = tab ? winT(TALK_REST_WIN, t) : rT;
       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', DOZE_AT(t, from), true, DARREN_REST, 1 - asleep, rT); return; }
       let W = 0;
@@ -10204,7 +10220,7 @@
     /* Darren lying on the floor (his lying take as play lays him), his head toward `ry`'s quarter: a turn from play's */
     function darrenLies(t, x, z, turn = 0, eyes = true) {
       const P = cast.darren; if (!P || !P.ready) return;
-      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes);
+      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes); faceTaken(eyes ? 1 : 0);
     }
     /* the café as the decision left it: the table in place with the glass and the amulet, Darren at the bench */
     function endBase(look) { if (WORLD.tableAt) WORLD.tableAt(0); WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none'); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.backDoor) WORLD.backDoor(0); auraOf(0, 0); }
@@ -10419,7 +10435,7 @@
             if (t < T.call + 1.4) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:31' });
             else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.call - 1.4) }); }
           else phone2At(false);
-          if (t >= T.call + 1.2 && t < T.shelf) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ec1, SECS.ph52ec1, 'Sitting_Answering_Questions', 0.6]]);
+          if (t < T.shelf) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ec1, SECS.ph52ec1, 'Sitting_Answering_Questions', 0.6]]);
           f1Levels();
         },
         end() { F1.film = ''; phone2Off(); if (kit && kit.press) kit.press(0); if (WORLD.binLid) WORLD.binLid(0); if (WORLD.backDoor) WORLD.backDoor(0); WORLD.light('lane', null); cLane = 1; }
@@ -10519,7 +10535,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free);   // (R58: his eyes his own at T.free, with no whisper now)
+          else { darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free + 0.45); faceTaken(1 - smo(c01((t - T.free - 0.25) / 0.35)), lidsShut(t, T.free + 0.25, T.free + 0.75, 0.45, 0.9)); }   // (R58: his eyes his own at T.free, with no whisper now; v34.0: behind his shut lids, as in the call)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });
@@ -10561,6 +10577,50 @@
       /* (the films' probe handle: tools/probes/e5c2films.mjs reads every person and the shot) */
       people: () => people, shot: () => F1.shot
     };
+    /* ================================================================ DARREN'S FACE (masters/v30.0/parts/c_zface.js; begun 24 Dec 2026, R170 of episode 5 chapter 5: "How do you ensure this can be applied across the entire game across all chapters and episodes?"; taken up again 28 Dec 2026, R291: "Faces that animate across
+       all characters like how it was done in ep 5 chp 5"). HIS FACE IS TWO PEOPLE (docs/V35.0-E5C2.md, 2). HIMSELF: a big easy face that hides things, that looks down before it says what hurts and asks to be believed. THE OTHER, while the Phi has him: the brow quite still, the lids half down and level, the eyes gone up; his mouth on every phrase
+       of it a breath behind its words, and on the murmur that never stops (u52pee); it never sneers and it never smiles. And between them one breath where nobody is there: his lids come down on the one and open on the other, and the changes of his eyes' sheet (his whites: darrenEyes) are made behind them, never in view.
+       Whose face moves at a moment, which body stands under it, his hair without shine, his head going part of the way to what he looks at: the engine's (src/faces/folk.mjs). What he feels on each line, and what his eyes go to: his lines' notes (masters/v34.0/faces/notes/e5c2.txt). What is said here is this chapter's own.
+       A body whose file with a moving face is not in the build is drawn as it always was, and nothing here is asked of it */
+    const FACED52 = [...(/hf$/.test(FULL52) ? ['darren'] : []), ...(have('phohf') ? ['pho'] : [])], MOODP52 = { close: ['tired', 0.4], taken: ['taken', 0.5], after: ['tired', 0.7] }, GLINT52 = { CAFE: 0.24, STREET: 0.24, LANE: 0.2 };
+    /* where the things his notes name stand (none named: his friend, who is the lens) */
+    const _pcV = new THREE.Vector3(), whereIs = (o, dy = 0) => { if (!o) return null; o.getWorldPosition(_pcV); return [_pcV.x, _pcV.y + dy, _pcV.z]; };
+    const PLACE52 = {
+      'his cup': () => whereIs(things.cupDarren, 0.05), 'the cups': () => [SPOT.coffee.x, SPOT.coffee.y, SPOT.coffee.z], 'the glass': () => whereIs(things.glassT, 0.05), 'the amulet': () => whereIs(things.amulet, 0.02),
+      'the table': () => [TABLE.x + 0.12, TABLE.top, TABLE.z - 0.1], 'the counter': () => [-1.2, COUNTER.top, -4.6], 'the café': () => [-0.6, 1.1, -3.0], 'the shelf': () => [SHELF.x + 0.05, 1.83, -4.8],
+      'the phone': () => [TABLE.x + 0.1, 0.77, TABLE.z - 0.12], 'the bin': () => whereIs(things.binLid, 0) || [0.35, 0.9, LANE.z1 - 0.5], 'the ground': () => { const g = cast.darren.group.position; return [g.x - 0.2, g.y, g.z - 0.5]; },
+      'his hands': () => { const P = cast.darren, b = P.bone && (P.bone.LeftHand || P.bone.RightHand); return whereIs(b, 0.02); }, 'the ceiling': () => { const g = cast.darren.group.position; return [g.x + 0.2, 3.1, g.z + 0.5]; }
+    };
+    const FACES52 = ctx.faces && ctx.faces.folk && FACED52.length ? ctx.faces.folk(THREE, {
+      names: FACED52, person: (n) => cast[n], code: { darren: 'dr', pho: 'ph' }, num: '52', beside: { pho: /\(face and hands\)$/ }, unlit: { pho: phoLook }, load: have('p52faces') ? 'p52faces' : null, lines: LINES, secs: SECS, thinks: /^zv52(o1|o2|o6|k1|k2|k7|k8|c1|c2|ea2|eb2|ec1|ed1|A|B|C|D)$/,
+      /* (his second line at the end of D comes down a telephone: nobody's lips there) */
+      who: { darren: { re: /^(dr52(?!ed2)|u52(phi|grn|grl|moan|retch))/, murmur: 'u52pee' } },
+      films: [FILMSAPI.films, ['open', 'turn', 'call', 'teach'], FILMSAPI], times: { open: () => OP52, turn: () => TN52, call: () => CL52, teach: () => TC52 }, on: () => !!F1.film, track: () => [F1.seg, F1.segT],
+      cuts: (n) => { const L = LIFE52[n === 'open' ? 'intro' : /^[A-D]$/.test(n) ? 'end' + n : n]; return L && L.shots ? L.shots.filter(q => !q.only || (q.only === 'phone') === isNarrow()).map(q => q.t) : null; },
+      camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g), startle: { darren: 0.9 }, place: (what) => { const f = PLACE52[what]; return f ? f() : null; }, nod: { pho: 0 }, gaze: (who) => (who === 'pho' ? 0 : 0.85), glint: () => GLINT52[F1.film ? F1.lit : 'CAFE'] || 0.24, glintWide: true, teeth: 0.72,
+      self: { darren: { seed: 13, lead: 'right', shows: 0.85, hold: 0.4, smile: 0.7, blink: 3.9, apart: 1.8, bed: 0.3, low: 0.4, side: 0.75, lift: 0.7, head: 0.6, rest: { eyeWideLeft: 0.38, eyeWideRight: 0.38 } },
+        /* GRANDMASTER PHO: still, awake, kind; his brows hardly go (28 Dec 2026, R307: his own model as he sent it, a face that moves laid over it: masters/v35.0/people/pho.sh) */
+        pho: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.25, side: 0.7, head: 0.4 } }, hair: { own: { darren: 0.0200 }, ball: { darren: 0.19 } }, jaw: { darren: [0.010, 0.6] },
+      /* the seconds in which nobody blinks: as it takes him, and as he comes back to himself, his lids are the scene's own */
+      awake: { turn: { darren: [['turn', 0.4, 3.6]] } },
+      says: { turn: [['turn', 0.2, 'u52grn1'], ['phi', 0, 'u52phi1']], call: [['phiA', 0, 'u52phi1'], ['phiB', 0, 'u52phi2'], ['phiC', 0, 'u52phi6']], C: [['press', 0.25, 'u52retch', 'dr52ec2']] },
+      moods: { open: { darren: [['tired', 0.35]] }, turn: { darren: [['tired', 0.3], ['dr52o3', 1.2, 'uneasy', 0.4], ['turn', 0.2, 'taken', 0.6]] }, call: { darren: [['taken', 0.6], ['phoC', 0, 'taken', 0.3, 2.5], ['lift', 0.6, 'tired', 0.7, 1.4]] }, teach: { darren: [['tired', 0.6]] },
+        A: { darren: [['ashamed', 0.25], ['dr52ea2', 1.6, 'tired', 0.5]] }, B: { darren: [['polite', 0.4], ['am52eb2', 0.5, 'relieved', 0.45]] }, C: { darren: [['uneasy', 0.5], ['press', 0.5, 'sick', 0.6], ['bench', -0.2, 'tired', 0.75]] }, D: { darren: [['uneasy', 0.45], ['glass', -1, 'taken', 0.6], ['free', 0.6, 'tired', 0.7, 1.4]] },
+        play: () => MOODP52[phase === 'close' ? 'close' : phase === 'safe' || phase === 'tug' ? 'taken' : 'after'] }
+    }) : null;
+    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
+    const faceOf = FACES52 ? FACES52.of : () => null, faceSay = (name) => { if (FACES52) FACES52.say(name); };
+    /* THE PHI HAS HIM: `k` how far it has him (his eyes going up), `shut` his lids closed over the change of his eyes. Said every frame by whatever poses him. His whites' sheet has his eyes painted rolled up, the lower edge of each iris a thin dark crescent under the lid (Chad, R19 of docs/V30.0-E5C2-PLAN.md: rolled up, never painted blank): the
+       lids hang over it now, so while that sheet is on him his eyes stand lower by as much, and the crescent is seen under the lid's own edge */
+    const ROLL52 = [-0.9, 0.75];
+    function faceTaken(k, shut = 0) { const P = cast.darren; if (P) { P.faceTaken = k; P.faceShut = shut; P.faceRoll = EYES.want ? ROLL52 : null; } }
+    /* closed from a to b of a clock, coming down over `d` before and up over `u` after */
+    const lidsShut = (t, a, b, d = 0.14, u = 0.4) => t < a ? smo(c01((t - a + d) / d)) : t < b ? 1 : 1 - smo(c01((t - b) / u));
+    /* in play it has him from the turn until Grandmaster Pho has sent it off, every change of it in a black: eased only so that nothing can be seen to jump */
+    const FTK = { k: 0 };
+    function faceTick(wdt, st) { if (!FACES52) return;
+      if (st !== 'cine') { const w = Math.min(0.1, wdt || 0), on = EYES.want ? 1 : 0; FTK.k += (on - FTK.k) * (1 - Math.exp(-w / 0.25)); if (Math.abs(FTK.k - on) < 0.004) FTK.k = on; faceTaken(FTK.k); }
+      FACES52.play(wdt, st); }
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
        (masters/v30.0/parts/d_play.js: PLAY's from M6; begun by WORDS as the skeleton's) */
     const wallClock = { t: 0 };
@@ -10686,6 +10746,7 @@
       filmHead: (n) => (cast[n] ? cast[n].group : n === 'phone' ? (phone2().visible ? phone2() : null) : n === 'cup' ? FILMPLACE.cups.at : n === 'amulet' ? [TABLE.x + 0.06, 0.78, TABLE.z + 0.04] : n === 'speaker' ? [TABLE.x + 0.1, 0.77, TABLE.z - 0.12] : n === 'bin' ? [0.35, GY_LANE + 1.1, LANE.z1 - 0.5] : null),
       /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
       hand: HAND52,
+      filmCut: (n, how) => { if (FACES52) FACES52.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES52) FACES52.mid(); },      // (a picture laid over a film, taken by another lens: whose face moves and who stands there whole is chosen anew by it)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose

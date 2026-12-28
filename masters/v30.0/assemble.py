@@ -134,13 +134,16 @@ EDITS = [
     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
     # (v34.0, 24 Dec 2026: Darren's face on the expression engine, c_zface.js; the finale's own three edits of the same copied machinery) a fuller body's pieces keep their movements' names and what
-    # the file says of the head; a face large enough to be read is always the full body's (R167); and which cut a film stands in, so that eyes are there already after one
+    # the file says of the head
     ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
-     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
-    ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
-     "showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }"),
+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
+     # a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands
+     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
+    # which of its lens' cuts a film stands in, and since when (src/faces/folk.mjs `track`): at a cut eyes are there already, and no picture opens on shut ones
     ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);",
-     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
+     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; F1.segT = K[s].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
+    # a full body with a face that moves is opened in its turn, not all at once (src/faces/folk.mjs `turn`)
+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 && FACES52 && /hf$/.test(key) ? FACES52.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
     # (25 Dec 2026, the older chapters' wait) A PERSON'S LANDING, THE SAME NUMBERS IN A THIRD OF THE TIME: his skin read where its numbers lie, for his ground, his seat and his hands' rest
     (r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
     function skinMats(q) {

@@ -1,0 +1,313 @@
+[
+ {
+  "scene": "e5c1",
+  "lines": [
+   {
+    "key": "mk51o1",
+    "text": "[nervous] Thank you for coming, Grandmaster. She said you can come up.",
+    "tag": "uneasy",
+    "where": "the opening, the five-foot way: Marcus comes to meet them (17.0 s)"
+   },
+   {
+    "key": "ph51o1",
+    "text": "[calm] Show us the way.",
+    "tag": "calm",
+    "where": "the opening, the five-foot way: to Marcus (20.0 s); since 30 Nov (R21: Grandmaster Pho never says thank you) its \"Thank you.\" cut from the take"
+   },
+   {
+    "key": "mk51o2",
+    "text": "[gentle] Grace? They're here.",
+    "tag": "gentle",
+    "where": "the opening, the landing: Marcus knocks (35.5 s)"
+   },
+   {
+    "key": "gr51o1",
+    "text": "[drained] [quietly] Come in. Sorry about the mess.",
+    "tag": "tired",
+    "where": "the opening, the landing: Grace opens her door (38.0 s)"
+   },
+   {
+    "key": "ph51r1",
+    "text": "[calm] Don't look at what it says. Look at what it does to her.",
+    "tag": "calm",
+    "where": "play, the room: after he looks at her phone"
+   },
+   {
+    "key": "ph51r2",
+    "text": "[calm] The glass shows where she is being pulled.",
+    "tag": "calm",
+    "where": "play, the room: after he looks at her reflection"
+   },
+   {
+    "key": "ph51r3",
+    "text": "[gentle] She is not weak. She is tired of being pulled.",
+    "tag": "gentle",
+    "where": "play, the room: after he looks at her hands"
+   },
+   {
+    "key": "ph51r4",
+    "text": "[calm] Ask her where she got it.",
+    "tag": "calm",
+    "where": "play, the room: after he looks at the packet"
+   },
+   {
+    "key": "gr51r1",
+    "text": "[defensive] [trembling voice] He gave it to me. He said it would keep me safe.",
+    "tag": "defensive",
+    "where": "play, the room: Grace answers, after a long pause"
+   },
+   {
+    "key": "mk51r1",
+    "text": "[worried] That was around when she changed.",
+    "tag": "worried",
+    "where": "play, the room: Marcus, quietly"
+   },
+   {
+    "key": "gr51r2",
+    "text": "[restless] [distant] I should go.",
+    "tag": "uneasy",
+    "where": "play, the room: Grace stands up the first time (40 s)"
+   },
+   {
+    "key": "gr51r3",
+    "text": "[desperate] [urgent] I should go.",
+    "tag": "calm",
+    "where": "play, the room: Grace stands up the second time (110 s)"
+   },
+   {
+    "key": "mk51r2",
+    "text": "[pleading] Grace, please.",
+    "tag": "pleading",
+    "where": "play, the room: each time Grace stands up"
+   },
+   {
+    "key": "ph51r5",
+    "text": "[gentle] Sit. A little longer.",
+    "tag": "gentle",
+    "where": "play, the room: each time Grace stands up, after Marcus"
+   },
+   {
+    "key": "ph51r6",
+    "text": "[calm] Look at the window. The glass shows what the eye passes over.",
+    "tag": "calm",
+    "where": "play, the room: once, when the window's reflection is the one look left (R87; his line picked at Chad's word, R100), his eyes on the glass; its order after his words"
+   },
+   {
+    "key": "ph51k1",
+    "text": "[gentle] May I hold it? Only for a while.",
+    "tag": "gentle",
+    "where": "film, the keepsake: his open hand held out to Grace (0.8 s)"
+   },
+   {
+    "key": "ph51k2",
+    "text": "[serious] Hold the water. Whatever happens, keep it still.",
+    "tag": "serious",
+    "where": "film, the keepsake: to his student, the bowl lifted (23.0 s)"
+   },
+   {
+    "key": "ph51ratana",
+    "text": "[chanting slowly, deep and solemn] Yang kinci vittang idha va hurang va, Saggesu va yang ratanang panitang, Na no samang atthi Tathagatena. Idam pi Buddhe ratanang panitang, Etena saccena suvatthi hotu. Khayang viragang amatang panitang, Yad ajjhaga Sakyamuni samahito, Na tena dhammena samatthi kinci. Idam pi dhamme ratanang panitang, Etena saccena suvatthi hotu. Yam buddha settho parivannayi sucing, Samadhim anantarikannam ahu, Samadhina tena samo na vijjati. Idam pi dhamme ratanang panitang, Etena saccena suvatthi hotu.",
+    "tag": "reverent",
+    "where": "the breaking: from the seesaw's first surge (R77), verse by verse under its three surges, its last verse into the cord film's first seconds: the chant over the water"
+   },
+   {
+    "key": "ph51s1",
+    "text": "[calm] Slowly. Again.",
+    "tag": "calm",
+    "where": "play, the breaking: the light stayed out of the ring too long; his hand comes under the bowl (that surge taken once more)"
+   },
+   {
+    "key": "ph51c1",
+    "text": "[gentle] It's alright. It's finished.",
+    "tag": "gentle",
+    "where": "film, the cord: Grace breathes out and cries; gently (15.0 s)"
+   },
+   {
+    "key": "ph51c2",
+    "text": "[warm] Rest tonight. Tomorrow, stay close to people who listen to you.",
+    "tag": "warm",
+    "where": "film, the cord: to Grace, the packet bound in white thread (33.0 s)"
+   },
+   {
+    "key": "ph51c3",
+    "text": "[serious] Don't let her meet him alone. A friend is medicine too.",
+    "tag": "serious",
+    "where": "film, the cord: to Marcus (37.5 s)"
+   },
+   {
+    "key": "mk51c1",
+    "text": "[grateful] I won't. Thank you, Grandmaster.",
+    "tag": "relieved",
+    "where": "film, the cord: Marcus (41.0 s)"
+   },
+   {
+    "key": "gr51c2",
+    "text": "[relieved] [tearful] It's quiet now. I feel like myself again.",
+    "tag": "relieved",
+    "where": "film, the cord (R93): after his teacher's \"It's alright. It's finished.\", in her quiet crying"
+   },
+   {
+    "key": "gr51c1",
+    "text": "[tearful] [whispers] Thank you.",
+    "tag": "relieved",
+    "where": "film, the cord: Grace, small (43.0 s)"
+   },
+   {
+    "key": "ph51c4",
+    "text": "[warm] For your altar.",
+    "tag": "warm",
+    "where": "film, the cord: the corked bottle given to him (48.0 s)"
+   },
+   {
+    "key": "ph51c5",
+    "text": "[warm] You held it well.",
+    "tag": "warm",
+    "where": "film, the cord: to him (50.0 s)"
+   },
+   {
+    "key": "ph51x1",
+    "text": "[serious] The one who made the spell felt it break. He is sending it back, to find out who helped her.",
+    "tag": "serious",
+    "where": "film, the barrier: on the phone speaker (0 s)"
+   },
+   {
+    "key": "ph51x2",
+    "text": "[firm] Get the white thread from your bag. Sit on the floor, in the middle of the room.",
+    "tag": "firm",
+    "where": "film, the barrier: on the phone speaker (6 s)"
+   },
+   {
+    "key": "ph51x3",
+    "text": "[firm] Close it.",
+    "tag": "firm",
+    "where": "film, the barrier: on the phone speaker, as the circle nears closing"
+   },
+   {
+    "key": "ph51x4",
+    "text": "[calm] Good. Now stay inside. Whatever you hear, stay inside.",
+    "tag": "calm",
+    "where": "film, the barrier: on the phone speaker, the circle closed (22 s)"
+   },
+   {
+    "key": "ph51jina",
+    "text": "[chanting slowly, deep and solemn] Jayasanagata Buddha, Jetva Marang savahanang, Catu saccasabhang rasang, Ye pivingsu narasabha. Tanhangkaradayo Buddha, Attha visati nayaka, Sabbe patitthita mayhang, Matthake te munissara. Sise patitthito mayhang, Buddho dhammo dvilocane, Sangho patitthito mayhang, Ure sabba gunakaro. Hadaye me Anuruddho, Sariputto ca dakkhine, Kondanno pitthi bhagasming, Moggallano ca vamake.",
+    "tag": "reverent",
+    "where": "film, the barrier: through the phone, the gold rising from the thread (26 s)"
+   },
+   {
+    "key": "ph51x5",
+    "text": "[relieved] It's gone. Breathe.",
+    "tag": "relieved",
+    "where": "film, the barrier: the pressure gone (46 s)"
+   },
+   {
+    "key": "ph51x6",
+    "text": "[calm] Who it was does not matter tonight. Rest. I will come in the morning.",
+    "tag": "calm",
+    "where": "film, the barrier: on the phone speaker, the last words of the night"
+   },
+   {
+    "key": "ph51A1",
+    "text": "[calm] I'm here. Tell me what you feel.",
+    "tag": "calm",
+    "where": "ending A: he answers on the second ring"
+   },
+   {
+    "key": "ph51A2",
+    "text": "[firm] Listen to me, and do exactly what I say.",
+    "tag": "firm",
+    "where": "ending A: on the phone"
+   },
+   {
+    "key": "ph51A3",
+    "text": "[warm] You called at once. That is the first protection: knowing when something is more than you.",
+    "tag": "warm",
+    "where": "ending A: at dawn, at the table (the ending's own line)"
+   },
+   {
+    "key": "ph51B1",
+    "text": "[concerned] How long has it been like this?",
+    "tag": "concerned",
+    "where": "ending B: 3:41, he answers at once"
+   },
+   {
+    "key": "ph51B2",
+    "text": "[concerned] Forty minutes. Why did you wait?",
+    "tag": "concerned",
+    "where": "ending B: on the phone"
+   },
+   {
+    "key": "ph51B3",
+    "text": "[gentle] You held the water for her. Now let me hold it for you.",
+    "tag": "gentle",
+    "where": "ending B: on the phone"
+   },
+   {
+    "key": "ph51B4",
+    "text": "[serious] A student who won't wake his teacher is protecting the wrong person.",
+    "tag": "serious",
+    "where": "ending B: at dawn, at the table (the ending's own line)"
+   },
+   {
+    "key": "ph51C1",
+    "text": "[calm] Tell me.",
+    "tag": "calm",
+    "where": "ending C: 3:22, he answers"
+   },
+   {
+    "key": "ph51C2",
+    "text": "[serious] This is not a headache. A headache does not follow you home.",
+    "tag": "serious",
+    "where": "ending C: on the phone"
+   },
+   {
+    "key": "ph51C3",
+    "text": "[serious] Don't believe too fast. Don't dismiss too fast either. Look first. Then ask.",
+    "tag": "serious",
+    "where": "ending C: at dawn, at the table (the ending's own line)"
+   },
+   {
+    "key": "ph51D1",
+    "text": "[calm] I'm here.",
+    "tag": "calm",
+    "where": "ending D: he answers"
+   },
+   {
+    "key": "ph51D2",
+    "text": "[firm] Then stop looking for it. Sit down. Now.",
+    "tag": "firm",
+    "where": "ending D: on the phone"
+   },
+   {
+    "key": "ph51D3",
+    "text": "[serious] You went to a stranger's door and knocked. It answered.",
+    "tag": "serious",
+    "where": "ending D: at dawn, the red mark round his wrist (the ending's own line)"
+   },
+   {
+    "key": "ph51D4",
+    "text": "[stern] Curiosity is not courage.",
+    "tag": "firm",
+    "where": "ending D: at dawn, after a pause; he ties the white thread over the mark"
+   },
+   {
+    "key": "ph51w1",
+    "text": "[warm] Eat first. You fought all night, even sitting still.",
+    "tag": "warm",
+    "where": "the dawn: at his door with breakfast (8.0 s)"
+   },
+   {
+    "key": "ph51w2",
+    "text": "[serious] That was enough for it to find you. There is no 'only'. Whoever helps becomes part of it.",
+    "tag": "serious",
+    "where": "the dawn: at the table, before the ending's own line"
+   },
+   {
+    "key": "ph51w3",
+    "text": "[serious] Before we help anyone, we protect ourselves. From now on, we prepare first.",
+    "tag": "serious",
+    "where": "the dawn: he ties a white thread round his wrist"
+   }
+  ]
+ }
+]

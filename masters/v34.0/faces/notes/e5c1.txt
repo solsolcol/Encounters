@@ -1,0 +1,123 @@
+# notes/e5c1.txt: what each does with their face, line by line
+
+## THE TALK WRITTEN AGAIN WHOLE: each note from the one feeling its script gives it (newtakes.sh), to be made better by hand
+
+# ph51o1 | Pho | the opening, the five-foot way: to Marcus (20.0 s); since 30 Nov (R21: Grandmaster Pho never says thank you) its "Thank you." cut from the take (its script: calm)
+Feels: calm, a little.
+
+# ph51r1 | Pho | play, the room: after he looks at her phone (its script: calm)
+Feels: calm, a little.
+
+# ph51r2 | Pho | play, the room: after he looks at her reflection (its script: calm)
+Feels: calm, a little.
+
+# ph51r3 | Pho | play, the room: after he looks at her hands (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51r4 | Pho | play, the room: after he looks at the packet (its script: calm)
+Feels: calm, a little.
+
+# ph51r5 | Pho | play, the room: each time Grace stands up, after Marcus (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51r6 | Pho | play, the room: once, when the window's reflection is the one look left (R87; his line picked at Chad's word, R100), his eyes on the glass; its order after his words (its script: calm)
+Feels: calm, a little.
+
+# ph51k1 | Pho | film, the keepsake: his open hand held out to Grace (0.8 s) (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51k2 | Pho | film, the keepsake: to his student, the bowl lifted (23.0 s) (its script: serious)
+Feels: calm, a little.
+
+# ph51ratana | Pho | the breaking: from the seesaw's first surge (R77), verse by verse under its three surges, its last verse into the cord film's first seconds: the chant over the water (its script: reverent)
+Feels: reverent, a little.
+
+# ph51s1 | Pho | play, the breaking: the light stayed out of the ring too long; his hand comes under the bowl (that surge taken once more) (its script: calm)
+Feels: calm, a little.
+
+# ph51c1 | Pho | film, the cord: Grace breathes out and cries; gently (15.0 s) (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51c2 | Pho | film, the cord: to Grace, the packet bound in white thread (33.0 s) (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51c3 | Pho | film, the cord: to Marcus (37.5 s) (its script: serious)
+Feels: calm, a little.
+
+# ph51c4 | Pho | film, the cord: the corked bottle given to him (48.0 s) (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51c5 | Pho | film, the cord: to him (50.0 s) (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51x1 | Pho | film, the barrier: on the phone speaker (0 s) (its script: serious)
+Feels: calm, a little.
+
+# ph51x2 | Pho | film, the barrier: on the phone speaker (6 s) (its script: firm)
+Feels: calm, a little.
+
+# ph51x3 | Pho | film, the barrier: on the phone speaker, as the circle nears closing (its script: firm)
+Feels: calm, a little.
+
+# ph51x4 | Pho | film, the barrier: on the phone speaker, the circle closed (22 s) (its script: calm)
+Feels: calm, a little.
+
+# ph51jina | Pho | film, the barrier: through the phone, the gold rising from the thread (26 s) (its script: reverent)
+Feels: reverent, a little.
+
+# ph51x5 | Pho | film, the barrier: the pressure gone (46 s) (its script: relieved)
+Feels: relieved, a little.
+
+# ph51x6 | Pho | film, the barrier: on the phone speaker, the last words of the night (its script: calm)
+Feels: calm, a little.
+
+# ph51A1 | Pho | ending A: he answers on the second ring (its script: calm)
+Feels: calm, a little.
+
+# ph51A2 | Pho | ending A: on the phone (its script: firm)
+Feels: calm, a little.
+
+# ph51A3 | Pho | ending A: at dawn, at the table (the ending's own line) (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51B1 | Pho | ending B: 3:41, he answers at once (its script: concerned)
+Feels: concerned, a little.
+
+# ph51B2 | Pho | ending B: on the phone (its script: concerned)
+Feels: concerned, a little.
+
+# ph51B3 | Pho | ending B: on the phone (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51B4 | Pho | ending B: at dawn, at the table (the ending's own line) (its script: serious)
+Feels: calm, a little.
+
+# ph51C1 | Pho | ending C: 3:22, he answers (its script: calm)
+Feels: calm, a little.
+
+# ph51C2 | Pho | ending C: on the phone (its script: serious)
+Feels: calm, a little.
+
+# ph51C3 | Pho | ending C: at dawn, at the table (the ending's own line) (its script: serious)
+Feels: calm, a little.
+
+# ph51D1 | Pho | ending D: he answers (its script: calm)
+Feels: calm, a little.
+
+# ph51D2 | Pho | ending D: on the phone (its script: firm)
+Feels: calm, a little.
+
+# ph51D3 | Pho | ending D: at dawn, the red mark round his wrist (the ending's own line) (its script: serious)
+Feels: calm, a little.
+
+# ph51D4 | Pho | ending D: at dawn, after a pause; he ties the white thread over the mark (its script: firm)
+Feels: calm, a little.
+
+# ph51w1 | Pho | the dawn: at his door with breakfast (8.0 s) (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph51w2 | Pho | the dawn: at the table, before the ending's own line (its script: serious)
+Feels: calm, a little.
+
+# ph51w3 | Pho | the dawn: he ties a white thread round his wrist (its script: serious)
+Feels: calm, a little.

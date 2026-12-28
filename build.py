@@ -665,6 +665,7 @@ ASSETS = {
     # across the turf (tools/permcut.mjs NOTEX NOANIM TRIS=22000 ERR=0.03)
     'pho':          ('assets/pho.glb', True, False),     # Grandmaster Pho
     'phof':         ('assets/phof.glb', True, False),
+    'phohf':        ('assets/phohf.glb', True, False),     # Grandmaster Pho's moving face (v35.0, 28 Dec 2026, R307): the one piece of pho.glb that holds his face, with its movements, laid on either of his bodies; masters/v35.0/people/pho.sh
     # e4c3: its things, each from a crop of Chad's own photograph of the real one (a checked picture on white, then
     # Meshy at the highest settings, its own remesh, tools/prepmeshy.mjs: masters/v26.0/props/TABLE.txt)
     'w3baisri':     ('assets/w3baisri.glb', True, False),     # the bai sri on its golden bowl (photograph 7): in his hands all chapter, and dozens on the tables
@@ -999,6 +1000,7 @@ ASSETS = {
     'p51graceh':    ('assets/p51graceh.glb', True, False),     # Grace, her full body (every triangle the generator made), drawn within 2.2 m and in the films' close shots; no takes of its own: bound at run time to p51grace's bones by name (v26.5)
     'p51marcus':    ('assets/p51marcus.glb', True, False),     # Marcus, the near body, THIRD THROW (R7: made again at Meshy WITHOUT GLASSES; 41,471 triangles, Meshy's own remesh at 40,000 on his 70-joint rig with every finger: four stray bones under the head hold no point most), with Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, kneelhold, Chair_Sit_Idle_M, Sitting_Answering_Questions, Walking, mknock; 1.72 m, feet at 0, facing +z (people/RECORD.md §9)
     'p51marcush':   ('assets/p51marcush.glb', True, False),     # Marcus, his full body, THIRD THROW (313,333 triangles, every triangle, no glasses), within 2.2 m and in close shots; bound at run time to p51marcus's bones by name (people/RECORD.md §9)
+    'p51faces':     ('assets/faces-e5c1.json', True, False),     # every line's face in this chapter: the lips from its own words, a recorded performance under it, what each speaker feels: Grandmaster Pho, Grace, Marcus (R307); masters/v34.0/faces/chapter.sh e5c1 (notes/e5c1.txt)
     # e5c1 (props): things
     'w51keepsake':  ('assets/w51keepsake.glb', True, False),     # the keepsake: a palm-sized packet of faded pale cream cloth tied with a reddish cord (in Grace's bag; on the white plate). Mended at no credits: the cloth repainted cream, the cord kept, split by its geometry (mend/keep-*.py)
     'w51bag':       ('assets/w51bag.glb', True, False),     # Grace's taupe leather shoulder bag, its zip open
@@ -1048,9 +1050,10 @@ ASSETS = {
     # >>> e5c2 keys: written by masters/v30.0/keys.py from its table (edit the table, not these rows) >>>
     # e5c2 (people): people
     'p52darren':    ('assets/p52darren.glb', True, False),     # Darren, the near body (40,000 triangles, Meshy's own remesh laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Idle, Walking, Sit_Rest, Taken, Lie_Side, Sit_Up, Sitting_Answering_Questions, Sit_Lie_Bed, Phone_Conversation; 1.72 m, feet at 0, facing +z; P.ht = null (no code bends his hands); faults and each take's measures in people/RECORD.md
-    'p52darrenh':   ('assets/p52darrenh.glb', True, False),     # Darren, his full body (300,000 triangles, every triangle the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p52darren's bones by name (v26.5)
+    'p52darrenhf':  ('assets/p52darrenhf.glb', True, False),     # Darren's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p52darrenh.glb itself, at rest the same man (his fringe painted as the hair it is, his nostrils dark, his shirt's neck whole), with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh darren); no takes of its own: bound at run time to p52darren's bones by name; drawn whenever he is near enough to be read (c_zface.js)
     'p52darreneyes':('assets/p52darreneyes.webp', True, False),     # p52darren's sheet (2048, the same layout) with his irises and pupils painted out to his own whites, a faint red at the rims: swapped in for the half-conscious stretch (loadImageTexture(key, 'image/webp'); flipY false and sRGB, as the glTF's own sheet)
-    'p52darrenheyes':('assets/p52darrenheyes.webp', True, False),     # p52darrenh's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)
+    'p52darrenheyes':('assets/p52darrenheyes.webp', True, False),     # p52darrenhf's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)
+    'p52faces':     ('assets/faces-e5c2.json', True, False),     # what Darren's face does on every line of the chapter: his lips from his own words, and from what speaks through him, his brows and lids from his lines' notes, how he listens; masters/v34.0/faces/chapter.sh e5c2 (notes/e5c2.txt)
     # e5c2 (props): things
     'w52counter':   ('assets/w52counter.glb', True, False),     # the service counter, made in code: 2.46 x 0.70 x 1.05 (its quartz top; the body 2.40), oak battens on the customers face (+z), the staff side (-z) open shelves and a cupboard
     'w52till':      ('assets/w52till.glb', True, False),     # the till on the counter, made in code: a cash drawer 0.42 x 0.44 x 0.10, a touchscreen whose glass is its own material named screen (UV 0..1: the chapter lays the small glow on it), a card terminal; the drawer front and the screen face +z (the staff)
@@ -1378,7 +1381,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'e4devb', 'e4devbm', 'e4devbf', 'e4devc', 'e4devcm', 'e4devcf', 'e4devch', 'e4devd', 'e4devdm', 'e4devdf',
            'e4deve', 'e4devem', 'e4devef', 'e4devf', 'e4devfm', 'e4devff', 'e4devfh', 'e4devg', 'e4devgm', 'e4devgf',
            'e4devh', 'e4devhm', 'e4devhf', 'e4girl', 'e4girlm', 'e4girlf', 'e4boy', 'e4boym', 'e4boyf', 'e4monkb',
-           'e4monkbm', 'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phof', 'w3baisri', 'w3naga', 'w3wheel',
+           'e4monkbm', 'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phof', 'phohf', 'w3baisri', 'w3naga', 'w3wheel',
            'w3parasol', 'w3tower', 'w3candle', 'w3fan', 'w3nagastaff', 'w3pewter', 'w3purple', 'w3fruit', 'w3sweets',
            'w3khantok', 'w3puff', 'w3chair', 'w3lowtable', 'w3bench', 'w3sofa', 'w3petalsteel', 'w3smallbaisri',
            'w3candlemid', 'w3candlesmall', 'w3kratip', 'w3chicken', 'w3coconut', 'w3soda', 'w3water', 'w3matroll',
@@ -1420,19 +1423,20 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w5shrub',
            # <<< e4c5 keys <<<
            # >>> e5c1 keys (masters/v29.0/keys.py) >>>
-           'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'w51keepsake', 'w51bag', 'w51bottle', 'w51threadreel',
-           'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf',
-           'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
+           'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'p51faces', 'w51keepsake', 'w51bag', 'w51bottle',
+           'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan',
+           'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
            'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
            'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
            'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
            'w51sky',
            # <<< e5c1 keys <<<
            # >>> e5c2 keys (masters/v30.0/keys.py) >>>
-           'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table',
-           'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
-           'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
-           'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
+           'p52darren', 'p52darrenhf', 'p52darreneyes', 'p52darrenheyes', 'p52faces', 'w52counter', 'w52till',
+           'w52table', 'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer',
+           'w52glass', 'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket',
+           'w52espresso', 'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid',
+           'w52signs',
            # <<< e5c2 keys <<<
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
            'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant',

@@ -77,6 +77,7 @@
     function f2Keys(K, t, nar = f2Narrow()) {
       if (!K.length) return null;
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+      { let c = i; while (c > 0 && !K[c].cut) c--; F2.seg = (K === F2.dawnKeys ? 1000 : 0) + c; F2.segT = K[c].t + (K === F2.dawnKeys && F2.E ? F2.E.d0 : 0); }      // (which picture stands, and since when: c_zface.js)
       const A = K[i], B = K[i + 1];
       if (!B || B.cut || t <= A.t) { const v = f2Val(A, nar); F2.shot = A.n || ''; return v; }
       /* (v35.0, docs/V35.0-MOTION-FIRST.md) THE LOOK GOES BY ITS ANGLE. The curve ran through the points he looks at: wherever that line passed close to his eye (round to his front door, down to the bag at his feet, from his glass to the floor)

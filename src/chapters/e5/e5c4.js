@@ -875,7 +875,7 @@
        Jason looks about him in his own Long_Breathe_and_Look_Around (the take he listens in, its arms within 2 cm of his own: people/RECORD.md). Each
        one's arms in its take read again against its own body before this went live (tools/probes/e5c3arms.mjs RUN=lab)) */
     ryan:    { key: 'p54ryan', full: 'p54ryanhf', rest: 'Idle_4', walk: 'Walking', talk: 'Stand_and_Chat', listen: 'Listening_Gesture', sit: 'Sit_and_Doze_Off', meshy: true,
-               standin: { key: 'p52darren', full: 'p52darrenh', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
+               standin: { key: 'p52darren', full: 'p52darrenhf', rest: 'Idle', walk: 'Walking', talk: null, meshy: true,
                           why: "wears RYAN until his own body lands (p54ryan, the tracker's CP3.2): Darren of episode 5 chapter 2, a young man with a walk of his own" } },
     jason:   { key: 'p54jason', full: 'p54jasonhf', rest: 'Long_Breathe_and_Look_Around', walk: 'Walking', talk: 'Talk_with_Hands_Open', listen: 'Long_Breathe_and_Look_Around', meshy: true,
                standin: { key: 'p51marcus', full: 'p51marcush', rest: 'Idle', walk: 'Walking', talk: 'Talk_with_Hands_Open', meshy: true,
