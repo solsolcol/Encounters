@@ -1,7 +1,8 @@
 # HEADS2 · STATE (S=/tmp/claude-0/s/917798009212/scratchpad; tree: $S/ag/heads2/tree; card 2: /root/heads2)
-10:50 UTC · read START, TIP, CARD, ORDER, plan 8, FACE-STANDARD, HEADS' STATE and code, TO-HEADS, TO-HIM, E5C2/E5C3 pages.
-TREE: d54f39a2 + HEADS' whole piece as of 10:38 (w/base.diff) IN THE INDEX: `git diff` in my tree is my own change alone.
-CARD 2: /root/heads2/enc = the same (in.sh <link> <commit>); head1.sh <who> <file> <man|woman> <fold> = one head by the nine's recipe (faceenv there: . /root/faceenv/on.sh; ict: /workspace/fcast/rigdata/ict).
-MY UPLOAD ADDRESSES lie OUTSIDE ag: $S/heads2-private/put.sh <file> (never into ag/ or the repo).
-RUNNING (10:50): Pim (woman .7) and Darren (man 1.0): /root/heads2/h/{pim,darren}.log, heads in h/heads.
-NEXT: look at both heads near (facelook), new mouths (mouthnew.mjs wants moments-<who>.json from the chapter's lines), lists (listpack.mjs), then the chapters' parts.
+11:20 UTC, 28 Dec 2026
+MY TREE: on d54f39a2; HEADS' + HIM's pieces in the INDEX (w/base.sh <commit> lays them anew over a commit), `git diff` = my own change alone. NEWEST TIP: 6810bff9 (BODY's twenty files in): lay over it next.
+WHAT IS MINE: src/faces/folk.mjs (ctx.faces.folk), src/faces/index.mjs (1 word), masters/v31.0/parts/{c_zzface,c_cast,c_play,d_play,a_head}.js, masters/v31.0/assemble.py, people/keys.json, build.py rows, docs/inventory/allow.json (6 rows), masters/v34.0/faces/{chapters/e5c3.json,notes/e5c3.txt,data/e5c3-*,rig/eyes/pim53-lm.npy,darren52-lm.npy}, assets/faces-e5c3.json, assets/p53pimhf.glb.
+SEEN (pic/n1/pn1, phone, today's | mine): Desmond, Lily and Pim move and speak in the built chapter. Pim still wrong: smile (needs made .60/.55), nostrils jagged, pale strands, thin line between lips at rest, hair too black in the lobby.
+ON THE CARD NOW: tools/face/strands.py (pale strands -> hair), tools/face/locks.py (Darren's fringe; being rewritten on the unrolled map paint/map.py), sheet1.sh <who> <file> <SC> [hair] (body with the mended sheet -> bodies/), head3.sh = head2.sh with BODY=<file> (h3/ = Pim from her mended sheet, running 11:12).
+NEXT: 1 tip's p53pimh.glb to the card, her sheet, head (nostrils painted softly, no fill), her own moments -> mouthnew, mend.sh, listpack (HEADS' finish.sh is the chain), facecheck; made smile + brow in c_zzface.js; near pictures again. 2 Desmond/Lily: HEADS' ag/heads/final/*.glb are his newest: lay them in. 3 Darren: locks, lips' torn spot, head, chapter e5c2. 4 checks, judge's pairs, diffs.
+MY UPLOAD ADDRESSES lie OUTSIDE ag: $S/heads2-private/put.sh <file> (13 left; on the card home.sh, 10 left).

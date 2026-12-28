@@ -14,7 +14,7 @@ for side,name,w,rows,cols in (('phone','phone',430,4,2),('desk','desktop',760,6,
         for p in ps:
             im=cv2.imread(os.path.join(src,p['file'])); H,W=im.shape[:2]; g=im.max(axis=2).max(axis=1); y0,y1=int(H*0.11),int(H*0.89)
             im=im[y0:y1]; h=int(round(im.shape[0]*w/im.shape[1])); row.append(cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA))
-        while len(row)<3: row.append(np.zeros_like(row[0]))
+        while len(row)<3: row.append(np.full_like(row[0],70))      # (a shot of under a second and a third has two pictures: the third place is grey, never black: MAIN took it for a black picture of the film)
         tiles.append(np.hstack([c for r in row for c in (r,np.full((row[0].shape[0],4,3),18,np.uint8))][:-1]))
         md.append('%d · %.1f s · %s'%(k+1,ps[0]['t0'],ps[0].get('why') or ''))
     n=rows*cols; s=1

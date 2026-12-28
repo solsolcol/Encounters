@@ -1,0 +1,12 @@
+p='/tmp/claude-0/s/917798009212/scratchpad/ag/lens/tree/masters/v32.0/parts/b_worldv_village.js'; s=open(p,encoding='utf-8').read()
+def one(a,b,n=1):
+    global s; assert s.count(a)==n,(a[:100],s.count(a)); s=s.replace(a,b)
+one("mD = lit54v({ color: 0x3f6f8c, roughness: 0.5 }, 0.22, 0.75);","mD = lit54v({ color: 0x7d8488, roughness: 0.45, metalness: 0.3 }, 0.20, 0.8);")
+one("end = 0.62 + 0.38 * Math.sqrt(Math.max(0, e))","end = 0.84 + 0.16 * Math.sqrt(Math.max(0, e))")
+one("vy = (p[1] - cy) * f, vz","vy = (p[1] - cy) * f + 0.42, vz")
+one("color: 0x9fb08c });","color: 0x5d6b52 });")
+one("for (const [k, dy, sh] of [[4, -0.40, 0.3], [5, -0.44, 1.1], [7, -0.42, 1.9]])","for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]])")
+one("V = [[u0, 0], [u1, 0], [u1, 0.6], [u0, 0.6]]","V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]]")
+one("0.55, 0xff2412, 0.26, 'lamps', gR","0.34, 0xff2412, 0.20, 'lamps', gR")
+one("for (const [y, v] of [[-0.3, 0], [15.7, 1]]) {","for (const [y, v] of [[-0.3, 0], [15.7 * (1 + 0.75 * smo(c01((u - 1.0) / 0.14))), 1]]) {      /* (toward the hill the trees are old ones, twice as tall) */")
+open(p,'w',encoding='utf-8').write(s); print('mended')

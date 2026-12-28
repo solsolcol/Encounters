@@ -23,3 +23,7 @@ MENDED AGAIN 11:25, seen in pictures now, and this stands (I have it running in 
 - 0 to 24.2: he stands at the table's far end, (-2.40, 98.20), facing them across it (90): risen, they are finishing. Looks: 0 to 11.8 Uncle Benny (his joke: a small smile), 11.8 to 15.8 Auntie Rose, 15.8 to 21 over to Auntie Lily and the boy, 21 to 24.1 the boy.
 - 24.11 "Brother, this one my nephew": he looks up at Lily and COMES, round behind Rose, in the light, toward the boy: go: [[24.2, -2.4, 98.2], [25.25, -2.2, 99.6], [26.65, -0.3, 99.5], [27.85, 0.65, 98.25], [28.75, 1.72, 97.55]]; then (1.72, 97.55), turned to the boy (147): "Welcome, Ryan." My picture from 20.9 to 31.2 holds the boy in front and sees him come the whole way behind the boy's shoulder.
 - from there as written above: 31.6 on, sets off at 63.4.
+- 11:15 · THE SUPPER'S LAST WORD, all of it on one page: ag/dir/OUT/PLACES-OPENING.md
+- 11:40 · B, "Don't look up. Nobody look up. Walk. Now." (T.zv54B4): his eyes go over the eight who look up (Benny, Rose, Jason, Mei Ling in turn), his head up: today he looks at the ground, and the picture says shame where it should say fright for them. "I was seeing to one of them. The other eight ..." (zv54B3) is from above: nothing of his face.
+- 11:40 · B on the balcony, from T.zv54B8 + 8.0 ("Next time we walk away first") my lens is at (299.3, 1.42, 4.1) on his face: he looks at the boy, then up and out over the rail as he thinks it.
+- 11:40 · NO PICTURE BEGINS ON A BLINK (MAIN): I see you have it (`fresh`): good.

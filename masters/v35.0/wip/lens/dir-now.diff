@@ -1,175 +1,104 @@
-diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
-index 3aa87d5f..d136bdc6 100644
---- a/masters/v32.0/parts/c_cast.js
-+++ b/masters/v32.0/parts/c_cast.js
-@@ -251,11 +251,13 @@
-       back: ['desmond', 'jason', 'ravi', 'benny', 'mala', 'meiling', 'rose', 'lily', 'ryan']
-     };
-     const ROW = 1.55, SIDE = 0.55;
-+    /* (28 Dec 2026, Chad's R295: they walk as friends do, in pairs, not as a file on parade: each a little before or behind, nearer or further from the one beside: metres back from the row, metres across; nobody by more than two hands) */
-+    const LOOSE = [[0, 0.06], [0.3, -0.14], [0.1, 0.02], [-0.16, -0.2], [0.2, 0.16], [-0.1, 0.02], [0.12, -0.06], [0.36, -0.16], [0.08, 0.2]];
-     /* where the i-th of a line of n stands when the line's head is at s and it runs `dir` along the road (-1: toward the
-        village, the walk in; 1: toward the hospital, the walk back): its s, its d, and the turn that faces it along the walk */
-     function lineSpot(i, n, s, dir) {
-       const row = Math.floor(i / 2), alone = (i === n - 1) && (n % 2 === 1);
--      const sp = s + dir * row * ROW, d = alone ? 0 : (i % 2 === 0 ? -SIDE : SIDE);
-+      const J = LOOSE[i % LOOSE.length], sp = s + dir * (row * ROW + J[0]), d = (alone ? 0 : (i % 2 === 0 ? -SIDE : SIDE)) + J[1];
-       return { s: sp, d, ry: dir < 0 ? faceIn(sp) : faceOut(sp) };
-     }
-     function lineStand(order, s, dir, skip) {
+diff --git a/masters/v32.0/parts/a_twins.js b/masters/v32.0/parts/a_twins.js
+index b5ea39e6..03608fd5 100644
+--- a/masters/v32.0/parts/a_twins.js
++++ b/masters/v32.0/parts/a_twins.js
+@@ -1,7 +1,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 15353625e8dc, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf a3324bba6ded, p4ravim 5548c13b8088, p53desmondh 4d333352414e, p53desmondhf 71989fe70fe6, p53lilyh 9c63db8830b8, p53lilyhf dd722562c05d, p54benny 56029eb2b483, p54bennyh b1a19302ac1f, p54bennyhf 4fbb85a846c7, p54desmond 2d02fc57560f, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 3a07142cfcf6, p54jasonh 7a0a6492cd19, p54jasonhf f15f403fd485, p54lily e24f82a5b967, p54mala 3a5867ca3c89, p54meiling e656523d951f, p54meilingh 15ca1a04d0a1, p54meilinghf a998c24c8224, p54ravi 7e7d9f4712b4, p54rose ba983316a684, p54roseh 2da7a62e8a20, p54rosehf b358a581dbb1, p54ryan 8ec5ea8d5ab1, p54ryanh b400c64aec37, p54ryanhf b7ab5633cde0, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 15353625e8dc, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf a3324bba6ded, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 71989fe70fe6, p53lilyh 1805e9d41f3f, p53lilyhf dd722562c05d, p54benny 0a6d352c2bca, p54bennyh c1b4bec48d64, p54bennyhf 4fbb85a846c7, p54desmond 07ced7b4d8fb, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 40f3089de2f9, p54jasonh 825cf5460a0a, p54jasonhf f15f403fd485, p54lily 528c564d93bf, p54mala eb0c1158b3e3, p54meiling 971071ffb233, p54meilingh 95b9c5147b97, p54meilinghf a998c24c8224, p54ravi 6d83fb41c5c3, p54rose 055a1533b046, p54roseh de1abd6021f2, p54rosehf b358a581dbb1, p54ryan 084d097f9e53, p54ryanh 242b99d91848, p54ryanhf b7ab5633cde0, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba */
+     const TWINS54 = {
+       p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
+       p4malahf: { 0: [224865071, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [2316545311, [-0.21994689779351173, 0.46513260292367387, -0.2293465987121188, 0.2595904416028319, 1.2047181615649898, 0.3637806329538863]], 2: [3746774903, [-0.10238959929197058, 0.6194647053437916, -1.2973418378246393, 0.1401104770043031, 0.9710989715262306, 0.25968199713126006]], 3: [2446358819, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
+@@ -9,32 +9,32 @@
+       p4ravih: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]] },
+       p4ravihf: { 0: [3417884569, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [1760850719, [-0.24912259285256494, 0.4640949736014898, -0.21994689779351165, 0.2580339976195562, 1.2132023071993168, 0.36780907620471776]], 2: [1681427064, [-0.11593981749931336, 0.6353038117618337, -3.5012359996337796, 0.11548203985717337, 0.9144566179387794, 0.24582659382915734]], 3: [2552820761, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
+       p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
+-      p53desmondh: { 0: [3526797065, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
++      p53desmondh: { 0: [3664413896, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
+       p53desmondhf: { 0: [2857111071, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2696763674, [-0.25910214545121624, 0.45564134647663856, -0.23664052247688225, 0.25806451612903225, 1.2246772667622918, 0.37131870479445755]], 2: [624253982, [-0.12784203619495224, 0.6183355204931795, -1.1407513657032953, 0.12982573931089206, 0.9627368999298074, 0.2514419995727408]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
+-      p53lilyh: { 0: [2532677280, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
++      p53lilyh: { 0: [3736010093, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
+       p53lilyhf: { 0: [3023594443, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [4060803927, [-0.2527237769707327, 0.4367503891109964, -0.23322244941557055, 0.2788476210821862, 1.2017578661458175, 0.3404034546952724]], 2: [413126753, [-0.11938840907010102, 0.5836054567094948, -1.0565202795495465, 0.14490188299203463, 0.9474166081728566, 0.2406079287087618]], 3: [124415916, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
+-      p54benny: { 0: [3519421822, [-0.5667287209692679, -1, -0.24073000274666587, 0.5667287209692679, 1, 0.24073000274666587]] },
+-      p54bennyh: { 0: [212762234, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]] },
++      p54benny: { 0: [3419289203, [-0.5667287209692679, -1, -0.24073000274666587, 0.5667287209692679, 1, 0.24073000274666587]] },
++      p54bennyh: { 0: [2278961238, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]] },
+       p54bennyhf: { 0: [304507757, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]], 1: [2932408604, [-0.27884762108218614, 0.44782860805078334, -0.26239814447462373, 0.2992339854121523, 1.2619403668324836, 0.3689382610553298]], 2: [3220330062, [-0.1323282570879238, 0.6303598132267222, -0.8697470015564434, 0.15308084353160192, 0.9978026673177279, 0.2425000762962736]], 3: [205216296, [-0.050050355540635395, 0.8336130863368633, 0.06262398144474625, 0.06906338694418165, 0.8624835963011567, 0.08862575151829585]] },
+-      p54desmond: { 0: [1006383785, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
++      p54desmond: { 0: [1135343255, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
+       p54gpontianak: { 0: [1852344498, [-0.4805139316995758, -1, -0.20252082888271736, 0.4805139316995758, 1, 0.20252082888271736]] },
+       p54gredlady: { 0: [3301971819, [-0.5409710989715262, -1, -0.18420972319711906, 0.5409710989715262, 1, 0.18420972319711906]] },
+       p54gsoldier: { 0: [2986458226, [-0.7478865932187871, -1, -0.21887874996185186, 0.7478865932187871, 1, 0.21887874996185186]] },
+       p54gsoldierfar: { 0: [179297468, [-0.7493514816736351, -1, -0.21912289803765983, 0.7493514816736351, 1, 0.21912289803765983]] },
+-      p54jason: { 0: [2503057911, [-0.5417035431989502, -1, -0.1892147587511826, 0.5417035431989502, 1, 0.1892147587511826]] },
+-      p54jasonh: { 0: [2238637624, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]] },
++      p54jason: { 0: [1643696532, [-0.5417035431989502, -1, -0.1892147587511826, 0.5417035431989502, 1, 0.1892147587511826]] },
++      p54jasonh: { 0: [1983913463, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]] },
+       p54jasonhf: { 0: [396854076, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]], 1: [2252233764, [-0.24011963255714586, 0.4568926053651545, -0.21915341654713572, 0.2844019898068177, 1.2168034913174843, 0.37589648121585745]], 2: [1113737640, [-0.13193151646473583, 0.6216315195165872, -1.087862788781394, 0.15390484328745382, 0.9861751152073732, 0.2659688100833154]], 3: [1370889875, [-0.04211554307687612, 0.8235724967192602, 0.08188116092410047, 0.06295968504898221, 0.8504287850581378, 0.10824915311136205]] },
+-      p54lily: { 0: [2202568670, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
++      p54lily: { 0: [2785932401, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
+       p54mala: { 0: [3982936393, [-0.5873592333750419, -1, -0.23560289315469832, 0.5873592333750419, 1, 0.23560289315469832]] },
+-      p54meiling: { 0: [2593028283, [-0.4874721518601032, -1, -0.15735343485824152, 0.4874721518601032, 1, 0.15735343485824152]] },
+-      p54meilingh: { 0: [2929870797, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]] },
++      p54meiling: { 0: [3275333702, [-0.4874721518601032, -1, -0.15735343485824152, 0.4874721518601032, 1, 0.15735343485824152]] },
++      p54meilingh: { 0: [1292864791, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]] },
+       p54meilinghf: { 0: [4272953806, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]], 1: [3363265968, [-0.22342600787377542, 0.4662312692648096, -0.20877712332529677, 0.24985503707998885, 1.2091433454390093, 0.3801690725424972]], 2: [1531999953, [-0.11450544755394146, 0.6208380382702113, -1.135319071016569, 0.1429486983855708, 0.965056306649983, 0.2670064394054994]], 3: [3992650319, [-0.04309213538010803, 0.8130741294595172, 0.08987701040681174, 0.06756797997985779, 0.8503067110202338, 0.11813715018158513]] },
+       p54ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
+-      p54rose: { 0: [3907690627, [-0.5592822046571245, -1, -0.23096407971434676, 0.5592822046571245, 1, 0.23096407971434676]] },
+-      p54roseh: { 0: [716793600, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]] },
++      p54rose: { 0: [2725452556, [-0.5592822046571245, -1, -0.23096407971434676, 0.5592822046571245, 1, 0.23096407971434676]] },
++      p54roseh: { 0: [741802136, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]] },
+       p54rosehf: { 0: [670770738, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]], 1: [51271113, [-0.24735251930295724, 0.40522476882229125, -0.22632526627399518, 0.28601947080904566, 1.2215033417767878, 0.3909726248969998]], 2: [594535219, [-0.12695699942014832, 0.5785699026459551, -1.2029786065248556, 0.1646473586230048, 0.9592577898495436, 0.2675252540665913]], 3: [2175128441, [-0.03637806329538866, 0.7972960600604266, 0.08062990203558457, 0.07324442274239326, 0.8283028656880399, 0.10467848750267036]] },
+-      p54ryan: { 0: [107552343, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
+-      p54ryanh: { 0: [2314557553, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
++      p54ryan: { 0: [839603977, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
++      p54ryanh: { 0: [4139667440, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
+       p54ryanhf: { 0: [898421075, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]], 1: [1927058953, [-0.2315134128849147, 0.47294534134952915, -0.19965208899197362, 0.22519608142338318, 1.1840571306497394, 0.369823297830134]], 2: [2081090351, [-0.12036500137333292, 0.6288033692434465, -0.9799493392742684, 0.11288796655171363, 0.9461958677938167, 0.24744407483138522]], 3: [2699317986, [-0.05594042786950285, 0.8129520554216132, 0.07803582873012482, 0.04754783776360363, 0.8446607867671744, 0.10504470961638235]] },
+       p55zav: { 0: [66779808, [-0.4938200018311106, -0.968016602069155, -0.15372173223059785, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+       p55zavh: { 0: [3230548269, [-0.4938200018311106, -0.9581286049989318, -0.15369121372112185, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 9110ceb6..a2e49122 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -504,7 +504,7 @@
+           lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
+           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
+       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
+-      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
++      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); setAt(-1.6, 98.2, 0); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
+       supper54v({ H });
+       flush(gV);
+       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
 diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
-index 48182a18..fae17e86 100644
+index e415b14c..405a9f17 100644
 --- a/masters/v32.0/parts/c_yfilm.js
 +++ b/masters/v32.0/parts/c_yfilm.js
-@@ -130,12 +130,17 @@
-        pavement under the tube lights, the stalls behind them. ONE LONG TAKE: his eyes go from speaker to speaker as a
-        person's would. Ryan half a step outside the ring, looking past the car park at the dark line of trees. At its end
-        his eyes turn from the light to the road */
-+    /* THEY STAND AS FRIENDS DO AFTER SUPPER (28 Dec 2026, Chad's R291 and R295; docs/V35.0-E5C4.md 7). Until today: an even horseshoe, one to a place, a metre and a half apart, each square to its middle: set for his own eyes, and from anywhere else a line-up. Now twos and threes, an arm's length inside a pair, two metres from one to the
-+       next, half turned to each other: Auntie Rose and Uncle Benny; the old couple by the tables' corner; Mei Ling and Jason nearest the light; Desmond by himself; and at the kerb, a step from everybody, half behind his aunt, the boy: the only one of the ten who stands turned to the dark. One set of marks, for his eyes and for every
-+       other lens. RINGAT: metres from the ring's middle toward the tables, metres to the road's side, and where each is turned to in degrees (0 the tables, 90 the road, 180 the dark) */
-+    const rad54 = (d) => d * Math.PI / 180;
-+    const RINGAT = { benny: [-0.15, -2.02, 75], rose: [0.7, -1.82, 130], lily: [-0.28, 1.58, 265], ryan: [-0.4, 2.43, 168], jason: [3.9, 0.73, 205], meiling: [3.75, -0.07, 140], desmond: [1.9, 1.18, 262], ravi: [2.95, -1.87, 165], mala: [2.25, -2.32, 90] };
-+    /* whom each one is with while nobody has said anything to them (and how much of the way the head goes) */
-+    const RINGWITH = { benny: ['rose', 0.6], rose: ['benny', 0.7], jason: ['meiling', 0.6], meiling: ['jason', 0.7], ravi: ['mala', 0.5], mala: ['benny', 0.7], desmond: ['jason', 0.6] };
-     const RING = (() => {
--      const c = roadPos(RS.ring, 0), me = roadPos(RS.ring + 2.9, 0.3), a0 = Math.atan2(c[0] - me[0], c[1] - me[1]);
-+      const c = roadPos(RS.ring, 0), me = roadPos(RS.ring + 2.9, 0.3);
-       const order = ['benny', 'rose', 'lily', 'ryan', 'jason', 'meiling', 'desmond', 'ravi', 'mala'], at = {};
--      order.forEach((n, i) => { const a = a0 - 1.75 + 3.5 * i / (order.length - 1), r = n === 'ryan' ? 2.95 : 2.15 + (i % 2) * 0.3;
--        const x = c[0] + Math.sin(a) * r, z = c[1] + Math.cos(a) * r;
--        at[n] = { x, z, ry: n === 'ryan' ? faceIn(RS.ring) - 0.5 : Math.atan2(c[0] - x, c[1] - z) }; });
-+      order.forEach((n) => { const [a, d, deg] = RINGAT[n], [x, z] = roadPos(RS.ring - a, d); at[n] = { x, z, ry: rad54(deg) }; });
-       return { c, me, at, order };
+@@ -145,7 +145,7 @@
      })();
-     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
-@@ -184,9 +189,9 @@
-                     stag: [0, 0.25, 0.1, 0, 0.35, 0.05, 0.2, 0.3, 0.15] };
-     const rtEase = (x) => x * x * x * (x * (x * 6 - 15) + 10), rtD = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rtDeg = 180 / Math.PI;
-     /* where a turn looks: his eyes, or a face in the ring */
--    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : [RING.at[to].x, 1.55, RING.at[to].z];
--    /* a look's direction against where n stood (rel), the body's share of it, and where the face ends up (body and head) */
--    const rtRel = (n, yaw) => rtD(yaw - RING.at[n].ry);
-+    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : to === 'road' ? P3(RS.ring + 36, 0.8, 1.5) : [RING.at[to].x, 1.55, RING.at[to].z];
-+    /* a look's direction against where n stands turned to at that moment (rel; ringBase, c_yhome.js), the body's share of it, and where the face ends up (body and head) */
-+    const rtRel = (ry0, yaw) => rtD(yaw - ry0);
-     const rtBody = (rel) => Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
-     const rtFace = (rel) => { const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
-     /* each one's turns as keys { t, to } (to null: back to rest): each line an interval, the latest begun one ruling while it
-@@ -195,15 +200,20 @@
-     function ringAims(T) {
-       if (RT_AIMS.has(T)) return RT_AIMS.get(T);
-       const I = {}; for (const n of RING.order) I[n] = [];
-+      /* (28 Dec 2026: each is with somebody when nobody speaks to them. His aunt: with the old couple's joke; then with "Brother"; then with Jason, whom she does not trust an inch) */
-+      for (const n in RINGWITH) I[n].push({ a: -3, b: 1e6, to: RINGWITH[n][0], soft: RINGWITH[n][1] });
-+      I.lily.push({ a: -3, b: T.ly54o1 - 0.5, to: 'benny', soft: 0.8 }, { a: T.ry54o1 + 0.4, b: T.js54o1 - 0.2, to: 'me', soft: 0.9 }, { a: T.js54o1 - 0.2, b: 1e6, to: 'jason', soft: 0.8 });
-       for (const key of SAID.open) { const to = RING_TO[key]; if (T[key] == null || !to || !LINES[key]) continue; const w = WHO_KEY[LINES[key][0]];
-         if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to }); }
-       if (T.js54o4 != null && T.ds54o2 != null) { const a = T.js54o4 + RTURN.look, b = T.ds54o2 + (SECS.ds54o2 || 2.5) + RTURN.tail;
--        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i], b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
-+        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i] * 2.2, b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
-+      /* (28 Dec 2026, R295: "Old Changi Hospital. Down the road only.": every look in this film goes to what is spoken of, and the picture is taken from behind their backs: they look down the road, a little one after another. Not the boy: he has been looking out there all evening) */
-+      if (T.js54o2 != null) RING.order.forEach((n, i) => { if (n !== 'ryan' && n !== 'jason') I[n].push({ a: T.js54o2 + 0.75 + RTURN.stag[i] * 1.6, b: T.js54o2 + 2.9 + RTURN.stag[i] * 1.4, to: 'road' }); });
-       const A = {};
-       for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
-         let cur = null;
-         for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || e.a > best.a)) best = e;
--          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to }); cur = to; } }
-+          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to, soft: best && best.soft }); cur = to; } }
-         A[n] = K.filter((e, i) => !(e.to == null && K[i + 1] && K[i + 1].to != null && K[i + 1].t - e.t < RTURN.glide)); }
-       RT_AIMS.set(T, A); return A;
-     }
-@@ -215,10 +225,10 @@
-        far the face and the body go (faceRate, bodyRate), so a long turn is slower, never snappier */
-     function ringTurn(n, t, T) {
-       const K = ringAims(T)[n]; if (!K || !K.length || t < K[0].t) return null;
--      const q = RING.at[n]; let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
-+      const q = RING.at[n], ry0 = ringBase(n, t, T); let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
-       for (let i = 0; i < K.length; i++) { const e = K[i]; if (t < e.t) break;
-         const x = Math.min(t, i + 1 < K.length ? K[i + 1].t : t) - e.t, look = k > 0.002;
--        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(n, Math.atan2(g[0] - q.x, g[2] - q.z)), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
-+        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(ry0, Math.atan2(g[0] - q.x, g[2] - q.z)) * (e.soft || 1), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
-           const fT = rtFace(rel), bT = rtBody(rel), f0 = look ? face : 0;
-           const dH = Math.max(RTURN.minH, 1.875 * Math.abs(fT - f0) * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minB, 1.875 * Math.abs(bT - body) * rtDeg / RTURN.bodyRate);
-           const uH = c01(x / dH), uP = rtEase(uH);
-@@ -226,7 +236,7 @@
-           body = lp(body, bT, rtEase(c01(x / dB))); k = lp(k, 1, uH); }
-         else { const dH = Math.max(RTURN.minOut, 1.875 * Math.abs(face) * k * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minOut, 1.875 * Math.abs(body) * rtDeg / RTURN.bodyRate);
-           body = lp(body, 0, rtEase(c01(x / dB))); k = lp(k, 0, c01(x / dH)); } }
--      const a = q.ry + face;
-+      const a = ry0 + face;
-       return { body, k, tp: [q.x + Math.sin(a) * dist, y, q.z + Math.cos(a) * dist] };
-     }
-     /* the body turned by dB about its own hips, not the spot it was put on (a take holds the hips off it) */
-@@ -248,9 +258,9 @@
-       g.position.x += _rtA.x - _rtB.x; g.position.z += _rtA.z - _rtB.z; g.updateWorldMatrix(true, true);
-     }
-     function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n];
--        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0;
--          standTalkF(P, q.x, q.z, q.ry + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
--          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, q.ry, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
-+        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0, ry0 = ringBase(n, t, T);
-+          standTalkF(P, q.x, q.z, ry0 + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
-+          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, ry0, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
-         else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
-     function picOpen(T) {
-       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
-@@ -260,7 +270,9 @@
-         keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'ring'), eye, w ? headOf(RING.at[w]) : mid, { fp: 64, fd: 54 })); }
-       /* (at T.turn his eyes went to Ryan for a third of a second and back to Auntie Lily, whose line it is: a twitch. They go to her, and with Ryan's own line to him; then round to the road) */
-       if (!keys.some(K => K.t > T.turn && K.t < T.turn + 0.6)) keys.push(keyAt(T.turn, 'ring', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
--      keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
-+      /* (R295: his eyes stay with the boy until he has answered and looked away again, and only then come round to the road: they had left him while he still spoke) */
-+      keys.push(keyAt(T.road - 0.9, 'to ryan', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
-+      keys.push(keyAt(T.road + 1.25, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
-       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
-       keys.sort((a, b) => a.t - b.t);
-       return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
-@@ -273,9 +285,10 @@
-        One slow take. Play takes it at the stair's foot, turned back toward the village */
-     const FENCE = (() => {
-       const order = ['jason', 'rose', 'benny', 'meiling', 'lily', 'desmond', 'ryan', 'ravi', 'mala'], at = {};
--      const spots = [[-3.2, 1.3], [-4.6, 0.2], [-4.0, 2.0], [-2.4, -0.2], [-5.6, 1.2], [-6.6, 0.3], [-6.2, 2.1], [-7.6, 1.1], [-8.2, 0.0]];
--      order.forEach((n, i) => { const [x, z] = roadPos(RS.stair + spots[i][0], spots[i][1]), top = roadPos(RS.stair, XS.left - 6);
--        at[n] = { x, z, ry: Math.atan2(top[0] - x, top[1] - z) }; });
-+      /* (28 Dec 2026: the same twos as at the supper, who had been set down here and there: metres along the road from the stair's foot, metres across it, and how far each is turned from looking up at it, degrees. The boy has turned half away, back down the road) */
-+      const FENCEAT = { jason: [-2.6, 0.9, -12], meiling: [-3.35, 0.55, 12], rose: [-5.3, 0.35, -12], benny: [-6.1, 0.6, 12], desmond: [-4.4, -1.6, 6], lily: [-8.0, 0.3, -10], ryan: [-8.75, 0.75, 64], ravi: [-7.2, 2.4, 10], mala: [-7.95, 2.15, 16] };
-+      order.forEach((n) => { const [a, d, deg] = FENCEAT[n], [x, z] = roadPos(RS.stair + a, d), top = roadPos(RS.stair, XS.left - 6);
-+        at[n] = { x, z, ry: Math.atan2(top[0] - x, top[1] - z) + rad54(deg) }; });
-       return { at, order };
-     })();
-     function fenceF(t) { for (const n of FENCE.order) { const q = FENCE.at[n]; standF(cast[n], q.x, q.z, q.ry, t + FENCE.order.indexOf(n) * 0.43); } }
-@@ -307,7 +320,7 @@
-       }
-       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, turn: true }));
-       keys.sort((a, b) => a.t - b.t);
--      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
-+      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); fenceLooks(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
-     }
-     /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
-        the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
-@@ -628,7 +641,7 @@
-       return stubFilm('endA', keys, rest.looks, (t) => {
-         WLK.ft = t; if (t > T.hold + 0.01) wkAfter(t - T.hold);
-         if (t < T.walk) { if (t >= tGo) { for (const n of others) journeyF(cast[n], LW[n], t); } else lineF(others, TL.s, TL.dir, t); wkRyan(t, T); }
--        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); hideF(cast.ryan); morningOff(); }
-+        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); homeBoy('A', T, t); morningOff(); }      // (28 Dec 2026: the boy walks home at his side, where he had been hidden: every picture was his eyes')
-         else rest.onFrame(t);
-       }, (t) => {
-         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
-@@ -1221,8 +1234,8 @@
-       const looks = [[0, 'TREE']]; if (T.walk != null) looks.push([T.walk, 'ROAD']); if (T.village != null) looks.push([T.village, 'VILLAGE']); looks.push([T.morning, 'MORNING']);
-       const onFrame = (t) => {
-         if (t < (T.walk != null ? T.walk : T.morning)) turnF(t);
--        else if (t < (T.village != null ? T.village : T.morning)) { for (const n of NINE) hideF(cast[n]); }
--        else if (t < T.morning) lineF(LINE.in, RS.spawn - 0.5, -1, t);
-+        else if (t < (T.village != null ? T.village : T.morning)) homeF(k, T, t);      // (28 Dec 2026: all of them walk home before him: they had been hidden)
-+        else if (t < T.morning) villageF(k, T, t);
-         else morningFrame(k, T, t);
-         if (t < T.morning) morningOff();
-       };
+     /* AND UNTIL HE CROSSES OVER TO THE PATH (28 Dec 2026, two strangers who saw it without a word: "an eating place where nobody eats, sits, cooks or holds anything", "a line-up"; MAIN's decisions, DIR's places): Uncle Benny and Auntie Rose still sit at their table, across it from each other; the old couple stand a little off, under the awning's edge; and he is one of them, by the kerb, behind the
+        boy. RINGAT is where they all stand from the first picture of him alone (`ringCross`, a cut): nobody sees those four get up and come. World metres, degrees as above; `sit`: a stool of the table (b_zvillage.js: 0.445 m) */
+-    const RINGFIRST = { benny: { x: -1.94, z: 97.3, ry: 0, sit: true }, rose: { x: -1.94, z: 98.7, ry: 180, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 222 }, mala: { x: -1.5, z: 102.4, ry: 138 } };
++    const RINGFIRST = { benny: { x: -1.24, z: 97.5, ry: 0, sit: true }, rose: { x: -1.24, z: 98.9, ry: 180, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 222 }, mala: { x: -1.5, z: 102.4, ry: 138 } };
+     for (const n in RINGFIRST) RINGFIRST[n].ry = rad54(RINGFIRST[n].ry);
+     const ringCross = (T) => T && T.zv54o3 != null ? T.zv54o3 - 0.15 : -9, ringMark = (n, t, T) => (T && t < ringCross(T) && RINGFIRST[n]) || RING.at[n];
+     /* where HE is at the film's moment: by the kerb; then through them and out to the path's first light; where the film's own eye always stood. (c_zzahim.js may say it of his body as it stands: `himAt54`; these are the numbers it goes by) */
+diff --git a/masters/v32.0/parts/c_zzahim.js b/masters/v32.0/parts/c_zzahim.js
+index e05608d7..19c1f1e2 100644
+--- a/masters/v32.0/parts/c_zzahim.js
++++ b/masters/v32.0/parts/c_zzahim.js
+@@ -26,7 +26,7 @@
+     const HIM54 = cast.zavier ? ctx.lib.himself(THREE, { P: cast.zavier, put, pose, look: lookNow, back: lookBack, yaw, pitch, camera, lines: LINES, secs: SECS, get who() { return NAME54; }, person: (n) => cast[n], all: NINE, films: [FILMSAPI.films, ['open', 'fence', 'turn'], FILMSAPI], way: himWay54, to: HIMTO54, thinks: HIMTHINKS54,
+       /* THE SUPPER: HE BEGINS AMONG THEM (28 Dec 2026: two readers of the storyboard who heard nothing took the man who stood before them all from the first second for a stranger, or a ghost): in the light, a step behind the boy's shoulder and beside his aunt, one of ten people. He looks at whoever speaks; at the boy; and once where the boy looks. When it has fallen to him he makes up his mind,
+          goes through them out onto the path, where the film's own eyes have stood all along, says the first word with his last step and the rest to their faces (DIR's places and seconds, ag/dir/TO-HIM.md) */
+-      marks: { open: (T) => [[0, { x: 1.72, z: 97.55, ry: -1.22, at: [-2.2, 1.1, 98.0] }], [T.zv54o3 + 1.2, { cut: false, go: [[T.zv54o3 + 1.48, 1.72, 97.55], [T.zv54o3 + 2.43, 0.60, 96.95], [T.zv54o3 + 3.48, 0.35, 95.55], [T.zv54o4 + 0.40, 0.20, 94.10]] }], [T.zv54o4 + 0.75, null]], turn: (T) => [[T.above, { out: true }], [T.back, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, T.ly54o1 - 0.1, [-2.2, 1.1, 98.0]], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.js54o2, 'jason'], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.1, 'desmond'],
++      marks: { open: (T) => [[0, { x: -2.4, z: 98.2, ry: 1.571 }], [T.ly54o2 + 0.09, { cut: false, go: [[T.ly54o2 + 0.09, -2.4, 98.2], [T.ly54o2 + 1.14, -2.2, 99.6], [T.ly54o2 + 2.54, -0.3, 99.5], [T.ly54o2 + 3.74, 0.65, 98.25], [T.ly54o2 + 4.64, 1.72, 97.55]] }], [T.ly54o2 + 5.1, { cut: false, x: 1.72, z: 97.55, ry: 2.57 }], [T.zv54o3 + 1.2, { cut: false, go: [[T.zv54o3 + 1.48, 1.72, 97.55], [T.zv54o3 + 2.43, 0.60, 96.95], [T.zv54o3 + 3.48, 0.35, 95.55], [T.zv54o4 + 0.40, 0.20, 94.10]] }], [T.zv54o4 + 0.75, null]], turn: (T) => [[T.above, { out: true }], [T.back, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, T.rs54o1 - 0.1, 'benny'], [T.rs54o1 - 0.1, T.ly54o1 - 0.1, 'rose'], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.js54o2, 'jason'], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.1, 'desmond'],
+           [T.js54o3 - 0.1, T.ly54o3 - 0.1, 'jason'], [T.ly54o3 - 0.1, T.ly54o3 + 3.7, 'lily'], [T.ly54o3 + 3.7, T.js54o4, 'ryan'], [T.js54o4, T.zv54o3 - 0.1, 'jason'], [T.zv54o3 - 0.1, T.zv54o3 + 1.5, [-0.2, 1.6, 99.9]], [T.zv54o3 + 1.5, T.zv54o4 - 0.19, [0.2, 1.42, 86]]], A: himAltar54, B: himAltar54, D: himAltar54, C: (T) => [[T.later, T.later + 2.6, [HX - 3.5, 1.4, -2.6]], [T.later + 2.6, T.later + 5.4, [HX + 0.2, 1.4, 6]], ...himAltar54(T)] }, places: (f, n) => { const q = f === 'open' ? RING.at[n] : f === 'fence' ? FENCE.at[n] : null; return q ? [q.x, q.z] : null; }, deeds: { open: (T) => [/* (the old couple's joke; and the boy made welcome: his kindest face of this film) */ { t: T.rs54o1 + 0.55, to: T.rs54o1 + 2.7, a: 0.7, b: 0.9, v: { mouthSmileLeft: 0.17, mouthSmileRight: 0.17, cheekSquintLeft: 0.10, cheekSquintRight: 0.10 } }, { t: T.zv54o2 - 0.35, to: T.zv54o2 + 1.5, a: 0.5, b: 0.7, v: { mouthSmileLeft: 0.18, mouthSmileRight: 0.18, cheekSquintLeft: 0.10, cheekSquintRight: 0.10 } }, { t: T.zv54o3 - 0.3, to: T.zv54o3 + 1.3, a: 0.55, b: 0.7, v: { browDownLeft: 0.2, browDownRight: 0.2, browInnerUp: 0.08 } }, { t: T.zv54o3 + 0.35, to: T.zv54o3 + 1.15, a: 0.35, b: 0.4, v: { mouthPressLeft: 0.24, mouthPressRight: 0.24 } }, { t: T.zv54o3 + 1.3, to: T.zv54o3 + 1.75, a: 0.2, b: 0.4, v: { jawOpen: 0.07, mouthFunnel: 0.06 } }] },
+       ground: (x, z) => flatGround(x, z), solids: himSolids54,
+       lit: () => { nightWho54 = ['zavier']; try { nightTick(); } finally { nightWho54 = NINE; } faceLand(cast.zavier); }, faces: () => FC54 }) : null;
 diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
-index 6355a54d..559b3ad2 100644
+index 6355a54d..ec47b236 100644
 --- a/masters/v32.0/parts/z_tail.js
 +++ b/masters/v32.0/parts/z_tail.js
 @@ -96,18 +96,18 @@
@@ -177,7 +106,7 @@ index 6355a54d..559b3ad2 100644
      const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
      return {
 -      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
-+      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [
++      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), marks: SHOTS54.marks(O), cut: [
          [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"

@@ -27,3 +27,6 @@ Thank you for carrying my three files; the marks above in RINGAT are yours to wr
 THE VILLAGE AT THE ENDS: C: I want Rose (0.70, 82.38), Mei Ling (0.40, 84.78), Jason (-0.35, 84.44) where they are today: one picture of the three from (2.6, 81.0). The rest as you like.
 
 MENDED 11:25 (seen in pictures; this stands): THE TABLE is `setAt(-1.6, 98.2, 0)`, nearer to the rest: BENNY on the stool (-1.24, 97.5) facing Rose, ROSE on (-1.24, 98.9) facing Benny. Zavier stands at its far end (-2.4, 98.2) till Lily calls him ("Brother", 24.11): Lily's look goes there, then comes with him round behind Rose to (1.72, 97.55), where he is at 28.75. Everything else above stands.
+- 11:15 · THE SUPPER'S LAST WORD, all of it on one page: ag/dir/OUT/PLACES-OPENING.md
+- 11:40 · YOURS TO CARRY (c_ymorning.js, morningPour): THE STOOL STAYS on the balcony when they have gone, in every ending (today it goes at `later`, and in A my picture is his back, the city, and the stool with nobody on it): `M0.stool.visible = t >= T.balcony; if (M0.stool.visible) {` instead of `= onBalc; if (onBalc) {`.
+- 11:40 · B, ON THE WAY HOME, seen from behind him and the boy: they should look round as they go, one after another, past him: Jason first, then Auntie Rose, Mei Ling, Uncle Benny (each about a second, eased, a step apart). Today nobody does, and the picture is about that.
