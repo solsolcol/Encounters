@@ -1,0 +1,15 @@
+{
+ "id": "28114818-HEADS",
+ "by": "HEADS",
+ "commit": "b30915667f1186ce1367b35de0967fb44d0f1fc0",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/heads/in && cp  farm-with/dmparts.b64 /root/heads/in/ && ls -la /root/heads/in | tail -3",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28114818-HEADS.patch"
+}
