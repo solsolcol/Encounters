@@ -1,0 +1,21 @@
+{
+ "id": "28095619-LENS",
+ "by": "LENS",
+ "commit": "6e7711ba92a7e7752b318f1092a5d0be5599f116",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "same pictures e5c5",
+   "run": "bash farm-with/same.sh e5c5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "same pictures e5c2",
+   "run": "bash farm-with/same.sh e5c2",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28095619-LENS.patch"
+}
