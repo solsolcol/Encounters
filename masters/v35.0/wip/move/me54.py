@@ -16,6 +16,6 @@ rep("      for (const n of NINE) { const weak = (t) =>","""      /* (at the supp
 # (ending D: from the second each has come round to Uncle Benny on the road their eyes are on him, till the village; they had looked "ahead", which swings with a head that is ahead of its body: four glances there and back. Only where MOVE's c_yfilm.js beside this file says when: SEES54)
 import os
 yf=os.path.join(os.path.dirname(os.path.abspath(p)),'c_yfilm.js')
-if os.path.exists(yf) and 'SEES54' in open(yf,encoding='utf-8').read():
-    rep("        M[n] = { seq: L }; }\n","        if (name === 'D' && SEES54[n] != null) { const s = SEES54[n], e = T.village, was = L.filter(q => q[0] <= e).pop(); L.splice(0, L.length, ...L.filter(q => q[0] < s), [s, 'benny'], [e, was ? was[1] : 'ahead'], ...L.filter(q => q[0] > e)); }      // (they have seen him go down: him, till the village)\n        M[n] = { seq: L }; }\n",'D')
+if os.path.exists(yf) and 'RUNS54' in open(yf,encoding='utf-8').read():
+    rep("        M[n] = { seq: L }; }\n","        if (name === 'D' && SEES54[n] != null) { const s = SEES54[n], r = Math.min(s - 0.1, RUNS54(n)), e = T.village, was = L.filter(q => q[0] <= e).pop(); L.splice(0, L.length, ...L.filter(q => q[0] < r), [r, 'ahead'], [s, 'benny'], [e, was ? was[1] : 'ahead'], ...L.filter(q => q[0] > e)); }      // (who runs looks where he runs, not at who shouts; and once they have seen him go down: him, till the village)\n        M[n] = { seq: L }; }\n",'D')
 open(p,'w',encoding='utf-8').write(s); print('laid')

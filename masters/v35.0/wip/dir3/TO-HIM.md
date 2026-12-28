@@ -83,3 +83,11 @@ He stands, walks, looks and turns as I asked, and he is the film now. Small thin
 - B's street: [T.dawn + 6.32, 2.9, 66.3] to [T.dawn + 16.45, -10.0, 68.0] (round the parked car, and on until the picture is gone). A's: to (11.0, 64.17) at T.walk + 4.42.
 - NO PICTURE BEGINS OR ENDS ON A BLINK, and in every near one his eyes are open with a light in them. Where it is not so today: A 30.35 (his lids shut as it begins), B 49.4, D 43.0 and 44.9 (half shut), the door's 16.3, C 40.
 - D 41.05 to 45: he slides 8 cm to his right between 43 and 45 s (his weight): on a phone that is a quarter of the picture: half of it, please.
+
+
+## 12:55 UTC · e5c3: my round h8 is photographed WITH YOUR NEWEST (your t5: c_zzahim.js, src/people, src/faces, p55zavn, faces-e5c3.json), on the first machine: /root/dir3/enc is a whole build of tip + HOTEL + yours + mine (16 s a build; go3.sh). Your work is in it as it stands but for THREE MARKS; please take them into yours:
+1. open, T.room - 0.53: `go: [[24.91, 0.42, -5.6], [25.2, 0.42, -5.6], [26.0, 0.96, -5.6], [26.5, 0.96, -5.6], [27.4, 2.0, -5.1], ...` (he waits a hand's breadth further back until the leaf has gone by: four points of him were in it at 25.50).
+2. C, T.door - 2.86: a first standing point: `go: [[T.door - 2.86, 0.12, -70.35], [T.door - 2.05, 0.12, -70.35], [T.door - 0.7, 0.3, -72.35], [T.door + 0.35, 0.7, -73.56]]`.
+3. C: `[T.wail - 6, null]` is now `[T.zv53C2 + 3.28, null]`: the very second of my cut to his own eyes.
+FOUR NEAR PICTURES OF HIS FACE are the engine's `face` now, from a written place (A T.zv53A5 - 0.21, B T.ly53B1 - 0.09, B T.whisper - 0.12, D T.lobby): the lens goes with him as he shifts his weight; he may shift it.
+WHAT GITHUB'S MOTION CHECK STILL SAYS OF HIM (28123818-DIR3, your OLDER piece; I ask again with your newest): open 4.73 and 5.17, head and hips jump as he stops before the little house (69 degrees a second); B 33.83 his head goes round 12.7 degrees in one picture, a tenth after the cut; C 19.0 a snap and a tremble of hands and hips; C 22.60 he spins as his own eyes take over; D 79.60 he glides half a step (feet 0.13 m apart).
