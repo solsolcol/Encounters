@@ -1,17 +1,103 @@
 {
  "chapter": "e5c3",
  "frame": "phone",
- "asset": "e5c3.7525b0c3b9.js",
- "sha1": "407a5e66f72bef8f72158a4ad3734c7a0a0953bc",
- "at": "2026-12-28T15:39:15.085Z",
+ "asset": "e5c3.1ea561d77f.js",
+ "sha1": "d6196663e22370be29c19964eee9e2e6e1890617",
+ "at": "2026-12-28T16:16:29.452Z",
  "films": {
   "open": {
    "secs": 35,
    "frames": 1048,
    "read": {
-    "pim": 108
+    "pim": 181,
+    "zavier": 761
    },
-   "faults": []
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 7.7,
+     "t1": 7.73,
+     "n": 2,
+     "worst": 83.69,
+     "note": "per cent of the eye shut, and no blink: half closed",
+     "seen": 2,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 10.17,
+     "t1": 11.63,
+     "n": 45,
+     "worst": 93.52,
+     "note": "per cent of the eye shut, and no blink: half closed",
+     "seen": 45,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "face",
+     "who": "zavier",
+     "t0": 14.6,
+     "t1": 14.6,
+     "n": 1,
+     "worst": 4.15,
+     "note": "degrees off what they look at: the eyes do not hold it",
+     "seen": 1,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "skin",
+     "who": "zavier",
+     "t0": 25,
+     "t1": 25.1,
+     "n": 2,
+     "worst": 21,
+     "note": "points of the body inside the solid at x 1.0, z -5.6",
+     "seen": 2,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 1577.64,
+     "note": "head",
+     "seen": 0,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "snap",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 1564.11,
+     "note": "hips",
+     "seen": 0,
+     "take": "Rest_In"
+    },
+    {
+     "state": "NEW",
+     "kind": "spin",
+     "who": "zavier",
+     "t0": 15,
+     "t1": 15,
+     "n": 1,
+     "worst": 744.63,
+     "note": "",
+     "seen": 0,
+     "take": "Rest_In"
+    }
+   ]
   },
   "door": {
    "secs": 25.4,
@@ -251,14 +337,14 @@
   }
  },
  "looked": {
-  "doors": 63,
-  "walls": 3664,
+  "doors": 83,
+  "walls": 3878,
   "seats": 0,
   "car": 0,
-  "faces": 3853,
-  "stoop": 7567
+  "faces": 4366,
+  "stoop": 7965
  },
- "new": 1,
+ "new": 8,
  "known": 0,
  "meant": 14,
  "dnf": 0,

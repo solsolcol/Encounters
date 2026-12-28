@@ -1,0 +1,1 @@
+[{ n: 'h06.10', film: 'opening', t: 6.1 }, { n: 'h07.40', film: 'opening', t: 7.4 }, { n: 'h14.30', film: 'opening', t: 14.3 }, { n: 'h20.60', film: 'opening', t: 20.6 }, { n: 'h24.00', film: 'opening', t: 24.0 }, { n: 'h26.20', film: 'opening', t: 26.2 }, { n: 'h31.00', film: 'opening', t: 31.0 }]

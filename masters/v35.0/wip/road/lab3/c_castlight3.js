@@ -77,7 +77,7 @@
       const R = ROOMS[at === '2' ? 'r214' : at === '5' ? 'r508' : 'r304']; if (!R) return 9; if (Math.abs(z - (R.P.z + doorZ(R.bi))) > DOOR_W / 2 + 0.15) t(x - R.x0, R.x0, z, 1, 0); t(R.zt - z, x, R.zt, 0, -1); t(z - R.zb, x, R.zb, 0, 1); return best; }
     /* (`lamps` is asked first of all, before anybody is lit: the place is put in order for the lens of this very picture (its volumes summed as its lamps burn now), or whoever stands where a cut goes would have the last place's light for one picture) */
     const out53 = ctx.lib.light(THREE, { who: { desmond: { P: () => cast.desmond }, pim: { P: () => cast.pim, hair: 0.28 }, lily: { P: () => cast.lily },
-        zavier: { P: () => cast.zavier || null, rim: 0.8, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74], red: [2.12, 0.72] } },
+        zavier: { P: () => cast.zavier || null, clean: true, rim: 0.8, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74], red: [2.12, 0.72] } },
       /* (28 Dec 2026: the opening goes live first; a film whose name is not in here, and play, are as they were, bit for bit, until each of them is) */
       today: (f) => !ONLIT53.includes(f),
       lamps: () => { LAY53++; camera.getWorldPosition(_lcW); if (_lcW.distanceToSquared(_camW) > 0.04) worldTick(camera); return LAMPS53; }, own: (x) => owned.push(x), cube: cube53, wall: wall53, ground: (x, z) => flatGround(x, z), place: (x, z) => { const v = door53(x, z); return v <= 0 ? 'hotel' : v >= 1 ? 'street' : ['street', 'hotel', v]; }, places: @PLACES3@, numbers: { back: [0.2, 0.1, 0.2, 0.3], nose: 0.6 }, blobs: false,

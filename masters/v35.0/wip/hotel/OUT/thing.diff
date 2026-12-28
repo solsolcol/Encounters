@@ -1,8 +1,8 @@
 diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
-index 0b8174f4..50db7203 100644
+index 0b8174f4..b8b54e2d 100644
 --- a/docs/inventory/allow.json
 +++ b/docs/inventory/allow.json
-@@ -91,6 +91,30 @@
+@@ -91,6 +91,38 @@
    {
     "what": "prop gone: Box 24 the street and the lobby<e5c3: 3 -> 2",
     "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"), R291: nothing is gone: one joined batch of 24 points (the clock's two hands stand as they stood): its paint has more in it now"
@@ -30,6 +30,14 @@ index 0b8174f4..50db7203 100644
 +  {
 +   "what": "table gone: EAW",
 +   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how strong they were"
++  },
++  {
++   "what": "prop gone: card 4 the force and his breath i<e5c3: 86 -> 0",
++   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing, the dark in its doorway and his breath in his open sight were eighty-six flat round puffs, and are six things that stand in the room: one body of smoke, the dark in its doorway, his breath, and the embers and fine sparks with them (b_worldx_smoke.js), at the same places and seconds"
++  },
++  {
++   "what": "prop gone: card 4 his breath, gold, out of S<e5c3: 16 -> 0",
++   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: his gold breath with his sight shut was sixteen flat round puffs, and is one gold mist in threads with a few fine sparks in it (b_worldx_smoke.js), at the same places and seconds"
    }
   ],
   "ch4": [
@@ -123,7 +131,7 @@ index 674a20e1..18a80d5d 100644
      function lightTable() { return { RLP, RLAT, RLG, RLPT, RLNEAR, RLU, ST53 }; }
 diff --git a/masters/v31.0/parts/b_worldx_smoke.js b/masters/v31.0/parts/b_worldx_smoke.js
 new file mode 100644
-index 00000000..8dc72cb3
+index 00000000..d35d5b3b
 --- /dev/null
 +++ b/masters/v31.0/parts/b_worldx_smoke.js
 @@ -0,0 +1,130 @@
@@ -223,34 +231,34 @@ index 00000000..8dc72cb3
 +      if (!S) return; const on = k > 0.004 && (kind === 1 || (T >= 0 && T < blow + life * 1.3)); S.q.visible = on; if (!on) return; const U = S.U; U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dir[0], dir[1], dir[2], reach); U.uE.value.set(wide, blow, life, kind); U.uC.value.set(col[0], col[1], col[2], k);
 +      { const W = (typeof innerWidth === 'number' && innerWidth > 0 ? innerWidth : 390) * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1) * (S.vis ? 0.5 : 1); U.uV.value.set(W, W / Math.max(0.2, camera.aspect)); if (S.vis && SMK.dep) U.uRes.value.set(SMK.dep.uRes.value.x, SMK.dep.uRes.value.y, 1); } }
 +    /* THE BREATH ITSELF, walked through from the eye as the smoke is: `uA` his lips and how long ago he began, `uB` the way and how far it can go, `uK` its strength, how far it hides what is behind it, whether the world's depth is known (his open sight), how gentle; `uW` the corridor's two walls and 508's open doorway (the middle, half its width; 0: no walls here): what goes in at the door is seen through the door alone */
-+    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nin vec3 vW;\nout vec4 oC;\n'
++    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform float uTh;\nin vec3 vW;\nout vec4 oC;\n'
 +      + 'float n3(vec3 p) { return texture(tN, p).r; }\nfloat sq(float x) { return x * x; }\nfloat ridge(float m) { return pow(1.0 - abs(2.0 * m - 1.0), 2.6); }\n'
 +      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0), rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
 +      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - (0.05 + 0.14 * uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
 +      + '  float a = n3(vec3((p.x - fr * 0.78) * 0.62, p.y * 0.93 - T * 0.14, p.z * 0.93 + 0.2)), b = n3(vec3((p.x - fr * 0.66) * 1.75 + a * 0.35, p.z * 2.45 + a * 0.5, p.y * 2.45 - T * 0.25)), n = a * 0.54 + b * 0.46;\n'
-+      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 2.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
++      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
 +      /* (threads: thin sheets of it, drawn out along the way he blows) */
-+      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.50 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.95 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
++      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.34 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.65 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
 +      + 'void main() {\n  vec3 rd = normalize(vW - cameraPosition), g = cameraPosition - uA.xyz, dr = uB.xyz, sd = normalize(cross(dr, vec3(0.0, 1.0, 0.0))), up = cross(sd, dr);\n'
 +      + '  vec3 o = vec3(dot(g, dr), dot(g, up), dot(g, sd)), d = vec3(dot(rd, dr), dot(rd, up), dot(rd, sd)); d += vec3(lessThan(abs(d), vec3(1e-5))) * 2e-5;\n'
 +      + '  vec3 t0 = (uLo - o) / d, t1 = (uHi - o) / d, mn = min(t0, t1), mx = max(t0, t1); float a = max(max(mn.x, mn.y), max(mn.z, 0.05)), b = min(min(mx.x, mx.y), mx.z), zb = 1e3, T = uA.w;\n'
 +      + '  if (uK.z > 0.5) { float z = texture(uDepth, gl_FragCoord.xy / uRes).r * 2.0 - 1.0; zb = projectionMatrix[3][2] / (z + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); }\n'
 +      + '  if (uW.w > 0.0) { float x = abs(rd.x) < 1e-5 ? 1e-5 : rd.x, l = (uW.x - cameraPosition.x) / x, m = (uW.y - cameraPosition.x) / x; if (l > 0.02) zb = min(zb, l); vec3 h = cameraPosition + rd * m; if (m > 0.02 && (abs(h.z - uW.z) > uW.w || h.y > 2.06)) zb = min(zb, m); }\n'
 +      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-1.7 * T)), tl = uB.w * 0.90 * (1.0 - exp(-1.7 * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = 0.1 + 0.8 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec4 c = vec4(0.0);\n'
-+      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06, 0.30, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * 8.5);\n'
-+      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.90, 0.58, 0.17), vec3(1.0, 0.85, 0.46), min(1.0, k * 0.9)), vec3(1.0, 0.68, 0.24), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
-+      + '  if (c.a < 0.003) discard; oC = vec4(c.rgb, c.a * uK.y) * uK.x; }';
++      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.26 * uK.w, 0.30 + 0.50 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh);\n'
++      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.76, 0.34), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
++      + '  if (c.a < 0.003) discard; oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
 +    function plumeMake(name, vis) {
 +      if (!SMK.box) { SMK.box = new THREE.BoxGeometry(1, 1, 1); SMK.box.deleteAttribute('uv'); SMK.box.deleteAttribute('normal'); owned.push(SMK.box); }
-+      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
++      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: 8.5 }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
 +      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
 +      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
 +    }
-+    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through */
-+    function plumeLay(V, T, from, dir, reach, k, gentle, wall) {
++    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it) */
++    function plumeLay(V, T, from, dir, reach, k, gentle, wall, thick) {
 +      if (!V) return; const on = k > 0.004 && T > 0.01 && T < 1.5; V.q.visible = on; if (!on) return; const U = V.U, lo = U.uLo.value, hi = U.uHi.value, dr = V.a.set(dir[0], dir[1], dir[2]).normalize(), sd = V.b.set(-dr.z, 0, dr.x).normalize(), up = V.c.crossVectors(sd, dr);
 +      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + (0.05 + 0.14 * gentle) * fr * fr, rm);
-+      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
++      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value = thick; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
 +      const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2; V.q.position.set(from[0] + dr.x * cx + up.x * cy, from[1] + dr.y * cx + up.y * cy, from[2] + dr.z * cx + up.z * cy); V.q.quaternion.setFromRotationMatrix(V.m4.makeBasis(dr, up, sd)); V.q.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
 +      /* (the lens inside its box, close to his face: the box's far side is drawn then, whatever stands before it) */
 +      if (!V.vis) { const e = camera.matrixWorld.elements, x = e[12] - from[0], y = e[13] - from[1], z = e[14] - from[2], a = x * dr.x + y * dr.y + z * dr.z, b = x * up.x + y * up.y + z * up.z, c = x * sd.x + z * sd.z, inn = a > lo.x - 0.12 && a < hi.x + 0.12 && b > lo.y - 0.12 && b < hi.y + 0.12 && Math.abs(c) < rm + 0.12; V.q.material.side = inn ? THREE.BackSide : THREE.FrontSide; V.q.material.depthTest = !inn; }
@@ -258,7 +266,7 @@ index 00000000..8dc72cb3
 +    /* THE LIGHT OF HIS BREATH on what it passes (the paint's own program, uBR in b_worldl_light.js): it goes with the thick of the sparks, and is out with them */
 +    function breathLight(T, from, dir, reach, k) { const B = RLU.uBR.value; if (!(k > 0) || !(T >= 0 && T < 1.5)) { B.w = 0; return; } const e = 1 - Math.exp(-Math.max(0, T - 0.10) * 2.3), s = reach * 0.78 * e; B.set(from[0] + dir[0] * s, from[1] + dir[1] * s + 0.02, from[2] + dir[2] * s, 0.62 * k * Math.min(1, T / 0.14) * Math.pow(Math.max(0, 1 - T / 1.5), 1.2)); }
 diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
-index 8c1e2b75..2d53f0eb 100644
+index 8c1e2b75..526bf651 100644
 --- a/masters/v31.0/parts/c_play.js
 +++ b/masters/v31.0/parts/c_play.js
 @@ -884,64 +884,19 @@
@@ -381,7 +389,7 @@ index 8c1e2b75..2d53f0eb 100644
 +      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) breathLight(-1); return; }
 +      const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
 +      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
-+      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
++      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
 +    }
 +    /* (the puffs' own hand, which the films still name) */
 +    function goldPut() {}
@@ -450,7 +458,7 @@ index 8c1e2b75..2d53f0eb 100644
      function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
  
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 18a1e247..3527e2e4 100644
+index 18a1e247..8f321f4b 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -4960,7 +4960,7 @@
@@ -633,34 +641,34 @@ index 18a1e247..3527e2e4 100644
 +      if (!S) return; const on = k > 0.004 && (kind === 1 || (T >= 0 && T < blow + life * 1.3)); S.q.visible = on; if (!on) return; const U = S.U; U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dir[0], dir[1], dir[2], reach); U.uE.value.set(wide, blow, life, kind); U.uC.value.set(col[0], col[1], col[2], k);
 +      { const W = (typeof innerWidth === 'number' && innerWidth > 0 ? innerWidth : 390) * Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1) * (S.vis ? 0.5 : 1); U.uV.value.set(W, W / Math.max(0.2, camera.aspect)); if (S.vis && SMK.dep) U.uRes.value.set(SMK.dep.uRes.value.x, SMK.dep.uRes.value.y, 1); } }
 +    /* THE BREATH ITSELF, walked through from the eye as the smoke is: `uA` his lips and how long ago he began, `uB` the way and how far it can go, `uK` its strength, how far it hides what is behind it, whether the world's depth is known (his open sight), how gentle; `uW` the corridor's two walls and 508's open doorway (the middle, half its width; 0: no walls here): what goes in at the door is seen through the door alone */
-+    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nin vec3 vW;\nout vec4 oC;\n'
++    const BRF = 'precision highp float;\nprecision highp sampler3D;\nuniform mat4 viewMatrix, projectionMatrix;\nuniform vec3 cameraPosition;\nuniform sampler3D tN;\nuniform sampler2D uDepth;\nuniform vec2 uRes;\nuniform vec4 uA, uB, uK, uW;\nuniform vec3 uLo, uHi;\nuniform float uTh;\nin vec3 vW;\nout vec4 oC;\n'
 +      + 'float n3(vec3 p) { return texture(tN, p).r; }\nfloat sq(float x) { return x * x; }\nfloat ridge(float m) { return pow(1.0 - abs(2.0 * m - 1.0), 2.6); }\n'
 +      + 'float plume(vec3 p, float fr, float tl) {\n  float T = uA.w, x = max(p.x, 0.0), rad = (0.016 + mix(0.150, 0.235, uK.w) * pow(x + 1e-4, 0.85)) * (1.0 + 0.42 * exp(-sq((p.x - fr + 0.17) / 0.17)));\n'
 +      + '  float r = length(vec2(p.y - 0.035 * x * sin(p.x * 4.1 - T * 6.0) - (0.05 + 0.14 * uK.w) * x * x, p.z - 0.035 * x * cos(p.x * 3.3 - T * 5.0))) / rad, f = min(1.0 - r, min((p.x - tl) * 2.6 / (0.35 + x * 0.6), (fr - p.x) * 3.2)); if (f < -0.9) return 0.0;\n'
 +      + '  float a = n3(vec3((p.x - fr * 0.78) * 0.62, p.y * 0.93 - T * 0.14, p.z * 0.93 + 0.2)), b = n3(vec3((p.x - fr * 0.66) * 1.75 + a * 0.35, p.z * 2.45 + a * 0.5, p.y * 2.45 - T * 0.25)), n = a * 0.54 + b * 0.46;\n'
-+      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 2.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
++      + '  float d = smoothstep(0.02, 0.85, f + (n - 0.5) * 1.4); if (d <= 0.0) return 0.0; d *= 0.12 / (0.085 + rad) * exp(-1.9 * max(0.0, T - 0.42));\n'
 +      /* (threads: thin sheets of it, drawn out along the way he blows) */
-+      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.50 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.95 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
++      + '  return d * (0.19 + 1.57 * (0.65 * ridge(n3(vec3((p.x - fr * 0.70) * 0.34 + b * 0.22, p.y * 2.6 - T * 0.20 + a * 0.55 + p.x * 0.15, p.z * 2.6 + a * 0.35))) + 0.55 * ridge(n3(vec3((p.x - fr * 0.62) * 0.65 + a * 0.3, p.z * 4.6 + b * 0.5, p.y * 4.6 - T * 0.3))))); }\n'
 +      + 'void main() {\n  vec3 rd = normalize(vW - cameraPosition), g = cameraPosition - uA.xyz, dr = uB.xyz, sd = normalize(cross(dr, vec3(0.0, 1.0, 0.0))), up = cross(sd, dr);\n'
 +      + '  vec3 o = vec3(dot(g, dr), dot(g, up), dot(g, sd)), d = vec3(dot(rd, dr), dot(rd, up), dot(rd, sd)); d += vec3(lessThan(abs(d), vec3(1e-5))) * 2e-5;\n'
 +      + '  vec3 t0 = (uLo - o) / d, t1 = (uHi - o) / d, mn = min(t0, t1), mx = max(t0, t1); float a = max(max(mn.x, mn.y), max(mn.z, 0.05)), b = min(min(mx.x, mx.y), mx.z), zb = 1e3, T = uA.w;\n'
 +      + '  if (uK.z > 0.5) { float z = texture(uDepth, gl_FragCoord.xy / uRes).r * 2.0 - 1.0; zb = projectionMatrix[3][2] / (z + projectionMatrix[2][2]) / max(0.05, -(viewMatrix * vec4(rd, 0.0)).z); }\n'
 +      + '  if (uW.w > 0.0) { float x = abs(rd.x) < 1e-5 ? 1e-5 : rd.x, l = (uW.x - cameraPosition.x) / x, m = (uW.y - cameraPosition.x) / x; if (l > 0.02) zb = min(zb, l); vec3 h = cameraPosition + rd * m; if (m > 0.02 && (abs(h.z - uW.z) > uW.w || h.y > 2.06)) zb = min(zb, m); }\n'
 +      + '  b = min(b, zb); if (b <= a) discard;\n  float fr = uB.w * (1.0 - exp(-1.7 * T)), tl = uB.w * 0.90 * (1.0 - exp(-1.7 * max(0.0, T - 0.55))) - 0.03, st = (b - a) / 22.0, j = 0.1 + 0.8 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec4 c = vec4(0.0);\n'
-+      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06, 0.30, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * 8.5);\n'
-+      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.90, 0.58, 0.17), vec3(1.0, 0.85, 0.46), min(1.0, k * 0.9)), vec3(1.0, 0.68, 0.24), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
-+      + '  if (c.a < 0.003) discard; oC = vec4(c.rgb, c.a * uK.y) * uK.x; }';
++      + '  for (int i = 0; i < 22; i++) { float t = a + st * (float(i) + j), k = plume(o + d * t, fr, tl); if (k <= 0.002) continue; k *= smoothstep(0.06 + 0.26 * uK.w, 0.30 + 0.50 * uK.w, t) * smoothstep(0.0, 0.14, zb - t); float al = 1.0 - exp(-k * st * uTh);\n'
++      + '    c.rgb += (1.0 - c.a) * al * mix(mix(vec3(0.98, 0.76, 0.30), vec3(1.0, 0.89, 0.52), min(1.0, k * 0.9)), vec3(1.0, 0.76, 0.34), 0.8 * uK.w); c.a += (1.0 - c.a) * al; if (c.a > 0.98) break; }\n'
++      + '  if (c.a < 0.003) discard; oC = vec4(min(vec3(1.0), c.rgb * pow(c.a, -0.28 * (1.0 - uK.z))), c.a * uK.y) * uK.x; }';
 +    function plumeMake(name, vis) {
 +      if (!SMK.box) { SMK.box = new THREE.BoxGeometry(1, 1, 1); SMK.box.deleteAttribute('uv'); SMK.box.deleteAttribute('normal'); owned.push(SMK.box); }
-+      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
++      const U = { tN: { value: smokeGrain() }, uDepth: vis && SMK.dep ? SMK.dep.uDepth : { value: null }, uRes: vis && SMK.dep ? SMK.dep.uRes : { value: new THREE.Vector2(1, 1) }, uA: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector4(0, 0, -1, 1) }, uK: { value: new THREE.Vector4() }, uW: { value: new THREE.Vector4() }, uTh: { value: 8.5 }, uLo: { value: new THREE.Vector3() }, uHi: { value: new THREE.Vector3() } };
 +      const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SMKV, fragmentShader: BRF, uniforms: U, side: vis ? THREE.BackSide : THREE.FrontSide, transparent: true, depthTest: !vis, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: vis ? THREE.OneFactor : THREE.ZeroFactor, blendDstAlpha: vis ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor });
 +      m.toneMapped = false; m.fog = false; mats.push(m); const q = new THREE.Mesh(SMK.box, m); q.name = name; q.frustumCulled = false; q.visible = false; q.renderOrder = 5; if (vis) q.layers.set(ctx.visionLayer); const V = { q, U, vis, m4: new THREE.Matrix4(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() }; SMK.vols.push(V); return V;
 +    }
-+    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through */
-+    function plumeLay(V, T, from, dir, reach, k, gentle, wall) {
++    /* laid at its time `T` since he began, from his lips along `dir`, `reach` how far it can go, `gentle` for one he blesses, close to him: wider, slower to be seen through; `thick` how much there is of it (less where the lens looks along it) */
++    function plumeLay(V, T, from, dir, reach, k, gentle, wall, thick) {
 +      if (!V) return; const on = k > 0.004 && T > 0.01 && T < 1.5; V.q.visible = on; if (!on) return; const U = V.U, lo = U.uLo.value, hi = U.uHi.value, dr = V.a.set(dir[0], dir[1], dir[2]).normalize(), sd = V.b.set(-dr.z, 0, dr.x).normalize(), up = V.c.crossVectors(sd, dr);
 +      const fr = reach * (1 - Math.exp(-1.7 * T)), tl = Math.max(0, reach * 0.90 * (1 - Math.exp(-1.7 * Math.max(0, T - 0.55))) - 0.03), rm = (0.016 + (0.150 + 0.085 * gentle) * Math.pow(fr, 0.85)) * 1.75; lo.set(tl - 0.02, -rm, -rm); hi.set(fr + 0.10, rm + (0.05 + 0.14 * gentle) * fr * fr, rm);
-+      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
++      U.uA.value.set(from[0], from[1], from[2], T); U.uB.value.set(dr.x, dr.y, dr.z, reach); U.uK.value.set(k, V.vis ? 0.85 : gentle ? 0.12 : 0.60, V.vis && SMK.dep ? 1 : 0, gentle); U.uTh.value = thick; if (wall) U.uW.value.set(wall[0], wall[1], wall[2], wall[3]); else U.uW.value.w = 0;
 +      const cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2; V.q.position.set(from[0] + dr.x * cx + up.x * cy, from[1] + dr.y * cx + up.y * cy, from[2] + dr.z * cx + up.z * cy); V.q.quaternion.setFromRotationMatrix(V.m4.makeBasis(dr, up, sd)); V.q.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
 +      /* (the lens inside its box, close to his face: the box's far side is drawn then, whatever stands before it) */
 +      if (!V.vis) { const e = camera.matrixWorld.elements, x = e[12] - from[0], y = e[13] - from[1], z = e[14] - from[2], a = x * dr.x + y * dr.y + z * dr.z, b = x * up.x + y * up.y + z * up.z, c = x * sd.x + z * sd.z, inn = a > lo.x - 0.12 && a < hi.x + 0.12 && b > lo.y - 0.12 && b < hi.y + 0.12 && Math.abs(c) < rm + 0.12; V.q.material.side = inn ? THREE.BackSide : THREE.FrontSide; V.q.material.depthTest = !inn; }
@@ -790,7 +798,7 @@ index 18a1e247..3527e2e4 100644
 +      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) breathLight(-1); return; }
 +      const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
 +      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
-+      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
++      plumeLay(V, T, from, dir, soft ? 1.25 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
 +    }
 +    /* (the puffs' own hand, which the films still name) */
 +    function goldPut() {}
@@ -858,3 +866,327 @@ index 18a1e247..3527e2e4 100644
      }
      function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
  
+diff --git a/tools/net/allow/e5c3-thing.json b/tools/net/allow/e5c3-thing.json
+new file mode 100644
+index 00000000..400aa56a
+--- /dev/null
++++ b/tools/net/allow/e5c3-thing.json
+@@ -0,0 +1,318 @@
++[
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer 4 < the force and his breath in Spirit Visio*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "Buffer 4 < his breath, gold, out of Spirit Vision*",
++"sign": "gone",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "the thing itself 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "the thing itself 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "the thing itself 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the thing itself 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "the dark in its doorway 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "the dark in its doorway 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "the dark in its doorway 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the dark in its doorway 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "what flies with it 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "what flies with it 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "what flies with it 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "what flies with it 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "his breath 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "his breath 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "his breath 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "his breath 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "the sparks in his breath 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "the sparks in his breath 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "the sparks in his breath 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the sparks in his breath 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "his breath, in his sight 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "his breath, in his sight 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "his breath, in his sight 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "his breath, in his sight 24 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "mover",
++"who": "the sparks in his breath, in his sight 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "seen",
++"who": "the sparks in his breath, in his sight 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "paint",
++"who": "the sparks in his breath, in his sight 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++},
++{
++"chapter": "e5c3",
++"seg": "*",
++"kind": "thing",
++"who": "the sparks in his breath, in his sight 4 *",
++"why": "(Chad's R24 of docs/V31.0-E5C3-PLAN.md: \"some sort of red and black smoke entity. Its current shape is weird\", \"make the blowing effect more golden\"; R291) the thing, the dark in its doorway and his breath were 56, 22 and 16 round puffs, each a sprite of its own; each is ONE body walked through from the eye now, with a few embers or a few fine sparks beside it (masters/v31.0/parts/b_worldx_smoke.js): the puffs are gone and the bodies come and go at the very seconds the puffs did"
++}
++]

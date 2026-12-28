@@ -12,7 +12,7 @@ def plume(x,y,z,T,P):
     d=ss(.02,.85,f+(n-.5)*P['ed']); d=d*(.12/(.085+rad))*np.exp(-P['fade']*max(0,T-.28)*1.6)
     if P.get('th',0)>0:
         # threads: thin bright sheets drawn out along the way he blows
-        m=n3((x-fr*.70)*.50+b*.22,y*2.6-T*.20+a*.55+x*.15,z*2.6+a*.35); m2=n3((x-fr*.62)*.95+a*.3,z*4.6+b*.5,y*4.6-T*.3); rg=(1-abs(2*m-1))**P['tp']*.65+(1-abs(2*m2-1))**P['tp']*.55
+        m=n3((x-fr*.70)*P.get('sx',.50)+b*.22,y*2.6-T*.20+a*.55+x*.15,z*2.6+a*.35); m2=n3((x-fr*.62)*P.get('sx',.50)*1.9+a*.3,z*4.6+b*.5,y*4.6-T*.3); rg=(1-abs(2*m-1))**P['tp']*.65+(1-abs(2*m2-1))**P['tp']*.55
         d=d*mix(1.0,.10+1.75*rg,P['th'])
     return np.where(f<-.9,0,d),n
 def draw(T,eye,at,fov,src,dr,bg,P,W=234,H=396,steps=16,wall=None):
@@ -27,7 +27,7 @@ def draw(T,eye,at,fov,src,dr,bg,P,W=234,H=396,steps=16,wall=None):
     for i in range(steps):
         tt=a+st*(i+j); q=[o[m]+dd[m]*tt for m in range(3)]; k,n=plume(q[0],q[1],q[2],T,P); k=k*ss(.06,.30,tt)
         al=1-np.exp(-k*st*P['sig']); hue=mix(np.array(P['c0']),np.array(P['c1']),np.clip(k*P['hk'],0,1)[...,None])*P['lum']; C+=((1-Al)*al)[...,None]*hue; Al+=(1-Al)*al
-    B=np.asarray(bg.resize((W,H),Image.LANCZOS)).astype(float)/255; out=B*(1-Al*P['al'])[...,None]+C; return Image.fromarray((np.clip(out,0,1)*255).astype(np.uint8))
+    B=np.asarray(bg.resize((W,H),Image.LANCZOS)).astype(float)/255; out=B*(1-Al*P['al'])[...,None]+C*(np.maximum(Al,1e-3)**(-P.get('lift',0)))[...,None]; return Image.fromarray((np.clip(out,0,1)*255).astype(np.uint8))
 def one(a): return draw(*a[0],**a[1])
 def sheet(fn,Ps,Ts,view):
     from multiprocessing import Pool
@@ -38,8 +38,10 @@ def sheet(fn,Ps,Ts,view):
     o=Image.new('RGB',(len(Ts)*(W+4),len(Ps)*(H+4)),(60,60,60))
     for i,a in enumerate(R): o.paste(a,((i%len(Ts))*(W+4),(i//len(Ts))*(H+4)))
     o.save(fn,quality=92); print(fn,o.size)
-side=Image.open(W0+'t1/t1/door_18.50-p.jpg').convert('RGB').crop((0,184,780,184+1316)); own=Image.new('RGB',(780,1316),(12,8,6)); _b=Image.open(W0+'th/lab6/th/door_17.95-p.jpg').convert('RGB').crop((0,184,780,184+1316)); own.paste(_b.crop((0,0,780,420)),(0,0)); own.paste((168,158,128),(262,420,740,960)); own.paste((44,28,18),(262,960,740,1316))
+side=Image.open(W0+'t2/lab5/t2/door_18.65-p.jpg').convert('RGB').crop((0,184,780,184+1316)); own=Image.open(W0+'t3/lab5/t3/play_start-p.jpg').convert('RGB').crop((0,280,780,280+1316))
 if __name__=='__main__':
-    Ts=(.10,.20,.32,.46,.64,.90); V1=((0,1.5,1.55),(-.05,1.42,0),52,(-.02,1.475,.0),(-1,-.20,-.10),side,None); V2=((0,1.6,0),(.22,1.35,-1.4),56,(.02,1.39,-.30),(.10,-.02,-1),own,None)
-    B=dict(P0,ed=2.4,sig=8.5,th=.9,tp=2.6,al=.45,c0=[.88,.55,.16],c1=[1.0,.84,.44],hk=.9); C=dict(B,sig=6.0,al=.62,c0=[.84,.50,.14],c1=[1.0,.80,.38],tp=3.2,cone=.17); D=dict(B,sig=5.0,al=.30,c0=[.95,.60,.18],c1=[1.0,.88,.52],th=1,tp=3.6,cone=.16)
-    sheet(W0+'sk/b1.jpg',[B,C,D],Ts,V1); sheet(W0+'sk/b2.jpg',[B,C,D],Ts,V2)
+    Ts=(.12,.26,.42,.60,.85); V1=((0,1.5,1.55),(-.05,1.42,0),52,(-.02,1.475,.0),(-1,-.26,-.10),side,None); V2=((0,1.6,0),(0,1.52,-1.4),60,(.0,1.39,-.32),(.0,.03,-1),own,None)
+    N=dict(P0,R=2.3,sp=1.7,Tb=.55,fade=1.1,sig=7.5,th=.9,tp=2.4,hk=.9)
+    E=dict(N,ed=1.5,al=.55,lift=.20,c0=[.92,.74,.38],c1=[1.0,.90,.62]); F=dict(N,ed=1.1,al=.42,lift=.25,sig=6.0,th=1.0,tp=3.0,sx=.28,c0=[.94,.77,.42],c1=[1.0,.91,.64]); G=dict(N,ed=1.3,al=.30,lift=.28,sig=5.0,th=1.0,tp=3.4,sx=.22,cone=.125,c0=[.96,.76,.38],c1=[1.0,.92,.66])
+    sheet(W0+'sk/b1.jpg',[E,F,G],Ts,V1); sheet(W0+'sk/b2.jpg',[E,F,G],Ts,V2)
+    a=Image.open(W0+'sk/b1.jpg'); b=Image.open(W0+'sk/b2.jpg'); o=Image.new('RGB',(a.width,a.height+b.height)); o.paste(a,(0,0)); o.paste(b,(0,a.height)); o.save(W0+'sk/b.jpg',quality=92); print(o.size)

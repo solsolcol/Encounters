@@ -6,7 +6,7 @@ python3 - <<'P'
 import os
 S='/tmp/claude-0/s/917798009212/scratchpad/ag/'; f=S+'heads2/o270/masters/v31.0/parts/d_play.js'
 pre=[l for l in open(S+'dir3/tree/masters/v31.0/parts/d_play.js',encoding='utf-8').read().split('\n') if 'rollShots' in l or 'seam 107' in l]
-s=open(f,encoding='utf-8').read(); a="      films: FILMSAPI,\n"; assert s.count(a)==1; s=s.replace(a,'\n'.join(pre)+'\n'+a); os.remove(f); open(f,'w',encoding='utf-8').write(s)
+s=open(f,encoding='utf-8').read(); a="      films: FILMSAPI,\n"; assert s.count(a)==1; new=[l for l in pre if l not in s and not ('rollShots' in l and 'rollShots' in s)]; print('lines of his play part laid in:',len(new)); s=s.replace(a,''.join(l+'\n' for l in new)+a); os.remove(f); open(f,'w',encoding='utf-8').write(s)
 P
 cd o270; for q in src/films/over.mjs src/films/shots.mjs; do cp $q /tmp/h2q; rm -f $q; cp /tmp/h2q $q; done; git -C $M/t270 diff --no-index /dev/null /dev/null >/dev/null 2>&1 || true; patch -s -p1 --no-backup-if-mismatch --forward < <(python3 - <<'P'
 s=open('/tmp/claude-0/s/917798009212/scratchpad/ag/dir3/OUT/dir3-engine.diff',encoding='utf-8').read(); print(''.join('diff --git'+q for q in s.split('diff --git')[1:] if 'src/films' in q.split('\n')[0]),end='')

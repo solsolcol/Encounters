@@ -116,10 +116,11 @@ export function skMouthU(THREE, mesh, S) {
 /* (`matte`: a chapter lit from every side, where the wet shine of the linings behind the teeth read as grey curtains: only what is pale keeps its shine, the teeth and a little of the tongue) */
 /* (`face`, 28 Dec 2026, the nine of episode 5 chapter 4 seen near, their faces lit by a torch, a lamp of the film's, the stalls: "dark grey teeth" in a bright face. A list of the place's lights knows nothing of the light somebody carries. So the mouth is lit by whatever lights the skin beside it, every lamp there is, as if it looked the way the face looks: what comes in at the lips; and by how
    far the lips let it, as ever. The front teeth, which stand in the opening itself, are let more of it. The light that has been round the mouth is then the same light's. No list is asked for, `lights` is not read) */
-export function skMouthHook(sh, U, { lights = [], matte = false, face = false } = {}) { if (face) lights = [];
+/* (`shut`, the same day, Pim of episode 5 chapter 3: she breathes, and her lips part a fifth of a millimetre; the teeth right behind them were lit as in an open mouth, a bright hair laid across shut lips. What lies between lips that hardly part is dark, and comes to its light over the first two millimetres) */
+export function skMouthHook(sh, U, { lights = [], matte = false, face = false, shut = false } = {}) { if (face) lights = [];
   const put = (s, a, b) => { if (!s.includes(a)) throw new Error('skMouthHook: no ' + a); return s.replace(a, b); }; sh.uniforms.uMoP = U;
   sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;'), '#include <begin_vertex>', `#include <begin_vertex>
-{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
+{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);${shut ? ' { float o = mix(0.04, 1.0, smoothstep(1.12, 1.85, uMoP.w)); vMoV *= o; vMoA *= o; }' : ''}
 #ifdef USE_SKINNING
   vMoF = (modelMatrix * skinMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz; vMoX = (modelMatrix * skinMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
 #else

@@ -1,7 +1,7 @@
 #!/bin/bash
 # thing.sh: THE THING AND HIS BREATH alone, over the tip my tree stands on: OUT/thing.diff (my larger piece is put aside in w/parts.big and laid back afterwards)
 set -e; S=/tmp/claude-0/s/917798009212/scratchpad; B=$S/ag/hotel/w/parts.big; cd $S/ag/hotel/tree; P=masters/v31.0/parts
-git reset -q -- masters 2>/dev/null || true; for f in $(git diff --name-only HEAD -- $P); do rm -f $f; git show HEAD:$f > $f; done; rm -f $P/b_worldx_smoke.js; cp $B/b_worldx_smoke.js $B/c_play.js $P/
+git reset -q -- masters tools/net/allow 2>/dev/null || true; for f in $(git diff --name-only HEAD -- $P); do rm -f $f; git show HEAD:$f > $f; done; rm -f $P/b_worldx_smoke.js; cp $B/b_worldx_smoke.js $B/c_play.js $P/
 python3 - <<'P'
 import sys
 D='/tmp/claude-0/s/917798009212/scratchpad/ag/hotel/'; P=D+'tree/masters/v31.0/parts/'; B=D+'w/parts.big/'
@@ -22,6 +22,6 @@ ed('b_worldl_light.js',[
 ed('b_world.js',[("plantAside, chairB, lightTable,","plantAside, chairB, lightTable, lightCube, wallNear,")])
 P
 git diff --quiet HEAD -- $P/c_yfilm.js $P/z_shots.js $P/z_tail.js || { echo 'STOP: a file of DIR3s is changed'; exit 1; }
-$S/ag/hotel/w/asm.sh; git add -N $P 2>/dev/null; git diff --binary HEAD -- $P src/chapters/e5/e5c3.js docs/inventory/allow.json > $S/ag/hotel/OUT/thing.diff; git diff --stat HEAD -- $P src/chapters docs/inventory | cat; wc -c < $S/ag/hotel/OUT/thing.diff; cp src/chapters/e5/e5c3.js $S/ag/hotel/w/thing.e5c3.js
+$S/ag/hotel/w/asm.sh; git add -N $P tools/net/allow/e5c3-thing.json 2>/dev/null; git diff --binary HEAD -- $P src/chapters/e5/e5c3.js docs/inventory/allow.json tools/net/allow/e5c3-thing.json > $S/ag/hotel/OUT/thing.diff; git diff --stat HEAD -- $P src/chapters docs/inventory tools/net/allow | cat; wc -c < $S/ag/hotel/OUT/thing.diff; cp src/chapters/e5/e5c3.js $S/ag/hotel/w/thing.e5c3.js
 # my larger piece laid back
-git reset -q -- masters 2>/dev/null || true; for f in $(ls $B); do cmp -s $B/$f $P/$f || { rm -f $P/$f; cp $B/$f $P/$f; }; done; $S/ag/hotel/w/asm.sh | head -1 | cut -c1-60
+git reset -q -- masters tools/net/allow 2>/dev/null || true; for f in $(ls $B); do cmp -s $B/$f $P/$f || { rm -f $P/$f; cp $B/$f $P/$f; }; done; $S/ag/hotel/w/asm.sh | head -1 | cut -c1-60

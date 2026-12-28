@@ -1,5 +1,5 @@
 {
- "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). Master Zavier alone so far (28 Dec 2026, R291): the finale's own head and marks, for the pictures that are not his own eyes; only the lines he says aloud have rows",
+ "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). ONE PAGE FOR EVERYBODY: Master Zavier, the finale's own head and marks, for the pictures that are not his own eyes (R291; only the lines he says aloud have rows); Desmond and Auntie Lily, the next chapter's own heads of the same two; Pim at her desk (masters/v31.0/people/heads.sh)",
  "unseen": "^zv53(?!(A1|A2|A3|A5|C1|C2|C3|C5|D1|D2|D4|D5|D9|l2)$)",
  "heads": {
   "zavier": {
@@ -7,6 +7,24 @@
    "glb": "p55zavh",
    "marks": "masters/v33.0/src/people/face-zavier/lm3d-tall.npy",
    "mouth": "0.87"
+  },
+  "desmond": {
+   "lines": "ds",
+   "glb": "p53desmondhf",
+   "marks": "masters/v34.0/faces/rig/eyes/desmond54-lm.npy",
+   "mouth": "0.85"
+  },
+  "lily": {
+   "lines": "ly",
+   "glb": "p53lilyhf",
+   "marks": "masters/v34.0/faces/rig/eyes/lily54-lm.npy",
+   "mouth": "0.765"
+  },
+  "pim": {
+   "lines": "pm",
+   "glb": "p53pimhf",
+   "marks": "masters/v34.0/faces/rig/eyes/pim53-lm.npy",
+   "mouth": "0.79"
   }
  }
 }

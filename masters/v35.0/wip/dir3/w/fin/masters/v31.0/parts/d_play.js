@@ -126,7 +126,7 @@
       films: FILMSAPI,
       /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE53) whom or what the films' focus goes to by name: one of the cast; the bulbs on the spirit house's eaves */
       filmHead: (n) => (cast[n] ? cast[n].group : n === 'spirit' ? [LOB.x + 3.4, 1.62, LOB.z + 4.3] : null),
-      filmCut: (n, how) => { if (how !== 'draw') return; lodTick(); peopleLevels(); if (HIM53) HIM53.drawn(); },      // (and as each picture from outside is drawn, everybody's body is chosen by ITS lens: v26.5, the full one near it)
+      filmCut: (n, how) => { if (FACES53) FACES53.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES53) FACES53.mid(); if (HIM53) HIM53.drawn(); },      // (and as each picture from outside is drawn, everybody's body is chosen by ITS lens: v26.5, the full one near it)
       filmHim: (on, t) => { if (HIM53) HIM53.filmHim(on, t); },      // (v35.0, seam 122: Master Zavier stood where the film's own eyes are, for a picture that is not his eyes: c_zzahim.js)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,

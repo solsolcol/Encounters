@@ -1,0 +1,6 @@
+/* himlay.js: his body as it is drawn, frame by frame: hips, head, heading, take weights. TRY={"film":"open","from":27.8,"to":28.4} */
+const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), film = FN[0], T = FN[1], out = []; const st = Q.step || 1 / 30, P = cast.zavier, v = new THREE.Vector3(), SG = window.__enc && window.__enc.stage;
+const hx = () => { P.group.updateWorldMatrix(true, true); const h = P.hips.getWorldPosition(v).toArray(), k = P.head.getWorldPosition(v).toArray(); return [h, k]; }; let was = null;
+for (let t = Math.max(0, Q.from - 6); t <= Q.to + 1e-6; t += st) { film.frame(t); const on = SG && SG.filmHim ? SG.filmHim(true, t) : HIM54.show(t); if (t < Q.from - 1e-6) { was = hx(); continue; } const s = HIM54.state, [h, k] = hx(), d = was ? [Math.hypot(...h.map((a, i) => a - was[0][i])) * 100, Math.hypot(...k.map((a, i) => a - was[1][i])) * 100] : [0, 0]; was = [h, k];
+  const w = Object.entries(P.acts || {}).map(([n, a]) => [n, a.getEffectiveWeight()]).filter(e => e[1] > 0.01).map(e => e[0] + ' ' + e[1].toFixed(2)).join('+'); out.push(t.toFixed(3) + ' hips ' + h.map(x => x.toFixed(2)).join(',') + ' +' + d[0].toFixed(1) + ' head ' + k.map(x => x.toFixed(2)).join(',') + ' +' + d[1].toFixed(1) + ' B' + (s ? (s.B * 57.3).toFixed(0) : '-') + ' q' + (s && s.quick ? 1 : 0) + ' ' + w); }
+return out.join('\n');

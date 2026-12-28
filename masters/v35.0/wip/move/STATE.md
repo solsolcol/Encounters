@@ -1,7 +1,15 @@
-# MOVE · STATE (28 Dec 2026, 13:10 UTC)
-PIECES 1 to 4 (e4c4, e4c2, e4c1, e4c3): LIVE (builds 261 to 263).
-PIECE 5, e5c4: HANDED OVER at 12:22 (OUT/e5c4-move.diff over 6810bff9). SECOND CUT, WHOLE, over the tip 3b9a06cf (build 268): OUT/e5c4-move.3.diff, INSTEAD of the first: DIR's fifth staging of the supper, Desmond walks into the middle on his own feet, the eyes in D's flight (SEES54, RUNS54: me54.py on HEADS' c_zzface.js), the shorter known list, the net's rows, docs/V35.0-E5C4-MOVE.md.
- WHERE: ag/move/t2 -> wt/w4 (light copy at the tip, my work uncommitted; w1 the old one over 6810bff9) · b1 -> wt/b3 (build 268's dist by hard links with my nine bodies and my chapter) · edit4.py to edit30.py every change · mk.sh <name> (assemble) · join2.sh (my parts for a copy that holds everybody's: mini2.tar) · upl.py <media id> <file> (sends) · cut.sh <name> (the diff) · mkdist.sh.
- on the card (0918..): /root/move/m2 = DIR's whole copy of 12:46 with my parts; jp3.sh <link> <tag> lays, builds, checks both frames, films today's and mine from outside (jps-<tag>).
- on GitHub: 28130525-MOVE (net, motion, chapter data).
-LEFT: read those · the judge's pairs from jps-n1 (rows-judge-e5c4.json, lots2.py) -> OUT/judge-e5c4 · the message to MAIN · TO-HEADS.md (Jason smiles as Benny falls) · then e5c3 (DIR3 ag/dir3, HOTEL ag/hotel; parts masters/v31.0).
+# MOVE · STATE (15:59 UTC, 28 Dec 2026)
+LIVE of mine: e4c1, e4c2, e4c3, e4c4. e5c4's first and second cut lie in the whole (ag/whole/1-move-sound-table-lens5.diff). Chad (R297, R298): only what shows AT A GLANCE; scenes go live one by one: e5c3's opening (DIR3), then e5c4's opening (DIR).
+
+## e5c3 (the hotel), for DIR3: folder ag/move/throws/ (what he takes), words ag/move/TO-DIR3.md
+- hands53.py + c_zzbhands.js: his own hands (greets the little house 5.25-12.75; pushes the glass door 16.0-17.6; his room's 24.9-26.0; B: his own door). ALONE enough for the opening.
+- throw53.py + c_zzbthrow.js: the three throws, Desmond's shield, B's morning (Lily's hand); calls hands53 itself.
+- Made by ag/move/thr/all.sh (whole; "nolay" without the acts): throws.mjs -> kit/actlay.mjs -> t.glb -> kit/actnum.mjs -> acts.txt -> mkthrow.py; mkhands.py; test copy wt/h3 (all of his films, old cut), wt/o3 (his final opening, w/fin of 15:54, with hands).
+- Checks: fc53.sh <films> (motion check in plain Node, h3); films on the card: /root/move/film53.sh <link of throws.tar> <tag> <films> (his standing build), /root/move/film53o.sh <chapter.js> <tag> <films> (over o4dist, his final build). Home: /root/home.sh; at home films/a1 (first), a2 (shade), fsheet.sh <mp4> <from> <step> <n> <cols> <out.jpg> [w].
+- To do when his chapter lands: allow rows for the blows (door 4.93-5.37, 7.43; C 32.23-32.70, 33.43; D 33.50-34.37, 35.05; "wall" where his back is on it), the tools (actlay, actnum, armset, armnum, lowarm, trythrow, partlow, handlen) into tools/, sources (throws.mjs, shield.mjs, bow.mjs, mkthrow.py, mkhands.py) into masters/v31.0/people/ with a recipe.
+
+## e5c4 (the tree), for DIR: ag/move/ways.tar (ways of standing: c_yways.js, bodies' Wait_* takes), OUT/p54benny.glb (his hand lower), words ag/move/TO-DIR.md. DIR has them in his opening.
+- Working copy t2 -> wt/w5 (tip 76e9345b), dist b1 -> wt/b3 (mkdist.sh), mk.sh <name>. Third piece without the ways: OUT/e5c4-move.4.diff (28143415-MOVE on GitHub: chapter data clean; net: 114 refused = the held phones and their light in A and D, the phone that fell, the slipper, u54pocland 1.4 s earlier in D, a lens in A 33-56.7: rows to write, all meant but the lens, which is DIR's lists' absence).
+- When DIR's next scenes need it: heads going down one by one, waiting two by two; a new diff over the newest tip with ways, Benny, tools, moves.sh, net rows, steps for SOUND; OUT/judge-e5c4.
+- To tell HIM/DIR: him in open: snaps 28.07, 65.90; glides 1.0-1.2, 13.2-17.8; Rose and he 0.29 m apart 13.4-15.7. TO-HEADS: Jason, Lily, Rose, Benny smile from the scream on in D (20-27).
+CARD: session in ag/CARD.md; my folder /root/move. I need it only for films.

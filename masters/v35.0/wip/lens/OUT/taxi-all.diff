@@ -26,7 +26,7 @@ index 1629da89..a2b0d806 100644
         tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
         Ten flats a floor, and the same ten turned about for the other half */
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 51b72a95..9caca316 100644
+index 51b72a95..ea10d9a8 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
 @@ -18,7 +18,7 @@
@@ -44,27 +44,29 @@ index 51b72a95..9caca316 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
 -         shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
 -         game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-+         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, its roof
-+         sign lit: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
++         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, a taxi's
++         sign on its roof: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
 +         opening begins and ends on a road with nobody on it, and there it was the one coloured thing (five readers, one after
 +         another: "whose taxi, and why?"). The bay is empty now, as it is at that hour; the taxi stands in the car park's near
 +         row, by the way in, nose to the hedge, its lamps out: its driver is at his supper like everybody */
        { const s = 21, mSign = night(M({ map: tex(done(THREE, wSignBoard('#1a4f9c', '#f4f4ee', 'TAXI', null, 54331, 'bold 62px Arial, Helvetica, sans-serif'), false)), roughness: 0.5 }), 0.75);
          const pp = at3(s + 3.4, 10.7), R = roadAt(s), t = [R.tx, R.tz], n = [-R.tz, R.tx];
          bar(mPostV, [pp[0], 0, pp[2]], [pp[0], 2.9, pp[2]], 0.035, 8);
-@@ -621,8 +624,8 @@
+@@ -621,9 +624,9 @@
          const i0 = RD1 - 2.4, i1 = RD1 - 0.14, a = s - 6, b = s + 6;
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
 -        if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
 -          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+-          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
 +        if (have('e4sedanfar')) { const [x, z] = VP(3.75, 16.4), Rt = roadAt(3.75), ry = Math.atan2(-Rt.tz, Rt.tx);
 +          const g = stand('e4sedanfar', x, 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m, true) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
-           const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
++          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false, color: 0x2c2c2c });      // (put out with its lamps: a green word left burning behind the hedge asked the same question again)
            const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
            boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 593c3106..9aae7e65 100644
+index 593c3106..ce546776 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -5176,18 +5176,18 @@
@@ -105,22 +107,24 @@ index 593c3106..9aae7e65 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
 -         shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
 -         game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-+         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, its roof
-+         sign lit: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
++         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, a taxi's
++         sign on its roof: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
 +         opening begins and ends on a road with nobody on it, and there it was the one coloured thing (five readers, one after
 +         another: "whose taxi, and why?"). The bay is empty now, as it is at that hour; the taxi stands in the car park's near
 +         row, by the way in, nose to the hedge, its lamps out: its driver is at his supper like everybody */
        { const s = 21, mSign = night(M({ map: tex(done(THREE, wSignBoard('#1a4f9c', '#f4f4ee', 'TAXI', null, 54331, 'bold 62px Arial, Helvetica, sans-serif'), false)), roughness: 0.5 }), 0.75);
          const pp = at3(s + 3.4, 10.7), R = roadAt(s), t = [R.tx, R.tz], n = [-R.tz, R.tx];
          bar(mPostV, [pp[0], 0, pp[2]], [pp[0], 2.9, pp[2]], 0.035, 8);
-@@ -7357,8 +7360,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -7357,9 +7360,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          const i0 = RD1 - 2.4, i1 = RD1 - 0.14, a = s - 6, b = s + 6;
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
 -        if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
 -          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+-          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
 +        if (have('e4sedanfar')) { const [x, z] = VP(3.75, 16.4), Rt = roadAt(3.75), ry = Math.atan2(-Rt.tz, Rt.tx);
 +          const g = stand('e4sedanfar', x, 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m, true) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
-           const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
++          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false, color: 0x2c2c2c });      // (put out with its lamps: a green word left burning behind the hedge asked the same question again)
            const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
            boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);

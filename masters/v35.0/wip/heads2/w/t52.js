@@ -1,1 +1,0 @@
-const o = []; for (const n of ['open', 'turn', 'call', 'teach', 'endA', 'endB', 'endC', 'endD']) { const T = FILM(n)[1]; o.push(n + ' ' + Object.entries(T).filter(q => Number.isFinite(q[1])).sort((a, b) => a[1] - b[1]).map(q => q[0] + ' ' + q[1].toFixed(1)).join(', ')); } return o.join('\n');

@@ -1,0 +1,3 @@
+/* a first look: recordings laid as they are on a body (hips' way, feet on the floor) */
+const L = (process.env.TRY || '18_08:0-17').split(',').map(s => { const [id, r = ''] = s.split(':'), [a, b] = r.split('-').map(Number); return { id, a: a || 0, b }; });
+export default (H) => L.map(({ id, a, b }) => { const e = b || H.secs(id) - 0.05, mid = +(process.env.FACE || (a + e) / 2); return { name: 'T' + id.replace(/^.*\//, ''), secs: e - a, fps: 15, pose: (t) => H.rec(id, a + t, { face: mid }), at: (t) => { const [x, z] = H.way(id, a + t, mid, mid); return { x, z, on: 'feet', give: 0 }; }, feet: () => null }; });
