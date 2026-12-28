@@ -1,0 +1,15 @@
+{
+ "id": "28115327-LENS",
+ "by": "LENS",
+ "commit": "e919103ba99d74a4e7463b155a28c9825830236b",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the finale's opening, the same",
+   "run": "bash farm-with/same.sh e5c5 opening",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28115327-LENS.patch"
+}
