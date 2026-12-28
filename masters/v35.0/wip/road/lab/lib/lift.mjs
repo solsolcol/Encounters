@@ -19,10 +19,16 @@ const PUT = [
   /* the edge from a lamp behind somebody lies on what faces the lens, never on the inside of a sleeve or a back seen through an armpit (bodies whose shade was never traced: white flakes at Auntie Lily's arm, 28 Dec 2026) */
   ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * lid_ * plPass(d) : 0.0);'],
   ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
-  ['plHook', 'smoothstep(-0.20, -0.14, s_) * plSk;', 'smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, length(cross(vPlW - uPlH.xyz, normalize(uPlUp.xyz + vec3(0.0, 1.0, 0.0)))))) * plSk;'],
+  ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'float ax_ = length(cross(vPlW - uPlH.xyz, normalize(uPlUp.xyz + vec3(0.0, 1.0, 0.0)))), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk;'],
+  /* and the inside of a collar, close round the neck, has the neck's dark: where nobody traced it, it was the brightest line of a shirt (28 Dec 2026) */
+  ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, nd_ * (1.0 - smoothstep(0.068, 0.084, ax_))) * uPlJw.w); diffuseColor'],
+  /* on a body nobody traced (uPlSt.w) the lamp behind lies on the rim alone: a sleeve's inside and the crest of a trouser had a white line of it */
+  ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_), uPlSt.w) * clamp('],
+  /* how much of the soft light black hair gives back (index.mjs `black`) */
+  ['PLHAIR', 'HR_COL * HR_MATTE * mix(', 'HR_COL * HR_MATTE * uPlSt.z * mix('],
   /* how much of a lamp's own shine a cloth keeps (index.mjs `satin`; skin, hair and eyes keep all of theirs): a strong lamp behind somebody whose shade was never traced drew white flecks in the folds of a shirt */
-  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector2(1, 1) },'],
-  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec2 uPlSt;\\nfloat plLow()'],
+  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) },'],
+  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec4 uPlSt;\\nfloat plLow()'],
   ['plHook', 'sh.uniforms.uPlSh = U.sh;', 'sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st;'],
   ['plHook', "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE +", "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE + '  reflectedLight.directSpecular *= mix(uPlSt.x, 1.0, max(max(plSk, plEw), plHairAt(diffuseColor.rgb)));\\n' +"],
   /* a torch's round light (a spot light of the scene) stays what it is: drawn on them point by point as on the ground, beside the lamps' (index.mjs `beam`) */

@@ -1,15 +1,18 @@
 diff --git a/.gitignore b/.gitignore
-index a5e3361f..b9fb555d 100644
+index 36a9ccd1..04b65870 100644
 --- a/.gitignore
 +++ b/.gitignore
-@@ -186,3 +186,5 @@ dist.refused/
- # the motion check's last run on a phone's frame and of an older chapter (its known list and its pass are kept)
- tools/filmcheck/last-phone.json
- tools/filmcheck/*/last*.json
+@@ -84,6 +84,8 @@ masterz-encounters-v*.zip
+ # build, in both encodings.
+ assets/audiopack*.json
+ assets/opuspack*.json
 +assets/wordpack_*.json
 +assets/wordpack_*.new
+ # the backup bundle split for delivery (the whole bundle is ignored above)
+ Encounters-backup.bundle.part*
+ # v15: and their binary twins, which the hosted build ships
 diff --git a/build.py b/build.py
-index acfe5146..985af7ed 100644
+index e7d2f3aa..50335f69 100644
 --- a/build.py
 +++ b/build.py
 @@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):
@@ -692,7 +695,7 @@ index 46ce7d04..d9af89d0 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/masters/v27.0/assemble.py b/masters/v27.0/assemble.py
-index 2a868340..15101bfd 100644
+index cbff220e..fa7e3e44 100644
 --- a/masters/v27.0/assemble.py
 +++ b/masters/v27.0/assemble.py
 @@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -1337,7 +1340,7 @@ index 060016ef..791b1b33 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 1c570cf7..f2d2e99c 100644
+index df92120f..7b560f30 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -295,6 +295,7 @@
@@ -1348,7 +1351,7 @@ index 1c570cf7..f2d2e99c 100644
      sayPrefix: 'q4'
    };
      /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
-@@ -8769,7 +8770,7 @@
+@@ -8829,7 +8830,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;

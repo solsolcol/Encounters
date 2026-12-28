@@ -1,15 +1,18 @@
 diff --git a/.gitignore b/.gitignore
-index a5e3361f..b9fb555d 100644
+index a5e3361f..affa4a83 100644
 --- a/.gitignore
 +++ b/.gitignore
-@@ -186,3 +186,5 @@ dist.refused/
- # the motion check's last run on a phone's frame and of an older chapter (its known list and its pass are kept)
- tools/filmcheck/last-phone.json
- tools/filmcheck/*/last*.json
+@@ -84,6 +84,8 @@ masterz-encounters-v*.zip
+ # build, in both encodings.
+ assets/audiopack*.json
+ assets/opuspack*.json
 +assets/wordpack_*.json
 +assets/wordpack_*.new
+ # the backup bundle split for delivery (the whole bundle is ignored above)
+ Encounters-backup.bundle.part*
+ # v15: and their binary twins, which the hosted build ships
 diff --git a/build.py b/build.py
-index 918048b3..ca20cb57 100644
+index acfe5146..985af7ed 100644
 --- a/build.py
 +++ b/build.py
 @@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):

@@ -1,17 +1,97 @@
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index a9c488c9..e8c2b2f0 100644
+index 6beff428..7036a3c4 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
-@@ -96,6 +96,7 @@ counts the engine's opt-in seams):
- | `ctx.prerolling()` · `ctx.faces` `beside` / `aheadAsk` / `aheadStop` / `aheadTold` | build 253 (25 Dec 2026, R267, R268: the wait after Start): TRUE while the engine draws a film's moments once under the curtain (the pre-roll), so a chapter may rest there what no film's lens can see (e5c5's hidden sets: b_world.js `rests()`). And a landed head's sums (its movements' sheet, its skin's grain) are worked out by a second core as it lands (`beside: true` in the chapter's own faces, src/faces/ahead.mjs, one head at a time; a browser with no worker to give does them on the page, as before; `?opt=faceBeside:0` too): the same to the last bit, tools/probes/facebeside.mjs. Files are read beside the page as well (main.js `readAside`, `OPT.readAside`), every chapter | `ctx.prerolling` false outside it; `beside` absent: on the page, as ever. e5c5 only |
+@@ -97,6 +97,7 @@ counts the engine's opt-in seams):
  | `render.restHidden` | v35.0 (R157, R239: what a frame costs a phone in the older chapters; the hundred-and-sixteenth seam): WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine looks at the place of every thing in the scene, shown or not, and that is a fifth to a third of what a frame costs the page; of an older chapter's things 12 to 81 in a hundred are hidden (other scenes' people and their bones, a film's own set). `true`: while a film or play runs they are left alone, and each is gone through again in the very drawing it is shown in, even where a lens shows it only as it draws (tools/patchthree.mjs). Whoever asks where a hidden thing stands is still told rightly: by its own functions, by a box laid round it, by a ray sent at it (what stands for a tap is often hidden), and a shown body whose bones hang in a hidden one has them. Only a hidden thing's `matrixWorld` read straight, without asking for it first, is as old as its last walk: a chapter that declares it proves with the net that nobody lives by one (`TRUTH=<a folder> node tools/net/net.mjs check <key>` also holds every shown thing's place to its own numbers, at every drawing). All twenty-four older chapters were stepped so on 25 Dec 2026: 0 of 528 million places wrong. `false`: never, whatever is asked of all. `?opt=restHidden:0` goes through everything, `?opt=restAll:1` asks it of every chapter that has not said `false` | — (everything is gone through, as ever) |
  | `filmLife` (and a stage's `filmHead(name)`, `filmCut(name, how)`) | v35.0 (R244: "a camera guy feel and natural camera shake"; the hundred-and-eleventh seam): THE FINALE'S CAMERA FOR A FILM WRITTEN WITHOUT IT. `filmLife: { '*': {...}, intro, endA to endD, <a key of films>, closing, play }`; for each film any of: `hand` (an operator's hand; a number alone is this), `breath`, `float`, `walk` (his steps under a shot that is his eyes on foot), `soft` (a lens that sets off or stops between two frames carried, not slid), `focus` (on whoever is near the middle, or a list of what from when), `keep`, `place` (a face the picture's edge or a bar cuts, or nearer an edge than a tenth of the height, brought that far in: turned only, no further, never seen to move; whoever stands whole is left, and the picture with them), `cut` ([[from, to, { on, size, side, at }]]: a close picture added over the film's own shot, the film running on under it; `on` a name the stage's filmHead knows, or the place [x, y, z] of somebody's eyes; `at` 'left' or 'right', the side of the picture they keep; its lens stands where nobody else is cut by its edge, and a light hung on the engine's lens, his torch, stays where he holds it); a thing held up before the lens (a telephone to be read, nearer than a metre) is what the hand turns round, and the nearer the less it drifts, `look` (the ninety-fourth seam's look by name and part, for this film alone; never over Spirit Vision), `still`, `blows`, `at` (other numbers from a moment on). Every word and number: the head of `src/films/over.mjs`; the arithmetic is the finale's own (`hand.mjs`), the looks by name `looks.mjs`, everybody's eyes read off their own bodies `heads.mjs`. Laid on the lens after the frame is worked out, only while its picture is drawn, and taken off to the last bit: no film, save, mark, tap or minigame ever sees it. It finds the cuts itself; it lets go while a minigame is open. fixturetest lifeAbsent, lifeLaid, lifeAdded, lifeLook; tools/lens/walk.mjs (a chapter's every film in Node, the lens as drawn), eyes.py, jolts.py, sway.py | — (nothing laid, looked for or drawn: the same to the last bit) |
+ | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 165 degrees a second at the most, gathered and spent; `pace` the chapter's own walk on its own clock, its steps as long as they are, as much of it on the body as the body goes, a turn on the spot made in steps (seven tenths of the walk's legs, a third of its arms); `knee: true` a walk on bent knees goes on straight ones, the hips carried up over the leg they stand on (the sergeant's: 22 degrees to 12); `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `arms: true` an arm that hangs, hangs: in at the ribs, outside a jacket's hem, the palm at the thigh, by the shoulder and the elbow alone, let go as it lifts (`src/people/arms.mjs`: for a body whose file is somebody else's; ours are mended in their takes); `rock: true` who stands, stands: a standing take's sway from foot to foot let through to a fifth, now and then a change of leg (`src/people/rock.mjs`); `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `least` how small in the picture they may be and still be laid (0.011: their head's share of its height, fourteen metres off); `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. Somebody a chapter holds by the hips (a take off its own mark, the group drawn back under it) is not thrown, and a spirit that rushes is let rush. A take that does not close, or is put on in one picture or in less than a fifth of a second, is gone over to in half a second, and a movement cut off by a change of take goes on and is spent in three tenths of one; half a turn made by a take's own hips, the group put round under it in the picture it ends, is one body going one way; a take with steps of its own (a reach up to an altar, a turn on his own feet) keeps its feet and its sway to itself; what a chapter lays on a joint after its takes (an arm's correction, a head that looks at somebody) stays on it. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
 +| `filmLife.<film>.shots`, a stage's `filmHim(on, t)`, `ctx.rollShots(name, film, end)` | v35.0 (Chad's R291 and R295, 28 Dec 2026: "a total upgrade that follows the until dawn style"; the hundred-and-eleventh seam's own): AN OLDER FILM SHOT AGAIN. A whole film as a cut list, `[{ t, <kind>, ...how }, ...]`, each shot until the next one's `t`; kinds `eyes` (his own: the film's own picture), `face`, `over`, `two`, `thing`, `wide`, `with`; the film's own lens, clock, words, sounds and state run on under them untouched. What the director writes is his exactly, and he is told what is wrong with it; what he does not write is worked out by the finale's rules (nothing solid and nobody in the way, nobody cut by an edge or growing out of a head, both eyes, the eyes a third of the way down, the line between two not crossed). `key`: the light on them (the lamp he carries, stood where it is to come from, and put back: no program the more); `torch` a share of that lamp; `out`, `stand`: somebody left out of one picture, or stood aside for it. Every word: the head of `src/films/shots.mjs`; how it is used, seen and checked: docs/V35.0-SHOTS.md. `filmHim(true, t)` is called before a picture that is not his own eyes is worked out, `(false, t)` when it is drawn. `rollShots`: for a stage's `preroll` (107), every shot of a film staged and drawn once under the curtain. Tools: tools/films/plan.mjs (numbers, no card), board.sh (pictures). fixturetest shotsAbsent, shotsKinds, shotsKept, shotsWords, shotsRolled | — (the film is drawn as it was, the same to the last bit) |
- | `ctx.lib.people(THREE, { who, said, feels, steps, heard })` | v35.0 (R238 to R242: every older chapter to the finale's level, nothing of it removed; the hundred-and-twelfth seam): THE FINALE'S BODIES FOR A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. Called once in `build()`; `who: { ryan: { P: () => cast.ryan, ... } }` names the two or three people a film is about, made any of the four ways (`src/people/adopt.mjs`). Laid by the engine just before the picture is drawn and taken off right after it, to the last bit: no take, path, look, film, game or save of the chapter ever reads a laid body, and no line of its own is changed. Each by a word of its own: `ease` a pose, turn or place that jumps is gone into (never across a cut); `soft` a walk gathers and spends its speed in half a second; `turns` 165 degrees a second at the most, gathered and spent; `pace` the chapter's own walk on its own clock, its steps as long as they are, as much of it on the body as the body goes, a turn on the spot made in steps (seven tenths of the walk's legs, a third of its arms); `knee: true` a walk on bent knees goes on straight ones, the hips carried up over the leg they stand on (the sergeant's: 22 degrees to 12); `lead` the head first, then the chest, then the hips; `feet` a foot that is down stays down, a turn is made in steps, a heel comes up behind; `seat: true` seated hands on their own thighs, by the leg's own thickness and never a hem's (or `{ hands }`, places of their own); `open`, `off` the shoulders and the arms; `arms: true` an arm that hangs, hangs: in at the ribs, outside a jacket's hem, the palm at the thigh, by the shoulder and the elbow alone, let go as it lifts (`src/people/arms.mjs`: for a body whose file is somebody else's; ours are mended in their takes); `rock: true` who stands, stands: a standing take's sway from foot to foot let through to a fifth, now and then a change of leg (`src/people/rock.mjs`); `seed`, `leg`, `level`, `nods`, `breath`, `carry`, `slow` weight, breath and a listener's answers (`src/faces/stand.mjs`); `in`, `not` which films; `carried`, `floor`. `steps: { sounds, on, vol, pitch }` each footfall heard as it is seen, by floor, in the chapter's own sounds; `heard(s)` told of each. Every word: `src/people/index.mjs`. Somebody a chapter holds by the hips (a take off its own mark, the group drawn back under it) is not thrown, and a spirit that rushes is let rush. IT NEVER STOPS A GAME: whatever goes wrong with one of them (a body it cannot read, a joint that comes out as no number), everybody of that call is given back as the chapter has them and let go for good, the console says who and why once, the chapter plays on; a walk or run whose take holds one pose at its joint goes round without it; of everybody named the four largest in the picture are laid (`most`), breath and weight on the three largest (`breathe`), the feet within eight metres of the lens (`near`). A chapter that turns its walks by the ground they cover already keeps its own clock (`pace: false` says so outright, `soft` and `ease: false` where its ways are eased already: e5c4's nine). NINE LAID AT ONCE, the feet of all and the breath of three: 0.25 to 0.5 ms a frame of a rented machine's processor (measured, e5c4's fence, run and opening); nobody small or out of the picture costs anything to speak of. `__enc.people()` says who is laid; the motion check reads them as drawn (fixturetest's `people*`) | — (nobody: one test of an empty list a frame) |
  | a briefing's `demo: 'bowl'` / `demo: 'circle'` | v29.0: two more pictures (v18.2's rule), named by a chapter for kinds keeping their own: `bowl` for the steady kind (a brass bowl of water from above, the candle's light drifting out of the ring at its middle, the ring going red, a fingertip drawing it back; e5c1's KEEP THE WATER STILL), `circle` for the hands-on kind's circling step (a man sitting cross-legged from above, a fingertip circling him once, a white thread laid behind it, a spark where its ends meet; its CLOSE THE CIRCLE); shell.html #evDemo.bowl, #evDemo.circle; the fixture's `stage.eventDemos`; fixturetest bowlDemo, circleDemo | — (`steady`, `twist`) |
  | event kind `seesaw` / its `good` | v29.0: THE SEESAW (R67, the eighty-second seam): a plank tipping on a pivot, a tap on a half of the screen pushing that side down, a flip without warning; scored on the share of the time near level, lost resting on the ground. R110 (Chad, 2 Dec 2026: "react to each good move with a soft sound and a glow"): `good: { sound, vol, rate }` answers a GOOD tap (on the high side of a plank not yet level) with the chapter's sound, a little higher the nearer level, and a gold burst at the tapped end (`good`, `goodL`/`goodR`, `gp0`/`gp1` taking turns); absent, every tap clicks as before and no class is set (fixturetest seesawGood, seesawGoodAbsent). e5c1's breaking | — (a click) |
+ | event kind `tug` | v30.0: THE TUG OF WAR (the eighty-third seam; e5c2's PULL IT OUT, plan §6, approved 4 Dec 2026): a line of light from his grip at the screen's foot to the point the chapter gives (`at`: a world point projected every frame, or a screen one), a knot on it that is how far out the thing has come, his STRENGTH on a bar under it; a hold (a finger anywhere, one finger's; the mouse; E or Space) draws the knot out, slower near `cap`, never past it (it cannot be won); every `gap0`..`gap1` s (seeded) the line darkens and trembles for `warn` s and three drawn frames at least, then YANKS (the knot taken back `yankBack`): held through, `yankCost` of strength torn and `cost` of `costStat` paid through evCut; let go in time, answered at once with a soft sound and a gold burst at the grip (`good`, as the seesaw's), `gain` if named; strength drains while held (`drain`; `rest` gives some back let go, 0 by default) and its end ('spent') always comes, `secs` of wall time ending it otherwise ('time'); a press inside `guard` of START is none; `onLevel(tm, ts, held, state, info)` every frame, `onWarn`, `onYank`, `onGood`, `onIdle`; answers `{ score: kept, kept, strength, pulls, yanks, letGo, heldThrough, furthest, paid, secs, ended }`; its briefing low, no panel while it runs (its words at the grip); its own picture (`tug`); docs/V30.0-E5C2-SEAMS.md; fixturetest tugAbsent, tugDemo, tugBriefLow, tugGuard, tugCap, tugLine, tugHeldThrough, tugPaidThroughEvCut, tugGood, tugSpent, tugNeverLocks, tugKey, tugFollows, tugAborted. e5c2 | — |
+diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
+new file mode 100644
+index 00000000..0e30c455
+--- /dev/null
++++ b/docs/V35.0-SHOTS.md
+@@ -0,0 +1,74 @@
++# v35.0 · The language an older film is shot again in
++
++Chad's R291 and R295 (28 Dec 2026). The plan and THE DIRECTOR'S LAW: docs/V35.0-ALL-CHAPTERS-PLAN.md section 8. Every word and number: the head of `src/films/shots.mjs`. This page: how it is used, seen and checked.
++
++An older film is one long look out of his own eyes. `filmLife.<film>.shots` says what it is SHOT as: a cut list, laid over the film as it stands. The film runs on underneath: its clock, words, sounds, people and state are not touched. A film that declares no `shots` is drawn as it was, to the last bit.
++
++THE LANGUAGE DRAWS WHAT IS WRITTEN. IT DOES NOT DIRECT. No shot is ever made by itself and no move added. What the director writes is his, exactly; it is told what is wrong with it and never changed. What he does not write is worked out by the finale's rules.
++
++## 1. A list
++
++```js
++filmLife: { intro: { look: 'night', hand: 0.6, focus: true, torch: 0, shots: [
++  { t: 0, eyes: true, why: 'the first sight of the place is his' },
++  { t: 3.2, wide: [[2.1, 0.5, 9], [4, 0.5, 8.2]], at: [0, 1.3, 2], fov: [62, 38], to: { eye: [2.1, 1.1, 8] }, why: '...' },
++  { t: T.ly54o1 - 0.2, face: 'lily', size: [0.26, 0.33], side: 25, push: 1.2, why: '...' },
++  { t: 13, over: 'zavier', on: 'lily', size: [0.15, 0.2], why: '...' },
++  { t: 16, two: ['lily', 'ryan'], cut: 'waist', side: [60, 24], why: '...' },
++  { t: 19, thing: 'amulet', r: 0.05, fill: 0.4, side: 40, why: '...' },
++  { t: 21, with: 'zavier', from: 'behind', far: 2, why: '...' },
++] } }
++```
++
++Seven kinds: `eyes`, `face`, `over`, `two`, `thing`, `wide`, `with`. Each stands until the next one's `t`; a number for each kind of screen is `[a phone's, a desktop's]`. The film's own `hand`, `breath`, `float`, `look`, `focus`, `blows` and `still` lie under every shot. Where a film gives play back to his eyes, its last shot is `eyes`.
++
++What a director reaches for, and how it is said:
++
++| wanted | said |
++|---|---|
++| a picture that stands still for ten seconds | the shot, with nothing else (`hand: 0`: not even the hand) |
++| a move that begins when something happens | `push: 1.3, starts: 2.5, ends: 7` (seconds into the shot; slowly begun, slowly ended) |
++| somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `blur: 4` softer |
++| somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
++| a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
++| a silhouette | `key: 0, torch: 0` before something bright |
++| somebody left out while they are spoken of | do not name them: only the solver's `!` says that somebody is cut by an edge |
++| a rule broken on purpose | `as: 'said'`: drawn as written, still told |
++| the focus going from one to the other | `rack: [[1.4, 'ryan']]` |
++| the line between two crossed | write the side: `side`, `aside` or `eye` (it is told, and drawn) |
++
++## 2. Seeing it
++
++- BY NUMBERS, a quarter of a minute, no browser and no card: `ENC_DIST=$PWD/dist node tools/films/plan.mjs e5c4 intro open` (the name in filmLife, then the film's name in tools/filmcheck/films/<key>.js). Each shot's lens on a phone and a desktop at its first and last moment, who is in it, how large, how far turned, and what the solver says. `CHFILE=src/chapters/e5/e5c4.js` reads the chapter just assembled, with no new build.
++- THE STORYBOARD, on the rented card, under a minute a film: `python3 -I tools/farm/farm.py ask "board e5c4 opening" "bash tools/films/board.sh e5c4 opening" --patch <diff> --by <LANE> --on card1 --mins 12`. First, middle and last picture of every shot, phone and desktop, at full size and in sheets of six; under each the line being said, the director's `why`, and what the solver says. `shots=3,7-12` for some; `with=farm-with/list.js` (and `--with list.js`) lays another list or another light over what the chapter says, for that run alone, with no build: several by commas are several boards.
++- A sheet is an index. A picture is judged at its full size, one at a time.
++- A picture is read from a film that PLAYS. After a jump of the clock a shot is found again from where people stand then: said places are the same, found ones can differ.
++
++## 3. What the solver says, and what to do
++
++| it says | mostly it means |
++|---|---|
++| X is not looking at Y (98 degrees off) | an over-the-shoulder of somebody who looks elsewhere shows his face: turn him for this picture (`stand: { x: [0, 0, 60] }`) or choose who is near |
++| small on this page (their faces 0.07): from side 45 ... | two side by side on a phone: one behind the other instead, on the phone only (`side: [45, 0]`) |
++| somebody else is cut by an edge, or in the way (0.35) | under 0.2 hardly seen; else `out`, `stand`, another `side`, or leave it: it is told, not forbidden |
++| the line between A and B is crossed | write the side if it is meant |
++| no place sees X: his own eyes instead | a wall before every place: say an `eye` |
++| X is not there | nobody of that name is in the film now (or `filmHead` does not know the name) |
++| no lamp of his burns here to light them with | `key` stands the lamp he carries where the light is to come from: a chapter where he has none lights its people by its own means |
++
++## 4. What a chapter gives
++
++- `stage.filmHead(name)`: the group of whoever is named (or a place).
++- `stage.filmCut(name, how)`: at `'draw'` every body's level is chosen by the lens that is laid now (the engine's camera stands there then): near ones whole (v26.5). What a chapter hides by distance is asked of the camera that draws, never of `yaw.position`.
++- `stage.filmHim(on, t)`: Master Zavier's body, in every picture that is not his own eyes.
++- `preroll: function* (info) { if (info && info.intro) yield* ctx.rollShots('intro', film, end); }`: every shot of the opening drawn once under the curtain (seam 107), so that no cut is the first time a phone draws from there.
++
++## 5. What checks it
++
++- The motion check reads the shots' own lenses (tools/filmcheck, any chapter with a table): a jump inside a shot is a fault, a cut is none. Its first run found two faults in the language itself: a shot opened again on every frame, and a turn followed too quickly.
++- `node tools/probes/fixtureblock.mjs SHOTS-PROOF` (and the whole fixturetest): every kind where it is written, the film's own lens the same to the last bit, everything put back, the same pictures played again, the curtain's roll. Planted faults: eight of eight found.
++- A minigame open under a shot is told: his own eyes there, or `game: true`.
++
++## 6. What it costs
++
++Nothing where nothing is declared. Declared: the solver works at a cut only (a few thousandths of a second); one lens a frame after that. A light is the lamp that is there already, moved: no program is made anew. A near picture draws near bodies: a film's cost is counted per shot (`tris`, `calls` in board.json).
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index b5675191..e6106393 100644
+index 6f87fc1f..456edc15 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -710,6 +710,54 @@ K.renderSeam = await p.evaluate(() => {
@@ -164,10 +244,10 @@ index a76f40b6..fef5aaf5 100644
           drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
           step as CLOSE THE CIRCLE ('circle') */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 394c3570..e92bad59 100644
+index cf4cd751..e98b219f 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -14526,6 +14526,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14680,6 +14680,8 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
           curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
        ready: () => worldReady() && filmsKept(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
@@ -176,7 +256,7 @@ index 394c3570..e92bad59 100644
        pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
                dist: pileDist, screen: pileScreen, inView: pileInView,
                hits: pointerHitsPile, interact: interactPile,
-@@ -14876,10 +14878,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -15030,10 +15032,63 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
       frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
       The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
@@ -242,7 +322,7 @@ index 394c3570..e92bad59 100644
          [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
          [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 5e39db41..585fc9b5 100644
+index 5e39db41..a33bbe0e 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -18,6 +18,8 @@
@@ -270,7 +350,7 @@ index 5e39db41..585fc9b5 100644
    const { scene, camera } = K, M0 = new THREE.Matrix4(), I0 = new THREE.Matrix4(), Mr = new THREE.Matrix4(), Mq = new THREE.Matrix4(), Mz = new THREE.Matrix4(), ax = new THREE.Vector3(), V = new THREE.Vector3(), HD = headsOf(THREE, scene), PJ = new THREE.Matrix4(), PI = new THREE.Matrix4();
    const FRESH = () => ({ name: '', D: null, steps: null, laid: false, t: 0, n: 0, wall: 0, b: null, H: null, flo: 0, stand: 0, kh: 0, kb: 0, kf: 0, ev: 1, heads: [], headsAt: -9, who: null, rival: null, rivalT: 0, d: null, da: 2, nz: null, nzAt: -9, nk: 1, dp: 2, dq: 2, d0: 1, d1: 1, rackT: -9, pull: 0, keep: 0, whip: false, v: 0, hx: 0, hz: 1, ph: 0, vy: 0, nods: 0, soft: softStart(5), pf: placeStart(), pl: [0, 0, 0, 0], shot: null, miss: null, told: null, lens: null, all: [], out: [0, 0, 0, 0, 0, 0], foc: null });
 -  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0 };
-+  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0, opens: [] }, SH = shotsOf(THREE, { camera, HD, heads: () => S.heads, group: (n) => (K.head ? K.head(n) : null), solid: K.solid });
++  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0, opens: [] }, SH = shotsOf(THREE, { camera, HD, heads: () => S.heads, group: (n) => (K.head ? K.head(n) : null), solid: K.solid, boxes: K.boxes });
 +  /* whom a picture is of, for the stage: an added one says it (`on`), a shot by its kind */
 +  const whoOf = (C) => (kindOf(C) ? nameOf(C) : C.on);
 +  /* FOR A PICTURE THAT IS NOT HIS OWN EYES: he is there (filmHim), somebody is left out of it, somebody stands a little aside; and all of it is put back when it has been drawn */
@@ -381,7 +461,7 @@ index 5e39db41..585fc9b5 100644
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..a354e3e8
+index 00000000..7e828046
 --- /dev/null
 +++ b/src/films/shots.mjs
 @@ -0,0 +1,237 @@
@@ -423,7 +503,7 @@ index 00000000..a354e3e8
 +}
 +
 +export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads(): everybody's, group(name): the stage's own, solid(v, from), boxes(): the solids themselves }
-+  const { camera, HD } = K, V = new THREE.Vector3(), W = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _r = new THREE.Vector3();
++  const { camera, HD } = K; if (!K.boxes) throw new Error('shots.mjs: the solids of the place were not handed over (boxes)'); const V = new THREE.Vector3(), W = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _r = new THREE.Vector3();
 +  /* WHERE A LENS STANDS IS FOUND ONCE AND KEPT (28 Dec 2026, measured on a processor slowed four times: a search of its hundred and more places took thirty to sixty thousandths of a second, all of it in the one picture the cut falls on: two or three pictures late, at every second cut). A place is kept as what was chosen (how far round, how far off, which side of whom), never as
 +     where in the world: it is set out again from where they stand when the cut comes, on whatever page this is, and asked once whether a wall is before it; only if one is does the search begin again. Kept from: the tool that wrote it into the chapter (`filmLife.found`, tools/films/keep.mjs), the roll under the curtain, or the last time this shot was seen */
 +  const KEPT = new WeakMap(); let SEED = null, telling = false; const seedOf = (kind) => (SEED && SEED.kind === kind ? SEED : null);      // (telling: a tool is reading: what costs a second search is told only then)
@@ -561,9 +641,9 @@ index 00000000..a354e3e8
 +    if (X && X.seed) { const s = X.seed, r = {}; for (const k in s) if (s[k] !== undefined) r[k] = typeof s[k] === 'number' ? +s[k].toFixed(3) : s[k]; KEPT.set(C, Object.assign(K0 || {}, { [pg]: r })); X = once(r) || X; } return X;
 +  }
 +  function openOnce(C, t0, t1, m, t) {
-+    const k = kindOf(C); let X = null; read(); try { X = k === 'face' ? faceShot(C, C.face, m, t) : k === 'over' ? overShot(C, m, t) : k === 'two' ? groupShot(C, m, t) : k === 'thing' ? thingShot(C, m, t) : k === 'wide' ? wideShot(C, m, t) : k === 'with' ? withShot(C, m, t) : null; } catch (err) { say(C, t, 'broke off: ' + err.message); console.warn('shots: ' + film + ' at ' + t.toFixed(2) + ' s', err); X = null; }
++    const k = kindOf(C); let X = null; nearOf = null; read(); try { X = k === 'face' ? faceShot(C, C.face, m, t) : k === 'over' ? overShot(C, m, t) : k === 'two' ? groupShot(C, m, t) : k === 'thing' ? thingShot(C, m, t) : k === 'wide' ? wideShot(C, m, t) : k === 'with' ? withShot(C, m, t) : null; } catch (err) { say(C, t, 'broke off: ' + err.message); console.warn('shots: ' + film + ' at ' + t.toFixed(2) + ' s', err); X = null; }
 +    if (X) { const w = X.kind === 'face' || X.kind === 'over' ? null : camOf(X.x, X.y, X.z, X.yaw != null ? X.yaw : aimed(X.x, X.y, X.z, X.E)[0], X.pitch != null ? X.pitch : aimed(X.x, X.y, X.z, X.E)[1], X.fov); if (w) for (const { p, tall } of folk) { const s = see(w, p.x, p.y - 0.075 * tall, p.z); if (s && Math.abs(s[0]) < 0.8 && s[1] < -0.6 * BARS && s[1] > -BARS && PLACE.FACE * tall / (2 * s[2] * w.h * BARS) > 0.05) { say(C, t, 'a mouth stands in the lowest fifth of the picture, where the words are laid'); break; } } }
-+    if (!X) return null; X.of = C; nearOf = null; X.t0 = t0; X.t1 = t1; X.x0 = X.x; X.y0 = X.y; X.z0 = X.z; X.shot = true; X.moves = !!(C.push || C.slide || C.rise || C.arc || C.pan || k === 'with' || X.E1 || (X.e1 && X.e1 !== place(C.wide))); return X;
++    if (!X) return null; X.of = C; X.t0 = t0; X.t1 = t1; X.x0 = X.x; X.y0 = X.y; X.z0 = X.z; X.shot = true; X.moves = !!(C.push || C.slide || C.rise || C.arc || C.pan || k === 'with' || X.E1 || (X.e1 && X.e1 !== place(C.wide))); return X;
 +  }
 +
 +  /* HOW FAR ITS MOVE HAS COME: evenly all through; or between two moments of the shot, slowly begun and slowly ended */
@@ -623,7 +703,7 @@ index 00000000..a354e3e8
 +  return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
 +}
 diff --git a/src/main.js b/src/main.js
-index 61b87c1c..ce7872e6 100644
+index 0c182a5e..61d02425 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -3349,12 +3349,14 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
@@ -748,6 +828,36 @@ index 00000000..7bc4bb54
 +# board.sh <chapter> <film>[,<film>] [shots=..] · on the rented card, asked by farm.py: the storyboard (board.mjs), its sheets (sheets.py), and all of it sent home; the last line is the link (curl -sSf -o b.tar <link>; tar xf b.tar)
 +O=${FARM_OUT:-/tmp}/board; mkdir -p $O; OUT=$O node tools/films/board.mjs "$@"; R=$?; PY=/root/mp/bin/python; [ -x $PY ] || PY=python3
 +for d in $O/*/; do [ -f ${d}board.json ] && $PY tools/films/sheets.py ${d%/}; done; [ -x /root/home.sh ] && (cd $O && /root/home.sh .); exit $R
+diff --git a/tools/films/cutcost.mjs b/tools/films/cutcost.mjs
+new file mode 100644
+index 00000000..a746167a
+--- /dev/null
++++ b/tools/films/cutcost.mjs
+@@ -0,0 +1,6 @@
++/* cutcost.mjs · WHAT A CUT COSTS THE PROCESSOR, in the page's own milliseconds: a chapter's opening played through in real time in a browser whose processor is slowed SLOW times (4: a middling phone), nothing drawn; for each shot, how long its lens took to be found in the one picture the cut falls on. More than 8 is a picture late
++     ENC_DIST=<build> [SLOW=4] [VIEW=phone|desk] CHROMIUM_PATH=/opt/pw-browsers/chromium sh tools/bslot.sh node tools/films/cutcost.mjs e5c4 */
++import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs'; const CH = process.argv[2] || 'e5c4', SLOW = +(process.env.SLOW || 4), desk = process.env.VIEW === 'desk', b = await chromium.launch(LAUNCH), x = await b.newContext(desk ? { viewport: { width: 1280, height: 720 } } : { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), p = await x.newPage(); p.setDefaultTimeout(400000); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 200)));
++await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load' }); await p.waitForFunction(() => !!window.__enc && !!window.__enc.stage); await p.evaluate(() => { const R = window.__enc.renderer; R.render = (s, c) => { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null) c.updateMatrixWorld(); }; if (window.__enc.setMuted) window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => window.__enc.cine.active(), null, { polling: 500 }); const cdp = await x.newCDPSession(p); if (SLOW > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW }); const dur = await p.evaluate(() => window.__enc.cine.dur()); console.log(CH, desk ? 'desk' : 'phone', 'slowed', SLOW, 'times; the film lasts', dur, 's');
++await p.waitForFunction(() => !window.__enc.cine.active(), null, { polling: 1000, timeout: dur * 6000 + 60000 }).catch(() => console.log('the film did not end')); const o = await p.evaluate(() => window.__enc.life().opens), v = o.map(q => q[3]).sort((a, c) => a - c); for (const q of o) console.log(String(q[1]).padStart(7), q[2].padEnd(6), q[3].toFixed(2).padStart(8), 'ms', q[3] > 8 ? '  LATE' : ''); console.log(o.length, 'cuts; the middle one', v[v.length >> 1], 'ms, the longest', v[v.length - 1], 'ms;', v.filter(q => q > 8).length, 'over 8 ms'); await b.close();
+diff --git a/tools/films/keep.mjs b/tools/films/keep.mjs
+new file mode 100644
+index 00000000..fa573bd8
+--- /dev/null
++++ b/tools/films/keep.mjs
+@@ -0,0 +1,12 @@
++/* keep.mjs · THE PLACES OF A CHAPTER'S SHOTS, FOUND BEFOREHAND AND WRITTEN DOWN (28 Dec 2026): a search on the picture a cut falls on made two or three pictures late on a phone (src/films/shots.mjs, KEPT). Every film of the chapter that is shot again is gone through once in plain Node, on a phone's page and a desktop's, and what was chosen for each shot is written as `filmLife.found`:
++   how far round, how far off, which side of whom; at the cut the lens is set out from where they stand then. A shot that is not in it, or was moved since, is searched for at its cut as before: never wrong, only late. Written again whenever a list has changed (chaptertest says so).
++     ENC_DIST=<a build with this tree's engine> CHFILE=src/chapters/e5/e5c4.js node tools/films/keep.mjs e5c4 [--keys <board's keys.json>] [--write masters/v32.0/parts/z_found.js] */
++import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
++const ME = path.dirname(fileURLToPath(import.meta.url)), A = process.argv.slice(2), CH = A[0], val = (n) => { const i = A.indexOf('--' + n); return i < 0 ? null : A[i + 1]; }; if (!CH) { console.log('keep.mjs <chapter>'); process.exit(2); }
++/* in the chapter: each film with a list, by its name in filmLife and in the motion check's table; each shot's place asked for as the cut finds it, a sixtieth of a second into it */
++const ASK = `const E = window.__enc, L = E.chapter.filmLife || {}, out = {}; for (const name in L) { const D = L[name]; if (!D || !Array.isArray(D.shots)) continue; let film = null, T = null; try { [film, T] = FILM(name === 'intro' ? 'open' : name); } catch (e) { out[name] = { none: String(e.message || e) }; continue; } const dur = T.end || T.dur; if (film.begin && film.begin.length === 0) film.begin();
++  for (const s of E.lifeShots(name)) { const t = s.t0 + 1 / 60; film.frame(t); E.lifeAt(name, t, dur); E.lifeAt(name, t, dur, true); } out[name] = Object.fromEntries((E.lifeKept(name) || []).map(([t, k]) => [t.toFixed(2), k && (k.p || k.d)]).filter(q => q[1])); } return JSON.stringify(out);`;
++const f = path.join(fs.mkdtempSync('/tmp/keep-'), 'keep.js'); fs.writeFileSync(f, ASK);
++const one = (side) => new Promise(r => { let o = ''; const p = spawn('node', [path.join(ME, '../filmcheck/ask.mjs'), f], { env: { ...process.env, CH, FRAME: side } }); p.stdout.on('data', d => { o += d; }); p.stderr.on('data', d => { o += d; }); p.on('close', () => { const l = o.split('\n').find(l => l.startsWith('{')); if (!l) { console.log(side, o.slice(0, 1500)); r(null); } else r(JSON.parse(l)); }); });
++const [P, D] = await Promise.all([one('phone'), one('desk')]); if (!P || !D) process.exit(1); const keys = val('keys') ? JSON.parse(fs.readFileSync(val('keys'), 'utf8')) : {}, found = {}; for (const n of Object.keys(P)) { if (P[n].none) { console.log(n, 'could not be opened:', P[n].none); continue; } found[n] = { phone: P[n], desk: D[n] }; if (keys[n]) found[n].keys = keys[n]; console.log(n.padEnd(8), Object.keys(P[n]).length, 'places on a phone,', Object.keys(D[n]).length, 'on a desktop' + (keys[n] ? ', ' + keys[n].length + ' lights' : '')); }
++const txt = JSON.stringify(found).replace(/"([a-zA-Z_]\w*)":/g, '$1:').replace(/"(\w+)"/g, "'$1'").replace(/'(\d+\.\d+)':/g, "'$1':"), w = val('write'); if (w) { fs.writeFileSync(w, `  /* WHERE EACH SHOT'S LENS STANDS, found beforehand by tools/films/keep.mjs and never by hand (src/films/shots.mjs, KEPT): written again whenever a list has changed */\n  const FILM_FOUND = ${txt};\n`); console.log('written', w, txt.length, 'bytes'); } else console.log(txt.slice(0, 600));
 diff --git a/tools/films/plan.js b/tools/films/plan.js
 new file mode 100644
 index 00000000..ab5f110b

@@ -1,0 +1,1 @@
+- 09:35 · `key: { at: [x, y, z], k, color }`: the light standing in the PLACE (the stalls, a street lamp, the altar's candle), not so many degrees round from the lens: then every picture of a scene is lit from one side of the room, and I say it once a film. (In keyed(): the direction from the eye to `at`, `far` metres of it.) I lay it in my own copy till yours has it.

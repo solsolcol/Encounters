@@ -19,15 +19,17 @@
       NINE.forEach((n, i) => PHN54.list.push({ n, i, k: 0, at: [0, 0, 0], g: [0, 0.05, 0], ry: 0, y0: 0, ph: r() * 6.283, w: 0.6 + r() * 0.5, br: 0.75 + r() * 0.5, hand: null }));
     }
     /* (run by nightTick, before every drawing: v how far along the road into the night they stand, 0 in the village) */
+    /* (what a road lamp lays on the path there already, against the dark between two of them: a screen's light is lost in it, and laid over it whole it burnt a yellow hole in the lamp's own pool) */
+    const lampOn54 = (x, z) => { let e = 0; for (const l of LAMPS) { const w = l.lit ? l.lit.w : l.st === 'dead' ? 0 : 1; if (w > 0) { const d2 = (x - (l.lit ? l.lit.x : l.x)) ** 2 + (z - (l.lit ? l.lit.z : l.z)) ** 2; if (d2 < 1600) e += w * 552 / Math.pow(d2 + 42, 1.5); } } return e; };
     function phoneAt54(P, i, v, morning) {
       const H = PHN54.list[i]; if (!H) return; const b = P.bone; if (!H.hand && b) for (const k in b) if (/^(mixamorig:?)?LeftHand$/.test(k)) H.hand = b[k];
       H.k = PHN54.on && !morning && P.group.visible && H.hand && !P.noPhone54 ? v * H.br : 0; if (!(H.k > 0.004)) return;
       H.hand.updateWorldMatrix(true, false); _ph.setFromMatrixPosition(H.hand.matrixWorld); const t = performance.now() / 1000, ry = P.group.rotation.y + 0.10 * Math.sin(t * H.w + H.ph) + 0.06 * Math.sin(t * 1.7 * H.w + 2.1 * H.ph), y0 = P.group.position.y, dx = Math.sin(ry), dz = Math.cos(ry);
-      H.at[0] = _ph.x + dx * 0.05; H.at[1] = _ph.y - 0.10; H.at[2] = _ph.z + dz * 0.05; const far = 0.62 + 0.5 * Math.max(0, H.at[1] - y0) + 0.05 * Math.sin(t * 0.9 * H.w + H.ph); H.g[0] = _ph.x + dx * far; H.g[1] = y0 + 0.05; H.g[2] = _ph.z + dz * far; H.ry = ry; H.y0 = y0;
+      H.k *= Math.max(0, Math.min(1, (_ph.y - y0 - 0.28) / 0.25)); if (!(H.k > 0.004)) return; H.at[0] = _ph.x + dx * 0.05; H.at[1] = _ph.y - 0.10; H.at[2] = _ph.z + dz * 0.05; const far = 0.62 + 0.5 * Math.max(0, H.at[1] - y0) + 0.05 * Math.sin(t * 0.9 * H.w + H.ph); H.g[0] = _ph.x + dx * far; H.g[1] = y0 + 0.05; H.g[2] = _ph.z + dz * far; H.ry = ry; H.y0 = y0; H.on = 1 / (1 + 3.5 * lampOn54(H.g[0], H.g[2]));
     }
     function phonesLay54() {
       const D = PHN54; if (!D.made) return; let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;
-      for (const H of D.list) { const k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue;
+      for (const H of D.list) { let k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue; { let o = 0; for (const G of D.list) if (G !== H && G.k > 0.004) { const d2 = (G.g[0] - H.g[0]) ** 2 + (G.g[2] - H.g[2]) ** 2; if (d2 < 4) o += G.k * Math.exp(-d2 / 0.7); } k *= H.on / (1 + 0.9 * o); } if (!(k > 0.02)) continue;
         _phE.set(0, H.ry + Math.PI, 0); _phM.compose(_ph.set(H.g[0], H.y0 + 0.045 + 0.0012 * H.i, H.g[2]), _phQ.setFromEuler(_phE), _phS.set(1.05, 1, 1.75)); for (const q of [...D.lit, D.hz]) q.setMatrixAt(n, _phM); for (const q of D.lit) q.setColorAt(n, _phC.setRGB(0.58 * k, 0.61 * k, 0.68 * k)); D.hz.setColorAt(n, _phC.setRGB(0.026 * k, 0.030 * k, 0.038 * k)); n++; }
       p.needsUpdate = c.needsUpdate = true; for (const q of [...D.lit, D.hz]) { q.count = n; q.visible = n > 0; if (n) { q.instanceMatrix.needsUpdate = true; q.instanceColor.needsUpdate = true; } } D.dots.visible = n > 0; D.n = n;
     }
@@ -38,6 +40,8 @@
       { name: 'fore1', at: [-11, 5.3, 97.5], c: 0xfff0d8, k: 40, reach: 30 }, { name: 'fore2', at: [-33.6, 5.3, 98], c: 0xfff0d8, k: 40, reach: 30 },
       ...[roadPos(14, 24.18), [roadPos(0, 24.18)[0], VZ0 + 12]].map(([x, z], i) => ({ name: 'park' + i, at: [x, 6.7, z], c: 0xffa24a, k: 85, reach: 34 })),
       ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xdfe8ff, k: () => (PHN54.list[i] ? 1.5 * PHN54.list[i].k : 0), reach: 5 })),
+      /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
+      { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
       { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
     const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], hair: n === 'meiling' || n === 'mala' ? 0.32 : 0.24 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
       place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
@@ -50,7 +54,9 @@
     /* A TORCH LYING ON THE GROUND: a wedge of light from its lens, fierce at the lens and gone in three metres, streaked by the blades and the grit it runs over; laid in turns as the phones' patches are */
     function beamLie54(g, x, z, ry, L) {
       const pic = blackPic54(128, 256, (u, v0) => { const v = 1 - v0, d = v * L, w = (0.05 + 0.40 * d) / (0.40 * L + 0.05), q = u / Math.max(0.02, w), a = Math.atan2(u * 1.36, v * 3.4 + 0.02), st = 0.74 + 0.26 * Math.sin(a * 63 + 2.1 * Math.sin(a * 21)) * Math.sin(a * 37 + d * 2.3) + 0.10 * Math.sin(d * 19 + a * 40);
-        return Math.exp(-q * q * 1.9) * Math.min(1, 0.62 / Math.pow(d + 0.34, 1.35)) * (1 - Math.pow(v, 3)) * st * Math.min(1, v * 30); });
+        return Math.exp(-q * q * 1.9) * Math.min(0.72, 0.86 / Math.pow(d + 0.55, 1.05)) * (1 - Math.pow(v, 3)) * st * Math.min(1, v * 30); }),
+        far = blackPic54(128, 256, (u, v0) => { const v = 1 - v0, d = v * L, w = (0.05 + 0.40 * d) / (0.40 * L + 0.05), q = u / Math.max(0.02, w), a = Math.atan2(u * 1.36, v * 3.4 + 0.02), b = Math.abs(Math.sin(a * 97 + d * 5.1) * Math.sin(a * 41 - d * 23)) * Math.abs(Math.sin(d * 31 + 3 * Math.sin(a * 30)));
+        return Math.exp(-q * q * 2.4) * Math.min(1, Math.max(0, (d - 0.35) / 0.9)) * (1 - Math.pow(v, 2.4)) * (0.25 + 0.75 * b) / (0.7 + 0.35 * d); });
       const W = 2 * 0.40 * L + 0.1, geo = new THREE.PlaneGeometry(W, L); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -L / 2); owned.push(geo); const G = new THREE.Group(); G.position.set(x, 0.036, z); G.rotation.y = ry; g.add(G);
-      const lay = (m, y) => { const q = new THREE.Mesh(geo, m); q.position.y = y; q.renderOrder = 2; q.name = "the fallen torch's light"; G.add(q); return q; }; for (let i = 0; i < 3; i++) lay(litMat54(pic, 0xfff0d2), i * 0.0015); lay(litMat54(pic, 0x2a2418, true), 0.006); return { q: G, m: null, o0: 0, look: null };
+      const lay = (m, y) => { const q = new THREE.Mesh(geo, m); q.position.y = y; q.renderOrder = 2; q.name = "the fallen torch's light"; G.add(q); return q; }; for (let i = 0; i < 3; i++) lay(litMat54(pic, 0xfff0d2), i * 0.0015); lay(litMat54(pic, 0x1c180f, true), 0.006); lay(litMat54(far, 0x4a5230, true), 0.0075); return { q: G, m: null, o0: 0, look: null };
     }

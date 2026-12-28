@@ -162,7 +162,7 @@ index a76f40b6..fef5aaf5 100644
           drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
           step as CLOSE THE CIRCLE ('circle') */
 diff --git a/src/films/over.mjs b/src/films/over.mjs
-index 5e39db41..585fc9b5 100644
+index 5e39db41..a33bbe0e 100644
 --- a/src/films/over.mjs
 +++ b/src/films/over.mjs
 @@ -18,6 +18,8 @@
@@ -190,7 +190,7 @@ index 5e39db41..585fc9b5 100644
    const { scene, camera } = K, M0 = new THREE.Matrix4(), I0 = new THREE.Matrix4(), Mr = new THREE.Matrix4(), Mq = new THREE.Matrix4(), Mz = new THREE.Matrix4(), ax = new THREE.Vector3(), V = new THREE.Vector3(), HD = headsOf(THREE, scene), PJ = new THREE.Matrix4(), PI = new THREE.Matrix4();
    const FRESH = () => ({ name: '', D: null, steps: null, laid: false, t: 0, n: 0, wall: 0, b: null, H: null, flo: 0, stand: 0, kh: 0, kb: 0, kf: 0, ev: 1, heads: [], headsAt: -9, who: null, rival: null, rivalT: 0, d: null, da: 2, nz: null, nzAt: -9, nk: 1, dp: 2, dq: 2, d0: 1, d1: 1, rackT: -9, pull: 0, keep: 0, whip: false, v: 0, hx: 0, hz: 1, ph: 0, vy: 0, nods: 0, soft: softStart(5), pf: placeStart(), pl: [0, 0, 0, 0], shot: null, miss: null, told: null, lens: null, all: [], out: [0, 0, 0, 0, 0, 0], foc: null });
 -  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0 };
-+  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0, opens: [] }, SH = shotsOf(THREE, { camera, HD, heads: () => S.heads, group: (n) => (K.head ? K.head(n) : null), solid: K.solid });
++  let S = FRESH(); const N = { lays: 0, cuts: [], films: 0, opens: [] }, SH = shotsOf(THREE, { camera, HD, heads: () => S.heads, group: (n) => (K.head ? K.head(n) : null), solid: K.solid, boxes: K.boxes });
 +  /* whom a picture is of, for the stage: an added one says it (`on`), a shot by its kind */
 +  const whoOf = (C) => (kindOf(C) ? nameOf(C) : C.on);
 +  /* FOR A PICTURE THAT IS NOT HIS OWN EYES: he is there (filmHim), somebody is left out of it, somebody stands a little aside; and all of it is put back when it has been drawn */
@@ -301,7 +301,7 @@ index 5e39db41..585fc9b5 100644
  export { HAND, FOCUS, PLACE, STEP, SOFT, LOOKS, stepLong, stepK, stepLay, softStart, softStep, handOf, handN, handLay, handK, breathLay, blowN, focusOf, rackDist, keepTurn, placeFace, placeStart, lagStep, onBend, lookFrom };
 diff --git a/src/films/shots.mjs b/src/films/shots.mjs
 new file mode 100644
-index 00000000..4a9704ea
+index 00000000..7e828046
 --- /dev/null
 +++ b/src/films/shots.mjs
 @@ -0,0 +1,237 @@
@@ -343,7 +343,7 @@ index 00000000..4a9704ea
 +}
 +
 +export function shotsOf(THREE, K) {      // K: { camera, HD (heads.mjs), heads(): everybody's, group(name): the stage's own, solid(v, from), boxes(): the solids themselves }
-+  const { camera, HD } = K, V = new THREE.Vector3(), W = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _r = new THREE.Vector3();
++  const { camera, HD } = K; if (!K.boxes) throw new Error('shots.mjs: the solids of the place were not handed over (boxes)'); const V = new THREE.Vector3(), W = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _r = new THREE.Vector3();
 +  /* WHERE A LENS STANDS IS FOUND ONCE AND KEPT (28 Dec 2026, measured on a processor slowed four times: a search of its hundred and more places took thirty to sixty thousandths of a second, all of it in the one picture the cut falls on: two or three pictures late, at every second cut). A place is kept as what was chosen (how far round, how far off, which side of whom), never as
 +     where in the world: it is set out again from where they stand when the cut comes, on whatever page this is, and asked once whether a wall is before it; only if one is does the search begin again. Kept from: the tool that wrote it into the chapter (`filmLife.found`, tools/films/keep.mjs), the roll under the curtain, or the last time this shot was seen */
 +  const KEPT = new WeakMap(); let SEED = null, telling = false; const seedOf = (kind) => (SEED && SEED.kind === kind ? SEED : null);      // (telling: a tool is reading: what costs a second search is told only then)
