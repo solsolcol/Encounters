@@ -15100,6 +15100,8 @@ const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () =
    no material, film, look or save of the chapter ever sees it. No light is added to any scene. `STUDIO`: what the grey studio every scene mirrors gives a body from the sides, from above and from below, at a strength of one (measured, 25 Dec 2026: a white ball in it alone; 3.2, 2.6, 6.0 and 2.2 from its four sides: their mean, since nothing in any place stands where its brightest wall is). A chapter that names nobody: one test of an empty list a frame */
 const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE, { scene, camera, studio: () => { const k = scene.environment ? scene.environmentIntensity : 0; for (let i = 0; i < 3; i++) studioNow[i] = STUDIO[i] * k; return studioNow; }, alien: (o) => LAMPS.others.has(o), tall: () => renderer.domElement.height });
 /* v35.0 · THE HUNDRED-AND-TWENTY-SEVENTH SEAM (Chad's R307 and R308, 28 Dec 2026): THE PLACE'S OWN SHADE. Every chapter that has a `place_<key>.bin` (worked out from its own walls and things by tools/place) has the soft dark where two things meet, the shade a roof or a tree throws, less sky under cover: laid in the paint that is there, no light added, nothing of the chapter touched. No file: to the last bit as before */
+/* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
+window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.name = n; return m; };
 const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
@@ -24886,7 +24888,7 @@ async function warmWorld(items) {
      temple-floor shot faded in). Built now, hidden, it is warmed with the
      rest of the viewmodel under the cover; nothing about it is drawn. */
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
-  try { if (PLACE.any) PLACE.dress(); } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
+  try { if (PLACE.any) { PLACE.mirror(renderer); PLACE.dress(); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
   try { up(renderer, scene); up(renderer, vmScene); } catch {}
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
@@ -27233,7 +27235,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  placeSign: (m) => PLACE.sign(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
+  placeKey: (m) => PLACE.keyOf(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

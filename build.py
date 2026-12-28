@@ -86,6 +86,10 @@ for _spec in filter(None, _os.environ.get('ENC_CHAPTER_FROM', '').split(',')):
     chapters[_k] = pathlib.Path(_p).read_text()
     print(f'  {_k}: read from {_p} (ENC_CHAPTER_FROM)')
 # which episode a chapter belongs to, read off its DATA block (1 when silent)
+# v35.0 (28 Dec 2026, src/place): a paint made in a chapter's code carries the name the chapter calls it by (tools/named.py); the finale is as it is, to the byte
+import sys as _sys; _sys.path.insert(0, 'tools'); from named import named as _named
+chapters = {_k: (_t if _k in ('e5c5', 'chtest') else _named(_t)) for _k, _t in chapters.items()}
+
 def chapter_episode(text):
     m = re.search(r"\bepisode:\s*(\d+)", text)
     return int(m.group(1)) if m else 1
