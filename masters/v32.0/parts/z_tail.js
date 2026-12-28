@@ -17,7 +17,7 @@
     const { tr, step, fade, rawK, stage } = api, T = OP54, F = stage.films.films.open(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(0.3, 1.5, 1, 0);                                               // (black, the hawker centre's noise, then the empty road: 28 Dec 2026, z_shots.js)
+    fade(0.4, 2.2, 1, 0);                                               // (black, the hawker centre's noise, then the picture on his eyes)
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE open
@@ -26,7 +26,7 @@
        low held note as his eyes turn to the road (the piece's own end); in with the picture, down with it into the black */
     api.sfx(0.4, 'u54mopen', 0.9);
     api.sfxFade(T.black, T.end - 0.2, 'u54mopen');
-    fade(T.black + 0.85, T.end - 0.08, 0, 1);                           // (the lamps go first, c_yfilm.js lampsOpen: half a second of real dark, then the black)
+    fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
   }
@@ -96,7 +96,7 @@
   const LIFE54 = (() => {
     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
     return {
-      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [
+      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
@@ -116,7 +116,6 @@
     intro,
     films: { fence: filmFence, turn: filmTurn },
     filmLife: LIFE54,
-    filmSound: SOUND54(OP54),      // (what each picture of the opening is heard as: z_sound.js)
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

@@ -106,7 +106,7 @@
       camera.updateMatrixWorld(true);
     }
     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
-      return { keys,      // (`keys`: where his own eyes are at any moment: c_zzahim.js)
+      return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); folOff(); },
         frame(t) {
           FT54 = t;
@@ -139,6 +139,26 @@
       return { c, me, at, order };
     })();
     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
+    /* A SPEAKER'S OWN TAKE ON HIS LINE (v11.4: a character who speaks plays his talking take on the line's own start, finishes
+       the line, then goes back to rest). (Build 79's opening, played in real time: nine people stood through the whole after-
+       dinner talk in the same still idle, each line said by a body that did not move; the speakers' arms held out like
+       mannequins.) Eased in over a third of a second as his line begins, out as it ends, on his role's own talking take;
+       everyone else at rest. `said`: the film's lines (SAID.<film>) */
+    function talkOf(n, T, said, t) {
+      const R = cast[n] && cast[n].takes54; if (!R || !R.talk) return null;
+      let best = null;
+      for (const key of said) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n) continue; const a = T[key], b = a + (SECS[key] || 2.5);
+        if (t >= a - 0.4 && t <= b + 0.5) { const k = smo(c01((t - a + 0.35) / 0.35)) * smo(c01((b + 0.45 - t) / 0.45)); if (!best || k > best.k) best = { k, t2: Math.max(0, t - a + 0.35) }; } }
+      return best && best.k > 0.01 ? { take: R.talk, k: best.k, t2: best.t2 } : null;
+    }
+    function standTalkF(P, x, z, ry, t, T, said, tr) {
+      if (!P) return; const n = P.name54, tk = n ? talkOf(n, T, said, tr != null ? tr : t) : null;
+      if (!tk || !P.acts || !P.acts[tk.take]) { standF(P, x, z, ry, t); return; }
+      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      const rest = (P.rest && P.rest.take) || 'Idle_3'; if (!P.acts[rest]) return;
+      const d2 = P.acts[tk.take].getClip().duration;
+      pose(P, rest, t, true, tk.take, tk.k, tk.t2 % d2);
+    }
     /* ================================================================ WHO EACH ONE TALKS TO (R112, 17 Dec 2026, Chad: "In the
        chapter intro cutscene, when the devotees talk one by one talking to each other, it will be better if the characters turn
        slightly to face the person that they are talking about, then slightly turn back to face the camera when they are done
@@ -163,16 +183,87 @@
     const RTURN = { body: 0.4, cap: 0.55, reach: 0.6, lead: 0.45, tail: 0.4, glide: 0.7, look: 0.8, faceRate: 110, bodyRate: 50, minH: 1.0, minB: 1.1, minOut: 1.2,
                     stag: [0, 0.25, 0.1, 0, 0.35, 0.05, 0.2, 0.3, 0.15] };
     const rtEase = (x) => x * x * x * (x * (x * 6 - 15) + 10), rtD = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rtDeg = 180 / Math.PI;
+    /* where a turn looks: his eyes, or a face in the ring */
+    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : [RING.at[to].x, 1.55, RING.at[to].z];
+    /* a look's direction against where n stood (rel), the body's share of it, and where the face ends up (body and head) */
+    const rtRel = (n, yaw) => rtD(yaw - RING.at[n].ry);
+    const rtBody = (rel) => Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
+    const rtFace = (rel) => { const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
     /* each one's turns as keys { t, to } (to null: back to rest): each line an interval, the latest begun one ruling while it
        runs; a return followed within RTURN.glide by a new turn is dropped. Made once a clock */
     const RT_AIMS = new WeakMap();
+    function ringAims(T) {
+      if (RT_AIMS.has(T)) return RT_AIMS.get(T);
+      const I = {}; for (const n of RING.order) I[n] = [];
+      for (const key of SAID.open) { const to = RING_TO[key]; if (T[key] == null || !to || !LINES[key]) continue; const w = WHO_KEY[LINES[key][0]];
+        if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to }); }
+      if (T.js54o4 != null && T.ds54o2 != null) { const a = T.js54o4 + RTURN.look, b = T.ds54o2 + (SECS.ds54o2 || 2.5) + RTURN.tail;
+        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i], b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
+      const A = {};
+      for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
+        let cur = null;
+        for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || e.a > best.a)) best = e;
+          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to }); cur = to; } }
+        A[n] = K.filter((e, i) => !(e.to == null && K[i + 1] && K[i + 1].to != null && K[i + 1].t - e.t < RTURN.glide)); }
+      RT_AIMS.set(T, A); return A;
+    }
+    /* n's turn at the film's moment t: { body: the turn laid on the body, k: how far the head looks, tp: where }. What moves is
+       THE FACE'S OWN DIRECTION round where n stands (`face`, against where n stood: body and head together, never past the
+       neck's reach of the body), never the point looked at: a point moved on a straight line from him to Ryan passes in front
+       of Auntie Lily, and her head swung 58 degrees in a tenth of a second (build 120's first cut); its direction swept 139
+       degrees for a face that turns 92, and ran at 161 degrees a second (its second cut). Each turn's seconds come from how
+       far the face and the body go (faceRate, bodyRate), so a long turn is slower, never snappier */
+    function ringTurn(n, t, T) {
+      const K = ringAims(T)[n]; if (!K || !K.length || t < K[0].t) return null;
+      const q = RING.at[n]; let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
+      for (let i = 0; i < K.length; i++) { const e = K[i]; if (t < e.t) break;
+        const x = Math.min(t, i + 1 < K.length ? K[i + 1].t : t) - e.t, look = k > 0.002;
+        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(n, Math.atan2(g[0] - q.x, g[2] - q.z)), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
+          const fT = rtFace(rel), bT = rtBody(rel), f0 = look ? face : 0;
+          const dH = Math.max(RTURN.minH, 1.875 * Math.abs(fT - f0) * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minB, 1.875 * Math.abs(bT - body) * rtDeg / RTURN.bodyRate);
+          const uH = c01(x / dH), uP = rtEase(uH);
+          if (look) { face = lp(face, fT, uP); dist = lp(dist, gd, uP); y = lp(y, g[1], uP); } else { face = fT; dist = gd; y = g[1]; }
+          body = lp(body, bT, rtEase(c01(x / dB))); k = lp(k, 1, uH); }
+        else { const dH = Math.max(RTURN.minOut, 1.875 * Math.abs(face) * k * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minOut, 1.875 * Math.abs(body) * rtDeg / RTURN.bodyRate);
+          body = lp(body, 0, rtEase(c01(x / dB))); k = lp(k, 0, c01(x / dH)); } }
+      const a = q.ry + face;
+      return { body, k, tp: [q.x + Math.sin(a) * dist, y, q.z + Math.cos(a) * dist] };
+    }
     /* the body turned by dB about its own hips, not the spot it was put on (a take holds the hips off it) */
     const _rtA = new THREE.Vector3(), _rtB = new THREE.Vector3(), _rtQ = new THREE.Quaternion();
+    /* THE HEAD TURNS, IT DOES NOT NOD: the look's point is set at the height the face already looks along (its take's own
+       nod kept), so the head only turns. Aimed at a face's height, it lifted Auntie Lily's chin to the sky as she turned to
+       Ryan (build 120's first cut): her talking take looks down as she speaks, and the look brought it level and past */
+    function lookLevel(P, tp, k) {
+      if (!P.head || !P.headRest) return;
+      P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_rtA); P.head.getWorldQuaternion(_rtQ);
+      _rtB.set(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(_rtQ);
+      const dh = Math.hypot(tp[0] - _rtA.x, tp[2] - _rtA.z), fh = Math.max(1e-3, Math.hypot(_rtB.x, _rtB.z));
+      lookNow(P, [tp[0], _rtA.y + _rtB.y / fh * dh, tp[2]], k, RTURN.reach, 0);
+    }
     function pivotHips(P, ry, dB) {
       if (!P.hips) return; const g = P.group;
       g.rotation.y = ry; P.hips.getWorldPosition(_rtA);
       g.rotation.y = ry + dB; P.hips.getWorldPosition(_rtB);
       g.position.x += _rtA.x - _rtB.x; g.position.z += _rtA.z - _rtB.z; g.updateWorldMatrix(true, true);
+    }
+    function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n];
+        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0;
+          standTalkF(P, q.x, q.z, q.ry + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
+          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, q.ry, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
+        else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
+    function picOpen(T) {
+      const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
+      const keys = [keyAt(0, 'ring', eye, mid, { cut: true, fp: 66, fd: 56 })];
+      /* his eyes to whoever speaks, a third of a second into their line; back to the ring's middle for his own */
+      for (const n of SAID.open) { if (T[n] == null) continue; const w = WHO_KEY[LINES[n][0]];
+        keys.push(keyAt(T[n] + 0.35, 'to ' + (w || 'ring'), eye, w ? headOf(RING.at[w]) : mid, { fp: 64, fd: 54 })); }
+      /* (at T.turn his eyes went to Ryan for a third of a second and back to Auntie Lily, whose line it is: a twitch. They go to her, and with Ryan's own line to him; then round to the road) */
+      if (!keys.some(K => K.t > T.turn && K.t < T.turn + 0.6)) keys.push(keyAt(T.turn, 'ring', eye, headOf(RING.at.ryan), { fp: 64, fd: 54 }));
+      keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
+      keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
+      keys.sort((a, b) => a.t - b.t);
+      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); stalls54v(t, T); }, null, () => stalls54v(null));
     }
 
     /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is

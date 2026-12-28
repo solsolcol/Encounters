@@ -1,0 +1,2 @@
+The opening of build 275 to 281 (28 Dec 2026), taken off the game the same day at Chad's word (R302: "seriously bad and incoherent throughout, wrong angles wrong focus on the wrong people, bad facial animations, characters all over the place in a way that dont make sense, everyone should have been standing up gathered in a loose circle like in the original").
+Kept here for its tools alone (Master Zavier's body in a film of this chapter, each picture's own sound). Nothing reads these files; they are not to be laid back as they are.
