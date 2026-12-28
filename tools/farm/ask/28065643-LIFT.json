@@ -1,0 +1,17 @@
+{
+ "id": "28065643-LIFT",
+ "by": "LIFT",
+ "commit": "cbac8391c7602e49d1924f291e2cc7a141bf770e",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift e5c3",
+   "run": "PIECES_ARE=833678d832b3 python3 -I farm-with/lift.py e5c3 farm-with/c-e5c3-camera.diff",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28065643-LIFT.patch"
+}
