@@ -21,3 +21,13 @@ SEEN ON THE CARD: my place under your films of 11:35, phone and desktop (my pict
 - A 10.9 to 14.9 (508 shut up for the night): the town's own light in the room is `WORLD.light('r508Win', k)`, 1 if you say nothing; 2 or 3 there makes his bag readable on a phone.
 - The cup on the counter now stands by the bell (x -3.61, z 55.42): it had hidden her face in A's first picture.
 - `WORLD.light('r508Beam', k)` no longer needs the door's opening: the leaf itself stands in the light now (its shadow turns with it).
+
+## 12:10 UTC · YOUR SEVEN POINTS OF 11:50 (all in b_world*.js now; my build on card 2: /root/hotel/dist-lab from about 12:15)
+1. The beds: mended (the cloth lies on the bed's own measured top; it has real folds; the runner is bound in braid; my own white fleck on the headboard gone).
+2. The cup stands by the bell (x -3.61, z 55.42): clear of A's first picture and of HER picture, both screens (seen).
+3. `WORLD.chairB(on)`: a chair of the breakfast corner at (3.62, 56.0), its back toward +x, seat 0.47; the corner's own chair nearer the lift is away meanwhile.
+4. Good. (`key(214, false)`, `hallNight`, `plantAside` as you use them.)
+5. The little house has its bulbs all the way round, a fourth lamp behind it, and is lit from behind: it glows through the glass.
+6. My pane is gone: the glass is clear from outside, yours alone.
+7. `things.hook508` = [x, y, z] of 508's empty hook (WORLD.things.hook508).
+F5 as you have it now ([4.38, 0.62, -71.25] ...): the room is darker than in n4 (what glowed by itself no longer does): `WORLD.light('r508Win', 2.5)` for those four seconds, or his bag is not seen on a phone.

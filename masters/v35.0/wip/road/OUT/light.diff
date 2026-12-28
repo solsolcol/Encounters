@@ -90,7 +90,7 @@ index db0c048a..a0ec7915 100644
         pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and
 diff --git a/masters/v32.0/parts/c_castlight.js b/masters/v32.0/parts/c_castlight.js
 new file mode 100644
-index 00000000..0ca67f79
+index 00000000..7a605948
 --- /dev/null
 +++ b/masters/v32.0/parts/c_castlight.js
 @@ -0,0 +1,64 @@
@@ -140,11 +140,11 @@ index 00000000..0ca67f79
 +      /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
 +      { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
 +      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
-+    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
++    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
 +      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-+      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 1.5, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.31, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 3.4, hue: [0.94, 0.98, 1.1], jaw: 0.75, torch: 0.3 },
-+        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 1.5, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3.8, hue: [0.92, 0.98, 1.12], jaw: 0.6, torch: 0.3 },
-+        village: { lit: 2.2, follow: 0.6, fill: 0.85, key: 0, low: 0.5, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.22, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 2, jaw: 0.8, behind: 1, split: 0.6, high: 1.7 },
++      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 1.5, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.31, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 2.8, hue: [0.94, 0.98, 1.1], jaw: 0.75, torch: 0.3 },
++        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 1.5, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3, hue: [0.92, 0.98, 1.12], jaw: 0.6, torch: 0.3 },
++        village: { lit: 2.2, follow: 0.4, fill: 0.78, key: 0, low: 1, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.14, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 2, jaw: 0.8, behind: 0.75, split: 0.7, high: 1.7 },
 +        flat: { lit: 1.5, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 0.9, soft: 0.5, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.15, satin: 0.2, wrap: 0.8, black: 1.2, jaw: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, blobs: true, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
 +    if (LIGHT54) phonesMake54();
 +    /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
@@ -172,7 +172,7 @@ index f36f63db..7b6683f0 100644
      /* a point of a trail's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
         sways as it drifts, straight once it has him (`ph2` a phase of its own) */
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index adf18e59..1acae6bd 100644
+index adf18e59..fdf547b9 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -698,7 +698,7 @@
@@ -262,11 +262,11 @@ index adf18e59..1acae6bd 100644
 +      /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
 +      { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
 +      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
-+    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
++    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
 +      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-+      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 1.5, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.31, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 3.4, hue: [0.94, 0.98, 1.1], jaw: 0.75, torch: 0.3 },
-+        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 1.5, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3.8, hue: [0.92, 0.98, 1.12], jaw: 0.6, torch: 0.3 },
-+        village: { lit: 2.2, follow: 0.6, fill: 0.85, key: 0, low: 0.5, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.22, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 2, jaw: 0.8, behind: 1, split: 0.6, high: 1.7 },
++      places: { road: { lit: 2.9, follow: 0.45, low: 0.35, high: 1.5, fill: 0.85, round: 0.32, key: 0, floor: 0.16, colour: 0.31, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 2.8, hue: [0.94, 0.98, 1.1], jaw: 0.75, torch: 0.3 },
++        hill: { lit: 2.2, follow: 0.3, low: 0.6, high: 1.5, fill: 0.9, round: 0.42, key: 0, floor: 0.2, colour: 0.3, soft: 0.16, edge: 0.9, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3, hue: [0.92, 0.98, 1.12], jaw: 0.6, torch: 0.3 },
++        village: { lit: 2.2, follow: 0.4, fill: 0.78, key: 0, low: 1, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.14, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 2, jaw: 0.8, behind: 0.75, split: 0.7, high: 1.7 },
 +        flat: { lit: 1.5, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 0.9, soft: 0.5, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.15, satin: 0.2, wrap: 0.8, black: 1.2, jaw: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, blobs: true, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
 +    if (LIGHT54) phonesMake54();
 +    /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */

@@ -10,7 +10,7 @@ R=[
  ("gone","Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road","each lamp's tufts of grass, the same ones with fifteen more against its block"),
 ]
 D=[{"chapter":"e5c4","seg":"*","kind":"thing","who":w,"sign":s,"why":W+y} for s,w,y in R]
-D+=[{"chapter":"e5c4","seg":"*","kind":"seen","who":"* < the village's edge|* < the road|* < the night sky*|* < w54ang*","sign":s,"why":W+"what is new or drawn otherwise there comes into sight and goes out of it as the lens turns; the angsana over the taxi stand changes to its fuller body within 19 m"} for s in ("new",)]
+D+=[{"chapter":"e5c4","seg":"*","kind":"seen","who":"* < the village's edge|* < the road|* < the night sky*|* < w54ang*","sign":s,"why":W+"what is new or drawn otherwise there comes into sight and goes out of it as the lens turns; the angsana over the taxi stand changes to its fuller body within 19 m"} for s in ()]
 open(T+'tools/net/allow/e5c4-village.json','w',encoding='utf-8').write(json.dumps(D,ensure_ascii=False,indent=1)+'\n')
 p=T+'docs/inventory/allow.json'; s=open(p,encoding='utf-8').read()
 if 'hedge54v' not in s:

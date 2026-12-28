@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
-index cfe0d318..7ce0d996 100644
+index da6bd09d..00d39ef1 100644
 --- a/masters/v32.0/parts/b_worldv_village.js
 +++ b/masters/v32.0/parts/b_worldv_village.js
 @@ -82,6 +82,9 @@
@@ -13,10 +13,10 @@ index cfe0d318..7ce0d996 100644
        dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
        /* wet arcs under a cloth: light laid on the laminate, nothing else */
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 8e471030..8275372a 100644
+index 70d7259f..a0df164b 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
-@@ -505,6 +505,8 @@
+@@ -491,6 +491,8 @@
            bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
        for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
        { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
