@@ -1,0 +1,15 @@
+{
+ "id": "28080540-ROAD",
+ "by": "ROAD",
+ "commit": "c75c79319855d0583742deeccf56220a3b21de6c",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "net e5c4 road",
+   "run": "node tools/net/net.mjs check e5c4 --words 400",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28080540-ROAD.patch"
+}
