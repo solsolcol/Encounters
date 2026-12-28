@@ -1,0 +1,22 @@
+{
+ "id": "28092352-WORDSa2",
+ "by": "WORDSa2",
+ "commit": "f94cd12ca7c0ffa402d5510add1b47e914b88025",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "A alone, data",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/askscan.mjs && node texttest.mjs && python3 -I tools/assemble.py --same --brief",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "A alone, words",
+   "run": "node tools/hud/saidtest.mjs --jobs 3 --out $FARM_OUT/said e2c1 e3c3 e4c1 && node tools/hud/saidtest.mjs --jobs 3 --out $FARM_OUT/said --sound muted e2c1 e3c3 e4c1",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28092352-WORDSa2.patch"
+}
