@@ -1,0 +1,14 @@
+diff --git a/farm-with/e5c2pics.sh b/farm-with/e5c2pics.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e5c2pics.sh
+@@ -0,0 +1,9 @@
++#!/bin/bash
++# e5c2pics.sh · the moments the judge had, and the other pictures with a phone in them; both screens
++one() { ENC_DIST=${ENC_DIST:-dist} OUT=$FARM_OUT/$1 $([ $1 = d ] && echo env DESK=1) node tools/gpu/hsame.mjs e5c2 "${@:2}" 2>&1 | tail -n 1; }
++one p call=15,18,27,42 teach=15,21,27 A=33,36 B=18,24 C=30,36 D=30,48,54,60 turn=27,33 & one d call=15,18,42 teach=21,27 B=24 C=36 D=48,60 turn=33 & wait
++/root/mp/bin/python -c "
++import cv2,glob,os,sys
++for f in glob.glob(os.environ['FARM_OUT']+'/*/*.png'): cv2.imwrite(f[:-4]+'.jpg',cv2.imread(f),[1,94]); os.remove(f)
++for f in glob.glob(os.environ['FARM_OUT']+'/*/*.bones'): os.remove(f)"
++/root/home.sh $FARM_OUT
