@@ -1,33 +1,34 @@
 {
- "id": "28100801-WORDSr",
- "by": "WORDSr",
- "commit": "be249d35913ad7347921d480391e1f632e8dd839",
+ "id": "28102557-WORDSp",
+ "by": "WORDSp",
+ "commit": "97b11dbf38e8a7ae63356565db5a3b9e1be9b470",
  "rank": 2,
  "stay": 1,
  "jobs": [
   {
-   "name": "base net e1 e2",
+   "name": "page net e1 e2",
    "run": "node tools/net/net.mjs check ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 --build dist",
    "mins": 60,
    "want": "build browser"
   },
   {
-   "name": "base net e3",
+   "name": "page net e3",
    "run": "node tools/net/net.mjs check e3c1 e3c2 e3c3 e3c4 e3c5 --build dist",
    "mins": 60,
    "want": "build browser"
   },
   {
-   "name": "base net e4",
+   "name": "page net e4",
    "run": "node tools/net/net.mjs check e4c1 e4c2 e4c3 e4c4 e4c5 --build dist",
    "mins": 60,
    "want": "build browser"
   },
   {
-   "name": "base net e5",
+   "name": "page net e5",
    "run": "node tools/net/net.mjs check e5c1 e5c2 e5c3 e5c4 e5c5 --build dist",
    "mins": 60,
    "want": "build browser"
   }
- ]
+ ],
+ "patch": "28102557-WORDSp.patch"
 }
