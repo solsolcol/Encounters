@@ -1,0 +1,2 @@
+The opening of builds 279 to 281 of e5c3 (28 Dec 2026), taken off the game the same evening: made in the same way as the tree chapter's (Chad's R302, R304: "it must be clearly superior to be worth it"). Watched as a scene and not as single pictures, its second half does not follow: a stranger's shoulder, a board of keys, a lift's button lighting by itself, feet under a door, and nobody of the group his voice speaks of.
+Its first fourteen seconds (the street, the spirit house, the true wai of build 281) hold. Nothing reads these files.

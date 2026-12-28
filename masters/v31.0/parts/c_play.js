@@ -71,7 +71,7 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
     const SPEAKER = { ds: () => cast.desmond, pm: () => cast.pim, ly: () => cast.lily };
     function speakerStarts(name) {
-      if (FACES53) FACES53.say(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
       const P = f(); if (!P || !P.ready || P.hidden) return;
       if (P.talkTake && !walkerOf(P) && !P.stillTalk) talk(P, SECS[name] || 2.5);
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
@@ -913,7 +913,7 @@
     function goldMake() {
       if (SV.gw) return;
       SV.gw = new THREE.Group(); SV.gw.name = 'his breath, gold, out of Spirit Vision (R24)'; SV.gw.visible = false; world.add(SV.gw);
-      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); SV.goldL = plumeMake('its light on the one he blesses', false, 1); SV.goldA = plumeMake('its light round the one he blesses', false, 2); for (const S of [SV.goldA, SV.goldL, SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
+      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); SV.goldL = plumeMake('its light on the one he blesses', false, true); for (const S of [SV.goldL, SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
     }
     goldMake();
     /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
@@ -948,12 +948,10 @@
        and the light they give goes with them over the walls (breathLight) */
     const BREATH_C = [1.0, 0.735, 0.29], BREATH_C_VIS = [1.0, 0.80, 0.36], WALL508 = [FL5.x + COR.x0, FL5.x + COR.x1, FL5.z + doorZ(3), DOOR_W / 2 - 0.01];
     function breathLay(list, put, T, a0) {
-      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) { for (const S of [SV.goldL, SV.goldA]) if (S) S.q.visible = false; breathLight(-1); } return; }
+      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) { if (SV.goldL) SV.goldL.q.visible = false; breathLight(-1); } return; }
       const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
-      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, lily = soft && SV.bo.z < LOB.z - 4.0 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
-      plumeLay(V, T, from, dir, soft ? 1.35 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5, lily);
-      /* (on Lily from one side, half as strong and paler, nothing round her: "natural skin"; on Desmond broad, and a little of it on the counter behind him) */
-      if (w) { plumeLay(SV.goldL, T, from, dir, 1.35, soft ? (lily ? 0.62 : 0.30) * k : 0, 1, null, lily ? 4.8 : 3.4, lily); plumeLay(SV.goldA, T, from, dir, 1.35, soft && !lily ? 0.21 * k : 0, 1, null, 3.4); } sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
+      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
+      plumeLay(V, T, from, dir, soft ? 1.35 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); if (w) plumeLay(SV.goldL, T, from, dir, 1.35, soft ? 0.70 * k : 0, 1, null, 3.4); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
     }
     /* (the puffs' own hand, which the films still name) */
     function goldPut() {}

@@ -33,7 +33,6 @@
     sfxFade(T.lift, T.lift + 1.2, 'u53blobby');
     sfx(T.lift + 0.9, 'u53click', 1);                                        // the number clicking over to 2
     sfx(T.lift + 1.8, 'u53click', 1);                                        // and to 3
-    sfx(T.lift + 2.25, 'u53click', 0.7);                                     // (v35.0) and by itself the lamp of the fifth: somebody up there calls the lift (z_shots.js)
     sfx(T.lift + 2.8, 'u53ding', 1);                                         // the third floor
     sfx(T.lift + 3.0, 'u53lopen', 0.75);                                     // (R10) the doors sliding open, slowly
     sfx(T.lift + 3.35, 'u53tube', 0.5);                                      // (R10) the corridor's tubes stuttering on, far to near
@@ -145,7 +144,7 @@
     const thrown = { k: 1.4, far: 1.6 };
     const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
     return {
-      intro: { shots: SHOTS53.of('open'), hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[15.0, { look: 'film' }], [O.lift + 0.67, { look: 'film', hand: 0.3, float: 0 }], [O.room - 0.53, { look: 'film' }], [O.window - 0.29, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
+      intro: { hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[O.glass, { look: 'film' }], [O.lift, { look: 'film', hand: 0.3, float: 0 }], [O.room, { look: 'film' }], [O.window, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
       door: { blur: [[DR53.hit, DR53.hit + 0.6, thrown]] },
       lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
       endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
