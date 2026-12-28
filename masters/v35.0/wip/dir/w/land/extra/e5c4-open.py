@@ -11,6 +11,9 @@ R=[dict(kind='lens',why=W+"every picture of it is set on purpose; not a line, a 
  dict(kind='paint',who='*',why=W+"the same two lamps, their light on the road and their glow, as they go out"),
  dict(kind='look',why=W+"the soft focus of each picture is on whoever it is about")]
 R=[dict(chapter='e5c4',seg='opening',**r) for r in R]
+R+=[dict(chapter='e5c4',seg='opening',kind='thing',who='Buffer 11972 < e5c4|Buffer 14047 < e5c4',sign='gone',why=W+"which of a body's own files draws it: as the film begins nobody is near enough to the lens for the moving faces' own pieces, which the live opening had out at its first second"),
+ dict(chapter='e5c4',seg='opening',kind='mover',who='DirectionalLight*',sign='gone',why=W+"the light no longer swings in its first second: see `light`"),
+ dict(chapter='e5c4',seg='*',kind='thing',who="Buffer 30 < the village's edge",why="THE TAXI (LENS, 28 Dec 2026; masters/v32.0/parts/b_zvillage.js): the one taxi that waited in the empty bay stands in the car park now, its lamps out: the opening begins and ends on a road with nobody on it, and five readers asked whose taxi it was")]
 for r in json.load(open(D+'open-src/tools/net/allow/e5c4-sound.json')):
     if 'opening' in r['seg']: r=dict(r,seg='opening'); R.append(r)
 json.dump(R,open(D+'land/tools/net/allow/e5c4-open.json','w',encoding='utf-8'),indent=1,ensure_ascii=False); open(D+'land/tools/net/allow/e5c4-open.json','a').write('\n'); print('the net is told',len(R),'rows')
@@ -30,4 +33,5 @@ for r in ('masters/v35.0/him/near.sh','tools/face/flecks.py','tools/bodynear.mjs
     a=D+'../him/t6/'+r; b=D+'land/'+r; os.makedirs(os.path.dirname(b),exist_ok=True); os.path.lexists(b) and os.remove(b); shutil.copy2(a,b)
 # the chapter's paper
 p=D+'land/docs/V35.0-E5C4.md'; s=open(p,encoding='utf-8').read(); q=open(D+'w/land/extra/paper.md',encoding='utf-8').read()
-if '## 7. THE OPENING, SHOT AGAIN' not in s: open(p+'.n','w',encoding='utf-8').write(s.rstrip('\n')+'\n\n'+q); os.replace(p+'.n',p); print('the paper has its section')
+if '## 7. THE OPENING, SHOT AGAIN' in s: s=s[:s.index('## 7. THE OPENING, SHOT AGAIN')]
+if q not in s: open(p+'.n','w',encoding='utf-8').write(s.rstrip('\n')+'\n\n'+q); os.replace(p+'.n',p); print('the paper has its section')

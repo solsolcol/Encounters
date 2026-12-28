@@ -63,5 +63,13 @@
   "seg": "opening",
   "kind": "sound",
   "why": "THE OPENING SHOT AGAIN AS A FILM (DIR3, 28 Dec 2026; Chad's R291, R295, R297: \"zoomed out, zoomed in, over the shoulder ... movie like angles\"; docs/V35.0-E5C3.md; masters/v31.0/parts/z_shots.js): fifteen pictures with Master Zavier in them where his own eyes went down the street. No word, no sound of it and no second is gone; one click more: the lamp of the fifth floor, lit by itself"
+ },
+ {
+  "chapter": "e5c3",
+  "seg": "opening",
+  "kind": "mover",
+  "who": "group < the street and the lobby*",
+  "sign": "gone",
+  "why": "THE OPENING SHOT AGAIN AS A FILM (DIR3): the two hands of the lobby's clock: they stand at 11:32 as ever (WORLD.clock('11:32'), read at 0.1, 5, 17, 22 and 30 s); they are laid so before the film's first second now, not in it"
  }
 ]

@@ -35,3 +35,7 @@ THE TWO FACES ON A PHONE (5.87 to 6.37) ARE THE GAME'S, NOT THE LAB'S: his movin
 
 ## 16:31 UTC · FOR THE TALK, WRITTEN AGAIN: THE PEOPLE WHO STAND AND TALK ARE THERE
 THE LIST: ag/move/takes/LIST.txt; pictures ag/move/takes/see/. For the hotel's bodies I lay next (p53desmond, p53lily, p53pim); Zavier's are numbers (zavier.mjs): listening, answering, and HURT after the throw: he walks with his arm across his ribs, stands so, sits down heavily on the sofa and stays so. Still to come from me: Desmond pulls him up by the arm in the corridor.
+
+## 16:47 UTC · THE HOTEL'S PEOPLE ARE LAID, AND DESMOND PULLS HIM UP
+ag/move/takes/bodies/p53desmond.glb, p53lily.glb, p53pim.glb (the light files; everything in them kept): who listens, who tells, hands folded low, Desmond on the bed's edge (his forearms on his thighs), Lily on the sofa with her hands in her lap. Zavier's are numbers (takes/zavier.mjs; HIM is asked for the mark's word).
+DESMOND PULLS HIM UP BY THE ARM, 4 seconds, two recorded men stood to one another: Pulled_Up (Zavier) and Pull_Up (Desmond), their places in LIST.txt's last lines; pictures see/pull-1.jpg and see/pull-2.jpg: two palms on his forearm, he comes up off the floor by the wall and stands with his arm at his ribs. It begins as the throw in C ends (he sits at the wall); after the door's throw he would have to slide down first: say so if you want that and I cut the throw's end to it.

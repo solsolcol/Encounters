@@ -1,0 +1,280 @@
+diff --git a/masters/v30.0/assemble.py b/masters/v30.0/assemble.py
+index 5c6214ab..56cb6920 100644
+--- a/masters/v30.0/assemble.py
++++ b/masters/v30.0/assemble.py
+@@ -134,13 +134,16 @@ EDITS = [
+     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
+      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+     # (v34.0, 24 Dec 2026: Darren's face on the expression engine, c_zface.js; the finale's own three edits of the same copied machinery) a fuller body's pieces keep their movements' names and what
+-    # the file says of the head; a face large enough to be read is always the full body's (R167); and which cut a film stands in, so that eyes are there already after one
++    # the file says of the head
+     ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+-     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
+-    ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
+-     "showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }"),
++     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
++     # a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands
++     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
++    # which of its lens' cuts a film stands in, and since when (src/faces/folk.mjs `track`): at a cut eyes are there already, and no picture opens on shut ones
+     ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);",
+-     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
++     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; F1.segT = K[s].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
++    # a full body with a face that moves is opened in its turn, not all at once (src/faces/folk.mjs `turn`)
++    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 && FACES52 && /hf$/.test(key) ? FACES52.turn(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [], kept = i === 0 && FACES52 && /hf$/.test(key) ? FACES52.kept(src) : null;"),
+     # (25 Dec 2026, the older chapters' wait) A PERSON'S LANDING, THE SAME NUMBERS IN A THIRD OF THE TIME: his skin read where its numbers lie, for his ground, his seat and his hands' rest
+     (r"""    const _svI = new THREE.Vector4(), _svW = new THREE.Vector4(), _svB = new THREE.Vector4(), _sv4 = new THREE.Vector4(), _svMats = new WeakMap();
+     function skinMats(q) {
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+index 3f70d7ae..f231ebfa 100644
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -2,11 +2,6 @@
+  "key": "e5c2",
+  "out": "src/chapters/e5/e5c2.js",
+  "old": "masters/v30.0/assemble.py",
+- "ahead": {
+-  "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "e6c1f1206b020fae2e14528dcd7dd8be8ca215cc",
+-  "made": "c0aa9b385132b6cfc136d3118d870e725e7bb8c2"
+- },
+  "script": {
+   "file": "script/lines.json",
+   "by": "masters/v30.0/assemble.py",
+diff --git a/masters/v30.0/parts/a_head.js b/masters/v30.0/parts/a_head.js
+index 0e089583..d3cad434 100644
+--- a/masters/v30.0/parts/a_head.js
++++ b/masters/v30.0/parts/a_head.js
+@@ -188,10 +188,10 @@
+ 
+     assets: [
+       /* >>> this chapter's own keys: written by masters/v30.0/keys.py (edit its table, not this list) >>> */
+-      'p52darren', 'p52darrenh', 'p52darreneyes', 'p52darrenheyes', 'w52counter', 'w52till', 'w52table', 'w52bench',
+-      'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass', 'w52napkin',
+-      'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso', 'w52grinder',
+-      'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
++      'p52darren', 'p52darrenhf', 'p52darreneyes', 'p52darrenheyes', 'p52faces', 'w52counter', 'w52till', 'w52table',
++      'w52bench', 'w52shelf', 'w52menu', 'w52clock', 'w52sign', 'w52kopi', 'w52cup', 'w52saucer', 'w52glass',
++      'w52napkin', 'w52hook', 'w52bin', 'w52busstop', 'w52chair', 'w52amulet', 'w52jacket', 'w52espresso',
++      'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
+       /* <<< this chapter's own keys <<< */
+       /* the shared cast's reuse (masters/v30.0/parts/c_cast.js), declared in `reuseInEpisode`: Grandmaster Pho as episode 4
+          and episode 5 chapter 1 cast him seated (his own file, look D), the white cloth over his crossed legs. (Darren's
+diff --git a/masters/v30.0/parts/a_twins.js b/masters/v30.0/parts/a_twins.js
+index 9896f2d5..c8f61fc1 100644
+--- a/masters/v30.0/parts/a_twins.js
++++ b/masters/v30.0/parts/a_twins.js
+@@ -1,7 +1,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4deva ed9187d902ac, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbm af831755058a, e4devc e042ece5322d, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhm 1429577ea2e8, p4mala 95cd962c6406, p4malam cfb2d5523c68, p4ravi 3026cae5a726, p4ravim 5548c13b8088, p52darren f439475817f2, p52darrenh c7777743652a, p5jun d1a3b5c4a8ac, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohm 6046873dcd07, pho df95bef025b1 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4deva ed9187d902ac, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbm af831755058a, e4devc e042ece5322d, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhm 1429577ea2e8, p4mala 95cd962c6406, p4malam cfb2d5523c68, p4ravi 3026cae5a726, p4ravim 5548c13b8088, p52darren 1a7045049c58, p52darrenh c7777743652a, p52darrenhf 0294f3f484dd, p5jun d1a3b5c4a8ac, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohm 6046873dcd07, pho df95bef025b1 */
+     const TWINS52 = {
+       e4deva: { 0: [2855623472, [-0.5126499221778008, -1, -0.19922482985930967, 0.5126499221778008, 1, 0.19922482985930967]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -23,8 +23,9 @@
+       p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
+       p4ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
+       p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
+-      p52darren: { 0: [480443752, [-0.5377971739860226, -1, -0.1825006866664632, 0.5377971739860226, 1, 0.1825006866664632]] },
++      p52darren: { 0: [2260149616, [-0.5377971739860226, -1, -0.1825006866664632, 0.5377971739860226, 1, 0.1825006866664632]] },
+       p52darrenh: { 0: [964790163, [-0.5375530259102146, -1, -0.18237861262855923, 0.5375530259102146, 1, 0.18237861262855923]] },
++      p52darrenhf: { 0: [2739856267, [-0.5375530259102146, -1, -0.18237861262855923, 0.5375530259102146, 1, 0.18237861262855923]], 1: [2710721374, [-0.08972441785943175, 0.6247138889736625, 0.01574755088961455, 0.0990020447401349, 0.8955046235541856, 0.17261268959624013]], 2: [4050743272, [-0.10550248725852229, 0.6228522598956269, -0.03387554551835689, 0.11322367015594959, 0.9185766167180394, 0.28589739677114173]], 3: [1085648086, [-0.051942503128147216, 0.8074282052064577, 0.1238746299630726, 0.05844294564653462, 0.837977233191931, 0.1511276589251381]] },
+       p5jun: { 0: [1519760058, [-0.7423932615131077, -1, -0.1944639423810541, 0.7423932615131077, 1, 0.1944639423810541]] },
+       p5junm: { 0: [694925017, [-0.7423932615131077, -1, -0.19409772026734215, 0.7423932615131077, 1, 0.19409772026734215]] },
+       p5koh: { 0: [1462720217, [-0.6855067598498489, -1, -0.27481917783135473, 0.6855067598498489, 1, 0.27481917783135473]] },
+diff --git a/masters/v30.0/parts/c_cast.js b/masters/v30.0/parts/c_cast.js
+index 2d291dae..423d177f 100644
+--- a/masters/v30.0/parts/c_cast.js
++++ b/masters/v30.0/parts/c_cast.js
+@@ -43,6 +43,8 @@
+        shots (v26.5); no code pass on his hands (`ht` null: R43 of e5c1) */
+     const DARREN_SITS = /^(Sit_Rest|Chair_Sit_Idle_M|Sitting_Answering_Questions|TalkRest|Taken|Taken2|Sit_and_Doze_Off)$/;
+     const DARREN_REST = 'Chair_Sit_Idle_M';
++    /* (v35.0, R291) HIS FULL BODY IS THE ONE WHOSE FACE MOVES, `p52darrenhf` (c_zface.js); where its file is not in the build, the full body as it was */
++    const FULL52 = have('p52darrenhf') ? 'p52darrenhf' : 'p52darrenh';
+     /* (R20, measured against the bench: Meshy's Chair_Sit_Idle_M is upright with his hands on his thighs only in its first
+        second and a half; from 2 s to 9 s he hunches forward with a hand raised. His rest is that first stretch, played there
+        and back (REST_WIN: from, length, period). Meshy's Taken (his taking-over, a text-to-motion clip) leans him back 55
+@@ -69,7 +71,7 @@
+     const winT = (W, t) => W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t) / W[2]));
+     { const S0 = at0('open', 'darren');
+       cast.darren = mkPerson('p52darren', S0.x, S0.z, S0.ry, { y: 0, take: DARREN_REST, centre: true,
+-        talk: 'Sitting_Answering_Questions', skins: { 0: 'p52darrenh' }, blobW: 0.8, blobD: 0.6,
++        talk: 'Sitting_Answering_Questions', skins: { 0: FULL52 }, blobW: 0.8, blobD: 0.6,
+         /* (build 5: his talk's head turns laid half way back toward his rest's (the head damp Pho's talk has): at the far end
+            of the talk's turn, his face up and to one side, the skin of his throat folded over (a pale two-triangle patch in
+            every close shot of him talking: about 55 triangles within 14 cm of his neck turned inside out, tools/probes/
+@@ -194,8 +196,8 @@
+     const PEE_VIOLET = 0x6a2fb0, PHO_GOLD = 0xffd27a;
+     whenReady(cast.darren, (P) => {
+       if (!ctx.spiritAura) return;
+-      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25 });
+-      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35 });
++      AURA.dark = ctx.spiritAura(P.model, { color: PEE_VIOLET, fill: 0.1, rim: 1.6, power: 2.2, flicker: 0.22, xray: 0.25, slack: 0.010 });
++      AURA.gold = ctx.spiritAura(P.model, { color: PHO_GOLD, fill: 0.08, rim: 1.7, power: 1.9, flicker: 0.08, xray: 0.35, slack: 0.010 });
+       auraOf(AURA.want[0], AURA.want[1]); });
+     function auraOf(dark, gold) {
+       AURA.want = [dark, gold];
+@@ -344,12 +346,11 @@
+       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
+       /* (R57: the smoke round his head in play; a film draws its own, or none) */
+       if (st !== 'cine') smokeTick(wdt);
+-      faceJoin(); peopleTick(wdt, st !== 'cine'); faceTick(wdt, st);
+-      if (st !== 'cine') { peopleLevels(); lodTick(); }
++      if (FACES52) FACES52.before(); peopleTick(wdt, st !== 'cine');                // (his face: c_zface.js)
++      if (st !== 'cine') { if (FACES52) FACES52.near(); peopleLevels(); if (FACES52) FACES52.mid(); lodTick(); }
++      faceTick(wdt, st);
+     }
+     function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
+-    /* (v34.0, 24 Dec 2026) the expression engine, and this chapter's lines for it: fetched under the curtain like a model; lost for good after three tries, his face keeps its moods, looks and blinks and only its lips are still */
+-    const FACE = ctx.faces; let FB52 = FACE.book({}), faceIn = false; FACE.load('p52faces').then(b => { FB52 = b; faceIn = true; }, () => { faceIn = true; });
+     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
+        (episode 4 chapter 4's R51; v14.15); and his face's own pieces laid on his full body as it lands, so that its programs are made there too */
+-    function worldReady() { faceJoin(); eyesLoad(); return faceIn && parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)); }
++    function worldReady() { eyesLoad(); return parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES52 || FACES52.stand()); }
+diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
+index ebfad6fa..d94b42ad 100644
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -91,7 +91,7 @@
+        beat chained on a line never stops */
+     function sayLine(name, vol = 1, onStart, pan) {
+       if (dayClock.t < speak.until) return false;
+-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); FC52.say(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
++      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); faceSay(name); if (silent) showLine(name); if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
+       if (!VOICED.has(name)) { start(true); return true; }
+       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
+       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
+@@ -134,7 +134,7 @@
+       queueFn(() => {
+         const s = PHI_SECS[name] || 3.0;
+         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
+-        FC52.say(name); speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
++        faceSay(name); speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+         phi52.until = wallClock.t + s;
+       });
+     }
+@@ -627,7 +627,7 @@
+       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
+       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
+       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
+-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); FC52.say('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
++        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); faceSay('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
+     }
+     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
+@@ -674,7 +674,7 @@
+       tugHurt(1, 'miss');
+       /* (now and then it shouts at him in its own language: "Let go!") */
+       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
+-        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan()); FC52.say('u52phi3');
++        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan()); faceSay('u52phi3');
+           phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
+       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
+       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
+@@ -924,7 +924,7 @@
+       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
+     }
+     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
+-    function sfx52(name, vol, pan = 0) { FC52.say(name); if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
++    function sfx52(name, vol, pan = 0) { faceSay(name); if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
+     function soundReset() {
+       for (const k of BED_NAMES) BEDS.mix[k] = 0;
+diff --git a/masters/v30.0/parts/c_zface.js b/masters/v30.0/parts/c_zface.js
+index 8b1c6b32..a402b88f 100644
+--- a/masters/v30.0/parts/c_zface.js
++++ b/masters/v30.0/parts/c_zface.js
+@@ -1,17 +1,9 @@
+-    /* ================================================================ DARREN'S FACE, PLAYED BY THE EXPRESSION ENGINE (R170 of episode 5 chapter 5, 23 Dec 2026: "i want you to greatly improve the level of sophistication and
+-       refinement and reactivity and expressiveness of all the facial animations ... How do you ensure this can be applied across the entire game across all chapters and episodes?"; docs/V34.0-FACES-PLAN.md, wave 1). Everything a
+-       face does is the engine's (src/faces/cast.mjs): his lips from his own voice, his brows and lids and cheeks from his lines' notes (masters/v34.0/faces/notes/e5c2.txt) and a real person's under them, how he listens, his eyes that
+-       rest and go once. What is said here is this chapter's own: who he is, what each scene is to him, the things he looks at, and what speaks through him while the Phi has him: his own mouth on every phrase of it, and on the murmur
+-       that never stops (u52pee); his eyes gone up under lids that hang and tremble. The changes of his eyes' sheet (his whites: darrenEyes) are made behind his shut lids, never in view */
+-    const FC52 = FACE.cast(THREE, { camera, lookSave: (P) => lookSave(P), book: () => FB52, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg }), startle: { darren: 0.9 },
+-      who: { darren: { P: () => cast.darren, self: FACE.person({ seed: 13, lead: 'right', shows: 0.9, blink: 3.2, head: 0.8 }), re: /^(dr52|u52(phi|grn|grl|moan|retch))/, murmur: 'u52pee', play: true } },
+-      times: { open: () => OP52, turn: () => TN52, call: () => CL52, teach: () => TC52 },
+-      moods: { open: { darren: ['tired', 0.5] }, turn: { darren: [['uneasy', 0.4], ['turn', 0.2, 'taken', 0.55]] }, call: { darren: [['taken', 0.5], ['phoC', 0, 'taken', 0.25, 2.5], ['lift', 0.6, 'tired', 0.75, 1.4]] }, teach: { darren: ['tired', 0.75] },
+-        A: { darren: ['tired', 0.6] }, B: { darren: ['uneasy', 0.45] }, C: { darren: [['uneasy', 0.5], ['press', 0.5, 'sick', 0.6], ['bench', -0.2, 'tired', 0.85]] }, D: { darren: [['uneasy', 0.45], ['glass', -1, 'taken', 0.5], ['free', 0.6, 'tired', 0.8, 1.4]] },
+-        play: () => MOODP52[phase === 'close' ? 'close' : phase === 'safe' || phase === 'tug' ? 'taken' : 'after'] },
+-      says: { turn: [['turn', 0.2, 'u52grn1'], ['phi', 0, 'u52phi1']], call: [['phiA', 0, 'u52phi1'], ['phiB', 0, 'u52phi2'], ['phiC', 0, 'u52phi6']], C: [['press', 0.25, 'u52retch']] },
+-      place: (what) => { const f = PLACE52[what]; return f ? f() : null; }, glint: () => GLINT52[F1.film ? F1.lit : 'CAFE'] || 1, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: for the checks, tools/lab/door.mjs)
+-    const MOODP52 = { close: ['tired', 0.45], taken: ['taken', 0.5], after: ['tired', 0.8] }, GLINT52 = { STREET: 0.8, LANE: 0.7 };
++    /* ================================================================ DARREN'S FACE (masters/v30.0/parts/c_zface.js; begun 24 Dec 2026, R170 of episode 5 chapter 5: "How do you ensure this can be applied across the entire game across all chapters and episodes?"; taken up again 28 Dec 2026, R291: "Faces that animate across
++       all characters like how it was done in ep 5 chp 5"). HIS FACE IS TWO PEOPLE (docs/V35.0-E5C2.md, 2). HIMSELF: a big easy face that hides things, that looks down before it says what hurts and asks to be believed. THE OTHER, while the Phi has him: the brow quite still, the lids half down and level, the eyes gone up; his mouth on every phrase
++       of it a breath behind its words, and on the murmur that never stops (u52pee); it never sneers and it never smiles. And between them one breath where nobody is there: his lids come down on the one and open on the other, and the changes of his eyes' sheet (his whites: darrenEyes) are made behind them, never in view.
++       Whose face moves at a moment, which body stands under it, his hair without shine, his head going part of the way to what he looks at: the engine's (src/faces/folk.mjs). What he feels on each line, and what his eyes go to: his lines' notes (masters/v34.0/faces/notes/e5c2.txt). What is said here is this chapter's own.
++       A body whose file with a moving face is not in the build is drawn as it always was, and nothing here is asked of it */
++    const FACED52 = /hf$/.test(FULL52) ? ['darren'] : [], MOODP52 = { close: ['tired', 0.4], taken: ['taken', 0.5], after: ['tired', 0.7] }, GLINT52 = { CAFE: 0.24, STREET: 0.24, LANE: 0.2 };
+     /* where the things his notes name stand (none named: his friend, who is the lens) */
+     const _pcV = new THREE.Vector3(), whereIs = (o, dy = 0) => { if (!o) return null; o.getWorldPosition(_pcV); return [_pcV.x, _pcV.y + dy, _pcV.z]; };
+     const PLACE52 = {
+@@ -20,16 +12,31 @@
+       'the phone': () => [TABLE.x + 0.1, 0.77, TABLE.z - 0.12], 'the bin': () => whereIs(things.binLid, 0) || [0.35, 0.9, LANE.z1 - 0.5], 'the ground': () => { const g = cast.darren.group.position; return [g.x - 0.2, g.y, g.z - 0.5]; },
+       'his hands': () => { const P = cast.darren, b = P.bone && (P.bone.LeftHand || P.bone.RightHand); return whereIs(b, 0.02); }, 'the ceiling': () => { const g = cast.darren.group.position; return [g.x + 0.2, 3.1, g.z + 0.5]; }
+     };
+-    const faceFull = FC52.full;
+-    /* THE PHI HAS HIM: `k` how far it has him (his eyes going up), `shut` his lids closed over the change of his eyes. Said every frame by whatever poses him */
+-    function faceTaken(k, shut = 0) { const P = cast.darren; if (P) { P.faceTaken = k; P.faceShut = shut; } }
++    const FACES52 = ctx.faces && ctx.faces.folk && FACED52.length ? ctx.faces.folk(THREE, {
++      names: FACED52, person: (n) => cast[n], code: { darren: 'dr' }, num: '52', load: have('p52faces') ? 'p52faces' : null, lines: LINES, secs: SECS, thinks: /^zv52(o1|o2|o6|k1|k2|k7|k8|c1|c2|ea2|eb2|ec1|ed1|A|B|C|D)$/,
++      /* (his second line at the end of D comes down a telephone: nobody's lips there) */
++      who: { darren: { re: /^(dr52(?!ed2)|u52(phi|grn|grl|moan|retch))/, murmur: 'u52pee' } },
++      films: [FILMSAPI.films, ['open', 'turn', 'call', 'teach'], FILMSAPI], times: { open: () => OP52, turn: () => TN52, call: () => CL52, teach: () => TC52 }, on: () => !!F1.film, track: () => [F1.seg, F1.segT],
++      cuts: (n) => { const L = LIFE52[n === 'open' ? 'intro' : /^[A-D]$/.test(n) ? 'end' + n : n]; return L && L.shots ? L.shots.filter(q => !q.only || (q.only === 'phone') === isNarrow()).map(q => q.t) : null; },
++      camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g), startle: { darren: 0.9 }, place: (what) => { const f = PLACE52[what]; return f ? f() : null; }, glint: () => GLINT52[F1.film ? F1.lit : 'CAFE'] || 0.24, glintWide: true, teeth: 0.72,
++      self: { darren: { seed: 13, lead: 'right', shows: 0.85, hold: 0.4, smile: 0.7, blink: 3.9, apart: 1.8, bed: 0.3, low: 0.4, side: 0.75, lift: 0.7, head: 0.6, rest: { eyeWideLeft: 0.38, eyeWideRight: 0.38 } } }, hair: { own: { darren: 0.0200 }, ball: { darren: 0.19 } }, jaw: { darren: [0.010, 0.6] },
++      /* the seconds in which nobody blinks: as it takes him, and as he comes back to himself, his lids are the scene's own */
++      awake: { turn: { darren: [['turn', 0.4, 3.6]] } },
++      says: { turn: [['turn', 0.2, 'u52grn1'], ['phi', 0, 'u52phi1']], call: [['phiA', 0, 'u52phi1'], ['phiB', 0, 'u52phi2'], ['phiC', 0, 'u52phi6']], C: [['press', 0.25, 'u52retch', 'dr52ec2']] },
++      moods: { open: { darren: [['tired', 0.35]] }, turn: { darren: [['tired', 0.3], ['dr52o3', 1.2, 'uneasy', 0.4], ['turn', 0.2, 'taken', 0.6]] }, call: { darren: [['taken', 0.6], ['phoC', 0, 'taken', 0.3, 2.5], ['lift', 0.6, 'tired', 0.7, 1.4]] }, teach: { darren: [['tired', 0.6]] },
++        A: { darren: [['ashamed', 0.25], ['dr52ea2', 1.6, 'tired', 0.5]] }, B: { darren: [['polite', 0.4], ['am52eb2', 0.5, 'relieved', 0.45]] }, C: { darren: [['uneasy', 0.5], ['press', 0.5, 'sick', 0.6], ['bench', -0.2, 'tired', 0.75]] }, D: { darren: [['uneasy', 0.45], ['glass', -1, 'taken', 0.6], ['free', 0.6, 'tired', 0.7, 1.4]] },
++        play: () => MOODP52[phase === 'close' ? 'close' : phase === 'safe' || phase === 'tug' ? 'taken' : 'after'] }
++    }) : null;
++    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
++    const faceOf = FACES52 ? FACES52.of : () => null, faceSay = (name) => { if (FACES52) FACES52.say(name); };
++    /* THE PHI HAS HIM: `k` how far it has him (his eyes going up), `shut` his lids closed over the change of his eyes. Said every frame by whatever poses him. His whites' sheet has his eyes painted rolled up, the lower edge of each iris a thin dark crescent under the lid (Chad, R19 of docs/V30.0-E5C2-PLAN.md: rolled up, never painted blank): the
++       lids hang over it now, so while that sheet is on him his eyes stand lower by as much, and the crescent is seen under the lid's own edge */
++    const ROLL52 = [-0.9, 0.75];
++    function faceTaken(k, shut = 0) { const P = cast.darren; if (P) { P.faceTaken = k; P.faceShut = shut; P.faceRoll = EYES.want ? ROLL52 : null; } }
+     /* closed from a to b of a clock, coming down over `d` before and up over `u` after */
+     const lidsShut = (t, a, b, d = 0.14, u = 0.4) => t < a ? smo(c01((t - a + d) / d)) : t < b ? 1 : 1 - smo(c01((t - b) / u));
+     /* in play it has him from the turn until Grandmaster Pho has sent it off, every change of it in a black: eased only so that nothing can be seen to jump */
+     const FTK = { k: 0 };
+-    function faceTick(wdt, st) {
+-      FC52.clock(wdt); if (st === 'cine') return; const w = Math.min(0.1, wdt || 0); FTK.k += ((EYES.want ? 1 : 0) - FTK.k) * (1 - Math.exp(-w / 0.25)); if (Math.abs(FTK.k - (EYES.want ? 1 : 0)) < 0.004) FTK.k = EYES.want ? 1 : 0;
+-      faceTaken(FTK.k); FC52.play(wdt);
+-    }
+-    function faceJoin() { FC52.join(cast.darren, (t) => madeTex.push(t)); }
+-    FC52.wrap(FILMSAPI.films, ['open', 'turn', 'call', 'teach'], FILMSAPI);      /* FILMS-DOOR */
++    function faceTick(wdt, st) { if (!FACES52) return;
++      if (st !== 'cine') { const w = Math.min(0.1, wdt || 0), on = EYES.want ? 1 : 0; FTK.k += (on - FTK.k) * (1 - Math.exp(-w / 0.25)); if (Math.abs(FTK.k - on) < 0.004) FTK.k = on; faceTaken(FTK.k); }
++      FACES52.play(wdt, st); }
+diff --git a/masters/v30.0/parts/d_play.js b/masters/v30.0/parts/d_play.js
+index d84815d1..19fa957a 100644
+--- a/masters/v30.0/parts/d_play.js
++++ b/masters/v30.0/parts/d_play.js
+@@ -123,6 +123,7 @@
+       filmHead: (n) => (cast[n] ? cast[n].group : n === 'phone' ? (phone2().visible ? phone2() : null) : n === 'cup' ? FILMPLACE.cups.at : n === 'amulet' ? [TABLE.x + 0.06, 0.78, TABLE.z + 0.04] : n === 'speaker' ? [TABLE.x + 0.1, 0.77, TABLE.z - 0.12] : n === 'bin' ? [0.35, GY_LANE + 1.1, LANE.z1 - 0.5] : null),
+       /* (R63, R64: the bed a film hands its music to, and how far in: c_play.js HAND52, set by the films' tracks) */
+       hand: HAND52,
++      filmCut: (n, how) => { if (FACES52) FACES52.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES52) FACES52.mid(); },      // (a picture laid over a film, taken by another lens: whose face moves and who stands there whole is chosen anew by it)
+       hotspots: worldHotspots(hotspots),
+       updateNotes, updatePile, updateFire, updateSlow,
+       snap, restore, reset, dispose
+diff --git a/masters/v30.0/people/keys.json b/masters/v30.0/people/keys.json
+index 07535577..78e47b50 100644
+--- a/masters/v30.0/people/keys.json
++++ b/masters/v30.0/people/keys.json
+@@ -1,7 +1,7 @@
+ [
+  {"group": "people", "key": "p52darren", "file": "p52darren.glb", "note": "Darren, the near body (40,000 triangles, Meshy's own remesh laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Idle, Walking, Sit_Rest, Taken, Lie_Side, Sit_Up, Sitting_Answering_Questions, Sit_Lie_Bed, Phone_Conversation; 1.72 m, feet at 0, facing +z; P.ht = null (no code bends his hands); faults and each take's measures in people/RECORD.md"},
+- {"group": "people", "key": "p52darrenh", "file": "p52darrenh.glb", "note": "Darren, his full body (300,000 triangles, every triangle the generator made), drawn within 7 m, wherever his face can be read (R167), his head remade 24 Dec 2026 with the sixty-nine movements of the expression engine; no takes of its own: bound at run time to p52darren's bones by name (v26.5)"},
++ {"group": "people", "key": "p52darrenhf", "file": "p52darrenhf.glb", "note": "Darren's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p52darrenh.glb itself, at rest the same man (his fringe painted as the hair it is, his nostrils dark, his shirt's neck whole), with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh darren); no takes of its own: bound at run time to p52darren's bones by name; drawn whenever he is near enough to be read (c_zface.js)"},
+  {"group": "people", "key": "p52darreneyes", "file": "p52darreneyes.webp", "note": "p52darren's sheet (2048, the same layout) with his irises and pupils painted out to his own whites, a faint red at the rims: swapped in for the half-conscious stretch (loadImageTexture(key, 'image/webp'); flipY false and sRGB, as the glTF's own sheet)"},
+- {"group": "people", "key": "p52darrenheyes", "file": "p52darrenheyes.webp", "note": "p52darrenh's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)"},
+- {"group": "people", "key": "p52faces", "file": "faces-e5c2.json", "note": "what Darren's face does on every line of the chapter (R170): his lips from his own voice, and from what speaks through him, his brows and lids from his lines' notes and a real person's, how he listens; made by masters/v34.0/faces/engine/pack.mjs, played by src/faces"}
++ {"group": "people", "key": "p52darrenheyes", "file": "p52darrenheyes.webp", "note": "p52darrenhf's sheet with the same eyes rolled up (the full body's own layout: never swapped onto the near body)"},
++ {"group": "people", "key": "p52faces", "file": "faces-e5c2.json", "note": "what Darren's face does on every line of the chapter: his lips from his own words, and from what speaks through him, his brows and lids from his lines' notes, how he listens; masters/v34.0/faces/chapter.sh e5c2 (notes/e5c2.txt)"}
+ ]

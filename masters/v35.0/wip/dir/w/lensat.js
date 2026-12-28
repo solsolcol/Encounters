@@ -1,0 +1,2 @@
+/* lensat.js: where the picture's lens stands and looks at given seconds, as the game rolls it. TRY={"film":"open","at":[36.8]} */
+const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), film = FN[0], T = FN[1]; const SG = window.__enc && window.__enc.stage; return Object.keys(SG || {}).filter(k => /film|shot|roll|lens/i.test(k)).join(' ') + ' | ' + Object.keys(ctx).filter(k => /film|shot|roll|lens/i.test(k)).join(' ');

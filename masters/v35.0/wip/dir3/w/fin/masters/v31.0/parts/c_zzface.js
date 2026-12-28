@@ -33,7 +33,7 @@
         B: { pim: [['calm', 0], ['lobby', 0, 'polite', 0.3]], desmond: [['uneasy', 0.7], ['blow', 0.8, 'relieved', 0.5], ['dawn', 0, 'polite', 0.35]], lily: [['frightened', 0.55], ['lobby', 0.4, 'uneasy', 0.5], ['blow', 0.6, 'relieved', 0.6], ['dawn', 0, 'concerned', 0.4]] },
         C: { pim: none, desmond: ['frightened', 0.7] },
         D: { pim: [['calm', 0], ['lobby', 0, 'amused', 0.12]], desmond: [['frightened', 0.8], ['lobby', 0, 'concerned', 0.8], ['morning', 0, 'concerned', 0.6]] },
-        play: (n) => (n === 'desmond' ? [phase === 'knock' ? 'uneasy' : 'frightened', phase === 'retreat' || phase === 'back' ? 0.9 : 0.6] : n === 'pim' ? none : ['calm', 0.3]) }; })()
+        play: (n) => (n === 'desmond' ? [phase === 'knock' ? 'uneasy' : 'frightened', phase === 'retreat' ? 0.9 : 0.6] : n === 'pim' ? none : ['calm', 0.3]) }; })()
     }) : null;
     /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
     const faceOf = FACES53 ? (P) => FACES53.of(P) || (typeof HIM53 !== 'undefined' && HIM53 && HIM53.cast && HIM53.cast() ? HIM53.cast().of(P) : null) : () => null;

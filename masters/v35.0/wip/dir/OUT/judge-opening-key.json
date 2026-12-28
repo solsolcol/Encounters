@@ -1,0 +1,66 @@
+{
+ "live": "build 273 (28 Dec 2026)",
+ "new": "the opening shot again (l5)",
+ "pairs": {
+  "01-phone-5.0.jpg": {
+   "new": "Y",
+   "second": 5.0,
+   "screen": "phone"
+  },
+  "02-wide-9.2.jpg": {
+   "new": "X",
+   "second": 9.2,
+   "screen": "desk"
+  },
+  "03-phone-17.5.jpg": {
+   "new": "X",
+   "second": 17.5,
+   "screen": "phone"
+  },
+  "04-wide-27.0.jpg": {
+   "new": "Y",
+   "second": 27.0,
+   "screen": "desk"
+  },
+  "05-phone-30.0.jpg": {
+   "new": "X",
+   "second": 30.0,
+   "screen": "phone"
+  },
+  "06-phone-36.8.jpg": {
+   "new": "X",
+   "second": 36.8,
+   "screen": "phone"
+  },
+  "07-wide-44.0.jpg": {
+   "new": "X",
+   "second": 44.0,
+   "screen": "desk"
+  },
+  "08-phone-49.6.jpg": {
+   "new": "Y",
+   "second": 49.6,
+   "screen": "phone"
+  },
+  "09-wide-57.0.jpg": {
+   "new": "Y",
+   "second": 57.0,
+   "screen": "desk"
+  },
+  "10-phone-60.6.jpg": {
+   "new": "Y",
+   "second": 60.6,
+   "screen": "phone"
+  },
+  "11-wide-64.6.jpg": {
+   "new": "Y",
+   "second": 64.6,
+   "screen": "desk"
+  },
+  "12-wide-75.6.jpg": {
+   "new": "X",
+   "second": 75.6,
+   "screen": "desk"
+  }
+ }
+}

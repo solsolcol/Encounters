@@ -1,8 +1,14 @@
-# HIM · Master Zavier in the picture of the older films (R291, plan section 8 point 3) · STATE, 16:12 UTC 28 Dec 2026
-MY ONE COPY: ag/him/t6 = build 271 (551810638) + the joined whole (MOVE, SOUND, table, LENS5) + HEADS' heads-268 + mine. w/live-t6.txt, w/base-t6.txt say on what. A newer build: `python3 -u -I w/rebase.py <old live> <new live>`, grep <<<<<<<, assemble e5c3 and e5c4, chaptertest.
-HAND-OVERS (made again by `bash w/mkhim271.sh`): OUT/him-271.diff (both chapters, over 271 + whole + heads); OUT/him-e5c3.diff (e5c3 alone over the live build); OUT/final/p55zavn.glb (68374c577de2a74f, 42 of 42; made byte for byte by masters/v35.0/him/near.sh).
-FOR THE DIRECTORS: `python3 -I w/openwith.py` joins DIR3's OUT/opening.diff with me (he runs it himself: w/withhim.sh); `python3 -I w/todir.py <copy>` lays my newest files into DIR's copy. TO-DIR.md, ag/dir3/FROM-HIM.md: what they were told.
-DONE TODAY: seat (hips, soles, no swivel, not pushed off); lash line of a shut lid seen small; eyes shut before the bow; nostrils from low; flecks and grey tuft gone; two faces through one another in a near picture's first moment (his face was worked out only when the FILM's lens was near); words `kneel`, `pour`; ACT.fear, ACT.hurt (deeds: { door: (T, F) => [...F.fear(T.hit - 0.7, 0.6), ...F.hurt(T.hit + 0.3, T.end)] }), a row's own `wide`; nobody blinks in a fright.
-CHECKED: chaptertest empty; the finale the same under my face engine (6,910 pictures; net THE SAME); DIR3's joined opening on GitHub (28155344-HIM). He costs e5c3 9.3 MB of download and 45 MB of 1,213 on the card.
-ON THE CARD (first machine) /root/him: tip.sh <ask>-HIM e3|e6|eo <snap>; one.sh; fear.sh <snap>-lab <q> <out> (labhooks.py: marks, looks, deeds of the opening given by the page); mo.sh <snap> <ch> <folder> <tag> (motion check with him); snapR = e5c3 newest, snapS = e5c4 newest (28161018-HIM).
-NEXT: 1 motion check of snapS with him; his hands on his thighs at the table (right palm 1.5 to 5.7 cm over it, left between the thighs); 2 the talk of both chapters is being written again (R300: masters' new lines): his marks, looks and deeds of the fence, turn, endings, door, lift must follow the new lines: wait for the directors' lists; 3 STEPS for SOUND, the torch's outside pictures; 4 e5c2, e5c1 (w/e51e52.diff), e4, e3.
+# HIM · STATE (28 Dec 2026, 16:54 UTC)
+LANE: Master Zavier in the picture of the older films (R291; plan section 8 point 3). Commit nothing; MAIN lands.
+## DONE
+- e5c3 and e5c4: declared, landed with DIR3's opening (OUT/opening-final.diff) and DIR's; finale held to the last point under both.
+- Five words (src/people/himself.mjs, him.mjs in t6 and t7): ACT.fear, ACT.hurt, `bent`, `shake`, `dust`. How to shoot each: ag/dir3/FROM-HIM-door.md. `dust` closed 16:47 (more grain, paler, on the right shoulder from in front too).
+- Walk's arms (304): MEASURED, LEFT: hands 5 cm off the cloth; 4 cm nearer touches it (/home/user/deps/him-walkarms.mjs).
+- DIR3's `open` row (glass door from 14.98, look at Pim 15.3) taken into t6 and t7.
+## TREES
+- t6: source of src/people, src/faces for openwith.py / todir.py / lab270.py. t7: tip 51852ca2 + everything of heads2/t270 + mine: e5c1 and e5c2 with him DECLARED (w/e51e52.diff, then w/decl2.py: p55zavn, list opened by the engine, parts/c_zzahim.js of v29.0 and v30.0). Assembles, syntax ok.
+- Card 1 (/root/him): lab7.py -> carrylab.sh -> tip7.sh <ask> e7 snapW; b7.sh (adds what the sparse copy lacks, builds); two7.sh <snap> <tag> (both chapters' films, him from outside all through, q/first7.js).
+## NOW
+snapW building; pictures w7-e5c2, w7-e5c1 (eight moments a film). THEN: places where he goes through things or stands wrong -> `marks` of each chapter; motion check; a diff for each chapter for its director.
+## NEXT
+the five words in the door's own light when DIR3's door stands; e5c2/e5c1 lips once the new lines are voiced (chapters/<key>.json, notes); e4 after.

@@ -1,7 +1,0 @@
-#!/bin/bash
-# stack2.sh <commit> <folder> [my diff]: a fresh light copy at a tip; the light's, the heads', the mover's work in its index in the order of landing; mine on top in the folder: `git diff` there is mine alone
-S=/tmp/claude-0/s/917798009212/scratchpad; H=$S/ag/him; C=$1; D=$2; M=${3:-$H/OUT/him-2wip.diff}; cd /home/user/Encounters && python3 -I tools/lighttree.py $D $C 2>&1 | tail -n 1 | cut -c1-160; cd $D || exit 1
-lay() { local d=$1; shift; if git apply --index --exclude='src/chapters/*' "$@" "$d" 2>$H/w/lay.err; then echo "laid $(basename $d)"; else git apply --3way --index --exclude='src/chapters/*' "$@" "$d" > $H/w/lay.out 2>&1; echo "merged $(basename $d): $(git diff --name-only --diff-filter=U | tr '\n' ' ')$(grep -i '^error' $H/w/lay.out | head -5 | cut -c1-160)"; fi; }
-join() { python3 $H/w/join.py $D; git diff --name-only --diff-filter=U | while read f; do grep -q '^<<<<<<<' "$f" && echo "STILL MEETS: $f" || git add "$f"; done; }
-lay $S/ag/road/OUT/light.diff; join; lay $H/w/heads-now.diff; join; lay $S/ag/move/OUT/people-now.diff --exclude='masters/v32.0/people/*'; join
-T=$(git write-tree) || exit 1; echo $T > $H/w/base-$(basename $D).txt; lay $M; join; git read-tree $T; git update-index -q --refresh > /dev/null; git add -N src/people assets/faces-e5c3.json masters/v31.0/parts/c_zzahim.js masters/v32.0/parts/c_zzahim.js masters/v34.0/faces 2>/dev/null; git diff --stat | tail -n 1

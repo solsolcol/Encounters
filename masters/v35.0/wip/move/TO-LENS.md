@@ -3,3 +3,5 @@
 - Benny's middle is over (-1.94, 97.3), Rose's over (-1.94, 98.7); while they speak their hands are 78 to 95 cm over the ground, 25 to 50 cm before them: cups and plates no higher than 8 cm within 45 cm of either edge's middle, please (the plates in the table's middle, the cups to its far side).
 - From 61.77 s they have got up: both stools are empty in every later picture.
 - 11:2x · YOUR LINE 499 OF b_zvillage.js SWALLOWS ITS OWN CODE: `{      // (hs: a stool's height to its top) const c = ..., s = ...;` is all comment, c and s are never made (undefscan refuses the chapter, swallowscan too). `/* ... */` instead of `//` mends it. The stools at 0.445 and the solid box are right for my two; Auntie Rose stands clear of the box after the cut (z 96.95).
+
+## 16:47 UTC · mended since my message: Wait_W1, Clasp_1 (Lily, Rose: the hands are low before her, one over the other: they stood apart before), Seat_1, Sit_Down_1 (Ryan: his forearms lie on his thighs), and new: Listen_F1 (Jason, Ryan, Benny, Desmond: hands folded low), Tell_W1, Tell_W3 (Lily). Same files, same names: ag/move/takes/bodies/, LIST.txt.
