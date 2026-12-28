@@ -28,7 +28,7 @@ def main(v, write):
                 assert k in L, k + ' is not a line of today'; t = L[k]['text']; today.append(k); o['lines'].append(dict(key=k, who=who, text=t, today=True, secs=L[k].get('secs'))); secs += L[k].get('secs') or 2
             else:
                 _, k, tag, t, where = r; assert k not in L, k + ' is taken'; assert ',' not in tag, k + ': one feeling'; new += 1; n = len(t.split()); words += n; secs += n / wps + 0.6
-                o['lines'].append(dict(key=k, who=who, tag=tag, text=t, where=where, today=False)); V = m.VOICE[max((q for q in m.VOICE if k.startswith(q)), key=len)]; P[k] = dict(who=who, voice=V[0], model=V[1], settings=V[2], at=sc, prompt='[%s] %s' % (tag, t), say=t, where=where)
+                o['lines'].append(dict(key=k, who=who, tag=tag, text=t, where=where, today=False)); V = m.VOICE[max((q for q in m.VOICE if k.startswith(q)), key=len)]; P[k] = dict(who=who, voice=V[0], model=V[1], settings=V[2], at=sc, prompt='[%s] %s' % (', '.join(x for x in (getattr(m, 'AS', {}).get(who), tag) if x), t), say=t, where=where)
             print(('   ' if r[0] == '=' else ' + ') + m.WHO[who] + (' (his voice)' if k in m.VO else '') + ': ' + t)
         was = [r['key'] for r in D['lines'] if r['key'] in today]; print('   ... about %d s of talk' % secs + ('' if was == today else ' · not in the order the list keeps them (read it against the film): ' + ' '.join(today))); tot += secs
     left = [k for k in L if k not in seen]; print('\n%d new lines, %d words. Of today and not named above (they stay as they are): %d%s' % (new, words, len(left), ': ' + ' '.join(left) if len(left) < 40 else ''))

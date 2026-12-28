@@ -1,0 +1,929 @@
+[
+ {
+  "scene": "open",
+  "head": "THE FOG (the opening film): his shop at noon; his eyes on the tray",
+  "lines": [
+   {
+    "key": "q2o1",
+    "who": "q2",
+    "text": "When I returned to Singapore my mind became extremely foggy.",
+    "today": true,
+    "secs": 4.75
+   },
+   {
+    "key": "cu2a1",
+    "who": "cu",
+    "text": "Boss, this one... from which temple ah? Who blessed it?",
+    "today": true,
+    "secs": 4.55
+   },
+   {
+    "key": "cu2a3",
+    "who": "cu",
+    "tag": "puzzled",
+    "text": "Boss? Hello?",
+    "where": "film, open: the woman at the counter, bending to see his face",
+    "today": false
+   },
+   {
+    "key": "q2o2b",
+    "who": "q2",
+    "text": "Sorry... can you say again?",
+    "today": true,
+    "secs": 1.97
+   },
+   {
+    "key": "cu2a4",
+    "who": "cu",
+    "tag": "patient",
+    "text": "This one. Which temple?",
+    "where": "film, open: she holds the amulet nearer",
+    "today": false
+   },
+   {
+    "key": "q2o5",
+    "who": "q2",
+    "tag": "blank",
+    "text": "Which temple...",
+    "where": "film, open: he says it after her, and nothing comes",
+    "today": false
+   },
+   {
+    "key": "cu2a1b",
+    "who": "cu",
+    "text": "Aiyo, never mind. I come back another day.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "cu2a5",
+    "who": "cu",
+    "tag": "concerned",
+    "text": "You go and rest lah, boss.",
+    "where": "film, open: at the door, looking back at him",
+    "today": false
+   },
+   {
+    "key": "q2o2",
+    "who": "q2",
+    "text": "I could not think properly.",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "q2o3",
+    "who": "q2",
+    "text": "I misplaced my wallet, and strangely I could barely remember what I had done with it.",
+    "today": true,
+    "secs": 5.37
+   },
+   {
+    "key": "q2o4",
+    "who": "q2",
+    "text": "I simply felt unlike myself.",
+    "today": true,
+    "secs": 2.33
+   }
+  ]
+ },
+ {
+  "scene": "wallet",
+  "head": "THE WALLET (play, noon, alone)",
+  "lines": [
+   {
+    "key": "q2till",
+    "who": "q2",
+    "text": "Not in the drawer.",
+    "today": true,
+    "secs": 1.53
+   },
+   {
+    "key": "q2bag",
+    "who": "q2",
+    "text": "Not in my bag.",
+    "today": true,
+    "secs": 1.13
+   },
+   {
+    "key": "q2jacket",
+    "who": "q2",
+    "text": "Not in my jacket either.",
+    "today": true,
+    "secs": 1.53
+   },
+   {
+    "key": "q2where",
+    "who": "q2",
+    "text": "Where did I put it?",
+    "today": true,
+    "secs": 1.51
+   },
+   {
+    "key": "q2fridge",
+    "who": "q2",
+    "text": "...What is it doing in here?",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "q2fr2",
+    "who": "q2",
+    "tag": "uneasy",
+    "text": "When did I even open the fridge?",
+    "where": "play, the wallet: cold in his hand",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "shape",
+  "head": "THE SHAPE BY THE DOOR (play, closing time)",
+  "lines": [
+   {
+    "key": "q2sh1",
+    "who": "q2",
+    "tag": "tired",
+    "text": "Sorry, closed already.",
+    "where": "play, closing time: to somebody tall by the door, his eyes on the shutter's chain",
+    "today": false
+   },
+   {
+    "key": "q2sh2",
+    "who": "q2",
+    "tag": "uneasy",
+    "text": "...Hello?",
+    "where": "play, closing time: whoever it is does not move",
+    "today": false
+   },
+   {
+    "key": "q2flowers",
+    "who": "q2",
+    "text": "...The flowers. I never took them away.",
+    "today": true,
+    "secs": 3.05
+   },
+   {
+    "key": "q2note",
+    "who": "q2",
+    "text": "...Call Pong.",
+    "today": true,
+    "secs": 1.05
+   }
+  ]
+ },
+ {
+  "scene": "call",
+  "head": "THE CALL (a film from play)",
+  "lines": [
+   {
+    "key": "pg2c1",
+    "who": "pg",
+    "text": "Brother! Long time no reply. You OK or not?",
+    "today": true,
+    "secs": 2.68
+   },
+   {
+    "key": "q2c1",
+    "who": "q2",
+    "text": "Not really. Since I came back... I can't think. I found my wallet in the fridge.",
+    "today": true,
+    "secs": 8.57
+   },
+   {
+    "key": "pg2c4",
+    "who": "pg",
+    "tag": "puzzled",
+    "text": "In the fridge?",
+    "where": "film, call: Pong",
+    "today": false
+   },
+   {
+    "key": "q2c4",
+    "who": "q2",
+    "tag": "tired",
+    "text": "Ya. Beside the water.",
+    "where": "film, call",
+    "today": false
+   },
+   {
+    "key": "pg2c2",
+    "who": "pg",
+    "text": "Bro... I know a famous ajahn who is good at clearing dirty things, he helped my mother before. This one I can vouch for. He just arrived in Singapore this week. I'm coming down with your stock tomorrow, I can bring him over.",
+    "today": true,
+    "secs": 13.9
+   },
+   {
+    "key": "q2c2",
+    "who": "q2",
+    "text": "Last time you said \"trust me\" also.",
+    "today": true,
+    "secs": 2.41
+   },
+   {
+    "key": "pg2c3",
+    "who": "pg",
+    "text": "I know. Sorry, bro. That one I never met. This one, I was there with my mother.",
+    "today": true,
+    "secs": 5.06
+   },
+   {
+    "key": "q2c5",
+    "who": "q2",
+    "tag": "quiet",
+    "text": "How is your mother now?",
+    "where": "film, call",
+    "today": false
+   },
+   {
+    "key": "pg2c6",
+    "who": "pg",
+    "tag": "warm",
+    "text": "Good. Every day scold me again.",
+    "where": "film, call: Pong, glad of it",
+    "today": false
+   },
+   {
+    "key": "q2c3",
+    "who": "q2",
+    "text": "...Bring him.",
+    "today": true,
+    "secs": 0.97
+   }
+  ]
+ },
+ {
+  "scene": "visit",
+  "head": "THE VISIT (the film): Pong and Lersi Chin come in under the shutter",
+  "lines": [
+   {
+    "key": "q2v1",
+    "who": "q2",
+    "text": "Eventually I approached another Thai practitioner I trusted, Lersi Chin, a true Lersi master.",
+    "today": true,
+    "secs": 6.57
+   },
+   {
+    "key": "pg2v2",
+    "who": "pg",
+    "tag": "concerned",
+    "text": "Bro. How come you so thin already?",
+    "where": "film, visit: Pong, a carton in his arms, stopping as he sees him",
+    "today": false
+   },
+   {
+    "key": "pg2v1",
+    "who": "pg",
+    "text": "Lersi Chin, this is my friend. His shop.",
+    "today": true,
+    "secs": 2.57
+   },
+   {
+    "key": "lc2v1",
+    "who": "lc",
+    "text": "Sawasdee krap. New shop... tired owner.",
+    "today": true,
+    "secs": 3.29
+   },
+   {
+    "key": "q2v2",
+    "who": "q2",
+    "tag": "embarrassed",
+    "text": "Sawasdee krap. Come in, come in. Sorry, very messy.",
+    "where": "film, visit: his hands together, bowing too low",
+    "today": false
+   },
+   {
+    "key": "lc2v2",
+    "who": "lc",
+    "tag": "warm",
+    "text": "Never mind, never mind.",
+    "where": "film, visit",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "tell",
+  "head": "WHAT HE TELLS HIM (play)",
+  "lines": [
+   {
+    "key": "lc2sit",
+    "who": "lc",
+    "text": "Sit, sit. You look like you haven't slept.",
+    "today": true,
+    "secs": 2.7
+   },
+   {
+    "key": "lc2tell",
+    "who": "lc",
+    "text": "Tell me what happened there.",
+    "today": true,
+    "secs": 1.6
+   },
+   {
+    "key": "q2s1",
+    "who": "q2",
+    "tag": "hesitant",
+    "text": "That ajahn in Thailand. I only went to ask about my business.",
+    "where": "play, before he tells it",
+    "today": false
+   },
+   {
+    "key": "lc2s1",
+    "who": "lc",
+    "tag": "gentle",
+    "text": "And then?",
+    "where": "play, before he tells it",
+    "today": false
+   },
+   {
+    "key": "q2tA",
+    "who": "q2",
+    "text": "While he chanted, the smoke kept leaning toward a covered jar, and the cloth over it moved by itself. His shadow moved a moment after he did. And I saw someone standing behind him... I looked again, and there was no one.",
+    "today": true,
+    "secs": 16.43
+   },
+   {
+    "key": "lc2tA",
+    "who": "lc",
+    "text": "Good. You tell me what you saw, not what you think. Then I can look for myself.",
+    "today": true,
+    "secs": 5.21
+   }
+  ]
+ },
+ {
+  "scene": "exam",
+  "head": "THE EXAMINATION (the film)",
+  "lines": [
+   {
+    "key": "lc2e1",
+    "who": "lc",
+    "text": "Give me your hand.",
+    "today": true,
+    "secs": 1.2
+   },
+   {
+    "key": "lc2e2",
+    "who": "lc",
+    "text": "You sleep?",
+    "today": true,
+    "secs": 0.75
+   },
+   {
+    "key": "q2e1",
+    "who": "q2",
+    "text": "Not much.",
+    "today": true,
+    "secs": 0.73
+   },
+   {
+    "key": "lc2e3",
+    "who": "lc",
+    "text": "Eat?",
+    "today": true,
+    "secs": 0.58
+   },
+   {
+    "key": "q2e2",
+    "who": "q2",
+    "text": "When I remember...",
+    "today": true,
+    "secs": 1.37
+   },
+   {
+    "key": "lc2e4",
+    "who": "lc",
+    "text": "The wallet... in the fridge?",
+    "today": true,
+    "secs": 1.93
+   },
+   {
+    "key": "q2e3",
+    "who": "q2",
+    "text": "...Yes.",
+    "today": true,
+    "secs": 0.89
+   },
+   {
+    "key": "lc2e5",
+    "who": "lc",
+    "text": "You saw a doctor?",
+    "today": true,
+    "secs": 1.18
+   },
+   {
+    "key": "q2e4",
+    "who": "q2",
+    "text": "Yes. They said stress.",
+    "today": true,
+    "secs": 1.93
+   },
+   {
+    "key": "lc2e6",
+    "who": "lc",
+    "text": "Mm. Good. Doctor first, always. Now, quiet.",
+    "today": true,
+    "secs": 4.73
+   },
+   {
+    "key": "lc2e7",
+    "who": "lc",
+    "text": "That one... from there?",
+    "today": true,
+    "secs": 1.74
+   },
+   {
+    "key": "q2e5",
+    "who": "q2",
+    "text": "...Yes. I was told to put it facing the door.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "pg2e1",
+    "who": "pg",
+    "tag": "alarmed",
+    "text": "Bro. You kept the thing he gave you?",
+    "where": "film, exam: Pong, on his feet",
+    "today": false
+   },
+   {
+    "key": "q2e7",
+    "who": "q2",
+    "tag": "tired",
+    "text": "You said it's good for business.",
+    "where": "film, exam: to Pong, without anger",
+    "today": false
+   },
+   {
+    "key": "lc2e8",
+    "who": "lc",
+    "text": "This one, you give to a temple. Don't keep, don't sell, don't throw.",
+    "today": true,
+    "secs": 5.26
+   },
+   {
+    "key": "lc2e9",
+    "who": "lc",
+    "text": "According to my practice, I believe something negative was placed on you.",
+    "today": true,
+    "secs": 4.79
+   },
+   {
+    "key": "q2e6",
+    "who": "q2",
+    "text": "By him?",
+    "today": true,
+    "secs": 1.12
+   },
+   {
+    "key": "lc2e10",
+    "who": "lc",
+    "text": "I didn't say that. I said on you.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "pg2e2",
+    "who": "pg",
+    "tag": "ashamed",
+    "text": "It's my fault. I'm the one who took him there.",
+    "where": "film, exam: Pong, low",
+    "today": false
+   },
+   {
+    "key": "lc2e11",
+    "who": "lc",
+    "tag": "gentle",
+    "text": "Then you stay with him now. Come. We start.",
+    "where": "film, exam: he turns to his bowl",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "clearing",
+  "head": "THE CLEARING (the film): the mantra and the white light alone, then this",
+  "lines": [
+   {
+    "key": "lc2k0",
+    "who": "lc",
+    "text": "Hands together. Close your eyes.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "lc2om",
+    "who": "lc",
+    "text": "Om... Namah Shivaya. Om... Namah Shivaya. Om... Namah Shivaya.",
+    "today": true,
+    "secs": 9.07
+   },
+   {
+    "key": "lc2drink",
+    "who": "lc",
+    "text": "Drink. A little.",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "pg2k2",
+    "who": "pg",
+    "tag": "anxious",
+    "text": "How, bro? Better?",
+    "where": "film, clearing: Pong, bending to see his face",
+    "today": false
+   },
+   {
+    "key": "q2k1",
+    "who": "q2",
+    "tag": "amazed",
+    "text": "I can hear the fridge.",
+    "where": "film, clearing: the colour is back in the room",
+    "today": false
+   },
+   {
+    "key": "pg2k1",
+    "who": "pg",
+    "tag": "puzzled",
+    "text": "The fridge? It's always so loud, what.",
+    "where": "film, clearing: Pong",
+    "today": false
+   },
+   {
+    "key": "q2k2",
+    "who": "q2",
+    "tag": "relieved",
+    "text": "Since I came back, I couldn't hear it.",
+    "where": "film, clearing: and he laughs, for the first time in the chapter",
+    "today": false
+   },
+   {
+    "key": "lc2k2",
+    "who": "lc",
+    "text": "Go to a temple this week. Make merit. If the fog comes back, doctor first, then me.",
+    "today": true,
+    "secs": 6.66
+   }
+  ]
+ },
+ {
+  "scene": "warning",
+  "head": "THE WARNING (play)",
+  "lines": [
+   {
+    "key": "lc2w1",
+    "who": "lc",
+    "text": "One more thing. Don't go looking for him. Don't tell people stories about him. Don't wish anything back on him. Leave it there.",
+    "today": true,
+    "secs": 9.93
+   },
+   {
+    "key": "pg2w1",
+    "who": "pg",
+    "text": "Bro, I wait outside.",
+    "today": true,
+    "secs": 1.45
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · WORD GETS AROUND",
+  "lines": [
+   {
+    "key": "q2A1",
+    "who": "q2",
+    "text": "Somebody has to warn people.",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "pg2A1",
+    "who": "pg",
+    "text": "Bro, why you post? His people calling me. They say I bring you there, now you spoil his name.",
+    "today": true,
+    "secs": 5.16
+   },
+   {
+    "key": "q2A2",
+    "who": "q2",
+    "text": "I know what I saw.",
+    "today": true,
+    "secs": 1.51
+   },
+   {
+    "key": "pg2A2",
+    "who": "pg",
+    "text": "You saw. You don't know.",
+    "today": true,
+    "secs": 1.75
+   },
+   {
+    "key": "q2A4",
+    "who": "q2",
+    "tag": "ashamed",
+    "text": "I'll take it down.",
+    "where": "ending A: on the telephone, after a while",
+    "today": false
+   },
+   {
+    "key": "pg2A3",
+    "who": "pg",
+    "tag": "tired",
+    "text": "People already screenshot, bro.",
+    "where": "ending A: Pong",
+    "today": false
+   },
+   {
+    "key": "cu2b1",
+    "who": "cu",
+    "text": "Eh, you the one who posted about that Thai ajahn?",
+    "today": true,
+    "secs": 2.57
+   },
+   {
+    "key": "q2A5",
+    "who": "q2",
+    "tag": "tired",
+    "text": "...Ya. That was me.",
+    "where": "ending A: his eyes stay on the tray",
+    "today": false
+   },
+   {
+    "key": "cu2b2",
+    "who": "cu",
+    "tag": "curious",
+    "text": "So it's true? What did he do?",
+    "where": "ending A: the man at the counter, leaning in",
+    "today": false
+   },
+   {
+    "key": "q2A6",
+    "who": "q2",
+    "tag": "quiet",
+    "text": "I don't know.",
+    "where": "ending A: and it is the truth",
+    "today": false
+   },
+   {
+    "key": "cu2b3",
+    "who": "cu",
+    "tag": "puzzled",
+    "text": "Huh? Then you post for what?",
+    "where": "ending A: the man at the counter",
+    "today": false
+   },
+   {
+    "key": "q2A3",
+    "who": "q2",
+    "text": "I was sure enough to stay away from him. I was never sure enough to say it about him.",
+    "today": true,
+    "secs": 5.61
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · NOT MY ROAD",
+  "lines": [
+   {
+    "key": "q2B1",
+    "who": "q2",
+    "text": "Lersi Chin... will you teach me? I feel things, and sometimes I cannot control my body. I don't know why.",
+    "today": true,
+    "secs": 8.83
+   },
+   {
+    "key": "lc2B1",
+    "who": "lc",
+    "text": "Why you feel, why your body moves without you... what it is for. That question is bigger than my practice. I clear. I cannot answer that one.",
+    "today": true,
+    "secs": 12.67
+   },
+   {
+    "key": "q2B3",
+    "who": "q2",
+    "tag": "disappointed",
+    "text": "Then who can?",
+    "where": "ending B",
+    "today": false
+   },
+   {
+    "key": "lc2B2",
+    "who": "lc",
+    "text": "Someone can teach you. Not me. When you find him, don't take my word. Don't take Pong's word. Check his teacher. Check his people. Then go.",
+    "today": true,
+    "secs": 11.23
+   },
+   {
+    "key": "q2B4",
+    "who": "q2",
+    "tag": "grateful",
+    "text": "Okay. Thank you, Lersi Chin.",
+    "where": "ending B: his hands together",
+    "today": false
+   },
+   {
+    "key": "pg2B1",
+    "who": "pg",
+    "text": "This time we check first, bro.",
+    "today": true,
+    "secs": 1.54
+   },
+   {
+    "key": "q2B2",
+    "who": "q2",
+    "text": "He had cleared me. He could not tell me what I was for, and he was honest enough to say so.",
+    "today": true,
+    "secs": 6.49
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · SEND IT BACK",
+  "lines": [
+   {
+    "key": "q2C1",
+    "who": "q2",
+    "text": "Lersi Chin... can you send it back? To whoever did this.",
+    "today": true,
+    "secs": 5.61
+   },
+   {
+    "key": "lc2C1",
+    "who": "lc",
+    "text": "I clear. I don't send.",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "lc2C2",
+    "who": "lc",
+    "text": "If I send, I carry it. If you ask me to send, you carry it also.",
+    "today": true,
+    "secs": 5.45
+   },
+   {
+    "key": "pg2C1",
+    "who": "pg",
+    "text": "Bro...",
+    "today": true,
+    "secs": 0.69
+   },
+   {
+    "key": "q2C2",
+    "who": "q2",
+    "text": "He did this to me.",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "lc2C3",
+    "who": "lc",
+    "text": "Maybe. Maybe not. Either way, you are clear now. Don't pick it up again.",
+    "today": true,
+    "secs": 5.52
+   },
+   {
+    "key": "pg2C2",
+    "who": "pg",
+    "tag": "concerned",
+    "text": "Come, bro. We go and eat.",
+    "where": "ending C: Pong, at the shutter, after Lersi Chin has gone out",
+    "today": false
+   },
+   {
+    "key": "q2C4",
+    "who": "q2",
+    "tag": "cold",
+    "text": "You all go first. I close the shop.",
+    "where": "ending C: he does not look round",
+    "today": false
+   },
+   {
+    "key": "pg2C3",
+    "who": "pg",
+    "tag": "concerned",
+    "text": "Okay. I order for you first.",
+    "where": "ending C: Pong, and the shutter coming down",
+    "today": false
+   },
+   {
+    "key": "q2C3",
+    "who": "q2",
+    "text": "I wanted him to feel what I had felt. Lersi Chin would not carry that for me, and I could not put it down.",
+    "today": true,
+    "secs": 8.49
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · ENOUGH",
+  "lines": [
+   {
+    "key": "q2D1",
+    "who": "q2",
+    "text": "Thank you, Lersi Chin.",
+    "today": true,
+    "secs": 1.79
+   },
+   {
+    "key": "lc2D1",
+    "who": "lc",
+    "text": "Go well. Make merit when you can.",
+    "today": true,
+    "secs": 2.65
+   },
+   {
+    "key": "pg2D1",
+    "who": "pg",
+    "text": "Bro, go eat something?",
+    "today": true,
+    "secs": 1.48
+   },
+   {
+    "key": "q2D4",
+    "who": "q2",
+    "tag": "amused",
+    "text": "Ya. I'm so hungry.",
+    "where": "ending D: his jacket off the stool",
+    "today": false
+   },
+   {
+    "key": "pg2D2",
+    "who": "pg",
+    "tag": "cheerful",
+    "text": "Good, good. Come, today I pay.",
+    "where": "ending D: Pong, pushing up the shutter",
+    "today": false
+   },
+   {
+    "key": "cu2a2",
+    "who": "cu",
+    "text": "Boss, this one... from which temple ah?",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "q2D2",
+    "who": "q2",
+    "text": "This one? Somdej from Wat Ban Rai. The card is inside, let me show you.",
+    "today": true,
+    "secs": 6.73
+   },
+   {
+    "key": "cu2a6",
+    "who": "cu",
+    "tag": "pleased",
+    "text": "Eh, boss, last time you so blur. Today okay already.",
+    "where": "ending D: the woman from the opening",
+    "today": false
+   },
+   {
+    "key": "q2D3",
+    "who": "q2",
+    "text": "I had enough to decide. There was nothing more worth proving.",
+    "today": true,
+    "secs": 4.41
+   }
+  ]
+ },
+ {
+  "scene": "coda",
+  "head": "LF> (every ending's last scene: the case file's own words)",
+  "lines": [
+   {
+    "key": "q2K1",
+    "who": "q2",
+    "text": "Whether you interpret that spiritually or otherwise, the lesson has stayed with me ever since. After that I became far stricter about who I go to.",
+    "today": true,
+    "secs": 10.01
+   },
+   {
+    "key": "q2K2",
+    "who": "q2",
+    "text": "I research a master's lineage thoroughly. I look for real accounts from real people. I only approach those I have checked and genuinely trust.",
+    "today": true,
+    "secs": 9.93
+   },
+   {
+    "key": "q2K3",
+    "who": "q2",
+    "text": "And yet still, none of them could answer the question I actually carried... why I had these abilities at all, and what they were truly for.",
+    "today": true,
+    "secs": 10.73
+   },
+   {
+    "key": "q2K4",
+    "who": "q2",
+    "text": "That question went unanswered for a long time, until the day I met someone who could finally help me understand.",
+    "today": true,
+    "secs": 7.13
+   }
+  ]
+ }
+]

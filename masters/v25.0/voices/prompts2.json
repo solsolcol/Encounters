@@ -1,0 +1,382 @@
+{
+ "cu2a3": {
+  "who": "cu",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[puzzled] Boss? Hello?",
+  "say": "Boss? Hello?",
+  "where": "film, open: the woman at the counter, bending to see his face"
+ },
+ "cu2a4": {
+  "who": "cu",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[patient] This one. Which temple?",
+  "say": "This one. Which temple?",
+  "where": "film, open: she holds the amulet nearer"
+ },
+ "q2o5": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[blank] Which temple...",
+  "say": "Which temple...",
+  "where": "film, open: he says it after her, and nothing comes"
+ },
+ "cu2a5": {
+  "who": "cu",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[concerned] You go and rest lah, boss.",
+  "say": "You go and rest lah, boss.",
+  "where": "film, open: at the door, looking back at him"
+ },
+ "q2fr2": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "wallet",
+  "prompt": "[uneasy] When did I even open the fridge?",
+  "say": "When did I even open the fridge?",
+  "where": "play, the wallet: cold in his hand"
+ },
+ "q2sh1": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "shape",
+  "prompt": "[tired] Sorry, closed already.",
+  "say": "Sorry, closed already.",
+  "where": "play, closing time: to somebody tall by the door, his eyes on the shutter's chain"
+ },
+ "q2sh2": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "shape",
+  "prompt": "[uneasy] ...Hello?",
+  "say": "...Hello?",
+  "where": "play, closing time: whoever it is does not move"
+ },
+ "pg2c4": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "call",
+  "prompt": "[puzzled] In the fridge?",
+  "say": "In the fridge?",
+  "where": "film, call: Pong"
+ },
+ "q2c4": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "call",
+  "prompt": "[tired] Ya. Beside the water.",
+  "say": "Ya. Beside the water.",
+  "where": "film, call"
+ },
+ "q2c5": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "call",
+  "prompt": "[quiet] How is your mother now?",
+  "say": "How is your mother now?",
+  "where": "film, call"
+ },
+ "pg2c6": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "call",
+  "prompt": "[warm] Good. Every day scold me again.",
+  "say": "Good. Every day scold me again.",
+  "where": "film, call: Pong, glad of it"
+ },
+ "pg2v2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "visit",
+  "prompt": "[concerned] Bro. How come you so thin already?",
+  "say": "Bro. How come you so thin already?",
+  "where": "film, visit: Pong, a carton in his arms, stopping as he sees him"
+ },
+ "q2v2": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "visit",
+  "prompt": "[embarrassed] Sawasdee krap. Come in, come in. Sorry, very messy.",
+  "say": "Sawasdee krap. Come in, come in. Sorry, very messy.",
+  "where": "film, visit: his hands together, bowing too low"
+ },
+ "lc2v2": {
+  "who": "lc",
+  "voice": "2rg92Q2u0RWu8LiUcLQA",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "visit",
+  "prompt": "[warm] Never mind, never mind.",
+  "say": "Never mind, never mind.",
+  "where": "film, visit"
+ },
+ "q2s1": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "tell",
+  "prompt": "[hesitant] That ajahn in Thailand. I only went to ask about my business.",
+  "say": "That ajahn in Thailand. I only went to ask about my business.",
+  "where": "play, before he tells it"
+ },
+ "lc2s1": {
+  "who": "lc",
+  "voice": "2rg92Q2u0RWu8LiUcLQA",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "tell",
+  "prompt": "[gentle] And then?",
+  "say": "And then?",
+  "where": "play, before he tells it"
+ },
+ "pg2e1": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "exam",
+  "prompt": "[alarmed] Bro. You kept the thing he gave you?",
+  "say": "Bro. You kept the thing he gave you?",
+  "where": "film, exam: Pong, on his feet"
+ },
+ "q2e7": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "exam",
+  "prompt": "[tired] You said it's good for business.",
+  "say": "You said it's good for business.",
+  "where": "film, exam: to Pong, without anger"
+ },
+ "pg2e2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "exam",
+  "prompt": "[ashamed] It's my fault. I'm the one who took him there.",
+  "say": "It's my fault. I'm the one who took him there.",
+  "where": "film, exam: Pong, low"
+ },
+ "lc2e11": {
+  "who": "lc",
+  "voice": "2rg92Q2u0RWu8LiUcLQA",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "exam",
+  "prompt": "[gentle] Then you stay with him now. Come. We start.",
+  "say": "Then you stay with him now. Come. We start.",
+  "where": "film, exam: he turns to his bowl"
+ },
+ "pg2k2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "clearing",
+  "prompt": "[anxious] How, bro? Better?",
+  "say": "How, bro? Better?",
+  "where": "film, clearing: Pong, bending to see his face"
+ },
+ "q2k1": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "clearing",
+  "prompt": "[amazed] I can hear the fridge.",
+  "say": "I can hear the fridge.",
+  "where": "film, clearing: the colour is back in the room"
+ },
+ "pg2k1": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "clearing",
+  "prompt": "[puzzled] The fridge? It's always so loud, what.",
+  "say": "The fridge? It's always so loud, what.",
+  "where": "film, clearing: Pong"
+ },
+ "q2k2": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "clearing",
+  "prompt": "[relieved] Since I came back, I couldn't hear it.",
+  "say": "Since I came back, I couldn't hear it.",
+  "where": "film, clearing: and he laughs, for the first time in the chapter"
+ },
+ "q2A4": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[ashamed] I'll take it down.",
+  "say": "I'll take it down.",
+  "where": "ending A: on the telephone, after a while"
+ },
+ "pg2A3": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[tired] People already screenshot, bro.",
+  "say": "People already screenshot, bro.",
+  "where": "ending A: Pong"
+ },
+ "q2A5": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[tired] ...Ya. That was me.",
+  "say": "...Ya. That was me.",
+  "where": "ending A: his eyes stay on the tray"
+ },
+ "cu2b2": {
+  "who": "cu",
+  "voice": "y6hZ25Fcq4pmYsc7UsbQ",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[curious] So it's true? What did he do?",
+  "say": "So it's true? What did he do?",
+  "where": "ending A: the man at the counter, leaning in"
+ },
+ "q2A6": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[quiet] I don't know.",
+  "say": "I don't know.",
+  "where": "ending A: and it is the truth"
+ },
+ "cu2b3": {
+  "who": "cu",
+  "voice": "y6hZ25Fcq4pmYsc7UsbQ",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[puzzled] Huh? Then you post for what?",
+  "say": "Huh? Then you post for what?",
+  "where": "ending A: the man at the counter"
+ },
+ "q2B3": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[disappointed] Then who can?",
+  "say": "Then who can?",
+  "where": "ending B"
+ },
+ "q2B4": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[grateful] Okay. Thank you, Lersi Chin.",
+  "say": "Okay. Thank you, Lersi Chin.",
+  "where": "ending B: his hands together"
+ },
+ "pg2C2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[concerned] Come, bro. We go and eat.",
+  "say": "Come, bro. We go and eat.",
+  "where": "ending C: Pong, at the shutter, after Lersi Chin has gone out"
+ },
+ "q2C4": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[cold] You all go first. I close the shop.",
+  "say": "You all go first. I close the shop.",
+  "where": "ending C: he does not look round"
+ },
+ "pg2C3": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[concerned] Okay. I order for you first.",
+  "say": "Okay. I order for you first.",
+  "where": "ending C: Pong, and the shutter coming down"
+ },
+ "q2D4": {
+  "who": "q2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[amused] Ya. I'm so hungry.",
+  "say": "Ya. I'm so hungry.",
+  "where": "ending D: his jacket off the stool"
+ },
+ "pg2D2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[cheerful] Good, good. Come, today I pay.",
+  "say": "Good, good. Come, today I pay.",
+  "where": "ending D: Pong, pushing up the shutter"
+ },
+ "cu2a6": {
+  "who": "cu",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[pleased] Eh, boss, last time you so blur. Today okay already.",
+  "say": "Eh, boss, last time you so blur. Today okay already.",
+  "where": "ending D: the woman from the opening"
+ }
+}

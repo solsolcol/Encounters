@@ -1,0 +1,925 @@
+[
+ {
+  "scene": "open",
+  "head": "THE QUESTIONS (the opening film)",
+  "lines": [
+   {
+    "key": "q3o1",
+    "who": "q3",
+    "text": "For years I had been searching for the answers to the same questions.",
+    "today": true,
+    "secs": 4.01
+   },
+   {
+    "key": "q3o2",
+    "who": "q3",
+    "text": "Why was I so sensitive?",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "q3o3",
+    "who": "q3",
+    "text": "Could any of it be used to help others?",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "q3o4",
+    "who": "q3",
+    "text": "How could I cultivate enough to control it — and eventually use it at will?",
+    "today": true,
+    "secs": 5.37
+   },
+   {
+    "key": "q3o5",
+    "who": "q3",
+    "text": "I had met many practitioners and many masters. Some gave me advice. Some gave me experiences. Nobody could really explain the truth of it to me.",
+    "today": true,
+    "secs": 11.85
+   },
+   {
+    "key": "q3o6",
+    "who": "q3",
+    "text": "I was attending a Wai Kru ceremony in Thailand where many masters and practitioners were present.",
+    "today": true,
+    "secs": 6.17
+   }
+  ]
+ },
+ {
+  "scene": "arrive",
+  "head": "TON, AT A TABLE OF BAI SRI (play, the first press): loudspeakers, children, everybody in white",
+  "lines": [
+   {
+    "key": "q3v",
+    "who": "q3",
+    "text": "So many masters in one place. I did not know where to look.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "tn3a1",
+    "who": "tn",
+    "text": "You are from the forum, right? First time?",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "q3p1",
+    "who": "q3",
+    "text": "First time.",
+    "today": true,
+    "secs": 0.97
+   },
+   {
+    "key": "q3p2",
+    "who": "q3",
+    "tag": "polite",
+    "text": "I'm Zavier.",
+    "where": "play, day one: to Ton, over the music",
+    "today": false
+   },
+   {
+    "key": "tn3a3",
+    "who": "tn",
+    "tag": "cheerful",
+    "text": "Ton. I help here.",
+    "where": "play, day one: Ton, choosing a bai sri for him",
+    "today": false
+   },
+   {
+    "key": "tn3a2",
+    "who": "tn",
+    "text": "Take one. It is yours to present, when you are ready. Pay respect at the tables first.",
+    "today": true,
+    "secs": 6.33
+   },
+   {
+    "key": "q3p3",
+    "who": "q3",
+    "tag": "unsure",
+    "text": "Present it to who?",
+    "where": "play, day one: the bai sri in his two hands",
+    "today": false
+   },
+   {
+    "key": "tn3a4",
+    "who": "tn",
+    "tag": "calm",
+    "text": "This is bai sri, for your teacher. No teacher yet? Then you look first.",
+    "where": "play, day one: Ton",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "festival",
+  "head": "THE DANCE, THE MASTERS, THE MAN IN WHITE (the film)",
+  "lines": [
+   {
+    "key": "tn3d1",
+    "who": "tn",
+    "text": "For the Thevadas. To show respect.",
+    "today": true,
+    "secs": 2.65
+   },
+   {
+    "key": "q3m0",
+    "who": "q3",
+    "text": "I knew those hands. Mine had moved like that, by themselves.",
+    "today": true,
+    "secs": 5.69
+   },
+   {
+    "key": "q3m2",
+    "who": "q3",
+    "tag": "worried",
+    "text": "That lady. She can't stop it, right?",
+    "where": "film, festival: a woman has gone quite still under the hermit's hands",
+    "today": false
+   },
+   {
+    "key": "tn3d2",
+    "who": "tn",
+    "tag": "calm",
+    "text": "Don't worry. If she falls, her friends catch her.",
+    "where": "film, festival: Ton, beside him in the line",
+    "today": false
+   },
+   {
+    "key": "q3m1",
+    "who": "q3",
+    "text": "One by one they went up with their bai sri, and some of them went somewhere I could not follow.",
+    "today": true,
+    "secs": 5.93
+   },
+   {
+    "key": "q3w1",
+    "who": "q3",
+    "text": "Only one person caught my attention.",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "q3w2",
+    "who": "q3",
+    "text": "He was dressed in white and carried the presence of a true master.",
+    "today": true,
+    "secs": 4.25
+   },
+   {
+    "key": "q3w3",
+    "who": "q3",
+    "text": "That person was Grandmaster Pho, and something inside me knew I had to speak to him one day.",
+    "today": true,
+    "secs": 6.81
+   }
+  ]
+ },
+ {
+  "scene": "pull",
+  "head": "THE PULL (play): his hands begin to move by themselves",
+  "lines": [
+   {
+    "key": "q3u1",
+    "who": "q3",
+    "text": "Not here. Not now.",
+    "today": true,
+    "secs": 1.93
+   },
+   {
+    "key": "q3u2",
+    "who": "q3",
+    "text": "It passed. He was looking straight at me.",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "tn3m3",
+    "who": "tn",
+    "tag": "curious",
+    "text": "Your hands just now. Same like them.",
+    "where": "play, the pull: Ton, low, behind him in the line",
+    "today": false
+   },
+   {
+    "key": "q3u4",
+    "who": "q3",
+    "tag": "embarrassed",
+    "text": "...Ya. They do that. I don't know why.",
+    "where": "play, the pull: he holds the bowl tighter",
+    "today": false
+   },
+   {
+    "key": "tn3m1",
+    "who": "tn",
+    "text": "You are next. Go.",
+    "today": true,
+    "secs": 1.45
+   },
+   {
+    "key": "q3u3",
+    "who": "q3",
+    "text": "Not yet. The last time I knelt to a master I did not know, I went home in a fog.",
+    "today": true,
+    "secs": 6.49
+   },
+   {
+    "key": "tn3m2",
+    "who": "tn",
+    "text": "Okay. Nobody pushes here. Keep it. When you are ready.",
+    "today": true,
+    "secs": 4.56
+   }
+  ]
+ },
+ {
+  "scene": "check",
+  "head": "THE TWO WHO KNOW HIM (play; in either order, as today)",
+  "lines": [
+   {
+    "key": "q3c1",
+    "who": "q3",
+    "text": "The one in white. Who is he?",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "tn3c1",
+    "who": "tn",
+    "text": "That is Grandmaster Pho. Don't take my word. Ask the people who have sat with him.",
+    "today": true,
+    "secs": 5.61
+   },
+   {
+    "key": "q3c4",
+    "who": "q3",
+    "tag": "curious",
+    "text": "And you? You sat with him?",
+    "where": "play, the check: to Ton",
+    "today": false
+   },
+   {
+    "key": "tn3c3",
+    "who": "tn",
+    "tag": "amused",
+    "text": "I'm his student. Of course I say good.",
+    "where": "play, the check: Ton",
+    "today": false
+   },
+   {
+    "key": "q3c2",
+    "who": "q3",
+    "text": "Auntie, can I ask you about him?",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "ds3c2",
+    "who": "ds",
+    "tag": "kind",
+    "text": "Yes, yes. Wait, I put this down.",
+    "where": "play, the check: the woman at the bench, a bai sri in her two hands",
+    "today": false
+   },
+   {
+    "key": "q3c5",
+    "who": "q3",
+    "tag": "polite",
+    "text": "I help you, Auntie.",
+    "where": "play, the check",
+    "today": false
+   },
+   {
+    "key": "ds3c4",
+    "who": "ds",
+    "tag": "amused",
+    "text": "No need, no need.",
+    "where": "play, the check: it stands on the table already",
+    "today": false
+   },
+   {
+    "key": "ds3c1",
+    "who": "ds",
+    "text": "I came like you, with questions. Sit with him first. Then decide for yourself.",
+    "today": true,
+    "secs": 7.37
+   },
+   {
+    "key": "ds3c3",
+    "who": "ds",
+    "tag": "kind",
+    "text": "You eat already? Food is at the back. Go, go.",
+    "where": "play, the check: she is off again",
+    "today": false
+   },
+   {
+    "key": "tn3c2",
+    "who": "tn",
+    "text": "Tomorrow morning he receives people. Come early. I bring you.",
+    "today": true,
+    "secs": 4.25
+   },
+   {
+    "key": "q3c3",
+    "who": "q3",
+    "text": "I had learned to ask first. Everything I heard said the same thing: go and sit with him.",
+    "today": true,
+    "secs": 7.21
+   }
+  ]
+ },
+ {
+  "scene": "between",
+  "head": "THE PHOTOGRAPH, THE NIGHT, THE MORNING (the film)",
+  "lines": [
+   {
+    "key": "tn3n2",
+    "who": "tn",
+    "tag": "calling",
+    "text": "You also! Come, take photo!",
+    "where": "film, between: Ton, kneeling among his group on the grass",
+    "today": false
+   },
+   {
+    "key": "q3n1",
+    "who": "q3",
+    "tag": "shy",
+    "text": "No, no, never mind. You all take.",
+    "where": "film, between: from the side, the bai sri still in his hands",
+    "today": false
+   },
+   {
+    "key": "ds3p1",
+    "who": "ds",
+    "text": "Three, two, one!",
+    "today": true,
+    "secs": 2.03
+   },
+   {
+    "key": "tn3n1",
+    "who": "tn",
+    "text": "Come. He is free now.",
+    "today": true,
+    "secs": 1.61
+   }
+  ]
+ },
+ {
+  "scene": "morning",
+  "head": "THE HALL (play, day two)",
+  "lines": [
+   {
+    "key": "tn3h1",
+    "who": "tn",
+    "text": "This way. In the morning he sits in the hall.",
+    "today": true,
+    "secs": 4.33
+   },
+   {
+    "key": "q3h1",
+    "who": "q3",
+    "tag": "nervous",
+    "text": "What do I say to him?",
+    "where": "play, the morning: walking beside Ton over yesterday's petals",
+    "today": false
+   },
+   {
+    "key": "tn3h3",
+    "who": "tn",
+    "tag": "calm",
+    "text": "Tell him about your hands.",
+    "where": "play, the morning: Ton",
+    "today": false
+   },
+   {
+    "key": "tn3h2",
+    "who": "tn",
+    "text": "Go in. He is waiting for you.",
+    "today": true,
+    "secs": 2.09
+   }
+  ]
+ },
+ {
+  "scene": "tell",
+  "head": "HE TELLS HIM, AND IS ANSWERED (the films)",
+  "lines": [
+   {
+    "key": "ph3g1",
+    "who": "ph",
+    "text": "Sit. Ton tells me you carry questions. Put them down here.",
+    "today": true,
+    "secs": 4.41
+   },
+   {
+    "key": "q3t1",
+    "who": "q3",
+    "text": "Since I was a boy, I have been very sensitive. I feel things other people cannot feel.",
+    "today": true,
+    "secs": 7.13
+   },
+   {
+    "key": "q3t2",
+    "who": "q3",
+    "text": "When I hear chanting, my body moves by itself, and I cannot control it.",
+    "today": true,
+    "secs": 5.49
+   },
+   {
+    "key": "q3t3",
+    "who": "q3",
+    "text": "When I hold an amulet, I can feel its energy. Every amulet feels different.",
+    "today": true,
+    "secs": 6.33
+   },
+   {
+    "key": "q3t4",
+    "who": "q3",
+    "text": "And I once kept three kumanthong, and opened my body to them.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "q3t8",
+    "who": "q3",
+    "text": "He listened.",
+    "today": true,
+    "secs": 1.07
+   },
+   {
+    "key": "q3a1",
+    "who": "q3",
+    "text": "Then he said things that shocked me. He knew the answers to every question I had been carrying for years.",
+    "today": true,
+    "secs": 7.61
+   },
+   {
+    "key": "ph3n1",
+    "who": "ph",
+    "text": "Every person is born carrying something from past lives. Different people bring different things, and different baramee.",
+    "today": true,
+    "secs": 8.73
+   },
+   {
+    "key": "ph3n2",
+    "who": "ph",
+    "text": "You brought yours with you. You were born with a gift, and with a mission.",
+    "today": true,
+    "secs": 5.75
+   },
+   {
+    "key": "ph3n3",
+    "who": "ph",
+    "text": "But sensitivity alone is not enough. Without control, it will overwhelm you, and it will hurt you. You opened your body to the kumanthong, and you did not know how to close it.",
+    "today": true,
+    "secs": 11.37
+   },
+   {
+    "key": "ph3n4",
+    "who": "ph",
+    "text": "So first, you learn control. To open when you choose, and to close when you choose.",
+    "today": true,
+    "secs": 6.57
+   }
+  ]
+ },
+ {
+  "scene": "breath",
+  "head": "OPEN AND CLOSE (play: the breaths exactly as they are; one word of his own when it is over)",
+  "lines": [
+   {
+    "key": "ph3b0",
+    "who": "ph",
+    "text": "Hold out your hands.",
+    "today": true,
+    "secs": 1.87
+   },
+   {
+    "key": "ph3b1",
+    "who": "ph",
+    "text": "Open.",
+    "today": true,
+    "secs": 0.71
+   },
+   {
+    "key": "ph3b2",
+    "who": "ph",
+    "text": "Close.",
+    "today": true,
+    "secs": 0.73
+   },
+   {
+    "key": "ph3b3",
+    "who": "ph",
+    "text": "Again. This time you choose when.",
+    "today": true,
+    "secs": 3.04
+   },
+   {
+    "key": "ph3b4",
+    "who": "ph",
+    "text": "Once more. It will pull. Close anyway.",
+    "today": true,
+    "secs": 4.1
+   },
+   {
+    "key": "ph3b5",
+    "who": "ph",
+    "text": "Good. Now it is yours to open, and yours to close.",
+    "today": true,
+    "secs": 5.77
+   },
+   {
+    "key": "q3b1",
+    "who": "q3",
+    "tag": "amazed",
+    "text": "So I can keep it closed now?",
+    "where": "play, after the third breath: he looks at his own hands",
+    "today": false
+   },
+   {
+    "key": "ph3p1",
+    "who": "ph",
+    "text": "Holding it takes years. Then you use it for others, not for yourself.",
+    "today": true,
+    "secs": 6.09
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · ACCEPT YOUR PATH",
+  "lines": [
+   {
+    "key": "q3A0",
+    "who": "q3",
+    "text": "Then teach me. I will walk it.",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "ph3A1",
+    "who": "ph",
+    "text": "You say yes quickly. Yes to what?",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "q3A1",
+    "who": "q3",
+    "text": "To hold it first. However many years. And then to use it for others. Not for myself.",
+    "today": true,
+    "secs": 7.61
+   },
+   {
+    "key": "ph3A2",
+    "who": "ph",
+    "text": "Good. Remember that order when progress is slow. That is when most people give up.",
+    "today": true,
+    "secs": 5.53
+   },
+   {
+    "key": "tn3A1",
+    "who": "tn",
+    "text": "New ones roll the mats, bro.",
+    "today": true,
+    "secs": 2.09
+   },
+   {
+    "key": "q3A4",
+    "who": "q3",
+    "tag": "cheerful",
+    "text": "Sure. Put them where?",
+    "where": "ending A: to Ton, the first mat in his arms",
+    "today": false
+   },
+   {
+    "key": "tn3A2",
+    "who": "tn",
+    "tag": "cheerful",
+    "text": "That side. Then we eat.",
+    "where": "ending A: Ton, already rolling the next",
+    "today": false
+   },
+   {
+    "key": "q3A2",
+    "who": "q3",
+    "text": "I had imagined something grander. My path began with other people's mats.",
+    "today": true,
+    "secs": 6.01
+   },
+   {
+    "key": "q3A3",
+    "who": "q3",
+    "text": "I did not mind. For once I knew what I was doing, and who I was doing it under.",
+    "today": true,
+    "secs": 6.09
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · CHALLENGE THE PATH",
+  "lines": [
+   {
+    "key": "q3B0",
+    "who": "q3",
+    "text": "I sell amulets. I came into all of this for my business. I never asked for a path.",
+    "today": true,
+    "secs": 5.69
+   },
+   {
+    "key": "ph3B1",
+    "who": "ph",
+    "text": "Nobody asks.",
+    "today": true,
+    "secs": 1.38
+   },
+   {
+    "key": "ph3B2",
+    "who": "ph",
+    "text": "Tell me again how you came to this mat. Slowly.",
+    "today": true,
+    "secs": 3.93
+   },
+   {
+    "key": "q3B1",
+    "who": "q3",
+    "text": "A Sak Yant, for luck. Then another. An amulet shop I kept going back to. Amulets I picked up to see what they would do. Three kumanthong I took home. A master I went to about my business.",
+    "today": true,
+    "secs": 15.05
+   },
+   {
+    "key": "ph3B3",
+    "who": "ph",
+    "text": "Who carried you?",
+    "today": true,
+    "secs": 1.53
+   },
+   {
+    "key": "q3B2",
+    "who": "q3",
+    "text": "Nobody. I walked.",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "q3B3",
+    "who": "q3",
+    "text": "I sat there angry until the light went yellow. He never once looked my way.",
+    "today": true,
+    "secs": 5.21
+   },
+   {
+    "key": "tn3B1",
+    "who": "tn",
+    "tag": "kind",
+    "text": "Bro. All day you don't eat.",
+    "where": "ending B: at the edge of the ground, the light yellow; Ton puts a plate beside him",
+    "today": false
+   },
+   {
+    "key": "q3B6",
+    "who": "q3",
+    "tag": "tired",
+    "text": "Later. Thanks.",
+    "where": "ending B: he does not look round",
+    "today": false
+   },
+   {
+    "key": "tn3B2",
+    "who": "tn",
+    "tag": "calm",
+    "text": "Okay. I leave it here.",
+    "where": "ending B: Ton, going",
+    "today": false
+   },
+   {
+    "key": "q3B4",
+    "who": "q3",
+    "text": "All right. Teach me.",
+    "today": true,
+    "secs": 1.83
+   },
+   {
+    "key": "ph3B4",
+    "who": "ph",
+    "text": "A man who walked here can walk on.",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "q3B5",
+    "who": "q3",
+    "text": "I had not chosen the road. I had taken every step of it myself.",
+    "today": true,
+    "secs": 5.69
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · ASK WHY",
+  "lines": [
+   {
+    "key": "q3C0",
+    "who": "q3",
+    "text": "Why me? Of everyone in that shop, in that temple... why me?",
+    "today": true,
+    "secs": 7.05
+   },
+   {
+    "key": "ph3C1",
+    "who": "ph",
+    "text": "Why me... that question has no floor. A man can fall in it his whole life.",
+    "today": true,
+    "secs": 6.09
+   },
+   {
+    "key": "ph3C2",
+    "who": "ph",
+    "text": "Ask a better one. For whom?",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "q3C1",
+    "who": "q3",
+    "text": "I had asked why it had happened to me. He turned my head and showed me who was waiting.",
+    "today": true,
+    "secs": 6.57
+   },
+   {
+    "key": "q3C5",
+    "who": "q3",
+    "tag": "quiet",
+    "text": "Who are they?",
+    "where": "ending C: the people sitting outside the hall, in the morning sun",
+    "today": false
+   },
+   {
+    "key": "tn3C1",
+    "who": "tn",
+    "tag": "calm",
+    "text": "People with problems. Every morning like this.",
+    "where": "ending C: Ton, at the door",
+    "today": false
+   },
+   {
+    "key": "ph3C3",
+    "who": "ph",
+    "text": "What you have is for them. Not for you. One day. Not yet. First you hold it.",
+    "today": true,
+    "secs": 9.12
+   },
+   {
+    "key": "q3C2",
+    "who": "q3",
+    "text": "Then that is why.",
+    "today": true,
+    "secs": 1.21
+   },
+   {
+    "key": "q3C3",
+    "who": "q3",
+    "text": "Teach me.",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "q3C4",
+    "who": "q3",
+    "text": "I had asked why me. I was given something to do with it instead.",
+    "today": true,
+    "secs": 5.13
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · ASK TO MAKE IT STOP",
+  "lines": [
+   {
+    "key": "q3D0",
+    "who": "q3",
+    "text": "Can you make it stop? I don't want a path. I want my life back.",
+    "today": true,
+    "secs": 5.93
+   },
+   {
+    "key": "ph3D1",
+    "who": "ph",
+    "text": "You are tired of it. I understand.",
+    "today": true,
+    "secs": 3.04
+   },
+   {
+    "key": "ph3D2",
+    "who": "ph",
+    "text": "I can teach you to close. I cannot take the door away.",
+    "today": true,
+    "secs": 4.49
+   },
+   {
+    "key": "ph3D3",
+    "who": "ph",
+    "text": "Close. And this time, stay.",
+    "today": true,
+    "secs": 2.95
+   },
+   {
+    "key": "q3D1",
+    "who": "q3",
+    "text": "For the first time in years, it was quiet.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "q3D2",
+    "who": "q3",
+    "text": "The chanting came, and I waited for it to take me. Nothing. My hands were only my hands.",
+    "today": true,
+    "secs": 7.85
+   },
+   {
+    "key": "q3D3",
+    "who": "q3",
+    "text": "And then I understood what I had been afraid of all those years. It was never the door. It was that I could not shut it.",
+    "today": true,
+    "secs": 10.21
+   },
+   {
+    "key": "q3D4",
+    "who": "q3",
+    "text": "If I can close it, I can carry it. Teach me the rest.",
+    "today": true,
+    "secs": 4.33
+   },
+   {
+    "key": "ph3D4",
+    "who": "ph",
+    "text": "Fear never closed it. You did.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "q3D5",
+    "who": "q3",
+    "text": "I had asked him to take it away. He gave me the handle, and I found I could keep it.",
+    "today": true,
+    "secs": 5.85
+   }
+  ]
+ },
+ {
+  "scene": "close",
+  "head": "THE BAI SRI (every ending's last scene)",
+  "lines": [
+   {
+    "key": "ph3z0",
+    "who": "ph",
+    "text": "Yesterday you would not kneel to a man you did not know. Good. Keep that.",
+    "today": true,
+    "secs": 6.14
+   },
+   {
+    "key": "ph3z1",
+    "who": "ph",
+    "text": "It is not the flowers you give a teacher. It is your trust. Give that slowly.",
+    "today": true,
+    "secs": 6.25
+   },
+   {
+    "key": "q3z1",
+    "who": "q3",
+    "text": "Yesterday I watched people go where I could not follow. Today I opened the door a hand's width, and shut it myself.",
+    "today": true,
+    "secs": 7.61
+   },
+   {
+    "key": "ph3z2",
+    "who": "ph",
+    "text": "Tomorrow we begin.",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "q3z2",
+    "who": "q3",
+    "tag": "grateful",
+    "text": "Thank you, Master.",
+    "where": "the close: his head bowed",
+    "today": false
+   },
+   {
+    "key": "q3K1",
+    "who": "q3",
+    "text": "For the first time in my life I had found the teacher who could guide me to the real answers, and I will always be grateful for it.",
+    "today": true,
+    "secs": 8.01
+   }
+  ]
+ }
+]

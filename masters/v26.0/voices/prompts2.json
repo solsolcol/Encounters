@@ -1,0 +1,272 @@
+{
+ "q3p2": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "arrive",
+  "prompt": "[polite] I'm Zavier.",
+  "say": "I'm Zavier.",
+  "where": "play, day one: to Ton, over the music"
+ },
+ "tn3a3": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "arrive",
+  "prompt": "[cheerful] Ton. I help here.",
+  "say": "Ton. I help here.",
+  "where": "play, day one: Ton, choosing a bai sri for him"
+ },
+ "q3p3": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "arrive",
+  "prompt": "[unsure] Present it to who?",
+  "say": "Present it to who?",
+  "where": "play, day one: the bai sri in his two hands"
+ },
+ "tn3a4": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "arrive",
+  "prompt": "[calm] This is bai sri, for your teacher. No teacher yet? Then you look first.",
+  "say": "This is bai sri, for your teacher. No teacher yet? Then you look first.",
+  "where": "play, day one: Ton"
+ },
+ "q3m2": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "festival",
+  "prompt": "[worried] That lady. She can't stop it, right?",
+  "say": "That lady. She can't stop it, right?",
+  "where": "film, festival: a woman has gone quite still under the hermit's hands"
+ },
+ "tn3d2": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "festival",
+  "prompt": "[calm] Don't worry. If she falls, her friends catch her.",
+  "say": "Don't worry. If she falls, her friends catch her.",
+  "where": "film, festival: Ton, beside him in the line"
+ },
+ "tn3m3": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "pull",
+  "prompt": "[curious] Your hands just now. Same like them.",
+  "say": "Your hands just now. Same like them.",
+  "where": "play, the pull: Ton, low, behind him in the line"
+ },
+ "q3u4": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "pull",
+  "prompt": "[embarrassed] ...Ya. They do that. I don't know why.",
+  "say": "...Ya. They do that. I don't know why.",
+  "where": "play, the pull: he holds the bowl tighter"
+ },
+ "q3c4": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[curious] And you? You sat with him?",
+  "say": "And you? You sat with him?",
+  "where": "play, the check: to Ton"
+ },
+ "tn3c3": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[amused] I'm his student. Of course I say good.",
+  "say": "I'm his student. Of course I say good.",
+  "where": "play, the check: Ton"
+ },
+ "ds3c2": {
+  "who": "ds",
+  "voice": "B4NdgwdU97lHqA8Udh2D",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[kind] Yes, yes. Wait, I put this down.",
+  "say": "Yes, yes. Wait, I put this down.",
+  "where": "play, the check: the woman at the bench, a bai sri in her two hands"
+ },
+ "q3c5": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[polite] I help you, Auntie.",
+  "say": "I help you, Auntie.",
+  "where": "play, the check"
+ },
+ "ds3c4": {
+  "who": "ds",
+  "voice": "B4NdgwdU97lHqA8Udh2D",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[amused] No need, no need.",
+  "say": "No need, no need.",
+  "where": "play, the check: it stands on the table already"
+ },
+ "ds3c3": {
+  "who": "ds",
+  "voice": "B4NdgwdU97lHqA8Udh2D",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "check",
+  "prompt": "[kind] You eat already? Food is at the back. Go, go.",
+  "say": "You eat already? Food is at the back. Go, go.",
+  "where": "play, the check: she is off again"
+ },
+ "tn3n2": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "between",
+  "prompt": "[calling] You also! Come, take photo!",
+  "say": "You also! Come, take photo!",
+  "where": "film, between: Ton, kneeling among his group on the grass"
+ },
+ "q3n1": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "between",
+  "prompt": "[shy] No, no, never mind. You all take.",
+  "say": "No, no, never mind. You all take.",
+  "where": "film, between: from the side, the bai sri still in his hands"
+ },
+ "q3h1": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "morning",
+  "prompt": "[nervous] What do I say to him?",
+  "say": "What do I say to him?",
+  "where": "play, the morning: walking beside Ton over yesterday's petals"
+ },
+ "tn3h3": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "morning",
+  "prompt": "[calm] Tell him about your hands.",
+  "say": "Tell him about your hands.",
+  "where": "play, the morning: Ton"
+ },
+ "q3b1": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "breath",
+  "prompt": "[amazed] So I can keep it closed now?",
+  "say": "So I can keep it closed now?",
+  "where": "play, after the third breath: he looks at his own hands"
+ },
+ "q3A4": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[cheerful] Sure. Put them where?",
+  "say": "Sure. Put them where?",
+  "where": "ending A: to Ton, the first mat in his arms"
+ },
+ "tn3A2": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[cheerful] That side. Then we eat.",
+  "say": "That side. Then we eat.",
+  "where": "ending A: Ton, already rolling the next"
+ },
+ "tn3B1": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[kind] Bro. All day you don't eat.",
+  "say": "Bro. All day you don't eat.",
+  "where": "ending B: at the edge of the ground, the light yellow; Ton puts a plate beside him"
+ },
+ "q3B6": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[tired] Later. Thanks.",
+  "say": "Later. Thanks.",
+  "where": "ending B: he does not look round"
+ },
+ "tn3B2": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[calm] Okay. I leave it here.",
+  "say": "Okay. I leave it here.",
+  "where": "ending B: Ton, going"
+ },
+ "q3C5": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[quiet] Who are they?",
+  "say": "Who are they?",
+  "where": "ending C: the people sitting outside the hall, in the morning sun"
+ },
+ "tn3C1": {
+  "who": "tn",
+  "voice": "uI1epevl1X6hqrxEciKt",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[calm] People with problems. Every morning like this.",
+  "say": "People with problems. Every morning like this.",
+  "where": "ending C: Ton, at the door"
+ },
+ "q3z2": {
+  "who": "q3",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "close",
+  "prompt": "[grateful] Thank you, Master.",
+  "say": "Thank you, Master.",
+  "where": "the close: his head bowed"
+ }
+}
