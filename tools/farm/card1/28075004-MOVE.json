@@ -1,0 +1,15 @@
+{
+ "id": "28075004-MOVE",
+ "by": "MOVE",
+ "commit": "694f9d2c9e3f4d9ab280ae98a5345607d42a9ca3",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "films e4c4 28 (tools/gpu/recany.mjs)",
+   "run": "bash farm-with/vars28.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28075004-MOVE.patch"
+}
