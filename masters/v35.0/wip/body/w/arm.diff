@@ -1,0 +1,20 @@
+151c151
+<     sure = {k: np.nonzero((s == k) & (dl > (.018 if k else .008)) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour; skin from farther off: the smears under a sleeve reach a centimetre and a half down the arm)
+---
+>     arm = np.linalg.norm(W3 - B['at']['neck'], axis=1) > .19; sure = {k: np.nonzero((s == k) & (dl > np.where(arm & k, .018, .008)) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour; an arm's skin from farther off: the smears under a sleeve reach a centimetre and a half down it. What is said of an arm alone below is so because by the neck there is hair)
+156,157c156,157
+<         m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), np.minimum(mine[:, :, 1:].std(1).mean(1), 2.2 if skin else 99); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
+<         strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1)); strong |= (own_ > 14 + var) & (r[m] < -1) & (dl[m] < .025) if skin else False      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither; on skin also any colour of a patterned shirt, whatever the shirt is beside it)
+---
+>         m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), mine[:, :, 1:].std(1).mean(1); var = np.where(arm[m] & skin, np.minimum(var, 2.2), var); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
+>         strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1)); strong |= (own_ > 14 + var) & (r[m] < -1) & (dl[m] < .025) & arm[m] & skin      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither; on an arm also any colour of a patterned shirt, whatever the shirt is beside it)
+160,161c160,161
+<         if skin:      # (and what runs on from it unbroken: the smear of half paint left down an arm, faint by itself)
+<             c_ = np.nonzero(bad | ((own_ > 3.2 + .7 * var) & (dl[m] < .025)))[0]; pr = cKDTree(W3[m][c_]).query_pairs(.0022, output_type='ndarray'); _, lb_ = connected_components(coo_matrix((np.ones(len(pr), np.int8), (pr[:, 0], pr[:, 1])), shape=(len(c_),) * 2), directed=False); hit = np.zeros(lb_.max() + 1, bool); hit[lb_[bad[c_]]] = True; bad[c_[hit[lb_]]] = True; bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0024)[0] < .0024
+---
+>         if skin and (bad & arm[m]).any():      # (and on an arm what runs on from it unbroken: the smear of half paint left down an arm, faint by itself)
+>             c_ = np.nonzero(arm[m] & (bad | ((own_ > 3.2 + .7 * var) & (dl[m] < .025))))[0]; pr = cKDTree(W3[m][c_]).query_pairs(.0022, output_type='ndarray'); _, lb_ = connected_components(coo_matrix((np.ones(len(pr), np.int8), (pr[:, 0], pr[:, 1])), shape=(len(c_),) * 2), directed=False); hit = np.zeros(lb_.max() + 1, bool); hit[lb_[bad[c_]]] = True; bad[c_[hit[lb_]]] = True; bad |= arm[m] & (cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0024)[0] < .0024)
+164c164
+<         good = m[~bad & ((own_ < 5 + var) | (not skin))]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)
+---
+>         good = m[~bad & ((own_ < 5 + var) | ~arm[m] | (not skin))]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)

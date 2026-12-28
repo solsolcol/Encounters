@@ -96,7 +96,7 @@
   const LIFE54 = (() => {
     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
     return {
-      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [
+      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), marks: SHOTS54.marks(O), cut: [
         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"

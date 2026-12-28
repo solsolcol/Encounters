@@ -1,0 +1,25 @@
+19c19
+< from scipy.sparse.csgraph import maximum_flow, breadth_first_order
+---
+> from scipy.sparse.csgraph import maximum_flow, breadth_first_order, connected_components
+151c151
+<     sure = {k: np.nonzero((s == k) & (dl > .008) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour)
+---
+>     sure = {k: np.nonzero((s == k) & (dl > (.018 if k else .008)) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour; skin from farther off: the smears under a sleeve reach a centimetre and a half down the arm)
+156,157c156,157
+<         m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), mine[:, :, 1:].std(1).mean(1); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
+<         strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1))      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither)
+---
+>         m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), np.minimum(mine[:, :, 1:].std(1).mean(1), 2.2 if skin else 99); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
+>         strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1)); strong |= (own_ > 14 + var) & (r[m] < -1) & (dl[m] < .025) if skin else False      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither; on skin also any colour of a patterned shirt, whatever the shirt is beside it)
+159c159,162
+<         bad = strong | ((cKDTree(W3[m][strong]).query(W3[m], distance_upper_bound=.0035)[0] < .0035) & (own_ > 4.5 + var)); bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0012)[0] < .0012; bad |= (dl[m] < .0035) & (C[m][:, 0] - mine[:, :, 0].mean(1) > 4 + 1.5 * mine[:, :, 0].std(1)); odd = np.nonzero(~bad & (own_ > 7 + var) & (dl[m] < .02))[0]
+---
+>         bad = strong | ((cKDTree(W3[m][strong]).query(W3[m], distance_upper_bound=.0035)[0] < .0035) & (own_ > 4.5 + var)); bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0012)[0] < .0012; bad |= (dl[m] < .0035) & (C[m][:, 0] - mine[:, :, 0].mean(1) > 4 + 1.5 * mine[:, :, 0].std(1)); 
+>         if skin:      # (and what runs on from it unbroken: the smear of half paint left down an arm, faint by itself)
+>             c_ = np.nonzero(bad | ((own_ > 3.2 + .7 * var) & (dl[m] < .025)))[0]; pr = cKDTree(W3[m][c_]).query_pairs(.0022, output_type='ndarray'); _, lb_ = connected_components(coo_matrix((np.ones(len(pr), np.int8), (pr[:, 0], pr[:, 1])), shape=(len(c_),) * 2), directed=False); hit = np.zeros(lb_.max() + 1, bool); hit[lb_[bad[c_]]] = True; bad[c_[hit[lb_]]] = True; bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0024)[0] < .0024
+>         odd = np.nonzero(~bad & (own_ > 7 + var) & (dl[m] < .02))[0]
+161c164
+<         good = m[~bad]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)
+---
+>         good = m[~bad & ((own_ < 5 + var) | (not skin))]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)

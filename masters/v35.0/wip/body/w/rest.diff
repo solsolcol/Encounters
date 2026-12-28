@@ -1,0 +1,503 @@
+diff --git a/docs/V35.0-E5C3.md b/docs/V35.0-E5C3.md
+index 746b5434..56913042 100644
+--- a/docs/V35.0-E5C3.md
++++ b/docs/V35.0-E5C3.md
+@@ -53,4 +53,5 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] Ending A, 3 s: she stands before a bare brown wall: no desk, no lamp, nothing that says a hotel at night. Endings B 34 to 38 s: the lit lamp behind the aunt is dimmer than her blouse and gives her no light.
+ - [ ] The hotel's name can never be read whole (ending D 62 s).
+ - [ ] FROM THE BLIND JUDGE OF ITS CAMERA (25 Dec 2026, 06:00: the new one six of six, both controls called the same), seen in BOTH versions: white dashes in Desmond's hair; a ragged pale edge round his collar; pale beads in Pim's nostrils (his and her heads: F-CAST). The same few smudges repeated over the lift's metal; the altar's shelf one flat blood red, the first thing the eye goes to in the lobby; the key tags hanging off the edge of their board; the desk lamp's light a flat disc (PLAN-B). In the lift his face is darker than the wall beside him: the lift's own light, which falls on the tops of heads (the camera's look takes three points of it in a hundred, no more).
++- [x] THE BODIES (BODY, 28 Dec 2026): Desmond, Auntie Lily and Pim: arms by their sides as they stand and walk, knees straight as each was modelled, the ragged pale edge round his collar and Auntie Lily's open armpits mended (masters/v32.0/people/arms.sh, cloth.sh, mend.sh). Every seat, run and sitting take is as it was, to the last bit.
+ - [x] Mended with the camera: the television no longer stands behind the receptionist's hair in ending B (30.7 to 33.9 s; ending C 24 s still); the pillar down the middle of the first look through the glass; a leaf across that picture's foot and her hidden behind the counter's ledge; two gold buttons between his arm and his side in the lift.
+diff --git a/docs/V35.0-E5C4.md b/docs/V35.0-E5C4.md
+index a683010e..5b18897d 100644
+--- a/docs/V35.0-E5C4.md
++++ b/docs/V35.0-E5C4.md
+@@ -46,3 +46,4 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] FROM THE BLIND JUDGE OF ITS CAMERA (25 Dec 2026, 06:14: the new one in all six pairs that differ, both controls called the same), seen in BOTH versions: "his pale peach eyelids: the worst fault of the whole set" (Ryan, near, when he looks down: F-CAST's nine heads); "orange cut blocks under the grass" (the tufts along the path at the old tree: the place's lane); "flat lighting, nobody throws a shadow" (the hawker centre and his flat: H-LIGHT's piece).
+ - [x] THE ROAD AT NIGHT (ROAD, 28 Dec 2026; a blind judge: twelve of twelve, five plain, seven sure): leaves that are leaves, what the lamps throw on trees, grass, posts and hedge, the dark between two of them, the far trees, the violet holes at 18, 127, 138 and 268 m. Left, seen by MAIN: the clump that hangs in at the top left of ending A at 31 s still has its shard's six-sided outline. Worst in BOTH, ROAD's second piece: the people are not lit by the place and cast almost no shade; a torch's beam that lights nothing; lights on the road with no vehicle; the near trunk's blurred bark with a pale patch; limbs that end in blunt stubs.
+ - [x] THE NINE MOVING FACES before two blind judges (28 Dec 2026): 35 of 39. To mend before they go in: the mouths (teeth like torn paper, black slots), Mei Ling's lifted lip, Ryan's chalk-white face on a tan neck, his hair like a cap.
++- [x] THE BODIES (BODY, 28 Dec 2026): THE ARMS hang by their sides as they stand and walk, not held off them (the shoulder and the elbow alone; hands, wrists and fingers are the takes' own); THE KNEES are straight again (all nine stood 10 to 20 degrees more bent than each was modelled, the hips up to 7 cm before the feet); THE CLOTH: Auntie Lily's armpits no longer open as she talks, no collar goes into a V or a square, no fringe of the other's paint along collars and sleeves. masters/v32.0/people/arms.sh, cloth.sh; ONE COMMAND for any file of theirs: mend.sh. Left, seen near: Ravi's right slipper, drawn by the chapter's own code on his bare foot, is a black patch over his toes; Aunty Mala still stands with her belly forward, as she was modelled.
+diff --git a/masters/v32.0/people/arms.sh b/masters/v32.0/people/arms.sh
+new file mode 100644
+index 00000000..6428d2ea
+--- /dev/null
++++ b/masters/v32.0/people/arms.sh
+@@ -0,0 +1,22 @@
++#!/bin/sh
++# arms.sh [out folder, or none: into assets] : HOW THE PEOPLE OF EPISODE 5 CHAPTERS 3 AND 4 STAND AND HOW THEIR ARMS HANG (25 and 28 Dec 2026, v35.0; six judges put it above any framing: "people stand with their arms held off their bodies and fingers straight, like shop dummies"). Meshy's takes were made on another body. Laid on ours:
++# THE ARMS stand 11 to 19 degrees off the sides, the hands 5 to 10 cm off the thighs, the backs of both hands to the world as they walk. The shoulder and the elbow alone are turned (tools/carriage.mjs says what every word means; docs/research/V34.0-BODIES.md where the numbers come from): no wrist, no hand, no finger.
++# THE KNEES are 10 to 20 degrees more bent than each body was modelled, all the while, and the hips stand up to 7 cm before the feet: from the side a crouch, the shins slanting back (Chad's new films show everybody whole and from the side). `stand` lifts the hips and brings them over the feet, which stay where and as the take has them: 0 to 2
++#   degrees more bent than modelled at the straightest, a quarter of the take's own give left (a rig-maker's knee joint lies at the front of the knee: a leg modelled straight reads 8 to 27 degrees by its bones, so "how bent" is said against the body as it was modelled); the last number is the same for every take one person stands in, so
++#   nobody's feet slide as they begin to talk. NOT Jason's rest: c_cast.js EASY54 stands him up as the game loads (one place only, never twice).
++# Each number is what it is to BE, so a second run changes nothing. Only takes in which somebody stands or walks, and the hanging arm of a talk with one hand (only=L). As they came, to the last bit: hands in pockets, the runs, the fall, the kneel, every seat; a talk with both hands keeps its arms. A broad body has no room: Lily, Rose, Benny and
++# Jason walk with their arms nearly as wide as before, the hand turned and going forward, no longer across the belly.
++# All of these bodies were made here: Ryan, Jason, Benny, Rose, Mei Ling (masters/v32.0/people), Desmond, Lily, Pim (masters/v31.0/people); Ravi and Mala (episode 4 chapter 4's; these files are this chapter's own copies) have their knees alone, their arms were brought in long ago. After it: node tools/sametakes.mjs <before> <after>; then cloth.sh
++set -e; cd "$(dirname "$0")/../../.."; O=${1:-assets}; mkdir -p "$O"; export MARK=carriage      # (the file says it has been through: mend.sh)
++node tools/carriage.mjs assets/p54lily.glb "$O/p54lily.glb" --cm 34.3 "Idle_3=stand=2,0.25,0.3;fold=22,26;elbow=15,13;palm=16,22;arms=8,0,7,1;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=18,24;arms=14.5,-2,17.8,-2" "Talk_with_Right_Hand_Open=stand=2,0.25,0.3;only=L;fold=20;elbow=18;palm=12;arms=8,-2;rest=0.3,0.3,0.5"
++node tools/carriage.mjs assets/p54rose.glb "$O/p54rose.glb" --cm 34.3 "Idle_3=stand=1,0.25,0.3;fold=26,20;elbow=13,16;palm=20,14;arms=7,1,8,0;rest=0.2,0.2,0.6" "Walking=fold=10,8;palm=22,17;arms=14,-2,18.8,-2" "Talk_with_Right_Hand_Open=stand=1,0.25,0.3;only=L;fold=22;elbow=16;palm=16;arms=8,-2;rest=0.3,0.3,0.5"
++node tools/carriage.mjs assets/p54ryan.glb "$O/p54ryan.glb" --cm 37.9 "Idle_4=stand=0,0.25,0.3;fold=18,22;elbow=15,12;palm=14,20;arms=6,-5,7,-6;rest=0.2,0.3,0.6" "Walking=fold=8,10;palm=20,25;arms=8.5,-2,12,-2" "Listening_Gesture=stand=0,0.25,0.3;arms=9,-6,11.5,-9" "Stand_and_Chat=stand=0,0.25,0.3;arms=11,3,12,-9"
++node tools/carriage.mjs assets/p54jason.glb "$O/p54jason.glb" --cm 35.7 "Long_Breathe_and_Look_Around=fold=28,24;elbow=26,28;palm=18,24;arms=16,-14,14,-11" "Walking=fold=8,10;palm=24,20;arms=13.5,-2,16.5,-2" "Talk_with_Hands_Open=stand=1,0.25,1"
++node tools/carriage.mjs assets/p54desmond.glb "$O/p54desmond.glb" --cm 37.9 "Walking=fold=8,10;palm=20,24;arms=10,-2,12.5,-2" "Talk_with_Hands_Open=stand=1,0.25,-0.5"
++node tools/carriage.mjs assets/p54benny.glb "$O/p54benny.glb" --cm 35.7 "Walking=fold=10,8;palm=24,19;arms=13.5,-2,16,-2" "Talk_with_Hands_Open=stand=1,0.25,1"
++node tools/carriage.mjs assets/p54meiling.glb "$O/p54meiling.glb" --cm 35.0 "Walking=fold=8,10;palm=16,21;arms=9,-2,13.5,-2" "Talk_with_Right_Hand_Open=stand=0,0.25,1;only=L;fold=20;elbow=17;palm=14;arms=6,-3;rest=0.4,0.4,0.4"
++node tools/carriage.mjs assets/p54ravi.glb "$O/p54ravi.glb" --cm 36 "Idle_3=stand=1,0.25,-1.5" "Stand_and_Chat=stand=1,0.25,-1.5"
++node tools/carriage.mjs assets/p54mala.glb "$O/p54mala.glb" --cm 35.3 "Idle_3=stand=1,0.25,-4" "Stand_and_Chat=stand=1,0.25,-4"
++node tools/carriage.mjs assets/p53desmond.glb "$O/p53desmond.glb" --cm 37.9 "Idle_3=stand=1,0.25,0;fold=20,24;elbow=14,12;palm=18,25;arms=6.3,0,8.4,0;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=20,24;arms=10,-2,12.5,-2" "Listening_Gesture=stand=1,0.25,0;arms=9,-6,11.5,-9" "Stand_and_Chat=stand=1,0.25,0;arms=12.6,3,12,-9" "Talk_with_Hands_Open=stand=1,0.25,0"
++node tools/carriage.mjs assets/p53lily.glb "$O/p53lily.glb" --cm 34.3 "Idle_3=stand=2,0.25,0.3;fold=22,26;elbow=15,13;palm=16,22;arms=8,0,7,1;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=18,24;arms=14.5,-2,17.8,-2" "Talk_with_Right_Hand_Open=stand=2,0.25,0.3;only=L;fold=20;elbow=18;palm=12;arms=8,-2;rest=0.3,0.3,0.5" "Stand_and_Chat=stand=2,0.25,0.3"
++node tools/carriage.mjs assets/p53pim.glb "$O/p53pim.glb" --cm 36.0 "Idle_3=stand=1,0.25,0.5;fold=26,20;elbow=16,13;palm=22,15;arms=6,0,7,0;rest=0.2,0.2,0.6" "Walking=fold=8,10;palm=17,22;arms=9.5,-2,13.5,-2" "Talk_with_Right_Hand_Open=stand=1,0.25,0.5;only=L;fold=22;elbow=17;palm=15;arms=6,-3;rest=0.4,0.4,0.4" "Stand_and_Chat=stand=1,0.25,0.5"
+diff --git a/masters/v32.0/people/cloth.sh b/masters/v32.0/people/cloth.sh
+new file mode 100644
+index 00000000..d51a7d0d
+--- /dev/null
++++ b/masters/v32.0/people/cloth.sh
+@@ -0,0 +1,8 @@
++#!/bin/sh
++# cloth.sh [<out folder, or none: into assets> [<the folder the near bodies are in: assets>]] : THE CLOTH OF THE PEOPLE OF EPISODE 5 CHAPTERS 3 AND 4, SEEN NEAR (28 Dec 2026, v35.0). Auntie Lily's blouse stood open at both armpits whenever she talked, collars went into a V (Mei Ling's square), Mei Ling's, Desmond's and Uncle Benny's collars ended in a
++# ragged fringe of the other's paint, and the cloth's paint ran down everybody's arm under the sleeve. tools/cloth.py says what is done, and why nothing else of a body moves. The full body and the near one of each person alike (they are one person at two distances). Run once, on files as they came, after arms.sh. PY: a python with numpy, scipy and cv2.
++# A HEAD THAT MOVES (p5*hf, heads.sh) is made from the full body, so it is made after this, or worked by the same command itself:  $PY tools/cloth.py assets/p54meilinghf.glb assets/p54meilinghf.glb
++set -e; cd "$(dirname "$0")/../../.."; O=${1:-assets}; N=${2:-assets}; mkdir -p "$O"; T=$(mktemp -d)
++for k in p53lilyh p53desmondh p53pimh p54ryanh p54jasonh p54bennyh p54roseh p54meilingh; do ${PY:-python3} tools/cloth.py assets/$k.glb "$T/$k.glb"; done      # (all of them before any goes into its place: the near bodies ask the full ones as they came where the line runs)
++for q in p53lily:p53lilyh p53desmond:p53desmondh p53pim:p53pimh p54lily:p53lilyh p54desmond:p53desmondh p54ryan:p54ryanh p54jason:p54jasonh p54benny:p54bennyh p54rose:p54roseh p54meiling:p54meilingh; do ${PY:-python3} tools/cloth.py "$N/${q%%:*}.glb" "$T/${q%%:*}.glb" --like assets/${q##*:}.glb; done
++for f in "$T"/*.glb; do mv "$f" "$O/$(basename "$f")"; done
+diff --git a/masters/v32.0/people/mend.sh b/masters/v32.0/people/mend.sh
+new file mode 100644
+index 00000000..72113bab
+--- /dev/null
++++ b/masters/v32.0/people/mend.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++# mend.sh <file.glb> [<file.glb> ...] : ALL THAT WAS MENDED IN THE BODIES OF EPISODE 5 CHAPTERS 3 AND 4, ON ANY ONE FILE OF THEIRS, IN ITS PLACE (28 Dec 2026, v35.0): a head made anew (p5*hf, p5*h), a near body put together from an older file. By the file's name:
++#   a near body (p54ryan ...)      how it stands and how its arms hang (its own line of arms.sh), then its cloth (tools/cloth.py: the armpits, the collar, the sleeves)
++#   a full one (p54ryanh, p54ryanhf ...)   its cloth alone: it wears the near one's takes
++# A file that has been through says so (asset.extras) and is left as it is, so the command may stand at the end of any recipe. PY: a python with numpy, scipy and cv2. The whole set from the files as they came: arms.sh, then cloth.sh.
++set -e; cd "$(dirname "$0")/../../.."; HERE=masters/v32.0/people; [ $# -gt 0 ] || { sed -n 2,5p "$HERE/mend.sh"; exit 1; }
++has() { node -e 'const b=require("fs").readFileSync(process.argv[1]);const j=JSON.parse(b.slice(20,20+b.readUInt32LE(12)));process.exit((j.asset.extras||{})[process.argv[2]]?0:1)' "$1" "$2"; }
++for f in "$@"; do k=$(basename "$f" .glb); k=${k%%.*}; T=$(mktemp -d); did=
++  l=$(grep "^node tools/carriage.mjs assets/$k.glb " $HERE/arms.sh || true)
++  if [ -n "$l" ] && ! has "$f" carriage; then O=$T IN=$f MARK=carriage sh -c "$(echo "$l" | sed "s#assets/$k.glb#\"\$IN\"#")"; mv "$T/$k.glb" "$f"; did=1; fi
++  case $k in p53lily*|p54lily*) full=p53lilyh;; p53desmond*|p54desmond*) full=p53desmondh;; p53pim*) full=p53pimh;; p54ryan*|p54jason*|p54benny*|p54rose*|p54meiling*) full=${k%h}; full=${full%hf}h;; *) full=;; esac
++  if [ -n "$full" ] && ! has "$f" cloth; then case $k in *h|*hf) like=;; *) like="--like assets/$full.glb";; esac; ${PY:-python3} tools/cloth.py "$f" "$T/$k.glb" $like; mv "$T/$k.glb" "$f"; did=1; fi
++  [ -n "$did" ] && echo "$f: mended" || echo "$f: nothing to do (it has been through, or it is nobody's here)"
++done
+diff --git a/tools/carriage.mjs b/tools/carriage.mjs
+index 8fff634d..5b0480f1 100644
+--- a/tools/carriage.mjs
++++ b/tools/carriage.mjs
+@@ -9,6 +9,10 @@
+                weight=<1 left | -1 right>,<hip>,<in>,<apart>,<bent>,<out>,<out>  THE WEIGHT ON ONE LEG, as people stand who wait (photographs read by number: docs/research/V34.0-BODIES.md): the hips stay where they are and turn about the way they face until the bearing
+                                side is <hip> degrees the higher; that foot stands <in> centimetres outside the hips' middle, its leg nearly straight; the other <apart> centimetres beside it, its knee <bent> degrees, which says how far forward it stands (it is told); each foot
+                                points <out> degrees aside, the bearing one first. Each number is what is to BE, in every picture of the take: said twice it changes nothing
++               stand=<seen>[,<keep>[,<lean>]]  A STAND STOOD UP ON THE LEGS IT HAS (28 Dec 2026, v35.0: the library's Idle_3, Idle_4 and every talk hold both knees 10 to 20 degrees more bent than the body was modelled, all the while: from the side a crouch, "shop dummies"): the hips lifted, and brought over the
++                               feet, till the straighter knee is <seen> degrees more bent than it was MODELLED at its straightest, <keep> (0.4) of what it gives beyond that through the take left in it; both feet exactly where and as the take has them, everything over the hips as it was. By how it was modelled, for
++                               a rig-maker's knee joint lies at the front of the knee: a leg modelled straight reads 8 to 27 degrees by its bones, and brought to 10 it would bend backwards. <lean>: the hips so many degrees further forward over the ankles than they were modelled, standing upright (0 to 2),
++                               by one amount for the whole take; the same for every take somebody stands in, so nobody's feet slide as they begin to talk
+                @<seconds>      read at that moment of the take (a take of which only one instant is worn)
+    walking:    tall=<deg>      the knee's mean bend while it bears the weight (from the heel's strike until the heel begins to leave; people's: about 10, at most 18): the hips ride higher, by a smooth line that comes round
+                                with the stride; both feet go exactly where they went; as near as both legs' lengths allow, neither pulled straighter than 5 degrees
+@@ -27,6 +31,7 @@
+                hang=<left>[,<right>]  both arms out from the shoulder until the nearest of forearm and hand is so many centimetres off the clothes (tools/armgap.mjs; not for a loose coat, whose side goes with the arm: use arms)
+                rest=<left>,<right>[,<deep>]  AN ARM AT REST TOUCHES: out from the shoulder, or in, until the hand, from the knuckles down, is so many centimetres (0: touching, -0.5: laid on) from the cloth beside it as somebody in front sees it, height by height at the same depth (its wrist touching the shirt's hem, the hand below hung 2 to 4 cm off); the forearm may press a loose hem in by
+                                <deep> (1.6 unless said). For anyone in a shirt; `hang` keeps to the nearest point in space, which is the hem, and leaves the hand off the thigh
++               only=<L|R>      fold, elbow, palm, arms and rest for that arm alone: somebody who talks with one hand, the other hanging
+                tilt=<deg>[,<cm>]  the shoulders' slope, their left higher +, and with it how far the neck stands to their left of the hips' middle: by the spine's bones, the lowest one amount and the highest another; the head as it was. Over a leg that bears the weight the
+                                shoulders go down on that side by some 2 degrees, and the neck stands over the hips' middle or a little to that foot
+                sway=<deg>      how far the shoulders rock from side to side over the whole take, brought down to so many degrees about their own middle, the neck's place with them; a smaller rocking is left as it is (a talk taken on two legs, laid on one, carried her neck 4 cm to the side of the free leg: "she tips over with no hip under it")
+@@ -90,10 +95,21 @@ const kneeOf = (a, s, t, over) => { const h = wp(world(a, B[s].hip, t, over)), k
+ /* the way a body faces, by its hips, and by how it was modelled for which side of them is the front: told by where its toes were, a foot that hangs behind it in its stride turned the whole body round for three pictures of a walk (25 Dec 2026) */
+ const frame = (a, t) => { const l = wp(world(a, B.L.hip, t)), r = wp(world(a, B.R.hip, t)), side = l.clone().sub(r).setY(0).normalize(), fwd = side.clone().cross(up0); if (side0.clone().cross(up0).dot(fwd0) < 0) fwd.negate(); return { side, fwd, mid: l.add(r).multiplyScalar(0.5) }; };
+ const hit = new Map(), touch = (nm, n, w = 'rotation') => { if (!hit.has(nm)) hit.set(nm, new Set()); hit.get(nm).add(n.getName() + ' ' + w); };
+-for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!m) die('not a recipe: ' + R0); const nm = m[1], a = root.listAnimations().find(x => x.getName() === nm); if (!a) die('no take ' + nm + ' (it has ' + root.listAnimations().map(x => x.getName()).join(', ') + ')'); const W = Object.fromEntries(m[2].split(';').map(x => { const i = x.indexOf('='); return i < 0 ? [x, true] : /^(on|legs)=/.test(x) ? [x.slice(0, i), x.slice(i + 1).split(':')] : [x.slice(0, i), x.slice(i + 1).split(',').map(Number)]; })), T1 = Math.max(...a.listChannels().map(c => times(c).at(-1))), words = [];
++for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!m) die('not a recipe: ' + R0); const nm = m[1], a = root.listAnimations().find(x => x.getName() === nm); if (!a) die('no take ' + nm + ' (it has ' + root.listAnimations().map(x => x.getName()).join(', ') + ')'); const W = Object.fromEntries(m[2].split(';').map(x => { const i = x.indexOf('='); return i < 0 ? [x, true] : /^(on|legs|only)=/.test(x) ? [x.slice(0, i), x.slice(i + 1).split(':')] : [x.slice(0, i), x.slice(i + 1).split(',').map(Number)]; })), T1 = Math.max(...a.listChannels().map(c => times(c).at(-1))), words = [];
+   U = CM / wp(world(a, B.L.hip, 0)).distanceTo(wp(world(a, B.L.knee, 0))); const mids = m[3] !== undefined ? [+m[3]] : Array.from({ length: 48 }, (_, i) => T1 * (i + 0.5) / 48);
+-  for (const k in W) if (!['sole', 'lean', 'tall', 'arms', 'swing', 'elbow', 'fore', 'trunk', 'on', 'neck', 'toes', 'track', 'palm', 'tilt', 'weight', 'hang', 'legs', 'fold', 'turn', 'sway', 'sit', 'rest', 'twist', 'pelvis'].includes(k)) die('no such word: ' + k);
+-  ON = null; if (W.on) { if (W.sole || W.lean || W.tall) die('on= goes with the trunk, the neck and the arms alone'); const b = root.listAnimations().find(x => x.getName() === W.on[0]); if (!b) die('no take ' + W.on[0]); ON = { a, b, t: +W.on[1] || 0 }; }
++  for (const k in W) if (!['sole', 'lean', 'tall', 'arms', 'swing', 'elbow', 'fore', 'trunk', 'on', 'neck', 'toes', 'track', 'palm', 'tilt', 'weight', 'hang', 'legs', 'fold', 'turn', 'sway', 'sit', 'rest', 'twist', 'pelvis', 'only', 'stand'].includes(k)) die('no such word: ' + k);
++  if (W.only && !SD[W.only[0]]) die('only=L or only=R'); const ARMS = W.only ? { [W.only[0]]: SD[W.only[0]] } : SD;      // (whose hanging arm the words fold, elbow, palm, arms and rest are for)
++  ON = null; if (W.on) { if (W.sole || W.lean || W.tall || W.stand) die('on= goes with the trunk, the neck and the arms alone'); const b = root.listAnimations().find(x => x.getName() === W.on[0]); if (!b) die('no take ' + W.on[0]); ON = { a, b, t: +W.on[1] || 0 }; }
++  /* a stand stood up on the legs it has: at every key both hip joints lifted (and brought along the way they face, by one amount) by what leaves the straighter leg as straight as asked; each leg then reaches its own ankle again, the foot's own turn kept. How far the lift goes is read over a fifth of a second either side, round the take's end where it closes: which leg is the straighter changes from one moment to the next */
++  if (W.stand) { const [seen, keep = 0.4, lean] = W.stand, bones = ['L', 'R'].flatMap(s => [B[s].hip, B[s].knee, B[s].foot]), all = [...new Set(bones.flatMap(n => { const c = chan(a, n); return c ? times(c) : []; }).concat(...['rotation', 'translation'].map(w => { const c = chan(a, HP, w); return c ? times(c) : []; })))].sort((x, y) => x - y), n0 = Math.max(all.length - 1, Math.round(T1 * 30)), K = all.length > 2 && all.length >= T1 * 24 ? all : Array.from({ length: n0 + 1 }, (_, i) => T1 * i / n0), N = K.length - 1;
++    const mod = {}; for (const s in SD) { const h = bp(B[s].hip), k = bp(B[s].knee), f = bp(B[s].foot); mod[s] = 180 - h.clone().sub(k).angleTo(f.clone().sub(k)) * D; } const read = () => { const o = { L: [], R: [] }; for (const t of mids) for (const s in SD) o[s].push(kneeOf(a, s, t) - mod[s]); return ['L', 'R'].map(s => { const v = o[s].slice().sort((x, y) => x - y); return `${s} ${v[0].toFixed(0)}..${v[v.length >> 1].toFixed(0)}..${v.at(-1).toFixed(0)}`; }).join(', '); }, was = read();
++    const G = K.map(t => ({ F: frame(a, t), p: wp(world(a, HP, t)), L: ['L', 'R'].map(s => { const H = wp(world(a, B[s].hip, t)), k = wp(world(a, B[s].knee, t)), A = wp(world(a, B[s].foot, t)); return { s, H, A, a: H.distanceTo(k), b: k.distanceTo(A), q: wq(world(a, B[s].foot, t)), dir: wp(world(a, B[s].toe || B[s].foot, t)).sub(A).setY(0).normalize(), is: kneeOf(a, s, t) - mod[s] }; }) })), F0 = G.reduce((v, g) => v.add(g.F.fwd), new THREE.Vector3()).normalize(), half = (g, k) => g.L[0][k].clone().add(g.L[1][k]).multiplyScalar(0.5);
++    const now = G.reduce((x, g) => x + half(g, 'H').sub(half(g, 'A')).dot(F0), 0) / G.length, high = G.reduce((x, g) => x + half(g, 'H').y - half(g, 'A').y, 0) / G.length, made = bp(B.L.hip).add(bp(B.R.hip)).sub(bp(B.L.foot)).sub(bp(B.R.foot)).multiplyScalar(0.5).dot(fwd0) * cm / U, go = F0.clone().multiplyScalar(lean === undefined ? 0 : made + Math.tan(lean / D) * high - now), up = (l, w) => { const v = (w + mod[l.s]) / D, hz = (l.H.x + go.x - l.A.x) ** 2 + (l.H.z + go.z - l.A.z) ** 2; return Math.sqrt(Math.max(1e-9, l.a * l.a + l.b * l.b + 2 * l.a * l.b * Math.cos(v) - hz)) - (l.H.y - l.A.y); };
++    const least = G.map(g => Math.min(g.L[0].is, g.L[1].is)), low = Math.min(...least), top = G.map(g => Math.min(...g.L.map(l => up(l, Math.max(2 - mod[l.s], Math.min(0, seen)))))), raw = G.map((g, i) => Math.min(top[i], ...g.L.map(l => up(l, seen + keep * (least[i] - low))))), shut = G[0].p.distanceTo(G[N].p) * U < 0.4, wide = Math.max(1, Math.round(0.2 / (T1 / N)));
++    const rise = raw.map((_, i) => { let s = 0, n = 0; for (let k = -wide; k <= wide; k++) { const j = shut ? (((i + k) % N) + N) % N : Math.max(0, Math.min(N, i + k)), g = 1 + Math.cos(Math.PI * k / (wide + 1)); s += g * raw[j]; n += g; } return Math.min(top[i], s / n); }); if (shut) rise[N] = rise[0];
++    const done = G.map((g, i) => { const t = K[i], over = new Map(), P = world(a, par(HP), t).invert(); over.set(HP, { p: g.p.clone().add(go).add(new THREE.Vector3(0, rise[i], 0)).applyMatrix4(P), q: own(a, HP, t).clone() }); for (const l of g.L) leg(a, l.s, t, null, l.A, l.q, over, l.dir); return over; });
++    let slip = 0; G.forEach((g, i) => { for (const l of g.L) slip = Math.max(slip, wp(world(a, B[l.s].foot, K[i], done[i])).distanceTo(l.A) * U); }); for (const n of bones) { put(a, n, done.map(o => o.get(n).q), 'rotation', K); touch(nm, n); } put(a, HP, done.map(o => o.get(HP).p), 'translation', K); touch(nm, HP, 'translation');
++    words.push(`stood up: the knees more bent than modelled (${mod.L.toFixed(0)}, ${mod.R.toFixed(0)}) by ${was} to ${read()} degrees; the hips ${(Math.min(...rise) * U).toFixed(1)}..${(Math.max(...rise) * U).toFixed(1)} cm higher, ${(now * U).toFixed(1)} to ${((now + go.dot(F0)) * U).toFixed(1)} cm before the ankles (modelled ${(made * U).toFixed(1)}); a foot moved ${slip.toFixed(2)} cm at the most`); }
+   if (W.legs) { const b = root.listAnimations().find(x => x.getName() === W.legs[0]), t0 = +W.legs[1] || 0; if (!b) die('no take ' + W.legs[0]); let far = 0; for (const n of LOW) { const c = chan(a, n); if (!c) continue; const q = own(b, n, t0).clone().normalize(), T = times(c); for (const t of T) far = Math.max(far, 2 * Math.acos(Math.min(1, Math.abs(q.dot(own(a, n, t).normalize())))) * D); put(a, n, T.map(() => q.clone())); touch(nm, n); } const c = chan(a, HP, 'translation'); if (c) { const v = own(b, HP, t0, 'translation').clone(); put(a, HP, times(c).map(() => v.clone()), 'translation'); touch(nm, HP, 'translation'); } words.push(`on the hips and legs of ${W.legs[0]} at ${t0} s, held (the furthest any turned: ${far.toFixed(0)} degrees)`); }
+   /* somebody seated: how far each piece of the back leans, by the pieces people are measured by. The hips turn about the line through both hip joints, the thighs left as they lie; each bone of the spine and the neck turned once by what its own piece asks; the head faces as it did */
+   if (W.sit) { const SP = []; for (let n = par(NK); n && n !== HP; n = par(n)) SP.unshift(n); if (SP.length !== 3 || W.sit.length < 5) die('sit=<pelvis>,<three pieces of the spine>,<neck>[,<the seat\'s own tip>] for a spine of three bones'); const tip = W.sit[5] || 0, pt = (n, t) => n === 'hips' ? frame(a, t).mid : wp(world(a, n, t)), lean = (u, v) => mids.reduce((x, t) => { const d = pt(v, t).sub(pt(u, t)); return x - Math.atan2(d.dot(frame(a, t).fwd), d.y) * D; }, 0) / mids.length + tip, FW = new THREE.Vector3().copy(up0).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(side0, 0.1)).dot(fwd0) > 0 ? -1 : 1, back = (t, d) => new THREE.Quaternion().setFromAxisAngle(frame(a, t).side, FW * d / D);
+@@ -145,7 +161,7 @@ for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!
+     const palm = (s) => ring(hang[s], (t) => palmOf(a, s, t)), held = (s) => { let o = 0, f = 0; for (const t of mids) { const F = frame(a, t), e = FR(s, t).sub(AR(s, t)); o += Math.atan2(e.x * sg(s), -e.y) * D; f += Math.atan2(e.z, -e.y) * D; } return [o / mids.length, f / mids.length]; }, bent = (s) => mids.reduce((x, t) => { const e = FR(s, t); return x + e.clone().sub(AR(s, t)).angleTo(HR(s, t).sub(e)) * D; }, 0) / mids.length;
+     /* where the hand goes when the elbow bends: so many degrees inward of straight ahead */
+     const fold = (s) => ring(hang[s], (t) => { const F = frame(a, t), u = FR(s, t).sub(AR(s, t)).normalize(), d = hinge(s).clone().applyQuaternion(wq(world(a, B[s].arm, t))).cross(u); return Math.atan2(-d.dot(F.side) * sg(s), d.dot(F.fwd)) * D; });
+-    for (const s in SD) { const wP = W.palm ? of(W.palm, s) : null, wA = W.arms ? (s === 'R' && W.arms.length > 2 ? W.arms.slice(2, 4) : W.arms.slice(0, 2)) : null, wF = W.fold ? of(W.fold, s) : null, wE = W.fold && W.elbow ? of(W.elbow, s) : null; hang[s] = mids.filter(t => HR(s, t).sub(AR(s, t)).normalize().y < -0.85); if ((W.palm || W.fold) && hang[s].length < 3) die(nm + ': ' + s + ' arm never hangs'); if (W.palm && !PALM[s]) die('no hand to read: ' + s);
++    for (const s in ARMS) { const wP = W.palm ? of(W.palm, s) : null, wA = W.arms ? (s === 'R' && W.arms.length > 2 ? W.arms.slice(2, 4) : W.arms.slice(0, 2)) : null, wF = W.fold ? of(W.fold, s) : null, wE = W.fold && W.elbow ? of(W.elbow, s) : null; hang[s] = mids.filter(t => HR(s, t).sub(AR(s, t)).normalize().y < -0.85); if ((W.palm || W.fold) && hang[s].length < 3) die(nm + ': ' + s + ' arm never hangs'); if (W.palm && !PALM[s]) die('no hand to read: ' + s);
+       const pWas = W.palm ? palm(s) : 0, aWas = held(s), fWas = W.fold ? fold(s) : 0, eWas = bent(s); let whole = 0, lower = 0; const near = (d) => d - 360 * Math.round(d / 360);
+       for (let r = 0; r < 16; r++) { let e = 0; const reach = (t) => HR(s, t).sub(AR(s, t)).normalize();
+         if (wA) { const now = held(s), dO = wA[0] - now[0], dF = wA[1] - now[1]; e = Math.max(e, Math.hypot(dO, dF)); if (Math.hypot(dO, dF) >= 0.1) { const off = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -dF / D).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), dO * sg(s) / D)); turn(s, B[s].arm, (t, q) => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(off).multiply(P).multiply(q); }); } }
+@@ -157,7 +173,7 @@ for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!
+   if (W.hang) { const G = GAP || (GAP = gapper(nodes, sk, cm)), few = mids.filter((_, i) => i % 4 === 1), read = (s) => few.map(t => G((n) => world(a, n, t), s, U)); for (const s in SD) { const want = W.hang[s === 'L' ? 0 : W.hang.length - 1], was = read(s); let now = was, sum = 0; for (let i = 0; i < 7; i++) { const g = Math.min(...now.map(x => Math.min(x.fore, x.hand))), d = Math.max(-6, Math.min(6, (want - g) * 1.15)); if (Math.abs(want - g) < 0.12) break; sum += d; const off = (t) => new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1)), c = chan(a, B[s].arm); put(a, B[s].arm, times(c).map(t => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(off(t)).multiply(P).multiply(own(a, B[s].arm, t)); })); now = read(s); }
+       const say = (R) => ['elbow', 'fore', 'hand'].map(k => Math.min(...R.map(x => x[k])).toFixed(1) + '..' + Math.max(...R.map(x => x[k])).toFixed(1)).join(' '); touch(nm, B[s].arm); words.push(`${s} arm ${sum.toFixed(1)} degrees out: elbow, forearm, hand ${say(was)} to ${say(now)} cm off the cloth`); } }
+   /* an arm that rests against them: out from the shoulder, or in, until the hand touches the cloth beside it as one in front sees it, the forearm pressing a loose hem in by so much and no more; read over the moments in which it hangs, by the middle of them */
+-  if (W.rest) { const G = GAP || (GAP = gapper(nodes, sk, cm)), deep = W.rest[2] === undefined ? 1.6 : W.rest[2], few = mids.filter((_, i) => i % 3 === 1), midOf = (v) => v.slice().sort((x, y) => x - y)[Math.floor(v.length / 2)]; for (const s in SD) { const hb = N(SD[s] + 'Hand'), low = few.filter(t => { const v = wp(world(a, hb, t)).sub(wp(world(a, B[s].arm, t))).normalize(); return v.y < -0.93; }); if (low.length < 3) die(nm + ': ' + s + ' arm hardly ever hangs'); const want = W.rest[s === 'L' ? 0 : 1], read = () => { const R = low.map(t => G.aside((n) => world(a, n, t), s, U, frame(a, t).side)); return [midOf(R.map(x => x.hand.low)), midOf(R.map(x => Math.min(x.fore.least, x.hand.least))), midOf(R.map(x => x.hand.most))]; }, was = read(); let now = was, sum = 0;
++  if (W.rest) { const G = GAP || (GAP = gapper(nodes, sk, cm)), deep = W.rest[2] === undefined ? 1.6 : W.rest[2], few = mids.filter((_, i) => i % 3 === 1), midOf = (v) => v.slice().sort((x, y) => x - y)[Math.floor(v.length / 2)]; for (const s in ARMS) { const hb = N(SD[s] + 'Hand'), low = few.filter(t => { const v = wp(world(a, hb, t)).sub(wp(world(a, B[s].arm, t))).normalize(); return v.y < -0.93; }); if (low.length < 3) die(nm + ': ' + s + ' arm hardly ever hangs'); const want = W.rest[s === 'L' ? 0 : 1], read = () => { const R = low.map(t => G.aside((n) => world(a, n, t), s, U, frame(a, t).side)); return [midOf(R.map(x => x.hand.low)), midOf(R.map(x => Math.min(x.fore.least, x.hand.least))), midOf(R.map(x => x.hand.most))]; }, was = read(); let now = was, sum = 0;
+       for (let i = 0; i < 9; i++) { const e = Math.max(want - now[0], -deep - now[1]), d = Math.max(-6, Math.min(6, e * 1.25)); if (Math.abs(e) < 0.12) break; sum += d; const c = chan(a, B[s].arm); put(a, B[s].arm, times(c).map(t => { const P = wq(world(a, par(B[s].arm), t)), R = new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1)); return P.clone().invert().multiply(R).multiply(P).multiply(own(a, B[s].arm, t)); })); now = read(); }
+       /* and moment by moment: a body that shifts takes the arm that lies against it along, so the hand stays where it touches; an arm that is raised to say something is let go, and taken back as it comes down */
+       const n = Math.max(6, Math.min(90, Math.round(T1 / 0.15))), TS = Array.from({ length: n }, (_, i) => T1 * i / (n - 1)), DG = new Float64Array(n), turnAt = (t, d) => { const P = wq(world(a, par(B[s].arm), t)); return P.clone().invert().multiply(new THREE.Quaternion().setFromAxisAngle(frame(a, t).fwd, d / D * TWIST * (s === 'L' ? 1 : -1))).multiply(P).multiply(own(a, B[s].arm, t)); }, look = (t, d) => { const over = new Map([[B[s].arm, { q: turnAt(t, d) }]]), R = G.aside((m) => world(a, m, t, over), s, U, frame(a, t).side); return [R.hand.low, Math.min(R.fore.least, R.hand.least)]; };
+@@ -230,6 +246,7 @@ for (const R0 of RS) { const m = /^([^=]+)=(.+?)(?:@([\d.]+))?$/.exec(R0); if (!
+     for (const n of [HP].concat(kids, low)) { const T = times(chan(a, n)), all = T.length < K.length; put(a, n, (all ? K : T).map(t => done[K.indexOf(t)].get(n).q), 'rotation', all ? K : null); touch(nm, n); } { const T = times(chan(a, HP, 'translation')), all = T.length < K.length; put(a, HP, (all ? K : T).map(t => done[K.indexOf(t)].get(HP).p), 'translation', all ? K : null); touch(nm, HP, 'translation'); } }
+   console.log(nm.padEnd(20), words.join(' · ')); }
+ for (const x of root.listAccessors()) if (x.listParents().every(p => p.propertyType === 'Root' || p.propertyType === 'Buffer')) x.dispose();
++if (process.env.MARK) { const A = root.getAsset(); A.extras = { ...A.extras, [process.env.MARK]: 1 }; }      // (the file says which recipe it has been through: masters/v32.0/people/mend.sh reads it)
+ const bytes = await io.writeBinary(doc), back = print(await io.readBinary(bytes)), mine = (l) => { for (const [t, S] of hit) if (l.startsWith('take ' + t + ' ')) for (const n of S) if (l.startsWith('take ' + t + ' ' + n + ' ')) return true; return false; }, keep = (H) => H.filter(l => !mine(l)).sort().join('\n');
+ if (keep(before) !== keep(back)) { const b = new Set(keep(back).split('\n')); die('NOTHING WRITTEN: something else in the file would change: ' + keep(before).split('\n').filter(l => !b.has(l)).slice(0, 3).map(l => l.slice(0, 120)).join(' | ')); }
+ /* (AND EVERY PICTURE OF EVERY TAKE TOUCHED IS READ, joint by joint, before and after, by eyes of their own (tools/takeread.mjs): a joint that goes farther or faster than its take had it, and nothing is written) */
+diff --git a/tools/cloth.py b/tools/cloth.py
+new file mode 100644
+index 00000000..e320bfff
+--- /dev/null
++++ b/tools/cloth.py
+@@ -0,0 +1,204 @@
++#!/usr/bin/env python3
++"""tools/cloth.py · THE CLOTH OF A BODY MADE HERE, SEEN NEAR (28 Dec 2026, v35.0; six judges and the new films' near pictures: "her blouse has torn wedges at both armpits", "collars that end in a ragged skin-coloured
++fringe"). Two faults of every body the generator and its rig-maker gave us, each mended in the finished file by the smallest change there is: no point moves, no triangle is added or taken, no take is touched, nobody is made again (R200).
++
++  python tools/cloth.py <in.glb> <out.glb> [--like <the same person's full body>] [--ties 2.0] [--no-line] [--no-ties] [--pre <scratch prefix>]        (python with numpy, scipy, cv2; node's packages beside tools/)
++
++1. THE TIES (which bones hold each point of the shirt). A shirt as it is modelled has folds, the deepest from the armpit to the breast. The rig-maker ties the cloth over a fold to the arm and the collar bone and the cloth under it to the back, in steps, and drops each point's fifth bone: a library take carries our
++   shoulders 4 to 8 cm from where they were modelled (its collar bones turned 20 to 39 degrees), so one side of the fold slides over the other, the fold turns inside out and stands open like a tear; the collar, tied to the left collar bone up to its middle and to the right one from there, goes into a V, or square.
++   Here the ties are made a SMOOTH FUNCTION OF PLACE (a Gaussian of `--ties` centimetres in space, not along the cloth): both sides of a fold are tied alike, so a fold moves as one thing and cannot turn over. The back's bones are first told as how much, and where between them: a point is held by the two of them it lies
++   between, the collar bone and the arm: four, and never a fifth to cut off (cut off, it is a step again: a jagged edge across the shirt; tried). From a third of the way up from the hips, both sleeves to the elbow, the collar; NOT the skin of the neck over the collar (a moving face is sewn to it), nor the head, the
++   forearms, the hands, the trousers.
++2. THE LINE between cloth and skin, round the neck and both arms. The generator painted from pictures in which the sleeves hid the arm and the collar the neck: under every edge the paint of one runs over the other, ragged. The true line is the valley under the cloth's edge: found as the cheapest cut round the neck (or the
++   arm) on the body's own triangles, cheap where the surface folds inward, the paint only its adviser (a minimum cut). Every point of the sheet on the wrong side of it is painted from its own side's nearest paint. The sheet is packed again (WebP); nothing else of it is changed on purpose. A lighter body's triangles are too large to show the valley: it takes the line of the full one (--like: the same person, the same place).
++Run it on a file as it came, once (it says so in the file's own words, asset.extras.cloth, and refuses a second time). A moving head (p5*hf) is worked whole, its face's own part left as it is above the collar."""
++import sys, os, json, subprocess, tempfile, time, argparse
++import numpy as np, cv2
++from scipy.spatial import cKDTree
++from scipy.sparse import coo_matrix, csr_matrix
++from scipy.sparse.csgraph import maximum_flow, breadth_first_order, connected_components
++
++HERE = os.path.dirname(os.path.abspath(__file__)); TRUNK = ['Hips', 'Spine02', 'Spine01', 'Spine', 'neck']; HEAD = ['Head', 'headfront', 'head_end']; FAR = ['LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand']
++ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
++
++def read(path, pre, again=False):
++    r = subprocess.run(['node', HERE + '/clothio.mjs', 'read', path, pre], capture_output=True, text=True, env=dict(os.environ, AGAIN='1') if again else None)
++    if r.returncode: sys.exit('cloth: cannot open ' + path + '\n' + r.stderr[-800:])
++    m = json.load(open(pre + '.json')); g = lambda n, t, c: np.fromfile(pre + '.' + n, t).reshape(-1, c); B = dict(meta=m, joints=m['joints'], ibm=g('ibm', '<f4', 16).astype(float).reshape(-1, 4, 4).transpose(0, 2, 1)); P = []; off = 0
++    for k, p in enumerate(m['parts']):
++        q = dict(p, pos=g(f'{k}.pos', '<f4', 3).astype(float), w=g(f'{k}.w', '<f4', 4).astype(float), j=g(f'{k}.j', '<u2', 4).astype(int), idx=g(f'{k}.idx', '<u4', 3).astype(int) + off, uv=g(f'{k}.uv', '<f4', 2).astype(float) if os.path.exists(f'{pre}.{k}.uv') else np.zeros((p['n'], 2)), off=off); off += p['n']; P.append(q)
++    B['parts'] = P
++    for n in ('pos', 'w', 'j', 'uv'): B[n] = np.concatenate([p[n] for p in P])
++    B['w'] = B['w'] / np.maximum(B['w'].sum(1, keepdims=True), 1e-9); B['idx'] = np.concatenate([p['idx'] for p in P]); B['ofsheet'] = np.concatenate([np.full(len(p['idx']), p['sheet']) for p in P]); B['ptsheet'] = np.concatenate([np.full(p['n'], p['sheet']) for p in P])
++    # the body as it was modelled, in metres, and its joints
++    nd = m['nodes']; W = {}
++    def world(i):
++        if i not in W:
++            x, y, z, w = np.array(nd[i]['r'], float) / np.linalg.norm(nd[i]['r']); L = np.eye(4); L[:3, :3] = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]) * np.array(nd[i]['s'], float); L[:3, 3] = nd[i]['t']; W[i] = L if nd[i]['p'] < 0 else world(nd[i]['p']) @ L
++        return W[i]
++    G = np.array([world(i) for i in m['jn']]); M4 = G @ B['ibm']; X4 = np.einsum('nk,nkij->nij', B['w'], M4[B['j']]); B['X'] = np.einsum('nij,nj->ni', X4[:, :3], np.c_[B['pos'], np.ones(len(B['pos']))]); B['at'] = {n: G[i][:3, 3] for i, n in enumerate(m['joints'])}
++    B['img'] = cv2.imread(pre + '.img', cv2.IMREAD_COLOR) if m['sheet'] else None; return B
++
++def dense(B):
++    D = np.zeros((len(B['pos']), len(B['joints'])))
++    for k in range(4): np.add.at(D, (np.arange(len(D)), B['j'][:, k]), B['w'][:, k])
++    return D
++
++def mesh(B):
++    """the body's surface welded where its sheet's seams split it: places, triangles, neighbours across an edge, how sharply each edge folds inward (1/m, read over some millimetres)"""
++    X = B['X']; u, iv = np.unique(np.round(X * 2e5).astype(np.int64), axis=0, return_inverse=True); iv = iv.ravel(); P = np.zeros((len(u), 3)); P[iv] = X; F = iv[B['idx']]; n = len(F)
++    c = P[F].mean(1); q = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); ar = np.linalg.norm(q, axis=1) / 2; q *= 1 if (q * (c - P.mean(0))).sum() > 0 else -1; vn = np.zeros_like(P)
++    for k in range(3): np.add.at(vn, F[:, k], q)
++    vn /= np.linalg.norm(vn, axis=1, keepdims=True) + 1e-20; fn = vn[F].mean(1); fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-20
++    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); f = np.tile(np.arange(n), 3); key = E[:, 0].astype(np.int64) * len(P) + E[:, 1]; o = np.argsort(key, kind='stable'); same = np.nonzero(key[o][1:] == key[o][:-1])[0]; a, b = f[o[same]], f[o[same + 1]]; e = E[o[same]]
++    d = c[b] - c[a]; fold = -((fn[b] - fn[a]) * d).sum(1) / (np.linalg.norm(d, axis=1) + 1e-9) ** 2; return dict(P=P, F=F, iv=iv, c=c, ar=ar, a=a, b=b, e=e, fold=fold, long=np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), fn=fn)
++
++def lab(bgr): return cv2.cvtColor((np.asarray(bgr, float).reshape(-1, 1, 3) / 255).astype(np.float32), cv2.COLOR_BGR2LAB)[:, 0].astype(float)
++
++def advice(B, D, sheet):
++    """how much a colour is this person's skin and how much this shirt: the forearms and the front of the neck (not the face: a lip is as red as a maroon shirt, and the nape has hair) against the trunk under the arms; a function of a colour, and the skin's own middle and spread"""
++    from scipy.ndimage import gaussian_filter
++    ix = B['joints'].index; at = B['at']; X = B['X']; h, w = sheet.shape[:2]; col = lab(sheet[np.clip((B['uv'][:, 1] * h).astype(int), 0, h - 1), np.clip((B['uv'][:, 0] * w).astype(int), 0, w - 1)]); ok = B['ptsheet']
++    o = at['neck']; sk = ok & ((D[:, ix('LeftForeArm')] + D[:, ix('RightForeArm')] > .9) | ((X[:, 1] > o[1] + .02) & (X[:, 1] < at['Head'][1]) & (X[:, 2] > o[2] + .01) & (np.hypot(X[:, 0] - o[0], X[:, 2] - o[2]) < .08))); cl = ok & (D[:, ix('Spine01')] + D[:, ix('Spine02')] > .8) & (X[:, 1] < at['LeftArm'][1] - .08)
++    cell = lambda c: tuple(np.clip(((c - [0, -60, -60]) / [100, 120, 120] * [20, 30, 30]).astype(int), 0, [19, 29, 29]).T); H = []
++    for m in (sk, cl): q = np.zeros((20, 30, 30)); np.add.at(q, cell(col[m]), 1); q = gaussian_filter(q, 1.0); q += 1e-9 * q.sum(); H.append(q / q.sum())
++    R = np.log(H[0] / H[1]); mid = np.median(col[sk], 0); out = np.sqrt((.35 * (col[sk][:, 0] - mid[0])) ** 2 + ((col[sk][:, 1:] - mid[1:]) ** 2).sum(1)); far = np.quantile(out, .9) + 6; return lambda c: np.where(np.sqrt((.35 * (c[:, 0] - mid[0])) ** 2 + ((c[:, 1:] - mid[1:]) ** 2).sum(1)) > far, np.minimum(R[cell(c)], 0), R[cell(c)]), col
++
++def line(B, Q, r, say):
++    """the line between cloth and skin: for each triangle 1 skin, 0 cloth; and where it was looked for"""
++    P, F, a, b, c, ar = Q['P'], Q['F'], Q['a'], Q['b'], Q['c'], Q['ar']; at = B['at']; rf = np.clip(r[B['idx']].mean(1), -4, 4) / 4; side = np.where(rf > 0, 1, 0).astype(np.int8); roi = np.zeros(len(F), bool); of = B['ofsheet']; edge = np.zeros(len(Q['long']), bool)
++    for part in ('neck', 'LeftArm', 'RightArm'):
++        if part == 'neck': o = at['neck']; reg = of & (np.linalg.norm(c - o, axis=1) < .17) & (c[:, 1] > o[1] - .13) & (c[:, 1] < o[1] + .09); sk = reg & (c[:, 1] > o[1] + .055) & (np.hypot(c[:, 0] - o[0], c[:, 2] - o[2]) < .075) & (rf > .2); cl = reg & (np.linalg.norm(c - o, axis=1) > .155) & (c[:, 1] < o[1] + .02)
++        else: p0, p1 = at[part], at[part.replace('Arm', 'ForeArm')]; L = np.linalg.norm(p1 - p0); u = (p1 - p0) / L; t = (c - p0) @ u; reg = of & (t > L * .25) & (t < L * 1.25) & (np.linalg.norm(c - p0 - t[:, None] * u, axis=1) < .085); sk = reg & (t > L * 1.12); cl = reg & (t < L * .33)
++        m = np.nonzero(reg)[0]; n = len(m); loc = np.full(len(F), -1); loc[m] = np.arange(n); q = (loc[a] >= 0) & (loc[b] >= 0); la, lb = loc[a[q]], loc[b[q]]; k = Q['fold'][q]; cap = Q['long'][q] * 100 * (.02 + .98 / (1 + (np.maximum(k, 0) / 90.) ** 2)); d = rf[m] * ar[m] * 1e4 * .35; S, T, U, big = n, n + 1, 2000, 10 ** 7
++        cs = np.where(sk[m], big, np.maximum(d, 0) * U).astype(np.int64); ct = np.where(cl[m] & ~sk[m], big, np.maximum(-d, 0) * U).astype(np.int64); w = np.maximum((cap * U).astype(np.int64), 1); i = np.arange(n)
++        g = coo_matrix((np.concatenate([w, w, cs, ct]), (np.concatenate([la, lb, np.full(n, S), i]), np.concatenate([lb, la, i, np.full(n, T)]))), shape=(n + 2, n + 2)).tocsr(); g.sum_duplicates(); g = csr_matrix((np.minimum(g.data, 2 ** 31 - 2).astype(np.int32), g.indices, g.indptr), shape=g.shape)
++        rs = (g - maximum_flow(g, S, T).flow).tocsr(); rs.data[rs.data < 0] = 0; rs.eliminate_zeros(); on = np.zeros(n + 2, bool); on[breadth_first_order(rs, S, return_predecessors=False)] = True; side[m] = on[:n]; roi |= reg; cu = on[la] != on[lb]; edge[np.nonzero(q)[0][cu]] = True
++        say(f"  the line round the {part}: {Q['long'][q][cu].sum() * 100:.0f} cm, in a fold of {np.median(k[cu]):.0f} a metre")
++        if np.median(k[cu]) < 150: say('  NOT A VALLEY: look at it before this file is used')
++    return side, roi, edge
++
++def borrowed(QF, sideF):
++    """a fuller body's line, asked at any place of a lighter one: the side of the surface nearest to it that looks the same way"""
++    t = cKDTree(QF['c']); soft = soft_side(QF, sideF)[QF['F']].mean(1)
++    def ask(X, N):
++        out = np.zeros(len(X))
++        for i in range(0, len(X), 50000): d, k = t.query(X[i:i + 50000], k=16); g = np.clip((QF['fn'][k] * N[i:i + 50000][:, None]).sum(2), 0, 1) ** 2 + 1e-4; g *= np.exp(-(d ** 2 - d[:, :1] ** 2) / (2 * .002 ** 2)); out[i:i + 50000] = (g * soft[k]).sum(1) / g.sum(1)
++        return out
++    return ask
++
++def smooth(F, X, A, q, s, step=.0055):
++    """each column of F read over a ball of s metres round the places X[q], every place by the room it takes"""
++    k = np.floor(X / step).astype(np.int64); _, iv = np.unique(k[:, 0] * 73856093 ^ k[:, 1] * 19349663 ^ k[:, 2] * 83492791, return_inverse=True); a = np.bincount(iv, weights=A); P = np.stack([np.bincount(iv, weights=A * X[:, i]) for i in range(3)], 1) / a[:, None]; W = np.stack([np.bincount(iv, weights=A * F[:, i]) for i in range(F.shape[1])], 1) / a[:, None]; t = cKDTree(P); R = np.zeros((len(q), F.shape[1])); K = np.nonzero(W.any(0))[0]
++    for i in range(0, len(q), 4000):
++        Q = q[i:i + 4000]; nb = t.query_ball_point(X[Q], 2.6 * s); col = np.concatenate([np.asarray(x) for x in nb]).astype(int); row = np.repeat(np.arange(len(Q)), [len(x) for x in nb]); g = np.exp(-((X[Q][row] - P[col]) ** 2).sum(1) / (2 * s * s)) * a[col]; Z = np.bincount(row, weights=g, minlength=len(Q))
++        for c in K: R[i:i + 4000, c] = np.bincount(row, weights=g * W[col, c], minlength=len(Q)) / Z
++    return R
++
++def four(D, J):
++    """the four strongest; what a fifth holds goes to its nearest kin among them, never cut off"""
++    kin = {'Hips': ['Spine02'], 'Spine02': ['Spine01', 'Hips'], 'Spine01': ['Spine', 'Spine02'], 'Spine': ['Spine01', 'neck'], 'neck': ['Spine', 'Head'], 'Head': ['neck', 'headfront'], 'headfront': ['Head'], 'head_end': ['Head'], 'LeftUpLeg': ['Hips'], 'RightUpLeg': ['Hips']}
++    for s in ('Left', 'Right'): kin.update({s + 'Shoulder': [s + 'Arm', 'Spine'], s + 'Arm': [s + 'Shoulder', s + 'ForeArm'], s + 'ForeArm': [s + 'Arm', s + 'Hand'], s + 'Hand': [s + 'ForeArm']})
++    D = D.copy(); ix = {n: i for i, n in enumerate(J)}
++    for _ in range(16):
++        bad = np.nonzero((D > 1e-6).sum(1) > 4)[0]
++        if not len(bad): break
++        lo = np.where(D[bad] > 1e-6, D[bad], 9).argmin(1); v = D[bad, lo]; D[bad, lo] = 0
++        for l in np.unique(lo):
++            m = lo == l; g = bad[m]; x = v[m].copy()
++            for k in kin.get(J[l], []):
++                if k in ix: h = (x > 0) & (D[g, ix[k]] > 1e-6); D[g[h], ix[k]] += x[h]; x[h] = 0
++            D[g] *= (1 + x / np.maximum(D[g].sum(1), 1e-9))[:, None]
++    o = np.argsort(-D, axis=1, kind='stable')[:, :4]; w = np.take_along_axis(D, o, 1); w /= w.sum(1, keepdims=True); q = np.floor(w * 255 + 1e-9).astype(int); left = 255 - q.sum(1); r = np.argsort(-(w * 255 - q), axis=1, kind='stable')
++    for k in range(4): q[np.arange(len(q)), r[:, k]] += (left > k)
++    o[q == 0] = 0; return q, o
++
++def ties(B, D, Q, side, cm, say):
++    J = B['joints']; ix = J.index; at = B['at']; X = B['X']; n = len(X); A = np.zeros(n); ny, hy, sy = at['neck'][1], at['Hips'][1], at['LeftArm'][1]
++    for k in range(3): np.add.at(A, B['idx'][:, k], Q['ar'] / 3)
++    A = np.maximum(A, 1e-10); sp = np.zeros(len(Q['P'])); pa = np.zeros(len(Q['P']))
++    for k in range(3): np.add.at(sp, Q['F'][:, k], side * Q['ar']); np.add.at(pa, Q['F'][:, k], Q['ar'])
++    skin = (sp / np.maximum(pa, 1e-12))[Q['iv']] > .5; own = B['ptsheet']; o = at['neck']; throat = skin & (np.hypot(X[:, 0] - o[0], X[:, 2] - o[2]) < .15) & (X[:, 1] > ny - .12)
++    z = ss(hy + .02, hy + .02 + (sy - hy) * .35, X[:, 1]) * (1 - ss(0, .25, sum(D[:, ix(k)] for k in FAR))) * (1 - ss(0, .15, sum(D[:, ix(k)] for k in HEAD if k in J)) * skin) * own; z = np.where(throat, z * (1 - ss(ny - .03, ny + .002, X[:, 1])), z); z[(X[:, 1] > ny + .1)] = 0
++    q = np.nonzero(own)[0]; z0 = z.copy(); m = np.nonzero(own & (np.abs(X[:, 1] - ny) < .14))[0]; z[m] = smooth(z0[own][:, None], X[own], A[own], np.searchsorted(q, m), .006, .003)[:, 0]; z[throat & (X[:, 1] > ny + .004)] = 0      # (the zone's own edge a little softened: no step where the collar meets the neck; over the neck's joint its skin stays as it is)
++    trunk = [n_ for n_ in TRUNK if n_ in J]; T = np.stack([D[:, ix(k)] for k in trunk], 1); rest = [k for k in J if k not in trunk]; Fd = np.c_[T.sum(1), (T * np.arange(len(trunk))).sum(1), D[:, [ix(k) for k in rest]]]; q = np.nonzero((z > 1e-3) & own)[0]; src = np.nonzero(own)[0]; R = smooth(Fd[src], X[src], A[src], np.searchsorted(src, q), cm / 100)
++    t = R[:, 0]; u = np.clip(R[:, 1] / np.maximum(t, 1e-9), 0, len(trunk) - 1); i = np.minimum(u.astype(int), len(trunk) - 2); f = u - i; ci = np.array([ix(k) for k in trunk]); N = np.zeros((len(q), len(J))); r = np.arange(len(q)); N[r, ci[i]] += t * (1 - f); N[r, ci[i + 1]] += t * f
++    for k, name in enumerate(rest): N[:, ix(name)] += R[:, 2 + k]
++    for s, other in (('Left', 'Right'), ('Right', 'Left')):      # (never a fifth: where this arm holds, the other collar bone lets go; where the forearm holds, this collar bone gives its own to the arm)
++        for hold, gone, to in ((N[:, ix(s + 'Arm')] + N[:, ix(s + 'ForeArm')], other + 'Shoulder', s + 'Shoulder'), (N[:, ix(s + 'ForeArm')] + N[:, ix(s + 'Hand')], s + 'Shoulder', s + 'Arm')): x = N[:, ix(gone)] * ss(0, .08, hold); N[:, ix(gone)] -= x; N[:, ix(to)] += x
++    E = D.copy(); E[q] = D[q] * (1 - z[q])[:, None] + N * z[q][:, None]; moved = np.nonzero(np.abs(E - D).max(1) > 2e-3)[0]; w, j = four(E[moved], J); say(f'  the ties: {len(moved)} of {n} points held anew'); return moved, w.astype(np.uint8), j.astype(np.uint8), z
++
++def soft_side(Q, side):
++    """the side of each place, 0 to 1, evened over some two millimetres: the line runs smooth across the triangles, not along their teeth"""
++    F, ar = Q['F'], Q['ar']; n = len(Q['P']); v, t = np.zeros(n), np.zeros(n); many = max(1, min(6, int(round((.0028 / np.median(Q['long'])) ** 2 * 3))))
++    for k in range(3): np.add.at(v, F[:, k], side * ar); np.add.at(t, F[:, k], ar)
++    v /= np.maximum(t, 1e-15); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
++    for _ in range(many): u, c = v.copy(), np.ones(n); np.add.at(u, e[:, 0], v[e[:, 1]]); np.add.at(u, e[:, 1], v[e[:, 0]]); np.add.at(c, e[:, 0], 1); np.add.at(c, e[:, 1], 1); v = u / c
++    return v
++
++def paint(B, Q, D, side, roi, pts, like, sheet, say, of=None, wide=.05):
++    """every point of the sheet near the line whose colour is of the other side, painted from its own side's nearest paint"""
++    h, w = sheet.shape[:2]; P, c = Q['P'], Q['c']; L = cKDTree(pts); X = B['X']; near = np.nonzero(roi & B['ofsheet'] & (L.query(c, distance_upper_bound=wide)[0] < wide))[0]; own = np.full((h, w), -1, np.int32); I = B['idx']; UV = B['uv'] * [w, h]
++    # which triangle each point of the sheet belongs to (its middle inside, a hair over)
++    px, py, ft = [], [], []
++    for t in near:
++        p = UV[I[t]]; x0, y0 = np.floor(p.min(0) - .5).astype(int); x1, y1 = np.ceil(p.max(0) + .5).astype(int)
++        if x1 - x0 > 400 or y1 - y0 > 400: continue
++        gx, gy = np.meshgrid(np.arange(max(x0, 0), min(x1, w - 1) + 1), np.arange(max(y0, 0), min(y1, h - 1) + 1)); gx, gy = gx.ravel(), gy.ravel(); d = (p[1, 0] - p[0, 0]) * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * (p[1, 1] - p[0, 1])
++        if abs(d) < 1e-9: continue
++        fx, fy = gx + .5 - p[0, 0], gy + .5 - p[0, 1]; u = (fx * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * fy) / d; v = ((p[1, 0] - p[0, 0]) * fy - fx * (p[1, 1] - p[0, 1])) / d; m = (u > -.02) & (v > -.02) & (u + v < 1.02); px.append(gx[m]); py.append(gy[m]); ft.append(np.c_[np.full(m.sum(), t), 1 - u[m] - v[m], u[m], v[m], np.tile([(p[2, 1] - p[0, 1]) / d, -(p[2, 0] - p[0, 0]) / d, -(p[1, 1] - p[0, 1]) / d, (p[1, 0] - p[0, 0]) / d], (m.sum(), 1))])
++    px, py, ft = np.concatenate(px), np.concatenate(py), np.concatenate(ft); k = py.astype(np.int64) * w + px; _, first = np.unique(k, return_index=True); px, py, ft = px[first], py[first], ft[first]; t = ft[:, 0].astype(int); XT = X[I[t]]; W3 = (XT * ft[:, 1:4, None]).sum(1); VT = soft_side(Q, side)[Q['F'][t]] if of is None else None; f = (VT * ft[:, 1:4]).sum(1) if of is None else of(W3, Q['fn'][t]); s = f > .5; col = sheet[py, px].astype(float); C = lab(col); r = like(C); new = col.copy(); did = np.zeros(len(px), bool); dl = L.query(W3)[0]
++    arm = np.linalg.norm(W3 - B['at']['neck'], axis=1) > .19; sure = {k: np.nonzero((s == k) & (dl > np.where(arm & k, .018, .008)) & ((r > .5) if k else (r < -.5)))[0] for k in (True, False)}      # (what is surely each side's own paint: off the line, and its colour; an arm's skin from farther off: the smears under a sleeve reach a centimetre and a half down it. What is said of an arm alone below is so because by the neck there is hair)
++    away = lambda p, ref: np.sqrt((.35 * (p[:, 0] - ref[:, 0])) ** 2 + ((p[:, 1:] - ref[:, 1:]) ** 2).sum(1))
++    if min(len(q) for q in sure.values()) < 200: say('  too little sure paint near the line: left as it is'); return None
++    tree = {k: cKDTree(W3[q]) for k, q in sure.items()}
++    for skin in (True, False):
++        m = np.nonzero(s == skin)[0]; mine, his = (C[sure[k]][tree[k].query(W3[m], k=24)[1]] for k in (skin, not skin)); own_, var = away(C[m], mine.mean(1)), mine[:, :, 1:].std(1).mean(1); var = np.where(arm[m] & skin, np.minimum(var, 2.2), var); other = np.min([away(C[m], his[:, k]) for k in range(0, 24, 3)], 0)
++        strong = (own_ > 8 + var) & (other < 14) & (other < own_) & ((r[m] < 1) if skin else (r[m] > -1)); strong |= (own_ > 14 + var) & (r[m] < -1) & (dl[m] < .025) & arm[m] & skin      # (of the other side: nearer to its paint than to one's own, and near it: hair by the collar is neither; on an arm also any colour of a patterned shirt, whatever the shirt is beside it)
++        if not strong.any(): continue
++        bad = strong | ((cKDTree(W3[m][strong]).query(W3[m], distance_upper_bound=.0035)[0] < .0035) & (own_ > 4.5 + var)); bad |= cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0012)[0] < .0012; bad |= (dl[m] < .0035) & (C[m][:, 0] - mine[:, :, 0].mean(1) > 4 + 1.5 * mine[:, :, 0].std(1)); 
++        if skin and (bad & arm[m]).any():      # (and on an arm what runs on from it unbroken: the smear of half paint left down an arm, faint by itself)
++            c_ = np.nonzero(arm[m] & (bad | ((own_ > 3.2 + .7 * var) & (dl[m] < .025))))[0]; pr = cKDTree(W3[m][c_]).query_pairs(.0022, output_type='ndarray'); _, lb_ = connected_components(coo_matrix((np.ones(len(pr), np.int8), (pr[:, 0], pr[:, 1])), shape=(len(c_),) * 2), directed=False); hit = np.zeros(lb_.max() + 1, bool); hit[lb_[bad[c_]]] = True; bad[c_[hit[lb_]]] = True; bad |= arm[m] & (cKDTree(W3[m][bad]).query(W3[m], distance_upper_bound=.0024)[0] < .0024)
++        odd = np.nonzero(~bad & (own_ > 7 + var) & (dl[m] < .02))[0]
++        if len(odd): T0 = cKDTree(W3[m]); nb = T0.query_ball_point(W3[m][odd], .004); calm = own_ <= 7 + var; lone = np.array([calm[x].mean() > .55 for x in nb]); bad[odd[lone]] = True; bad |= cKDTree(W3[m][odd[lone]]).query(W3[m], distance_upper_bound=.0012)[0] < .0012 if lone.any() else False
++        good = m[~bad & ((own_ < 5 + var) | ~arm[m] | (not skin))]      # (with it what hangs on it: the blurred edge between the two, the shade once painted under it, the pale hem the generator drew along it; and near the line a lone fleck in even paint)
++        if len(good) < 100: continue
++        tg = cKDTree(W3[good]); g = m[bad]; d, nb = tg.query(W3[g], k=min(48, len(good))); a = (d[:, :1] * .8 + .0012); wt = np.exp(-(d / a) ** 2 / 2) + 1e-9; new[g] = (col[good][nb] * wt[:, :, None]).sum(1) / wt.sum(1, keepdims=True); did[g] = True; say(f"  the paint: {'skin' if skin else 'cloth'} {bad.sum()} points of the sheet painted from its own side ({bad.mean() * 100:.0f} in a hundred of what lies within {wide * 100:.0f} cm of the line)")
++    # the edge: a point of the sheet the line runs through is part skin, part cloth (all of one or all of the other, the edge is a saw of the sheet's own points: a torn collar again, seen near)
++    e = np.nonzero(dl < .006)[0]; J2 = ft[e, 4:]
++    if of is None: g = np.stack([(VT[e, 1] - VT[e, 0]) * J2[:, k] + (VT[e, 2] - VT[e, 0]) * J2[:, k + 2] for k in (0, 1)], 1)
++    else: g = np.stack([of(W3[e] + (XT[e, 1] - XT[e, 0]) * J2[:, k, None] + (XT[e, 2] - XT[e, 0]) * J2[:, k + 2, None], Q['fn'][t[e]]) - f[e] for k in (0, 1)], 1)
++    off = (f[e] - .5) / np.maximum(np.linalg.norm(g, axis=1), 1e-4); on = np.abs(off) < .9; far_ = np.ones(len(px), bool); far_[e[np.abs(off) < 1.3]] = False; part = ss(-.9, .9, off[on])[:, None]; q = e[on]; two = []
++    for skin in (True, False):
++        m = np.nonzero((s == skin) & far_ & (dl < .03))[0]; d, nb = cKDTree(W3[m]).query(W3[q], k=16); a = d[:, :1] + .0012; wt = np.exp(-(d / a) ** 2 / 2) + 1e-9; two.append((new[m][nb] * wt[:, :, None]).sum(1) / wt.sum(1, keepdims=True))
++    new[q] = two[0] * part + two[1] * (1 - part); did[q] = True; say(f'  the edge: {len(q)} points of the sheet part skin, part cloth')
++    if not did.any(): return None
++    out = sheet.astype(float).copy(); out[py[did], px[did]] = new[did]
++    # the empty sheet beside an island takes the new colour too, or the old one bleeds back in at the seam
++    island = np.zeros((h, w), np.uint8)
++    for q in range(0, len(I), 20000):
++        tri = np.round(UV[I[q:q + 20000]][B['ofsheet'][q:q + 20000]] * 16 - 8).astype(np.int32); cv2.fillPoly(island, list(tri), 1, lineType=cv2.LINE_8, shift=4) if len(tri) else None
++    mk = np.zeros((h, w), np.uint8); mk[py[did], px[did]] = 1; cur = out.copy(); m = mk.astype(np.float32)
++    for _ in range(6): n = cv2.blur(m, (3, 3), borderType=cv2.BORDER_CONSTANT); v = cv2.blur((cur * m[:, :, None]).astype(np.float32), (3, 3), borderType=cv2.BORDER_CONSTANT); g = (m == 0) & (n > 1e-6) & (island == 0); cur[g] = v[g] / n[g][:, None]; m[g] = 1
++    g = (m > 0) & (mk == 0); out[g] = cur[g]; return np.clip(np.round(out), 0, 255).astype(np.uint8)
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(); p.add_argument('src'); p.add_argument('out'); p.add_argument('--like'); p.add_argument('--ties', type=float, default=2.0); p.add_argument('--no-ties', action='store_true'); p.add_argument('--no-line', action='store_true'); p.add_argument('--quality', type=int, default=92); p.add_argument('--pre'); a = p.parse_args(); say = lambda *x: print(*x, flush=True)
++    own = None if a.pre else tempfile.TemporaryDirectory(prefix='cloth-'); pre = a.pre or own.name + '/b'; os.makedirs(os.path.dirname(pre) or '.', exist_ok=True); t0 = time.time(); B = read(a.src, pre); say(f"{os.path.basename(a.src)}: {sum(q['tris'] for q in B['parts']):.0f} triangles"); D = dense(B); Q = mesh(B); like, col = advice(B, D, B['img']); of = None
++    if a.like:
++        BF = read(a.like, pre + 'f', True); QF = mesh(BF); lf, cf = advice(BF, dense(BF), BF['img']); sF, rF, eF = line(BF, QF, lf(cf), say); of = borrowed(QF, sF); side = (of(Q['c'], Q['fn']) > .5).astype(np.int8); roi = cKDTree(QF['c'][rF]).query(Q['c'], distance_upper_bound=.02)[0] < .02; e = QF['e'][eF]; pts = (QF['P'][e[:, 0]] + QF['P'][e[:, 1]]) / 2; far = cKDTree(QF['c']).query(Q['c'])[0]; say(f"  the line is {os.path.basename(a.like)}'s: the two surfaces {np.median(far) * 1000:.1f} mm apart, {np.sort(far)[int(len(far) * .99)] * 1000:.0f} at the most of ninety-nine in a hundred")
++    else: side, roi, edge = line(B, Q, like(col), say); e = Q['e'][edge]; pts = (Q['P'][e[:, 0]] + Q['P'][e[:, 1]]) / 2
++    for q in range(len(B['parts'])):
++        for e in ('newj', 'neww'):
++            if os.path.exists(f'{pre}.{q}.{e}'): os.remove(f'{pre}.{q}.{e}')
++    if os.path.exists(pre + '.newimg'): os.remove(pre + '.newimg')
++    if not a.no_ties:
++        moved, w, j, z = ties(B, D, Q, side, a.ties, say); W0 = np.round(B['w'] * 255).astype(np.uint8); J0 = B['j'].astype(np.uint8); W0[moved] = w; J0[moved] = j
++        for k, q in enumerate(B['parts']):
++            if ((moved >= q['off']) & (moved < q['off'] + q['n'])).any(): raw_j = B['j'][q['off']:q['off'] + q['n']].astype(np.uint8); W0[q['off']:q['off'] + q['n']].tofile(f'{pre}.{k}.neww'); J0[q['off']:q['off'] + q['n']].tofile(f'{pre}.{k}.newj')
++    if not a.no_line:
++        new = paint(B, Q, D, side, roi, pts, like, B['img'], say, of)
++        if new is not None: ok, buf = cv2.imencode('.webp', new, [cv2.IMWRITE_WEBP_QUALITY, a.quality]); buf.tofile(pre + '.newimg'); back = cv2.imdecode(buf, 1).astype(float); same = (new == B['img']).all(2); say(f"  the sheet: {os.path.getsize(pre + '.img') // 1024} KB, now {len(buf) // 1024}; where nothing was painted it differs from what it was by {np.abs(back - B['img'])[same].mean():.2f} of 255 on the mean")
++    r = subprocess.run(['node', HERE + '/clothio.mjs', 'write', a.src, pre, a.out], capture_output=True, text=True); say(r.stdout.strip() or r.stderr[-600:]); say(f'  {time.time() - t0:.0f} s')
++    if own: own.cleanup()
++    sys.exit(r.returncode)
+diff --git a/tools/clothio.mjs b/tools/clothio.mjs
+new file mode 100644
+index 00000000..ac6c9207
+--- /dev/null
++++ b/tools/clothio.mjs
+@@ -0,0 +1,26 @@
++/* tools/clothio.mjs · A MADE BODY'S FILE OPENED AS PLAIN LISTS AND SHUT AGAIN (28 Dec 2026, v35.0; tools/cloth.py is what works on them). Nothing but what cloth.py lays beside them changes: which bones hold each point (JOINTS_0), how much (WEIGHTS_0), and the sheet of its paint; every other list and
++   byte stays as it was, laid in its own place (tools/tailor.mjs's way: written whole by the library, a near body's normals lose their packing and the file grows by a tenth), and the file is read back and proved so.
++     node tools/clothio.mjs read <in.glb> <prefix>            <prefix>.json, and for each skinned part <prefix>.<n>.{pos,uv,j,w,idx}; the body's own sheet <prefix>.img
++     node tools/clothio.mjs write <in.glb> <prefix> <out.glb>  takes <prefix>.<n>.newj/.neww and <prefix>.newimg where they are */
++import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'; import fs from 'node:fs';
++await MeshoptDecoder.ready; await MeshoptEncoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
++const [MODE, IN, PRE, OUT] = process.argv.slice(2); if (!['read', 'write'].includes(MODE) || !PRE || (MODE === 'write' && !OUT)) { console.error('node tools/clothio.mjs read <in.glb> <prefix> | write <in.glb> <prefix> <out.glb>'); process.exit(2); }
++const raw = fs.readFileSync(IN), jl = raw.readUInt32LE(12), G = JSON.parse(raw.subarray(20, 20 + jl).toString('utf8')), bin = raw.subarray(28 + jl, 28 + jl + raw.readUInt32LE(20 + jl));
++if (G.asset.extras && G.asset.extras.cloth && !process.env.AGAIN) { console.error(IN + ' has been through tools/cloth.py already: run it on the file as it came (its ties would be evened twice)'); process.exit(3); }
++if (MODE === 'read') { const doc = await io.read(IN), root = doc.getRoot(), nodes = root.listNodes(), PAR = new Map(); for (const n of nodes) for (const c of n.listChildren()) PAR.set(c, n);
++  const sk = root.listSkins()[0], J = sk.listJoints(), W = (n, a) => fs.writeFileSync(PRE + '.' + n, Buffer.from(a.buffer, a.byteOffset, a.byteLength)), flat = (acc, k) => { const N = acc.getCount(), o = new Float32Array(N * k), v = []; for (let i = 0; i < N; i++) { acc.getElement(i, v); for (let c = 0; c < k; c++) o[i * k + c] = v[c]; } return o; };
++  const meta = { joints: J.map(j => j.getName().replace(/^mixamorig:?/i, '')), nodes: nodes.map(n => ({ t: n.getTranslation(), r: n.getRotation(), s: n.getScale(), p: PAR.has(n) ? nodes.indexOf(PAR.get(n)) : -1 })), jn: J.map(j => nodes.indexOf(j)), parts: [] }; W('ibm', flat(sk.getInverseBindMatrices(), 16));
++  let sheet = null; for (const n of nodes) { if (!n.getMesh() || n.getSkin() !== sk) continue; for (const p of n.getMesh().listPrimitives()) { const k = meta.parts.length, a = p.getAttribute('JOINTS_0'), uv = p.getAttribute('TEXCOORD_0'), N = a.getCount(), jo = new Uint16Array(N * 4), v = [], mt = p.getMaterial(), tx = mt && mt.getBaseColorTexture(); for (let i = 0; i < N; i++) { a.getElement(i, v); for (let c = 0; c < 4; c++) jo[i * 4 + c] = v[c]; }
++    W(k + '.j', jo); W(k + '.w', flat(p.getAttribute('WEIGHTS_0'), 4)); W(k + '.pos', flat(p.getAttribute('POSITION'), 3)); W(k + '.idx', Uint32Array.from(p.getIndices().getArray())); if (uv) W(k + '.uv', flat(uv, 2)); if (tx && !sheet) { sheet = tx; fs.writeFileSync(PRE + '.img', tx.getImage()); }
++    meta.parts.push({ n: N, tris: p.getIndices().getCount() / 3, name: mt ? mt.getName() : '', sheet: !!uv && !!tx && tx === sheet, targets: p.listTargets().length }); } }
++  meta.sheet = sheet ? [sheet.getMimeType(), sheet.getSize()] : null; fs.writeFileSync(PRE + '.json', JSON.stringify(meta)); process.exit(0); }
++/* write: the parts in the same order as they were read */
++const swap = new Map(), parts = []; const doc = await io.read(IN), root = doc.getRoot(), sk = root.listSkins()[0], names = G.nodes.map(n => n.name), order = []; for (const n of root.listNodes()) { if (!n.getMesh() || n.getSkin() !== sk) continue; const at = G.nodes.findIndex(q => q.name === n.getName() && q.mesh != null && q.skin != null); n.getMesh().listPrimitives().forEach((p, i) => order.push(G.meshes[G.nodes[at].mesh].primitives[i])); }
++const lay = (acc, bytes) => { const at = G.accessors[acc], v = G.bufferViews[at.bufferView], x = v.extensions && v.extensions.EXT_meshopt_compression, st = x ? x.byteStride : v.byteStride || 4; if (at.byteOffset || st !== 4 || at.componentType !== 5121 || at.count * 4 !== bytes.length) throw new Error('not a list of its own, of bytes: accessor ' + acc); if (G.accessors.filter(q => q.bufferView === at.bufferView).length !== 1) throw new Error('a list shared'); swap.set(at.bufferView, x ? Buffer.from(MeshoptEncoder.encodeVertexBuffer(new Uint8Array(bytes), at.count, 4)) : Buffer.from(bytes)); };
++order.forEach((p, k) => { if (fs.existsSync(`${PRE}.${k}.newj`)) { lay(p.attributes.JOINTS_0, fs.readFileSync(`${PRE}.${k}.newj`)); lay(p.attributes.WEIGHTS_0, fs.readFileSync(`${PRE}.${k}.neww`)); } });
++let img = -1; if (fs.existsSync(PRE + '.newimg')) { const p = order.find(q => G.materials[q.material] && G.materials[q.material].pbrMetallicRoughness.baseColorTexture), t = G.textures[G.materials[p.material].pbrMetallicRoughness.baseColorTexture.index], s = t.source ?? t.extensions.EXT_texture_webp.source; img = G.images[s].bufferView; swap.set(img, fs.readFileSync(PRE + '.newimg')); }
++const seg = []; G.bufferViews.forEach((v, i) => { const x = v.extensions && v.extensions.EXT_meshopt_compression; if (x) seg.push([x, i]); else if (v.buffer === 0) seg.push([v, i]); }); seg.sort((a, b) => (a[0].byteOffset || 0) - (b[0].byteOffset || 0)); let off = 0; const pad = () => { const p = (4 - off % 4) % 4; if (p) { parts.push(Buffer.alloc(p)); off += p; } };
++for (const [q, i] of seg) { const o = q.byteOffset || 0, d = swap.get(i) || bin.subarray(o, o + q.byteLength); pad(); q.byteOffset = off; q.byteLength = d.length; parts.push(d); off += d.length; } pad(); G.buffers[0].byteLength = off; if (swap.size) G.asset.extras = { ...G.asset.extras, cloth: 1 };      // (the file says it has been through: a second run would even its ties again)
++let js = Buffer.from(JSON.stringify(G), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]); const hd = Buffer.alloc(20), h2 = Buffer.alloc(8); hd.write('glTF', 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(28 + js.length + off, 8); hd.writeUInt32LE(js.length, 12); hd.write('JSON', 16); h2.writeUInt32LE(off, 0); h2.write('BIN\0', 4); const all = Buffer.concat([hd, js, h2, ...parts]);
++{ const L = (d) => d.getRoot().listAccessors().map(a => Buffer.from(a.getArray().buffer, a.getArray().byteOffset, a.getArray().byteLength)), I = (d) => d.getRoot().listTextures().map(t => Buffer.from(t.getImage())), b = await io.readBinary(new Uint8Array(all)), a0 = L(doc), a1 = L(b), i0 = I(doc), i1 = I(b), n = a0.filter((q, i) => !q.equals(a1[i])).length, m = i0.filter((q, i) => !q.equals(i1[i])).length, may = [...swap.keys()].filter(k => k !== img).length; if (a0.length !== a1.length || i0.length !== i1.length || n > may || m > (img < 0 ? 0 : 1)) throw new Error(`something else would change: ${n} lists of ${may}, ${m} sheets: nothing written`); console.log(`${OUT}: ${(all.length / 1024).toFixed(0)} KB (${(raw.length / 1024).toFixed(0)} before); of ${a0.length} lists ${n} changed, of ${i0.length} sheets ${m}`); }
++fs.writeFileSync(OUT + '.tmp', all); fs.renameSync(OUT + '.tmp', OUT);
+diff --git a/tools/filmcheck/e5c4/allow.json b/tools/filmcheck/e5c4/allow.json
+index 803748b1..ec0f786b 100644
+--- a/tools/filmcheck/e5c4/allow.json
++++ b/tools/filmcheck/e5c4/allow.json
+@@ -258,5 +258,25 @@
+   "t1": 21.2,
+   "worst": 367,
+   "why": "A scream turns Desmond round in half a second, 367 degrees a second at the most, the first step in the turn: a fright (MAIN, 25 Dec 2026, on the word of a judge who was not told which game was which, of the same turn at 165: \"a calm drill ... people told to go home\"). Looked at picture by picture on 25 Dec 2026, phone and desktop"
++ },
++ {
++  "film": "endD",
++  "kind": "snap",
++  "who": "ravi",
++  "note": "footL",
++  "t0": 20.77,
++  "t1": 20.83,
++  "worst": 76,
++  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his left foot is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
++ },
++ {
++  "film": "endD",
++  "kind": "snap",
++  "who": "ravi",
++  "note": "handR",
++  "t0": 20.83,
++  "t1": 20.9,
++  "worst": 56,
++  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his right hand is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
+  }
+ ]
+diff --git a/tools/net/allow/e5c3-body.json b/tools/net/allow/e5c3-body.json
+new file mode 100644
+index 00000000..4888e385
+--- /dev/null
++++ b/tools/net/allow/e5c3-body.json
+@@ -0,0 +1,17 @@
++[
++ {
++  "chapter": "e5c3",
++  "seg": "*",
++  "kind": "body",
++  "who": "p53desmond*|p53lily*|p53pim*",
++  "most": 14,
++  "why": "masters/v32.0/people/arms.sh (BODY, 28 Dec 2026; six blind judges: \"like shop dummies\"): the arms hang nearer (the shoulder and the elbow alone; hands, wrists and fingers are the takes' own) and whoever stands is brought up onto the legs he has, his feet where they were"
++ },
++ {
++  "chapter": "e5c3",
++  "seg": "*",
++  "kind": "mover",
++  "most": 9,
++  "why": "what goes with a body that stands a little higher and over its feet: its shade on the ground, what hangs on a bone of it, the pivot of a lens that looks at its face"
++ }
++]
+diff --git a/tools/net/allow/e5c4-body.json b/tools/net/allow/e5c4-body.json
+new file mode 100644
+index 00000000..20d34f14
+--- /dev/null
++++ b/tools/net/allow/e5c4-body.json
+@@ -0,0 +1,47 @@
++[
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "body",
++  "who": "p54ryan*|p54jason*|p53lily*|p54lily*|p54rose*|p54benny*|p54meiling*|p53desmond*|p54desmond*",
++  "most": 12,
++  "why": "masters/v32.0/people/arms.sh (BODY, 28 Dec 2026; six blind judges: \"like shop dummies\"): the arms hang nearer (the shoulder and the elbow alone; hands, wrists and fingers are the takes' own) and whoever stands is brought up onto the legs he has, his feet where they were"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "body",
++  "who": "p4ravi*|p4mala*|p54ravi*|p54mala*",
++  "most": 9,
++  "why": "masters/v32.0/people/arms.sh (BODY, 28 Dec 2026; six blind judges: \"like shop dummies\"): these two only stand up onto the legs they have, their feet where they were; their arms are as they came"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "mover",
++  "most": 20,
++  "why": "what goes with a body that stands a little higher and over its feet, its arms nearer: its shade on the ground, what hangs on a bone of it, a torch in its hand and the beam from it (17 degrees at the most, as one is swung round), the pivot of a lens that looks at its face"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "lens",
++  "most": 1,
++  "why": "a look that rides a face: the face stands one or two centimetres higher, so the lens is turned by less than a degree"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "phase *",
++  "kind": "thing",
++  "most": 4,
++  "why": "where a body stands as that part of the evening opens: over its feet, 3 centimetres from where it leaned"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "mover",
++  "who": "Buffer 4 < the tree's hold on Ryan*",
++  "most": 250,
++  "why": "the tree's smoke settles on his two shoulders and the back of his neck, and goes where he stands now; a wisp that has faded to nothing keeps the place it faded at (c_zgame.js puffSet), so one nobody sees is read a metre off"
++ }
++]

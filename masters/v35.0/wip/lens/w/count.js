@@ -1,0 +1,3 @@
+const E = window.__enc; let g = null; E.scene.traverse(o => { if (o.name === "the village's edge") g = o; }); const T = (o) => { const q = o.geometry; if (!q) return 0; const n = (q.index ? q.index.count : q.attributes.position ? q.attributes.position.count : 0) / 3; return Math.round(n * (o.isInstancedMesh ? o.count : 1)); };
+let m = 0, t = 0; const by = {}; g.traverse(o => { if (!o.isMesh && !o.isSprite) return; m++; const k = T(o); t += k; const n = (o.name || (o.parent && o.parent.name) || '-').slice(0, 26) + (o.isInstancedMesh ? ' x' + o.count : ''); (by[n] = by[n] || [0, 0]); by[n][0]++; by[n][1] += k; });
+return JSON.stringify({ things: m, triangles: t, most: Object.entries(by).sort((a, b) => b[1][1] - a[1][1]).slice(0, 12) });

@@ -25,3 +25,5 @@ LOOKS: Lily faces the old couple (300) till 15.9, then comes round to Ryan as no
 37.6: every head to the road, as now. 58.2 "Brother is here what": heads to ZAVIER WHERE HE NOW STANDS (1.72, 97.55), one after another: Desmond, Lily, Mei Ling, Jason, Rose, Ravi, Mala, Benny. Ryan does not. From 62.9 their eyes go with him to (0.2, 94.1).
 Thank you for carrying my three files; the marks above in RINGAT are yours to write (Rose, Benny, Ravi, Mala change; seats). For my storyboards I use LENS' `marks` as a stand-in: it goes when yours is in.
 THE VILLAGE AT THE ENDS: C: I want Rose (0.70, 82.38), Mei Ling (0.40, 84.78), Jason (-0.35, 84.44) where they are today: one picture of the three from (2.6, 81.0). The rest as you like.
+
+MENDED 11:25 (seen in pictures; this stands): THE TABLE is `setAt(-1.6, 98.2, 0)`, nearer to the rest: BENNY on the stool (-1.24, 97.5) facing Rose, ROSE on (-1.24, 98.9) facing Benny. Zavier stands at its far end (-2.4, 98.2) till Lily calls him ("Brother", 24.11): Lily's look goes there, then comes with him round behind Rose to (1.72, 97.55), where he is at 28.75. Everything else above stands.

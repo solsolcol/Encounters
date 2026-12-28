@@ -28,7 +28,7 @@ const PUT = [
   ['PLGLSL', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()); }', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()) * mix(1.0, smoothstep(0.62, 0.86, c.r / max(max(c.g, c.b), 1e-4)), smoothstep(0.0, -0.06, vPlW.y - uPlH.y)); }'],
   /* a chapter whose own paint has a law for its hair already (index.mjs `locks`: hair 2) keeps that law whole: nothing of this one's, but no lamp's shine on it either, out to the last strand (white dots round a crown, 28 Dec 2026) */
   ['plHook', "(hair ? PLBLACK : '') + (hair ? 'plPx", "(hair === true ? PLBLACK : '') + (hair ? 'plPx"],
-  ['plHook', "+ (hair ? PLHAIR : '')", "+ (hair === 2 ? '  reflectedLight.directSpecular *= 1.0 - plHairAt(diffuseColor.rgb);\\n' : hair ? PLHAIR : '')"],
+  ['plHook', "+ (hair ? PLHAIR : '')", "+ (hair === 2 ? '  { float hb_ = plHairAt(diffuseColor.rgb), hd_ = mix(1.0, uPlSt.z, hb_ * smoothstep(0.030, 0.012, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)))); reflectedLight.directSpecular *= 1.0 - hb_; reflectedLight.directDiffuse *= hd_; irradiance *= hd_; }\\n' : hair ? PLHAIR : '')"],
   /* the strands calmer than on the finale's two, whose hair was painted for it: on a sheet Meshy made the same reading is a row of dots */
   ['PLHAIRF', '#define HR_STR (HR_LONG ? 0.62 : 0.90)', '#define HR_STR (HR_LONG ? 0.40 : 0.45)'],
   /* how much of the soft light black hair gives back (index.mjs `black`) */
@@ -51,6 +51,11 @@ const PUT = [
   ['plSee', 'w * Math.min(1, nw / (l.c === PLNC.win ? 0.2 : 1))', 'w'],
   /* how bright the lit side is made: the place's own word (index.mjs `lit`) */
   ['plSee', "PLN.lit * plGo(p => PLN.at[p] || 1) * (PLN.who[P.key.replace(/h$/, '')] || 1) * Math.sqrt(lv) * Math.min(1.6, Math.max(PLN.low, Math.pow(ef / 0.35, PLN.follow)))", 'lit(P, ef) * Math.sqrt(lv)'],
+  /* out of doors nothing sends a lamp's light back: one that stands behind somebody is an edge on hair and shoulder, and no light on the front of them; and where most of what lights them is behind, the front of them is that much darker (`behind`, 0 in the finale's rooms; two readers of the opening's storyboard, 28 Dec 2026: "the bright hall is behind them, yet their faces are lit from the front") */
+  ['plSee', 'let bW = 0, bN = 0, sF = 0;', 'let bW = 0, bN = 0, sF = 0, bA = 0;'],
+  ['plSee', 'w = Math.pow(E, PLN.pw) * (1 - 0.55 * plSS(140, 178, A)) * ov,', 'wa = Math.pow(E, PLN.pw) * (1 - 0.55 * plSS(140, 178, A)) * ov, w = wa * (1 - (PLN.behind || 0) * plSS(95, 140, A)),'],
+  ['plSee', 'bW += w; bN += w;', 'bW += w; bN += w; bA += wa;'],
+  ['plSee', 'T2 = T * (1 - bk * bf', 'T2 = T * (1 - (PLN.behind || 0) * 0.3 * (1 - bW / Math.max(1e-9, bA))) * (1 - bk * bf'],
   ['plSee', "(PLN.rimOf[P.key.replace(/h$/, '')] || 1) * (mornNew ? MORN55.edge : 1)", '(P.who.rim == null ? 1 : P.who.rim)'],
   /* the shade under somebody lies on the ground they stand on, which need not be level: uG, how it climbs along x and along z */
   ['PLFLOOR', 'uniform vec4 uC;\\nuniform float uSl;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + uSl * vP.y, uC.z + vP.y, 1.0); }', 'uniform vec4 uC;\\nuniform vec2 uG;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + dot(vP, uG), uC.z + vP.y, 1.0); }'],

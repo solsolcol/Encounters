@@ -1,0 +1,4 @@
+cd /home/user/Encounters; R=/tmp/claude-0/s/917798009212/scratchpad/ag/words/run
+T='node tools/hud/saidtest.mjs --jobs 3 --out $FARM_OUT/said'
+python3 -I tools/farm/farm.py ask "A data" 'node chaptertest.mjs && node tools/namescan.mjs && node tools/askscan.mjs && node texttest.mjs && python3 -I tools/assemble.py --same --brief' "A words" "$T e2c1 && $T --sound muted e2c1 && $T --sound never e2c1" \
+ "A net e1 e2" 'node tools/net/net.mjs check ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 --build dist' "A net e3" 'node tools/net/net.mjs check e3c1 e3c2 e3c3 e3c4 e3c5 --build dist' "A net e4" 'node tools/net/net.mjs check e4c1 e4c2 e4c3 e4c4 e4c5 --build dist' "A net e5" 'node tools/net/net.mjs check e5c1 e5c2 e5c3 e5c4 e5c5 --build dist' --patch $R/parts/words-A.diff --by WORDSa --on github --mins 60

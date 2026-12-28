@@ -43,3 +43,9 @@
 - LOOSE HAIRS wired (c_zzface.js LOOSE54, assets/p54hairs.glb, build.py row, masters/v32.0/people/loose.sh), not yet seen.
 - THE WAIT: the page's own work from e5c3 at a quarter speed: the new tip 31.2 s; mine over the old tip 28.6 (that tip alone was 25.7). To do: lists in the file.
 - NEXT: finish hair/ -> into p54ryanhf.glb; mouths made again (mkmouths.sh) -> h6 -> card -> near pictures again -> send MAIN the pictures.
+
+## 10:55 UTC (28 Dec), AFTER THE CONTEXT WAS CUT AGAIN
+- THE HEADS' PIPELINE, whole: nine/ (as heads.sh made them) -> mouthnew.mjs -> (Ryan) masters/v32.0/people/ryanhead.py (one recipe now, proved byte for byte the same as the scratch chain hair/all.sh) -> BODY's mend.sh -> listpack.mjs -> packed/ = tree/assets. As one command: masters/v32.0/people/finish.sh. Scratch: scratch/mkmouths.sh, hair/all.sh, scratch/clothes.sh, scratch/pack.sh.
+- MENDED THIS HOUR: the mouths' bag is sewn to the skin's own lip edge (from 50 degrees aside one saw past it: 19 to 30 sq mm, now 0 to 1; Ravi's still open, hidden); Ryan's lids go as one piece in every movement (facecheck: inside .73, outline 1.02, lid_rough 3.61, under_eyes .64, nostril .79, light 16.4 left: known rows to write, seen clean in pic/feel.png); a packed file had no paint on its list and the game's reader threw it out (no head landed in the pictures n4!): mended in listpack.mjs, asked in the plain page: all nine land.
+- ON THE CARD: r8.sh (q = h8 on e2224c66): near pictures n5 (phone), n5d (desk, p and q), facecheck of the nine in /root/heads/fc.
+- NEXT: look at n5; known rows + pass.json; the wait (prof.sh q); SEAMS/FACE-STANDARD words; relay onto the newest tip (scratch/relay.sh must copy packed/*.glb and tree's p54ryan, p54hairs; p54ryan.glb is BODY's too: run ryanhead's fringe on his file); checks; judge's pairs; diff.

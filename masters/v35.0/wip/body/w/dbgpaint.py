@@ -1,0 +1,8 @@
+"""dbgpaint.py: Ryan's sleeve: which points of the sheet were painted (red), which were left though they are not the arm's own colour (green)"""
+import sys; sys.path.insert(0,'.'); sys.path.insert(0,'../tree2/tools'); import cloth,glb,view,numpy as np,cv2,re,types
+S='/tmp/claude-0/s/917798009212/scratchpad/ag/body/'; k,by,t,az,j=sys.argv[1:6]
+src=open(S+'tree2/tools/cloth.py').read(); src=src.replace("    if not did.any(): return None\n    out = sheet","    global DBG; DBG = dict(px=px, py=py, s=s, dl=dl, did=did, new=new, W3=W3, C=C, r=r)\n    if not did.any(): return None\n    out = sheet",1); m=types.ModuleType('c2'); m.__file__=S+'tree2/tools/cloth.py'; exec(compile(src.split("if __name__ == '__main__':")[0],'c2','exec'),m.__dict__)
+B=m.read(S+'tree/assets/'+k+'.glb',S+'w/io/dbgp'); D=m.dense(B); Q=m.mesh(B); like,col=m.advice(B,D,B['img']); side,roi,edge=m.line(B,Q,like(col),lambda *a:None); e=Q['e'][edge]; pts=(Q['P'][e[:,0]]+Q['P'][e[:,1]])/2; new=m.paint(B,Q,D,side,roi,pts,like,B['img'],print); G=m.DBG
+v=new.copy(); red=G['did']&G['s']; v[G['py'][red],G['px'][red]]=(60,60,230); left=G['s']&~G['did']&(G['dl']<.025); L=cloth.lab(G['new']); med=np.median(L[G['s']&(G['dl']>.025)],0); bad=left&(np.abs(L[:,1:]-med[1:]).sum(1)>9); v[G['py'][bad],G['px'][bad]]=(60,230,60); print('left and odd',bad.sum(),'painted',red.sum(),'median',med)
+np.save('io/dbg-new.npy',new)
+M=glb.load(S+'tree/assets/'+k+'.glb'); N=glb.load(S+'fin/'+by+'.glb'); ims=[view.shot(M,t,2.0,float(az),j,.16,off=(0,.1,0),el=-8,by=N,W=800,H=520,fov=14,tex=x) for x in (new,v)]; cv2.imwrite('dp.jpg',np.concatenate(ims,1),[1,93])

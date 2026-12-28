@@ -1,5 +1,0 @@
-#!/bin/bash
-# both7.sh <ask> <before> <after> : (on the card) the ask's own commit built as it is, then with my whole diff on it, both plain -> /root/road/<before>, /root/road/<after>; the working copy with the tools stays in /root/road/encn
-. /root/env.sh; cd /root/road; rm -rf encn; cp -al encb encn; cd encn; rm -f .git/index.lock; for i in 1 2 3; do timeout 40 git fetch -q --depth 1 origin claude/vigilant-maxwell-frsy11 && break; sleep 2; done; P=$(git ls-tree -r --name-only FETCH_HEAD tools/farm/card1 | grep "$1" | grep '\.patch$' | head -1); git checkout -q -f FETCH_HEAD; git clean -fdq masters src farm-with docs tools lab assets; cp "$P" /root/road/ask.patch
-ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > /root/road/b7a.log 2>&1; tail -1 /root/road/b7a.log; rm -rf /root/road/$2; cp -al dist /root/road/$2
-git apply --whitespace=nowarn --exclude='farm-with/*' /root/road/ask.patch && echo LAID; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > /root/road/b7b.log 2>&1; grep -n REFUSED /root/road/b7b.log | head -3; tail -1 /root/road/b7b.log; rm -rf /root/road/$3; cp -al dist /root/road/$3; sha1sum src/chapters/e5/e5c4.js src/chapters/e5/e5c5.js | cut -c1-60; echo BOTH7
