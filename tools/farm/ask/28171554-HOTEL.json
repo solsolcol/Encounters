@@ -1,46 +1,46 @@
 {
- "id": "28170029-HOTEL",
+ "id": "28171554-HOTEL",
  "by": "HOTEL",
- "commit": "f6951dfb55a1bd448a093811ba38e7868eaa3e7b",
+ "commit": "b542001bf611085071094808a206981d312d916d",
  "rank": 4,
  "stay": 1,
  "jobs": [
   {
-   "name": "last net e5c3",
+   "name": "gold net e5c3",
    "run": "node tools/net/net.mjs check e5c3 --moments --words 300",
    "mins": 25,
    "want": "build browser"
   },
   {
-   "name": "last inventory e5c3",
+   "name": "gold inventory e5c3",
    "run": "node tools/inventory.mjs e5c3 --run",
    "mins": 25,
    "want": "build browser"
   },
   {
-   "name": "last motion phone e5c3",
+   "name": "gold motion phone e5c3",
    "run": "PLAIN=1 CH=e5c3 FRAME=phone node tools/filmcheck/filmcheck.mjs",
    "mins": 25,
    "want": "build browser"
   },
   {
-   "name": "last motion desk e5c3",
+   "name": "gold motion desk e5c3",
    "run": "PLAIN=1 CH=e5c3 FRAME=desk node tools/filmcheck/filmcheck.mjs",
    "mins": 25,
    "want": "build browser"
   },
   {
-   "name": "last text",
+   "name": "gold text",
    "run": "node chaptertest.mjs",
    "mins": 25,
    "want": "build browser"
   },
   {
-   "name": "last leak",
+   "name": "gold leak",
    "run": "node runtests.mjs leak",
    "mins": 25,
    "want": "build browser"
   }
  ],
- "patch": "28170029-HOTEL.patch"
+ "patch": "28171554-HOTEL.patch"
 }
