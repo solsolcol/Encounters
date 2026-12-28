@@ -1,0 +1,15 @@
+{
+ "id": "28133118-HIM",
+ "by": "HIM",
+ "commit": "1a54301423c01e6b33244f62b88eb13fe61a9041",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "himall",
+   "run": "mkdir -p /root/him/in; base64 -d farm-with/himall.txt > /root/him/in/all.n; mv /root/him/in/all.n /root/him/in/all.txz; md5sum /root/him/in/all.txz",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28133118-HIM.patch"
+}
