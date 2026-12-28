@@ -77,10 +77,12 @@
          behind everything of the flat. Unseen until its picture lands (v4.7) */
       const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
         const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
-          pos.set([x, top, z, x, bot, z], i * 6); uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
-        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
+        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head: the wall it is on is turned that way by 14 degrees, and its two ends go into the haze) */
+        const TO = 14 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
+        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N - TO, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+        const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(ends, 4)); geo.setIndex(idx);
+        const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
         if (!have('w54view')) waiting.add('w54view');
         else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
@@ -166,7 +168,10 @@
       keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
       /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
          (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
-      const doorClose = [HX - 3.8, EYE, -0.55];
+      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
+      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
+      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
+      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
       keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
       /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
       /* (each line at the door eased onto its speaker from the close place, never back across the room) */
@@ -178,8 +183,9 @@
       /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
          picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
       const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
-      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
+      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
+      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
       /* the altar: the bowl, the candle, the Buddha; a slow push in */
       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));

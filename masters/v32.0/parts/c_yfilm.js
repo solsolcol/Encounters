@@ -355,11 +355,12 @@
     }
     function picTurn(T) {
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
-      const ahead = P3(STATION.turn.line.s - 3, 0.2, 1.3);
+      /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
+      const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
       const keys = [
-        keyAt(0, 'ahead', eye, ahead, { cut: true, fp: 66, fd: 56 }),
-        /* (half round, back down the path: on him a third of a second before he speaks. It was done in 0.3 s from the film's first frame) */
-        keyAt(T.ry54t1 - 0.3, 'ryan', eye, rface, { fp: 56, fd: 46, turn: true }),
+        /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
+        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
+        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
         keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
            plumb line so his face is seen and not the top of his head) */
