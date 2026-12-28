@@ -1,2 +1,0 @@
-# see.sh <who> <glb> <out.jpg> [tags] : a head's mouth at its own real moments, drawn here
-H=/tmp/claude-0/s/917798009212/scratchpad/ag/heads; D=$H/dump3/$1; mkdir -p $D; (cd /home/user/deps; node facedump.mjs $2 $D > $D/log.txt 2>&1); cd $H/tree; node tools/face/faceraw.mjs $2 $D >> $D/log.txt 2>&1 || tail -3 $D/log.txt; cp $H/dump2/$1/w.json $D/w.json; YAW=${YAW:-0} K=${K:-12} HW=${HW:-34} ASP=${ASP:-0.9} CY=${CY:--22} /home/user/mpenv/bin/python tools/face/facelook.py $3 ${4:-rest,big,wide,round,mid,soft} $D 2>&1 | tail -2

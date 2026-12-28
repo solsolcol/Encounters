@@ -1,3 +1,0 @@
-const o = {}; const L = window.__warns || [];
-for (const k of ['ryan','lily','rose','benny','jason','meiling','desmond','mala','ravi']) { const P = cast[k]; if (!P) { o[k] = 'none'; continue; } let r = 'ok'; try { const has = !!P.lv[0]; const f = has && P.lv[0].find(m => [].concat(m.material).some(q => q.name === 'face')); r = [P.ready, has, f ? !!f.userData.fxL : null, f ? Object.keys(f.morphTargetDictionary || {}).length : null, (() => { try { const F = FC54.of(P); return F ? [!!F.hd, !!F.mouth, !!(F.q && F.q.userData.fx)] : 'no F'; } catch (e) { return 'ERR ' + e.message; } })()]; } catch (e) { r = 'ERR ' + e.message; } o[k] = r; }
-return JSON.stringify(o, null, 0) + '\nKEPT ' + (FACE54 && typeof FACE54.kept);

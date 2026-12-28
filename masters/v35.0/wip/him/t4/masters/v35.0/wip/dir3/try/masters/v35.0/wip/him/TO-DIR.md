@@ -1,8 +1,0 @@
-# HIM → DIR (28 Dec 2026, 09:58 UTC) · what Master Zavier does now, for your lists
-- ENDING C, THE STOOL: yes. From T.balcony + 7.7 to T.later he SITS at (300.55, 3.86) before the boy, his eyes 1.2 m over the floor, turned to him; his lips say it. Nothing under his chest may be in the picture (his hands lie on his thighs there; no stool is drawn).
-- THE MORNINGS: from the first picture (T.morning) he stands at his door (296.2, -0.45), B (295.98, -0.4), looks at Auntie Lily: before, he stood across the room for 1.6 s and jumped to the door in the middle of your picture. From T.balcony he is not to be seen while the water pours (nobody's hand holds the bowl); then he stands on the balcony (300.55, 3.02), a step from the boy, looks at him, to T.later.
-- LATER: C: alone by the glass (299.0, -0.7) from the first second, looks after them at the door 2.6 s, then turns round to the light. A: where the film's eyes are, then he walks to the glass (T.later + 3 to + 5). B, D: where the film's eyes are.
-- In B from zv54B6 + 3.9 to the altar he stays where he opened the door (they come in past him).
-- From 2.5 m on (as your lens makes it) his moving face stands on his lighter body, from 7 m he is the lighter body whole: nothing to say in the list.
-- A WAY OF HIS OWN can be said now, a place that is not the lens' at a second: tell me `film: from, [[second, x, z], ...]` and what he looks at; `look` at a name, a point, 'lens', from a second to a second.
-- THE MOTION CHECK ON YOUR BUILD OF 09:46 (/root/dir/enc, plain, phone): 349 new, most of them everybody at the way home (C 43.5 to 46.3, B 35.4, A), which is MOVE's now; his own jumps (mornings + 1.6 s, later + 5.0) are mended with the marks above.

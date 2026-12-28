@@ -1,2 +1,0 @@
-# up.sh <n> : the pack for the machine: my diff, the nine heads, his lighter body, his loose hairs
-H=/tmp/claude-0/s/917798009212/scratchpad/ag/heads; cd $H/tree; sh ../scratch/mkcard.sh; rm -rf ../scratch/up; mkdir ../scratch/up; cp ../packed/p5*hf.glb ../packed/p4*hf.glb assets/p54ryan.glb assets/p54hairs.glb ../scratch/up/; cp ../scratch/card.diff ../scratch/up/h6.diff; tar cf ../scratch/heads-$1.tar -C ../scratch/up .; ls -la ../scratch/heads-$1.tar | awk '{print $5}'; ls ../scratch/up

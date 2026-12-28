@@ -13,4 +13,5 @@ PY
 for f in b_worldv_village.js b_zvillage.js b_zzsky.js b_xroad.js; do cp $H/farm-with/$f $P/$f; done; python3 - <<'PY'
 p='masters/v32.0/parts/c_yfilm.js'; s=open(p,encoding='utf-8').read(); a="[[0, 'VILLAGE']], (t) => { ringF(t, T); });"; assert s.count(a)==1,s.count(a); open(p,'w',encoding='utf-8').write(s.replace(a,"[[0, 'VILLAGE']], (t) => { ringF(t, T); stalls54v(t, T); }, null, () => stalls54v(null));"))
 PY
+if [ -f $H/farm-with/lens-3.diff ]; then git init -q . 2>/dev/null; git apply --whitespace=nowarn $H/farm-with/lens-3.diff && echo 'the focus piece is laid' || { echo 'THE FOCUS PIECE DOES NOT FIT HIS COPY'; patch -p1 --dry-run < $H/farm-with/lens-3.diff | grep -i fail; }; fi
 one after; cd $H; for d in $FARM_OUT/board/*/*/; do [ -f ${d}board.json ] && /root/mp/bin/python tools/films/sheets.py ${d%/}; done; (cd $FARM_OUT/board && /root/home.sh .)
