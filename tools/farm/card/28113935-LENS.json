@@ -1,0 +1,15 @@
+{
+ "id": "28113935-LENS",
+ "by": "LENS",
+ "commit": "bb302b562475e47d6488735b92a080ab12116c04",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "village cost",
+   "run": "bash farm-with/cost.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28113935-LENS.patch"
+}
