@@ -3348,7 +3348,8 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
    A film's look rides the ninety-fourth seam: while the film plays, the chapter is as one that had declared it; it comes in from the picture as it stands (at once where the film begins on black) and goes out when the film is over, and play is never graded and pays nothing. A chapter with a look of its own (`render.grade`) keeps that.
    ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
 const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
-  solid: v => BLOCKERS.some(b => b.containsPoint(v)), cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
+  solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)
+  cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
 let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
 function lifeLay() {
   const now = performance.now() / 1000, L = CH.filmLife;
@@ -26477,7 +26478,7 @@ function tick(now = 0) {
   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
   if (visGo) {
     const ledUpV = !!(led.root && led.root.visible);
-    const drawHands = !tag.on && (handsReady || ledUpV) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUpV);   // (v28.0: never in the tag mode)
+    const drawHands = !tag.on && !LIFE.other && (handsReady || ledUpV) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUpV);   // (v28.0: never in the tag mode)
     const d = vis.decl, sight = visionActive();
     try {
       /* (v27.0, seam 57: with his sight shut the pass draws the world as it is, nothing turned and no spirit, and only the
@@ -26508,7 +26509,7 @@ function tick(now = 0) {
   const ledUp = !!(led.root && led.root.visible);
   /* (v28.0, seam 60: and never while the tag mode is on — his first-person arms over a third-person picture — the test the
      pass already makes, so `handsRoot.visible`, another owner's switch, is never written for it) */
-  if (state !== 'title' && !tag.on && (handsReady || ledUp) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUp)) {   // v24.0: and the ledger's book (S43)
+  if (state !== 'title' && !tag.on && !LIFE.other && (handsReady || ledUp) && (!OPT.vmSkip || anyVisibleMesh(handsRoot) || ledUp)) {   // v24.0: and the ledger's book (S43)
     renderer.autoClear = false;
     renderer.clearDepth();
     renderer.render(vmScene, vmCam);

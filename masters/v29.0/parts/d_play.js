@@ -107,6 +107,9 @@
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, CHANTS },
       films: FILMSAPI,
+      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE51) whom the pictures added over the evening on the sofa are of */
+      filmHead: (n) => (cast[n] ? cast[n].group : null),
+      filmCut: (n, how) => { if (how === 'draw') { lodTick(); peopleLevels(); } },      // (and as each is drawn everybody's body is chosen by ITS lens: v26.5, the full one near it)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose
