@@ -199,7 +199,9 @@
          full bodies as they are; their near bodies this chapter's own copies with one take more (p54desmond, p54lily:
          people/keys.json, written between the markers above) */
       /* Ryan's torch, fallen at his feet under the tree (declared in `reuse`) */
-      'flashlight'
+      'flashlight',
+      /* Master Zavier himself, for the pictures of the films that are not his own eyes (c_zzahim.js; declared in `reuseInEpisode`): asked for last */
+      'p55zav', 'p55zavn', 'p55zavsk'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {
@@ -210,7 +212,10 @@
       p53desmond: "Desmond, the devotee of episode 5 chapter 3 (met there only), the same man on this outing: \"After that hotel? I'm not going.\" (his near body here is p54desmond: that body with a relaxed stand laid on his own rig)",
       p53desmondhf: "Desmond's full body with a face that moves (v35.0), drawn near and in close shots",
       p53lily: "Auntie Lily of episode 5 chapter 3 (met there only), the same woman; Ryan is her nephew (her near body here is p54lily: that body with a relaxed stand laid on her own rig)",
-      p53lilyhf: "Auntie Lily's full body with a face that moves (v35.0), drawn near and in close shots" },
+      p53lilyhf: "Auntie Lily's full body with a face that moves (v35.0), drawn near and in close shots",
+      p55zav: "Master Zavier himself, the body of episode 5 chapter 5 (R73): in the films' pictures that are not his own eyes (v35.0, R291); never in play",
+      p55zavn: "his full body with a face that moves, the same way (the finale's, its cloth cut for a phone's film)",
+      p55zavsk: "his skin's own lines and shine" },
     /* WHAT WEARS A ROLE UNTIL ITS OWN MODEL LANDS (c_cast.js and b_world.js add theirs: a reminder, each one a stand-in
        that goes the day its model is in the build) */
     placeholders: {},

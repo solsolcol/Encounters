@@ -138,7 +138,7 @@ EDITS = [
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
     # (the game's ghosts, c_zgame.js) the rig's own Running is a take that travels too: walked on the spot, the group moved,
     # its pace read as a walk's is (the headless soldier's run at him). Nobody else in this chapter plays a take of that name
-    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Running)$/;"),
+    ("const WALKS = /^(walkdance|Run_02|Run_03|Walking)$/;", "const WALKS = /^(walkdance|Run_02|Run_03|Walking|Running|Walk_Even|Walk_Hurry)$/;"),
     # (his flat the next morning, CP5.5: chapter 1's flat copied whole) chapter 1's glow takes (parent, look), this chapter's
     # (look, parent): its three glows in his flat turned round, or the bathroom's light would be asked to hold the sprite
     ("glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, hisG, 'bath');", "glow(HX + 5.4, 2.37, -1.8, 0.5, 0xfff1dc, 0.55, 'bath', hisG);"),

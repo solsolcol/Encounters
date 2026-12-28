@@ -570,5 +570,116 @@
   "headcut": 0.37,
   "hit": 2.05,
   "why": "a: 98 % where a phone plays, loudest 50 ms -34.3 dBFS (others, phone/loudest: b 0.97/-36.7, c 0.96/-37.2); its 0.40 s silent head cut"
+ },
+ "u54bins": {
+  "kind": "bed",
+  "made": "film",
+  "where": "THE LIVING NIGHT: the insects of the road, near. They stop where the tree is",
+  "why": "x3crickets_b (episode 4 chapter 3, never used): a field of crickets with no hum under it, where a phone plays all of it; the road's own bed is mostly wind"
+ },
+ "u54plate": {
+  "kind": "fx",
+  "made": "film",
+  "where": "the stalls: spoon and fork put down on a plate",
+  "why": "take b: two clear clinks; a begins at 0.7 s",
+  "hit": 0.4
+ },
+ "u54stool": {
+  "kind": "fx",
+  "made": "film",
+  "where": "the stalls: a plastic stool pushed back, behind them",
+  "why": "take a: the knock first, then the scrape",
+  "hit": 0.41
+ },
+ "u54shut": {
+  "kind": "fx",
+  "made": "film",
+  "where": "a stall's shutter pulled down, far off",
+  "why": "w4shutter_a (episode 4 chapter 1): its last three seconds, it rolls down and lands; its highs taken off and its landing softened, it stands across a road",
+  "hit": 0.4
+ },
+ "u54tube": {
+  "kind": "fx",
+  "made": "film",
+  "where": "a stall's light goes out: a tube gone, back for a blink, gone",
+  "why": "u5lamptick_a (episode 4 chapter 5): its one clean tick, three times over a sixth of a second as the light does it (b_worldv_village.js stalls54v), its hum taken off",
+  "hit": 0.22
+ },
+ "u54car": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one car far down the road, going away",
+  "why": "take b: it comes, passes at 2.5 s and is gone by 7",
+  "hit": 2.43
+ },
+ "u54cloth2": {
+  "kind": "fx",
+  "made": "film",
+  "where": "somebody turns near the lens: a shirt and a bag's strap",
+  "why": "take a: two brushes, its body in the middle",
+  "hit": 0.77
+ },
+ "u54zin": {
+  "kind": "copy",
+  "made": "film",
+  "where": "Zavier draws a slow breath by the nose",
+  "why": "the finale's own (R198), his voice",
+  "from": "u55zfeel"
+ },
+ "u54ryin1": {
+  "kind": "fx",
+  "made": "film",
+  "where": "THE BOY'S BREATH, drawn, and held",
+  "why": "ryin_b: 0.55 s of air, no voice in it, the word after it cut away",
+  "hit": 0.14
+ },
+ "u54stir": {
+  "kind": "fx",
+  "made": "film",
+  "where": "leaves of one branch moving with no wind",
+  "why": "take a: dry and near, it moves three times and stops",
+  "hit": 1.79
+ },
+ "u54ryout2": {
+  "kind": "fx",
+  "made": "film",
+  "where": "the boy lets his breath go: another",
+  "why": "ryout_c",
+  "hit": 0.14
+ },
+ "u54st1": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one step on the footway, near",
+  "why": "u54bfeet_b, one of its cleanest",
+  "hit": 0.04
+ },
+ "u54st2": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one step on the footway, near",
+  "why": "u54bfeet_b, one of its cleanest",
+  "hit": 0.03
+ },
+ "u54st3": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one step on the footway, near",
+  "why": "u54bfeet_b, one of its cleanest",
+  "hit": 0.03
+ },
+ "u54st4": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one step on the footway, near",
+  "why": "u54bfeet_b, one of its cleanest",
+  "hit": 0.04
+ },
+ "u54st5": {
+  "kind": "fx",
+  "made": "film",
+  "where": "one step on the footway, near",
+  "why": "u54bfeet_b, one of its cleanest",
+  "hit": 0.08
  }
 }

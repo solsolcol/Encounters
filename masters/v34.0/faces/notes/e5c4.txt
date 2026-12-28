@@ -637,3 +637,148 @@ Feels: terrified, a little.
 
 # ds54c1 | Desmond | a cry
 Feels: terrified, a little.
+
+## zavier
+# MASTER ZAVIER, SEEN (28 Dec 2026, R291): the lines he says aloud. Calm, thoughtful, his eyes open, nothing put on (R184 to R187); what he says is kind and short, and he knows more than he tells them.
+# zv54o2 | Zavier | he is glad the boy came
+Feels: polite, a little.
+On "Ryan": nods.
+
+# zv54o4 | Zavier | his rule, before anybody moves
+Feels: calm, a little; concerned, a trace.
+On "outside": nods.
+On "nobody": lifts his brows.
+On "behind": nods.
+
+# zv54f1 | Zavier | here, and no further
+Feels: calm, a little; concerned, a trace.
+On "stop": nods.
+On "nobody": shakes his head.
+
+# zv54f2 | Zavier | not angry, but he means it
+Feels: concerned, a little.
+On "don't": shakes his head.
+On "enough": nods.
+
+# zv54f4 | Zavier | he wants them together
+Feels: concerned, a little.
+On "back": nods.
+On "together": nods.
+
+# zv54f7 | Zavier | quietly, already walking
+Feels: concerned, a little.
+On "faster": nods.
+On "anything": shakes his head.
+
+# zv54A1 | Zavier | low, close to him
+Feels: concerned, a little; calm, a little.
+On "walk": nods.
+
+# zv54A2 | Zavier | he brings him back by his name
+Feels: concerned, a little.
+On "me": lifts his brows.
+On "walk": nods.
+
+# zv54A3 | Zavier | later, not here
+Feels: calm, a little.
+On "first": nods.
+
+# zv54A5 | Zavier | he sends them home
+Feels: calm, a little; concerned, a trace.
+On "home": nods.
+On "me": nods.
+
+# zv54A7 | Zavier | at his own door
+Feels: concerned, a little; polite, a trace.
+On "ryan": lifts his brows.
+
+# zv54A8 | Zavier | he will not be argued with about a doctor
+Feels: concerned, a little.
+On "today": nods.
+On "again": nods.
+
+# zv54A10 | Zavier | he knows
+Feels: calm, a little.
+On "know": nods.
+
+# zv54A11 | Zavier | he says it as it is
+Feels: calm, a little.
+On "look": shakes his head.
+
+# zv54A12 | Zavier | he says only what he knows
+Feels: pensive, a little.
+On "heavy": nods.
+On "all": shakes his head.
+
+# zv54B1 | Zavier | everybody, now
+Feels: concerned, a little.
+On "stop": nods.
+On "stay": nods.
+
+# zv54B4 | Zavier | he sees where they are looking
+Feels: concerned, clearly.
+On "don't": shakes his head.
+On "now": nods.
+
+# zv54B5 | Zavier | home first
+Feels: calm, a little.
+On "first": nods.
+
+# zv54B6 | Zavier | two of them this morning
+Feels: concerned, a little.
+On "both": nods.
+On "doctor": lifts his brows.
+On "go": nods.
+
+# zv54B7 | Zavier | he owns it
+Feels: ashamed, a little; calm, a little.
+On "there": nods.
+On "first": presses his lips.
+
+# zv54C1 | Zavier | low, and he will be sorry he asked
+Feels: puzzled, a trace; calm, a little.
+On "see": lifts his brows.
+
+# zv54C2 | Zavier | again
+Feels: puzzled, a little.
+On "how": lifts his brows.
+
+# zv54C3 | Zavier | he stops it
+Feels: concerned, clearly.
+On "enough": shakes his head.
+On "down": nods.
+On "walk": nods.
+
+# zv54C6 | Zavier | at his door
+Feels: concerned, a little.
+On "today": nods.
+
+# zv54C7 | Zavier | he tells him what he learnt himself
+Feels: ashamed, a little; calm, a little.
+On "asked": nods.
+On "anybody": shakes his head.
+On "me": lifts his brows.
+On "walk": nods.
+
+# zv54D1 | Zavier | he makes light of it, and is wrong
+Feels: calm, a little.
+On "tree": nods.
+On "yourself": lifts his brows.
+
+# zv54D2 | Zavier | over their heads, and nobody hears
+Feels: concerned, clearly.
+On "don't": shakes his head.
+
+# zv54D4 | Zavier | quietly
+Feels: ashamed, a little.
+On "scared": nods.
+
+# zv54D5 | Zavier | one after another
+Feels: concerned, a little.
+On "today": nods.
+
+# zv54D7 | Zavier | it was not the boy
+Feels: ashamed, a little; calm, a little.
+On "no": shakes his head.
+On "one": nods.
+

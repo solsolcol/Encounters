@@ -18,7 +18,7 @@
          THE ROAD goes on past the hall's side to the village's street, 23 m on: a zebra crossing with its two amber
            beacons, the junction, and across it a four-storey block of flats over a row of shops behind a covered way.
          ACROSS THE ROAD: the car park behind a clipped hedge, its bays, its two lamps, cars in its far row; a taxi
-           stand on the kerb with one taxi waiting; past the car park the dark line of trees Ryan looks at.
+           stand on the kerb, empty at this hour, its one taxi in the car park, its driver at his supper; past the car park the dark line of trees Ryan looks at.
        He walks none of it: the road's own walls keep him this side of the hall's front line (b_world.js). It is seen
        from the forecourt (the opening's eye stands 12 m from the stalls), from the road beside it, and from down the
        road as the lit thing he leaves behind. EVERYTHING HERE IS PLACED IN THE WORLD'S OWN METRES: the road's first
@@ -471,6 +471,8 @@
           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
       { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
+      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
+      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2); solidBox(0.36, 1.2, 0.36, -1.6, 0.6, 99.05);      // (and his stool at its end: supper54v)
       supper54v({ H });
       flush(gV);
       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
@@ -605,8 +607,11 @@
       inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
 
       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
-         shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
-         game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
+         shelter with a bench, the bay's yellow box on the road; and one taxi (the game's sedan in a taxi's blue, a taxi's
+         sign on its roof: no operator's name or mark, v9.3). It waited in the bay, its back to the village, until 28 Dec 2026: the
+         opening begins and ends on a road with nobody on it, and there it was the one coloured thing (five readers, one after
+         another: "whose taxi, and why?"). The bay is empty now, as it is at that hour; the taxi stands in the car park's near
+         row, by the way in, nose to the hedge, its lamps out: its driver is at his supper like everybody */
       { const s = 21, mSign = night(M({ map: tex(done(THREE, wSignBoard('#1a4f9c', '#f4f4ee', 'TAXI', null, 54331, 'bold 62px Arial, Helvetica, sans-serif'), false)), roughness: 0.5 }), 0.75);
         const pp = at3(s + 3.4, 10.7), R = roadAt(s), t = [R.tx, R.tz], n = [-R.tz, R.tx];
         bar(mPostV, [pp[0], 0, pp[2]], [pp[0], 2.9, pp[2]], 0.035, 8);
@@ -621,9 +626,9 @@
         const i0 = RD1 - 2.4, i1 = RD1 - 0.14, a = s - 6, b = s + 6;
         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
         flush(gV);
-        if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
-          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
+        if (have('e4sedanfar')) { const [x, z] = VP(3.75, 16.4), Rt = roadAt(3.75), ry = Math.atan2(-Rt.tz, Rt.tx);
+          const g = stand('e4sedanfar', x, 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m, true) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false, color: 0x2c2c2c });      // (put out with its lamps: a green word left burning behind the hedge asked the same question again)
           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);

@@ -1,0 +1,213 @@
+{
+ "about": "v35.0, 28 Dec 2026, Chad's R291: episode 5 chapter 4 shot again as a film, its sound shot again with it. What was asked of ElevenLabs for it (flow ZVZJVVY5D6wkk1vEAvSz, 403 credits the first round): two takes an effect or bed, three a breath in the boy's own voice (as the finale's breaths were made: masters/v33.0/sound/breath). A take's file: raw/<name>_<a|b|c>.mp3, its letter its session's place",
+ "flow": "ZVZJVVY5D6wkk1vEAvSz",
+ "takes": [
+  {
+   "name": "u54bup",
+   "where": "FROM ABOVE: what one hears up in the tree, and behind the hospital's window with no glass",
+   "prompt": "High inside a huge old tree at night, almost total silence, still warm air very close to the ear; now and then one dry leaf scrapes softly on bark, one tiny tick of wood. No insects, no wind, no birds, no voices, no music, no rumble.",
+   "node": "7gQH0db94jbP0qNppAUe",
+   "sessions": [
+    "Y3eUOErVI4QSiElKJSAt",
+    "I1ir4jAa6JcGr9Xyu9H5"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 16,
+   "loop": true,
+   "influence": 0.45
+  },
+  {
+   "name": "u54bday",
+   "where": "the four mornings in his flat: birds, the town far below",
+   "prompt": "Morning on the balcony of a high-rise flat in Singapore: a koel calling far off, a few mynah birds chattering in the trees below, light traffic far down, a soft breeze. Bright, calm, open air. No voices, no music, no deep rumble.",
+   "node": "ZyALSKDlFGZUsLCxYds4",
+   "sessions": [
+    "IzaEBMZEGDwcOFWruE85",
+    "2hwA9T7AXTorHvNd3RwQ"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 22,
+   "loop": true,
+   "influence": 0.4
+  },
+  {
+   "name": "u54car",
+   "where": "the road over their backs (opening): one car far down it, going away, then nothing on it",
+   "prompt": "One car passing far away on an empty coastal road at night, tyres hissing softly on the tarmac, going away until nothing is left. Distant. No horn, no voices, no insects, no deep rumble.",
+   "node": "kO0vNmhaCQb1qLHkvumY",
+   "sessions": [
+    "u08I5UKk5JkRqP1uLgD0",
+    "P0MShiwglyorWwk8iBby"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 7,
+   "loop": false,
+   "influence": 0.4
+  },
+  {
+   "name": "u54stir",
+   "where": "leaves of one branch moving with no wind",
+   "prompt": "One leafy branch overhead stirs by itself for a moment in still air, big dry leaves rubbing softly together, then it stops. Close, quiet, dry. No wind, no insects, no voices.",
+   "node": "mPTL9IF1hlQs1y7sAbH4",
+   "sessions": [
+    "27WKhI6h4nA2ajz7BUPM",
+    "WctWaTlE6JFG7OdVesvn"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 3,
+   "loop": false,
+   "influence": 0.45
+  },
+  {
+   "name": "u54phone",
+   "where": "ending D: a phone dropped on the path at the scream",
+   "prompt": "A mobile phone dropped on a concrete footpath: a sharp clatter, two small bounces, a short skid, then still. Outdoors, close, dry. No voices.",
+   "node": "kE5cLPfx5eJGBeRbHSUf",
+   "sessions": [
+    "31Sw5TzRZaplQxPkjeqF",
+    "vXrCuvmGHmGIn8LMfwgY"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 1.6,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54plate",
+   "where": "the stalls: spoon and fork put down on a plate, behind them",
+   "prompt": "A metal spoon and fork put down on a melamine plate at a food stall table a few metres away, one light clink and a small rattle, open air. No voices, no music.",
+   "node": "51tRFjsIC7HB8WwcWhTr",
+   "sessions": [
+    "PwzettxuZ3mgX4D8kJCr",
+    "T6inLoetYvLbPXTkKWhI"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 1.4,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54stool",
+   "where": "the stalls: a plastic stool pushed back, behind them",
+   "prompt": "A light plastic stool pushed back across a tiled floor, a short hollow scrape and a small knock as it is set straight, a few metres away. No voices, no deep rumble.",
+   "node": "01OPlYBGFNJt0dQxnf61",
+   "sessions": [
+    "dkG44hWJGc0qcopwofkW",
+    "IzpU39dpQOszLTYMoPpZ"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 1.4,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54bfeet",
+   "where": "ten people walking: the group's feet",
+   "prompt": "About ten people walking together, unhurried, on a concrete footpath at night: rubber slippers flapping and soft shoes, many uneven footsteps close by. No voices, no music, no traffic, no deep rumble.",
+   "node": "GAgSRc5aKLs6AkRaxOnU",
+   "sessions": [
+    "8tqfl5LH4Vkg8bV901ju",
+    "C03Ui0AFmgxr9ZEvNhwD"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 12,
+   "loop": true,
+   "influence": 0.5
+  },
+  {
+   "name": "u54frun",
+   "where": "ending D: they run past us",
+   "prompt": "About ten people in slippers and shoes running in fright along a concrete footpath at night: many hurried slapping footsteps come from ahead, rush past very close and go away behind. No voices, no screaming, no music.",
+   "node": "59vL6qhqVWMdXCo2ii98",
+   "sessions": [
+    "6svLkTerh7BzE7sG5kpc",
+    "IQ8a59aAVhd182x8iLRJ"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 5,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54fstop",
+   "where": "the group comes to a stop, one after another",
+   "prompt": "A group of people in slippers and shoes walking on a concrete footpath at night slow down and stop one after another; a last shuffle, one last step, then stillness. No voices, no music, no traffic.",
+   "node": "bFGsEboYVaOcHf3DxRrD",
+   "sessions": [
+    "Z7DjkrztOPtRu00rDLj4",
+    "NJkA3FnyCu3W9qp09Ul1"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 4,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54wdip",
+   "where": "the altar in the mornings: water touched in the brass bowl",
+   "prompt": "Fingertips dipped into a brass bowl of water and lifted out, a few drops falling back in with small clear plinks, close, in a quiet room. No voices, no music.",
+   "node": "DugBMEMiH5LBRQU6pezO",
+   "sessions": [
+    "U0T8Q08hWmLXrVFZj96o",
+    "80kVCHz2Kvtbl6sPXr1F"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 2,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "u54cloth",
+   "where": "somebody turns round near the lens: a shirt, a bag's strap",
+   "prompt": "A person in a cotton shirt with a cloth shoulder bag turns round close by: one soft rustle of fabric and a light brush of the strap. Dry, very close, no voice.",
+   "node": "QUYWZCMTrzKwF7aKZRTR",
+   "sessions": [
+    "deJTOpuhEwxT708ZqEot",
+    "nyjyU612bDBYVJVZEwNS"
+   ],
+   "model": "eleven_text_to_sound_v3",
+   "secs": 1.2,
+   "loop": false,
+   "influence": 0.5
+  },
+  {
+   "name": "ryin",
+   "where": "the boy's breath, drawn and held (the word cut away)",
+   "prompt": "[shaky inhale] Okay.",
+   "node": "W3zTI3EAZZ1gGQ6J5Gcm",
+   "sessions": [
+    "eyEybWwhe7fSFho48yu7",
+    "WYoOp53CQlOwUr1Z9Eq3",
+    "9gkL3DZ8vsE77Yd6n2DG"
+   ],
+   "model": "eleven_v3",
+   "voice": "HDVDearvsECwhyI3Y21m"
+  },
+  {
+   "name": "ryout",
+   "where": "the boy's breath let go (the word cut away)",
+   "prompt": "[exhales shakily] Okay.",
+   "node": "IpQtzlXuNlqojrI1XEAb",
+   "sessions": [
+    "DX0vzYKnK98RSVG1xKE1",
+    "nueUiVxfd9tXFNSp0nM4",
+    "ORxoem6rTeM9N12Eg5Sm"
+   ],
+   "model": "eleven_v3",
+   "voice": "HDVDearvsECwhyI3Y21m"
+  },
+  {
+   "name": "ryfast",
+   "where": "the boy's breath, quick (ending D)",
+   "prompt": "[frightened, quick breaths] Hhh... hhh... hhh... Okay.",
+   "node": "WROoJpPY781SLRF9RZNK",
+   "sessions": [
+    "u8sBjfbz64Cr4fenPAbi",
+    "Pk9LP4Rv7s5j3Lt4v3gr",
+    "7nVEhSt1jaaQrm9rjiNZ"
+   ],
+   "model": "eleven_v3",
+   "voice": "HDVDearvsECwhyI3Y21m"
+  }
+ ]
+}

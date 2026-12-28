@@ -6,7 +6,7 @@
   const FILMS = { open: () => [FM.open(OP54), OP54], fence: () => [FM.fence(FN54), FN54], turn: () => [FM.turn(TN54), TN54] };
   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => [FILMSAPI.end(k, END54[k]), END54[k]];
   /* ending A waits on his hand at @hold while he walks Ryan out (y_endings.js: eventWait): stepped past it as the film goes on once it is walked, and the walk itself as a film of its own, held from its first moment, on a clock of its own (its frames count by the wall's) */
-  FILMS.endA = () => { const T = END54.A, F = FILMSAPI.end('A', T); let went = false; window.__fcCut.held = 0; return [{ begin: (a, s) => F.begin(a, s), frame: (t) => { if (!went && t >= T.hold) { went = true; window.__fcCut.held = 100; FILMSAPI.walkA.done(); } F.frame(t); }, end: () => F.end() }, T]; };
+  FILMS.endA = () => { const T = END54.A, F = FILMSAPI.end('A', T); let went = false; window.__fcCut.held = 0; return [{ keys: F.keys, begin: (a, s) => F.begin(a, s), frame: (t) => { if (!went && t >= T.hold) { went = true; window.__fcCut.held = 100; FILMSAPI.walkA.done(); } F.frame(t); }, end: () => F.end() }, T]; };
   FILMS.endAhold = () => { const T = END54.A, F = FILMSAPI.end('A', T), W = FILMSAPI.walkA.opts(), now = performance.now, from = now.call(performance);
     return [{ begin: (a, s) => { F.begin(a, s); F.frame(T.hold); }, frame: (t) => { performance.now = () => from + t * 1000; try { W.onHold(Math.min(1, t / W.fill), true); F.frame(T.hold); } finally { performance.now = now; } }, end: () => { FILMSAPI.walkA.done(); F.end(); } }, { end: W.fill }]; };
   /* ...and as a player holds it: let go in the middle of the turn and of the way, and once more just before its end, taken up again each time (the engine's own counting: up by 1/fill a second while it is held, down by `back` of the whole a second while it is not), and on into the film for as long as it runs out. Only held, it never showed his eyes thrown up, 121 to 180 degrees a second in one frame, each time the hold was let go or taken again (25 Dec 2026) */
@@ -21,6 +21,7 @@
     floor: (P) => P.group.position.y,
     seen: true, crowd: 0.4, seated: 'posture',
     /* a walker's 1.6; in D they run from the tree (RUN54: 3.15 to 3.85) from the scream until the village's cut */
-    pace: (n) => ({ all: n === 'endD' ? (t) => t > END54.D.zv54D2 - 1 && t < END54.D.village ? 4.1 : 1.6 : 1.6 })
+    /* (Master Zavier, seen: he goes where the film's own eyes go, and those have always gone at 1.98 m/s to Ryan's bed in B and 1.76 to the flat in C) */
+    pace: (n) => { const run = (else_) => (n === 'endD' ? (t) => t > END54.D.zv54D2 - 1 && t < END54.D.village ? 4.1 : else_ : else_); return { all: run(1.6), zavier: run(2.05) }; }
   };
 }

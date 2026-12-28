@@ -109,11 +109,13 @@
     for (const n of NINE) cast[n] = castOne(n);
     /* v35.0 (R238 to R242): THE NINE OF THE ROAD STAND, WALK AND SIT AS THE FINALE'S PEOPLE DO, in the films alone: what is laid is laid over the takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their walks, starts, stops and turns are gathered here already, so those are let be (`OWN`): what is laid is feet that
        stay where they come down, the head before the body, breath and weight on a leg. A line a person: `leg` how far their weight goes over it, `slow` how slowly they answer. At the turn Ryan is let be: that picture frightens because nothing in it moves; and up in the tree, too */
-    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520 }; ctx.lib.people(THREE, { most: 9, who: {
-      ryan: { ...OWN, P: () => cast.ryan, not: ['play', 'turn'], seat: true, seed: 11, leg: 0.6, nods: 0.5, carried: () => cast.ryan.group.position.y > 0.4 },
+    if (ctx.lib) { const OWN = { not: ['play', 'intro'], pace: false, soft: false, ease: false, turns: 520 }, who54 = {
+      ryan: { ...OWN, P: () => cast.ryan, not: ['play', 'turn', 'intro'], seat: true, seed: 11, leg: 0.6, nods: 0.5, carried: () => cast.ryan.group.position.y > 0.4 },
       lily: { ...OWN, P: () => cast.lily, seat: true, seed: 23, leg: 0.75, slow: 1.15 }, jason: { ...OWN, P: () => cast.jason, seed: 41, leg: 0.6 }, desmond: { ...OWN, P: () => cast.desmond, seed: 43, leg: 0.5 },
       benny: { ...OWN, P: () => cast.benny, seed: 47, leg: 0.5, slow: 1.3 }, rose: { ...OWN, P: () => cast.rose, seed: 53, leg: 0.7, slow: 1.3 }, meiling: { ...OWN, P: () => cast.meiling, seed: 59, leg: 0.75 },
-      ravi: { ...OWN, P: () => cast.ravi, seed: 61, leg: 0.5 }, mala: { ...OWN, P: () => cast.mala, seed: 67, leg: 0.75 } } }); }
+      ravi: { ...OWN, P: () => cast.ravi, seed: 61, leg: 0.5 }, mala: { ...OWN, P: () => cast.mala, seed: 67, leg: 0.75 } }; ctx.lib.people(THREE, { most: 9, who: who54 });
+      /* (the opening, shot again: who stands, stands; and whoever walks in it is heard) */
+      ctx.lib.people(THREE, { most: 9, steps: STEPS54, who: Object.fromEntries(Object.entries(who54).map(([n, o]) => [n, { ...o, not: undefined, in: ['intro'], rock: true }])) }); }
 
     /* ---------------------------------------------------------------- SLIPPERS FOR THE TWO WHO CAME BAREFOOT (15 Dec 2026: Ravi
        and Mala wear episode 4 chapter 4's bodies, made barefoot at home; on a night road a bare foot is what his R56 refused
@@ -204,11 +206,11 @@
             sh.uniforms.uNt54 = U.uNt54; sh.fragmentShader = 'uniform vec3 uNt54;\n' + sh.fragmentShader.replace(at, 'outgoingLight *= uNt54;\n' + at); };
           m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':nt54'; }; m.needsUpdate = true; } }); }
     for (const n of NINE) whenReady(cast[n], () => nightOwn(cast[n]));
-    let nightN54 = 0;
+    let nightN54 = 0, nightWho54 = NINE;      // (nightWho54: whom this tick is for: the nine; Master Zavier alone as a picture of him is taken, c_zzahim.js)
     /* (run by the world's tick before every drawing, in play and in a film alike: b_world.js worldTick) */
     function nightTick() {
       const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
-      for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+      for (const n of nightWho54) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }

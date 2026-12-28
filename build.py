@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "274"
+BUILD = "275"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1166,6 +1166,7 @@ ASSETS = {
     'p55clerk':     ('assets/p55clerk.glb', True, False),     # the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file
     'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
     'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
+    'p55zavn':      ('assets/p55zavn.glb', True, False),     # Zavier's near body for the films of older chapters (R291): p55zavh cut by a third of a millimetre, its movements packed (masters/v35.0/him/near.sh)
     'p55drv':       ('assets/p55drv.glb', True, False),     # the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig
     'p55sta':       ('assets/p55sta.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deva for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
     'p55stb':       ('assets/p55stb.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devb for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
@@ -1444,7 +1445,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55zavn', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
            'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky',
            'p55hairs', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle',
            'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',

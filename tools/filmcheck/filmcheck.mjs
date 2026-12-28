@@ -57,7 +57,7 @@ if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.
   for (const A of [window.BaseAudioContext, window.AudioContext, window.OfflineAudioContext]) if (A && A.prototype.decodeAudioData) A.prototype.decodeAudioData = function (d, ok) { const B = this.createBuffer(1, 441, 44100); if (ok) ok(B); return Promise.resolve(B); };
 });
 if (!QUICK) await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: hooked }));
-await p.goto((F ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); if (GAME) await opened(p, 120000); else await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
+await p.goto((F ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' + (process.env.HIM ? ',himSeen:1' : '') : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); if (GAME) await opened(p, 120000); else await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
 if (GAME) { await p.evaluate(() => window.__play.open()); } else {
 await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); if (E.opt) E.opt.poseSeen = false; document.getElementById('startBtn').click(); });       // (poseSeen: a crowd posed only while it is in the picture is posed whole here, where every body is read)
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: QUICK ? 60 : 300 });

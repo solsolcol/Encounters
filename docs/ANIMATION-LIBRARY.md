@@ -12,9 +12,9 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 **EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,
 the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.
 
-112 rigged files, 604 takes. Rig families: meshy 46, mixamo 64, other 2.
+112 rigged files, 636 takes. Rig families: meshy 46, mixamo 64, other 2.
 
-## Seated, kneeling, lying (107)
+## Seated, kneeling, lying (112)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -83,9 +83,14 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Sit_Finger_Wag_No | medium | mixamo | 3.97 | e3c3 |  |
 | Sit_Rest | p51marcus | meshy, no fingers | 5.97 | e5c1 e5c4 |  |
 | Sit_Rest | p52darren | meshy, no fingers | 5.97 | e5c2 e5c4 |  |
+| Sit_Road | p54benny | meshy, no fingers | 4.80 | e5c4 | SITTING ON THE GROUND, propped on both arms behind him: Pong's Sit_and_Doze_Off turned back and set on a floor (tools/groundsit.mjs): hips 15.1 cm up, both palms flat on the ground (their flats 1 and 2 degrees off it), knees bent, feet down. The slip into it: Meshy's Fall_Down from 0.28 to 1.02 s. |
+| Sit_Say | p54benny | meshy, no fingers | 4.92 | e5c4 |  |
+| Sit_Say | p54rose | meshy, no fingers | 3.46 | e5c4 |  |
 | Sit_Shout_Hands_on_Mouth | firstmaster | mixamo | 2.00 | e4c1 |  |
 | Sit_Shout_Hands_on_Mouth | p5pho | mixamo | 2.00 | e4c5 e5c1 |  |
 | Sit_Shout_Hands_on_Mouth | pho | mixamo | 2.00 | e4c3 e4c4 e4c5 e5c1 e5c2 |  |
+| Sit_Stool | p54benny | meshy, no fingers | 4.80 | e5c4 | SITTING UP ON A STOOL OF 44.5 CM, both hands on the thighs: Sit_Upright set on that seat (tools/seatlay.mjs): left hand 2.6 cm off, right 1.7 in (4 parts in a hundred of it). Auntie Rose wears the same (p54rose). Sit_Talk beside it (Sitting_Answering_Questions, the same seat) for when they speak: a table before them holds the hands' lower half. |
+| Sit_Stool | p54rose | meshy, no fingers | 4.80 | e5c4 |  |
 | Sit_Thumbs_Up_Right | ajarn | mixamo | 3.83 | e3c1 |  |
 | Sit_Thumbs_Up_Right | firstmaster | mixamo | 3.83 | e4c1 |  |
 | Sit_Thumbs_Up_Right | lersichin | mixamo | 3.83 | e4c2 |  |
@@ -126,7 +131,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Walk_to_Sit | owner | mixamo | 8.33 | e3c3 e3c4 e3c5 e4c1 |  |
 | wsit | p4amma | mixamo | 7.97 | e4c4 | A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it). |
 
-## Standing and resting (86)
+## Standing and resting (96)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -205,19 +210,29 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Idle_Turn_Right | e4stall | mixamo | 1.10 | e4c1 e4c2 |  |
 | Long_Breathe_and_Look_Around | p54jason | meshy, no fingers | 11.27 | e5c4 |  |
 | Long_Breathe_and_Look_Around | p55zav | mixamo | 11.27 | e5c5 |  |
-| Relax_Stand | p54benny | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54desmond | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54jason | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54lily | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54meiling | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54rose | meshy, no fingers | 7.97 | e5c4 |  |
-| Relax_Stand | p54ryan | meshy, no fingers | 7.97 | e5c4 |  |
+| Relax_Stand | p54benny | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54desmond | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54jason | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54lily | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54meiling | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54rose | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
+| Relax_Stand | p54ryan | meshy, no fingers | 7.97 | e5c4 | As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind. |
 | Rest | p55zav | mixamo | 9.97 | e5c5 | HIS STAND from build 252 (R271: 'he stands bent as though his butt is poking out'): Idle_3's own small life on the body as it was modelled, upright, feet planted 21 cm apart: tools/manwalk.mjs @Idle_3. |
 | restpose | botak | mixamo | 0.08 | e2c1 e2c5 e3c3 e3c4 |  |
 | restpose | encik2 | mixamo | 0.08 | e2c1 e2c2 e2c5 |  |
 | stand | e4dog | other | 12.00 | e4c1 e5c3 |  |
+| Stand_L | p54benny | meshy, no fingers | 9.97 | e5c4 |  |
+| Stand_L | p54desmond | meshy, no fingers | 9.97 | e5c4 | HIS OWN STAND, weight on the left leg: his body as it was modelled with Idle_3's small life on it (tools/manwalk.mjs @Idle_3, masters/v32.0/people/moves.sh); both arms hanging, hands 1.3 and 2.0 cm off the body, knees 2 and 12 degrees. Stand_R: the same on the right leg: the two are let into one another over 1.2 s and he has shifted his weight. The same pair on Uncle Benny, Mei Ling, Ravi and Mala (Mala's right hand 6 cm in her dress, 4 parts in a hundred of it). |
+| Stand_L | p54mala | mixamo | 9.97 | e5c4 |  |
+| Stand_L | p54meiling | meshy, no fingers | 9.97 | e5c4 |  |
+| Stand_L | p54ravi | mixamo | 9.97 | e5c4 |  |
+| Stand_R | p54benny | meshy, no fingers | 9.97 | e5c4 |  |
+| Stand_R | p54desmond | meshy, no fingers | 9.97 | e5c4 |  |
+| Stand_R | p54mala | mixamo | 9.97 | e5c4 |  |
+| Stand_R | p54meiling | meshy, no fingers | 9.97 | e5c4 |  |
+| Stand_R | p54ravi | mixamo | 9.97 | e5c4 |  |
 
-## Walking and running (107)
+## Walking and running (116)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -273,6 +288,15 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Walk_Fight_Forward | owner | mixamo | 1.70 | e3c3 e3c4 e3c5 e4c1 |  |
 | Walk_Flee | p55cheryl | meshy, no fingers | 3.27 | e5c5 | HER HURRY from build 253: the same woman's walk made quick and short, elbows bent, every swing small, 1.62 m/s (masters/v33.0/people/woman.sh; tools/fleewalk.mjs for the sources of a frightened walk). |
 | Walk_Hurry | p55zav | mixamo | 3.81 | e5c5 | His hurry: the same man, longer and quicker, 1.51 m/s (build 252). |
+| Walk_Own | p54benny | meshy, no fingers | 3.96 | e5c4 |  |
+| Walk_Own | p54desmond | meshy, no fingers | 3.90 | e5c4 |  |
+| Walk_Own | p54jason | meshy, no fingers | 4.26 | e5c4 |  |
+| Walk_Own | p54lily | meshy, no fingers | 3.67 | e5c4 |  |
+| Walk_Own | p54mala | mixamo | 3.90 | e5c4 |  |
+| Walk_Own | p54meiling | meshy, no fingers | 3.94 | e5c4 |  |
+| Walk_Own | p54ravi | mixamo | 4.17 | e5c4 |  |
+| Walk_Own | p54rose | meshy, no fingers | 3.60 | e5c4 |  |
+| Walk_Own | p54ryan | meshy, no fingers | 4.32 | e5c4 | THEIR OWN WALKS, one a person, nine of them (p54*: Walk_Own; eight a Hurry_Own beside it): recordings of people from the CMU library (credited), laid whole on the body as it was modelled (tools/manwalk.mjs; which recording, its numbers: masters/v32.0/people/moves.sh). Each passes tools/gaitsym.mjs and tools/walkread.mjs; the ground each covers in a step is in c_ygait.js GOES54. |
 | walkdance | e4dancera | mixamo | 7.97 | e4c3 |  |
 | walkdance | e4dancerb | mixamo | 7.97 | e4c3 |  |
 | Walking | admintee | mixamo | 1.04 | e2c1 e2c2 e2c5 e3c4 |  |
@@ -455,7 +479,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Tremble | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
 | Tremble | p55zav | mixamo | 4.97 | e5c5 |  |
 
-## Everything else (188)
+## Everything else (196)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -522,13 +546,13 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Grab | p54gsoldierfar | meshy, no fingers | 2.97 | e5c4 |  |
 | Gun_Hold_Left_Turn | fbonosling | mixamo | 3.75 | - |  |
 | Gun_Hold_Left_Turn | fbosling | mixamo | 3.75 | e2c1 e2c2 e2c3 e2c4 |  |
-| Hands_Pockets | p54benny | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54desmond | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54jason | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54lily | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54meiling | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54rose | meshy, no fingers | 7.97 | e5c4 |  |
-| Hands_Pockets | p54ryan | meshy, no fingers | 7.97 | e5c4 |  |
+| Hands_Pockets | p54benny | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54desmond | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54jason | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54lily | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54meiling | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54rose | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
+| Hands_Pockets | p54ryan | meshy, no fingers | 7.97 | e5c4 | Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead. |
 | handson | e4hermita | mixamo | 5.97 | e4c3 |  |
 | handson | e4hermitb | mixamo | 5.97 | e4c3 |  |
 | handson | e4red | mixamo | 5.97 | e4c3 |  |
@@ -536,6 +560,14 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Happy_jump | e4boy | meshy, no fingers | 9.83 | e4c3 |  |
 | Happy_jump | e4girl | mixamo | 9.83 | e4c3 |  |
 | Hide | rifle | other | 4.13 | e2c4 e2c5 |  |
+| Hurry_Own | p54benny | meshy, no fingers | 2.22 | e5c4 |  |
+| Hurry_Own | p54desmond | meshy, no fingers | 2.26 | e5c4 |  |
+| Hurry_Own | p54jason | meshy, no fingers | 2.22 | e5c4 |  |
+| Hurry_Own | p54lily | meshy, no fingers | 2.07 | e5c4 |  |
+| Hurry_Own | p54mala | mixamo | 2.14 | e5c4 |  |
+| Hurry_Own | p54meiling | meshy, no fingers | 2.18 | e5c4 |  |
+| Hurry_Own | p54ravi | mixamo | 2.18 | e5c4 |  |
+| Hurry_Own | p54rose | meshy, no fingers | 2.35 | e5c4 |  |
 | lamp | p4amma | mixamo | 5.97 | e4c4 |  |
 | Left_Slash | p54gpontianak | meshy, no fingers | 3.17 | e5c4 |  |
 | lie | e4dog | other | 5.60 | e4c1 e5c3 |  |
@@ -636,12 +668,12 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Turn_123 | p55zav | mixamo | 2.00 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 123 to his left, 2.0 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
 | Turn_132 | p55zav | mixamo | 2.10 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 132 degrees to his left, 2.1 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
 | Turn_157 | p55zav | mixamo | 2.30 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 157 to his left, 2.3 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
-| Turn_162R | p55cheryl | meshy, no fingers | 2.10 | e5c5 |  |
-| Turn_178 | p55cheryl | meshy, no fingers | 2.30 | e5c5 |  |
+| Turn_162R | p55cheryl | meshy, no fingers | 2.10 | e5c5 | A turn where she stands (CMU 69_17): 162 to her right, 2.1 s. Build 254. |
+| Turn_178 | p55cheryl | meshy, no fingers | 2.30 | e5c5 | A turn where she stands (CMU 69_17): 178 to her left, 2.3 s. Build 254. |
 | Turn_29R | p55zav | mixamo | 0.90 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 29 to his right, 0.9 s, two small steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
-| Turn_45R | p55cheryl | meshy, no fingers | 0.95 | e5c5 |  |
+| Turn_45R | p55cheryl | meshy, no fingers | 0.95 | e5c5 | A turn where she stands (CMU 69_17): 45 to her right, 0.95 s. Build 254. |
 | Turn_70 | p55zav | mixamo | 1.30 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 70 to his left, 1.3 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
-| Turn_83 | p55cheryl | meshy, no fingers | 1.20 | e5c5 |  |
+| Turn_83 | p55cheryl | meshy, no fingers | 1.20 | e5c5 | A turn where she stands, a recorded person's (CMU 69_17, tools/manturn.mjs, masters/v33.0/people/woman.sh): 83 degrees to her left, 1.2 s. Begins and ends in Rest; the film turns the body by c_yfilm.js TURN55. From build 254. |
 | Turn_88R | p55zav | mixamo | 1.45 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 88 to his right, 1.45 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
 | Wake_Up_and_Look_Up | p52darren | meshy, no fingers | 3.50 | e5c2 e5c4 |  |
 | wturn | p4amma | mixamo | 3.97 | e4c4 |  |

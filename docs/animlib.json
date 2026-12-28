@@ -2510,7 +2510,7 @@
  {
   "key": "p53desmond",
   "file": "assets/p53desmond.glb",
-  "bytes": 1718636,
+  "bytes": 1737712,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2577,7 +2577,7 @@
  {
   "key": "p53desmondh",
   "file": "assets/p53desmondh.glb",
-  "bytes": 3908644,
+  "bytes": 3879596,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2597,7 +2597,7 @@
  {
   "key": "p53lily",
   "file": "assets/p53lily.glb",
-  "bytes": 2032588,
+  "bytes": 2012668,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2652,7 +2652,7 @@
  {
   "key": "p53lilyh",
   "file": "assets/p53lilyh.glb",
-  "bytes": 4472664,
+  "bytes": 4418508,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2672,7 +2672,7 @@
  {
   "key": "p53pim",
   "file": "assets/p53pim.glb",
-  "bytes": 1588324,
+  "bytes": 1560224,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2715,7 +2715,7 @@
  {
   "key": "p53pimh",
   "file": "assets/p53pimh.glb",
-  "bytes": 3964104,
+  "bytes": 3890336,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2734,7 +2734,7 @@
  {
   "key": "p54benny",
   "file": "assets/p54benny.glb",
-  "bytes": 1946316,
+  "bytes": 2107360,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2788,13 +2788,13 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
@@ -2807,13 +2807,55 @@
     "secs": 2.3,
     "kind": "react",
     "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.96,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.22,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_L",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_R",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Sit_Road",
+    "secs": 4.8,
+    "kind": "sit",
+    "note": "SITTING ON THE GROUND, propped on both arms behind him: Pong's Sit_and_Doze_Off turned back and set on a floor (tools/groundsit.mjs): hips 15.1 cm up, both palms flat on the ground (their flats 1 and 2 degrees off it), knees bent, feet down. The slip into it: Meshy's Fall_Down from 0.28 to 1.02 s."
+   },
+   {
+    "take": "Sit_Stool",
+    "secs": 4.8,
+    "kind": "sit",
+    "note": "SITTING UP ON A STOOL OF 44.5 CM, both hands on the thighs: Sit_Upright set on that seat (tools/seatlay.mjs): left hand 2.6 cm off, right 1.7 in (4 parts in a hundred of it). Auntie Rose wears the same (p54rose). Sit_Talk beside it (Sitting_Answering_Questions, the same seat) for when they speak: a table before them holds the hands' lower half."
+   },
+   {
+    "take": "Sit_Say",
+    "secs": 4.92,
+    "kind": "sit",
+    "note": ""
    }
   ]
  },
  {
   "key": "p54bennyh",
   "file": "assets/p54bennyh.glb",
-  "bytes": 4081992,
+  "bytes": 4036544,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2832,7 +2874,7 @@
  {
   "key": "p54desmond",
   "file": "assets/p54desmond.glb",
-  "bytes": 2014696,
+  "bytes": 2132072,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -2898,18 +2940,42 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
     "secs": 0.67,
     "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.9,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.26,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_L",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": "HIS OWN STAND, weight on the left leg: his body as it was modelled with Idle_3's small life on it (tools/manwalk.mjs @Idle_3, masters/v32.0/people/moves.sh); both arms hanging, hands 1.3 and 2.0 cm off the body, knees 2 and 12 degrees. Stand_R: the same on the right leg: the two are let into one another over 1.2 s and he has shifted his weight. The same pair on Uncle Benny, Mei Ling, Ravi and Mala (Mala's right hand 6 cm in her dress, 4 parts in a hundred of it)."
+   },
+   {
+    "take": "Stand_R",
+    "secs": 9.97,
+    "kind": "stand",
     "note": ""
    }
   ]
@@ -3143,7 +3209,7 @@
  {
   "key": "p54jason",
   "file": "assets/p54jason.glb",
-  "bytes": 2207628,
+  "bytes": 2197668,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3185,13 +3251,13 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
@@ -3204,13 +3270,25 @@
     "secs": 2.57,
     "kind": "sit",
     "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 4.26,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.22,
+    "kind": "other",
+    "note": ""
    }
   ]
  },
  {
   "key": "p54jasonh",
   "file": "assets/p54jasonh.glb",
-  "bytes": 4339616,
+  "bytes": 4277244,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3229,7 +3307,7 @@
  {
   "key": "p54lily",
   "file": "assets/p54lily.glb",
-  "bytes": 2325032,
+  "bytes": 2358868,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3283,18 +3361,30 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
     "secs": 0.67,
     "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.07,
+    "kind": "other",
     "note": ""
    }
   ]
@@ -3302,7 +3392,7 @@
  {
   "key": "p54mala",
   "file": "assets/p54mala.glb",
-  "bytes": 2550056,
+  "bytes": 2671752,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3363,13 +3453,37 @@
     "secs": 0.63,
     "kind": "walk",
     "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.9,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.14,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_L",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_R",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
    }
   ]
  },
  {
   "key": "p54meiling",
   "file": "assets/p54meiling.glb",
-  "bytes": 1809788,
+  "bytes": 1905832,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3423,18 +3537,42 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
     "secs": 0.67,
     "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.94,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.18,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_L",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_R",
+    "secs": 9.97,
+    "kind": "stand",
     "note": ""
    }
   ]
@@ -3442,7 +3580,7 @@
  {
   "key": "p54meilingh",
   "file": "assets/p54meilingh.glb",
-  "bytes": 3846136,
+  "bytes": 3783592,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3461,7 +3599,7 @@
  {
   "key": "p54ravi",
   "file": "assets/p54ravi.glb",
-  "bytes": 2473720,
+  "bytes": 2597736,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3522,13 +3660,37 @@
     "secs": 0.63,
     "kind": "walk",
     "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 4.17,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.18,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_L",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_R",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
    }
   ]
  },
  {
   "key": "p54rose",
   "file": "assets/p54rose.glb",
-  "bytes": 1839652,
+  "bytes": 1935780,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3582,18 +3744,42 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
     "secs": 0.67,
     "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 3.6,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hurry_Own",
+    "secs": 2.35,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sit_Stool",
+    "secs": 4.8,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_Say",
+    "secs": 3.46,
+    "kind": "sit",
     "note": ""
    }
   ]
@@ -3601,7 +3787,7 @@
  {
   "key": "p54roseh",
   "file": "assets/p54roseh.glb",
-  "bytes": 3904424,
+  "bytes": 3815616,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3620,7 +3806,7 @@
  {
   "key": "p54ryan",
   "file": "assets/p54ryan.glb",
-  "bytes": 1895468,
+  "bytes": 1947432,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3674,26 +3860,32 @@
     "take": "Relax_Stand",
     "secs": 7.97,
     "kind": "stand",
-    "note": ""
+    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
    },
    {
     "take": "Hands_Pockets",
     "secs": 7.97,
     "kind": "other",
-    "note": ""
+    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
    },
    {
     "take": "Running",
     "secs": 0.67,
     "kind": "walk",
     "note": ""
+   },
+   {
+    "take": "Walk_Own",
+    "secs": 4.32,
+    "kind": "walk",
+    "note": "THEIR OWN WALKS, one a person, nine of them (p54*: Walk_Own; eight a Hurry_Own beside it): recordings of people from the CMU library (credited), laid whole on the body as it was modelled (tools/manwalk.mjs; which recording, its numbers: masters/v32.0/people/moves.sh). Each passes tools/gaitsym.mjs and tools/walkread.mjs; the ground each covers in a step is in c_ygait.js GOES54."
    }
   ]
  },
  {
   "key": "p54ryanh",
   "file": "assets/p54ryanh.glb",
-  "bytes": 3768424,
+  "bytes": 3713432,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3712,7 +3904,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2852272,
+  "bytes": 2984188,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3844,32 +4036,32 @@
     "take": "Turn_83",
     "secs": 1.2,
     "kind": "other",
-    "note": ""
+    "note": "A turn where she stands, a recorded person's (CMU 69_17, tools/manturn.mjs, masters/v33.0/people/woman.sh): 83 degrees to her left, 1.2 s. Begins and ends in Rest; the film turns the body by c_yfilm.js TURN55. From build 254."
    },
    {
     "take": "Turn_45R",
     "secs": 0.95,
     "kind": "other",
-    "note": ""
+    "note": "A turn where she stands (CMU 69_17): 45 to her right, 0.95 s. Build 254."
    },
    {
     "take": "Turn_162R",
     "secs": 2.1,
     "kind": "other",
-    "note": ""
+    "note": "A turn where she stands (CMU 69_17): 162 to her right, 2.1 s. Build 254."
    },
    {
     "take": "Turn_178",
     "secs": 2.3,
     "kind": "other",
-    "note": ""
+    "note": "A turn where she stands (CMU 69_17): 178 to her left, 2.3 s. Build 254."
    }
   ]
  },
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 7235792,
+  "bytes": 8231596,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3888,7 +4080,7 @@
  {
   "key": "p55clerk",
   "file": "assets/p55clerk.glb",
-  "bytes": 5780280,
+  "bytes": 5812260,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4038,7 +4230,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2868820,
+  "bytes": 3042036,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,

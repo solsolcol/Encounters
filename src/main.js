@@ -7,10 +7,12 @@ import LIGHT_SEEDS from './lightseeds.json';
 import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
 import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
 import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
+import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
 import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_ } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
    show full quality"), which is only a sane download packed with meshopt —
@@ -2930,7 +2932,7 @@ function chillTick() {
   chill.last = now;
   if (chill.k !== chill.to) chill.k = chill.to > chill.k ? Math.min(chill.to, chill.k + dt / chill.secs) : Math.max(chill.to, chill.k - dt / chill.secs);
   chill.beat *= Math.exp(-dt * 5.5);
-  chillPaint(chill.k > 0.002 && (CHILL_LIVE(state) || (chill.cine && state === 'cine')));
+  chillPaint(chill.k > 0.002 && (CHILL_LIVE(state) || (chill.cine && state === 'cine' && !sightOn())));      // (a film shot again draws it itself: sightPass)
 }
 /* written only when a value moves (the signature), and taken off entirely at 0: a layer that is not shown is not
    composited, and the canvas carries no filter at all */
@@ -3086,6 +3088,65 @@ function pressPass(band) {
     renderer.autoClear = true;
     press.drawn++;
   } catch (err) { press.ok = false; pressFree(); renderer.autoClear = true; console.warn('press: off for this session', err); }
+}
+/* v35.0 · THE EDGES OF HIS SIGHT, IN A FILM THAT IS SHOT AGAIN (28 Dec 2026; four readers of episode 5 chapter 3's dark endings who knew nothing: "a fuzzy oval whose rim is LIGHTER than the picture, blue, then magenta: a diving mask, a cheap filter, a video game's damage"). The cold (kit.chill), the picture pressed in
+   (kit.press) and the glow at the edges (kit.edge) were three layers over each other, two of them of the page: an oval of blurred picture, blue laid over black, red over that. In a film whose pictures are laid again (`filmLife.<film>.shots`) they are one, drawn into the picture before its look, and only in his own eyes' pictures. THE LAW OF IT: at the edge light is only ever TAKEN AWAY.
+   Its colour goes with it, over the whole of the picture, so no patch of it stands alone; black stays black; and what is there goes a little out of focus, its lights let down before they are spread; its darkness closes as heavy lids do, unevenly, never as an oval, its border going slowly on by itself and with the heart; and the darker the picture is, the less of all of it. What a chapter asks
+   (k, secs, tint, beat, cine) and how it comes and goes is untouched; a film with no `shots`, play, and every chapter that declares none draw them exactly as before, to the last bit.
+   One copy of the picture and one quad over it, as the press; how bright the picture is, is asked of eighty of its points, once a corner of the quad, never read back */
+const SIGHT_VERT = `
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; varying vec2 vUv; flat varying float vL;
+void main() {
+  vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); float s = 0.0;
+  for (int j = 0; j < 10; j++) for (int i = 0; i < 8; i++) s += dot(textureLod(map, mix(box.xy, box.zw, (vec2(float(i), float(j)) + 0.5) / vec2(8.0, 10.0)) / res, 0.0).rgb, vec3(0.2126, 0.7152, 0.0722));
+  vL = s / 80.0;
+}`, SIGHT_FRAG = `
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float L; uniform float pr; uniform float t; uniform float beat;
+uniform float kP; uniform float kC; uniform float kR; uniform vec3 cT; uniform vec3 rT;
+varying vec2 vUv; flat varying float vL;
+float h21(vec2 p) { uint h = uint(int(p.x) + 4096) * 0x9E3779B1u + uint(int(p.y) + 4096) * 0x85EBCA77u; h ^= h >> 16u; h *= 0x85EBCA6Bu; h ^= h >> 13u; h *= 0xC2B2AE35u; h ^= h >> 16u; return float(h & 0xFFFFFFu) / 16777216.0; }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+void main() {
+  vec2 p = vUv * res, c = 0.5 * (box.xy + box.zw), hs = 0.5 * (box.zw - box.xy), d = p - c, sg = sign(d), lo = box.xy + 0.5, hi = box.zw - 0.5;
+  if (abs(d.x) > hs.x || abs(d.y) > hs.y) { gl_FragColor = vec4(textureLod(map, vUv, 0.0).rgb, 1.0); return; }
+  vec2 m = clamp(1.0 - (hs - abs(d)) / L, 0.0, 1.0), mm = m * m, n = d / L;
+  float e = pow(pow(m.x, 3.0) + pow(m.y, 3.0), 1.0 / 3.0);
+  /* its border: eaten in here, drawn back there, going on by itself; and so wide a falling off that there is nowhere it begins (the first cut had one: a torn green edge on a lit wall) */
+  float b = e + 0.34 * (vn(n * 0.8 + vec2(3.1, t * 0.10)) - 0.5) + 0.10 * (vn(n * 1.9 + vec2(-t * 0.15, 7.7)) - 0.5) + 0.035 * sin(t * 1.25) + 0.10 * beat;
+  float g = mix(0.30, 1.0, smoothstep(0.02, 0.17, vL));      // (the darker the picture, the less of it)
+  vec2 sp = clamp(p + sg * 0.20 * min(1.0, kP * (1.0 + 0.15 * beat)) * L * mm, lo, hi); vec3 Y = vec3(0.2126, 0.7152, 0.0722);
+  vec3 was = textureLod(map, sp / res, 0.0).rgb, col = was; float lim = max(was.r, max(was.g, was.b));
+  if (kC > 0.0) {
+    /* (the colour goes with its light, over the whole of the picture: a wall's blue share left alone at the edge read as a cold window's light, and the one patch in the middle that had kept its colour as an orange lamp: a judge, 28 Dec 2026) */
+    float w = smoothstep(-0.45, 1.25, b) * min(1.0, 0.45 + kC), f = smoothstep(0.18, 0.75, w);
+    /* (and an eye that fails goes out of focus there: whatever is brighter than the place about it is let down first, so no lamp is spread over the dark beside it) */
+    if (f > 0.02) { float r = (0.35 + 0.65 * f) * (2.0 + 7.0 * kC) * pr, a0 = h21(floor(p)) * 6.2831853; vec3 top = vec3(2.4 * vL + 0.05), s = min(col, top); for (int i = 0; i < 10; i++) { float a = float(i) * 2.39996323 + a0, q = r * sqrt((float(i) + 0.5) / 10.0); s += min(top, textureLod(map, clamp(sp + vec2(cos(a), sin(a)) * q, lo, hi) / res, 0.0).rgb); } s /= 11.0; col = mix(col, s, f); lim = max(lim, max(s.r, max(s.g, s.b))); }
+    col = mix(col, vec3(dot(col, Y)), min(1.0, 0.45 * kC + 0.85 * w)) * mix(vec3(1.0), cT, 0.30 * w * w) * (1.0 - 0.08 * kC - g * 0.24 * w * kC);
+  }
+  if (kR > 0.0) col *= mix(vec3(1.0), rT, smoothstep(-0.10, 1.25, b) * min(1.0, 1.15 * kR)) * (1.0 - g * 0.35 * kR * smoothstep(0.4, 1.3, b));
+  if (kP > 0.0) { float k = min(1.0, kP * (1.0 + 0.15 * beat)), a = smoothstep(0.05 - 0.15 * k, 1.45 - 0.25 * k, b); col = mix(col, vec3(dot(col, Y)), 0.5 * a) * (1.0 - g * min(1.0, 0.42 + 0.62 * k) * a); }
+  gl_FragColor = vec4(min(col, vec3(lim)), 1.0);
+}`;
+const sight = { tex: null, mesh: null, scene: null, cam: null, w: 0, h: 0, ok: true, check: false, drawn: 0, k: null, lum: null };
+const sightOn = () => state === 'cine' && !!cine && !!CH.filmLife && LIFE.again;
+function sightBuild() {
+  if (sight.mesh) return; const V3 = () => ({ value: new THREE.Vector3(1, 1, 1) }), U = { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, cT: V3(), rT: V3() }; for (const k of ['L', 'pr', 't', 'beat', 'kP', 'kC', 'kR']) U[k] = { value: 0 };
+  sight.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, vertexShader: SIGHT_VERT, fragmentShader: SIGHT_FRAG, depthTest: false, depthWrite: false, toneMapped: false })); sight.mesh.frustumCulled = false; sight.scene = new THREE.Scene(); sight.scene.add(sight.mesh); sight.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  try { renderer.compile(sight.scene, sight.cam); } catch (err) { console.warn('sight: compile', err); }
+}
+function sightFree() { if (sight.tex) sight.tex.dispose(); sight.tex = null; sight.w = sight.h = 0; }
+/* a colour as what it leaves of the light: its own strongest part whole, the others by their share, never quite nothing */
+const sightTint = (r, g, b, out) => { const m = Math.max(r, g, b, 1e-6); return out.set(0.10 + 0.90 * r / m, 0.10 + 0.90 * g / m, 0.10 + 0.90 * b / m); };
+function sightPass(band) {
+  const s = lifeOut ? 0 : LIFE.sense, kP = press.cine ? press.k * s : 0, kC = chill.cine ? chill.k * s : 0, kR = edgeG.cine ? edgeG.k * s : 0; sight.k = [kP, kC, kR]; if (!sight.ok || Math.max(kP, kC, kR) <= 0.002) return; sightBuild(); renderer.getDrawingBufferSize(_prv); const w = _prv.x | 0, h = _prv.y | 0; if (w < 2 || h < 2) return;
+  if (!sight.tex || sight.w !== w || sight.h !== h) { if (sight.tex) sight.tex.dispose(); sight.tex = new THREE.FramebufferTexture(w, h); sight.tex.minFilter = sight.tex.magFilter = THREE.LinearFilter; sight.w = w; sight.h = h; sight.check = true; }
+  try {
+    const gl = renderer.getContext(); if (sight.check) gl.getError(); renderer.copyFramebufferToTexture(sight.tex); if (sight.check) { sight.check = false; const e = gl.getError(); if (e !== gl.NO_ERROR) { sight.ok = false; sightFree(); console.warn('sight: this drawing buffer cannot be copied (' + e + '); off for this session'); return; } }
+    const U = sight.mesh.material.uniforms; let y0 = 0, y1 = h; if (band && letterbox) { renderer.getSize(_prs); const sy = h / Math.max(1, _prs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
+    U.map.value = sight.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1); U.L.value = Math.max(1, 0.85 * Math.min(w, y1 - y0) / 2); U.pr.value = renderer.getPixelRatio(); U.t.value = cine.t; U.beat.value = Math.min(1.5, Math.max(press.k > 0.002 ? press.beat * press.beatK / 0.15 : 0, chill.beat)); U.kP.value = kP; U.kC.value = kC; U.kR.value = kR;
+    { const T = chill.tint ? chill.tint[1] : [104, 158, 232]; sightTint(T[0], T[1], T[2], U.cT.value); const E = edgeG.color.split(','); sightTint(+E[0], +E[1], +E[2], U.rT.value); if (press.tint && kR <= 0) { sightTint(press.tint[0], press.tint[1], press.tint[2], U.rT.value); U.kR.value = kP; } }
+    renderer.autoClear = false; renderer.render(sight.scene, sight.cam); renderer.autoClear = true; sight.drawn++;
+  } catch (err) { sight.ok = false; sightFree(); renderer.autoClear = true; console.warn('sight: off for this session', err); }
 }
 function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; press.cine = false; press.tint = null; press.beatK = 0.15; press.flare = 0; pressFree(); }
 /* v33.0 · THE FILM'S LOOK (the ninety-fourth seam; R32 and R33 of episode 5 chapter 5, Chad, 21 Dec 2026: "How to improve the
@@ -12583,7 +12644,7 @@ function edgeTick() {
   const el = edgeG.el || (edgeG.el = $('edgeGlow')); if (!el) return;
   const now = performance.now(), dt = edgeG.last ? Math.min(0.25, (now - edgeG.last) / 1000) : 0; edgeG.last = now;
   if (edgeG.k !== edgeG.to) edgeG.k = edgeG.to > edgeG.k ? Math.min(edgeG.to, edgeG.k + dt / edgeG.secs) : Math.max(edgeG.to, edgeG.k - dt / edgeG.secs);
-  const show = edgeG.k > 0.002 && (state === 'play' || (edgeG.cine && state === 'cine'));
+  const show = edgeG.k > 0.002 && (state === 'play' || (edgeG.cine && state === 'cine' && !sightOn()));
   if (show !== edgeG.on) { edgeG.on = show; el.classList.toggle('hide', !show); }
   if (!show) { if (edgeG.k === 0 && edgeG.to === 0) edgeG.last = 0; return; }
   const sig = edgeG.color + ' ' + edgeG.k.toFixed(2);
@@ -15028,14 +15089,14 @@ function worldSfxKeep(s) {
 /* v35.0 · THE HUNDRED-AND-TWELFTH SEAM, `ctx.lib.people` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality ... body movements"; "be very careful not to break anything"; "you can add more things ... but not delete or remove anything"): THE FINALE'S BODIES FOR
    A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
    LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
-const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
+const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted || !HEAR.feet() ? null : worldSfxKeep(snd(name, vol * HEAR.feet(), rate, pan, 0, HEAR.out())) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-FIRST SEAM, `ctx.lib.light` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality"; R198: "bring everything up to until dawn's standard"): THE FINALE'S LIGHT ON ANYBODY. A chapter names who, and the lamps one can see (src/light/index.mjs:
    every word of it is written there), and each of them has a lit side and a shaded one from those lamps, the edge from the lamp behind, the shade of nose and jaw, black hair that is black, and a soft shade under their shoes. JUST BEFORE THE PICTURE IS DRAWN each has the same paint in another light, RIGHT AFTER IT their own back:
    no material, film, look or save of the chapter ever sees it. No light is added to any scene. `STUDIO`: what the grey studio every scene mirrors gives a body from the sides, from above and from below, at a strength of one (measured, 25 Dec 2026: a white ball in it alone; 3.2, 2.6, 6.0 and 2.2 from its four sides: their mean, since nothing in any place stands where its brightest wall is). A chapter that names nobody: one test of an empty list a frame */
 const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE, { scene, camera, studio: () => { const k = scene.environment ? scene.environmentIntensity : 0; for (let i = 0; i < 3; i++) studioNow[i] = STUDIO[i] * k; return studioNow; }, alien: (o) => LAMPS.others.has(o), tall: () => renderer.domElement.height });
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
-  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K) },      // v35.0 (seams 112 and 121)
+  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
@@ -15058,7 +15119,7 @@ const CHCTX = {
     const L = CH.filmLife && LIFE.list(CH.filmLife, name); if (!L || !L.length || !film) return;
     const at = yaw.position.clone(), own = camera.position.clone(), was = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov], F = { name, t: 0, dark: true };
     try {
-      if (film.begin) film.begin(null, null); LIFE.begin(name, LIFE.declOf(CH.filmLife, name), CH.filmLife.found && CH.filmLife.found[name]); lifeFilm = F; gradeSync();
+      sightBuild(); if (film.begin) film.begin(null, null); LIFE.begin(name, LIFE.declOf(CH.filmLife, name), CH.filmLife.found && CH.filmLife.found[name]); lifeFilm = F; gradeSync();
       for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); if (name === 'intro') LIFE_ROLLED.add(CH.filmLife); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
     } finally {
       LIFE.forget(); lifeFilm = null; gradeSync(); if (grade.film === 2) { grade.to = null; gradeSync(); } kitFocus(null, { secs: 0 });
@@ -16500,7 +16561,16 @@ function duckSync() {
   g.cancelScheduledValues(now);
   g.setValueAtTime(g.value, now);
   g.linearRampToValueAtTime(on ? mixDuck() : 1, now + (on ? 0.12 : 0.45));
+  HEAR.duck(on);                       // v35.0 (seam 124): and the place a film is heard in, by as much as its chapter says
 }
+/* v35.0 · THE HUNDRED-AND-TWENTY-FOURTH SEAM, `filmSound` and a shot's `hear` (Chad's R291, 28 Dec 2026: "a total upgrade that follows the until dawn style ... zoomed out, zoomed in, over the shoulder"): A PICTURE IS HEARD FROM WHERE IT IS TAKEN (src/films/hear.mjs: every word of it is written there). A chapter's room tones belong to its play:
+   as a film begins they go quiet, and under every one of its pictures there is the same nothing. Here a chapter says which loops are a film's place, how much of each one hears who stands with its people, and beside a picture that is taken from elsewhere what is near there, what is far, what comes with the cut; and whoever walks in the picture is
+   heard walking, as many as they are and as near. The film's own cues, words and music are as they were; a cue of a picture is a cue of the film (skipped, faded, silent under the mute as they are). A CHAPTER THAT DECLARES NONE: one test of a word that is not there a frame; no node is made, no level moved, bit for bit as before (the fixture: hear*) */
+const HEAR = hearLib({ ctx: () => actx, master: () => masterOut(), bg: () => bgOut(), amb: () => ambGain, voices: () => voiceOut, speaking: () => liveVoices.size > 0, loop: n => packLoops[n], camera, narrow: () => camera.aspect < 1, eye: () => yaw.position, other: () => LIFE.other, step: (n, vol, pan, rate) => { const s = muted ? null : snd(n, vol, rate, pan, 0, HEAR.out()); if (s && cine) { s.__kind = n; cineVoices.push(s); } },
+  head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null) });
+const hearShots = name => { const D = CH.filmLife && CH.filmLife[name]; return D && Array.isArray(D.shots) ? D.shots : []; };
+const hearNeeds = name => { const q = HEAR.needs(CH.filmSound, name, hearShots(name)); return [...q.loops, ...[...q.kinds].map(k => (STING_SAMPLE[k] ? STING_SAMPLE[k][0] : k))]; };
+function hearFilm(c) { c.hears = true; for (const q of HEAR.begin(CH.filmSound, c.name || c.inPlay || '', hearShots(c.name || c.inPlay || ''), camera.aspect < 1, c.dur, n => (packLoops[n] && packLoops[n].want) || 0)) { q.place = true; c.stings.push(q); } }
 /* v31.0 (R58, the 87th seam) · A CHAPTER'S OWN MIX: `mix: { duck, limit }`, both optional. Chad, of episode 5 chapter 3:
    "The background music is all too soft". Its music raised to be heard, two things follow, both measured by
    tools/probes/mixrender.mjs (every film rendered as the game plays it): (1) under a line the music must dip further than
@@ -16917,6 +16987,7 @@ function warmPlaySet() {
      source the way a scene's are — a film plays minutes into play, but a
      cue whose sample has not decoded is silent by design */
   if (CH.films) for (const f of Object.values(CH.films)) warmCues(cuesOf(f));
+  if (CH.filmSound) for (const f of Object.keys(CH.films || {})) packWarm(hearNeeds(f));      // v35.0 (seam 124)
 }
 
 /* WHAT A SCENE ASKS FOR, READ OFF THE SCENE.
@@ -16975,6 +17046,7 @@ function introSamples() {
      18 s of it, on the cut into the taxi). A chapter that names them has them unpacked with the film's own sounds, before it begins;
      no other chapter names any, and its list is what it was */
   for (const n of (Array.isArray(CH.introBeds) ? CH.introBeds : [])) out.add(n);
+  if (CH.filmSound) for (const n of hearNeeds('intro')) out.add(n);      // v35.0 (seam 124): what its pictures are heard with
   return [...out];
 }
 function warmIntroSet() { packWarm(introSamples()); }
@@ -17762,7 +17834,7 @@ function herRelease() {             // setChapter: into a chapter where she cann
 /* (R125, 23 Dec 2026) WHAT WAS ASKED FOR, AND COULD IT BE HEARD: a probe's list, null for every player. The finale's voice in his mouth was asked for, and silent, in every normal sitting for five
    days: its eleven takes were never decoded unless he came by a Continue, and the probe that passed them read the asking alone */
 let sndAsk = null;
-function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+function snd(name, vol = 1, rate = 1, pan = 0, offset = 0, into = null) {      // (v35.0, seam 124: `into`, the place a film is heard in, for a step and a picture's own sound; absent, the way every sound goes)
   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
   if (muted) return null;
   const buf = sndBuf(name);
@@ -17781,7 +17853,7 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
     g.connect(pn);
     out = pn;
   }
-  out.connect(outFor(name));
+  out.connect(into || outFor(name));
   if (isVoice(name)) voiceHold(s, name);
   if (offset > 0) s.start(0, Math.min(offset, Math.max(0, buf.duration - 0.01))); else s.start();
   s.__g = g;        // so a caller can ramp it down instead of cutting it dead
@@ -17789,7 +17861,7 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
 }
 
 // the 60 ms inset hides the silence mp3 decoding pads onto both ends
-function loopVol(name, vol) {
+function loopVol(name, vol, tau = 0.3) {
   let L = packLoops[name];
   if (!L) L = packLoops[name] = { want: 0, gain: null, started: false };
   L.want = vol;
@@ -17820,7 +17892,7 @@ function loopVol(name, vol) {
      re-aiming an exponential approach at the SAME target from wherever it
      has got to is the same curve (the approach is memoryless) — so a repeat
      only queued another automation event for the audio thread to walk. */
-  if (L.gain && L.set !== L.want) { L.gain.gain.setTargetAtTime(L.want, actx.currentTime, 0.3); L.set = L.want; }
+  if (L.gain && L.set !== L.want) { L.gain.gain.setTargetAtTime(L.want, actx.currentTime, tau); L.set = L.want; }
 }
 function loopPan(name, v) {
   const L = packLoops[name];
@@ -18034,12 +18106,15 @@ function updateAudioFrame(t) {
      its music brought up with it. A chapter that declares no vision multiplies every bed by exactly 1. */
   const visS = vis.decl && vis.decl.sound;
   const visDuck = visS && visS.duck ? 1 - visS.duck * vis.k : 1;
+  const hears = HEAR.on;                 // v35.0 (seam 124): a film that says what is heard in it, and for two seconds after
   for (const [name, vol, pan, rate] of (amb.beds || AMBIENCE_DEFAULT.beds)) {
+    if (hears) { loopVol(name, inWorld ? Math.round(HEAR.level(name, vol) * duckOf(name) * visDuck * 400) / 400 : 0, 0.07); { const s = HEAR.side(name); if (s != null || pan !== undefined) loopPan(name, (pan || 0) + Math.round((s || 0) * 50) / 50); } if (rate !== undefined) loopRate(name, rate); liveLoops.add(name); continue; }
     loopVol(name, inWorld ? vol * duckOf(name) * visDuck : 0);
     if (pan !== undefined) loopPan(name, pan);
     if (rate !== undefined) loopRate(name, rate);
     liveLoops.add(name);
   }
+  if (CH.filmSound) HEAR.rest(new Set((amb.beds || AMBIENCE_DEFAULT.beds).map(b => b[0])), (n, v, p) => { loopVol(n, inWorld ? Math.round(v * duckOf(n) * visDuck * 400) / 400 : 0, 0.07); if (p !== undefined) loopPan(n, Math.round(p * 50) / 50); liveLoops.add(n); }, loopRetire);
   if (visS) for (const L of [visS.bed, visS.music]) if (L && L[0]) {
     loopVol(L[0], inWorld ? (+L[1] || 0.5) * vis.k * duckOf(L[0]) : 0);
     liveLoops.add(L[0]);
@@ -23365,6 +23440,24 @@ const STING_SAMPLE = {
   u54tight: ['u54tight', 1],        // fx, 1.05 s, cue ~0.8: a strand reaches Ryan and pulls tight; its hit at 0.65 s
   u54whistle: ['u54whistle', 1],    // fx, 1.21 s, cue ~0.8: the soldiers' whistle from nowhere; its hit at 0.08 s
   /* E5C4 FX END */
+  /* E5C4 FILMS BEGIN: v35.0, what the pictures of its films are heard with (masters/v32.0/sound/film/make.py; every pick and why in masters/v32.0/sound/picks.json) */
+  u54bins: ['u54bins', 1],          // bed, 11.13 s: THE LIVING NIGHT: the insects of the road, near. They stop where the tree is (a loop)
+  u54car: ['u54car', 1],            // fx, 6.81 s: one car far down the road, going away; its hit at 2.43 s
+  u54cloth2: ['u54cloth2', 1],      // fx, 1.17 s: somebody turns near the lens: a shirt and a bag's strap; its hit at 0.77 s
+  u54plate: ['u54plate', 1],        // fx, 0.90 s: the stalls: spoon and fork put down on a plate; its hit at 0.4 s
+  u54ryin1: ['u54ryin1', 1],        // fx, 0.69 s: THE BOY'S BREATH, drawn, and held; its hit at 0.14 s
+  u54ryout2: ['u54ryout2', 1],      // fx, 0.68 s: the boy lets his breath go: another; its hit at 0.14 s
+  u54shut: ['u54shut', 1],          // fx, 3.11 s: a stall's shutter pulled down, far off; its hit at 0.4 s
+  u54st1: ['u54st1', 1],            // fx, 0.37 s: one step on the footway, near; its hit at 0.04 s
+  u54st2: ['u54st2', 1],            // fx, 0.37 s: one step on the footway, near; its hit at 0.03 s
+  u54st3: ['u54st3', 1],            // fx, 0.37 s: one step on the footway, near; its hit at 0.03 s
+  u54st4: ['u54st4', 1],            // fx, 0.37 s: one step on the footway, near; its hit at 0.04 s
+  u54st5: ['u54st5', 1],            // fx, 0.37 s: one step on the footway, near; its hit at 0.08 s
+  u54stir: ['u54stir', 1],          // fx, 2.71 s: leaves of one branch moving with no wind; its hit at 1.79 s
+  u54stool: ['u54stool', 1],        // fx, 1.21 s: the stalls: a plastic stool pushed back, behind them; its hit at 0.41 s
+  u54tube: ['u54tube', 1],          // fx, 0.63 s: a stall's light goes out: a tube gone, back for a blink, gone; its hit at 0.22 s
+  u54zin: ['u54zin', 1],            // copy, 0.75 s: Zavier draws a slow breath by the nose
+  /* E5C4 FILMS END */
   /* E5C5 FX BEGIN: v33.0, episode 5 chapter 5's effects, beds and music (masters/v33.0/sound/STING_ROWS.txt; every pick and why in masters/v33.0/sound/picks.json) */
   u55bac: ['u55bac', 1],            // bed, 22.13 s, cue ~0.55: his room and hers: the air conditioner (a loop)
   u55bang: ['u55bang', 1],          // fx, 5.79 s, cue ~0.8: the banging inside the wall by the mirror (four takes: never the same twice running); its hit at 0.67 s
@@ -23653,7 +23746,7 @@ function stopCineVoices(keepSpeech = false) {
 /* every cue a scene fires, and whether it made a sound — a probe and a
    harness can read this where a screenshot hears nothing (v5.13) */
 const stingLog = [];
-function sting(kind, vol = 1) {
+function sting(kind, vol = 1, pan = 0, rate = 1, into = null) {      // (v35.0, seam 124: a picture's own cue may stand to one side; every other as it was)
   // the heart hears these even when the speakers are off
   if (kind === 'boom') pulseSpike(0.7);
   if (kind === 'scream' || kind === 'gscream') pulseSpike(0.95);
@@ -23665,7 +23758,7 @@ function sting(kind, vol = 1) {
   if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
   const smp = STING_SAMPLE[kind];
   if (smp) {
-    const src = snd(smp[0], smp[1] * vol);
+    const src = snd(smp[0], smp[1] * vol, rate, pan, 0, into);
     if (src) { src.__kind = kind; if (cine) cineVoices.push(src); rec.how = 'sample'; return; }   // v15.3: named, for sfxFade
     rec.how = packBufs[smp[0]] ? 'ctx-' + (actx ? actx.state : 'none') : (packJson && packJson[smp[0]] ? 'decoding' : 'no-pack');
     if (STING_SYNTH.has(kind)) sndLateDrop(smp[0]); else if (sndLate.has(smp[0])) sndLate.get(smp[0]).kind = kind;
@@ -23855,6 +23948,7 @@ function setChapter(key) {
   applyDaylight();                 // and so is the time of day
   applyRender();                   // and its drawing budget on a phone (v26.1, the forty-ninth seam)
   kitReset();                      // v7.0: and the play kit starts clean for it
+  HEAR.drop();                     // v35.0 (seam 124): nor anything of a film still going down
   silenceChapterLoops();           // and so is the room tone
   mixSync();                       // v31.0: and its own mix (the 87th seam): its limiter laid or taken out
   releaseChapterSounds(leaving);   // v14.16: and the chapter left lets its decoded sounds go
@@ -24035,6 +24129,7 @@ function cineSeek(t) {
 function cineUpdate() {
   const c = cine;
   if (!c) return;
+  if (CH.filmSound && !c.hears) hearFilm(c);      // v35.0 (seam 124): its first moment, before any cue of it is asked for
   const now = performance.now();
   let rdt = (now - c.last) / 1000;
   c.last = now;
@@ -24054,10 +24149,11 @@ function cineUpdate() {
   for (const tr of c.tracks) if (tr.pauses && !tr.done && tr.t0 > before - 1e-9 && tr.t0 < c.t) c.t = tr.t0;
   for (const s of c.stings) {
     if (!s.fired && s.at > before - 1e-9 && s.at <= c.t) {
-      s.fired = true; sting(s.kind, s.vol === undefined ? 1 : s.vol);
+      s.fired = true; sting(s.kind, s.vol === undefined ? 1 : s.vol, s.pan, s.rate, s.place ? HEAR.out() : null);
     }
   }
   cineSeek(c.t);
+  if (c.hears) HEAR.at(c.t);             // v35.0 (seam 124): and what its picture is heard with
   if (c.ghostMix && ghostMixer) {
     const sp = c.ghostMix(c.t);
     if (sp > 0) ghostMixer.update(rdt * sp);
@@ -24104,6 +24200,7 @@ function cineEnd() {
   if (!c) return;
   cine = null; lifeFilm = null;
   cineDuck = null;                  // the room tone comes back up with the world
+  if (c.hears) HEAR.end();          // v35.0 (seam 124): what the film was heard in goes over to what play has
   camLens(CAM_FOV);                 // v6.12: a borrowed lens is always given back
   if (cineMusicK !== 1) { cineMusicK = 1; musicRamp(musicVolNow(), 1.5); }   // v6.6: and the music, if a film held it
   stopCineVoices(!c.skipped);       // v5.30: speech finishes unless the player cut it
@@ -25587,6 +25684,7 @@ function startDecision() {
      its scenes, plus the four lines spoken under the outcome cards. Read
      off the scenes rather than listed, for the reason in warmIntroSet. */
   for (const sc of (CH.scenes || [])) warmCues(cuesOf(sc));
+  if (CH.filmSound) (CH.scenes || []).forEach((sc, i) => packWarm(hearNeeds('end' + 'ABCDEFGH'[i])));      // v35.0 (seam 124)
   packWarm((CH.choices || []).map(c => (CH.sayPrefix || 'v') + c.k));
   /* and the NEXT chapter's sounds start downloading here, which is the one
      moment that is both late enough and early enough. Late, because a player
@@ -26679,6 +26777,7 @@ function tick(now = 0) {
      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
+  if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
@@ -26734,7 +26833,8 @@ function tick(now = 0) {
   } else vmScene.updateMatrixWorld();    // nothing to draw, but whatever reads a hand's matrix reads it fresh
   }
   if (OPT.lightMem) lightMemTick();      // v15: a compile on screen is remembered for the next curtain
-  if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
+  if (sightOn()) sightPass(band); else if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked; v35.0: in a film shot again the edges of his sight are one (sightPass)
+  if (sight.tex && state !== 'cine') sightFree();
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
   } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
@@ -27124,6 +27224,7 @@ async function skelLab(key, o = {}) {
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
+  hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
   rollOwed: (any) => rollOwed(any),
@@ -27131,7 +27232,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
   lifeKept: (name) => LIFE.kept(CH.filmLife, name),
   lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
-  lifeAt: (name, t, dur, off) => { if (off || !CH.filmLife) { LIFE.off(); return null; } const D = LIFE.declOf(CH.filmLife, name); if (LIFE.name !== name || LIFE.of !== CH.filmLife) { LIFE.begin(name, D, CH.filmLife.found && CH.filmLife.found[name]); LIFE.of = CH.filmLife; } if (!D) return null; LIFE.lay({ t, dur, event: false, now: t, black: false }); const e = camera.matrixWorld.elements; return { at: [e[12], e[13], e[14]], back: [e[8], e[9], e[10]], m: Array.from(e), fov: camera.fov, aspect: camera.aspect, laid: LIFE.laid, other: LIFE.other, shot: LIFE.shotAt }; },
+  lifeAt: (name, t, dur, off) => { if (off || !CH.filmLife) { LIFE.off(); return null; } const D = LIFE.declOf(CH.filmLife, name); if (LIFE.name !== name || LIFE.of !== CH.filmLife) { LIFE.begin(name, D, CH.filmLife.found && CH.filmLife.found[name]); LIFE.of = CH.filmLife; } if (!D) return null; LIFE.lay({ t, dur, event: false, now: t, black: false }); const e = camera.matrixWorld.elements; return { at: [e[12], e[13], e[14]], back: [e[8], e[9], e[10]], m: Array.from(e), fov: camera.fov, aspect: camera.aspect, laid: LIFE.laid, other: LIFE.away, shot: LIFE.shotAt }; },
                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
                     proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
                  chapterCard: (then, afterFilm, over) => playChapterCard(then || (() => {}), !!afterFilm, !!over),
@@ -27205,6 +27306,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                  focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, edge: focus.edge, nears: focus.nears, light: focus.light, left: focus.left, edges: focus.edges, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
+                 sight: () => ({ on: sightOn(), k: sight.k, drawn: sight.drawn, ok: sight.ok, held: !!sight.tex, built: !!sight.mesh }),   // v35.0: the edges of his sight in a film shot again
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),
                                  ok: press.ok, err: press.err, drawn: press.drawn, copied: press.copied, calls: press.calls,
                                  tex: !!press.tex, built: !!press.mesh, tint: press.tint ? press.tint.slice() : null, beatK: press.beatK, flare: press.flare }),

@@ -19,6 +19,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { DIR } from './testlib.mjs';
 import { homes, tag } from './tools/chapters.mjs';
+import { heard, heardOn } from './src/films/hear.mjs'; import { windowsOf } from './src/films/shots.mjs';
 
 const errs = [];
 const bad = (ch, msg) => errs.push(`${ch}: ${msg}`);
@@ -504,6 +505,17 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
   const chapSrcOf = {};
   for (const f of files) chapSrcOf[f.split('/').pop().replace(/\.js$/, '')] = readFileSync(join(chapDir, f), 'utf8');
   let warmChecked = 0;
+  /* v35.0 (28 Dec 2026, the hundred-and-twenty-fourth seam, `filmSound`: src/films/hear.mjs) WHAT A FILM'S PICTURES ARE HEARD WITH IS THERE, AND IS HEARD. A loop or a sound with no row or no file plays nothing and says nothing; a word that lands on no picture, or on one that wears another already, is a sound nobody
+     hears; one past the film's end never comes; and a name nobody has is a foot that never falls. Read on both screens, by the engine's own function */
+  let soundFilms = 0, soundCues = 0; const soundSaid = new Set(), OPUS = new Set(readdirSync(join(DIR, 'assets', 'audio-opus')).filter(f => f.endsWith('.ogg')).map(f => f.slice(0, -4)));
+  const soundCheck = (key, ch, label, dur) => { const S = ch.filmSound; if (!S) return; const once = (m) => { if (!soundSaid.has(key + m)) { soundSaid.add(key + m); bad(key, m); } }, has = (n, what) => { if (!HAVE_SOUND.has(n) || !OPUS.has(n)) once(`filmSound: ${what} names '${n}', which has not both its files (assets/audio, assets/audio-opus): nothing is heard`); };
+    for (const w in S.beds || {}) has(S.beds[w][0], `its bed '${w}'`); if (S.feet) { for (const k of ['few', 'ten', 'run']) if (S.feet[k]) has(S.feet[k], 'feet.' + k); for (const n of S.feet.own || []) has(n, 'feet.own'); } if (S.steps) for (const n of Object.values(S.steps.sounds || {}).flat()) has(n, 'steps');
+    const name = label.startsWith('film ') ? label.slice(5) : label.startsWith('scene ') ? 'end' + label.slice(6) : label, known = ['intro', 'closing', ...Object.keys(ch.films || {}), ...(ch.scenes || []).map((_, i) => 'end' + 'ABCDEFGH'[i])]; for (const n in S.films || {}) if (!known.includes(n)) once(`filmSound: it has no film '${n}'`);
+    const say = (S.films || {})[name], D = ch.filmLife && ch.filmLife[name], shots = D && Array.isArray(D.shots) ? D.shots : []; if (!say && !shots.some(q => q.hear !== undefined)) return; soundFilms++; const worn = new Set(), on = (say && say.on) || [], nw = (t) => !Number.isFinite(t);
+    for (const q of [...((say && say.under) || []), ...on, ...((say && say.sfx) || [])]) if (nw(q[0]) || q[0] < 0 || q[0] > dur) once(`${label}: a word of its sound stands at ${q[0]} s of ${dur.toFixed(2)}`);
+    for (const narrow of [true, false]) { const H = heard(S, name, shots, narrow, dur); for (const m of H.bad) once('filmSound: ' + m); for (const c of H.cues) { soundCues++; if (!STING_TO_SAMPLE[c.kind]) once(`${label}: '${c.kind}' of its pictures is not a kind in STING_SAMPLE: it plays nothing`); else has(STING_TO_SAMPLE[c.kind], label); if (!Number.isFinite(c.at) || c.at > dur) once(`${label}: '${c.kind}' of its pictures is cued at ${c.at} s of ${dur.toFixed(2)}: it never plays`); if (c.vol > 1) once(`${label}: '${c.kind}' is cued at ${c.vol}: never over 1 (v23.1): the file is made louder`); }
+      if (shots.length) for (const w of windowsOf(heardOn(shots, on), narrow, dur)) if (w[2].hear !== undefined) worn.add(w[2].hear); }
+    if (shots.length) on.forEach(([t, w]) => { if (!worn.has(w)) once(`${label}: what is heard from ${t.toFixed(2)} s on is worn by no picture, on either screen (another word lies on the picture that stands there)`); }); };
   for (const [key, ch] of Object.entries(chapters)) {
     /* what the chapter warms itself: warmSounds('x') / warmSounds(['x', ...]) */
     const csrc = chapSrcOf[key] || '';
@@ -568,10 +580,12 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
                    `${dur.toFixed(2)} s long (its last track ends there), so it can never play`);
         }
       }
+      soundCheck(key, ch, label, dur);
     }
   }
   console.log(`cue timing: ${scanned} cutscenes walked, every cue inside its own length`);
   console.log(`cue warming: ${warmChecked} fired samples checked against what the engine warms`);
+  console.log(`pictures heard: ${soundFilms} films say what their pictures are heard with, ${soundCues / 2} sounds of theirs, every loop, sound and foot a file with its row, every word on a picture`);
 }
 
 /* --- v14.16: WHAT A CHAPTER LOADS, IT DECLARES; WHAT A RIG PLAYS, ITS FILE HAS --
@@ -772,9 +786,12 @@ for (const f of readdirSync(join(DIR, 'assets')).filter(f => /^faces-\w+\.json$/
   const key = f.slice(6, -5), J = JSON.parse(readFileSync(join(DIR, 'assets', f), 'utf8')), src = readFileSync(join(chapDir, files.find(q => q.split('/').pop() === key + '.js') || ''), 'utf8');
   const reg = new Map([...readFileSync(join(DIR, 'src/voicelines.js'), 'utf8').matchAll(/\{[^{}]*\bid:\s*"([^"]+)"[^{}]*\}/g)].map(m => [m[1], +((m[0].match(/\bsecs:\s*([\d.]+)/) || [])[1] || 0)]));
   let lips = 0; for (const [k, q] of Object.entries(J.lines)) {
+    if (!reg.has(k) && /^u\d\d/.test(k) && src.includes("'" + k + "'")) { if (q.t) lips++; continue; }      // (a sound of the chapter's own that is no line and comes out of a mouth all the same: a murmur with no words, u53chant)
     if (!reg.has(k)) { errs.push(`ERR ${f}: '${k}' is no line of the registry`); continue; }
     if (q.t) { lips++; const s = q.s && q.s.secs; if (s && reg.get(k) && Math.abs(s - reg.get(k)) > 0.35) errs.push(`ERR ${f}: '${k}' has a face ${s} s long for a take of ${reg.get(k)} s: make the file again (masters/v34.0/faces/engine/pack.mjs)`); } }
-  const who = [...new Set(Object.keys(J.lines).map(k => k.slice(0, 4)))], said = [...reg.keys()].filter(k => who.includes(k.slice(0, 4)) && new RegExp(`\\b${k}\\b`).test(src) && !J.lines[k]);
+  /* (`unseen`, in the chapter's own page of faces, masters/v34.0/faces/chapters/<key>.json: the lines of somebody whose face moves that nobody ever sees them say: a thought, or his own lines in play, where the player is behind his eyes) */
+  const pg = join(DIR, 'masters/v34.0/faces/chapters', key + '.json'), un = existsSync(pg) && JSON.parse(readFileSync(pg, 'utf8')).unseen, unseen = un ? new RegExp(un) : null;
+  const who = [...new Set(Object.keys(J.lines).map(k => k.slice(0, 4)))], said = [...reg.keys()].filter(k => who.includes(k.slice(0, 4)) && new RegExp(`\\b${k}\\b`).test(src) && !J.lines[k] && !(unseen && unseen.test(k)));
   if (said.length) errs.push(`ERR ${f}: no face for ${said.length} line(s) the chapter says: ${said.join(', ')}`);
   for (const m of src.matchAll(/\[\s*'([a-z ]+)',\s*0?\.\d+\s*\]/g)) if (/MOOD/.test(src.slice(Math.max(0, m.index - 1800), m.index)) && !(J.feel || {})[m[1]]) errs.push(`ERR ${f}: a scene's mood '${m[1]}' is no feeling it holds`);
   console.log(`faces: ${f}: ${Object.keys(J.lines).length} lines, ${lips} with lips, ${Object.keys(J.feel || {}).length} feelings`);
@@ -915,7 +932,7 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
 if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(process.execPath, [join(DIR, 'tools', 'people', 'lift.mjs'), '--check'], { encoding: 'utf8' }); if (r.status !== 0) errs.push('people: src/people/lifted.mjs is not what the finale would give today: ' + String(r.stderr || r.stdout || r.error).trim().split('\n').pop()); console.log('the shared bodies are eased as the finale eases them:', r.status === 0); }
 
 /* v35.0 (28 Dec 2026, R291): A FILM SHOT AGAIN (`filmLife.<film>.shots`): every shot has its second and one kind; its first begins with the film; and where its lens is to be looked for, the place has been found beforehand (tools/films/keep.mjs): a search on the picture a cut falls on is two or three pictures late on a phone */
-for (const [key, ch] of Object.entries(chapters)) { const L = ch.filmLife; if (!L || typeof L !== 'object') continue; let n = 0; const KIND = ['eyes', 'face', 'over', 'two', 'thing', 'wide', 'with'];
+for (const [key, ch] of Object.entries(chapters)) { const L = ch.filmLife; if (!L || typeof L !== 'object') continue; let n = 0; const KIND = ['eyes', 'into', 'face', 'over', 'two', 'thing', 'wide', 'with'];
   for (const [film, D] of Object.entries(L)) { if (film === 'found' || !D || !Array.isArray(D.shots)) continue; let was = -1; for (const C of D.shots) { n++; const ks = KIND.filter(k => C && C[k] != null && !(k === 'with' && (C.over != null || C.near != null)));      /* (`with` beside `over`: who else belongs in it) */ if (!C || !Number.isFinite(C.t)) { errs.push(`${key}: filmLife.${film}: a shot with no second to begin at (t: ${C && C.t})`); continue; } if (ks.length !== 1) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s is ${ks.length ? ks.join(' and ') : 'of no kind'}`); if (C.t < was) errs.push(`${key}: filmLife.${film}: the shot at ${C.t.toFixed(2)} s stands after one that begins later`); was = C.t; }
     if (D.shots.length && Number.isFinite(D.shots[0].t) && D.shots[0].t > 0.01) errs.push(`${key}: filmLife.${film}: its first shot begins at ${D.shots[0].t.toFixed(2)} s: say what the film opens on (eyes: true)`);
     if (film === 'intro' && D.shots.length && !/rollShots\(\s*['"]intro['"]/.test(readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(key) ? key.slice(0, 2) : '', key + '.js'), 'utf8'))) errs.push(`${key}: its opening is shot again and nothing draws its shots under the curtain, so a phone may stop at a cut: its stage's preroll, yield* ctx.rollShots('intro', <the film>, <its end>)`);

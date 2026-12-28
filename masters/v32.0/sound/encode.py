@@ -168,6 +168,7 @@ def mbed(n, src, secs, start, af, fc=None):
     p = os.path.join(TMP, n + '_p.wav'); run('python3', '-I', os.path.join(M, 'v24.34/music/padloop.py'), lw, p)
     mus(n, p, 'anull')
 for n, o in PICKS.items():
+    if o.get('made') == 'film': continue      # (28 Dec 2026: what the films shot again are heard with: film/make.py)
     if only and n not in only: continue
     if n.startswith('_') or o.get('kind') == 'notmade': continue   # (v30.0: the voices' record and the sounds not made)
     if o.get('retired') and not only: continue                    # (a retired sound is not made again unless named)

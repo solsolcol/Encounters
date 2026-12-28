@@ -1,0 +1,9 @@
+/* tools/films/ways.js · WHERE EVERYBODY IS IN EVERY FILM, ten times a second, and the lens of the picture that stands: a question for tools/filmcheck/ask.mjs, half a minute, no browser. tools/films/heard.mjs and tools/probes/mixrender.mjs read from it who walks, how fast and how near the lens: the feet a picture is heard with (src/films/hear.mjs)
+     CH=e5c4 ENC_DIST=<a build> node tools/filmcheck/ask.mjs tools/films/ways.js > ways.json          (FRAME=phone: the phone's list of pictures)
+   { <film, by its check's name>: { T: its clock, L: [[t, his eyes' place, [the lens' place, its back, its fov] or null in his own eyes' pictures, { name: [x, y, z] }], ...] } } */
+const OUT = {}, v = new THREE.Vector3(), E = window.__enc, r2 = (x) => +x.toFixed(2), FN = (CH) => ['open', ...Object.keys((window.__CHAPTERS__[CH] || {}).films || {}), 'endA', 'endB', 'endC', 'endD'], KEY = E.chapter && typeof E.chapter === 'string' ? E.chapter : new URLSearchParams(location.search).get('ch');
+for (const fn of FN(KEY)) { let film, T; try { [film, T] = FILM(fn); } catch (e) { continue; } const name = fn === 'open' ? 'intro' : fn, end = T.end, L = [], who = Object.keys(cast);
+  for (let t = 0; t <= end + 1e-6; t += 0.1) { film.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(v); const eye = [r2(v.x), r2(v.y), r2(v.z)]; let lens = null; try { const q = E.lifeAt(name, t, end); if (q && q.other) lens = [r2(q.at[0]), r2(q.at[1]), r2(q.at[2]), r2(q.back[0]), r2(q.back[2]), Math.round(q.fov * 10) / 10]; E.lifeAt(name, t, end, true); } catch (e) { lens = null; }
+    const W = {}; for (const n of who) { const P = cast[n]; if (!P || !P.group || !P.group.visible || P.hidden) continue; const p = P.group.position; W[n] = [r2(p.x), r2(p.y), r2(p.z)]; } L.push([r2(t), eye, lens, W]); }
+  const TT = {}; for (const k in T) if (Number.isFinite(T[k])) TT[k] = +T[k].toFixed(3); OUT[fn] = { T: TT, L }; }
+return JSON.stringify(OUT);

@@ -2,6 +2,7 @@
 #   Since R187 the lips are made from the words (lips.py); of the voice network's work only the moment of each word and sound is still read. That much needs no network, no graphics card and no download: the script's words laid
 #   on the take by the small recogniser (say.py), a second or two a line. Out: rows.py's own shape with nothing on the face yet, for lips.py and engine/pack.mjs (chapter.sh, gzipped as data/<chapter>-rows.json.gz).
 #   `--not zv`: whoever is never seen while he speaks (the player). A word in neither list is named: write it in words.txt, never guess.
+#   A sound that is no line of the script (u53chant, a murmur with no words in it) may be named too: its sounds are put down as the recogniser hears them, and the lips are made of those.
 import os, sys, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import say
@@ -14,7 +15,7 @@ for k in K:
     if k in O: continue
     f = take(k)
     if not f: print(f'{k}: no take'); continue
-    x = wav(f); L = say.lay(V[k].get('text') or '', x); n = int(np.ceil(len(x) / 16000 * 30)) + 1; O[k] = dict(names=ARKIT, rate=30, w=[[0] * len(ARKIT)] * n, gap=[0] * n, say=L)
+    x = wav(f); L = say.lay((V.get(k) or {}).get('text') or '', x); n = int(np.ceil(len(x) / 16000 * 30)) + 1; O[k] = dict(names=ARKIT, rate=30, w=[[0] * len(ARKIT)] * n, gap=[0] * n, say=L)
     if L.get('miss'): miss[k] = L['miss']
     print(k, round(len(x) / 16000, 2), len(L['words']), 'words', ' '.join(L.get('miss') or []), flush=True)
     if len(O) % 20 == 0: json.dump(O, open(out + '.t', 'w')); os.replace(out + '.t', out)
