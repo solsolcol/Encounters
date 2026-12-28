@@ -1,0 +1,17 @@
+{
+ "id": "28143624-LENS",
+ "by": "LENS",
+ "commit": "e320715630c36d4da7029f2f269b7e8f0d5bf8e9",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "flat light",
+   "run": "bash farm-with/flatlight.sh 1500",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28143624-LENS.patch"
+}
