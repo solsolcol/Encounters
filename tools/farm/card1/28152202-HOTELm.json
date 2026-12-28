@@ -1,0 +1,16 @@
+{
+ "id": "28152202-HOTELm",
+ "by": "HOTEL",
+ "commit": "ea604340089b5cce6a23e5c6d64dc27fd5c0174a",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "thing net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 300",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28152202-HOTELm.patch"
+}
