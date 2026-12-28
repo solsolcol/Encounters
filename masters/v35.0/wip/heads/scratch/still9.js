@@ -1,0 +1,4 @@
+const o = {}; for (const n of NINE) { const L = cast[n].lv[0].find(q => q.userData.fx), X = L.userData.fx.L, d = X.data, sc = X.sc, nm = L.userData.fx.names, H = {}; const thr = [[4e-5, 0.03], [6e-5, 0.04], [8e-5, 0.05], [1e-4, 0.06], [1.5e-4, 0.08]].map(t => [t, 0]); const g = cast[n].group; const mm = mouthMm54(cast[n], L);
+  for (let e = 0; e < X.tot; e++) { const a = d[e * 2] | 0, b = d[e * 2 + 1] | 0, k = d[e * 2 + 1] >>> 24, x = ((a << 21) >> 21) * sc[k * 2], y = ((a << 10) >> 21) * sc[k * 2], z = (a >> 22) * 2.0019569 * sc[k * 2], u = ((b << 24) >> 24) * sc[k * 2 + 1], v = ((b << 16) >> 24) * sc[k * 2 + 1], w = ((b << 8) >> 24) * sc[k * 2 + 1], p = Math.hypot(x, y, z), q = Math.hypot(u, v, w); for (const t of thr) if (!(p < t[0][0] && q <= t[0][1])) t[1]++; }
+  o[n] = { mm: +mm.toFixed(1), tot: X.tot, keep: thr.map(t => +(t[1] / X.tot).toFixed(3)) }; }
+return o;

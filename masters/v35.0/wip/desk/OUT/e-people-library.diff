@@ -187,7 +187,7 @@ index 92756ac4..6a2aa483 100644
    const C = clipOf(THREE, X, name); if (!C || !X.leg) return null; if (C.gait !== undefined) return C.gait; C.gait = null; const G = X.group, v = new THREE.Vector3(), R = [], legs = new Set([X.hips, ...X.leg.flatMap(l => [l.up, l.fore, l.foot, l.toe])]), Q = C.Q.filter(q => legs.has(q.b)), keep = Q.map(q => q.b.quaternion.clone()), hp = X.hips.position.clone();
    const DD = C.len; for (let k = 0; k <= N; k++) { const t = DD * k / N * 0.99999; for (const q of Q) C.turn(q, t, q.b.quaternion); if (C.H) C.hipsAt(t, X.hips.position); X.hips.updateWorldMatrix(true, true);
 diff --git a/src/people/index.mjs b/src/people/index.mjs
-index b8f99297..871c9770 100644
+index b8f99297..0f99753d 100644
 --- a/src/people/index.mjs
 +++ b/src/people/index.mjs
 @@ -19,10 +19,11 @@
@@ -208,7 +208,7 @@ index b8f99297..871c9770 100644
      X.floor = () => typeof o.floor === 'function' ? o.floor(X.P) : o.floor != null ? o.floor : X.group.getWorldPosition(_p).y;
      X.facing = () => { const e = X.group.matrixWorld.elements; return Math.atan2(e[8], e[10]); };
 -    X.runs = () => !!X.cur && /run|jog|flee/i.test(X.cur); X.fast = { test: (n) => o.fast ? o.fast.test(n) : quick(THREE, X, n) };
-+    X.runs = () => !!X.cur && /run|jog|flee/i.test(X.cur); X.fast = { test: (n) => o.fast ? o.fast.test(n) : quick(THREE, X, n) }; if (!X.first) X.steps = (n) => { if (!X.leg || !X.legOk) return false; const C = clipOf(THREE, X, n); if (C && C.busy === undefined) { save(X); X.did = true; try { stepsItself(THREE, X, n); } finally { give(X); } } return !!C && C.busy; };
++    X.runs = () => !!X.cur && /run|jog|flee/i.test(X.cur); X.fast = { test: (n) => o.fast ? o.fast.test(n) : quick(THREE, X, n) }; if (!X.first) X.steps = (n) => { if (!X.leg || !X.legOk) return false; const C = clipOf(THREE, X, n); if (C && C.busy === undefined) { X.did = true; if (X.saved) stepsItself(THREE, X, n); /* (asked while a picture is being laid: what is kept then is the chapter's own body, given back when the picture is drawn. Kept anew here, the laid one took its place, and a man who had just stopped walking was left as he was drawn, 6 cm off: the engine's test, takenOff, 28 Dec 2026) */ else { save(X); X.did = true; try { stepsItself(THREE, X, n); } finally { give(X); } } } return !!C && C.busy; };
      Object.defineProperties(X, { ready: { get: () => !!X.group }, carried: { get: () => !!X.rushes || !!(o.carried && o.carried()) }, hidden: { get: () => !!(X.P && X.P.hidden) } }); return X;
    }
    /* (their bodies come when they come: looked for as the curtain stands and after it, a few times a second, no more; everything that takes time is read here: a walk's gait, a seat's places) */

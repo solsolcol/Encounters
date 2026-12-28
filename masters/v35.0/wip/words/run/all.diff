@@ -26,6 +26,56 @@ index b3c8f780..61ebd732 100644
  ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
  HOSTED_ONLY.add('opuspack')
  PACK_KEYS = {k for k in ASSETS if k.endswith('pack') or 'pack_' in k}
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index a9c488c9..52b4d5d2 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -89,6 +89,7 @@ counts the engine's opt-in seams):
+ | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
+ | `playUnder` | v35.0 (25 Dec 2026; the card of every save watched as it goes; the 118th seam): PLAY BEGINS UNDER ITS CARD. A chapter lays a saved phase on play's own first frame, and play began only when the card had gone: through its going the player saw the place as its build left it, from where he had saved, and was then thrown to where the phase puts him. `true`: play begins while the card is still black, its first frames pass under it, and the card goes over the game as it is played; only where no opening film has just been. A stage that has `warmPhase(phase)` is asked, as that card begins, to unpack the sounds the saved phase says first. Proven by fixturetest (playUnderAbsent, playUnder); a chapter that declares it by `node waystest.mjs <key> --card`, every save it can write | — (play begins when the card has gone); the finale lays its phase under the card itself |
++| `captions` / `kit.said(name)` | v35.0 (25 and 28 Dec 2026; Chad's R258 and R259: "careful that it does not clash with any other ui or hud elements or buttons on both desktop and mobile and all kinds of scenarios, or does not overwrite or draw on top of some episodes that do already have words on screen"; the hundred-and-twentieth seam): THE WORDS UNDER WHAT IS SAID. `'films'`: in the chapter's films every line's words stand while it is heard, who says them in italics under, in the finale's own box and way, a long line in pieces broken on its own take's pauses; and IN PLAY, only where nobody can hear it (the game muted, as every desktop begins; the volume at nothing; the sound never landed), a line's words come up as it is said: the chapter's line queue calls `kit.said(name)` as a line begins, the first episode's lines are the engine's own. `'play'`: the second alone, for a chapter whose films write their own. Heard in play: nothing, its screens as they were. The words are src/voicelines.js's (a chapter's own LINES and WHO where it has them), laid beside its sounds by the build (tools/said.mjs, assets/wordpack_<chapter>.json), never written twice; a take said in no language is marked `nocap` there and never written; one the chapter captions itself (a chant, the black ajahn's Thai) is in said.mjs's OWN. THE CHAPTER'S OWN WORDS ALWAYS WIN, WHOLE; and nothing is written over a minigame's window, a fight, a ride, a cut-in. Where it stands: the caption's own row of src/hudlayout.json; in a film at the finale's rest, or, where something the film draws stands there (the registry's `film`: a drawn phone, titles, the Skip button), fitted clear of it by the same logic. Proven by fixturetest (said*); held to every line of every film, muted, heard and never landed, by tools/hud/saidtest.mjs, and to every page by tools/hud/saidbox.mjs and the HUD's net | — (nothing is fetched, asked or shown); e5c4, e5c5 `'play'`, every other chapter `'films'` |
+ | `render.onlySeen` (and `encPart`, `encReach`, `ctx.seeThrough`) | v35.0 (25 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-nineteenth seam): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. three leaves a thing out when the ball round it stands outside the picture's cone, and never asks a body, an instanced lot or a thing told `frustumCulled = false`; what stands behind a wall it always draws. Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not one point. `true`: each thing is asked by its own box too, a body by its bones (`encReach` on the skin: how many metres it stands out from them, 0.5 unless said, -1 never asked), and by its PLACE: a chapter lays `encPart` on a group before a drawing, for that drawing's own lens (its scene.onBeforeRender, a mirror's too): `null` as ever, `0` nothing of it can be seen, or the cones it can be seen through, from `ctx.seeThrough(lens, corners)` (a window, an open door: a cone; `0` the opening is not in the picture; `null` the lens stands in it). A light never stands in a group given 0. Whatever is drawn to be made ready (under the curtain, the pre-roll) is drawn whole, so nothing is first met on screen. The finale's map of its places and openings: b_world.js CELL55, cellTick. A chapter that declares it proves it whole, on both screens: `PROVE=2 [DESK=1] node tools/gpu/unseen.mjs <chapter>` (hsame.mjs against the build before names, as differences, the pinholes of a set's own joints, where what stands behind a wall used to glint through). `?opt=onlySeen:0` sends everything. Proven by fixturetest (seenSeam) | — (all as ever); e5c5 (R264, 25 Dec 2026: "The performance in cheryl's room is really bad") TWO MORE WORDS OF IT. `ctx.cellsOf(mesh, step)`: a long solid thing's index laid stretch by stretch along its longest side (12 m, at most 64), each in a box of its own: from the first stretch this drawing's lens can see to the last is what is drawn, by a range of its own in three's list (tools/patchthree.mjs, `encSee.range`), so a mirror's drawing inside the frame has its own; the same triangles in the same places. Called before the thing is first drawn, by one who knows that none of its paint's own words moves its points. `encEach = true` on an instanced lot whose copies stand where their matrices say: not one of them in sight, and the lot is not sent. The proof: unseen.mjs with FINISH=1 |
+ | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
+ | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 74683932..1ffd62e4 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -3029,6 +3029,33 @@ K.captionListReplaced = await until(() => document.getElementById('caption').que
+ await p.evaluate(() => window.__enc.kit.captions(null));
+ K.captionCleared = await until(() => !document.getElementById('caption').classList.contains('on') && window.__enc.kit.captionNow() === null, 15000)
+   .then(() => true, () => false);
++await mark('bed.said');
++/* v35.0: THE HUNDRED-AND-TWENTIETH SEAM, `captions` / kit.said (Chad's R258: "does not overwrite or draw on top of some episodes that do already have words on screen"). The fixture declares nothing: with the game muted and words there to be had, a line said shows nothing and nothing is asked. Declared: a line said where nobody hears it
++   shows its pieces one after the other, who says it under each, and goes; the chapter's own words take its place whole, are not taken down by it nor it by theirs being taken down, and nothing is written over them, nor for half a second after they are cut off; a line that begins as their last words are going comes when they are gone; a
++   minigame's window takes the words away and lets none come; in a film they stand, clear of the drawn phone, and go with the film. (A line HEARD in play shows nothing: that needs a voice, tools/hud/saidtest.mjs, every line of every chapter) */
++const capNow = () => p.evaluate(() => { const el = document.getElementById('caption'); return el.classList.contains('on') ? el.querySelector('.capMain').textContent + (el.querySelector('.capSub').classList.contains('hide') ? '' : ' // ' + el.querySelector('.capSub').textContent) : ''; });
++const capIs = (t, ms = 20000) => p.waitForFunction((t) => { const el = document.getElementById('caption'); return t === '' ? !el.classList.contains('on') : el.classList.contains('on') && el.querySelector('.capMain').textContent === t; }, t, { timeout: ms }).then(() => true, () => false);
++const SW = { a: ['Somebody', 9, 0, 'The first piece,', 4.5, 'and the second.'], b: ['Somebody else', 90, 0, 'A line that goes on and on, long enough for a phone to show it on two rows of its own.'] };
++K.saidAbsent = await p.evaluate(async (SW) => { const E = window.__enc, n = E.said().log.length; window.__saidMuted = document.getElementById('mute').classList.contains('muted'); E.said().words.chtest = SW; E.setMuted(true); E.kit.said('a'); E.kit.said('b'); await window.__clk.frames(3);
++  return E.chapter.captions === undefined && !E.said().asked.includes('chtest') && E.said().log.length === n && !document.getElementById('caption').classList.contains('on'); }, SW);
++await p.evaluate(() => { const E = window.__enc; E.chapter.captions = 'films'; E.kit.said('a'); });
++K.saidPieces = await capIs('The first piece,') && (await capNow()).endsWith(' // Somebody') && await capIs('and the second.') && await capIs('');
++await p.evaluate(() => { const E = window.__enc; E.setMuted(false); E.kit.said('b'); });      // (the sound on, and no voice of that name sounding: it never landed)
++K.saidNeverLanded = await capIs(SW.b[3]);
++K.saidOwnWins = await p.evaluate(() => { window.__enc.kit.captions(null); return window.__enc.said().now === 'b'; }) && await p.evaluate(() => { const E = window.__enc; E.kit.captions([{ at: 0, end: 60, text: 'Its own' }, { at: 61, end: 62, text: 'And more' }]); return E.said().show('b') === false; }) && await capIs('Its own')
++  && await p.evaluate(() => { const E = window.__enc; E.kit.captions(null); return E.said().show('b') === false; }) && await capIs('');
++await p.waitForTimeout(700);
++K.saidAfterOwn = await p.evaluate(() => { window.__enc.kit.captions([{ at: 0, end: 4, text: 'Its last words' }]); return true; }) && await capIs('Its last words') && await p.evaluate(() => { const E = window.__enc; return E.said().show('b') === false; });      // (asked too soon: they have more than a moment to stand)
++await p.waitForTimeout(2700);
++K.saidAfterOwn = K.saidAfterOwn && await p.evaluate(() => { const E = window.__enc, el = document.getElementById('caption'); return E.said().show('b') === true && el.querySelector('.capMain').textContent === 'Its last words'; }) && await capIs(SW.b[3]);
++K.saidUnderWindow = await p.evaluate(() => { window.__saidEv = window.__enc.kit.event({ kind: 'tap', secs: 60 }); return true; }) && await until(() => window.__enc.kit.eventActive(), 20000).then(() => true, () => false) && await capIs('') && await p.evaluate(() => { const E = window.__enc, r = E.said().show('b'); E.kit.abortEvent(); return r === false; });
++await until(() => !window.__enc.kit.eventActive(), 20000).catch(() => {});
++K.saidFilm = await p.evaluate(() => window.__enc.kit.film('phone')) && await until(() => window.__enc.cine.active(), 20000).then(() => true, () => false) && await p.evaluate(async () => { const E = window.__enc; E.cine.seek(3.1); await window.__clk.frames(2); return E.said().show('b'); }) && await capIs(SW.b[3])
++  && await p.evaluate(async () => { await window.__clk.frames(3); const q = document.getElementById('caption').getBoundingClientRect(), f = document.getElementById('filmPhone').getBoundingClientRect(); window.__saidBoxes = [q, f].map(r => [r.left, r.top, r.right, r.bottom].map(Math.round)); return f.width > 50 && q.width > 50 && q.left >= 0 && (q.right <= f.left || q.left >= f.right || q.top >= f.bottom || q.bottom <= f.top); });
++if (!K.saidFilm) console.log('said in a film', JSON.stringify(await p.evaluate(() => [window.__saidBoxes, window.__enc.said().log.slice(-3), window.__enc.getState()])));
++await p.evaluate(() => window.__enc.cine.skip());
++K.saidGoneWithFilm = await until(() => window.__enc.getState() === 'play', 20000).then(() => true, () => false) && await capIs('');
++K.saidGivenBack = await p.evaluate(() => { const E = window.__enc; E.said().clear(); delete E.chapter.captions; delete E.said().words.chtest; E.setMuted(!!window.__saidMuted); return !E.said().now; });
+ await mark('bed.film');
+ /* v21.0: THE TWENTY-SIXTH SEAM — kit.film. From play, a declared film runs
+    (state cine, the HUD hidden); at its end the state is PLAY again, no card;
 diff --git a/masters/up/ch1/parts/head.js b/masters/up/ch1/parts/head.js
 index f8b5d6ea..b6c6383c 100644
 --- a/masters/up/ch1/parts/head.js
@@ -1126,10 +1176,10 @@ index d941f7d8..3ad80131 100644
    {
     "panel": "#decide .panel",
 diff --git a/src/main.js b/src/main.js
-index f29c08c6..cbc8ac0a 100644
+index f29c08c6..d143fdda 100644
 --- a/src/main.js
 +++ b/src/main.js
-@@ -4720,13 +4720,56 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
+@@ -4720,13 +4720,57 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
  function kitCaptionsSet(list) {
    const L = Array.isArray(list) ? list.filter(q => q && (q.text || q.sub)).map(q => ({
      at: Math.max(0, +q.at || 0), end: Math.max(0, +q.end || 0), text: String(q.text || ''), sub: String(q.sub || '') })) : [];
@@ -1147,7 +1197,7 @@ index f29c08c6..cbc8ac0a 100644
 +   gets its own the moment they are gone (SAID.next): with nothing after them in the list they have been said, and in episode 4 chapter 1 four of Pong's answers to the master would have had no words at all.
 +   AND NOTHING ELSE THAT HOLDS THE PLACE IS WRITTEN OVER ("careful that it does not clash with any other ui or hud elements or buttons"): not over a minigame's window, a fight's or a ride's own screen, a cut-in; a panel, a card, a picture, the decision and the menu are states of their own, in which no caption is painted.
 +   Where the box stands in play is the caption's own row of src/hudlayout.json, as for every chapter that shows words already; in a film it rests where the finale's rests, and where something a film draws over its picture stands there (the registry's `film`: a drawn phone, titles, the Skip button on a page turned sideways) it is fitted
-+   by the very logic play's is (capFilmNeeds). SAID.log says what was asked and why it was not shown, for the test that enters every such moment (tools/hud/saidtest.mjs) */
++   by the very logic play's is (capFitFrame); a film with a face there has all its words on the lower bar (saidLow). SAID.log says what was asked and why it was not shown, for the test that enters every such moment (tools/hud/saidtest.mjs) */
 +const SAID = { words: Object.create(null), asked: Object.create(null), own: -1e9, next: null, first: Object.create(null), log: [], films: () => CH.captions === 'films' }, SAID_TAIL = 1.5;
 +const saidDeaf = () => muted || !(volume > 0.001);
 +const saidBusy = () => tag.on || ['evopen', 'evbrief', 'railsOn', 'cutin', 'retryopen', 'pictureopen'].some(c => document.body.classList.contains(c));
@@ -1161,6 +1211,7 @@ index f29c08c6..cbc8ac0a 100644
 +function saidShow(name) {
 +  const W = SAID.words[CH_KEY], q = W && W[name], film = state === 'cine', now = performance.now(), no = (why, ok = false) => { SAID.log.push([+(now / 1000).toFixed(2), name, state, why]); if (SAID.log.length > 400) SAID.log.shift(); return ok; };
 +  if (!q) return no(W ? 'no words of it' : 'no words of this chapter'); if (q === 1) return no('its own'); if (!film && state !== 'play') return no('no play and no film'); if (saidBusy()) return no('something holds the place');
++  if (film && cine.dur - cine.t < 1 && !cine.paused) return no('the film is over first');      // (said as it ends, under the card that comes: episode 2 chapter 4's last line. Its words would stand a tenth of a second)
 +  const own = film ? saidNextOwn(W) - 0.5 : Infinity, last = Math.min(Math.max(q[1] + (film ? 0.3 : 0.4), 1.2), own); if (last < 0.7) return no('the chapter\'s own come next');
 +  const L = []; for (let i = 2; i < q.length; i += 2) if (q[i] < last - 0.3) L.push({ at: q[i], end: Math.min(i + 2 < q.length ? q[i + 2] : last, last), text: q[i + 1], sub: q[0] });
 +  const C = { t0: now, list: L, last: L[L.length - 1].end, said: name, film: film ? cine : null };
@@ -1187,7 +1238,7 @@ index f29c08c6..cbc8ac0a 100644
      else if (state === 'play' || state === 'cine') kitCaps.list.forEach((q, i) => { if (t >= q.at && t < q.end) k = i; });
    }
    /* v24.24 (two review lenses, and a frame-by-frame model of the queue): a NEW list set while the old list's entry of the
-@@ -4754,7 +4797,7 @@ function captionsFrame() {
+@@ -4754,7 +4798,7 @@ function captionsFrame() {
       offsetHeight ignores the rise's transform. No earlier chapter offers a spot under a caption, so none of them moves. */
    document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
    document.body.classList.add('capsOn');
@@ -1196,7 +1247,7 @@ index f29c08c6..cbc8ac0a 100644
  }
  /* v30.0 · THE CAPTION ON A PHONE, FITTED (Chad, 7 Dec 2026, R67, R69 and R73 of docs/V30.0-E5C2-PLAN.md: "you can move
     that subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all";
-@@ -4899,11 +4942,11 @@ samsungAsk();
+@@ -4899,11 +4943,11 @@ samsungAsk();
  const CAP_AVOID = (() => {
    const sel = HUD_LAYOUT.fixed.slice();
    for (const row of HUD_LAYOUT.fit) { if (row.id === 'subtitle') break; sel.push(row.items || row.box); }
@@ -1210,7 +1261,7 @@ index f29c08c6..cbc8ac0a 100644
  if (typeof window !== 'undefined') {
    /* (v30.0, build 37: and what was remembered of each thing's SIZE is the old page's (a button drawn at another scale):
       kept, the subtitle stood 2 px narrower than it need for three seconds after a phone was turned, and two runs of
-@@ -4946,8 +4989,9 @@ const CAP_SETTLE = 700;
+@@ -4946,8 +4990,9 @@ const CAP_SETTLE = 700;
  function capObstacles(W, H) {
    const out = [], now = performance.now();
    for (const el of document.querySelectorAll(CAP_AVOID)) {
@@ -1222,7 +1273,7 @@ index f29c08c6..cbc8ac0a 100644
      /* (the loading word spans the screen's width with its word in the middle: the word is what is drawn) */
      if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
      if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
-@@ -4967,6 +5011,11 @@ function capObstacles(W, H) {
+@@ -4967,6 +5012,11 @@ function capObstacles(W, H) {
    }
    return out;
  }
@@ -1234,12 +1285,12 @@ index f29c08c6..cbc8ac0a 100644
  function capSize(el, mw) {
    /* (floored, never rounded: a box half a pixel wider than the stretch it was measured for touched what bounds it, and
       was lifted over it for that: tools/probes/capsizes.mjs on a 360-wide phone, 7 Dec 2026) */
-@@ -4985,14 +5034,14 @@ function capSize(el, mw) {
+@@ -4985,14 +5035,14 @@ function capSize(el, mw) {
     widest free stretch, (4, 5) the same two a little lower, down to the very foot, (3) lifted in the middle, (6) a free
     stretch however tall the words then stand, (9) none clear; then the SOFT ones (the stick): stepped aside at that same
     height when there is room, never lifted for them (kept over the faint ring when there is not) */
 -function capSolve(el, W, H) {
-+function capSolve(el, W, H, filmB) {      // (v35.0: `filmB`: in a film, how high its own rest is, over the lower black bar)
++function capSolve(el, W, H, filmB, low) {      // (v35.0: `filmB`: in a film, how high its own rest is, over the lower black bar; `low`: this film's words stand on the bar)
    const ins = capInsets(), obs = capObstacles(W, H);
    /* (R80, 7 Dec 2026: "the subtitles box feels too low and not balanced, maybe move it slightly higher": its resting foot
       9 % of the screen's height up, between 24 and 80 px (on a phone held upright about the height the fight's main button
@@ -1251,16 +1302,21 @@ index f29c08c6..cbc8ac0a 100644
    const TOP = Math.max(8, ins.top + 8);
    const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820 * hudScale.k, 2 * Math.min(cx0 - L0, R0 - cx0)));
    /* (half a pixel of give: two edges that only touch do not meet) */
-@@ -5045,6 +5094,8 @@ function capSolve(el, W, H) {
+@@ -5043,8 +5093,12 @@ function capSolve(el, W, H) {
+     return null;
+   };
    let base = null;
++  /* (v35.0: a film with a face where its words rest: they stand on the lower bar, as low as the Skip button lets them) */
++  if (low) for (let b = BMIN; !base && b < B0; b += 2) if (!meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 7 };
    /* (1) its resting height, in the middle */
-   if (!meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
+-  if (!meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
++  if (!base && !meets(cx0, a.w, B0, a.h, false)) base = { b: B0, cx: cx0, mw: full, h: a.h, w: a.w, kind: 1 };
 +  /* (v35.0, in a film: a little higher in the middle before it leaves the middle: the Skip button on a page turned sideways) */
 +  if (filmB) for (let b = B0 + 2; !base && b <= B0 + 28 * hudScale.k; b += 2) if (!meets(cx0, a.w, b, a.h, false)) base = { b, cx: cx0, mw: full, h: a.h, w: a.w, kind: 3 };
    /* (2) that height, in the widest free stretch beside what stands there */
    if (!base) { const q = stretch(B0, a.h, false); if (q) base = Object.assign(q, { kind: 2 }); }
    /* (4, 5) the same two a little lower, 4 px at a time down to the very foot: a subtitle keeps to the foot of the screen
-@@ -5101,7 +5152,7 @@ function capFitClear() {
+@@ -5101,7 +5155,7 @@ function capFitClear() {
     and remembered for that line on that page, so being fitted does not change the answer (no flip between the two) */
  function capDeskNeeds(el) {
    const now = performance.now(), W = window.innerWidth, H = window.innerHeight, B = document.body;
@@ -1269,10 +1325,12 @@ index f29c08c6..cbc8ac0a 100644
    /* (a new line is asked at once, in the frame it is first drawn: placed before it is seen, never a frame after) */
    if (capFit.restSig === sig && now - (capFit.deskT || -1e9) < CAP_EVERY) return !!capFit.deskNeed;
    capFit.deskT = now;
-@@ -5125,21 +5176,26 @@ function capDeskNeeds(el) {
+@@ -5125,21 +5179,29 @@ function capDeskNeeds(el) {
    capFit.deskNeed = need;
    return need;
  }
++/* (v35.0) DO THIS FILM'S WORDS STAND LOW? Where faces stand under the words' rest and clear of it lower down, all of that film's stand on the lower bar, at one height from first to last (src/saidlow.json, worked out film by film from where every head stands while a line is up, tools/hud/saidface.mjs: `u` an upright page, `w` a wide one) */
++function saidLow() { const W = SAID.words[CH_KEY], L = W && W._low, q = L && cine && L[cine.name || '']; return !!q && q.includes(window.innerWidth > window.innerHeight ? 'w' : 'u'); }
 +/* (v35.0) how high a film's words rest: the stylesheet's own place, read with the fit's writes off it */
 +function capFilmRest(el) { const st = el.style, kb = st.bottom; st.bottom = ''; const b = parseFloat(getComputedStyle(el).bottom) || 0; st.bottom = kb; return b; }
  function capFitFrame() {
@@ -1283,7 +1341,8 @@ index f29c08c6..cbc8ac0a 100644
 +  /* (v35.0, the 120th seam: AND IN A FILM, FOR THE WORDS OF A LINE. They rest where the finale's rest; only where something the film draws over its picture stands there are they fitted, on a phone and a desktop alike, by the same logic. A chapter's own words in a film stand where they always stood) */
 +  const film = capFit.film = capPainted.k >= 0 && state === 'cine' && !!(kitCaps && kitCaps.said);
 +  let live = film || (capPainted.k >= 0 && state === 'play' && !B.classList.contains('cine') && !B.classList.contains('evopen'));
-+  if (live && (film || !touchFirst())) { const el0 = capPainted.el || $('caption'); live = !!el0 && capDeskNeeds(el0); }
++  const low = film && saidLow();
++  if (live && (film || !touchFirst())) { const el0 = capPainted.el || $('caption'); live = !!el0 && (low || capDeskNeeds(el0)); }
 +  if (!live) { if (capFit.on && !(capFit.filmed && capPainted.k < 0 && performance.now() - capFit.t < 460)) capFitClear(); return; }      // (a film's: it goes where it stood, not back at its rest while it fades)
    const now = performance.now();
    if (capFit.on && now - capFit.t < CAP_EVERY) { if (capFit.now && now - capFit.t > 40) { capFit.now = false; B.classList.remove('capNow'); } return; }
@@ -1295,14 +1354,14 @@ index f29c08c6..cbc8ac0a 100644
    if (fresh) { B.classList.add('capNow'); capFit.now = true; capFit.place = null; }
    const keep = el.style.maxWidth;
 -  const p = capSolve(el, W, H);
-+  const p = capSolve(el, W, H, film ? capFilmRest(el) : 0);
++  const p = capSolve(el, W, H, film ? capFilmRest(el) : 0, low);
    if (!capFit.on || p !== capFit.place || el.style.maxWidth !== keep || fresh) capFitApply(el, p);
 -  capFit.place = p; capFit.on = true; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
 +  capFit.place = p; capFit.on = true; capFit.filmed = film; capFit.t = now; capFit.sig = el.textContent; capFit.seen++;
    B.classList.add('capFit');
  }
  /* v30.0 · THE HUD'S PLACING LOGIC (docs/HUD-LAYOUT-PLAN.md §8; Chad, 7 Dec 2026, R82: "a powerful collision and clipping
-@@ -12638,7 +12694,7 @@ function kitReset() {
+@@ -12638,7 +12700,7 @@ function kitReset() {
    gwave.on = false; gwave.R = 0; gwave.M = 0;                     // v27.0 (seam 57): nor a wave still going out
    objReset();                       // v8.7: and the beats queued against the old objective
    kitFlashReq = null;
@@ -1311,7 +1370,7 @@ index f29c08c6..cbc8ac0a 100644
    popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
    mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
    if (lifeC) { lifeC = null; LIFE.forget(); }   // v35.0 (seam 111): nor a hand still on the lens
-@@ -14611,6 +14667,7 @@ const KIT = {
+@@ -14611,6 +14673,7 @@ const KIT = {
    haptic,
    flash: kitFlashSet,              // v8.7: one wash of colour over the screen
    captions: kitCaptionsSet,        // v21.30: the thirtieth seam — a voice's words at the bottom of the screen, and what they mean
@@ -1319,7 +1378,7 @@ index f29c08c6..cbc8ac0a 100644
    ledger: kitLedger,               // v24.0: S43 — his stock book: write a fact or a meaning, read it back (the forty-third seam)
    rain: kitRain,                   // v24.0: S45 — rain round the lens, k 0…1 eased over secs (the forty-fifth seam)
    lens: kitLens,                   // v26.0: the play lens eased to a chapter's angle, and given back (the forty-seventh seam)
-@@ -16809,6 +16866,7 @@ function queueVoice() {
+@@ -16809,6 +16872,7 @@ function queueVoice() {
         buffer is the fallback. sndBuf() also kicks the decode if the pack
         arrived after voiceDecode() looked. */
      const buf = voiceBuf || (CH.voiceLine ? sndBuf(CH.voiceLine) : null);
@@ -1327,7 +1386,7 @@ index f29c08c6..cbc8ac0a 100644
      if (state !== 'play' || muted || !actx
          || actx.state !== 'running' || !sfxOut()) { voicePending = false; return; }
      /* v5.30: a buffer still DECODING is waited for, not given up on. The
-@@ -17428,7 +17486,7 @@ function packParse(b) {
+@@ -17428,7 +17492,7 @@ function packParse(b) {
  }
  function packLoad(chapterKey) {
    if (chapterKey && !HOSTED) return Promise.resolve();
@@ -1336,7 +1395,7 @@ index f29c08c6..cbc8ac0a 100644
      const key = (packFormat === 'opus' ? 'opuspack' : 'audiopack')
                + (chapterKey ? '_' + chapterKey : '');
      if (packLoaded[key]) return packLoaded[key];
-@@ -17450,6 +17508,7 @@ function packLoad(chapterKey) {
+@@ -17450,6 +17514,7 @@ function packLoad(chapterKey) {
          delete packLoaded[key];
        }));
    });
@@ -1344,7 +1403,7 @@ index f29c08c6..cbc8ac0a 100644
  }
  packLoad();                                  // the shared sounds
  packLoad(CH_KEY);                            // and the booting chapter's own
-@@ -17667,6 +17726,7 @@ function stopBed() {
+@@ -17667,6 +17732,7 @@ function stopBed() {
  function say(name, opts) {
    const once = !(opts && opts.again);
    if (once && narrated[name]) return;
@@ -1352,7 +1411,7 @@ index f29c08c6..cbc8ac0a 100644
    /* v5.30 (Chad: his lines "will quickly stack on top of each other
       instead of waiting for the previous one to end"): a line also waits
       while ANY voice is live — a cutscene's last line finishing under the
-@@ -17677,7 +17737,7 @@ function say(name, opts) {
+@@ -17677,7 +17743,7 @@ function say(name, opts) {
    if (muted || narSrc || voiceSrc || state === 'cine'
        || liveVoices.size > 0 || voicePending) { sndBuf(name); return; }
    const buf = sndBuf(name);
@@ -1361,7 +1420,7 @@ index f29c08c6..cbc8ac0a 100644
    if (once) narrated[name] = true;
    narSrc = mkVoice(name, buf);
    narSrc.onended = () => { narSrc = null; };
-@@ -17729,6 +17789,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
+@@ -17729,6 +17795,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
  let scareIdx = Math.floor(Math.random() * VSCARES.length);
  function scaredGasp() {
    // a scare three seconds late reads wrong, so this one is dropped, not held
@@ -1369,7 +1428,7 @@ index f29c08c6..cbc8ac0a 100644
    if (muted || narSrc || voiceSrc || liveVoices.size > 0 || state !== 'play') return;
    const name = VSCARES[scareIdx++ % VSCARES.length];
    const buf = sndBuf(name);
-@@ -23425,6 +23486,7 @@ let cineVoices = [];
+@@ -23425,6 +23492,7 @@ let cineVoices = [];
     player ended the scene, and a sentence carrying on past that is the bug
     this list was written for. */
  function stopCineVoices(keepSpeech = false) {
@@ -1377,7 +1436,7 @@ index f29c08c6..cbc8ac0a 100644
    if (actx) {
      const t = actx.currentTime;
      for (const s of cineVoices) {
-@@ -23454,6 +23516,7 @@ function sting(kind, vol = 1) {
+@@ -23454,6 +23522,7 @@ function sting(kind, vol = 1) {
    if (kind === 'gwail') pulseSpike(0.8);
    const rec = { kind, how: '' };
    stingLog.push(rec); if (stingLog.length > 300) stingLog.shift();
@@ -1385,11 +1444,11 @@ index f29c08c6..cbc8ac0a 100644
    if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; const q = sndAsk && STING_SAMPLE[kind]; if (q) sndAsk.push([q[0], !!packBufs[q[0]], state]); return; }
    if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
    const smp = STING_SAMPLE[kind];
-@@ -27252,6 +27315,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -27252,6 +27321,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                   /* v5.30: every voice source so far, with start and end —
                      two of his overlapping is the bug, and this is the proof */
                   voices: () => voiceLog.map(r => ({ ...r })),
-+                 said: () => ({ log: SAID.log.slice(), words: SAID.words, now: (kitCaps && kitCaps.said) || '' }),   // v35.0 (seam 120): what was asked to be written, and why it was not (tools/hud/saidtest.mjs)
++                 said: () => ({ log: SAID.log.slice(), words: SAID.words, asked: Object.keys(SAID.asked), now: (kitCaps && kitCaps.said) || '', show: saidShow, clear: () => { kitCaps = SAID.next = null; SAID.own = -1e9; } }),   // v35.0 (seam 120): what was asked to be written, and why it was not (tools/hud/saidtest.mjs); `show`: a line begun, for a page with no voice of its own; `clear`: none, as at first
                   inv: () => ({ gear: { ...inv.gear }, bag: [...inv.bag],
                                 held: inv.held?.id || null, open: inv.open }),
                   pulse: () => ({ bpm: Math.round(curBpm),
@@ -1681,19 +1740,19 @@ index 105d076d..013d2ba1 100644
      { id: "ch55a1", who: "cheryl55", ch: "e5c5", where: "ending A: her answer (the plan's draft)",
 diff --git a/tools/hud/saidbox.mjs b/tools/hud/saidbox.mjs
 new file mode 100644
-index 00000000..71eef117
+index 00000000..ae3074da
 --- /dev/null
 +++ b/tools/hud/saidbox.mjs
 @@ -0,0 +1,24 @@
 +/* saidbox.mjs · HOW BIG EVERY LINE'S BOX IS IN A FILM, ON EVERY PAGE (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). Every piece of every line the build lays on the screen (tools/said.mjs --packs, never a list of mine), put into the caption's own element of the built page at its title, on each page size, and measured:
 +   its width and height, how many rows its words take, how far its box stands from the page's foot, the smallest letter; and what it would meet there (the Skip button, the page's edges). No film is played, nothing of a chapter is loaded: a second a page.
 +     ENC_DIST=<a build> CHROMIUM_PATH=... sh tools/bslot.sh node tools/hud/saidbox.mjs <out.json> [--pages few|all]
-+   It fails on: a box off the page or cut, letters under 11 px, more than four rows. saidface.mjs reads its sizes to tell what a box lies over. */
++   It fails on: a box off the page or cut, words under 11 px, a name under 9 (the HUD's own floors), more than four rows. saidface.mjs reads its sizes to tell what a box lies over. */
 +import { chromium } from 'playwright'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
 +import { LAUNCH, PAGE } from '../../testlib.mjs'; import { UA, SIZES_PHONE, SIZES_DESK, FEW_PHONE, FEW_DESK } from './states.mjs';
 +const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), OUT = process.argv[2] || 'saidbox.json', ALL = process.argv.includes('all');
 +const packs = JSON.parse(execFileSync('node', ['tools/said.mjs', '--packs'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString()), seen = new Set(), P = [];
-+for (const k of Object.keys(packs)) for (const [id, q] of Object.entries(packs[k])) if (q !== 1) for (let i = 3; i < q.length; i += 2) { const key = q[i] + '\u0001' + q[0]; if (!seen.has(key)) { seen.add(key); P.push([q[i], q[0], k + ':' + id]); } }
++for (const k of Object.keys(packs)) for (const [id, q] of Object.entries(packs[k])) if (q !== 1 && id !== '_low') for (let i = 3; i < q.length; i += 2) { const key = q[i] + '\u0001' + q[0]; if (!seen.has(key)) { seen.add(key); P.push([q[i], q[0], k + ':' + id]); } }
 +const b = await chromium.launch(LAUNCH), out = { pages: {}, faults: [] }; let bad = 0;
 +for (const touch of [true, false]) {
 +  const ctx = await b.newContext(touch ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); p.setDefaultTimeout(180000);
@@ -1705,28 +1764,35 @@ index 00000000..71eef117
 +      for (const [a, c] of P) { m.textContent = a; s.textContent = c; s.classList.toggle('hide', !c); const q = el.getBoundingClientRect(); L.push([Math.round(q.width * 10) / 10, Math.round(q.height * 10) / 10, Math.round(m.offsetHeight / lh), q.left < -0.5 || q.right > W + 0.5 || q.top < 0 || el.scrollWidth > el.clientWidth + 1 ? 1 : 0, q.right > K.left && q.left < K.right && q.bottom > K.top && q.top < K.bottom ? Math.round(q.bottom - K.top) : 0]); }
 +      document.body.className = was; el.classList.remove('on'); el.style.transition = ''; sk.classList.add('hide'); m.textContent = t0[0]; s.textContent = t0[1]; return { L, bottom, fs, fs2, skip: [K.left, K.top, K.right, K.bottom].map(Math.round) }; }, P);
 +    const key = (touch ? 'phone ' : 'desk ') + w + 'x' + h, rows = r.L.map(x => x[2]), hi = Math.max(...r.L.map(x => x[1])), meets = r.L.filter(x => x[4]).length, off = r.L.filter(x => x[3]).length, big = P[r.L.findIndex(x => x[1] === hi)];
-+    out.pages[key] = { bottom: r.bottom, fs: r.fs, fs2: r.fs2, skip: r.skip, box: r.L.map(x => [x[0], x[1]]) }; const f = []; if (off) f.push(off + ' off the page'); if (Math.min(r.fs, r.fs2) < 11) f.push('letters of ' + Math.min(r.fs, r.fs2).toFixed(1) + ' px'); if (Math.max(...rows) > 4) f.push('five rows'); if (f.length) bad++;
++    out.pages[key] = { bottom: r.bottom, fs: r.fs, fs2: r.fs2, skip: r.skip, box: r.L.map(x => [x[0], x[1]]) }; const f = []; if (off) f.push(off + ' off the page'); if (r.fs < 11 || r.fs2 < 9) f.push('letters of ' + r.fs.toFixed(1) + ' and ' + r.fs2.toFixed(1) + ' px'); if (Math.max(...rows) > 4) f.push('five rows'); if (f.length) bad++;
 +    console.log(key.padEnd(18), 'rows', [1, 2, 3, 4, 5, 6].map(n => rows.filter(x => x === n).length).join('/'), '| tallest', hi, 'px of', h, '(' + big[2] + ')', '| foot', Math.round(r.bottom), '| letters', r.fs.toFixed(1), r.fs2.toFixed(1), '| at its rest over the Skip button:', meets, meets ? '(' + Math.max(...r.L.map(x => x[4])) + ' px)' : '', f.length ? '  FAULT: ' + f.join(', ') : ''); }
 +  await ctx.close(); }
 +out.pieces = P; fs.writeFileSync(OUT, JSON.stringify(out)); await b.close(); console.log(P.length + ' pieces of lines, ' + Object.keys(out.pages).length + ' pages: ' + (bad ? bad + ' WITH FAULTS' : 'none off its page, none cut, none too small')); process.exit(bad ? 1 : 0);
 diff --git a/tools/hud/saidface.mjs b/tools/hud/saidface.mjs
 new file mode 100644
-index 00000000..546fac05
+index 00000000..778ff468
 --- /dev/null
 +++ b/tools/hud/saidface.mjs
-@@ -0,0 +1,9 @@
-+/* saidface.mjs · DOES ANY LINE'S BOX LIE OVER A FACE (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). saidtest.mjs notes where every head stands in the picture four times a second while a film's words are up; saidbox.mjs how big each box is on a page of that size and where it rests; this lays the one on the other.
-+     node tools/hud/saidface.mjs <saidtest's folder> <saidbox's file> "phone 390x844" | "desk 1280x720" [--least 14]
-+   A head counts from `least` points of half height (a phone's 14: 28 of the page's own points, 56 of its dots) and turned toward the lens; told is how much of the FACE (its middle three quarters) the box covers, for how long, and the nearest place up or down that would have been clear. It cannot see a wall or another body in front of a head: a line of it is a lead, to be looked at. */
-+import fs from 'node:fs'; import path from 'node:path';
-+const [DIR, BOX, PAGE] = process.argv.slice(2), i0 = process.argv.indexOf('--least'), LEAST = i0 < 0 ? (PAGE.startsWith('phone') ? 14 : 18) : +process.argv[i0 + 1], B = JSON.parse(fs.readFileSync(BOX, 'utf8')), pg = B.pages[PAGE], [W, H] = PAGE.split(' ')[1].split('x').map(Number), SIZE = new Map(B.pieces.map((p, i) => [p[0] + '\u0001' + p[1], pg.box[i]])); let n = 0, lines = 0, secs = 0; const all = [];
-+for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) { const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); for (const [seg, S] of Object.entries(d.segs)) { const by = new Map(); for (const [w, i, ...hs] of S.heads || []) { const c = S.cap[i]; if (!c || !c[2]) continue; const z = SIZE.get(c[2] + '\u0001' + c[3]); if (!z) continue; const bot = H - pg.bottom, top = bot - z[1], l = W / 2 - z[0] / 2, r = W / 2 + z[0] / 2; if (!by.has(i)) { by.set(i, { t: c[1], text: c[2], who: c[3], n: 0, hit: 0, worst: 0, q: 0, clear: 0 }); lines++; } const e = by.get(i); e.n++;
-+      let most = 0, big = 0, need = 0; for (const [x, y, q, front] of hs) { if (q < LEAST || front < 0.15) continue; const fx0 = x - q * 0.62, fx1 = x + q * 0.62, fy0 = y - q * 0.75, fy1 = y + q * 0.9, ox = Math.min(r, fx1) - Math.max(l, fx0), oy = Math.min(bot, fy1) - Math.max(top, fy0); if (ox > 0 && oy > 0) { const share = ox * oy / ((fx1 - fx0) * (fy1 - fy0)); if (share > most) { most = share; big = q; need = bot - z[1] < fy1 ? Math.ceil(fy1 - top) : 0; } } } if (most > 0.08) { e.hit++; if (most > e.worst) { e.worst = most; e.q = big; e.clear = need; } } }
-+    for (const e of by.values()) if (e.hit) { n++; const s = e.hit * 0.25; secs += s; all.push([s * e.worst * e.q, `${d.key} ${seg} ${e.t} s · ${Math.round(e.worst * 100)} % of a face ${e.q * 2} px tall, ${s.toFixed(1)} of its ${(e.n * 0.25).toFixed(1)} s; clear ${e.clear} px lower · ${e.who}: ${e.text.slice(0, 60)}`]); } } }
-+all.sort((a, b) => b[0] - a[0]); for (const [, t] of all) console.log(t); console.log(`${PAGE}: ${lines} lines with a head in the picture, ${n} over a face at some moment, ${secs.toFixed(0)} s in all`);
+@@ -0,0 +1,16 @@
++/* saidface.mjs · DOES ANY LINE'S BOX LIE OVER A FACE (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). saidtest.mjs notes where every head stands in the picture four times a second while a film's words are up; saidbox.mjs how big each box is on a page of that size; this lays the one on the other.
++     node tools/hud/saidface.mjs <saidtest's folder, phone> <saidtest's folder, desk> <saidbox's file> [--write]
++   A FILM'S WORDS STAND AT ONE HEIGHT, all through it: at the finale's rest, over the lower black bar; or, where faces stand there and are clear of it lower down, on the bar itself (src/saidlow.json, which --write writes: `u` on an upright page, `w` on a wide one). It fails where that file does not say what the pictures say.
++   A head counts from 14 points of half height on a phone, 18 on a desktop, and turned toward the lens; what is counted is how much of the FACE (its middle three quarters) the box covers, for how long. It cannot see a wall or another body in front of a head: a line of it is a lead, to be looked at. */
++import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
++const [PH, DK, BOX] = process.argv.slice(2), WRITE = process.argv.includes('--write'), FILE = fileURLToPath(new URL('../../src/saidlow.json', import.meta.url)), B = JSON.parse(fs.readFileSync(BOX, 'utf8')), now = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {}, next = {}, told = [];
++const film = (seg) => seg === 'opening' ? 'intro' : seg.startsWith('film ') ? seg.slice(5) : seg.startsWith('ending ') ? 'end' + seg.slice(7) : '';
++for (const [DIR, PAGE, mark, LEAST] of [[PH, 'phone 390x844', 'u', 14], [DK, 'desk 1280x720', 'w', 18]]) { const pg = B.pages[PAGE], [W, H] = PAGE.split(' ')[1].split('x').map(Number), SIZE = new Map(B.pieces.map((p, i) => [p[0] + '\u0001' + p[1], pg.box[i]])), [sl, st] = pg.skip; let lines = 0, over = 0, left = 0;
++  /* (the place the engine gives a film's words when they stand low: the foot, or as high as the Skip button asks where the box reaches it: main.js capSolve) */
++  const lowOf = (z) => { let b = 10; if (W / 2 + z[0] / 2 > sl - 8) while (b < H - st + 8) b += 2; return Math.min(b, pg.bottom); }, cover = (z, bot, hs) => { const top = bot - z[1], l = W / 2 - z[0] / 2, r = W / 2 + z[0] / 2; let most = 0, big = 0; for (const [x, y, q, front] of hs) { if (q < LEAST || front < 0.15) continue; const a = x - q * 0.62, b = x + q * 0.62, c = y - q * 0.75, d = y + q * 0.9, ox = Math.min(r, b) - Math.max(l, a), oy = Math.min(bot, d) - Math.max(top, c); if (ox > 0 && oy > 0) { const s = ox * oy / ((b - a) * (d - c)); if (s > most) { most = s; big = q; } } } return [most, big]; };
++  for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) { const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); if (d.decl !== 'films') continue; for (const [seg, S] of Object.entries(d.segs)) { const id = film(seg); if (!id) continue; const by = new Map(); let rest = 0, low = 0;
++      for (const [w, i, ...hs] of S.heads || []) { const c = S.cap[i], z = c && c[2] && SIZE.get(c[2] + '\u0001' + c[3]); if (!z) continue; if (!by.has(i)) { by.set(i, { t: c[1], text: c[2], a: 0, b: 0, na: 0, nb: 0, q: 0 }); lines++; } const e = by.get(i), [a, q] = cover(z, H - pg.bottom, hs), [b] = cover(z, H - lowOf(z), hs); if (a > 0.08) { e.na++; e.q = Math.max(e.q, q); } if (b > 0.08) e.nb++; e.a = Math.max(e.a, a); e.b = Math.max(e.b, b); rest += a > 0.08 ? a : 0; low += b > 0.08 ? b : 0; }
++      const down = rest > 0.6 && low < rest * 0.45; if (down) { next[d.key] = next[d.key] || {}; next[d.key][id] = (next[d.key][id] || '') + mark; } for (const e of by.values()) if (e.na || (down && e.nb)) { over++; const n = down ? e.nb : e.na; left += n * 0.25; told.push([n * (down ? e.b : e.a) * e.q, `${PAGE.split(' ')[0].padEnd(5)} ${d.key} ${id} ${e.t} s: ${Math.round(e.a * 100)} % of a face ${e.q * 2} px tall for ${(e.na * 0.25).toFixed(1)} s` + (down ? `; low: ${e.nb ? Math.round(e.b * 100) + ' % for ' + (e.nb * 0.25).toFixed(1) + ' s' : 'clear'}` : '') + ' · ' + e.text.slice(0, 46)]); } } }
++  console.log(`${PAGE}: ${lines} pieces with a head in the picture, ${over} over a face at its rest, ${left.toFixed(1)} s of them left`); }
++told.sort((a, b) => b[0] - a[0]); for (const [, t] of told) console.log('  ' + t); const j = '{\n' + Object.keys(next).sort().map(k => ' ' + JSON.stringify(k) + ': ' + JSON.stringify(next[k])).join(',\n') + '\n}\n';
++if (WRITE) { fs.writeFileSync(FILE, j); console.log('src/saidlow.json: ' + Object.values(next).reduce((n, q) => n + Object.keys(q).length, 0) + ' films whose words stand low'); } else { const same = JSON.stringify(JSON.parse(j)) === JSON.stringify(now); console.log(same ? 'src/saidlow.json says the same' : 'src/saidlow.json SAYS OTHERWISE: ' + j.replace(/\n/g, ' ')); process.exit(same ? 0 : 1); }
 diff --git a/tools/hud/saidtest.mjs b/tools/hud/saidtest.mjs
 new file mode 100644
-index 00000000..5f7365c5
+index 00000000..1a230b0e
 --- /dev/null
 +++ b/tools/hud/saidtest.mjs
 @@ -0,0 +1,85 @@
@@ -1744,22 +1810,22 @@ index 00000000..5f7365c5
 +  fs.mkdirSync(OUT, { recursive: true }); const { shelf } = await import('../net/net.mjs'), PAGE = shelf(), JOBS = +opt('jobs', Math.max(1, os.cpus().length - 1)), Q = [...run]; let bad = 0;
 +  const one = (k) => new Promise(ok => { const c = fork(ME, ['--one', k, '--sound', SOUND, '--out', OUT, '--frame', FRAME, ...(ONLY ? ['--only', ONLY.join(',')] : [])], { env: { ...process.env, ENC_DIST: DIST, NET_PAGE: PAGE }, execArgv: ['--max-old-space-size=3500'], stdio: ['ignore', 'pipe', 'pipe', 'ipc'] }); let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); const kill = setTimeout(() => c.kill('SIGKILL'), 1000 * +(process.env.SAID_SECS || 1500)); c.on('close', code => { clearTimeout(kill); if (code) bad++; process.stdout.write(o); if (code) console.log(k + ': ended with ' + code); ok(); }); });
 +  await Promise.all(Array.from({ length: JOBS }, async () => { while (Q.length) await one(Q.shift()); }));
-+  const LEFT = JSON.parse(execFileSync('node', [path.join(ROOT, 'tools/said.mjs'), '--left'], { maxBuffer: 1 << 26 }).toString()), BASE = opt('base'), n = { lines: 0, own: 0, over: 0, held: 0, left: 0, kept: 0, play: 0 }; let faults = 0;
++  const LEFT = JSON.parse(execFileSync('node', [path.join(ROOT, 'tools/said.mjs'), '--left'], { maxBuffer: 1 << 26 }).toString()), BASE = opt('base'), n = { lines: 0, own: 0, over: 0, held: 0, left: 0, kept: 0, play: 0, card: 0 }; let faults = 0;
 +  for (const k of run) { const f = path.join(OUT, k + '.json'); if (!fs.existsSync(f)) { faults++; console.log(k + ': no answer'); continue; } const d = JSON.parse(fs.readFileSync(f, 'utf8')), b = BASE && fs.existsSync(path.join(BASE, k + '.json')) ? JSON.parse(fs.readFileSync(path.join(BASE, k + '.json'), 'utf8')) : null; for (const t of judge(k, d, b, LEFT[k] || {}, n)) { faults++; console.log(k + ' ' + t); } }
-+  console.log(`${run.length} chapters, sound ${SOUND}: ${n.lines} lines of films and ${n.play} of play with their words; ${n.own} the chapter's own to show; ${n.over} said over the chapter's own words, unwritten as they were; ${n.held} under a window or a fight; ${n.left} with no word in them` + (BASE ? `; ${n.kept} of the chapters' own texts as they were` : '') + ': ' + (faults ? faults + ' FAULTS' : 'nothing wrong')); process.exit(faults || bad ? 1 : 0);
++  console.log(`${run.length} chapters, sound ${SOUND}: ${n.lines} lines of films and ${n.play} of play with their words; ${n.own} the chapter's own to show; ${n.over} said over the chapter's own words, unwritten as they were; ${n.held} under a window or a fight; ${n.card} begun as the film ended, under its card; ${n.left} with no word in them` + (BASE ? `; ${n.kept} of the chapters' own texts as they were` : '') + ': ' + (faults ? faults + ' FAULTS' : 'nothing wrong')); process.exit(faults || bad ? 1 : 0);
 +}
 +/* ====== what is held to what (the sound on: to each voice as it sounds; muted or never landed: to each line as it is asked for) */
-+function judge(k, d, b, left, n) { const out = [], W = d.words || {}, on = d.sound === 'on'; if (d.errs.length) out.push('ways: ' + d.errs.join(' | ')); if (d.page.length) out.push('the page: ' + d.page[0].slice(0, 200)); if (d.decl && !d.words) out.push('its words never came');
-+  const spans = (S) => { const L = []; let c = null; for (const [w, t, a, s] of S.cap) { if (c) { c.end = w; L.push(c); c = null; } if (a || s) c = { at: w, t, text: a, sub: s, end: S.secs }; } if (c) L.push(c); return L; }, page = (S, w) => { let h = ''; for (const [x, , y] of S.held) { if (x > w + 0.001) break; h = y; } return h.split(' '); };
++function judge(k, d, b, left, n) { const out = [], W = Object.fromEntries(Object.entries(d.words || {}).filter(([k]) => k !== '_low')), on = d.sound === 'on'; { const bad = d.errs.filter(e => !/not there to press/.test(e)); if (bad.length) out.push('ways: ' + bad.join(' | ')); } if (d.page.length) out.push('the page: ' + d.page[0].slice(0, 200)); if (d.decl && !d.words) out.push('its words never came');
++  const spans = (S) => { const L = []; let c = null; for (const [w, t, a, s, m] of S.cap) { if (c) { c.end = w; L.push(c); c = null; } if (a || s) c = { at: w, t, text: a, sub: s, mine: m, end: S.secs }; } if (c) L.push(c); return L; }, page = (S, w) => { let h = ''; for (const [x, , y] of S.held) { if (x > w + 0.001) break; h = y; } return h.split(' '); };
 +  for (const [seg, S] of Object.entries(d.segs)) { const C = spans(S), say = (w, t) => out.push(`${seg} ${w.toFixed(1)} s: ${t}`), at = (w) => { const q = page(S, w); return { film: q[0] === 'cine', play: q[0] === 'play', q }; };
 +    const why = (id, w) => (S.said.find(x => x[2] === id && Math.abs(x[0] - w) < 0.4) || [])[3] || '';
 +    /* THE LINES OF A FILM: each its own words, all of them, from its first moment to its last */
 +    const heard = on ? S.voice.map(([w, t, id, e]) => [w, id, e === null ? S.secs : e]) : S.cues.filter(c => W[c[2]] !== undefined || left[c[2]]).map(([w, t, id]) => [w, id, w + (Array.isArray(W[id]) ? W[id][1] : 1)]);
 +    for (const [w, id, e0] of heard) { if (!at(w).film) continue; const q = W[id]; if (left[id]) { n.left++; continue; } if (d.decl !== 'films') continue; if (q === undefined) { say(w, `${id} is said and has no words, and nobody says why`); continue; } if (q === 1) { n.own++; if (b === null && !C.some(c => c.at < e0 && c.end > w)) say(w, `${id} is the chapter's own to show and nothing stands`); continue; }
-+      let e = e0; for (const [x, , h] of S.held) if (x > w && x < e && h.split(' ')[0] !== 'cine') { e = x; break; } const y = why(id, w); if (/own stand|just gone|come next/.test(y)) { n.over++; if (!C.some(c => c.at < e && c.end > w && !Object.values(W).some(z => Array.isArray(z) && z.includes(c.text)))) say(w, `${id} went unwritten for the chapter's own words, and none stand`); continue; } if (/holds the place/.test(y)) { n.held++; continue; }
-+      const P = []; for (let i = 2; i < q.length; i += 2) if (w + q[i] < e - 0.35) P.push(q[i + 1]); const got = C.filter(c => c.at < e - 0.02 && c.end > w + 0.02 && P.includes(c.text)); n.lines++; if (!got.length) { say(w, `${id} has no words on the screen (${y || 'never asked'})`); continue; } for (const p of P) if (!got.some(c => c.text === p)) say(w, `${id}: "${p.slice(0, 50)}" never stood`);
++      let e = e0; for (const [x, , h] of S.held) if (x > w && x < e && h.split(' ')[0] !== 'cine') { e = x; break; } const y = why(id, w); if (/own stand|just gone|come next/.test(y)) { n.over++; if (!C.some(c => c.at < e && c.end > w && !Object.values(W).some(z => Array.isArray(z) && z.includes(c.text)))) say(w, `${id} went unwritten for the chapter's own words, and none stand`); continue; } if (/holds the place/.test(y)) { n.held++; continue; } if (/over first/.test(y)) { n.card++; continue; }
++      const P = []; for (let i = 2; i < q.length; i += 2) if (w + q[i] < e - 0.35) P.push(q[i + 1]); if (!P.length) continue; const got = C.filter(c => c.at < e - 0.02 && c.end > w + 0.02 && P.includes(c.text)); n.lines++; if (!got.length) { say(w, `${id} has no words on the screen (${y || 'never asked'})`); continue; } for (const p of P) if (!got.some(c => c.text === p)) say(w, `${id}: "${p.slice(0, 50)}" never stood`);
 +      const a = Math.min(...got.map(c => c.at)), z = Math.max(...got.map(c => c.end)); if (a > w + 0.11 && !/own last words/.test(y)) say(w, `${id}: its words come ${(a - w).toFixed(2)} s late`); const next = C.find(c => Math.abs(c.at - z) < 0.06), hold = S.held.some(([x, , h]) => Math.abs(x - z) < 0.11 && /evopen|evbrief|tagOn|railsOn|cutin/.test(h)); if (z < e - 0.16 && !hold && !(next && next.at > e - 0.8)) { const own = S.voice.concat(S.cues).find(v => W[v[2]] === 1 && v[0] > w && v[0] - z < 0.6); if (!own) say(w, `${id}: its words are gone ${(e - z).toFixed(2)} s before it ends`); } if (z > e0 + 0.6 && e === e0) say(w, `${id}: its words stand ${(z - e0).toFixed(2)} s after it`); }
-+    for (const c of C) { const mine = Object.values(W).some(z => Array.isArray(z) && z[0] === c.sub && z.includes(c.text)), A = at(c.at); if (!mine) continue; if (A.film && d.decl === 'films' && !heard.some(([w, , e]) => w < c.end - 0.02 && e > c.at - 0.02)) say(c.at, `"${c.text.slice(0, 50)}" stands and nobody speaks`); if (A.play && on && S.said.some(x => x[3] === 'shown' && Math.abs(x[0] - c.at) < 0.11)) { const v = S.voice.some(v => v[0] < c.end && (v[3] === null || v[3] > c.at)); if (v) say(c.at, `in play, heard, and written too: "${c.text.slice(0, 50)}"`); }
++    for (const c of C) { const A = at(c.at); if (!c.mine) continue; if (A.film && d.decl === 'films' && !heard.some(([w, , e]) => w < c.end - 0.02 && e > c.at - 0.02)) say(c.at, `"${c.text.slice(0, 50)}" stands and nobody speaks`); if (A.play && on && S.said.some(x => x[3] === 'shown' && Math.abs(x[0] - c.at) < 0.11)) { const v = S.voice.some(v => v[0] < c.end && (v[3] === null || v[3] > c.at)); if (v) say(c.at, `in play, heard, and written too: "${c.text.slice(0, 50)}"`); }
 +      for (const [w, , h] of [[c.at, 0, A.q.join(' ')], ...S.held.filter(x => x[0] > c.at + 0.06 && x[0] < c.end - 0.06)]) if (/evopen|evbrief|railsOn|cutin|retryopen|pictureopen|tagOn|cineTitle|credRoll|decide|result|complete|choose|episode|(^| )over/.test(h)) say(w, `"${c.text.slice(0, 40)}" stands with ${h}`); }
 +    /* THE LINES OF PLAY, where nobody hears: every one of them asked for, and written unless something says why not */
 +    if (!on && d.decl) { for (const [w, , id, y] of S.said) { if (!at(w).play) continue; if (y === 'shown') { n.play++; if (!C.some(c => Math.abs(c.at - w) < 0.11 && W[id].includes(c.text))) say(w, `${id} was let through and never stood`); } else if (/own/.test(y)) n.over++; else if (/holds the place/.test(y)) n.held++; else if (left[id]) n.left++; else say(w, `${id} is said in play, unheard and unwritten: ${y}`); }
@@ -1785,7 +1851,7 @@ index 00000000..5f7365c5
 +const segs = {}, errs = [], KNOWN = new WeakSet();      // (the engine's own logs let their oldest go: what was read is known by itself, not by its place)
 +function reader(l) { const S = segs[l] = { cap: [], voice: [], held: [], cues: [], said: [], heads: [], asked: [], secs: 0 }; const t0 = P.now, seen = new Map(); let last = '', hold = '', nh = 0; if (E.stings) for (const x of E.stings()) KNOWN.add(x); if (E.said) for (const x of E.said().log) KNOWN.add(x); const vo0 = new Set((E.voices() || []).map(v => v.name + v.t0));
 +  return () => { const w = +((P.now - t0) / 1000).toFixed(2), t = E.cine.active() ? +E.cine.t().toFixed(2) : null; S.secs = w; const on = box.classList.contains('on'), txt = on ? capMain.textContent + '\u0001' + (capSub.classList.contains('hide') ? '' : capSub.textContent) : '';
-+    if (txt !== last) { last = txt; const [a, b] = txt.split('\u0001'); S.cap.push([w, t, a || '', b || '']); nh = 0; }
++    if (txt !== last) { last = txt; const [a, b] = txt.split('\u0001'); S.cap.push([w, t, a || '', b || '', E.said && E.said().now ? 1 : 0]); nh = 0; }
 +    if (on && t !== null && nh-- <= 0) { nh = 4; const h = heads(); if (h.length) S.heads.push([w, S.cap.length - 1, ...h]); }
 +    for (const v of E.voices()) { const k = v.name + v.t0; if (vo0.has(k)) continue; let r = seen.get(k); if (!r) { r = [w, t, v.name, null]; seen.set(k, r); S.voice.push(r); } if (v.t1 != null && r[3] === null) r[3] = w; }
 +    if (E.stings) for (const x of E.stings()) if (!KNOWN.has(x)) { KNOWN.add(x); S.cues.push([w, t, x.kind, x.how]); }
@@ -1815,14 +1881,47 @@ index 00000000..5f7365c5
 +fs.writeFileSync(path.join(OUT, key + '.json'), JSON.stringify({ key, sound: SOUND, frame: FRAME, decl: CH().captions || '', words: W, segs, errs, page: P.errs.slice(0, 40) }));
 +say(key, SOUND, Object.keys(segs).length + ' parts', Object.values(segs).reduce((a, s) => a + s.voice.length, 0) + ' voices', Object.values(segs).reduce((a, s) => a + s.cap.filter(c => c[2]).length, 0) + ' texts', ((Date.now() - T0) / 1000).toFixed(0) + ' s', errs.length ? '| ' + errs.slice(0, 6).join(' | ') : '', P.errs.length ? '| page: ' + P.errs.length + ' ' + P.errs[0].slice(0, 200) : '');
 +process.exit(0);
+diff --git a/tools/hud/states.mjs b/tools/hud/states.mjs
+index 42fc36f2..919c231d 100644
+--- a/tools/hud/states.mjs
++++ b/tools/hud/states.mjs
+@@ -56,6 +56,9 @@ const HOMEJS = `if (window.__hudHome) { const h = window.__hudHome; E.yaw.positi
+    off again the moment anything sets it */
+ const HINT_ON = `{ const h = document.getElementById('hint'); h.classList.remove('hide'); if (window.__hintHold) window.__hintHold.disconnect(); window.__hintHold = new MutationObserver(() => { if (h.classList.contains('hide')) h.classList.remove('hide'); }); window.__hintHold.observe(h, { attributes: true, attributeFilter: ['class'] }); }`;
+ const HINT_OFF = `{ if (window.__hintHold) { window.__hintHold.disconnect(); window.__hintHold = null; } document.getElementById('hint').classList.add('hide'); }`;
++/* (the 120th seam's words for a page that has none of its own: a line as long as any piece of a real one, and a short one, each standing for as long as its state is read; the fixture declares the seam while the state is up, and is given back as it was) */
++const SAID_ON = `window.__wasMuted = document.getElementById('mute').classList.contains('muted'); E.said().clear(); E.chapter.captions = 'films'; E.said().words.chtest = { net_long: ['The auntie at the stall', 6000, 0, 'For the first time in my life I had found the teacher who could guide me to the real answers,'], net_short: ['Pong', 6000, 0, 'Strong, right?'] };`;
++const SAID_OFF = `E.said().clear(); E.setMuted(!!window.__wasMuted); delete E.chapter.captions; delete E.said().words.chtest;`;
+ const SHOWN = (id) => `!document.getElementById('${id}').classList.contains('hide')`, HIDDEN = (id) => `document.getElementById('${id}').classList.contains('hide')`;
+ /* THE REFUSAL'S WORDS HELD UP WHILE THEIR STATE IS READ (9 Dec 2026, docs/HUD-LAYOUT-PLAN.md section 6.1 row 43). The
+    game takes them away 2.2 s after it raises them. A state that raises them (a refused shot; a hold of his sight,
+@@ -174,6 +177,18 @@ export const STATES = {
+                off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
+   filmTitle: { grid: 'few', on: `K.film('titles'); E.cine.seek(1.0);`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide')`,
+                off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
++  /* (v35.0, the 120th seam, 28 Dec 2026: THE WORDS OF A LINE, which any film may now hold and play too where nobody can hear it: laid by the engine's own verb, said by a name of the net's own. In a film past its phone with the Skip button up; UNDER ITS DRAWN PHONE, where they rested on it; under its titles; one that is short
++     and one as long as any piece the build makes (tools/said.mjs HARD). And in play, muted, with everything up at once) */
++  filmSaid: { grid: 'few', on: `${SAID_ON} K.film('phone'); E.cine.seek(3.3); E.said().show('net_long');`, wait: `E.getState() === 'cine' && !document.getElementById('cineSkip').classList.contains('hide') && document.getElementById('caption').classList.contains('on')`,
++              off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
++  filmSaidPhone: { grid: 'few', on: `${SAID_ON} K.film('phone'); E.cine.seek(3.1); E.said().show('net_long');`, wait: `E.getState() === 'cine' && document.querySelectorAll('#filmPhone .fpMsg').length >= 2 && document.getElementById('caption').classList.contains('on')`,
++                   off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
++  filmSaidTitle: { grid: 'few', on: `${SAID_ON} K.film('titles'); E.cine.seek(1.0); E.said().show('net_short');`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide') && document.getElementById('caption').classList.contains('on')`,
++                   off: `E.cine.skip(); ${SAID_OFF}`, gone: `window.__enc.getState() === 'play'` },
++  said: { on: `${SAID_ON} E.setMuted(true); K.objective(${J(OBJ2)}, { complete: false }); K.said('net_short');`, wait: `document.getElementById('caption').classList.contains('on')`, off: `K.objective(null, { complete: false }); ${SAID_OFF}` },
++  saidFull: { on: `${SAID_ON} E.setMuted(true); K.presence(1); K.objective(${J(OBJ4)}, { complete: false }); K.timer(600, () => {}); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); K.health({ label: 'Her', k: 0.6, at: () => ({ x: 0, y: 1.5, z: 4 }) }); K.bar(0.5); K.waypoint({ x: 0, y: 1, z: 0 }); K.said('net_long'); ${STAND(2.2)}`,
++              wait: `document.getElementById('caption').classList.contains('on') && !document.getElementById('interact').classList.contains('hide')`,
++              off: `K.presence(0); K.objective(null, { complete: false }); K.timer(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); K.health(null); K.bar(null); K.waypoint(null); ${SAID_OFF} ${HOMEJS}`, gone: HIDDEN('interact') },
+   hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
+               off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
+ };
 diff --git a/tools/said.mjs b/tools/said.mjs
 new file mode 100644
-index 00000000..c37980fe
+index 00000000..f2014b59
 --- /dev/null
 +++ b/tools/said.mjs
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,84 @@
 +/* tools/said.mjs · THE WORDS UNDER WHAT IS SAID, OUT OF THE ONE PLACE THEY ARE WRITTEN (v35.0, 25 and 28 Dec 2026; Chad's R258 and R259; docs/SEAMS.md, `captions`)
-+   src/voicelines.js holds what every take says. The build lays the words of each chapter that declares `captions` beside its sounds, assets/wordpack_<chapter>.json, fetched as the chapter opens (nothing of it at boot): { take: [who says it, how long it is, at, words, at, words ...] }.
++   src/voicelines.js holds what every take says. The build lays the words of each chapter that declares `captions` beside its sounds, assets/wordpack_<chapter>.json, fetched as the chapter opens (nothing of it at boot): { take: [who says it, how long it is, at, words, at, words ...] }; `_low`: the films whose words stand low, for a face where they rest (src/saidlow.json, tools/hud/saidface.mjs).
 +   No word is written a second time: a line changed on Chad's sheet is changed here by the next build.
 +     node tools/said.mjs --packs         every chapter's, as JSON (build.py asks this)
 +     node tools/said.mjs --cuts [id ..]  where a long line is broken for reading, measured on its own take: the pause that lies where those words end (src/saidcuts.json: the take's length, then the seconds). To be run when a long line's words or take change: the build stops and says so
@@ -1834,7 +1933,7 @@ index 00000000..c37980fe
 +import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process';
 +const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), at = (f) => path.join(ROOT, f), CUTS = at('src/saidcuts.json'), THAI = /[\u0E00-\u0E7F]/;
 +const box = { window: {} }; vm.createContext(box); vm.runInContext(fs.readFileSync(at('src/voicelines.js'), 'utf8'), box); const V = box.window.__VOICE__;
-+const cuts = fs.existsSync(CUTS) ? JSON.parse(fs.readFileSync(CUTS, 'utf8')) : {}, heard = process.env.HEARD ? JSON.parse(fs.readFileSync(process.env.HEARD, 'utf8')) : null;
++const cuts = fs.existsSync(CUTS) ? JSON.parse(fs.readFileSync(CUTS, 'utf8')) : {}, LOW = fs.existsSync(at('src/saidlow.json')) ? JSON.parse(fs.readFileSync(at('src/saidlow.json'), 'utf8')) : {}, heard = process.env.HEARD ? JSON.parse(fs.readFileSync(process.env.HEARD, 'utf8')) : null;
 +
 +/* ---- the chapters: what each says of itself, read out of its own file */
 +const CH = {}; { const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { walk(p); continue; } const k = e.name.slice(0, -3); if (!e.name.endsWith('.js') || k === 'chtest') continue; const s = fs.readFileSync(p, 'utf8'), m = /sayPrefix:\s*'([^']+)'/.exec(s), c = /\n    captions: '(\w+)'/.exec(s);
@@ -1855,7 +1954,7 @@ index 00000000..c37980fe
 +const SPELT = [[/\bPuu\b/g, 'Pho'], [/\bPee\b/g, 'Phi'], [/\btang kee\b/g, 'tang-ki']];
 +const words = (r, C) => { const L = C.LINES && C.LINES[r.id]; let t = L ? String(L[2]) : THAI.test(r.text) ? String(r.gloss || '') : String(r.text); t = t.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(); for (const [a, b] of SPELT) t = t.replace(a, b); return t; };
 +/* a sigh, a groan, a sob, a laugh: letters for the voice to breathe on, no word */
-+const BREATH = /^(h*a+r*g*h+|h+[aeu]*h*|n+g*h+|u+r*g+h+|u+h+|o+h+|h*e+h+e*|(he)+h*|o+w|a+h+|m+)$/i;
++const BREATH = /^(h*a+r*g*h+|h+[aeu]*h*|h*n+g*h+|u+r*g+h+|u+h+|o+h+|h*e+h+e*|(he)+h*|o+w|a+h+|m+)$/i;
 +const wordless = (t) => { const w = t.match(/[A-Za-zÀ-ɏḀ-ỿ’']+/g); return !w || w.every(x => BREATH.test(x)); };
 +
 +/* ---- A LONG LINE IN PIECES a phone shows on two rows. Where: the cheapest set of breaks, a sentence's end for nothing, a pause (... ; : a dash), a comma, before a word that begins a part of a sentence, and anywhere else last; never inside "a.m."; no crumb left alone */
@@ -1889,9 +1988,11 @@ index 00000000..c37980fe
 +
 +/* ---- a chapter's pack */
 +const rowsOf = (k) => { const C = CH[k], one = /^ch[1-5]$/.test(k); return V.LINES.filter(r => !C.cards.has(r.id) && (r.ch === k || (one && r.ch === 'haunting') || (r.ch !== k && new RegExp("['\"]" + r.id + "['\"]").test(C.src)))); };
-+function pack(k, bad, left = []) { const C = CH[k], own = new Set(OWN[k] || []), o = {}; for (const id of own) o[id] = 1;
++/* a line heard down a telephone is a take of its own by the same name (ph51A1, ph51A1tel): the same words */
++const ENGINE = fs.readFileSync(at('src/main.js'), 'utf8'), phoned = (id) => ENGINE.includes(' ' + id + "tel: ['") ? [id, id + 'tel'] : [id];
++function pack(k, bad, left = []) { const C = CH[k], own = new Set(OWN[k] || []), o = {}; for (const id of own) for (const n of phoned(id)) o[n] = 1;
 +  for (const r of rowsOf(k)) { if (own.has(r.id)) continue; const t = words(r, C); if (r.nocap) { left.push([r.id, 'said in no language, never written']); continue; } if (wordless(t)) { left.push([r.id, 'no word in it: ' + t]); continue; }
-+    const P = pieces(t), secs = +(+r.secs || 2.5).toFixed(2), q = [who(r, C), secs], c = P.length > 1 ? cuts[r.id] : null; if (P.length > 1 && (!c || c.length !== P.length || c[0] !== secs)) { bad.push(r.id); continue; } P.forEach((p, i) => q.push(i ? c[i] : 0, p)); o[r.id] = q; } return o; }
++    const P = pieces(t), secs = +(+r.secs || 2.5).toFixed(2), q = [who(r, C), secs], c = P.length > 1 ? cuts[r.id] : null; if (P.length > 1 && (!c || c.length !== P.length || c[0] !== secs)) { bad.push(r.id); continue; } P.forEach((p, i) => q.push(i ? c[i] : 0, p)); for (const n of phoned(r.id)) o[n] = q; } if (LOW[k] && C.says === 'films') o._low = LOW[k]; return o; }
 +const argv = process.argv.slice(2), told = keys.filter(k => CH[k].says);
 +if (argv[0] === '--cuts') {
 +  const only = new Set(argv.slice(1)), next = {}; let n = 0; const seen = new Set();
@@ -1900,7 +2001,7 @@ index 00000000..c37980fe
 +} else if (argv[0] === '--packs') { const bad = [], out = {}; for (const k of told) out[k] = pack(k, bad); if (bad.length) { console.error('said.mjs: long lines whose breaks were never measured, or whose words or take have changed since: ' + bad.join(' ') + '\n   node tools/said.mjs --cuts ' + bad.join(' ')); process.exit(1); } process.stdout.write(JSON.stringify(out)); }
 +else if (argv[0] === '--left') { const out = {}; for (const k of keys) { const left = []; pack(k, [], left); out[k] = Object.fromEntries(left); } process.stdout.write(JSON.stringify(out)); }      // (for tools/hud/saidtest.mjs)
 +else if (argv[0] === '--long') { const out = {}; for (const k of keys) for (const r of rowsOf(k)) { if (r.nocap || (OWN[k] || []).includes(r.id)) continue; const P = pieces(words(r, CH[k])); if (P.length > 1) out[r.id] = P; } process.stdout.write(JSON.stringify(out)); }      // (for tools/saidheard.py)
-+else if (argv[0] === '--list' && CH[argv[1]]) { const bad = [], left = [], p = pack(argv[1], bad, left); console.log(argv[1] + ', captions: ' + (CH[argv[1]].says || 'nothing declared')); for (const [k, q] of Object.entries(p)) console.log(k.padEnd(12), q === 1 ? '(the chapter shows it itself)' : q[0] + ' · ' + q[1] + ' s · ' + q.slice(2).map(x => typeof x === 'number' ? '@' + x : x).join(' ')); for (const [k, y] of left) console.log(k.padEnd(12), '- left out: ' + y); if (bad.length) console.log('NOT MEASURED: ' + bad.join(' ')); }
++else if (argv[0] === '--list' && CH[argv[1]]) { const bad = [], left = [], p = pack(argv[1], bad, left); console.log(argv[1] + ', captions: ' + (CH[argv[1]].says || 'nothing declared')); for (const [k, q] of Object.entries(p)) if (k !== '_low') console.log(k.padEnd(12), q === 1 ? '(the chapter shows it itself)' : q[0] + ' · ' + q[1] + ' s · ' + q.slice(2).map(x => typeof x === 'number' ? '@' + x : x).join(' ')); for (const [k, y] of left) console.log(k.padEnd(12), '- left out: ' + y); if (bad.length) console.log('NOT MEASURED: ' + bad.join(' ')); }
 +else { console.log('--packs | --cuts [id ...] | --list <chapter> | --left | --long'); process.exit(2); }
 +export { };
 diff --git a/tools/saidheard.py b/tools/saidheard.py

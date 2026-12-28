@@ -153,10 +153,10 @@ index 308230d9..9847146f 100644
   ]
  }
 diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
-index 9a772e2c..f747ff95 100644
+index 9a772e2c..25d71a23 100644
 --- a/masters/v32.0/assemble.py
 +++ b/masters/v32.0/assemble.py
-@@ -111,6 +111,13 @@ EDITS = [
+@@ -111,6 +111,15 @@ EDITS = [
      ("""sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
          mine++;""", """sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
          twinLog.push(i, tw[0]); mine++;"""),
@@ -164,6 +164,8 @@ index 9a772e2c..f747ff95 100644
 +    # them, as in the finale (masters/v33.0/assemble.py); a body with no movements of its own is bound exactly as before
 +    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
 +     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
++    # (28 Dec 2026) a full body with a face that moves is opened in its turn, not all nine at once (c_zzface.js headTurn54)
++    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
 +    # which stretch between two cuts a film's lens is in, and since when (`F1.shot`): at a cut an eye may stand elsewhere at once, and nowhere else (c_zzface.js); the standing motion check reads it by this name
 +    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {",
 +     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      F1.seg = 0; F1.shot = K[0].t; for (let j = 1; j <= i; j++) if (K[j].cut) { F1.seg++; F1.shot = K[j].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {"),
@@ -363,10 +365,10 @@ index bc4f6f06..2e630e7f 100644
        gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
 diff --git a/masters/v32.0/parts/c_zzface.js b/masters/v32.0/parts/c_zzface.js
 new file mode 100644
-index 00000000..31ddb38a
+index 00000000..2ffe4d61
 --- /dev/null
 +++ b/masters/v32.0/parts/c_zzface.js
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,144 @@
 +    /* ================================================================ THE NINE'S FACES (masters/v32.0/parts/c_zzface.js; v35.0, 24 Dec 2026, R238: the older chapters to the finale's level, "facial animations,
 +       expressions, lip sync"). Each of the nine has the finale's head of 73 movements, real teeth and a tongue, and at rest is exactly the person who was here before (R200: not a point of anybody's paint changed; the
 +       heads: masters/v32.0/people/heads.sh). What is said here is only the chapter's own: who is who, whom each one's eyes go to, and WHOSE FACE MOVES AT THIS MOMENT: everybody's in
@@ -381,9 +383,11 @@ index 00000000..31ddb38a
 +       (src/faces/head.mjs), the corners stand level, Mei Ling's left no higher than her right (it stood 3 mm over it: a smirk), and what they feel comes over that. Not a point of a file is changed. Measured on each head: the marks 61 and 291 against 13 and 14, over what a whole smile raises them (masters/v34.0/faces/measure/marks.mjs); then a little further where the painted line of the lips still curled up past those marks, by pictures at five strengths, in front and from aside (Jason's left, Mei Ling's left, Rose, Benny).
 +       `ledge` (a judge, 25 Dec 2026, of Ryan at the balcony: "the worst thing in the picture: strips of pale plaster"): over each of his eyes the maker left a shelf of skin 3 to 4 mm deep, 82 and 95 sq mm of it looking straight up; its paint is his own skin's, and the light from above made it twice as bright as his brow. Rose has a
 +       little of it over her right eye (24 sq mm). What looks up there is lit as the skin round it is (src/faces/skin.mjs); nobody else of the nine has one (read off each file: 0 to 7 sq mm) */
-+    const quiet54 = (seed, lead, o) => FACE54.person({ seed, lead, uneven: 0.05, shows: 0.7, hold: 0.5, blood: 0.6, smile: 0.4, frown: 1, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.5, alive: 0, ...o });
-+    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { blink: 4.2, ledge: 1, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.6, blink: 5.2 }), rose: quiet54(23, 'right', { blink: 5.0, ledge: 0.7, made: { mouthSmile: [0.36, 0.27] } }), benny: quiet54(24, 'left', { blink: 5.4, made: { mouthSmile: [0.20, 0.24] } }), jason: quiet54(25, 'right', { blink: 4.0, made: { mouthSmile: [0.46, 0.40] } }),
-+      meiling: quiet54(26, 'left', { blink: 4.4, made: { mouthSmile: [0.58, 0.24] } }), desmond: quiet54(27, 'left', { frown: 0.6, blink: 4.8 }), mala: quiet54(28, 'right', { blink: 4.7 }), ravi: quiet54(29, 'left', { shows: 0.5, blink: 5.3 }) } : null;
++    /* (what this story never asks of the nine, left out of a phone's memory: read off every film and every line of theirs, 163 of them, tools/filmcheck/ask.mjs: none of these ever over a thirtieth; the two who say nothing are asked for no jaw and no lips either. One asked for after all is told by the motion check) */
++    const NONE54 = ['cheekPuff', 'jawLeft', 'jawRight', 'mouthLeft', 'mouthRight', 'foldNaso', 'foldCrow', 'foldNose', 'foldUnder', 'foldChin'], MUTE54 = [...NONE54, 'cheekSquint', 'jawOpen', 'jawForward', 'mouthClose', 'mouthFunnel', 'mouthPucker', 'mouthShrugLower', 'mouthShrugUpper', 'mouthUpperUp', 'mouthDimple', 'mouthSmile'];
++    const quiet54 = (seed, lead, o) => FACE54.person({ without: NONE54, seed, lead, uneven: 0.05, shows: 0.7, hold: 0.5, blood: 0.6, smile: 0.4, frown: 1, ease: 0.42, lids: 0.08, bed: 0.25, blink: 4.6, apart: 1.9, twice: 0, head: 0.5, alive: 0, ...o });
++    const SELF54 = FACE54 ? { ryan: quiet54(21, 'left', { blink: 4.2, ledge: 1, made: { mouthSmile: [0.23, 0.27] } }), lily: quiet54(22, 'right', { frown: 0.6, blink: 5.2 }), rose: quiet54(23, 'right', { blink: 5.0, ledge: 0.7, made: { mouthSmile: [0.36, 0.27] } }), benny: quiet54(24, 'left', { blink: 5.4, made: { mouthSmile: [0.20, 0.24] } }), jason: quiet54(25, 'right', { blink: 4.0, made: { mouthSmile: [0.62, 0.56], cheekSquint: [0.3, 0.3] } }),
++      meiling: quiet54(26, 'left', { blink: 4.4, made: { mouthSmile: [0.58, 0.24] } }), desmond: quiet54(27, 'left', { frown: 0.6, blink: 4.8 }), mala: quiet54(28, 'right', { blink: 4.7, without: MUTE54 }), ravi: quiet54(29, 'left', { shows: 0.5, blink: 5.3, without: MUTE54 }) } : null;
 +    /* WHAT A SCENE IS TO THEM BETWEEN THE LINES (names of the lines' own file; nothing of it before that file is here): it turns where the story turns, by the film's own marks. [mood, how much], then [mark, seconds after it, mood, how much]. Fear is in them where the story has fear: at the dark stair, under the tree, on the road home */
 +    const MOOD54 = (() => { const all = (m, o = {}) => Object.assign(Object.fromEntries(NINE.map(n => [n, m])), o), lag = (m) => Object.fromEntries(NINE.map((n, i) => [n, m.map(e => e.length > 2 ? [e[0], e[1] + 0.22 * ((i * 5) % 9), e[2], e[3]] : e)]));      // (`lag`: never all in the same moment)
 +      const back = ['calm', 0.4], ring = lag([back, ['js54o2', 1.2, 'uneasy', 0.6]]), hall = lag([['uneasy', 0.7], ['js54f2', 1.0, 'frightened', 0.7], ['js54f3', 1.0, 'uneasy', 0.8]]);
@@ -431,13 +435,13 @@ index 00000000..31ddb38a
 +    const EYES54 = Object.fromEntries(NINE.map(n => [n, () => eyes54(n)]));
 +    /* (NO PICTURE OPENS ON SHUT EYES, mix.mjs blinkAt: since when the one on the screen has stood, by the film's last cut, or by the begin or the end of a close picture laid over it, z_tail.js LIFE54) */
 +    const shotAt54 = () => { let s = F1.shot || 0; if (film54 && film54.name === 'open') for (const c of LIFE54.intro.cut) for (let i = 0; i < 2; i++) if (c[i] <= film54.t && c[i] > s) s = c[i]; return s; };
-+    const FC54 = FACE54 && FACE54.cast(THREE, { camera, lookSave: (P) => lookSave(P), book: () => FB54, clock: () => face54T, moods: MOOD54, who: FACES54, gaze: () => 0.85, mouth: { mm: mouthMm54, lights: LAMPS54M, matte: true },
++    const FC54 = FACE54 && FACE54.cast(THREE, { still: 1e-4, turn: 0.06, beside: !/[?&]opt=[^&]*faceBeside:0/.test(location.search), camera, lookSave: (P) => lookSave(P), book: () => FB54, clock: () => face54T, moods: MOOD54, who: FACES54, gaze: () => 0.85, mouth: { mm: mouthMm54, lights: LAMPS54M, matte: true },
 +      film: () => ({ on: !!F1.film, seg: F1.film + ':' + (F1.seg || 0), shot: F1.film ? shotAt54() : null, looks: film54 ? looks54(film54.name, film54.T) : null, starts: [], eyesOn: EYES54 }) });
 +    const faceOf = FC54 ? FC54.of : () => null;      // (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`)
 +    /* HAIR REFLECTS NOTHING (Chad, 26 Dec 2026, R288, of the finale's two: "why both his and cheryl's hair look so plastic and reflective ... You could have just made it non reflective"; for every head made or lifted since). A generated head of hair is one lump of thick smooth locks, and any lamp slides over it as over
-+       rubber: so no lamp and no room is given back by it at all, on whichever of a person's bodies is drawn. What is hair is told by its paint, inside the head's own ball and never in an open eye: nearly black, or grey (skin is never as grey as hair: red stands a third over blue in it); on the face itself what is dark and red is the line of the lips or a nostril, and stays as it is. What is black takes a little soft light in the place of its shine (HAIR54.soft: two in a hundred, as
++       rubber: so no lamp and no room is given back by it at all, on whichever of a person's bodies is drawn. What is hair is told by its paint, inside the head's own ball and never in an open eye: nearly black, or grey (skin is never as grey as hair: red stands a third over blue in it); on the face itself what is dark and red is the line of the lips or a nostril, and stays as it is. What is black takes a little soft light in the place of its shine (HAIR54.soft: one in a hundred of the light over what its paint gives back, as
 +       unshining black hair gives back), or it is a hole in the picture. The finale's own rule (masters/v33.0/parts/b_worldz_people.js), said for a chapter whose people are lit by the engine's lamps alone */
-+    const HAIR54 = { soft: 0.0195, ball: { mala: 0.30, meiling: 0.22, lily: 0.20 } }, uHs54 = { value: new THREE.Vector2(HAIR54.soft, 1) };
++    const HAIR54 = { soft: 0.0100, ball: { mala: 0.30, meiling: 0.22, lily: 0.20 } }, uHs54 = { value: new THREE.Vector2(HAIR54.soft, 1) };
 +    function hairOwn(P) {
 +      if (!P.hr54) P.hr54 = { value: new THREE.Vector4(0, -999, 0, HAIR54.ball[NINE.find(n => cast[n] === P)] || 0.175) };
 +      P.group.traverse(q => { if (!q.isSkinnedMesh || q.userData.hr54) return; q.userData.hr54 = 1; for (const m of [].concat(q.material)) { if (!m.isMeshStandardMaterial || !m.map || m.name === 'lid' || m.name === 'mouth' || m.userData.hr54) continue; m.userData.hr54 = 1;
@@ -453,7 +457,7 @@ index 00000000..31ddb38a
 +    /* where each one's hair is now: the middle of the skull, over the bone the head hangs on, along the head's own up */
 +    const _h54 = new THREE.Vector3(); function hairTick() { for (const n of NINE) { const P = cast[n]; if (!P || !P.hr54 || !P.head || !P.headRest || !P.group.visible) continue; P.head.getWorldPosition(_a54); P.head.getWorldQuaternion(_q54); _h54.set(0, 0.085, 0.012).applyQuaternion(P.headRest).applyQuaternion(_q54).add(_a54); P.hr54.value.set(_h54.x, _h54.y, _h54.z, P.hr54.value.w); } }
 +    /* a landed head's materials take the lids', the lashes' and the mouth's laws once, over the night's own light (nightOwn clones a material: always first) */
-+    function faceLand(P) { if (P && P.ready && P.group) { nightOwn(P); hairOwn(P); } if (!FC54 || !P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined) return;
++    function faceLand(P) { if (P && P.ready && P.group) { nightOwn(P); hairOwn(P); } if (!FC54 || !P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined || !FC54.ahead(P)) return;      // (a head's sums are done by a second core as it lands, one head at a time: src/faces/ahead.mjs)
 +      /* (the skin's inside is dark: at the corners of a wide mouth one looks past the walls behind the lips at the inner side of a cheek, and it was lit like the outside, a pale chip in the dark. Not on the two who say nothing here: their lips never part, and Ravi's skin has a slit by the nose his maker left, that a dark inside would draw) ROUND THE MOUTH ONLY, a third of a mouth past its corners: everywhere else the inside is lit as the outside is, or a slit half a millimetre wide on a cheek, which nobody sees in today's body, is a black hair: Benny's, near) */
 +      const mo = P.lv[0].find(o => ([].concat(o.material)[0] || {}).name === 'mouth'), in54 = new THREE.Vector4(0, 0, 0, 1); if (mo) { mo.geometry.computeBoundingBox(); const b = mo.geometry.boundingBox; in54.set((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2, 1.15 * (b.max.x - b.min.x) / 2); }
 +      /* (those two never part their lips here: the dark of a mouth behind them showed as a row of black points along Ravi's closed lips from aside; without it what lies behind is skin) */ if (mo && (P === cast.mala || P === cast.ravi)) for (const m of [].concat(mo.material)) m.visible = false;
@@ -480,8 +484,13 @@ index 00000000..31ddb38a
 +      const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(new THREE.BufferAttribute(keep.slice(0, n), 1)); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
 +      const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); m.boundingSphere = b.boundingSphere; m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
 +      const own = (o) => /^(face|mouth|lid)$/.test(([].concat(o.material)[0] || {}).name || ''); P.hole54 = { m, body: P.lv[0].filter(o => !own(o)), face: P.lv[0].filter(own).map(o => o.material) }; }
++    /* ONE HEAD AFTER ANOTHER (28 Dec 2026). A head's file opened is 40 to 60 MB of movements in the page until its list is made, and nine opened at once stood there together: a phone's page at 1,083 MB as the chapter loaded, 427 before there were heads (tools/gpu/pagemem.mjs). So a head is opened when the one before the last has been laid and its movements let go of: one is being opened
++       while a second core does the sums of another, and no more. (`parsePend`: a head that waits its turn is still awaited, by the curtain too) */
++    let headLine54 = [Promise.resolve(), Promise.resolve()];
++    function headTurn54(P, open) { if (!FC54) return open(); parsePend++; const r = headLine54[0].then(() => { parsePend--; return open(); }), t0 = performance.now();
++      const laid = r.then(() => new Promise(res => { const look = () => { faceLand(P); if (!alive || (P.lv[0] && P.lv[0].joined) || performance.now() - t0 > 60000) res(); else setTimeout(look, 30); }; setTimeout(look, 0); }), () => {}); headLine54 = [headLine54[1], laid]; return r; }
 +    /* (asked by the stage's own `ready`: every landed head is joined and every hole cut before the curtain sends what is hidden to the card. Cut at the first picture that asked, nine of them went up as the opening began, on a phone alone) */
-+    function facesStand() { if (FC54) for (const n of NINE) { const P = cast[n]; if (P && P.ready) { faceLand(P); holeLand(P, n); } } return true; }
++    function facesStand() { let r = true; if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
 +    function faceMid() { hairTick(); if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; holeLand(P, n); const H = P.hole54; if (!H || !H.m) continue;
 +        const top = P.lvShown === 0, far = top && !!mid54[n]; H.m.visible = far; for (const o of H.body) { o.visible = top && !far; o.userData.aside = far; } if (!far) { if (H.far) for (const q of H.face) q.polygonOffset = false; H.far = false; continue; }
 +        /* (the lighter skin goes on a little way under the face's rim: the face lies three millimetres before it, whatever the distance: how many steps of depth that is, by the lens's near plane and how far he stands. ONE number for the face, the mouth and the lashes, and nothing by a surface's slope: with a slope's share the walls behind the lips
@@ -531,15 +540,29 @@ index 21d7001f..2e77a223 100644
        hotspots: worldHotspots(hotspots),
        updateNotes, updatePile, updateFire, updateSlow,
        snap, restore, reset, dispose
+diff --git a/src/faces/ahead.mjs b/src/faces/ahead.mjs
+index c649cf41..98b23757 100644
+--- a/src/faces/ahead.mjs
++++ b/src/faces/ahead.mjs
+@@ -8,7 +8,7 @@
+ import { fxSums } from './skin.mjs';
+ import { skSums } from './surface.mjs';
+ const H = { w: null, off: false, n: 0, wait: new Map(), line: Promise.resolve(), made: 0, back: 0 };
+-const WORDS = () => 'const F=(' + fxSums + ')(),S=(' + skSums + ')();onmessage=function(e){const d=e.data;try{const t=[],a=d.f?F.fxList(d.f.P,d.f.N,d.f.n,d.f.still):null,b=d.s?S(d.s):null;if(a)t.push(a.data.buffer,a.off.buffer);if(b)t.push(b.buffer);postMessage({i:d.i,f:a,s:b},t);}catch(x){postMessage({i:d.i,x:String(x&&x.message||x)});}};';
++const WORDS = () => 'const F=(' + fxSums + ')(),S=(' + skSums + ')();onmessage=function(e){const d=e.data;try{const t=[],a=d.f?F.fxList(d.f.P,d.f.N,d.f.n,d.f.still,d.f.turn):null,b=d.s?S(d.s):null;if(a)t.push(a.data.buffer,a.off.buffer);if(b)t.push(b.buffer);postMessage({i:d.i,f:a,s:b},t);}catch(x){postMessage({i:d.i,x:String(x&&x.message||x)});}};';
+ export function aheadStop() { H.off = true; try { if (H.w) H.w.terminate(); } catch { /* it is gone already */ } H.w = null; for (const p of [...H.wait.values()]) p.rej(new Error('no second core')); H.wait.clear(); }
+ function core() {
+   if (H.off) return null; if (H.w) return H.w;
 diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
-index ee794193..cc1cda0b 100644
+index ee794193..15eed91a 100644
 --- a/src/faces/cast.mjs
 +++ b/src/faces/cast.mjs
-@@ -14,12 +14,14 @@
+@@ -14,12 +14,15 @@
         times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
         skin: { of: { cheryl: S, .. }, sheet: (key) => texture | null, lights: [[direction, colour], ..] },   whose skin has its lines, its colour, its sheen (surface.mjs): each one's numbers as skinsheet.py prints them with the sheet's own key, `sheen`, `lines`; the
                                                       chapter's own painted lights on a face, as its shader names them. None: every face's shader is what it was, letter for letter
 +       mouth: { mm: (P, mesh) => millimetres in one unit of the head's file, lights, matte },   the light in a mouth comes in at the lips (surface.mjs skMouthHook) for a chapter that gives nobody a skin. None, and no skin: a mouth's inside is lit as the face is
++       still, turn,                                  how fine a face's movements are kept in a phone's memory: a point moved less than `still` metres (0.00004) and turned less than `turn` (0.03) by a movement at its fullest is left out of it
         glint: () => 0..1,                            how much light there is to stand in an eye, where the places lay none of their own on faces: join and light then
       })
       FC.dress(P, mesh, material)   the skin, the lashes or the mouth of a face made by the game's own recipe: { lids, lid, mouth, before(sh), after(sh), key }: what the material's onBeforeCompile lays, before and after the chapter's own light
@@ -550,8 +573,23 @@ index ee794193..cc1cda0b 100644
       P.faceTears = 0..1            tears standing in their eyes, over whatever the lines' own notes have there;  P.faceTaken = 0..1            something else holds them;  P.faceShut = 0..1  their lids closed by the scene;  P.faceDoze = true  asleep;  P.faceCry = 0..1: each said every frame, by whatever poses them
       FC.wrap(films, names, end)    every film of the chapter drives its people's faces after its own frame
       onFilm(X, name)               told of each film as it is made, if asked for
-@@ -95,9 +97,10 @@ export function castOf(THREE, K) {
-     if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
+@@ -83,8 +86,8 @@ export function castOf(THREE, K) {
+   function ahead(P) {
+     const LV = P && P.ready && P.lv && (P.lv[0] || P.lv[1]); if (!LV || K.beside === false || LV.fcA === true) return true; if (LV.fcA) { if (performance.now() - LV.fcA > 8000) { aheadStop(); LV.fcA = true; } return LV.fcA === true; }
+     const F = of(P), o = F && F.hd ? F.q : null; if (!o || !o.geometry.morphAttributes.position || o.userData.fx || o.userData.fxL) { LV.fcA = true; return true; }
+-    const who = K.skin ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, S = who && K.skin.of[who], sk = S && o.geometry.attributes.uv1 && !o.geometry.attributes.aSk ? skinAsk(o, S) : null; LV.fcA = performance.now() || 1;
+-    aheadAsk(fxAsk(o), sk).then((r) => { if (LV.fcA === true || o.userData.fx || !o.geometry.morphAttributes.position) return; o.userData.fxL = r.fx; if (r.skin && !o.geometry.attributes.aSk) skinLay(THREE, o, S, r.skin); }, () => {}).then(() => { LV.fcA = true; }); return false;
++    const who = Object.keys(WHO).find(w => WHO[w].P() === P) || null, S = who && K.skin && K.skin.of[who], sk = S && o.geometry.attributes.uv1 && !o.geometry.attributes.aSk ? skinAsk(o, S) : null; LV.fcA = performance.now() || 1;
++    aheadAsk(fxAsk(o, K.still || 4e-5, K.turn || 0.03, who ? (WHO[who].self || {}).without : null), sk).then((r) => { if (LV.fcA === true || o.userData.fx || !o.geometry.morphAttributes.position) return; o.userData.fxL = r.fx; if (r.skin && !o.geometry.attributes.aSk) skinLay(THREE, o, S, r.skin); }, () => {}).then(() => { LV.fcA = true; }); return false;
+   }
+   /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
+   function dress(P, o, m, made) {
+@@ -92,12 +95,13 @@ export function castOf(THREE, K) {
+     if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
+       for (const t of [m.map, m.aoMap]) if (t) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; lashWide(THREE, o.geometry, m.map && m.map.image ? m.map.image.width : 1024); if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers. They end where they end: left to repeat, a sheet drawn small mixes its first row with its last, and both his brows had a row of bright dots across them, a pixel high, whenever he stood more than arm's length off: 24 Dec 2026)
+     const lids = skin && lidLine(o.geometry, fu.lr.value), sk = lids && o.morphTargetInfluences ? skinFor(P, o) : null, half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
+-    if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
++    if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { still: K.still || 4e-5, turn: K.turn || 0.03, without: (((WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self) || {}).without || null, share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
      /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
      if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
 -    const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
@@ -563,17 +601,19 @@ index ee794193..cc1cda0b 100644
    }
    /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
    function join(P, made) {
-@@ -145,11 +148,11 @@ export function castOf(THREE, K) {
+@@ -145,11 +149,13 @@ export function castOf(THREE, K) {
      const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((pt - 0.30) / 0.35))) * (1 - smo(c01((aw - 1.75) / 0.55))) * (1 - smo(c01((since - 0.4) / 0.6)) * smo(c01((aw - near - 0.42) / 0.45))); F.yw = yw; F.ek = k; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(0.5 + 0.5 * smo(c01(((p[1] - _fcV.y) / Math.max(1e-3, _fcL) - 0.02) / 0.06)), pt / 0.24)) * k]; }      // (what is no higher than their own eyes never rolls them up past half way: in a bow the eyes go down with the head. The half given back over three degrees, not at one height: her eyes went up five degrees in one picture as his face crossed it, 24 Dec 2026)
    /* PLAYED TO THE LENS (R180): an actor does less in a close shot and more on a stage. A real brow raise of 2.2 mm is 9 pixels of a phone where the face fills the picture and 2 where it is a fifth of its height, so a face small in the
       picture plays bigger than life, by the root of how much smaller, never more than `most`; from a third of the picture's height up it plays as it is. By the lens of the moment alone: a cut changes it with the picture, a push eases it */
 -  const _rcV = V3(), REACH = { full: 0.34, most: 1.45, tall: 0.23 }, reach = (P) => { const c = K.camera; if (!P.head || !c.fov) return 1; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements; _rcV.setFromMatrixPosition(P.head.matrixWorld); const d = Math.hypot(_rcV.x - E[12], _rcV.y - E[13], _rcV.z - E[14]), f = REACH.tall / Math.max(0.05, 2 * d * Math.tan(c.fov * D2R / 2)); return Math.max(1, Math.min(REACH.most, Math.sqrt(REACH.full / Math.max(1e-3, f)))); };
 +  const _rcV = V3(), REACH = { full: 0.34, most: 1.45, tall: 0.23 }, reach = (P) => { const c = K.camera; if (!P.head || !c.fov || P.faceClose) return 1; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements; _rcV.setFromMatrixPosition(P.head.matrixWorld); const d = Math.hypot(_rcV.x - E[12], _rcV.y - E[13], _rcV.z - E[14]), f = REACH.tall / Math.max(0.05, 2 * d * Math.tan(c.fov * D2R / 2)); return Math.max(1, Math.min(REACH.most, Math.sqrt(REACH.full / Math.max(1e-3, f)))); };
    const FO = new Float64Array(M), FE = new Float64Array(11), BO = new Float64Array(6);
++  /* a movement this chapter left out of a face (mix.mjs `without`) and asks of it after all, past an eighth: told once, by its name; the motion check reads it (tools/filmcheck/page.js) */
++  function lacks(P, H, w) { const L = H.lack || (H.lack = H.names.map((n, i) => [n, i]).filter(([n]) => P.self.without.includes(n) || P.self.without.includes(n.replace(/(Left|Right)$/, '')))); if (H.lost) return; for (const [n, i] of L) if (w[i] > 0.125) { H.lost = [n, w[i]]; console.warn('a face is asked for ' + n + ', which this chapter left out of it (without)'); return; } }
    /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
    function write(P, F, o, key, taken) {
 -    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o); if (P.self && P.self.level) for (const [n, v] of P.self.level) if (n in F.hd.D) w[F.hd.D[n]] += v; const J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
-+    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o, P.self ? P.self.made : null); if (P.self && P.self.level) for (const [n, v] of P.self.level) if (n in F.hd.D) w[F.hd.D[n]] += v; const J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
++    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o, P.self ? P.self.made : null); if (P.self && P.self.level) for (const [n, v] of P.self.level) if (n in F.hd.D) w[F.hd.D[n]] += v; if (P.self && P.self.without) lacks(P, F.hd, w); const J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
      else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
        if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
      if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
@@ -617,7 +657,7 @@ index 6a19ec62..efdbaf20 100644
      .replace('#include <map_fragment>', '#include <map_fragment>\nif (uLdS > 0.0) diffuseColor = vec4(diffuse, opacity) * texture2D(map, vLwU);\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); diffuseColor.rgb = min(diffuseColor.rgb, vec3(0.205, 0.086, 0.053)); if (uLdS > 0.0) diffuseColor.a = min(1.0, diffuseColor.a * vLwA * 1.15) * mix(1.0, smoothstep(0.0, 0.16, dH.b), 3.2 * uLdB * (1.0 - uLdB)); }');      // (no hair lighter than the palest tip painted on any of the three sheets: drawn small, the white rows that lie four above the hairs' roots were mixed into them, and stood as white specks along the lid's edge)
  };
 diff --git a/src/faces/mix.mjs b/src/faces/mix.mjs
-index d27a3318..e1f16b14 100644
+index d27a3318..94f38215 100644
 --- a/src/faces/mix.mjs
 +++ b/src/faces/mix.mjs
 @@ -67,9 +67,9 @@ const wave = (x) => { x -= Math.floor(x); return x < 0.5 ? step(x * 2) : 1 - ste
@@ -627,17 +667,27 @@ index d27a3318..e1f16b14 100644
 -   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is); `shut`: how much of a shut eye's own line, fold and colour (lids.mjs SHUTGLSL) is theirs: 0, the lid as it was. And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
 -export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, shut = 1, twice = 0.17, apart = 0, level = {}, lean = 0 } = {}) {
 -  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, shut, twice, apart, level: Object.entries(level), lean }; }      // (`level`: the rest of the mouth's own movements that THIS model wants for its two corners to stand level: laid on the head itself, last of all, since a face here is even by law; `lean`: how many degrees the head was made leaning, taken back: cast.mjs)
-+   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is); `shut`: how much of a shut eye's own line, fold and colour (lids.mjs SHUTGLSL) is theirs: 0, the lid as it was; `made`: how much of a movement stands in the model itself, { mouthSmile: [left, right] }: a face made smiling is brought back to rest by it (head.mjs), and what is felt comes over that; `ledge`, 0 to 1: how much of the light a ledge of skin over an open eye, one the maker left there, gives back as the skin round it does and not as a shelf (skin.mjs fxHook; 0: nothing asked, nothing drawn). And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
-+export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, shut = 1, twice = 0.17, apart = 0, level = {}, lean = 0, made = null, ledge = 0 } = {}) {
-+  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, shut, twice, apart, level: Object.entries(level), lean, ledge, made: made && Object.entries(made).flatMap(([n, v]) => I[n] !== undefined ? [[n, v]] : [[n + 'Left', v[0]], [n + 'Right', v[1]]]) }; }      // (`level`: the rest of the mouth's own movements that THIS model wants for its two corners to stand level: laid on the head itself, last of all, since a face here is even by law; `lean`: how many degrees the head was made leaning, taken back: cast.mjs)
++   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is); `shut`: how much of a shut eye's own line, fold and colour (lids.mjs SHUTGLSL) is theirs: 0, the lid as it was; `made`: how much of a movement stands in the model itself, { mouthSmile: [left, right] }: a face made smiling is brought back to rest by it (head.mjs), and what is felt comes over that; `ledge`, 0 to 1: how much of the light a ledge of skin over an open eye, one the maker left there, gives back as the skin round it does and not as a shelf (skin.mjs fxHook; 0: nothing asked, nothing drawn); `without`: the movements this chapter's story never asks of them, left out of a phone's memory (skin.mjs fxAsk; one that is asked for after all is told, cast.mjs write). And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
++export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, shut = 1, twice = 0.17, apart = 0, level = {}, lean = 0, made = null, ledge = 0, without = null } = {}) {
++  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, shut, twice, apart, level: Object.entries(level), lean, ledge, without, made: made && Object.entries(made).flatMap(([n, v]) => I[n] !== undefined ? [[n, v]] : [[n + 'Left', v[0]], [n + 'Right', v[1]]]) }; }      // (`level`: the rest of the mouth's own movements that THIS model wants for its two corners to stand level: laid on the head itself, last of all, since a face here is even by law; `lean`: how many degrees the head was made leaning, taken back: cast.mjs)
  /* two that pull against each other: each gives way by the other's strength */
  const AGAINST = [['mouthSmile', 'mouthFrown', 0.9], ['eyeWide', 'eyeSquint', 0.35], ['browOuterUp', 'browDown', 0.35], ['mouthPucker', 'mouthStretch', 0.8], ['mouthFunnel', 'mouthPress', 0.8], ['mouthSmile', 'mouthPucker', 0.45], ['jawOpen', 'mouthPress', 0.85]]
    .flatMap(([a, b, k]) => { const f = (n) => I[n] !== undefined ? [n] : [n + 'Left', n + 'Right'], A = f(a), B = f(b), o = []; for (let i = 0; i < Math.max(A.length, B.length); i++) o.push([I[A[i % A.length]], I[B[i % B.length]], k]); return o; });
 diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
-index 579f1694..ef9bb63a 100644
+index 579f1694..d9a915b6 100644
 --- a/src/faces/skin.mjs
 +++ b/src/faces/skin.mjs
-@@ -72,12 +72,16 @@ void fxSum() {
+@@ -30,7 +30,8 @@ function flat(a, n, w = 3, T = Float32Array) {
+ function fxList(P, N, n, still = 4e-5, turn = 0.03) {
+   const M = P.length, cnt = new Uint32Array(n + 1), sc = new Float32Array(M * 2), on = [], F = Math.fround, s2 = still * still, t2 = turn * turn, V = new Float32Array(n * 6), I = new Uint32Array(n); if (M > FXV * 2) throw new Error(`${M} shapes, room for ${FXV * 2}`);
+   const of = (a) => a.A ? a : raw(a), num = (v, m) => { if (!m) return v; v /= m; return v < -1 ? -1 : F(v); };
+-  for (let k = 0; k < M; k++) { const a = of(P[k]), b = N && N[k] ? of(N[k]) : null, A = a.A, m = a.m, s = a.s, B = b && b.A, bm = b && b.m, bs = b && b.s; let mx = 1e-9, nm = 1e-9, c = 0;      // (first what each shape moves, and the most it moves anything: two points in three it does not touch at all, and those are passed by as they lie)
++  for (let k = 0; k < M; k++) { if (!P[k]) { on.push([new Uint32Array(0), new Float32Array(0), false]); sc[k * 2] = sc[k * 2 + 1] = 1e-9; continue; }      // (one this chapter's story never asks of this face: fxAsk `without`)
++    const a = of(P[k]), b = N && N[k] ? of(N[k]) : null, A = a.A, m = a.m, s = a.s, B = b && b.A, bm = b && b.m, bs = b && b.s; let mx = 1e-9, nm = 1e-9, c = 0;      // (first what each shape moves, and the most it moves anything: two points in three it does not touch at all, and those are passed by as they lie)
+     for (let i = 0, e = a.at, f = b ? b.at : 0; i < n; i++, e += a.st, f += b ? b.st : 0) { let x = A[e], y = A[e + 1], z = A[e + 2], u = 0, v = 0, w = 0; if (b) { u = B[f]; v = B[f + 1]; w = B[f + 2]; } if (x === 0 && y === 0 && z === 0 && u === 0 && v === 0 && w === 0) continue;
+       x = num(x, m); y = num(y, m); z = num(z, m); if (s !== 1) { x = F(x * s); y = F(y * s); z = F(z * s); } if (b) { u = num(u, bm); v = num(v, bm); w = num(w, bm); if (bs !== 1) { u = F(u * bs); v = F(v * bs); w = F(w * bs); } } if (x * x + y * y + z * z < s2 && !(u * u + v * v + w * w > t2)) continue;
+       const q6 = c * 6; I[c++] = i; V[q6] = x; V[q6 + 1] = y; V[q6 + 2] = z; V[q6 + 3] = u; V[q6 + 4] = v; V[q6 + 5] = w; cnt[i + 1]++;
+@@ -72,12 +73,16 @@ void fxSum() {
    vec3 g = aFg + fxN; fxN = g * inversesqrt(max(dot(g, g), 0.04)) - aFg;
  #endif
  }`;
@@ -655,6 +705,27 @@ index 579f1694..ef9bb63a 100644
    rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
  }
  /* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
+@@ -109,14 +114,15 @@ vec3 fxAt() {
+   X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
+   return m;
+ }
+-/* what the list is made from: a landed face's own numbers, where they lie (ahead.mjs sends them to the other core) */
+-export function fxAsk(mesh, still = 4e-5) {
++/* what the list is made from: a landed face's own numbers, where they lie (ahead.mjs sends them to the other core). `still`, `turn`: how little a point must be moved (metres) or its light turned (a sine) by a movement at its fullest to be left out of it; `without`: the movements a chapter's story never asks of this face, by their names or their names without the side: not in the list at all */
++export function fxAsk(mesh, still = 4e-5, least = 0.03, without = null) {
+   const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = [], turn = (mesh.userData && mesh.userData.turn) || {}; for (const k in D) names[D[k]] = k;
+-  return { P: A.map(a => raw(a)), N: B ? B.map((b, k) => raw(b, turn[names[k]] || 1)) : null, n: g.attributes.position.count, still };
++  const no = (k) => !!without && (without.includes(names[k]) || without.includes(names[k].replace(/(Left|Right)$/, '')));
++  return { P: A.map((a, k) => no(k) ? null : raw(a)), N: B ? B.map((b, k) => no(k) ? null : raw(b, turn[names[k]] || 1)) : null, n: g.attributes.position.count, still, turn: least };
+ }
+-export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
++export function fxLay(THREE, mesh, { still = 4e-5, turn = 0.03, without = null, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
+   const g = mesh.geometry, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k;
+-  const area = !!(B && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still); return fxList(Q.P, Q.N, Q.n, Q.still); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
++  const area = !!(B && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still, turn, without); return fxList(Q.P, Q.N, Q.n, Q.still, Q.turn); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
+   g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
+   const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; delete mesh.userData.fxL; return X;
+ }
 diff --git a/src/faces/surface.mjs b/src/faces/surface.mjs
 index 2ef2aa82..e290bb37 100644
 --- a/src/faces/surface.mjs
@@ -720,10 +791,10 @@ index 00000000..08462bfa
 +if (drop < 300) throw new Error('only ' + drop + ' triangles of the lighter body lie under this face: another body, or another unit'); const b = fs.readFileSync(HEAD), jl = b.readUInt32LE(12), J = JSON.parse(b.subarray(20, 20 + jl).toString('utf8')), bin = b.subarray(20 + jl), me = J.meshes.find(m => m.extras && m.extras.gap0); if (!me) throw new Error('no face in ' + HEAD); me.extras.under = [n, ...runs];
 +let js = Buffer.from(JSON.stringify(J), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const h = Buffer.alloc(20); h.writeUInt32LE(0x46546c67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length + bin.length, 8); h.writeUInt32LE(js.length, 12); h.writeUInt32LE(0x4e4f534a, 16); fs.writeFileSync(HEAD, Buffer.concat([h, js, bin])); console.log(`${HEAD.split('/').pop()}: of the lighter body's ${n} triangles ${drop} lie under the face (${runs.length} runs, ${(JSON.stringify(me.extras.under).length / 1024).toFixed(1)} KB)`);
 diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
-index cf3991e7..580176c1 100644
+index cf3991e7..622e8462 100644
 --- a/tools/filmcheck/page.js
 +++ b/tools/filmcheck/page.js
-@@ -156,9 +156,9 @@
+@@ -156,10 +156,11 @@
    const FC = {}, FV = V(), FI = new THREE.Matrix4(), FCP = 390 / 844, faces = typeof peopleLevels === 'function' && typeof faceOf === 'function';
    function facesAt(t) { if (!faces) return; camera.updateMatrixWorld(true); FI.copy(camera.matrixWorld).invert(); peopleLevels(); const tn = Math.tan(camera.fov * Math.PI / 360);
      for (const w of who) { const P = CAST[w]; if (!P.head || !P.lv || P.hidden || !P.group.visible) { delete FC[w]; continue; } const F = P.face, hasFace = (P.lv[0] || P.lv[1] || []).some(m => m.morphTargetInfluences && m.morphTargetInfluences.length >= 11); if (!hasFace) continue;
@@ -733,8 +804,10 @@ index cf3991e7..580176c1 100644
 -      const off = L0.filter(m => !m.visible).length; if (off) fault('face', w, t, off, 'pieces of the full body not shown (lashes, lids or mouth)');
 +      const off = L0.filter(m => !m.visible && !(m.userData && m.userData.aside)).length; if (off) fault('face', w, t, off, 'pieces of the full body not shown (lashes, lids or mouth)');
        const c = FC[w] || (FC[w] = { b: t, key: null, k0: 0, mx: 0 }), v = F && F.v; if (!v) { if (t - c.b > 0.5) fault('face', w, t, px, 'points of head with nothing laid on the face'); continue; } LOOKED.faces++;
++      if (F.hd && F.hd.lost) { fault('face', w, t, F.hd.lost[1], 'of ' + F.hd.lost[0] + ', a movement this chapter left out of this face'); F.hd.lost = null; }
        if (EYES) EYES.push([w, +t.toFixed(3), +v[8].toFixed(3), +v[9].toFixed(3), F.yw != null ? +(F.yw * 57.3).toFixed(1) : null, String(F1.seg)]);
        if (v[0] > 0.85 || F.tk > 0.3) c.b = t; if (t - c.b > 8) fault('face', w, t, t - c.b, 'seconds seen without a blink');
+       /* (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right or right to left") the eyes themselves, in their own turn (1 is 18 degrees):
 diff --git a/tools/gpu/framecost.mjs b/tools/gpu/framecost.mjs
 new file mode 100644
 index 00000000..4d2573f4
