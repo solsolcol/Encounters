@@ -1,0 +1,17 @@
+{
+ "id": "28161738-ROAD",
+ "by": "ROAD",
+ "commit": "a31707de2116a6ac6c6aa097f16abc2cf113a771",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net v1",
+   "run": "node tools/net/net.mjs check e5c3 --build dist --only 'phase room,phase knock' --words 150",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28161738-ROAD.patch"
+}
