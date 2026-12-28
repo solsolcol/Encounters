@@ -1,0 +1,57 @@
+{
+ "id": "28225223-FACES",
+ "by": "FACES",
+ "commit": "a56a1a41e8d6937ec64fe2ab590495de997916de",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "f6 e5c2 call",
+   "run": "NOCHECK=1 bash farm-with/look.sh e5c2 call=24.2,61.5",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c2 teach",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c2 teach=5.2,9.4,19,34.6,44.2",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c2 B",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c2 B=31.4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c1 opening",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c1 opening=18.2,22,36,38.6,41.4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c1 keepsake",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c1 keepsake=1.6,11.6",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c1 cord",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c1 cord=10.8,14.6,29,34.5,39,41.5,46.4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c1 A",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c1 A=105.8,121,129,137.2",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "f6 e5c3 A",
+   "run": "NOCHECK=1 NOCHECK=1 bash farm-with/look.sh e5c3 A=5.6,6.4,7.2",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28225223-FACES.patch"
+}
