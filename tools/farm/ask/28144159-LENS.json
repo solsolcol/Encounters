@@ -1,0 +1,22 @@
+{
+ "id": "28144159-LENS",
+ "by": "LENS",
+ "commit": "d002e4af272e29b10a4c64431c3e48986b486517",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "flat things desk",
+   "run": "bash farm-with/looksA.sh one=desk",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "flat things phone",
+   "run": "bash farm-with/looksA.sh one=phone",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28144159-LENS.patch"
+}
