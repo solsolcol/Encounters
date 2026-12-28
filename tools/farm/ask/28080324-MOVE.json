@@ -1,0 +1,17 @@
+{
+ "id": "28080324-MOVE",
+ "by": "MOVE",
+ "commit": "3d170aeb298575a01101b695ba8df47f755b0389",
+ "rank": 2,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net e4c1 rows",
+   "run": "node tools/net/net.mjs check e4c1 --words 600 --moments > $FARM_OUT/net.txt 2>&1; tail -n 12 $FARM_OUT/net.txt | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28080324-MOVE.patch"
+}
