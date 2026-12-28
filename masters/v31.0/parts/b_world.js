@@ -396,13 +396,13 @@
        number changes (liftNum) */
     const LIFTNUM = { cv: null, x: null, tx: null, text: '' };
     { const [c, x] = wCanvas(128, 64); LIFTNUM.cv = c; LIFTNUM.x = x; LIFTNUM.tx = tex(new THREE.CanvasTexture(c)); LIFTNUM.tx.colorSpace = THREE.SRGBColorSpace; }
-    function liftNum(text, dir = 0) {
-      text = String(text); const key = text + '|' + dir; if (key === LIFTNUM.text) return; LIFTNUM.text = key;
+    function liftNum(text, dir = 0, call = '') {
+      text = String(text); const key = text + '|' + dir + call; if (key === LIFTNUM.text) return; LIFTNUM.text = key;
       const x = LIFTNUM.x; x.fillStyle = '#080404'; x.fillRect(0, 0, 128, 64);
       x.fillStyle = '#ff3a1e'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 46px Arial, Helvetica, sans-serif'; x.fillText(text, 78, 35);
       if (dir) { x.beginPath(); if (dir > 0) { x.moveTo(22, 44); x.lineTo(42, 44); x.lineTo(32, 20); } else { x.moveTo(22, 22); x.lineTo(42, 22); x.lineTo(32, 46); } x.closePath(); x.fill(); }
       LIFTNUM.tx.needsUpdate = true;
-      liftRow(text, dir);                                              // (v35.0: and the row of floors in the car: b_worldh_hall.js)
+      liftRow(text, dir, call);                                              // (v35.0: and the row of floors in the car: b_worldh_hall.js)
       if (LIFTNUM.lit) { LIFTNUM.lit[0].visible = dir > 0; LIFTNUM.lit[1].visible = dir < 0; }      // (v35.0: the pressed floor's button in the car: 5 on the way up, G on the way down)
     }
     liftNum('3');
@@ -1648,8 +1648,8 @@
           boxW(mBack, xe - f * 4.52, roof / 2, (z0 + z1) / 2, 9.0, roof, z1 - z0 - 0.02, 16 | (f > 0 ? 8 : 4)); } }
       /* THE POLES along the far kerb, the lines sagging between them, a sodium lamp on each */
       const poles = [-54, -42, -30, -18, -6, 6, 18, 30, 42, 54].map(x => [X + x, ST.far - 0.4]);
-      for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
-        lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12);
+      const mSodium = B({ color: 0xffc27a }); for (const [px, pz] of poles) { post(mPole, px, pz, 0.14, 0, 9.0, 8, 0.1); bar(mPole, [px, 8.6, pz], [px, 8.6, pz - 1.2], 0.05, 6);
+        lathe(mSteelDark, [[0.0, 0], [0.18, 0.02], [0.2, 0.08], [0.0, 0.1]], px, 8.45, pz - 1.3, 12); lathe(mSodium, [[0.0, -0.052], [0.10, -0.040], [0.162, -0.008], [0.170, 0.012], [0.0, 0.012]], px, 8.45, pz - 1.3, 12);
         pool(px, GY_ROAD + 0.008, pz - 3.0, 9, 9, 0xffa040, 0.22, { parent: gL, look: 'street' });
         glow(px, 8.4, pz - 1.3, 1.15, 0xffb050, 0.40, 'lamps', gL); }
       for (let i = 0; i < poles.length - 1; i++) for (const [dy, dz] of [[8.9, 0], [8.7, 0.25], [8.5, -0.25]]) {

@@ -385,6 +385,15 @@
  },
  "known": {
   "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse",
+  "33784b376f7f21af": {
+   "file": "p53pimhf.glb",
+   "limits": {
+    "lid_red": "the lid's own skin as delivered, at the limit itself (1.07 times, at most 1.07)",
+    "under_eyes": "the shade painted under her eyes as delivered (R200: nobody is repainted) (0.55 times, at least 0.7)",
+    "mouth_shut": "her mouth as it was modelled, in a small smile, a hair apart; in the chapter the smile is taken back (c_zzface.js `made`) and the lips meet: no tooth seen at rest in the near pictures, a third of a metre off (28 Dec 2026) (1.38 sq mm, at most 0.9)",
+    "mouth_hole": "only with the jaw half open and the lips rounded, from 50 degrees aside, far wider than she ever opens: over 249 moments of her own lines and rests nothing is seen past the bag (mouthnew.mjs) (7.75 sq mm, at most 6)"
+   }
+  },
   "0c81b44d3ff79ee6": {
    "file": "p4malahf.glb",
    "limits": {

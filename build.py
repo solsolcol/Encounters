@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "277"
+BUILD = "278"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1081,7 +1081,7 @@ ASSETS = {
     'p53desmond':   ('assets/p53desmond.glb', True, False),     # Desmond, the devotee: the near body (Meshy's own remesh at 40,000 laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, Chair_Sit_Idle_M; 1.70 m, feet at 0, facing +z; P.ht = null (no code bends his hands); masters/v31.0/people/RECORD.md
     'p53desmondh':  ('assets/p53desmondh.glb', True, False),     # Desmond's full body (300,000 triangles, every one the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p53desmond's bones by name (v26.5)
     'p53pim':       ('assets/p53pim.glb', True, False),     # Pim, the night receptionist: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open; 1.58 m, feet at 0, facing +z; P.ht = null
-    'p53pimh':      ('assets/p53pimh.glb', True, False),     # Pim's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53pim's bones by name
+    'p53pimhf':     ('assets/p53pimhf.glb', True, False),     # Pim's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p53pimh.glb itself, at rest the same person, with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh pim); bound at run time to p53pim's bones by name; drawn whenever she is near enough to be read (c_zzface.js)
     'p53lily':      ('assets/p53lily.glb', True, False),     # Auntie Lily, a devotee in her sixties: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open, Sitting_Answering_Questions, Chair_Sit_Idle_M; 1.53 m, feet at 0, facing +z; P.ht = null
     'p53lilyh':     ('assets/p53lilyh.glb', True, False),     # Auntie Lily's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53lily's bones by name
     # e5c3 (props): things
@@ -1167,6 +1167,7 @@ ASSETS = {
     'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
     'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
     'p55zavn':      ('assets/p55zavn.glb', True, False),     # Zavier's near body for the films of older chapters (R291): p55zavh cut by a third of a millimetre, its movements packed (masters/v35.0/him/near.sh)
+    'p53faces':     ('assets/faces-e5c3.json', True, False),
     'p55drv':       ('assets/p55drv.glb', True, False),     # the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig
     'p55sta':       ('assets/p55sta.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deva for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
     'p55stb':       ('assets/p55stb.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devb for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
@@ -1432,9 +1433,10 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
            # <<< e5c2 keys <<<
            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
-           'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
+           'p53desmond', 'p53desmondh', 'p53pim', 'p53pimhf', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
            'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
            'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+           'p53faces', 'p55zav', 'p55zavn', 'p55zavsk',
            # <<< e5c3 keys <<<
            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
            'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',

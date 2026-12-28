@@ -96,7 +96,7 @@
       world, noteTex, blockers: blockers(),
       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-      ready: () => worldReady(),
+      ready: () => worldReady() && (!HIM53 || HIM53.land()),
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,
@@ -113,7 +113,7 @@
       onVision,
       plan: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, STATION, SPOT, FILMPLACE, WORLD },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, walkTo, blow }, back, BK, THREE,
+      dbg: { him: () => (HIM53 ? HIM53.state : null), cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, walkTo, blow }, back, BK, THREE,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -122,9 +122,12 @@
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
+      preroll: (() => { let done = false; return function* (info) { if (done || !info || !info.intro) return; /* (it is asked ONCE, and his near body was still landing then: two steps, 47 ms; until 28 Dec 14:56 it left without a word and none of the opening's pictures was drawn under the curtain) */ for (let n = 0; !worldReady() && n < 400; n++) yield; if (!worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP53), OP53.end); }; })(),
       films: FILMSAPI,
       /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE53) whom or what the films' focus goes to by name: one of the cast; the bulbs on the spirit house's eaves */
       filmHead: (n) => (cast[n] ? cast[n].group : n === 'spirit' ? [LOB.x + 3.4, 1.62, LOB.z + 4.3] : null),
+      filmCut: (n, how) => { if (FACES53) FACES53.cut(n, how); if (how !== 'draw') return; lodTick(); peopleLevels(); if (FACES53) FACES53.mid(); if (HIM53) HIM53.drawn(); },      // (and as each picture from outside is drawn, everybody's body is chosen by ITS lens: v26.5, the full one near it)
+      filmHim: (on, t) => { if (HIM53) HIM53.filmHim(on, t); },      // (v35.0, seam 122: Master Zavier stood where the film's own eyes are, for a picture that is not his eyes: c_zzahim.js)
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose

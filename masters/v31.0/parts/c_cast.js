@@ -33,6 +33,8 @@
       pim:     { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat' },
       lily:    { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Right_Hand_Open', chat: 'Stand_and_Chat', sit: 'Chair_Sit_Idle_M', sittalk: 'Sitting_Answering_Questions' }
     };
+    /* (v35.0, R291) WHO HAS A FACE THAT MOVES WEARS IT IN THE PLACE OF THE FULL BODY: the same body, `<key>hf` (c_zzface.js); where its file is not in the build, the full body as it was */
+    const FULL53 = (n) => (have('p53' + n + 'hf') ? 'p53' + n + 'hf' : 'p53' + n + 'h');
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
       /* (R15: "The guy in glasses walks way too slowly". Their Walking is Meshy's own, ON THE SPOT: its hips travel nowhere
@@ -40,7 +42,7 @@
          and to 0.48 on the fifth floor, where it was slowed again: a fifth of his own pace and under half a walk's. `pace`
          asks the people's machinery to read the pace from the foot that is down, as it does for the library's walks: under
          a body that stays where it is, a planted foot goes back at the pace the body would go forward) */
-      const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, skins: { 0: key + 'h' }, blobW: 0.7, blobD: 0.5,
+      const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, skins: { 0: FULL53(name) }, blobW: 0.7, blobD: 0.5,
         headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true,
         /* (v35.0) Meshy's Walking begins with the same picture twice: once a cycle the whole body stood dead still for a thirtieth of a second. The cycle is cut from its second picture to its last, which is its first again */
         loops: { Walking: [1 / 30, 32 / 30, 0] } });
@@ -68,7 +70,7 @@
       if (did < 100 || did > 2000) { console.warn('p53desmondh: his nostrils are not where they were measured (' + did + ' points): left as they are'); return; }
       g.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); for (const m of [].concat(q.material)) { m.vertexColors = true; m.needsUpdate = true; }
     }
-    if (have('p53desmondh')) parseOnce('p53desmondh').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) noseDark(q, [-0.000244, 0.796625, 0.143437]); }); }).catch(() => {});      // (its own failure is told where the body is landed)
+    if (FULL53('desmond') === 'p53desmondh' && have('p53desmondh')) parseOnce('p53desmondh').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) noseDark(q, [-0.000244, 0.796625, 0.143437]); }); }).catch(() => {});      // (its own failure is told where the body is landed)
     cast.pim = castOne('pim', 'p53pim', at0('lobby', 'pim'));
     /* (v35.0, R240 to R242) HER BADGE SAYS HER NAME. The model's own is a white plate with nothing on it. The letters are laid on it, eight points measured on her body's file (where each lies as the body is bound, and how much of each bone it goes with, the badge's own share), so they go with her chest as the badge does, on her near body
        and her far one */
@@ -97,9 +99,10 @@
         sh.fragmentShader = put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vPit;'), '#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (!gl_FrontFacing && vPit > 0.0) { vec3 fv = normalize(vViewPosition), fo = -normal; normal = normalize(mix(normal, fo - 2.0 * min(dot(fo, fv), 0.0) * fv, vPit)); }'); };
       mt.needsUpdate = true;
     }
-    for (const [P0, a, b] of [[cast.lily, [0.206, 0.393, 0.071], [-0.210, 0.389, 0.066]], [cast.desmond, [0.191, 0.393, 0.075], [-0.226, 0.360, 0.016]]]) {
+    const PITS53 = { lily: [[0.206, 0.393, 0.071], [-0.210, 0.389, 0.066]], desmond: [[0.191, 0.393, 0.075], [-0.226, 0.360, 0.016]] };
+    for (const [P0, [a, b]] of [[cast.lily, PITS53.lily], [cast.desmond, PITS53.desmond]]) {
       whenReady(P0, (P) => { for (const q of P.lv[1] || []) for (const mt of [].concat(q.material)) foldLit(mt, a, b); });
-      if (P0 && have(P0.key + 'h')) parseOnce(P0.key + 'h').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) for (const mt of [].concat(q.material)) foldLit(mt, a, b); }); }).catch(() => {});      // (its own failure is told where the body is landed)
+      if (P0 && have(P0.key + 'h') && FULL53(P0.key.slice(3)) === P0.key + 'h') parseOnce(P0.key + 'h').then(({ scene: s }) => { if (alive) s.traverse(q => { if (q.isSkinnedMesh) for (const mt of [].concat(q.material)) foldLit(mt, a, b); }); }).catch(() => {});      // (its own failure is told where the body is landed)
     }
 
     /* ================================================================ WHAT SPIRIT VISION SEES (the plan's 4 and 6): nothing on
@@ -124,10 +127,11 @@
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
     }
     function worldFrame(wdt, st) {
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (FACES53) FACES53.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zzface.js)
+      if (st !== 'cine') { if (FACES53) FACES53.near(); peopleLevels(); if (FACES53) FACES53.mid(); lodTick(); }
+      if (FACES53) FACES53.play(wdt, st);
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)) && (!FACES53 || FACES53.stand()); }

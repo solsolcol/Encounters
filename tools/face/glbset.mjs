@@ -28,7 +28,7 @@ if (places) {
   const nw = arr.slice(); let moved = 0, most = 0; for (let i = 0; i < n; i++) { let d = 0; for (let c = 0; c < 3; c++) { const v = f[(n + i) * 3 + c] - f[i * 3 + c]; d = Math.max(d, Math.abs(v)); if (Math.abs(v) > 1e-7) nw[i * k + c] = whole ? Math.round(arr[i * k + c] + v * L[c][0]) : arr[i * k + c] + v * L[c][0]; } if (d > 1e-7) moved++; most = Math.max(most, d); }
   acc.setArray(nw); console.log('places:', moved, 'of', n, 'points moved, by', (most * 1000).toFixed(2), 'mm of the copy at the most; the copy lay on the file within', off.toFixed(2), whole ? 'of a step' : '');
 }
-if (sheet && sheet !== '-') { const tex = best.getMaterial().getBaseColorTexture(), was = tex.getSize(), im = await sharp(sheet).webp({ quality: 93 }).toBuffer(), md = await sharp(sheet).metadata();
+if (sheet && sheet !== '-') { const tex = best.getMaterial().getBaseColorTexture(), was = tex.getSize(), im = await sharp(sheet).webp({ quality: +(process.env.SHEETQ || 93) }).toBuffer(), md = await sharp(sheet).metadata();
   if (was && (was[0] !== md.width || was[1] !== md.height)) { console.error('glbset: the sheet is ' + md.width + ' x ' + md.height + ', the file\'s was ' + was.join(' x ')); process.exit(1); }
   tex.setImage(im).setMimeType('image/webp'); console.log('sheet:', md.width, 'x', md.height, (im.length / 1e6).toFixed(2), 'MB'); }
 await io.write(out, doc); console.log('wrote', out, (fs.statSync(out).size / 1e6).toFixed(2), 'MB (was', (fs.statSync(src).size / 1e6).toFixed(2), ')');

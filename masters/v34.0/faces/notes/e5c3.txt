@@ -1,0 +1,212 @@
+# THE ROOM THAT DIDN'T WANT US THERE (episode 5 chapter 3) · how he says what he says aloud, for his face (28 Dec 2026, R291). The words mean what they mean in e5c5.txt
+# WHO HE IS: calm, thoughtful, his eyes open, nothing put on (R184 to R187); afraid only in what he does.
+
+# zv53A1 | Zavier | to the girl at the counter, polite, late at night
+Feels: polite, a little; tired, a trace.
+On "sorry": nods.
+On "change": lifts his brows.
+
+# zv53A2 | Zavier | he will not say what it was
+Feels: calm, a little; concerned, a trace.
+On "no": shakes his head.
+
+# zv53A3 | Zavier | he sends him to bed
+Feels: calm, a little; tired, a trace.
+On "sleep": nods.
+
+# zv53A5 | Zavier | he is asked, and says little
+Feels: pensive, a little.
+On "not": shakes his head.
+
+# zv53C1 | Zavier | he goes alone
+Feels: concerned, a little.
+On "here": nods.
+
+# zv53C2 | Zavier | gently, to somebody he cannot see
+Feels: calm, a little; concerned, a little.
+On "disturb": shakes his head.
+On "need": lifts his brows.
+
+# zv53C3 | Zavier | he says it twice, and it is not so
+Feels: concerned, a little; ashamed, a trace.
+On "no": shakes his head.
+
+# zv53C5 | Zavier | backing off
+Feels: concerned, clearly.
+On "going": nods.
+
+# zv53D1 | Zavier | sure of himself
+Feels: calm, a little.
+On "quick": nods.
+
+# zv53D2 | Zavier | he thinks it is over
+Feels: calm, a little.
+On "quiet": lifts his brows.
+
+# zv53D4 | Zavier | he owns it, flat
+Feels: ashamed, a little; pensive, a little.
+On "out": shakes his head.
+
+# zv53D5 | Zavier | he is not
+Feels: tired, a little; pensive, a trace.
+On "okay": nods.
+
+# zv53D9 | Zavier | he shouts into the dark
+Feels: concerned, strongly.
+On "where": eyes widen, a little.
+
+# zv53l2 | Zavier | he does not know, and says so
+Feels: concerned, a little; puzzled, a trace.
+On "know": shakes his head.
+On "want": shakes his head.
+
+# u53chant | Zavier | it speaks through him: his mouth is busy and the rest of his face does not know why
+Feels: taken, clearly.
+
+
+# DESMOND, AUNTIE LILY AND PIM (28 Dec 2026, R291). WHO THEY ARE: Desmond is a big man ashamed of being frightened: his eyes stay open and go to what is behind him, a laugh starts and does not get out. Auntie Lily has everything on her face at once, and is not frightened any more by morning, so she is bossy again.
+# Pim, the night receptionist, has seen this before and says nothing about it: ONLY HER EYES ACT (where they go: c_zzface.js), her mouth says its words and nothing on her face says more: no smile, no frown.
+
+# pm53A1 | Pim | she speaks as if nothing were
+Feels: calm, a trace.
+Hides: all of it.
+
+# pm53A2 | Pim | she writes the room off, and is kind about his bag
+Feels: calm, a trace.
+Hides: all of it.
+
+# pm53B1 | Pim | one in the morning, and she looks after them
+Feels: polite, a trace.
+On "aunties": nods.
+
+# pm53C1 | Pim | she has asked nothing else
+Feels: calm, a trace.
+Hides: all of it.
+
+# pm53D1 | Pim | she had done it before they came down
+Feels: polite, a trace.
+Hides: most of it.
+
+# ds53k1 | Desmond | out of breath at a door at night, ashamed to have knocked
+Feels: frightened, a little; ashamed, a trace.
+On "sorry": nods.
+On "weird": frowns.
+
+# ds53u1 | Desmond | he tells it, and hears how it sounds
+Feels: uneasy, clearly.
+On "explain": shakes his head.
+Then from "supposed": frightened, a little.
+On "cold": swallows.
+
+# ds53u2 | Desmond | he ran
+Feels: ashamed, a little; frightened, a trace.
+On "bag": shakes his head.
+
+# ds53f1 | Desmond | not one step nearer
+Feels: frightened, a little.
+On "don't": shakes his head.
+
+# ds53d1 | Desmond | afraid for his friend, and of him
+Feels: frightened, strongly.
+
+# ds53b1 | Desmond | it comes up to them, floor by floor
+Feels: frightened, clearly.
+On "coming": eyes widen, a little.
+
+# ds53b2 | Desmond | he counts it
+Feels: frightened, clearly.
+
+# ds53b3 | Desmond | the doors, at last
+Feels: frightened, clearly.
+On "here": eyes widen, a little.
+
+# ds53b4 | Desmond | the only words he has left
+Feels: frightened, clearly.
+
+# ds53l1 | Desmond | only now does the fear come
+Feels: frightened, a little.
+On "what": lifts his brows.
+On "that": swallows.
+After: 2 seconds.
+
+# ds53A1 | Desmond | he is frightened for his friend now
+Feels: concerned, clearly.
+On "back": shakes his head.
+On "right": lifts his brows.
+After: 1 second.
+
+# ds53A2 | Desmond | let in, and grateful, and tired
+Feels: relieved, a little; tired, a trace.
+On "really": nods.
+
+# ds53A4 | Desmond | he has lain awake with it
+Feels: tired, a little; concerned, a trace.
+On "chanting": frowns, a little.
+On "you": lifts his brows.
+After: 1 second.
+
+# ds53A5 | Desmond | he has to know
+Feels: puzzled, a little.
+On "who": lifts his brows.
+
+# ds53B1 | Desmond | the shaking has stopped
+Feels: relieved, a little.
+On "better": nods.
+
+# ds53C1 | Desmond | he cannot believe it
+Feels: disbelieving, a little; frightened, a trace.
+On "back": shakes his head.
+
+# ds53D1 | Desmond | he begs him
+Feels: frightened, clearly.
+On "please": pleads.
+On "don't": shakes his head.
+
+# ds53D4 | Desmond | he has never seen his friend like this
+Feels: concerned, clearly; frightened, a trace.
+On "happened": frowns.
+On "shaking": eyes widen, a little.
+After: 1 second.
+
+# ds53D5 | Desmond | he looks at him in daylight, and it is no better
+Feels: concerned, a little; tired, a trace.
+On "sure": lifts his brows.
+On "pale": shakes his head.
+
+# ly53B1 | Lily | a voice in his telephone: nobody's face is there
+Heard.
+
+# ly53B2 | Lily | she says it to him as one says it to a son
+Feels: frightened, a little; ashamed, a trace.
+On "sorry": nods.
+On "downstairs": lifts her brows.
+Then from "scared": frightened, clearly.
+On "alone": swallows.
+After: 1 second.
+
+# ly53B4 | Lily | the words were for her
+Feels: relieved, a little.
+On "thank": nods.
+
+# ly53B3 | Lily | not frightened any more, so she is bossy again
+Feels: concerned, a trace.
+On "earlier": frowns.
+On "okay": lifts her brows.
+On "everybody": nods.
+
+## THE TALK WRITTEN AGAIN WHOLE (R300): Desmond, on the way to his room
+
+# ds53k2 | Desmond | at Master Zavier's door, in the corridor of the third floor
+Feels: ashamed, a trace; frightened, a little.
+
+# ds53k3 | Desmond | at his door still
+Feels: frightened, a little.
+
+# ds53u3 | Desmond | in the lift going up
+Feels: frightened, a little.
+
+# ds53u4 | Desmond | in the lift going up, of his room
+Feels: puzzled, a little; uneasy, a trace.
+
+# ds53f2 | Desmond | on the fifth floor, a step behind him
+Feels: puzzled, a trace; frightened, a little.

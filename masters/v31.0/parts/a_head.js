@@ -182,7 +182,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true },
+    render: { freePictures: true, ownLamps: true },          // (v35.0: no lamp of another chapter's: chapter 1's burner lamp, orange and sixteen metres wide, burned on in this hotel for whoever began it from the title; its people are lit by the lamps one sees: c_castlight.js)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 4 chapters 4 and 5 and episode 5 chapters 1 and 2 tuned it):
        offered from the fifth floor (the plan's 6); the force a wall of dark smoke edged in the Pee's violet, his breath a pale
        white-blue mist. Its own two sounds: chapter 4's, copied under this chapter's names (u53vison, u53visoff: v7.1), as
@@ -199,12 +199,14 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
-      'p53desmond', 'p53desmondh', 'p53pim', 'p53pimh', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
+      'p53desmond', 'p53desmondh', 'p53pim', 'p53pimhf', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
       'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown',
       'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
       /* <<< this chapter's own keys <<< */
       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
-      'e4dog', 'e4buddha', 'w4garland'
+      'e4dog', 'e4buddha', 'w4garland',
+      /* Master Zavier himself, for the pictures of the opening that are not his own eyes (c_zzahim.js; declared in `reuseInEpisode`) */
+      'p53faces', 'p55zav', 'p55zavn', 'p55zavsk'
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {},
@@ -212,7 +214,10 @@
     reuseInEpisode: {
       e4dog: "the soi dog asleep on the pavement outside the hotel (the opening): episode 4 chapter 1's dog in its street (Chad's, \"Animated Dog, Shiba Inu\" by quander, CC-BY, credited)",
       e4buddha: "the small seated Buddha on the shelf high behind the reception counter: episode 4 chapter 1's altar Buddha (Chad's, \"Yoga - Buddha\" by T.Koeniger, CC-BY, credited), seen small and far",
-      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland" },
+      w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland",
+      p55zav: "Master Zavier himself, the body of episode 5 chapter 5 (R73): in the films' pictures that are not his own eyes (v35.0, R291); never in play",
+      p55zavn: "his full body with a face that moves, the same way (the finale's, its cloth cut for a phone's film)",
+      p55zavsk: "his skin's own lines and shine" },
     placeholders: {},
     /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
     items: ['amulet'],
