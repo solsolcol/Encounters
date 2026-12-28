@@ -1,0 +1,35 @@
+01: Y · sure · Facades, road and sky share one cool dawn light; patched asphalt, an open shop, a worn kerb. · Blank dark gable slab upper left; lit shop doorway pasted flat on wall.
+02: X · sure · Tile floor keeps its colour; pictures, conduit, stain and detector make a used corridor; Y's floor blazes white. · Ceiling stain looks pencilled on; ceiling and floor evenly lit despite separate tubes.
+03: Y · fairly · One lamp behind parted curtains on a streetlit, stained wall reads photographic and watched; X is dead grey. · Windows lie flush like print: no reveal depth, sills barely project.
+04: Y · fairly · Dead tubes give no light; only the lift end glows. X's floor shines white under dead tubes. · Near doors are black holes; cold patch on near floor has no source.
+05: Y · sure · Furnished, lit lobby behind a real glass door; floodlight catches the spirit house; X's ground floor is bare. · Long blank canopy fascia; lobby evenly bright; floodlight glow is a soft sticker.
+06: X · fairly · Laminate panels, steel joints and a kick plate make a real old lift; Y is bare grey sheet. · Grain oversized, orange and spotless; evenly lit, so cosy rather than uneasy.
+07: Y · sure · Slim joss sticks with ash, embers and smoke, real bulbs on wire; X shows thick red poles. · Ember glows are flat red discs, like brake lights; bulbs cross his chest.
+08: X · sure · Working hotel front: real door, keys, clock, lift, pictures, dog, manhole; Y's lobby is an empty grey box. · Floodlight is a white tile hanging unsupported; twin identical red motorbikes; lobby shadowless.
+09: Y · sure · Exit sign, downlights, lettered glass doors, mat and floor directory; X's ceiling is dead, its floor glaring. · Spotless beige box, evenly lit; no wear on ceiling, floor or lift frame.
+10: X · a hair · Lit curtained window against blue dawn gives subject and unease; Y has truer depth but lifeless grey. · Aircon units and windows are flat print; no undersides from this low angle.
+11: X · sure · Pleated lamp really lights wall and bed; plain nightstand; Y's is brick-patterned, its runner bleeding red onto sheets. · Folded towels at bed's foot look like stone slabs; nightstand is a plain block.
+12: X · sure · Lobby lit and open at dawn, wired fairy lights, weathered kerb; Y's glass hides only blank grey walls. · Lobby wall behind left panes is a blown-out blank cream sheet.
+13: Y · sure · Full key board, rate sign, notices and van-time whiteboard; X's counter is plank-tiled, its wall nearly bare. · Altar candle glows are flat round discs; sofa is a featureless dark slab.
+14: X · sure · Asphalt grain, patches, crack, manhole and wear lanes; Y's road is a black void with smudges. · Lane dashes pristine and glowing; patches ruler-straight; bottom amber glow has no lamp.
+15: Y · fairly · Laminate, steel frieze, kick plate and rail say dated lift; X could be any grey wall. · Grain too large and saturated; no scuffs; wood glows brighter than any light there.
+16: X · sure · Sickly tube light, pictures, conduit, panelled doors; Y's floor burns white and door jambs show raw wall. · Huge bare wall fills the right third; no room numbers visible.
+17: X · sure · Projecting aircons, recessed windows, night sky; Y has a giant pale blob and floating slab above the roof. · Aircon undersides are blank grey boxes; wall's amber light has no visible source.
+18: X · sure · Clean roofline, real depth, glowing sign; Y has the same pale slab and blob sitting on the roof. · Cable ends in bare wall at left; HOTEL sign throws nothing onto facade.
+19: X · sure · Petalled garlands, wired bulbs, lobby alive behind, cool even dawn; Y has lumpy garlands and floating light blobs. · Left lobby panes overbright and blank; street beyond empty and shadowless.
+20: X · sure · Worn, patched asphalt with manhole reads as street; Y's cloudy black road reads as empty space. · Nothing casts a shadow; dashes too clean and bright; twin identical motorbikes.
+21: Y · sure · Old round-number indicator, Thai notice, floor directory, laminate; X is a grey box with a generic digit. · Doors look like lines drawn on one steel sheet; no scratches or smears.
+22: X · sure · Licence, calendar, fan, phone, brochures and full key board: a desk somebody works at; Y is bare. · Everything new and neatly spaced; walls evenly warm, so cosy not uneasy.
+23: Y · sure · Light spills from the open lift down a dark hall past slippers; X's floor glows from nowhere. · Light fan perfectly symmetrical though a man blocks it; slippers are black lumps.
+24: Y · sure · Full numbered key board, Thai rates, notices, cup, bell and pleated lamp; X's counter is brown planking, wall bare. · Tags are flat coloured squares, no keys showing; left third of wall bare.
+25: Y · sure · Dated floor indicator, directory and light panel with dead insects; X is anonymous dark sheet metal. · Doors and wall share the same streaks; no fingerprints, dents or proper gap.
+26: Y · sure · Real veneer doors, coat rail, skirting, gridded ceiling; X's doors are brick-patterned and its ceiling black. · Towels and soap are stone slabs; room shadowless and evenly lit, no lamp.
+
+FIVE WORST LEFT:
+1. 26 (bottom left, on the bed) and 11 (left, foot of the bed): the folded towels are hard speckled slabs, like cut stone, with a stone chip for soap.
+2. 12 (right of centre, the first two glass panes) and 19 (centre, the same panes): at dawn the lobby wall is a blown-out, blank cream sheet, brighter than anything in the street.
+3. 10 (whole facade, worst at the aircon units on the left and upper right) and 03 (every window): printed flat, with no undersides or window reveals although we look steeply up.
+4. 06 and 15 (whole back wall), 21 (left wall): the lift laminate has giant, orange, spotless grain that glows evenly; no scuffs, no lamp falling on it, no unease.
+5. 08 (left foreground, and under the hotel sign right of centre): two identical red motorbikes at the same angle, and the brightest thing in frame is a bare white tile of light hanging on nothing.
+
+OVERALL: By letter it varies (X 13, Y 13), but one kind of place wins 24 of 26: the dressed one (keys, notices, pictures, wood lift, real doors, patched road, light that falls off) beats the bare grey one with the white-glowing floors; the only exceptions are the dawn facade in 03 and 10, where the flatter wall with one lit window beat the deeper but lifeless grey one.
