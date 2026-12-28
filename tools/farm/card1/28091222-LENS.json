@@ -1,0 +1,15 @@
+{
+ "id": "28091222-LENS",
+ "by": "LENS",
+ "commit": "562355a7b35f9c9a50261220c5e61cd9790b712a",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "cut cost",
+   "run": "sh -c 'SLOW=4 node tools/films/cutcost.mjs e5c4; SLOW=4 VIEW=desk node tools/films/cutcost.mjs e5c4'",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28091222-LENS.patch"
+}
