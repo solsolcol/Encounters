@@ -1,0 +1,116 @@
+{
+ "id": "28185117-MAIN",
+ "by": "MAIN",
+ "commit": "f737c75b8b52a1e0e4ed74ad42002ebcf2bd8001",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "m1 00",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=0.000-4.833#00'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 01",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=4.833-9.633#01'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 02",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=9.633-14.467#02'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 03",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=14.467-19.300#03'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 04",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=19.300-24.100#04'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 05",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=24.100-28.933#05'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 06",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=28.933-33.767#06'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 07",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=33.767-38.567#07'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 08",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=38.567-43.400#08'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 09",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=43.400-48.233#09'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 10",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=48.233-53.033#10'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 11",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=53.033-57.867#11'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 12",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=57.867-62.700#12'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 13",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=62.700-67.500#13'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 14",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=67.500-72.333#14'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 15",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=72.333-77.167#15'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 16",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=77.167-81.967#16'",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "m1 17",
+   "run": "sh -c '. tools/farm/encoder.sh; FPS=30 EVERY=2 OUTW=0 SHOT=99 ENC_DIST=dist node tools/farm/filmpart.mjs $FARM_OUT e5c4:intro=81.967-86.800#17'",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
