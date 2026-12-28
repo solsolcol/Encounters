@@ -1,0 +1,21 @@
+{
+ "id": "28122029-HOTEL",
+ "by": "HOTEL",
+ "commit": "bc3bd3fbadf20c2cf20f8764cd5f8448667525cd",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "net e5c3",
+   "run": "node tools/net/net.mjs check e5c3 --moments --words 900",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e5c3",
+   "run": "node runtests.mjs walk",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28122029-HOTEL.patch"
+}
