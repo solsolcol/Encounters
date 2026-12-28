@@ -1,6 +1,7 @@
 {
- "build": "257",
- "ref": "d1346a6d",
- "deploy": "6b2f76a95dbb8efe59d00bd8",
- "files": 897
+ "build": "259",
+ "ref": "e90a6097",
+ "deploy": "6b32115db010afef3980428e",
+ "files": 897,
+ "snap": "/home/user/e55-s259a"
 }

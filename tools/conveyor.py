@@ -38,7 +38,7 @@ def farm():      # (GitHub's own copy of the build)
         time.sleep(6)
 def only_lists(l, c):      # (the farm writes its lists of asks into the branch at any moment: a build made from such a commit straight after the one that was read is that one, if not one other file differs)
     g = lambda *a: subprocess.run(['git', '-C', R, *a], capture_output=True, text=True); subprocess.run(['git', '-C', R, 'cat-file', '-e', c], capture_output=True).returncode and g('fetch', '-q', 'origin', 'claude/vigilant-maxwell-frsy11'); a = g('merge-base', '--is-ancestor', l[:8], c); d = g('diff', '--name-only', l[:8], c)
-    return a.returncode == 0 and d.returncode == 0 and all(re.match(r'tools/farm/(ask/|card/|dropped\.txt$|status)', f) for f in d.stdout.split())
+    return a.returncode == 0 and d.returncode == 0 and all(re.match(r'tools/farm/(ask/|card[12]?/|dropped\.txt$|status)|masters/v35\.0/wip/', f) for f in d.stdout.split())      # (and the saver's own folder, 28 Dec 2026: the helpers' notes, pushed every ten minutes, never a part of a build)
 def take(u, f=None):
     whose = 'GitHub' if f else 'the card'
     if not f: f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f)
