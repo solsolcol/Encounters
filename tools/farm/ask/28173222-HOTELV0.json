@@ -1,0 +1,21 @@
+{
+ "id": "28173222-HOTELV0",
+ "by": "HOTEL-V0",
+ "commit": "1cffd5fc711d350ed8b2688b1685984784292c1d",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "gold now",
+   "run": "mkdir -p $FARM_OUT/now; echo 'window.__G = {}' > /tmp/now.js; FIRST=/tmp/now.js LEAD=20 OUT=$FARM_OUT/now node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/now | head -20",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "gold nowd",
+   "run": "mkdir -p $FARM_OUT/nowd; echo 'window.__G = {}' > /tmp/nowd.js; FIRST=/tmp/nowd.js LEAD=20 OUT=$FARM_OUT/nowd DESK=1 node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/nowd | head -20",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
