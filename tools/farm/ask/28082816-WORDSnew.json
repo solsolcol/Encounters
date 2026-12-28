@@ -1,0 +1,76 @@
+{
+ "id": "28082816-WORDSnew",
+ "by": "WORDSnew",
+ "commit": "6db3944c3f68e9446de1517ca09d5a9e94f01535",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "hud new phone 1",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=caps,capsLong node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new phone 2",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=presenceFull,weaponNo node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new phone 3",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=sightAskFull,wardFull node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new phone 4",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=fightPartyLong,fightCall node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new phone 5",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=interactFull,railsFootCaps node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new desk",
+   "run": "OUT=$FARM_OUT/sw CTX=desk STATES=caps,capsLong,presenceFull,weaponNo,sightAskFull,wardFull,fightPartyLong,fightCall,interactFull,railsFootCaps,film node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new film",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=film,filmPhone,filmTitle node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new said phone",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=said,filmSaid,filmSaidPhone,filmSaidTitle node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new saidFull 1",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=saidFull node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new saidGhost",
+   "run": "OUT=$FARM_OUT/sw CTX=phone STATES=saidGhost node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  },
+  {
+   "name": "hud new said desk",
+   "run": "OUT=$FARM_OUT/sw CTX=desk STATES=said,saidFull,saidGhost,filmSaid,filmSaidPhone,filmSaidTitle node tools/hud/hudsweep.mjs",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28082816-WORDSnew.patch"
+}
