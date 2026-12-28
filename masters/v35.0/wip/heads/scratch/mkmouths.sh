@@ -1,3 +1,3 @@
-# mkmouths.sh : the seven speakers' (and the two silent ones') mouths, from nine/ to new/
+# mkmouths.sh [who ...] : the nine's mouths, from nine/ to plain/ (his own head's mend is laid over it by hair/all.sh)
 cd /tmp/claude-0/s/917798009212/scratchpad/ag/heads
-for w in ryan:p54ryanhf lily:p53lilyhf rose:p54rosehf benny:p54bennyhf jason:p54jasonhf meiling:p54meilinghf desmond:p53desmondhf; do n=${w%%:*}; f=${w##*:}; O="--show=3.0 --low=1.7"; case $n in lily|rose|benny) O="--show=2.9 --low=1.8";; desmond) O="--show=3.1 --low=1.7";; esac; node tree/tools/face/mouthnew.mjs nine/$f.glb new/$f.glb mo/moments-$n.json $O; done
+for w in ${@:-lily:p53lilyhf rose:p54rosehf benny:p54bennyhf jason:p54jasonhf meiling:p54meilinghf desmond:p53desmondhf mala:p4malahf ravi:p4ravihf}; do n=${w%%:*}; f=${w##*:}; m=$n; O="--show=3.0 --low=1.7"; case $n in lily|rose|benny) O="--show=2.9 --low=1.8";; desmond) O="--show=3.1 --low=1.7";; mala) m=meiling;; ravi) m=desmond; O="--show=2.2 --low=1.0";; esac; nice node tree/tools/face/mouthnew.mjs nine/$f.glb plain/$f.glb mo/moments-$m.json $O; done

@@ -57,7 +57,7 @@ rep("""  for (const sc of (CH.scenes || [])) warmCues(cuesOf(sc));""","""  for (
 # a step and a picture's own sound go with the place
 rep("function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {","function snd(name, vol = 1, rate = 1, pan = 0, offset = 0, into = null) {      // (v35.0, seam 124: `into`, the place a film is heard in, for a step and a picture's own sound; absent, the way every sound goes)")
 rep("  out.connect(outFor(name));\n  if (isVoice(name)) voiceHold(s, name);","  out.connect(into || outFor(name));\n  if (isVoice(name)) voiceHold(s, name);")
-rep("snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });","snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan, 0, HEAR.out())) });")
+rep("snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });","snd: (name, vol, rate, pan) => muted || !HEAR.feet() ? null : worldSfxKeep(snd(name, vol * HEAR.feet(), rate, pan, 0, HEAR.out())) });")
 # a cue on its own side, at its own pace
 rep("""function sting(kind, vol = 1) {
   // the heart hears""","""function sting(kind, vol = 1, pan = 0, rate = 1, into = null) {      // (v35.0, seam 124: a picture's own cue may stand to one side; every other as it was)

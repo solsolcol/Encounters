@@ -1,0 +1,37 @@
+{
+ "chapter": "e5c4",
+ "asset": "e5c4.3876041e40.js",
+ "sha1": "550e3e4a5c15d2e3f06716a04bd427978a1559be",
+ "at": "2026-12-28T10:23:57.763Z",
+ "films": {
+  "open": {
+   "secs": 86.7,
+   "frames": 2602,
+   "read": {
+    "ryan": 1547,
+    "jason": 1346,
+    "lily": 1270,
+    "desmond": 1198,
+    "benny": 1095,
+    "rose": 1271,
+    "meiling": 1289,
+    "ravi": 1058,
+    "mala": 824
+   },
+   "faults": []
+  }
+ },
+ "looked": {
+  "doors": 0,
+  "walls": 0,
+  "seats": 0,
+  "car": 0,
+  "faces": 0,
+  "stoop": 23418
+ },
+ "new": 0,
+ "known": 0,
+ "meant": 0,
+ "dnf": 0,
+ "errors": 1
+}

@@ -154,19 +154,21 @@ index 83d899e6..82bc473d 100644
   ],
   "e4c1": [
 diff --git a/masters/v32.0/assemble.py b/masters/v32.0/assemble.py
-index 4fdf1dd0..a86a1278 100644
+index 4fdf1dd0..954363c9 100644
 --- a/masters/v32.0/assemble.py
 +++ b/masters/v32.0/assemble.py
-@@ -111,6 +111,15 @@ EDITS = [
+@@ -111,6 +111,17 @@ EDITS = [
      ("""sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
          mine++;""", """sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
          twinLog.push(i, tw[0]); mine++;"""),
 +    # (v35.0, R238) a fuller body's pieces are bound afresh to the lighter one's bones: their movements keep their names, and what the file says of the head (its lips' measures, whether its teeth are real) goes with
 +    # them, as in the finale (masters/v33.0/assemble.py); a body with no movements of its own is bound exactly as before
 +    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
-+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
++     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
++     # (28 Dec 2026) a face whose file keeps its list ready made (tools/face/listpack.mjs) has no movements of its own to bring: their names and the list are laid on it as it lands
++     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
 +    # (28 Dec 2026) a full body with a face that moves is opened in its turn, not all nine at once (c_zzface.js headTurn54)
-+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
++    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 ? headTurn54(P, () => parseOnce(key)) : parseOnce(key)).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [], kept = i === 0 && FACE54 && FACE54.kept ? FACE54.kept(src) : null;"),
 +    # which stretch between two cuts a film's lens is in, and since when (`F1.shot`): at a cut an eye may stand elsewhere at once, and nowhere else (c_zzface.js); the standing motion check reads it by this name
 +    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {",
 +     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      F1.seg = 0; F1.shot = K[0].t; for (let j = 1; j <= i; j++) if (K[j].cut) { F1.seg++; F1.shot = K[j].t; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);\n      if (!B || B.cut) {"),
@@ -280,7 +282,7 @@ index df947d38..9bdee7ae 100644
    const CAST_STANDINS = {};
    const castKeys = (R) => [R.key, R.full, R.mid].filter(Boolean);
 diff --git a/masters/v32.0/parts/a_twins.js b/masters/v32.0/parts/a_twins.js
-index a63837ac..c7b1d30b 100644
+index a63837ac..1df7c65c 100644
 --- a/masters/v32.0/parts/a_twins.js
 +++ b/masters/v32.0/parts/a_twins.js
 @@ -1,16 +1,21 @@
@@ -288,21 +290,21 @@ index a63837ac..c7b1d30b 100644
         mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
         the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
 -       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravim 5548c13b8088, p53desmondh 4d333352414e, p53lilyh 9c63db8830b8, p54benny 56029eb2b483, p54bennyh b1a19302ac1f, p54desmond 2d02fc57560f, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 3a07142cfcf6, p54jasonh 7a0a6492cd19, p54lily e24f82a5b967, p54mala 3a5867ca3c89, p54meiling e656523d951f, p54meilingh 15ca1a04d0a1, p54ravi 7e7d9f4712b4, p54rose ba983316a684, p54roseh 2da7a62e8a20, p54ryan 8ec5ea8d5ab1, p54ryanh b400c64aec37 */
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf 15353625e8dc, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf a3324bba6ded, p4ravim 5548c13b8088, p53desmondh 4d333352414e, p53desmondhf 388f9a1fd7e5, p53lilyh 9c63db8830b8, p53lilyhf dedadfbd0aeb, p54benny 56029eb2b483, p54bennyh b1a19302ac1f, p54bennyhf 34449b48cc8f, p54desmond 2d02fc57560f, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 3a07142cfcf6, p54jasonh 7a0a6492cd19, p54jasonhf f87f2463bae2, p54lily e24f82a5b967, p54mala 3a5867ca3c89, p54meiling e656523d951f, p54meilingh 15ca1a04d0a1, p54meilinghf 4df4ce2ab3d3, p54ravi 7e7d9f4712b4, p54rose ba983316a684, p54roseh 2da7a62e8a20, p54rosehf d1c932b5b7c9, p54ryan 8ec5ea8d5ab1, p54ryanh b400c64aec37, p54ryanhf 8792ed19618f */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf b406ff341db9, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf c20b6f1bd73a, p4ravim 5548c13b8088, p53desmondh 4d333352414e, p53desmondhf 5200cacf2e4e, p53lilyh 9c63db8830b8, p53lilyhf 5199a4ddc3cb, p54benny 56029eb2b483, p54bennyh b1a19302ac1f, p54bennyhf e55bce4ee354, p54desmond 2d02fc57560f, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 3a07142cfcf6, p54jasonh 7a0a6492cd19, p54jasonhf d622ecd09787, p54lily e24f82a5b967, p54mala 3a5867ca3c89, p54meiling e656523d951f, p54meilingh 15ca1a04d0a1, p54meilinghf 4e306a31b3c1, p54ravi 7e7d9f4712b4, p54rose ba983316a684, p54roseh 2da7a62e8a20, p54rosehf 545710ee01c0, p54ryan e16933bc83ee, p54ryanh b400c64aec37, p54ryanhf 764358422298 */
      const TWINS54 = {
        p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
-+      p4malahf: { 0: [224865071, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [2316545311, [-0.21994689779351173, 0.46513260292367387, -0.2293465987121188, 0.2595904416028319, 1.2047181615649898, 0.3637806329538863]], 2: [3746774903, [-0.10238959929197058, 0.6194647053437916, -1.2973418378246393, 0.1401104770043031, 0.9710989715262306, 0.25968199713126006]], 3: [2446358819, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
++      p4malahf: { 0: [224865071, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [807021850, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [2192701226, [-0.09445478682821135, 0.6308175908688625, -0.06805627613147369, 0.13336588641010774, 0.9542527542954801, 0.25363933225501256]], 3: [2446358819, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
        p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
        p4ravih: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]] },
-+      p4ravihf: { 0: [3417884569, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [1760850719, [-0.24912259285256494, 0.4640949736014898, -0.21994689779351165, 0.2580339976195562, 1.2132023071993168, 0.36780907620471776]], 2: [1681427064, [-0.11593981749931336, 0.6353038117618337, -3.5012359996337796, 0.11548203985717337, 0.9144566179387794, 0.24582659382915734]], 3: [2552820761, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
++      p4ravihf: { 0: [3417884569, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [4165048672, [-0.09057893612475967, 0.6151921140171513, -0.007080294198431349, 0.10242011780144658, 0.9157689138462477, 0.13672292245246742]], 2: [2115152469, [-0.07931760612811672, 0.6519058809167761, -0.03079317606128116, 0.08990752891628774, 0.8848841822565383, 0.21500289925840022]], 3: [2552820761, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
        p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
        p53desmondh: { 0: [3526797065, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
-+      p53desmondhf: { 0: [2857111071, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2696763674, [-0.25910214545121624, 0.45564134647663856, -0.23664052247688225, 0.25806451612903225, 1.2246772667622918, 0.37131870479445755]], 2: [1517727938, [-0.11902218695638907, 0.6273079622791227, -0.07879879146702475, 0.11972411267433697, 0.9506515701773125, 0.24719992675557725]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
++      p53desmondhf: { 0: [2857111071, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [1697557484, [-0.10498367259743034, 0.6142155217139195, -0.038087099826044496, 0.10376293221839046, 0.912961210974456, 0.1434369945371868]], 2: [1082087682, [-0.11902218695638907, 0.6273079622791227, -0.07879879146702475, 0.11972411267433697, 0.9506515701773125, 0.24719992675557725]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
        p53lilyh: { 0: [2532677280, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
-+      p53lilyhf: { 0: [3023594443, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [4060803927, [-0.2527237769707327, 0.4367503891109964, -0.23322244941557055, 0.2788476210821862, 1.2017578661458175, 0.3404034546952724]], 2: [334090102, [-0.11355937376018554, 0.5942869350260938, -0.09512619403668324, 0.13748588518936739, 0.933225501266518, 0.23651844843897823]], 3: [124415916, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
++      p53lilyhf: { 0: [3023594443, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [1923093994, [-0.09546189764091922, 0.5966368602557451, -0.033570360423596915, 0.12158574175237281, 0.8791467024750511, 0.12244026001770074]], 2: [3651460120, [-0.11355937376018554, 0.5942869350260938, -0.09512619403668324, 0.13748588518936739, 0.933225501266518, 0.23651844843897823]], 3: [124415916, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
        p54benny: { 0: [3519421822, [-0.5667287209692679, -1, -0.24073000274666587, 0.5667287209692679, 1, 0.24073000274666587]] },
        p54bennyh: { 0: [212762234, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]] },
-+      p54bennyhf: { 0: [304507757, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]], 1: [2932408604, [-0.27884762108218614, 0.44782860805078334, -0.26239814447462373, 0.2992339854121523, 1.2619403668324836, 0.3689382610553298]], 2: [1617002210, [-0.12649922177800837, 0.6373180333872495, -0.11526841029084137, 0.14777062288277842, 0.9880062257759329, 0.23993652150028988]], 3: [205216296, [-0.050050355540635395, 0.8336130863368633, 0.06262398144474625, 0.06906338694418165, 0.8624835963011567, 0.08862575151829585]] },
++      p54bennyhf: { 0: [304507757, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]], 1: [97236237, [-0.11181981872005371, 0.6192205572679831, -0.054933317056794946, 0.1315958128604999, 0.9160130619220557, 0.11597033600878934]], 2: [3838800277, [-0.12649922177800837, 0.6373180333872495, -0.11526841029084137, 0.14777062288277842, 0.9880062257759329, 0.23993652150028988]], 3: [205216296, [-0.050050355540635395, 0.8336130863368633, 0.06262398144474625, 0.06906338694418165, 0.8624835963011567, 0.08862575151829585]] },
        p54desmond: { 0: [1006383785, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
        p54gpontianak: { 0: [1852344498, [-0.4805139316995758, -1, -0.20252082888271736, 0.4805139316995758, 1, 0.20252082888271736]] },
        p54gredlady: { 0: [3301971819, [-0.5409710989715262, -1, -0.18420972319711906, 0.5409710989715262, 1, 0.18420972319711906]] },
@@ -310,20 +312,20 @@ index a63837ac..c7b1d30b 100644
        p54gsoldierfar: { 0: [179297468, [-0.7493514816736351, -1, -0.21912289803765983, 0.7493514816736351, 1, 0.21912289803765983]] },
        p54jason: { 0: [2503057911, [-0.5417035431989502, -1, -0.1892147587511826, 0.5417035431989502, 1, 0.1892147587511826]] },
        p54jasonh: { 0: [2238637624, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]] },
-+      p54jasonhf: { 0: [396854076, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]], 1: [2252233764, [-0.24011963255714586, 0.4568926053651545, -0.21915341654713572, 0.2844019898068177, 1.2168034913174843, 0.37589648121585745]], 2: [873889325, [-0.12649922177800835, 0.6291085543382064, -0.0996429334391308, 0.14685506759849848, 0.975127414777062, 0.2631000701925717]], 3: [1370889875, [-0.04211554307687612, 0.8235724967192602, 0.08188116092410047, 0.06295968504898221, 0.8504287850581378, 0.10824915311136205]] },
++      p54jasonhf: { 0: [396854076, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]], 1: [3947062478, [-0.08996856593523972, 0.6236152226325267, -0.03198339793084506, 0.13183996093630787, 0.9074678792687765, 0.13232825708792384]], 2: [468109311, [-0.12649922177800835, 0.6291085543382064, -0.0996429334391308, 0.14685506759849848, 0.975127414777062, 0.2631000701925717]], 3: [1370889875, [-0.04211554307687612, 0.8235724967192602, 0.08188116092410047, 0.06295968504898221, 0.8504287850581378, 0.10824915311136205]] },
        p54lily: { 0: [2202568670, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
        p54mala: { 0: [3982936393, [-0.5873592333750419, -1, -0.23560289315469832, 0.5873592333750419, 1, 0.23560289315469832]] },
        p54meiling: { 0: [2593028283, [-0.4874721518601032, -1, -0.15735343485824152, 0.4874721518601032, 1, 0.15735343485824152]] },
        p54meilingh: { 0: [2929870797, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]] },
-+      p54meilinghf: { 0: [4272953806, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]], 1: [3363265968, [-0.22342600787377542, 0.4662312692648096, -0.20877712332529677, 0.24985503707998885, 1.2091433454390093, 0.3801690725424972]], 2: [2023721435, [-0.1076082644123661, 0.6283455916013067, -0.08291879024628436, 0.13586840418713944, 0.9507431257057403, 0.26282540360728773]], 3: [3992650319, [-0.04309213538010803, 0.8130741294595172, 0.08987701040681174, 0.06756797997985779, 0.8503067110202338, 0.11813715018158513]] },
++      p54meilinghf: { 0: [4272953806, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]], 1: [3197865155, [-0.07678456984160893, 0.6233710745567187, -0.02868739890743736, 0.10388500625629445, 0.9052705465865047, 0.14123966185491502]], 2: [3921130514, [-0.1076082644123661, 0.6283455916013067, -0.08291879024628436, 0.13586840418713944, 0.9507431257057403, 0.26282540360728773]], 3: [3992650319, [-0.04309213538010803, 0.8130741294595172, 0.08987701040681174, 0.06756797997985779, 0.8503067110202338, 0.11813715018158513]] },
        p54ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
        p54rose: { 0: [3907690627, [-0.5592822046571245, -1, -0.23096407971434676, 0.5592822046571245, 1, 0.23096407971434676]] },
        p54roseh: { 0: [716793600, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]] },
-+      p54rosehf: { 0: [670770738, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]], 1: [51271113, [-0.24735251930295724, 0.40522476882229125, -0.22632526627399518, 0.28601947080904566, 1.2215033417767878, 0.3909726248969998]], 2: [82310333, [-0.12012085329752493, 0.5870235297708062, -0.10669270912808616, 0.15765861995300148, 0.9473860896633807, 0.2645954771568956]], 3: [2175128441, [-0.03637806329538866, 0.7972960600604266, 0.08062990203558457, 0.07324442274239326, 0.8283028656880399, 0.10467848750267036]] },
++      p54rosehf: { 0: [670770738, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]], 1: [4214943148, [-0.08178960539567248, 0.5784478286080508, -0.02380443739127781, 0.11999877925962096, 0.8830530716879788, 0.13611255226294747]], 2: [2924596508, [-0.12012085329752493, 0.5870235297708062, -0.10669270912808616, 0.15765861995300148, 0.9473860896633807, 0.2645954771568956]], 3: [2175128441, [-0.03637806329538866, 0.7972960600604266, 0.08062990203558457, 0.07324442274239326, 0.8283028656880399, 0.10467848750267036]] },
        p54ryan: { 0: [107552343, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
 -      p54ryanh: { 0: [2314557553, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] }
 +      p54ryanh: { 0: [2314557553, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
-+      p54ryanhf: { 0: [898421075, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]], 1: [1927058953, [-0.2315134128849147, 0.47294534134952915, -0.19965208899197362, 0.22519608142338318, 1.1840571306497394, 0.369823297830134]], 2: [2893306322, [-0.11368144779808956, 0.6368907742545857, -0.08169804986724447, 0.10522782067323834, 0.9319437238685261, 0.24271370586260568]], 3: [2699317986, [-0.05594042786950285, 0.8129520554216132, 0.07803582873012482, 0.04754783776360363, 0.8446607867671744, 0.10504470961638235]] }
++      p54ryanhf: { 0: [898421075, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]], 1: [3432652043, [-0.09094515823847163, 0.6205633716849269, -0.02575762199774163, 0.08557390057069612, 0.8964201788384655, 0.12891018402661214]], 2: [163210585, [-0.11368144779808956, 0.6368907742545857, -0.08169804986724447, 0.10522782067323834, 0.9319437238685261, 0.24271370586260568]], 3: [2699317986, [-0.05594042786950285, 0.8129520554216132, 0.07803582873012482, 0.04754783776360363, 0.8446607867671744, 0.10504470961638235]] }
      };
  
 diff --git a/masters/v32.0/parts/c_cast.js b/masters/v32.0/parts/c_cast.js
@@ -578,10 +580,10 @@ index c649cf41..98b23757 100644
  function core() {
    if (H.off) return null; if (H.w) return H.w;
 diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
-index bceaaf90..98daa910 100644
+index bceaaf90..405fd758 100644
 --- a/src/faces/cast.mjs
 +++ b/src/faces/cast.mjs
-@@ -14,18 +14,21 @@
+@@ -14,20 +14,23 @@
         times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
         skin: { of: { cheryl: S, .. }, sheet: (key) => texture | null, lights: [[direction, colour], ..] },   whose skin has its lines, its colour, its sheen (surface.mjs): each one's numbers as skinsheet.py prints them with the sheet's own key, `sheen`, `lines`; the
                                                       chapter's own painted lights on a face, as its shader names them. None: every face's shader is what it was, letter for letter
@@ -602,8 +604,23 @@ index bceaaf90..98daa910 100644
 -import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, chance } from './mix.mjs';
 +import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, gladAt, chance } from './mix.mjs';
  import { bodyLay, bodyBack } from './body.mjs';
- import { fxLay, fxAsk, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
+-import { fxLay, fxAsk, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
++import { fxLay, fxAsk, fxHook, fxSet, fxShapes, edgeHook, edgeKey } from './skin.mjs';
  import { aheadAsk, aheadStop, aheadTold } from './ahead.mjs';
+ import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+ import { lidU, lidLine, lidHook, lashHook, lashWide, glintU, glintHook } from './lids.mjs';
+@@ -60,9 +63,9 @@ export function castOf(THREE, K) {
+   /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
+   function of(P) {
+     const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (a body of one file carries its face in it: it has no fuller one)
+-    const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
++    const all = LV.filter(q => q.morphTargetInfluences && (q.geometry.morphAttributes.position || q.userData.fxL)), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
+     const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
+-    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
++    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, KL = !g.morphAttributes.position && q.userData.fxL, KS = KL ? fxShapes(KL, [lx, ly]) : null, A = KS ? { [lx]: new THREE.BufferAttribute(KS[0], 3), [ly]: new THREE.BufferAttribute(KS[1], 3) } : g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
+     for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
+     for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
+     const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in the eye) */
 @@ -83,8 +86,8 @@ export function castOf(THREE, K) {
    function ahead(P) {
      const LV = P && P.ready && P.lv && (P.lv[0] || P.lv[1]); if (!LV || K.beside === false || LV.fcA === true) return true; if (LV.fcA) { if (performance.now() - LV.fcA > 8000) { aheadStop(); LV.fcA = true; } return LV.fcA === true; }
@@ -615,15 +632,17 @@ index bceaaf90..98daa910 100644
    }
    /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
    function dress(P, o, m, made) {
-@@ -92,12 +95,13 @@ export function castOf(THREE, K) {
+@@ -92,12 +95,14 @@ export function castOf(THREE, K) {
      if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
        for (const t of [m.map, m.aoMap]) if (t) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; lashWide(THREE, o.geometry, m.map && m.map.image ? m.map.image.width : 1024); if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers. They end where they end: left to repeat, a sheet drawn small mixes its first row with its last, and both his brows had a row of bright dots across them, a pixel high, whenever he stood more than arm's length off: 24 Dec 2026)
      const lids = skin && lidLine(o.geometry, fu.lr.value), sk = lids && o.morphTargetInfluences ? skinFor(P, o) : null, half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
 -    if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
-+    if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { still: K.still || 4e-5, turn: K.turn || 0.03, without: (((WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self) || {}).without || null, share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
++    if (o.userData.fxL && o.userData.fxL.asked) { const a = o.userData.fxL.asked, w = (((WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self) || {}).without || []; if (a.without.some(k => !w.includes(k)) || Math.abs(a.still - (K.still || 4e-5)) > 1e-9 || Math.abs(a.turn - (K.turn || 0.03)) > 1e-9) console.warn(P.key + ": its file's list was made for another asking (tools/face/listpack.mjs): without " + a.without.join(' ') + ', still ' + a.still + ', turn ' + a.turn); }
++    if (o.morphTargetInfluences && (o.geometry.morphAttributes.position || o.userData.fxL) && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { still: K.still || 4e-5, turn: K.turn || 0.03, without: (((WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self) || {}).without || null, share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
      /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
-     if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
+-    if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
 -    const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
++    if (mouth) m.color.setScalar(o.userData && o.userData.real ? (K.mouth && K.mouth.face ? 1 : 0.62) : 0.46);
 +    const mq = mouth && (K.skin || K.mouth) ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mS = wm ? (K.skin && K.skin.of[wm]) || (K.mouth ? { mm: [K.mouth.mm(P, o)], at: [1, 0] } : null) : null, mL = (K.skin ? K.skin.lights : K.mouth && K.mouth.lights) || [], mo = mS ? P.skinMo || (P.skinMo = skMouthU(THREE, o, mS)) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs; and so has everybody of a chapter that gives none and says `mouth`)
 +    const lg = lids && fx ? (WHO[Object.keys(WHO).find(w => WHO[w].P() === P)] || {}).self : null, ledge = lg && lg.ledge ? { value: lg.ledge } : null;      // (a shelf of skin over an open eye: mix.mjs `ledge`, skin.mjs)
      const part = !lid && !mouth, face = part && !!fx;      // (the skin, the face's own piece and the rest of the body: no dark dots at the edges of its paint: skin.mjs edgeHook)
@@ -632,7 +651,7 @@ index bceaaf90..98daa910 100644
    }
    /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
    function join(P, made) {
-@@ -141,17 +145,20 @@ export function castOf(THREE, K) {
+@@ -141,17 +146,20 @@ export function castOf(THREE, K) {
    /* where a point of the world stands against their face, from the head as it now stands, in the eyes' own turns (1: 18 degrees across, 14 up and down): what is far to the side is looked for with three fifths of the
       turn, what is behind not at all (R169's own reading), and in a bow, with the thing over the brow, the eyes rest. `since`: how long ago they turned to it; `near`: the nearest to straight ahead it has stood since. A thing to the side is looked at to the end of the eyes' reach; one that the body's own turn has carried off is let go, as people let it go
       (a man who walks in and turns to the desk does not go on looking at the doors behind his shoulder) */
@@ -656,7 +675,7 @@ index bceaaf90..98daa910 100644
      else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
        if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
      if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
-@@ -164,14 +171,14 @@ export function castOf(THREE, K) {
+@@ -164,14 +172,14 @@ export function castOf(THREE, K) {
      /* (since when this shot stands, where the film says so: `shot` its beginning on the film's clock; on the wall's, that and what the film had been held for when it came: mix.mjs blinkAt) */
      const S0 = S.on && Number.isFinite(S.shot) ? S.shot : null; if (S0 !== null && (P.cutS !== S0 || P.cutI !== id)) { P.cutS = S0; P.cutI = id; P.cutH = H.h; } const shot = S0 === null ? null : [S0, S0 + P.cutH];
      const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, la = (sure > 0.5 || !at || !(sure > 1e-3)) && !(cry > 0 || tears > 0 || shut > 0 || taken > 0) && !(how && how.stand + how.sit + how.walk < 0.5) ? lookAway(q, t, waited) : null, cn = la ? cue + '~' + la.id : cue, since = cut ? 99 : G0.cue === cn ? t - G0.tc : 0, near = !cut && G0.cue === cn ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), yb = Math.abs(F.yw || 0), _sd = la || P.eyeOff ? aside(P, F, la, g, was, !(sure > 1e-3) || !at) : 0, e = eyesGo(P, g[0], g[1], t, seg, cn, was, F.ek === undefined ? 1 : F.ek); e.near = Math.min(e.near, yb); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4, shot)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
@@ -673,7 +692,7 @@ index bceaaf90..98daa910 100644
      if (was && O.n++) put(was); put(g); F.yw = g[0] * 0.32;      // (what they look at is their own now, and it is within reach)
    }
    /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */
-@@ -183,7 +190,7 @@ export function castOf(THREE, K) {
+@@ -183,7 +191,7 @@ export function castOf(THREE, K) {
      const W = WHO[who], B = K.book(), say = [], hear = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n), act: W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); else { const act = B.act(n, who); if (act || (S.hear && S.hear[who])) hear.push({ t: T[n], score: (S.hear && S.hear[who]) || { ev: [], pose: [], beat: [], blink: [] }, act }); } }
      for (const [at, dt, n, till] of ((K.says || {})[name] || [])) if (W.re.test(n) && Number.isFinite(T[at])) { const k = B.track(n); say.push({ t: T[at] + dt, key: n, score: B.line(n), track: till && k ? { ...k, secs: Math.min(k.secs, T[till] - T[at] - dt) } : k, act: till ? null : W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); }
      for (const b of B.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
@@ -708,6 +727,25 @@ index 708b931b..63e14029 100644
    return w;
  }
  /* THE INNER MOUTH: its movements, and where two of them together would press it past the skin the two's own correction: the deepest one taken, never their sum */
+diff --git a/src/faces/index.mjs b/src/faces/index.mjs
+index 647d8429..7b2b9c5d 100644
+--- a/src/faces/index.mjs
++++ b/src/faces/index.mjs
+@@ -13,7 +13,7 @@
+    A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
+ import { NAMES, M, I, BED, LIFE, PLAYED, TURNED, BODIED, person, ready, face, headAt, eleven } from './mix.mjs';
+ import { open } from './track.mjs';
+-import { fxLay, fxHook, fxSet, fxDepth } from './skin.mjs';
++import { fxLay, fxHook, fxSet, fxDepth, fxKept } from './skin.mjs';
+ import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+ import { castOf } from './cast.mjs';
+ const NG = [...NAMES, 'lipGap'];
+@@ -21,4 +21,4 @@ const NG = [...NAMES, 'lipGap'];
+ export function book(J) { const TR = new Map(), L = J.lines || {}, life = J.life ? Object.fromEntries(Object.entries(J.life).map(([k, a]) => [k, a.map(s => open(s, LIFE, true))])) : null; return { life, gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, feels: (who) => (J.feelOf && J.feelOf[who] ? { ...J.feel, ...J.feelOf[who] } : J.feel || {}), line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
+   act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.c ? open(a.c, BODIED, true) : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
+   track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) { T.gap = J.gap || 25; if (q.b) T.bed = open(q.b, BED); } TR.set(k, T); } return TR.get(k); } }; }
+-export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
++export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, kept: fxKept, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
 diff --git a/src/faces/lids.mjs b/src/faces/lids.mjs
 index 6a19ec62..efdbaf20 100644
 --- a/src/faces/lids.mjs
@@ -780,7 +818,7 @@ index d27a3318..b7ec4884 100644
    out[I.browInnerUp] = Math.max(out[I.browInnerUp], 0.5 * (out[I.browInnerUpLeft] + out[I.browInnerUpRight])); for (let i = 0; i < M; i++) out[i] = soft(out[i]);
    /* (`mouthClose` is the share of an open jaw's gap the lips take back: a voice's own face says it for its own jaw, so 0.9 of it on a jaw this head has hardly opened drove the two lips 24 mm through one another. It is what gives way: more of it where the lips stand open and should be shut, less where they are pressed past what the voice has them) */
 diff --git a/src/faces/skin.mjs b/src/faces/skin.mjs
-index 579f1694..d9a915b6 100644
+index 579f1694..492cf74b 100644
 --- a/src/faces/skin.mjs
 +++ b/src/faces/skin.mjs
 @@ -30,7 +30,8 @@ function flat(a, n, w = 3, T = Float32Array) {
@@ -793,7 +831,30 @@ index 579f1694..d9a915b6 100644
      for (let i = 0, e = a.at, f = b ? b.at : 0; i < n; i++, e += a.st, f += b ? b.st : 0) { let x = A[e], y = A[e + 1], z = A[e + 2], u = 0, v = 0, w = 0; if (b) { u = B[f]; v = B[f + 1]; w = B[f + 2]; } if (x === 0 && y === 0 && z === 0 && u === 0 && v === 0 && w === 0) continue;
        x = num(x, m); y = num(y, m); z = num(z, m); if (s !== 1) { x = F(x * s); y = F(y * s); z = F(z * s); } if (b) { u = num(u, bm); v = num(v, bm); w = num(w, bm); if (bs !== 1) { u = F(u * bs); v = F(v * bs); w = F(w * bs); } } if (x * x + y * y + z * z < s2 && !(u * u + v * v + w * w > t2)) continue;
        const q6 = c * 6; I[c++] = i; V[q6] = x; V[q6 + 1] = y; V[q6 + 2] = z; V[q6 + 3] = u; V[q6 + 4] = v; V[q6 + 5] = w; cnt[i + 1]++;
-@@ -72,12 +73,16 @@ void fxSum() {
+@@ -41,9 +42,20 @@ function fxList(P, N, n, still = 4e-5, turn = 0.03) {
+   for (let k = 0; k < M; k++) { const [id, v, b] = on[k], mx = sc[k * 2], nm = sc[k * 2 + 1]; for (let l = 0, j = 0; l < id.length; l++, j += 6) { const e = at[id[l]]++ * 2; data[e] = (q(v[j], mx, 11) | (q(v[j + 1], mx, 11) << 11) | (q(v[j + 2], mx, 10) << 22)) >>> 0; data[e + 1] = ((b ? q(v[j + 3], nm, 8) | (q(v[j + 4], nm, 8) << 8) | (q(v[j + 5], nm, 8) << 16) : 0) | (k << 24)) >>> 0; } }
+   for (let k = 0; k < M; k++) { sc[k * 2] /= 1023; sc[k * 2 + 1] /= 127; } return { n, M, H, tot, most, data, off, sc };
+ }
+-return { FXV, FXWIDE, raw, flat, fxList };
++/* A LIST KEPT IN THE HEAD'S OWN FILE (28 Dec 2026, tools/face/listpack.mjs, which says why), opened: `A` for every entry, movement after movement, [x, y, z, which point] and `B` [its light's three]; `K` its measures. The very list fxList makes, to the last bit (the tool holds the two together before it writes a file) */
++function fxOpen(K, A, B) {
++  const { n, M, tot } = K, H = Math.max(1, Math.ceil(tot / FXWIDE)), data = new Uint32Array(FXWIDE * H * 2), off = new Uint32Array(n), at = new Uint32Array(n + 1);
++  for (let e = 3, z = tot * 4; e < z; e += 4) at[(A[e] & 65535) + 1]++; for (let i = 0; i < n; i++) { const c = at[i + 1]; at[i + 1] += at[i]; off[i] = ((at[i] << 8) | c) >>> 0; }
++  for (let k = 0, e = 0; k < M; k++) { const top = k << 24; for (let z = e + K.cnt[k] * 4; e < z; e += 4) { const p = at[A[e + 3] & 65535]++ * 2; data[p] = ((A[e] & 2047) | ((A[e + 1] & 2047) << 11) | (A[e + 2] << 22)) >>> 0; data[p + 1] = ((B[e] & 255) | ((B[e + 1] & 255) << 8) | ((B[e + 2] & 255) << 16) | top) >>> 0; } }
++  return { n, M, H, tot, most: K.most, data, off, sc: Float32Array.from(K.sc), area: !!K.area };
+ }
+-export const { FXV, FXWIDE, raw, flat, fxList } = fxSums();
++return { FXV, FXWIDE, raw, flat, fxList, fxOpen };
++}
++export const { FXV, FXWIDE, raw, flat, fxList, fxOpen } = fxSums();
++/* a landed file's own list: found in it, opened, and taken out of the scene (it is nothing to be drawn): { names, L }, or null where a file has none */
++export function fxKept(src) { const o = src && src.getObjectByName && src.getObjectByName('fxd'), E = o && o.userData, g = o && o.geometry; if (!E || !E.fx || !g || !g.attributes._a) return null; const of = (a, T) => { if (a.isInterleavedBufferAttribute || !(a.array instanceof T)) throw new Error("a head's list laid another way"); return a.array; }, L = fxOpen(E.fx, of(g.attributes._a, Int16Array), of(g.attributes._b, Int8Array)); if (o.parent) o.parent.remove(o); g.deleteAttribute('_a'); g.deleteAttribute('_b'); g.dispose(); if (o.material && o.material.dispose) o.material.dispose(); L.asked = { still: E.fx.still, turn: E.fx.turn, without: E.fx.without || [] }; return { names: E.names, L }; }
++/* what some of its movements do to every point, laid out whole: [x, y, z] a point for each asked for (cast.mjs finds an iris by them) */
++export function fxShapes(L, ks) { const O = ks.map(() => new Float32Array(L.n * 3)); for (let i = 0; i < L.n; i++) for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const j = ks.indexOf(L.data[e * 2 + 1] >>> 24); if (j < 0) continue; const a = L.data[e * 2] | 0, s = L.sc[ks[j] * 2]; O[j][i * 3] = ((a << 21) >> 21) * s; O[j][i * 3 + 1] = ((a << 10) >> 21) * s; O[j][i * 3 + 2] = (a >> 22) * (1023 / 511) * s; } return O; }
+ /* the same sum the shader makes, for a point, on the processor: what a test holds against the shapes themselves, and what finds an iris for the lamp's spark */
+ export function fxRead(L, i, w, out) { out.fill(0); const e0 = L.off[i] >>> 8, m = L.off[i] & 255; for (let j = 0; j < m; j++) { const e = (e0 + j) * 2, a = L.data[e] | 0, b = L.data[e + 1] | 0, k = L.data[e + 1] >>> 24, p = w[k] * L.sc[k * 2], u = w[k] * L.sc[k * 2 + 1]; if (!w[k]) continue; out[0] += ((a << 21) >> 21) * p; out[1] += ((a << 10) >> 21) * p; out[2] += (a >> 22) * (1023 / 511) * p; out[3] += ((b << 24) >> 24) * u; out[4] += ((b << 16) >> 24) * u; out[5] += ((b << 8) >> 24) * u; } return out; }
+ const DECL = (lids, area) => `
+@@ -72,12 +84,16 @@ void fxSum() {
    vec3 g = aFg + fxN; fxN = g * inversesqrt(max(dot(g, g), 0.04)) - aFg;
  #endif
  }`;
@@ -811,7 +872,7 @@ index 579f1694..d9a915b6 100644
    rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
  }
  /* HOW FAR OFF A MOVING FACE IS (25 Dec 2026; a judge who did not know the build: "tiny white flecks at his lips", the city between his open lips "like a piece of glass"). The film's soft focus draws the world a second time in one plain material, only to read how far off each
-@@ -109,14 +114,15 @@ vec3 fxAt() {
+@@ -109,14 +125,15 @@ vec3 fxAt() {
    X.U.t.value.addEventListener('dispose', () => { t.dispose(); m.dispose(); });          // (let go with the list itself, by whoever lets that go)
    return m;
  }
@@ -828,7 +889,7 @@ index 579f1694..d9a915b6 100644
 +export function fxLay(THREE, mesh, { still = 4e-5, turn = 0.03, without = null, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
    const g = mesh.geometry, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k;
 -  const area = !!(B && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still); return fxList(Q.P, Q.N, Q.n, Q.still); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
-+  const area = !!(B && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still, turn, without); return fxList(Q.P, Q.N, Q.n, Q.still, Q.turn); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
++  const area = !!((B || (mesh.userData && mesh.userData.fxL && mesh.userData.fxL.area)) && g.attributes._g0), L = (mesh.userData && mesh.userData.fxL) || (() => { const Q = fxAsk(mesh, still, turn, without); return fxList(Q.P, Q.N, Q.n, Q.still, Q.turn); })(), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
    g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
    const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; delete mesh.userData.fxL; return X;
  }
@@ -859,6 +920,24 @@ index 2ef2aa82..e375bf39 100644
  }
  export function skMouthSet(U, H) { let g = 0; for (let j = 1; j < 4; j++) { g += H.gap0[j]; for (let i = 0; i < H.n; i++) if (H.w[i]) g += H.w[i] * H.gap[i * 5 + j]; } U.value.w = 1 + Math.max(0, g / 6); }      // (half the mean of the three middle places' own openings)
  /* THE COLOUR OF A MOMENT: every mood and every feeling a line lays (`tint`: [flush, pallor, red, wet], feelings.json), each coming over its own seconds and leaving slower: blood takes 2 to 6 s to rise in a face and longer to go, tears
+diff --git a/tools/face/facecheck b/tools/face/facecheck
+index 23e3cdb2..3404136a 100755
+--- a/tools/face/facecheck
++++ b/tools/face/facecheck
+@@ -6,8 +6,11 @@ T=$(cd "$(dirname "$0")" && pwd); MP=${FACE_PY:-/home/user/mpenv/bin/python}; ND
+ [ "$1" = --code ] && exec python3 -I "$T/facecode.py" "$2" "$T/standard.json"
+ PROVE=; [ "$1" = --prove ] && { PROVE=1; shift; }; F=$1; shift; [ -f "$F" ] || { sed -n 2,4p "$0"; exit 2; }; F=$(realpath "$F"); SHEET=; KEEP=1
+ while [ $# -gt 0 ]; do case "$1" in --sheet) SHEET=$2; shift;; --no-pass) KEEP=;; --man|--woman) ;; esac; shift; done
+-D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; trap 'exit 143' TERM INT HUP; cp "$T/facedump.mjs" "$ND/"; (cd "$ND" && node facedump.mjs "$F" "$D") > "$D/dump.log" 2>&1 || { cat "$D/dump.log"; exit 2; }
+-SCALE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]+'/index.json')).get('scale') or 0.876)" "$D") node "$T/faceraw.mjs" "$F" "$D" >> "$D/dump.log" 2>&1 || { tail -n 5 "$D/dump.log"; exit 2; }
++D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; trap 'exit 143' TERM INT HUP; cp "$T/facedump.mjs" "$ND/"; G=$F
++# (28 Dec 2026) a head whose file keeps its list ready made (listpack.mjs) is read with its movements opened again from that very list: what is checked is what a phone draws
++if grep -a -q '"name":"fxd"' "$F"; then G=$D/open.glb; ENC_DEPS=$ND node "$T/listpack.mjs" "$F" "$G" --open > "$D/open.log" 2>&1 || { cat "$D/open.log"; exit 2; }; fi
++(cd "$ND" && node facedump.mjs "$G" "$D") > "$D/dump.log" 2>&1 || { cat "$D/dump.log"; exit 2; }
++SCALE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]+'/index.json')).get('scale') or 0.876)" "$D") node "$T/faceraw.mjs" "$G" "$D" >> "$D/dump.log" 2>&1 || { tail -n 5 "$D/dump.log"; exit 2; }
+ [ -n "$PROVE" ] && { "$MP" "$T/faceprove.py" "$D" "$T/standard.json"; exit $?; }
+ echo "== $(basename "$F")"; "$MP" "$T/facecheck.py" "$D" "$T/standard.json" ${SHEET:+--sheet "$SHEET"} --json "$D/out.json" --sha "$(sha256sum "$F" | cut -d" " -f1)"; R=$?
+ [ -n "$KEEP" ] && "$MP" - "$F" "$D/out.json" "$T/pass.json" <<'PY'
 diff --git a/tools/face/facepack.mjs b/tools/face/facepack.mjs
 index a3b7d902..0925cc46 100644
 --- a/tools/face/facepack.mjs
@@ -910,9 +989,46 @@ index 00000000..0f8810e0
 +}
 +/* what is said in play: nothing of theirs that begins a scene of its own (they speak in films, and in play from where they stand, told by the same code) */
 +export const playLines = () => [];
+diff --git a/tools/face/listpack.mjs b/tools/face/listpack.mjs
+new file mode 100644
+index 00000000..31bc68e2
+--- /dev/null
++++ b/tools/face/listpack.mjs
+@@ -0,0 +1,31 @@
++#!/usr/bin/env node
++/* tools/face/listpack.mjs <head .glb> <out .glb> [--still=0.0001] [--turn=0.06] [--without=cheekPuff,jawLeft,...] · A MOVING FACE'S LIST MADE ONCE, WHEN ITS FILE IS MADE, AND KEPT IN IT (HEADS, 28 Dec 2026; Chad's R156 and after: nobody waits longer for a chapter than before).
++   A head's file carried its 73 movements for every point of the face, 37 MB of mostly noughts once opened, and every phone made of them, at every loading, the short list a point that it draws from (src/faces/skin.mjs fxList): read, copied to a second core, summed, let go of. Nine heads of episode 5 chapter 4: a third of a gigabyte passed through the page for fifty megabytes kept.
++   Here that same sum, by the engine's own words, is made once and laid in the file in place of the movements: movement after movement, each the points it moves, how far and how it turns their light. Smaller to fetch by a third, and opened by one short loop (skin.mjs fxOpen). The list a phone draws from is the same to the last bit (this tool opens what it wrote and holds it against what it summed, or stops).
++     --open: the other way: a file with ordinary movements again, for whoever reads a head as a glTF (facecheck, facedump, faceraw, mouthnew)
++   `still`, `turn`, `without`: as the chapter's own cast says them (they are written into the file, and a chapter that asks for others is told so as it lands).  ENC_DEPS: where meshoptimizer stands */
++import fs from 'node:fs'; import { createRequire } from 'node:module'; import { fxSums } from '../../src/faces/skin.mjs';
++const R_ = createRequire((process.env.ENC_DEPS || '/home/user/deps') + '/node_modules/x.js'), { MeshoptDecoder, MeshoptEncoder } = R_('meshoptimizer'); await MeshoptDecoder.ready; await MeshoptEncoder.ready; const { fxList, fxOpen } = fxSums();
++const [, , SRC, OUT] = process.argv, opt = (k, d) => { const a = process.argv.find(q => q.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; }, OPEN = process.argv.includes('--open'), b = fs.readFileSync(SRC), jl = b.readUInt32LE(12), J = JSON.parse(b.subarray(20, 20 + jl).toString('utf8')), bin = b.subarray(28 + jl), CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
++const ext = (v) => v.extensions && v.extensions.EXT_meshopt_compression, raw = (i) => { const v = J.bufferViews[i], h = ext(v) || v; return bin.subarray(h.byteOffset || 0, (h.byteOffset || 0) + h.byteLength); }, view = (i) => { const e = ext(J.bufferViews[i]), o = new Uint8Array(e.count * e.byteStride); MeshoptDecoder.decodeGltfBuffer(o, e.count, e.byteStride, new Uint8Array(raw(i)), e.mode, e.filter); return o; };
++const list = (i) => { const a = J.accessors[i], T = CT[a.componentType], u = view(a.bufferView); return { A: new T(u.buffer), st: J.bufferViews[a.bufferView].byteStride / T.BYTES_PER_ELEMENT, at: 0, m: a.normalized ? (T === Int16Array ? 32767 : T === Int8Array ? 127 : 0) : 0, s: 1 }; };
++const FA = J.meshes.find(m => m.name === 'face'); if (!FA) throw new Error('no moving face in ' + SRC); const fp = FA.primitives[0], n = J.accessors[fp.attributes.POSITION].count, names = FA.extras.targetNames, turn = FA.extras.turn || {}, u8 = (a) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength), parts = [], put = (arr, count, stride) => { parts.push({ e: MeshoptEncoder.encodeVertexBuffer(u8(arr), count, stride), count, stride, len: count * stride }); return parts.length - 1; }, NEW = [], acc = (pi, componentType, type, count, normalized) => { NEW.push([{ componentType, type, count, ...(normalized ? { normalized: true } : {}), byteOffset: 0 }, pi]); return J.accessors.length + NEW.length - 1; }, gone = new Set(); let said = '';
++if (!OPEN) {
++  if (!fp.targets) throw new Error(SRC + ' has its list already'); const still = +opt('still', 1e-4), least = +opt('turn', 0.06), W = (opt('without', '') || '').split(',').filter(Boolean), no = (k) => W.includes(k) || W.includes(k.replace(/(Left|Right)$/, '')); for (const w of W) if (!names.some(k => k === w || k.replace(/(Left|Right)$/, '') === w)) throw new Error('no movement ' + w);
++  const P = fp.targets.map((t, k) => no(names[k]) ? null : list(t.POSITION)), N = fp.targets.map((t, k) => no(names[k]) ? null : Object.assign(list(t.NORMAL), { s: turn[names[k]] || 1 })), L = fxList(P, N, n, still, least), cnt = new Array(L.M).fill(0); if (n > 65535) throw new Error('a face of ' + n + ' points');
++  for (let e = 0; e < L.tot; e++) cnt[L.data[e * 2 + 1] >>> 24]++; const from = []; let s = 0; for (const c of cnt) { from.push(s); s += c; } const A = new Int16Array(L.tot * 4), B = new Int8Array(L.tot * 4);
++  for (let i = 0; i < n; i++) for (let e = L.off[i] >>> 8, z = e + (L.off[i] & 255); e < z; e++) { const a = L.data[e * 2] | 0, c = L.data[e * 2 + 1] | 0, q = from[c >>> 24]++ * 4; A[q] = (a << 21) >> 21; A[q + 1] = (a << 10) >> 21; A[q + 2] = a >> 22; A[q + 3] = i; B[q] = (c << 24) >> 24; B[q + 1] = (c << 16) >> 24; B[q + 2] = (c << 8) >> 24; }
++  const K = { n, M: L.M, tot: L.tot, most: L.most, cnt, sc: Array.from(L.sc, v => Math.fround(v)), still, turn: least, without: W, area: true }, O = fxOpen(K, A, B); for (const k of ['data', 'off', 'sc']) if (O[k].length !== L[k].length || !O[k].every((v, i) => v === L[k][i])) throw new Error('what it wrote does not open to what it summed: ' + k); if (O.H !== L.H || O.most !== L.most) throw new Error('its measures');
++  for (const t of fp.targets) for (const a of Object.values(t)) gone.add(a); delete fp.targets; delete FA.weights; const m = J.meshes.push({ name: 'fxd', extras: { fx: K, names }, primitives: [{ mode: 0, attributes: { _A: acc(put(A, L.tot, 8), 5122, 'VEC4', L.tot), _B: acc(put(B, L.tot, 4), 5120, 'VEC4', L.tot) } }] }) - 1, node = J.nodes.push({ name: 'fxd', mesh: m }) - 1, S = J.scenes[J.scene || 0]; S.nodes.push(node); said = `${L.tot} entries of ${names.length - W.length} movements kept, ${(L.data.length * 4 / 1e6).toFixed(1)} MB on the card, opened by one loop; the list the same to the last bit`;
++} else {
++  const mi = J.meshes.findIndex(m => m.name === 'fxd'); if (mi < 0) throw new Error(SRC + ' has no list'); const D = J.meshes[mi], K = D.extras.fx, a = list(D.primitives[0].attributes._A).A, bb = list(D.primitives[0].attributes._B).A; let e = 0; const TG = []; K.cnt.forEach((c, k) => { const p = new Int16Array(n * 4), v = new Int8Array(n * 4), sp = K.sc[k * 2], sn = K.sc[k * 2 + 1] / (turn[names[k]] || 1); for (let q = 0; q < c; q++, e++) { const i = a[e * 4 + 3] & 65535; p[i * 4] = Math.round(a[e * 4] * sp * 32767); p[i * 4 + 1] = Math.round(a[e * 4 + 1] * sp * 32767); p[i * 4 + 2] = Math.round(a[e * 4 + 2] * (1023 / 511) * sp * 32767); for (let j = 0; j < 3; j++) v[i * 4 + j] = Math.max(-127, Math.min(127, Math.round(bb[e * 4 + j] * sn * 127))); }
++    TG.push({ POSITION: acc(put(p, n, 8), 5122, 'VEC3', n, true), NORMAL: acc(put(v, n, 4), 5120, 'VEC3', n, true) }); }); for (const x of Object.values(D.primitives[0].attributes)) gone.add(x); const nd = J.nodes.findIndex(q => q.mesh === mi); for (const S of J.scenes) S.nodes = S.nodes.filter(i => i !== nd); if (nd !== J.nodes.length - 1 || mi !== J.meshes.length - 1) throw new Error('its list is not the last thing in it'); J.nodes.pop(); J.meshes.pop(); fp.targets = TG; FA.weights = names.map(() => 0); said = names.length + ' movements again';
++}
++/* the file again: what is no longer asked for goes, every other row where it was */
++const used = new Set(), mark = (a) => { if (a !== undefined) used.add(a); }; for (const m of J.meshes) for (const p of m.primitives) { Object.values(p.attributes).forEach(mark); mark(p.indices); (p.targets || []).forEach(t => Object.values(t).forEach(mark)); } for (const s of J.skins || []) mark(s.inverseBindMatrices); for (const q of J.animations || []) for (const s of q.samplers) { mark(s.input); mark(s.output); } const keepV = new Set(); J.accessors.forEach((a, i) => { if (used.has(i)) keepV.add(a.bufferView); }); for (const i of J.images || []) if (i.bufferView !== undefined) keepV.add(i.bufferView);
++const vmap = new Map(), amap = new Map(), BV = [], AC = [], segs = []; let o = 0, fb = 0; const push = (seg) => { const pad = (4 - o % 4) % 4; if (pad) { segs.push(Buffer.alloc(pad)); o += pad; } const w = o; segs.push(Buffer.from(seg)); o += seg.length; return w; };
++J.bufferViews.forEach((v, i) => { if (!keepV.has(i)) return; const e = ext(v), h = e || v, w = push(raw(i)); h.byteOffset = w; if (e) { v.byteOffset = fb; fb += v.byteLength + (4 - v.byteLength % 4) % 4; } vmap.set(i, BV.length); BV.push(v); });
++const pv = parts.map((p) => { const w = push(p.e); BV.push({ buffer: 1, byteOffset: fb, byteLength: p.len, target: 34962, byteStride: p.stride, extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: w, byteLength: p.e.length, mode: 'ATTRIBUTES', byteStride: p.stride, count: p.count } } }); fb += p.len + (4 - p.len % 4) % 4; return BV.length - 1; });
++J.accessors.forEach((a, i) => { if (!used.has(i)) return; amap.set(i, AC.length); AC.push({ ...a, bufferView: vmap.get(a.bufferView) }); }); NEW.forEach(([a, pi], q) => { amap.set(J.accessors.length + q, AC.length); AC.push({ ...a, bufferView: pv[pi] }); }); const re = (a) => { if (!amap.has(a)) throw new Error('a list let go of that is asked for'); return amap.get(a); };
++for (const m of J.meshes) for (const p of m.primitives) { for (const k in p.attributes) p.attributes[k] = re(p.attributes[k]); if (p.indices !== undefined) p.indices = re(p.indices); for (const t of p.targets || []) for (const k in t) t[k] = re(t[k]); } for (const s of J.skins || []) s.inverseBindMatrices = re(s.inverseBindMatrices); for (const q of J.animations || []) for (const s of q.samplers) { s.input = re(s.input); s.output = re(s.output); } for (const i of J.images || []) if (i.bufferView !== undefined) i.bufferView = vmap.get(i.bufferView);
++J.bufferViews = BV; J.accessors = AC; const tail = (4 - o % 4) % 4; if (tail) { segs.push(Buffer.alloc(tail)); o += tail; } J.buffers[0].byteLength = o; J.buffers[1].byteLength = fb; let js = Buffer.from(JSON.stringify(J), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const hd = Buffer.alloc(20), ch = Buffer.alloc(8); hd.writeUInt32LE(0x46546c67, 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(28 + js.length + o, 8); hd.writeUInt32LE(js.length, 12); hd.writeUInt32LE(0x4e4f534a, 16); ch.writeUInt32LE(o, 0); ch.writeUInt32LE(0x004e4942, 4); fs.writeFileSync(OUT, Buffer.concat([hd, js, ch, ...segs])); console.log(`${OUT.split('/').pop()}: ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB; ${said}`);
 diff --git a/tools/face/mouthnew.mjs b/tools/face/mouthnew.mjs
 new file mode 100644
-index 00000000..f6fa1b9d
+index 00000000..bb444b72
 --- /dev/null
 +++ b/tools/face/mouthnew.mjs
 @@ -0,0 +1,98 @@
@@ -1003,7 +1119,7 @@ index 00000000..f6fa1b9d
 +const dead = new Set(), views0 = (a) => dead.add(J.accessors[a].bufferView); for (const a of [...Object.values(mp.attributes), ...mp.targets.flatMap(t => Object.values(t))]) views0(a); for (const m of J.meshes) for (const p of m.primitives) if (p !== mp) for (const a of [...Object.values(p.attributes), p.indices, ...(p.targets || []).flatMap(t => Object.values(t))]) dead.delete(J.accessors[a].bufferView); dead.delete(J.accessors[mp.indices].bufferView);
 +const nf = new Float32Array(np * 4); for (let i = 0; i < np; i++) for (let c = 0; c < 3; c++) nf[map[i] * 4 + c] = N[i][c]; const NEW = []; const A = (type, componentType, normalized, pi, extra = {}) => { NEW.push([{ type, componentType, count: extra.count || np, normalized, byteOffset: 0, ...(extra.min ? { min: extra.min, max: extra.max } : {}) }, pi]); return J.accessors.length + NEW.length - 1; };
 +const ends = (f) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < np; i++) for (let c = 0; c < 3; c++) { const v = f(i, c); lo[c] = Math.min(lo[c], v); hi[c] = Math.max(hi[c], v); } return { min: lo, max: hi }; };
-+const pos = (i, c) => i16(V[i][c]); mp.attributes = { POSITION: A('VEC3', 5122, true, put(lay3(pos, Int16Array), np, 8, 'ATTRIBUTES'), ends(pos)), NORMAL: A('VEC3', 5122, true, put(MeshoptEncoder.encodeFilterOct(nf, np, 8, 12), np, 8, 'ATTRIBUTES', 'OCTAHEDRAL')), COLOR_0: A('VEC3', 5121, true, put(lay3((i, c) => Math.round(Math.max(0, Math.min(1, C[i][c])) * 255), Uint8Array), np, 4, 'ATTRIBUTES')) };
++const pos = (i, c) => i16(V[i][c]); mp.attributes = { POSITION: A('VEC3', 5122, true, put(lay3(pos, Int16Array), np, 8, 'ATTRIBUTES'), ends(pos)), NORMAL: A('VEC3', 5122, true, put(MeshoptEncoder.encodeFilterOct(nf, np, 8, 12), np, 8, 'ATTRIBUTES', 'OCTAHEDRAL')), COLOR_0: A('VEC3', 5121, true, put(lay3((i, c) => Math.round(Math.max(0, Math.min(1, C[i][c] * 0.62)) * 255), Uint8Array), np, 4, 'ATTRIBUTES')) };      // (the paint as it is lit: a mouth lit by whatever lights the face takes it whole, cast.mjs `mouth.face`)
 +{ const j4 = new Uint8Array(np * 4), w4 = new Uint8Array(np * 4); for (let i = 0; i < np; i++) for (let c = 0; c < 4; c++) { j4[map[i] * 4 + c] = jnt[i * 4 + c]; w4[map[i] * 4 + c] = wei[i * 4 + c]; } mp.attributes.JOINTS_0 = A('VEC4', 5121, false, put(j4, np, 4, 'ATTRIBUTES')); mp.attributes.WEIGHTS_0 = A('VEC4', 5121, true, put(w4, np, 4, 'ATTRIBUTES')); }
 +mp.targets = TG.map(([k, d]) => { const f = (i, c) => i16(d[i * 3 + c]); return { POSITION: A('VEC3', 5122, true, put(lay3(f, Int16Array), np, 8, 'ATTRIBUTES'), ends(f)) }; }); { const u = Uint16Array.from(ix); mp.indices = A('SCALAR', 5123, false, put(new Uint8Array(u.buffer), ix.length, 2, 'TRIANGLES'), { count: ix.length }); } MO.extras = { ...MO.extras, targetNames: TG.map(t => t[0]), real: 1, rows: 2 }; MO.weights = TG.map(() => 0);
 +const vmap = new Map(), amap = new Map(), BV = [], AC = [], segs = []; let o = 0, fb = 0; const push = (seg) => { const pad = (4 - o % 4) % 4; if (pad) { segs.push(Buffer.alloc(pad)); o += pad; } const w = o; segs.push(Buffer.from(seg)); o += seg.length; return w; };
@@ -1016,13 +1132,13 @@ index 00000000..f6fa1b9d
 +if (!QUIET) console.log(`${OUT.split('/').pop()}: ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB; the lips ${(2 * HW).toFixed(0)} mm wide, ${S.length} places; ${np} points (${OP.length / 3} before), ${TG.length} movements (${mn.length} before); the upper edge ${(YL - yU).toFixed(1)} mm under the lips' line, its front ${(ZL - ZU).toFixed(1)} mm behind it; the lower ${(YL - yB).toFixed(1)} under it at rest, ${(FO * 100).toFixed(0)} % of the way with a lip drawn down\n   ` + seen.join(' | ') + `\n   behind the skin by ${CLEAR} mm: moved back ${moved.toFixed(1)} at the most` + (PROOF ? `; over ${Q.all.length} real moments: through the skin at the worst ${PROOF.out[0].toFixed(2)} sq mm (${PROOF.out[1]}), past the bag ${PROOF.hole[0].toFixed(2)} (${PROOF.hole[1]})` : ''));
 diff --git a/tools/face/skinmend.mjs b/tools/face/skinmend.mjs
 new file mode 100644
-index 00000000..fcb210d0
+index 00000000..2901498d
 --- /dev/null
 +++ b/tools/face/skinmend.mjs
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,29 @@
 +#!/usr/bin/env node
 +/* tools/face/skinmend.mjs <head .glb> <out .glb> [--face=<mend .json>] [--sheet=<picture .webp>] · A HEAD'S OWN SKIN MENDED WHERE IT STANDS (HEADS, 28 Dec 2026): places and light of the points named, and the sheet it is painted with; every other byte of the file as it was, its movements, its seams and its bones among them.
-+     mend .json: { <the piece's name: face, or the body's own>: { at: [a point's number in it, ...], pos: [x, y, z in the file's own units, ...] or absent, nor: [x, y, z, ...] or absent } }     (`_G0`, the skin's direction its movements' light is reckoned from, takes the same direction as `nor`)
++     mend .json: { <the piece's name: face, or the body's own>: { at: [a point's number in it, ...], pos: [x, y, z in the file's own units, ...] or absent, nor: [x, y, z, ...] or absent, g0: { at, v } or absent, moves: { <a movement's name>: { at, pos, nor } } or absent, drop: [the number of a triangle nobody ever sees, ...] or absent } }     (`g0`: the direction of the skin's own area at rest, `_G0`, which its movements' light is reckoned from: src/faces/skin.mjs)
 +     ENC_DEPS: where meshoptimizer stands. Made for boyhead.py; nothing in it is one person's */
 +import fs from 'node:fs'; import { createRequire } from 'node:module';
 +const R_ = createRequire((process.env.ENC_DEPS || '/home/user/deps') + '/node_modules/x.js'), { MeshoptDecoder, MeshoptEncoder } = R_('meshoptimizer'); await MeshoptDecoder.ready; await MeshoptEncoder.ready;
@@ -1036,10 +1152,17 @@ index 00000000..fcb210d0
 +    if (e.filter === 'OCTAHEDRAL') { const q = new Int16Array(u.buffer), st = u.length / a.count / 2, f = new Float32Array(a.count * 4); for (let i = 0; i < a.count; i++) for (let c = 0; c < 3; c++) f[i * 4 + c] = q[i * st + c] / 32767; M.at.forEach((i, k) => { for (let c = 0; c < 3; c++) f[i * 4 + c] = M.nor[k * 3 + c]; }); seg.set(a.bufferView, Buffer.from(MeshoptEncoder.encodeVertexBuffer(MeshoptEncoder.encodeFilterOct(f, a.count, e.byteStride, 12), e.count, e.byteStride))); }
 +    else if (!e.filter && (a.componentType === 5120 || a.componentType === 5122) && a.normalized) { const B = a.componentType === 5120 ? Int8Array : Int16Array, top = a.componentType === 5120 ? 127 : 32767, q = new B(u.buffer), st = u.length / a.count / B.BYTES_PER_ELEMENT; M.at.forEach((i, k) => { for (let c = 0; c < 3; c++) q[i * st + c] = clip(M.nor[k * 3 + c], top); }); shut(a.bufferView, u); }
 +    else throw new Error('its light is kept another way: ' + e.filter + ' ' + a.componentType); }
-+  if (M.nor && '_G0' in p.attributes) { const a = A('_G0'), u = open(a.bufferView), q = new Int8Array(u.buffer), st = u.length / a.count; M.at.forEach((i, k) => { for (let c = 0; c < 3; c++) q[i * st + c] = clip(M.nor[k * 3 + c], 127); }); shut(a.bufferView, u); }
-+  said.push(M.at.length + ' points of ' + name); }
++  if (M.g0 && '_G0' in p.attributes) { const a = A('_G0'), u = open(a.bufferView), q = new Int8Array(u.buffer), st = u.length / a.count; M.g0.at.forEach((i, k) => { for (let c = 0; c < 3; c++) q[i * st + c] = clip(M.g0.v[k * 3 + c], 127); }); shut(a.bufferView, u); }
++  /* what a movement does to some of its points: how far, and how it turns their light (the file keeps that in shares of `turn`) */
++  let mv = 0; for (const [k, Q] of Object.entries(M.moves || {})) { const i0 = me.extras.targetNames.indexOf(k); if (i0 < 0) throw new Error('no movement ' + k); const t = p.targets[i0], tn = (me.extras.turn || {})[k] || 1; mv++;
++    { const a = J.accessors[t.POSITION]; alone(a.bufferView); const u = open(a.bufferView), q = new Int16Array(u.buffer), st = u.length / a.count / 2; Q.at.forEach((i, j) => { for (let c = 0; c < 3; c++) q[i * st + c] = clip(Q.pos[j * 3 + c], 32767); }); shut(a.bufferView, u); if (a.min) { a.min = [1e9, 1e9, 1e9]; a.max = [-1e9, -1e9, -1e9]; for (let i = 0; i < a.count; i++) for (let c = 0; c < 3; c++) { a.min[c] = Math.min(a.min[c], q[i * st + c]); a.max[c] = Math.max(a.max[c], q[i * st + c]); } } }
++    if (t.NORMAL !== undefined) { const a = J.accessors[t.NORMAL]; alone(a.bufferView); if (ext(J.bufferViews[a.bufferView]).filter) throw new Error('a movement whose light is kept another way'); const u = open(a.bufferView), B = a.componentType === 5120 ? Int8Array : Int16Array, top = a.componentType === 5120 ? 127 : 32767, q = new B(u.buffer), st = u.length / a.count / B.BYTES_PER_ELEMENT; Q.at.forEach((i, j) => { for (let c = 0; c < 3; c++) q[i * st + c] = clip(Q.nor[j * 3 + c] / tn, top); }); shut(a.bufferView, u); } }
++  if (M.drop && M.drop.length) { const a = J.accessors[p.indices], e = ext(J.bufferViews[a.bufferView]), B = a.componentType === 5123 ? Uint16Array : Uint32Array, wd = B.BYTES_PER_ELEMENT; if (e.mode !== 'TRIANGLES') throw new Error('triangles kept another way'); const q = new B(open(a.bufferView).buffer, a.byteOffset || 0, a.count), gone = new Set(M.drop), o = []; for (let t = 0; t < a.count / 3; t++) if (!gone.has(t)) o.push(q[t * 3], q[t * 3 + 1], q[t * 3 + 2]); const n = B.from(o);
++    J.bufferViews.push({ buffer: 1, byteOffset: 0, byteLength: o.length * wd, target: 34963, extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: 0, byteLength: 0, mode: 'TRIANGLES', byteStride: wd, count: o.length } } }); seg.set(J.bufferViews.length - 1, Buffer.from(MeshoptEncoder.encodeIndexBuffer(new Uint8Array(n.buffer), o.length, wd))); J.accessors.push({ ...a, byteOffset: 0, bufferView: J.bufferViews.length - 1, count: o.length }); p.indices = J.accessors.length - 1; }
++  said.push(M.at.length + ' points of ' + name + (M.drop ? ', ' + M.drop.length + ' triangles let go' : '') + (mv ? ', ' + mv + ' movements' : '')); }
 +if (opt('sheet')) { const f = fs.readFileSync(opt('sheet')), t = J.materials.find(m => m.name === 'face' || m.name === 'Material_0' || (m.pbrMetallicRoughness || {}).baseColorTexture).pbrMetallicRoughness.baseColorTexture.index, im = J.images[J.textures[t].source]; if (f.subarray(8, 12).toString() !== 'WEBP') throw new Error('not a webp'); im.mimeType = 'image/webp'; seg.set(im.bufferView, f); said.push('its sheet, ' + (raw(im.bufferView).length / 1e6).toFixed(2) + ' -> ' + (f.length / 1e6).toFixed(2) + ' MB'); }
 +const parts = []; let o = 0; J.bufferViews.forEach((v, i) => { const e = ext(v), h = e || v, d = seg.get(i) || raw(i), pad = (4 - o % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); o += pad; } h.byteOffset = o; if (seg.has(i)) h.byteLength = d.length; parts.push(Buffer.from(d)); o += d.length; });
++{ let fb = 0; for (const v of J.bufferViews) if (ext(v)) { v.byteOffset = fb; fb += v.byteLength + (4 - v.byteLength % 4) % 4; } if (J.buffers[1]) J.buffers[1].byteLength = fb; }
 +const tail = (4 - o % 4) % 4; if (tail) { parts.push(Buffer.alloc(tail)); o += tail; } J.buffers[0].byteLength = o; let js = Buffer.from(JSON.stringify(J), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const hd = Buffer.alloc(20), ch = Buffer.alloc(8); hd.writeUInt32LE(0x46546c67, 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(28 + js.length + o, 8); hd.writeUInt32LE(js.length, 12); hd.writeUInt32LE(0x4e4f534a, 16); ch.writeUInt32LE(o, 0); ch.writeUInt32LE(0x004e4942, 4);
 +fs.writeFileSync(OUT, Buffer.concat([hd, js, ch, ...parts])); console.log(`${OUT.split('/').pop()}: ${said.join('; ')}; ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB`);
 diff --git a/tools/face/under.mjs b/tools/face/under.mjs
