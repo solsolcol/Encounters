@@ -1,0 +1,15 @@
+{
+ "id": "28120521-MAINX",
+ "by": "MAINX",
+ "commit": "778f8cb3a7a97d1ed2550bf61c3457e950cccb93",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "ways e3c2 e4c2",
+   "run": "node waystest.mjs e3c2 e4c2 --ways list --at opening=3,8,12,20 --out $FARM_OUT/ways",
+   "mins": 14,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28120521-MAINX.patch"
+}
