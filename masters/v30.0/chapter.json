@@ -4,8 +4,8 @@
  "old": "masters/v30.0/assemble.py",
  "ahead": {
   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
-  "file": "ce5c87cfd9b885489f6949cbf3278b3658a2a61a",
-  "made": "76773cb5379b4e9c13d46f7334b200923f67d77a"
+  "file": "bfde006d2cc7f10657c63eb083045fb70e8416e2",
+  "made": "63534d24977c6a21f3e74f3609164f47fc7199b6"
  },
  "script": {
   "file": "script/lines.json",

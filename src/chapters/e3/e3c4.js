@@ -10188,15 +10188,12 @@
     const S = 256, [c, x] = cnv(S), r = rng(4191), N = 22, pts = [];
     for (let i = 0; i < N; i++) pts.push([r() * S, r() * S]);
     const img = x.createImageData(S, S), d = img.data;
+    /* (25 Dec 2026, the wait before this chapter: a column's part of the distance to each point and a row's, squared, are worked out once a column and once a row; they had been worked out again at every one of the picture's 65,536 points, up to a second of the wait on a slow machine. The sums are the same, and so is every number) */
+    const XX = new Float64Array(S * N), YY = new Float64Array(S * N);
+    for (let k = 0; k < S; k++) for (let i = 0; i < N; i++) { let dx = Math.abs(k - pts[i][0]), dy = Math.abs(k - pts[i][1]); if (dx > S / 2) dx = S - dx; if (dy > S / 2) dy = S - dy; XX[k * N + i] = dx * dx; YY[k * N + i] = dy * dy; }
     for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
       let f1 = 1e9, f2 = 1e9;
-      for (const [qx, qy] of pts) {
-        let dx = Math.abs(px - qx), dy = Math.abs(py - qy);
-        if (dx > S / 2) dx = S - dx;
-        if (dy > S / 2) dy = S - dy;
-        const dd = dx * dx + dy * dy;
-        if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) f2 = dd;
-      }
+      for (let i = 0, a = px * N, b = py * N; i < N; i++) { const dd = XX[a + i] + YY[b + i]; if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) f2 = dd; }
       const e = Math.sqrt(f2) - Math.sqrt(f1), v = Math.max(0, 1 - e / 9), b2 = Math.round(255 * v * v * v);
       const o = (py * S + px) * 4; d[o] = d[o + 1] = d[o + 2] = b2; d[o + 3] = 255;
     }

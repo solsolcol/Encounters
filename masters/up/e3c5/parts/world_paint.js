@@ -287,12 +287,11 @@
     const S = 128, [c, x] = sized(cnv, S, S), r = rng(5263), pts = [];
     for (let i = 0; i < 18; i++) pts.push([r() * S, r() * S]);
     const img = x.createImageData(S, S);
+    /* (25 Dec 2026, the wait before this chapter: each column's part of every distance and each row's, squared, worked out once; the same sums at each of the picture's points, so the same numbers) */
+    const N = pts.length * 3, XX = new Float64Array(S * N), YY = new Float64Array(S * N); for (let k = 0; k < S; k++) for (let i = 0; i < N; i++) { const o = (i % 3 - 1) * S, p = pts[(i / 3) | 0], dx = k - p[0] - o, dy = k - p[1] - o; XX[k * N + i] = dx * dx; YY[k * N + i] = dy * dy; }
     for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) {
       let d1 = 1e9, d2 = 1e9;
-      for (const [px, py] of pts) for (let oy = -S; oy <= S; oy += S) for (let ox = -S; ox <= S; ox += S) {
-        const dx = xx - px - ox, dy = y - py - oy, d = dx * dx + dy * dy;
-        if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
-      }
+      for (let i = 0, A = xx * N, B = y * N; i < N; i += 3) for (let j = i; j < i + 3; j++) for (let k = i; k < i + 3; k++) { const d = XX[A + k] + YY[B + j]; if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
       const v = Math.max(0, 1 - (Math.sqrt(d2) - Math.sqrt(d1)) / 6), o = (y * S + xx) * 4;
       img.data[o] = 150 * v; img.data[o + 1] = 210 * v; img.data[o + 2] = 255 * v; img.data[o + 3] = 255;
     }
