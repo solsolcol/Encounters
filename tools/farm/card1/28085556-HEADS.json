@@ -1,0 +1,15 @@
+{
+ "id": "28085556-HEADS",
+ "by": "HEADS",
+ "commit": "c830719ccb93ba29e562dfe9cdde0dc41e02d277",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/heads/in && cp farm-with/w1-mouthnew.txt farm-with/w2-mouths.txt farm-with/w3-moments.json /root/heads/in/ && ls -la /root/heads/in",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28085556-HEADS.patch"
+}
