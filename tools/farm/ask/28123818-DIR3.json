@@ -1,0 +1,22 @@
+{
+ "id": "28123818-DIR3",
+ "by": "DIR3",
+ "commit": "6810bff90d5b947b2a1f5ef43b407f1fccdb7ef3",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c3 films, motion",
+   "run": "for f in desk phone; do HIM=1 PLAIN=1 PAGES=3 CH=e5c3 FRAME=$f node tools/filmcheck/filmcheck.mjs 2>&1 | grep -v \"words \" | grep \"NEW\\|new,\\|NOT\\|PASS\\|Error\\|landed\" | cut -c1-150; done",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c3 chapter data",
+   "run": "node chaptertest.mjs e5c3 2>&1 | tail -12 | cut -c1-200",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28123818-DIR3.patch"
+}
