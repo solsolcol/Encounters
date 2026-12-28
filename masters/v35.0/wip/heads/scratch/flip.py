@@ -5,11 +5,11 @@ import fs from 'node:fs'; import { createRequire } from 'node:module'; const R =
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }), d = await io.read(process.argv[2]); const out = process.argv[3];
 for (const nm of ['face','mouth']) { const n = d.getRoot().listNodes().find(n => n.getMesh() && n.getMesh().getName() === nm), p = n.getMesh().listPrimitives()[0], P = p.getAttribute('POSITION'), N = P.getCount(), v = [], get = (a) => { const o = new Float32Array(N * 3); for (let i = 0; i < N; i++) { a.getElement(i, v); o.set(v, i * 3); } return o; }; fs.writeFileSync(out + '.' + nm + '.pos', Buffer.from(get(P).buffer)); fs.writeFileSync(out + '.' + nm + '.idx', Buffer.from(Uint32Array.from(p.getIndices().getArray()).buffer)); const T = p.listTargets(); fs.writeFileSync(out + '.' + nm + '.tg', Buffer.concat(T.map(t => Buffer.from(get(t.getAttribute('POSITION')).buffer)))); fs.writeFileSync(out + '.' + nm + '.json', JSON.stringify({ names: n.getMesh().getExtras().targetNames, T: T.length, N })); }
 '''
-open('/tmp/fl.mjs','w').write(js)
+import os,tempfile; FL=tempfile.mkdtemp()+'/fl'; open('/tmp/fl.mjs','w').write(js)
 def load(f):
-    subprocess.run(['node','/tmp/fl.mjs',f,'/tmp/fl'],check=True); r={}
+    subprocess.run(['node','/tmp/fl.mjs',f,FL],check=True); r={}
     for nm in ('face','mouth'):
-        J=json.load(open('/tmp/fl.%s.json'%nm)); N=J['N']; r[nm]=(np.fromfile('/tmp/fl.%s.pos'%nm,np.float32).reshape(-1,3),np.fromfile('/tmp/fl.%s.idx'%nm,np.uint32).reshape(-1,3),np.fromfile('/tmp/fl.%s.tg'%nm,np.float32).reshape(J['T'],N,3),J['names'])
+        J=json.load(open(FL+'.%s.json'%nm)); N=J['N']; r[nm]=(np.fromfile(FL+'.%s.pos'%nm,np.float32).reshape(-1,3),np.fromfile(FL+'.%s.idx'%nm,np.uint32).reshape(-1,3),np.fromfile(FL+'.%s.tg'%nm,np.float32).reshape(J['T'],N,3),J['names'])
     return r
 if __name__=='__main__':
     r=load(sys.argv[1]); P,T,G,names=r['face']; M=r['mouth'][0]; c=(M.min(0)+M.max(0))/2; hw=(M[:,0].max()-M[:,0].min())/2; mm=24.0/hw; print('mouth centre',c,'half width',hw,'mm a unit about %.1f'%mm)

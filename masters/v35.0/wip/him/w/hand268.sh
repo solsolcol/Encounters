@@ -1,0 +1,3 @@
+#!/bin/bash
+# hand268.sh: my hand-over over (build 268 + the joined whole + the heads), written again from t6
+H=/tmp/claude-0/s/917798009212/scratchpad/ag/him; cd $H/t6; git add -N . 2>/dev/null; git diff --binary $(cat $H/w/base-t6.txt) -- . ':!src/chapters' ':!tools/net' ':!assets/p55zavn.glb' ':!node_modules' ':!masters/v32.0/parts/a_twins.js' ':!masters/v31.0/parts/a_twins.js' > $H/OUT/him-268.diff; mkdir -p $H/OUT/final; cmp -s assets/p55zavn.glb $H/OUT/final/p55zavn.glb || { rm -f $H/OUT/final/p55zavn.glb; cp assets/p55zavn.glb $H/OUT/final/p55zavn.glb; }; (cd $H/OUT/final && sha256sum p55zavn.glb > ../final.sha256); ls -la $H/OUT/him-268.diff | awk '{print $5}'

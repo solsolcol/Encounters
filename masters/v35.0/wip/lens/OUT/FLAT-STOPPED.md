@@ -1,0 +1,6 @@
+MASTER ZAVIER'S FLAT BY DAY, stopped 28 Dec 2026, 15:0x UTC (MAIN, after Chad's "I barely see any improvements": nothing is made that he would not see at a glance). Where it stands, in five lines:
+1. OUT/flat-stopped.diff (over tip d90c2aa0, with the village's third cut in it): two parts, masters/v32.0/parts/c_ymornroom.js (curtains, rug, slim shoe cabinet, books, clock, calendar, fan, fruit, the front door's straight leaf, the wet floor, the view carried past its ends) and c_ymornsun.js (one traced light and a low sun with everybody's own shadow); joins: w/flatedit.py, w/flatbuild.py.
+2. It builds, names and clashes are clean; NO picture of it has been looked at yet: nothing in it is judged.
+3. The light: masters/v32.0/light (export.mjs, places.py, make.sh, pack.py) and two new words in bake.cpp (`sun`, `plane`). The packed files hold the sky alone; the sun was stopped by the window's own quad, that is mended in bake.cpp, the second tracing was not run.
+4. To go on: run masters/v32.0/light/make.sh on a machine of GitHub's (w/askl.sh, eight minutes), pack.py lt lo (PACKPPL=nm/packppl.mjs), look at DIR's five places before and after (w/flat.sh on the card), then a judge.
+5. What would be seen at a glance if it is ever picked up: the sun's patch over the floor to the altar, Ryan's own shadow, the curtains; the small things on the walls alone would not be.

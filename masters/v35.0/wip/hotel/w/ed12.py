@@ -1,0 +1,36 @@
+import sys
+def ed(p, L):
+    s=open(p,encoding='utf-8').read()
+    for a,b,*n in L:
+        n=n[0] if n else 1; c=s.count(a)
+        if c!=n: sys.exit('%s: NOT %d: %d x %r'%(p,n,c,a[:160]))
+        s=s.replace(a,b)
+    open(p,'w',encoding='utf-8').write(s); print(p,len(s))
+D='masters/v31.0/parts/'
+ed(D+'b_worldh_hall.js',[
+ # the roller's stipple: one sheet of it for every wall
+ ("for (let i = 0; i < 26000; i++) { x.fillStyle = r() < 0.5 ? 'rgba(255,255,250,0.050)' : 'rgba(40,30,20,0.036)'; x.fillRect(r() * 512, r() * 512, 1, 1); }",
+  "{ const ox = (r() * 512) | 0, oy = (r() * 512) | 0, G = grain53(); for (const a of [0, 512]) for (const b of [0, 512]) x.drawImage(G, a - ox, b - oy); }"),
+ ("    /* a painted wall that has been painted over for thirty years:","    /* the stipple a roller leaves, one sheet of it for every wall (each wall takes it from another corner) */\n    function grain53() { if (grain53.c) return grain53.c; const W = 512, [c, x] = wCanvas(W, W), r = rng(53400), I = x.createImageData(W, W), D = I.data; for (let o = 0; o < D.length; o += 4) { const v = r(); if (v < 0.05) { D[o] = D[o + 1] = 255; D[o + 2] = 250; D[o + 3] = 13; } else if (v > 0.95) { D[o] = 40; D[o + 1] = 30; D[o + 2] = 20; D[o + 3] = 9; } } x.putImageData(I, 0, 0); return grain53.c = c; }\n    /* a painted wall that has been painted over for thirty years:"),
+ # the veneer: a line is drawn again over the edge only where it crosses it
+ ("for (const off of [0, wrap, -wrap]) { x.beginPath(); for (let px = 0; px <= wrap; px += 8) {","for (const off of y0 < amp + 2 ? [0, wrap] : y0 > wrap - amp - 2 ? [0, -wrap] : [0]) { x.beginPath(); for (let px = 0; px <= wrap; px += 16) {"),
+ # the lamp's shade: its rows and its pleats worked out once each
+ ("for (let j = 0; j < 128; j++) for (let i = 0; i < 512; i++) { const v = 1 - (j + 0.5) / 128, s = Math.min(1, v * 2), cap = v > 0.5, p = (i % 8) / 8, b = cap ? 0.62 : (0.40 + 0.64 * Math.exp(-Math.pow((s - 0.42) / 0.30, 2))) * (0.90 + 0.14 * Math.sin(p * Math.PI * 2)) * st[i >> 3], e = !cap && (s < 0.05 || s > 0.95) ? 0.42 : 1, k = b * e, o = (j * 512 + i) * 4; I.data[o] = Math.min(255, 262 * Math.pow(k, 0.80)); I.data[o + 1] = Math.min(255, 218 * Math.pow(k, 1.05)); I.data[o + 2] = Math.min(255, 152 * Math.pow(k, 1.45)); I.data[o + 3] = 255; }",
+  "const L3 = Array.from({ length: 256 }, (_, q) => { const k = q / 200; return [Math.min(255, 262 * Math.pow(k, 0.80)), Math.min(255, 218 * Math.pow(k, 1.05)), Math.min(255, 152 * Math.pow(k, 1.45))]; }), pl = Array.from({ length: 8 }, (_, i) => 0.90 + 0.14 * Math.sin(i / 8 * Math.PI * 2)); for (let j = 0; j < 128; j++) { const v = 1 - (j + 0.5) / 128, s = Math.min(1, v * 2), cap = v > 0.5, row = cap ? 0.62 : (0.40 + 0.64 * Math.exp(-Math.pow((s - 0.42) / 0.30, 2))) * (s < 0.05 || s > 0.95 ? 0.42 : 1); for (let i = 0; i < 512; i++) { const q = L3[Math.min(255, (cap ? row : row * pl[i % 8] * st[i >> 3]) * 200 | 0)], o = (j * 512 + i) * 4; I.data[o] = q[0]; I.data[o + 1] = q[1]; I.data[o + 2] = q[2]; I.data[o + 3] = 255; } }"),
+ # the mat
+ ("x.fillStyle = '#3b2c1e'; x.fillRect(0, 0, 512, 256); for (let i = 0; i < 26000; i++) { const v = r(); x.strokeStyle = v < 0.5 ? 'rgba(20,14,9,0.5)' : `rgba(${104 + r() * 50 | 0},${78 + r() * 36 | 0},${50 + r() * 26 | 0},0.38)`; const px = r() * 512, py = r() * 256; x.lineWidth = 1; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (r() - 0.5) * 5, py + (r() - 0.5) * 5); x.stroke(); }",
+  "{ const I = x.createImageData(512, 256), D = I.data, hair = new Float32Array(512 * 256); for (let i = 0; i < 15000; i++) { const px = (r() * 508) | 0, py = (r() * 252) | 0, dx = r() < 0.5 ? 1 : 0, dy = r() < 0.5 ? 1 : 0, k = (r() - 0.46) * 0.9; for (let q = 0; q < 4; q++) hair[(py + q * dy) * 512 + px + q * dx] += k; } for (let q = 0, o = 0; q < hair.length; q++, o += 4) { const k = Math.max(0.35, 1 + hair[q]); D[o] = Math.min(150, 62 * k); D[o + 1] = Math.min(112, 47 * k); D[o + 2] = Math.min(76, 32 * k); D[o + 3] = 255; } x.putImageData(I, 0, 0); }"),
+])
+ed(D+'b_worlds_street.js',[
+ ("for (let j = 0, o = 0; j < W; j++) for (let i = 0; i < W; i++, o += 4) { let v = 57 + (r() - 0.5) * 17; for (const [a, b, p, k] of wv) v += k * Math.sin((a * i + b * j) * q + p); D[o] = v + 1; D[o + 1] = v; D[o + 2] = v; D[o + 3] = 255; } x.putImageData(I, 0, 0);\n      for (let i = 0; i < 7000; i++) { const v = 74 + r() * 62; x.fillStyle = `rgba(${v + 3 | 0},${v | 0},${v - 5 | 0},${0.16 + r() * 0.34})`; x.fillRect(r() * W, r() * W, 1 + (r() < 0.3 ? 1 : 0), 1); } for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(14,14,15,${0.15 + r() * 0.3})`; x.fillRect(r() * W, r() * W, 1 + r(), 1 + r()); }\n      return c; }",
+  "/* (its broad unevenness worked out every eighth point and laid between them) */\n      const Q = W >> 3, B = new Float32Array((Q + 1) * (Q + 1)); for (let j = 0; j <= Q; j++) for (let i = 0; i <= Q; i++) { let v = 0; for (const [a, b, p, k] of wv) v += k * Math.sin((a * i + b * j) * 8 * q + p); B[j * (Q + 1) + i] = v; }\n      const F = new Float32Array(W * W); for (let j = 0; j < W; j++) { const J = j >> 3, v = (j & 7) / 8; for (let i = 0; i < W; i++) { const h = J * (Q + 1) + (i >> 3), u = (i & 7) / 8; F[j * W + i] = 57 + (r() - 0.5) * 17 + (B[h] * (1 - u) + B[h + 1] * u) * (1 - v) + (B[h + Q + 1] * (1 - u) + B[h + Q + 2] * u) * v; } }\n      const dot = (n, lo, hi, a0, a1, two) => { for (let i = 0; i < n; i++) { const p = (r() * W * W) | 0, v = lo + r() * (hi - lo), a = a0 + r() * (a1 - a0); F[p] += (v - F[p]) * a; if (r() < two) { const e = (p + 1) % (W * W); F[e] += (v - F[e]) * a; } } }; dot(7000, 74, 136, 0.16, 0.50, 0.3); dot(4600, 14, 14, 0.15, 0.45, 0.5);\n      for (let k = 0, o = 0; k < F.length; k++, o += 4) { const v = F[k]; D[o] = v + 1; D[o + 1] = v; D[o + 2] = v - (v > 74 ? 3 : 0); D[o + 3] = 255; } x.putImageData(I, 0, 0); return c; }"),
+])
+R=D+'b_worldr_rooms.js'
+ed(R,[
+ ("bedCloth(b, 53700 + i * 7 + (name === 'r508' ? 3 : name === 'r214' ? 5 : 0)));","bedCloth(b, 53700 + i * 7));      /* (two cloths, one for each bed of a room; the three rooms' maids fold alike) */"),
+ ("const NX = 58, NZ = 56, g = new THREE.PlaneGeometry(0.862, 0.835, NX, NZ); g.rotateX(-Math.PI / 2); const p = g.attributes.position, cz = b.zb + 1.035 + 0.1375; for (let i = 0; i < p.count; i++) {",
+  "const cz = b.zb + 1.035 + 0.1375, kept = (bedCloth.g || (bedCloth.g = {}))[seed], g = kept ? kept.clone() : new THREE.PlaneGeometry(0.862, 0.835, 58, 56); if (!kept) { g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) {"),
+ ("p.setY(i, base(x, z) - 0.0014 * (1 - k) + (0.0017 + Math.max(-0.0007, lift(x, z))) * k); }","p.setY(i, base(x, z) - 0.0014 * (1 - k) + (0.0017 + Math.max(-0.0007, lift(x, z))) * k); } g.computeVertexNormals(); bedCloth.g[seed] = g.clone(); }"),
+ ("const v = -dx * f.s + dz * f.c - f.b * u * u * f.L, e = Math.min(1, (u + 0.05) * 9) * Math.pow(1 - u, 0.8), w = f.w * (0.8 + 0.9 * u); y +=","const v = -dx * f.s + dz * f.c - f.b * u * u * f.L, w = f.w * (0.8 + 0.9 * u); if (v > 5.4 * w || v < -2.8 * w) continue; const e = Math.min(1, (u + 0.05) * 9) * Math.pow(1 - u, 0.8); y +="),
+ ("      g.computeVertexNormals(); _rm.makeTranslation(b.cx, 0, cz);","      _rm.makeTranslation(b.cx, 0, cz);"),
+])

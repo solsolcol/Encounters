@@ -1,0 +1,34 @@
+{
+ "1": {
+  "still": "phone 06-wide--2",
+  "new": "X"
+ },
+ "3": {
+  "still": "phone 03-wide--2",
+  "new": "Y"
+ },
+ "5": {
+  "still": "phone 05-wide--2",
+  "new": "Y"
+ },
+ "7": {
+  "still": "phone 07-wide--2",
+  "new": "X"
+ },
+ "9": {
+  "still": "phone 10-wide--2",
+  "new": "X"
+ },
+ "11": {
+  "still": "phone 01-wide--2",
+  "new": "Y"
+ },
+ "13": {
+  "still": "phone 12-wide--2",
+  "new": "X"
+ },
+ "16": {
+  "still": "phone 04-wide--2",
+  "new": "X"
+ }
+}

@@ -65,3 +65,18 @@ D · THE FALL IS 1.35 s EARLIER: `T.js54D2 - 2.35` = 23.29, before T.walk. At th
 D · AT HIS SIDE: Jason on one knee at (11.9, -0.6) from about 26.6, his telephone on the road beside them, its light up (your light from under has its reason). HIM: one knee at (9.95, -0.85), turned to +x, there by 28.3. Benny looks up at Jason, then at him from 28.4. Ravi, Mala, Desmond come back and stand BEFORE him, at (9.6, 1.0), (10.3, 1.5), (9.4, 2.2).
 C · "EYES DOWN.": the words are said at zv54C3 + 3.25 (31.9). Every face stays up till then; from 32.1 to 33.5 they go down one after another, a fifth of a second apart (Lily, Desmond, Mala, Ravi, Rose, Benny, Mei Ling, Jason last), chins on their chests, and they go home so; the boy's stays up. Rose sets off at 33.2. My trial of your picture: from (9.4, 7.4, -17.6) to (11.3, 0.9, -9.4), fov 42/32, 31.7 to 34.8.
 A: next, tonight: from the end of the player's hold they all WALK: I send you the marks before you set the lens again (T.ds54A1 to T.walk, and your wide at T.walk moves about seven metres on, toward the lamp).
+
+## 28 Dec, 14:35 UTC · MOVE: ENDING A IS A WALK NOW, from the end of the player's hold (T.hold 12.86) to the cut (36.55): the marks (x, z)
+At Desmond's first word they turn, one after another, and go; 0.86 metres a second, the six ahead a little faster; at "Walk first." (20.2) everybody picks it up to 1.35. Four abreast behind, from the grass to the road: DESMOND, RYAN, ZAVIER, JASON half a step before him; the six in two loose rows 1.5 to 5 m ahead. HIS WAY is the film's own eye as before, now moving from 12.9 on (no cut in it at T.walk any more).
+| t | Zavier | Ryan | Desmond | Jason | Ravi | Benny | Mei Ling | Mala | Lily | Rose |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 14.6 | 11.7 -9.2 | 10.7 -9.0 | 10.5 -8.0 | 12.0 -7.6 (turning) | 10.6 -6.6 | 11.6 -6.2 | 12.1 -5.0 | 10.9 -5.3 | 11.5 -4.4 | 10.5 -3.5 |
+| 17.4 | 11.5 -6.9 | 10.7 -6.6 | 9.5 -5.9 | 12.4 -6.1 | 10.7 -4.6 | 11.6 -4.5 | 11.8 -3.1 | 10.7 -2.7 | 11.3 -1.7 | 10.3 -0.8 |
+| 20.0 | 11.4 -4.7 | 10.5 -4.4 | 9.3 -3.5 | 12.2 -3.7 | 10.7 -1.8 | 11.6 -1.7 | 11.3 -0.5 | 10.4 0.0 | 11.0 0.8 | 10.0 1.8 |
+| 22.4 | 11.1 -2.0 | 10.2 -1.7 | 9.1 -0.7 | 11.9 -1.1 | 10.3 1.0 | 11.2 0.9 | 11.0 2.1 | 10.0 2.8 | 10.6 3.5 | 9.6 4.5 |
+| 26 | 10.5 2.8 | 9.6 3.1 | 8.6 4.6 | 11.1 4.0 | 9.5 6.1 | 10.5 5.9 | 10.2 7.0 | 9.2 7.6 | 9.9 8.1 | 8.8 9.1 |
+| 31 | 9.4 9.5 | 8.5 9.7 | 7.5 11.8 | 9.4 10.9 | 8.3 13.1 | 9.3 12.8 | 9.0 13.6 | 8.0 14.2 | 8.7 14.5 | 7.6 15.5 |
+| 36.4 | 8.0 16.6 | 7.1 16.9 | 6.1 19.6 | 8.0 18.5 | 6.9 20.7 | 7.9 20.2 | 7.7 20.9 | 6.7 21.4 | 7.5 21.4 | 6.4 22.4 |
+FACES: Desmond looks back to the two behind him 13.0 to 14.5 ("Come, come."), then at the ground and not again ("I also don't see."); Jason's face comes round over his shoulder to Zavier 16.7 to 20.8 while he goes on walking; from "Walk first." one after another all eyes on the ground; Auntie Lily once round for her boy 24.9 to 26.6; Jason once more up behind him 26.2 to 27.6.
+SO: Desmond and Jason: a lens that goes before them (`with`, 'before'), 2.2 to 2.6 m; your wide at T.walk (22.38) seven metres further on: from about (11.7, 1.5, 11.8) back to (11.0, 1.2, 3.0), the lamp behind us at (10.9, 6.2, 19.2) on their faces: Rose passes at 27.8, Zavier and the boy last at 32.7; "ten backs going into the light" is right as it stands: at 31 they are 4 to 9 m from the lamp, under it at 34.
+ENDING D's shafts are thinner since the pictures of 14:10.

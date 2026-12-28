@@ -1,13 +1,10 @@
-# DIR · STATE (28 Dec 2026, 13:22 UTC)
-MAIN's decisions after readers 4 and the fence's 1: ag/dir/IN/MAIN-13h.txt (word for word). READERS: IN/reader4-*.txt, IN/fence1-*.txt. b17/silent-opening and b16/silent-fence: leave as they are.
-MY COPY ag/dir/tree (6810bff9): INDEX = everybody's newest (MOVE's mini2 of 13:05, LENS' village files of 13:07 with the table turned, HEADS' assemble lines, p55zavh); `git diff` = mine: z_shots.js, z_tail.js, docs, and stand-ins: c_yfilm.js (RINGFIRST, HECOMES, looks at the table), c_zzahim.js (his seat, his way, his walk's end), b_zvillage.js (his stool), b_worldv_village.js (his plate).
-THE OPENING, FINAL STAGING (w/open7.py, open8.py, open9.py): asked as b20 (farm, card1). NEXT: look at it, OUT/silent-opening, a line to MAIN; PLACES for MOVE, HIM, LENS.
-ENDING A: b19 whole board home, pages in b19/look, being looked at. Mended in the list: 2, 4, 7 (they pass us one by one, he and the boy last), 13, 14.
-THE FENCE: his seven points 8 to 14 to be built next. THE TURN: b17 seen; wide frame of the boy mended.
-LENS brings { t, into: 'eyes', from: 'shoulder', secs } and { t, into: 'shoulder', secs }.
-
-## 28 Dec, 14:07 UTC
-- NEW GROUND: ag/dir/tree is now a fresh copy at 481d47a2 (build 268) + HIM's t6 (HEADS heads-268, MOVE both pieces, SOUND, HIM) + LENS engine-56, village.diff, shots/over of 13:51 + ROAD light.diff of 13:56; INDEX = that ground, `git diff` + z_shots.js = mine. The old one is ag/dir/tree1 (6810bff9).
-- MINE NEW: w/keywhole.py (a picture's own lamp `key` falls on people WHOLE: over.mjs marks it `stood`, src/light/index.mjs does not take the place's `torch` .1 of it; for LENS + ROAD) · fencePhones/fencePhonesOff/spotAt in c_yfilm.js (their telephones; lit patches on the stair, faint shafts, a glare from above; DBM.few in c_castlight.js: the other six's hang) · HILLFILM (a_head.js, b_world.js: the hill's light with a wider lens; back to HILL at the cut before his eyes) · the fence's list by MAIN's 8 to 14, T.past, `into: 'eyes'` in opening, fence, turn · c_zzahim.js fence marks.
-- ON THE CARD: /root/dir/enc laid with in8.txz (14:05); 7 upload addresses of mine in /root/dir/uh, 4 or so in /root/uh.
-- NOW: b24 = opening, fence, turn on the new ground. THEN: look, mend, OUT/silent-opening, OUT/silent-fence, a line to MAIN each. ORDER AFTER (MAIN 14:05): the turn, A, C, B, D by IN/decisions-turn-endings.md.
+# DIR · STATE (28 Dec 2026, 14:22 UTC)
+MY GROUND: $S/ag/dir/tree (481d47a2 + t6 + LENS 56 + ROAD's light of 13:56 + keywhole, staged; `git diff` + z_shots.js = mine). Card: /root/dir/enc the same; small changes go by `bash quick.sh <tag> <films,with,commas>` here (prints the command for the card: /root/dir/quick.sh), a board made again without a build: /root/dir/again.sh <old tag> <new tag> <films>.
+NOW: b26 = opening (its last picture changed) + fence (mended: hill light .80/.50/.36, telephones' patches, board centred) + turn (NEW list, never boarded). The opening broke off once (somebody's browser ended), runs again as b27.
+ENDING A made a WALK (w/awalk.py; T.sets, T.walk = ds54A1 + 2.47, T.light): his and the boy's way, the eight's from Desmond's words; its pictures 4 to 8 to be written for it (z_shots.js A), then boarded.
+THEN: C, B, D by IN/decisions-turn-endings.md; a folder each in OUT, a line each to MAIN.
+TO SAY TO MAIN with the first folder: the red flecks are hairFilm/smokeLay (c_zgame.js ~1975), nobody's lane; `key` counted whole (keywhole); the card ran out of addresses once (13 laid by me).
+14:58 UTC · THE OPENING'S SIXTH ROUND WRITTEN (w/open12.py, open13.py: MAIN's eleven, IN/decisions-opening-6.md) and with it the fence (light up again, picture 14's key), the turn (the boy looks UP: boyUp; first picture anew), ending A's walk as pictures: all on the card as b30 (/root/dir/run30.log): opening, fence, turn, A.
+ New in the parts: c_yfilm.js boyUp, lampsOpen, picEndA's true start (BOYW, roadWalk ta .9), HOME54's order; c_zzface.js ahead54 (eyes go up with a lifted face), AWAKE54 fence; c_zzahim.js open's marks and looks; z_tail.js fades; b_worldv_village.js the sign's moment (T.ml54o1 - .25).
+ Tell the lanes with the hand-over: HEADS (two lines of c_zzface.js), LENS (the sign's moment), HIM (open's marks: he walks off a second later and turns round after "Okay."), SOUND (sign out 34.93, far lamp out 84.87, near lamp out 85.62, black 86.17 to 86.64; the walk of A from 13.31).
+THEN: bring b30 home, look, OUT/silent-opening, OUT/silent-fence, OUT/silent-turn at once, a message to MAIN; then A's folder; then C, B, D.

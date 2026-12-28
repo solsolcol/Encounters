@@ -66,3 +66,15 @@ NEXT: look at h2; silent2.py for all seven; message to MAIN; then motion check, 
 - w/himeng/src/people and faces are HIM's of 13:34 now (t5); the frozen ones in w/himeng/src.1249.
 - ROUND n3 on the card since 14:03 (seconds chosen where something changed).
 - NEXT: look; hand the door, C, D as silent folders (they need the whole list of seconds again: n2's lists); then opening, B, lift, A.
+
+## 14:20 UTC
+- n3 looked at; w/n5.py lays its mends (the key's place, the lift's phone pictures, the dark light in five steps, DEAD lower on a desktop, his marks). pack.sh now also lays LEVELMEND in LENS' over.mjs: he is told once more when the picture's own lens is laid (his level was chosen by the film's own eyes: two faces through one another, opening 5.91 to 6.7 on a phone). TO TELL: LENS and HIM.
+- ROUND n5 on the card since 14:19: ALL pictures of ALL films (whole lists): these are the silent folders.
+- NEXT: look at n5; silent folders (w/silent2.py n5 <film> <Name>); message to MAIN folder by folder: door, C, D, opening, B, lift, A; GitHub: motion check, saidtest; docs 7; the diff.
+
+
+## 14:50 UTC (by the clock)
+- LEVELMEND IS OUT AGAIN (it showed him in pictures that leave him out; what it was laid for was the lab's, not the lens': TO-HIM.md 3). TELL LENS NOTHING.
+- try/ HAS NO GIT ANY MORE (its folder in the main repository was cleared by somebody): lay.sh and farm3.sh use none of it now (farm3.sh cuts w/farm.diff with an index of my own, w/g).
+- n6 = every picture of every film (14:34), all sheets looked at; n9 = the last mends (his walk to the door in B straight, five framings, the throws off the wall).
+- NEXT, the exact commands: `$D/pics.sh "<link of n9.home.log>" n9`; `cp $D/w/n9/pairs/* $D/w/n6/pairs/` for the seconds n6 has; `/home/user/mpenv/bin/python $D/w/silent2.py n6 door door` and the same for endC C, endD D, open opening, endB B, lift lift, endA A; the message to MAIN; then the diff over the newest tip (w/cutdiff.sh with $D/tree3).

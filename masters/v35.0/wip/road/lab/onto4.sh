@@ -1,5 +1,0 @@
-#!/bin/sh
-# onto4.sh : my last cut laid on MAIN's newest commit, which HAS the light since build 268: the library, its tool, the chapter's part, nothing else -> OUT/light.diff
-set -e; R=/tmp/claude-0/s/917798009212/scratchpad/ag/road; cd $R/tree; T=$(git -C /home/user/Encounters rev-parse HEAD); git reset -q; git checkout -q -f HEAD -- .; git clean -fdq masters src docs tools; git checkout -q -f --detach "$T"; [ -f src/light/index.mjs ] || { echo "THE LIGHT IS NOT IN IT"; exit 1; }
-cp $R/lab/lib/index.mjs $R/lab/lib/lifted.mjs src/light/; cp $R/lab/lib/lift.mjs tools/light/; python3 -I $R/lab/light_lay.py masters/v32.0/parts part; [ -f $R/lab/after4.py ] && python3 -I $R/lab/after4.py .; python3 -I tools/assemble.py --chapter e5c4 | tail -1 | cut -c1-200; for f in src/chapters/e5/e5c4.js src/light/index.mjs src/light/lifted.mjs tools/light/lift.mjs; do node --check $f; done
-git diff --binary HEAD -- masters src docs tools fixturetest.mjs > $R/OUT/light.diff; git log --oneline -1 | cut -c1-90; git diff --stat HEAD -- masters src docs tools fixturetest.mjs | tail -12; echo READ

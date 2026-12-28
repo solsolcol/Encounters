@@ -73,3 +73,10 @@
 - THE WAIT: today 32.6 (33.4 27.1 33.8 32.6 31.6), mine 35.9 (31.2 39.6 35.0 38.8 35.9), wt.sh on the card. By function: fxOpen2 390, fxFar 384, fxShapes 172, programs +25 (~600), spheres +200, uploads. CURES: lists opened in a worker / far list out of the near one; lids' base+half variants; spheres shared.
 - net e5c4: my rows must name the nine mouths (Buffer 2568 2640 2548 2614 2594 2584 2610 2706 2582) and "p54ryan loose hairs 15630 < Armature" (kinds seen + thing); stale rows out.
 - Near pictures: in/near2.txt (lays the light again for my lens), never near.txt.
+
+## 14:45 UTC · THE JUDGE: MINE WON ALL TWELVE (IN/judge-faces.txt). It does NOT land before (MAIN 14:40): 
+- FIRST the hair exactly as live: (a) Ryan's fringe (no fringe paint, no calm of its normals, no loose hairs p54hairs; p54ryan.glb = the tip's); (b) Jason's grey patches (06); (c) Mala's parting grey (07): my hair law must do nothing where ROAD's light is laid (locks false = his own law), and the face part of a head needs his law too (hairline), eyes and brows left out.
+- THEN: (d) teeth of Desmond and Ryan: shade toward corners and gums, never brighter than the eye's white, dark inside; (e) Mei Ling side on at the fence 22.2: front teeth missing, a dark red hole; (f) a ghost disc on the white of the eye (Desmond's left, Ryan's right): find it, off all nine; (g) Rose's eyes black slits (B 66.2, D 57): open them. Small: Ryan in A 68.8 too drowsy; Ravi's moustache; brows and cheeks still in 10.
+- Then EIGHT pairs of those very places in OUT/judge2 (letters X/Y, key judge2-key.json) for a judge.
+- THE WAIT'S CURE (code written, builds at home, chapter sha bc570b46b6de): skin.mjs (fxOpen far-first, fxIris, fxTake/fxMade/fxOpenAll, fxFront), ahead.mjs (aheadKept), index.mjs (kept, edge), cast.mjs (KI), c_zzface.js (headOpen54, BESIDE54, edges on the lighter bodies, forceSinglePass on lids, ballOf54). NOT YET measured on the card.
+- ALSO ASKED (after): Pim's loose strands draw as thin black wires; "275 shapes, room for 80" in DIR's copy: a list longer than the room must be said by chaptertest or facecheck.

@@ -1,4 +1,0 @@
-const o = []; const [film, T] = FILM('fence'); film.frame(10); for (const n of FENCE.order) { const q = FENCE.at[n], [s, d] = roadOf(q.x, q.z); o.push(n + ' x ' + q.x.toFixed(2) + ' z ' + q.z.toFixed(2) + ' ry ' + (q.ry * 180 / Math.PI).toFixed(0) + ' · s ' + (s - RS.stair).toFixed(2) + ' d ' + d.toFixed(2)); }
-o.push('stair foot ' + P3(RS.stair, XS.left - 0.6, 0).map(v => v.toFixed(2)) + ' XS ' + JSON.stringify(XS) + ' HILLTOP ' + JSON.stringify(HILLTOP).slice(0, 300) + ' RS ' + JSON.stringify(RS)); const e = P3(RS.stair - 1.4, -0.5, 1.6); o.push('his eye ' + e.map(v => v.toFixed(2)));
-const st = STATION.fence.line; o.push('line ' + JSON.stringify(st) + ' at ' + JSON.stringify(STATION.fence.at)); LINE.back.forEach((n, k) => { const p = lineSpot(k, LINE.back.length, st.s, st.dir), [x, z] = roadPos(p.s, p.d); o.push('behind ' + n + ' s ' + (p.s - RS.stair).toFixed(2) + ' d ' + p.d.toFixed(2) + ' x ' + x.toFixed(2) + ' z ' + z.toFixed(2)); });
-return o.join('\n');

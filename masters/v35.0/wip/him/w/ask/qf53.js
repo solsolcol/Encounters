@@ -1,0 +1,7 @@
+(() => { const L = window.__enc.chapter.filmLife, S = (k, a) => { L[k] = Object.assign({}, L[k] || L.end || {}, { shots: a }); };
+  S('intro', [{ t: 0, eyes: true }, { t: 16, with: 'zavier', from: 'behind', far: 2.2 }, { t: 25.6, face: 'zavier', size: 0.26, side: 25 }, { t: 31, with: 'zavier', from: 'front', far: 2.4 }]);
+  S('lift', [{ t: 0, two: ['zavier', 'desmond'], from: 'chest' }, { t: 5.6, over: 'zavier', on: 'desmond', size: [0.2, 0.24] }, { t: 8, face: 'zavier', size: 0.28, side: -22 }, { t: 13, eyes: true }]);
+  S('endA', [{ t: 0, face: 'zavier', size: 0.26, side: 25 }, { t: 4.4, over: 'zavier', on: 'pim', size: [0.2, 0.24] }, { t: 11.4, eyes: true }, { t: 20.4, two: ['zavier', 'desmond'], from: 'chest' }, { t: 26, face: 'zavier', size: 0.3, side: -20 }, { t: 30.3, eyes: true }, { t: 42.1, over: 'zavier', on: 'desmond', size: [0.18, 0.22] }, { t: 46.2, face: 'zavier', size: 0.3, side: 20 }]);
+  S('endC', [{ t: 0, face: 'zavier', size: 0.26, side: 18 }, { t: 6.6, with: 'zavier', from: 'behind', far: 2.6 }, { t: 18.6, with: 'zavier', from: 'front', far: 2.4 }, { t: 24, face: 'zavier', size: 0.3, side: 20 }, { t: 32, eyes: true }, { t: 42, face: 'zavier', size: 0.28, side: 20 }]);
+  S('endD', [{ t: 0, eyes: true }, { t: 24, face: 'zavier', size: 0.3, side: 20 }, { t: 33, eyes: true }, { t: 44, face: 'zavier', size: 0.28, side: 22 }, { t: 48.3, eyes: true }, { t: 60, two: ['zavier', 'desmond'], from: 'waist' }]);
+  return 'laid'; })()

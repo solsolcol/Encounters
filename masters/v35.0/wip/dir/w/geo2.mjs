@@ -1,0 +1,15 @@
+import { see } from './geo.mjs';
+const T=['zavT','benny','rose','lily','ryan','desmond','jason','meiling','ravi','mala'], Z=['zavZ','lily','ryan','desmond','jason','meiling','ravi','mala','benny','rose'], C=['lily','ryan','desmond','jason','meiling','ravi','mala','benny','rose'];
+see('2 phone', [-1.5,94.7,1.46],[-1.58,99],40,T);
+see('3 desk a', [1.9,93.3,1.5],[1.36,96.4],25,T);
+see('3 desk b', [3.35,93.85,1.5],[1.75,96.3],25,Z);
+see('3 phone', [2.55,92.6,1.5],[1.93,96.65],40,T);
+see('4 phone her and him', [1.4,92.2,1.5],[0.93,96.7],43,C);
+see('5 phone greeting', [4.1,92.8,1.5],[1.8,96.3],49,Z);
+see('6 phone J ML', [0.28,96.9,1.42],[0.28,100.8],42,C);
+see('8 desk he sees', [4.0,95.2,1.5],[2.0,96.22],23,Z);
+see('8 phone', [5.6,94.4,1.5],[1.85,96.3],43,Z);
+see('10 phone', [1.95,91.6,1.5],[1.79,96.2],42,Z);
+see('10 desk', [1.9,93.6,1.5],[1.75,96.3],23,Z);
+see('11 phone', [1.05,93.9,1.5],[1.02,96],47,Z);
+see('11 desk', [0.78,94.15,1.5],[1.13,96.1],27,Z);

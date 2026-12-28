@@ -1,0 +1,16 @@
+/* cut.mjs (v35.0, 28 Dec 2026) · THE MONKS ON THEIR WALK FOR ALMS, thirty metres down the street in ending A's last picture: Chad's own monk (assets/monkshop.glb, met in episode 3), at the distance he is seen from: his walk alone of his five takes, his body and his paint cut to what 75 of a desktop's points hold. His own file is untouched.
+       node masters/v31.0/props/alms/cut.mjs assets/monkshop.glb assets/w53alms.glb [triangles 4200] [paint 512] */
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { dedup, prune, weld, simplify, meshopt } from '@gltf-transform/functions'; import { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer'; import sharp from 'sharp'; import fs from 'node:fs';
+const [, , IN, OUT, N = 4200, PX = 512] = process.argv; await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder }), doc = await io.read(IN), R = doc.getRoot();
+for (const a of R.listAnimations()) if (a.getName() !== 'Walking') { for (const c of a.listChannels()) c.dispose(); for (const s of a.listSamplers()) s.dispose(); a.dispose(); }
+if (R.listAnimations().length !== 1) throw new Error('no Walking take in ' + IN);
+for (const m of R.listMaterials()) m.setNormalTexture(null).setMetallicFactor(0).setRoughnessFactor(0.85).setName('alms');
+await doc.transform(dedup(), prune(), weld()); const count = () => R.listMeshes().flatMap(m => m.listPrimitives()).reduce((s, p) => s + p.getIndices().getCount() / 3, 0), t0 = count();
+await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio: +N / t0, error: 0.03, lockBorder: false }));
+/* (one skin, no seams' crease: every point's normal the mean of the faces round its place) */
+for (const m of R.listMeshes()) for (const p of m.listPrimitives()) { const P = p.getAttribute('POSITION'), Q = p.getAttribute('NORMAL'), I = p.getIndices().getArray(), n = P.getCount(), at = (i) => P.getElement(i, []), key = (i) => at(i).map(v => Math.round(v * 2e3)).join(), S = new Map(); for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [at(I[i]), at(I[i + 1]), at(I[i + 2])], u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]), f = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (let j = 0; j < 3; j++) { const k = key(I[i + j]), s = S.get(k) || [0, 0, 0]; for (let e = 0; e < 3; e++) s[e] += f[e]; S.set(k, s); } } for (let i = 0; i < n; i++) { const s = S.get(key(i)); if (!s) continue; const l = Math.hypot(...s) || 1; Q.setElement(i, s.map(v => v / l)); } }
+for (const t of R.listTextures()) { const im = await sharp(Buffer.from(t.getImage())).resize(+PX, +PX, { kernel: 'lanczos3' }).webp({ quality: 82 }).toBuffer(); t.setImage(new Uint8Array(im)).setMimeType('image/webp'); }
+await doc.transform(prune(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+for (const e of R.listExtensionsUsed()) if (e.extensionName === 'EXT_texture_webp') e.dispose();      // (v14.12: it hides the picture from the strict page's own reader)
+await io.write(OUT, doc); console.log(OUT, t0, '->', count(), 'triangles,', fs.statSync(OUT).size, 'bytes, take', R.listAnimations()[0].getName());

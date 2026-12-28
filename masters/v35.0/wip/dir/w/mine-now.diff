@@ -1,0 +1,451 @@
+diff --git a/docs/V35.0-E5C4.md b/docs/V35.0-E5C4.md
+index 6114415a..d2fbfbf1 100644
+--- a/docs/V35.0-E5C4.md
++++ b/docs/V35.0-E5C4.md
+@@ -46,4 +46,80 @@ From blind judges who did not know which version was new, seen in both versions
+ - [ ] FROM THE BLIND JUDGE OF ITS CAMERA (25 Dec 2026, 06:14: the new one in all six pairs that differ, both controls called the same), seen in BOTH versions: "his pale peach eyelids: the worst fault of the whole set" (Ryan, near, when he looks down: F-CAST's nine heads); "orange cut blocks under the grass" (the tufts along the path at the old tree: the place's lane); "flat lighting, nobody throws a shadow" (the hawker centre and his flat: H-LIGHT's piece).
+ - [x] THE ROAD AT NIGHT (ROAD, 28 Dec 2026; a blind judge: twelve of twelve, five plain, seven sure): leaves that are leaves, what the lamps throw on trees, grass, posts and hedge, the dark between two of them, the far trees, the violet holes at 18, 127, 138 and 268 m. Left, seen by MAIN: the clump that hangs in at the top left of ending A at 31 s still has its shard's six-sided outline. Worst in BOTH, ROAD's second piece: the people are not lit by the place and cast almost no shade; a torch's beam that lights nothing; lights on the road with no vehicle; the near trunk's blurred bark with a pale patch; limbs that end in blunt stubs.
+ - [x] THE NINE MOVING FACES before two blind judges (28 Dec 2026): 35 of 39. To mend before they go in: the mouths (teeth like torn paper, black slots), Mei Ling's lifted lip, Ryan's chalk-white face on a tan neck, his hair like a cap.
+-- [x] THE BODIES (BODY, 28 Dec 2026): THE ARMS hang by their sides as they stand and walk, not held off them (the shoulder and the elbow alone; hands, wrists and fingers are the takes' own); THE KNEES are straight again (all nine stood 10 to 20 degrees more bent than each was modelled, the hips up to 7 cm before the feet); THE CLOTH: Auntie Lily's armpits no longer open as she talks, no collar goes into a V or a square, no fringe of the other's paint along collars and sleeves. masters/v32.0/people/arms.sh, cloth.sh; ONE COMMAND for any file of theirs: mend.sh. Left, seen near: Ravi's right slipper, drawn by the chapter's own code on his bare foot, is a black patch over his toes; Aunty Mala still stands with her belly forward, as she was modelled. A blind judge (28 Dec, 10:59): eleven of twelve pairs, seven of them plain; the twelfth (phone, the woman of the hotel desk whole, from the side) a lean for the old one: "the cuff gapes and leaves a grey-blue smear of shirt on the upper arm". His leads, left in the ones he kept: Auntie Lily's and Ryan's shoulders "run down from the neck like a bottle"; Mala's knees still a little bent, her tunic's front "in the air like a board"; a small slit in Auntie Lily's right armpit; the hem of Ryan's shirt and shorts ragged where he walks; hands flat with the fingers fanned.
++
++## 7. THE SHOTS (DIR, 28 Dec 2026, for Chad's R291 and R295: "The shots must all make cinematic and storytelling sense ... trying to bring the story to life")
++
++### 7.1 The chapter's grammar
++
++This is a chapter about LOOKING: nothing in it attacks anybody, and what is in the tree is never shown. So its films are made of eyes.
++
++1. **EVERY LOOK IS ANSWERED, BUT ONE.** When somebody here looks at somebody or something, the picture goes there (or has it already). When Ryan looks out into the dark, the film stays on his face and shows nothing. The opening teaches the first in its first minute; the second is then felt before anybody says a word about it. No film ever shows what he sees.
++2. **TOGETHER AND ALONE.** People stand in the picture with people: two, three, a shoulder at the edge. Alone in a picture are only the boy, from the first; Master Zavier, when it falls on him; and whoever the dark has got hold of. The morning after, in the answer that is right, nobody is alone.
++3. **NEAR means held.** The larger a face, the less free it is. Nobody is near for a joke. The boy comes nearer film by film.
++4. **HEIGHT.** We stand among them, at their eyes. LOW, by the road, is where eyes are safe. FROM ABOVE is where something looks back from: once at the fence, when Jason calls into the dark and nobody answers; once at the turn (the chapter's own picture); in the endings once for each time they look up: never in A, once in B, in C, in D.
++5. **THE LENS MOVES** as we do: it breathes with them and walks with them. It goes in on a face only when something does: the dark on the boy, a decision on Zavier. NEAR THE TREE IT STANDS DEAD STILL.
++6. **TWO SIDES, ALL NIGHT.** The lens stays on the road's side of the footway: home is to the picture's LEFT, the dark to its RIGHT. Who goes right goes in, who goes left goes home.
++7. **SOFT AND SHARP.** The dark is never sharp. As it takes the boy, the people round him go soft.
++8. **MASTER ZAVIER'S OWN EYES** are for when it is his looking that counts: they all turn to him; the road he must lead them on; the hospital; the boy's back on the path; his sight opened; the one time he looks up (C).
++9. **A CUT** is made on a look, or on a word that turns one. A moment that holds is not cut.
++
++### 7.2 The opening (87 s): a good evening
++
++**What it is about:** nine people having a good evening talk themselves into a walk in the dark, and the only one who already hears it is the one nobody is listening to.
++**Whose film:** Ryan's, who says six words in it. Jason wants not to go home yet; Auntie Lily wants her boy to be one of them; Desmond wants to go home; Zavier wants nothing to happen to them, and does not say that he does not like it. Ryan hides that he cannot take his eyes off the trees.
++**First second, last second:** a bright place with a little dark round it; the dark, and the light behind us.
++**The one idea:** everybody's look in it is met by somebody. His is not. (And the first picture of the film is taken from where he is looking.)
++
++| # | s | what happens, whose moment | the picture, and why there | what the player has from it |
++|---|---|---|---|---|
++| 1 | 0.0 | Zavier: "Another outing with the devotees. Around ten of us that night." The place's | FROM THE DARK, across the road, among the trees: the lit hawker centre, ten people small and merry on its forecourt; the lens comes slowly nearer. One of them has his head turned: he is looking at us | where we are; that they are happy; and something he does not put a word to |
++| 2 | 6.5 | Uncle Benny is full, Auntie Rose has counted his plates. Theirs, both | the two of them in ONE picture for the whole joke: he takes it in on his own face | he likes these people |
++| 3 | 15.7 | "Ryan, enough or not? So quiet": she turns round for him. Hers, then his | she near the lens, from the side, turning back; he a step behind everybody, facing us and looking past us. The focus goes from her to him on "so quiet". Both in one picture, and the gap between them | she looks at him; he is not looking at her |
++| 4 | 20.95 | "Enough, Auntie. Very full." His | him alone, the first person alone in the film; room on the side he looks to. Polite, his eyes come to her; then they go back out there. HELD until they have. Nothing shows us what is there | that there is something |
++| 5 | 24.0 | "Brother, this one my nephew." Hers: she is proud, and she wants him to belong | past Zavier's shoulder (the first of him: a back) at the two of them | who "Brother" is: whom they look to |
++| 6 | 29.1 | "Welcome, Ryan." Zavier's: he sees where the boy looks | past her shoulder at him, the dark road behind his head | his kindness; and that he noticed |
++| 7 | 31.3 | "So early go home ah?" "Then you want to do what?" Jason's, and she eggs him on | the two of them together, the bright stalls behind: the same easy picture as Benny's and Rose's | nobody means any harm |
++| 8 | 37.55 | "Old Changi Hospital. Down the road only." The word turns every head | FROM BEHIND THEM ALL: their backs, and for the first time the way it lies: the footway going down under the trees, a lamp, and the next one a long way off. Zavier with his back to it | where; how dark; his look is answered (Ryan's never was) |
++| 9 | 41.7 | "No. No, no. After that hotel?" Desmond's | him, Ravi's shoulder with him; not near: it is funny, and he means it | the last chapter; that fear is allowed here |
++| 10 | 46.4 | "Just see see." Jason's | past Desmond's shoulder at Jason, all teeth | how such things begin |
++| 11 | 50.55 | THE RULE: "don't anyhow point, don't anyhow say." Hers; and the one who should hear it | the picture of 3 again, nearer: she, serious now, says it to Jason; behind her, in the same picture, the boy. On "don't anyhow point" the focus leaves her and goes to him. He is not listening. No cut | he has heard the rule, and who has not |
++| 12 | 58.05 | "Auntie, Brother is here what." They all look at him | HIS OWN EYES: every face turned to us (Chad's own shot, R112) | it is on him: on the player |
++| 13 | 61.8 | "They were going to go, with me or without me." His | his face alone, the dark behind it, the lens going in as he makes up his mind | why he goes |
++| 14 | 65.95 | "Okay. Outside only ... all of you walk behind me." His; we are one of those he says it to | from among them, between two backs, him before the dark road; so slowly forward that by "behind me" nobody stands between us and him any more | the contract; and who will be in front |
++| 15 | 74.2 | "...I walk in the middle." Desmond's | him, with people on both sides of him: already in the middle | he laughs, for the last time in a while |
++| 16 | 77.5 | "Ryan. What are you looking at?" "Nothing, Auntie." His | THE NEAREST OF THE FILM, still, going in by a hair; her voice from outside the picture; the light behind him soft. His eyes come to her for as long as the lie takes, and go back | that he lied |
++| 17 | 82.9 | Zavier's eyes go where the boy's were | HIS OWN EYES: the road, lamp after lamp, into black. Where the lens stood in the first picture there is nothing | nothing there. That is worse |
++
++### 7.3 The fence (66 s): nothing to see
++
++**What it is about:** they came to see something, there is nothing to see, and that is when they stop being careful.
++**Whose film:** the group's, then Zavier's alone. Jason wants an answer; Uncle Benny remembers a hospital; Desmond wants to go; Zavier hides what he feels.
++**First second, last second:** ten people small under a big silent house; ten people with their backs to it, joking, and one who has seen.
++**The one idea:** HE IS THE ONLY ONE WHO STANDS WITH HIS BACK TO IT. They look up at it and find nothing; he does not look, until he does.
++
++| # | s | what happens, whose moment | the picture, and why there | what the player has from it |
++|---|---|---|---|---|
++| 1 | 0.0 | the torch climbs the stair to the fence, the white wall, the name | HIS OWN EYES: the first sight of the place (R7, R101) | size, silence |
++| 2 | 7.2 | "This one ah? Like that only?" "So dark. Cannot see anything." Theirs | the nine from the stair's foot: a row of faces turned up, lit by their own phones, let down | an answer that is nobody's fault |
++| 3 | 13.7 | "Last time I came here for X-ray ... That time still a proper hospital." Uncle Benny's | he and Auntie Rose; the lens goes in on him, the one kind move of the film: he sees a hospital | it was a place where people were looked after |
++| 4 | 20.2 | "'State property.' Cannot go in one." | past Mei Ling's shoulder: up the stair to the board in the light: her look, answered | the line they do not cross |
++| 5 | 23.7 | "We stop here. Nobody goes up." Zavier's | past their shoulders at him before the stair, the house over him: he stands between | what he is for |
++| 6 | 26.85 | "Hello? Anybody home?" ... "Jason!" | FROM UP THERE, from behind the window with no glass: ten small lights at the bottom of a dark slope, a thin voice. Dead still. Nobody answers | he is afraid for them, and does not know of what |
++| 7 | 30.3 | "Don't call out ... Enough." then "Nothing dramatic happened. But the atmosphere was heavy." His | his face, alone, eleven seconds, the lens going in: he is listening | that he feels it and does not tell them |
++| 8 | 41.3 | "Nothing happen leh." "Nothing happen is good. Can go?" | Jason and Desmond in one picture: the two ways to take it | he smiles |
++| 9 | 46.15 | "We go back the same way. Stay together." | the whole of it from the road: the slope, the house, ten people under it; home is to the left | how small they are; which way |
++| 10 | 49.9 | "Something made me look back." His | his face; behind him, soft, their backs already going; his eyes go up over his shoulder. We see him see it | dread |
++| 11 | 54.5 | "Red smoke, all over the building ... Walk faster." | HIS OWN EYES (Chad's scene, R101), and with them round to the road and into play | what he saw; that they do not know |
++
++### 7.4 The turn (17 s): the boy says it
++
++**What it is about:** the boy says what he sees, and the man who has brought them all this far knows that look from the inside.
++**Whose film:** Ryan's; for its last seconds Zavier's. **The one idea:** his back; then from where it sits; then his face; then the face of the one who knows. Nothing moves in any of them.
++
++| # | s | what happens | the picture, and why there |
++|---|---|---|---|
++| 1 | 0.0 | he turns; one of them stands there; "Eh, there is something sitting on the tree." | HIS OWN EYES: the boy's back on the path, the great limb over him. Said without a face |
++| 2 | 6.95 | nobody moves | FROM ABOVE, through the leaves: he is looking at us (the chapter's own cut) |
++| 3 | 9.95 | "I knew that look." | the boy's face from in front, near, at his own height, lifted past the lens; behind him, soft and far, the lamp and eight people who have stopped |
++| 4 | 13.0 | "I had it once myself, as a recruit, on a night range." | Zavier's face, alone, the lens going in: he knows, and it is his to do something |
++| 5 | 16.3 | the question | HIS OWN EYES again: the boy |
+diff --git a/masters/v32.0/parts/b_yhill.js b/masters/v32.0/parts/b_yhill.js
+index e1a3d2b8..5d3cb834 100644
+--- a/masters/v32.0/parts/b_yhill.js
++++ b/masters/v32.0/parts/b_yhill.js
+@@ -145,7 +145,8 @@
+       const hillAt = (s, d) => Math.max(bankAt(d), H * ease((footAt(s) - d) / RUN));
+       const P3h = (s, d, up = 0) => { const p = roadPos(s, d); return [p[0], hillAt(s, d) + up, p[1]]; };
+       const night = (m, k) => { m.color.multiplyScalar(k); return m; };
+-      const mSlope = night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62);
++      /* (v35.0: a reader of its first wide picture: "a smooth green dome lit from nowhere": it has half the sky's light it had, and the last lamp's, falling off up the slope from where that lamp stands) */
++      const mSlope = lampLit(night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62), { k: 1.0, night: 0.5 });
+       const mConc = night(M({ map: wPic(wConcrete(54202), 1.4, 1.4), roughness: 0.94 }), 0.4);
+       const mConcDark = night(M({ map: wPic(wConcrete(54203), 1.4, 1.4), roughness: 0.96 }), 0.26);
+       const mTread = night(M({ map: wPic(wTread54(54212), 1, 1), roughness: 0.95 }), 0.5);
+@@ -249,7 +250,9 @@
+           const b0 = P3h(ST + 1.55, d, 1.0), b1 = P3h(ST + 2.75, d, 1.0), R = roadAt(ST), ox = -R.tz * 0.05, oz = R.tx * 0.05;
+           const A = [b0[0] + ox, b0[1], b0[2] + oz], Bq = [b1[0] + ox, b1[1], b1[2] + oz];
+           quadUV(mBoard, A, Bq, [Bq[0], Bq[1] + 0.82, Bq[2]], [A[0], A[1] + 0.82, A[2]]);
+-          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard; } }
++          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard;
++          /* (what it throws on the grass at its feet, a man's length down the slope) */
++          { const c = [P3h(ST + 1.0, d, 0.04), P3h(ST + 3.3, d, 0.04), P3h(ST + 3.3, d + 1.9, 0.04), P3h(ST + 1.0, d + 1.9, 0.04)], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(c.flat()), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2)); g.setIndex([0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]); owned.push(g); HILL54.foot = g; } } }
+       /* ---- bushes gone wild by the stair's head and along the fence, as the photographs have them to the stair's right
+          (real models: the road's own ixora, declared there), dark */
+       /* (beside the real photograph, build 81: six round bushes stood in a row along the crest like a park's, where the real
+@@ -399,8 +402,12 @@
+       let want = 0;
+       if (kit && kit.torchIsOn && kit.torchIsOn()) { cam.getWorldDirection(_hbd.f); _hbd.v.copy(HILL54.at).sub(cam.getWorldPosition(_camW)); const d = _hbd.v.length();
+         if (d < 70) { const c = Math.max(0, _hbd.f.dot(_hbd.v) / Math.max(1e-3, d)); want = Math.pow(c, 24) * Math.min(1, 1.25 - d / 70) * 0.9; } }
++      want = Math.max(want, HILL54.lit || 0);      // (somebody else's light on it, in the film at the stair's foot)
+       HILL54.k += (want - HILL54.k) * Math.min(1, wdt * 9);
+       const k = HILL54.k < 0.003 ? 0 : HILL54.k;
+-      if (Math.abs(Bd.emissiveIntensity - k) > 0.002) Bd.emissiveIntensity = k;
++      /* (half of what it gave: it was the brightest thing of the whole picture; and the grass before it has a breath of it) */
++      if (Math.abs(Bd.emissiveIntensity - 0.5 * k) > 0.002) Bd.emissiveIntensity = 0.5 * k;
++      if (HILL54.foot && !HILL54.spill) { const pic = blackPic54(64, 64, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(u * 0.95, (1 - v) * 0.95)), 1.3)); HILL54.spill = new THREE.Mesh(HILL54.foot, litMat54(pic, 0x000000)); HILL54.spill.name = "the board's light on the grass"; HILL54.spill.renderOrder = 4; HILL54.spill.frustumCulled = false; gR.add(HILL54.spill); }
++      if (HILL54.spill) { HILL54.spill.visible = k > 0; HILL54.spill.material.color.setRGB(0.45 * k, 0.62 * k, 1.0 * k); }
+     }
+     hillBuild();
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 8bdc80d3..d23e809b 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -193,43 +193,11 @@
+       { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
+       return c;
+     }
+-    /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
+-       at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
+-    function wBlockLit54(seed) {
+-      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, fh = H / 3;
+-      x.clearRect(0, 0, W, H);
+-      for (let f = 0; f < 3; f++) { const y0 = f * fh;
+-        for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm;
+-          if (r() < 0.82) { const cx = px + 1.9 * pm, g = x.createRadialGradient(cx, y0 + fh * 0.14, 1, cx, y0 + fh * 0.3, 1.9 * pm);
+-            g.addColorStop(0, 'rgba(226,236,224,0.5)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(px, y0 + fh * 0.1, 3.8 * pm, fh * 0.55);
+-            x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(cx - 0.55 * pm, y0 + fh * 0.115, 1.1 * pm, 2.4); }
+-          if (r() < 0.24) { const warm = r() < 0.7; x.fillStyle = warm ? 'rgba(255,214,150,0.95)' : 'rgba(170,200,255,0.9)'; x.fillRect(px + 1.86 * pm, y0 + fh * 0.21, 1.38 * pm, fh * 0.26);
+-            x.fillStyle = 'rgba(40,30,20,0.5)'; for (let k = 0; k < 5; k++) x.fillRect(px + 1.86 * pm, y0 + fh * (0.22 + k * 0.05), 1.38 * pm, 1.2); } } }
+-      return c;
+-    }
+     /* ITS ROW OF SHOPS behind the covered way (76 m by 3.4 m): twenty fronts, most shuttered for the night, a board over
+        each; and on clear glass the few still open, their boards lit (plain trade words, no real shop's name: v9.3) */
+     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
+       ['COFFEE SHOP', '#a8141a', 1], ['CLINIC', '#1f7a70', 0], ['LAUNDRY', '#3a66b0', 0], ['BAKERY', '#a26a1c', 0], ['MONEY CHANGER', '#1c1c1c', 0], ['BEER GARDEN', '#1e5a2c', 1], ['HARDWARE', '#8a2a1a', 0],
+       ['SUNDRIES', '#5a3c8a', 0], ['PHOTO STUDIO', '#2a2a2a', 0], ['24 HR MART', '#0c7a3c', 1], ['TRAVEL', '#1a4c8a', 0], ['OPTICIAN', '#6a1c3c', 0], ['BARBER', '#2c2c5a', 0]];
+-    function wBlockShops54(seed, lit) {
+-      const W = 2048, H = 128, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, sy = H * 0.2;
+-      if (lit) x.clearRect(0, 0, W, H); else { x.fillStyle = '#2b2a28'; x.fillRect(0, 0, W, H); }
+-      for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm, pw = 3.8 * pm, [word, ground, open] = SHOPS54[b];
+-        if (!lit) {
+-          x.fillStyle = '#6f7074'; x.fillRect(px + 4, sy, pw - 8, H - sy);                                              // the shutter, its slats
+-          for (let y = sy; y < H; y += 5) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(px + 4, y, pw - 8, 1.6); x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(px + 4, y + 2, pw - 8, 1); }
+-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(px + 3, 2, pw - 6, sy - 4);
+-          x.fillStyle = 'rgba(236,232,220,0.75)'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14);
+-          x.fillStyle = '#1c1b1a'; x.fillRect(px - 2, 0, 4, H); }
+-        else if (open) {
+-          const g = x.createLinearGradient(0, sy, 0, H); g.addColorStop(0, 'rgba(238,244,232,0.98)'); g.addColorStop(1, 'rgba(206,214,196,0.98)'); x.fillStyle = g; x.fillRect(px + 5, sy + 2, pw - 10, H - sy - 2);
+-          for (let k = 0; k < 16; k++) { x.fillStyle = `rgba(${40 + r() * 170},${40 + r() * 150},${30 + r() * 130},0.85)`; x.fillRect(px + 8 + r() * (pw - 22), sy + 10 + r() * (H - sy - 26), 4 + r() * 12, 5 + r() * 16); }   // goods on shelves, far off
+-          x.fillStyle = 'rgba(30,30,30,0.85)'; x.fillRect(px + pw * 0.5 - 1.5, sy + 2, 3, H - sy);
+-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4);
+-          x.fillStyle = '#fffbe8'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14); } }
+-      return c;
+-    }
+     /* A BEACON'S POLE at the crossing: black and white bands */
+     function wBeacon54() { const [c, x] = wCanvas(16, 128); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#e8e8e2' : '#141414'; x.fillRect(0, i * 16, 16, 16); } return c; }
+ 
+@@ -267,20 +235,20 @@
+          face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+          stretched over the whole face. Each now repeats once) */
+       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
+-      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+-      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
++      const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
++      const mShops = B({ map: tex(done(THREE, shopsNight54v(54763), false)), toneMapped: false });      // (28 Dec 2026: the covered way's own lamps on them, and shops that are shops: b_worldv_village.js)
+       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
+       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
+       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
+       const mAmber = B({ color: 0xffa21c, toneMapped: false });
+       const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
++      stallPic54v(pStallA, 0); stallPic54v(pStallB, 1); stalls54v(null);      // (28 Dec 2026: a stall can close, in its own picture: b_worldv_village.js)
+ 
+       /* ================================================ THE GROUND
+          the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
+          part lays those from VIL54.fore on); a kerb stone along the pavers' end */
+       ribbon(mPavers, RS.front, VIL54.fore, H.x0, XS.kerb - 0.15, 0, 0, { step: 2 });
+-      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 });
++      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 }); edge54v(H.x0, XS.foot, XS.kerb - 0.15);
+       /* the lawn beyond the forecourt's left edge and round behind the hall; the hall's floor; the grating along its front */
+       ribbon(mLawnV, RS.front, VIL54.fore, -44, H.x0, 0, 0, { step: 4 });
+       floor(mLawnV, -44, H.z0, H.x0, 128, 0);
+@@ -293,7 +261,7 @@
+          showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
+       floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
+       floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
+-      floor(mLawnV, 46.02, 60, 200, 106, -0.03); floor(mLawnV, 64.02, 106, 200, 127.8, -0.03);
++      floor(mLawnV, 46.02, 60, 78, 106, -0.03); floor(mLawnV, 64.02, 106, 78, 127.8, -0.03);      // (28 Dec 2026: it ends at the beach, 78 m off: beyond is the strait, b_worldv_village.js shore54v)
+       /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
+       floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
+       for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
+@@ -367,7 +335,7 @@
+          more half way down each side; the beam over the front, down both sides, and back from each front column */
+       const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
+       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
+-      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5);
++      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
+       boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
+       for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
+       for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
+@@ -495,15 +463,19 @@
+       /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
+          their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
+          the forecourt */
+-      const setAt = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry);
+-        rbox(mTop, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
++      const setAt = (x, z, ry, top = mTop, hs = 0.482) => { const c = Math.cos(ry), s = Math.sin(ry);
++        rbox(top, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
+         lathe(mSteel, [[0.25, 0], [0.25, 0.018], [0.06, 0.05], [0.045, 0.3], [0.045, 0.7], [0.16, 0.74]], x, 0, z, 12);
+         for (const [lx, lz] of [[-0.36, 0.7], [0.36, 0.7], [-0.36, -0.7], [0.36, -0.7]]) { const sx = x + lx * c + lz * s, sz = z - lx * s + lz * c;
+-          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
+-          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
++          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, hs - 0.482, sz, 14);
++          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, hs - 0.042]], sx, 0, sz, 8);
+           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
+       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
+-      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
++      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
++      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
++      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
++      { const mR = lit({ color: 0xa3231c, roughness: 0.5 }, 0.26, 0.85); lathe(mR, [[0.158, 0.405], [0.170, 0.412], [0.172, 0.432], [0.164, 0.446], [0.120, 0.450], [0.022, 0.446], [0.001, 0.446]], -1.6, 0, 99.07, 18); for (const [a, b] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) bar(mR, [-1.6 + a * 1.15, 0, 99.07 + b * 1.15], [-1.6 + a, 0.42, 99.07 + b], 0.017, 5); }      // (stand-in, DIR 13:20: the stool he pulled up to the head of their table: LENS makes it one of his red ones)
++      supper54v({ H });
+       flush(gV);
+       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
+       { const fan0 = new THREE.Group();
+@@ -554,7 +526,7 @@
+          winks (villageTick), as every zebra crossing on this island has them */
+       for (const [x, z, i] of [[XS.kerb - 0.5, 121.3, 0], [XS.far + 0.5, 125.1, 1]]) {
+         post(mBeacon, x, z, 0.04, 0, 2.3, 8); geo(mAmber, new THREE.SphereGeometry(0.15, 12, 8), new THREE.Matrix4().makeTranslation(x, 2.44, z));
+-        const G = glow(x, 2.44, z, 1.5, 0xffa21c, 0.8, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
++        const G = glow(x, 2.44, z, 1.15, 0xff9a14, 0.40, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
+       flush(gV);
+ 
+       /* ================================================ ACROSS THE ROAD: the planting strip and its clipped hedge, open at
+@@ -624,7 +596,9 @@
+              brown disc, a row of balls set out on a lawn) */
+           for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
+           const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
+-          for (let i = 0; i < L.length; i += 10) many('w5shrub', L.slice(i, i + 10), gV, 1, dimH); }
++          /* (28 Dec 2026, two readers of the opening: "hedges of identical green balls". They have grown into one hedge now, b_worldv_village.js; of the bushes themselves five still break its line, in the road's own living leaves, and a young one stands in the gap where one died) */
++          hedge54v(VP, [[-21.4, IN0 - 0.45, 0.92], [IN1 + 0.45, 18.75, 0.89], [20.0, P0 - 0.6, 0.95]], gV);
++          const own = [[4, 0.86], [13, 0.92], [21, 0.84], [34, 0.42], [41, 0.9]].filter(([i]) => L[i]).map(([i, s]) => Object.assign({}, L[i], { s, y: s < 0.5 ? -0.05 : -0.02 })); many('w5shrub', own, gV, 1, (ims) => { dimH(ims); for (const im of [].concat(ims)) leafy(im, { x: 12.6, z: 100 }); }); }
+         /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
+            the far row's (the nearest 16 m from the footway) */
+         for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
+@@ -632,6 +606,8 @@
+           const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
+           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
+ 
++      inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
++
+       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
+          shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
+          game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
+@@ -650,9 +626,8 @@
+         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
+         flush(gV);
+         if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
+-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m) => m.traverse(o => { if (!o.isMesh) return; for (const mt of [].concat(o.material)) if (mt && mt.color) mt.color.setRGB(0.1, 0.24, 0.62); }) });
+-          const mTaxiSign = B({ map: tex(done(THREE, (() => { const [c, x2] = wCanvas(128, 48); x2.fillStyle = '#f2ecd2'; x2.fillRect(0, 0, 128, 48);
+-            x2.fillStyle = '#1c1c1c'; x2.font = 'bold 30px Arial, Helvetica, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText('TAXI', 64, 26); return c; })(), false)), color: 0xd8d4c0 });
++          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
++          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
+           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
+           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
+           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);
+@@ -664,10 +639,10 @@
+          way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
+          the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
+       { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
+-        quadUV(mShops, [X1, 0.1, ZS], [X0, 0.1, ZS], [X0, 3.5, ZS], [X1, 3.5, ZS]); quadUV(mShopsLit, [X1, 0.1, ZS - 0.03], [X0, 0.1, ZS - 0.03], [X0, 3.5, ZS - 0.03], [X1, 3.5, ZS - 0.03]);
++        shops54v(mShops, X0, X1, ZS);
+         quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
+         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
+-        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); quadUV(mBlockLit, [X1, G0, ZF - 0.05], [X0, G0, ZF - 0.05], [X0, TOP, ZF - 0.05], [X1, TOP, ZF - 0.05]);
++        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);
+         vquadZ(mBlockPlain, ZF, X0, X1, TOP, TOP + 0.9, -1);                                                                       // the parapet
+         /* (its two ends painted, CP5.3: each the picture above, the corridor's end at the street side) */
+         { const mEndB = night(M({ map: wPic(wBlockEnd54(54331), 1, 1), roughness: 0.9, side: THREE.DoubleSide }), 0.42);
+diff --git a/masters/v32.0/parts/c_castlight.js b/masters/v32.0/parts/c_castlight.js
+index 95fad6be..d2b79d5a 100644
+--- a/masters/v32.0/parts/c_castlight.js
++++ b/masters/v32.0/parts/c_castlight.js
+@@ -62,7 +62,7 @@
+     /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
+     const LITN54 = {}, litNight54 = (n) => (LITN54[n] || (LITN54[n] = { value: new THREE.Color(1, 1, 1) })).value;
+     /* at the end of every tick: the phones' light where the hands are now; the fallen torch while it lies there (its light on the path the weaker the nearer one stands over it: his own torch lies on the same ground) (and no phone in the hand that let it go); and no phones down at the path while ten torches point up into the tree (c_yfilm.js DBM) */
+-    function nightLight54() { const lies = !!(RB.g && RB.g.visible), up = !!(DBM.lens && DBM.lens.some(q => q.visible)); lampFall54.k = lies && lampFall54.p ? 0.9 : 0; if (lies && lampFall54.m) { const p = lampFall54.p; camera.getWorldPosition(_ph); const u = Math.max(0, Math.min(1, (Math.hypot(_ph.x - p[0], _ph.y - p[1], _ph.z - p[2]) - 1.6) / 3)), k = 0.32 + 0.68 * u * u * (3 - 2 * u); for (const [m, c] of lampFall54.m) m.color.copy(c).multiplyScalar(k); } if (cast.ryan) cast.ryan.noPhone54 = lies; PHN54.on = up ? 0 : 1; phonesLay54(); }
++    function nightLight54() { const lies = !!(RB.g && RB.g.visible), up = !DBM.few && !!(DBM.lens && DBM.lens.some(q => q.visible)); lampFall54.k = lies && lampFall54.p ? 0.9 : 0; if (lies && lampFall54.m) { const p = lampFall54.p; camera.getWorldPosition(_ph); const u = Math.max(0, Math.min(1, (Math.hypot(_ph.x - p[0], _ph.y - p[1], _ph.z - p[2]) - 1.6) / 3)), k = 0.32 + 0.68 * u * u * (3 - 2 * u); for (const [m, c] of lampFall54.m) m.color.copy(c).multiplyScalar(k); } if (cast.ryan) cast.ryan.noPhone54 = lies; PHN54.on = up ? 0 : 1; phonesLay54(); }
+     /* A TORCH LYING ON THE GROUND: a long narrow lap of light from its lens, strong at the lens and gone in three metres, its spill wider and faint; what lies there made brighter by it (never more than two and a half times, and less where a road lamp lies on it already), a little uneven as light so low over the ground is, and a breath of its own colour in the air */
+     function beamLie54(g, x, z, ry, L) {
+       const k0 = 1 / (1 + 1.6 * lampOn54(x, z)), pic = blackPic54(128, 256, (u, v0) => { const v = 1 - v0, d = v * L, X = u * (0.40 * L + 0.05), w = 0.04 + 0.24 * d, w2 = 0.08 + 0.44 * d, q = X / w, q2 = X / w2, grain = 0.90 + 0.10 * Math.sin(X * 61 + 3 * Math.sin(d * 9)) * Math.sin(d * 27 + 2 * Math.sin(X * 23));
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+index f13962f9..ea74fe1b 100644
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -145,11 +145,11 @@
+     })();
+     /* AND UNTIL HE CROSSES OVER TO THE PATH (28 Dec 2026, two strangers who saw it without a word: "an eating place where nobody eats, sits, cooks or holds anything", "a line-up"; MAIN's decisions, DIR's places): Uncle Benny and Auntie Rose still sit at their table, side by side on its far side, faces to us; the old couple stand a little off, under the awning's edge; and he is one of them, on his feet behind the two, between them, until Auntie Lily calls him and he comes round to her and stands by
+        the boy. RINGAT is where they all stand from the first picture of him alone (`ringCross`, a cut): nobody sees those four get up and come. World metres, degrees as above; `sit`: a stool of the table (b_zvillage.js: 0.445 m) */
+-    const RINGFIRST = { benny: { x: -1.24, z: 98.9, ry: 180, sit: true }, rose: { x: -1.96, z: 98.9, ry: 180, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 184 }, mala: { x: -0.62, z: 101.55, ry: 166 } };
++    const RINGFIRST = { benny: { x: -0.9, z: 98.56, ry: 270, sit: true }, rose: { x: -2.3, z: 98.56, ry: 90, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 184 }, mala: { x: -0.62, z: 101.55, ry: 166 } };
+     for (const n in RINGFIRST) RINGFIRST[n].ry = rad54(RINGFIRST[n].ry);
+     const ringCross = (T) => T && T.zv54o3 != null ? T.zv54o3 - 0.15 : -9, ringMark = (n, t, T) => (T && t < ringCross(T) && RINGFIRST[n]) || RING.at[n];
+     /* where HE is at the film's moment: behind the two at the table; called, round it to Auntie Lily and the boy; then out to the path, past where the film's own eye always stood, and round to them. (c_zzahim.js may say it of his body as it stands: `himAt54`; these are the numbers it goes by: [seconds after "Brother, this one my nephew" begins, x, z], and after his own thought) */
+-    const HECOMES = [[0.09, -1.6, 99.5], [1.10, -0.55, 99.3], [2.10, 0.12, 98.25], [3.20, 0.42, 96.85], [3.80, 0.70, 96.25], [4.40, 1.3, 95.95]], HEGOES = [[0.6, 1.3, 95.95], [3.45, 0.33, 92.6]];
++    const HECOMES = [[0, -1.6, 99.05], [0.74, -1.6, 99.05], [0.75, -1.05, 99.42], [1.35, -0.42, 99.2], [2.2, 0.08, 98.3], [3.0, 0.42, 97.35], [3.65, 0.74, 96.8], [3.95, 0.74, 96.8], [4.78, 1.3, 95.95]], HEGOES = [[0.6, 1.3, 95.95], [3.45, 0.33, 92.6]];
+     let himAt54 = null;
+     const heOn = (L, u) => { if (u <= L[0][0]) return [L[0][1], L[0][2]]; let i = 0; while (i < L.length - 2 && u > L[i + 1][0]) i++; const a = L[i], b = L[i + 1], k = c01((u - a[0]) / (b[0] - a[0])); return [lp(a[1], b[1], k), lp(a[2], b[2], k)]; };
+     function heAt(t, T) { const H = himAt54 && himAt54(t, T); if (H) return H; if (!T || T.zv54o3 == null || T.ly54o2 == null) return RING.me; return t < T.zv54o3 + HEGOES[0][0] ? heOn(HECOMES, t - T.ly54o2) : heOn(HEGOES, t - T.zv54o3); }
+@@ -225,9 +225,11 @@
+         ['mala', S9('bn54o1', 2.3), S9('rs54o1', 0.4), 'benny'], ['mala', S9('rs54o1', 1.0), S9('rs54o1', 3.7), 'rose'], ['mala', S9('ry54o1', 0.8), S9('ly54o2', 1.9), 'ryan'], ['mala', S9('ds54o1', 0.9), S9('js54o3', 0.4), 'desmond'], ['mala', S9('ly54o3', 1.3), S9('ly54o3', 5.2), 'lily'],
+         ['ravi', S9('bn54o1', 1.5), S9('bn54o1', 4.6), 'benny'], ['ravi', S9('ly54o1', 1.6), S9('ly54o1', 4.4), 'lily'], ['ravi', S9('ds54o1', 1.5), S9('ds54o1', 4.2), 'desmond'], ['ravi', S9('js54o3', 1.0), S9('js54o3', 3.5), 'jason'], ['ravi', S9('ly54o3', 2.0), S9('ly54o3', 6.2), 'lily'],
+         ['meiling', S9('bn54o1', 3.2), S9('rs54o1', 2.0), 'rose'], ['meiling', S9('ly54o1', 0.8), S9('ly54o1', 4.0), 'lily'], ['meiling', S9('ds54o1', 0.8), S9('js54o3', 0.3), 'desmond'], ['meiling', S9('ly54o3', 1.0), S9('ly54o3', 4.8), 'lily'],
+-        ['desmond', S9('bn54o1', 1.9), S9('bn54o1', 4.5), 'benny'], ['desmond', S9('ly54o1', 1.2), S9('ly54o1', 4.4), 'lily'], ['desmond', S9('ly54o2', 2.6), S9('zv54o2', 1.4), 'me'], ['desmond', S9('js54o1', 0.5), S9('js54o1', 3.2), 'jason'] ]) if (a < 1e8) I[n].push({ a, b, to });
++        ['desmond', S9('bn54o1', 1.9), S9('bn54o1', 4.5), 'benny'], ['desmond', S9('ly54o1', 1.2), S9('ly54o1', 4.4), 'lily'], ['desmond', S9('ly54o2', 2.6), S9('zv54o2', 1.4), 'me'], ['desmond', S9('js54o1', 0.5), S9('js54o1', 3.2), 'jason'], ['jason', S9('ly54o3', 0.35), S9('ly54o3', 7.2), 'lily'] ]) if (a < 1e8) I[n].push({ a, b, to });
+       /* (they see him go when he is called) */
+-      if (T.ly54o2 != null) { I.benny.push({ a: T.ly54o2 + 1.7, b: T.ly54o2 + 3.9, to: 'me' }); I.rose.push({ a: T.ly54o2 + 1.9, b: T.ly54o2 + 5.2, to: 'me' }); }      // (he stood behind them: they see him go as he comes round the table)
++      if (T.ly54o2 != null) { I.benny.push({ a: T.ly54o2 + 0.4, b: T.ly54o2 + 3.4, to: 'me' }); I.rose.push({ a: T.ly54o2 + 0.6, b: T.ly54o2 + 4.6, to: 'me' }); }
++      /* (three friends at one supper: the joke is told to HIM as well, who sits between them at the table's head) */
++      if (T.bn54o1 != null && T.rs54o1 != null) { I.benny.push({ a: T.bn54o1 + 1.3, b: T.bn54o1 + 4.7, to: 'me' }); I.rose.push({ a: T.rs54o1 + 1.6, b: T.ly54o1 + 1.4, to: 'me' }); I.benny.push({ a: T.rs54o1 + 2.4, b: T.ly54o1 + 1.8, to: 'me' }); }      // (he stood behind them: they see him go as he comes round the table)
+       if (T.ly54o3 != null) I.ryan.push({ a: T.ly54o3 + 3.8, b: T.js54o4 - 0.1, to: 'us' });      // (he looks up from the road, once)
+       /* (28 Dec 2026, R295: "Old Changi Hospital. Down the road only.": every look in this film goes to what is spoken of, and the picture is taken from behind their backs: they look down the road, a little one after another. Not the boy: he has been looking out there all evening) */
+       if (T.js54o2 != null) RING.order.forEach((n, i) => { if (n !== 'ryan' && n !== 'jason') I[n].push({ a: T.js54o2 + 0.65 + RTURN.stag[i] * 1.6, b: T.js54o2 + 2.9 + RTURN.stag[i] * 1.4, to: 'road', slow: n === 'lily' || n === 'desmond' ? 1.5 : 1 }); });
+@@ -349,10 +351,35 @@
+     const FWAYS = new WeakMap(), FBACK = 2.4;      // (metres further from home than play's own places: what they walk in)
+     function fenceWays(T) { if (FWAYS.has(T)) return FWAYS.get(T); const t0 = T.zv54f4, cut = T.vision != null ? T.vision : T.end, st = STATION.fence.line, N = LINE.back.length, OUT = {}, IN = {};
+       const go = waysApart(FENCE.order.slice().sort((a, b) => FGO[a].go - FGO[b].go).map(n => { const q = FENCE.at[n], F = FGO[n], [s0, d0] = roadOf(q.x, q.z);
+-          return journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: cut + 0.1, off: FENCE.order.indexOf(n) * 0.43, beat: 0, side: d0 > 0 ? -1 : 1, acts: [{ t: t0 + F.go, go: roadWay(s0, s0 - F.v * (cut - t0 - F.go) - 1.5, d0, F.d, 3), v: F.v, up: 0.8 }] }); }), 0.7, cut, 'the fence, going');
++          return journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: cut + 0.1, off: FENCE.order.indexOf(n) * 0.43, beat: 0, side: d0 > 0 ? -1 : 1, acts: [...(n === 'jason' && T.zv54f1 != null ? [{ t: T.zv54f1 - 0.6, step: [-0.44, 0.10], secs: 0.75 }, { t: T.ly54f1 + 0.45, step: [0.34, -0.06], secs: 0.8 }] : []), { t: t0 + F.go, go: roadWay(s0, s0 - F.v * (cut - t0 - F.go) - 1.5, d0, F.d, 3), v: F.v, up: 0.8 }] }); }), 0.7, cut, 'the fence, going');
+       LINE.back.forEach((n, k) => { const p = lineSpot(k, N, st.s, st.dir), row = Math.floor(k / 2); IN[n] = journey(n, { at: roadPos(p.s + FBACK, p.d), ry: faceOut(p.s + FBACK), from: cut - 0.05, to: T.end + 0.2, off: k * 0.43, beat: 0.5 * (k % 2), acts: [{ t: (T.zv54f7 != null ? T.zv54f7 : T.end - 3.2) + 0.1 + 0.16 * row + 0.09 * (k % 2), go: [roadPos(p.s, p.d)], v: 1.3, up: 0.7, down: 0.8, then: p.ry }] }); });
+       const W = { go, IN, cut }; FWAYS.set(T, W); return W; }
+     function fenceF(t) { const W = fenceWays(FN54), J = t < W.cut ? W.go : W.IN; for (const n of FENCE.order) journeyF(cast[n], J[n], t); }
++    /* THEIR TELEPHONES ARE LIT (28 Dec 2026, MAIN's decision after two strangers read the storyboard: "whose torch? Nobody carries one", "nobody points, huddles or lifts a phone", "80 to 90 % black"): Jason's, Mei Ling's and Desmond's, from the first picture on, drawn as in ending D (beamAt, lensAt, poolAt; whoever stands before one is lit by it: c_castlight.js). What each lights says
++       who they are: JASON's goes all over the house, up past whoever looks down from it at "Hello? Anybody home?" (the picture from above: it passes over the lens), drops at his name, and is up there again with "Nothing happen leh"; MEI LING's goes up the stair a step at a time and finds the board's words; DESMOND's never leaves the ground at his own feet, but for once Jason's back, and is on the
++       road home before anybody has said so. Going home each lights the path before their own feet. Made of points and seconds: [second, point], each gone over to in the time before it */
++    const FPHONE = ['jason', 'meiling', 'desmond'];
++    function fencePts(T) { const S = RS.stair, L = XS.left, foot = P3(S, L - 0.6, 0.55), low = P3(S, L - 5.5, 3.1), top = P3(S, L - 0.4 - HILLTOP.run + 0.6, HILLTOP.rise + 1.0), wall = P3(S - HILLTOP.blk, L - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 5.2), win = P3(S - HILLTOP.blk - 5, L - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 2.2), up = [-22.9, 13.75, -157.7], bd = HILL54.at ? [HILL54.at.x, HILL54.at.y, HILL54.at.z] : top, js = FENCE.at.jason, ds = FENCE.at.desmond, own = (q, k) => [q.x + Math.sin(q.ry) * k, 0.03, q.z + Math.cos(q.ry) * k], home = P3(S - 9, -0.4, 0.05);
++      const one = P3(S, L - 1.9, 1.15), two = P3(S, L - 8.5, 4.7), three = P3(S, L - 11.5, 6.4);
++      return { jason: [[0, one], [1.4, one], [3.0, two], [4.8, three], [T.js54f1 + 1.6, two], [T.bn54f1 + 2, three], [T.ml54f1 + 1.2, three], [T.zv54f1 - 0.5, one], [T.zv54f1 + 1.6, one], [T.js54f2 - 0.1, two], [T.js54f2 + 0.35, wall], [T.js54f2 + 1.05, up], [T.js54f2 + 1.35, up], [T.ly54f1 + 0.1, wall], [T.ly54f1 + 0.75, own(js, 1.3)], [T.js54f3 - 0.35, own(js, 1.3)], [T.js54f3 + 0.45, two], [T.zv54f4 + 0.4, one], [T.zv54f4 + 1.5, own(js, 1.2)]],
++        meiling: [[0, foot], [2.4, foot], [5.0, low], [T.rs54f1, low], [T.bn54f1 + 1.5, top], [T.ml54f1 - 0.35, top], [T.ml54f1 + 0.5, bd], [T.zv54f1 + 0.9, bd], [T.zv54f1 + 2.0, foot], [T.zv54f4 + 0.4, foot], [T.zv54f4 + 1.5, own(FENCE.at.meiling, 1.2)]],
++        desmond: [[0, own(ds, 1.0)], [T.js54f2 + 0.2, own(ds, 1.0)], [T.js54f2 + 0.75, [js.x, 1.35, js.z]], [T.ly54f1 + 1.2, [js.x, 1.2, js.z]], [T.zv54f2 + 1.6, own(ds, 1.1)], [T.ds54f1 + 0.6, own(ds, 1.1)], [T.ds54f1 + 1.7, home], [T.zv54f4 + 0.4, home], [T.zv54f4 + 1.5, own(ds, 1.2)]] }; }
++    /* (what a light falls on: a patch of what is there made brighter by it, as ROAD's on the path are: two laid over each other, for a picture's colour cannot be more than one; it faces the lens and stands a hand before what it lights. A telephone reaches a stair, never a wall thirty metres off: it falls off as light does) */
++    const FSPOT = [], FPT = new WeakMap(), _fsM = new THREE.Vector3();
++    function spotsMake() { if (FSPOT.length) return; const pic = blackPic54(64, 64, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(u, v * 2 - 1)), 1.25)), g = new THREE.PlaneGeometry(1, 1); owned.push(g);
++      for (let i = 0; i < 3; i++) FSPOT.push([0, 1].map(k => { const q = new THREE.Mesh(g, litMat54(pic, 0xffffff)); q.visible = false; q.frustumCulled = false; q.renderOrder = 5; q.name = "a telephone's light on the stair"; gR.add(q); return q; })); }
++    function spotAt(i, to, k, size) { for (const q of FSPOT[i] || []) { q.visible = k > 0.01; if (!q.visible) continue; camera.getWorldPosition(_fsM); const d = Math.hypot(_fsM.x - to[0], _fsM.y - to[1], _fsM.z - to[2]) || 1, u = Math.min(0.6, size * 0.4) / d; q.position.set(to[0] + (_fsM.x - to[0]) * u, to[1] + (_fsM.y - to[1]) * u, to[2] + (_fsM.z - to[2]) * u); q.lookAt(_fsM); q.scale.setScalar(size); q.material.color.setRGB(0.86 * k, 0.93 * k, 1.0 * k); } }
++    function fencePhones(t, T) { beamsMake(); spotsMake(); if (!FPT.has(T)) FPT.set(T, fencePts(T)); const L = FPT.get(T), up = 1 - smo(c01((t - T.zv54f4 - 0.35) / 1.1)); DBM.few = up > 0;      // (`few`: only these three are held up; the others' hang and light the path: c_castlight.js. Theirs go down as he says "We go back the same way.")
++      FPHONE.forEach((n, i) => { const P = cast[n], M = DBM.list[i], K = L[n]; if (!P || !P.group || !M) return; P.noPhone54 = up > 0; if (!(up > 0)) { M.visible = false; DBM.lens[i].visible = false; spotAt(i, [0, 0, 0], 0, 1); return; } const g = P.group.position, ry = P.group.rotation.y;
++        let k = 0; while (k < K.length - 1 && t >= K[k + 1][0]) k++; const a = K[k][1], b = K[k + 1], u = b ? rtEase(c01((t - K[k][0]) / Math.max(0.05, b[0] - K[k][0]))) : 0, q = b ? b[1] : a, sway = n === 'desmond' ? 0.05 : 0.16, w = Math.hypot(a[0] - g.x, a[2] - g.z) > 8 ? 2.2 : 1;
++        const to = [lp(a[0], q[0], u) + sway * w * Math.sin(t * 1.1 + i * 2.1), lp(a[1], q[1], u) + sway * w * 0.7 * Math.sin(t * 0.8 + i), lp(a[2], q[2], u) + sway * w * Math.sin(t * 0.9 + i * 1.3)];
++        const from = handROf(P, { x: g.x, z: g.z, ry }), far = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]), op = up * (n === 'desmond' ? 0.055 : 0.075);
++        if (n === 'meiling') HILL54.lit = HILL54.at ? 0.85 * smo(c01(1 - Math.hypot(to[0] - HILL54.at.x, to[1] - HILL54.at.y, to[2] - HILL54.at.z) / 3.2)) : 0;      // (the board answers whoever's light is on it: b_yhill.js hillTick)
++        /* (the shaft of it in the damp air: seen, and no more; it goes out before it reaches what it falls on) */
++        const st = 0.86; beamAt(M, from, [from[0] + (to[0] - from[0]) * st, from[1] + (to[1] - from[1]) * st, from[2] + (to[2] - from[2]) * st], op * (far < 4 ? 0.10 : 0.22)); lensAt(i, from, op); DBM.pool[i].visible = false; spotAt(i, to, up * (n === 'desmond' ? 0.7 : 1) * Math.min(1, 40 / (far * far)), Math.min(4.5, 0.7 + 0.34 * far));
++        /* (it passes over whoever looks down from the top: a point that opens to a glare as it comes round to the lens) */
++        if (DBM.lens[i].visible) { camera.getWorldPosition(_fvC); const dx = _fvC.x - from[0], dy = _fvC.y - from[1], dz = _fvC.z - from[2], d = Math.hypot(dx, dy, dz) || 1, c = ((to[0] - from[0]) * dx + (to[1] - from[1]) * dy + (to[2] - from[2]) * dz) / (d * far), h = Math.pow(Math.max(0, c), 90); DBM.lens[i].scale.setScalar(0.085 + 0.004 * d + 0.10 * d * h); } }); }
++    function fencePhonesOff() { beamsOff(); DBM.few = false; HILL54.lit = 0; for (const [a, b] of FSPOT) a.visible = b.visible = false; for (const n of FPHONE) if (cast[n]) cast[n].noPhone54 = false; }
+     function picFence(T) {
+       const eye = P3(RS.stair - 1.4, -0.5, EYE), dA = XS.left - 0.6, dB = XS.left - 0.4 - HILLTOP.run;
+       const foot = P3(RS.stair, dA, 0.5), top = P3(RS.stair, dB + 0.4, HILLTOP.rise + 1.2), wall = P3(RS.stair - HILLTOP.blk, dB - 7, HILLTOP.rise + 5.5);
+@@ -379,9 +406,10 @@
+         keys.push(keyAt(L6 + 3.9, 'the roof', eye, PA.roof, { fp: 54, fd: 47 }));
+         keys.push(keyAt(T.home, 'all of it', eye, PA.all, { fp: 64, fd: PA.fdAll }));
+       }
++      if (T.past != null) keys.push(keyAt(T.past, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, cut: true }));      // (from T.home to here the picture is not his eyes: he goes past them to the front)
+       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, turn: true }));
+       keys.sort((a, b) => a.t - b.t);
+-      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); fenceLooks(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, premOff);
++      return stubFilm('fence', keys, [[0, 'HILL']], (t) => { fenceF(t); fenceLooks(t, T); fencePhones(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, () => { premOff(); fencePhonesOff(); });
+     }
+     /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
+        the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
+diff --git a/masters/v32.0/parts/c_zzahim.js b/masters/v32.0/parts/c_zzahim.js
+index 73386ab7..56081d33 100644
+--- a/masters/v32.0/parts/c_zzahim.js
++++ b/masters/v32.0/parts/c_zzahim.js
+@@ -26,8 +26,10 @@
+     const HIM54 = cast.zavier ? ctx.lib.himself(THREE, { P: cast.zavier, put, pose, look: lookNow, back: lookBack, yaw, pitch, camera, lines: LINES, secs: SECS, get who() { return NAME54; }, person: (n) => cast[n], all: NINE, films: [FILMSAPI.films, ['open', 'fence', 'turn'], FILMSAPI], way: himWay54, to: HIMTO54, thinks: HIMTHINKS54,
+       /* THE SUPPER: HE BEGINS AMONG THEM (28 Dec 2026: two readers of the storyboard who heard nothing took the man who stood before them all from the first second for a stranger, or a ghost). He stands at the old couple's table with them; is called ("Brother, this one my nephew") and comes, round behind Auntie Rose, in the light, to a step behind the boy's shoulder, and turns to
+          him: "Welcome, Ryan." There he is one of ten people: he looks at whoever speaks, at the boy, and once where the boy looks. When it has fallen to him he makes up his mind, goes through them out onto the path, where the film's own eyes have stood all along, says the first word with his last step and the rest to their faces (DIR's places and seconds, seen on both screens: ag/dir/OUT/PLACES-OPENING.md) */
+-      marks: { open: (T) => [[0, { x: -1.6, z: 99.5, ry: Math.PI }], [T.ly54o2 + 0.09, { cut: false, go: [[T.ly54o2 + 0.09, -1.6, 99.5], [T.ly54o2 + 1.10, -0.55, 99.3], [T.ly54o2 + 2.10, 0.12, 98.25], [T.ly54o2 + 3.20, 0.42, 96.85], [T.ly54o2 + 3.80, 0.70, 96.25], [T.ly54o2 + 4.40, 1.30, 95.95]] }], [T.ly54o2 + 4.55, { cut: false, x: 1.30, z: 95.95, ry: 1.03 }], [T.js54o2 - 0.11, { x: 1.301, z: 95.95, ry: 1.9 }], [T.js54o3 - 0.16, { x: 1.30, z: 95.95, ry: 1.75 }], [T.ly54o3 - 0.16, { x: 1.301, z: 95.95, ry: 2.3 }], [T.js54o4 - 0.16, { x: 1.30, z: 95.95, ry: 3.35 }], [T.zv54o3 + 0.45, { cut: false, go: [[T.zv54o3 + 0.6, 1.30, 95.95], [T.zv54o3 + 3.45, 0.33, 92.60]] }], [T.zv54o3 + 3.6, { cut: false, x: 0.33, z: 92.60, ry: 0.12 }], [T.zv54o4 + 3.4, { x: 0.331, z: 92.60, ry: 0.12 }], [T.road + 0.3, null]], turn: (T) => [[T.above, { out: true }], [T.back, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, T.rs54o1 - 0.1, 'benny'], [T.rs54o1 - 0.1, T.ly54o1 - 0.1, 'rose'], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.js54o2, 'jason'], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.17, 'desmond'],
+-          [T.js54o3 - 0.17, T.ly54o3 - 0.1, 'ryan'], [T.ly54o3 - 0.1, T.ly54o3 + 3.7, 'lily'], [T.ly54o3 + 3.7, T.js54o4 - 0.16, [2.6, 1.3, 82]], [T.js54o4 - 0.16, T.js54o4 + 0.95, [2.6, 1.3, 82]], [T.js54o4 + 0.95, T.js54o4 + 2.5, [-0.9, 1.5, 95.55]], [T.js54o4 + 2.5, T.zv54o3 + 3.4, [0.33, 1.45, 84]], [T.zv54o3 + 3.4, T.zv54o4 + 1.4, 'lily'], [T.zv54o4 + 1.4, T.zv54o4 + 3.4, 'jason'], [T.zv54o4 + 3.4, T.zv54o4 + 5.4, 'jason'], [T.zv54o4 + 5.4, T.ds54o2, 'lily'], [T.ds54o2, T.ds54o2 + 2.6, 'desmond']], D: himAltar54,
++      marks: { open: (T) => [[0, { x: -1.6, z: 99.05, ry: Math.PI, sit: 0.445, eye: 1.2 }], [T.ly54o2 + 0.75, { go: [[T.ly54o2 + 0.75, -1.05, 99.42], [T.ly54o2 + 1.35, -0.42, 99.2], [T.ly54o2 + 2.2, 0.08, 98.3], [T.ly54o2 + 3.0, 0.42, 97.35], [T.ly54o2 + 3.65, 0.74, 96.8]] }], [T.ly54o2 + 3.75, { cut: false, x: 0.74, z: 96.8, ry: 1.7 }], [T.ly54o2 + 3.9, { cut: false, go: [[T.ly54o2 + 3.95, 0.74, 96.8], [T.ly54o2 + 4.78, 1.30, 95.95]] }], [T.ly54o2 + 4.85, { x: 1.30, z: 95.95, ry: 1.03 }], [T.js54o2 - 0.11, { x: 1.301, z: 95.95, ry: 1.9 }], [T.js54o3 - 0.16, { x: 1.30, z: 95.95, ry: 1.75 }], [T.ly54o3 - 0.16, { x: 1.301, z: 95.95, ry: 2.3 }], [T.js54o4 - 0.16, { x: 1.30, z: 95.95, ry: 3.35 }], [T.zv54o3 + 0.45, { cut: false, go: [[T.zv54o3 + 0.6, 1.30, 95.95], [T.zv54o3 + 3.45, 0.33, 92.60]] }], [T.zv54o3 + 3.6, { cut: false, x: 0.33, z: 92.60, ry: 3.45 }], [T.zv54o4 - 0.15, { x: 0.331, z: 92.60, ry: 0.12 }], [T.turn - 0.15, null]], turn: (T) => [[T.above, { out: true }], [T.back, null]],
++        /* (stand-in, DIR 13:35, for HIM: "We stop here. Nobody goes up.": as Jason sets a foot for the stair he takes a step before him; and at the end, when they have stopped and wait for him two by two, he goes past them along the hill's side to the front) */
++        fence: (T) => [[T.zv54f1 - 0.15, { x: -3.39, z: -174.18, ry: 1.6 }], [T.zv54f1 + 0.05, { cut: false, go: [[T.zv54f1 + 0.1, -3.39, -174.18], [T.zv54f1 + 0.75, -2.82, -174.08]] }], [T.zv54f1 + 0.9, { cut: false, x: -2.82, z: -174.08, ry: 1.6 }], [T.js54f2 - 0.15, null], [T.back + 0.02, { x: -3.3, z: -174.05, ry: -0.35 }], [T.vision - 0.02, null], [T.home - 0.15, { go: [[T.home - 0.1, -4.35, -174.2], [T.home + 0.9, -3.4, -172.85], [T.home + 2.2, -1.75, -171.95], [T.home + 2.9, -0.76, -171.7]] }], [T.past, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, T.rs54o1 - 0.1, 'benny'], [T.rs54o1 - 0.1, T.ly54o1 - 0.1, 'rose'], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.js54o2, 'jason'], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.17, 'desmond'],
++          [T.js54o3 - 0.17, T.ly54o3 - 0.1, 'ryan'], [T.ly54o3 - 0.1, T.ly54o3 + 3.7, 'lily'], [T.ly54o3 + 3.7, T.js54o4 - 0.16, [2.6, 1.3, 82]], [T.js54o4 - 0.16, T.js54o4 + 0.95, [2.6, 1.3, 82]], [T.js54o4 + 0.95, T.js54o4 + 2.5, [-0.9, 1.5, 95.55]], [T.js54o4 + 2.5, T.zv54o4 - 0.16, [1.6, 1.5, 82]], [T.zv54o4 - 0.16, T.zv54o4 + 1.4, 'lily'], [T.zv54o4 + 1.4, T.zv54o4 + 3.4, 'jason'], [T.zv54o4 + 3.4, T.zv54o4 + 5.4, 'jason'], [T.zv54o4 + 5.4, T.ds54o2, 'lily'], [T.ds54o2, T.ds54o2 + 2.6, 'desmond']], D: himAltar54,
+           /* (A: they have gone: he turns round to the balcony, where the boy sat, and then to the trees beyond it, by daylight) */
+           A: (T) => [...himAltar54(T), [T.zv54A13 - 0.5, T.zv54A13 + 4.6, [MORNAT.stool[0], 0.9, MORNAT.stool[1]]], [T.zv54A13 + 4.6, T.black, [HX - 0.9, 1.5, 12]]],
+           /* (B: "Don't look up": his head comes up at the end of the picture from above, and his eyes go over the eight who do, and back to the boy; on the balcony the boy, then up and out over the rail as he thinks it: "Next time we walk away first") */
+diff --git a/masters/v32.0/parts/z_tail.js b/masters/v32.0/parts/z_tail.js
+index 6355a54d..aa86574d 100644
+--- a/masters/v32.0/parts/z_tail.js
++++ b/masters/v32.0/parts/z_tail.js
+@@ -37,11 +37,13 @@
+   const FN54 = (() => {
+     const T = tl(0.4, [['@stair'], [1.6], ['@top'], [2.4], ['@wall'], [2.2], ['@group'], [0.8], ['js54f1', 0.4], ['rs54f1', 0.4], ['bn54f1', 0.5], ['ml54f1', 0.4],
+                        ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8],
+-                       ['@back'], [0.9], ['zv54f5', 0.2], ['@vision'], [1.2], ['zv54f6', 0.6], ['@home'], [0.5], ['zv54f7', 0.5], ['@stop']]);
++                       ['@back'], [0.9], ['zv54f5', 0.2], ['@vision'], [1.2], ['zv54f6', 0.6], ['@home'], [1.3], ['zv54f7', 0.7], ['@stop']]);
+     /* (the plan's order: Jason, Auntie Rose, Uncle Benny, Mei Ling, his "We stop here", Jason's call, Auntie Lily, his answer,
+        his thought, Jason, Desmond, his last line; then R101's premonition: he looks back at the buildings alone, "Something made
+        me look back. I opened my sight.", his sight opens on them (T.vision), "Red smoke, all over the building...", it shuts
+        as he turns to the road (T.home), "Walk faster. Don't stop for anything.": the way back's game begins where it ends) */
++    /* (28 Dec 2026, two strangers: "they have just set off that way, so why is the pavement empty?": a second more, for one picture of the nine who have stopped and wait for him; `past`: he is at their head, and the picture becomes his own eyes) */
++    T.past = T.zv54f7 + 0.95;
+     T.end = T.stop + 0.3;
+     return T;
+   })();
+@@ -96,18 +98,18 @@
+   const LIFE54 = (() => {
+     const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+     return {
+-      intro: { hand: 1, float: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
++      intro: { hand: 1, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O), cut: [
+         [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+         [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+         [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+         [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+       ] },
+-      fence: N(1.1),
+-      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
+-      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
+-      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]] }),
+-      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]] }),
+-      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]] })
++      fence: Object.assign(N(1.1), { shots: SHOTS54.fence(FN54) }),
++      turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]], shots: SHOTS54.turn(TN54) },
++      endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]], shots: SHOTS54.A(E.A) }),
++      endB: Object.assign(N(1.2), { at: [[1.4, { hand: 0.5 }], [8, {}], [E.B.morning, day]], shots: SHOTS54.B(E.B) }),
++      endC: Object.assign(N(1.3), { at: [[0, { hand: 0.5 }], [5.6, {}], [E.C.morning, day]], shots: SHOTS54.C(E.C) }),
++      endD: Object.assign(N(1.4), { at: [[21, { hand: 0.6 }], [30, {}], [E.D.morning, day]], shots: SHOTS54.D(E.D) })
+     };
+   })();
+ 

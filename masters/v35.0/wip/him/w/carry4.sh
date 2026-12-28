@@ -1,0 +1,5 @@
+#!/bin/bash
+# carry3.sh [<folder of mine>]: everybody's work and mine there as ONE diff over its tip (without the heads and the big lips' files the card has), and my questions, to the card's /root/him/in, through the farm
+S=/tmp/claude-0/s/917798009212/scratchpad; W=$S/ag/him/w; cd ${1:-$S/ag/him/t4}; git diff --binary HEAD -- . ':!src/chapters' ':!assets/*.glb' ':!tools/net/*.json.gz' ':!*.npy' ':!masters/v34.0/faces/data/e5c4-rows.json.gz' > $W/all.diff
+rm -rf $W/ask/*; cp $W/q*.js $W/proof.mjs $W/con.mjs $W/speck.mjs $W/speck.py $W/ask/; cp $W/all.diff $W/ask/all.diff; tar cJf $W/all.txz -C $W ask; base64 -w 200 $W/all.txz > $W/himall.txt; echo "$(stat -c %s $W/all.diff) bytes of diff, $(stat -c %s $W/himall.txt) sent, $(md5sum $W/all.txz | cut -c1-12)"
+cd /home/user/Encounters; timeout 170 python3 -I tools/farm/farm.py ask "himall" "mkdir -p /root/him/in; base64 -d farm-with/himall.txt > /root/him/in/all.n; mv /root/him/in/all.n /root/him/in/all.txz; md5sum /root/him/in/all.txz" --with $W/himall.txt --light --by HIM --on ${CARD:-card1} --twice 2>&1 | grep "ASKED\|not sent" | cut -c1-120

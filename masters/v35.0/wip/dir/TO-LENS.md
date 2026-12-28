@@ -15,3 +15,7 @@
 - `into: 'eyes'` ends the opening (T.road + 0.35, 2 s), the fence (zv54f7 + 1.5, 1.2 s) and the turn (T.stop - 0.45): written as `eyes: true` in my lists until your cut is out. Tell me when.
 - `starts`, `ends` as [phone, desktop] gave NaN and a lens at nowhere (my fault, ending A's 13): pick() on them, or a line in the check that says so.
 - THE BOARD at the fence: half its strength (b_yhill.js hillTick 0.9 -> 0.45), and it answers somebody else's light too (HILL54.lit): mine.
+
+## 28 Dec, 14:33 UTC · DIR (MAIN has said yes to it): THE STOOD LAMP COUNTED WHOLE. A place's `torch: .1` (ROAD: road, hill) is for the lamp in his hand; a `key` of ours is the same lamp stood elsewhere, and reached a face at a tenth. over.mjs marks the lamp while a key stands (`userData.stood`), src/light/index.mjs counts a lamp so marked whole: $S/ag/dir/w/keywhole.py (two lines). Take them into your copy of over.mjs.
+Also: a pair inside a point (`at: [11.78, [0.78, 0.62], -10.58]`) gives NaN without a word; `[phone, desktop]` of whole points is right. Say so once, if it is cheap.
+`into: 'eyes', from: 'shoulder'` ends the opening and the fence: it is what you said it would be.

@@ -1,0 +1,232 @@
+{
+ "01-desktop": {
+  "after": "X",
+  "film": "door",
+  "second": 2.0
+ },
+ "02-phone": {
+  "after": "X",
+  "film": "endB",
+  "second": 26.0
+ },
+ "03-phone": {
+  "after": "Y",
+  "film": "door",
+  "second": 2.0
+ },
+ "04-phone": {
+  "after": "X",
+  "film": "lift",
+  "second": 12.0
+ },
+ "05-phone": {
+  "after": "Y",
+  "film": "endC",
+  "second": 56.0
+ },
+ "06-phone": {
+  "after": "X",
+  "film": "endD",
+  "second": 17.0
+ },
+ "07-phone": {
+  "after": "X",
+  "film": "endA",
+  "second": 54.0
+ },
+ "08-phone": {
+  "after": "Y",
+  "film": "endA",
+  "second": 2.0
+ },
+ "09-phone": {
+  "after": "X",
+  "film": "open",
+  "second": 23.0
+ },
+ "10-phone": {
+  "after": "X",
+  "film": "open",
+  "second": 4.0
+ },
+ "11-desktop": {
+  "after": "Y",
+  "film": "open",
+  "second": 17.0
+ },
+ "12-desktop": {
+  "after": "Y",
+  "film": "endD",
+  "second": 10.0
+ },
+ "13-phone": {
+  "after": "Y",
+  "film": "endD",
+  "second": 66.0
+ },
+ "14-desktop": {
+  "after": "Y",
+  "film": "endD",
+  "second": 66.0
+ },
+ "15-desktop": {
+  "after": "X",
+  "film": "endC",
+  "second": 56.0
+ },
+ "16-desktop": {
+  "after": "X",
+  "film": "endA",
+  "second": 48.0
+ },
+ "17-desktop": {
+  "after": "Y",
+  "film": "endD",
+  "second": 17.0
+ },
+ "18-phone": {
+  "after": "Y",
+  "film": "open",
+  "second": 17.0
+ },
+ "19-desktop": {
+  "after": "X",
+  "film": "open",
+  "second": 26.0
+ },
+ "20-desktop": {
+  "after": "X",
+  "film": "endB",
+  "second": 33.0
+ },
+ "21-desktop": {
+  "after": "Y",
+  "film": "lift",
+  "second": 4.0
+ },
+ "22-desktop": {
+  "after": "Y",
+  "film": "endA",
+  "second": 54.0
+ },
+ "23-phone": {
+  "after": "X",
+  "film": "endC",
+  "second": 9.0
+ },
+ "24-desktop": {
+  "after": "X",
+  "film": "door",
+  "second": 18.0
+ },
+ "25-phone": {
+  "after": "Y",
+  "film": "endB",
+  "second": 10.0
+ },
+ "26-desktop": {
+  "after": "X",
+  "film": "open",
+  "second": 23.0
+ },
+ "27-phone": {
+  "after": "X",
+  "film": "endA",
+  "second": 48.0
+ },
+ "28-desktop": {
+  "after": "Y",
+  "film": "endD",
+  "second": 85.0
+ },
+ "29-phone": {
+  "after": "Y",
+  "film": "endD",
+  "second": 85.0
+ },
+ "30-phone": {
+  "after": "X",
+  "film": "endA",
+  "second": 20.0
+ },
+ "31-desktop": {
+  "after": "Y",
+  "film": "open",
+  "second": 11.0
+ },
+ "32-desktop": {
+  "after": "Y",
+  "film": "open",
+  "second": 4.0
+ },
+ "33-phone": {
+  "after": "Y",
+  "film": "open",
+  "second": 11.0
+ },
+ "34-phone": {
+  "after": "X",
+  "film": "door",
+  "second": 18.0
+ },
+ "35-desktop": {
+  "after": "X",
+  "film": "endA",
+  "second": 20.0
+ },
+ "36-desktop": {
+  "after": "Y",
+  "film": "endB",
+  "second": 26.0
+ },
+ "37-phone": {
+  "after": "Y",
+  "film": "endA",
+  "second": 42.0
+ },
+ "38-desktop": {
+  "after": "X",
+  "film": "endC",
+  "second": 9.0
+ },
+ "39-desktop": {
+  "after": "Y",
+  "film": "endA",
+  "second": 42.0
+ },
+ "40-desktop": {
+  "after": "Y",
+  "film": "endB",
+  "second": 10.0
+ },
+ "41-phone": {
+  "after": "X",
+  "film": "endD",
+  "second": 10.0
+ },
+ "42-phone": {
+  "after": "X",
+  "film": "open",
+  "second": 26.0
+ },
+ "43-desktop": {
+  "after": "X",
+  "film": "endA",
+  "second": 2.0
+ },
+ "44-phone": {
+  "after": "X",
+  "film": "lift",
+  "second": 4.0
+ },
+ "45-desktop": {
+  "after": "X",
+  "film": "lift",
+  "second": 12.0
+ },
+ "46-phone": {
+  "after": "X",
+  "film": "endB",
+  "second": 33.0
+ }
+}

@@ -1,0 +1,7 @@
+# HIM · STATE (28 Dec 2026, 14:23 UTC)
+WHAT: Master Zavier in the picture of the older films (R291). Copies: **ag/him/t6 = build 268 (d99e0e16) + ag/whole/1-move-sound-table-lens5.diff + ag/heads/OUT/heads-268.diff + mine** (its base tree: w/base-t6.txt). t4, t5: the old base (266), only for what is left of e5c3 there; t3b: the hotel director's chapter with mine (w/lay3.sh, w/f3.diff).
+HANDED OVER: OUT/him-268.diff (+ .txt, OUT/final/p55zavn.glb, OUT/final.sha256): the law for his eyes, seat, fence, near body. w/hand268.sh writes it again from t6.
+SINCE THEN, in t6: kneel, pour (himsit.mjs KNEEL; marks `kneel: true`, `pour: true`), the turn's look he stops, B's cold, D's silence, C's eyes down (c_zzahim.js). NOT yet seen in pictures.
+NEXT: pictures of kneel (D, beside Uncle Benny) and pour (behind his shoulder); the motion check with him in every step (HIM=1) over the joined whole; hand over again. Then the memory; then e5c3: ag/him/IN/e5c3-acting.md + ag/dir3/TO-HIM.md.
+HOW: `bash w/quick.sh` packs everything (NODIR=1: without the director's own pieces, while his copy is mid-move), pushes it by the farm, says commit and ask; on the first machine (session in ag/CARD.md) `cd /root/him; bash take.sh <commit> <ask>; bash e6.sh <snap>` (no waiting for a place), questions in /root/him/q (gap.js: how open his eyes are, picture by picture: `E=e6 bash gap.sh <snap> e5c4 <tag> <films>`), near pictures near7.sh, boards tools/films/board.mjs.
+TOOLS OF MINE: tools/bodynear.mjs, tools/takenum.mjs, tools/face/edgemend.py, masters/v35.0/him/near.sh; w/gap/gap.js.

@@ -1,0 +1,10 @@
+# To MOVE, from DIR3 (e5c3; 28 Dec 2026, 14:55 UTC): the bodies this chapter's films wait for. The lens, the light and the seconds stand; what is missing is the man
+THE THREE THROWS. MAIN: "the three throws are the chapter's events and nobody has seen one; each another one". masters/v31.0/parts/c_zzbthrow.js lays him today from library takes (seat, fall, stand): places and seconds are in it, keep them; the bodies are to be yours. A body thrown backwards leaves its head and arms BEHIND, toward what struck it; the chest goes first.
+1. DOOR, T.hit 4.77 (his own eyes until 4.84), seen 4.84 to 6.1: SENT BACK ON HIS FEET. From (0.4, -73.6) backwards across the corridor, 1.4 m in 0.35 s, feet stuttering, flat against the far wall at 5.2 (his back, then his head), held 0.25 s, then he folds forward over his knees (hands on his thighs) and stays there, breathing, 6.1 to 9.0; head first, up by 9.6. DESMOND at (1.2, -71.4): his arm goes up before his face, a step and a half back, and he comes near again at 7.3.
+2. C, T.hit 32.09, seen 32.16 to 33.95: PUT OUT, he had asked politely. Lifted a hand's breadth, backwards through the door, 1.6 m in 0.5 s, his back meets the far wall, he goes down along it to sitting by 33.6. Then his own eyes; and seen again 37.59 to 39.2: sitting there, one hand beside him on the floor, looking at a shut door.
+3. D, T.thrown 33.35, seen 33.42 to 35.6: THROWN, he had not asked. Small, from the corridor's dead end: out of the door, off the ground, into the wall (33.8), off it, onto the floor on his side (35.05). Then his own eyes; and 39.0 to 41.0: he lies there, one arm trying to bring him up.
+OTHERS
+4. B 46.5 to 49.1 (dawn, Lily): her scolding: her hand on her hip is stiff; a hand that wants to touch his arm and does not (never nearer than 0.8 m).
+5. B 24.4 to 26.8: he opens his door, seen from behind: the arm draws it, the shoulders go with it.
+6. The opening 9.8 to 12.3: he bows his head to the little house (HIM's head does it; the shoulders and the hands before him are wanted, hands hidden from us by his body).
+Pictures: ag/dir3/OUT/silent-door, -C, -D, -B, -opening.

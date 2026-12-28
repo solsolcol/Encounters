@@ -1,3 +1,0 @@
-#!/bin/bash
-# cut.sh <name> : my whole piece over the tip, as OUT/<name>.diff (binary, to be laid with git apply --index --binary) and its text alone
-S=/tmp/claude-0/s/917798009212/scratchpad/ag/move; cd $S/t2; git add -A -- . ':!node_modules'; git diff --cached --binary > $S/OUT/$1.diff; git diff --cached --stat | cat; git diff --cached -- . ':!assets' > $S/OUT/$1.text.diff; git reset -q; ls -la $S/OUT/$1.diff $S/OUT/$1.text.diff | awk '{print $5,$9}'; T=$(mktemp -d); mkdir -p $T/x && git -C $S/t2 apply --check --cached $S/OUT/$1.diff && echo "applies on $(git log --oneline -1 | cut -c1-60)"; rm -rf "${T:?}"

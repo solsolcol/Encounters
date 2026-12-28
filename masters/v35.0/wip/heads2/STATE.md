@@ -1,12 +1,5 @@
-# HEADS2 · STATE (S=/tmp/claude-0/s/917798009212/scratchpad; tree: $S/ag/heads2/tree; card 1: /root/heads2; card 2 is off)
-13:40 UTC, 28 Dec 2026
-MY TREE: on fe42ae266b3104af262cc462c9730a38c78f6b83 (build 266 + farm notes); HEADS' (12:05, jawties.py + finish.sh of 13:07) + HIM's pieces in the INDEX (w/base.sh <commit> lays them anew), `git diff` = my own change alone (new files: git add -N first).
-HOME: w/b.sh e5c2 (or e5c3) assembles that one and builds; `node tools/face/lates.mjs e5c2|e5c3` PASS; motion check both frames both chapters NOTHING NEW (its second half reads older chapters now: page.js); chaptertest: only the faces' passes missing.
-CARD 1: sendall.sh -> up.sh <link> <whole commit>; make5.sh <link> = that + both heads by the recipe masters/v31.0/people/heads.sh from orig/ (the bodies as delivered) into rec/{pim,darren}/out; near/near.sh <tag> <dist> <rows> <ch> <films> <phone|desk> <what=sec ..> pictures (r52.json near e5c2, r0.json the film's own lens, r3.json near e5c3); waits.sh the wait and the memory; chk/ the net.
-MEASURED (a phone's page, a quarter of the speed; live 266 against mine): e5c2 the film 15.7 -> 16.8 s after Start, the page's own work 14.5 -> 16.1 s, card 1,662 -> 1,713 MB (43 of it his rolled eyes' two sheets, loaded before and not in the middle of the shot), page 258 -> 304 MB. e5c3 (with HIM's Zavier in it) 9.0 -> 12.2 s, work 8.7 -> 11.6 s, card 1,141 -> 1,231, page 231 -> 350.
-NET: e5c3 THE SAME (0 refused); e5c2 reasons written (tools/net/allow/e5c2-faces.json), to be run again.
-PIM: near pictures good before; e5c3 has now a small spark (glint .45) and a head that goes with the eyes only for a look of over a second: pictures to be taken again.
-DARREN: seen: hair, neck, teeth, the taken face with R19's dark crescent, the glow whole: good; last change (eyes a little wider, less spark, he says it to the table) NOT yet seen.
-NEXT: rec/ files -> assets (home too) -> build -> pictures e5c2 + e5c3 phone and desk -> known rows + pass.json -> net e5c2 -> judge's pairs -> newest tip + HEADS'/HIM's newest under it -> OUT/pim.diff, OUT/darren.diff.
-STILL WRONG, SEEN: Pim's few loose strands read as thin black wires; lighter skin under her nose, dark under her eyes (her paint). Darren: a small dark tab of skin at the corner of his jaw as he bows and turns (smaller than today's).
-ADDRESSES: $S/heads2-private/put.sh <file> (5 left); on card 1 /root/home.sh (13 left, everybody's).
+# HEADS2 · STATE · 28 Dec 2026, 14:45 UTC
+NOW: both faces are made and looked at; my tree ($S/ag/heads2/tree) stands on d99e0e16 (268) + HEADS' piece of 13:43 + HIM's him.diff IN ITS INDEX; `git diff` = my own change alone (after `git add -N . ':!node_modules'`).
+FINAL FILES: keepglb/ (p53pimhf 9f17b96d.., p52darrenhf 65a97e21.., p52darren 14982466.., two eyes' sheets) = tree/assets = card1:/root/heads2/mine.
+THIS HOUR: Pim's bag stood out under her lip once her smile was taken back: mouthnew.mjs --held=1.5; `voice` (mix.mjs: how wide a mouth goes for its words); brows; Darren's eyes wider, both bodies tied alike at the throat, glow slack .010; the shade under a jaw (folk.mjs `jaw`, Darren); Desmond's modelled worry taken back (`made` browInnerUp): being tried at .5 .8 1.0 (card near/b5 b8 b10 beside b0).
+NEXT: pick Desmond's strength; build; both chapters' motion (phone, desk), lates, net, inventory, chaptertest; known rows + pass.json for the new Pim (sha 9f17b96d6abfe6f2); judge's pairs (w/judge.py); re-lay onto the newest tip (270 = f8d7348e: e5c3's hotel) + HEADS + HIM; the diffs; hand over.

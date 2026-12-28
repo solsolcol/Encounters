@@ -1,0 +1,6 @@
+import sys,re,subprocess,os; f='/tmp/claude-0/s/917798009212/scratchpad/ag/heads/tree/masters/v32.0/people/ryanhead.py'; s=open(f).read(); s=s[:s.index('# ======== his head')]; sys.argv=['x','/dev/null',sys.argv[1],'/tmp/frx',sys.argv[2]]; s=s.replace("__file__","'"+f+"'"); exec(s)
+sys.path.insert(0,'/tmp/claude-0/s/917798009212/scratchpad/ag/heads/hair'); from draw import shade
+l=Head(dump(LIGHT,'light')); q=l.P['body']; Q,NQ,UQ,TQ=q['pos'],q['nor'],q['uv'],q['ix'].astype(int); hh=Head(dump('/tmp/claude-0/s/917798009212/scratchpad/ag/heads/scratch/r1/p54ryanhf.glb','head')); fq,bq=hh.P['face'],hh.P['body']; VV=np.vstack([bq['pos'],fq['pos']]); BR=Brow(VV,None,-3.65,5.0); new,cov,BR=fringe(Q/l.SC*hh.SC,NQ,UQ,TQ,l.sheet,B=BR,say='lighter'); N2,kk=calm(Q,NQ,None,None,BR); R=[]
+for yaw,pit in ((0,0),(35,0),(-20,25)):
+    a_,b_=np.radians(yaw),np.radians(pit); Ry=np.array([[np.cos(a_),0,np.sin(a_)],[0,1,0],[-np.sin(a_),0,np.cos(a_)]]); Rx=np.array([[1,0,0],[0,np.cos(b_),-np.sin(b_)],[0,np.sin(b_),np.cos(b_)]]); C=np.array([-3.6,765,40]); RR=(Rx@Ry).T; v=(Q-C)@RR+C; k=(v[TQ][:,:,1].max(1)>715)&(v[TQ][:,:,2].max(1)>0); t=TQ[k]; I=raster(v,t,9,-75,75,725,825); R.append(np.hstack([shade(NQ@RR,t,I[1],I[2],S=l.sheet,U=UQ,L=(-0.3,0.55,0.8)),shade(N2@RR,t,I[1],I[2],S=new,U=UQ,L=(-0.3,0.55,0.8))]))
+cv2.imwrite(sys.argv[4],np.vstack(R)); print(np.vstack(R).shape)
