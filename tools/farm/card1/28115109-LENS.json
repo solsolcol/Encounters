@@ -1,0 +1,15 @@
+{
+ "id": "28115109-LENS",
+ "by": "LENS",
+ "commit": "1b09c1b1c397942ac840f9184f69b5819d35a613",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the focus alone, a pair",
+   "run": "FOCUS=1 bash farm-with/whole.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28115109-LENS.patch"
+}
