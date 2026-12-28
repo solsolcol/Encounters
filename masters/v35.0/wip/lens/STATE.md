@@ -1,4 +1,5 @@
-# LENS (28 Dec 2026, 08:42 UTC)
-STEP 1 HANDED TO MAIN (message sent): OUT/lens-1.diff. Storyboard of the pilot: ag/lens/b2/opening (second), third asked: 28083027-LENS.
-NOW, STEP 2 (proofs): 1. net e5c3, e5c5 the same; 2. fixture lines for each kind; 3. seek/skip/replay the same picture (lifeAt twice); 4. the motion check reads the shots own lens (E.lifeAt in main.js); 5. preroll: each shot drawn once under the curtain; 6. SEAMS row, docs.
-Tools: tools/films/plan.mjs (numbers, 16 s), board.sh (card).
+# LENS (28 Dec 2026, 09:0x UTC)
+STEP 1 HANDED TO MAIN. OUT/lens-1.diff cut again (the light on a face `key`, a turned phone, falls back once, the motion check reads the shots, the shots drawn under the curtain, the fixture proof).
+DONE of step 2: motion check open both frames 0 new; fixture SHOTS-PROOF all five true (tools/probes/fixtureblock.mjs SHOTS-PROOF).
+RUNNING: plants (../plant.sh, ../plants/out.txt): eight faults must be red.
+NOW: bracket of `key` on the card; then net e5c3, e5c5 + suite pieces; SEAMS row, docs/V35.0-SHOTS.md; hand over.

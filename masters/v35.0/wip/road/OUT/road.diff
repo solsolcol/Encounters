@@ -751,11 +751,11 @@ index e07c9e5e..cf4cd751 100644
          /* THE CAR PARK'S HEDGE: ixora, as a car park's hedge on this island is, the game's own bush (the road bank's w5shrub),
             close set along the planting strip, each its own size and turn; in runs of ten, so what is out of sight is not drawn */
          { const L = [];
-diff --git a/tools/net/allow/e5c4-3.json b/tools/net/allow/e5c4-3.json
+diff --git a/tools/net/allow/e5c4-4.json b/tools/net/allow/e5c4-4.json
 new file mode 100644
-index 00000000..2fa7ff81
+index 00000000..f4dae5c1
 --- /dev/null
-+++ b/tools/net/allow/e5c4-3.json
++++ b/tools/net/allow/e5c4-4.json
 @@ -0,0 +1,83 @@
 +[
 + {
@@ -764,7 +764,7 @@ index 00000000..2fa7ff81
 +  "kind": "thing",
 +  "who": "Buffer 114045 < the road|Buffer 37593 < the road|Buffer 41540 < the road|Buffer 37593 < the village's edge|Buffer 41540 < the village's edge|w54rainfar_1 2823 < w54rainfar|w54angfar_1 2556 < w54angfar|Buffer 215341 < tree",
 +  "sign": "changed",
-+  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the same trees, each where it stood: their leaves cut into small ones by one painted sheet, lit by the lamps they stand under, and drawn as the matte things they are (b_worldz_light.js leafy)"
++  "why": "THE ROAD AT NIGHT (v35.0, 28 Dec 2026; docs/V35.0-SURVEY-E5-E4.md 1.4, docs/OPEN-ITEMS.md C21 8 to 11): the same trees, each where it stood: their leaves cut into small ones by one painted sheet, lit by the lamps they stand under and dark between two of them, and drawn as the matte things they are (b_worldz_light.js leafy)"
 + },
 + {
 +  "chapter": "e5c4",
