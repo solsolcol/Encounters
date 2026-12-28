@@ -1,0 +1,33 @@
+{
+ "id": "28140723-MAIN269Cm",
+ "by": "MAIN269C",
+ "commit": "afee9d44be1e3698646fa8865f5ece0911b811f9",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c4 net",
+   "run": "node tools/net/net.mjs check e5c4",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 gone",
+   "run": "node tools/inventory.mjs e5c4 --run",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 motion phone",
+   "run": "PLAIN=1 CH=e5c4 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 motion desk",
+   "run": "PLAIN=1 CH=e5c4 FRAME=desk node tools/filmcheck/filmcheck.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
