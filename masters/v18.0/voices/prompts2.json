@@ -1,0 +1,132 @@
+{
+ "lw2h1": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hall",
+  "prompt": "[whispers, kind] Nong. Page twelve.",
+  "say": "Nong. Page twelve.",
+  "where": "play, the hall: the woman beside him, moving her mat a little; her finger on his book"
+ },
+ "z2h1": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hall",
+  "prompt": "[whispers] Khop khun krap.",
+  "say": "Khop khun krap.",
+  "where": "play, the hall: kneeling down"
+ },
+ "lw2s1": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hall",
+  "prompt": "[whispers, worried] Shh. I don't know.",
+  "say": "Shh. I don't know.",
+  "where": "play, the hall: the woman beside him, to Yai"
+ },
+ "z2A2": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[whispers] Okay, okay. My hand cramp only.",
+  "say": "Okay, okay. My hand cramp only.",
+  "where": "ending A: his hands under his thighs"
+ },
+ "lw2A1": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[whispers, kind] Put your hands down, na. Just listen.",
+  "say": "Put your hands down, na. Just listen.",
+  "where": "ending A: the woman"
+ },
+ "lw2B1": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[concerned] Nong! Your shoes! You not well?",
+  "say": "Nong! Your shoes! You not well?",
+  "where": "ending B: the woman, who has come out after him to the steps"
+ },
+ "z2B2": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[embarrassed] No, no. Very hot in there.",
+  "say": "No, no. Very hot in there.",
+  "where": "ending B: on the steps, barefoot"
+ },
+ "lw2B2": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[kind] Smell this, na. Feel better.",
+  "say": "Smell this, na. Feel better.",
+  "where": "ending B: the woman, her little inhaler held out"
+ },
+ "yai2C1": {
+  "who": "ya",
+  "voice": "wMBr6SfqQVuOqplK01NE",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[whispers, scolding] Nong, stop. People chanting.",
+  "say": "Nong, stop. People chanting.",
+  "where": "ending C: Yai, the boy behind her"
+ },
+ "z2C2": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[panicking] Sorry, Auntie. I can't stop it.",
+  "say": "Sorry, Auntie. I can't stop it.",
+  "where": "ending C"
+ },
+ "z2D2": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[hesitant] Sorry... is there somebody here I can ask?",
+  "say": "Sorry... is there somebody here I can ask?",
+  "where": "ending D: to the woman, as people get up and roll their mats"
+ },
+ "lw2D1": {
+  "who": "lw",
+  "voice": "OSCkDOqeWrrCkMiFPGB3",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[whispers, gentle] About your hands?",
+  "say": "About your hands?",
+  "where": "ending D: the woman"
+ },
+ "z2D3": {
+  "who": "z2",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[embarrassed] ...Never mind.",
+  "say": "...Never mind.",
+  "where": "ending D"
+ }
+}

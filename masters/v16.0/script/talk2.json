@@ -1,0 +1,416 @@
+[
+ {
+  "scene": "open",
+  "head": "A JOB, A BUSINESS, A TEMPLE (the opening film)",
+  "lines": [
+   {
+    "key": "z1pro1",
+    "who": "z1",
+    "text": "After National Service, I did what everyone around me did. I got a job.",
+    "today": true,
+    "secs": 6.27
+   },
+   {
+    "key": "z1pro2",
+    "who": "z1",
+    "text": "Software engineer. Computers, programming, building a career.",
+    "today": true,
+    "secs": 4.91
+   },
+   {
+    "key": "z1pro3",
+    "who": "z1",
+    "text": "Then a side business, selling in-car cameras. It grew... and I left engineering to run it full time.",
+    "today": true,
+    "secs": 6.92
+   },
+   {
+    "key": "co1o1",
+    "who": "co",
+    "tag": "incredulous",
+    "text": "Wah, you really resigned. For your car cameras.",
+    "where": "film, open: a colleague at the next desk, his last day at the office; a box in his arms",
+    "today": false
+   },
+   {
+    "key": "z1o1",
+    "who": "z1",
+    "tag": "cheerful",
+    "text": "Business is good, okay.",
+    "where": "film, open: with his box",
+    "today": false
+   },
+   {
+    "key": "z1pro4",
+    "who": "z1",
+    "text": "And like every businessman, I wanted it to do better. More opportunities. Better luck.",
+    "today": true,
+    "secs": 6.19
+   },
+   {
+    "key": "z1o2",
+    "who": "z1",
+    "tag": "thoughtful",
+    "text": "How come some people so lucky, ah?",
+    "where": "film, open: to himself, at his table at night, the orders on the laptop",
+    "today": false
+   },
+   {
+    "key": "z1pro5",
+    "who": "z1",
+    "text": "That question led me to Thai spirituality. Amulets. Blessings.",
+    "today": true,
+    "secs": 5.56
+   },
+   {
+    "key": "z1pro6",
+    "who": "z1",
+    "text": "And then, to a temple in Thailand... for something more permanent.",
+    "today": true,
+    "secs": 5.41
+   }
+  ]
+ },
+ {
+  "scene": "yard",
+  "head": "THE TEMPLE AT FIVE (play)",
+  "lines": [
+   {
+    "key": "z1arrive",
+    "who": "z1",
+    "text": "Five in the morning, and the temple was already awake.",
+    "today": true,
+    "secs": 3.08
+   },
+   {
+    "key": "au1hi",
+    "who": "au",
+    "text": "Sawasdee ka! You come see Ajarn, right?",
+    "today": true,
+    "secs": 3.97
+   },
+   {
+    "key": "z1y1",
+    "who": "z1",
+    "tag": "surprised",
+    "text": "How did you know?",
+    "where": "play, the stall",
+    "today": false
+   },
+   {
+    "key": "au1y1",
+    "who": "au",
+    "tag": "laughing",
+    "text": "So early! Tourist only come this early for Ajarn.",
+    "where": "play, the stall: the auntie",
+    "today": false
+   },
+   {
+    "key": "au1sell",
+    "who": "au",
+    "text": "This one sangkathan set, for the monk. Robe, soap, tea, all inside. Three hundred ninety-nine baht, okay?",
+    "today": true,
+    "secs": 11.38
+   },
+   {
+    "key": "z1y2",
+    "who": "z1",
+    "tag": "polite",
+    "text": "Okay. One set, Auntie.",
+    "where": "play, the stall",
+    "today": false
+   },
+   {
+    "key": "au1shoes",
+    "who": "au",
+    "text": "Eh! Shoes! Take off your shoes first!",
+    "today": true,
+    "secs": 4.36
+   },
+   {
+    "key": "z1wai",
+    "who": "z1",
+    "text": "I didn't really know what I was doing. I copied the man beside me.",
+    "today": true,
+    "secs": 3.71
+   },
+   {
+    "key": "mk1come",
+    "who": "mk",
+    "text": "Come. Kneel here, and receive the blessing.",
+    "today": true,
+    "secs": 3.4
+   },
+   {
+    "key": "mk1chant",
+    "who": "mk",
+    "text": "Sabbee-tiyo wiwatchantu... sabba-rogo winassatu... maa tay pawatwantarayo... sukhee deekha-yuko pawa...",
+    "today": true,
+    "secs": 12.77
+   },
+   {
+    "key": "mk1iti",
+    "who": "mk",
+    "text": "Iti-pi so pakawa... arahang samma-sampoot-toh... wit-chaa-jarana-sampanno... sukato loka-widoo... anuttaro purisa-tamma-saarati... sattaa tay-wa-manussaanang... poot-toh pakawa-tee...",
+    "today": true,
+    "secs": 26.78
+   },
+   {
+    "key": "mk1teach",
+    "who": "mk",
+    "text": "Blessings don't replace hard work and merit. Both hard work and merit will create the true foundation for the blessings to work. And don't forget to keep your Buddhist five precepts.",
+    "today": true,
+    "secs": 14.37
+   },
+   {
+    "key": "z1sadhu",
+    "who": "z1",
+    "text": "Sadhu... thank you, Luang Phor.",
+    "today": true,
+    "secs": 2.35
+   },
+   {
+    "key": "hp1room",
+    "who": "hp",
+    "text": "If you want a Sak Yant, the Ajarn is in the private room. Down the walkway, the door at the end. Please, go ahead.",
+    "today": true,
+    "secs": 6.19
+   }
+  ]
+ },
+ {
+  "scene": "room",
+  "head": "THE PRIVATE ROOM (play)",
+  "lines": [
+   {
+    "key": "z1room",
+    "who": "z1",
+    "text": "So this is where they do it.",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "aj1mat",
+    "who": "aj",
+    "text": "Sit there. Wait.",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "z1wait",
+    "who": "z1",
+    "text": "I told myself it was for the business. Nothing more.",
+    "today": true,
+    "secs": 3.4
+   },
+   {
+    "key": "z1trance",
+    "who": "z1",
+    "text": "This guy seems to be in some kind of trance... Is he just acting it out... or is it truly the Sak Yant's energy?",
+    "today": true,
+    "secs": 9.29
+   },
+   {
+    "key": "z1r2",
+    "who": "z1",
+    "tag": "nervous",
+    "text": "Just now... you okay?",
+    "where": "play, the room: to the man who has just been done, his shirt in his hand, going past the mat",
+    "today": false
+   },
+   {
+    "key": "mn1r3",
+    "who": "mn",
+    "tag": "cheerful",
+    "text": "Okay. Every time like that.",
+    "where": "play, the room: the man",
+    "today": false
+   },
+   {
+    "key": "mn1r1",
+    "who": "mn",
+    "tag": "proud",
+    "text": "My ninth yant already.",
+    "where": "play, the room: the man",
+    "today": false
+   },
+   {
+    "key": "z1r1",
+    "who": "z1",
+    "tag": "nervous",
+    "text": "Painful?",
+    "where": "play, the room",
+    "today": false
+   },
+   {
+    "key": "mn1r2",
+    "who": "mn",
+    "tag": "laughing",
+    "text": "Painful. But he's fast.",
+    "where": "play, the room: the man, at the door",
+    "today": false
+   },
+   {
+    "key": "aj1next",
+    "who": "aj",
+    "text": "Next. You. Come.",
+    "today": true,
+    "secs": 1.72
+   },
+   {
+    "key": "aj1sit",
+    "who": "aj",
+    "text": "Sit here. Back to me.",
+    "today": true,
+    "secs": 1.57
+   },
+   {
+    "key": "aj1which",
+    "who": "aj",
+    "text": "Before I start. Which yant you want on you? Choose.",
+    "today": true,
+    "secs": 3.44
+   },
+   {
+    "key": "z1r3",
+    "who": "z1",
+    "tag": "polite",
+    "text": "This one, Ajahn.",
+    "where": "play, the room: as he has chosen",
+    "today": false
+   },
+   {
+    "key": "aj1chosen",
+    "who": "aj",
+    "text": "Good. This one, I give you.",
+    "today": true,
+    "secs": 1.86
+   },
+   {
+    "key": "aj1breathe",
+    "who": "aj",
+    "text": "When the needle go in, you breathe out. Don't move.",
+    "today": true,
+    "secs": 3.63
+   },
+   {
+    "key": "aj1katha",
+    "who": "aj",
+    "text": "Namo tassa bhagavato arahato sammasambuddhassa. Namo tassa bhagavato arahato sammasambuddhassa.",
+    "today": true,
+    "secs": 10.61
+   },
+   {
+    "key": "aj1done",
+    "who": "aj",
+    "text": "Finish. Turn around.",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "z1warm",
+    "who": "z1",
+    "text": "It went warm. Not the sting... something under it.",
+    "today": true,
+    "secs": 4.99
+   },
+   {
+    "key": "aj1ask",
+    "who": "aj",
+    "text": "Now it is on you. What you ask of it?",
+    "today": true,
+    "secs": 3.08
+   }
+  ]
+ },
+ {
+  "scene": "ends",
+  "head": "THE FOUR QUESTIONS, AND HIS ANSWERS",
+  "lines": [
+   {
+    "key": "z1askA",
+    "who": "z1",
+    "text": "Luck. For my business.",
+    "today": true,
+    "secs": 2.43
+   },
+   {
+    "key": "aj1A",
+    "who": "aj",
+    "text": "Luck come, luck go. Business is business. The yant is not for money. You keep five precepts... it will look after you.",
+    "today": true,
+    "secs": 8.2
+   },
+   {
+    "key": "z1askB",
+    "who": "z1",
+    "text": "Protection. From whatever's out there.",
+    "today": true,
+    "secs": 3.55
+   },
+   {
+    "key": "aj1B",
+    "who": "aj",
+    "text": "Out there? What you afraid of, you bring with you. Protection start here.",
+    "today": true,
+    "secs": 4.99
+   },
+   {
+    "key": "z1askC",
+    "who": "z1",
+    "text": "Next time... give me the strongest one you have.",
+    "today": true,
+    "secs": 3.47
+   },
+   {
+    "key": "aj1C",
+    "who": "aj",
+    "text": "Strong for what? Yant is not a weapon. The man who want the strongest... cannot keep even the first one.",
+    "today": true,
+    "secs": 6.43
+   },
+   {
+    "key": "z1askD",
+    "who": "z1",
+    "text": "What does it ask of me?",
+    "today": true,
+    "secs": 1.41
+   },
+   {
+    "key": "aj1D1",
+    "who": "aj",
+    "text": "Good. First one who ask me this today.",
+    "today": true,
+    "secs": 2.93
+   },
+   {
+    "key": "aj1D2",
+    "who": "aj",
+    "text": "No lying. No stealing. No hurting people. No drunk. Do good. Then later... it will ask more of you. You will see.",
+    "today": true,
+    "secs": 9.33
+   },
+   {
+    "key": "z1thank",
+    "who": "z1",
+    "text": "Thank you, Ajahn Krukai.",
+    "today": true,
+    "secs": 1.7
+   },
+   {
+    "key": "z1close",
+    "who": "z1",
+    "text": "Software engineer. Business owner. Amulets. Blessings. Sak Yant. Looking back now, I can see how quietly one step led to the next.",
+    "today": true,
+    "secs": 13.32
+   },
+   {
+    "key": "z1next",
+    "who": "z1",
+    "text": "But before any of that meant anything... something else had to happen first.",
+    "today": true,
+    "secs": 4.99
+   }
+  ]
+ }
+]

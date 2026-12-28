@@ -1,0 +1,754 @@
+[
+ {
+  "scene": "open",
+  "head": "THE TOP FLOOR (the opening film)",
+  "lines": [
+   {
+    "key": "z4pro1",
+    "who": "z4",
+    "text": "After that night at the medium... I couldn't leave it alone. I needed to know what was happening to me.",
+    "today": true,
+    "secs": 7.97
+   },
+   {
+    "key": "z4pro2",
+    "who": "z4",
+    "text": "I went from shop to shop. Amulets, masters... anyone who might know something.",
+    "today": true,
+    "secs": 7.08
+   },
+   {
+    "key": "z4pro3",
+    "who": "z4",
+    "text": "One afternoon, on the top floor of an old mall, I found a shop I had never noticed before.",
+    "today": true,
+    "secs": 5.72
+   },
+   {
+    "key": "z4pro4",
+    "who": "z4",
+    "text": "Nobody else was up there... just an old song, coming from that shop.",
+    "today": true,
+    "secs": 5.41
+   }
+  ]
+ },
+ {
+  "scene": "yin",
+  "head": "THE YIN SHOP (play)",
+  "lines": [
+   {
+    "key": "yk4hello",
+    "who": "yk",
+    "text": "You're looking for something special, boy?",
+    "today": true,
+    "secs": 2.69
+   },
+   {
+    "key": "z4y1",
+    "who": "z4",
+    "tag": "startled",
+    "text": "Oh... just looking, Auntie.",
+    "where": "play, the Yin shop: she sits so still behind her counter",
+    "today": false
+   },
+   {
+    "key": "z4look1",
+    "who": "z4",
+    "text": "Little bottles of oil... with something floating inside. I didn't want to know what.",
+    "today": true,
+    "secs": 7.47
+   },
+   {
+    "key": "z4look2",
+    "who": "z4",
+    "text": "Paintings of ghost women... and a little god with red eyes, smiling at me. And between them, a photo of a real girl... with fresh flowers under it.",
+    "today": true,
+    "secs": 12.56
+   },
+   {
+    "key": "z4look3",
+    "who": "z4",
+    "text": "Red drinks, with straws in them... for someone who isn't here anymore.",
+    "today": true,
+    "secs": 5.64
+   },
+   {
+    "key": "z4y2",
+    "who": "z4",
+    "tag": "hesitant",
+    "text": "Auntie, what is this one?",
+    "where": "play, the Yin shop: of the velvet box under the photograph with fresh flowers",
+    "today": false
+   },
+   {
+    "key": "yk4show",
+    "who": "yk",
+    "text": "This one is a Yin amulet. A young lady... she passed away very young. A sad story. But she is very strong.",
+    "today": true,
+    "secs": 13.61
+   },
+   {
+    "key": "z4y3",
+    "who": "z4",
+    "tag": "quiet",
+    "text": "What happened to her?",
+    "where": "play, the Yin shop",
+    "today": false
+   },
+   {
+    "key": "yk4y1",
+    "who": "yk",
+    "tag": "sad",
+    "text": "Her family asked me not to say.",
+    "where": "play, the Yin shop: the keeper",
+    "today": false
+   },
+   {
+    "key": "z4ask",
+    "who": "z4",
+    "text": "Can I... hold it?",
+    "today": true,
+    "secs": 1.8
+   },
+   {
+    "key": "yk4gentle",
+    "who": "yk",
+    "text": "Hold her gently. If she doesn't like you... put her down.",
+    "today": true,
+    "secs": 6.64
+   },
+   {
+    "key": "z4numb",
+    "who": "z4",
+    "text": "My arm... it's going numb...",
+    "today": true,
+    "secs": 3.24
+   },
+   {
+    "key": "z4cold",
+    "who": "z4",
+    "text": "So cold... like ice water in my veins...",
+    "today": true,
+    "secs": 4.23
+   },
+   {
+    "key": "z4beside",
+    "who": "z4",
+    "text": "There's someone... standing beside me...",
+    "today": true,
+    "secs": 4.13
+   },
+   {
+    "key": "yk4y2",
+    "who": "yk",
+    "tag": "firm",
+    "text": "Enough. Put her down.",
+    "where": "play, the Yin shop: the keeper, who has seen his arm shake",
+    "today": false
+   },
+   {
+    "key": "yk4y4",
+    "who": "yk",
+    "tag": "calm",
+    "text": "You want to bring her home?",
+    "where": "play, the Yin shop: the keeper",
+    "today": false
+   },
+   {
+    "key": "z4yin",
+    "who": "z4",
+    "text": "I will not bring you home... but I will make merits under your name.",
+    "today": true,
+    "secs": 5.64
+   },
+   {
+    "key": "yk4heard",
+    "who": "yk",
+    "text": "She heard your promise.",
+    "today": true,
+    "secs": 1.96
+   },
+   {
+    "key": "yk4merit",
+    "who": "yk",
+    "text": "Go and make merit for her. Don't forget, ah.",
+    "today": true,
+    "secs": 4.55
+   }
+  ]
+ },
+ {
+  "scene": "merit",
+  "head": "THE MERIT (the film)",
+  "lines": [
+   {
+    "key": "z4tem1",
+    "who": "z4",
+    "text": "Later, I went to a temple and made a contribution dedicated to her.",
+    "today": true,
+    "secs": 4.13
+   },
+   {
+    "key": "z4dedicate",
+    "who": "z4",
+    "text": "For the young lady of the amulet... may this merit reach you. May you be at peace.",
+    "today": true,
+    "secs": 7.24
+   },
+   {
+    "key": "mk4yatha",
+    "who": "mk",
+    "text": "Ya-taa waa-ree-wa-haa poo-raa... pa-ree-poo-ren-tee saa-ka-rang... ay-wa-may-wa ee-toh tin-nang... pay-taa-nang oo-pa-kap-pa-tee...",
+    "today": true,
+    "secs": 12.12
+   },
+   {
+    "key": "z4tem2",
+    "who": "z4",
+    "text": "That experience has stayed with me ever since.",
+    "today": true,
+    "secs": 2.85
+   }
+  ]
+ },
+ {
+  "scene": "hanuman",
+  "head": "THE GOLDEN MILE SHOP (play)",
+  "lines": [
+   {
+    "key": "z4han0",
+    "who": "z4",
+    "text": "On another occasion... I was back at the shop I knew best.",
+    "today": true,
+    "secs": 4.05
+   },
+   {
+    "key": "ow4hello",
+    "who": "ow",
+    "text": "Ah, you came back! I was worried about you, after Buddha Day.",
+    "today": true,
+    "secs": 4.75
+   },
+   {
+    "key": "z4fine",
+    "who": "z4",
+    "text": "I'm okay, Uncle. Still trying to understand what happened.",
+    "today": true,
+    "secs": 4.52
+   },
+   {
+    "key": "ow4h1",
+    "who": "ow",
+    "tag": "concerned",
+    "text": "You ran off like that. My wife also worried.",
+    "where": "play, Golden Mile: the owner",
+    "today": false
+   },
+   {
+    "key": "z4h1",
+    "who": "z4",
+    "tag": "embarrassed",
+    "text": "Paiseh, Uncle. I didn't know what to say.",
+    "where": "play, Golden Mile",
+    "today": false
+   },
+   {
+    "key": "z4h3",
+    "who": "z4",
+    "tag": "hesitant",
+    "text": "You ever see that before?",
+    "where": "play, Golden Mile",
+    "today": false
+   },
+   {
+    "key": "ow4h4",
+    "who": "ow",
+    "tag": "serious",
+    "text": "In my shop? First time.",
+    "where": "play, Golden Mile: the owner",
+    "today": false
+   },
+   {
+    "key": "ow4new",
+    "who": "ow",
+    "text": "Come, come. I just got something new. Hanuman, very powerful one. Come and see.",
+    "today": true,
+    "secs": 5.88
+   },
+   {
+    "key": "z4h2",
+    "who": "z4",
+    "tag": "wary",
+    "text": "See only ah, Uncle. I'm not touching.",
+    "where": "play, Golden Mile: his hands behind him",
+    "today": false
+   },
+   {
+    "key": "ow4h2",
+    "who": "ow",
+    "tag": "laughing",
+    "text": "See only, see only.",
+    "where": "play, Golden Mile: the owner",
+    "today": false
+   },
+   {
+    "key": "z4h4",
+    "who": "z4",
+    "tag": "sheepish",
+    "text": "Okay, okay. Touch a bit only.",
+    "where": "play, Golden Mile: his hand going out to it",
+    "today": false
+   },
+   {
+    "key": "z4roar",
+    "who": "z4",
+    "text": "Something... roared. Inside me.",
+    "today": true,
+    "secs": 4.83
+   },
+   {
+    "key": "z4urge",
+    "who": "z4",
+    "text": "No... no... it wants to come in...",
+    "today": true,
+    "secs": 3.74
+   },
+   {
+    "key": "ow4ok",
+    "who": "ow",
+    "text": "Eh! Boy! What happened? Your face so pale!",
+    "today": true,
+    "secs": 3.55
+   },
+   {
+    "key": "z4go",
+    "who": "z4",
+    "text": "I... I have to go.",
+    "today": true,
+    "secs": 3.63
+   }
+  ]
+ },
+ {
+  "scene": "runout",
+  "head": "THE CORRIDOR (the film)",
+  "lines": [
+   {
+    "key": "sm4what",
+    "who": "sm",
+    "text": "Boss... what happened to him?",
+    "today": true,
+    "secs": 2.43
+   },
+   {
+    "key": "ow4h3",
+    "who": "ow",
+    "tag": "worried",
+    "text": "Same as Buddha Day. Only touched it.",
+    "where": "film, the corridor: the owner, behind him",
+    "today": false
+   },
+   {
+    "key": "z4hide",
+    "who": "z4",
+    "text": "I couldn't let anyone see me like that. Not again. Not in public.",
+    "today": true,
+    "secs": 6.69
+   }
+  ]
+ },
+ {
+  "scene": "tea",
+  "head": "THE CHINATOWN SHOP (play)",
+  "lines": [
+   {
+    "key": "z4tray0",
+    "who": "z4",
+    "text": "Eventually, there was one shop owner I visited often. He was the one who noticed.",
+    "today": true,
+    "secs": 6.43
+   },
+   {
+    "key": "to4hello",
+    "who": "to",
+    "text": "Ah, you're here again. Come, sit, sit. I just made tea.",
+    "today": true,
+    "secs": 3.37
+   },
+   {
+    "key": "z4t1",
+    "who": "z4",
+    "tag": "joking",
+    "text": "I only come for the tea, Uncle.",
+    "where": "play, Chinatown: sitting down",
+    "today": false
+   },
+   {
+    "key": "to4notice",
+    "who": "to",
+    "text": "You know... I've been watching you. The way you hold the pieces. You have a special sensitivity. Not many people have it.",
+    "today": true,
+    "secs": 8.33
+   },
+   {
+    "key": "z4sense",
+    "who": "z4",
+    "text": "Sensitivity...?",
+    "today": true,
+    "secs": 1.78
+   },
+   {
+    "key": "to4t2",
+    "who": "to",
+    "tag": "kind",
+    "text": "You hold one, then go quiet. Like somebody talking to you.",
+    "where": "play, Chinatown: the uncle",
+    "today": false
+   },
+   {
+    "key": "to4tray",
+    "who": "to",
+    "text": "Here. Hold them, one by one. Let your mind open... and see what you feel.",
+    "today": true,
+    "secs": 4.52
+   },
+   {
+    "key": "z4lersi",
+    "who": "z4",
+    "text": "Calm... and very old. Like sitting in a forest at night.",
+    "today": true,
+    "secs": 6.77
+   },
+   {
+    "key": "to4lersi",
+    "who": "to",
+    "text": "Ah... you feel it, right? The Lersi. The old hermit.",
+    "today": true,
+    "secs": 3.84
+   },
+   {
+    "key": "z4wess",
+    "who": "z4",
+    "text": "Something huge... standing right outside.",
+    "today": true,
+    "secs": 4.13
+   },
+   {
+    "key": "to4wess",
+    "who": "to",
+    "text": "Thao Wessuwan. Guardian of the north. Even he comes for you.",
+    "today": true,
+    "secs": 4.49
+   },
+   {
+    "key": "z4naga",
+    "who": "z4",
+    "text": "Water... everywhere. And something moving in it.",
+    "today": true,
+    "secs": 5.41
+   },
+   {
+    "key": "to4naga",
+    "who": "to",
+    "text": "Phaya Naga. Wah... all three answer you.",
+    "today": true,
+    "secs": 3.47
+   },
+   {
+    "key": "to4unknown",
+    "who": "to",
+    "text": "This one... even I don't know what is inside. It came from an old collection. Nobody could tell me. Maybe... you can.",
+    "today": true,
+    "secs": 7.39
+   },
+   {
+    "key": "z4feel",
+    "who": "z4",
+    "text": "Everything went quiet. Even them.",
+    "today": true,
+    "secs": 3.63
+   },
+   {
+    "key": "to4clock",
+    "who": "to",
+    "text": "Eh... the clock... stopped.",
+    "today": true,
+    "secs": 3.53
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · HE OPENS HIMSELF ALL THE WAY",
+  "lines": [
+   {
+    "key": "z4A1",
+    "who": "z4",
+    "text": "I wanted to know. So I opened myself... all the way.",
+    "today": true,
+    "secs": 6.19
+   },
+   {
+    "key": "z4A1b",
+    "who": "z4",
+    "text": "No... this isn't one of them... this isn't—",
+    "today": true,
+    "secs": 3.55
+   },
+   {
+    "key": "to4A1",
+    "who": "to",
+    "text": "Boy! Boy! Wake up! Can you hear me or not?",
+    "today": true,
+    "secs": 2.8
+   },
+   {
+    "key": "z4A2b",
+    "who": "z4",
+    "text": "What... what happened?",
+    "today": true,
+    "secs": 1.96
+   },
+   {
+    "key": "to4A3",
+    "who": "to",
+    "text": "You fell down. Shaking, talking in a voice... not yours. Twenty minutes, you know!",
+    "today": true,
+    "secs": 6.37
+   },
+   {
+    "key": "z4A5",
+    "who": "z4",
+    "tag": "frightened",
+    "text": "What did I say?",
+    "where": "ending A: on the floor, against the counter",
+    "today": false
+   },
+   {
+    "key": "to4A4",
+    "who": "to",
+    "tag": "shaken",
+    "text": "Don't know. Not Thai, not Chinese. Never heard before.",
+    "where": "ending A: the uncle",
+    "today": false
+   },
+   {
+    "key": "to4A2",
+    "who": "to",
+    "text": "I'm sorry... I shouldn't have given you that one. Here, drink some water. Rest first.",
+    "today": true,
+    "secs": 5.07
+   },
+   {
+    "key": "z4A2",
+    "who": "z4",
+    "text": "Twenty minutes... I couldn't remember any of it.",
+    "today": true,
+    "secs": 4.13
+   },
+   {
+    "key": "z4A3",
+    "who": "z4",
+    "text": "I invited it in, to prove it was there. It came. And I still couldn't tell you what it was.",
+    "today": true,
+    "secs": 10.27
+   },
+   {
+    "key": "z4A4",
+    "who": "z4",
+    "text": "For weeks after, I didn't feel alone. Not once.",
+    "today": true,
+    "secs": 5.64
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE TAKES IT HOME",
+  "lines": [
+   {
+    "key": "z4B1",
+    "who": "z4",
+    "text": "How much, Uncle? I'll try it at home.",
+    "today": true,
+    "secs": 2.51
+   },
+   {
+    "key": "to4B1",
+    "who": "to",
+    "text": "Okay... but treat it with respect, ah. If anything happens, bring it back.",
+    "today": true,
+    "secs": 5.43
+   },
+   {
+    "key": "z4B1b",
+    "who": "z4",
+    "text": "Okay... let's see what you are.",
+    "today": true,
+    "secs": 2.43
+   },
+   {
+    "key": "z4B2",
+    "who": "z4",
+    "text": "I had told her I wouldn't bring her home. And here I was... bringing home something I couldn't even name.",
+    "today": true,
+    "secs": 7.39
+   },
+   {
+    "key": "z4B3",
+    "who": "z4",
+    "text": "I didn't sleep that night. Every sound in the room was it... or me.",
+    "today": true,
+    "secs": 7.03
+   },
+   {
+    "key": "z4B5",
+    "who": "z4",
+    "text": "Uncle... I'm bringing it back.",
+    "today": true,
+    "secs": 3.47
+   },
+   {
+    "key": "to4B3",
+    "who": "to",
+    "tag": "worried",
+    "text": "Wah, your eyes. You didn't sleep?",
+    "where": "ending B: the uncle at his door, his keys in his hand",
+    "today": false
+   },
+   {
+    "key": "z4B6",
+    "who": "z4",
+    "tag": "tired",
+    "text": "Whole night, Uncle. I cannot keep it.",
+    "where": "ending B: he holds the bag out, away from himself",
+    "today": false
+   },
+   {
+    "key": "to4B2",
+    "who": "to",
+    "text": "Never mind. Better like that. Don't worry about the money.",
+    "today": true,
+    "secs": 3.97
+   },
+   {
+    "key": "z4B4",
+    "who": "z4",
+    "text": "I brought it back the next morning. Some things are not for testing alone.",
+    "today": true,
+    "secs": 5.56
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE PUTS IT DOWN",
+  "lines": [
+   {
+    "key": "z4C1",
+    "who": "z4",
+    "text": "Thank you, Uncle... but I think that's enough for today.",
+    "today": true,
+    "secs": 3.71
+   },
+   {
+    "key": "to4C1",
+    "who": "to",
+    "text": "Yes, yes. Don't force. Some things are better left wrapped.",
+    "today": true,
+    "secs": 3.79
+   },
+   {
+    "key": "to4C2",
+    "who": "to",
+    "text": "Come again anytime, ah. Tea is always here.",
+    "today": true,
+    "secs": 2.85
+   },
+   {
+    "key": "z4C2",
+    "who": "z4",
+    "text": "I put it down and walked away. That much, I got right.",
+    "today": true,
+    "secs": 4.91
+   },
+   {
+    "key": "z4C3",
+    "who": "z4",
+    "text": "But I still didn't understand what I had been doing... or what had been answering me.",
+    "today": true,
+    "secs": 7.08
+   },
+   {
+    "key": "z4C4",
+    "who": "z4",
+    "text": "And I knew... sooner or later, I would pick something up again.",
+    "today": true,
+    "secs": 7.89
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · HE ASKS FOR A TEACHER",
+  "lines": [
+   {
+    "key": "z4D1",
+    "who": "z4",
+    "text": "Uncle... I don't want to test them anymore. I don't know what I'm letting in.",
+    "today": true,
+    "secs": 8.2
+   },
+   {
+    "key": "to4D1",
+    "who": "to",
+    "text": "You know... you're right. I only collect them. I don't really know what is inside either.",
+    "today": true,
+    "secs": 6.9
+   },
+   {
+    "key": "z4D2",
+    "who": "z4",
+    "text": "Do you know anyone who can teach me properly? Someone who really knows?",
+    "today": true,
+    "secs": 4.52
+   },
+   {
+    "key": "to4D2",
+    "who": "to",
+    "text": "Go and see this temple. There's a monk there who teaches meditation. He will explain it properly. Not like me, play-play.",
+    "today": true,
+    "secs": 7.05
+   },
+   {
+    "key": "z4D5",
+    "who": "z4",
+    "text": "Thank you, Uncle. Really.",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "to4D3",
+    "who": "to",
+    "text": "Go. And this one... I'll keep it wrapped.",
+    "today": true,
+    "secs": 3.89
+   },
+   {
+    "key": "z4D3",
+    "who": "z4",
+    "text": "Discernment. Respect. Proper guidance. That was the first time I asked for them.",
+    "today": true,
+    "secs": 8.36
+   },
+   {
+    "key": "z4D4",
+    "who": "z4",
+    "text": "You don't need to invite something in... just to prove that something is there.",
+    "today": true,
+    "secs": 6.19
+   }
+  ]
+ }
+]

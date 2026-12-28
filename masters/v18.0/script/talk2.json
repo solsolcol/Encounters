@@ -1,0 +1,302 @@
+[
+ {
+  "scene": "open",
+  "head": "ANOTHER YANT, THEN ANOTHER (the opening film)",
+  "lines": [
+   {
+    "key": "z2pro1",
+    "who": "z2",
+    "text": "After the first one, I kept going back. Another yant... then another.",
+    "today": true,
+    "secs": 5.64
+   },
+   {
+    "key": "z2pro2",
+    "who": "z2",
+    "text": "Business got better. Life got smoother. Every time, it felt like a little more luck.",
+    "today": true,
+    "secs": 6.84
+   },
+   {
+    "key": "z2pro3",
+    "who": "z2",
+    "text": "But something in me was waking up. When I heard chanting, my hands began to move.",
+    "today": true,
+    "secs": 5.72
+   },
+   {
+    "key": "z2pro4",
+    "who": "z2",
+    "text": "Slow. Graceful. Like a Thevada's. And I wasn't doing it.",
+    "today": true,
+    "secs": 6.84
+   },
+   {
+    "key": "z2pro5",
+    "who": "z2",
+    "text": "Then it began happening in temples. I was afraid someone would see.",
+    "today": true,
+    "secs": 4.75
+   },
+   {
+    "key": "z2pro6",
+    "who": "z2",
+    "text": "I told myself I could still control it. Tonight, I would just chant. Like everyone else.",
+    "today": true,
+    "secs": 6.77
+   }
+  ]
+ },
+ {
+  "scene": "hall",
+  "head": "THE HALL (play): the chant has begun; he finds a place in the rows",
+  "lines": [
+   {
+    "key": "z2arrive",
+    "who": "z2",
+    "text": "The evening chant had already started.",
+    "today": true,
+    "secs": 2.27
+   },
+   {
+    "key": "z2join",
+    "who": "z2",
+    "text": "Better quickly join the chanting now... at the front.",
+    "today": true,
+    "secs": 3.63
+   },
+   {
+    "key": "lw2h1",
+    "who": "lw",
+    "tag": "kind",
+    "text": "Nong. Page twelve.",
+    "where": "play, the hall: the woman beside him, moving her mat a little; her finger on his book",
+    "today": false
+   },
+   {
+    "key": "z2h1",
+    "who": "z2",
+    "tag": "whispers",
+    "text": "Khop khun krap.",
+    "where": "play, the hall: kneeling down",
+    "today": false
+   },
+   {
+    "key": "z2kneel",
+    "who": "z2",
+    "text": "Just chant. Like everyone else. Nobody is looking at you.",
+    "today": true,
+    "secs": 4.6
+   },
+   {
+    "key": "z2slip1",
+    "who": "z2",
+    "text": "No... not now.",
+    "today": true,
+    "secs": 1.88
+   },
+   {
+    "key": "lw2what",
+    "who": "lw",
+    "text": "What is he doing?",
+    "today": true,
+    "secs": 2.19
+   },
+   {
+    "key": "z2slip2",
+    "who": "z2",
+    "text": "Stop... stop.",
+    "today": true,
+    "secs": 1.8
+   },
+   {
+    "key": "yai2dance",
+    "who": "ya",
+    "text": "Is he dancing?",
+    "today": true,
+    "secs": 1.33
+   },
+   {
+    "key": "lw2s1",
+    "who": "lw",
+    "tag": "worried",
+    "text": "Shh. I don't know.",
+    "where": "play, the hall: the woman beside him, to Yai",
+    "today": false
+   },
+   {
+    "key": "z2peak",
+    "who": "z2",
+    "text": "Not here. Not in front of everyone.",
+    "today": true,
+    "secs": 2.19
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · HE FORCES IT DOWN",
+  "lines": [
+   {
+    "key": "z2A1",
+    "who": "z2",
+    "text": "I forced it down. It went... but I could feel it waiting.",
+    "today": true,
+    "secs": 4.21
+   },
+   {
+    "key": "lw2look",
+    "who": "lw",
+    "text": "Nong... you okay?",
+    "today": true,
+    "secs": 2.72
+   },
+   {
+    "key": "z2A2",
+    "who": "z2",
+    "tag": "whispers",
+    "text": "Okay, okay. My hand cramp only.",
+    "where": "ending A: his hands under his thighs",
+    "today": false
+   },
+   {
+    "key": "lw2A1",
+    "who": "lw",
+    "tag": "kind",
+    "text": "Put your hands down, na. Just listen.",
+    "where": "ending A: the woman",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE GOES OUT",
+  "lines": [
+   {
+    "key": "z2B1",
+    "who": "z2",
+    "text": "Outside, it faded. No scene. No harm. But I still didn't know what it was.",
+    "today": true,
+    "secs": 7.39
+   },
+   {
+    "key": "lw2B1",
+    "who": "lw",
+    "tag": "concerned",
+    "text": "Nong! Your shoes! You not well?",
+    "where": "ending B: the woman, who has come out after him to the steps",
+    "today": false
+   },
+   {
+    "key": "z2B2",
+    "who": "z2",
+    "tag": "embarrassed",
+    "text": "No, no. Very hot in there.",
+    "where": "ending B: on the steps, barefoot",
+    "today": false
+   },
+   {
+    "key": "lw2B2",
+    "who": "lw",
+    "tag": "kind",
+    "text": "Smell this, na. Feel better.",
+    "where": "ending B: the woman, her little inhaler held out",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE LETS IT RUN",
+  "lines": [
+   {
+    "key": "lw2pull",
+    "who": "lw",
+    "text": "Come, come. Sit with Yai. Don't look.",
+    "today": true,
+    "secs": 2.59
+   },
+   {
+    "key": "z2C1",
+    "who": "z2",
+    "text": "I wanted to see where it would go. It went where it wanted. Not where I did.",
+    "today": true,
+    "secs": 6.61
+   },
+   {
+    "key": "yai2C1",
+    "who": "ya",
+    "tag": "scolding",
+    "text": "Nong, stop. People chanting.",
+    "where": "ending C: Yai, the boy behind her",
+    "today": false
+   },
+   {
+    "key": "z2C2",
+    "who": "z2",
+    "tag": "panicking",
+    "text": "Sorry, Auntie. I can't stop it.",
+    "where": "ending C",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · HE KEEPS STILL",
+  "lines": [
+   {
+    "key": "z2D1",
+    "who": "z2",
+    "text": "I didn't fight it. I didn't follow it. I just knew I had to find someone who understood it.",
+    "today": true,
+    "secs": 7.55
+   },
+   {
+    "key": "z2D2",
+    "who": "z2",
+    "tag": "hesitant",
+    "text": "Sorry... is there somebody here I can ask?",
+    "where": "ending D: to the woman, as people get up and roll their mats",
+    "today": false
+   },
+   {
+    "key": "lw2D1",
+    "who": "lw",
+    "tag": "gentle",
+    "text": "About your hands?",
+    "where": "ending D: the woman",
+    "today": false
+   },
+   {
+    "key": "z2D3",
+    "who": "z2",
+    "tag": "embarrassed",
+    "text": "...Never mind.",
+    "where": "ending D",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "close",
+  "head": "THE CLOSE (every ending)",
+  "lines": [
+   {
+    "key": "z2close",
+    "who": "z2",
+    "text": "I had come looking for better luck. I never expected to be kneeling in a temple... unable to control my own body.",
+    "today": true,
+    "secs": 8.44
+   },
+   {
+    "key": "z2next",
+    "who": "z2",
+    "text": "I thought, as long as it only happened in temples, I could hide it. Then came Buddha Day.",
+    "today": true,
+    "secs": 7.47
+   }
+  ]
+ }
+]

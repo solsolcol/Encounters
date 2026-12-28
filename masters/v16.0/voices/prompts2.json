@@ -1,0 +1,122 @@
+{
+ "co1o1": {
+  "who": "co",
+  "voice": "0d0btqUpg5UTLMysAubm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[incredulous] Wah, you really resigned. For your car cameras.",
+  "say": "Wah, you really resigned. For your car cameras.",
+  "where": "film, open: a colleague at the next desk, his last day at the office; a box in his arms"
+ },
+ "z1o1": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[cheerful] Business is good, okay.",
+  "say": "Business is good, okay.",
+  "where": "film, open: with his box"
+ },
+ "z1o2": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[thoughtful] How come some people so lucky, ah?",
+  "say": "How come some people so lucky, ah?",
+  "where": "film, open: to himself, at his table at night, the orders on the laptop"
+ },
+ "z1y1": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[surprised] How did you know?",
+  "say": "How did you know?",
+  "where": "play, the stall"
+ },
+ "au1y1": {
+  "who": "au",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[friendly middle-aged woman, laughing] So early! Tourist only come this early for Ajarn.",
+  "say": "So early! Tourist only come this early for Ajarn.",
+  "where": "play, the stall: the auntie"
+ },
+ "z1y2": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[polite] Okay. One set, Auntie.",
+  "say": "Okay. One set, Auntie.",
+  "where": "play, the stall"
+ },
+ "z1r2": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[nervous] Just now... you okay?",
+  "say": "Just now... you okay?",
+  "where": "play, the room: to the man who has just been done, his shirt in his hand, going past the mat"
+ },
+ "mn1r3": {
+  "who": "mn",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[Thai accent, cheerful] Okay. Every time like that.",
+  "say": "Okay. Every time like that.",
+  "where": "play, the room: the man"
+ },
+ "mn1r1": {
+  "who": "mn",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[Thai accent, proud] My ninth yant already.",
+  "say": "My ninth yant already.",
+  "where": "play, the room: the man"
+ },
+ "z1r1": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[nervous] Painful?",
+  "say": "Painful?",
+  "where": "play, the room"
+ },
+ "mn1r2": {
+  "who": "mn",
+  "voice": "eWKcOFrcmRNtJMcUZYOm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[Thai accent, laughing] Painful. But he's fast.",
+  "say": "Painful. But he's fast.",
+  "where": "play, the room: the man, at the door"
+ },
+ "z1r3": {
+  "who": "z1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[polite] This one, Ajahn.",
+  "say": "This one, Ajahn.",
+  "where": "play, the room: as he has chosen"
+ }
+}

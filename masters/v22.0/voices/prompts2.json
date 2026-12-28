@@ -1,0 +1,202 @@
+{
+ "z4y1": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[startled] Oh... just looking, Auntie.",
+  "say": "Oh... just looking, Auntie.",
+  "where": "play, the Yin shop: she sits so still behind her counter"
+ },
+ "z4y2": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[hesitant] Auntie, what is this one?",
+  "say": "Auntie, what is this one?",
+  "where": "play, the Yin shop: of the velvet box under the photograph with fresh flowers"
+ },
+ "z4y3": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[quiet] What happened to her?",
+  "say": "What happened to her?",
+  "where": "play, the Yin shop"
+ },
+ "yk4y1": {
+  "who": "yk",
+  "voice": "v2NF9R77fF8wZRdbGYTg",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[an old woman, soft and slow, sad] Her family asked me not to say.",
+  "say": "Her family asked me not to say.",
+  "where": "play, the Yin shop: the keeper"
+ },
+ "yk4y2": {
+  "who": "yk",
+  "voice": "v2NF9R77fF8wZRdbGYTg",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[an old woman, soft and slow, firm] Enough. Put her down.",
+  "say": "Enough. Put her down.",
+  "where": "play, the Yin shop: the keeper, who has seen his arm shake"
+ },
+ "yk4y4": {
+  "who": "yk",
+  "voice": "v2NF9R77fF8wZRdbGYTg",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yin",
+  "prompt": "[an old woman, soft and slow, calm] You want to bring her home?",
+  "say": "You want to bring her home?",
+  "where": "play, the Yin shop: the keeper"
+ },
+ "ow4h1": {
+  "who": "ow",
+  "voice": "rTCcr5snLtTho4KbH96N",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[concerned] You ran off like that. My wife also worried.",
+  "say": "You ran off like that. My wife also worried.",
+  "where": "play, Golden Mile: the owner"
+ },
+ "z4h1": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[embarrassed] Paiseh, Uncle. I didn't know what to say.",
+  "say": "Paiseh, Uncle. I didn't know what to say.",
+  "where": "play, Golden Mile"
+ },
+ "z4h3": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[hesitant] You ever see that before?",
+  "say": "You ever see that before?",
+  "where": "play, Golden Mile"
+ },
+ "ow4h4": {
+  "who": "ow",
+  "voice": "rTCcr5snLtTho4KbH96N",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[serious] In my shop? First time.",
+  "say": "In my shop? First time.",
+  "where": "play, Golden Mile: the owner"
+ },
+ "z4h2": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[wary] See only ah, Uncle. I'm not touching.",
+  "say": "See only ah, Uncle. I'm not touching.",
+  "where": "play, Golden Mile: his hands behind him"
+ },
+ "ow4h2": {
+  "who": "ow",
+  "voice": "rTCcr5snLtTho4KbH96N",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[laughing] See only, see only.",
+  "say": "See only, see only.",
+  "where": "play, Golden Mile: the owner"
+ },
+ "z4h4": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "hanuman",
+  "prompt": "[sheepish] Okay, okay. Touch a bit only.",
+  "say": "Okay, okay. Touch a bit only.",
+  "where": "play, Golden Mile: his hand going out to it"
+ },
+ "ow4h3": {
+  "who": "ow",
+  "voice": "rTCcr5snLtTho4KbH96N",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "runout",
+  "prompt": "[worried] Same as Buddha Day. Only touched it.",
+  "say": "Same as Buddha Day. Only touched it.",
+  "where": "film, the corridor: the owner, behind him"
+ },
+ "z4t1": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "tea",
+  "prompt": "[joking] I only come for the tea, Uncle.",
+  "say": "I only come for the tea, Uncle.",
+  "where": "play, Chinatown: sitting down"
+ },
+ "to4t2": {
+  "who": "to",
+  "voice": "zkPxBj0FiB6fKlz0dJBS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "tea",
+  "prompt": "[an old uncle, kind] You hold one, then go quiet. Like somebody talking to you.",
+  "say": "You hold one, then go quiet. Like somebody talking to you.",
+  "where": "play, Chinatown: the uncle"
+ },
+ "z4A5": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[frightened] What did I say?",
+  "say": "What did I say?",
+  "where": "ending A: on the floor, against the counter"
+ },
+ "to4A4": {
+  "who": "to",
+  "voice": "zkPxBj0FiB6fKlz0dJBS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[an old uncle, shaken] Don't know. Not Thai, not Chinese. Never heard before.",
+  "say": "Don't know. Not Thai, not Chinese. Never heard before.",
+  "where": "ending A: the uncle"
+ },
+ "to4B3": {
+  "who": "to",
+  "voice": "zkPxBj0FiB6fKlz0dJBS",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[an old uncle, worried] Wah, your eyes. You didn't sleep?",
+  "say": "Wah, your eyes. You didn't sleep?",
+  "where": "ending B: the uncle at his door, his keys in his hand"
+ },
+ "z4B6": {
+  "who": "z4",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[tired] Whole night, Uncle. I cannot keep it.",
+  "say": "Whole night, Uncle. I cannot keep it.",
+  "where": "ending B: he holds the bag out, away from himself"
+ }
+}
