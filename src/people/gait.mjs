@@ -4,6 +4,7 @@ const N = 48;
 const MAIN = /(hips|spine|neck|head|shoulder|arm|hand|leg|foot)/i;
 /* A TAKE'S OWN ROUND, read off its keys: from its first to its last, without the pictures that stand twice at the joint (thirty-four of the game's bodies walk and run by takes whose first two or three keys are one pose, or whose last two are: played round, every stride stops dead for a thirtieth or a fifteenth of a second and the hips are thrown on after it; E5C4-MOVE's
    find, 24 Dec 2026), and closed by as much time as is missing where its last key does not come back to its first. `len` is the round in seconds, `turn(q, s, out)` and `hipsAt(s, out)` the pose at s of it */
+let _l = null;
 export function clipOf(THREE, X, name) {
   const M = X.clips || (X.clips = new Map()), act = X.acts[name], c = act && act.getClip(), had = M.get(name); if (had && had[0] === c) return had[1]; let R = null;      // (a chapter may make a take over as its file lands: read again then)
   if (c) { const model = X.over[0] || X.group; R = { t0: Infinity, t1: 0, gap: 0, Q: [], H: null, name }; let keys = null; for (const t of c.tracks) { const p = THREE.PropertyBinding.parseTrackName(t.name), o = X.bones.find(b => b.name === p.nodeName) || THREE.PropertyBinding.findNode(model, p.nodeName); if (!o) continue; if (p.propertyName === 'quaternion' && t.times.length > 2) { R.t0 = Math.min(R.t0, t.times[0]); R.t1 = Math.max(R.t1, t.times[t.times.length - 1]); if (!keys || t.times.length > keys.length) keys = t.times; }
@@ -23,6 +24,17 @@ export function quick(THREE, X, name) {
   const C = clipOf(THREE, X, name); if (!C) return false; if (C.quick !== undefined) return C.quick; const L = C.Q.filter(q => MAIN.test(q.b.name)), a = new THREE.Quaternion(), b = new THREE.Quaternion(), F = 1 / 30; let most = 0, mean = 0;
   if (L.length && C.t1 - C.t0 > F * 2) for (let k = 0; k < 24; k++) { const t = C.t0 + (C.t1 - C.t0 - F) * k / 23; let sum = 0; for (const q of L) { a.fromArray(q.at.evaluate(t)); b.fromArray(q.at.evaluate(t + F)); const w = a.angleTo(b); sum += w; if (w > most) most = w; } mean = Math.max(mean, sum / L.length); }
   return (C.quick = most > 0.40 || mean > 0.095);
+}
+/* A TAKE THAT STANDS BY ITS NAME AND STEPS BY ITSELF (a reach up to an altar with two steps in it, half a turn on his own feet: chapter 5's medium): does a foot of it leave the floor and come down somewhere else, or do its hips come round? By its own keys, at thirty-two moments. Its feet are where it puts them, and what holds a foot for somebody who stands would step on them */
+export function stepsItself(THREE, X, name) {
+  const C = clipOf(THREE, X, name); if (!C || !X.leg) return false; if (C.busy !== undefined) return C.busy; C.busy = false; _l = _l || new THREE.Vector3(); const G = X.group, v = new THREE.Vector3(), legs = new Set([X.hips, ...X.leg.flatMap(l => [l.up, l.fore, l.foot, l.toe])]), Q = C.Q.filter(q => legs.has(q.b)), keep = Q.map(q => q.b.quaternion.clone()), hp = X.hips.position.clone(), M = 32, R = [[], []], Y = [], T = Math.min(1 / 15, (C.t1 - C.t0) / M);
+  const at = (t) => { for (const q of Q) q.b.quaternion.fromArray(q.at.evaluate(t)); if (C.H) X.hips.position.fromArray(C.H.evaluate(t)); X.hips.updateWorldMatrix(true, true); };
+  for (let k = 0; k <= M; k++) { at(C.t0 + (C.t1 - C.t0) * k / M); X.leg.forEach((l, i) => R[i].push(G.worldToLocal((l.toe || l.foot).getWorldPosition(v)).clone())); v.setFromMatrixPosition(X.leg[0].up.matrixWorld).sub(_l.setFromMatrixPosition(X.leg[1].up.matrixWorld)); Y.push(Math.atan2(v.x, v.z)); }
+  Q.forEach((q, i) => q.b.quaternion.copy(keep[i])); X.hips.position.copy(hp); X.hips.updateWorldMatrix(true, true);
+  const k = G.matrixWorld.getMaxScaleOnAxis() || 1; let round = 0, on = 0; for (let i = 1; i < Y.length; i++) { let a = Y[i] - Y[i - 1]; a -= Math.round(a / 6.28318) * 6.28318; on += a; round = Math.max(round, Math.abs(on)); }
+  /* (a foot that is down at two moments, more than a hand's length apart, and was up between them) */
+  let step = 0, up = 0; for (const r of R) { const lo = Math.min(...r.map(p => p.y)); let was = null, high = 0; for (const p of r) { const h = (p.y - lo) * k; up = Math.max(up, h); if (h > 0.02) { high = Math.max(high, h); continue; } if (was && high > 0.03) step = Math.max(step, Math.hypot(p.x - was.x, p.z - was.z) * k); if (!was || high > 0.03) was = p; high = 0; } }
+  C.own = [+step.toFixed(3), +up.toFixed(3), +(round * 57.3).toFixed(0)]; return (C.busy = step > 0.09 || round > 1.2);
 }
 export function gaitOf(THREE, X, name) {
   const C = clipOf(THREE, X, name); if (!C || !X.leg) return null; if (C.gait !== undefined) return C.gait; C.gait = null; const G = X.group, v = new THREE.Vector3(), R = [], legs = new Set([X.hips, ...X.leg.flatMap(l => [l.up, l.fore, l.foot, l.toe])]), Q = C.Q.filter(q => legs.has(q.b)), keep = Q.map(q => q.b.quaternion.clone()), hp = X.hips.position.clone();

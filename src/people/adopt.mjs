@@ -26,5 +26,6 @@ export function takesOf(X) {
   X.acts = A; const W = X.w || (X.w = {}); let all = 0, best = 0, cur = null;
   for (const k in A) { const a = A[k], w = a && a.enabled && (!X.mixer || !X.mixer._isActiveAction || X.mixer._isActiveAction(a)) ? a.getEffectiveWeight() : 0; W[k] = w; if (w > 0) { all += w; how[kindOf(k)] += w; if (w > best) { best = w; cur = k; } } }
   for (const k in W) if (!(k in A)) delete W[k];
-  if (all > 1e-3) { for (const k in how) how[k] /= all; for (const k in W) W[k] /= all; } else how.stand = 1; X.cur = cur; return how;
+  if (X.steps) for (const k in W) if (W[k] > 0 && kindOf(k) === 'stand' && X.steps(k)) how.stand -= W[k];      // (a take with steps of its own: neither standing nor walking, its feet and its sway its own)
+  if (all > 1e-3) { for (const k in how) how[k] = Math.max(0, how[k]) / all; for (const k in W) W[k] /= all; } else how.stand = 1; X.cur = cur; return how;
 }

@@ -1,0 +1,46 @@
+{
+ "id": "28081315-DESKr1",
+ "by": "DESKr1",
+ "commit": "b8daee2d9286c6743dc7ba560087f535becc9c8e",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "rows ch5",
+   "run": "bash farm-with/seenrows.sh ch5",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "rows ch3",
+   "run": "bash farm-with/seenrows.sh ch3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "rows ch2",
+   "run": "bash farm-with/seenrows.sh ch2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "rows e3c3",
+   "run": "bash farm-with/seenrows.sh e3c3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "rows e3c1",
+   "run": "bash farm-with/seenrows.sh e3c1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "rows e3c4",
+   "run": "bash farm-with/seenrows.sh e3c4",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28081315-DESKr1.patch"
+}
