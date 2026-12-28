@@ -1,0 +1,4 @@
+# relay.sh : the nine heads laid anew over the newest tip with the lids' diff: a cherry-pick of my change from where it was cut (6746169e + the movement's cut 8)
+exec > /root/fcast/relay.log 2>&1; source /root/env.sh; cd /root/fcast; rm -rf g; cp -al /root/enc g; cd g; rm -rf dist; for f in FETCH_HEAD ORIG_HEAD index.lock; do rm -f .git/$f; done; cp --remove-destination .git/index .git/i && mv .git/i .git/index; cp --remove-destination .git/config .git/c && mv .git/c .git/config; cp --remove-destination .git/HEAD .git/h && mv .git/h .git/HEAD
+git config user.email a@b.c; git config user.name fcast; git config gc.auto 0; git remote -v | head -1; git fetch -q --depth 1 origin 6746169e 2>&1; git fetch -q origin claude/vigilant-maxwell-frsy11 && T=$(git rev-parse FETCH_HEAD); echo "tip $T"
+A=$(git rev-parse --verify -q 6746169e^{commit}); echo "from ${A:-NOT HERE}"

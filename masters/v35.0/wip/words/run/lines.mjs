@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import vm from 'node:vm';
+const b={window:{}};vm.createContext(b);vm.runInContext(fs.readFileSync('src/voicelines.js','utf8'),b);const V=b.window.__VOICE__; const R=new Map(V.LINES.map(r=>[r.id,r]));
+const strip=(s)=>String(s).replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
+for(const k of ['e4/e4c1','e4/e4c2','e4/e4c3','e4/e4c4','e4/e4c5','e5/e5c1','e5/e5c2','e5/e5c3','e5/e5c4','e5/e5c5']){const s=fs.readFileSync('src/chapters/'+k+'.js','utf8');const i=s.search(/\n\s*const LINES = \{/);if(i<0){console.log(k,'no LINES');continue;}const j=s.indexOf('\n  };',i);const t=s.slice(i,j+5).replace(/^\s*const LINES = /,'(').replace(/;\s*$/,')');let L;try{L=vm.runInNewContext(t);}catch(e){console.log(k,'?',e.message);continue;}
+ let n=0,d=0;for(const id in L){const r=R.get(id);n++;if(!r){console.log(k,id,'NOT IN REGISTRY',L[id][2]);continue;}const a=strip(r.text),c=strip(L[id][2]);if(a!==c){d++;console.log(k,id,'\n   REG ',a,'\n   LINE',c);}}console.log(k,n,'lines',d,'differ');}
