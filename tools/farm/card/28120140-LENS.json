@@ -1,0 +1,15 @@
+{
+ "id": "28120140-LENS",
+ "by": "LENS",
+ "commit": "8bedb3793443f377667e6a8a5644d03c2ed64240",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "felt inside, planted",
+   "run": "bash farm-with/plant4.sh",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28120140-LENS.patch"
+}
