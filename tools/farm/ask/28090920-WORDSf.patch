@@ -9,7 +9,7 @@ index a5e3361f..b9fb555d 100644
 +assets/wordpack_*.json
 +assets/wordpack_*.new
 diff --git a/build.py b/build.py
-index 918048b3..ca20cb57 100644
+index acfe5146..985af7ed 100644
 --- a/build.py
 +++ b/build.py
 @@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):
@@ -27,19 +27,20 @@ index 918048b3..ca20cb57 100644
  HOSTED_ONLY.add('opuspack')
  PACK_KEYS = {k for k in ASSETS if k.endswith('pack') or 'pack_' in k}
 diff --git a/chaptertest.mjs b/chaptertest.mjs
-index 8854764e..63806fa0 100644
+index 8854764e..2409d992 100644
 --- a/chaptertest.mjs
 +++ b/chaptertest.mjs
-@@ -914,5 +914,12 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
+@@ -914,5 +914,13 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
     saying so. The tool's own check is run here */
  if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(process.execPath, [join(DIR, 'tools', 'people', 'lift.mjs'), '--check'], { encoding: 'utf8' }); if (r.status !== 0) errs.push('people: src/people/lifted.mjs is not what the finale would give today: ' + String(r.stderr || r.stdout || r.error).trim().split('\n').pop()); console.log('the shared bodies are eased as the finale eases them:', r.status === 0); }
  
-+/* v35.0 (28 Dec 2026, Chad's R258; the 120th seam, docs/SEAMS.md `captions`): WHOEVER PLAYS WITH THE SOUND OFF LOSES NO LINE. Every chapter says how its lines are written on the screen: 'films', or 'play' where its films write their own; its line queue says each line as it begins (kit.said), and muted it begins all the same; every line has its words, broken
-+   on its own take's pauses, or its reason (tools/said.mjs stops where one has neither). That they stand while they are heard, in every film, is tools/hud/saidtest.mjs's */
-+{ const was = errs.length; let n = 0; for (const k of Object.keys(chapters).filter(k => k !== 'chtest')) { const ch = chapters[k], src = readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(k) ? k.slice(0, 2) : '', k + '.js'), 'utf8'), q = src.indexOf('function sayLine('); n++;
-+    if (!['films', 'play'].includes(ch.captions)) errs.push(`${k}: nothing says how its lines are written on the screen: captions: 'films' beside its sayPrefix (docs/SEAMS.md)`);
++/* v35.0 (28 Dec 2026, Chad's R258; the 120th seam, docs/SEAMS.md `captions`): WHOEVER PLAYS WITH THE SOUND OFF LOSES NO LINE. A chapter says how its lines are written on the screen ('films'; 'play' where its films write their own), or writes them itself (showLine). Where it says so, its line queue says each line as it begins (kit.said), and muted a line begins all the same; and every line
++   has its words, broken on its own take's pauses, or its reason (tools/said.mjs stops where one has neither). That they stand while they are heard, in every film, is tools/hud/saidtest.mjs's */
++{ const was = errs.length; let n = 0; for (const k of Object.keys(chapters).filter(k => k !== 'chtest')) { const ch = chapters[k], src = readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(k) ? k.slice(0, 2) : '', k + '.js'), 'utf8'), q = src.indexOf('function sayLine(');
++    if (!ch.captions) { if (!/\n\s*function showLine\(/.test(src)) errs.push(`${k}: nothing says how its lines are written on the screen: captions: 'films' beside its sayPrefix (docs/SEAMS.md)`); continue; }
++    n++; if (!['films', 'play'].includes(ch.captions)) errs.push(`${k}: captions: '${ch.captions}' is neither 'films' nor 'play'`);
 +    if (q >= 0) { const body = src.slice(q, src.indexOf('\n    }', q)); if (!/kit\.said\(name\)/.test(body)) errs.push(`${k}: its line queue never says a line to the screen (kit.said as it begins)`); if (!/soundOff && soundOff\(\)/.test(body)) errs.push(`${k}: a line of play is dropped when the game is muted (sayLine starts it all the same: a line is a beat, heard or not)`); } }
-+  const r = spawnSync(process.execPath, [join(DIR, 'tools', 'said.mjs'), '--packs'], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) errs.push('said: ' + (r.stderr || '').trim().slice(0, 400)); console.log(`every line has its words on the screen, or its reason: ${errs.length === was} (${n} chapters)`); }
++  const r = spawnSync(process.execPath, [join(DIR, 'tools', 'said.mjs'), '--packs'], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) errs.push('said: ' + (r.stderr || '').trim().slice(0, 400)); console.log(`every line has its words on the screen, or its reason: ${errs.length === was} (${n} chapters that ask the engine for it)`); }
 +
  console.log('errors:', errs.length ? errs : 'none');
  if (errs.length) process.exit(1);
@@ -60,14 +61,14 @@ index 4bcba8d9..55bd5801 100644
  **After changing text in code by hand**, re-export so the sheet does not go
  stale, and hand him the refreshed sheet or update it.
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index 6beff428..799fdbd1 100644
+index 6beff428..da0c5beb 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
 @@ -89,6 +89,7 @@ counts the engine's opt-in seams):
  | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
  | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
  | `playUnder` | v35.0 (25 Dec 2026; the card of every save watched as it goes; the 118th seam): PLAY BEGINS UNDER ITS CARD. A chapter lays a saved phase on play's own first frame, and play began only when the card had gone: through its going the player saw the place as its build left it, from where he had saved, and was then thrown to where the phase puts him. `true`: play begins while the card is still black, its first frames pass under it, and the card goes over the game as it is played; only where no opening film has just been. A stage that has `warmPhase(phase)` is asked, as that card begins, to unpack the sounds the saved phase says first. Proven by fixturetest (playUnderAbsent, playUnder); a chapter that declares it by `node waystest.mjs <key> --card`, every save it can write | — (play begins when the card has gone); the finale lays its phase under the card itself |
-+| `captions` / `kit.said(name)` | v35.0 (25 and 28 Dec 2026; Chad's R258 and R259: "careful that it does not clash with any other ui or hud elements or buttons on both desktop and mobile and all kinds of scenarios, or does not overwrite or draw on top of some episodes that do already have words on screen"; the hundred-and-twentieth seam): THE WORDS UNDER WHAT IS SAID. `'films'`: in the chapter's films every line's words stand while it is heard, who says them in italics under, in the finale's own box and way, a long line in pieces broken on its own take's pauses; and IN PLAY, only where nobody can hear it (the game muted, as every desktop begins; the volume at nothing; the sound never landed), a line's words come up as it is said: the chapter's line queue calls `kit.said(name)` as a line begins, the first episode's lines are the engine's own. `'play'`: the second alone, for a chapter whose films write their own. Heard in play: nothing, its screens as they were. The words are src/voicelines.js's (a chapter's own LINES and WHO where it has them), laid beside its sounds by the build (tools/said.mjs, assets/wordpack_<chapter>.json), never written twice; a take said in no language is marked `nocap` there and never written; one the chapter captions itself (a chant, the black ajahn's Thai) is in said.mjs's OWN. THE CHAPTER'S OWN WORDS ALWAYS WIN, WHOLE; and nothing is written over a minigame's window, a fight, a ride, a cut-in. Where it stands: the caption's own row of src/hudlayout.json; in a film at the finale's rest, or, where something the film draws stands there (the registry's `film`: a drawn phone, titles, the Skip button), fitted clear of it by the same logic. Proven by fixturetest (said*); held to every line of every film, muted, heard and never landed, by tools/hud/saidtest.mjs, and to every page by tools/hud/saidbox.mjs and the HUD's net | — (nothing is fetched, asked or shown); e5c4, e5c5 `'play'`, every other chapter `'films'` |
++| `captions` / `kit.said(name)` | v35.0 (25 and 28 Dec 2026; Chad's R258 and R259: "careful that it does not clash with any other ui or hud elements or buttons on both desktop and mobile and all kinds of scenarios, or does not overwrite or draw on top of some episodes that do already have words on screen"; the hundred-and-twentieth seam): THE WORDS UNDER WHAT IS SAID. `'films'`: in the chapter's films every line's words stand while it is heard, who says them in italics under, in the finale's own box and way, a long line in pieces broken on its own take's pauses; and IN PLAY, only where nobody can hear it (the game muted, as every desktop begins; the volume at nothing; the sound never landed), a line's words come up as it is said: the chapter's line queue calls `kit.said(name)` as a line begins, the first episode's lines are the engine's own. `'play'`: the second alone, for a chapter whose films write their own. Heard in play: nothing, its screens as they were. The words are src/voicelines.js's (a chapter's own LINES and WHO where it has them), laid beside its sounds by the build (tools/said.mjs, assets/wordpack_<chapter>.json), never written twice; a take said in no language is marked `nocap` there and never written; one the chapter captions itself (a chant, the black ajahn's Thai) is in said.mjs's OWN. THE CHAPTER'S OWN WORDS ALWAYS WIN, WHOLE; and nothing is written over a minigame's window, a fight, a ride, a cut-in. Where it stands: the caption's own row of src/hudlayout.json; in a film at the finale's rest, or, where something the film draws stands there (the registry's `film`: a drawn phone, titles, the Skip button), fitted clear of it by the same logic; on the lower bar in a film with a face at that rest (src/saidlow.json). Proven by fixturetest (said*); held to every line of every film, muted, heard and never landed, by tools/hud/saidtest.mjs, and to every page by tools/hud/saidbox.mjs and the HUD's net. A FILM SHOT AGAIN, or a line said again: `node tools/hud/saidtest.mjs <chapter>` (a minute), once with `--frame desk`, and tools/hud/saidface.mjs on the two, which says where a face now stands under the words (its `--write` sets src/saidlow.json: such a film's words stand on the lower black bar) | — (nothing is fetched, asked or shown); e5c4, e5c5 `'play'`, every other chapter `'films'` |
  | `render.onlySeen` (and `encPart`, `encReach`, `ctx.seeThrough`) | v35.0 (25 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-nineteenth seam): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. three leaves a thing out when the ball round it stands outside the picture's cone, and never asks a body, an instanced lot or a thing told `frustumCulled = false`; what stands behind a wall it always draws. Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not one point. `true`: each thing is asked by its own box too, a body by its bones (`encReach` on the skin: how many metres it stands out from them, 0.5 unless said, -1 never asked), and by its PLACE: a chapter lays `encPart` on a group before a drawing, for that drawing's own lens (its scene.onBeforeRender, a mirror's too): `null` as ever, `0` nothing of it can be seen, or the cones it can be seen through, from `ctx.seeThrough(lens, corners)` (a window, an open door: a cone; `0` the opening is not in the picture; `null` the lens stands in it). A light never stands in a group given 0. Whatever is drawn to be made ready (under the curtain, the pre-roll) is drawn whole, so nothing is first met on screen. The finale's map of its places and openings: b_world.js CELL55, cellTick. A chapter that declares it proves it whole, on both screens: `PROVE=2 [DESK=1] node tools/gpu/unseen.mjs <chapter>` (hsame.mjs against the build before names, as differences, the pinholes of a set's own joints, where what stands behind a wall used to glint through). `?opt=onlySeen:0` sends everything. Proven by fixturetest (seenSeam) | — (all as ever); e5c5 (R264, 25 Dec 2026: "The performance in cheryl's room is really bad") TWO MORE WORDS OF IT. `ctx.cellsOf(mesh, step)`: a long solid thing's index laid stretch by stretch along its longest side (12 m, at most 64), each in a box of its own: from the first stretch this drawing's lens can see to the last is what is drawn, by a range of its own in three's list (tools/patchthree.mjs, `encSee.range`), so a mirror's drawing inside the frame has its own; the same triangles in the same places. Called before the thing is first drawn, by one who knows that none of its paint's own words moves its points. `encEach = true` on an instanced lot whose copies stand where their matrices say: not one of them in sight, and the lot is not sent. The proof: unseen.mjs with FINISH=1 |
  | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
  | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
@@ -1321,7 +1322,7 @@ index e3cd700b..3f457a82 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
-index b685ec7d..441c1211 100644
+index 33461d8f..e317dee7 100644
 --- a/src/chapters/e4/e4c1.js
 +++ b/src/chapters/e4/e4c1.js
 @@ -320,6 +320,7 @@
@@ -1332,7 +1333,7 @@ index b685ec7d..441c1211 100644
      sayPrefix: 'q1'
    };
  
-@@ -5785,7 +5786,7 @@
+@@ -5828,7 +5829,7 @@
         stops the chapter */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1342,7 +1343,7 @@ index b685ec7d..441c1211 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
-index ef70d427..fdfced67 100644
+index 98ba3b9a..25f60ae6 100644
 --- a/src/chapters/e4/e4c2.js
 +++ b/src/chapters/e4/e4c2.js
 @@ -346,6 +346,7 @@
@@ -1353,7 +1354,7 @@ index ef70d427..fdfced67 100644
      sayPrefix: 'q2'
    };
  
-@@ -2927,7 +2928,7 @@
+@@ -2950,7 +2951,7 @@
         have not landed is held a moment (v8.0) and then spoken silently — so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1489,7 +1490,7 @@ index 5c9a01b5..b2730df0 100644
        if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
        { const src = worldSfx(name, vol, 1, pan); if (src) { speak.src = src; speak.name = name; start(false); return true; } }
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index e07c9e5e..7233006a 100644
+index cf4cd751..0fd1a0a9 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -840,6 +840,7 @@
@@ -1500,7 +1501,7 @@ index e07c9e5e..7233006a 100644
      sayPrefix: 'zv54'
    };
    /* ================================================================ THE NINE WHO WALK BEHIND HIM: THEIR ROLES (masters/v32.0/
-@@ -9153,7 +9154,7 @@
+@@ -9286,7 +9287,7 @@
         beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -2064,7 +2065,7 @@ index 00000000..a9d7dc34
 +}
 diff --git a/src/saidlow.json b/src/saidlow.json
 new file mode 100644
-index 00000000..5d370f0f
+index 00000000..02e10728
 --- /dev/null
 +++ b/src/saidlow.json
 @@ -0,0 +1,7 @@
@@ -2073,7 +2074,7 @@ index 00000000..5d370f0f
 + "e3c3": {"endC":"uw","endD":"uw","trance":"w","endA":"w"},
 + "e4c4": {"endA":"w","endB":"w","endC":"w","endD":"w"},
 + "e5c1": {"cord":"uw"},
-+ "e5c2": {"turn":"w"}
++ "e5c2": {"teach":"uw","endC":"uw","endD":"uw","turn":"w","call":"w"}
 +}
 diff --git a/src/voicelines.js b/src/voicelines.js
 index 105d076d..013d2ba1 100644
@@ -2202,20 +2203,20 @@ index 00000000..ae3074da
 +out.pieces = P; fs.writeFileSync(OUT, JSON.stringify(out)); await b.close(); console.log(P.length + ' pieces of lines, ' + Object.keys(out.pages).length + ' pages: ' + (bad ? bad + ' WITH FAULTS' : 'none off its page, none cut, none too small')); process.exit(bad ? 1 : 0);
 diff --git a/tools/hud/saidface.mjs b/tools/hud/saidface.mjs
 new file mode 100644
-index 00000000..778ff468
+index 00000000..b094de78
 --- /dev/null
 +++ b/tools/hud/saidface.mjs
 @@ -0,0 +1,16 @@
 +/* saidface.mjs · DOES ANY LINE'S BOX LIE OVER A FACE (v35.0, 28 Dec 2026; the 120th seam, docs/SEAMS.md `captions`). saidtest.mjs notes where every head stands in the picture four times a second while a film's words are up; saidbox.mjs how big each box is on a page of that size; this lays the one on the other.
 +     node tools/hud/saidface.mjs <saidtest's folder, phone> <saidtest's folder, desk> <saidbox's file> [--write]
 +   A FILM'S WORDS STAND AT ONE HEIGHT, all through it: at the finale's rest, over the lower black bar; or, where faces stand there and are clear of it lower down, on the bar itself (src/saidlow.json, which --write writes: `u` on an upright page, `w` on a wide one). It fails where that file does not say what the pictures say.
-+   A head counts from 14 points of half height on a phone, 18 on a desktop, and turned toward the lens; what is counted is how much of the FACE (its middle three quarters) the box covers, for how long. It cannot see a wall or another body in front of a head: a line of it is a lead, to be looked at. */
++   A head counts from 14 points of half height on a phone, 18 on a desktop, and turned toward the lens; what is counted is how much of the FACE (its middle three quarters) the box covers, for how long (what of it is under a film's own black bars nobody sees). It cannot see a wall or another body in front of a head: a line of it is a lead, to be looked at. */
 +import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 +const [PH, DK, BOX] = process.argv.slice(2), WRITE = process.argv.includes('--write'), FILE = fileURLToPath(new URL('../../src/saidlow.json', import.meta.url)), B = JSON.parse(fs.readFileSync(BOX, 'utf8')), now = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {}, next = {}, told = [];
 +const film = (seg) => seg === 'opening' ? 'intro' : seg.startsWith('film ') ? seg.slice(5) : seg.startsWith('ending ') ? 'end' + seg.slice(7) : '';
 +for (const [DIR, PAGE, mark, LEAST] of [[PH, 'phone 390x844', 'u', 14], [DK, 'desk 1280x720', 'w', 18]]) { const pg = B.pages[PAGE], [W, H] = PAGE.split(' ')[1].split('x').map(Number), SIZE = new Map(B.pieces.map((p, i) => [p[0] + '\u0001' + p[1], pg.box[i]])), [sl, st] = pg.skip; let lines = 0, over = 0, left = 0;
 +  /* (the place the engine gives a film's words when they stand low: the foot, or as high as the Skip button asks where the box reaches it: main.js capSolve) */
-+  const lowOf = (z) => { let b = 10; if (W / 2 + z[0] / 2 > sl - 8) while (b < H - st + 8) b += 2; return Math.min(b, pg.bottom); }, cover = (z, bot, hs) => { const top = bot - z[1], l = W / 2 - z[0] / 2, r = W / 2 + z[0] / 2; let most = 0, big = 0; for (const [x, y, q, front] of hs) { if (q < LEAST || front < 0.15) continue; const a = x - q * 0.62, b = x + q * 0.62, c = y - q * 0.75, d = y + q * 0.9, ox = Math.min(r, b) - Math.max(l, a), oy = Math.min(bot, d) - Math.max(top, c); if (ox > 0 && oy > 0) { const s = ox * oy / ((b - a) * (d - c)); if (s > most) { most = s; big = q; } } } return [most, big]; };
++  const lowOf = (z) => { let b = 10; if (W / 2 + z[0] / 2 > sl - 8) while (b < H - st + 8) b += 2; return Math.min(b, pg.bottom); }, cover = (z, bot, hs) => { const top = bot - z[1], l = W / 2 - z[0] / 2, r = W / 2 + z[0] / 2; let most = 0, big = 0; for (const [x, y, q, front] of hs) { if (q < LEAST || front < 0.15) continue; const a = x - q * 0.62, b = x + q * 0.62, c = y - q * 0.75, d = y + q * 0.9, ox = Math.min(r, b) - Math.max(l, a), oy = Math.min(bot, d, H * 0.89) - Math.max(top, c, H * 0.11); if (ox > 0 && oy > 0) { const s = ox * oy / ((b - a) * (d - c)); if (s > most) { most = s; big = q; } } } return [most, big]; };
 +  for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) { const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); if (d.decl !== 'films') continue; for (const [seg, S] of Object.entries(d.segs)) { const id = film(seg); if (!id) continue; const by = new Map(); let rest = 0, low = 0;
 +      for (const [w, i, ...hs] of S.heads || []) { const c = S.cap[i], z = c && c[2] && SIZE.get(c[2] + '\u0001' + c[3]); if (!z) continue; if (!by.has(i)) { by.set(i, { t: c[1], text: c[2], a: 0, b: 0, na: 0, nb: 0, q: 0 }); lines++; } const e = by.get(i), [a, q] = cover(z, H - pg.bottom, hs), [b] = cover(z, H - lowOf(z), hs); if (a > 0.08) { e.na++; e.q = Math.max(e.q, q); } if (b > 0.08) e.nb++; e.a = Math.max(e.a, a); e.b = Math.max(e.b, b); rest += a > 0.08 ? a : 0; low += b > 0.08 ? b : 0; }
 +      const down = rest > 0.6 && low < rest * 0.45; if (down) { next[d.key] = next[d.key] || {}; next[d.key][id] = (next[d.key][id] || '') + mark; } for (const e of by.values()) if (e.na || (down && e.nb)) { over++; const n = down ? e.nb : e.na; left += n * 0.25; told.push([n * (down ? e.b : e.a) * e.q, `${PAGE.split(' ')[0].padEnd(5)} ${d.key} ${id} ${e.t} s: ${Math.round(e.a * 100)} % of a face ${e.q * 2} px tall for ${(e.na * 0.25).toFixed(1)} s` + (down ? `; low: ${e.nb ? Math.round(e.b * 100) + ' % for ' + (e.nb * 0.25).toFixed(1) + ' s' : 'clear'}` : '') + ' · ' + e.text.slice(0, 46)]); } } }
@@ -2250,13 +2251,13 @@ index 00000000..025ab4f1
 +await b.close(); process.exit(bad ? 1 : 0);
 diff --git a/tools/hud/saidtest.mjs b/tools/hud/saidtest.mjs
 new file mode 100644
-index 00000000..25b490d6
+index 00000000..edd42eca
 --- /dev/null
 +++ b/tools/hud/saidtest.mjs
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,92 @@
 +/* saidtest.mjs · THE WORDS UNDER WHAT IS SAID, HELD TO WHAT IS HEARD (v35.0, 28 Dec 2026; Chad's R258 and R259; docs/SEAMS.md, `captions`). The built game in plain Node (tools/net's page: no browser, nothing drawn, every sound its own true length, our clock), one chapter a process:
 +   the opening, every film, every ending, every phase of play and every thing that can be pressed, stepped twenty times a second; at each step the words that stand at the foot of the screen, who is speaking, and what else holds the page. What it knows is made from the lists (the chapter's own films, the registry of takes), never from a memory of what is in them.
-+     ENC_DIST=<a build> node tools/hud/saidtest.mjs [--jobs 4] [--sound on|muted|never] [--frame phone|desk] [--out <folder>] [--base <the same of the build before>] [--only "ending A"] [keys]        (--judge: what stands in --out already, held again)
++     ENC_DIST=<a build> node tools/hud/saidtest.mjs [--jobs 4] [--sound on|muted|never] [--frame phone|desk] [--out <folder>] [--base <the same of the build before>] [--from before] [--only "ending A"] [keys]        (--judge: what stands in --out already, held again)
 +   IT FAILS ON: a line of a film heard without its words, words other than the line's own, words standing where nobody speaks, two texts at once, words under a minigame's window or a fight, a chapter's own words changed (against --base <the folder of the build before>), play's screen changed for whoever hears it.
 +   IT CANNOT SEE where the box stands, or over what: that is the HUD's net (tools/hud/states.mjs) and tools/hud/saidface.mjs. */
 +import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fork, execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url'; import zlib from 'node:zlib';
@@ -2264,9 +2265,9 @@ index 00000000..25b490d6
 +const DIST = path.resolve(process.env.ENC_DIST || path.join(ROOT, 'dist')), SOUND = opt('sound', 'on'), OUT = path.resolve(opt('out', path.join(os.tmpdir(), 'said-' + SOUND))), ONLY = opt('only') ? opt('only').split(',') : null, FRAME = opt('frame', 'phone');
 +import { KEYS, WAY, END, PLAY } from '../net/ways.mjs';
 +if (A[0] !== '--one') {      // (the whole of it below; one chapter, a process of its own, at the foot)
-+  const flags = new Set(['--jobs', '--sound', '--out', '--only', '--frame', '--base']), keys = A.filter((a, i) => !a.startsWith('--') && !flags.has(A[i - 1])), run = keys.length ? KEYS.filter(k => keys.some(q => k === q || (q.length < 4 && k.startsWith(q)) || (q === 'e1' && /^ch/.test(k)))) : KEYS;
++  const flags = new Set(['--jobs', '--sound', '--out', '--only', '--frame', '--base', '--from']), keys = A.filter((a, i) => !a.startsWith('--') && !flags.has(A[i - 1])), run = keys.length ? KEYS.filter(k => keys.some(q => k === q || (q.length < 4 && k.startsWith(q)) || (q === 'e1' && /^ch/.test(k)))) : KEYS;
 +  fs.mkdirSync(OUT, { recursive: true }); const { shelf } = await import('../net/net.mjs'), PAGE = shelf(), JOBS = +opt('jobs', Math.max(1, os.cpus().length - 1)), Q = [...run]; let bad = 0;
-+  const one = (k) => new Promise(ok => { const c = fork(ME, ['--one', k, '--sound', SOUND, '--out', OUT, '--frame', FRAME, ...(ONLY ? ['--only', ONLY.join(',')] : [])], { env: { ...process.env, ENC_DIST: DIST, NET_PAGE: PAGE }, execArgv: ['--max-old-space-size=3500'], stdio: ['ignore', 'pipe', 'pipe', 'ipc'] }); let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); const kill = setTimeout(() => c.kill('SIGKILL'), 1000 * +(process.env.SAID_SECS || 1500)); c.on('close', code => { clearTimeout(kill); if (code) bad++; process.stdout.write(o); if (code) console.log(k + ': ended with ' + code); ok(); }); });
++  const one = (k) => new Promise(ok => { const c = fork(ME, ['--one', k, '--sound', SOUND, '--out', OUT, '--frame', FRAME, ...(opt('from') ? ['--from', opt('from')] : []), ...(ONLY ? ['--only', ONLY.join(',')] : [])], { env: { ...process.env, ENC_DIST: DIST, NET_PAGE: PAGE, ...(opt('from') ? { ONECH: '0' } : {}) }, execArgv: ['--max-old-space-size=3500'], stdio: ['ignore', 'pipe', 'pipe', 'ipc'] }); let o = ''; c.stdout.on('data', d => { o += d; }); c.stderr.on('data', d => { o += d; }); const kill = setTimeout(() => c.kill('SIGKILL'), 1000 * +(process.env.SAID_SECS || 1500)); c.on('close', code => { clearTimeout(kill); if (code) bad++; process.stdout.write(o); if (code) console.log(k + ': ended with ' + code); ok(); }); });
 +  if (!A.includes('--judge')) await Promise.all(Array.from({ length: JOBS }, async () => { while (Q.length) await one(Q.shift()); }));      // (--judge: what stands in --out already, held again)
 +  const LEFT = JSON.parse(execFileSync('node', [path.join(ROOT, 'tools/said.mjs'), '--left'], { maxBuffer: 1 << 26 }).toString()), BASE = opt('base'), n = { lines: 0, own: 0, over: 0, held: 0, left: 0, kept: 0, play: 0, card: 0 }; let faults = 0;
 +  for (const k of run) { const f = path.join(OUT, k + '.json'); if (!fs.existsSync(f)) { faults++; console.log(k + ': no answer'); continue; } const d = JSON.parse(fs.readFileSync(f, 'utf8')), b = BASE && fs.existsSync(path.join(BASE, k + '.json')) ? JSON.parse(fs.readFileSync(path.join(BASE, k + '.json'), 'utf8')) : null; for (const t of judge(k, d, b, LEFT[k] || {}, n)) { faults++; console.log(k + ' ' + t); } }
@@ -2296,7 +2297,7 @@ index 00000000..25b490d6
 +/* ====== one chapter */
 +const key = A[1]; if (!zlib.createZstdDecompress) zlib.createZstdDecompress = zlib.createGunzip; const { page, open } = await import(pathToFileURL(process.env.NET_PAGE).href); const T0 = Date.now(), say = console.log.bind(console);
 +let first = true; page.patch = (f, c) => { if (first) { first = false; if (SOUND === 'never') { const get = globalThis.fetch; globalThis.fetch = (u, ...r) => /\/(opuspack|audiopack)[^/]*\.bin/.test(String((u && u.url) || u)) ? Promise.resolve(new Response(new Uint8Array([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]))) : get(u, ...r); } } if (/^(e\dc\d|ch\d)\./.test(f)) c = c.replace(/(\n\s*function mendTwins\(key, root\) \{)/, '$1 return;'); return c; };
-+const P = await open({ ch: key, ...(FRAME === 'desk' ? { W: 1280, H: 720, DPR: 1 } : { W: 390, H: 844, DPR: 1 }) }), E = globalThis.__enc; if (!E) { console.error('the game did not open: ' + P.errs.slice(0, 2).join(' | ')); process.exit(2); }
++const BEFORE = opt('from') === 'before' ? KEYS[KEYS.indexOf(key) - 1] : null, P = await open({ ch: BEFORE || key, ...(FRAME === 'desk' ? { W: 1280, H: 720, DPR: 1 } : { W: 390, H: 844, DPR: 1 }) }), E = globalThis.__enc; if (!E) { console.error('the game did not open: ' + P.errs.slice(0, 2).join(' | ')); process.exit(2); }
 +const R = E.renderer; R.render = () => {}; { const p = globalThis.Range && Range.prototype; if (p && !p.getBoundingClientRect) p.getBoundingClientRect = () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }); } if (E.setMuted) E.setMuted(SOUND === 'muted');
 +const ASKS = SOUND === 'never' && E.sndAsked; if (ASKS) E.sndAsked(true); const nodeTick = () => new Promise(r => setImmediate(r)); async function landed() { let n = 0; while (E.loads().pending > 0 && n < 60000) { await nodeTick(); if (++n % 400 === 0) await P.step(0, 1); } }
 +const BEAT = 50, go = async (ms = BEAT) => { await landed(); await P.step(ms, 1); }, until = async (f, secs) => { for (let i = 0; i < secs * 20; i++) { if (f()) return true; await go(); } return !!f(); }, state = () => E.getState(), CH = () => E.chapter;
@@ -2307,7 +2308,10 @@ index 00000000..25b490d6
 +/* WHERE EVERY HEAD STANDS IN THE PICTURE while a line's words stand in a film, four times a second: its middle and its half height, in the page's own points (what the words' box lies over is worked out from it by saidface.mjs, which knows how big each box is) */
 +const HEADS = new WeakMap(), headOf = (sk) => { let h = HEADS.get(sk); if (h === undefined) HEADS.set(sk, h = sk.bones.find(b => /head$/i.test(b.name.replace(/[_.\s]/g, ''))) || sk.bones.find(b => /head/i.test(b.name) && !/top|end/i.test(b.name)) || null); return h; };
 +const V3 = E.camera.position.constructor, v = new V3(), u = new V3(), at = new V3(); function heads() { E.scene.updateMatrixWorld(); const cam = E.camera; cam.updateWorldMatrix(true, false); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); const W = globalThis.innerWidth, H = globalThis.innerHeight, f = (H / 2) / Math.tan(cam.fov * Math.PI / 360), L = [], seen = new Set();
-+  E.scene.traverseVisible(o => { if (!o.isSkinnedMesh || !o.skeleton) return; const h = headOf(o.skeleton); if (!h || seen.has(h)) return; seen.add(h); const e = h.matrixWorld.elements, s = Math.hypot(e[4], e[5], e[6]) || 1; v.set(e[12] + e[4] / s * 0.09, e[13] + e[5] / s * 0.09, e[14] + e[6] / s * 0.09); at.copy(v).applyMatrix4(cam.matrixWorldInverse); const d = -at.z; if (d < 0.15 || d > 14) return; u.set(e[8], e[9], e[10]).normalize(); const c = cam.matrixWorld.elements, to = Math.hypot(c[12] - v.x, c[13] - v.y, c[14] - v.z) || 1, front = (u.x * (c[12] - v.x) + u.y * (c[13] - v.y) + u.z * (c[14] - v.z)) / to; const x = W / 2 + at.x / d * f, y = H / 2 - at.y / d * f, q = 0.125 * f / d; if (x + q < 0 || x - q > W || y + q < 0 || y - q > H || q < 5) return; L.push([Math.round(x), Math.round(y), Math.round(q), +front.toFixed(2)]); }); return L.sort((a, b) => b[2] - a[2]).slice(0, 5); }
++  const see = (p, r, front) => { at.copy(p).applyMatrix4(cam.matrixWorldInverse); const d = -at.z; if (d < 0.15 || d > 14) return; const x = W / 2 + at.x / d * f, y = H / 2 - at.y / d * f, q = r * f / d; if (x + q < 0 || x - q > W || y + q < 0 || y - q > H || q < 5) return; L.push([Math.round(x), Math.round(y), Math.round(q), +front.toFixed(2)]); };
++  /* (and a face on a screen he holds: his teacher on the video call, episode 5 chapter 2. The picture frames him in its upper middle: 0.36 of the screen's height down, his head 0.26 of it tall) */
++  E.scene.traverseVisible(o => { if (!o.isMesh || !o.material || !o.material.uniforms || !o.material.uniforms.uVid) return; const g = o.geometry.parameters || {}, e = o.matrixWorld.elements, hh = (g.height || 0.14) * Math.hypot(e[4], e[5], e[6]); see(v.set(0, (g.height || 0.14) * 0.14, 0).applyMatrix4(o.matrixWorld), hh * 0.13, 1); });
++  E.scene.traverseVisible(o => { if (!o.isSkinnedMesh || !o.skeleton) return; const h = headOf(o.skeleton); if (!h || seen.has(h)) return; seen.add(h); const e = h.matrixWorld.elements, s = Math.hypot(e[4], e[5], e[6]) || 1; v.set(e[12] + e[4] / s * 0.09, e[13] + e[5] / s * 0.09, e[14] + e[6] / s * 0.09); u.set(e[8], e[9], e[10]).normalize(); const c = cam.matrixWorld.elements, to = Math.hypot(c[12] - v.x, c[13] - v.y, c[14] - v.z) || 1; see(v, 0.125, (u.x * (c[12] - v.x) + u.y * (c[13] - v.y) + u.z * (c[14] - v.z)) / to); }); return L.sort((a, b) => b[2] - a[2]).slice(0, 5); }
 +const segs = {}, errs = [], KNOWN = new WeakSet();      // (the engine's own logs let their oldest go: what was read is known by itself, not by its place)
 +function reader(l) { const S = segs[l] = { cap: [], voice: [], held: [], cues: [], said: [], heads: [], asked: [], secs: 0 }; const t0 = P.now, seen = new Map(); let last = '', hold = '', nh = 0; if (E.stings) for (const x of E.stings()) KNOWN.add(x); if (E.said) for (const x of E.said().log) KNOWN.add(x); const vo0 = new Set((E.voices() || []).map(v => v.name + v.t0));
 +  return () => { const w = +((P.now - t0) / 1000).toFixed(2), t = E.cine.active() ? +E.cine.t().toFixed(2) : null; S.secs = w; const on = box.classList.contains('on'), txt = on ? capMain.textContent + '\u0001' + (capSub.classList.contains('hide') ? '' : capSub.textContent) : '';
@@ -2325,6 +2329,7 @@ index 00000000..25b490d6
 +    if (still > 400) { try { E.cine.seek(Math.min(E.cine.dur(), t + 0.2)); E.cine.resume(); } catch { break; } still = 120; } } else still = 0; lastT = t; } for (let i = 0; i < more; i++) { Q(); await go(); } }
 +const wanted = (l) => !ONLY || ONLY.some(x => l === x || (x.endsWith('*') && l.startsWith(x.slice(0, -1))));
 +for (let i = 0; i < 20; i++) await go(); document.getElementById('startBtn').click(); for (let i = 0; i < 1200 && !E.cine.active() && state() !== 'play'; i++) await go();
++if (BEFORE) { await until(() => { if (E.cine.active()) { try { E.cine.skip(); } catch { /* in a moment */ } } return state() === 'play'; }, 90); for (let i = 0; i < 40; i++) await go(); localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: KEYS[KEYS.length - 1], t: Date.now() })); if (!E.startChapter(key)) errs.push('would not go on to ' + key); await until(() => CH() === window.__CHAPTERS__[key] && E.cine.active(), 120); }      // (--from before: come to from the chapter before it, as a player comes)
 +if (E.cine.active()) { if (wanted('opening')) await watch('opening'); else while (E.cine.active()) { try { E.cine.skip(); } catch { /* in a moment */ } await go(); } } await until(() => state() === 'play', 90); if (state() !== 'play') errs.push('never came to play: ' + state());
 +const calm = async (l, secs) => { const Q = reader(l); for (let i = 0; i < secs * 20; i++) { Q(); await go(); } };
 +const spots = () => { const h = E.stage && E.stage.hotspots, L = typeof h === 'function' ? h.call(E.stage) : h; return Array.isArray(L) ? L.filter(Boolean) : []; }, free = (h) => { try { return !h.done && (typeof h.enabled !== 'function' || !!h.enabled()); } catch { return false; } };
@@ -2499,48 +2504,54 @@ index 00000000..faf870fe
 +]
 diff --git a/tools/net/allow/e3c4-said.json b/tools/net/allow/e3c4-said.json
 new file mode 100644
-index 00000000..a8923988
+index 00000000..b8ede3fe
 --- /dev/null
 +++ b/tools/net/allow/e3c4-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e3c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e3c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e3c4", "seg": "film merit", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e3c5-said.json b/tools/net/allow/e3c5-said.json
 new file mode 100644
-index 00000000..f22a71a4
+index 00000000..a70391c1
 --- /dev/null
 +++ b/tools/net/allow/e3c5-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e3c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e3c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e3c5", "seg": "ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e4c1-said.json b/tools/net/allow/e4c1-said.json
 new file mode 100644
-index 00000000..4190115c
+index 00000000..6e488b79
 --- /dev/null
 +++ b/tools/net/allow/e4c1-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e4c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e4c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e4c1", "seg": "ending B|ending C|ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e4c2-said.json b/tools/net/allow/e4c2-said.json
 new file mode 100644
-index 00000000..64f708c4
+index 00000000..09068f5a
 --- /dev/null
 +++ b/tools/net/allow/e4c2-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,5 @@
 +[
-+  {"chapter": "e4c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e4c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e4c2", "seg": "phase visit|phase clearing:k,b,tA", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "a film plays as each of these two phases begins: its lines have their words"},
++  {"chapter": "e4c2", "seg": "film clear", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e4c3-said.json b/tools/net/allow/e4c3-said.json
 new file mode 100644
-index 00000000..cb7c7104
+index 00000000..f681cdb0
 --- /dev/null
 +++ b/tools/net/allow/e4c3-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e4c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e4c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e4c3", "seg": "ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e4c4-said.json b/tools/net/allow/e4c4-said.json
 new file mode 100644
@@ -2553,21 +2564,23 @@ index 00000000..1f40fd1d
 +]
 diff --git a/tools/net/allow/e4c5-said.json b/tools/net/allow/e4c5-said.json
 new file mode 100644
-index 00000000..d6bac81a
+index 00000000..5f3f8fbd
 --- /dev/null
 +++ b/tools/net/allow/e4c5-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e4c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e4c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e4c5", "seg": "phase fight", "kind": "words", "who": "#caption", "sign": "new", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e5c1-said.json b/tools/net/allow/e5c1-said.json
 new file mode 100644
-index 00000000..a4544fa7
+index 00000000..6484efb0
 --- /dev/null
 +++ b/tools/net/allow/e5c1-said.json
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,4 @@
 +[
-+  {"chapter": "e5c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++  {"chapter": "e5c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"},
++  {"chapter": "e5c1", "seg": "ending A|ending B|ending C|ending D", "kind": "words", "who": "#caption", "sign": "gone", "why": "the box itself, not its words: it is laid on the page the first time any words stand, and that is now the opening's first line; the chapter's own words come as they came (tools/hud/saidtest.mjs --base)"}
 +]
 diff --git a/tools/net/allow/e5c2-said.json b/tools/net/allow/e5c2-said.json
 new file mode 100644
