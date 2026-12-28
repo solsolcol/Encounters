@@ -377,7 +377,7 @@
              each way (at 1.4 the ease's own pull passed 400°/s² for 19 frames), held on her 0.8 s, and walks on */
           const sC = walkS(t, T.out, 1.75), vC = walkV(t, T.out, 1.75), a = walkEye(WALK_C, sC, vC, groundAt);
           const fC = pathAhead(WALK_C, sC, 3.0), her = headOf(P, [RDOOR.x - 0.2, 1.5, RDOOR.z + 0.6]);
-          const kb = smo(sgk(t, T.out + 2.95, T.out + 5.2)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 8.25)));
+          const kb = smo(sgk(t, T.out + 3.4, T.out + 5.1)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 7.6)));
           fLens(isNarrow() ? 64 : 58);
           camAt(a, aimTurn(a, [fC[0], 1.45, fC[1]], her, kb, -1));
           fPut(cast.pong, 2.75, 9.6, faceTo(2.75, 9.6, a[0], a[2]));               // (beside the pickup's nose, off the lens's line)

@@ -10,6 +10,7 @@ import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S B
 import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
 import CHLOOKS from './place/looks.json';
+import { skyLib } from './place/sky.mjs';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
@@ -1265,6 +1266,7 @@ const SKY_NIGHT = {
    updateViewmodel() re-asserts intensity EVERY FRAME (that is how the burner
    warmth breathes), so a one-time set inside applyDaylight would be undone
    within sixteen milliseconds — the frame reads these instead. */
+const SKYC = skyLib(THREE, { dome: sky.children[0], puffs: cloudGroup, load: (n) => (HOSTED && ASSET_MAP[n] ? loadImageTexture(n, 'image/jpeg') : Promise.resolve(null)), off: /[?&]opt=[^&]*place:0/.test(location.search) });      // v35.0 (R308, R314): real clouds in his own skies (src/place/sky.mjs); laid where a chapter stands in src/place/looks.json, else the gradient it was
 const VM_REST = { hemi: 0.55, key: 0.50 };
 let vmLightsLive = false;                  // they are built later in the file
 let skyStars = 1;                          // read by the frame, to skip the twinkle
@@ -1297,6 +1299,7 @@ function applyDaylightD(d, quiet) {          // v7.0: the body, so the kit can t
   skyClouds = d.clouds;
   cloudGroup.visible = d.clouds > 0.01;
   for (const sp of cloudGroup.children) sp.material.opacity = sp.userData.base * d.clouds;
+  SKYC.lay(d);
   VM_REST.hemi = d.vmHemi[2];
   VM_REST.key = d.vmKey[1];
   if (vmLightsLive) {
@@ -15218,7 +15221,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(CH_KEY), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23925,7 +23928,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -27239,7 +27242,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who }), placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
+  placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
