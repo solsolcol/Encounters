@@ -1,0 +1,28 @@
+{
+ "id": "28143415-MOVE",
+ "by": "MOVE",
+ "commit": "76e9345b573cac2b3e3c07b0779894cbc4a66df7",
+ "rank": 2.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "move e5c4 net 4",
+   "run": "node tools/net/net.mjs check e5c4 --words 120 --moments 2>&1 | tail -110 | cut -c1-260; node tools/inventory.mjs e5c4 2>&1 | tail -12 | cut -c1-260",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "move e5c4 motion 4",
+   "run": "for f in desk phone; do CH=e5c4 PLAIN=1 PAGES=3 FRAME=$f node tools/filmcheck/filmcheck.mjs 2>&1 | grep -v \"words \" | grep \"NEW\\|new,\\|NOT\\|PASS\\|Error\\|landed\" | grep -v \" lens \" | cut -c1-170; done",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "move e5c4 chapter data 4",
+   "run": "node chaptertest.mjs 2>&1 | tail -4 | cut -c1-300; node tools/namescan.mjs 2>&1 | tail -3 | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28143415-MOVE.patch"
+}
