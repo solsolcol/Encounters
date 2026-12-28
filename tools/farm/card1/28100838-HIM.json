@@ -1,0 +1,15 @@
+{
+ "id": "28100838-HIM",
+ "by": "HIM",
+ "commit": "827e31db518a9e2b38df5d635476469556b4dffa",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "himown",
+   "run": "mkdir -p /root/him/in; base64 -d farm-with/himown.txt > /root/him/in/own.tgz; ls -la /root/him/in/own.tgz",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28100838-HIM.patch"
+}
