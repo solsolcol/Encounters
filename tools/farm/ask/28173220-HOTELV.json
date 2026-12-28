@@ -1,0 +1,34 @@
+{
+ "id": "28173220-HOTELV",
+ "by": "HOTEL-V",
+ "commit": "1cffd5fc711d350ed8b2688b1685984784292c1d",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "gold v1",
+   "run": "mkdir -p $FARM_OUT/v1; echo 'window.__G={l:0.83,t:0.90,d:0.26,a:0.14,g:[0.30,0.24,0.80,0.40],h:[0.88,1.0,0.76,0]}' > /tmp/v1.js; FIRST=/tmp/v1.js LEAD=20 OUT=$FARM_OUT/v1 node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/v1 | head -20",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "gold v2",
+   "run": "mkdir -p $FARM_OUT/v2; echo 'window.__G={l:0.83,t:0.90,d:0.30,a:0.10,g:[0.60,0.30,0.78,0.34],h:[0.88,1.0,0.76,0]}' > /tmp/v2.js; FIRST=/tmp/v2.js LEAD=20 OUT=$FARM_OUT/v2 node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/v2 | head -20",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "gold v3",
+   "run": "mkdir -p $FARM_OUT/v3; echo 'window.__G={l:0.95,t:1.20,d:0.24,a:0.20,g:[0.45,0.20,0.76,0.32],h:[0.90,1.0,0.72,0]}' > /tmp/v3.js; FIRST=/tmp/v3.js LEAD=20 OUT=$FARM_OUT/v3 node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/v3 | head -20",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "gold v4",
+   "run": "mkdir -p $FARM_OUT/v4; echo 'window.__G={l:0,d:0,a:0,g:[0,0,0.8,0.4]}' > /tmp/v4.js; FIRST=/tmp/v4.js LEAD=20 OUT=$FARM_OUT/v4 node tools/gpu/hsame.mjs e5c3 B=37.5,37.8,38.1,38.4; ls -la $FARM_OUT/v4 | head -20",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28173220-HOTELV.patch"
+}
