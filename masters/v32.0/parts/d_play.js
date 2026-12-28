@@ -97,7 +97,7 @@
       world, noteTex, blockers: blockers(),
       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-      ready: () => worldReady() && filmsKept() && facesStand(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
+      ready: () => worldReady() && filmsKept() && facesStand() && (!HIMSKN54 || HIMSKN54.ready()),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,
@@ -114,7 +114,7 @@
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, inBreath, lookInBranches }, lead, FOL, IN, HV, THREE, sight: SV54, roadPos, RS, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
+      dbg: { him: () => (HIM54 ? HIM54.state : null), cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, inBreath, lookInBranches }, lead, FOL, IN, HV, THREE, sight: SV54, roadPos, RS, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -124,13 +124,16 @@
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
+      /* (every shot of the opening drawn once under the curtain, so that no cut is the first time a phone draws from there; it waits till everybody it has in it stands, and is done once) */
+      preroll: (() => { let done = false; const all = () => worldReady() && facesStand() && (!HIMSKN54 || HIMSKN54.ready()); return function* (info) { if (done || !info || !info.intro) return; for (let n = 0; !all() && n < 600; n++) yield; if (!worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP54), OP54.end); }; })(),
       /* (v35.0, the hundred-and-eleventh seam: the close pictures laid over the opening, z_tail.js LIFE54) whom such a picture is of; and as each is drawn, everybody's body is chosen by ITS lens (v26.5: the full one near it) */
       filmHead: (n) => (cast[n] ? cast[n].group : null),
+      filmHim: (on, t) => { if (HIM54) HIM54.filmHim(on, t); },      // (v35.0, seam 122: Master Zavier stood where the film's own eyes are, for a picture that is not his eyes: c_zzahim.js)
       filmCut: (() => { const v = new THREE.Vector3(), out = [], seen = new Set(); return (n, how) => { faceCut54(n, how); if (how === 'on') seen.clear(); if (how !== 'draw') return; lodTick();
         /* (through so long a lens everybody within six metres reads as near: only whoever stands in that picture is given a full body, and keeps it while it lasts; the others keep the one they have) */
         const th = Math.tan((camera.fov || 72) * Math.PI / 360), tw = th * camera.aspect; out.length = 0;
         for (const P of people) { if (!P.ready || P.driver || P.force != null || !P.group.visible || seen.has(P)) continue; const g = P.group.position, d = -v.set(g.x, g.y + 1.2, g.z).applyMatrix4(camera.matrixWorldInverse).z; if (d > 0.3 && Math.abs(v.x) < d * tw + 0.35) { seen.add(P); continue; } P.force = Math.max(1, P.lvNow); out.push(P); }
-        peopleLevels(); for (const P of out) P.force = null; faceMid(); }; })(),
+        peopleLevels(); for (const P of out) P.force = null; faceMid(); if (HIM54) HIM54.drawn(); }; })(),
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose
