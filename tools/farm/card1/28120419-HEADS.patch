@@ -1,0 +1,17 @@
+diff --git a/farm-with/mouthd.txt b/farm-with/mouthd.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/mouthd.txt
+@@ -0,0 +1,6 @@
++window.__labEval(String.raw`(() => { const E9 = window.__enc, S9 = E9.scene || (() => { let o = camera; while (o.parent) o = o.parent; return o; })(), b0 = S9.onBeforeRender, a0 = S9.onAfterRender; window.__md = {}; let undo = null; const red = new THREE.MeshBasicMaterial({ color: 0xff0000 });
++S9.onBeforeRender = function (r, sc, cam, tg) { b0.apply(this, arguments); if (cam !== camera || tg || !E9.cine.active()) return; const t = E9.cine.t(), P = cast.lily, k = Math.abs(t - 50.45) < 0.03 ? 1 : Math.abs(t - 50.55) < 0.03 ? 2 : Math.abs(t - 50.65) < 0.03 ? 3 : Math.abs(t - 50.75) < 0.03 ? 4 : 0; if (!k || !P || !P.lv[0]) return;
++  const own = (o) => (([].concat(o.material)[0] || {}).name || ''), M = P.lv[0].filter(o => own(o) === 'mouth'), F = P.lv[0].filter(o => own(o) === 'face'), m = M[0], q = m && [].concat(m.material)[0], f = F[0] && [].concat(F[0].material)[0];
++  window.__md[k] = { t, lv: P.lvShown, mid: mid54.lily, near: camera.near, far: camera.far, fov: camera.fov, d: camera.position.distanceTo(P.group.position), n: M.length, vis: M.map(o => o.visible), hole: P.hole54 && P.hole54.m && P.hole54.m.visible, all: P.lv[0].map(o => own(o) + ':' + o.visible + ':' + o.type + ':' + (o.geometry.index ? o.geometry.index.count / 3 : 0)), po: q && [q.polygonOffset, q.polygonOffsetUnits, q.side, q.transparent, q.depthTest, q.colorWrite, q.visible], pf: f && [f.polygonOffset, f.polygonOffsetUnits, f.side], ro: m && [m.renderOrder, F[0] && F[0].renderOrder, P.hole54 && P.hole54.m && P.hole54.m.renderOrder], v: P.fv && [P.fv[ctx.faces.I.jawOpen]] };
++  if (k === 2 && q) { q.polygonOffset = false; undo = () => { q.polygonOffset = true; }; } if (k === 3 && P.hole54 && P.hole54.m) { const h = P.hole54.m, v = h.visible; h.visible = false; undo = () => { h.visible = v; }; } if (k === 4 && m) { const o = m.material; m.material = red; undo = () => { m.material = o; }; } };
++S9.onAfterRender = function () { a0.apply(this, arguments); if (undo) { undo(); undo = null; } }; return S9.type; })()`);
+diff --git a/farm-with/mouthd-last.txt b/farm-with/mouthd-last.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/mouthd-last.txt
+@@ -0,0 +1,1 @@
++JSON.stringify(window.__md)
