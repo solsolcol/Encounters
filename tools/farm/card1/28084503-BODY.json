@@ -1,0 +1,15 @@
+{
+ "id": "28084503-BODY",
+ "by": "BODY",
+ "commit": "ada12b07b5a443cf0498609c442057710c438b3c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "mkdir -p /root/body/in && base64 -d farm-with/c1.b64 > /root/body/in/c1.tgz && ls -la /root/body/in",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28084503-BODY.patch"
+}
