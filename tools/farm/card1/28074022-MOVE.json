@@ -1,0 +1,21 @@
+{
+ "id": "28074022-MOVE",
+ "by": "MOVE",
+ "commit": "0d6660bcdf42d23b1be4e87dcee8b7d37acc905e",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "films e4c2 new phone",
+   "run": "mkdir -p /root/move/films/n2; OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/n2 e4c2:intro e4c2:call e4c2:visit & OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/n2 e4c2:exam e4c2:endB & DESK=1 OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/n2 e4c2:endB; wait",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "films e4c2 old phone",
+   "run": "mkdir -p /root/move/films/o2; export ENC_DIST=/root/dist; OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/o2 e4c2:intro e4c2:call e4c2:visit & OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/o2 e4c2:exam e4c2:endB & DESK=1 OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/o2 e4c2:endB; wait",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28074022-MOVE.patch"
+}
