@@ -1,0 +1,15 @@
+diff --git a/farm-with/tris.txt b/farm-with/tris.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/tris.txt
+@@ -0,0 +1,4 @@
++window.__labEval(String.raw`(() => { const E9 = window.__enc, R9 = E9.renderer, S9 = E9.scene || (() => { let o = camera; while (o.parent) o = o.parent; return o; })(), own = new Map(); window.__tr = {}; let cur = null;
++const whose = (o) => { let r = own.get(o); if (r) return r; for (const n of [...NINE, 'zavier']) { const P = cast[n]; if (!P || !P.group) continue; let q = o; while (q && q !== P.group) q = q.parent; if (!q) continue; const mn = ([].concat(o.material)[0] || {}).name || '', lv = (P.lv || []).findIndex(L => (L || []).includes(o)); r = n + ':' + (o.name === 'hole' ? 'light(hole)' : lv === 0 ? (/^(face|mouth|lid)$/.test(mn) ? mn : 'FULL') : lv > 0 ? 'light' + lv : 'other'); break; } if (!r) r = 'set'; own.set(o, r); return r; };
++const b0 = S9.onBeforeRender; S9.onBeforeRender = function (r, sc, cam, tg) { b0.apply(this, arguments); if (!E9.cine.active()) { cur = null; return; } const t = E9.cine.t(), k = (window.__trAt || []).find(q => Math.abs(q - t) < 0.012); if (k === undefined) { cur = null; return; } const L = window.__tr[k] = window.__tr[k] && window.__tr[k].t === t ? window.__tr[k] : { t, passes: [] }; cur = { cam: cam === camera ? 'lens' : cam.type, tg: tg ? tg.width + 'x' + tg.height : 'screen', ov: sc.overrideMaterial ? sc.overrideMaterial.name || sc.overrideMaterial.type : '', by: {}, shadow: {} }; L.passes.push(cur); };
++const f0 = R9.renderBufferDirect; R9.renderBufferDirect = function (cam, sc, g, m, o, grp) { if (cur) { const n0 = g.index ? g.index.count : g.attributes.position.count, a = Math.max(0, g.drawRange.start), b = Math.min(n0, a + g.drawRange.count), c = grp ? Math.max(0, Math.min(b, grp.start + grp.count) - Math.max(a, grp.start)) : b - a, n = c / 3 * (o.isInstancedMesh ? o.count : 1), W = sc === null ? cur.shadow : cur.by, w = whose(o); W[w] = (W[w] || 0) + n; } return f0.apply(this, arguments); }; return S9.type + ' ' + typeof f0; })()`); window.__trAt = [22.4, 25, 36, 43, 53, 61.8, 66];
+diff --git a/farm-with/tris-last.txt b/farm-with/tris-last.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/tris-last.txt
+@@ -0,0 +1,1 @@
++JSON.stringify(window.__tr)
