@@ -1,0 +1,27 @@
+diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
+index 30768763..e4149849 100644
+--- a/masters/v32.0/parts/b_worldv_village.js
++++ b/masters/v32.0/parts/b_worldv_village.js
+@@ -84,6 +84,9 @@
+       { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
+         const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
+       dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
++      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): Uncle Benny at x -0.9 and Auntie Rose at x -2.3, across it from each other at its near end; the lens that looks down its length stands at (-1.7, 1.26, 93.2). So what lies flat is near (the plate they shared, his two, one scraped clean on the other), what stands is further off (a kopi each, a bowl, the packet
++         of tissue), and at the far end, where Master Zavier stands over them, his own, finished. Nothing under their hands (25 to 50 cm before each of them), nothing on it higher than 7.3 cm */
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).napkin(0.29, 0.085, 0.6).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
+       /* the two further out, in the dark: a cup nobody took back, a plate */
+       dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
+       /* wet arcs under a cloth: light laid on the laminate, nothing else */
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 3d1a9a3f..a0dd9773 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -472,6 +472,8 @@
+           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
+       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
+       { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
++      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
++      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
+       supper54v({ H });
+       flush(gV);
+       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */

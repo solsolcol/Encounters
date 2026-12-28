@@ -1,0 +1,1 @@
+const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), T = FN[1]; return Object.entries(T).filter(e => Number.isFinite(e[1])).sort((a, b) => a[1] - b[1]).map(([k, v]) => k + ' ' + v.toFixed(2) + (SECS[k] ? '(' + SECS[k].toFixed(2) + ')' : '')).join(' · ');

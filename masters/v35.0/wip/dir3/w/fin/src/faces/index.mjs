@@ -14,7 +14,8 @@
    A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
 import { NAMES, M, I, BED, LIFE, PLAYED, TURNED, BODIED, person, ready, face, headAt, eleven } from './mix.mjs';
 import { open } from './track.mjs';
-import { fxLay, fxHook, fxSet, fxDepth, fxKept } from './skin.mjs';
+import { fxLay, fxHook, fxSet, fxDepth, edgeHook } from './skin.mjs';
+import { aheadKept } from './ahead.mjs';
 import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
 import { castOf } from './cast.mjs';
 import { folkOf } from './folk.mjs';
@@ -23,6 +24,6 @@ const NG = [...NAMES, 'lipGap'];
 export function book(J) { const TR = new Map(), L = J.lines || {}, life = J.life ? Object.fromEntries(Object.entries(J.life).map(([k, a]) => [k, a.map(s => open(s, LIFE, true))])) : null; return { life, gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, feels: (who) => (J.feelOf && J.feelOf[who] ? { ...J.feel, ...J.feelOf[who] } : J.feel || {}), line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
   act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.c ? open(a.c, BODIED, true) : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
   track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) { T.gap = J.gap || 25; if (q.b) T.bed = open(q.b, BED); } TR.set(k, T); } return TR.get(k); } }; }
-export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, kept: fxKept, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf, folk(T, K) { return folkOf(T, this, K); },
+export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, fxDepth, kept: aheadKept, edge: edgeHook, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf, folk(T, K) { return folkOf(T, this, K); },
   /* a body's file as it was read, its ready-made list (tools/face/listpack.mjs) opened beside it as `kept`, null where it has none: whether the list is opened here or beside the page; `wait(+1, -1)`: the chapter's own count of what its curtain waits for */
   opened(r, wait) { if (wait) wait(1); const done = () => { if (wait) setTimeout(() => wait(-1), 0); }; return Promise.resolve().then(() => this.kept(r.scene)).then((kept) => { done(); return { ...r, kept: kept || null }; }, (x) => { done(); throw x; }); } };

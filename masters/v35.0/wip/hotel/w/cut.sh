@@ -1,3 +1,0 @@
-#!/bin/bash
-# cut.sh: my work since the tip my tree stands on, as OUT/hotel.diff (tree/ is a copy of the tip with my edits in it); says whether it still applies to today's tip
-S=/tmp/claude-0/s/917798009212/scratchpad; cd $S/ag/hotel/tree; git add -N assets/w53* masters/v31.0 tools/net/allow 2>/dev/null; git diff --binary HEAD -- . ':!node_modules' ':!tools/net/*.gz' > $S/ag/hotel/OUT/hotel.diff; ls -la $S/ag/hotel/OUT/hotel.diff | awk '{print $5}'; git diff --stat HEAD -- . ':!node_modules' ':!tools/net/*.gz' | tail -20 | cut -c1-110; cd /home/user/Encounters && git apply --check $S/ag/hotel/OUT/hotel.diff && echo "applies to $(git log -1 --format=%h)"

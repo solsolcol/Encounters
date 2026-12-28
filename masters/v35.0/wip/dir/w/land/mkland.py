@@ -1,6 +1,6 @@
 # mkland.py: THE OPENING OF e5c4 ALONE, laid into land/ (a copy of the newest live version with lens-6, the sound engine, his engine, ROAD's light and the village's third cut already in it): everything the opening needs out of tree/, the other six films' code untouched
 import os,re,json,shutil,subprocess,sys
-D='/tmp/claude-0/s/917798009212/scratchpad/ag/dir/'; L=D+'land/'; T=D+'tree/'; P='masters/v32.0/parts/'; LIVE=D+'w/land/live/'
+D='/tmp/claude-0/s/917798009212/scratchpad/ag/dir/'; L=D+'land/'; T=D+'open-src/'; P='masters/v32.0/parts/'; LIVE=D+'w/land/live/'
 rd=lambda p: open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p+'.n','w',encoding='utf-8').write(s); os.replace(p+'.n',p)
@@ -18,6 +18,9 @@ def copy(r):
 G0=subprocess.run(['git','rev-parse','HEAD'],cwd=T,capture_output=True,text=True).stdout.strip(); merged=[]
 def lay(r):
     if not os.path.exists(L+r): copy(r); return
+    if r=='tools/face/pass.json':
+        A=json.loads(rd(L+r)); A.update({k:v for k,v in json.loads(rd(T+r)).items() if k not in A and v.get('file') in ('p55zavn.glb',)}); os.remove(L+r); wr(L+r,json.dumps(A,indent=1)); return
+    if os.path.exists(D+'w/hsnap/'+r): copy(r); return
     was=subprocess.run(['git','show',G0+':'+r],cwd=L,capture_output=True); tip=subprocess.run(['git','show','HEAD:'+r],cwd=L,capture_output=True)
     if tip.returncode or was.returncode or was.stdout==tip.stdout: copy(r); return
     if tip.stdout==open(T+r,'rb').read(): return
@@ -48,23 +51,16 @@ e=rd(L+'masters/v32.0/sound/encode.py')
 if "o.get('made') == 'film'" not in e: e=one(e,'for n, o in PICKS.items():\n',"for n, o in PICKS.items():\n    if o.get('made') == 'film': continue      # (28 Dec 2026: what the films shot again are heard with: film/make.py)\n"); wr(L+'masters/v32.0/sound/encode.py',e)
 m=rd(LIVE+'main.js.txt'); wr(L+'src/main.js',m); r=subprocess.run([sys.executable,'-I','masters/v32.0/sound/film/rows.py'],cwd=L,capture_output=True,text=True); assert r.returncode==0,r.stderr[-600:]; print('sounds:',r.stdout.strip())
 # ---- 3. build.py: the new files' rows, and the chapter's own list
-b=rd(LIVE+'build.py.txt'); bt=rd(T+'build.py'); rows=[l for l in bt.split('\n') if re.match(r"    '(p54\w+hf|p53(lily|desmond)hf|p4(ravi|mala)hf|p54faces|p54hairs|p55zavn)': +\('assets/",l)]; have=[l for l in rows if l not in b]
-i=b.index("    'p54meilingh': "); j=b.index('\n',i)+1; b=b[:j]+'\n'.join(have)+('\n' if have else '')+b[j:]
-def names(s,tag):
-    i=s.index(tag); a=s.rindex('\n    ',0,i); return i
-lt=re.search(r"           'p54ryan', 'p54jason', 'p54benny'[\s\S]*?'w54bush',\n",bt); ll=re.search(r"           'p54ryan', 'p54jason', 'p54ryanh'[\s\S]*?'w54bush',\n",b); assert lt and ll; b=b.replace(ll[0],lt[0])
+b=rd(LIVE+'build.py.txt'); bt=rd(T+'build.py'); have=[l for l in bt.split('\n') if re.match(r"    'p55zavn': +\('assets/",l) and l not in b]
+if have:
+    i=b.index("    'p55zavh': "); j=b.index('\n',i)+1; b=b[:j]+have[0]+'\n'+b[j:]
 if "'p55zavh', 'p55zavn'" not in b: b=one(b,"'p55zav', 'p55zavh', 'p55drv'","'p55zav', 'p55zavh', 'p55zavn', 'p55drv'")
-for k in ('p54ryanh','p54jasonh','p54bennyh','p54roseh','p54meilingh'):      # (their place is taken by the same bodies with a face that moves)
-    l=[x for x in b.split('\n') if x.startswith("    '%s':"%k)]; assert len(l)==1,(k,len(l)); b=b.replace(l[0]+'\n','')
 wr(L+'build.py',b); print('build.py rows',len(have))
 # ---- 4. the chapter's parts
 a=rd(LIVE+'a_head.js'); at=rd(T+P+'a_head.js')
-q=re.search(r"      'p54ryan', 'p54jason', 'p54benny'[\s\S]*?'w54tree',\n",at); o=re.search(r"      'p54ryan', 'p54jason', 'p54ryanh'[\s\S]*?'w54tree',\n",a); assert q and o; a=a.replace(o[0],q[0])
-a=one(a,"      'p53desmondh', 'p53lilyh',\n",''); a=one(a,"      'flashlight'\n",at[at.index("      'flashlight',\n"):at.index("'p55zavsk'\n")+len("'p55zavsk'\n")])
-for w in ('p53desmondh:','p53lilyh:'):
-    l=[x for x in a.split('\n') if x.strip().startswith(w)]; assert len(l)==1
-    if w=='p53desmondh:': n_=[x for x in at.split('\n') if x.strip().startswith('p53desmondhf:')]; a=a.replace(l[0],n_[0])
-    else: i=at.index('      p53lilyhf:'); j=at.index('\n',at.index('p55zavsk: "',i)); a=a.replace(l[0],at[i:j])
+if "'p55zavsk'" not in a:
+    a=one(a,"      'flashlight'\n",at[at.index("      'flashlight',\n"):at.index("'p55zavsk'\n")+len("'p55zavsk'\n")])
+    i=at.index('      p53lilyhf:'); j=at.index('\n',at.index('p55zavsk: "',i)); l=[x for x in a.split('\n') if x.strip().startswith('p53lilyhf:')]; assert len(l)==1; a=a.replace(l[0],at[i:j])
 wr(L+P+'a_head.js',a)
 for f in ('a_roles.js','c_play.js','d_play.js','c_zzface.js'): copy(P+f)
 # (the village: the supper's own table, and the sign that goes as the laugh ends)
@@ -109,6 +105,15 @@ s=tip(P+'c_castlight.js')
 if 'hairline: true' not in s: s=one(s,"locks: (m) => !!m.userData.hr54","hairline: true")
 wr(L+P+'c_castlight.js',s)
 print('the light holds the faces\' two words')
+# ---- 4c. THE LENS THAT BECOMES HIS EYES: what it stands aside is given back over the time that is left (the motion check: 0.57 to 0.72 m/s in a frame at 84.7 s); LENS\' own piece has it not yet
+s=rd(L+'src/films/shots.mjs'); ts=rd(T+'src/films/shots.mjs')
+if 'L.vgo' not in s:
+    ln=lambda x,k: [l for l in x.split('\n') if k in l]
+    for k in ("function wayOf(L, s, tall","q = five(","const w = wayOf(L, s, X.tall"):
+        o=[l for l in ln(s,k)]; n_=[l for l in ln(ts,k)]; assert len(o)==1 and len(n_)==1,(k,len(o),len(n_))
+        if k.startswith('function'): c=ts.split('\n'); i=c.index(n_[0]); n_=['\n'.join(c[i-2:i+1])]; assert 'fiveAt' in n_[0]
+        s=s.replace(o[0],n_[0])
+    wr(L+'src/films/shots.mjs',s); print('the lens gives it back slowly')
 # ---- 5. the staging: a part of its own
 for f in ('c_yfilm.js',): wr(L+P+f,rd(LIVE+f))
 for f in ('c_yopen.js','c_yhome.js','c_ygait.js','c_yways.js','c_yphone.js'):

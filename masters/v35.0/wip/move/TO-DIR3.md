@@ -32,3 +32,6 @@ THE TWO FACES ON A PHONE (5.87 to 6.37) ARE THE GAME'S, NOT THE LAB'S: his movin
 ## 16:01 UTC · YOUR FINAL CUT WITH HIS HANDS, FILMED WHOLE ON THE CARD (ag/move/films/o4h/intro-phone.mp4, intro-desk.mp4) AND LOOKED AT PICTURE BY PICTURE
 - 9.0 to 12.05 the greeting, 16.0 to 17.7 the glass door, 24.9 to 27.0 his room: all three read on both screens; the two faces at 6.0 are gone. Take hands53.py as it is.
 - NOT MINE, AND IT SPOILS THE FIRST NEAR PICTURE OF HIM, 5.91 to 7.75, both screens: the marigolds hang over his eyes (one eye and his forehead behind them, so "his eyes go down before his head" cannot be seen), and the petals that lie over his sharp face have hard cut edges (the lens cannot soften them there). A hand's breadth to the right with the lens (about X + 3.02 -> X + 3.10) leaves them at the picture's edge and his whole face free.
+
+## 16:31 UTC · FOR THE TALK, WRITTEN AGAIN: THE PEOPLE WHO STAND AND TALK ARE THERE
+THE LIST: ag/move/takes/LIST.txt; pictures ag/move/takes/see/. For the hotel's bodies I lay next (p53desmond, p53lily, p53pim); Zavier's are numbers (zavier.mjs): listening, answering, and HURT after the throw: he walks with his arm across his ribs, stands so, sits down heavily on the sofa and stays so. Still to come from me: Desmond pulls him up by the arm in the corridor.

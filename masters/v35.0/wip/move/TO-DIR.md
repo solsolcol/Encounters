@@ -101,3 +101,6 @@ NOT DONE: a cup, a bag, a hand on a chair's back (each needs its thing in the ha
 ## 28 Dec, 15:25 UTC · MOVE: UNCLE BENNY'S HAND AT THE JOKE, LOWER (MAIN's word on your film)
 ONE FILE: ag/move/OUT/p54benny.glb over your assets/p54benny.glb (nothing else of him is changed: Sit_Say alone; its seconds the same). The hand went up to 0.97 m on its way out and back (his shoulder is at 1.04), its fingers over the shoulder; now it goes out level, 0.88 to 0.92, a hand's breadth over the table, and nothing of it in the board or the cups. Before over after, from your own place: ag/move/films/bn1/both.jpg.
 I have seen your film whole, on both screens: the arms read as I meant them. Of the bodies I would mend nothing else in it.
+
+## 16:31 UTC · RECORDED PEOPLE WHO STAND, LISTEN AND TALK (for the fence, the turn, B, D, and wherever two people talk)
+THE LIST: ag/move/takes/LIST.txt (take, seconds, what it is, best seconds); pictures: ag/move/takes/see/<who>.jpg; the bodies with them laid in: ag/move/takes/bodies/p54*.glb (your files, the ways of waiting and Benny's hand kept). Any other body: ag/move/takes/lay.sh <body.glb> <out.glb> <Take>,... Feet of every standing take are where Idle_3 has them, so they go over into one another without a slide.

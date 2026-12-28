@@ -22,3 +22,6 @@ ENDING D, WHO STANDS WHERE (MAIN: "settle it"): Uncle Benny sits on the road at 
 ENDING C: "Eyes down." is said 3.25 s into zv54C3 (31.89): your head goes down first, at 31.75; theirs from 32.12, one after another.
 THE FENCE: Jason only sets one foot for the stair (-0.44, 0.10) and comes back; your step before him (DIR's (-2.82, -174.08)) is free.
 ENDING A, coming tonight: after the player's hold nobody stands: he and the boy walk on, behind the others; his way is the film's eye as ever, so nothing for you to write.
+
+## 16:31 UTC · MASTER ZAVIER'S STANDS FROM RECORDED PEOPLE, as numbers like your SITUP and KNEEL: ag/move/takes/zavier.mjs (Alone_1 15 s, Rail_1 11 s, Listen_1 10 s, Listen_3, Tell_3, Hurt_Walk, Hurt_Stand, Sit_Hurt, Seat_Hurt: what each is, ag/move/takes/LIST.txt; pictures ag/move/takes/see/zavier.jpg)
+WANTED OF YOU: a mark's word for them, `take: 'Alone_1'` (and `from: <second>`), laid in place of Rest while the mark holds, a fade of 0.6 s in and out; their feet are where Rest has them, so nothing slides. LENS needs two for e5c4's ending A: Alone_1 (picture 48) and Rail_1 (picture 40, he at the balcony's rail, 1.00 m); DIR3 needs Listen_1, Tell_3 and the four hurt ones for the hotel. Import only what a chapter shows (each about 10 KB packed).

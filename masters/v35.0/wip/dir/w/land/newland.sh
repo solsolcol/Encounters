@@ -5,6 +5,7 @@ S=/tmp/claude-0/s/917798009212/scratchpad; D=$S/ag/dir; C=${1:-HEAD}; cd /home/u
 python3 tools/lighttree.py $D/land $C | tail -1 | cut -c1-160; cd $D/land || exit 1; echo $C > $D/w/land/base
 if ! grep -q "'into'" src/films/shots.mjs; then git apply --3way $S/ag/lens/OUT/lens-6.diff 2>&1 | grep -v "cleanly" | head -5; git reset -q; fi
 grep -q "hearLib" src/main.js || { python3 -I $S/ag/sound/OUT/engine.py $PWD | tail -1 | cut -c1-80; python3 -I $S/ag/sound/OUT/seams.py $PWD | tail -1 | cut -c1-80; }
+grep -q 'parked = false' masters/v32.0/parts/b_worldv_village.js || git apply $S/ag/lens/OUT/taxi.diff      # (LENS: the bay empty, the taxi in the car park)
 python3 - <<'PY'
 import os
 D='/tmp/claude-0/s/917798009212/scratchpad/ag/dir/'; L=D+'land/'; T=D+'tree/'

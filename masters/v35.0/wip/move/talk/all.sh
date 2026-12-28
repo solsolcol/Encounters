@@ -1,0 +1,3 @@
+#!/bin/bash
+# all.sh <body.glb> <tag> <Take>:<step>[:view] ... : takes laid by takes/lay.sh and looked at, a row of twelve each, one picture: /tmp/fz/all_<tag>.jpg
+S=/tmp/claude-0/s/917798009212/scratchpad/ag/move; B=$1; G=$2; shift 2; L=$(for x in "$@"; do echo ${x%%:*}; done | sort -u | tr '\n' ','); $S/takes/lay.sh $B /tmp/fz/all_$G.glb ${L%,} | grep -v "^->" | cut -c1-330; cd $S/kit; i=0; T=(); for x in "$@"; do i=$((i+1)); IFS=: read n st v <<< "$x"; node look.mjs /tmp/fz/all_$G.glb $n 0.03 $st 12 12 /tmp/fz/tl_$G$i.ppm w=200 h=330 views=${v:-front} wall=0 zoom=1.95 > /dev/null & T+=($G$i); [ $((i%6)) = 0 ] && wait; done; wait; $S/talk/stack.sh /tmp/fz/all_$G.jpg ${T[@]}
