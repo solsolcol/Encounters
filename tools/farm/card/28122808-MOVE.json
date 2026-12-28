@@ -1,0 +1,15 @@
+{
+ "id": "28122808-MOVE",
+ "by": "MOVE",
+ "commit": "0f25b1eb2113e524465d41a7a94e8e1e55bf3ff2",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "move e5c4 net 2",
+   "run": "node tools/net/net.mjs check e5c4 --words 80 --moments; tail -n 5 /dev/null; node tools/inventory.mjs e5c4 --run | grep -v moved | cut -c1-200",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28122808-MOVE.patch"
+}
