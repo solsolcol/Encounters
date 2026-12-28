@@ -1,0 +1,1051 @@
+{
+ "zv53o4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[calm] Okay everybody, your keys are here. Breakfast is from six, and the van leaves at six thirty.",
+  "say": "Okay everybody, your keys are here. Breakfast is from six, and the van leaves at six thirty.",
+  "where": "the opening: in the hall, to the group"
+ },
+ "ly53o1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "open",
+  "prompt": "[playful] Six thirty! Aiyo, so early. I'm an old lady, you know.",
+  "say": "Six thirty! Aiyo, so early. I'm an old lady, you know.",
+  "where": "the opening: in the hall, taking her key"
+ },
+ "zv53o5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[amused] You said that yesterday, Auntie. And you were the first one down.",
+  "say": "You said that yesterday, Auntie. And you were the first one down.",
+  "where": "the opening: in the hall, to Auntie Lily"
+ },
+ "ly53o2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "open",
+  "prompt": "[laughing] Breakfast is free what. Of course I come down first.",
+  "say": "Breakfast is free what. Of course I come down first.",
+  "where": "the opening: in the hall, going to the lift"
+ },
+ "pm53o1": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[polite] Two more key. Three oh four. And... five oh eight.",
+  "say": "Two more key. Three oh four. And... five oh eight.",
+  "where": "the opening: at the counter, the last two keys"
+ },
+ "ds53o1": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "open",
+  "prompt": "[cheerful] Fifth floor? Okay, I'll take that one. Nice and quiet up there.",
+  "say": "Fifth floor? Okay, I'll take that one. Nice and quiet up there.",
+  "where": "the opening: at the counter, taking 508"
+ },
+ "pm53o2": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[hesitant] It's the last room. Sorry.",
+  "say": "It's the last room. Sorry.",
+  "where": "the opening: at the counter; she does not let go of the key at once"
+ },
+ "ds53o2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "open",
+  "prompt": "[friendly] Sorry for what? It's got a bed, right?",
+  "say": "Sorry for what? It's got a bed, right?",
+  "where": "the opening: at the counter"
+ },
+ "pm53o3": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[apologetic] Two bed.",
+  "say": "Two bed.",
+  "where": "the opening: at the counter"
+ },
+ "ds53o3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "open",
+  "prompt": "[cheerful] Then it's perfect. Good night, brother. If I'm not down by six fifteen, come and bang on my door.",
+  "say": "Then it's perfect. Good night, brother. If I'm not down by six fifteen, come and bang on my door.",
+  "where": "the opening: walking backwards to the lift"
+ },
+ "zv53o6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[warm] Okay. Good night, Desmond.",
+  "say": "Okay. Good night, Desmond.",
+  "where": "the opening: in the hall"
+ },
+ "zv53k2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "knock",
+  "prompt": "[concerned] Desmond? Slow down. What do you mean, weird?",
+  "say": "Desmond? Slow down. What do you mean, weird?",
+  "where": "at his door, to Desmond"
+ },
+ "ds53k2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "knock",
+  "prompt": "[embarrassed] I don't know how to say it. You'll laugh at me.",
+  "say": "I don't know how to say it. You'll laugh at me.",
+  "where": "at his door"
+ },
+ "zv53k3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "knock",
+  "prompt": "[calm] I won't laugh.",
+  "say": "I won't laugh.",
+  "where": "at his door"
+ },
+ "ds53k3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "knock",
+  "prompt": "[frightened] It's like somebody is standing right behind me. The whole time. I turn around, and there's nobody.",
+  "say": "It's like somebody is standing right behind me. The whole time. I turn around, and there's nobody.",
+  "where": "at his door"
+ },
+ "zv53u2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "up",
+  "prompt": "[serious] Did you see anything?",
+  "say": "Did you see anything?",
+  "where": "in the lift going up"
+ },
+ "ds53u3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "up",
+  "prompt": "[uneasy] No. That's the worst part. If I saw something, at least I'd know what it was.",
+  "say": "No. That's the worst part. If I saw something, at least I'd know what it was.",
+  "where": "in the lift going up"
+ },
+ "zv53u3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "up",
+  "prompt": "[calm] And the room itself? Lights, water, everything okay?",
+  "say": "And the room itself? Lights, water, everything okay?",
+  "where": "in the lift going up"
+ },
+ "ds53u4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "up",
+  "prompt": "[baffled] Everything's okay. It's a nice room, you know. That's what I cannot understand.",
+  "say": "Everything's okay. It's a nice room, you know. That's what I cannot understand.",
+  "where": "in the lift going up"
+ },
+ "zv53u4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "up",
+  "prompt": "[reassuring] You did the right thing.",
+  "say": "You did the right thing.",
+  "where": "in the lift, the doors open on the fifth floor"
+ },
+ "zv53f1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "fifth",
+  "prompt": "[serious] Stay behind me. And if I tell you to go, you go. Don't wait for me.",
+  "say": "Stay behind me. And if I tell you to go, you go. Don't wait for me.",
+  "where": "before the door of 508"
+ },
+ "ds53f2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fifth",
+  "prompt": "[nervous] Why would you tell me to go?",
+  "say": "Why would you tell me to go?",
+  "where": "before the door of 508"
+ },
+ "zv53f2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "fifth",
+  "prompt": "[tense] Just stay behind me.",
+  "say": "Just stay behind me.",
+  "where": "before the door of 508"
+ },
+ "ds53d2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "door",
+  "prompt": "[panicking] Are you hurt? Can you stand? Hold on to me.",
+  "say": "Are you hurt? Can you stand? Hold on to me.",
+  "where": "the door film: Desmond pulling him up"
+ },
+ "zv53d3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "door",
+  "prompt": "[urgent] Don't look inside.",
+  "say": "Don't look inside.",
+  "where": "the door film"
+ },
+ "ds53d3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "door",
+  "prompt": "[terrified] I'm not looking. I'm not looking!",
+  "say": "I'm not looking. I'm not looking!",
+  "where": "the door film"
+ },
+ "zv53d4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "door",
+  "prompt": "[urgent] The lift. Go.",
+  "say": "The lift. Go.",
+  "where": "the door film, into the retreat"
+ },
+ "ds53l2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "lift",
+  "prompt": "[shaken] I was sitting on that bed, you know. I even took my shoes off.",
+  "say": "I was sitting on that bed, you know. I even took my shoes off.",
+  "where": "the lift going down"
+ },
+ "zv53l3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "lift",
+  "prompt": "[serious] Did you say anything in there? Touch anything?",
+  "say": "Did you say anything in there? Touch anything?",
+  "where": "the lift going down"
+ },
+ "ds53l3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "lift",
+  "prompt": "[defensive] No! I only said, wah, so cold. That's all. Is that bad?",
+  "say": "No! I only said, wah, so cold. That's all. Is that bad?",
+  "where": "the lift going down"
+ },
+ "zv53l4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "lift",
+  "prompt": "[calm] No. That's not bad.",
+  "say": "No. That's not bad.",
+  "where": "the lift going down"
+ },
+ "ds53l4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "lift",
+  "prompt": "[worried] Then why is your hand shaking?",
+  "say": "Then why is your hand shaking?",
+  "where": "the lift going down; he looks down at it, we do not"
+ },
+ "zv53l5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "lift",
+  "prompt": "[exhausted] It hit me harder than I thought. Give me a minute.",
+  "say": "It hit me harder than I thought. Give me a minute.",
+  "where": "the lift going down"
+ },
+ "ds53l5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "lift",
+  "prompt": "[gentle] Take your time. ...My bag is still inside.",
+  "say": "Take your time. ...My bag is still inside.",
+  "where": "the lift going down"
+ },
+ "zv53l6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "lift",
+  "prompt": "[tired] Leave it. We'll ask the hotel.",
+  "say": "Leave it. We'll ask the hotel.",
+  "where": "the lift, the doors open on the hall"
+ },
+ "ds53A6": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[incredulous] You're not going to ask us what's wrong with it?",
+  "say": "You're not going to ask us what's wrong with it?",
+  "where": "A: at the counter, to Pim"
+ },
+ "pm53A3": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[careful] You sleep there already? Or not yet?",
+  "say": "You sleep there already? Or not yet?",
+  "where": "A: at the counter, to Desmond"
+ },
+ "ds53A7": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[puzzled] Not yet. I only sat down on the bed.",
+  "say": "Not yet. I only sat down on the bed.",
+  "where": "A: at the counter"
+ },
+ "pm53A5": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[relieved] Okay. Good.",
+  "say": "Okay. Good.",
+  "where": "A: at the counter"
+ },
+ "ds53A15": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[uneasy] Why is that good?",
+  "say": "Why is that good?",
+  "where": "A: at the counter; she does not answer it"
+ },
+ "ds53A16": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[puzzled] Tomorrow? He can't go up and get it now?",
+  "say": "Tomorrow? He can't go up and get it now?",
+  "where": "A: at the counter"
+ },
+ "pm53A4": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[firm] Tomorrow. When the sun is up.",
+  "say": "Tomorrow. When the sun is up.",
+  "where": "A: at the counter"
+ },
+ "ds53A8": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[relieved] Good. Because I'm not going with you.",
+  "say": "Good. Because I'm not going with you.",
+  "where": "A: walking to the lift"
+ },
+ "ds53A9": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[nervous] Can you check this one first?",
+  "say": "Can you check this one first?",
+  "where": "A: room 214"
+ },
+ "zv53A8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] I already did. When we came in.",
+  "say": "I already did. When we came in.",
+  "where": "A: room 214"
+ },
+ "ds53A10": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[anxious] And?",
+  "say": "And?",
+  "where": "A: room 214"
+ },
+ "zv53A9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[amused] The aircon is noisy. That's all that's wrong with it.",
+  "say": "The aircon is noisy. That's all that's wrong with it.",
+  "where": "A: room 214"
+ },
+ "ds53A11": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[curious] I thought you'd do something. You know, chase it out.",
+  "say": "I thought you'd do something. You know, chase it out.",
+  "where": "A: room 214"
+ },
+ "zv53A10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[thoughtful] It's not hurting anybody, as long as nobody goes in.",
+  "say": "It's not hurting anybody, as long as nobody goes in.",
+  "where": "A: room 214"
+ },
+ "ds53A12": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[sheepish] Can I leave the light on?",
+  "say": "Can I leave the light on?",
+  "where": "A: room 214, Zavier at the door"
+ },
+ "zv53A11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[warm] Leave it on. I'm leaving mine on too.",
+  "say": "Leave it on. I'm leaving mine on too.",
+  "where": "A: room 214, the door closing"
+ },
+ "ds53A13": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[cheerful] I slept like a baby, you know.",
+  "say": "I slept like a baby, you know.",
+  "where": "A: dawn"
+ },
+ "zv53A12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[warm] You look better. Did you get your bag?",
+  "say": "You look better. Did you get your bag?",
+  "where": "A: dawn"
+ },
+ "ds53A14": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[amused] The boy brought it down. He put it on the floor and ran. Didn't even wait for a tip.",
+  "say": "The boy brought it down. He put it on the floor and ran. Didn't even wait for a tip.",
+  "where": "A: dawn"
+ },
+ "ds53B2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[uneasy] You're telling everybody? Now?",
+  "say": "You're telling everybody? Now?",
+  "where": "B: at the counter, seeing him type"
+ },
+ "zv53B3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[tense] They should know. What if it comes down here?",
+  "say": "They should know. What if it comes down here?",
+  "where": "B: at the counter, typing"
+ },
+ "ds53B3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[doubtful] Brother, it's past midnight. They're all asleep. Nobody felt anything.",
+  "say": "Brother, it's past midnight. They're all asleep. Nobody felt anything.",
+  "where": "B: at the counter"
+ },
+ "zv53B4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[anxious] They can at least wear their amulets.",
+  "say": "They can at least wear their amulets.",
+  "where": "B: at the counter; he sends it"
+ },
+ "vn53B2": {
+  "who": "vn",
+  "voice": "0d0btqUpg5UTLMysAubm",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[panicky] Brother, is it serious? Should we all change hotel?",
+  "say": "Brother, is it serious? Should we all change hotel?",
+  "where": "B: another voice note"
+ },
+ "zv53B5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[flustered] No, no. Nobody needs to change hotel. Please, everybody, go back to sleep.",
+  "say": "No, no. Nobody needs to change hotel. Please, everybody, go back to sleep.",
+  "where": "B: into his phone"
+ },
+ "zv53B6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[reassuring] Auntie, there's nothing on this floor. You're safe here.",
+  "say": "Auntie, there's nothing on this floor. You're safe here.",
+  "where": "B: at his door"
+ },
+ "ly53B5": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[frightened] Then why did you tell us to wear our amulets?",
+  "say": "Then why did you tell us to wear our amulets?",
+  "where": "B: at his door"
+ },
+ "zv53B7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[gentle] ...Okay. Let's go down. I'll sit with you.",
+  "say": "...Okay. Let's go down. I'll sit with you.",
+  "where": "B: at his door"
+ },
+ "zv53B8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[embarrassed] Thank you. I'm sorry about all this.",
+  "say": "Thank you. I'm sorry about all this.",
+  "where": "B: the hall, to Pim"
+ },
+ "pm53B2": {
+  "who": "pm",
+  "voice": "brM9iIbwDREZaWL8luun",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[dry] Now everybody awake.",
+  "say": "Now everybody awake.",
+  "where": "B: the hall"
+ },
+ "ds53B4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[sleepy] I was finally sleeping, you know. Then my phone went off twenty times.",
+  "say": "I was finally sleeping, you know. Then my phone went off twenty times.",
+  "where": "B: the hall, coming out of the lift in his slippers"
+ },
+ "ly53B6": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[pleading] Brother, do something for us lah. Then maybe I can sleep.",
+  "say": "Brother, do something for us lah. Then maybe I can sleep.",
+  "where": "B: the hall, on the sofa"
+ },
+ "zv53B9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[regretful] You're right, Auntie. I should have said it in Singapore. Not in the middle of the night.",
+  "say": "You're right, Auntie. I should have said it in Singapore. Not in the middle of the night.",
+  "where": "B: dawn"
+ },
+ "ly53B7": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[teasing] In Singapore I would have brought three.",
+  "say": "In Singapore I would have brought three.",
+  "where": "B: dawn, going to the van"
+ },
+ "zv53C8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[earnest] I just want to talk to it.",
+  "say": "I just want to talk to it.",
+  "where": "C: in the lift"
+ },
+ "ds53C2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[disbelieving] Talk to it? It just threw you across the corridor!",
+  "say": "Talk to it? It just threw you across the corridor!",
+  "where": "C: in the lift"
+ },
+ "zv53C9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[thoughtful] Maybe nobody ever asked it what it wants.",
+  "say": "Maybe nobody ever asked it what it wants.",
+  "where": "C: in the lift"
+ },
+ "ds53C3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[pleading] It wants us out. You said so yourself.",
+  "say": "It wants us out. You said so yourself.",
+  "where": "C: in the lift, half out of it"
+ },
+ "zv53C10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[calm] Five minutes.",
+  "say": "Five minutes.",
+  "where": "C: in the lift"
+ },
+ "zv53C11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[gentle] It's only me. I came alone.",
+  "say": "It's only me. I came alone.",
+  "where": "C: near 508's open door"
+ },
+ "zv53C12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[gentle] If somebody hurt you in here... I can ask my teacher to help you.",
+  "say": "If somebody hurt you in here... I can ask my teacher to help you.",
+  "where": "C: in 508, after he has waited for an answer"
+ },
+ "ds53C4": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[alarmed] Brother! Sit down, sit down. What happened?",
+  "say": "Brother! Sit down, sit down. What happened?",
+  "where": "C: the hall"
+ },
+ "zv53C13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[winded] Give me a second.",
+  "say": "Give me a second.",
+  "where": "C: the hall, sitting down"
+ },
+ "ds53C5": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[scared] Did it say anything?",
+  "say": "Did it say anything?",
+  "where": "C: the hall"
+ },
+ "zv53C14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[shaken] It screamed.",
+  "say": "It screamed.",
+  "where": "C: the hall"
+ },
+ "zv53D10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[proud] I've been doing this for ten years. I'm not going to run from a hotel room.",
+  "say": "I've been doing this for ten years. I'm not going to run from a hotel room.",
+  "where": "D: in the lift"
+ },
+ "ds53D2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[exasperated] Nobody said you ran! You got me out. That's enough.",
+  "say": "Nobody said you ran! You got me out. That's enough.",
+  "where": "D: in the lift"
+ },
+ "zv53D11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[stubborn] And tomorrow somebody else sleeps in there?",
+  "say": "And tomorrow somebody else sleeps in there?",
+  "where": "D: in the lift"
+ },
+ "ds53D3": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[pleading] Then tell them to lock it!",
+  "say": "Then tell them to lock it!",
+  "where": "D: in the lift, half out of it"
+ },
+ "zv53D12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[challenging] That's it? You had so much to say just now.",
+  "say": "That's it? You had so much to say just now.",
+  "where": "D: in 508, into the dark"
+ },
+ "ds53D6": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[upset] I told you. I told you, don't go!",
+  "say": "I told you. I told you, don't go!",
+  "where": "D: the hall"
+ },
+ "zv53D13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[ashamed] I know.",
+  "say": "I know.",
+  "where": "D: the hall"
+ },
+ "ds53D7": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[worried] Did you clear it?",
+  "say": "Did you clear it?",
+  "where": "D: the hall"
+ },
+ "zv53D14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[defeated] No.",
+  "say": "No.",
+  "where": "D: the hall"
+ },
+ "ds53D8": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[kind] You don't have to act in front of me, you know.",
+  "say": "You don't have to act in front of me, you know.",
+  "where": "D: the next morning"
+ },
+ "zv53D15": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[rueful] ...My back hurts.",
+  "say": "...My back hurts.",
+  "where": "D: the next morning"
+ },
+ "ds53D9": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[warm] Give me your bag.",
+  "say": "Give me your bag.",
+  "where": "D: the next morning"
+ }
+}

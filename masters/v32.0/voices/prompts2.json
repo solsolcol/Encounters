@@ -1,0 +1,797 @@
+{
+ "zv54i11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "in",
+  "prompt": "[warm] So, Ryan. First time out with us. How was the food?",
+  "say": "So, Ryan. First time out with us. How was the food?",
+  "where": "the walk in, between the first two lamps: to Ryan, who walks behind him"
+ },
+ "ry54i2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "in",
+  "prompt": "[shy] Good. Auntie said the queue is worth it.",
+  "say": "Good. Auntie said the queue is worth it.",
+  "where": "the walk in: to Master Zavier"
+ },
+ "zv54i12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "in",
+  "prompt": "[amused] She says that about every queue.",
+  "say": "She says that about every queue.",
+  "where": "the walk in: to Ryan"
+ },
+ "ly54i2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "in",
+  "prompt": "[teasing] I heard that, Brother.",
+  "say": "I heard that, Brother.",
+  "where": "the walk in: from behind them"
+ },
+ "js54i2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "in",
+  "prompt": "[joking] Auntie, if one comes, you scold it. Confirm run away.",
+  "say": "Auntie, if one comes, you scold it. Confirm run away.",
+  "where": "the walk in: to Auntie Lily"
+ },
+ "rs54i3": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "in",
+  "prompt": "[laughing] Aiyoh, don't make me laugh. I need the toilet already.",
+  "say": "Aiyoh, don't make me laugh. I need the toilet already.",
+  "where": "the walk in: from the group"
+ },
+ "js54f4": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[curious] Got see anything or not, that time?",
+  "say": "Got see anything or not, that time?",
+  "where": "the fence: to Uncle Benny"
+ },
+ "bn54f2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[dry] Got. The queue. Four hours.",
+  "say": "Got. The queue. Four hours.",
+  "where": "the fence: to Jason"
+ },
+ "ml54f2": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[uneasy] Eh, which window is that? The one with the curtain.",
+  "say": "Eh, which window is that? The one with the curtain.",
+  "where": "the fence: her torch still on the board, her eyes up"
+ },
+ "ds54f2": {
+  "who": "ds",
+  "voice": "XxnXw151E3nb1V85MRlS",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[nervous] Where got curtain?",
+  "say": "Where got curtain?",
+  "where": "the fence: to Mei Ling"
+ },
+ "ml54f3": {
+  "who": "ml",
+  "voice": "6qpxBH5KUSDb40bij36w",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[puzzled] ...I thought I saw a curtain.",
+  "say": "...I thought I saw a curtain.",
+  "where": "the fence"
+ },
+ "js54f5": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[sheepish] Joking only, Brother.",
+  "say": "Joking only, Brother.",
+  "where": "the fence: his phone comes down"
+ },
+ "zv54f8": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "fence",
+  "prompt": "[serious] I know. Not here.",
+  "say": "I know. Not here.",
+  "where": "the fence: to Jason"
+ },
+ "zv54f9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "fence",
+  "prompt": "[concerned] Ryan. You all right?",
+  "say": "Ryan. You all right?",
+  "where": "the fence: Ryan stands a little apart, his head lifted"
+ },
+ "ry54f1": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[puzzled] Yeah. Can anybody else smell flowers?",
+  "say": "Yeah. Can anybody else smell flowers?",
+  "where": "the fence: nobody moves"
+ },
+ "ly54f2": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[urgent] Shh! Ryan. At night you smell anything, you don't say.",
+  "say": "Shh! Ryan. At night you smell anything, you don't say.",
+  "where": "the fence: her hand on his arm"
+ },
+ "ry54f2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[confused] Why?",
+  "say": "Why?",
+  "where": "the fence"
+ },
+ "bn54f3": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "fence",
+  "prompt": "[serious] Tomorrow then we tell you.",
+  "say": "Tomorrow then we tell you.",
+  "where": "the fence: no joke in it"
+ },
+ "bn54t1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "turn",
+  "prompt": "[cheerful] Tomorrow morning nobody call me before ten.",
+  "say": "Tomorrow morning nobody call me before ten.",
+  "where": "the turn: the village lights already in sight"
+ },
+ "rs54t1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "turn",
+  "prompt": "[amused] Who wants to call you?",
+  "say": "Who wants to call you?",
+  "where": "the turn: to Uncle Benny"
+ },
+ "ly54t1": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "turn",
+  "prompt": "[calling] Ryan? Walk faster, boy.",
+  "say": "Ryan? Walk faster, boy.",
+  "where": "the turn: she has not looked round yet"
+ },
+ "js54t1": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "turn",
+  "prompt": "[uneasy] Don't joke, bro. Not funny.",
+  "say": "Don't joke, bro. Not funny.",
+  "where": "the turn: nobody laughs"
+ },
+ "ry54t2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "turn",
+  "prompt": "[dazed] I'm not joking.",
+  "say": "I'm not joking.",
+  "where": "the turn: his eyes do not come down"
+ },
+ "ry54A8": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[frightened] I can't. My eyes keep going up.",
+  "say": "I can't. My eyes keep going up.",
+  "where": "A: under the tree"
+ },
+ "zv54A15": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] Then look at my shoes. Only my shoes. Come.",
+  "say": "Then look at my shoes. Only my shoes. Come.",
+  "where": "A: he turns and walks, slowly, so that Ryan can follow them"
+ },
+ "js54A2": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[scared] Is it following us?",
+  "say": "Is it following us?",
+  "where": "A: walking backwards beside them"
+ },
+ "zv54A16": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[firm] Turn round, Jason. Walk.",
+  "say": "Turn round, Jason. Walk.",
+  "where": "A: to Jason"
+ },
+ "ly54A4": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[worried] Your hand is like ice.",
+  "say": "Your hand is like ice.",
+  "where": "A: she has taken it"
+ },
+ "js54A3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[impatient] Brother, now can say or not? What was up there?",
+  "say": "Brother, now can say or not? What was up there?",
+  "where": "A: the village's lights"
+ },
+ "zv54A17": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] No. And you don't go back to find out, okay?",
+  "say": "No. And you don't go back to find out, okay?",
+  "where": "A: to Jason"
+ },
+ "js54A4": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[sheepish] ...I wasn't going to.",
+  "say": "...I wasn't going to.",
+  "where": "A: to Master Zavier"
+ },
+ "rs54A1": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[dry] He was going to.",
+  "say": "He was going to.",
+  "where": "A: Auntie Rose, not looking up from her bag"
+ },
+ "ly54A5": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[guilty] I was the one who asked him to come. He wanted to stay home.",
+  "say": "I was the one who asked him to come. He wanted to stay home.",
+  "where": "A: at his door, low, so that Ryan does not hear"
+ },
+ "zv54A18": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[kind] Auntie, sit down first. You also never sleep.",
+  "say": "Auntie, sit down first. You also never sleep.",
+  "where": "A: to Auntie Lily"
+ },
+ "ry54A9": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[worried] And if I see it again?",
+  "say": "And if I see it again?",
+  "where": "A: the balcony"
+ },
+ "zv54A19": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[calm] Then you see it. You don't stare, you don't say it out loud. You find somebody's shoes and you keep walking.",
+  "say": "Then you see it. You don't stare, you don't say it out loud. You find somebody's shoes and you keep walking.",
+  "where": "A: the balcony"
+ },
+ "ry54A10": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endA",
+  "prompt": "[amused] Your shoes very dirty, you know, Brother.",
+  "say": "Your shoes very dirty, you know, Brother.",
+  "where": "A: the balcony: his first smile"
+ },
+ "zv54A20": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[laughing] I know.",
+  "say": "I know.",
+  "where": "A: the balcony"
+ },
+ "zv54B11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[gentle] It's okay. I'm here. Can you hear me?",
+  "say": "It's okay. I'm here. Can you hear me?",
+  "where": "B: to Ryan"
+ },
+ "ry54B2": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[confused] Why is everybody looking at me?",
+  "say": "Why is everybody looking at me?",
+  "where": "B: Ryan"
+ },
+ "bn54B2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[shaken] I looked, you know. You said don't look, and I looked.",
+  "say": "I looked, you know. You said don't look, and I looked.",
+  "where": "B: the village's lights"
+ },
+ "zv54B12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[kind] Everybody would have looked, Uncle. Go home. Leave your light on.",
+  "say": "Everybody would have looked, Uncle. Go home. Leave your light on.",
+  "where": "B: to Uncle Benny"
+ },
+ "rs54B4": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[embarrassed] I only looked for one second, Brother.",
+  "say": "I only looked for one second, Brother.",
+  "where": "B: at his door"
+ },
+ "zv54B13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[kind] I know, Auntie. Come, sit down.",
+  "say": "I know, Auntie. Come, sit down.",
+  "where": "B: at his door"
+ },
+ "ly54B3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[kind] You were trying to help him.",
+  "say": "You were trying to help him.",
+  "where": "B: the balcony"
+ },
+ "zv54B14": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[regretful] I was. And I forgot there were eight more of you standing there.",
+  "say": "I was. And I forgot there were eight more of you standing there.",
+  "where": "B: the balcony"
+ },
+ "ry54B3": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endB",
+  "prompt": "[sheepish] I don't remember any of it, Brother. I looked up, and then you were holding my shoulder.",
+  "say": "I don't remember any of it, Brother. I looked up, and then you were holding my shoulder.",
+  "where": "B: the balcony, a cup in his hands"
+ },
+ "zv54B15": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[warm] Good. Drink your water.",
+  "say": "Good. Drink your water.",
+  "where": "B: the balcony"
+ },
+ "rs54C2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[frightened] I want to go home. Can we go home?",
+  "say": "I want to go home. Can we go home?",
+  "where": "C: under the tree, from behind them"
+ },
+ "js54C3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[nervous] Okay, okay, don't say already. I still have to walk home alone.",
+  "say": "Okay, okay, don't say already. I still have to walk home alone.",
+  "where": "C: the village's lights"
+ },
+ "bn54C1": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[tired] Come. I walk with you.",
+  "say": "Come. I walk with you.",
+  "where": "C: to Jason"
+ },
+ "ly54C3": {
+  "who": "ly",
+  "voice": "7QwDAfHpHjPD14XYTSiq",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[crying] He opens his eyes, he looks at the ceiling, and he says it again.",
+  "say": "He opens his eyes, he looks at the ceiling, and he says it again.",
+  "where": "C: at his door"
+ },
+ "zv54C10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[gentle] Sit with him, Auntie. Hold his hand. I'll get the water.",
+  "say": "Sit with him, Auntie. Hold his hand. I'll get the water.",
+  "where": "C: to Auntie Lily"
+ },
+ "ry54C5": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endC",
+  "prompt": "[shaken] It wasn't looking at me, you know. At first. It turned round when I was telling you.",
+  "say": "It wasn't looking at me, you know. At first. It turned round when I was telling you.",
+  "where": "C: the balcony, after a silence"
+ },
+ "zv54C11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[regretful] ...I'm sorry, Ryan.",
+  "say": "...I'm sorry, Ryan.",
+  "where": "C: the balcony"
+ },
+ "js54D3": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[joking] Bro, that one is a branch.",
+  "say": "Bro, that one is a branch.",
+  "where": "D: under the tree, to Ryan"
+ },
+ "ry54D4": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[frightened] It's got feet.",
+  "say": "It's got feet.",
+  "where": "D: Ryan"
+ },
+ "bn54D2": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[pained] My knee. Aiyoh, my knee.",
+  "say": "My knee. Aiyoh, my knee.",
+  "where": "D: on the road, in the dark"
+ },
+ "js54D4": {
+  "who": "js",
+  "voice": "ZyIwtt7dzBKVYuXxaRw7",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[scared] Put your arm here. Don't look back, Uncle. Don't look back.",
+  "say": "Put your arm here. Don't look back, Uncle. Don't look back.",
+  "where": "D: Jason pulling him up"
+ },
+ "zv54D10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[ashamed] I know, Auntie.",
+  "say": "I know, Auntie.",
+  "where": "D: to Auntie Lily"
+ },
+ "rs54D2": {
+  "who": "rs",
+  "voice": "keq9BWrGRYbiHfZFjX0i",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[shaken] My phone is still there. On the road.",
+  "say": "My phone is still there. On the road.",
+  "where": "D: the village's lights"
+ },
+ "zv54D11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[tired] Leave it. I'll go and get it tomorrow, when it's bright.",
+  "say": "Leave it. I'll go and get it tomorrow, when it's bright.",
+  "where": "D: to Auntie Rose"
+ },
+ "bn54D3": {
+  "who": "bn",
+  "voice": "JKX4knVxHRiP0doaLdrj",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[rueful] Doctor said rest two weeks. No walking.",
+  "say": "Doctor said rest two weeks. No walking.",
+  "where": "D: at his door, a stick in his hand or his knee held"
+ },
+ "zv54D12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[regretful] I'm sorry, Uncle. That's because of me.",
+  "say": "I'm sorry, Uncle. That's because of me.",
+  "where": "D: to Uncle Benny"
+ },
+ "ry54D5": {
+  "who": "ry",
+  "voice": "HDVDearvsECwhyI3Y21m",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  },
+  "at": "endD",
+  "prompt": "[curious] You really didn't see it?",
+  "say": "You really didn't see it?",
+  "where": "D: the balcony"
+ },
+ "zv54D13": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[serious] No. But I told everybody it was nothing. I should have just said, I don't know.",
+  "say": "No. But I told everybody it was nothing. I should have just said, I don't know.",
+  "where": "D: the balcony"
+ }
+}
