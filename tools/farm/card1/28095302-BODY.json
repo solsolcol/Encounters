@@ -1,0 +1,15 @@
+{
+ "id": "28095302-BODY",
+ "by": "BODY",
+ "commit": "a9125310c51a38ad94dc3c709715ccdaebf988b6",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "base64 -d farm-with/c5.b64 | tar xz -C /root/body/x && cp /root/body/files/sums.txt /root/body/sums1.txt && echo laid",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28095302-BODY.patch"
+}
