@@ -1,0 +1,12 @@
+v35.0 · masters/v35.0/people/PROMPTS.txt: the reference pictures of the people the older chapters are given, as asked.
+
+================================================================================================================
+THE RECRUIT (e2zav), 28 Dec 2026 · references: soldier-face-0.jpg, soldier-face-30.jpg (Chad's own soldier model)
+================================================================================================================
+Use: a clean full-body character reference photograph for building a 3D model of a person. Plain seamless pure white studio background, even soft light from the front, no shadows on the background, no floor line, no props, no text.
+
+Subject: THE SAME YOUNG MAN whose face is in the two reference pictures (there he wears a helmet with a chin strap; here both are gone). Keep his face exactly his: the same face shape and jaw, the same straight dark brows, the same dark brown eyes and eyelids, the same nose, the same mouth, the same fair warm skin. Singaporean Chinese, nineteen years old, a recruit in his first weeks of national service. His hair is a very short army recruit's crew cut, natural black, clipped to about half a centimetre all over, a clean natural hairline, both ears and the whole forehead uncovered. Clean shaven. No glasses, nothing on his face. A calm, alert, natural face with a relaxed neutral expression, mouth closed, no smile, looking straight into the lens. Slim and fit, average height, a young man's build: shoulders clearly broader than his hips, a flat stomach, lean arms and legs.
+
+Wearing: a plain olive-green cotton T-shirt with a round neck and short sleeves to the middle of the upper arm, a natural loose fit, hanging untucked over the waist, no print, no word, no logo, no crest; plain black running shorts that end at the middle of the thigh, no stripe, no logo; plain black rubber slippers on bare feet. No watch, no jewellery, no dog tag, no cap, nothing in his hands, nothing in his pockets.
+
+(then the frame, the A pose and the constraints word for word as Cheryl's in masters/v33.0/people/PROMPTS.txt, "woman" made "man", "No helmet; no glasses; no print on the shirt" among the constraints)

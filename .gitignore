@@ -186,3 +186,8 @@ dist.refused/
 # the motion check's last run on a phone's frame and of an older chapter (its known list and its pass are kept)
 tools/filmcheck/last-phone.json
 tools/filmcheck/*/last*.json
+# (the older chapters' people, 28 Dec 2026: as v33.0's)
+masters/v35.0/src/**
+!masters/v35.0/src/*/
+!masters/v35.0/src/jobs.json
+masters/v35.0/src/**/*.lock

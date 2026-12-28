@@ -388,6 +388,9 @@
       cast.phoB.home = { x: AT.phoB.x, z: AT.phoB.z, ry: phoBRy };
     }
     buildCast();
+    /* HER SON AND HER DAUGHTER, IN THE FILMS, MOVE AS PEOPLE DO (v35.0, R238 to R242; src/people/index.mjs): one take, one turn, one place is gone into the next, never snapped to; they come round no faster than a body does, the head first; a foot that is down stays down. Laid over the takes and the ways of c_ufilm.js for the
+       one picture and taken off again, and never in play */
+    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false }; ctx.lib.people(THREE, { who: { ravi: { ...OWN, P: () => cast.ravi }, mala: { ...OWN, P: () => cast.mala } } }); }
     /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
        whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
        the altar's, taken where they burn (`at`), weaker with every step from them and below the shelf they stand on (its own edge keeps their light off knees and floor), on the side of a face that is turned to them, the other side in shade, with only what the walls give back. Only in the dark look (`k`, come and gone as the
@@ -619,7 +622,8 @@
       whenReady(spirits.appa, (P) => { put(P, AT.appa.x, AT.appa.z, faceTo(AT.appa.x, AT.appa.z, CHAIR.x, CHAIR.z)); P.group.visible = true; P.alpha = 1; if (P.fx) P.fx.set('uAlpha', 1); rest(P, 0); });
       spirits.wander.forEach((P, i) => whenReady(P, (Q) => {
         const C = CORNERS[i]; Q.alpha = 1; if (Q.fx) Q.fx.set('uAlpha', 1);
-        if (C) { put(Q, C.x, C.z, C.ry); Q.group.visible = true; take(Q, 'crawl', 0); } else Q.group.visible = false; }));
+        /* (v35.0: the two that wait rock where they crouch, on a stretch of the crawl (P.win), until the fight wakes them (c_story.js shapeOf): their crawl went two metres across the floor and began again where it began, in one picture, every six seconds) */
+        if (C) { put(Q, C.x, C.z, C.ry); Q.group.visible = true; Q.win = { crawl: [0.6 + 1.1 * i, 0.9, 3.4 - 0.5 * i] }; take(Q, 'crawl', 0); } else { Q.win = null; Q.group.visible = false; } }));
       whenReady(spirits.large, (P) => { P.group.visible = false; });
     }
     spiritsHome();

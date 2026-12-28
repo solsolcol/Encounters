@@ -657,6 +657,7 @@
     function shapeOf(i, large) {
       const P = large ? spirits.large : spirits.wander[i]; if (!P || !P.ready) return null;
       P.group.visible = true; P.gone = false; P.alpha = 1; if (P.fx) { P.fx.set('uAlpha', 1); P.fx.set('uFill', large ? SPIRIT.large.fill : SPIRIT.wander.fill); }
+      if (P.win) { P.win = null; for (const k in P.acts) P.acts[k].timeScale = 1; }      // (v35.0: awake: it crawls again)
       return P;
     }
     let wanderNext = 2;
@@ -1501,9 +1502,10 @@
       const B = P.bow; if (!B) return 0;
       P.group.updateWorldMatrix(true, false); _bwp.set(h[0], h[1] + 0.012, h[2]);
       const y = B.sh.y - B.piv.y, z = B.sh.z - B.piv.z;
+      let was = 0;      // (v35.0: the bow between two of these half degrees, by how far short each falls: it went from one to the next, and as she bent forward his head went after her half a centimetre at a time, a tremble)
       for (let d = 0; d <= B.max; d += 0.5) { const th = d * Math.PI / 180;
         _bws.set(B.sh.x, B.piv.y + y * Math.cos(th) - z * Math.sin(th), B.piv.z + y * Math.sin(th) + z * Math.cos(th)).applyMatrix4(P.group.matrixWorld);
-        if (_bws.distanceTo(_bwp) <= B.reach * 0.9) return d; }
+        const far = _bws.distanceTo(_bwp) - B.reach * 0.9; if (far <= 0) return d > 0 ? d - 0.5 + 0.5 * was / (was - far) : 0; was = far; }
       return B.max;
     }
     function bowSet(P, deg) { const B = P.bow; if (!B) return; B.a.setEffectiveWeight(Math.max(0, Math.min(1, deg / B.max))); }
@@ -1595,7 +1597,7 @@
       shadesOff();
       play.fanK = 1; play.fanTo = 1; play.scareSeed = SCARE_SEED; play.scareAt = 0; play.scared = new Set(); play.doorTo = -0.12; play.doorK = -0.12;
       play.fogged = false; play.fogAt = 0; fogK = 0; fogTo = 0; lampK = 0; lampTo = 0; crownK = 0; crownTo = 0; oppLooked = ''; wanderNext = 2;
-      decOpen = false; bowlOnFloor.visible = true; chantNow = null; bowlsOnStool(false); waterLast = null; hitFxReset();
+      decOpen = false; bowlOnFloor.visible = true; chantNow = null; stoolTo(0); bowlsOnStool(false); waterLast = null; hitFxReset();
       DEC.on = false; DEC.p1 = null; DEC.at = null; DEC.eye = null;
       for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
       if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
