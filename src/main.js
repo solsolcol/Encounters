@@ -152,6 +152,10 @@ function loadBegin(key, kind) {
   loadLog.push(r); if (loadLog.length > 600) loadLog.shift();
   return r;
 }
+/* v35.0 · THE HUNDRED-AND-TWENTY-SIXTH SEAM, `ctx.loadBeside(key, promise)` (28 Dec 2026, the wait before the tree chapter): WHAT A CHAPTER HAS SENT TO A SECOND CORE IS AWAITED AS A FILE IS. With no file left in flight the curtain takes six quiet seconds
+   for an answer (whenWorldReady), and a face or a painted sheet still being worked out beside the page is no file: on a slow phone, or where that core falls silent, the film would have begun without them. Counted from the asking until the promise is settled,
+   either way, and the promise handed back. A chapter that never calls it counts what it always did */
+function loadBeside(key, p) { const r = loadBegin(key, 'beside'), end = () => loadEnd(r); Promise.resolve(p).then(end, end); return p; }
 /* v15.1: a model that ARRIVED but could not be put in the world. Where a
    chapter parses once and places from the parse's PROMISE (episode 2's
    caches), its placement runs after loadEnd has already counted the file as
@@ -15170,6 +15174,7 @@ const CHCTX = {
   seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
   cellsOf,                            // v35.0 (R264, seam 119): a long thing's index laid stretch by stretch, so that only the stretches a lens can see are drawn
   loadFail,                           // v15.1: a model landed but its placement threw
+  loadBeside,                         // v35.0: what a second core is still at, awaited as a file is (the hundred-and-twenty-sixth seam)
   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
      function, so the store is read at the moment of asking (sealedResults is declared further down). */
@@ -17799,13 +17804,13 @@ function warmable(n) { const o = packOwner[n]; return (!o || o === CH_KEY) && he
    spot, exactly as before; only the warm lists stop asking on her behalf. */
 const HER_ONLY = new Set(['strings', 'whisper', 'swoosh', 'sobbing', 'gscream', 'ghostloop', 'gwail', 'gsigh',
                           'vghost', 'vscare1', 'vscare2', 'vscare3', 'vscare4']);
-let herSrcKey = null, herSrc = '';
+let herSrcKey = null, herSrc = '', herSaid = new Map();      // (herSaid, 28 Dec 2026: what was found, name by name: every warm list asked for the same thirteen again, each a search of the chapter's whole text three times over: four tenths of a second of a slow phone's wait)
 /* the playing chapter's words and code as one text, read once per chapter:
    what it NAMES is what it can ask for (the cue scan's reasoning, applied
    to the whole chapter) */
 function chText() {
   if (herSrcKey !== CH_KEY) {
-    herSrcKey = CH_KEY;
+    herSrcKey = CH_KEY; herSaid.clear();
     const parts = [], seen = new Set(), text = (v) => {
       if (typeof v === 'function') parts.push(String(v));
       else if (v && typeof v === 'object') { if (seen.has(v)) return; seen.add(v); for (const k in v) text(v[k]); }
@@ -17817,8 +17822,8 @@ function chText() {
   return herSrc;
 }
 function herNamed(n) {
-  const t = chText();
-  return t.includes("'" + n + "'") || t.includes('"' + n + '"') || t.includes('`' + n + '`');
+  const t = chText(); let r = herSaid.get(n);
+  if (r === undefined) herSaid.set(n, r = t.includes("'" + n + "'") || t.includes('"' + n + '"') || t.includes('`' + n + '`')); return r;
 }
 function herCanSound(n) { return !OPT.herSounds || CH.ghost !== null || !HER_ONLY.has(n) || herNamed(n); }
 function herRelease() {             // setChapter: into a chapter where she cannot sound, let hers go

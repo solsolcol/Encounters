@@ -31,7 +31,7 @@
       g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
     /* a sheet of sprays, 1.28 m of it, wrapping both ways: red and green hold a leaf's lean, blue its shade, alpha its shape AND its place in the pile: each spray has its own number from the back to the front, so fewer of them can be asked for near his eye, where a crown's shard is a big flat thing,
        and all of them far off (written point by point: a canvas keeps no colour where nothing is drawn) */
-    function wLeafSheet54(seed) {
+    function wLeafData54(seed) {
       const W = 512, r = rng(seed), [ca, xa] = wCanvas(W, W), [cb, xb] = wCanvas(W, W); xa.fillStyle = '#000'; xa.fillRect(0, 0, W, W); xb.fillStyle = 'rgb(128,128,96)'; xb.fillRect(0, 0, W, W);
       const lf54 = (px, py, a, L, w, sh, lv) => { const lx = 128 + Math.cos(a) * 34 + (r() - 0.5) * 70, ly = 128 + Math.sin(a) * 34 + (r() - 0.5) * 70;
         for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const cx = px + ox, cy = py + oy; if (cx < -L || cx > W + L || cy < -L || cy > W + L) continue;
@@ -42,8 +42,8 @@
       /* (the sprays far down first and dark, the near ones over them and lighter: a crown has depth. The first of them stand behind all the others, nearly black, and are asked for only well inside a shard: the roof over the walkers is a roof, and the sky comes through it in places, not in a thousand points) */
       for (const [n, s0, s1, l0, l1] of [[76, 12, 40, 97, 140], [24, 30, 74, 146, 186], [22, 58, 126, 187, 224], [18, 105, 225, 225, 255]]) for (let k = 0; k < n; k++) { let x = r() * W, y = r() * W, a = r() * 6.2832; const bend = (r() - 0.5) * 0.16, sh = s0 + r() * (s1 - s0), lv = l0 + (l1 - l0) * k / (n - 1);
         for (let i = 0; i < 8; i++) { const L = 32 + r() * 18, w = L * (0.21 + r() * 0.07); for (const sd of [-1, 1]) lf54(x, y, a + sd * (0.85 + r() * 0.35), L * (1 - i * 0.045), w, sh * (0.82 + r() * 0.36), lv); x += Math.cos(a) * 17; y += Math.sin(a) * 17; a += bend; } lf54(x, y, a, 40, 10, sh, lv); }
-      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; }
-      const t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.needsUpdate = true; owned.push(t); return t; }
+      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; } return d; }
+    function wLeafSheet54(seed) { const W = 512, d = new Uint8Array(W * W * 4), t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; owned.push(t); aside54('wLeafData54', [seed], (q) => { d.set(q); t.needsUpdate = true; }); return t; }
     const leafSheet54 = () => { if (!LEAFU.uLfT.value) LEAFU.uLfT.value = wLeafSheet54(54601); };
     const LAMP_VC = (n) => (n ? `uniform vec4 uLmp[${n}]; varying vec2 vLmp; ` : '') + 'varying vec3 vLw;\n';
     const LAMP_VB = (n) => `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;

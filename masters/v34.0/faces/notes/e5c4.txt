@@ -782,3 +782,198 @@ Feels: ashamed, a little; calm, a little.
 On "no": shakes his head.
 On "one": nods.
 
+## THE TALK WRITTEN AGAIN WHOLE (28 Dec 2026, Chad's R300: masters/v32.0/script/talk2.py): what goes on in each of the seven in their forty-five new lines, written with the talk beside it. The same law as above: small, slow, held, both sides alike; what is felt shows in the brows and the lids while the mouth has the words
+## in, again
+# ry54i2 | Ryan | asked by Master Zavier himself: shy, and glad to be asked
+Feels: polite, a little; amused, a trace.
+On "good": nods.
+
+# ly54i2 | Lily | from behind: she has heard every word
+Feels: amused, a trace.
+On "hear": lifts her brows.
+
+# js54i2 | Jason | he makes a joke of her, and of his own nerves
+Feels: amused, a little.
+On "scold": lifts his brows.
+On "confirm": nods.
+
+# rs54i3 | Rose | laughing, and wishing she had not
+Feels: amused, a little.
+On "don't": shakes her head.
+Then from "toilet": uneasy, a trace.
+
+## fence, again
+# js54f4 | Jason | he hopes for a story
+Feels: puzzled, a trace.
+On "anything": lifts his brows.
+
+# bn54f2 | Benny | he gives him the queue, without a smile
+Feels: calm, a trace.
+On "queue": nods.
+
+# ml54f2 | Meiling | her torch is on the board, her eyes are not
+Feels: puzzled, a little; uneasy, a trace.
+On "curtain": eyes narrow, a little.
+
+# ds54f2 | Desmond | at once: he does not want there to be a curtain
+Feels: uneasy, a little.
+On "where": lifts his brows.
+
+# ml54f3 | Meiling | she is not sure any more, and that is worse
+Feels: uneasy, a little; puzzled, a trace.
+On "got": blinks.
+
+# js54f5 | Jason | told off
+Feels: ashamed, a trace.
+On "only": nods.
+
+# ry54f1 | Ryan | he is all right; it is only a question
+Feels: puzzled, a little.
+On "ya": nods.
+On "flowers": eyes narrow, a little.
+
+# ly54f2 | Lily | quick and low, her hand on his arm
+Feels: frightened, a little; concerned, a little.
+On "don't": shakes her head.
+
+# ry54f2 | Ryan | nobody has ever told him
+Feels: puzzled, a little.
+On "why": lifts his brows.
+
+# bn54f3 | Benny | no joke in it, for once
+Feels: calm, a little.
+On "tomorrow": nods.
+
+## turn, again
+# bn54t1 | Benny | the lights are in sight: he is home already
+Feels: relieved, a little.
+On "nobody": shakes his head.
+
+# rs54t1 | Rose | she lets him have it
+Feels: amused, a trace.
+On "wants": lifts her brows.
+
+# ly54t1 | Lily | over her shoulder; she has not looked yet
+Feels: concerned, a trace.
+
+# js54t1 | Jason | he would like it to be a joke
+Feels: uneasy, a little.
+On "funny": shakes his head.
+
+# ry54t2 | Ryan | his eyes do not come down
+Feels: puzzled, a trace; tired, a trace.
+
+## A, again
+# ry54A8 | Ryan | he is trying
+Feels: frightened, clearly.
+On "can't": shakes his head.
+On "eyes": swallows.
+
+# js54A2 | Jason | walking backwards, and afraid of the answer
+Feels: frightened, a little.
+On "following": eyes widen, a little.
+
+# ly54A4 | Lily | she has taken it, and does not let go
+Feels: concerned, clearly.
+On "cold": frowns.
+
+# js54A3 | Jason | under the lights he is brave again
+Feels: puzzled, a little.
+On "now": nods.
+On "what": lifts his brows.
+
+# js54A4 | Jason | he does, and it shows
+Feels: ashamed, a little.
+On "never": shakes his head.
+
+# rs54A1 | Rose | she knows him; she does not look up from her bag
+Feels: calm, a trace.
+On "lah": nods.
+
+# ly54A5 | Lily | low, so that he does not hear
+Feels: ashamed, clearly; tired, a little.
+On "home": presses her lips.
+
+# ry54A9 | Ryan | it is what he has wanted to ask all morning
+Feels: concerned, a little; uneasy, a trace.
+On "again": swallows.
+
+# ry54A10 | Ryan | the first smile he has had since the tree
+Feels: amused, a little.
+On "dirty": nods.
+
+## B, again
+# ry54B2 | Ryan | he finds all of them looking at him
+Feels: puzzled, clearly.
+On "happened": blinks.
+
+# bn54B2 | Benny | he has to tell somebody
+Feels: ashamed, a little; frightened, a little.
+On "don't": shakes his head.
+On "looked" (2): nods.
+
+# rs54B4 | Rose | like a child who has been caught
+Feels: ashamed, a little; tired, a little.
+On "second": nods.
+
+# ly54B3 | Lily | she takes the blame off him
+Feels: concerned, a little; polite, a trace.
+On "help": nods.
+
+# ry54B3 | Ryan | he looks for it, and there is nothing there
+Feels: puzzled, a little; tired, a trace.
+On "don't": shakes his head.
+On "shoulder": nods.
+
+## C, again
+# rs54C2 | Rose | she has had enough
+Feels: frightened, clearly.
+On "home": shakes her head.
+
+# js54C3 | Jason | he has stopped wanting to hear
+Feels: uneasy, a little; ashamed, a trace.
+On "don't": shakes his head.
+
+# bn54C1 | Benny | he is as tired as all of them, and takes him along
+Feels: tired, a little; polite, a trace.
+On "taxi": nods.
+
+# ly54C3 | Lily | it is the third time she says it, and it is no better
+Feels: near tears, a little; frightened, a little.
+On "ceiling": shuts her eyes, a little.
+On "again": swallows.
+
+# ry54C5 | Ryan | he did not mean to tell him; now he has
+Feels: frightened, a little; tired, a little.
+On "wasn't": shakes his head.
+On "turned": swallows.
+
+## D, again
+# js54D3 | Jason | patient, as with a child
+Feels: amused, a trace.
+On "branch": nods.
+
+# ry54D4 | Ryan | very quiet
+Feels: frightened, clearly.
+On "feet": eyes widen, a little.
+
+# bn54D2 | Benny | he has fallen on it
+Feels: hurt, clearly.
+On "aiyoh": winces.
+
+# js54D4 | Jason | there is no joke left in him
+Feels: frightened, clearly; concerned, a little.
+On "arm": nods.
+On "don't": shakes his head.
+
+# rs54D2 | Rose | she has only now seen that it is gone
+Feels: frightened, a little; tired, a little.
+On "phone": blinks.
+
+# bn54D3 | Benny | he says it to the stick, and not to him
+Feels: ashamed, a trace; tired, a little.
+On "rest": shakes his head.
+
+# ry54D5 | Ryan | he has to know whether he was alone with it
+Feels: puzzled, a little; concerned, a trace.
+On "see": lifts his brows.

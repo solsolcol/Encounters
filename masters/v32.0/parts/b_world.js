@@ -201,7 +201,29 @@
        metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
        warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
     const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
+    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; if (c.later54) c.later54.push(t); return t; };
+    /* THE HEAVIEST OF THESE SHEETS ARE PAINTED BESIDE THE PAGE (28 Dec 2026, the wait before the film). Asphalt grain by grain, grass blade by blade, the far trees leaf by leaf: fourteen painters were eight of the forty-four seconds a phone at a quarter of a desk's speed waits for this chapter, and while they painted nothing else went on. A second core paints
+       them now, in these very words (each painter's own source handed over: they ask for a canvas, a stream of numbers and one another, nothing of the page), while the page goes on building. What the world is given is the page's own canvas, as it always was, blank until its picture is laid on it point for point, and the curtain waits for every one (`parsePend`).
+       Where no second core will have them, or it falls silent, the page paints them itself, as before; and so it does with any sheet asked for once the curtain has risen (c_zzface.js facesStand): nothing blank is ever on screen. `?opt=paintAside:0`: it paints them all */
+    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, all: null, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
+    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; if (ASIDE54.all) { ASIDE54.all(); ASIDE54.all = null; } try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
+    function asideCore54() {
+      if (ASIDE54.off) return null; if (ASIDE54.w) return ASIDE54.w;
+      try {
+        const at = URL.createObjectURL(new Blob(['const wCanvas=(w,h)=>{const c=new OffscreenCanvas(w,h);return[c,c.getContext("2d")];};\n' + [rng, wSpots, leafEdge54, ...Object.values(PAINT54)].join('\n') + '\nconst F={' + Object.keys(PAINT54).join() + '};onmessage=(e)=>{const [i,n,a]=e.data;try{const r=F[n](...a),b=r.transferToImageBitmap?r.transferToImageBitmap():r;postMessage([i,b],[b.buffer||b]);}catch(x){postMessage([i,null,String(x&&x.message||x)]);}};'], { type: 'text/javascript' })), w = ASIDE54.w = new Worker(at);
+        w.onmessage = (e) => { URL.revokeObjectURL(at); ASIDE54.quiet = 0; const q = ASIDE54.wait.get(e.data[0]); if (!q) return; ASIDE54.wait.delete(e.data[0]); if (e.data[1]) { ASIDE54.made++; q.res(e.data[1]); } else { console.warn('e5c4: a sheet painted by the page after all: ' + e.data[2]); q.own(); } if (!ASIDE54.wait.size) asideStop54(false); };
+        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); asideStop54(true); };
+        if (ctx.loadBeside) ctx.loadBeside('sheets painted beside the page', new Promise(r => { ASIDE54.all = r; }));      // (awaited by the curtain as a file is)
+        ASIDE54.quiet = 0; ASIDE54.tick = setInterval(() => { if (++ASIDE54.quiet > 8) asideStop54(true); }, 1500);      // (told by its silence while the page itself is awake: a tick is one turn of the page's, and whatever it had sent is read before the next)
+      } catch { asideStop54(true); }
+      return ASIDE54.w;
+    }
+    /* (a painter's picture, or its numbers, handed to `lay`: at once by the page where there is no second core, else when it comes) */
+    function aside54(name, a, lay) { const w = asideCore54(); if (!w) { lay(PAINT54[name](...a)); return false; } const i = ++ASIDE54.n; parsePend++; const once = (r) => { parsePend--; if (alive) lay(r); if (r && r.close) r.close(); }; ASIDE54.wait.set(i, { res: once, own: () => once(alive ? PAINT54[name](...a) : null) }); w.postMessage([i, name, a]); return true; }
+    const painter54 = (name, W, H) => (...a) => { if (!asideCore54()) return PAINT54[name](...a); const [c, x] = wCanvas(W, H), L = c.later54 = [];
+      aside54(name, a, (b) => { if (b.width !== W || b.height !== H) throw new Error(name + ' is not ' + W + ' by ' + H); x.globalCompositeOperation = 'copy'; x.drawImage(b, 0, 0); c.later54 = null; for (const t of L) t.needsUpdate = true; }); return c; };
+    wRoad54 = painter54('wRoad54', 512, 1024); wGrass54 = painter54('wGrass54', 512, 512); wLeaves54 = painter54('wLeaves54', 512, 512); wTreeWall54 = painter54('wTreeWall54', 1024, 512); wTreeClump54 = painter54('wTreeClump54', 512, 512); wConcrete = painter54('wConcrete', 512, 512); wFoot54 = painter54('wFoot54', 512, 512);
+    wShoots54 = painter54('wShoots54', 512, 128); wLitter54 = painter54('wLitter54', 512, 512); wKerb54 = painter54('wKerb54', 64, 256); wPaint54 = painter54('wPaint54', 64, 256); wWeather = painter54('wWeather', 256, 512); wAsphalt = painter54('wAsphalt', 256, 256);
     /* soft spots over a ground, wrapping with no seam */
     function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
       for (let s = 0; s < n; s++) { const cx0 = r() * W, cy0 = r() * H, q = lo + r() * (hi - lo), dark = r() < 0.55;

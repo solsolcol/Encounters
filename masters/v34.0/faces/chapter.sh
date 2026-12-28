@@ -9,6 +9,7 @@
 #   2 the file                    engine/pack.mjs             notes/<key>.txt, those lips, a real person's brows under each line (data/<key>-beds.json.gz), the listeners' faces (data/life-rows.json.gz)
 #   3 the performances            act/pack3.mjs               data/<key>-acts.json.gz (one filmed person's unbroken stretch a line, said and heard, with the body of that moment) and data/<key>-rows-held.json.gz (the lips held shut where they
 #                                                             are): both act/act3.py's, which wants the recordings themselves (act/README-body.txt). Numbers only, from BEAT (Liu and others 2022, Apache-2.0), credited in the game
+# NEW RECORDINGS, from a folder of them to the game's own file in one command, lips and notes and all: newtakes.sh (28 Dec 2026)
 # A LINE SAID AGAIN: tools/face/voice/speak.py and rows.py (both take @<key>, a chapter's every line) for its words' times, into data/<key>-rows.json.gz; its performance chosen again (act/); both kept in data/; then this.
 #   sh masters/v34.0/faces/chapter.sh e5c5               made in a folder of its own, and whether it is the game's to the last letter is said (a minute; nothing of the game is touched)
 #   sh masters/v34.0/faces/chapter.sh e5c5 <folder>      the same with everything left there: <folder>/faces-e5c5.json goes into the game by a copy beside it and mv (a build's snapshots are hard links)
@@ -40,6 +41,15 @@ for w, m in json.load(open(sys.argv[1])).items(): json.dump({'names': list(m), '
 json.dump({h['lines']: w for w, h in json.load(open(sys.argv[3]))['heads'].items()}, open(f'{sys.argv[2]}/who.json', 'w'))
 PY
 LIPMARKS=$W/lipmarks "$P" "$R/tools/face/voice/lips.py" "$W/rows.json" "$W/lips.json"; B=; [ -f "$W/beds.json" ] && B=$W/beds.json
-BEDS=$B LIFEROWS=$W/life.json node "$F/engine/pack.mjs" "$F/notes/$K.txt" "$W/lips.json" "$W/base.json"
+# (28 Dec 2026, R300: a chapter's talk written again whole) ITS NEW LINES' NOTES ARE WRITTEN WITH THE TALK, BEFORE A WORD OF IT IS SAID: a line of "talk" (chapters/<key>.json) that nobody has recorded yet is named and left out, and nothing else ever is
+N=$F/notes/$K.txt; "$P" -I - "$C" "$R" "$N" "$W/rows.json" "$W/$K.txt" <<'PY'
+import json, os, re, sys
+C, R, N, ROWS, OUT = sys.argv[1:]; t = json.load(open(C)).get('talk'); t = os.path.join(R, t) if t else ''
+if t and os.path.exists(t):
+    new = {l['key'] for s in json.load(open(t, encoding='utf-8')) for l in s['lines'] if l.get('key') and l.get('today') is False} - set(json.load(open(ROWS))); s = open(N, encoding='utf-8').read(); P = re.split(r'(?m)^(?=# \w+ \|)', s); late = [m.group(1) for p in P for m in [re.match(r'# (\w+) \|', p)] if m and m.group(1) in new]
+    if late: open(OUT, 'w', encoding='utf-8').write(''.join(p for p in P if not (re.match(r'# (\w+) \|', p) and re.match(r'# (\w+) \|', p).group(1) in new))); print(len(late), 'lines of the new talk not recorded yet:', ' '.join(late))
+PY
+if [ -f "$W/$K.txt" ]; then N=$W/$K.txt; [ ! -f "$F/notes/$K-between.txt" ] || cp "$F/notes/$K-between.txt" "$W/$K-between.txt"; fi
+BEDS=$B LIFEROWS=$W/life.json node "$F/engine/pack.mjs" "$N" "$W/lips.json" "$W/base.json"
 if [ -f "$W/acts.json" ]; then [ -f "$W/rows-held.json" ] || echo '{}' > "$W/rows-held.json"; node "$F/act/pack3.mjs" "$W/acts.json" "$W/rows-held.json" "$W/base.json" "$W/faces-$K.json"; else cp "$W/base.json" "$W/faces-$K.json"; echo "NOBODY'S PERFORMANCE IS IN IT YET (act/README.md)"; fi
 if [ ! -f "$R/assets/faces-$K.json" ]; then echo "the game has no assets/faces-$K.json yet: $(wc -c < "$W/faces-$K.json") bytes made"; elif cmp -s "$W/faces-$K.json" "$R/assets/faces-$K.json"; then echo "THE SAME as assets/faces-$K.json, to the last letter"; else echo "NOT the game's: $(wc -c < "$W/faces-$K.json") bytes made, $(wc -c < "$R/assets/faces-$K.json") in the game"; exit 1; fi

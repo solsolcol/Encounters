@@ -2182,7 +2182,7 @@
       const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
       if (!key) return;
       if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
-      (i === 0 ? headTurn54(P, () => parseOnce(key).then(headOpen54)) : parseOnce(key)).then(({ scene: src, kept = null }) => {
+      (i === 0 ? headTurn54(P, key) : parseOnce(key)).then(({ scene: src, kept = null }) => {
         if (!alive || !P.model) return;
         const made = [];
         src.traverse(sm => { if (!sm.isSkinnedMesh) return;
@@ -3848,7 +3848,29 @@
        metre of wall is a metre of its picture; the merged pieces' UVs are metres). No lamp is added (v15.1): a surface a lamp
        warms carries that warmth as its own emissive light, and every lamp's light is a painted pool (v9.4) */
     const wCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; return t; };
+    const wPic = (c, tu, tv, aniso = 8) => { const t = tex(done(THREE, c, true)); t.repeat.set(1 / tu, 1 / tv); t.anisotropy = aniso; if (c.later54) c.later54.push(t); return t; };
+    /* THE HEAVIEST OF THESE SHEETS ARE PAINTED BESIDE THE PAGE (28 Dec 2026, the wait before the film). Asphalt grain by grain, grass blade by blade, the far trees leaf by leaf: fourteen painters were eight of the forty-four seconds a phone at a quarter of a desk's speed waits for this chapter, and while they painted nothing else went on. A second core paints
+       them now, in these very words (each painter's own source handed over: they ask for a canvas, a stream of numbers and one another, nothing of the page), while the page goes on building. What the world is given is the page's own canvas, as it always was, blank until its picture is laid on it point for point, and the curtain waits for every one (`parsePend`).
+       Where no second core will have them, or it falls silent, the page paints them itself, as before; and so it does with any sheet asked for once the curtain has risen (c_zzface.js facesStand): nothing blank is ever on screen. `?opt=paintAside:0`: it paints them all */
+    const PAINT54 = { wRoad54, wGrass54, wLeaves54, wTreeWall54, wTreeClump54, wConcrete, wFoot54, wShoots54, wLitter54, wKerb54, wPaint54, wWeather, wAsphalt, wLeafData54 }, ASIDE54 = { w: null, n: 0, wait: new Map(), quiet: 0, tick: 0, made: 0, all: null, off: /[?&]opt=[^&]*paintAside:0/.test(location.search) || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof URL.createObjectURL !== 'function' };
+    function asideStop54(off) { const L = [...ASIDE54.wait.values()], w = ASIDE54.w; ASIDE54.wait.clear(); ASIDE54.w = null; clearInterval(ASIDE54.tick); if (off) ASIDE54.off = true; if (ASIDE54.all) { ASIDE54.all(); ASIDE54.all = null; } try { if (w) w.terminate(); } catch { /* gone already */ } for (const q of L) q.own(); }
+    function asideCore54() {
+      if (ASIDE54.off) return null; if (ASIDE54.w) return ASIDE54.w;
+      try {
+        const at = URL.createObjectURL(new Blob(['const wCanvas=(w,h)=>{const c=new OffscreenCanvas(w,h);return[c,c.getContext("2d")];};\n' + [rng, wSpots, leafEdge54, ...Object.values(PAINT54)].join('\n') + '\nconst F={' + Object.keys(PAINT54).join() + '};onmessage=(e)=>{const [i,n,a]=e.data;try{const r=F[n](...a),b=r.transferToImageBitmap?r.transferToImageBitmap():r;postMessage([i,b],[b.buffer||b]);}catch(x){postMessage([i,null,String(x&&x.message||x)]);}};'], { type: 'text/javascript' })), w = ASIDE54.w = new Worker(at);
+        w.onmessage = (e) => { URL.revokeObjectURL(at); ASIDE54.quiet = 0; const q = ASIDE54.wait.get(e.data[0]); if (!q) return; ASIDE54.wait.delete(e.data[0]); if (e.data[1]) { ASIDE54.made++; q.res(e.data[1]); } else { console.warn('e5c4: a sheet painted by the page after all: ' + e.data[2]); q.own(); } if (!ASIDE54.wait.size) asideStop54(false); };
+        w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); asideStop54(true); };
+        if (ctx.loadBeside) ctx.loadBeside('sheets painted beside the page', new Promise(r => { ASIDE54.all = r; }));      // (awaited by the curtain as a file is)
+        ASIDE54.quiet = 0; ASIDE54.tick = setInterval(() => { if (++ASIDE54.quiet > 8) asideStop54(true); }, 1500);      // (told by its silence while the page itself is awake: a tick is one turn of the page's, and whatever it had sent is read before the next)
+      } catch { asideStop54(true); }
+      return ASIDE54.w;
+    }
+    /* (a painter's picture, or its numbers, handed to `lay`: at once by the page where there is no second core, else when it comes) */
+    function aside54(name, a, lay) { const w = asideCore54(); if (!w) { lay(PAINT54[name](...a)); return false; } const i = ++ASIDE54.n; parsePend++; const once = (r) => { parsePend--; if (alive) lay(r); if (r && r.close) r.close(); }; ASIDE54.wait.set(i, { res: once, own: () => once(alive ? PAINT54[name](...a) : null) }); w.postMessage([i, name, a]); return true; }
+    const painter54 = (name, W, H) => (...a) => { if (!asideCore54()) return PAINT54[name](...a); const [c, x] = wCanvas(W, H), L = c.later54 = [];
+      aside54(name, a, (b) => { if (b.width !== W || b.height !== H) throw new Error(name + ' is not ' + W + ' by ' + H); x.globalCompositeOperation = 'copy'; x.drawImage(b, 0, 0); c.later54 = null; for (const t of L) t.needsUpdate = true; }); return c; };
+    wRoad54 = painter54('wRoad54', 512, 1024); wGrass54 = painter54('wGrass54', 512, 512); wLeaves54 = painter54('wLeaves54', 512, 512); wTreeWall54 = painter54('wTreeWall54', 1024, 512); wTreeClump54 = painter54('wTreeClump54', 512, 512); wConcrete = painter54('wConcrete', 512, 512); wFoot54 = painter54('wFoot54', 512, 512);
+    wShoots54 = painter54('wShoots54', 512, 128); wLitter54 = painter54('wLitter54', 512, 512); wKerb54 = painter54('wKerb54', 64, 256); wPaint54 = painter54('wPaint54', 64, 256); wWeather = painter54('wWeather', 256, 512); wAsphalt = painter54('wAsphalt', 256, 256);
     /* soft spots over a ground, wrapping with no seam */
     function wSpots(x, W, H, r, n, k, lo = 8, hi = 34) {
       for (let s = 0; s < n; s++) { const cx0 = r() * W, cy0 = r() * H, q = lo + r() * (hi - lo), dark = r() < 0.55;
@@ -5420,7 +5442,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       g.setAttribute('aLfk', new THREE.BufferAttribute(o, 1, true)); return true; }
     /* a sheet of sprays, 1.28 m of it, wrapping both ways: red and green hold a leaf's lean, blue its shade, alpha its shape AND its place in the pile: each spray has its own number from the back to the front, so fewer of them can be asked for near his eye, where a crown's shard is a big flat thing,
        and all of them far off (written point by point: a canvas keeps no colour where nothing is drawn) */
-    function wLeafSheet54(seed) {
+    function wLeafData54(seed) {
       const W = 512, r = rng(seed), [ca, xa] = wCanvas(W, W), [cb, xb] = wCanvas(W, W); xa.fillStyle = '#000'; xa.fillRect(0, 0, W, W); xb.fillStyle = 'rgb(128,128,96)'; xb.fillRect(0, 0, W, W);
       const lf54 = (px, py, a, L, w, sh, lv) => { const lx = 128 + Math.cos(a) * 34 + (r() - 0.5) * 70, ly = 128 + Math.sin(a) * 34 + (r() - 0.5) * 70;
         for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const cx = px + ox, cy = py + oy; if (cx < -L || cx > W + L || cy < -L || cy > W + L) continue;
@@ -5431,8 +5453,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       /* (the sprays far down first and dark, the near ones over them and lighter: a crown has depth. The first of them stand behind all the others, nearly black, and are asked for only well inside a shard: the roof over the walkers is a roof, and the sky comes through it in places, not in a thousand points) */
       for (const [n, s0, s1, l0, l1] of [[76, 12, 40, 97, 140], [24, 30, 74, 146, 186], [22, 58, 126, 187, 224], [18, 105, 225, 225, 255]]) for (let k = 0; k < n; k++) { let x = r() * W, y = r() * W, a = r() * 6.2832; const bend = (r() - 0.5) * 0.16, sh = s0 + r() * (s1 - s0), lv = l0 + (l1 - l0) * k / (n - 1);
         for (let i = 0; i < 8; i++) { const L = 32 + r() * 18, w = L * (0.21 + r() * 0.07); for (const sd of [-1, 1]) lf54(x, y, a + sd * (0.85 + r() * 0.35), L * (1 - i * 0.045), w, sh * (0.82 + r() * 0.36), lv); x += Math.cos(a) * 17; y += Math.sin(a) * 17; a += bend; } lf54(x, y, a, 40, 10, sh, lv); }
-      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; }
-      const t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.needsUpdate = true; owned.push(t); return t; }
+      const A = xa.getImageData(0, 0, W, W).data, C = xb.getImageData(0, 0, W, W).data, d = new Uint8Array(W * W * 4); for (let i = 0; i < d.length; i += 4) { d[i] = C[i]; d[i + 1] = C[i + 1]; d[i + 2] = C[i + 2]; d[i + 3] = A[i]; } return d; }
+    function wLeafSheet54(seed) { const W = 512, d = new Uint8Array(W * W * 4), t = new THREE.DataTexture(d, W, W, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; owned.push(t); aside54('wLeafData54', [seed], (q) => { d.set(q); t.needsUpdate = true; }); return t; }
     const leafSheet54 = () => { if (!LEAFU.uLfT.value) LEAFU.uLfT.value = wLeafSheet54(54601); };
     const LAMP_VC = (n) => (n ? `uniform vec4 uLmp[${n}]; varying vec2 vLmp; ` : '') + 'varying vec3 vLw;\n';
     const LAMP_VB = (n) => `{ vec4 lw = vec4(transformed, 1.0); vec3 ln = normal;
@@ -15587,15 +15609,17 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(new THREE.BufferAttribute(keep.slice(0, n), 1)); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
       const m = new THREE.SkinnedMesh(g, b.material); m.name = 'hole'; m.userData.nt54 = 1; m.bind(b.skeleton, b.bindMatrix); m.matrixAutoUpdate = b.matrixAutoUpdate; m.position.copy(b.position); m.quaternion.copy(b.quaternion); m.scale.copy(b.scale); m.matrix.copy(b.matrix); ballOf54(b, [m]); m.frustumCulled = b.frustumCulled; m.castShadow = b.castShadow; m.receiveShadow = b.receiveShadow; m.visible = false; b.parent.add(m);
       const own = (o) => /^(face|mouth|lid)$/.test(([].concat(o.material)[0] || {}).name || ''); P.hole54 = { m, body: P.lv[0].filter(o => !own(o)), face: P.lv[0].filter(own).map(o => o.material) }; }
-    /* SIX HEADS AT A TIME (28 Dec 2026). While a head's file held its movements it was 40 to 60 MB opened, and nine at once stood at 1,083 MB in a phone's page; they came two by two, and those five turns were the last thing the first picture waited for. A file keeps its list now (tools/face/listpack.mjs) and opened is what a full body always was, so they come nearly together, as the full
-       bodies did; a second core opens one list at a time (src/faces/ahead.mjs). (`parsePend`: a head that waits its turn is still awaited, by the curtain too) */
-    let headLine54 = Array.from({ length: 6 }, () => Promise.resolve());
-    /* (a head's file keeps the list its face is drawn from: opened by a second core, with where its irises stand: src/faces/ahead.mjs aheadKept. Awaited by the curtain as the reading of its file is) */
-    const headOpen54 = (r) => { if (!FACE54 || !FACE54.kept) return r; parsePend++; return FACE54.kept(r.scene, BESIDE54).then(kept => { parsePend--; return { scene: r.scene, kept }; }, e => { parsePend--; throw e; }); };
-    function headTurn54(P, open) { if (!FC54) return open(); parsePend++; const r = headLine54[0].then(() => { parsePend--; return open(); }), t0 = performance.now();
-      const laid = r.then(() => new Promise(res => { const look = () => { faceLand(P); if (!alive || (P.lv[0] && P.lv[0].joined) || performance.now() - t0 > 60000) res(); else setTimeout(look, 30); }; setTimeout(look, 0); }), () => {}); headLine54 = [...headLine54.slice(1), laid]; return r; }
+    /* THE NINE HEADS ARE ASKED FOR AS THE NINE ARE MADE (28 Dec 2026, the wait before the film). Each had waited for its own body to have landed and been stood, then for its turn, then for a second core that opened one list at a time: they were the last thing the first picture waited for, with the page idle beside them. While a head's file held its movements it was 40 to 60 MB
+       opened, and nine at once were 1,083 MB in a phone's page, so they came in turns; a file keeps its list now (tools/face/listpack.mjs) and opened is what a full body always was. So all nine are read at once with everything else, their lists opened beside the page as they come (src/faces/ahead.mjs aheadKept, which gives the numbers away and has the file read again should they be lost),
+       and a head stands ready when its body asks for it. (`parsePend`: awaited by the curtain, as every file is) */
+    const HEAD54 = new Map();
+    function headFile54(key) { if (!FC54 || !FACE54.kept) return parseOnce(key); if (HEAD54.has(key)) return HEAD54.get(key); const again = () => { parsedGlb.delete(key); return parseOnce(key).then(r => r.scene); };
+      parsePend++; const r = parseOnce(key).then(r => FACE54.kept(r.scene, BESIDE54, again).then(kept => ({ scene: r.scene, kept }))); if (ctx.loadBeside) ctx.loadBeside(key + ', its face', r); r.then(() => { parsePend--; }, () => { parsePend--; }); HEAD54.set(key, r); return r; }
+    /* (joined the moment it is laid on its bones, not at the curtain's next look) */
+    function headTurn54(P, key) { const r = headFile54(key); r.then(() => setTimeout(() => { if (alive) faceLand(P); }, 0), () => {}); return r; }
+    if (FC54) for (const n of FACED54) { const k = cast[n] && cast[n].o.skins && cast[n].o.skins[0]; if (k && have(k)) headFile54(k).catch(() => {}); }
     /* (asked by the stage's own `ready`: every landed head is joined and every hole cut before the curtain sends what is hidden to the card. Cut at the first picture that asked, nine of them went up as the opening began, on a phone alone) */
-    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } return r; }
+    function facesStand() { let r = true; if (FC54) for (const n of FACED54) { const P = cast[n]; if (!P || !P.ready) continue; if (!FC54.ahead(P)) { r = false; continue; } faceLand(P); holeLand(P, n); } if (r) ASIDE54.off = true; return r; }      // (the curtain is about to rise: a sheet painted from now on is painted at once, b_world.js aside54)
     function faceMid() { hairTick(); if (FC54) for (const n of NINE) { const P = cast[n]; if (!P || !P.ready) continue; holeLand(P, n); const H = P.hole54; if (!H || !H.m) continue;
         const top = P.lvShown === 0, far = top && !!mid54[n]; H.m.visible = far; for (const o of H.body) { o.visible = top && !far; o.userData.aside = far; } if (!far) { if (H.far) for (const q of H.face) q.polygonOffset = false; H.far = false; continue; }
         /* (the lighter skin goes on a little way under the face's rim: the face lies three millimetres before it, whatever the distance: how many steps of depth that is, by the lens's near plane and how far he stands. ONE number for the face, the mouth and the lashes, and nothing by a surface's slope: with a slope's share the walls behind the lips
