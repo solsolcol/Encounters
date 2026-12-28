@@ -1,0 +1,15 @@
+{
+ "id": "28081013-MOVE",
+ "by": "MOVE",
+ "commit": "05a18d0da03a10c517ecd2331f2e2ddabd025ef3",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "e4c4 29 all",
+   "run": "for f in desk phone; do export FRAME=$f; CH=e4c4 PLAIN=1 PAGES=6 node tools/filmcheck/filmcheck.mjs 2>&1 | grep \" NEW \\|NOTHING NEW\\|NOT PASSED\" | cut -c1-230; CH=e4c4 PLAIN=1 PAGES=6 node tools/filmcheck/filmcheck.mjs --rebase 2>&1 | tail -n 1 | cut -c1-200; done; for f in baseline.json baseline-phone.json; do python3 -c \"import json;d=json.load(open(\\\"tools/filmcheck/e4c4/$f\\\"));print(\\\"LIST\\\",\\\"$f\\\",len(d[\\\"faults\\\"]),d[\\\"sha1\\\"],d[\\\"at\\\"],__import__(\\\"hashlib\\\").sha1(json.dumps(d[\\\"faults\\\"],sort_keys=True).encode()).hexdigest())\"; done; node tools/net/net.mjs check e4c4 --words 600 --moments 2>&1 | tail -n 5 | cut -c1-300; node tools/inventory.mjs e4c4 --run | tail -n 1; node chaptertest.mjs | tail -n 1; python3 -I tools/assemble.py --same e4c4 | tail -n 1; python3 -I tools/mergegate.py HEAD --chapters e4c4 2>&1 | tail -n 1 | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28081013-MOVE.patch"
+}

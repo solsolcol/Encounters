@@ -154,7 +154,7 @@ index 00752261..d800de8c 100644
        for (const P of spirits.wander.concat([spirits.large, spirits.appa, spirits.oppress])) { P.gone = false; P.alpha = 1; }
        if (kit) { kit.bar(null); if (kit.weaponBlock) kit.weaponBlock(null); if (kit.visionUrge) kit.visionUrge(false);
 diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
-index f3b40983..c5f3f499 100644
+index f3b40983..5f2eac57 100644
 --- a/masters/v27.0/parts/c_ufilm.js
 +++ b/masters/v27.0/parts/c_ufilm.js
 @@ -38,16 +38,23 @@
@@ -324,7 +324,7 @@ index f3b40983..c5f3f499 100644
         the wave home; the dark room; black. Every place a function of the film's clock (seven of them round her chair, each
         a fixed spot by its slot: v6.4) */
 -    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.52, -0.42], [0.02, 0.90]];
-+    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [0.02, 0.90]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door)
++    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [-0.20, 0.50]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
      FILMS.lost = {
        begin(api) {
          FM.whole = false;
@@ -690,7 +690,7 @@ index d831f389..8097271f 100644
      D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
    };
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 7dc3b5f0..f1aa567b 100644
+index 7dc3b5f0..92fc1dc2 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -2316,9 +2316,9 @@
@@ -944,7 +944,7 @@ index 7dc3b5f0..f1aa567b 100644
         the wave home; the dark room; black. Every place a function of the film's clock (seven of them round her chair, each
         a fixed spot by its slot: v6.4) */
 -    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.52, -0.42], [0.02, 0.90]];
-+    const LOST_RING = [[0.62, -0.02], [-0.64, 0.04], [0.30, 0.68], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [0.02, 0.90]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door)
++    const LOST_RING = [[0.36, -0.24], [-0.64, 0.04], [0.06, 0.42], [-0.36, 0.62], [0.54, -0.44], [-0.40, -0.52], [-0.20, 0.50]];      // (v35.0: the sixth 12 cm further from the wall: it crawled in bedroom 3's door; the first, third and seventh, between his eyes and her, closer in: they stay where they are now, and stood under the picture's foot)
      FILMS.lost = {
        begin(api) {
          FM.whole = false;
@@ -1328,7 +1328,7 @@ index 00000000..7c3cf102
 +    {"film": "endD", "kind": "snap", "who": "p4oppress 1", "note": "hips", "t0": 7.47, "t1": 8.5, "worst": 22, "why": "torn from her back: it was so before at 7.63 to 8.5 s, seven times as hard (140)"}
 +]
 diff --git a/tools/filmcheck/e4c4/baseline-phone.json b/tools/filmcheck/e4c4/baseline-phone.json
-index 6e50f2de..a38ed013 100644
+index 6e50f2de..9fbcfd0b 100644
 --- a/tools/filmcheck/e4c4/baseline-phone.json
 +++ b/tools/filmcheck/e4c4/baseline-phone.json
 @@ -1,153 +1,82 @@
@@ -1336,8 +1336,8 @@ index 6e50f2de..a38ed013 100644
   "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
 - "at": "2026-12-25T07:22:30.452Z",
 - "sha1": "811f4e4ddb64280f9dc0e0caafd6d0338d435d58",
-+ "at": "2026-12-28T07:42:41.132Z",
-+ "sha1": "48d189c56a1438296a3cab3032ac180fe03d9296",
++ "at": "2026-12-28T07:56:55.509Z",
++ "sha1": "9080f6e231e063ee02e2a659ea460c87e2426006",
   "who": {"her":[-0.147,3.902]},
   "faults": [
 -  {"film":"endA","kind":"skin","who":"mala","t0":0.03,"t1":2.73,"n":28,"worst":6,"note":"points of the body inside the solid at x -0.9, z 4.0","seen":25,"take":"lightlamp"},
@@ -1853,7 +1853,7 @@ index 6e50f2de..a38ed013 100644
   "other": [
    "words \"#include <map_fragment>\" is a mend that nothing in this check ever asked for (hueTurn, masters/v#/pinned/e#c#.js:#)"
 diff --git a/tools/filmcheck/e4c4/baseline.json b/tools/filmcheck/e4c4/baseline.json
-index 6d4a0c5e..c5af32fd 100644
+index 6d4a0c5e..c9e97067 100644
 --- a/tools/filmcheck/e4c4/baseline.json
 +++ b/tools/filmcheck/e4c4/baseline.json
 @@ -1,153 +1,82 @@
@@ -1861,8 +1861,8 @@ index 6d4a0c5e..c5af32fd 100644
   "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
 - "at": "2026-12-25T07:22:30.540Z",
 - "sha1": "811f4e4ddb64280f9dc0e0caafd6d0338d435d58",
-+ "at": "2026-12-28T07:41:03.406Z",
-+ "sha1": "48d189c56a1438296a3cab3032ac180fe03d9296",
++ "at": "2026-12-28T07:55:36.163Z",
++ "sha1": "9080f6e231e063ee02e2a659ea460c87e2426006",
   "who": {"her":[-0.147,3.902]},
   "faults": [
 -  {"film":"endA","kind":"skin","who":"mala","t0":0.03,"t1":2.73,"n":28,"worst":6,"note":"points of the body inside the solid at x -0.9, z 4.0","seen":27,"take":"lightlamp"},
