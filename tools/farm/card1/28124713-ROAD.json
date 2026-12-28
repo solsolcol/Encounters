@@ -1,0 +1,15 @@
+{
+ "id": "28124713-ROAD",
+ "by": "ROAD",
+ "commit": "7a3db3a0b8d047565f5123c7883abaf90107e984",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "road light-amber",
+   "run": "ls",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28124713-ROAD.patch"
+}
