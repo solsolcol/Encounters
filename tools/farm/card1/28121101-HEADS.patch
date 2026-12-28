@@ -1,0 +1,14 @@
+diff --git a/farm-with/bones.txt b/farm-with/bones.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/bones.txt
+@@ -0,0 +1,3 @@
++window.__labEval(String.raw`(() => { const E9 = window.__enc, S9 = E9.scene || (() => { let o = camera; while (o.parent) o = o.parent; return o; })(), a0 = S9.onAfterRender; window.__bn = {};
++S9.onAfterRender = function (r, sc, cam) { a0.apply(this, arguments); if (cam !== camera || !E9.cine.active()) return; const t = E9.cine.t(), K = window.__bnAt || []; for (const k of K) if (Math.abs(t - k) < 0.012 && !window.__bn[k]) { const o = window.__bn[k] = { t, cam: camera.matrixWorldInverse.toArray(), pr: camera.projectionMatrix.toArray(), who: {} };
++  for (const n of NINE) { const P = cast[n]; if (!P || !P.ready || !P.lv[0] || P.hidden) continue; const m = P.lv[0].find(q => q.isSkinnedMesh), s = m && m.skeleton; if (!s) continue; o.who[n] = { lv: P.lvShown, names: s.bones.map(b => b.name), m: s.bones.map((b, i) => new THREE.Matrix4().multiplyMatrices(b.matrixWorld, s.boneInverses[i]).multiply(m.bindMatrix).toArray().map(v => +v.toFixed(6))) }; } } }; return S9.type; })()`); window.__bnAt = [9.2, 13.8, 16.5, 22.4, 25, 31.3, 33.1, 36, 41.7, 43, 50.6, 53];
+diff --git a/farm-with/bones-last.txt b/farm-with/bones-last.txt
+new file mode 100644
+--- /dev/null
++++ b/farm-with/bones-last.txt
+@@ -0,0 +1,1 @@
++JSON.stringify(window.__bn)
