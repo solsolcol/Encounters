@@ -11,18 +11,21 @@ index 7c7ec690..ff4dbab1 100644
    if (n) console.log(`${key}: ${n} shots in its films' own lists`); }
  
 diff --git a/docs/V35.0-SHOTS.md b/docs/V35.0-SHOTS.md
-index 9694ae84..f0b20870 100644
+index 9694ae84..a89b4a48 100644
 --- a/docs/V35.0-SHOTS.md
 +++ b/docs/V35.0-SHOTS.md
-@@ -34,6 +34,7 @@ What a director reaches for, and how it is said:
+@@ -32,8 +32,10 @@ What a director reaches for, and how it is said:
+ | a move that begins when something happens | `push: 1.3, starts: 2.5, ends: 7` (seconds into the shot; slowly begun, slowly ended) |
+ | somebody near and soft while the story is behind them | `face: 'lily', near: 'ryan', edge: 'left'`, or `over`; `take: [0.4, 0.3]`: how much of the picture they may cover (nothing said: a quarter of a phone's, a sixth of a desktop's; he stays that edge as he turns, the lens stepping aside with him) |
  | everything behind them softer, or sharp | `soft: 1.6`, `soft: 0`. Nothing said: softened by distance as a real lens softens it, the longer the lens the more; every face of a group sharp |
++| somebody standing before whoever is in focus | nothing to say: whoever, or whatever, stands nearer than the focus spreads over what is behind it, as a lens spreads it, in every kind of shot (kit.focus's `edge` 2; proof: focusFront) |
  | somebody small and alone in a wide place | `wide` with `at: 'ryan'` and a long way off |
  | a face half in the dark | `key: { side: 80, up: 20, k: 1.4 }`: the light on them, from so far round |
 +| a light that stands in the place (a stall, a street lamp, a candle) | `key: { at: [x, y, z], k, color }`: from there, `far` (2.4) metres along the line from their eyes to it and never beyond it, and it goes on coming from there as they move; said once a film, every picture of a scene is lit from one side of the room |
  | a silhouette | `key: 0, torch: 0` before something bright |
  | somebody left out while they are spoken of | do not name them: only the solver's `!` says that somebody is cut by an edge |
  | a rule broken on purpose | `as: 'said'`: drawn as written, still told |
-@@ -66,13 +67,14 @@ What a director reaches for, and how it is said:
+@@ -66,13 +68,14 @@ What a director reaches for, and how it is said:
  | a mouth stands in the lowest fifth | the words are laid there: lift the lens's look (`y`), or leave it |
  | a game is open under this picture | his own eyes there, or `game: true` |
  | no lamp of his burns here to light them with | `key` stands the lamp he carries where the light is to come from: a chapter where he has none lights its people by its own means |
@@ -38,27 +41,17 @@ index 9694ae84..f0b20870 100644
  
  ## 5. What checks it
  
-diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
-index 83d899e6..4ab44bdf 100644
---- a/docs/inventory/allow.json
-+++ b/docs/inventory/allow.json
-@@ -76,6 +76,14 @@
-   }
-  ],
-  "e5c4": [
-+  {
-+   "what": "prop gone: file w5shrub 5931 many stock:w5shrub<the village's edge: 5 -> 1",
-+   "his": "R291 of docs/V33.0-E5C5-PLAN.md (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: the car park's hedge was 49 copies of one round bush in five drawings (two readers of the opening, 28 Dec 2026: \"hedges of identical green balls\"). It has grown into one clipped hedge along the same line (hedge54v of masters/v32.0/parts/b_worldv_village.js), and five of the bushes themselves still stand in it, in one drawing"
-+  },
-+  {
-+   "what": "space empty now: 121 x 1 x 67 m round 140.5, -0.5, 92.5, painted #b3b3b3",
-+   "his": "R291 (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): the two lawns behind the car park ran on for 122 m under the sea, to the horizon, and hid the water: they end at the beach, 78 m off, and the strait with its ships and the lights of the far side is seen where they were (shore54v). Nobody can walk there"
-+  },
-   {
-    "what": "shots gone from opening: 2 -> 1",
-    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
+@@ -83,3 +86,8 @@ What a director reaches for, and how it is said:
+ ## 6. What it costs
+ 
+ Nothing where nothing is declared. Declared: at a cut one place is set out from what was found beforehand; one lens a frame after that. A light is the lamp that is there already, moved: no program is made anew. A near picture draws near bodies: a film's cost is counted per shot (`tris`, `calls` in board.json).
++
++## 7. What is still open in the language itself
++
++- Two people a metre apart leave a shoulder little room on a phone: he covers what he is to frame, or is a strip at the edge. Give him `take`, or 1.4 m between them.
++- A near one who turns round while the lens looks past him shows his face, soft and large, for a second: turn him before the shot begins or cut on the turn.
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 1c229daf..2faf8b08 100644
+index 1c229daf..1a6fe56a 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
 @@ -747,13 +747,18 @@ K.renderSeam = await p.evaluate(() => {
@@ -85,7 +78,7 @@ index 1c229daf..2faf8b08 100644
      try { const none = await ask(null), was = await ask(F), n1 = E.focus().edges, now = await ask({ ...F, edge: true }), f = E.focus(), n2 = f.edges, again = await ask(F), n3 = E.focus().edges; let same = 0; for (let i = 0; i < was.length; i++) if (was[i] !== again[i]) same++;
        return { never: n0, notAsked: n1 - n0, asked: n2 - n1, on: f.edge, after: n3 - n2, side: [off(none, was), off(none, now)], room: [rough(none), rough(was), rough(now)], same, err: gl.getError() }; }
      finally { K.focus(null, { secs: 0 }); window.__clk.go(); for (const m of own) { sc.remove(m); m.geometry.dispose(); m.material.dispose(); } tx.dispose(); } }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
-+  /* (28 Dec 2026) AND THE SOFT ONE IN FRONT (edge 2, a film shot again). The same two things the other way about: the focus on a check four metres off (a faint one: its own squares are no steps), the white card before it and soft. Asked as before (edge true) its side keeps a hard step inside a glow of itself, which is what a reader called a cut-out line; asked with 2 there is no step in it anywhere, its middle lies where the card's side
++  /* (28 Dec 2026) AND THE SOFT ONE IN FRONT (edge 2, a film shot again). The same two things the other way about: the focus on a check four metres off (a faint one: its own squares are no steps), the white card before it and soft. Asked as before (edge true) its side keeps a hard step inside a glow of itself, which is what a reader called a cut-out line; asked with 2 there is no step in it anywhere (`step`, over three points; `line`, between two neighbours at the outline: a hair of the picture as it was, left standing there), its middle lies where the card's side
 +     is, the card's own inside is as white as it was, the check beyond its reach is the check to the byte; three small passes a frame, and none where 2 is not asked */
 +  const ft = await p.evaluate(async () => { const E = window.__enc, { T } = window.__fxKit, K = E.kit, cam = E.camera, sc = E.scene, frs = (n) => window.__clk.frames(n), n0 = E.focus().nears, own = [], put = (m, x, y, z, r) => { m.quaternion.copy(cam.getWorldQuaternion(new T.Quaternion())); m.position.set(x, y, z).applyQuaternion(m.quaternion).add(cam.getWorldPosition(new T.Vector3())); if (r) m.rotateZ(r); m.frustumCulled = false; sc.add(m); own.push(m); };
 +    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d'); for (let y = 0; y < 1024; y += 4) for (let x = 0; x < 1024; x += 4) { c.fillStyle = (x + y) & 4 ? '#0b0b0b' : '#080808'; c.fillRect(x, y, 4, 4); } const tx = new T.CanvasTexture(cv);
@@ -93,20 +86,20 @@ index 1c229daf..2faf8b08 100644
 +    const gl = E.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, shot = () => new Promise(r => { const R0 = E.renderer.render; let b = null; E.renderer.render = function () { const x = R0.apply(this, arguments); if (!this.getRenderTarget()) { b = new Uint8Array(W * 240 * 4); gl.readPixels(0, (H >> 1) - 120, W, 240, gl.RGBA, gl.UNSIGNED_BYTE, b); } return x; }; frs(1).then(() => { E.renderer.render = R0; r(b); }); });
 +    window.__clk.hold(); K.grade({ grain: 0, vignette: 0, split: 0, glow: 0 }, { secs: 0 }); const ask = async (o) => { K.focus(o, { secs: 0 }); await frs(2); return shot(); }, F = { dist: 4, range: 0.3, blur: 5 }, far = 1 / 1.5 - 1 / 4 - 0.3 / 16, RAD = far * 32 * H / 800;
 +    try { const none = await ask(null), was = await ask({ ...F, edge: true }), n1 = E.focus().nears, now = await ask({ ...F, edge: 2 }), n2 = E.focus().nears, v = (b, x, y) => b[(y * W + x) * 4 + 1], side = (y) => { for (let x = W >> 2; x < W - 8; x++) if (v(none, x, y) >= 200 && v(none, x + 3, y) >= 200) return x; return null; };
-+      const q = { step: [0, 0, 0], mid: 0, hi: 0, lo: 0, inside: 0, off: 0, n: 0 }; for (let y = 8; y < 232; y += 4) { const x0 = side(y); if (x0 == null || x0 < RAD * 2 + 12) continue; q.n++; [none, was, now].forEach((b, k) => { let m = 0; for (let x = Math.round(x0 - RAD - 4); x < Math.min(W - 4, x0 + RAD + 4); x++) m = Math.max(m, Math.abs((v(b, x + 2, y) + v(b, x + 3, y)) / 2 - (v(b, x, y) + v(b, x - 1, y)) / 2)); q.step[k] += m; }); q.mid += (v(now, x0 - 1, y) + v(now, x0, y) + v(now, x0 - 1, y + 1) + v(now, x0, y + 1)) / 4;
++      const q = { step: [0, 0, 0], line: [0, 0, 0], mid: 0, hi: 0, lo: 0, inside: 0, off: 0, n: 0 }; for (let y = 8; y < 232; y += 4) { const x0 = side(y); if (x0 == null || x0 < RAD * 2 + 12) continue; q.n++; [none, was, now].forEach((b, k) => { let m = 0; for (let x = Math.round(x0 - RAD - 4); x < Math.min(W - 4, x0 + RAD + 4); x++) m = Math.max(m, Math.abs((v(b, x + 2, y) + v(b, x + 3, y)) / 2 - (v(b, x, y) + v(b, x - 1, y)) / 2)); q.step[k] += m; let l = 0; for (let x = x0 - 4; x < x0 + 4; x++) l = Math.max(l, Math.abs(v(b, x + 1, y) - v(b, x, y))); q.line[k] += l; }); q.mid += (v(now, x0 - 1, y) + v(now, x0, y) + v(now, x0 - 1, y + 1) + v(now, x0, y + 1)) / 4;
 +        const xi = Math.min(W - 6, Math.round(x0 + RAD * 1.3 + 4)); q.inside = Math.max(q.inside, Math.abs(v(now, xi, y) - v(none, xi, y))); q.hi += v(none, xi, y); for (let k = 1; k <= 16; k++) q.lo += v(none, Math.round(x0 - RAD * 1.3 - 24 - k), y) / 16; for (let x = 4; x < x0 - RAD * 1.3 - 24; x++) if (v(now, x, y) !== v(none, x, y)) q.off++; }
-+      return { rad: +RAD.toFixed(1), n: q.n, step: q.step.map(s => +(s / q.n).toFixed(1)), mid: +(q.mid / q.n).toFixed(1), hi: +(q.hi / q.n).toFixed(1), lo: +(q.lo / q.n).toFixed(1), inside: q.inside, off: q.off, notAsked: n1 - n0, asked: n2 - n1, err: gl.getError() }; }
++      return { rad: +RAD.toFixed(1), n: q.n, step: q.step.map(s => +(s / q.n).toFixed(1)), line: q.line.map(s => +(s / q.n).toFixed(1)), mid: +(q.mid / q.n).toFixed(1), hi: +(q.hi / q.n).toFixed(1), lo: +(q.lo / q.n).toFixed(1), inside: q.inside, off: q.off, notAsked: n1 - n0, asked: n2 - n1, err: gl.getError() }; }
 +    finally { K.focus(null, { secs: 0 }); window.__clk.go(); for (const m of own) { sc.remove(m); m.geometry.dispose(); m.material.dispose(); } tx.dispose(); } }).catch((e) => ({ bad: String((e && e.message) || e).slice(0, 400) }));
-+  R.focusFront = !ft.bad && ft.n > 20 && ft.hi - ft.lo > 60 && ft.step[0] > 0.8 * (ft.hi - ft.lo) && ft.step[1] > 0.6 * ft.step[0] && ft.step[2] < 0.35 * ft.step[0] && ft.mid - ft.lo > 0.35 * (ft.hi - ft.lo) && ft.mid - ft.lo < 0.75 * (ft.hi - ft.lo) && ft.inside < 12 && ft.off === 0 && ft.notAsked === 0 && ft.asked >= 3 && ft.err === 0; console.log('focusFront', JSON.stringify(ft));
++  R.focusFront = !ft.bad && ft.n > 20 && ft.hi - ft.lo > 60 && ft.step[0] > 0.8 * (ft.hi - ft.lo) && ft.step[1] > 0.6 * ft.step[0] && ft.step[2] < 0.35 * ft.step[0] && ft.line[2] < 0.16 * ft.step[0] && ft.mid - ft.lo > 0.35 * (ft.hi - ft.lo) && ft.mid - ft.lo < 0.75 * (ft.hi - ft.lo) && ft.inside < 12 && ft.off === 0 && ft.notAsked === 0 && ft.asked >= 3 && ft.err === 0; console.log('focusFront', JSON.stringify(ft));
    R.focusEdge = !ed.bad && ed.never === 0 && ed.notAsked === 0 && ed.asked >= 3 && ed.on === true && ed.after === 0 && ed.side[1] < 0.12 && ed.side[1] < 0.6 * ed.side[0] && ed.room[1] < 0.5 * ed.room[0] && ed.room[2] < 1.15 * ed.room[1] + 0.5 && ed.same === 0 && ed.err === 0;
    if (!R.focusEdge) console.log('focusEdge', JSON.stringify(ed));
    await p.evaluate(() => window.__enc.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 })); await fr(2);
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
 new file mode 100644
-index 00000000..47f5f845
+index 00000000..0ca2bb42
 --- /dev/null
 +++ b/masters/v32.0/parts/b_worldv_village.js
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,289 @@
 +    /* ================================================================ THE VILLAGE, LIVED IN (masters/v32.0/parts/b_worldv_village.js; 28 Dec 2026, Chad's R291, "a total upgrade", and R295, "bring the story to life").
 +       Two readers saw the opening's pictures without a word of it and said what they took for card: "an eating place where nobody eats, sits, cooks or holds anything"; "hedges of identical green balls throughout"; "sky in flat pinkish patches, like painted card"
 +       behind the old couple; "a toy taxi, blue to the wheels, no lights, no driver". One function answers each, called by one line from the village, the sky or the opening film:
@@ -191,9 +184,9 @@ index 00000000..47f5f845
 +      { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
 +        const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
-+      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
-+         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): Uncle Benny at x -0.9 and Auntie Rose at x -2.3, across it from each other at its near end; the lens that looks down its length stands at (-1.7, 1.26, 93.2). So what lies flat is near (the plate they shared, his two, one scraped clean on the other), what stands is further off (a kopi each, a bowl, the packet
++         of tissue), and at the far end, where Master Zavier stands over them, his own, finished. Nothing under their hands (25 to 50 cm before each of them), nothing on it higher than 7.3 cm */
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).tissue(0.44, 0.03, 0.02).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).tissue(0.27, 0.10).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -348,6 +341,37 @@ index 00000000..47f5f845
 +      /* its number: letters no car here can have (the last one is never given) */
 +      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
 +        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.122), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.764, 2.099); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++    /* ---------------------------------------------- THE FLATS ACROSS THE JUNCTION, at eleven at night. (Two readers of the opening, 28 Dec 2026: "flats like a wall of switched-off televisions": every bay was its own black box with one pale light in it, the same in all sixty.) What such a block shows: a common corridor is ONE wall, cream, lit in pools by a
++       tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
++       Ten flats a floor, and the same ten turned about for the other half */
++    function blockNight54v(seed) {
++      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
++      const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
++      for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
++        for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
++        const L = (m) => { let s = 0; for (const [p, k] of LA) s += k / (1 + Math.pow((m - p) / 1.75, 2)); return Math.min(1.15, s); };
++        for (let px = 0; px < W; px += 4) { const k = 0.085 + 0.50 * L(px / pm), g = x.createLinearGradient(0, yo, 0, yo + ho); g.addColorStop(0, col([206, 196, 166], k * 1.12)); g.addColorStop(0.5, col([200, 188, 158], k)); g.addColorStop(1, col([172, 160, 134], k * 0.62)); x.fillStyle = g; x.fillRect(px, yo, 4, ho); x.fillStyle = col([188, 186, 172], k * 0.8); x.fillRect(px, yo, 4, 5); }
++        for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(20,18,14,${0.04 + r() * 0.08})`; x.fillRect(r() * W, yo + r() * ho * 0.5, 6 + r() * 40, 4 + r() * 30); }
++        for (let b = 0; b < 10; b++) { const p = b * 3.8, X = (m) => (p + m) * pm, kd = 0.20 + 0.62 * L(p + 0.95), kw = 0.20 + 0.62 * L(p + 2.55);
++          /* its door, behind its gate */
++          { const D = [[84, 58, 40], [58, 70, 76], [104, 44, 36], [76, 74, 66]][Math.floor(r() * 4)], yd = yo + 0.055 * fh; x.fillStyle = col(D, kd * 0.72); x.fillRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); x.strokeStyle = col([190, 184, 166], kd * 0.55); x.lineWidth = 1.6; x.strokeRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); for (let q = 1; q < 6; q++) { x.beginPath(); x.moveTo(X(0.5 + q * 0.15), yd); x.lineTo(X(0.5 + q * 0.15), yo + ho); x.stroke(); }
++            if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
++          /* its window */
++          { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
++            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
++              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
++            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
++            x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
++          /* washing on a line under the corridor's roof; plants along the parapet */
++          if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
++          if (r() < 0.42) { const m0 = 0.4 + r() * 2.2, n = 3 + Math.floor(r() * 5); for (let q = 0; q < n * 7; q++) { const m = m0 + r() * n * 0.17, h = r() * 0.42 * fh / 2.9; x.fillStyle = col([58, 84, 46], 0.18 + 0.5 * L(p + m) * r()); x.beginPath(); x.ellipse(X(m), yo + ho - h, 2 + r() * 4.5, 1.5 + r() * 3.5, r() * 3, 0, 6.2832); x.fill(); } } }
++        /* a pole of washing put out over the parapet, here and there: the street's light on it */
++        for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
++        for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
++      for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
++      const t = tex(done(THREE, c, false)); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(2, 1); t.anisotropy = 4; return t;
++    }
++
 +    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 +       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
 +    function footing54v(night) {
@@ -366,7 +390,7 @@ index 00000000..47f5f845
 +    }
 +    function wTaxiSign54v() { const [c, x] = wCanvas(128, 40); x.fillStyle = '#0a0d0b'; x.fillRect(0, 0, 128, 40); const [d, y] = wCanvas(64, 20); y.fillStyle = '#fff'; y.font = 'bold 17px Arial, Helvetica, sans-serif'; y.textAlign = 'center'; y.textBaseline = 'middle'; y.fillText('TAXI', 32, 11); const I = y.getImageData(0, 0, 64, 20).data; for (let j = 0; j < 20; j++) for (let i = 0; i < 64; i++) { const a = I[(j * 64 + i) * 4 + 3]; if (a > 110) { x.fillStyle = '#58ff8c'; x.beginPath(); x.arc(i * 2 + 1, j * 2 + 1, 0.95, 0, 6.2832); x.fill(); } } return c; }
 diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
-index fa38299b..9c4eff35 100644
+index fa38299b..5018f568 100644
 --- a/masters/v32.0/parts/b_xroad.js
 +++ b/masters/v32.0/parts/b_xroad.js
 @@ -683,6 +683,7 @@
@@ -377,20 +401,53 @@ index fa38299b..9c4eff35 100644
        flush(gR);
  
        /* ---- THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the kerbside verge, its arm over the road;
-@@ -769,7 +770,7 @@
+@@ -767,9 +768,9 @@
+         for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
+         /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
          for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
-       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+-      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
++      for (const [s, d, k] of [[20, 12.6, 'r'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                 [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
 -        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
-+        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand in its fuller body near by: the opening ends under it, and its leaves were torn shards)
++        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand a rain tree, in its fuller body near by: the opening ends under it, and the angsana's leaves hung there as torn shards)
        /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
           seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
           before each now) */
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 8bdc80d3..badf19c8 100644
+index 8bdc80d3..a0df164b 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
-@@ -275,6 +275,7 @@
+@@ -193,20 +193,6 @@
+       { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
+       return c;
+     }
+-    /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
+-       at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
+-    function wBlockLit54(seed) {
+-      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, fh = H / 3;
+-      x.clearRect(0, 0, W, H);
+-      for (let f = 0; f < 3; f++) { const y0 = f * fh;
+-        for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm;
+-          if (r() < 0.82) { const cx = px + 1.9 * pm, g = x.createRadialGradient(cx, y0 + fh * 0.14, 1, cx, y0 + fh * 0.3, 1.9 * pm);
+-            g.addColorStop(0, 'rgba(226,236,224,0.5)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(px, y0 + fh * 0.1, 3.8 * pm, fh * 0.55);
+-            x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(cx - 0.55 * pm, y0 + fh * 0.115, 1.1 * pm, 2.4); }
+-          if (r() < 0.24) { const warm = r() < 0.7; x.fillStyle = warm ? 'rgba(255,214,150,0.95)' : 'rgba(170,200,255,0.9)'; x.fillRect(px + 1.86 * pm, y0 + fh * 0.21, 1.38 * pm, fh * 0.26);
+-            x.fillStyle = 'rgba(40,30,20,0.5)'; for (let k = 0; k < 5; k++) x.fillRect(px + 1.86 * pm, y0 + fh * (0.22 + k * 0.05), 1.38 * pm, 1.2); } } }
+-      return c;
+-    }
+     /* ITS ROW OF SHOPS behind the covered way (76 m by 3.4 m): twenty fronts, most shuttered for the night, a board over
+        each; and on clear glass the few still open, their boards lit (plain trade words, no real shop's name: v9.3) */
+     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
+@@ -267,7 +253,7 @@
+          face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+          stretched over the whole face. Each now repeats once) */
+       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
++      const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
+       const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+       const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
+@@ -275,6 +261,7 @@
        const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
        const mAmber = B({ color: 0xffa21c, toneMapped: false });
        const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
@@ -398,7 +455,7 @@ index 8bdc80d3..badf19c8 100644
  
        /* ================================================ THE GROUND
           the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
-@@ -293,7 +294,7 @@
+@@ -293,7 +280,7 @@
           showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
        floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
        floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
@@ -407,7 +464,7 @@ index 8bdc80d3..badf19c8 100644
        /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
        floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
        for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
-@@ -495,15 +496,18 @@
+@@ -495,15 +482,18 @@
        /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
           their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
           the forecourt */
@@ -425,13 +482,13 @@ index 8bdc80d3..badf19c8 100644
        for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
 -      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
 +      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
-+      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand: DIR's places for the opening. The old couple sit at it, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
-+      setAt(-1.6, 98.2, 0, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.24, 1.2, 1.76, -1.6, 0.6, 98.2);
++      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
++      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
 +      supper54v({ H });
        flush(gV);
        /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
        { const fan0 = new THREE.Group();
-@@ -624,7 +628,9 @@
+@@ -624,7 +614,9 @@
               brown disc, a row of balls set out on a lawn) */
            for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
            const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
@@ -442,7 +499,7 @@ index 8bdc80d3..badf19c8 100644
          /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
             the far row's (the nearest 16 m from the footway) */
          for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
-@@ -632,6 +638,8 @@
+@@ -632,6 +624,8 @@
            const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
            stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
  
@@ -451,7 +508,7 @@ index 8bdc80d3..badf19c8 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
           shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
           game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-@@ -650,9 +658,8 @@
+@@ -650,9 +644,8 @@
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
          if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
@@ -499,10 +556,10 @@ index a2223789..e03d937c 100644
  
      /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index adf18e59..fc01d8bf 100644
+index adf18e59..a0bc0164 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -4946,6 +4946,264 @@
+@@ -4946,6 +4946,295 @@
      return t;
    }
    function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
@@ -590,9 +647,9 @@ index adf18e59..fc01d8bf 100644
 +      { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
 +        const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
-+      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
-+         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q, 2).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): Uncle Benny at x -0.9 and Auntie Rose at x -2.3, across it from each other at its near end; the lens that looks down its length stands at (-1.7, 1.26, 93.2). So what lies flat is near (the plate they shared, his two, one scraped clean on the other), what stands is further off (a kopi each, a bowl, the packet
++         of tissue), and at the far end, where Master Zavier stands over them, his own, finished. Nothing under their hands (25 to 50 cm before each of them), nothing on it higher than 7.3 cm */
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).tissue(0.44, 0.03, 0.02).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).tissue(0.27, 0.10).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
 +      /* the two further out, in the dark: a cup nobody took back, a plate */
 +      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
@@ -747,6 +804,37 @@ index adf18e59..fc01d8bf 100644
 +      /* its number: letters no car here can have (the last one is never given) */
 +      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
 +        const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.122), M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 })); pl.position.set(0, 0.764, 2.099); pl.name = 'its number'; g.add(pl); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++    /* ---------------------------------------------- THE FLATS ACROSS THE JUNCTION, at eleven at night. (Two readers of the opening, 28 Dec 2026: "flats like a wall of switched-off televisions": every bay was its own black box with one pale light in it, the same in all sixty.) What such a block shows: a common corridor is ONE wall, cream, lit in pools by a
++       tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
++       Ten flats a floor, and the same ten turned about for the other half */
++    function blockNight54v(seed) {
++      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
++      const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
++      for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
++        for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
++        const L = (m) => { let s = 0; for (const [p, k] of LA) s += k / (1 + Math.pow((m - p) / 1.75, 2)); return Math.min(1.15, s); };
++        for (let px = 0; px < W; px += 4) { const k = 0.085 + 0.50 * L(px / pm), g = x.createLinearGradient(0, yo, 0, yo + ho); g.addColorStop(0, col([206, 196, 166], k * 1.12)); g.addColorStop(0.5, col([200, 188, 158], k)); g.addColorStop(1, col([172, 160, 134], k * 0.62)); x.fillStyle = g; x.fillRect(px, yo, 4, ho); x.fillStyle = col([188, 186, 172], k * 0.8); x.fillRect(px, yo, 4, 5); }
++        for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(20,18,14,${0.04 + r() * 0.08})`; x.fillRect(r() * W, yo + r() * ho * 0.5, 6 + r() * 40, 4 + r() * 30); }
++        for (let b = 0; b < 10; b++) { const p = b * 3.8, X = (m) => (p + m) * pm, kd = 0.20 + 0.62 * L(p + 0.95), kw = 0.20 + 0.62 * L(p + 2.55);
++          /* its door, behind its gate */
++          { const D = [[84, 58, 40], [58, 70, 76], [104, 44, 36], [76, 74, 66]][Math.floor(r() * 4)], yd = yo + 0.055 * fh; x.fillStyle = col(D, kd * 0.72); x.fillRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); x.strokeStyle = col([190, 184, 166], kd * 0.55); x.lineWidth = 1.6; x.strokeRect(X(0.5), yd, 0.9 * pm, yo + ho - yd); for (let q = 1; q < 6; q++) { x.beginPath(); x.moveTo(X(0.5 + q * 0.15), yd); x.lineTo(X(0.5 + q * 0.15), yo + ho); x.stroke(); }
++            if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
++          /* its window */
++          { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
++            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
++              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
++            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
++            x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
++          /* washing on a line under the corridor's roof; plants along the parapet */
++          if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
++          if (r() < 0.42) { const m0 = 0.4 + r() * 2.2, n = 3 + Math.floor(r() * 5); for (let q = 0; q < n * 7; q++) { const m = m0 + r() * n * 0.17, h = r() * 0.42 * fh / 2.9; x.fillStyle = col([58, 84, 46], 0.18 + 0.5 * L(p + m) * r()); x.beginPath(); x.ellipse(X(m), yo + ho - h, 2 + r() * 4.5, 1.5 + r() * 3.5, r() * 3, 0, 6.2832); x.fill(); } } }
++        /* a pole of washing put out over the parapet, here and there: the street's light on it */
++        for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
++        for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
++      for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
++      const t = tex(done(THREE, c, false)); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(2, 1); t.anisotropy = 4; return t;
++    }
++
 +    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 +       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
 +    function footing54v(night) {
@@ -767,7 +855,7 @@ index adf18e59..fc01d8bf 100644
      /* ================================================================ THE LAMPS' LIGHT ON WHATEVER STANDS IN IT, AND LEAVES THAT ARE LEAVES
         (v35.0, 25 and 28 Dec 2026, his R238: "work backwards to all previous chapters and improve every single chapter with this chapter 's same level of
         quality and polish"; the road's pictures of build 245 read beside the finale's street). WHAT WAS SEEN: a street lamp here is paint on the ground
-@@ -5752,6 +6010,7 @@
+@@ -5752,6 +6041,7 @@
              for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
        }
  
@@ -775,16 +863,49 @@ index adf18e59..fc01d8bf 100644
        flush(gR);
  
        /* ---- THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the kerbside verge, its arm over the road;
-@@ -5838,7 +6097,7 @@
+@@ -5836,9 +6126,9 @@
+         for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
+         /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
          for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
-       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+-      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
++      for (const [s, d, k] of [[20, 12.6, 'r'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                 [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
 -        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
-+        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand in its fuller body near by: the opening ends under it, and its leaves were torn shards)
++        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand a rain tree, in its fuller body near by: the opening ends under it, and the angsana's leaves hung there as torn shards)
        /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
           seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
           before each now) */
-@@ -6585,6 +6844,7 @@
+@@ -6503,20 +6793,6 @@
+       { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
+       return c;
+     }
+-    /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
+-       at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
+-    function wBlockLit54(seed) {
+-      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, fh = H / 3;
+-      x.clearRect(0, 0, W, H);
+-      for (let f = 0; f < 3; f++) { const y0 = f * fh;
+-        for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm;
+-          if (r() < 0.82) { const cx = px + 1.9 * pm, g = x.createRadialGradient(cx, y0 + fh * 0.14, 1, cx, y0 + fh * 0.3, 1.9 * pm);
+-            g.addColorStop(0, 'rgba(226,236,224,0.5)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(px, y0 + fh * 0.1, 3.8 * pm, fh * 0.55);
+-            x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(cx - 0.55 * pm, y0 + fh * 0.115, 1.1 * pm, 2.4); }
+-          if (r() < 0.24) { const warm = r() < 0.7; x.fillStyle = warm ? 'rgba(255,214,150,0.95)' : 'rgba(170,200,255,0.9)'; x.fillRect(px + 1.86 * pm, y0 + fh * 0.21, 1.38 * pm, fh * 0.26);
+-            x.fillStyle = 'rgba(40,30,20,0.5)'; for (let k = 0; k < 5; k++) x.fillRect(px + 1.86 * pm, y0 + fh * (0.22 + k * 0.05), 1.38 * pm, 1.2); } } }
+-      return c;
+-    }
+     /* ITS ROW OF SHOPS behind the covered way (76 m by 3.4 m): twenty fronts, most shuttered for the night, a board over
+        each; and on clear glass the few still open, their boards lit (plain trade words, no real shop's name: v9.3) */
+     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
+@@ -6577,7 +6853,7 @@
+          face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
+          stretched over the whole face. Each now repeats once) */
+       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
++      const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
+       const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+       const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
+       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
+@@ -6585,6 +6861,7 @@
        const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
        const mAmber = B({ color: 0xffa21c, toneMapped: false });
        const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
@@ -792,7 +913,7 @@ index adf18e59..fc01d8bf 100644
  
        /* ================================================ THE GROUND
           the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
-@@ -6603,7 +6863,7 @@
+@@ -6603,7 +6880,7 @@
           showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
        floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
        floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
@@ -801,7 +922,7 @@ index adf18e59..fc01d8bf 100644
        /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
        floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
        for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
-@@ -6805,15 +7065,18 @@
+@@ -6805,15 +7082,18 @@
        /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
           their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
           the forecourt */
@@ -819,13 +940,13 @@ index adf18e59..fc01d8bf 100644
        for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
 -      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
 +      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
-+      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand: DIR's places for the opening. The old couple sit at it, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
-+      setAt(-1.6, 98.2, 0, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.24, 1.2, 1.76, -1.6, 0.6, 98.2);
++      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
++      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
 +      supper54v({ H });
        flush(gV);
        /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
        { const fan0 = new THREE.Group();
-@@ -6934,7 +7197,9 @@
+@@ -6934,7 +7214,9 @@
               brown disc, a row of balls set out on a lawn) */
            for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
            const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
@@ -836,7 +957,7 @@ index adf18e59..fc01d8bf 100644
          /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
             the far row's (the nearest 16 m from the footway) */
          for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
-@@ -6942,6 +7207,8 @@
+@@ -6942,6 +7224,8 @@
            const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
            stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
  
@@ -845,7 +966,7 @@ index adf18e59..fc01d8bf 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
           shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
           game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-@@ -6960,9 +7227,8 @@
+@@ -6960,9 +7244,8 @@
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
          if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
@@ -857,7 +978,7 @@ index adf18e59..fc01d8bf 100644
            const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
            boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
            quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);
-@@ -7037,7 +7303,7 @@
+@@ -7037,7 +7320,7 @@
        for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
        const g = new THREE.BufferGeometry(); owned.push(g);
        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
@@ -866,7 +987,7 @@ index adf18e59..fc01d8bf 100644
        const band = new THREE.Mesh(g, m); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; SKY54.g.add(band);
        /* the cap: the picture's top row's own colour (sky.py prints it: 9, 11, 20), drawn as the band is (unlit) */
        const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);
-@@ -7096,7 +7362,7 @@
+@@ -7096,7 +7379,7 @@
        const g = new THREE.BufferGeometry(); owned.push(g);
        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
        m.side = THREE.DoubleSide;                                     // (seen from inside, whichever way it winds)
@@ -875,7 +996,7 @@ index adf18e59..fc01d8bf 100644
      const _skyC = new THREE.Color();
      function skyShare(k) { SKY54.k = k; if (SKY54.mat) SKY54.mat.color.setScalar(k);
        if (SKY54.cap) SKY54.cap.color.copy(_skyC.setRGB(9 / 255, 11 / 255, 20 / 255, THREE.SRGBColorSpace)).multiplyScalar(k); }
-@@ -10317,7 +10583,7 @@
+@@ -10317,7 +10600,7 @@
        keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
        keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
        keys.sort((a, b) => a.t - b.t);
@@ -1173,23 +1294,19 @@ index 5426fa34..e3e236f4 100644
    };
    if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
    for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
-diff --git a/farm-with/ftest.mjs b/farm-with/ftest.mjs
+diff --git a/farm-with/looks.js b/farm-with/looks.js
 new file mode 100644
 --- /dev/null
-+++ b/farm-with/ftest.mjs
-@@ -0,0 +1,8 @@
-+/* the soft one in front, alone: the engine test's own piece (cut out of fixturetest.mjs as it stands), a minute instead of a quarter of an hour; and the picture kept */
-+import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE } from '../../testlib.mjs'; const src = fs.readFileSync('fixturetest.mjs', 'utf8'), cut = (a, b) => { const i = src.indexOf(a); if (i < 0) throw new Error('not there: ' + a); return src.slice(i, src.indexOf(b, i) + b.length); };
-+const CLOCK = cut('const CLOCK_SRC = ', '} }; };').replace('const CLOCK_SRC = ', ''), FT = cut('const ft = await p.evaluate(', ".slice(0, 400) }));").replace('return { rad:', 'const row = (b, y) => Array.from({ length: 60 }, (_, i) => v(b, Math.round(W / 4 + i * (W * 0.7) / 60), y)); const X0 = side(120); return { x0: X0, W, H, rows: [row(none, 120), row(now, 120)], fine: [none, was, now].map(b => Array.from({ length: 44 }, (_, i) => v(b, X0 - 22 + i, 120))), rad:'), b = await chromium.launch(LAUNCH), p = await b.newPage({ viewport: { width: 900, height: 600 } }); p.setDefaultTimeout(200000); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 300))); p.on('console', m => { if (/shader|error/i.test(m.text())) console.log('CONSOLE', m.text().slice(0, 700)); });
-+await p.addInitScript('(' + CLOCK.replace(/;$/, '') + ')()'); await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load' }); await p.waitForFunction(() => !!window.__enc && !!window.__enc.stage); await p.click('#startBtn'); await p.waitForFunction(() => window.__enc.getState() === 'play');
-+await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; C.render = Object.assign({}, C.render || {}, { grade: { grain: 0, sat: 1 } }); E.kitReset(); window.__fxKit = { T: E.stage.three }; const el = document.createElement('style'); el.textContent = 'body *{visibility:hidden!important}#scene{visibility:visible!important}'; document.head.appendChild(el); });
-+await p.waitForFunction(() => window.__enc.grade().drawn >= 3); console.log('film', await p.evaluate(() => window.__enc.kit.film('phone', {}) === true)); await p.waitForFunction(() => window.__enc.getState() === 'cine'); await p.evaluate(() => window.__enc.cine.seek(0.05));
-+const ft = await (new Function('p', 'return (async () => { ' + FT + '; return ft; })()'))(p); const { rows, fine, ...rest } = ft; console.log('focusFront', JSON.stringify(rest)); if (rows) { console.log('none', rows[0].join(' ')); console.log('now ', rows[1].join(' ')); fine.forEach((r, i) => console.log(['fine none', 'fine was ', 'fine now '][i], r.join(' '))); }
-+if (process.env.OUT) await p.screenshot({ path: process.env.OUT }); await b.close();
-diff --git a/farm-with/fts.sh b/farm-with/fts.sh
-new file mode 100644
---- /dev/null
-+++ b/farm-with/fts.sh
++++ b/farm-with/looks.js
 @@ -0,0 +1,2 @@
++{ intro: { focus: false, marks: {}, shots: [[[0.9, 1.55, 103.9], [0.25, 0.78, 106.2], [50, 34]], [[-2.2, 1.55, 103.9], [-2.45, 0.78, 106.2], [50, 34]], [[-5.0, 1.55, 103.9], [-5.35, 0.8, 106.2], [50, 34]], [[-7.6, 1.55, 103.9], [-8.1, 0.78, 106.2], [50, 34]], [[-3.6, 1.5, 101.5], [-3.55, 0.62, 105.0], [54, 38]], [[-6.3, 1.5, 97.0], [-7.2, 0.77, 98.9], [48, 34]],
++  [[9.0, 1.5, 100.2], [12.6, 0.5, 103.0], [58, 42]], [[8.4, 1.5, 88.6], [12.6, 0.5, 86.2], [58, 42]], [[2.2, 1.55, 94.2], [7.9, 0.75, 84.2], [40, 26]], [[2.0, 1.6, 92.0], [60, 6.5, 92.0], [64, 46]], [[0.0, 1.6, 92.0], [-60, 7.5, 94.0], [64, 46]], [[0.0, 1.6, 88.0], [1.0, 9.0, 30.0], [64, 46]], [[-2.0, 1.6, 99.6], [-6.5, 2.0, 111.5], [66, 46]], [[1.0, 1.5, 93.5], [9.5, 6.5, 140.0], [44, 30]], [[7.0, 1.6, 116.0], [12.0, 7.4, 140.5], [66, 46]], [[-1.7, 1.26, 93.2], [-1.6, 0.95, 98.2], [26, 17]], [[-0.6, 1.45, 96.4], [-1.6, 0.78, 98.2], [50, 34]], [[6.2, 1.5, 88.6], [8.45, 0.75, 85.2], [40, 26]], [[3.2, 1.3, 84.0], [1.95, 0.15, 82.0], [46, 30]]].map(([eye, at, fov], i) => ({ t: i * 4.5, wide: eye, at, fov, hand: 0, torch: 0, focus: null, key: 0, why: 'look ' + (i + 1) })) } }
+diff --git a/farm-with/both.sh b/farm-with/both.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/both.sh
+@@ -0,0 +1,4 @@
 +#!/bin/bash
-+cp farm-with/ftest.mjs tools/films/zz-ftest.mjs; node tools/films/zz-ftest.mjs
++# the opening as the director has it, and the thirteen looks, in one parcel
++O=${FARM_OUT:-/tmp}/board; mkdir -p $O; [ -n "$NOFILM" ] || OUT=$O node tools/films/board.mjs e5c4 opening; OUT=$O node tools/films/board.mjs e5c4 opening with=farm-with/looks.js; R=$?
++for d in $O/*/; do [ -f ${d}board.json ] && /root/mp/bin/python tools/films/sheets.py ${d%/}; done; (cd $O && /root/home.sh .); exit $R
