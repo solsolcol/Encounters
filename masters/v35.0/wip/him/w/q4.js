@@ -1,0 +1,6 @@
+const out = [], P = cast.zavier, v = new THREE.Vector3(), B = {}; for (const n in P.bone) { const m = /(Left|Right)(Foot|ToeBase|Leg|UpLeg)$/.exec(n); if (m) B[m[1] + m[2]] = P.bone[n]; }
+const E = window.__enc, dg = (r) => Math.round(Math.atan2(Math.sin(r), Math.cos(r)) * 57.3), at = (k) => { B[k].getWorldPosition(v); return [v.x, v.y, v.z]; };
+for (const [fn, id, a, b] of [['fence', 'fence', 4.0, 9], ['fence', 'fence', 50.6, 54], ['endB', 'endB', 1.0, 4]]) { const [film] = FILM(fn); let k = 0; out.push('== ' + fn);
+  for (let t = a; t < b; t += 1 / 30) { film.frame(t); filmHim54(true, t); E.peopleLay({ film: true, t, id }); P.group.updateMatrixWorld(true); if (k++ % 6 === 0) { const ry = P.group.rotation.y, s = [t.toFixed(1), 'ry' + dg(ry)]; for (const sd of ['Left', 'Right']) { const f = at(sd + 'Foot'), o = at(sd + 'ToeBase'), u = at(sd + 'UpLeg'), l = at(sd + 'Leg'); const kx = l[0] - (u[0] + f[0]) / 2, kz = l[2] - (u[2] + f[2]) / 2; s.push(sd[0] + ' yaw' + dg(Math.atan2(o[0] - f[0], o[2] - f[2]) - ry) + ' y' + (f[1] * 100).toFixed(0) + ' off' + ((f[0] - P.group.position.x) * 100).toFixed(0) + ',' + ((f[2] - P.group.position.z) * 100).toFixed(0)); } s.push('w' + HIM54.state.w.toFixed(1)); out.push(s.join(' ')); }
+    E.peopleOff(); filmHim54(false, t); } }
+return out.join('\n');

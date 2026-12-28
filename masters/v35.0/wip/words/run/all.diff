@@ -9,7 +9,7 @@ index a5e3361f..b9fb555d 100644
 +assets/wordpack_*.json
 +assets/wordpack_*.new
 diff --git a/build.py b/build.py
-index b3c8f780..61ebd732 100644
+index 918048b3..ca20cb57 100644
 --- a/build.py
 +++ b/build.py
 @@ -1456,6 +1456,13 @@ for _k in sorted(PACK_OF):
@@ -26,8 +26,41 @@ index b3c8f780..61ebd732 100644
  ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
  HOSTED_ONLY.add('opuspack')
  PACK_KEYS = {k for k in ASSETS if k.endswith('pack') or 'pack_' in k}
+diff --git a/chaptertest.mjs b/chaptertest.mjs
+index 8854764e..63806fa0 100644
+--- a/chaptertest.mjs
++++ b/chaptertest.mjs
+@@ -914,5 +914,12 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
+    saying so. The tool's own check is run here */
+ if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(process.execPath, [join(DIR, 'tools', 'people', 'lift.mjs'), '--check'], { encoding: 'utf8' }); if (r.status !== 0) errs.push('people: src/people/lifted.mjs is not what the finale would give today: ' + String(r.stderr || r.stdout || r.error).trim().split('\n').pop()); console.log('the shared bodies are eased as the finale eases them:', r.status === 0); }
+ 
++/* v35.0 (28 Dec 2026, Chad's R258; the 120th seam, docs/SEAMS.md `captions`): WHOEVER PLAYS WITH THE SOUND OFF LOSES NO LINE. Every chapter says how its lines are written on the screen: 'films', or 'play' where its films write their own; its line queue says each line as it begins (kit.said), and muted it begins all the same; every line has its words, broken
++   on its own take's pauses, or its reason (tools/said.mjs stops where one has neither). That they stand while they are heard, in every film, is tools/hud/saidtest.mjs's */
++{ const was = errs.length; let n = 0; for (const k of Object.keys(chapters).filter(k => k !== 'chtest')) { const ch = chapters[k], src = readFileSync(join(DIR, 'src', 'chapters', /^e\d/.test(k) ? k.slice(0, 2) : '', k + '.js'), 'utf8'), q = src.indexOf('function sayLine('); n++;
++    if (!['films', 'play'].includes(ch.captions)) errs.push(`${k}: nothing says how its lines are written on the screen: captions: 'films' beside its sayPrefix (docs/SEAMS.md)`);
++    if (q >= 0) { const body = src.slice(q, src.indexOf('\n    }', q)); if (!/kit\.said\(name\)/.test(body)) errs.push(`${k}: its line queue never says a line to the screen (kit.said as it begins)`); if (!/soundOff && soundOff\(\)/.test(body)) errs.push(`${k}: a line of play is dropped when the game is muted (sayLine starts it all the same: a line is a beat, heard or not)`); } }
++  const r = spawnSync(process.execPath, [join(DIR, 'tools', 'said.mjs'), '--packs'], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) errs.push('said: ' + (r.stderr || '').trim().slice(0, 400)); console.log(`every line has its words on the screen, or its reason: ${errs.length === was} (${n} chapters)`); }
++
+ console.log('errors:', errs.length ? errs : 'none');
+ if (errs.length) process.exit(1);
+diff --git a/docs/EDITING-TEXT.md b/docs/EDITING-TEXT.md
+index 4bcba8d9..55bd5801 100644
+--- a/docs/EDITING-TEXT.md
++++ b/docs/EDITING-TEXT.md
+@@ -629,6 +629,11 @@ tab of an .xlsx. At the end it names every voice line whose text changed.
+ 5. If the import named voice lines, regenerate those takes before the
+    release — the words on the sheet and the words in the player's ears
+    must not drift apart.
++   Since v35.0 the same words stand ON THE SCREEN as the line is said (the
++   120th seam, docs/SEAMS.md `captions`): the build takes them from the
++   registry by itself. A long line is broken in pieces on its own take's
++   pauses, so when its words or its take change the build stops and names
++   the command to run: `node tools/said.mjs --cuts <id>`.
+ 
+ **After changing text in code by hand**, re-export so the sheet does not go
+ stale, and hand him the refreshed sheet or update it.
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index a9c488c9..52b4d5d2 100644
+index 6beff428..799fdbd1 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
 @@ -89,6 +89,7 @@ counts the engine's opt-in seams):
@@ -39,16 +72,16 @@ index a9c488c9..52b4d5d2 100644
  | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
  | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
 diff --git a/fixturetest.mjs b/fixturetest.mjs
-index 74683932..1ffd62e4 100644
+index 6f87fc1f..6e576ff3 100644
 --- a/fixturetest.mjs
 +++ b/fixturetest.mjs
-@@ -3029,6 +3029,33 @@ K.captionListReplaced = await until(() => document.getElementById('caption').que
+@@ -3034,6 +3034,35 @@ K.captionListReplaced = await until(() => document.getElementById('caption').que
  await p.evaluate(() => window.__enc.kit.captions(null));
  K.captionCleared = await until(() => !document.getElementById('caption').classList.contains('on') && window.__enc.kit.captionNow() === null, 15000)
    .then(() => true, () => false);
 +await mark('bed.said');
 +/* v35.0: THE HUNDRED-AND-TWENTIETH SEAM, `captions` / kit.said (Chad's R258: "does not overwrite or draw on top of some episodes that do already have words on screen"). The fixture declares nothing: with the game muted and words there to be had, a line said shows nothing and nothing is asked. Declared: a line said where nobody hears it
-+   shows its pieces one after the other, who says it under each, and goes; the chapter's own words take its place whole, are not taken down by it nor it by theirs being taken down, and nothing is written over them, nor for half a second after they are cut off; a line that begins as their last words are going comes when they are gone; a
++   shows its pieces one after the other, who says it under each, and goes; the chapter's own words take its place whole, are not taken down by it nor it by theirs being taken down, and nothing is written over them, nor for half a second after they are gone; a line that begins as they are cut off, or as their last words are going, comes then; a
 +   minigame's window takes the words away and lets none come; in a film they stand, clear of the drawn phone, and go with the film. (A line HEARD in play shows nothing: that needs a voice, tools/hud/saidtest.mjs, every line of every chapter) */
 +const capNow = () => p.evaluate(() => { const el = document.getElementById('caption'); return el.classList.contains('on') ? el.querySelector('.capMain').textContent + (el.querySelector('.capSub').classList.contains('hide') ? '' : ' // ' + el.querySelector('.capSub').textContent) : ''; });
 +const capIs = (t, ms = 20000) => p.waitForFunction((t) => { const el = document.getElementById('caption'); return t === '' ? !el.classList.contains('on') : el.classList.contains('on') && el.querySelector('.capMain').textContent === t; }, t, { timeout: ms }).then(() => true, () => false);
@@ -60,8 +93,10 @@ index 74683932..1ffd62e4 100644
 +await p.evaluate(() => { const E = window.__enc; E.setMuted(false); E.kit.said('b'); });      // (the sound on, and no voice of that name sounding: it never landed)
 +K.saidNeverLanded = await capIs(SW.b[3]);
 +K.saidOwnWins = await p.evaluate(() => { window.__enc.kit.captions(null); return window.__enc.said().now === 'b'; }) && await p.evaluate(() => { const E = window.__enc; E.kit.captions([{ at: 0, end: 60, text: 'Its own' }, { at: 61, end: 62, text: 'And more' }]); return E.said().show('b') === false; }) && await capIs('Its own')
-+  && await p.evaluate(() => { const E = window.__enc; E.kit.captions(null); return E.said().show('b') === false; }) && await capIs('');
++  && await p.evaluate(() => { window.__enc.kit.captions(null); return true; }) && await capIs('');
 +await p.waitForTimeout(700);
++K.saidAfterCut = await p.evaluate(() => { window.__enc.kit.captions([{ at: 0, end: 60, text: 'Its own again' }]); return true; }) && await capIs('Its own again') && await p.evaluate(() => { const E = window.__enc, el = document.getElementById('caption'); E.kit.captions(null); return E.said().show('b') === true && E.said().now === '' && el.querySelector('.capMain').textContent !== 'A line that goes on and on, long enough for a phone to show it on two rows of its own.'; }) && await capIs(SW.b[3]);
++await p.evaluate(() => { window.__enc.said().clear(); });
 +K.saidAfterOwn = await p.evaluate(() => { window.__enc.kit.captions([{ at: 0, end: 4, text: 'Its last words' }]); return true; }) && await capIs('Its last words') && await p.evaluate(() => { const E = window.__enc; return E.said().show('b') === false; });      // (asked too soon: they have more than a moment to stand)
 +await p.waitForTimeout(2700);
 +K.saidAfterOwn = K.saidAfterOwn && await p.evaluate(() => { const E = window.__enc, el = document.getElementById('caption'); return E.said().show('b') === true && el.querySelector('.capMain').textContent === 'Its last words'; }) && await capIs(SW.b[3]);
@@ -76,6 +111,19 @@ index 74683932..1ffd62e4 100644
  await mark('bed.film');
  /* v21.0: THE TWENTY-SIXTH SEAM — kit.film. From play, a declared film runs
     (state cine, the HUD hidden); at its end the state is PLAY again, no card;
+diff --git a/hudtest.mjs b/hudtest.mjs
+index 54fbbb7b..6ef40396 100644
+--- a/hudtest.mjs
++++ b/hudtest.mjs
+@@ -65,7 +65,7 @@ if (part('rewrite')) { const r = run('samedecl', ['tools/hud/samedecl.mjs']);
+ if (part('states')) { const bad = [];
+   for (const [ctx, sizes] of [['phone', '384x650,390x844,740x340'], ['desk', '1280x720']]) {
+     const o = path.join(OUT, 'sweep-' + ctx);
+-    const r = run('sweep ' + ctx, ['tools/hud/hudsweep.mjs'], { OUT: o, CTX: ctx, STATES: 'hud,film,filmPhone,filmTitle,ev_nightMap_brief', SIZES: sizes });
++    const r = run('sweep ' + ctx, ['tools/hud/hudsweep.mjs'], { OUT: o, CTX: ctx, STATES: 'hud,film,filmPhone,filmTitle,filmSaid,filmSaidPhone,filmSaidTitle,ev_nightMap_brief', SIZES: sizes });
+     const file = path.join(o, ctx + '.jsonl');
+     let n = 0;
+     if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) {
 diff --git a/masters/up/ch1/parts/head.js b/masters/up/ch1/parts/head.js
 index f8b5d6ea..b6c6383c 100644
 --- a/masters/up/ch1/parts/head.js
@@ -162,10 +210,10 @@ index c9a853bd..5c8b2c05 100644
    };
  
 diff --git a/masters/up/e2c1/parts/play.js b/masters/up/e2c1/parts/play.js
-index 24602c0f..7889ae62 100644
+index 24602c0f..b8aba969 100644
 --- a/masters/up/e2c1/parts/play.js
 +++ b/masters/up/e2c1/parts/play.js
-@@ -210,7 +210,7 @@
+@@ -210,9 +210,10 @@
        if (dayClock.t < speak.until) return false;
        const start = () => {
          speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25;
@@ -173,7 +221,32 @@ index 24602c0f..7889ae62 100644
 +        if (kit && kit.said) kit.said(name); if (onStart) onStart();
        };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
+       speak.until = dayClock.t + 0.2;            // a breath, not the line's length
+       return true;
+@@ -221,7 +222,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e2c1/parts/world.js b/masters/up/e2c1/parts/world.js
+index 99fff1d3..336e3063 100644
+--- a/masters/up/e2c1/parts/world.js
++++ b/masters/up/e2c1/parts/world.js
+@@ -2,7 +2,7 @@
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows,
+             cnv, makeSoftDot, makeGrass, makeConcrete,
+-            makeHellNote, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            makeHellNote, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const SHRINE = new THREE.Vector3(DATA.shrine.x, 0, DATA.shrine.z);
+     const owned = [];
 diff --git a/masters/up/e2c2/parts/head.js b/masters/up/e2c2/parts/head.js
 index c6e0b860..4ab99afc 100644
 --- a/masters/up/e2c2/parts/head.js
@@ -187,18 +260,42 @@ index c6e0b860..4ab99afc 100644
    };
  
 diff --git a/masters/up/e2c2/parts/play.js b/masters/up/e2c2/parts/play.js
-index 78361ffd..30c3ed0a 100644
+index 78361ffd..8cb3e33e 100644
 --- a/masters/up/e2c2/parts/play.js
 +++ b/masters/up/e2c2/parts/play.js
-@@ -53,7 +53,7 @@
+@@ -53,8 +53,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -62,7 +63,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e2c2/parts/world.js b/masters/up/e2c2/parts/world.js
+index fb5df4d4..5be4a763 100644
+--- a/masters/up/e2c2/parts/world.js
++++ b/masters/up/e2c2/parts/world.js
+@@ -1,7 +1,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
 diff --git a/masters/up/e2c3/parts/head.js b/masters/up/e2c3/parts/head.js
 index 23c399b7..d76e697d 100644
 --- a/masters/up/e2c3/parts/head.js
@@ -212,18 +309,42 @@ index 23c399b7..d76e697d 100644
    };
  
 diff --git a/masters/up/e2c3/parts/play.js b/masters/up/e2c3/parts/play.js
-index 86756df0..b353f4f2 100644
+index 86756df0..a6cd8230 100644
 --- a/masters/up/e2c3/parts/play.js
 +++ b/masters/up/e2c3/parts/play.js
-@@ -42,7 +42,7 @@
+@@ -42,8 +42,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -51,7 +52,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e2c3/parts/world.js b/masters/up/e2c3/parts/world.js
+index a11fe208..5bf3d3b5 100644
+--- a/masters/up/e2c3/parts/world.js
++++ b/masters/up/e2c3/parts/world.js
+@@ -1,7 +1,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
 diff --git a/masters/up/e2c4/parts/head.js b/masters/up/e2c4/parts/head.js
 index 31003974..bdb15364 100644
 --- a/masters/up/e2c4/parts/head.js
@@ -237,18 +358,41 @@ index 31003974..bdb15364 100644
    };
  
 diff --git a/masters/up/e2c4/parts/play.js b/masters/up/e2c4/parts/play.js
-index de9fc051..6d50e049 100644
+index de9fc051..f058fd09 100644
 --- a/masters/up/e2c4/parts/play.js
 +++ b/masters/up/e2c4/parts/play.js
-@@ -14,7 +14,7 @@
+@@ -14,8 +14,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -23,7 +24,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e2c4/parts/world.js b/masters/up/e2c4/parts/world.js
+index 3f8e47e4..8961fc13 100644
+--- a/masters/up/e2c4/parts/world.js
++++ b/masters/up/e2c4/parts/world.js
+@@ -1,6 +1,6 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+-            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const world = new THREE.Group(); scene.add(world);
+     const owned = [], madeTex = [], rigs = [], solids = [], boxes = [];
 diff --git a/masters/up/e2c5/parts/head.js b/masters/up/e2c5/parts/head.js
 index bceb4018..dab24646 100644
 --- a/masters/up/e2c5/parts/head.js
@@ -262,18 +406,42 @@ index bceb4018..dab24646 100644
    };
  
 diff --git a/masters/up/e2c5/parts/play.js b/masters/up/e2c5/parts/play.js
-index 22473ca3..6f1c986d 100644
+index 22473ca3..328c2205 100644
 --- a/masters/up/e2c5/parts/play.js
 +++ b/masters/up/e2c5/parts/play.js
-@@ -55,7 +55,7 @@
+@@ -55,8 +55,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -64,7 +65,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e2c5/parts/world.js b/masters/up/e2c5/parts/world.js
+index 9175f34f..81920723 100644
+--- a/masters/up/e2c5/parts/world.js
++++ b/masters/up/e2c5/parts/world.js
+@@ -1,7 +1,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
 diff --git a/masters/up/e3c1/parts/head.js b/masters/up/e3c1/parts/head.js
 index a1b6bf1f..eb5bb44b 100644
 --- a/masters/up/e3c1/parts/head.js
@@ -287,18 +455,42 @@ index a1b6bf1f..eb5bb44b 100644
    };
  
 diff --git a/masters/up/e3c1/parts/play.js b/masters/up/e3c1/parts/play.js
-index ac53efb3..b0641355 100644
+index ac53efb3..bf6d02bf 100644
 --- a/masters/up/e3c1/parts/play.js
 +++ b/masters/up/e3c1/parts/play.js
-@@ -20,7 +20,7 @@
+@@ -20,8 +20,9 @@
      function sayLine(name, vol = 1, onStart, pan) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, pan, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -29,7 +30,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e3c1/parts/world.js b/masters/up/e3c1/parts/world.js
+index 8cbc2a3e..eb55545e 100644
+--- a/masters/up/e3c1/parts/world.js
++++ b/masters/up/e3c1/parts/world.js
+@@ -1,7 +1,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass, makeSoftDot,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
 diff --git a/masters/up/e3c2/parts/head.js b/masters/up/e3c2/parts/head.js
 index ab875288..c8802313 100644
 --- a/masters/up/e3c2/parts/head.js
@@ -312,18 +504,42 @@ index ab875288..c8802313 100644
    };
  
 diff --git a/masters/up/e3c2/parts/play.js b/masters/up/e3c2/parts/play.js
-index 1122907e..7ab0627d 100644
+index 1122907e..724c29ee 100644
 --- a/masters/up/e3c2/parts/play.js
 +++ b/masters/up/e3c2/parts/play.js
-@@ -18,7 +18,7 @@
+@@ -18,8 +18,9 @@
      function sayLine(name, vol = 1, onStart, pan) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, pan, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -27,7 +28,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
+diff --git a/masters/up/e3c2/parts/world.js b/masters/up/e3c2/parts/world.js
+index f0aeab4f..34f82e36 100644
+--- a/masters/up/e3c2/parts/world.js
++++ b/masters/up/e3c2/parts/world.js
+@@ -1,7 +1,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote,
+-            getState, startDecision, worldSfx, warmSounds } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds } = ctx;
+ 
+     const owned = [];
+     let alive = true;
 diff --git a/masters/up/e3c3/parts/head.js b/masters/up/e3c3/parts/head.js
 index f7e2eed7..c767794a 100644
 --- a/masters/up/e3c3/parts/head.js
@@ -475,7 +691,7 @@ index 46ce7d04..d9af89d0 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/masters/v27.0/assemble.py b/masters/v27.0/assemble.py
-index 1747c14d..cab96026 100644
+index 2a868340..15101bfd 100644
 --- a/masters/v27.0/assemble.py
 +++ b/masters/v27.0/assemble.py
 @@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -560,17 +776,17 @@ index f458587c..5b85048e 100644
        if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
        /* (R79/R81: held up to 6 s, not 1.6, for its take to come: a line whose sample was still decoding behind the room's music on
 diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
-index f312ed65..68b4578a 100644
+index 09daec5d..3f70d7ae 100644
 --- a/masters/v30.0/chapter.json
 +++ b/masters/v30.0/chapter.json
 @@ -4,8 +4,8 @@
   "old": "masters/v30.0/assemble.py",
   "ahead": {
    "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
--  "file": "296b2e09c2a99bdf2e38d6e17ee28fbc5c63389f",
--  "made": "9bdc7660de527878612f7c45a25051380492ce36"
-+  "file": "9ab6a8ffe4c890c459ffe55e4640b03ede4df82a",
-+  "made": "dcf94fa8f4a942f004488686fda73f520cb85f66"
+-  "file": "bfde006d2cc7f10657c63eb083045fb70e8416e2",
+-  "made": "63534d24977c6a21f3e74f3609164f47fc7199b6"
++  "file": "e6c1f1206b020fae2e14528dcd7dd8be8ca215cc",
++  "made": "c0aa9b385132b6cfc136d3118d870e725e7bb8c2"
   },
   "script": {
    "file": "script/lines.json",
@@ -754,7 +970,7 @@ index 15390a57..98f316e7 100644
    };
  
 diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
-index 5bbee17e..f4aed12a 100644
+index 5bbee17e..21697b4b 100644
 --- a/src/chapters/e2/e2c1.js
 +++ b/src/chapters/e2/e2c1.js
 @@ -146,6 +146,7 @@
@@ -765,7 +981,16 @@ index 5bbee17e..f4aed12a 100644
      sayPrefix: 'n1'
    };
  
-@@ -3305,7 +3306,7 @@
+@@ -211,7 +212,7 @@
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows,
+             cnv, makeSoftDot, makeGrass, makeConcrete,
+-            makeHellNote, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            makeHellNote, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const SHRINE = new THREE.Vector3(DATA.shrine.x, 0, DATA.shrine.z);
+     const owned = [];
+@@ -3305,9 +3306,10 @@
        if (dayClock.t < speak.until) return false;
        const start = () => {
          speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25;
@@ -773,9 +998,21 @@ index 5bbee17e..f4aed12a 100644
 +        if (kit && kit.said) kit.said(name); if (onStart) onStart();
        };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
+       speak.until = dayClock.t + 0.2;            // a breath, not the line's length
+       return true;
+@@ -3316,7 +3318,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e2/e2c2.js b/src/chapters/e2/e2c2.js
-index 14d183f8..a1fd9e91 100644
+index 3e38a975..5de377ae 100644
 --- a/src/chapters/e2/e2c2.js
 +++ b/src/chapters/e2/e2c2.js
 @@ -138,6 +138,7 @@
@@ -786,17 +1023,37 @@ index 14d183f8..a1fd9e91 100644
      sayPrefix: 'n2'
    };
  
-@@ -1384,7 +1385,7 @@
+@@ -166,7 +167,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
+@@ -1386,8 +1387,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -1395,7 +1397,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e2/e2c3.js b/src/chapters/e2/e2c3.js
-index 6da1c967..6bd57e59 100644
+index 6da1c967..37778264 100644
 --- a/src/chapters/e2/e2c3.js
 +++ b/src/chapters/e2/e2c3.js
 @@ -111,6 +111,7 @@
@@ -807,17 +1064,37 @@ index 6da1c967..6bd57e59 100644
      sayPrefix: 'n3'
    };
  
-@@ -876,7 +877,7 @@
+@@ -137,7 +138,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
+@@ -876,8 +877,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -885,7 +887,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e2/e2c4.js b/src/chapters/e2/e2c4.js
-index e5b608f3..81b95425 100644
+index e5b608f3..b1b54c70 100644
 --- a/src/chapters/e2/e2c4.js
 +++ b/src/chapters/e2/e2c4.js
 @@ -268,6 +268,7 @@
@@ -828,17 +1105,37 @@ index e5b608f3..81b95425 100644
      sayPrefix: 'n4'
    };
  
-@@ -1147,7 +1148,7 @@
+@@ -349,7 +350,7 @@
+ 
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+-            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            assetBytes, rescueTextures, cnv, getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const world = new THREE.Group(); scene.add(world);
+     const owned = [], madeTex = [], rigs = [], solids = [], boxes = [];
+@@ -1147,8 +1148,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -1156,7 +1158,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
-index 11393607..b4a05579 100644
+index 24d7c2e4..c5018968 100644
 --- a/src/chapters/e2/e2c5.js
 +++ b/src/chapters/e2/e2c5.js
 @@ -159,6 +159,7 @@
@@ -849,17 +1146,37 @@ index 11393607..b4a05579 100644
      sayPrefix: 'n5'
    };
  
-@@ -994,7 +995,7 @@
+@@ -171,7 +172,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeConcrete, makeGrass,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
+@@ -994,8 +995,9 @@
      function sayLine(name, vol = 1, onStart) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -1003,7 +1005,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
-index b141bc36..79eae480 100644
+index b141bc36..4045d619 100644
 --- a/src/chapters/e3/e3c1.js
 +++ b/src/chapters/e3/e3c1.js
 @@ -193,6 +193,7 @@
@@ -870,17 +1187,37 @@ index b141bc36..79eae480 100644
      sayPrefix: 'z1'
    };
  
-@@ -3011,7 +3012,7 @@
+@@ -238,7 +239,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass, makeSoftDot,
+-            getState, startDecision, worldSfx, warmSounds, HEAD_RE } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
+ 
+     const owned = [];
+     let alive = true;
+@@ -3011,8 +3012,9 @@
      function sayLine(name, vol = 1, onStart, pan) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, pan, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -3020,7 +3022,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e3/e3c2.js b/src/chapters/e3/e3c2.js
-index d53c6d1a..3e4b1c9e 100644
+index d53c6d1a..8935b7d3 100644
 --- a/src/chapters/e3/e3c2.js
 +++ b/src/chapters/e3/e3c2.js
 @@ -150,6 +150,7 @@
@@ -891,15 +1228,35 @@ index d53c6d1a..3e4b1c9e 100644
      sayPrefix: 'z2'
    };
  
-@@ -2058,7 +2059,7 @@
+@@ -164,7 +165,7 @@
+   function build(ctx) {
+     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
+             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote,
+-            getState, startDecision, worldSfx, warmSounds } = ctx;
++            getState, startDecision, worldSfx, soundOff, warmSounds } = ctx;
+ 
+     const owned = [];
+     let alive = true;
+@@ -2058,8 +2059,9 @@
      function sayLine(name, vol = 1, onStart, pan) {
        if (!worldSfx) return false;
        if (dayClock.t < speak.until) return false;
 -      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (onStart) onStart(); };
 +      const start = () => { speak.until = dayClock.t + (SECS[name] || 2.5) + 0.25; if (kit && kit.said) kit.said(name); if (onStart) onStart(); };
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
++      if (soundOff && soundOff()) { start(); return true; }          // (v35.0: a line is a beat, heard or not, as in every chapter since episode 3's third: muted, it was waited for three seconds and dropped)
        speak.pending = { name, vol, start, pan, give: dayClock.t + 3 };
        speak.until = dayClock.t + 0.2;
+       return true;
+@@ -2067,7 +2069,7 @@
+     function runSpeak() {
+       const q = speak.pending;
+       if (!q || dayClock.t < speak.until) return;
+-      if (dayClock.t > q.give) { speak.pending = null; return; }
++      if (dayClock.t > q.give || (soundOff && soundOff())) { speak.pending = null; q.start(); return; }
+       if (worldSfx(q.name, q.vol, 1, q.pan)) { speak.pending = null; q.start(); }
+       else speak.until = dayClock.t + 0.2;
+     }
 diff --git a/src/chapters/e3/e3c3.js b/src/chapters/e3/e3c3.js
 index 5ad15c45..9d7373a9 100644
 --- a/src/chapters/e3/e3c3.js
@@ -922,7 +1279,7 @@ index 5ad15c45..9d7373a9 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
-index e1a019c2..6506477d 100644
+index 67397d9d..0ba241b1 100644
 --- a/src/chapters/e3/e3c4.js
 +++ b/src/chapters/e3/e3c4.js
 @@ -187,6 +187,7 @@
@@ -943,7 +1300,7 @@ index e1a019c2..6506477d 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e3/e3c5.js b/src/chapters/e3/e3c5.js
-index 6eb58e71..cca3b5f3 100644
+index e3cd700b..3f457a82 100644
 --- a/src/chapters/e3/e3c5.js
 +++ b/src/chapters/e3/e3c5.js
 @@ -326,6 +326,7 @@
@@ -1006,7 +1363,7 @@ index ef70d427..fdfced67 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
-index 295e262e..24ae5227 100644
+index 060016ef..791b1b33 100644
 --- a/src/chapters/e4/e4c3.js
 +++ b/src/chapters/e4/e4c3.js
 @@ -434,6 +434,7 @@
@@ -1017,7 +1374,7 @@ index 295e262e..24ae5227 100644
      sayPrefix: 'q3'
    };
  
-@@ -6660,7 +6661,7 @@
+@@ -6681,7 +6682,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1027,7 +1384,7 @@ index 295e262e..24ae5227 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
-index 7dc3b5f0..fa1f2e29 100644
+index 1c570cf7..f2d2e99c 100644
 --- a/src/chapters/e4/e4c4.js
 +++ b/src/chapters/e4/e4c4.js
 @@ -295,6 +295,7 @@
@@ -1038,7 +1395,7 @@ index 7dc3b5f0..fa1f2e29 100644
      sayPrefix: 'q4'
    };
      /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
-@@ -8748,7 +8749,7 @@
+@@ -8769,7 +8770,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1048,7 +1405,7 @@ index 7dc3b5f0..fa1f2e29 100644
        if (worldSfx(name, vol, 1, pan)) { start(); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
-index 58451e85..d419e60d 100644
+index 38baeeff..e8b96360 100644
 --- a/src/chapters/e4/e4c5.js
 +++ b/src/chapters/e4/e4c5.js
 @@ -614,6 +614,7 @@
@@ -1059,7 +1416,7 @@ index 58451e85..d419e60d 100644
      sayPrefix: 'q5'
    };
      /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
-@@ -13997,7 +13998,7 @@
+@@ -14039,7 +14040,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1069,7 +1426,7 @@ index 58451e85..d419e60d 100644
        if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
        speak.pending = { name, vol, start, pan, give: dayClock.t + 1.6 };
 diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
-index 6fabe118..b568671a 100644
+index d9355d71..4e9f6bb7 100644
 --- a/src/chapters/e5/e5c1.js
 +++ b/src/chapters/e5/e5c1.js
 @@ -415,6 +415,7 @@
@@ -1080,7 +1437,7 @@ index 6fabe118..b568671a 100644
      sayPrefix: 'zv51'
    };
    /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v29.0)
-@@ -7488,7 +7489,7 @@
+@@ -7509,7 +7510,7 @@
         have not landed is held a moment (v8.0) and then spoken silently, so a beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1090,7 +1447,7 @@ index 6fabe118..b568671a 100644
        if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
        /* (R79/R81: held up to 6 s, not 1.6, for its take to come: a line whose sample was still decoding behind the room's music on
 diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
-index 548d6be9..5d3b9413 100644
+index 3dca4428..59567d5a 100644
 --- a/src/chapters/e5/e5c2.js
 +++ b/src/chapters/e5/e5c2.js
 @@ -414,6 +414,7 @@
@@ -1101,7 +1458,7 @@ index 548d6be9..5d3b9413 100644
      sayPrefix: 'zv52'
    };
    /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v30.0)
-@@ -8201,7 +8202,7 @@
+@@ -8222,7 +8223,7 @@
         beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1111,7 +1468,7 @@ index 548d6be9..5d3b9413 100644
        if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
        if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
 diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
-index 769055af..34749c47 100644
+index 5c9a01b5..b2730df0 100644
 --- a/src/chapters/e5/e5c3.js
 +++ b/src/chapters/e5/e5c3.js
 @@ -417,6 +417,7 @@
@@ -1122,7 +1479,7 @@ index 769055af..34749c47 100644
      sayPrefix: 'zv53'
    };
    /* ================================================================ THE CHAPTER'S SOUNDS, CLAIMED (v31.0)
-@@ -7015,7 +7016,7 @@
+@@ -7036,7 +7037,7 @@
         beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1132,7 +1489,7 @@ index 769055af..34749c47 100644
        if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
        { const src = worldSfx(name, vol, 1, pan); if (src) { speak.src = src; speak.name = name; start(false); return true; } }
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 6af576ec..76f62806 100644
+index e07c9e5e..7233006a 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -840,6 +840,7 @@
@@ -1143,7 +1500,7 @@ index 6af576ec..76f62806 100644
      sayPrefix: 'zv54'
    };
    /* ================================================================ THE NINE WHO WALK BEHIND HIM: THEIR ROLES (masters/v32.0/
-@@ -9132,7 +9133,7 @@
+@@ -9153,7 +9154,7 @@
         beat chained on a line never stops */
      function sayLine(name, vol = 1, onStart, pan) {
        if (dayClock.t < speak.until) return false;
@@ -1198,10 +1555,10 @@ index d941f7d8..3ad80131 100644
    {
     "panel": "#decide .panel",
 diff --git a/src/main.js b/src/main.js
-index f29c08c6..d993c8e2 100644
+index 0c182a5e..5af86776 100644
 --- a/src/main.js
 +++ b/src/main.js
-@@ -4720,13 +4720,57 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
+@@ -4721,13 +4721,58 @@ const capPainted = { k: -2, el: null, list: null, mode: false };   // (v24.24: a
  function kitCaptionsSet(list) {
    const L = Array.isArray(list) ? list.filter(q => q && (q.text || q.sub)).map(q => ({
      at: Math.max(0, +q.at || 0), end: Math.max(0, +q.end || 0), text: String(q.text || ''), sub: String(q.sub || '') })) : [];
@@ -1215,8 +1572,9 @@ index f29c08c6..d993c8e2 100644
 +   write their own. With the sound on, play's screens are as they were. A chapter that declares neither: nothing is fetched, nothing is asked, nothing changes.
 +   THE WORDS ARE WRITTEN ONCE, in src/voicelines.js: the build lays each such chapter's beside its sounds (assets/wordpack_<chapter>.json, tools/said.mjs), fetched as the chapter opens; one that never came shows nothing. { take: [who, seconds, at, words, at, words ...] }, or a bare 1 for a take whose words the chapter shows itself.
 +   A CHAPTER'S OWN WORDS ALWAYS WIN, WHOLE (Chad, R258: "does not overwrite or draw on top of some episodes that do already have words on screen in selective moments, such as during chanting moments"): while a list of the chapter's own stands, between its entries too, nothing is written; the chapter's takes the place of a line's
-+   words the moment it is set; and in a film, whose cues are all known before they come, a line's words are gone half a second before a take the chapter captions itself. A line said over a chant stays unwritten, as it was. A line that begins as the chapter's LAST words are going (they outlast the voice by a moment, to be read)
-+   gets its own the moment they are gone (SAID.next): with nothing after them in the list they have been said, and in episode 4 chapter 1 four of Pong's answers to the master would have had no words at all.
++   words the moment it is set; and in a film, whose cues are all known before they come, a line's words are gone half a second before a take the chapter captions itself. A line said over a chant stays unwritten, as it was. From the chapter's last word, or
++   from where it takes its own down, half a second belongs to neither; a line that begins in that time (or as the last words, which outlast their voice by a moment to be read, are going) has its words from then on (SAID.next): Pong's four answers to the master in episode 4 chapter 1, and Grandmaster Pho's first words after his chant in
++   every ending of episode 5 chapter 1, would have had none at all.
 +   AND NOTHING ELSE THAT HOLDS THE PLACE IS WRITTEN OVER ("careful that it does not clash with any other ui or hud elements or buttons"): not over a minigame's window, a fight's or a ride's own screen, a cut-in; a panel, a card, a picture, the decision and the menu are states of their own, in which no caption is painted.
 +   Where the box stands in play is the caption's own row of src/hudlayout.json, as for every chapter that shows words already; in a film it rests where the finale's rests, and where something a film draws over its picture stands there (the registry's `film`: a drawn phone, titles, the Skip button on a page turned sideways) it is fitted
 +   by the very logic play's is (capFitFrame); a film with a face there has all its words on the lower bar (saidLow). SAID.log says what was asked and why it was not shown, for the test that enters every such moment (tools/hud/saidtest.mjs) */
@@ -1237,8 +1595,8 @@ index f29c08c6..d993c8e2 100644
 +  const own = film ? saidNextOwn(W) - 0.5 : Infinity, last = Math.min(Math.max(q[1] + (film ? 0.3 : 0.4), 1.2), own); if (last < 0.7) return no('the chapter\'s own come next');
 +  const L = []; for (let i = 2; i < q.length; i += 2) if (q[i] < last - 0.3) L.push({ at: q[i], end: Math.min(i + 2 < q.length ? q[i + 2] : last, last), text: q[i + 1], sub: q[0] });
 +  const C = { t0: now, list: L, last: L[L.length - 1].end, said: name, film: film ? cine : null };
-+  if (kitCaps && !kitCaps.said) { const t = (now - kitCaps.t0) / 1000; if (kitCaps.last - t > SAID_TAIL || kitCaps.list.some(e => e.at > t)) return no('the chapter\'s own stand'); SAID.next = C; return no('after the chapter\'s own last words', true); }
-+  if (now - SAID.own < 500) return no('the chapter\'s own have just gone');
++  C.from = SAID.own + 500; if (kitCaps && !kitCaps.said) { const t = (now - kitCaps.t0) / 1000; if (kitCaps.last - t > SAID_TAIL || kitCaps.list.some(e => e.at > t)) return no('the chapter\'s own stand'); C.from = kitCaps.t0 + kitCaps.last * 1000 + 500; }
++  if (C.from > now) { if (last * 1000 - (C.from - now) < 700) return no('the chapter\'s own have just gone'); SAID.next = C; return no('after the chapter\'s own', true); }
 +  kitCaps = C; SAID.next = null; return no('shown', true);
 +}
 +/* a line as it begins in play: its words, if it cannot be heard */
@@ -1251,7 +1609,7 @@ index f29c08c6..d993c8e2 100644
 +}
  function captionsFrame() {
    let k = -1;
-+  if (SAID.next && (!kitCaps || kitCaps.said || performance.now() - kitCaps.t0 >= kitCaps.last * 1000)) { const n = SAID.next; SAID.next = null; if (state === (n.film ? 'cine' : 'play') && performance.now() - n.t0 < (n.last - 0.4) * 1000) kitCaps = n; }      // (v35.0: the chapter's own last words are gone: the line that began under them)
++  if (SAID.next && performance.now() >= SAID.next.from && (!kitCaps || kitCaps.said || performance.now() - kitCaps.t0 >= kitCaps.last * 1000)) { const n = SAID.next; SAID.next = null; if (state === (n.film ? 'cine' : 'play') && performance.now() - n.t0 < (n.last - 0.4) * 1000) kitCaps = n; }      // (v35.0: the chapter's own words are gone, and half a second: the line that began as they went)
 +  if (kitCaps && kitCaps.said && (saidBusy() || (kitCaps.film ? state !== 'cine' && !(state === 'play' && saidDeaf()) : state !== 'play' && state !== 'inventory' && state !== 'menu'))) kitCaps = null;      // (v35.0: something has come to hold the place, or the film they were said in is over)
    if (kitCaps) {
      const t = (performance.now() - kitCaps.t0) / 1000;
@@ -1260,7 +1618,7 @@ index f29c08c6..d993c8e2 100644
      else if (state === 'play' || state === 'cine') kitCaps.list.forEach((q, i) => { if (t >= q.at && t < q.end) k = i; });
    }
    /* v24.24 (two review lenses, and a frame-by-frame model of the queue): a NEW list set while the old list's entry of the
-@@ -4754,7 +4798,7 @@ function captionsFrame() {
+@@ -4755,7 +4800,7 @@ function captionsFrame() {
       offsetHeight ignores the rise's transform. No earlier chapter offers a spot under a caption, so none of them moves. */
    document.body.style.setProperty('--capTop', Math.round((parseFloat(getComputedStyle(el).bottom) || 0) + el.offsetHeight) + 'px');
    document.body.classList.add('capsOn');
@@ -1269,7 +1627,7 @@ index f29c08c6..d993c8e2 100644
  }
  /* v30.0 · THE CAPTION ON A PHONE, FITTED (Chad, 7 Dec 2026, R67, R69 and R73 of docs/V30.0-E5C2-PLAN.md: "you can move
     that subtitles box all the way to the very bottom , as long as it does not clip into the skill ability buttons at all";
-@@ -4899,11 +4943,11 @@ samsungAsk();
+@@ -4900,11 +4945,11 @@ samsungAsk();
  const CAP_AVOID = (() => {
    const sel = HUD_LAYOUT.fixed.slice();
    for (const row of HUD_LAYOUT.fit) { if (row.id === 'subtitle') break; sel.push(row.items || row.box); }
@@ -1283,7 +1641,7 @@ index f29c08c6..d993c8e2 100644
  if (typeof window !== 'undefined') {
    /* (v30.0, build 37: and what was remembered of each thing's SIZE is the old page's (a button drawn at another scale):
       kept, the subtitle stood 2 px narrower than it need for three seconds after a phone was turned, and two runs of
-@@ -4946,8 +4990,9 @@ const CAP_SETTLE = 700;
+@@ -4947,8 +4992,9 @@ const CAP_SETTLE = 700;
  function capObstacles(W, H) {
    const out = [], now = performance.now();
    for (const el of document.querySelectorAll(CAP_AVOID)) {
@@ -1295,7 +1653,7 @@ index f29c08c6..d993c8e2 100644
      /* (the loading word spans the screen's width with its word in the middle: the word is what is drawn) */
      if (el.id === 'worldLoad') { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
      if (!(r.width >= 1 && r.height >= 1) || r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
-@@ -4967,6 +5012,11 @@ function capObstacles(W, H) {
+@@ -4968,6 +5014,11 @@ function capObstacles(W, H) {
    }
    return out;
  }
@@ -1307,7 +1665,7 @@ index f29c08c6..d993c8e2 100644
  function capSize(el, mw) {
    /* (floored, never rounded: a box half a pixel wider than the stretch it was measured for touched what bounds it, and
       was lifted over it for that: tools/probes/capsizes.mjs on a 360-wide phone, 7 Dec 2026) */
-@@ -4985,14 +5035,14 @@ function capSize(el, mw) {
+@@ -4986,14 +5037,14 @@ function capSize(el, mw) {
     widest free stretch, (4, 5) the same two a little lower, down to the very foot, (3) lifted in the middle, (6) a free
     stretch however tall the words then stand, (9) none clear; then the SOFT ones (the stick): stepped aside at that same
     height when there is room, never lifted for them (kept over the faint ring when there is not) */
@@ -1324,7 +1682,7 @@ index f29c08c6..d993c8e2 100644
    const TOP = Math.max(8, ins.top + 8);
    const cx0 = W / 2, full = Math.max(80, Math.min(W * 0.92, 820 * hudScale.k, 2 * Math.min(cx0 - L0, R0 - cx0)));
    /* (half a pixel of give: two edges that only touch do not meet) */
-@@ -5043,8 +5093,12 @@ function capSolve(el, W, H) {
+@@ -5044,8 +5095,12 @@ function capSolve(el, W, H) {
      return null;
    };
    let base = null;
@@ -1338,7 +1696,7 @@ index f29c08c6..d993c8e2 100644
    /* (2) that height, in the widest free stretch beside what stands there */
    if (!base) { const q = stretch(B0, a.h, false); if (q) base = Object.assign(q, { kind: 2 }); }
    /* (4, 5) the same two a little lower, 4 px at a time down to the very foot: a subtitle keeps to the foot of the screen
-@@ -5101,7 +5155,7 @@ function capFitClear() {
+@@ -5102,7 +5157,7 @@ function capFitClear() {
     and remembered for that line on that page, so being fitted does not change the answer (no flip between the two) */
  function capDeskNeeds(el) {
    const now = performance.now(), W = window.innerWidth, H = window.innerHeight, B = document.body;
@@ -1347,7 +1705,7 @@ index f29c08c6..d993c8e2 100644
    /* (a new line is asked at once, in the frame it is first drawn: placed before it is seen, never a frame after) */
    if (capFit.restSig === sig && now - (capFit.deskT || -1e9) < CAP_EVERY) return !!capFit.deskNeed;
    capFit.deskT = now;
-@@ -5125,21 +5179,29 @@ function capDeskNeeds(el) {
+@@ -5126,21 +5181,29 @@ function capDeskNeeds(el) {
    capFit.deskNeed = need;
    return need;
  }
@@ -1383,7 +1741,7 @@ index f29c08c6..d993c8e2 100644
    B.classList.add('capFit');
  }
  /* v30.0 · THE HUD'S PLACING LOGIC (docs/HUD-LAYOUT-PLAN.md §8; Chad, 7 Dec 2026, R82: "a powerful collision and clipping
-@@ -5820,6 +5882,16 @@ function hudFitTopSig() {
+@@ -5821,6 +5884,16 @@ function hudFitTopSig() {
    for (const row of HUD_LAYOUT.fit) { if (row.band !== 'top' || !row.box) continue; const bx = document.querySelector(row.box); if (bx && hudFitSeen(bx)) s += row.id + ':' + (bx.textContent || '') + ';'; }
    return s;
  }
@@ -1400,7 +1758,7 @@ index f29c08c6..d993c8e2 100644
  function hudFitNow(now) {
    hudFit.t = now;
    const B = document.body;
-@@ -5858,6 +5930,7 @@ function hudFitNow(now) {
+@@ -5859,6 +5932,7 @@ function hudFitNow(now) {
      }
    }
    hudFitRead(now, B);
@@ -1408,7 +1766,7 @@ index f29c08c6..d993c8e2 100644
    hudFit.heldSig = hudFitTopSig();
    const cost = performance.now() - now;
    hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
-@@ -12638,7 +12711,7 @@ function kitReset() {
+@@ -12640,7 +12714,7 @@ function kitReset() {
    gwave.on = false; gwave.R = 0; gwave.M = 0;                     // v27.0 (seam 57): nor a wave still going out
    objReset();                       // v8.7: and the beats queued against the old objective
    kitFlashReq = null;
@@ -1417,7 +1775,7 @@ index f29c08c6..d993c8e2 100644
    popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
    mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
    if (lifeC) { lifeC = null; LIFE.forget(); }   // v35.0 (seam 111): nor a hand still on the lens
-@@ -14611,6 +14684,7 @@ const KIT = {
+@@ -14613,6 +14687,7 @@ const KIT = {
    haptic,
    flash: kitFlashSet,              // v8.7: one wash of colour over the screen
    captions: kitCaptionsSet,        // v21.30: the thirtieth seam — a voice's words at the bottom of the screen, and what they mean
@@ -1425,15 +1783,15 @@ index f29c08c6..d993c8e2 100644
    ledger: kitLedger,               // v24.0: S43 — his stock book: write a fact or a meaning, read it back (the forty-third seam)
    rain: kitRain,                   // v24.0: S45 — rain round the lens, k 0…1 eased over secs (the forty-fifth seam)
    lens: kitLens,                   // v26.0: the play lens eased to a chapter's angle, and given back (the forty-seventh seam)
-@@ -16809,6 +16883,7 @@ function queueVoice() {
+@@ -16811,6 +16886,7 @@ function queueVoice() {
         buffer is the fallback. sndBuf() also kicks the decode if the pack
         arrived after voiceDecode() looked. */
      const buf = voiceBuf || (CH.voiceLine ? sndBuf(CH.voiceLine) : null);
-+    if (saidDeaf()) saidQuiet(CH.voiceLine || 'voice', false);          // (v35.0)
++    { const n = CH.voiceLine || 'voice', W = SAID.words[CH_KEY]; if (saidDeaf() && W && W[n]) saidQuiet(n, false); }          // (v35.0: a chapter with an opening line of its own; `voice` is the first one's)
      if (state !== 'play' || muted || !actx
          || actx.state !== 'running' || !sfxOut()) { voicePending = false; return; }
      /* v5.30: a buffer still DECODING is waited for, not given up on. The
-@@ -17428,7 +17503,7 @@ function packParse(b) {
+@@ -17430,7 +17506,7 @@ function packParse(b) {
  }
  function packLoad(chapterKey) {
    if (chapterKey && !HOSTED) return Promise.resolve();
@@ -1442,7 +1800,7 @@ index f29c08c6..d993c8e2 100644
      const key = (packFormat === 'opus' ? 'opuspack' : 'audiopack')
                + (chapterKey ? '_' + chapterKey : '');
      if (packLoaded[key]) return packLoaded[key];
-@@ -17450,6 +17525,7 @@ function packLoad(chapterKey) {
+@@ -17452,6 +17528,7 @@ function packLoad(chapterKey) {
          delete packLoaded[key];
        }));
    });
@@ -1450,7 +1808,7 @@ index f29c08c6..d993c8e2 100644
  }
  packLoad();                                  // the shared sounds
  packLoad(CH_KEY);                            // and the booting chapter's own
-@@ -17667,6 +17743,7 @@ function stopBed() {
+@@ -17669,6 +17746,7 @@ function stopBed() {
  function say(name, opts) {
    const once = !(opts && opts.again);
    if (once && narrated[name]) return;
@@ -1458,7 +1816,7 @@ index f29c08c6..d993c8e2 100644
    /* v5.30 (Chad: his lines "will quickly stack on top of each other
       instead of waiting for the previous one to end"): a line also waits
       while ANY voice is live — a cutscene's last line finishing under the
-@@ -17677,7 +17754,7 @@ function say(name, opts) {
+@@ -17679,7 +17757,7 @@ function say(name, opts) {
    if (muted || narSrc || voiceSrc || state === 'cine'
        || liveVoices.size > 0 || voicePending) { sndBuf(name); return; }
    const buf = sndBuf(name);
@@ -1467,7 +1825,7 @@ index f29c08c6..d993c8e2 100644
    if (once) narrated[name] = true;
    narSrc = mkVoice(name, buf);
    narSrc.onended = () => { narSrc = null; };
-@@ -17729,6 +17806,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
+@@ -17731,6 +17809,7 @@ const VSCARES = ['vscare1', 'vscare2', 'vscare3', 'vscare4'];
  let scareIdx = Math.floor(Math.random() * VSCARES.length);
  function scaredGasp() {
    // a scare three seconds late reads wrong, so this one is dropped, not held
@@ -1475,7 +1833,7 @@ index f29c08c6..d993c8e2 100644
    if (muted || narSrc || voiceSrc || liveVoices.size > 0 || state !== 'play') return;
    const name = VSCARES[scareIdx++ % VSCARES.length];
    const buf = sndBuf(name);
-@@ -23425,6 +23503,7 @@ let cineVoices = [];
+@@ -23427,6 +23506,7 @@ let cineVoices = [];
     player ended the scene, and a sentence carrying on past that is the bug
     this list was written for. */
  function stopCineVoices(keepSpeech = false) {
@@ -1483,7 +1841,7 @@ index f29c08c6..d993c8e2 100644
    if (actx) {
      const t = actx.currentTime;
      for (const s of cineVoices) {
-@@ -23454,6 +23533,7 @@ function sting(kind, vol = 1) {
+@@ -23456,6 +23536,7 @@ function sting(kind, vol = 1) {
    if (kind === 'gwail') pulseSpike(0.8);
    const rec = { kind, how: '' };
    stingLog.push(rec); if (stingLog.length > 300) stingLog.shift();
@@ -1491,7 +1849,7 @@ index f29c08c6..d993c8e2 100644
    if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; const q = sndAsk && STING_SAMPLE[kind]; if (q) sndAsk.push([q[0], !!packBufs[q[0]], state]); return; }
    if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
    const smp = STING_SAMPLE[kind];
-@@ -27252,6 +27332,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
+@@ -27254,6 +27335,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                   /* v5.30: every voice source so far, with start and end —
                      two of his overlapping is the bug, and this is the proof */
                   voices: () => voiceLog.map(r => ({ ...r })),
@@ -1704,6 +2062,19 @@ index 00000000..a9d7dc34
 + "zv55q1": [7.61,5.2],
 + "zv55q2": [8.41,4.88]
 +}
+diff --git a/src/saidlow.json b/src/saidlow.json
+new file mode 100644
+index 00000000..5d370f0f
+--- /dev/null
++++ b/src/saidlow.json
+@@ -0,0 +1,7 @@
++{
++ "ch3": {"endA":"w","endB":"w"},
++ "e3c3": {"endC":"uw","endD":"uw","trance":"w","endA":"w"},
++ "e4c4": {"endA":"w","endB":"w","endC":"w","endD":"w"},
++ "e5c1": {"cord":"uw"},
++ "e5c2": {"turn":"w"}
++}
 diff --git a/src/voicelines.js b/src/voicelines.js
 index 105d076d..013d2ba1 100644
 --- a/src/voicelines.js
@@ -1785,6 +2156,20 @@ index 105d076d..013d2ba1 100644
      { id: "zv55a0", who: "jamesAdult", ch: "e5c5", where: "A: his answer, said to her (R96: the endings began on her reply to words nobody said)",
        text: "[firm] Cheryl, I need you to leave the room first. Wait outside, and don't come in until I come out.", secs: 6.01 },
      { id: "ch55a1", who: "cheryl55", ch: "e5c5", where: "ending A: her answer (the plan's draft)",
+diff --git a/tools/hud/hudplant.mjs b/tools/hud/hudplant.mjs
+index daed10dc..b2392f0f 100644
+--- a/tools/hud/hudplant.mjs
++++ b/tools/hud/hudplant.mjs
+@@ -41,6 +41,9 @@ const PLANTS = [
+   { name: 'countOnStats', what: "the fight's count moved onto the stats", state: 'fight', js: `return onto('#tagCount', '#stats', 8, 8);`, kind: 'meet', has: ['tagCount', '#stats'] },
+   { name: 'statsOnBag', what: 'the stats moved under the bag button', state: 'buttons', js: `const s = document.querySelector('#stats'), b = document.querySelector('#invBtn'); if (!seen(s) || !seen(b)) return null; const q = s.getBoundingClientRect(), r = b.getBoundingClientRect(); return by('#stats', r.right - q.right, r.top - q.top - 10);`, kind: 'meet', has: ['#stats', 'invBtn'] },
+   { name: 'subtitleOffLeft', what: 'the subtitle pushed 60 px off the left edge', state: 'caps', js: `const c = document.querySelector('#caption'); if (!seen(c)) return null; return by('#caption', -(c.getBoundingClientRect().left + 60), 0);`, kind: 'off', has: ['caption'] },
++  /* (v35.0, the 120th seam: the words of a line in a film, on what a film draws) */
++  { name: 'saidOnSkip', what: "a line's words in a film moved onto the Skip button", state: 'filmSaid', js: `const c = document.querySelector('#caption'), s = document.querySelector('#cineSkip'); if (!seen(c) || !seen(s)) return null; const q = c.getBoundingClientRect(), r = s.getBoundingClientRect(); return by('#caption', r.right - q.right, r.bottom - q.bottom);`, kind: 'meet', has: ['caption', 'cineSkip'] },
++  { name: 'saidUnderPhone', what: "a line's words in a film left at their rest, under its drawn phone", state: 'filmSaidPhone', js: `return onto('#caption', '#filmPhone', -4, 40);`, kind: 'meet', has: ['caption', 'filmPhone'] },
+   { name: 'actOnParty', what: 'a fight button moved onto the party list', state: 'fightParty', js: `return onto('#tagA0', '#tagParty', 4, 4);`, kind: 'meet', has: ['tagA0', 'tagParty'] },
+   { name: 'eyeOnTorch', what: 'the eye button moved onto the torch button', state: 'buttons', js: `return onto('#visionBtn', '#torchBtn', 6, 6);`, kind: 'meet', has: ['visionBtn', 'torchBtn'] },
+   { name: 'bagSmall', what: 'the bag button drawn 26 px across, its press with it', state: 'buttons', js: `return css('#invBtn', { width: '26px', height: '26px', 'min-width': '0', 'min-height': '0', padding: '0', overflow: 'hidden', 'clip-path': 'inset(0)' });`, kind: 'small', has: ['invBtn'] },
 diff --git a/tools/hud/saidbox.mjs b/tools/hud/saidbox.mjs
 new file mode 100644
 index 00000000..ae3074da
@@ -1839,10 +2224,10 @@ index 00000000..778ff468
 +if (WRITE) { fs.writeFileSync(FILE, j); console.log('src/saidlow.json: ' + Object.values(next).reduce((n, q) => n + Object.keys(q).length, 0) + ' films whose words stand low'); } else { const same = JSON.stringify(JSON.parse(j)) === JSON.stringify(now); console.log(same ? 'src/saidlow.json says the same' : 'src/saidlow.json SAYS OTHERWISE: ' + j.replace(/\n/g, ' ')); process.exit(same ? 0 : 1); }
 diff --git a/tools/hud/saidtest.mjs b/tools/hud/saidtest.mjs
 new file mode 100644
-index 00000000..e8fcfb23
+index 00000000..8852c62c
 --- /dev/null
 +++ b/tools/hud/saidtest.mjs
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,88 @@
 +/* saidtest.mjs · THE WORDS UNDER WHAT IS SAID, HELD TO WHAT IS HEARD (v35.0, 28 Dec 2026; Chad's R258 and R259; docs/SEAMS.md, `captions`). The built game in plain Node (tools/net's page: no browser, nothing drawn, every sound its own true length, our clock), one chapter a process:
 +   the opening, every film, every ending, every phase of play and every thing that can be pressed, stepped twenty times a second; at each step the words that stand at the foot of the screen, who is speaking, and what else holds the page. What it knows is made from the lists (the chapter's own films, the registry of takes), never from a memory of what is in them.
 +     ENC_DIST=<a build> node tools/hud/saidtest.mjs [--jobs 4] [--sound on|muted|never] [--frame phone|desk] [--out <folder>] [--base <the same of the build before>] [--only "ending A"] [keys]        (--judge: what stands in --out already, held again)
@@ -1869,14 +2254,16 @@ index 00000000..e8fcfb23
 +    /* THE LINES OF A FILM: each its own words, all of them, from its first moment to its last */
 +    const heard = on ? S.voice.map(([w, t, id, e]) => [w, id, e === null ? S.secs : e]) : S.cues.filter(c => W[c[2]] !== undefined || left[c[2]]).map(([w, t, id]) => [w, id, w + (Array.isArray(W[id]) ? W[id][1] : 1)]);
 +    for (const [w, id, e0] of heard) { if (!at(w).film) continue; const q = W[id]; if (left[id]) { n.left++; continue; } if (d.decl !== 'films') continue; if (q === undefined) { say(w, `${id} is said and has no words, and nobody says why`); continue; } if (q === 1) { n.own++; if (b === null && !C.some(c => c.at < e0 && c.end > w)) say(w, `${id} is the chapter's own to show and nothing stands`); continue; }
-+      let e = e0; for (const [x, , h] of S.held) if (x > w && x < e && h.split(' ')[0] !== 'cine') { e = x; break; } const y = why(id, w); if (/own stand|just gone|come next/.test(y)) { n.over++; if (!C.some(c => c.at < e && c.end > w && !Object.values(W).some(z => Array.isArray(z) && z.includes(c.text)))) say(w, `${id} went unwritten for the chapter's own words, and none stand`); continue; } if (/holds the place/.test(y)) { n.held++; continue; } if (/over first/.test(y)) { n.card++; continue; }
++      let e = e0; for (const [x, , h] of S.held) if (x > w && x < e && h.split(' ')[0] !== 'cine') { e = x; break; } const y = why(id, w); if (/own stand|just gone|come next/.test(y)) { if (/just gone/.test(y) && e - w > 1.3) say(w, `${id} went unwritten though it goes on after the chapter's own words`); n.over++; if (!C.some(c => c.at < e && c.end > w && !Object.values(W).some(z => Array.isArray(z) && z.includes(c.text)))) say(w, `${id} went unwritten for the chapter's own words, and none stand`); continue; } if (/holds the place/.test(y)) { n.held++; continue; } if (/over first/.test(y)) { n.card++; continue; }
 +      const P = []; for (let i = 2; i < q.length; i += 2) if (w + q[i] < e - 0.35) P.push(q[i + 1]); if (!P.length) continue; const got = C.filter(c => c.at < e - 0.02 && c.end > w + 0.02 && P.includes(c.text)); n.lines++; if (!got.length) { say(w, `${id} has no words on the screen (${y || 'never asked'})`); continue; } for (const p of P) if (!got.some(c => c.text === p)) say(w, `${id}: "${p.slice(0, 50)}" never stood`);
-+      const a = Math.min(...got.map(c => c.at)), z = Math.max(...got.map(c => c.end)); if (a > w + 0.11 && !/own last words/.test(y)) say(w, `${id}: its words come ${(a - w).toFixed(2)} s late`); const next = C.find(c => Math.abs(c.at - z) < 0.06), hold = S.held.some(([x, , h]) => Math.abs(x - z) < 0.11 && /evopen|evbrief|tagOn|railsOn|cutin/.test(h)); if (z < e - 0.16 && !hold && !(next && next.at > e - 0.8)) { const own = S.voice.concat(S.cues).find(v => W[v[2]] === 1 && v[0] > w && v[0] - z < 0.6); if (!own) say(w, `${id}: its words are gone ${(e - z).toFixed(2)} s before it ends`); } if (z > e0 + 0.6 && e === e0) say(w, `${id}: its words stand ${(z - e0).toFixed(2)} s after it`); }
-+    for (const c of C) { const A = at(c.at); if (!c.mine) continue; if (A.film && d.decl === 'films' && !heard.some(([w, , e]) => w < c.end - 0.02 && e > c.at - 0.02)) say(c.at, `"${c.text.slice(0, 50)}" stands and nobody speaks`); if (A.play && on && S.said.some(x => x[3] === 'shown' && Math.abs(x[0] - c.at) < 0.11)) { const v = S.voice.some(v => v[0] < c.end && (v[3] === null || v[3] > c.at)); if (v) say(c.at, `in play, heard, and written too: "${c.text.slice(0, 50)}"`); }
++      const a = Math.min(...got.map(c => c.at)), z = Math.max(...got.map(c => c.end)); if (a > w + 0.11 && !/after the chapter/.test(y)) say(w, `${id}: its words come ${(a - w).toFixed(2)} s late`); const next = C.find(c => Math.abs(c.at - z) < 0.06), hold = S.held.some(([x, , h]) => Math.abs(x - z) < 0.11 && /evopen|evbrief|tagOn|railsOn|cutin/.test(h)); if (z < e - 0.16 && !hold && !(next && next.at > e - 0.8)) { const own = S.voice.concat(S.cues).find(v => W[v[2]] === 1 && v[0] > w && v[0] - z < 0.6); if (!own) say(w, `${id}: its words are gone ${(e - z).toFixed(2)} s before it ends`); } if (z > e0 + 0.6 && e === e0) say(w, `${id}: its words stand ${(z - e0).toFixed(2)} s after it`); }
++    for (const c of C) { const A = at(c.at); if (!c.mine || c.end - c.at < 0.08) continue;      // (what was up as this part began, read before its first frame)
++      if (A.film && d.decl === 'films' && !heard.some(([w, , e]) => w < c.end - 0.02 && e > c.at - 0.02)) say(c.at, `"${c.text.slice(0, 50)}" stands and nobody speaks`); if (A.play && on && S.said.some(x => x[3] === 'shown' && Math.abs(x[0] - c.at) < 0.11)) { const v = S.voice.some(v => v[0] < c.end && (v[3] === null || v[3] > c.at)); if (v) say(c.at, `in play, heard, and written too: "${c.text.slice(0, 50)}"`); }
 +      for (const [w, , h] of [[c.at, 0, A.q.join(' ')], ...S.held.filter(x => x[0] > c.at + 0.06 && x[0] < c.end - 0.06)]) if (/evopen|evbrief|railsOn|cutin|retryopen|pictureopen|tagOn|cineTitle|credRoll|decide|result|complete|choose|episode|(^| )over/.test(h)) say(w, `"${c.text.slice(0, 40)}" stands with ${h}`); }
 +    /* THE LINES OF PLAY, where nobody hears: every one of them asked for, and written unless something says why not */
 +    if (!on && d.decl) { for (const [w, , id, y] of S.said) { if (!at(w).play) continue; if (y === 'shown') { n.play++; if (!C.some(c => Math.abs(c.at - w) < 0.11 && W[id].includes(c.text))) say(w, `${id} was let through and never stood`); } else if (/own/.test(y)) n.over++; else if (/holds the place/.test(y)) n.held++; else if (left[id]) n.left++; else say(w, `${id} is said in play, unheard and unwritten: ${y}`); }
-+      for (const [w, id] of S.asked || []) if (at(w).play && Array.isArray(W[id]) && !S.said.some(x => x[2] === id && x[0] > w - 0.3 && x[0] < w + 9) && S.secs > w + 8.5) say(w, `${id} was asked for in play and never came to words`); }
++      const first = new Map(), last = new Map(); for (const [w, id] of S.asked || []) if (at(w).play && Array.isArray(W[id])) { if (!first.has(id)) first.set(id, w); last.set(id, w); }
++      for (const [id, w] of first) if (last.get(id) - w > 2.4 && S.secs > last.get(id) + 1 && !S.said.some(x => x[2] === id && x[0] > w - 0.3 && x[0] < last.get(id) + 1)) say(w, `${id} was asked for until ${last.get(id).toFixed(1)} s and never came to words`); }
 +    /* THE CHAPTER'S OWN WORDS, as the build before had them: the same text at the same moment, as long */
 +    if (b && b.segs[seg]) for (const c of spans(b.segs[seg])) { const q = C.find(x => x.text === c.text && x.sub === c.sub && Math.abs(x.at - c.at) < 0.16); if (!q) say(c.at, `the chapter's own "${c.text.slice(0, 50)}" is not there as it was`); else if (Math.abs(q.end - c.end) > 0.16) say(c.at, `the chapter's own "${c.text.slice(0, 50)}" stands ${(q.end - q.at).toFixed(1)} s, it was ${(c.end - c.at).toFixed(1)}`); else n.kept++; } }
 +  return out; }
@@ -1908,7 +2295,8 @@ index 00000000..e8fcfb23
 +async function fresh() { for (let g = 0; g < 60 && E.cine.active(); g++) { try { E.cine.resume(); E.cine.skip(); } catch { /* it ends by itself */ } await go(); } try { E.restart(); } catch (e) { errs.push('restart: ' + e.message.slice(0, 120)); } for (let i = 0; i < 36; i++) await go(); }
 +let PLAYING = null; { const f = E.kit.film; E.kit.film = function (k, ...a) { const r = f.call(this, k, ...a); if (r) PLAYING = k; return r; }; }
 +const phase = async (ph) => { if (ph != null && E.stage && E.stage.applyPhase) { try { E.stage.applyPhase(ph); } catch (e) { errs.push('phase ' + ph + ': ' + e.message.slice(0, 140)); } } };
-+async function watch(l, more = 40) { const Q = reader(l); let lastT = -1, still = 0, g = 0; while (E.cine.active() && g++ < 20000) { Q(); await go(); if (!E.cine.active()) break; const t = E.cine.t(); if (Math.abs(t - lastT) < 1e-6) { still++; if (still >= 30 && still % 20 === 10) { try { E.evPress(); } catch { /* nothing to press */ } } if (still >= 30 && still % 20 === 18) { try { E.evRelease(); } catch { /* nor to let go */ } } if (still > 400) { try { E.cine.seek(Math.min(E.cine.dur(), t + 0.2)); E.cine.resume(); } catch { break; } still = 120; } } else still = 0; lastT = t; } for (let i = 0; i < more; i++) { Q(); await go(); } }
++async function watch(l, more = 40) { const Q = reader(l); let lastT = -1, still = 0, g = 0; while (E.cine.active() && g++ < 20000) { Q(); await go(); if (!E.cine.active()) break; const t = E.cine.t(); if (Math.abs(t - lastT) < 1e-6) { still++; if (still >= 30 && still % 20 === 10) { try { E.evPress(); } catch { /* nothing to press */ } } if (still >= 30 && still % 20 === 18) { try { E.evRelease(); } catch { /* nor to let go */ } } if (still === 160 && E.kit.eventActive()) { try { E.kit.abortEvent(); } catch { /* it goes on by itself */ } }      // (a game inside a film, not played here: let go, and the film goes on as after one that was lost)
++    if (still > 400) { try { E.cine.seek(Math.min(E.cine.dur(), t + 0.2)); E.cine.resume(); } catch { break; } still = 120; } } else still = 0; lastT = t; } for (let i = 0; i < more; i++) { Q(); await go(); } }
 +const wanted = (l) => !ONLY || ONLY.some(x => l === x || (x.endsWith('*') && l.startsWith(x.slice(0, -1))));
 +for (let i = 0; i < 20; i++) await go(); document.getElementById('startBtn').click(); for (let i = 0; i < 1200 && !E.cine.active() && state() !== 'play'; i++) await go();
 +if (E.cine.active()) { if (wanted('opening')) await watch('opening'); else while (E.cine.active()) { try { E.cine.skip(); } catch { /* in a moment */ } await go(); } } await until(() => state() === 'play', 90); if (state() !== 'play') errs.push('never came to play: ' + state());
@@ -1966,6 +2354,213 @@ index 42fc36f2..b8fb4fc5 100644
    hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
                off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
  };
+diff --git a/tools/net/allow/ch1-said.json b/tools/net/allow/ch1-said.json
+new file mode 100644
+index 00000000..5a078572
+--- /dev/null
++++ b/tools/net/allow/ch1-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "ch1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/ch2-said.json b/tools/net/allow/ch2-said.json
+new file mode 100644
+index 00000000..6631010d
+--- /dev/null
++++ b/tools/net/allow/ch2-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "ch2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/ch3-said.json b/tools/net/allow/ch3-said.json
+new file mode 100644
+index 00000000..d4bae547
+--- /dev/null
++++ b/tools/net/allow/ch3-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "ch3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/ch4-said.json b/tools/net/allow/ch4-said.json
+new file mode 100644
+index 00000000..4567cb68
+--- /dev/null
++++ b/tools/net/allow/ch4-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "ch4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/ch5-said.json b/tools/net/allow/ch5-said.json
+new file mode 100644
+index 00000000..cfabf787
+--- /dev/null
++++ b/tools/net/allow/ch5-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "ch5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e2c1-said.json b/tools/net/allow/e2c1-said.json
+new file mode 100644
+index 00000000..9707b85b
+--- /dev/null
++++ b/tools/net/allow/e2c1-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e2c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e2c2-said.json b/tools/net/allow/e2c2-said.json
+new file mode 100644
+index 00000000..036feaca
+--- /dev/null
++++ b/tools/net/allow/e2c2-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e2c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e2c3-said.json b/tools/net/allow/e2c3-said.json
+new file mode 100644
+index 00000000..f74d16ea
+--- /dev/null
++++ b/tools/net/allow/e2c3-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e2c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e2c4-said.json b/tools/net/allow/e2c4-said.json
+new file mode 100644
+index 00000000..b060d71b
+--- /dev/null
++++ b/tools/net/allow/e2c4-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e2c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e2c5-said.json b/tools/net/allow/e2c5-said.json
+new file mode 100644
+index 00000000..959a2875
+--- /dev/null
++++ b/tools/net/allow/e2c5-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e2c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e3c1-said.json b/tools/net/allow/e3c1-said.json
+new file mode 100644
+index 00000000..f3e6f882
+--- /dev/null
++++ b/tools/net/allow/e3c1-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e3c2-said.json b/tools/net/allow/e3c2-said.json
+new file mode 100644
+index 00000000..67bb3930
+--- /dev/null
++++ b/tools/net/allow/e3c2-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e3c3-said.json b/tools/net/allow/e3c3-said.json
+new file mode 100644
+index 00000000..faf870fe
+--- /dev/null
++++ b/tools/net/allow/e3c3-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e3c4-said.json b/tools/net/allow/e3c4-said.json
+new file mode 100644
+index 00000000..a8923988
+--- /dev/null
++++ b/tools/net/allow/e3c4-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e3c5-said.json b/tools/net/allow/e3c5-said.json
+new file mode 100644
+index 00000000..f22a71a4
+--- /dev/null
++++ b/tools/net/allow/e3c5-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e3c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e4c1-said.json b/tools/net/allow/e4c1-said.json
+new file mode 100644
+index 00000000..4190115c
+--- /dev/null
++++ b/tools/net/allow/e4c1-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e4c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e4c2-said.json b/tools/net/allow/e4c2-said.json
+new file mode 100644
+index 00000000..64f708c4
+--- /dev/null
++++ b/tools/net/allow/e4c2-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e4c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e4c3-said.json b/tools/net/allow/e4c3-said.json
+new file mode 100644
+index 00000000..cb7c7104
+--- /dev/null
++++ b/tools/net/allow/e4c3-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e4c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e4c4-said.json b/tools/net/allow/e4c4-said.json
+new file mode 100644
+index 00000000..1f40fd1d
+--- /dev/null
++++ b/tools/net/allow/e4c4-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e4c4", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e4c5-said.json b/tools/net/allow/e4c5-said.json
+new file mode 100644
+index 00000000..d6bac81a
+--- /dev/null
++++ b/tools/net/allow/e4c5-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e4c5", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e5c1-said.json b/tools/net/allow/e5c1-said.json
+new file mode 100644
+index 00000000..a4544fa7
+--- /dev/null
++++ b/tools/net/allow/e5c1-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e5c1", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e5c2-said.json b/tools/net/allow/e5c2-said.json
+new file mode 100644
+index 00000000..669c637a
+--- /dev/null
++++ b/tools/net/allow/e5c2-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e5c2", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
+diff --git a/tools/net/allow/e5c3-said.json b/tools/net/allow/e5c3-said.json
+new file mode 100644
+index 00000000..151d6790
+--- /dev/null
++++ b/tools/net/allow/e5c3-said.json
+@@ -0,0 +1,3 @@
++[
++  {"chapter": "e5c3", "seg": "opening|film *|ending *", "kind": "words", "who": "caption|#caption", "sign": "new", "why": "R258: every line of a film has its words on the screen while it is heard, who says them under (the 120th seam, `captions`); nothing the chapter showed itself is gone or moved"}
++]
 diff --git a/tools/said.mjs b/tools/said.mjs
 new file mode 100644
 index 00000000..fb506946
