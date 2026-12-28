@@ -1,0 +1,17 @@
+{
+ "id": "28091908-LIFT",
+ "by": "LIFT",
+ "commit": "7c1de1e495a11eaa08843d1eece8b9774adacc08",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lift ch2 and 5 more",
+   "run": "PIECES_ARE=0bd76359d008 python3 -I farm-with/lift.py ch2,ch3,ch5,e3c1,e3c3,e3c4 farm-with/g-people-move.diff",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "28091908-LIFT.patch"
+}
