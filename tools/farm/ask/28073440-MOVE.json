@@ -1,0 +1,34 @@
+{
+ "id": "28073440-MOVE",
+ "by": "MOVE",
+ "commit": "608f0a1292068ec8363bc57649781fbf218152b8",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "motion e4c2 desk",
+   "run": "CH=e4c2 PLAIN=1 LIST=1 OUT=$FARM_OUT/m.json node tools/filmcheck/filmcheck.mjs | tee $FARM_OUT/m.txt | grep -v \" known \"",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e4c2 phone",
+   "run": "FRAME=phone CH=e4c2 PLAIN=1 LIST=1 OUT=$FARM_OUT/m.json node tools/filmcheck/filmcheck.mjs | tee $FARM_OUT/m.txt | grep -v \" known \"",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c2",
+   "run": "node tools/net/net.mjs check e4c2 --words 600 --moments > $FARM_OUT/net.txt 2>&1; tail -n 30 $FARM_OUT/net.txt",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory e4c2",
+   "run": "node tools/inventory.mjs e4c2 --run; node chaptertest.mjs | tail -n 2; node tools/namescan.mjs | tail -n 1; python3 -I tools/assemble.py --same e4c2 | tail -n 1; node tools/clashscan.mjs | tail -n 1",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28073440-MOVE.patch"
+}
