@@ -64,6 +64,7 @@ SEX = {'ch': 'w', 'zv': 'm', 'ck': 'm'}; WHO = json.load(open(F + '/chapters/%s.
 def lay(A, q, n, m, tail=1.3, speed=None):      # a stretch of theirs on our clock: before the line as it was, in it along the path, after it as it was
     pre = A['pre']; V, H = np.array(A['v'], float), np.array(A['head'], float); N = int(round((pre + n / HZ + tail) * HZ)); t = np.arange(N) / HZ - pre; f = np.where(t < 0, t, np.where(t >= n / HZ, m / HZ + (t - n / HZ), np.interp(t * HZ, np.arange(n), q) / HZ)); at = np.clip((f + pre) * HZ, 0, len(V) - 1); i = np.floor(at).astype(int); k = (at - i)[:, None]; j = np.minimum(i + 1, len(V) - 1)
     bl = [round(float(np.interp(b, f, t)), 3) for b in A['blink'] if f[0] < b < f[-1]]; return dict(pre=pre, rate=HZ, v=np.round(V[i] * (1 - k) + V[j] * k, 4).tolist(), head=np.round(H[i] * (1 - k) + H[j] * k, 2).tolist(), blink=bl, look=[])
+GAIN = {'desmond': 0.6}; MUTE = {'mala', 'ravi'}      # (whose own brows already stand worried: less of theirs on top; and two faces with no mouth of their own to move)
 lines = [k for k in RO if k in NO] if WANT == 'all' else FILMS[WANT] if WANT in FILMS else WANT.split(','); used, res = {}, {}
 for n_, k in enumerate(lines):
     a = feats(k, RO); w = OF.get(k[:2]) or (k[:2] == 'zv' and 'zavier'); 
@@ -78,8 +79,9 @@ for n_, k in enumerate(lines):
     best = sorted(best)[:9]; got = []
     for p, f in best: q, c = warp(a, theirs(f)); got.append((c + 1.1 * p, c, f, q))
     if not got: print(k, 'nothing near its length'); continue
-    c1, c, f, q = min(got, key=lambda r: r[0]); used[f] = used.get(f, 0) + 1; res[k] = dict(a=lay(ACTS[f]['a'], q, len(a), len(theirs(f)))); print(k.ljust(9), (w or '?').ljust(8), '<-', f.ljust(9), 'voice %.2f' % c, '|', ', '.join(x for x, _ in NO.get(k, ('', []))[1]), '<-', ', '.join(x for x, _ in NF.get(f, ('', []))[1]), '| %.1f s of %.1f' % (len(theirs(f)) / HZ, len(a) / HZ))
+    c1, c, f, q = min(got, key=lambda r: r[0]); used[f] = used.get(f, 0) + 1; res[k] = dict(a=lay(ACTS[f]['a'], q, len(a), len(theirs(f)))); u = np.array(res[k]['a']['v']); u[:, :13] *= GAIN.get(w, 1); res[k]['a']['v'] = np.round(u, 4).tolist(); print(k.ljust(9), (w or '?').ljust(8), '<-', f.ljust(9), 'voice %.2f' % c, '|', ', '.join(x for x, _ in NO.get(k, ('', []))[1]), '<-', ', '.join(x for x, _ in NF.get(f, ('', []))[1]), '| %.1f s of %.1f' % (len(theirs(f)) / HZ, len(a) / HZ))
     res[k]['_dur'] = len(a) / HZ
+PL = 'browInnerUp browDownLeft browDownRight browOuterUpLeft browOuterUpRight eyeSquintLeft eyeSquintRight eyeWideLeft eyeWideRight cheekSquintLeft cheekSquintRight noseSneerLeft noseSneerRight'.split(); CALM = np.array([0.55 if i < len(PL) and PL[i].startswith(('browDown', 'noseSneer', 'eyeSquint')) else 0.85 for i in range(29)])      # (whoever only listens knits no brow as hard as whoever speaks: Mei Ling looked angry at a rule she agrees with)
 # WHO LISTENS AND IS SEEN: a stretch of somebody's own silence at least as long, none beside the same one
 HF = F + '/notes/%s-hear.json' % K; HEAR = json.load(open(HF)) if os.path.exists(HF) else {}; POOL = [(len(h['v']) / HZ - h['pre'], f, w, h) for f, q in ACTS.items() for w, h in (q.get('h') or {}).items()]; n_h, taken = 0, {}
 for k in lines:
@@ -88,5 +90,5 @@ for k in lines:
     for who in HEAR.get(k, []):
         C = sorted((0.05 * (L - d - 1.0) + 0.9 * taken.get((f, w), 0) + 0.5 * far(feel, NF.get(f, ('', []))[1]) + (0.1 if (who in WOMEN) != (w == 'cheryl') else 0), i) for i, (L, f, w, h) in enumerate(POOL) if L > d + 0.5)
         if not C: continue
-        L, f, w, h = POOL[C[0][1]]; taken[(f, w)] = taken.get((f, w), 0) + 1; n = int(d * HZ); res[k].setdefault('h', {})[who] = lay(h, np.arange(n, dtype=float), n, n); n_h += 1
+        L, f, w, h = POOL[C[0][1]]; taken[(f, w)] = taken.get((f, w), 0) + 1; n = int(d * HZ); H_ = lay(h, np.arange(n, dtype=float), n, n); H_['v'] = np.round(np.array(H_['v']) * CALM * np.array([0 if who in MUTE and i > 8 else 1 for i in range(29)]), 4).tolist(); res[k].setdefault('h', {})[who] = H_; n_h += 1
 json.dump(res, open(OUT, 'w')); print(len(res), 'lines said,', n_h, 'listened to')

@@ -253,13 +253,13 @@
       g.position.x += _rtA.x - _rtB.x; g.position.z += _rtA.z - _rtB.z; g.updateWorldMatrix(true, true);
     }
     /* HOW THEY STAND AND SPEAK IN IT NOW THAT THE CAMERA GOES TO EACH OF THEM (28 Dec 2026, R302). Where and which way is untouched. `hand`: how much of the talking take's gesture (the whole of it, seen from near, is two arms held out like a shop dummy's); `rest`: Auntie Lily with her hands folded low before her, Ryan with his before him, a shy boy's (both
-       recorded people's, on their own bodies: masters/v35.0/wip/move); `swing`: a take whose end is not its beginning goes there and back, so that it never jumps. Ryan's own talking take bends him over sideways: he speaks standing */
-    const RINGOWN = { ryan: { rest: 'Listen_F1', swing: 7.4, hand: 0 }, lily: { rest: 'Clasp_1', hand: 0 }, jason: { hand: 0.45 }, desmond: { hand: 0.55 }, benny: { hand: 0.5 }, rose: { hand: 0.45 }, meiling: { hand: 0.7 } };
+       recorded people's, on their own bodies: masters/v35.0/wip/move); `swing`: a take whose end is not its beginning goes there and back, so that it never jumps; `alive`: a stand that holds still, with a third of a living one laid on it (whole, Ryan's rocked his head 27 cm from side to side at half a metre a second: seen from near, a boy on a boat). Ryan's own talking take bends him over sideways: he speaks standing */
+    const RINGOWN = { ryan: { rest: 'Wait_Front', alive: ['Listen_F1', 0.34], swing: 7.4, hand: 0 }, lily: { rest: 'Clasp_1', hand: 0 }, jason: { hand: 0.45 }, desmond: { hand: 0.55 }, benny: { hand: 0.5 }, rose: { hand: 0.45 }, meiling: { hand: 0.7 } };
     function ringStand(P, n, x, z, ry, t, T, tr) {
       const O = RINGOWN[n], own = O && O.rest && P && P.acts && P.acts[O.rest] ? O.rest : null; if (!P || !P.acts || !O) { standTalkF(P, x, z, ry, t, T, SAID.open, tr); return; }
       const tk = O.hand ? talkOf(n, T, SAID.open, tr) : null, rest = own || (P.rest && P.rest.take) || 'Idle_3'; if (!own && !(tk && P.acts[tk.take])) { standF(P, x, z, ry, t); return; }
       P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true; if (!P.acts[rest]) return;
-      const at = O.swing && own ? O.swing - 0.02 - Math.abs((t % (2 * O.swing - 0.04)) - (O.swing - 0.02)) : t; if (tk && P.acts[tk.take]) pose(P, rest, at, true, tk.take, tk.k * O.hand, tk.t2 % P.acts[tk.take].getClip().duration); else pose(P, rest, at, true);
+      const at = O.swing && own ? O.swing - 0.02 - Math.abs((t % (2 * O.swing - 0.04)) - (O.swing - 0.02)) : t; if (own && O.alive && P.acts[O.alive[0]]) { pose(P, rest, 0, true, O.alive[0], O.alive[1], at); return; } if (tk && P.acts[tk.take]) pose(P, rest, at, true, tk.take, tk.k * O.hand, tk.t2 % P.acts[tk.take].getClip().duration); else pose(P, rest, at, true);
     }
     function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n];
         if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0;
