@@ -92,11 +92,16 @@
   /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C4.md 2): the engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
-     The opening's pictures (z_shots.js) lie over his long shot, which goes on underneath (R112's turning heads and all). They stand on the clock's own marks, so a line said again moves its picture with it */
+     The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
   const LIFE54 = (() => {
-    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, focus: true, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
     return {
-      intro: { hand: 0.8, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O) },      // (the original's circle, the camera from person to person: z_shots.js)
+      intro: { hand: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
+        [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+        [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+        [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+        [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+      ] },
       fence: N(1.1),
       turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
       endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),

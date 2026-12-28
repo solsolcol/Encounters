@@ -212,9 +212,9 @@
         { t: T.cup, name: 'cup', eye: FILMPLACE.cups.eye, at: FILMPLACE.cups.at, fp: 40, fd: 32, cut: true },
         { t: T.turn, name: 'cup2', eye: [TABLE.x - 0.52, 1.02, TABLE.z + 0.34], at: FILMPLACE.cups.at, fp: 36, fd: 29 },
         /* back on him: the taking-over, the lens closing on his face; it speaks through him */
-        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z + 0.03], fp: 46, fd: 36, cut: true },      // (v35.0: from here to the end of what it says his head stands in the very middle: 3 cm of the aim)
-        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z + 0.027], fp: 34, fd: 27 },
-        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z + 0.03], fp: 30, fd: 24 },
+        { t: T.turn, name: 'taken', eye: [chair[0] + 0.05, 1.2, chair[2]], at: [DARREN_SIT.x, 1.12, DARREN_SIT.z], fp: 46, fd: 36, cut: true },
+        { t: T.phi, name: 'taken2', eye: [chair[0] + 0.2, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.28, DARREN_SIT.z], fp: 34, fd: 27 },
+        { t: T.eyes, name: 'taken3', eye: [chair[0] + 0.22, 1.22, chair[2]], at: [DARREN_SIT.x - 0.05, 1.3, DARREN_SIT.z], fp: 30, fd: 24 },
         /* his own eyes: where KEEP HIM SAFE begins (STATION.safe), looking at Darren on the bench */
         { t: T.eyes, name: 'his', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1, cut: true },
         { t: T.end, name: 'his2', eye: [WORLD_AT.stand.x, EYE, WORLD_AT.stand.z], yaw: WORLD_AT.stand.ry, pitch: -0.12, fp: PLAYFOV1, fd: PLAYFOV1 }
@@ -569,14 +569,14 @@
         { t: T.phoA, name: 'thai3', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.12], at: pa, fp: 52, fd: 43, cut: true },
         { t: T.phiB, name: 'thai3b', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42 },
         /* IT again, through him: closer */
-        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
-        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0] + 0.028, H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
+        { t: T.phiB, name: 'dar', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoB, name: 'dar2', eye: [H[0] + 0.02, 0.96, H[2] + 0.54], at: [H[0], H[1] - 0.035, H[2] + 0.07], fp: 44, fd: 37 },
         /* Pho */
         { t: T.phoB, name: 'thai4', eye: [ph[0] + 0.02, ph[1] - 0.01, ph[2] - 0.15], at: pa, fp: 51, fd: 42, cut: true },
         { t: T.phiC, name: 'thai4b', eye: [ph[0] + 0.02, ph[1] - 0.012, ph[2] - 0.19], at: pa, fp: 50, fd: 41 },
         /* IT, quieter now; the gold over him */
-        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0] + 0.028, H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
-        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0] + 0.028, H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
+        { t: T.phiC, name: 'gold', eye: [H[0] + 0.02, 1.0, H[2] + 0.62], at: [H[0], H[1] - 0.04, H[2] + 0.1], fp: 46, fd: 38, cut: true },
+        { t: T.phoC, name: 'gold1', eye: [H[0] + 0.02, 0.95, H[2] + 0.5], at: [H[0], H[1] - 0.03, H[2] + 0.06], fp: 43, fd: 36 },
         /* Pho: "Ruunga. Ruunga, nureh." */
         { t: T.phoC, name: 'thai5', eye: [ph[0] + 0.01, ph[1] - 0.01, ph[2] - 0.2], at: pa, fp: 50, fd: 41, cut: true },
         { t: T.lift, name: 'thai5b', eye: [ph[0] + 0.01, ph[1] - 0.012, ph[2] - 0.23], at: pa, fp: 49, fd: 40 },

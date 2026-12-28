@@ -3087,7 +3087,6 @@
        Two James lines talking over each other was the first thing Chad
        heard in the shipped version, because of course it was. */
     sfx(29.7, 'v3chair');       // "There's one chair facing the wrong way. Just one." (v5.30: 29.4 -> 29.7, the line before it grew)
-    api.lens(29.6, 34.3, api.CAM_FOV, 50, smoothK); api.lens(34.4, 36.8, 50, api.CAM_FOV, smoothK);   // (v35.0, R244) the one chair, slowly nearer by the lens while it is said; the whole white car park again as he looks out at it
 
     /* 30.4-34.2  and the camera LIFTS along the line the chair faces — out
        through the open back of the tent, into the glare — AND SHE IS OUT
@@ -3209,7 +3208,6 @@
        whose eyes the distance keeps him from seeing — and the shot just
        HOLDS, with one slow push-in, which is the scene. */
     camTo(8.4, 12.6, WATCH, { x: WATCH.x, y: EYE, z: WATCH.z - 0.55 }, smoothK);
-    api.lens(8.2, 12.6, api.CAM_FOV, 50, smoothK); api.lens(12.8, 16.4, 50, api.CAM_FOV, smoothK);   // (v35.0, R244) and with it the tent goes away round the one man who is looking: slowly nearer by the lens, and let go as his head goes back
     tr(8.4, 12.6, k => { camera.rotation.z = 0.014 * Math.sin(k * Math.PI); }, rawK);
     sfx(8.8, 'trancehum', 0.6);
     sfx(9.6, 'v3seen');       // "He looked at me. Out of all of them... he looked at me."
@@ -3557,14 +3555,11 @@
 
     // and he does look, because she told him to — and the hands she told
     // him to watch are mid-gesture when he does (v5.07)
-    /* (v35.0, R244) AND HE GOES ON LOOKING: it was there and back in 2.8 s, too quick to see anything (a stranger, 25 Dec 2026). He looks as she says it, the hands come nearer by the lens, he asks his question without taking his eyes off them, and turns to her for the answer */
-    step(9.2, () => { stage.medPlay('magic'); });
-    step(17.6, () => { stage.medPlay('idle3'); });
-    yawTo(10.2, 11.7, TO_AUNT, TO_MED, smoothK);
-    pitchTo(10.2, 11.7, -0.05, -0.06, smoothK);
-    api.lens(11.0, 14.8, api.CAM_FOV, 36, smoothK); api.lens(15.6, 17.2, 36, api.CAM_FOV, smoothK);
-    yawTo(15.7, 17.2, TO_MED, TO_AUNT, smoothK);
-    pitchTo(15.7, 17.2, -0.06, -0.05, smoothK);
+    step(8.7, () => { stage.medPlay('magic'); });
+    step(12.2, () => { stage.medPlay('idle3'); });
+    yawTo(9.1, 10.5, TO_AUNT, TO_MED, smoothK);
+    pitchTo(9.1, 10.5, -0.05, -0.03, smoothK);
+    yawTo(10.5, 11.9, TO_MED, TO_AUNT, smoothK);
     sfx(9.8, 'drum', 0.45);
 
     sfx(13.9, 'v3ask');    // "Is it real, auntie?"
@@ -3580,7 +3575,6 @@
     sfx(23.4, 'trancehum', 0.45);
     tr(23.3, 23.8, () => {}, rawK);
     sfx(23.8, 'v3aunt4');  // "Listen to me, boy. Do not sit in the back row tonight."
-    api.lens(17.8, 23.2, api.CAM_FOV, 63, smoothK); api.lens(25.1, 27.3, 63, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to her as she stops folding, and let go as he looks round to the back row
 
     /* 24.4-26.6  the camera turns, slowly, all the way round to the back of
        the tent — away from the ritual, which is where it has been pointing
@@ -3706,11 +3700,11 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH3.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. Two ways to look: near and held at the altar, and out into the white, where nothing holds it. */
   const LIFE = {
-    intro: { hand: 0.5, soft: [[0, 34]], look: 'film', focus: [[0, null], [28.0, { on: [-1.8, 0.6, 1.6], k: 0.85, blur: 2.5 }], [34.6, null]], at: [[34.3, { hand: 0.2 }], [37.4, {}]] },
-    endA: { hand: 0.25, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film' },
-    endB: { hand: 0.8, walk: 1, soft: [[0, 3.4], [4.6, 99]], focus: true, look: 'film', blur: [[9.0, 10.9, { k: 2, far: 1.8 }]], at: [[9.0, { hand: 1.4 }], [14.4, { hand: 0.7 }]] },      // (blur: Chad's R299: he goes over backwards, and the room runs out from him)
-    endC: { hand: 0.45, float: 1, soft: 1, focus: [[0, null], [2.0, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: 'film', at: [[25.0, { focus: null, place: 0 }]] },
-    endD: { hand: 1.0, soft: 1, look: 'film', at: [[1.4, { hand: 1.4 }], [9.4, { hand: 0.5 }], [17.6, { hand: 0.3 }]] }
+    intro: { hand: 0.5, look: 'film', focus: [[0, null], [28.0, { on: [-1.8, 0.6, 1.6], k: 0.85, blur: 2.5 }], [34.6, null]], at: [[34.3, { hand: 0.2 }], [37.4, {}]] },
+    endA: { hand: 0.25, walk: 1, focus: true, look: 'film' },
+    endB: { hand: 0.8, walk: 1, focus: true, look: 'film', blur: [[9.0, 10.9, { k: 2, far: 1.8 }]], at: [[9.0, { hand: 1.4 }], [14.4, { hand: 0.7 }]] },      // (blur: Chad's R299: he goes over backwards, and the room runs out from him)
+    endC: { hand: 0.45, focus: [[0, null], [2.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[25.0, { focus: null  }]] },
+    endD: { hand: 1.0, look: 'film', at: [[1.4, { hand: 1.4 }], [9.4, { hand: 0.5 }], [17.6, { hand: 0.3 }]] }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch3 = Object.assign(DATA, {

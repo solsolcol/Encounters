@@ -1,0 +1,3 @@
+# The opening of "The Thing In The Tree" cut from person to person on its own circle: NEVER LIVE, and never to be
+
+28 Dec 2026. Made after Chad's R302 ("vary the camera angles character to character instead of holding the wide shot"), stopped by his R307 the same evening: "the only way to improve older chapters is to upgrade the visuals without touching or changing the camera framing, shots and angles and what has been decided before ... those shots and framing were all decided by me". Nothing reads this folder. What of it lives on is inside his own shots: the performances under the lines, how Auntie Lily and Ryan stand, the smaller gestures, the heads that turn to whoever speaks (parts/c_yfilm.js).

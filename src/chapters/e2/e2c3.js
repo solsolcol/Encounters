@@ -1503,7 +1503,6 @@
     step(5.0, () => { if (bd().acts) bd().play('Idle_3', 1, 0.3); });
     sfx(6.5, 'n3C2');                            // "...my leg. Something pressed on it." 2.51 s → 9.0
     sfx(9.4, 'b3C2');                            // "Nothing there. Maybe root. Or you fell asleep sitting." 4.36 s → 13.8
-    api.lens(6.6, 13.6, api.CAM_FOV, 60, smoothK); api.lens(15.0, 18.6, 60, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to a friend who is not sure, and the night let back in as the lens leaves them
     step(9.4, () => { if (bd().acts) bd().play(TK, 1, 0.25); });
     step(13.7, () => { if (bd().acts) bd().play('Idle_3', 1, 0.3); });
     step(10.5, () => { if (kit) kit.presence(0); });
@@ -1555,11 +1554,11 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E2C3.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. The truck carries the lens, then his own feet, then a man lying still who hardly breathes. */
   const LIFE = {
-    intro: { hand: 1.0, breath: 0.5, soft: [[17.2, 99]], look: { name: 'night', k: 0.4 }, at: [[17.2, { hand: 0.9, walk: 1 }], [34.4, { hand: 0.35 }], [44.2, { hand: 0.22 }]] },
-    endA: { hand: 0.6, breath: 0.6, walk: 1, soft: 1, look: { name: 'night', k: 0.4 } },
-    endB: { hand: 0.5, breath: 0.7, soft: 1, look: { name: 'night', k: 0.4 } },
-    endC: { hand: 0.3, breath: 0.5, soft: 1, focus: [[0, null], [1.2, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: { name: 'night', k: 0.4 }, at: [[14.9, { hand: 0, breath: 0, focus: null, place: 0 }]] },
-    endD: { hand: 0.9, breath: 0.8, soft: 1, look: { name: 'night', k: 0.4 } }
+    intro: { hand: 1.0, breath: 0.5, look: { name: 'night', k: 0.4 }, at: [[17.2, { hand: 0.9, walk: 1 }], [34.4, { hand: 0.35 }], [44.2, { hand: 0.22 }]] },
+    endA: { hand: 0.6, breath: 0.6, walk: 1, look: { name: 'night', k: 0.4 } },
+    endB: { hand: 0.5, breath: 0.7, look: { name: 'night', k: 0.4 } },
+    endC: { hand: 0.3, breath: 0.5, focus: [[0, null], [1.2, { on: 'face', k: 0.9, blur: 2.5 }]], look: { name: 'night', k: 0.4 }, at: [[14.9, { hand: 0, breath: 0, focus: null  }]] },
+    endD: { hand: 0.9, breath: 0.8, look: { name: 'night', k: 0.4 } }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c3 = Object.assign(DATA, {

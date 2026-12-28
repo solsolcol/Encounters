@@ -301,15 +301,14 @@
      soft focus alone): his look is Chad's own. Small under the opening; in her room smaller; his own flat freer, until he lies down; the call at three the least steady, and as his teacher speaks it steadies with him; in the circle, with the chant, NOTHING moves; the dawn is calm.
      TWO PICTURES ARE ADDED to the evening on the sofa (twelve seconds and twelve of one still picture, her face in it as small as a thumbnail): her face as she says "It's quiet now. I feel like myself again."; and, the nearest picture of the evening, her face as the telephone she has turned down goes on ringing in her and she lets it */
   const LIFE51 = (() => {
-    const O = OP51, K = KS51, C = CD51, H = HM51, none = { hand: 0, float: 0, place: 0, focus: null }, room = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'plain' });
+    const O = OP51, K = KS51, C = CD51, H = HM51, none = { hand: 0, focus: null }, room = (hand) => ({ hand, focus: true, look: 'plain' });
     /* an ending: his own call (it is at its least steady before his teacher answers), the walk, the circle, the dawn. Its pictures at the door and across the table stand a hand's breadth over his teacher's hands (R17), so no lens there turns to place a face */
-    const end = (E) => ({ hand: 1, float: 1, focus: true, place: 0, look: 'plain', at: [[E.connect, { hand: 0.8 }], [E.b0, { hand: 0.6 }], [E.bar.sit0, none], [E.dawn.d0, { hand: 0.4 }]] });
+    const end = (E) => ({ hand: 1, focus: true, look: 'plain', at: [[E.connect, { hand: 0.8 }], [E.b0, { hand: 0.6 }], [E.bar.sit0, none], [E.dawn.d0, { hand: 0.4 }]] });
     return {
-      intro: Object.assign(room(0.6), { place: 0, at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [O.out, {}], [O.inn, { hand: 0.45, focus: null }], [O.turnG, { hand: 0.3, focus: null }]] }),
-      keepsake: Object.assign(room(0.5), { at: [[K.place - 0.1, { hand: 0.3, place: 0, focus: null }], [K.turn, { place: 0 }], [K.lift, { hand: 0.3, place: 0 }], [K.down, none]] }),
-      cord: Object.assign(room(0.4), { cut: [[C.gr2 - 0.2, C.gr2 + SECS.gr51c2 + 0.5, { on: 'grace', size: [0.27, 0.32], side: [62, -42], up: 0.15, at: ['right', 'left'] }], [C.z1 + 0.15, C.z1 + SECS.zv51c1 + 0.35, { on: 'grace', size: [0.33, 0.39] }]],
-        at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [C.cry, {}], [C.phone, { hand: 0.25, place: 0, focus: null }], [C.phone + 2.45, {}], [C.pour, { hand: 0.35, place: 0 }]].concat([[C.gr2 - 0.2, C.gr2 + SECS.gr51c2 + 0.5], [C.z1 + 0.15, C.z1 + SECS.zv51c1 + 0.35]].flatMap(([a, b]) => [[a, { focus: [[0, { on: 'grace', k: 1, blur: 2.4 }]] }], [b, {}]])).sort((a, b) => a[0] - b[0]) }),      // (in her two pictures the room behind her is a little softer than in his own eyes')
-      home: { hand: 0.8, float: 1, look: 'film', at: [[H.table0, { hand: 0.5 }], [H.sit, { hand: 0.45 }], [H.lie, { hand: 0.3 }], [H.clock, { hand: 0.2, float: 0 }], [H.clock + 6, { hand: 0, float: 0 }]] },
+      intro: Object.assign(room(0.6), { at: [[0, { hand: 0.25, focus: null }], [O.out, {}], [O.inn, { hand: 0.45, focus: null }], [O.turnG, { hand: 0.3, focus: null }]] }),
+      keepsake: Object.assign(room(0.5), { at: [[K.place - 0.1, { hand: 0.3, focus: null }], [K.turn, {}], [K.lift, { hand: 0.3 }], [K.down, none]] }),
+      cord: Object.assign(room(0.4), { at: [[0, { hand: 0.25, focus: null }], [C.cry, {}], [C.phone, { hand: 0.25, focus: null }], [C.phone + 2.45, {}], [C.pour, { hand: 0.35 }]] }),
+      home: { hand: 0.8, look: 'film', at: [[H.table0, { hand: 0.5 }], [H.sit, { hand: 0.45 }], [H.lie, { hand: 0.3 }], [H.clock, { hand: 0.2 }], [H.clock + 6, { hand: 0 }]] },
       endA: end(EN2.A), endB: end(EN2.B), endC: end(EN2.C), endD: end(EN2.D)
     };
   })();

@@ -425,11 +425,11 @@
         } else if (t < O.o4b) {                                                          // the lens lifts off the screen to the empty shop; the phone buzzes
           /* up from the screen to the shop in front of him — the stock lit, the floor empty, nobody — then down to the
              phone on the glass as it buzzes */
-          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.05, O.o4b));
-          fLens(lp(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k), isNarrow() ? 50 : 42, kd));      // (v35.0: it closes to the message's own lens as the look goes down: it had sprung there on the next cut, 12 degrees from the same eye)
+          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.15, O.o4b));
+          fLens(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k));
           const p0 = shopAt(LAP.x + 0.03, 1.38, LAP.z - 0.44), p1 = shopAt(0.3, 1.56, -2.25);
           const q0 = shopAt(LAP.x - 0.01, 1.14, LAP.z + 0.04), q1 = shopAt(-1.2, 1.0, 1.2), q2 = shopAt(0.48, 1.06, -1.51);   // the left case and the empty floor by the flowers
-          { const eL = lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd); camAt(eL, aimEase(eL, lp3(q0, q1, k), q2, kd)); }
+          camAt(lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd), lp3(lp3(q0, q1, k), q2, kd));
         } else {                                                                         // O4 · the message
           const k = smo(sgk(t, O.o4b, O.o5));
           fLens(isNarrow() ? 50 : 42);
@@ -482,7 +482,7 @@
         /* the turn to Pong lands on his face (his head beside the lens, not the windscreen's corner ahead of it — CP9) */
         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);                                     // (a glance across at him on "brother")
         const road = cabEye(-0.36, 1.45, -3.0), face = tk > 0 ? faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)) : road;
-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, road, face, tk)); }
+        camAt(cabEye(...CAB_EYE), lp3(road, face, tk));
       } else {
         /* up the lane and stopped: the look goes through the gate's opening to the yard (CP9: straight ahead, the
            right-hand post stood in the middle of a phone's frame for the last five seconds) */

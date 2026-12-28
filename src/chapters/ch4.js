@@ -2308,7 +2308,6 @@
 
     // 3–8 the shout, thrown at the whole flat
     sfx(2.6, 'v4taunt');
-    api.lens(5.6, 13.2, api.CAM_FOV, 60, smoothK); api.lens(13.6, 15.0, 60, api.CAM_FOV, smoothK);   // (v35.0, R244) the long nothing before it answers: the dark comes nearer, and is thrown off as he whips round
     tr(2.6, 3.4, k => { camera.rotation.z = 0.02 * Math.sin(k * Math.PI); }, rawK);
 
     // 8–11 the answer is silence: everything ducks to nothing at once
@@ -2492,7 +2491,6 @@
 
     // 39.2–43.3 lock the door. Leave the light on. I'm coming home. (4.05 s)
     sfx(39.2, 'v4ma3', 1);
-    api.lens(35.0, 42.6, api.CAM_FOV, 58, smoothK); api.lens(43.3, 44.6, 58, api.CAM_FOV, smoothK);   // (v35.0, R244) slowly nearer to the lit window while she promises, until there is nothing else in it
     tr(39.2, 43.2, () => {}, rawK);
 
     // 43.3–49.5 hang up; the exhale; the lamp comes up a shade warmer
@@ -2533,11 +2531,11 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH4.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. Home at dusk: a tired boy's own hand; almost none while he lies there; in C the worst of it when it answers. */
   const LIFE = {
-    intro: { hand: 0.6, breath: 0.5, walk: 1, soft: 1, look: { name: 'room', k: 0.4 }, focus: [[0, { on: 0.9, k: 1, blur: 2.4 }], [13.3, null]] },
-    endA: { hand: 0.3, breath: 0.5, float: 1, soft: 1, look: { name: 'room', k: 0.4 } },
-    endB: { hand: 0.18, breath: 0.8, soft: 1, look: { name: 'room', k: 0.4 } },
-    endC: { hand: 0.6, breath: 0.5, walk: 1, soft: 1, look: { name: 'room', k: 0.4 }, at: [[2.4, { hand: 0.9 }], [13.4, { hand: 1.4 }], [19.6, { hand: 0.9 }], [33.0, { hand: 0.3 }]] },
-    endD: { hand: 0.4, breath: 0.4, soft: 1, look: { name: 'room', k: 0.4 }, at: [[44.8, { hand: 0.25 }]] }
+    intro: { hand: 0.6, breath: 0.5, walk: 1, look: { name: 'room', k: 0.4 }, focus: [[0, { on: 0.9, k: 1, blur: 2.4 }], [13.3, null]] },
+    endA: { hand: 0.3, breath: 0.5, look: { name: 'room', k: 0.4 } },
+    endB: { hand: 0.18, breath: 0.8, look: { name: 'room', k: 0.4 } },
+    endC: { hand: 0.6, breath: 0.5, walk: 1, look: { name: 'room', k: 0.4 }, at: [[2.4, { hand: 0.9 }], [13.4, { hand: 1.4 }], [19.6, { hand: 0.9 }], [33.0, { hand: 0.3 }]] },
+    endD: { hand: 0.4, breath: 0.4, look: { name: 'room', k: 0.4 }, at: [[44.8, { hand: 0.25 }]] }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch4 = Object.assign(DATA, {

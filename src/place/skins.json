@@ -1,0 +1,474 @@
+{
+"kinds": {
+"wall": {
+"tile": 3.0,
+"rough": 0.62,
+"var": 0.01,
+"hue": [
+1.25,
+0.96,
+0.69
+],
+"from_": "beige_wall_001",
+"v": 1.0,
+"n": 1.6,
+"w": 0.5
+},
+"plaster": {
+"tile": 2.0,
+"rough": 0.92,
+"var": 0.09,
+"hue": [
+1.09,
+0.98,
+0.94
+],
+"from_": "painted_plaster_wall",
+"v": 0.9,
+"n": 1.2,
+"w": 0.5
+},
+"stucco": {
+"tile": 2.0,
+"rough": 0.88,
+"var": 0.038,
+"hue": [
+1.04,
+0.99,
+0.96
+],
+"from_": "white_stucco",
+"v": 1,
+"n": 1.4,
+"w": 0.5
+},
+"concrete": {
+"tile": 2.16,
+"rough": 0.77,
+"var": 0.111,
+"hue": [
+1.14,
+0.99,
+0.69
+],
+"from_": "concrete_wall_007",
+"v": 0.9,
+"n": 1.3,
+"w": 0.45
+},
+"cement": {
+"tile": 3.0,
+"rough": 0.54,
+"var": 0.088,
+"hue": [
+0.99,
+1.01,
+0.95
+],
+"from_": "concrete_floor_worn_001",
+"v": 0.9,
+"n": 1.2,
+"w": 0.5
+},
+"slab": {
+"tile": 2.0,
+"rough": 0.52,
+"var": 0.555,
+"hue": [
+1.17,
+0.98,
+0.67
+],
+"from_": "concrete_floor_02",
+"v": 0.45,
+"n": 1.1,
+"w": 0.3
+},
+"asphalt": {
+"tile": 3.0,
+"rough": 0.77,
+"var": 0.587,
+"hue": [
+1.02,
+1.01,
+0.9
+],
+"from_": "asphalt_02",
+"v": 0.55,
+"n": 0.9,
+"w": 0.35
+},
+"rooftile": {
+"tile": 2.5,
+"rough": 0.92,
+"var": 0.487,
+"hue": [
+2.39,
+0.67,
+0.21
+],
+"from_": "clay_roof_tiles_02",
+"v": 0.8,
+"n": 1,
+"w": 0.25
+},
+"wood": {
+"tile": 1.5,
+"rough": 0.23,
+"var": 0.503,
+"hue": [
+2.68,
+0.58,
+0.19
+],
+"from_": "wood_table_001",
+"v": 0.55,
+"n": 1,
+"w": 0.2
+},
+"ply": {
+"tile": 0.5,
+"rough": 0.75,
+"var": 0.253,
+"hue": [
+1.56,
+0.9,
+0.4
+],
+"from_": "plywood",
+"v": 0.6,
+"n": 1,
+"w": 0.3
+},
+"planks": {
+"tile": 1.7,
+"rough": 0.47,
+"var": 0.187,
+"hue": [
+1.62,
+0.87,
+0.41
+],
+"from_": "wood_floor",
+"v": 0.9,
+"n": 1,
+"w": 0.3
+},
+"deal": {
+"tile": 1.0,
+"rough": 0.52,
+"var": 0.464,
+"hue": [
+1.14,
+0.98,
+0.79
+],
+"from_": "brown_planks_03",
+"v": 0.8,
+"n": 1,
+"w": 0.25
+},
+"metal": {
+"tile": 2.5,
+"rough": 0.28,
+"var": 0.25,
+"hue": [
+0.51,
+1.08,
+1.62
+],
+"from_": "blue_metal_plate",
+"v": 0.6,
+"n": 1.2,
+"w": 0.3
+},
+"rust": {
+"tile": 1.0,
+"rough": 0.42,
+"var": 0.278,
+"hue": [
+1.36,
+0.95,
+0.45
+],
+"from_": "rusty_metal_02",
+"v": 0.8,
+"n": 1,
+"w": 0.3
+},
+"shutter": {
+"tile": 2.0,
+"rough": 0.63,
+"var": 0.213,
+"hue": [
+0.95,
+1.01,
+1.06
+],
+"from_": "painted_metal_shutter",
+"v": 0.8,
+"n": 1,
+"w": 0.2
+},
+"corrugated": {
+"tile": 1.12,
+"rough": 0.7,
+"var": 0.122,
+"hue": [
+0.92,
+1.03,
+0.97
+],
+"from_": "corrugated_iron",
+"v": 0.9,
+"n": 1,
+"w": 0.2
+},
+"tiles": {
+"tile": 3.0,
+"rough": 0.51,
+"var": 0.43,
+"hue": [
+1.16,
+0.97,
+0.88
+],
+"from_": "floor_tiles_06",
+"v": 0.5,
+"n": 1.2,
+"w": 0.2
+},
+"bigtiles": {
+"tile": 3.0,
+"rough": 0.81,
+"var": 0.331,
+"hue": [
+1.09,
+0.99,
+0.82
+],
+"from_": "large_grey_tiles",
+"v": 0.6,
+"n": 1,
+"w": 0.2
+},
+"walltile": {
+"tile": 1.5,
+"rough": 0.72,
+"var": 0.679,
+"hue": [
+1.17,
+0.98,
+0.71
+],
+"from_": "white_bricks",
+"v": 0.5,
+"n": 1,
+"w": 0.2
+},
+"terrazzo": {
+"tile": 2.3,
+"rough": 0.54,
+"var": 0.172,
+"hue": [
+0.99,
+1.0,
+1.01
+],
+"from_": "granite_tile",
+"v": 0.6,
+"n": 1,
+"w": 0.2
+},
+"grass": {
+"tile": 2.0,
+"rough": 0.69,
+"var": 0.322,
+"hue": [
+1.31,
+0.97,
+0.43
+],
+"from_": "leafy_grass",
+"v": 0.8,
+"n": 1,
+"w": 0.5
+},
+"laterite": {
+"tile": 2.0,
+"rough": 0.74,
+"var": 0.306,
+"hue": [
+2.01,
+0.76,
+0.43
+],
+"from_": "red_laterite_soil_stones",
+"v": 0.7,
+"n": 1,
+"w": 0.5
+},
+"sand": {
+"tile": 2.48,
+"rough": 0.79,
+"var": 0.277,
+"hue": [
+1.59,
+0.88,
+0.42
+],
+"from_": "gravelly_sand",
+"v": 0.8,
+"n": 1,
+"w": 0.5
+},
+"linen": {
+"tile": 0.27,
+"rough": 0.72,
+"var": 0.12,
+"hue": [
+0.72,
+1.03,
+1.55
+],
+"from_": "rough_linen",
+"v": 0.8,
+"n": 1.2,
+"w": 0.1
+},
+"cotton": {
+"tile": 0.26,
+"rough": 0.8,
+"var": 0.042,
+"hue": [
+1.26,
+0.94,
+0.79
+],
+"from_": "cotton_jersey",
+"v": 1,
+"n": 1.6,
+"w": 0.1
+},
+"leather": {
+"tile": 0.4,
+"rough": 0.66,
+"var": 0.274,
+"hue": [
+2.21,
+0.73,
+0.15
+],
+"from_": "brown_leather",
+"v": 0.7,
+"n": 1,
+"w": 0.2
+},
+"carpet": {
+"tile": 0.6,
+"rough": 0.81,
+"var": 0.596,
+"hue": [
+1.21,
+0.97,
+0.64
+],
+"from_": "dirty_carpet",
+"v": 0.5,
+"n": 1,
+"w": 0.2
+},
+"brick": {
+"tile": 1.4,
+"rough": 0.92,
+"var": 0.217,
+"hue": [
+1.69,
+0.84,
+0.52
+],
+"from_": "red_brick",
+"v": 0.9,
+"n": 1,
+"w": 0.3
+},
+"marble": {
+"tile": 1.5,
+"rough": 0.51,
+"var": 0.115,
+"hue": [
+1.27,
+0.97,
+0.56
+],
+"from_": "marble_01",
+"v": 0.8,
+"n": 1,
+"w": 0.3
+},
+"paving": {
+"tile": 2.0,
+"rough": 0.8,
+"var": 0.459,
+"hue": [
+1.28,
+0.95,
+0.7
+],
+"from_": "pavement_03",
+"v": 0.7,
+"n": 1,
+"w": 0.3
+},
+"bark": {
+"tile": 1.0,
+"rough": 0.9,
+"var": 0.628,
+"hue": [
+1.2,
+0.98,
+0.59
+],
+"from_": "bark_brown_02",
+"v": 0.8,
+"n": 1,
+"w": 0.3
+},
+"paper": {
+"tile": 1.0,
+"rough": 0.91,
+"var": 0.187,
+"hue": [
+1.1,
+0.99,
+0.8
+],
+"from_": "white_plaster_02",
+"v": 0.6,
+"n": 1,
+"w": 0.3
+}
+},
+"chapters": {
+"e2c5": {
+"ffffff/0.95/0/m": "asphalt bare=0x8d8b88",
+"9fb37a/1/0/m": "grass",
+"dfd8c4/0.95/0/m": "plaster",
+"8e9b74/0.9/0": "plaster",
+"e9e6dc/0.9/0": "plaster",
+"9aa0a6/0.4/0.7": "metal v=0.3",
+"4d5257/0.55/0.6": "metal v=0.3",
+"23262a/0.95/0": "concrete",
+"6b6357/0.95/0": "concrete",
+"ffffff/0.6/0.35/m": "shutter",
+"8a6b4a/0.8/0": "ply",
+"4f5a3c/0.9/0": "plaster",
+"e0b23a/0.8/0": "metal v=0.4",
+"ffffff/0.92/0/m": "plaster v=0.5",
+"d9d2bd/0.95/0": "plaster",
+"e2dccb/0.92/0": "plaster",
+"6f3a2c/0.85/0": "rooftile",
+"7d9a5c/1/0": "grass"
+}
+}
+}

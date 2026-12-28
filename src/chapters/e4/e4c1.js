@@ -7372,11 +7372,11 @@
         } else if (t < O.o4b) {                                                          // the lens lifts off the screen to the empty shop; the phone buzzes
           /* up from the screen to the shop in front of him — the stock lit, the floor empty, nobody — then down to the
              phone on the glass as it buzzes */
-          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.05, O.o4b));
-          fLens(lp(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k), isNarrow() ? 50 : 42, kd));      // (v35.0: it closes to the message's own lens as the look goes down: it had sprung there on the next cut, 12 degrees from the same eye)
+          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.15, O.o4b));
+          fLens(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k));
           const p0 = shopAt(LAP.x + 0.03, 1.38, LAP.z - 0.44), p1 = shopAt(0.3, 1.56, -2.25);
           const q0 = shopAt(LAP.x - 0.01, 1.14, LAP.z + 0.04), q1 = shopAt(-1.2, 1.0, 1.2), q2 = shopAt(0.48, 1.06, -1.51);   // the left case and the empty floor by the flowers
-          { const eL = lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd); camAt(eL, aimEase(eL, lp3(q0, q1, k), q2, kd)); }
+          camAt(lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd), lp3(lp3(q0, q1, k), q2, kd));
         } else {                                                                         // O4 · the message
           const k = smo(sgk(t, O.o4b, O.o5));
           fLens(isNarrow() ? 50 : 42);
@@ -7429,7 +7429,7 @@
         /* the turn to Pong lands on his face (his head beside the lens, not the windscreen's corner ahead of it — CP9) */
         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);                                     // (a glance across at him on "brother")
         const road = cabEye(-0.36, 1.45, -3.0), face = tk > 0 ? faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)) : road;
-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, road, face, tk)); }
+        camAt(cabEye(...CAB_EYE), lp3(road, face, tk));
       } else {
         /* up the lane and stopped: the look goes through the gate's opening to the yard (CP9: straight ahead, the
            right-hand post stood in the middle of a phone's frame for the last five seconds) */
@@ -7627,7 +7627,7 @@
         const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 3.45, T.cab + 5.1)));
         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
         fLens(cabLens());
-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk)); }      // (v35.0: by its angle, over the time a head takes)
+        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk));
         return;
       }
       if (t < T.coda) {                                                                    // the wide: the dyke road into the gold seam
@@ -7663,7 +7663,7 @@
         } else if (t < T.look) {                                                           // Pong startled; then he asks the master in Thai
           const k = smo(sgk(t, T.ask + 2.9, T.ask + 4.6));
           fLens(isNarrow() ? 56 : 48);                               // (v24.24, L6-1: the lens it inherits, on Pong both sides)
-          camAt(eye, aimEase(eye, PONG_HEAD(), MASTER_HEAD(), k));
+          camAt(eye, lp3(PONG_HEAD(), MASTER_HEAD(), k));
         } else if (t < T.pong) {                                                           // the master does not turn round: a long look, then his answer
           const k = smo(sgk(t, T.look, T.look + 6.0)), fov = lp(isNarrow() ? 56 : 48, isNarrow() ? 44 : 34, k);   // (v24.24, L6-1: from the lens it inherits)
           fLens(fov);
@@ -7678,7 +7678,7 @@
           const ba = bd - Math.sign(angTo(bm, bd)) * 0.75 * half, rr = Math.hypot(dr[0] - e0[0], dr[2] - e0[2]);
           const toDoor = [e0[0] + Math.sin(ba) * rr, lp(mh[1], dr[1], 0.5), e0[2] + Math.cos(ba) * rr];
           const g = smo(sgk(t, T.look + 6.2, T.look + 7.6)) * (1 - smo(sgk(t, T.look + 9.4, T.look + 10.6)));
-          camAt(e0, lp3([mh[0], mh[1] - 0.02 * k, mh[2]], toDoor, g));
+          camAt(e0, lp3([mh[0], mh[1] - 0.02, mh[2]], toDoor, g));
         } else if (t < T.who) {                                                            // Pong, uneasy
           fLens(isNarrow() ? 56 : 48);
           camAt(eye, PONG_HEAD());
@@ -7732,7 +7732,7 @@
         const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 9.2, T.cab + 10.85)));
         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
         fLens(cabLens());
-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk)); }      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
+        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk));      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
         return;
       }
       handFree();
@@ -7791,8 +7791,8 @@
           camAt(eye, MASTER_HEAD(), roll);
         } else if (t < T.calm) {                                                           // up too fast; the cup goes over
           const k = smo(sgk(t, T.up, T.up + 0.9));
-          fLens(lp(isNarrow() ? 34 : 28, isNarrow() ? 64 : 58, smo(sgk(t, T.up, T.up + 0.95))));      // (v35.0: it opens as he springs up; it had sprung thirty degrees wider in one picture, from the same eye)
-          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.7))), 0.03 * Math.sin(k * Math.PI));
+          fLens(isNarrow() ? 64 : 58);
+          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.4))), 0.03 * Math.sin(k * Math.PI));
           if (room.cup) room.cup.rotation.z = -1.45 * smo(sgk(t, T.up + 0.6, T.up + 1.0));
         } else if (t < T.pong) {                                                           // the master stops, surprised, calm
           fLens(isNarrow() ? 56 : 48);
@@ -7853,7 +7853,7 @@
         /* level on the road, a little long: the dash is a band at the foot of the frame, not half of it (CP9, by
            photograph: aimed down on a wide lens, a phone's frame was 45 % black dashboard) */
         fLens(cabLens());
-        camAt(cabEye(...CAB_EYE), cabEye(-0.3, lp(1.42, 1.5, smo(sgk(t, T.road, T.road + 1.2))), -3.0));
+        camAt(cabEye(...CAB_EYE), cabEye(-0.3, 1.5, -3.0));
         return;
       }
       if (kit && kit.rain) kit.rain(0);
@@ -7914,7 +7914,7 @@
            turned, and its trunk filled the middle of a phone's frame for a second) */
         const sE = walkS(t, t1 + 1.0, 1.4, 1.2), vE = walkV(t, t1 + 1.0, 1.4, 1.2), a = walkEye(WALK_D, sE, vE, groundAt);
         walkOn(cast.pong, WALK_DP, walkS(t, t1 + 1.6, 1.4), walkV(t, t1 + 1.6, 1.4));
-        fLens(lp(isNarrow() ? 58 : 52, isNarrow() ? 62 : 56, smo(sgk(t, t1, t1 + 1.6))));
+        fLens(isNarrow() ? 62 : 56);
         const f = pathAhead(WALK_D, sE, 3.0), fwd = [f[0], 1.45, f[1]], SH = CMP.SHELTER;
         const kt = smo(sgk(t, t1, t1 + 2.25)), ks = smo(sgk(t, t1 + 3.2, t1 + 4.4));
         camAt(a, kt < 1 ? aimTurn(a, headOf(cast.pong, [RDOOR.x - 0.5, 1.6, RDOOR.z + 2.1]), fwd, kt, 1) : aimEase(a, fwd, [SH.x, 1.25, SH.z], ks));
@@ -7991,8 +7991,8 @@
         /* (v24.23, Chad: "do as you suggested") a little lower on a phone, 5° under level where it was 2° over: a phone's
            88° is tall, and looking level the black roof took the top two fifths of its frame — now the seat backs, lit,
            take some of it and the windscreen and the uncle stand nearer the middle */
-        if (isNarrow()) { const eT = lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk); camAt(eT, aimEase(eT, [T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk)); }
-        else camAt([T0 - 0.36, 1.14, 0.5], aimEase([T0 - 0.36, 1.14, 0.5], [T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
+        if (isNarrow()) camAt(lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk), lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk));
+        else camAt([T0 - 0.36, 1.14, 0.5], lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
         return;
       }
       /* K2 · the shutter again, in grey light; his keys in his hand while the other pats his pocket */

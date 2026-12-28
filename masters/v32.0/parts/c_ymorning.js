@@ -183,9 +183,8 @@
       /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
          picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
       const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
-      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
-      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
+      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
       /* the altar: the bowl, the candle, the Buddha; a slow push in */
       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));

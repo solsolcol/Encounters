@@ -9,6 +9,7 @@ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE 
 import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
 import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM WHERE IT IS TAKEN (the hundred-and-twenty-fourth seam)
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
+import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
 import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
@@ -89,7 +90,7 @@ const glbWholePlugin = (parser) => ({ name: 'MZ_whole', _markDefs() {
 /* v35.0 · A MESH'S LIGHTER LISTS (tools/listsin.mjs, 28 Dec 2026: nine near people of 380,000 triangles each in one picture, every one of them drawn a second time for the soft focus: 4.2 million a frame on a phone). A file may hold, in a mesh's one index behind its own triangles, lighter lists over the same points; the primitive's extras, which three hands to
    geometry.userData, say how many of the index are the model's own (`own`) and where each list lies and how far it strays, in metres on the person standing (`lists`: [start, count, stray], finest first, entry 0 the model itself; a fourth number 1: shape alone, for the depth). WHOEVER KNOWS NOTHING OF LISTS DRAWS WHAT HE ALWAYS DREW: here, the moment a file is read, every such mesh is set to
    its own triangles and nothing else, in every chapter. Which list the picture draws is the chapter's to say (its draw range); which one the soft focus's depth draws is picked in focusLists. A file without them is not touched */
-function listsParsed(g) { if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
+function listsParsed(g) { if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (o.material) for (const m of [].concat(o.material)) m.userData.fromFile = 1;      /* (v35.0, seam 127: a model's own paint is its own: src/place leaves its surface alone) */ if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
 class GLTFLoaderMO extends GLTFLoader {
   constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world
@@ -15098,6 +15099,8 @@ const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () =
    every word of it is written there), and each of them has a lit side and a shaded one from those lamps, the edge from the lamp behind, the shade of nose and jaw, black hair that is black, and a soft shade under their shoes. JUST BEFORE THE PICTURE IS DRAWN each has the same paint in another light, RIGHT AFTER IT their own back:
    no material, film, look or save of the chapter ever sees it. No light is added to any scene. `STUDIO`: what the grey studio every scene mirrors gives a body from the sides, from above and from below, at a strength of one (measured, 25 Dec 2026: a white ball in it alone; 3.2, 2.6, 6.0 and 2.2 from its four sides: their mean, since nothing in any place stands where its brightest wall is). A chapter that names nobody: one test of an empty list a frame */
 const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE, { scene, camera, studio: () => { const k = scene.environment ? scene.environmentIntensity : 0; for (let i = 0; i < 3; i++) studioNow[i] = STUDIO[i] * k; return studioNow; }, alien: (o) => LAMPS.others.has(o), tall: () => renderer.domElement.height });
+/* v35.0 · THE HUNDRED-AND-TWENTY-SEVENTH SEAM (Chad's R307 and R308, 28 Dec 2026): THE PLACE'S OWN SHADE. Every chapter that has a `place_<key>.bin` (worked out from its own walls and things by tools/place) has the soft dark where two things meet, the shade a roof or a tree throws, less sky under cover: laid in the paint that is there, no light added, nothing of the chapter touched. No file: to the last bit as before */
+const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
   lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
@@ -15209,7 +15212,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(CH_KEY), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23916,7 +23919,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), PLACE.begin(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -24883,6 +24886,7 @@ async function warmWorld(items) {
      temple-floor shot faded in). Built now, hidden, it is warmed with the
      rest of the viewmodel under the cover; nothing about it is drawn. */
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
+  try { if (PLACE.any) PLACE.dress(); } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
   try { up(renderer, scene); up(renderer, vmScene); } catch {}
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
@@ -26783,6 +26787,7 @@ function tick(now = 0) {
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
+  if (PLACE.any) PLACE.frame();              // v35.0 (seam 127): the place's own shade, for where the lens is
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
@@ -27228,6 +27233,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+  placeSign: (m) => PLACE.sign(m), place: () => PLACE.told, placeK: (k) => PLACE.strength(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

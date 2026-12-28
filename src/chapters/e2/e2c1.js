@@ -5583,7 +5583,6 @@
     yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
     pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
-    api.lens(2.6, 8.4, api.CAM_FOV, 62, smoothK); api.lens(10.0, 12.2, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to the sleeper, whispering
     sfx(5.6, 'blanket', 0.7);
     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
@@ -5632,10 +5631,10 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E2C1.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. EYES FRONT: the sea moves the lens, the parade square does not let it move at all; at night nobody gives an order and it is his own, loose, breathing. Ending D is his black. */
   const LIFE = {
-    intro: { hand: 0.5, breath: 0.5, soft: 1, look: 'film', at: [[20.8, { hand: 0.15, breath: 0, walk: 1 }], [28.2, { hand: 0, breath: 0, soft: 0 }], [37.0, { hand: 0.15, breath: 0, walk: 1 }], [71.4, { hand: 0, breath: 0.8 }]] },
-    endA: { hand: 0.9, breath: 0.8, walk: 1, soft: 1, look: { name: 'night', k: 0.4 }, at: [[18.4, { hand: 1.7 }], [20.9, { hand: 0.5 }]] },
-    endB: { hand: 0.15, breath: 0.8, soft: 1, look: { name: 'night', k: 0.4 } },
-    endC: { hand: 0.3, breath: 0.6, soft: 1, focus: true, place: 6, look: { name: 'night', k: 0.4 } },
+    intro: { hand: 0.5, breath: 0.5, look: 'film', at: [[20.8, { hand: 0.15, breath: 0, walk: 1 }], [28.2, { hand: 0, breath: 0  }], [37.0, { hand: 0.15, breath: 0, walk: 1 }], [71.4, { hand: 0, breath: 0.8 }]] },
+    endA: { hand: 0.9, breath: 0.8, walk: 1, look: { name: 'night', k: 0.4 }, at: [[18.4, { hand: 1.7 }], [20.9, { hand: 0.5 }]] },
+    endB: { hand: 0.15, breath: 0.8, look: { name: 'night', k: 0.4 } },
+    endC: { hand: 0.3, breath: 0.6, focus: true, look: { name: 'night', k: 0.4 } },
     endD: 0
   };
 

@@ -147,7 +147,6 @@
     yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
     pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
-    api.lens(2.6, 8.4, api.CAM_FOV, 62, smoothK); api.lens(10.0, 12.2, 62, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to the sleeper, whispering
     sfx(5.6, 'blanket', 0.7);
     tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
     /* v9.6, Chad: he "should at first be in the more idle animated sleeping

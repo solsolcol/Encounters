@@ -172,7 +172,6 @@
        Two James lines talking over each other was the first thing Chad
        heard in the shipped version, because of course it was. */
     sfx(29.7, 'v3chair');       // "There's one chair facing the wrong way. Just one." (v5.30: 29.4 -> 29.7, the line before it grew)
-    api.lens(29.6, 34.3, api.CAM_FOV, 50, smoothK); api.lens(34.4, 36.8, 50, api.CAM_FOV, smoothK);   // (v35.0, R244) the one chair, slowly nearer by the lens while it is said; the whole white car park again as he looks out at it
 
     /* 30.4-34.2  and the camera LIFTS along the line the chair faces — out
        through the open back of the tent, into the glare — AND SHE IS OUT

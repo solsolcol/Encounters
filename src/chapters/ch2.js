@@ -1759,7 +1759,6 @@
 
     // 22–25  "...Ma?" — and nothing answers
     sfx(21.6, 'v2wake2', 0.95);
-    api.lens(14.4, 24.6, api.CAM_FOV, 65, smoothK); api.lens(24.9, 27.4, 65, api.CAM_FOV, smoothK);   // (v35.0, R244) THE ROOM COMES NEARER while he lies still: seven degrees in ten seconds, which nobody sees happen; its own size again as he looks away
     tr(22.0, 25.0, () => {}, rawK);               // a held beat with nothing in it
 
     // 25–29  something moves in the gap. It is not seen. It is heard.
@@ -1945,7 +1944,6 @@
     step(10.6, () => { stage.mumPlay('idle', 1, 0.5); });   // settled, breathing
     // "What is it? Go back to sleep." — said to his face, five seconds of it
     sfx(10.6, 'v2ma', 0.95);
-    api.lens(10.8, 15.4, api.CAM_FOV, 61, smoothK); api.lens(17.2, 20.8, 61, api.CAM_FOV, smoothK);   // (v35.0, R244) nearer to her while she says it; the room again as the door goes to
     /* v4.8 nodded her head procedurally; v5.02 gives her the real talking
        take, which moves her shoulders and hands too. mumTalk stays set so
        that a session where the clips never downloaded still gets the nod. */
@@ -2123,11 +2121,11 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH2.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. SMALLNESS: he lies still, and only his breath is in it; his mother near and whole when she comes; a hand only on the way out. */
   const LIFE = {
-    intro: { breath: 0.35, soft: 1, look: { name: 'night', k: 0.4 }, focus: [[0, null], [11.6, { on: [1.05, 1.0, 2.2], k: 0.9, blur: 2.6 }], [25.6, { on: [-1.8, 0.45, -0.5], k: 0.9, blur: 2.6 }]] },
-    endA: { hand: 0.3, breath: 0.6, walk: 1, soft: 1, look: { name: 'night', k: 0.4 } },
-    endB: { hand: 0.3, breath: 0.4, soft: 1, focus: [[0, null], [8.0, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: { name: 'night', k: 0.4 } },
-    endC: { hand: 0.7, walk: 1, soft: 1, look: { name: 'night', k: 0.4 } },
-    endD: { breath: 0.35, soft: 1, look: { name: 'night', k: 0.4 } }
+    intro: { breath: 0.35, look: { name: 'night', k: 0.4 }, focus: [[0, null], [11.6, { on: [1.05, 1.0, 2.2], k: 0.9, blur: 2.6 }], [25.6, { on: [-1.8, 0.45, -0.5], k: 0.9, blur: 2.6 }]] },
+    endA: { hand: 0.3, breath: 0.6, walk: 1, look: { name: 'night', k: 0.4 } },
+    endB: { hand: 0.3, breath: 0.4, focus: [[0, null], [8.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: { name: 'night', k: 0.4 } },
+    endC: { hand: 0.7, walk: 1, look: { name: 'night', k: 0.4 } },
+    endD: { breath: 0.35, look: { name: 'night', k: 0.4 } }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch2 = Object.assign(DATA, {

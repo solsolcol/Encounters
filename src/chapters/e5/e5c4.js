@@ -9560,11 +9560,11 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
             sh.uniforms.uNt54 = U.uNt54; sh.fragmentShader = 'uniform vec3 uNt54;\n' + sh.fragmentShader.replace(at, 'outgoingLight *= uNt54;\n' + at); };
           m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + ':nt54'; }; m.needsUpdate = true; } }); }
     for (const n of NINE) whenReady(cast[n], () => nightOwn(cast[n]));
-    let nightN54 = 0, nightWho54 = NINE;      // (nightWho54: whom this tick is for: the nine; Master Zavier alone as a picture of him is taken, c_zzahim.js)
+    let nightN54 = 0;
     /* (run by the world's tick before every drawing, in play and in a film alike: b_world.js worldTick) */
     function nightTick() {
       const N = NIGHT54, morning = lookNameW === 'MORNING'; nightN54++;
-      for (const n of nightWho54) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
+      for (const n of NINE) { const P = cast[n]; if (!P || !P.nt54 || !P.ready) continue;
         /* (a lighter or a fuller body of his that landed later: laid on it the frame it lands, not some frames after:
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); faceLand(P); } }
@@ -10939,12 +10939,11 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     }
     function picTurn(T) {
       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
-      /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
-      const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
+      const ahead = P3(STATION.turn.line.s - 3, 0.2, 1.3);
       const keys = [
-        /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
-        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
-        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
+        keyAt(0, 'ahead', eye, ahead, { cut: true, fp: 66, fd: 56 }),
+        /* (half round, back down the path: on him a third of a second before he speaks. It was done in 0.3 s from the film's first frame) */
+        keyAt(T.ry54t1 - 0.3, 'ryan', eye, rface, { fp: 56, fd: 46, turn: true }),
         keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
            plumb line so his face is seen and not the top of his head) */
@@ -12017,9 +12016,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
          picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
       const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
-      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
-      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
+      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
       /* the altar: the bowl, the candle, the Buddha; a slow push in */
       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
@@ -15125,47 +15123,10 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       const fear = RG.stg === 0 ? 0 : Math.max(0.2, Math.min(0.85, 0.2 + (1 - RG.nerve) * 0.9));
       if (voRnd() < fear) { if (!voSay('fear', { pri: 1 })) voSay('nine', { pri: 1 }); } else if (!voSay('nine', { pri: 1 })) voSay('fear', { pri: 1 });
     }
-    /* ================================================================ MASTER ZAVIER IN THE PICTURE (masters/v32.0/parts/c_zzahim.js; 28 Dec 2026, Chad's R291: "I asked for a total upgrade that follows the until dawn style that was done in ep 5 chp 5 ... finding angles, zoomed out, zoomed in, over the shoulder").
-       Every film of this chapter is shot out of his own eyes, so he was nowhere in it. A picture taken from anywhere else has him standing where those eyes are, in the finale's own body and face; everything he does there the engine reads off the film's own lens (src/people/himself.mjs, him.mjs). What is said here is only the chapter's: to whom he says what,
-       which of his lines are thoughts, and where the lens leaves his eyes for somebody else's face. He is drawn in no other picture: never in his own eyes', never in play */
-    cast.zavier = ctx.lib && ctx.lib.himself && DATA.assets.includes('p55zavn') ? mkPerson(ctx.lib.himself.body[0], 0, 0, 0, ctx.lib.himself.body[1]) : null;
-    if (cast.zavier) { cast.zavier.name54 = 'zavier'; whenReady(cast.zavier, () => nightOwn(cast.zavier));
-      /* (his feet stay where they came down, and a turn on the spot is made in steps: the engine's people's library) */
-      ctx.lib.people(THREE, { most: 1, who: { zavier: { P: () => cast.zavier, not: ['play'], pace: false, lead: false, soft: false, ease: false, turns: 520, rock: 1 } } }); }
-    const HIMTHINKS54 = /^zv54(o1|o3|i2|i3|i5|i6|i7|i8|i10|f3|f5|f6|t1|A|B|C|D|A4|A6|A9|A13|A14|B2|B3|B8|B9|B10|C4|C5|C8|C9|D3|D6|D8|D9)$/;
-    const HIMTO54 = { zv54o2: 'ryan', zv54o4: [[0, 'jason'], [5.1, 'desmond'], [6.3, 'ryan']], zv54f1: [[0, 'jason'], [1.3, 'rose']], zv54f2: 'jason', zv54f4: [[0, 'lily'], [1.4, 'ryan']],
-      zv54A1: 'ryan', zv54A2: 'ryan', zv54A3: 'jason', zv54A7: [[0, 'lily'], [0.9, 'ryan']], zv54A8: 'ryan', zv54A10: 'ryan', zv54A11: 'ryan', zv54A12: 'ryan', zv54B5: 'benny', zv54B6: [[0, 'lily'], [1.0, 'rose'], [3.0, 'lily'], [6.2, 'rose']], zv54B7: 'lily', zv54C1: 'ryan', zv54C2: 'ryan', zv54C3: [[0, 'ryan'], [1.75, 'jason'], [3.6, 'lily']], zv54C6: 'lily', zv54C7: 'ryan', zv54D4: 'lily', zv54D5: 'ryan', zv54D7: 'ryan' };
-    /* the turn's picture from above is not his. In the mornings the film's lens leaves his eyes for Ryan's face and for the water: he stands all that while on the balcony beside the stool, a step from Ryan, and looks at him; and for as long as the water pours he is not to be seen: the bowl is held by nobody's hand (R17), so nobody may be seen pouring.
-       (In B the lens backs away before those who come in, over the corner of his altar's cabinet: he stays where he opened the door, half a metre before Auntie Rose at the nearest) */
-    /* (at his altar in all four mornings he stands still and faces it: looks at the Buddha's hands, and at half of it up into his face. Never down at the bowl: seen from in front a man who looks at a table is a man asleep) */
-    const himAltar54 = (T) => (T.altar == null || T.balcony == null ? [] : [[T.altar, (T.altar + T.balcony) / 2, [HX - 4.28, 1.46, 0.35]], [(T.altar + T.balcony) / 2, T.balcony, [HX - 4.28, 1.64, 0.35]]]);
-    /* THE FENCE, ELEVEN SECONDS ON HIS FACE (T.zv54f2: "Don't call out. We came, we saw the outside. Enough."): what he says he says to Jason; at "Enough." his eyes leave him and go up to the house, to the dark windows of its near end, and stay. He feels it, and tells nobody: the inner brow, a breath held, a swallow, the lips shut on it (R184: small, and all of it his) */
-    const HIMHOUSE54 = [-21.7, 13.6, -150.9], himFence54 = (T) => [[T.zv54f2 - 0.2, T.zv54f2 + 4.45, 'jason'], [T.zv54f2 + 4.45, T.js54f3 - 0.16, HIMHOUSE54]];
-    const himFeels54 = (T) => { const u = T.zv54f2 + 4.6, e = T.js54f3 - 0.2; return [{ t: u + 0.25, to: e, a: 0.9, b: 0.6, v: { browInnerUp: 0.30, browDownLeft: 0.12, browDownRight: 0.12 } }, { t: u + 0.55, to: u + 1.75, a: 0.6, b: 0.7, v: { jawOpen: 0.06, mouthFunnel: 0.04 } }, { t: T.zv54f3 + 1.05, name: 'swallow', k: 1 }, { t: T.zv54f3 + 2.0, to: e, a: 0.7, b: 0.6, v: { mouthPressLeft: 0.20, mouthPressRight: 0.20 } }]; };
-    const himMorning54 = (name) => (T) => { const R = MORNAT.stool, x = HX + 0.55, z = 3.02, by = { x, z, ry: Math.atan2(R[0] - x, R[1] - z), at: () => HIM54.spot('ryan') || [R[0], 1.1, R[1]] }, altar = [[T.altar, { x: HX - 3.55, z: 0.40, ry: -Math.PI / 2 }]];
-      /* (in C he sits down before the boy to say it, the film's eye as low as his: DIR's picture of "I should not have asked.", from the chest up) */
-      const sat = name === 'C' ? [[T.balcony + 7.7, { x: 300.55, z: 3.86, ry: Math.atan2(R[0] - 300.55, R[1] - 3.86), sit: true, eye: 1.2, at: by.at }]] : [];
-      /* (and where the film's own eyes jump about the room in the middle of a picture from outside: he stands at his door from the first of it, not across the room till they have come close to it; and when they have gone he is alone by the glass, looks after them, and turns to the light. In A, seen past the door, he comes away from where he stood) */
-      const first = name === 'B' ? [[T.morning, { x: HX - 3.67, z: 0.13, ry: Math.PI, at: () => HIM54.spot('lily') }]] : [[T.morning, { x: name === 'D' ? HX - 3.75 : HX - 3.8, z: name === 'D' ? -0.35 : -0.45, ry: Math.PI, at: () => HIM54.spot('lily') }], [T.morning + 1.62, null]];
-      const after = T.later == null ? [] : name === 'C' ? [[T.later, { x: HX - 1.0, z: -0.7, ry: -2.2 }], [T.later + 5.02, null]] : name === 'A' ? [[T.later, null], [T.later + 2.0, { cut: false, go: [[T.later + 2.25, HX + 0.4, 1.7], [T.later + 4.05, HX - 0.75, -0.55]] }], [T.black, null]] : [[T.later, null]];
-      return T.balcony == null ? first : [...first, ...altar, [T.balcony, Object.assign({ out: true }, by)], [T.balcony + POUR.at + POUR.secs + 0.6, by], ...sat, ...(T.later != null ? after : [[T.black, null]])]; };
-    /* (what stands on the floor, as play has it: d_play.js BX54, each box 0.14 m wider than the thing, taken off again; never the people's own columns, which are where play left them, nor a door that opens) */
-    let himBox54 = null; function himSolids54() { if (himBox54 || !BX54) return himBox54; const own = new Set([...FOL.map(F => F.sol), things.hisDoorSolid, things.bedDoorSolid]); himBox54 = []; for (const [s, b] of BX54) if (!own.has(s) && !b.isEmpty()) himBox54.push([b.min.x + 0.14, b.max.x - 0.14, b.min.z + 0.14, b.max.z - 0.14]); return himBox54; }
-    /* where a film's own lens is at any second of it, from its keys, and nothing moved by the asking */
-    function himWay54(X, t) { if (!X.keys) return null; const y = yaw.position, s = [y.x, y.y, y.z, yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov, FT54, F1.shot]; try { FT54 = t; f1Track(t, X.keys); return [y.x, y.y, y.z, yaw.rotation.y, pitch.rotation.x]; } catch (e) { return null; } finally { y.set(s[0], s[1], s[2]); yaw.rotation.y = s[3]; pitch.rotation.x = s[4]; camera.rotation.z = s[5]; f1Lens(s[6]); FT54 = s[7]; F1.shot = s[8]; camera.updateMatrixWorld(true); } }
-    const HIM54 = cast.zavier ? ctx.lib.himself(THREE, { P: cast.zavier, put, pose, look: lookNow, back: lookBack, yaw, pitch, camera, lines: LINES, secs: SECS, get who() { return NAME54; }, person: (n) => cast[n], all: NINE, films: [FILMSAPI.films, ['open'], null], way: himWay54, to: HIMTO54, thinks: HIMTHINKS54,
-      /* THE OPENING (28 Dec 2026, Chad's R302: "everyone should have been standing up gathered in a loose circle like in the original"): he stands in his own place in that circle, where the film's own eyes have stood since the first build, and looks at whoever speaks: the engine's own way with him, no mark of his own */
-      marks: { turn: (T) => [[T.above, { out: true }], [T.back, null]],
-        /* (28 Dec 2026, DIR) "We stop here. Nobody goes up.": as Jason sets a foot for the stair he takes a step before him; he looks back at the house from where he stands; and at the end, when they have stopped and wait for him two by two, he goes past them along the hill's side to the front */
-        fence: (T) => [[T.zv54f1 - 0.15, { x: -3.39, z: -174.18, ry: 1.6 }], [T.zv54f1 + 0.05, { cut: false, go: [[T.zv54f1 + 0.1, -3.39, -174.18], [T.zv54f1 + 0.7, -3.0, -174.12]] }], [T.zv54f1 + 0.85, { cut: false, x: -3.0, z: -174.12, ry: 1.6 }], [T.js54f2 - 0.15, null], [T.back + 0.02, { x: -3.3, z: -174.05, ry: -0.35 }], [T.vision - 0.02, null], [T.home - 0.15, { go: [[T.home - 0.1, -4.35, -174.2], [T.home + 0.9, -3.4, -172.85], [T.home + 2.2, -1.75, -171.95], [T.home + 2.9, -0.76, -171.7]] }], [T.past, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[T.zv54o2 - 0.65, T.zv54o2 + 1.5, 'ryan'], [T.js54o4 + 2.6, T.zv54o3 + 1.6, 'ryan'], [T.zv54o3 + 1.6, T.zv54o4 - 0.3, 'jason'], [T.turn, T.road, 'ryan']], D: himAltar54, fence: himFence54, turn: (T) => [[0, T.zv54t1 + 1.55, 'ryan'], [T.zv54t1 + 1.55, T.zv54t1 + 2.55, [9.4, 6.4, -20.5]], [T.zv54t1 + 2.55, T.end, 'ryan']],
-          /* (A: they have gone: he turns round to the balcony, where the boy sat, and then to the trees beyond it, by daylight) */
-          A: (T) => [[T.zv54A3 - 0.35, T.zv54A3 + 1.5, 'jason'], [T.zv54A4 + 4.75, T.zv54A4 + 6.2, 'ryan'], ...himAltar54(T), [T.zv54A13 - 0.5, T.zv54A13 + 4.6, [MORNAT.stool[0], 0.9, MORNAT.stool[1]]], [T.zv54A13 + 4.6, T.black, [HX - 0.9, 1.5, 12]]],
-          /* (B: "Don't look up": his head comes up at the end of the picture from above, and his eyes go over the eight who do, and back to the boy; on the balcony the boy, then up and out over the rail as he thinks it: "Next time we walk away first") */
-          B: (T) => [[T.zv54B4 - 1.0, T.zv54B4 + 1.0, 'mala'], [T.zv54B4 + 1.0, T.zv54B4 + 1.9, 'desmond'], [T.zv54B4 + 1.9, T.zv54B4 + 2.7, 'lily'], [T.zv54B4 + 2.7, T.walk - 0.05, 'ryan'], ...himAltar54(T), [T.zv54B8 + 7.6, T.zv54B8 + 9.3, 'ryan'], [T.zv54B8 + 9.3, T.later, [HX - 2.15, 1.75, 13]]], C: (T) => [[T.later, T.later + 2.6, [HX - 3.5, 1.4, -2.6]], [T.later + 2.6, T.later + 5.4, [HX + 0.2, 1.4, 6]], ...himAltar54(T)] }, places: (f, n) => { const q = f === 'open' ? RING.at[n] : f === 'fence' ? FENCE.at[n] : null; return q ? [q.x, q.z] : null; }, deeds: { fence: himFeels54, open: (T) => [/* (the boy made welcome: his kindest face of this film; and before he decides, a breath) */ { t: T.zv54o2 - 0.35, to: T.zv54o2 + 1.5, a: 0.5, b: 0.7, v: { mouthSmileLeft: 0.18, mouthSmileRight: 0.18, cheekSquintLeft: 0.10, cheekSquintRight: 0.10 } }, { t: T.zv54o3 + 0.2, to: T.zv54o3 + 2.6, a: 0.6, b: 0.8, v: { browDownLeft: 0.16, browDownRight: 0.16, browInnerUp: 0.08 } }] },
-      /* (no blink of his while it falls to him and he makes up his mind, nor while he tells them how it is to be) */
-      life: LIFE54, awake: { open: (T) => [[T.zv54o4 - 0.05, T.zv54o4 + 3.3], [T.zv54o2 - 0.5, T.zv54o2 + 1.7]] },
-      ground: (x, z) => flatGround(x, z), solids: himSolids54,
-      lit: () => { nightWho54 = ['zavier']; try { nightTick(); } finally { nightWho54 = NINE; } faceLand(cast.zavier); }, faces: () => FC54 }) : null;
+    /* MASTER ZAVIER'S BODY IN THIS CHAPTER'S FILMS: not used. (28 Dec 2026, Chad's R302: the opening is the original again, out of his own eyes; masters/v32.0/film275 keeps what stood here. The faces' part asks these two names) */
+    const HIM54 = null, HIMTHINKS54 = null;
+    /* (sounds made for the opening of build 275, asked for by the film that comes next: named here so that they stay this chapter's own and go into nobody else's first download) */
+    const KEPT54 = ['u54bins', 'u54car', 'u54cloth2', 'u54plate', 'u54ryin1', 'u54ryout2', 'u54shut', 'u54st1', 'u54st2', 'u54st3', 'u54st4', 'u54st5', 'u54stir', 'u54stool', 'u54tube', 'u54zin'];
     /* ================================================================ THE NINE'S FACES (masters/v32.0/parts/c_zzface.js; v35.0, 24 Dec 2026, R238: the older chapters to the finale's level, "facial animations,
        expressions, lip sync"). Each of the nine has the finale's head of 73 movements, real teeth and a tongue, and at rest is exactly the person who was here before (R200: not a point of anybody's paint changed; the
        heads: masters/v32.0/people/heads.sh). What is said here is only the chapter's own: who is who, whom each one's eyes go to, and WHOSE FACE MOVES AT THIS MOMENT: everybody's in
@@ -15449,7 +15410,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       world, noteTex, blockers: blockers(),
       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-      ready: () => worldReady() && filmsKept() && facesStand() && (!HIMSKN54 || HIMSKN54.ready()),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
+      ready: () => worldReady() && filmsKept() && facesStand(),       // (v35.0: and the endings' ways worked out: c_yfilm.js filmsKept)
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,
@@ -15466,7 +15427,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       onVision,
       plan: { RD, RS, XS, WORLD_AT, STATION, SPOT, WORLD, HILLTOP, CROWN, roadAt, roadPos, roadNear, yawIn, yawOut, faceIn, faceOut },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { him: () => (HIM54 ? HIM54.state : null), cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, inBreath, lookInBranches }, lead, FOL, IN, HV, THREE, sight: SV54, roadPos, RS, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
+      dbg: { cast, people, clocks: { end: () => END54 }, fn: { rest, take, pose, hold, put, gaze, inBreath, lookInBranches }, lead, FOL, IN, HV, THREE, sight: SV54, roadPos, RS, rails: rgDbg, ghosts: { soldier: SOLDIERS[0].P, pontianak: PONTI.P, redlady: LADY.P }, road: { trees: ROADTREES, bush: ROADBUSH },
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -15476,16 +15437,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
-      /* (every shot of the opening drawn once under the curtain, so that no cut is the first time a phone draws from there; it waits till everybody it has in it stands, and is done once) */
-      preroll: (() => { let done = false; const all = () => worldReady() && facesStand() && (!HIMSKN54 || HIMSKN54.ready()); return function* (info) { if (done || !info || !info.intro) return; for (let n = 0; !all() && n < 600; n++) yield; if (!worldReady()) return; done = true; yield* ctx.rollShots('intro', FILMSAPI.films.open(OP54), OP54.end); }; })(),
       /* (v35.0, the hundred-and-eleventh seam: the close pictures laid over the opening, z_tail.js LIFE54) whom such a picture is of; and as each is drawn, everybody's body is chosen by ITS lens (v26.5: the full one near it) */
       filmHead: (n) => (cast[n] ? cast[n].group : null),
-      filmHim: (on, t) => { if (HIM54) HIM54.filmHim(on, t); },      // (v35.0, seam 122: Master Zavier stood where the film's own eyes are, for a picture that is not his eyes: c_zzahim.js)
       filmCut: (() => { const v = new THREE.Vector3(), out = [], seen = new Set(); return (n, how) => { faceCut54(n, how); if (how === 'on') seen.clear(); if (how !== 'draw') return; lodTick();
         /* (through so long a lens everybody within six metres reads as near: only whoever stands in that picture is given a full body, and keeps it while it lasts; the others keep the one they have) */
         const th = Math.tan((camera.fov || 72) * Math.PI / 360), tw = th * camera.aspect; out.length = 0;
         for (const P of people) { if (!P.ready || P.driver || P.force != null || !P.group.visible || seen.has(P)) continue; const g = P.group.position, d = -v.set(g.x, g.y + 1.2, g.z).applyMatrix4(camera.matrixWorldInverse).z; if (d > 0.3 && Math.abs(v.x) < d * tw + 0.35) { seen.add(P); continue; } P.force = Math.max(1, P.lvNow); out.push(P); }
-        peopleLevels(); for (const P of out) P.force = null; faceMid(); if (HIM54) HIM54.drawn(); }; })(),
+        peopleLevels(); for (const P of out) P.force = null; faceMid(); }; })(),
       hotspots: worldHotspots(hotspots),
       updateNotes, updatePile, updateFire, updateSlow,
       snap, restore, reset, dispose
@@ -15675,48 +15633,6 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
     };
   }
   const scEndA = endScene('A'), scEndB = endScene('B'), scEndC = endScene('C'), scEndD = endScene('D');
-  /* ================================================================ THE OPENING, CUT FROM PERSON TO PERSON (masters/v32.0/parts/z_shots.js; 28 Dec 2026, Chad's R302: "everyone should have been standing up gathered in a loose circle like in the original, but vary the camera angles character to character instead of holding the wide shot throughout").
-     THE CIRCLE IS THE ORIGINAL'S, to the centimetre: nine people in their arc, each where he always stood, turning to whom he talks to (c_yfilm.js RING, RING_TO: R112), Master Zavier closing it, where the film's own eyes have always been. Nobody is moved, seated, hidden or lit away for a picture.
-     THE CAMERA IS ON WHOEVER SPEAKS, or on whoever is spoken to as it lands. EVERY LENS STANDS ON HIS SIDE of the two who talk: whoever is at the left of the wide is at the left of every close picture, and two who look at each other look opposite ways. The wide opens it; it comes back once, when they all look at him; and at the end his own eyes go from the light to the road, as they always did.
-     (`eye`: where the lens stands; `size`: brow to chin, a share of the picture's height, [a phone's, a desktop's]: src/films/shots.mjs) */
-  const SHOTS54 = {
-    /* (every close picture is held still: the heads move in it, the lens does not go after them) */
-    open: (O) => [
-      { t: 0, wide: [[0.1, 6.0, 87.6], [1.0, 3.5, 88.7]], at: [[-0.12, 0.9, 96.7], [-0.15, 1.0, 97.6]], fov: [62, 37], to: { eye: [[0.1, 5.0, 88.3], [0.9, 3.0, 89.7]] }, focus: null, why: 'ten people standing in a loose circle after supper, the lit stalls behind them; he is the one with his back to us' },
-      { t: O.bn54o1 + 0.45, only: 'desktop', wide: [-0.35, 1.5, 95.85], at: [-2.3, 1.36, 96.92], fov: 30, focus: ['benny', 'rose'], why: 'Uncle Benny, and his wife beside him' },
-      { t: O.bn54o1 + 0.45, only: 'phone', face: 'benny', eye: [-0.2, 1.5, 97.3], size: 0.2, to: 'rose', why: 'Uncle Benny, to his wife (his voice first, over the ten of them: by the time we see him he has turned to her)' },
-      { t: O.rs54o1 - 0.1, face: 'rose', eye: [[-0.95, 1.5, 96.05], [-0.95, 1.5, 96.3]], size: [0.19, 0.25], to: 'benny', why: 'her answer' },
-      { t: O.ly54o1 - 0.1, face: 'lily', eye: [-0.12, 1.5, 98.3], size: [0.22, 0.27], to: 'ryan', why: 'an aunt looks after her nephew' },
-      { t: O.ry54o1 - 0.15, face: 'ryan', eye: [-1.12, 1.5, 97.78], size: [0.25, 0.33], to: 'lily', why: 'the boy, polite, somewhere else' },
-      { t: O.ly54o2 - 0.1, only: 'desktop', wide: [0.5, 1.52, 95.6], at: [-1.72, 1.4, 98.75], fov: 21, focus: ['lily', 'ryan'], why: 'she presents him: the two of them, to Master Zavier' },
-      { t: O.ly54o2 - 0.1, only: 'phone', face: 'lily', eye: [0.3, 1.5, 95.9], size: 0.2, to: 'zavier', why: 'she presents him, to Master Zavier' },
-      { t: O.ly54o2 + 2.45, only: 'phone', face: 'ryan', eye: [-0.6, 1.5, 97.2], size: 0.23, to: 'zavier', why: '"Ryan. First time follow us."' },
-      { t: O.zv54o2 - 0.15, face: 'zavier', eye: [0.35, 1.5, 96.9], size: [0.24, 0.3], to: 'ryan', why: '"Welcome, Ryan.": the first time we see him' },
-      { t: O.js54o1 - 0.2, face: 'jason', eye: [0.55, 1.5, 97.0], size: [0.2, 0.25], to: 'zavier', why: 'Jason does not want to go home' },
-      { t: O.ml54o1 - 0.1, only: 'desktop', wide: [0.2, 1.5, 96.9], at: [0.24, 1.4, 99.24], fov: 26, focus: ['meiling', 'jason'], why: 'Mei Ling asks him; the two side by side' },
-      { t: O.ml54o1 - 0.1, only: 'phone', face: 'meiling', eye: [-0.3, 1.5, 97.35], size: 0.2, to: 'jason', why: 'Mei Ling asks him' },
-      { t: O.js54o2 - 0.1, face: 'jason', eye: [0.95, 1.5, 97.85], size: [0.22, 0.27], to: 'meiling', push: 1.1, why: '"Old Changi Hospital."' },
-      { t: O.js54o2 + 1.95, only: 'desktop', wide: [0.5, 1.52, 95.6], at: [-1.72, 1.4, 98.75], fov: 21, focus: ['lily', 'ryan'], why: 'how it lands on an aunt who has brought a boy' },
-      { t: O.js54o2 + 1.95, only: 'phone', face: 'lily', eye: [0.3, 1.5, 95.9], size: 0.22, to: 'jason', why: 'how it lands on an aunt who has brought a boy' },
-      { t: O.ds54o1 - 0.15, face: 'desmond', eye: [-0.45, 1.5, 97.95], size: [0.22, 0.3], to: 'jason', why: 'the one who was in that hotel' },
-      { t: O.js54o3 - 0.1, face: 'jason', eye: [1.0, 1.5, 97.5], size: [0.2, 0.25], to: 'desmond', why: 'he laughs it off' },
-      { t: O.ly54o3 - 0.15, face: 'lily', eye: [-0.05, 1.5, 98.1], size: [0.26, 0.33], to: 'jason', why: 'she does not laugh: her rule' },
-      { t: O.ly54o3 + 3.95, only: 'desktop', wide: [0.2, 1.5, 96.9], at: [0.24, 1.4, 99.24], fov: 26, focus: ['jason', 'meiling'], why: '"Don\'t anyhow point": the two who are told' },
-      { t: O.ly54o3 + 3.95, only: 'phone', face: 'jason', eye: [0.2, 1.5, 96.9], size: 0.2, to: 'lily', why: '"Don\'t anyhow point": to whom it is said' },
-      { t: O.ly54o3 + 5.55, face: 'lily', eye: [-0.05, 1.5, 98.1], size: [0.28, 0.36], to: 'jason', why: 'and her last word' },
-      { t: O.js54o4 - 0.1, face: 'jason', eye: [[-1.32, 1.5, 97.45], [-1.18, 1.5, 97.92]], size: [0.22, 0.25], to: 'lily', why: '"Auntie, Brother is here what."' },
-      { t: O.js54o4 + 1.65, wide: [[0.35, 2.75, 88.8], [0.85, 1.72, 92.4]], at: [[-0.12, 1.15, 97.0], [-0.1, 1.35, 98.4]], fov: [62, 38], focus: null, why: 'all of them turn and look at him: the whole circle' },
-      { t: O.zv54o3 - 0.15, face: 'zavier', eye: [0.35, 1.52, 96.3], size: [0.3, 0.42], push: 1.08, why: 'it is his to say: his thought' },
-      { t: O.zv54o4 - 0.1, face: 'zavier', eye: [0.6, 1.5, 96.7], size: [0.24, 0.3], to: 'jason', why: '"Okay. Outside only. Public road."' },
-      { t: O.zv54o4 + 3.7, only: 'desktop', wide: [0.2, 1.5, 96.9], at: [0.24, 1.4, 99.24], fov: 26, focus: ['jason', 'meiling'], why: '"Nobody goes past any fence.": to whom it is said' },
-      { t: O.zv54o4 + 3.7, only: 'phone', face: 'jason', eye: [0.2, 1.5, 96.9], size: 0.2, to: 'zavier', why: '"Nobody goes past any fence.": to whom it is said' },
-      { t: O.zv54o4 + 5.75, face: 'zavier', eye: [0.6, 1.5, 96.7], size: [0.26, 0.33], why: '"And all of you walk behind me."' },
-      { t: O.ds54o2 - 0.2, face: 'desmond', eye: [1.35, 1.5, 96.35], size: [0.22, 0.28], to: 'zavier', why: 'he gives in' },
-      { t: O.turn - 0.15, wide: [[-1.5, 1.56, 96.7], [-1.2, 1.54, 96.7]], at: [[-1.68, 1.45, 99.4], [-1.7, 1.44, 99.4]], fov: [34, 20], focus: 'ryan', why: 'past his aunt\'s shoulder: the boy has not heard a word of it; he looks at the dark' },
-      { t: O.ry54o2 - 0.1, face: 'ryan', eye: [-1.12, 1.5, 97.85], size: [0.31, 0.42], push: 1.05, why: '"Nothing, Auntie."' },
-      { t: O.road - 0.6, eyes: true, why: 'and Master Zavier\'s own eyes go where the boy looked: from the light to the road' }
-    ].map(C => (C.face ? { still: true, ...C } : C))
-  };
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v32.0/parts/z_tail.js:
      the plan's 8 and 13): the opening, the fence and the turn; their pictures are the stage's (c_yfilm.js, reached as
      api.stage.films.films). Each clock is built from SECS (a_head.js) by tl(), so a measured take moves everything after it
@@ -15844,11 +15760,16 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
   /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-E5C4.md 2): the engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it). Laid on the lens only while a picture is drawn: every shot, turn, line and second of these films is as it was. A little of it at the table, more at the fence, NONE while Ryan stands on the path with his back to us (that picture is
      frightening because it is still), the most after it; then each answer its own: the walk that is right is the steadiest, the torches the least steady, and the mornings are calm. Small where he walks (his own steps are in those shots already).
-     The opening's pictures (z_shots.js) lie over his long shot, which goes on underneath (R112's turning heads and all). They stand on the clock's own marks, so a line said again moves its picture with it */
+     The four close pictures of the opening lie over his long shot, which goes on underneath (R112's turning heads and all): whoever says what matters has a face. They stand on the clock's own marks, so a line said again moves its picture with it */
   const LIFE54 = (() => {
-    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, float: 1, focus: true, place: 9, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
+    const night = { name: 'night', k: 0.5 }, N = (hand) => ({ hand, focus: true, look: night }), day = { hand: 0.8, look: 'film' }, O = OP54, E = END54;
     return {
-      intro: { hand: 0.8, float: 1, focus: true, torch: 0, look: { name: 'night', k: 0.4 }, shots: SHOTS54.open(O) },      // (the original's circle, the camera from person to person: z_shots.js)
+      intro: { hand: 1, focus: true, look: { name: 'night', k: 0.4 }, cut: [
+        [O.ry54o1 - 0.1, O.ry54o1 + 2.95, { on: 'ryan', size: [0.28, 0.34] }],                    // "Enough, Auntie. Very full.": the first we see of the boy
+        [O.ds54o1 - 0.1, O.ds54o1 + 4, { on: 'desmond', size: [0.27, 0.33], side: ['left', 12] }], // "No. No, no. After that hotel?"
+        [O.ly54o3 + 1.7, O.ly54o3 + 6.3, { on: 'lily', size: [0.27, 0.33] }],                     // "don't anyhow point, don't anyhow say"
+        [O.ly54o4 + 0.5, O.ly54o4 + 3.2, { on: 'ryan', size: [0.3, 0.36], side: 'left' }]         // "What are you looking at?" (over before his eyes go to the road)
+      ] },
       fence: N(1.1),
       turn: { hand: 1.5, focus: true, look: night, still: [[-1, TN54.above - 0.02]] },
       endA: Object.assign(N(1.1), { at: [[3, { hand: 0.5 }], [9, {}], [E.A.morning, day]] }),
