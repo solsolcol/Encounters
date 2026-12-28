@@ -649,7 +649,7 @@ index 00000000..ba4129f9
 +        lights: [['(vec4(directionalLights[0].direction, 0.0) * viewMatrix).xyz', 'directionalLights[0].color * 1.3'], ['(vec4(directionalLights[1].direction, 0.0) * viewMatrix).xyz', 'directionalLights[1].color * 1.3'], ['normalize(vMoF)', 'hemisphereLights[0].skyColor * 1.3']] } : null }) : null;
 diff --git a/masters/v31.0/parts/c_zzbthrow.js b/masters/v31.0/parts/c_zzbthrow.js
 new file mode 100644
-index 00000000..dd6e7686
+index 00000000..eff15ddd
 --- /dev/null
 +++ b/masters/v31.0/parts/c_zzbthrow.js
 @@ -0,0 +1,43 @@
@@ -684,10 +684,10 @@ index 00000000..dd6e7686
 +          if (u < w) { const k = u / w, e = k * k * (3 - 2 * k) * 0.35 + k * 0.65; return { x: lp2(FL5.x + 1.55, W5 + 0.36, e), z: DZ5 + 0.06, y: 0.16 * Math.sin(Math.PI * Math.min(1, k * 0.9 + 0.1)), ry: HP, a: ['ThrownSit', lp2(0.42, 0.72, k)] }; }
 +          { const s = c01((u - w) / (T.sit - T.wall)), k = s * s, r = smo(c01((t - T.sit) / 0.75)), b = 0.010 * Math.sin((t - T.sit) * 4.2) * c01((t - T.sit) / 0.5); return { x: W5 + 0.36 + 0.01 * k, z: DZ5 + 0.06 + 0.02 * k, y: lp2(lp2(0.02, -0.12, k), -0.072, r), ry: HP + 0.05 * k, a: ['ThrownSit', lp2(lp2(0.72, 0.86, k), 0.95, r) + b] }; } },
 +        endD(t, T) { const u = t - T.thrown; if (u < 0 || t >= T.lobby) return null; const w = T.wall - T.thrown, f0 = T.wall + 0.12, f1 = T.floor - 0.12;
-+          if (u < w) { const k = u / w; return { x: lp2(FL5.x + 1.75, W5 + 0.47, k), z: DZ5 + 0.05, y: 0.20 * Math.sin(Math.PI * Math.min(1, k * 0.85 + 0.15)), ry: HP, a: ['ThrownFall', lp2(1.45, 1.72, k)] }; }
-+          if (t < f1) { const k = c01((t - f0) / (f1 - f0)), e = k * k; return { x: W5 + 0.47, z: DZ5 + 0.05 + 0.04 * e, y: lp2(0.03, -0.11, e), ry: HP, a: ['ThrownFall', 1.72], b: ['ThrownSit', lp2(0.45, 0.86, e), smo(c01(k * 2.2))] }; }
++          if (u < w) { const k = u / w; return { x: lp2(FL5.x + 1.75, W5 + 0.51, k), z: DZ5 + 0.05, y: 0.20 * Math.sin(Math.PI * Math.min(1, k * 0.85 + 0.15)), ry: HP, a: ['ThrownFall', lp2(1.45, 1.72, k)] }; }
++          if (t < f1) { const k = c01((t - f0) / (f1 - f0)), e = k * k; return { x: W5 + 0.51, z: DZ5 + 0.05 + 0.04 * e, y: lp2(0.03, -0.11, e), ry: HP, a: ['ThrownFall', 1.72], b: ['ThrownSit', lp2(0.45, 0.86, e), smo(c01(k * 2.2))] }; }
 +          /* (and down along the wall onto his back, and there he stays: his breath, nothing else) */
-+          { const k = smo(c01((t - f1) / 0.62)), br = 0.012 * Math.sin((t - T.floor) * 3.4) * c01((t - T.floor - 0.4) / 0.8); return { x: lp2(W5 + 0.47, W5 + 0.58, k), z: lp2(DZ5 + 0.09, DZ5 + 0.22, k), y: lp2(-0.11, 0, k), ry: lp2(HP, 1.0, k), a: ['ThrownSit', lp2(0.86, 2.2, k) + br] }; } }
++          { const k = smo(c01((t - f1) / 0.62)), br = 0.012 * Math.sin((t - T.floor) * 3.4) * c01((t - T.floor - 0.4) / 0.8); return { x: lp2(W5 + 0.51, W5 + 0.60, k), z: lp2(DZ5 + 0.09, DZ5 + 0.22, k), y: lp2(-0.11, 0, k), ry: lp2(HP, 1.0, k), a: ['ThrownSit', lp2(0.86, 2.2, k) + br] }; } }
 +      };
 +      const where = (film, T, t) => (ON[film] && T ? ON[film](t, T) : null);
 +      function lay(P, q) { lookBack(P); put(P, q.x, q.z, q.ry, q.y || 0); const [n, s] = q.a, b = q.b; pose(P, n, s, n === 'Rest' ? true : false, b ? b[0] : null, b ? b[2] : 0, b ? b[1] : 0); P.group.updateWorldMatrix(true, true); if (q.look) lookNow(P, q.look, q.lw == null ? 1 : q.lw, 0.75, 0.02); P.group.updateMatrixWorld(true); }
@@ -772,7 +772,7 @@ index e5b3adcb..0400f871 100644
    }
 diff --git a/masters/v31.0/parts/z_shots.js b/masters/v31.0/parts/z_shots.js
 new file mode 100644
-index 00000000..c29ab618
+index 00000000..7b69bca3
 --- /dev/null
 +++ b/masters/v31.0/parts/z_shots.js
 @@ -0,0 +1,223 @@
@@ -840,7 +840,7 @@ index 00000000..c29ab618
 +        Object.assign({ t: 0, wide: [[X - 0.35, 1.1, Z5 - 15.6], [X - 0.30, 1.15, Z5 - 8.6]], at: [X, 1.35, Z5 + 3.2], fov: [34, 22], focus: null, light: 'OUT', why: 'from beside 508\'s door, dead still: the whole dark corridor, and at its far end a small bright box with two men in it. It closes to a line; the line goes. Then the tubes come on again, one by one, quietly. It does not come after them: it has what it wanted' }, H0),
 +        { t: 2.91, only: 'desktop', wide: [X + 0.02, 1.55, Z5 + 3.38], at: [X + 0.01, 1.48, Z5 + 4.6], fov: 58, push: 1.05, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors, as people stand in any lift; and then one of them turns to the other. Only now does the fear come. He does not turn' },
 +        { t: 2.91, only: 'phone', wide: [X - 0.10, 1.52, Z5 + 2.42], at: [X + 0.005, 1.46, Z5 + 4.15], fov: 68, push: 1.0, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors (the lens stands outside, where the doors are: nobody could stand so far off within), as people stand in any lift; and then one of them turns to the other. Only now does the fear come. He does not turn' },
-+        { t: T.zv53l2 - 0.2, wide: [[X + 0.74, 1.64, Z5 + 4.46], [X + 0.72, 1.62, Z5 + 3.50]], at: [[X - 0.32, 1.56, Z5 + 4.15], [X - 0.143, 1.555, Z5 + 4.334]], fov: [60, 34], push: 1.02, focus: 'zavier', light: 'CAR', why: 'past his friend\'s shoulder and ear: he is asked, and does not know, and says so; and at "it doesn\'t want us there" his eyes shut for a breath, and open' },
++        { t: T.zv53l2 - 0.2, wide: [[X + 0.74, 1.64, Z5 + 4.46], [X + 0.72, 1.62, Z5 + 3.50]], at: [[X - 0.32, 1.56, Z5 + 4.15], [X - 0.166, 1.555, Z5 + 4.309]], fov: [60, 34], push: 1.02, focus: 'zavier', light: 'CAR', why: 'past his friend\'s shoulder and ear: he is asked, and does not know, and says so; and at "it doesn\'t want us there" his eyes shut for a breath, and open' },
 +        { t: T.down, wide: [X + 0.0, 1.70, Z5 + 4.84], at: [X + 0.0, 1.86, Z5 + 3.2], fov: [72, 50], focus: [X, 2.2, Z5 + 3.36], light: 'CAR', why: 'from behind them: two heads, their two shapes in the steel, and over them the number coming down: with each one farther from it one may breathe' },
 +        { t: T.lobby, only: 'phone', wide: [X - 4.93, 1.62, LZ - 1.7], at: [X - 1.57, 1.25, LZ - 8.96], fov: 58, focus: null, hand: 0.4, light: 'LOBBY', stand: { pim: [0.2, -0.35, 0], desmond: [0.16, 0.15, 0] }, why: 'the first picture\'s other end: past her at her desk: the same bright box opens on an empty hall; she looks up from her book; and they come out of it' },
 +        { t: T.lobby, only: 'desktop', wide: [X - 4.95, 1.62, LZ - 2.0], at: [X - 0.9, 1.30, LZ - 9.0], fov: 36, focus: null, hand: 0.4, light: 'LOBBY', stand: { pim: [0, -0.35, 0], desmond: [0.16, 0.15, 0] }, why: 'the first picture\'s other end: past her at her desk: the same bright box opens on an empty hall; she looks up from her book; and they come out of it' }
@@ -855,12 +855,12 @@ index 00000000..c29ab618
 +        { t: T.pm53A2 + 2.61, wide: [X + 4.30, 2.28, Z5 - 11.55], at: [[X + 4.22, 0.18, Z5 - 13.2], [X + 4.22, 0.22, Z5 - 13.25]], fov: [54, 40], focus: null, hand: 0, float: 0, light: 'DARK508', why: '508, from up under its ceiling, dead still: his bag on the tiles between the two beds, where he let it fall, the town\'s light round it. Nobody. Nothing moves. Something up there has his bag to look at, and that is all: left alone it is a room' },
 +        HER(T.pm53A2 + 6.61, 'she has said it. She is a woman at a desk again'),
 +        PAST(T.ds53A1 - 0.24, 'nearer than anybody so far, past his shoulder: he is frightened for his friend now'),
-+        { t: T.zv53A2 - 0.24, wide: [X - 2.32, 1.60, LZ - 4.62], at: [[X - 3.15, 1.55, LZ - 3.52], [X - 3.27, 1.55, LZ - 3.62]], fov: [40, 30], out: ['pim'], focus: 'zavier', light: 'DESKB', why: '"No. No need.": the bravest word of the night, said lightly' },
++        { t: T.zv53A2 - 0.24, wide: [X - 2.32, 1.60, LZ - 4.62], at: [[X - 3.15, 1.55, LZ - 3.52], [X - 3.23, 1.55, LZ - 3.585]], fov: [40, 30], out: ['pim'], focus: 'zavier', light: 'DESKB', why: '"No. No need.": the bravest word of the night, said lightly' },
 +        Object.assign({ t: T.r214, wide: [[X - 0.62, 1.50, -4.50], [X - 0.55, 1.50, -4.62]], at: [X + 0.95, 1.40, -5.56], fov: [36, 27], focus: [X + 0.93, 1.65, -5.6], out: ['desmond'], light: 'HALL', why: 'past him: another number on a door; and it opens on a light' }, H0),
 +        Object.assign({ t: T.r214 + 1.15, light: 'ROOM214', why: 'THE PICTURE OF A WELCOME, 214: the light is on, his friend stands in it by a bed; he himself comes no further than the sill, and the door is shut softly from outside. Somebody has been let in' }, DOORIN(0)),
 +        { t: T.window, wide: [7.15, 1.58, -3.6], at: [[5.1, 1.60, -4.155], [5.1, 1.58, -4.30]], fov: [38, 29], to: { fov: [29, 22] }, starts: 0.4, ends: 9.2, focus: 'zavier', light: 'ATGLASS', hand: 0.35, why: 'the opening\'s picture again, his face at his window from outside the pane, the lit temple on the glass beside him; not cut: so slowly nearer. He has let it be, and may go to bed' },
 +        { t: T.dawn, wide: [X + 5.6, 1.5, LZ + 5.5], at: [[X + 3.0, 1.35, LZ + 4.80], [X + 3.0, 1.35, LZ + 4.72]], fov: [66, 40], push: 1.04, focus: null, stand: { zavier: [0.65, 0.42, 0], desmond: [-0.08, 0.40, 42] }, why: 'first light. She at the little house, her back to us, as he stood there last night; a little way off two men wait until she is done' },
-+        { t: T.ds53A4 - 0.1, wide: [X + 2.3, 1.6, LZ + 5.42], at: [[X + 1.35, 1.44, LZ + 4.13], [X + 1.47, 1.46, LZ + 4.05]], fov: [38, 28], focus: 'desmond', why: 'past his shoulder: he has lain awake with it, and asks by daylight' },
++        { t: T.ds53A4 - 0.1, wide: [X + 2.3, 1.6, LZ + 5.42], at: [[X + 1.35, 1.44, LZ + 4.13], [X + 1.43, 1.46, LZ + 4.073]], fov: [38, 28], focus: 'desmond', why: 'past his shoulder: he has lain awake with it, and asks by daylight' },
 +        { t: T.zv53A5 - 0.21, face: 'zavier', eye: [X + 1.15, 1.58, LZ + 3.75], x: [0.06, 0.2], key: null, fov: [34, 26], push: 1.05, out: ['desmond'], focus: 'zavier', light: 'DAWNFACE', why: 'the nearest face again, as in the night: his mouth is his own now, and shut. It hears the question. It chooses its words' },
 +        { t: T.walk - 0.25, wide: [X - 1.0, 1.6, LZ + 6.6], at: [[X + 14, 2.0, LZ + 4.3], [X + 14, 2.0, LZ + 5.6]], fov: [56, 44], to: { eye: [X - 1.2, 3.6, LZ + 6.8], at: [[X + 32, 5.4, LZ + 4.6], [X + 32, 5.4, LZ + 8.0]] }, focus: null, why: 'the street in the first light (R27): two backs going away down it, the lens rising behind them. The house stays where it is' }
 +      ],
@@ -922,11 +922,11 @@ index 00000000..c29ab618
 +        { t: T.zv53D4 - 0.25, face: 'zavier', eye: [X - 2.95, 1.50, LZ - 4.66], x: [-0.06, -0.24], y: [0.2, 0.3], key: null, fov: [38, 30], out: ['desmond'], focus: 'zavier', light: 'DESKZ', why: '"It threw me out": what his friend sees: a face that was so sure' },
 +        PAST(T.zv53D4 + 1.45, '"Straight into the wall": on the one who hears it'),
 +        HER(T.pm53D1 - 0.2, '"Five oh eight I lock already": the same picture: she had done it before he came down'),
-+        { t: T.morning, wide: [[X + 0.69, 1.62, LZ + 4.14], [X + 0.62, 1.62, LZ + 4.34]], at: [[X + 1.90, 1.53, LZ + 4.56], [X + 2.0, 1.55, LZ + 4.58]], fov: [46, 34], push: 1.06, focus: 'zavier', light: 'PALE', why: 'past his friend\'s shoulder, in the grey light: the face he is asked about: "You look very pale"; and he says that he is okay' },
++        { t: T.morning, wide: [[X + 0.69, 1.62, LZ + 4.14], [X + 0.62, 1.62, LZ + 4.34]], at: [[X + 1.90, 1.53, LZ + 4.56], [X + 1.99, 1.55, LZ + 4.63]], fov: [46, 34], push: 1.06, focus: 'zavier', light: 'PALE', why: 'past his friend\'s shoulder, in the grey light: the face he is asked about: "You look very pale"; and he says that he is okay' },
 +        { t: T.street, wide: [X - 0.9, 0.35, LZ + 13.9], at: [[X + 0.3, 5.6, LZ + 2.6], [X + 0.3, 3.8, LZ + 2.6]], fov: [73, 55], push: 1.03, stand: { zavier: [0, -1.0, 0] }, focus: null, why: 'from the road, low, behind him: he looks up at it, and it is very large' },
 +        Object.assign({ t: T.street + 9.4, wide: [X + 1.4, 13.7, LZ + 3.1], at: [X - 0.6, 0.6, LZ + 8.6], fov: [40, 30], focus: null, stand: { zavier: [0, -1.0, 0] }, why: 'FROM THE FIFTH FLOOR, down on him, dead still: a small man in a road, looking up. It is he who looks away; he goes' }, H0),
 +        Object.assign({ t: T.zv53D8 - 0.21, wide: [X + 0.6, 5.4, LZ + 9.6], at: [X + 1.4, 13.7, LZ + 2.6], fov: [30, 22], focus: null, why: 'the window: on "the hard way" its light goes out' }, H0),
-+        { t: T.zv53D8 + 3.2, face: 'zavier', eye: [X - 2.2, 1.62, LZ + 5.6], x: [0, 0.1], y: [0.12, 0.12], key: null, fov: [17, 12], hand: 0.5, focus: 'zavier', light: 'PALE', why: 'and he, down the street: he had looked back. He has seen it. He goes' }
++        { t: T.zv53D8 + 3.2, face: 'zavier', eye: [X - 0.6, 1.62, LZ + 7.4], x: [0, 0.1], y: [0.12, 0.12], key: null, fov: [17, 12], hand: 0.5, focus: 'zavier', light: 'PALE', why: 'and he, down the street: he had looked back. He has seen it. He goes' }
 +      ]
 +    };
 +
@@ -1028,223 +1028,6 @@ index f17dc632..1ee6f7bf 100644
      };
    })();
  
-diff --git a/masters/v34.0/faces/chapters/e5c3.json b/masters/v34.0/faces/chapters/e5c3.json
-new file mode 100644
-index 00000000..d69df596
---- /dev/null
-+++ b/masters/v34.0/faces/chapters/e5c3.json
-@@ -0,0 +1,12 @@
-+{
-+ "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). Master Zavier alone so far (28 Dec 2026, R291): the finale's own head and marks, for the pictures that are not his own eyes; only the lines he says aloud have rows",
-+ "unseen": "^zv53(?!(A1|A2|A3|A5|C1|C2|C3|C5|D1|D2|D4|D5|D9|l2)$)",
-+ "heads": {
-+  "zavier": {
-+   "lines": "zv",
-+   "glb": "p55zavh",
-+   "marks": "masters/v33.0/src/people/face-zavier/lm3d-tall.npy",
-+   "mouth": "0.87"
-+  }
-+ }
-+}
-\ No newline at end of file
-diff --git a/masters/v34.0/faces/data/e5c3-lipmarks.json b/masters/v34.0/faces/data/e5c3-lipmarks.json
-new file mode 100644
-index 00000000..ddb3fd41
---- /dev/null
-+++ b/masters/v34.0/faces/data/e5c3-lipmarks.json
-@@ -0,0 +1,3 @@
-+{
-+"zavier": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[0,0],"browDownRight":[-0.027,0],"browInnerUpLeft":[0.054,0],"browInnerUpRight":[0.081,0.054],"browOuterUpLeft":[-0.081,-0.081],"browOuterUpRight":[0,0],"cheekPuffLeft":[-0.162,-0.162],"cheekPuffRight":[-0.298,-0.162],"cheekSquintLeft":[0.081,0.081],"cheekSquintRight":[0.108,0.108],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.217,-2.545],"jawLeft":[0.054,0.487],"jawOpen":[-2.572,-30.324],"jawRight":[-0.054,-0.054],"mouthClose":[0.542,34.602],"mouthDimpleLeft":[0,0.108],"mouthDimpleRight":[0.081,0.081],"mouthFrownLeft":[-0.325,-0.325],"mouthFrownRight":[-0.298,-0.298],"mouthFunnel":[4.846,-9.368],"mouthLeft":[1.408,1.976],"mouthLowerDownLeft":[0,-3.249],"mouthLowerDownRight":[-0.108,-3.059],"mouthPressLeft":[-0.271,0.975],"mouthPressRight":[-0.19,0.866],"mouthPucker":[-0.596,-1.516],"mouthRight":[0.19,0.731],"mouthRollLower":[0.162,7.256],"mouthRollUpper":[0.812,0.812],"mouthShrugLower":[0.162,5.55],"mouthShrugUpper":[5.117,0.081],"mouthSmileLeft":[1.787,1.787],"mouthSmileRight":[1.679,1.679],"mouthStretchLeft":[-0.054,0],"mouthStretchRight":[0,0.027],"mouthUpperUpLeft":[4.332,0.271],"mouthUpperUpRight":[3.709,0.379],"noseSneerLeft":[3.763,0.569],"noseSneerRight":[3.249,0.623],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0,0],"browOuterDownRight":[0,0],"browWorryLeft":[0,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0.054,-0.054],"lipMeet2":[0.46,-0.46],"lipMeet3":[0,0],"lipMeet4":[0,0]}
-+}
-diff --git a/masters/v34.0/faces/data/e5c3-rows.json.gz b/masters/v34.0/faces/data/e5c3-rows.json.gz
-new file mode 100644
-index 0000000000000000000000000000000000000000..1c4ccbbcc48fe03cb8c7bf45b889e9b2166d508f
-GIT binary patch
-literal 6390
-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
-
-literal 0
-HcmV?d00001
-
-diff --git a/masters/v34.0/faces/notes/e5c3.txt b/masters/v34.0/faces/notes/e5c3.txt
-new file mode 100644
-index 00000000..f1d4dea6
---- /dev/null
-+++ b/masters/v34.0/faces/notes/e5c3.txt
-@@ -0,0 +1,62 @@
-+# THE ROOM THAT DIDN'T WANT US THERE (episode 5 chapter 3) · how he says what he says aloud, for his face (28 Dec 2026, R291). The words mean what they mean in e5c5.txt
-+# WHO HE IS: calm, thoughtful, his eyes open, nothing put on (R184 to R187); afraid only in what he does.
-+
-+# zv53A1 | Zavier | to the girl at the counter, polite, late at night
-+Feels: polite, a little; tired, a trace.
-+On "sorry": nods.
-+On "change": lifts his brows.
-+
-+# zv53A2 | Zavier | he will not say what it was
-+Feels: calm, a little; concerned, a trace.
-+On "no": shakes his head.
-+
-+# zv53A3 | Zavier | he sends him to bed
-+Feels: calm, a little; tired, a trace.
-+On "sleep": nods.
-+
-+# zv53A5 | Zavier | he is asked, and says little
-+Feels: pensive, a little.
-+On "not": shakes his head.
-+
-+# zv53C1 | Zavier | he goes alone
-+Feels: concerned, a little.
-+On "here": nods.
-+
-+# zv53C2 | Zavier | gently, to somebody he cannot see
-+Feels: calm, a little; concerned, a little.
-+On "disturb": shakes his head.
-+On "need": lifts his brows.
-+
-+# zv53C3 | Zavier | he says it twice, and it is not so
-+Feels: concerned, a little; ashamed, a trace.
-+On "no": shakes his head.
-+
-+# zv53C5 | Zavier | backing off
-+Feels: concerned, clearly.
-+On "going": nods.
-+
-+# zv53D1 | Zavier | sure of himself
-+Feels: calm, a little.
-+On "quick": nods.
-+
-+# zv53D2 | Zavier | he thinks it is over
-+Feels: calm, a little.
-+On "quiet": lifts his brows.
-+
-+# zv53D4 | Zavier | he owns it, flat
-+Feels: ashamed, a little; pensive, a little.
-+On "out": shakes his head.
-+
-+# zv53D5 | Zavier | he is not
-+Feels: tired, a little; pensive, a trace.
-+On "okay": nods.
-+
-+# zv53D9 | Zavier | he shouts into the dark
-+Feels: concerned, strongly.
-+On "where": eyes widen, a little.
-+
-+# zv53l2 | Zavier | he does not know, and says so
-+Feels: concerned, a little; puzzled, a trace.
-+On "know": shakes his head.
-+On "want": shakes his head.
-+
 diff --git a/src/faces/ahead.mjs b/src/faces/ahead.mjs
 index c649cf41..98b23757 100644
 --- a/src/faces/ahead.mjs
@@ -1947,336 +1730,6 @@ index 59ee790f..43a12e15 100644
 -  return { open, frame, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
 +  return { open, frame, pass, focus, along, keyed, say, tellAll: (v) => { telling = !!v; }, keptOf: (C) => KEPT.get(C) || null, begin: (name) => { film = name || ''; line = null; last = null; notes = notes.filter(n => n.film !== film); }, get notes() { return notes; } };
  }
-diff --git a/src/light/index.mjs b/src/light/index.mjs
-new file mode 100644
-index 00000000..9e25da8b
---- /dev/null
-+++ b/src/light/index.mjs
-@@ -0,0 +1,210 @@
-+/* index.mjs · THE LIGHT ON PEOPLE, FOR ANY CHAPTER (25 Dec 2026; Chad's R238: "improve every single chapter with this chapter 's same level of quality"; R240: "you need to be very careful not to break anything"; R241, R242: nothing of an older chapter is removed). What the finale's lamps do to the finale's people (measured against
-+   Until Dawn's own pictures, docs/research/V34.0-LIGHT-MEASURED.md, and judged there room by room), lifted from it by a script (lifted.mjs, tools/light/lift.mjs) and laid on anybody, by the lamps one can see where they stand. A chapter names, once, in its build():
-+     const LIGHT = ctx.lib.light(THREE, { who: { ryan: { P: () => cast.ryan }, .. }, lamps: [..], places: { road: {..} }, place: (x, z) => 'road', ground: (x, z) => y, shade: () => parseOnce('p54sky') });
-+   and that is all it does. JUST BEFORE THE PICTURE IS DRAWN each of them is given the same paint in another light, and right after it their own back: no material, take, look, film or save of the chapter ever sees it, and a chapter that names nobody runs nothing of this. NOTHING IS ADDED TO THE SCENE THAT GIVES LIGHT, nothing baked is asked
-+   for (a body's own traced shade is welcome and not needed). Whatever goes wrong with one of them, everybody of that call is given back as the chapter has them for good, the console says who and why once, and the chapter plays on.
-+
-+   WHAT THEY GET: a lit side and a shaded one, from the lamps where they stand (two lights that give way to one another as somebody walks: none swings across a face, none moves as a head turns); the edge of hair, cheek and shoulder from the lamp behind them; the shade of the nose, of the jaw on the neck, and (with `shade`) of brow, chin, collar, arm and leg;
-+   black hair that gives nothing back but soft light (his R288), dark cloth whose folds can still be seen; the lamp's point in a moving face's eyes on the side the lamp is on; and a soft shade under them, shoe by shoe, on ground that need not be level.
-+
-+   ownLamps COMES WITH IT: a chapter that lights its people so says `render: { ownLamps: true }` too (the 114th seam). Whoever begins it from the title has chapter 1's burner lamp standing in it still, sixteen metres wide and orange, on its ground and its walls; nobody here is lit by it whatever the chapter says, and people and place must be lit by the same lamps. tools/gpu/enterways.mjs enters a chapter the four ways a player has and holds the pictures beside one another.
-+
-+   THE PLACE'S OWN LIGHT IS WHERE IT STARTS: the lights the chapter already has (its sky's even light, its key, a torch, a fire) are read as they burn, so a chapter that says nothing but `who` has its people lit by those, as bright on the lit side as today. What a chapter says besides:
-+     lamps   what one can see burning, a table: { name, at: [x, y, z] (or a function, or an object of the scene), c: 0xffa858, k: how much light it gives at a metre (1: as much as the place's own even light; a street lamp 60 to 120, a tube 15, a candle 0.4), reach: metres it is let go of by, and any of
-+             dir + cone (a torch: the way it points and how wide, degrees; `soft` more degrees to nothing), sun: true (no place, only `dir`, the way it stands from here, and k: no falling off), along: [dx, dy, dz] (a tube: half its length each way), wide: m (a glass front along x), size: m (a patch of light or a lit thing so big: nobody beside it burns), win: true (a window: a softer edge), box: [x0, z0, x1, z1] (it lights whoever stands in there),
-+             in / not (the films it burns for, 'play' among them), when: () => 0..1 }. Every number may be a function: a lamp that stutters, a torch in a hand
-+     places  one row a place, by the name `place(x, z)` answers (or [one, the other, how much of the one] where one goes over into the other); '' is everywhere. What a row may say is PLACE below, each with what it is where nothing is said
-+     who     { P, and any of: lit, rim (more or less for this skin), hair (metres round the head's middle within which dark paint is hair, read off the head itself where nothing is said: long hair that hangs on the back 0.32), locks (material) => true where the chapter's own paint has a law for its hair already, sheen, tint / shade / neck / lips [r, g, b] (what a paint that runs red or grey wants), red [from, how much], cloth [how much, from, to, how far from the head] (white cloth under a face, let down), fringe [..],
-+               key (its name in the shade file), only / skip (which pieces, by name or a function of (material, mesh)): Grandmaster Pho is unlit but for his robe: { only: /robe/i } }, in, not (films) }
-+     blobs   true: the chapter's own round shade stays under them beside this one (out of doors at night, where a shade thrown behind somebody is not seen under their feet)
-+    today   where today's own light is wanted back: { endB: true, endD: [[12, 20.5]], play: true }, or a function of (film, seconds). Bit for bit: their own materials are drawn
-+     shots   { endB: [[8.2, 16.9, { side: 1, lit: 1.3 }]] }: a shot's own numbers over its place's
-+     hook    (name, shader): a last word on the lit copy of somebody's paint, after the paint's own (a chapter that multiplies its people by a colour of the night takes that out of the lit one: the two never add up) */
-+import { liftedOf } from './lifted.mjs'; import { adopt, plain } from '../people/adopt.mjs'; import { headsOf } from '../films/heads.mjs';
-+const D2R = Math.PI / 180, c01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), sm = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }, lum = (r, g, b) => r * 0.2126 + g * 0.7152 + b * 0.0722, val = (v, ...a) => (typeof v === 'function' ? v(...a) : v);
-+/* (what fell on a face in the finale's rooms before its lamps were taken out of it, and how bright its lit side was made: every number judged there is set against these two, so a place's own even light is read as the first) */
-+const EVEN = 0.35, LIT = 1.65;
-+export const PLACE = {
-+  lit: 1.15,        // how bright a face's lit side is, against the brightest side of a face there today
-+  fill: 0.62,       // what is left of the light from all round on the shaded side (the finale's corridors 0.62, its lobby 0.45: a wide dark place less, a white room more)
-+  grey: 0.45,       // how much of that light's colour goes: the lamp's warmth is the lit side's alone
-+  near: 0.06,       // how near a lamp must be to have a face: the larger, the more is left to the light all round
-+  side: -0.2,       // which side has it where two lamps are alike (-1 the picture's left, 1 its right)
-+  follow: 0.45, low: 0.55, high: 1.6,      // how much of the difference between a dark spot and a bright one stays on people, the least a dark one leaves, and the most a bright one gives (a night road with a torch on it: 8)
-+  colour: 0.3,      // how much of a lamp's own colour a skin takes: a face under a yellow lamp is still a face
-+  edge: 1,          // the edge from the lamp behind
-+  round: 1,         // how much of the chapter's own even light is there (a function of (x, z): darker under a tree)
-+  key: 1,           // how much the chapter's own key and fill lights count as lamps: 0 where the table names the lamps they stood for
-+  floor: 0.16,      // how light the ground is that the lamps' light comes back from
-+  soft: 1,          // how much of a lamp's light comes from all round it, off walls and a ceiling: 1 in a room (the finale's), 0.1 to 0.2 on an open road at night, where the side turned from the one lamp has nothing but the sky
-+  hue: null,        // the even light's own colour [r, g, b], where the chapter's is not the place's
-+  cloth: 1,         // how much the folds of a dark cloth are let be seen (the finale's black jacket); less where a strong lamp shows them itself
-+  beam: 1,          // IN PLAY, how much of a torch's round light (the scene's own spot lights) is drawn on them point by point, as on the ground, from four metres on. In a film, and within two metres of the torch, it lights them whole, as a lamp in the hand that holds it: with a side to it (point by point it is a flash: every face flat, the near one burnt white, a hard round spot on a chest)
-+  torch: 1,         // IN A FILM, and near it, how much of a torch's light falls on somebody (the scene's own spot lights): less where the picture is not seen from behind the torch, and a back stands lit by nothing one sees
-+  satin: 1,         // how much of a lamp's shine a cloth keeps: less where the bodies have no traced shade (`shade`) and a lamp stands behind them
-+  wrap: 0.5,        // how far round a body a lamp's light goes on cloth before it is dark (0 a hard edge, 1 a long soft one: many lamps, a wide window, a thin shirt)
-+  jaw: 1,           // how dark the jaw's shade on the neck is (1 the finale's, one lamp in a room): less where light comes up off the ground, or from a wide sky
-+  behind: 0,        // how much a lamp that stands behind somebody, as the lens sees them, is only an edge on them: 0 in a room, whose walls send its light round to their front (the finale's), 1 out of doors
-+  split: 1,         // how much the stronger of two lamps takes over: 1 one side clearly lit (the finale's rooms), 0 each as strong as it falls, so that two people at one spot stand in one light
-+  black: 1          // how much of the soft light on them black hair gives back (it shines of nothing: R288): more where it stands against a black night and a head would be a hole in it
-+};
-+/* AN EDGE IS DRAWN WHERE IT IS AS WIDE AS TWO POINTS OF THE PICTURE (28 Dec 2026, a judge: "white stitches round the bodies, pearls in the hair"): on an arm it is a centimetre and a bit. Whole where a point is so many metres at the person, gone where it is so many */
-+const EDGE = [0.0034, 0.0072];
-+/* a body's points read straight from where they lie (sixty thousand of them, eight words each, ten people under one curtain: asked one by one through the library they were a third of a second of a phone's time each) */
-+const raw = (a) => (a.isInterleavedBufferAttribute ? [a.data.array, a.data.stride, a.offset] : [a.array, a.itemSize, 0]), whole = (a) => (!a.normalized ? 1 : a.array instanceof Uint8Array ? 255 : a.array instanceof Uint16Array ? 65535 : 1);
-+const NEVER = { drop() {}, off() {}, set() {}, lamp: () => null, of: () => null, report: () => ({}) };
-+/* what a paint says of itself that a picture shows: kept the same on the other light's copy of it, every drawing */
-+const SAME = ['opacity', 'transparent', 'visible', 'side', 'depthWrite', 'depthTest', 'colorWrite', 'alphaTest', 'blending', 'blendSrc', 'blendDst', 'blendEquation', 'premultipliedAlpha', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'fog', 'toneMapped', 'roughness', 'metalness', 'emissiveIntensity', 'envMapIntensity', 'envMap', 'map', 'alphaMap', 'aoMap', 'aoMapIntensity', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'flatShading', 'vertexColors', 'wireframe', 'dithering', 'forceSinglePass'];
-+export function lightLib(THREE, ENG) {
-+  let sets = [], laid = false, stage = null, stageAt = -1e9, ms = 0, frames = 0; const HEADS = headsOf(THREE, ENG.scene), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), VIEW = new THREE.Frustum(), BALL = new THREE.Sphere(), PV = new THREE.Matrix4();
-+  /* ---- THE LIGHTS THE CHAPTER HAS ALREADY, as they burn at this drawing (looked for again twice a second: a chapter may lay one late) */
-+  const up = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
-+  function burning() {
-+    const now = performance.now(); if (!stage || now - stageAt > 500) { stageAt = now; stage = []; ENG.scene.traverse(o => { if (o.isLight && !(ENG.alien && ENG.alien(o))) stage.push(o); });      /* (never a lamp another chapter left standing at the scene's top: for whoever comes from the title chapter 1's burner burns on in every chapter, R230; the place itself is rid of it by render.ownLamps, which a chapter says beside this) */
-+     } const R = { sky: [0, 0, 0], ground: [0, 0, 0], even: [0, 0, 0], level: 0, over: 0, under: 0, far: [], near: [] };
-+    for (const L of stage) { if (!(L.intensity > 1e-4) || !up(L)) continue; const c = L.color, k = L.intensity; if (L.isAmbientLight) { R.even[0] += c.r * k; R.even[1] += c.g * k; R.even[2] += c.b * k; continue; } if (L.isHemisphereLight) { const g = L.groundColor; R.sky[0] += c.r * k; R.sky[1] += c.g * k; R.sky[2] += c.b * k; R.ground[0] += g.r * k; R.ground[1] += g.g * k; R.ground[2] += g.b * k; continue; }
-+      const l = Math.max(1e-6, lum(c.r, c.g, c.b)); L.updateWorldMatrix(true, false); if (L.target) L.target.updateWorldMatrix(true, false); _v.setFromMatrixPosition(L.matrixWorld); if (L.isDirectionalLight) { if (L.target) _v.sub(_w.setFromMatrixPosition(L.target.matrixWorld)); _v.normalize(); R.far.push({ dir: [_v.x, _v.y, _v.z], k: k * l, c: [c.r / l, c.g / l, c.b / l] }); }
-+      else if (L.isPointLight || L.isSpotLight) { const q = { at: [_v.x, _v.y, _v.z], k: k * l, c: [c.r / l, c.g / l, c.b / l], cut: L.distance, decay: L.decay, dir: null }; if (L.isSpotLight) { _w.setFromMatrixPosition(L.target.matrixWorld).sub(_v).normalize(); q.dir = [_w.x, _w.y, _w.z]; q.cos = [Math.cos(L.angle), Math.cos(L.angle * (1 - L.penumbra))]; } R.near.push(q); } }
-+    const e = ENG.studio ? ENG.studio() : null; if (e) { R.level = e[0]; R.over = e[1]; R.under = e[2]; } return R;
-+  }
-+  /* what of one light falls on a place there: its strength in o.e, the way to it in o.x, y, z */
-+  const coneAt = (l, x, y, z) => { const dx = l.at[0] - x, dy = l.at[1] - y, dz = l.at[2] - z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-4; return sm(l.cos[0], l.cos[1], -(dx * l.dir[0] + dy * l.dir[1] + dz * l.dir[2]) / d); };
-+  function falls(l, x, y, z, o) {
-+    if (l.far) { o.x = l.dir[0]; o.y = l.dir[1]; o.z = l.dir[2]; o.d = 1e3; o.e = l.k; return o.e; } let ax = l.at[0], ay = l.at[1], az = l.at[2];
-+    if (l.along) { const a = l.along, n = a[0] * a[0] + a[1] * a[1] + a[2] * a[2], t = Math.max(-1, Math.min(1, ((x - ax) * a[0] + (y - ay) * a[1] + (z - az) * a[2]) / Math.max(1e-9, n))); ax += a[0] * t; ay += a[1] * t; az += a[2] * t; } if (l.wide) ax = Math.max(ax - l.wide, Math.min(ax + l.wide, x));
-+    const dx = ax - x, dy = ay - y, dz = az - z, d2 = dx * dx + dy * dy + dz * dz, d = Math.sqrt(d2) || 1e-4; let e = l.k; if (l.cut != null) { e *= 1 / Math.max(Math.pow(d, l.decay), 0.01); if (l.cut > 0) e *= Math.pow(c01(1 - Math.pow(d / l.cut, 4)), 2); } else { e /= d2 + (l.wide ? 1.5 : Math.max(0.15, l.size * l.size)); if (l.reach) e *= 1 - sm(l.reach * 0.7, l.reach, d); }
-+    if (l.dir) e *= sm(l.cos[0], l.cos[1], -(dx * l.dir[0] + dy * l.dir[1] + dz * l.dir[2]) / d); o.x = dx / d; o.y = dy / d; o.z = dz / d; o.d = d; o.e = e; return e;
-+  }
-+  const asked = (o, id) => (!o.in || o.in.includes(id)) && !(o.not && o.not.includes(id)), spot = (v) => { const p = val(v); if (!p) return null; if (p.isObject3D) { p.updateWorldMatrix(true, false); const e = p.matrixWorld.elements; return [e[12], e[13], e[14]]; } return p.isVector3 ? [p.x, p.y, p.z] : p; };
-+  const inTime = (T, id, t) => { const q = T && (typeof T === 'function' ? T(id, t) : T[id]); return Array.isArray(q) ? q.some(([a, b]) => t >= a && t < b) : !!q; };
-+  /* ================ ONE CALL OF A CHAPTER'S: its people, its lamps, its own copy of the finale's words */
-+  function begin(K) {
-+    const OWN = [], own = (x) => { OWN.push(x); if (K.own) K.own(x); return x; }, S = { K, X: {}, OWN, quiet: false, last: null, places: {} };
-+    const L = S.L = liftedOf(THREE, { RLU: { uEv: { value: null } }, EVGLSL: 'vec3 evAt(vec3 d, float r, float s) { return vec3(0.0); }\n', plKind: (p) => p, own, root: ENG.scene, body: (X, o) => bodyWay(X, o),
-+      lit: (X) => LIT * (X.who.lit || 1) * Math.min(X.pl.high, Math.max(X.pl.low, Math.pow(Math.max(1e-3, X.eAll) / EVEN, X.pl.follow))), ground: (X, x, z) => groundAt(X, x, z) }), N = L.PLN; Object.assign(N, K.numbers || {}); const DOM = N.dom.slice();
-+    const rowOf = (name) => S.places[name] || (S.places[name] = Object.assign({}, PLACE, K.places && K.places[''], K.places && K.places[name]));
-+    /* the lamps of the chapter's table that burn now, each made plain */
-+    const POOL = []; function lampsOf(id) {
-+      const out = []; let i = 0; for (const l of (typeof K.lamps === 'function' ? K.lamps(id) : K.lamps) || []) { if (l.off || !asked(l, id)) continue; const w = l.when ? +l.when() : 1, k = val(l.k == null ? 1 : l.k) * w; if (!(k > 1e-3)) continue; const q = POOL[i] || (POOL[i] = {}); i++; q.src = l; q.k = k; q.far = !!l.sun; q.at = l.sun ? null : spot(l.at); if (!l.sun && !q.at) continue; q.reach = l.reach || 0; q.size = l.size || 0; q.along = l.along || null; q.wide = l.wide || 0; q.win = !!l.win; q.box = l.box || null; q.cut = null; q.dir = null;
-+        const d = l.dir ? spot(l.dir) : null; if (d) { const n = Math.hypot(d[0], d[1], d[2]) || 1; q.dir = [d[0] / n, d[1] / n, d[2] / n]; if (!l.sun) { const a = val(l.cone == null ? 40 : l.cone) / 2; q.cos = [Math.cos(Math.min(180, a + (l.soft == null ? a * 0.6 : l.soft)) * D2R), Math.cos(a * 0.6 * D2R)]; } } if (l.cv !== l.c) { l.cv = l.c; if (Array.isArray(l.c)) _c.setRGB(...l.c); else _c.set(l.c == null ? 0xffffff : l.c); const n = Math.max(1e-6, lum(_c.r, _c.g, _c.b)); l.cn = [_c.r / n, _c.g / n, _c.b / n]; } q.c = typeof l.c === 'function' ? norm(l.c()) : l.cn; out.push(q); }
-+      return out; }
-+    const norm = (c) => { if (Array.isArray(c)) _c.setRGB(...c); else _c.set(c); const n = Math.max(1e-6, lum(_c.r, _c.g, _c.b)); return [_c.r / n, _c.g / n, _c.b / n]; };
-+    /* ---- one person */
-+    function person(name, who) { return { set: S, no: S.many = (S.many || 0) + 1, at: 0, floor: true, name, who, key: who.key || name, src: typeof who.P === 'function' ? who.P : () => who.P, P: null, tried: 0, twins: new Map(), sig: '', on: [], U: null, ank: who.ank || 0, pl: PLACE, lamps: [], e: 0, near: 0 }; }
-+    for (const n in K.who || {}) S.X[n] = person(n, K.who[n]);
-+    if (K.shade) { S.shade = { by: null, ready: false }; Promise.resolve().then(() => val(K.shade)).then(g => { S.shade.by = {}; if (g) (g.scene || g).traverse(o => { const a = o.geometry && (o.geometry.attributes._sky || o.geometry.attributes._SKY); if (a) S.shade.by[o.name.replace(/__/g, '|')] = a; }); }).catch(e => console.warn('ctx.lib.light: the bodies\' own shade never came, they are lit without it', e)).then(() => { S.shade.ready = true; }); }
-+    /* where each point of a body is open to the light: traced beforehand where the chapter has it. Where not, nothing is written into the body at all (six hundred thousand points of ten people under one curtain were half a second of a phone's wait, and as many bytes): the shader says how open an untraced one is, its head and the rest of it (tools/light/lift.mjs).
-+       A mouth is traced shut, and opens: it has the dark of a mouth */
-+    const ASKED = new WeakSet(); function shadeOn(X, mesh, mouth) { const g = mesh.geometry; if (g.attributes.aSky || ASKED.has(g)) return; ASKED.add(g); const n = g.attributes.position.count; if (!mouth && S.shade && S.shade.by) for (const k in S.shade.by) if (k.startsWith(X.key) && S.shade.by[k].count === n) { g.setAttribute('aSky', S.shade.by[k]); return; } if (!mouth) { X.bare = true; return; } const z = new Int8Array(n * 4); for (let i = 3; i < z.length; i += 4) z[i] = 14; g.setAttribute('aSky', new THREE.BufferAttribute(z, 4)); }
-+    /* THE SAME PAINT IN THE OTHER LIGHT: a copy of it that draws from the same pictures, with the lamps' words before the chapter's own (its hue, its lids, its lines), made once and kept */
-+    const pick = (w, m, o) => (typeof w === 'function' ? w(m, o) : w.test(m.name || '') || w.test(o.name || ''));
-+    function twin(X, o, m) {
-+      let t = X.twins.get(m); if (t !== undefined) { if (t) same(m, t); return t || m; } if (!m || !m.isMeshStandardMaterial || (X.who.only && !pick(X.who.only, m, o)) || (X.who.skip && pick(X.who.skip, m, o))) { X.twins.set(m, null); return m; }
-+      const mouth = /^mouth/i.test(m.name || ''), lash = m.name === 'lid', kk = m.userData && m.userData.fcHook ? /^fc([^:]*):/.exec(m.customProgramCacheKey()) : null, lids = !!(kk && /L/.test(kk[1])), hair = !(mouth || lash || lids) && (X.who.locks && X.who.locks(m) ? 2 : true), wet = lids && /sk/.test(kk[1]), nose = !(mouth || lash) && (lids || !X.split);
-+      const keep = m.userData; m.userData = {}; try { t = m.clone(); } finally { m.userData = keep; } t.name = m.name; t.userData.lit = true; const U = X.U;
-+      t.onBeforeCompile = function (sh, r) { L.plHook(sh, U, hair, wet, nose); if (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) m.onBeforeCompile(sh, r); if (K.hook) K.hook(X.name, sh); };
-+      t.customProgramCacheKey = () => 'lt' + (hair ? (hair === 2 ? 'o' : 'h') : '') + (wet ? 'w' : '') + (nose ? 'n' : '') + '|' + (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey() : ''); t.hook = m.onBeforeCompile; t.ver = m.version; t.needsUpdate = true; X.twins.set(m, t); own(t); return t; }
-+    function same(m, t) { for (const k of SAME) { const v = m[k]; if (v !== undefined && t[k] !== v) t[k] = v; } t.color.copy(m.color); t.emissive.copy(m.emissive); if (m.normalScale) t.normalScale.copy(m.normalScale); if (t.ver !== m.version || t.hook !== m.onBeforeCompile) { t.ver = m.version; t.hook = m.onBeforeCompile; t.needsUpdate = true; } }
-+    /* (each piece's own points are read as it is first drawn so, never as its paint is: two bodies of one person may share a paint, and the second stood black, all of it shut) */
-+    const paintOf = (X, o) => { const m = o.material; if (!o.geometry.attributes.aSky) shadeOn(X, o, /^mouth/i.test(([].concat(m)[0] || {}).name || '')); if (!Array.isArray(m)) return twin(X, o, m); let L2 = o.litSet; if (!L2 || L2.length !== m.length) L2 = o.litSet = new Array(m.length); for (let i = 0; i < m.length; i++) L2[i] = twin(X, o, m[i]); return L2; };
-+    /* every piece of them that is drawn with a paint of its own (looked at again as a lighter or a fuller body lands) */
-+    function pieces(X) { const G = X.group, kids = G.children; let n = kids.length; for (const c of kids) n = n * 31 + c.children.length + (c.visible ? 0 : 7); if (X.sig === n && X.seenAt && frames - X.seenAt < 90) return X.meshes; X.sig = n; X.seenAt = frames || 1; const M = []; let split = false; G.traverse(o => { if (!o.isMesh || !o.material || o.isInstancedMesh) return; const mm = Array.isArray(o.material) ? o.material : [o.material]; if (mm.some(m => m && m.isMeshStandardMaterial)) { M.push(o); if (mm.some(m => m && m.name === 'face')) split = true; } }); X.split = split; return X.meshes = M; }
-+    /* ---- found as their body lands, and read once: the bones, the eyes, the nose's own bar, how high an ankle stands over its sole */
-+    function find(X, now) {
-+      const P = X.src(); if (!P || (S.shade && !S.shade.ready)) return false; if (X.P === P && X.group) return true; if (now - X.tried < 0.2) return false; X.tried = now; if (!adopt(THREE, X, P)) return false; X.key = X.who.key || P.key || X.name; X.bone = {}; for (const b of X.bones) { const n = plain(b.name); if (!(n in X.bone)) X.bone[n] = b; } X.U = L.plU(); X.twins.clear(); X.plF = null; X.bare = false; X.sig = ''; X.meshes = null; read(X); numbers(X); return true; }
-+    /* (everybody's heads, looked for once for all who are found in one breath) */
-+    let hl = null, hlAt = -1; const heads = () => { const n = performance.now(); if (!hl || n - hlAt > 250) { hl = HEADS.list(); hlAt = performance.now(); } return hl; };
-+    function read(X) {
-+      const H = X.H = heads().find(q => q.bone === X.head) || null; X.nose = null; if (H) HEADS.eyes(H, X.look = X.look || {}); const sk = X.main.skeleton, fi = ['leftfoot', 'rightfoot', 'lefttoebase', 'righttoebase'].map(n => sk.bones.findIndex(b => plain(b.name) === n)); if (!H || !H.eye) return;
-+      const U = H.u, F = H.f, side = new THREE.Vector3().crossVectors(U, F), s = H.scale || 1, ea = _v.copy(H.eye).sub(H.hb).dot(U), P = new THREE.Vector3(), Q = new THREE.Vector3(); let tip = null, bridge = null, tb = -1e9, bb = -1e9, low = Infinity, joint = Infinity, far = 0;
-+      for (const i of [0, 1]) if (fi[i] >= 0) joint = Math.min(joint, P.setFromMatrixPosition(_m.copy(sk.boneInverses[fi[i]]).invert()).dot(U));
-+      for (const o of X.meshesNear || nearest(X)) { const g = o.geometry, p = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight; if (!p || !si || !sw || !o.skeleton) continue; const hi = o.skeleton.bones.indexOf(X.head), ft = ['leftfoot', 'rightfoot', 'lefttoebase', 'righttoebase'].map(n => o.skeleton.bones.findIndex(b => plain(b.name) === n));
-+        const is = new Uint8Array(o.skeleton.bones.length + 1), [a_, as, a0] = raw(si), [b_, bs, b0] = raw(sw), full = whole(sw), some = 0.02 * full, half = 0.5 * full; if (hi >= 0) is[hi] = 1; for (const j of ft) if (j >= 0) is[j] = 2;
-+        const step = Math.max(1, Math.floor(p.count / 26000)); for (let k = 0; k < p.count; k += step) { let h = 0, f = 0; const u = a0 + k * as, v = b0 + k * bs; for (let c = 0; c < 4; c++) { const w = b_[v + c]; if (w > some) { const j = is[a_[u + c]]; if (j === 1) h += w; else if (j === 2) f += w; } } if (h < half && f < half) continue; P.fromBufferAttribute(p, k).applyMatrix4(o.bindMatrix); if (f >= half) { low = Math.min(low, P.dot(U)); continue; }
-+          Q.copy(P).sub(H.hb); { const u_ = Q.dot(U) * s - 0.08, f_ = Q.dot(F) * s, c_ = Q.dot(side) * s; far = Math.max(far, u_ * u_ + f_ * f_ + c_ * c_); } const a = (Q.dot(U) - ea) * s, b = Q.dot(F) * s, c = Math.abs(Q.dot(side)) * s; if (c < 0.012 && a > -0.066 && a < -0.018 && b > tb) { tb = b; tip = P.clone(); } if (c < 0.008 && a > -0.009 && a < 0.007 && b > bb) { bb = b; bridge = P.clone(); } } }
-+      if (tip && bridge && tb - bb > 0.005 && tb - bb < 0.045) X.nose = [bridge.addScaledVector(F, -0.0075 / s), tip.addScaledVector(F, -0.0105 / s)]; const an = (joint - low) * s; if (!X.ank) X.ank = an > 0.04 && an < 0.22 ? an : 0.13; X.U.na.value.w = 0; X.hairR = far > 0 ? Math.min(0.34, Math.max(0.22, Math.sqrt(far) / 0.82 + 0.004)) : 0; }
-+    /* (the pieces of the fullest body: what is read off a lighter one is a centimetre out) */
-+    const nearest = (X) => { const M = pieces(X).filter(o => o.isSkinnedMesh); let big = 0; for (const o of M) big = Math.max(big, o.geometry.attributes.position.count); return M.filter(o => o.geometry.attributes.position.count > big * 0.1 || /^face/.test([].concat(o.material)[0].name || '')).slice(0, 4); };
-+    /* a person's own numbers, laid once */
-+    function numbers(X) { const w = X.who, U = X.U, v = (a, q) => a && q.set(...a); v(w.tint, U.t.value); v(w.lips, U.lp.value); v(w.neck, U.nh.value); if (w.red) U.rd.value.set(w.red[0], w.red[1]); if (w.cloth) U.cl.value.set(...w.cloth); if (w.fringe) U.fr.value.set(w.fringe[1], w.fringe[2], w.fringe[3], w.fringe[4]); const j = w.jaw || L.PLJAW; U.jw.value.set(j[0], j[1], j[2], 1); const s = w.shade || L.PLSHD1; U.sh.value.set(s[0], s[1], s[2], N.eye); U.e.value.w = -1; U.ek.value.set(0, L.PL.eye, L.PL.lip, 1); U.f.value.set(0, 0, 0, L.PL.sheen * (w.sheen == null ? 1 : w.sheen)); }
-+    /* (which way a body faces, level: by its hips, never the head, so that no light moves as a head does) */
-+    function bodyWay(X, o) { const H = X.H, i = X.hipAt === undefined ? (X.hipAt = X.main.skeleton.bones.indexOf(X.hips)) : X.hipAt; if (H && H.f && i >= 0) o.copy(H.f).transformDirection(_m.multiplyMatrices(X.hips.matrixWorld, X.main.skeleton.boneInverses[i])); else X.group.getWorldDirection(o); if (o.x * o.x + o.z * o.z < 0.09) X.group.getWorldDirection(o); o.y = 0; return o.normalize(); }
-+    /* the ground under them and how it climbs; a step within reach is no slope */
-+    function groundAt(X, x, z) { const G = X.gr || (X.gr = [0, 0, 0, 1e9, 1e9]), f = X.who.ground || K.ground; if (!f) { G[0] = X.group.matrixWorld.elements[13]; G[1] = G[2] = 0; return G; } if (Math.abs(x - G[3]) + Math.abs(z - G[4]) < 0.02) return G; G[3] = x; G[4] = z; const y = f(x, z, X.P); G[0] = y == null ? X.group.matrixWorld.elements[13] : y; if (y == null) { G[1] = G[2] = 0; return G; } const r = 0.42, q = (a, b) => { const d = b - a; return Math.abs(d) > 0.24 ? 0 : d / (2 * r); }; G[1] = q(f(x - r, z, X.P), f(x + r, z, X.P)); G[2] = q(f(x, z - r, X.P), f(x, z + r, X.P)); return G; }
-+    /* ---- WHAT LIGHTS THEM NOW */
-+    const A = [0, 1, 2].map(() => new Float64Array(18)), AH = new Float64Array(18), O = {}, KEPT = Array.from({ length: 24 }, () => ({ at: [0, 0, 0], c: [1, 1, 1], e: 0, wide: 0, win: false })), MIX = {}, _mean = new THREE.Vector3(), _hd = new THREE.Vector3(), _hp = new THREE.Vector3();
-+    function placed(X, x, z, id, t, nat) {
-+      const q = K.place ? K.place(x, z, X.P) : '', a = Array.isArray(q) ? q[0] : q || '', b = Array.isArray(q) && q[2] < 1 ? q[1] : '', m = b ? c01(q[2]) : 1, A0 = rowOf(a); let R = X.row || (X.row = {}); if (b) { const B0 = rowOf(b); for (const k in PLACE) { const u = val(A0[k], x, z), v = val(B0[k], x, z); R[k] = typeof u === 'number' && typeof v === 'number' ? v + (u - v) * m : k === 'hue' && (u || v) ? nat.map((h, i) => (v ? v[i] : h) + ((u ? u[i] : h) - (v ? v[i] : h)) * m) : m >= 0.5 ? u : v; } } else for (const k in PLACE) R[k] = val(A0[k], x, z);
-+      const Q = K.shots && K.shots[id]; if (Q) for (const [t0, t1, o] of Q) if (t >= t0 && t < t1) Object.assign(R, o); return X.pl = R; }
-+    /* (the colour the chapter's own even light has: what a place that names none goes over from) */
-+    const natural = (B) => { if (!B.nat) { const q = [0, 1, 2].map(i => 0.5 * (B.sky[i] + B.ground[i]) + B.even[i] + B.level), l = Math.max(1e-4, lum(...q)); B.nat = q.map(v => v / l); } return B.nat; };
-+    /* `due`: their lamps are asked again. Not so, only what moves with their bones is laid: the neck, the eyes and the nose, the shade under the shoes */
-+    function light(X, B, LS, id, t, due) {
-+      const U = X.U, W = X.who; X.head.updateWorldMatrix(true, false); X.hips.updateWorldMatrix(true, false); _hd.setFromMatrixPosition(X.head.matrixWorld); _hp.setFromMatrixPosition(X.hips.matrixWorld); { const n = X.bone.neck; if (n) { n.updateWorldMatrix(true, false); _v.setFromMatrixPosition(n.matrixWorld); } else _v.copy(_hd).y -= 0.12; U.ax.value.copy(_v); U.ay.value.copy(_hd).sub(_v); } if (!due) { if (X.H) HEADS.eyes(X.H, X.look); face(X, U); if (X.floor) L.plFloor(X, U, false, 1); return; } const hx = _hd.x, hy = _hd.y + 0.06, hz = _hd.z, R = placed(X, hx, hz, id, t, natural(B)), gy = groundAt(X, _hp.x, _hp.z)[0]; L._plh.copy(_hd);
-+      const Y = [Math.max(hy, _hp.y + 0.05), _hp.y, Math.min(_hp.y - 0.05, gy + 0.12)];
-+      /* the even light there, and how strong it is on a face: the measure of everything else (`EVEN`) */
-+      const hue = R.hue, ro = Math.max(0, R.round); let farE = 0; for (const f of B.far) farE += f.k * (0.35 + 0.45 * Math.sqrt(Math.max(0, 1 - f.dir[1] * f.dir[1]))); const side = [0, 1, 2].map(i => 0.5 * (B.sky[i] + B.ground[i]) + B.even[i] + B.level), E0 = Math.max(0.02, lum(...side) + farE), s = EVEN / E0;
-+      for (let h = 0; h < 3; h++) { const q = A[h]; for (let d = 0; d < 6; d++) for (let i = 0; i < 3; i++) { const v = (d === 2 ? B.sky[i] + B.even[i] + B.over : d === 3 ? B.ground[i] + B.even[i] + B.under : side[i]) * s * ro; q[d * 3 + i] = v; } if (hue) for (let d = 0; d < 6; d++) { const l = lum(q[d * 3], q[d * 3 + 1], q[d * 3 + 2]); q[d * 3] = l * hue[0]; q[d * 3 + 1] = l * hue[1]; q[d * 3 + 2] = l * hue[2]; } }
-+      AH.set(A[0]); const soft = Math.max(0, R.soft);
-+      /* every lamp: how much of it falls on the head, the hips and the shoes, from which side; and those that count, for plSee */
-+      let n = 0, best = 0, bx = 0, by = 1, bz = 0, up3 = 0; const bk = [0, 0, 0]; const one = (l, w, c, win, wide) => { for (let h = 2; h >= 0; h--) { const e = falls(l, h ? _hp.x : hx, Y[h], h ? _hp.z : hz, O) * w; if (!(e > 1e-4)) continue; const q = A[h], v = [O.x, O.y, O.z]; for (let i = 0; i < 3; i++) { const a = Math.abs(v[i]) * e, j = (i * 2 + (v[i] >= 0 ? 0 : 1)) * 3, b = a * soft; q[j] += c[0] * b; q[j + 1] += c[1] * b; q[j + 2] += c[2] * b; if (h === 0) { AH[j] += c[0] * a; AH[j + 1] += c[1] * a; AH[j + 2] += c[2] * a; } }
-+          if (h === 2) { const u = Math.max(0, O.y) * e; up3 += u; for (let i = 0; i < 3; i++) bk[i] += c[i] * u * R.floor; if (e > best) { best = e; bx = O.x; by = O.y; bz = O.z; } }
-+          if (h === 0 && e > 0.004 && n < KEPT.length) { const k = KEPT[n++], m = R.colour; const D = Math.min(O.d, 200); k.at[0] = hx + O.x * D; k.at[1] = hy + O.y * D; k.at[2] = hz + O.z * D; k.e = e; k.win = win; k.wide = 0; k.c[0] = 1 + (c[0] - 1) * m; k.c[1] = 1 + (c[1] - 1) * m; k.c[2] = 1 + (c[2] - 1) * m; const l1 = lum(...k.c); for (let i = 0; i < 3; i++) k.c[i] /= l1; } } };
-+      if (R.key > 0) for (const f of B.far) { f.far = true; one(f, s * R.key, f.c, false); } if (R.key < 1) for (const f of B.far) { const e = f.k * s * (1 - R.key) * ro * 0.5; for (let h = 0; h < 3; h++) for (let d = 0; d < 6; d++) for (let i = 0; i < 3; i++) { A[h][d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); if (h === 0) AH[d * 3 + i] += f.c[i] * e * (d === 3 ? 0.3 : 1); } }
-+      let beam = 0; for (const l of B.near) { if (!l.dir) { one(l, s, l.c, false); continue; } const away = sm(1.8, 4, Math.hypot(l.at[0] - _hp.x, l.at[1] - _hp.y, l.at[2] - _hp.z)), q = R.beam * S.play * away; beam = Math.max(beam, q); if (q > 0.999) continue; if (away >= 1) { one(l, s * (1 - q), l.c, false); continue; }
-+        /* (close by, a torch on somebody's back lights their head as well, though the head stands outside its round: the most of it anywhere on them) */
-+        const dir = l.dir, k = coneAt(l, hx, hy, hz) * away + Math.max(coneAt(l, hx, hy, hz), coneAt(l, (hx + _hp.x) / 2, (hy + _hp.y) / 2, (hz + _hp.z) / 2), coneAt(l, _hp.x, _hp.y, _hp.z)) * (1 - away); l.dir = null; try { one(l, s * (1 - q) * k * (R.torch + (1 - R.torch) * S.play), l.c, false); } finally { l.dir = dir; } } for (const l of LS) { let w = EVEN; if (l.box) { const b = l.box, q = Math.min(hx - Math.min(b[0], b[2]), Math.max(b[0], b[2]) - hx, hz - Math.min(b[1], b[3]), Math.max(b[1], b[3]) - hz); w *= sm(-0.4, 0.1, q); if (w < 1e-3) continue; } one(l, w, l.c, l.win); }
-+      for (let h = 0; h < 3; h++) { const w = h === 2 ? 1 : h ? 0.6 : 0.35; for (let i = 0; i < 3; i++) { A[h][9 + i] += bk[i] * w; for (const d of [0, 1, 4, 5]) A[h][d * 3 + i] += bk[i] * w * 0.3; } }
-+      /* where the face looks, and how bright it is there */
-+      const F = X.H ? HEADS.eyes(X.H, X.look).f : bodyWay(X, _v); U.fw.set(F.x, 0, F.z); if (U.fw.lengthSq() < 1e-6) U.fw.set(0, 0, 1); U.fw.normalize(); const fw = U.fw, lm = (q, d) => lum(q[d * 3], q[d * 3 + 1], q[d * 3 + 2]), at_ = (q) => Math.max(0.02, fw.x * fw.x * lm(q, fw.x >= 0 ? 0 : 1) + fw.z * fw.z * lm(q, fw.z >= 0 ? 4 : 5)), ef = at_(A[0]), vx = L._flC.x - hx, vz = L._flC.z - hz, vn = Math.max(1e-4, vx * vx + vz * vz), QH = soft === 1 ? A[0] : AH, seen = (vx * vx * lm(QH, vx >= 0 ? 0 : 1) + vz * vz * lm(QH, vz >= 0 ? 4 : 5)) / vn;
-+      /* (how bright they are made: by what falls on the side the face looks to, or on the side the lens is on where that is more: a torch at somebody's back lights the back one sees) */ X.eAll = Math.max(soft === 1 ? ef : at_(AH), seen);
-+      const P0 = L.plPl; P0.a = 'x'; P0.b = ''; P0.m = 1; N.fill.x = R.fill; N.grey.x = R.grey; N.near.x = R.near; N.bias.x = R.side; N.behind = R.behind; N.dom = [1 + (DOM[0] - 1) * R.split, DOM[1] * R.split]; const rim0 = W.rim; if (R.edge !== 1) W.rim = (rim0 == null ? 1 : rim0) * R.edge; KEPT.n = n; const near = n ? L.plSee(X, U, KEPT.slice(0, n), ef, 1, 1, 1) : 0; W.rim = rim0; if (n) { const a = lum(U.l0.value.x, U.l0.value.y, U.l0.value.z), b = lum(U.l1.value.x, U.l1.value.y, U.l1.value.z), dy = L._flC.y - hy, thin = 1 - sm(EDGE[0], EDGE[1], S.pt * Math.sqrt(vx * vx + vz * vz + dy * dy)); for (let i = 0; i < 2; i++) U.bc.value[i].multiplyScalar(thin * (1 - 0.65 * near * (i ? b : a) / Math.max(1e-6, a + b))); } if (!n) { U.l0.value.set(0, 0, 0); U.l1.value.set(0, 0, 0); U.bc.value[0].set(0, 0, 0); U.bc.value[1].set(0, 0, 0); }
-+      const f = n ? L.plFill(near) * L.plSee.dark : 1, e = N.even * near; [U.a, U.b, U.c].forEach((C, h) => { const q = A[h]; _mean.set(0, 0, 0); for (let d = 0; d < 6; d++) { _mean.x += q[d * 3] * e / 6; _mean.y += q[d * 3 + 1] * e / 6; _mean.z += q[d * 3 + 2] * e / 6; } for (let d = 0; d < 6; d++) C.value[d].set((q[d * 3] * (1 - e) + _mean.x) * f, (q[d * 3 + 1] * (1 - e) + _mean.y) * f, (q[d * 3 + 2] * (1 - e) + _mean.z) * f); });
-+      const bright = R.lit * E0 / LIT; U.y.value.set(Y[0], Y[1], Y[2]); U.k.value.set(1, 0, L.PL.gain * bright, L.RLP.knee * Math.min(1, bright)); U.l.value.set(0, 0, 0); U.st.value.set(R.satin, beam, W.black == null ? R.black : Math.min(R.black, W.black), X.bare ? 1 : 0); U.m.value.set(L.PLM[0] * R.cloth * Math.min(L.PLMX[1], Math.max(1, Math.pow(L.PLMX[0] / Math.max(0.02, X.eAll), 1.5))), L.PLM[1], L.PLM[2], W.low == null ? L.PLM[3] : W.low);
-+      U.jw.value.w = R.jaw; U.nk.value.set(1, R.wrap, N.sheen, X.nose ? N.nose : 0); U.nm.value.set(R.grey, N.hair, N.mouth, N.band);
-+      /* the shade on the ground: from the strongest lamp, by where it really hangs */
-+      U.d.value.set(bx, by, bz); U.sl.set(best, best, best); U.su = Math.max(1e-3, up3 + lm(A[2], 2) * 0.5); face(X, U); if (X.floor) L.plFloor(X, U, false, 1); else if (X.plF && X.plF.q) X.plF.q.visible = false; X.e = X.eAll; X.near = near; X.n = n; X.bright = bright; X.E0 = E0;
-+    }
-+    /* the eyes, the nose, the way up of a head: from a moving face's own irises where it has one, else from the skin's own measures */
-+    function face(X, U) {
-+      const H = X.H, Fc = X.P && X.P.face, E = U.eb.value; U.h.value.set(_hd.x, _hd.y + 0.08, _hd.z, X.who.hair || X.hairR || 0.24); if (!H || !H.eye) { E[0].set(0, -999, 0, 0); E[1].set(0, -999, 0, 0); U.up.value.w = 0; U.na.value.w = 0; return; } const M = _m.multiplyMatrices(H.bone.matrixWorld, H.inv), lk = X.look; _v.copy(H.u).transformDirection(M); U.up.value.set(_v.x, _v.y, _v.z, X.who.fringe ? X.who.fringe[0] : 0); _w.crossVectors(_v, lk.f).normalize();
-+      if (X.nose) { const [a, b] = X.nose; _v.copy(a).applyMatrix4(M); U.na.value.set(_v.x, _v.y, _v.z, 0.0068); _v.copy(b).applyMatrix4(M); U.nb.value.set(_v.x, _v.y, _v.z, 0.0098); }
-+      if (Fc && Fc.ir && Fc.q && Fc.q.skeleton && Fc.hi != null) { M.multiplyMatrices(X.head.matrixWorld, Fc.q.skeleton.boneInverses[Fc.hi]).multiply(Fc.q.bindMatrix); const p = Fc.q.geometry.attributes.position, op = Fc.v ? Math.max(0, 1 - 1.7 * (Fc.v[0] || 0)) : 1; for (let i = 0; i < 2; i++) { _v.fromBufferAttribute(p, Fc.ir[i]).applyMatrix4(M).addScaledVector(lk.f, -0.0118); E[i].set(_v.x, _v.y, _v.z, Math.min(1, 1.4 * op)); } return; }
-+      for (let i = 0; i < 2; i++) { _v.copy(lk.p).addScaledVector(_w, i ? 0.0315 : -0.0315).addScaledVector(lk.f, -0.0118); E[i].set(_v.x, _v.y, _v.z, 1); } }
-+    /* the lamp's point in a moving face's eyes: on the side the brighter lamp is, as the lens sees it, and as strong as it is near */
-+    function glint(X, cam) { const G = X.P && X.P.glintU; if (!G || !G.e || !(G.k.value > 0)) return; const U = X.U, l0 = U.l0.value, l1 = U.l1.value, a = lum(l0.x, l0.y, l0.z), b = lum(l1.x, l1.y, l1.z), k = X.gl || (X.gl = { k: 0, e: [new THREE.Vector3(), new THREE.Vector3()] }), R = cam.matrixWorld.elements; k.k = G.k.value; k.G = G; for (let i = 0; i < 2; i++) k.e[i].copy(G.e.value[i]); G.k.value = k.k * (0.45 + 0.75 * X.near); if (a > b * 1.1) for (let i = 0; i < 2; i++) G.e.value[i].addScaledVector(_v.set(R[0], R[1], R[2]), -0.0038); }
-+    const inView = (X) => { const g = X.group.matrixWorld.elements; X.hips.updateWorldMatrix(true, false); const e = X.hips.matrixWorld.elements; BALL.center.set(e[12], e[13], e[14]); BALL.radius = 1.35 + Math.min(2, Math.hypot(e[12] - g[12], e[14] - g[14]) * 0); return VIEW.intersectsSphere(BALL); };
-+    /* laid, one person: their paints for the other light's; and given back */
-+    function wear(X, all) { for (const o of pieces(X)) { if (!all && !o.visible) continue; const m = o.material, t = paintOf(X, o); if (t === m) continue; X.on.push(o, m, t); o.material = t; } }
-+    function giveBack(X) { for (let i = 0; i < X.on.length; i += 3) if (X.on[i].material === X.on[i + 2]) X.on[i].material = X.on[i + 1]; X.on.length = 0; if (X.plF && X.plF.q) X.plF.q.visible = false; if (X.blobWas) { X.blobWas.visible = true; X.blobWas = null; } if (X.gl && X.gl.G) { const G = X.gl.G; G.k.value = X.gl.k; for (let i = 0; i < 2; i++) G.e.value[i].copy(X.gl.e[i]); X.gl.G = null; } }
-+    Object.assign(S, { find, giveBack, wear, N,
-+      lay(F, B, cam) { const id = F.id, LS = lampsOf(id); let anew = S.was !== id; S.was = id; { const to = F.film ? 0 : 1, n0 = performance.now(), dt = S.playAt ? Math.min(0.1, (n0 - S.playAt) / 1000) / 0.6 : 9; const E = cam.matrixWorld.elements, q = S.eye || (S.eye = [E[12], E[13], E[14]]), cut = Math.hypot(E[12] - q[0], E[13] - q[1], E[14] - q[2]) > 0.6; q[0] = E[12]; q[1] = E[13]; q[2] = E[14]; if (cut) anew = true; S.play = S.play === undefined || cut ? to : S.play + Math.max(-dt, Math.min(dt, to - S.play)); S.playAt = n0; } L._flC.setFromMatrixPosition(cam.matrixWorld); S.pt = 2 / Math.max(1e-6, cam.projectionMatrix.elements[5] * ((ENG.tall && ENG.tall()) || 1080)); const now = performance.now() / 1000; let who = ''; try { for (const n in S.X) { who = n; const X = S.X[n]; X.lit = false; if (!find(X, now) || !asked(X.who, id) || !up(X.group)) continue; X.group.updateWorldMatrix(true, false); if (!inView(X)) continue; const c = BALL.center, d2 = (c.x - L._flC.x) ** 2 + (c.y - L._flC.y) ** 2 + (c.z - L._flC.z) ** 2, due = anew || !X.at || frames - X.at > 2 || d2 < 16; X.floor = d2 < 324; if (due) X.at = X.at && !anew && d2 >= 16 ? frames : frames - (X.no % 3); light(X, B, LS, id, F.t, due); if (!(U0(X) > -Infinity)) throw new Error('a light that is no number'); wear(X, false); glint(X, cam); const b = val(X.who.blob) || X.P.blob; if (b && b.isObject3D && b.visible && X.plF && !X.plF.no && !K.blobs) { b.visible = false; X.blobWas = b; } X.lit = true; } } catch (e) { fail(S, who, e); } },
-+      /* under the curtain: every one of them in their other paint at once, for whoever makes the programs and the first drawings ready */
-+      all(fn) { const got = []; try { for (const n in S.X) { const X = S.X[n]; if (!X.group && !find(X, 1e9)) continue; got.push(X); X.group.updateWorldMatrix(true, true); if (!X.plF) { L.plFloor(X, X.U, false, 1, true); } if (X.plF && X.plF.q) X.plF.q.visible = true; wear(X, true); } } catch (e) { fail(S, '', e); return; } try { fn(); } finally { for (const X of got) giveBack(X); } } });
-+    const U0 = (X) => { const U = X.U; let s = U.k.value.z + U.y.value.x; for (const v of [U.l0.value, U.l1.value, U.d0.value, U.d1.value, U.bc.value[0], U.bc.value[1], U.a.value[0], U.c.value[3]]) s += v.x + v.y + v.z; return s < Infinity ? s : -Infinity; };
-+    S.api = { drop: () => { API.off(); sets = sets.filter(x => x !== S); }, off: (v = true) => { S.quiet = !!v; }, set: (o) => { for (const k in o || {}) if (k === 'places') { K.places = K.places || {}; for (const p in o.places) { K.places[p] = Object.assign({}, K.places[p], o.places[p]); } S.places = {}; } else if (k === 'numbers') Object.assign(N, o.numbers); else K[k] = o[k]; }, lamp: (n) => (Array.isArray(K.lamps) ? K.lamps.find(l => l.name === n) : null) || null, of: (n) => S.X[n] || null, report: () => Object.fromEntries(Object.entries(S.X).map(([n, X]) => [n, told(X)])) };
-+    sets.push(S); return S.api;
-+  }
-+  const told = (X) => (X.group ? { lit: !!X.lit, near: +(+X.near).toFixed(3), lamps: X.n || 0, ef: +(+X.e).toFixed(3), even: +(X.E0 || 0).toFixed(3), bright: +(X.bright || 0).toFixed(3), l0: X.U.l0.value.toArray().map(v => +v.toFixed(3)), l1: X.U.l1.value.toArray().map(v => +v.toFixed(3)), d0: X.U.d0.value.toArray().map(v => +v.toFixed(2)), d1: X.U.d1.value.toArray().map(v => +v.toFixed(2)), nose: !!X.nose, eyes: X.U.eb.value[0].w > 0, ank: +(X.ank || 0).toFixed(3), twins: [...X.twins.values()].filter(Boolean).length } : null);
-+  /* somebody it went wrong with: everybody of that call in their own paint for good, said once */
-+  function fail(S, name, e) { sets = sets.filter(x => x !== S); for (const n in S.X) { try { S.giveBack(S.X[n]); } catch { /* as it stands */ } } console.error(`ctx.lib.light: ${name || 'somebody'} given back their own light for good, the chapter goes on as it was made: ${e && e.message || e}`); }
-+  const API = {
-+    /* what a chapter calls (ctx.lib.light) */
-+    light(T, K) { try { return begin(K || {}); } catch (e) { console.error('ctx.lib.light: ' + (e && e.message || e)); return NEVER; } },
-+    get any() { return sets.length > 0; }, get laid() { return laid; },
-+    /* just before the drawing, the lens and the bodies as they will be drawn. F: { id, t, film }; `sight`: Spirit Vision is open, and what it shows is not touched */
-+    lay(F, sight) { if (laid) API.off(); if (sight) return; const t0 = performance.now(), cam = ENG.camera; laid = true; frames++; cam.updateWorldMatrix(true, false); VIEW.setFromProjectionMatrix(PV.copy(cam.matrixWorld).invert().premultiply(cam.projectionMatrix)); let B = null; for (const S of sets) { if (S.quiet || inTime(S.K.today, F.id, F.t)) continue; S.lay(F, B || (B = burning()), cam); } ms += (performance.now() - t0 - ms) * 0.02; },
-+    /* right after it */
-+    off() { if (!laid) return; laid = false; for (const S of sets) for (const n in S.X) S.giveBack(S.X[n]); },
-+    /* a frame nothing is drawn in: whoever has landed is found and read */
-+    covered() { const now = performance.now() / 1000; for (const S of sets) for (const n in S.X) { try { S.find(S.X[n], now); } catch (e) { fail(S, n, e); } } },
-+    /* the curtain's own work, once more with everybody in the other light: fn makes the programs and draws what is hidden */
-+    warm(fn) { for (const S of sets) S.all(fn); },
-+    clear() { API.off(); for (const S of sets) { for (const n in S.X) { const F = S.X[n].plF; if (F && F.q) F.q.removeFromParent(); } for (const x of S.OWN) if (x.dispose) x.dispose(); } sets = []; stage = null; },
-+    /* each piece of everybody who has landed with its other paint, for whoever asks for programs ahead of the curtain */
-+    pairs() { API.covered(); const L = []; for (const S of sets) for (const n in S.X) { const X = S.X[n]; if (!X.group) continue; try { S.wear(X, true); for (let i = 0; i < X.on.length; i += 3) for (const t of [].concat(X.on[i + 2])) if (t && t.userData.lit) L.push([X.on[i], t]); } catch (e) { fail(S, n, e); } finally { S.giveBack(X); } } return L; },
-+    of: (n) => { for (const S of sets) if (S.X[n]) return S.X[n]; return null; }, get sets() { return sets.map(S => S.api); },
-+    report: () => ({ sets: sets.length, laid, frames, ms, who: Object.assign({}, ...sets.map(S => S.api.report())) })
-+  };
-+  return API;
-+}
-diff --git a/src/light/lifted.mjs b/src/light/lifted.mjs
-new file mode 100644
-index 00000000..c5b96df5
---- /dev/null
-+++ b/src/light/lifted.mjs
-@@ -0,0 +1,108 @@
-+/* lifted.mjs · GENERATED by tools/light/lift.mjs out of episode 5 chapter 5 (39 names; c13e20d2bd0e). NEVER EDITED BY HAND: a change is made in the finale's parts (masters/v33.0/parts/b_worldz_people.js) or in the tool's list, and lifted again. What each does, and why, is written there beside it */
-+export function liftedOf(THREE, H) {
-+  const { RLU, EVGLSL, plKind, body, lit, ground, root, own } = H;
-+  const RLP = { on: true, keep: 0.24, spec: 0.55, gain: 1.0, pool: 0.3, knee: 0.12 };
-+  const PL = { k: 1, keep: 0.0, gain: 1.0, bend: 0.5, spec: 0.7, film: [0.95, 1.0, 0.6], key: 0.9, sheen: 0.28, level: 0.85, hold: [0.73, 1.25], steep: 0.70, white: 0.5, fill: 0.65, lamp: 0.85, top: 0.5, turn: 0, flr: 0.85, eye: 0.32, lip: 0.7, floor: 0.9 };
-+  const PLM = [0.018, 1, 0.72, 0.16];
-+  const PLMX = [0.85, 3.0];
-+  const PLN = { on: 1, fill: { c: 0.62, r: 0.70, L: 0.45 }, even: 0.5, grey: { c: 0.60, r: 0.45, L: 0.35 }, lit: 1.65, follow: 0.35, low: 0.74, back: [0.50, 0.25, 0.40, 0.62], wide: [0.55, 3.0, 5.5], film: [0.16, 0.0], far: { L: [0.12, 0.25], c: [0.25, 0.4], r: [0.25, 0.3] }, pw: 1.7, dom: [2.2, 0.8], bias: { c: -0.30, r: -0.30, L: -0.12 }, turn: 0.6, seen: [6, 6, 28, 168, 175], lean: [0.40, 62, 76, 1.6, 3.0], glass: [1.7, 2.4, 1, 0, 66, 11, 0.88, 1.9, 2.8, 0.5, 1.1], face: 0.6, lo: 45, hi: 66, off: [38, 22], up: 16, near: { c: 0.10, r: 0.10, L: 0.03 }, rim: [0.5, 0.15, 95, 135, 0.35], sheen: 0.42, hair: 0.42, band: 0.45, eye: 1.2, wrap: 0.5, nose: 0.8, aim: 0.6, mouth: 0.5 };
-+  const PLSHD1 = [0.97, 1.01, 0.94];
-+  const PLWHITE = [0.80, 0.60, 0.50];
-+  const PLNECK = [0.28, 0.45];
-+  const PLJAW = [0.121, 0.59, 0.004];
-+  const plV3 = (n) => Array.from({ length: n }, () => new THREE.Vector3());
-+  const plU = () => ({ a: { value: plV3(6) }, b: { value: plV3(6) }, c: { value: plV3(6) }, y: { value: new THREE.Vector3(1.5, 0.95, 0.12) }, k: { value: new THREE.Vector4(0, PL.keep, PL.gain, RLP.knee) }, f: { value: new THREE.Vector4(...PL.film, PL.sheen) }, d: { value: new THREE.Vector3(0, 1, 0) }, l: { value: new THREE.Vector3() }, h: { value: new THREE.Vector4(0, -999, 0, 0) }, cl: { value: new THREE.Vector4(0, 9, 10, 1) }, up: { value: new THREE.Vector4(0, 1, 0, 0) }, fr: { value: new THREE.Vector4(1, 2, 1, 2) }, jw: { value: new THREE.Vector4(0.121, 0.59, 0.004, 0) }, nh: { value: new THREE.Vector3(1, 1, 1) }, fw: new THREE.Vector3(0, 0, 1), t: { value: new THREE.Vector3(1, 1, 1) }, lp: { value: new THREE.Vector3(1, 1, 1) }, rd: { value: new THREE.Vector2(9, 0) }, m: { value: new THREE.Vector4(...PLM) }, e: { value: new THREE.Vector4(0, 0, 0, -1) }, ek: { value: new THREE.Vector4(0, PL.eye, PL.lip, 1) }, eb: { value: [new THREE.Vector4(0, -999, 0, 0), new THREE.Vector4(0, -999, 0, 0)] },
-+    d0: { value: new THREE.Vector3(0, 1, 0) }, l0: { value: new THREE.Vector3() }, d1: { value: new THREE.Vector3(0, 1, 0) }, l1: { value: new THREE.Vector3() }, bd: { value: plV3(2) }, bc: { value: plV3(2) }, nk: { value: new THREE.Vector4(0, 0, 0, 0) }, nm: { value: new THREE.Vector4(0, 0, 1, 0) }, na: { value: new THREE.Vector4(0, -999, 0, 0) }, nb: { value: new THREE.Vector4(0, -999, 0, 0) }, sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) }, ax: { value: new THREE.Vector3(0, -999, 0) }, ay: { value: new THREE.Vector3(0, 1, 0) }, sl: new THREE.Vector3(), su: 0 });
-+  const PLGLSL = '#define PL_ON\n#define PL_IRIS 2.00\n' + EVGLSL + 'uniform vec4 uPlE;\nuniform vec4 uPlEk;\nuniform vec4 uPlEb[2];\nvec3 plEnv(vec3 d, float r) { return evAt(normalize(d + uPlE.xyz), r, uPlE.w) * uPlEk.x; }\nvarying vec4 vSky;\nvarying vec3 vPlW;\nuniform vec3 uPlA[6];\nuniform vec3 uPlB[6];\nuniform vec3 uPlC[6];\nuniform vec3 uPlY;\nuniform vec4 uPlK;\nuniform vec4 uPlF;\nuniform vec3 uPlD;\nuniform vec3 uPlL;\nuniform vec4 uPlH;\nuniform vec3 uPlT;\nuniform vec3 uPlLp;\nuniform vec2 uPlRd;\nuniform vec4 uPlM;\nuniform vec4 uPlCl;\nuniform vec4 uPlUp;\nuniform vec4 uPlFr;\nuniform vec4 uPlJw;\nuniform vec3 uPlNh;\nfloat plFringe() { if (uPlUp.w < 0.001) return 0.0; vec3 e = (uPlEb[0].xyz + uPlEb[1].xyz) * 0.5, p = vPlW - e, s = normalize(uPlEb[1].xyz - uPlEb[0].xyz + 1e-5), f = normalize(e - uPlH.xyz + 1e-5); float y = dot(p, uPlUp.xyz), x = abs(dot(p, s)), z = dot(p, f); return uPlUp.w * smoothstep(-0.075, -0.045, z) * max(smoothstep(uPlFr.x, uPlFr.y, y), smoothstep(uPlFr.z, uPlFr.w, x) * smoothstep(-0.022, -0.002, y)); }\nvec3 plPaint(vec3 c) { c *= 1.0 - uPlCl.x * (1.0 - smoothstep(uPlCl.y, uPlCl.z, c.r / max(c.b, 1e-3))) * smoothstep(uPlCl.w, uPlCl.w + 0.035, distance(vPlW, uPlH.xyz)); float q = plFringe(), l = dot(c, vec3(0.2126, 0.7152, 0.0722)); q *= smoothstep(0.035, 0.10, l); return c * (1.0 - q); }\nuniform vec3 uPlD0;\nuniform vec3 uPlL0;\nuniform vec3 uPlD1;\nuniform vec3 uPlL1;\nuniform vec3 uPlBd[2];\nuniform vec3 uPlBc[2];\nuniform vec4 uPlNk;\nuniform vec4 uPlNm;\nuniform vec4 uPlNa;\nuniform vec4 uPlNb;\nuniform vec4 uPlSh;\nuniform vec4 uPlSt;\nuniform vec3 uPlAx, uPlAy;\nfloat plLow() { return smoothstep(0.015 - uPlM.w, -0.025 - uPlM.w, vPlW.y - uPlH.y); }\nfloat plEw = 0.0;\nfloat plHairAt(vec3 c) { return (1.0 - plEw) * smoothstep(0.10, 0.035, dot(c, vec3(0.2126, 0.7152, 0.0722))) * smoothstep(uPlH.w, uPlH.w * 0.82, length((vPlW - uPlH.xyz) * vec3(1.0, vPlW.y < uPlH.y && uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()) * mix(1.0, smoothstep(0.62, 0.86, c.r / max(max(c.g, c.b), 1e-4)), smoothstep(0.0, -0.06, vPlW.y - uPlH.y)); }\nfloat plSk = 0.0, plNw = 0.0, plNk = 1.0;\nfloat plNeck() { if (uPlEb[0].y < -900.0) return 0.0; vec3 e = (uPlEb[0].xyz + uPlEb[1].xyz) * 0.5, q = vPlW - e, u = uPlUp.xyz, f = e - uPlH.xyz; f = normalize(f - u * dot(f, u) + 1e-5); float y = dot(q, u); return y + uPlJw.x - uPlJw.y * (uPlJw.z - dot(q, f)); }\nfloat plBodyAt() { return max(smoothstep(uPlH.w * 0.85, uPlH.w * 1.2, distance(vPlW, uPlH.xyz)), plLow()); }\nvec3 plGrey(vec3 c, float k) { return mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, k); }\nfloat plO = 1.0;\nvec3 plHs = vec3(0.0), plN = vec3(0.0, 1.0, 0.0), plD = vec3(0.0, 1.0, 0.0);\n'
-+    + 'vec3 plAt(int i) { return vPlW.y > uPlY.y ? mix(uPlB[i], uPlA[i], clamp((vPlW.y - uPlY.y) / max(uPlY.x - uPlY.y, 0.05), 0.0, 1.0)) : mix(uPlC[i], uPlB[i], clamp((vPlW.y - uPlY.z) / max(uPlY.y - uPlY.z, 0.05), 0.0, 1.0)); }\n'
-+    + 'vec3 plE(vec3 n) { vec3 q = n * n; return q.x * plAt(n.x >= 0.0 ? 0 : 1) + q.y * plAt(n.y >= 0.0 ? 2 : 3) + q.z * plAt(n.z >= 0.0 ? 4 : 5); }\n'
-+    + 'float plPass(vec3 l) { float c = sqrt(max(0.0, 1.0 - plO)); return mix(1.0, smoothstep(c - 0.36, c + 0.24, dot(plD, l)), clamp((1.0 - plO) * 3.2 - 0.12, 0.0, 1.0)); }\n'
-+    + 'float plRw = 0.0;\nfloat plRim(float x) { float a = 1.0 - clamp(x - 0.5 * plRw, 0.0, 1.0), b = 1.0 - clamp(x + 0.5 * plRw, 0.0, 1.0); return (a + b) * (a * a + b * b) * 0.25; }\n'
-+    + 'float plLid() { return smoothstep(0.022, 0.062, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz))); }\nfloat plFront() { return mix(0.08, 1.0, smoothstep(0.052, 0.112, distance(vPlW, (uPlEb[0].xyz + uPlEb[1].xyz) * 0.5))); }\n'
-+    + 'vec3 plFilm() { vec3 f = mix(vec3(1.0), uPlF.xyz, uPlK.x) * mix(1.0, plNk, uPlNk.x); f.z *= plLid() * plFront() * (1.0 - uPlNk.x); return f; }\n'
-+    + 'vec3 plShade(vec3 a) { a = clamp(a, 0.0, 0.9); return max(vec3(plO), ((plO * (2.0404 * a - 0.3324) + (-4.7951 * a + 0.6417)) * plO + (2.7552 * a + 0.6903)) * plO); }\n';
-+  const PLEYE = 'plEw = (1.0 - smoothstep(0.012, 0.08, vSkW.z)) * (1.0 - smoothstep(0.0142, 0.0170, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz)))) * (1.0 - fcLidK); plO = max(plO, plEw * ' + PLWHITE[0].toFixed(2) + '); { float li = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb *= mix(1.0, clamp(0.045 / max(li, 1e-4), 1.0, 1.0 + PL_IRIS), plEw * smoothstep(0.004, 0.010, li)); } ';
-+  const PLLID = '\n#ifdef FC_LIDS\nif (fcLidS > 0.0) { plO = mix(plO, 0.90, fcLidS); plD = normalize(mix(plD, plN, fcLidS) + 1e-4); } if (fcShut > 0.0) plO = max(plO, 0.92 * fcShut * (1.0 - smoothstep(0.0190, 0.0300, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz)))));\n#endif\n';
-+  const PLNOSE = 'float plNose(vec3 d) { if (uPlNk.w < 0.01 || uPlNa.w < 0.001) return 1.0; vec3 u = uPlNb.xyz - uPlNa.xyz, w = vPlW - uPlNa.xyz; float b = dot(d, u), c = dot(u, u), e = dot(u, w), f = dot(d, w), t = clamp((e - b * f) / max(c - b * b, 1e-8), 0.0, 1.0), s = max(0.0, b * t - f), r = mix(uPlNa.w, uPlNb.w, t), q = length(w + s * d - t * u), p = 0.18 * r + 0.10 * s; return max(1.0 - uPlNk.w * (1.0 - smoothstep(r - p, r + p, q)) * smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw * ' + PLWHITE[2].toFixed(2) + '); }\n';
-+  const PLONE = (d, l) => '  if (on > 0.001 && uPlNk.x > 0.0 && ' + l + '.g > 0.002) { vec3 c_ = plt * ' + l + ' * uPlK.z * on * plNk * plPass(' + d + ') * plNose(' + d + '); float n0 = dot(plN, ' + d + '), b_ = plBodyAt(); c_ *= mix(vec3(1.0), uPlNm.w / plt, plHairAt(diffuseColor.rgb) * plLid()); vec3 wk = mix(mix(vec3(0.23, 0.19, 0.17), vec3(uPlNk.y), b_), vec3(' + PLWHITE[1].toFixed(2) + '), plEw); directLight.direction = normalize((viewMatrix * vec4(' + d + ', 0.0)).xyz); directLight.color = c_; directLight.visible = true; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directDiffuse += c_ * (clamp((vec3(n0) + wk) / (vec3(1.0) + wk), 0.0, 1.0) - max(n0, 0.0)) * BRDF_Lambert(diffuseColor.rgb); }\n';
-+  const PLEDGE = '  if (on > 0.001 && uPlNk.x > 0.0) { float lid_ = plLid(), ff_ = plFront(), g_ = plRim(dot(nonPerturbedNormal, geometryViewDir)), hk_ = plHairAt(diffuseColor.rgb); float st_ = (0.45 + 1.1 * smoothstep(0.002, 0.014, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)))) * (1.0 - smoothstep(0.0150, 0.0400, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)))); vec3 pt_ = mix(plt, vec3(1.08, 1.0, 0.80), hk_), nb_ = inverseTransformDirection(nonPerturbedNormal, viewMatrix); float ho_ = smoothstep(0.62, 0.30, dot(normalize(vPlW - uPlH.xyz), inverseTransformDirection(geometryViewDir, viewMatrix))); for (int i = 0; i < 2; i++) { vec3 d = uPlBd[i], c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * lid_ * plPass(d) : 0.0); float n0 = dot(mix(plN, nb_, 0.75), d); reflectedLight.directDiffuse += c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_) * mix(0.5, 1.0, max(plSk, hk_)), uPlSt.w) * clamp((n0 + 0.12) / 1.12, 0.0, 1.0) * BRDF_Lambert(diffuseColor.rgb); reflectedLight.directSpecular += c_ * (mix((0.03 + uPlNk.z * g_) * mix(1.0, 0.2 * ff_, uPlSt.w) * smoothstep(-0.05, 0.45, n0), uPlNm.y * st_ * ho_ * (0.2 + 0.8 * g_) * smoothstep(0.02, 0.42, n0), hk_) * RECIPROCAL_PI); } }\n';
-+  const PLDIR = 'getDirectionalLightInfo( directionalLight, directLight );';
-+  const PLBEGIN = THREE.ShaderChunk.lights_fragment_begin.replace(PLDIR, PLDIR + '\n directLight.color *= plPass(inverseTransformDirection(directLight.direction, viewMatrix));').split('RE_Direct( directLight,').join('if (uPlK.x < 0.999 || uPlK.y > 0.001) RE_Direct( directLight,').replace('IncidentLight directLight;', 'IncidentLight directLight; vec3 plBd = vec3(0.0), plBs = vec3(0.0);').replace(/(getSpotLightInfo[\s\S]*?)if \(uPlK\.x < 0\.999 \|\| uPlK\.y > 0\.001\) (RE_Direct\( directLight,[^;]*;)/, '$1if (directLight.visible && uPlSt.y > 0.0) { vec3 plb0 = reflectedLight.directDiffuse, plb1 = reflectedLight.directSpecular; $2 plBd += reflectedLight.directDiffuse - plb0; plBs += reflectedLight.directSpecular - plb1; reflectedLight.directDiffuse = plb0; reflectedLight.directSpecular = plb1; }');
-+  const PLHAIRF = '#define HR_ROUND 0.35\n#define HR_LONG (uPlH.w > 0.30)\n#define HR_STR (HR_LONG ? 0.40 : 0.45)\n#define HR_SOFT (HR_LONG ? 0.0290 : 0.0180)\n#define HR_MATTE (HR_LONG ? 0.0310 : 0.0195)\n#define HR_COL vec3(1.10, 1.0, 0.84)\n#define HR_FAR 0.55\n#define HR_DEEP 0.50\n'
-+    + 'vec3 plHN() { return normalize(mix(plN, normalize(vPlW - uPlH.xyz), HR_ROUND)); }\nfloat plHOpen() { return HR_DEEP + (1.0 - HR_DEEP) * plO; }\n'
-+    + 'float plHStrand(vec3 c) { return 1.0 + 2.0 * HR_STR * (smoothstep(0.0006, 0.0080, dot(c, vec3(0.2126, 0.7152, 0.0722))) - 0.5); }\n'
-+    + 'float plPx = 0.0;\n'
-+    + 'float plHairRe(vec3 d, vec3 c) { float k = plHairAt(c); if (k < 0.003) return 0.0; return k * plHOpen() * mix(plHStrand(c), 1.0, 0.7 * plPx) * clamp(dot(d, plHN()) * 0.62 + 0.40, 0.0, 1.0) * HR_SOFT; }\n';
-+  const PLHAIR = '  { float hk = plHairAt(diffuseColor.rgb); if (hk > 0.003) { irradiance *= 1.0 - (0.5 + (uPlE.w > -0.5 ? 0.0 : 0.12 * uPlM.y)) * hk; vec3 sN = plE(plN), fN = plHN(); float fr = 0.85 * plPx; for (int i = 0; i < 3; i++) { vec3 q = i == 0 ? uPlD0 : i == 1 ? uPlD1 : uPlD; sN += (i == 0 ? uPlL0 : i == 1 ? uPlL1 : uPlL) * mix(plPass(q) * clamp(dot(q, plN) * 0.70 + 0.30, 0.0, 1.0), HR_FAR * clamp(dot(q, fN) * 0.70 + 0.30, 0.0, 1.0), fr); }\n'
-+    + '    plHs = hk * HR_COL * HR_MATTE * uPlSt.z * mix(vec3(dot(sN, vec3(0.2126, 0.7152, 0.0722))), sN, 0.3) * uPlK.z * RECIPROCAL_PI * mix(plHStrand(diffuseColor.rgb), 1.0, 0.7 * plPx) * mix(plHOpen(), 0.80, fr); reflectedLight.directSpecular = reflectedLight.directSpecular * (1.0 - hk) + plHs; radiance *= 1.0 - hk; } }\n';
-+  const PLWET = '    if (uPlE.w > -0.5) { vec3 V = inverseTransformDirection(geometryViewDir, viewMatrix), ea = vPlW - uPlEb[0].xyz, eb = vPlW - uPlEb[1].xyz, e = dot(ea, ea) < dot(eb, eb) ? ea : eb; float er = length(e), ew = (1.0 - smoothstep(0.012, 0.08, vSkW.z)) * (1.0 - smoothstep(0.0142, 0.0170, er)) * (1.0 - fcLidK) * uPlEb[0].w;\n'
-+    + '      if (ew > 0.01) { vec3 n = e / max(er, 1e-4), d = reflect(-V, n); reflectedLight.directSpecular += ew * uPlEk.y * (0.028 + 0.30 * pow(1.0 - saturate(dot(n, V)), 5.0)) * mix(0.35, 1.0, plPass(d)) * min(plGrey(plEnv(d, 0.24), 0.45), vec3(1.6)) * uPlK.z * on; }\n'
-+    + '      if (vSkW.w > 0.02) reflectedLight.directSpecular += vSkW.w * uPlEk.z * (0.03 + 0.16 * pow(1.0 - nv, 5.0)) * plso * plGrey(plEnv(r_, 0.34), 0.35) * uPlK.z * on; }\n';
-+  const PLBLACK = 'float hl_ = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hh_ = plHairAt(diffuseColor.rgb); diffuseColor.rgb *= 1.0 - 0.6 * hh_; ';
-+  const PLBACK = ' if (!gl_FrontFacing) { float q_ = smoothstep(0.34, 0.44, distance(vPlW, uPlH.xyz)); if (dot(normalize(vNormal), normalize(vViewPosition)) > -0.2) q_ *= 1.0 - smoothstep(0.14, 0.28, plO); plO = mix(plO, max(plO, 0.85), q_); if (q_ > 0.5) plD = plN; }';
-+  function plHook(sh, U, hair, wet, nose) {
-+    sh.uniforms.uEv = RLU.uEv; sh.uniforms.uPlE = U.e; sh.uniforms.uPlEk = U.ek; sh.uniforms.uPlEb = U.eb;
-+    sh.uniforms.uPlA = U.a; sh.uniforms.uPlB = U.b; sh.uniforms.uPlC = U.c; sh.uniforms.uPlY = U.y; sh.uniforms.uPlK = U.k; sh.uniforms.uPlF = U.f; sh.uniforms.uPlD = U.d; sh.uniforms.uPlL = U.l; sh.uniforms.uPlH = U.h; sh.uniforms.uPlT = U.t; sh.uniforms.uPlLp = U.lp; sh.uniforms.uPlRd = U.rd; sh.uniforms.uPlM = U.m; sh.uniforms.uPlCl = U.cl; sh.uniforms.uPlUp = U.up; sh.uniforms.uPlFr = U.fr; sh.uniforms.uPlJw = U.jw; sh.uniforms.uPlNh = U.nh; sh.uniforms.uPlD0 = U.d0; sh.uniforms.uPlL0 = U.l0; sh.uniforms.uPlD1 = U.d1; sh.uniforms.uPlL1 = U.l1; sh.uniforms.uPlBd = U.bd; sh.uniforms.uPlBc = U.bc; sh.uniforms.uPlNk = U.nk; sh.uniforms.uPlNm = U.nm; sh.uniforms.uPlNa = U.na; sh.uniforms.uPlNb = U.nb; sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st; sh.uniforms.uPlAx = U.ax; sh.uniforms.uPlAy = U.ay;
-+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aSky;\nvarying vec4 vSky;\nvarying vec3 vPlW;')
-+      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 31.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 63.0); }')
-+      .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL + PLHAIRF + (wet || nose ? PLNOSE : 'float plNose(vec3 d) { return 1.0; }\n'))
-+      .replace('#include <emissivemap_fragment>', '{ plRw = fwidth(dot(nonPerturbedNormal, normalize(vViewPosition))); ' + (hair === true ? PLBLACK : '') + (hair ? 'plPx = smoothstep(0.0009, 0.0030, length(fwidth(vPlW))); ' : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = uPlSt.w > 0.5 && vSky.w < 0.02 ? mix(0.92, 0.78, plBodyAt()) : clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? PLEYE + PLLID + 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float s_ = plNeck(), rg = diffuseColor.r / max(diffuseColor.g, 1e-3); plSk = smoothstep(1.12, 1.30, rg) * smoothstep(0.28, 0.42, diffuseColor.b / max(diffuseColor.g, 1e-3)) * smoothstep(0.03, 0.08, diffuseColor.g); ' + (wet ? '' : 'diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * plSk; ') + 'if (s_ != 0.0) { vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk; plNk = mix(1.0, mix(' + PLNECK[0].toFixed(2) + ', ' + PLNECK[1].toFixed(2) + ', smoothstep(-0.03, -0.12, s_)), max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor.rgb *= mix(vec3(1.0), uPlNh, plNw); } } { float cf = uPlM.x * plBodyAt() * (1.0 + 0.8 * smoothstep(uPlY.y + 0.06, uPlY.y - 0.10, vPlW.y)); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } diffuseColor.rgb = plPaint(diffuseColor.rgb); }\n#include <emissivemap_fragment>')
-+      .replace('#include <lights_fragment_begin>', PLBEGIN)
-+      .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
-+        + '  vec3 plt = mix(vec3(1.0), uPlT, max(plSk, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz))));\n'
-+        + '  if (on > 0.001) { plq = plt * plE(normalize(mix(plN, plD, ' + PL.bend.toFixed(2) + '))) * uPlK.z; plq = mix(plq, dot(plq, vec3(0.2126, 0.7152, 0.0722)) * mix(vec3(1.0), uPlSh.xyz, max(plSk, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz)))), uPlNm.x); plq /= 1.0 + max(plq.r, max(plq.g, plq.b)) * uPlK.w; }\n'
-+        + '  reflectedLight.directDiffuse = reflectedLight.directDiffuse * kp + plBd * uPlSt.y; reflectedLight.directSpecular = reflectedLight.directSpecular * kp + plBs * uPlSt.y; irradiance = (irradiance * kp + plq * on) * plS; iblIrradiance *= kp * plS;\n'
-+        + '  float plso = clamp(pow(nv + plO, exp2(-16.0 * material.roughness - 1.0)) - 1.0 + plO, 0.0, 1.0); radiance *= kp * plso;\n'
-+        + '  if (on > 0.001 && uPlL.g > 0.0) { directLight.direction = normalize((viewMatrix * vec4(uPlD, 0.0)).xyz); directLight.color = plt * uPlL * uPlK.z * on * plNk * plPass(uPlD); directLight.visible = true; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }\n'
-+        + PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE + '  reflectedLight.directSpecular = min(reflectedLight.directSpecular * mix(uPlSt.x, 1.0, max(plSk, plEw)), vec3(0.35 + 0.5 * uPlK.z));\n' + (hair === 2 ? '  { float hb_ = plHairAt(diffuseColor.rgb), hl2_ = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hd_ = hb_ * smoothstep(0.030, 0.012, hl2_); reflectedLight.directSpecular *= 1.0 - hb_; if (hd_ > 0.003) { vec3 fN = plHN(); float sN = dot(plE(normalize(mix(plN, vec3(0.0, 1.0, 0.0), 0.35))), vec3(0.2126, 0.7152, 0.0722)) * (1.0 + 0.9 * max(plN.y, 0.0)); for (int i = 0; i < 2; i++) sN += dot(i == 0 ? uPlL0 : uPlL1, vec3(0.2126, 0.7152, 0.0722)) * clamp(dot(i == 0 ? uPlD0 : uPlD1, mix(plN, fN, 0.4)) * 0.70 + 0.30, 0.0, 1.0); reflectedLight.directSpecular += hd_ * HR_COL * HR_MATTE * uPlSt.z * sN * uPlK.z * RECIPROCAL_PI * (0.55 + 0.90 * smoothstep(0.0062, 0.0135, hl2_)) * plHOpen(); } }\n' : hair ? PLHAIR : '')
-+        + (hair ? '  float hkr_ = 1.0 - plHairAt(diffuseColor.rgb);\n' : '  const float hkr_ = 1.0;\n') + '  if (on > 0.001) { vec3 r_ = inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix); radiance += (uPlE.w > -0.5 ? mix(plEnv(r_, material.roughness), plE(r_) * RECIPROCAL_PI, smoothstep(0.45, 0.70, material.roughness)) : plE(r_) * RECIPROCAL_PI) * uPlK.z * on * plso * uPlEk.w * hkr_;\n'
-+        + (wet ? PLWET : '') + '  } }');
-+  }
-+  const plSS = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-+  const _plh = new THREE.Vector3();
-+  const _flC = new THREE.Vector3();
-+  const _plF = new THREE.Vector3();
-+  const plPl = { a: '', b: '', m: 1 };
-+  const plGo = (f) => { const x = f(plPl.a); return plPl.b && plPl.m < 1 ? (x + f(plPl.b)) / 2 * (1 - plPl.m) + x * plPl.m : x; };
-+  const plFill = (nr) => { const f = plGo(p => PLN.fill[plKind(p)]); return f + (1 - nr) * 0.5 * (1 - f); };
-+  const _pls = Array.from({ length: 2 }, () => ({ W: 0, a: 0, e: 0, c: [0, 0, 0], B: 0, b: 0, f: 0, q: [0, 0, 0] }));
-+  const plAz = (S, sg, bt) => { const a0 = PLN.lo + (PLN.hi - PLN.lo) * Math.pow(Math.min(1, S.a / Math.max(S.W, 1e-9) / 85), 1.2); return Math.min(100, a0 + (sg * bt > 0 ? Math.max(0, Math.min(PLN.off[1], sg * bt + PLN.off[0] - a0)) * (1 - plSS(110, 165, Math.abs(bt))) : 0)); };
-+  function plSee(P, U, F, ef, gn, lv, wS) {
-+    const hx = _plh.x, hy = _plh.y + 0.06, hz = _plh.z; let vx = _flC.x - hx, vz = _flC.z - hz; const vn = Math.hypot(vx, vz); if (vn < 1e-3) return 0; vx /= vn; vz /= vn; const Q = null;
-+    body(P, _plF); const bt = Math.atan2(vx * _plF.z - vz * _plF.x, vx * _plF.x + vz * _plF.z) * 57.2958, bk = plSS(100, 150, Math.abs(bt)), pf = plSS(30, 70, Math.abs(bt)) * (1 - plSS(125, 165, Math.abs(bt))), nf = 1 - plSS(1.2, 2.6, vn), ft = Math.atan2(vx * U.fw.z - vz * U.fw.x, vx * U.fw.x + vz * U.fw.z) * 57.2958, mg = Q && Q.mirror && Q.mirror.at, gx = mg ? mg[0] - hx : 0, gz = mg ? mg[2] - hz : 0, gd = Math.max(1e-3, Math.hypot(gx, gz)), gl = mg ? (1 - (1 - (1 - plSS(PLN.glass[0], PLN.glass[1], gd)) * plSS(0.55, 0.80, (vx * gx + vz * gz) / gd) * (1 - plSS(55, 90, Math.abs(ft)))) * plSS(PLN.glass[9], PLN.glass[10], Math.hypot(_flC.x - mg[0], _flC.z - mg[2]))) * (1 - plSS(PLN.glass[7], PLN.glass[8], vn)) : 0; let bW = 0, bN = 0, sF = 0, bA = 0;
-+    for (const s of _pls) { s.W = s.a = s.e = s.B = s.b = s.f = 0; s.c[0] = s.c[1] = s.c[2] = s.q[0] = s.q[1] = s.q[2] = 0; }
-+    for (const l of F) { let k = 1; if (!(k > 0.004)) continue; if (!l.wide) { const ax = l.at[0] - _flC.x, ay = l.at[1] - _flC.y, az = l.at[2] - _flC.z, c = (ax * (hx - _flC.x) + ay * (hy - _flC.y) + az * (hz - _flC.z)) / Math.max(1e-6, Math.hypot(ax, ay, az) * Math.hypot(hx - _flC.x, hy - _flC.y, hz - _flC.z)); const lx = l.at[0] - hx, lz = l.at[2] - hz; k *= 1 + PLN.seen[0] * (1 - plSS(PLN.seen[1], PLN.seen[2], Math.acos(Math.max(-1, Math.min(1, c))) * 57.2958)) * (1 - plSS(PLN.seen[3], PLN.seen[4], Math.abs(Math.atan2(vx * lz - vz * lx, vx * lx + vz * lz)) * 57.2958)); }
-+      const dx = (l.wide ? Math.max(l.at[0] - l.wide, Math.min(l.at[0] + l.wide, hx)) : l.at[0]) - hx, dy = l.at[1] - hy, dz = l.at[2] - hz, dl = Math.hypot(dx, dz), E = k * l.e, ar = Math.atan2(vx * dz - vz * dx, vx * dx + vz * dz), A = Math.abs(ar) * 57.2958, sn = Math.sin(ar), el = Math.atan2(dy, Math.max(dl, 0.05)) * 57.2958;
-+      const ov = l.wide ? plSS(0.15, 1.2, Math.abs(dz)) : 1, os = plSS(0.05, 0.6, dl), wa = Math.pow(E, PLN.pw) * (1 - 0.55 * plSS(140, 178, A)) * ov, w = wa * (1 - (PLN.behind || 0) * plSS(95, 140, A)), ac = A > 60 ? 60 + (A - 60) * 0.36 : A, b = Math.min(E, 1.2) * plSS(PLN.rim[2], PLN.rim[3], A) * ov * os * (l.win ? PLN.rim[4] : 1); bW += w; bN += w; bA += wa; sF += w * (1 - plSS(75, 120, A));
-+      for (let i = 0; i < 2; i++) { const S = _pls[i], m = plSS(-0.35, 0.35, (i ? sn : -sn) * os); if (m < 1e-3) continue; const p = w * m, g = b * m; S.W += p; S.a += p * ac; S.e += p * el; S.B += g; S.b += g * (138 + 22 * plSS(70, 175, A)); S.f += g * Math.max(8, Math.min(20, el)); for (let j = 0; j < 3; j++) { S.c[j] += p * l.c[j]; S.q[j] += g * l.c[j]; } } }
-+    const bf = 1 - PLN.wide[0] * plSS(PLN.wide[1], PLN.wide[2], vn), T = (1 - (1 - PLN.glass[6]) * gl) * lit(P, ef) * Math.sqrt(lv) * plSS(0.02, 0.35, bW > 1e-9 ? bN / bW : 0), E0 = _pls.map(s => Math.pow(s.W, 1 / PLN.pw)), sid0 = plGo(p => PLN.bias[plKind(p)]) * (1 - pf) + PLN.face * Math.sin(bt / 57.2958) * pf, en = Math.pow(_pls[0].W + _pls[1].W, 1 / PLN.pw), nr0 = en / (en + plGo(p => PLN.near[plKind(p)])), nr = nr0 + (1 - nr0) * gl, dm = PLN.dom[0] * (1 + PLN.dom[1] * (1 - nr)), Y0 = Math.pow(E0[0] * (1 - sid0), dm), Y1 = Math.pow(E0[1] * (1 + sid0), dm), fq = (Y0 * plSS(PLN.lean[1], PLN.lean[2], Math.abs(ft + plAz(_pls[0], -1, bt))) + Y1 * plSS(PLN.lean[1], PLN.lean[2], Math.abs(ft - plAz(_pls[1], 1, bt)))) / Math.max(1e-12, Y0 + Y1) * plSS(4, 12, Math.abs(ft)) * (1 - plSS(100, 140, Math.abs(ft))) * (1 - plSS(PLN.lean[3], PLN.lean[4], Math.max(E0[0], E0[1]) / Math.max(1e-6, Math.min(E0[0], E0[1])))), side = sid0 + (PLN.lean[0] * Math.sign(ft) - sid0) * fq, X0 = Math.pow(E0[0] * (1 - side), dm), X1 = Math.pow(E0[1] * (1 + side), dm), ka = Math.atan2(0.866 * (X1 - X0) / Math.max(1e-12, X0 + X1), 0.5) * 57.2958, aw = plSS(75, 125, Math.abs(((ft - ka + 540) % 360) - 180)) * (1 - plSS(95, 130, Math.abs(ft))), f = plFill(nr) * (plSee.dark = (1 - bk * nf * PLN.back[2]) * (1 + PLN.turn * aw) * (1 - PLN.glass[3] * gl)), T2 = T * (1 - (PLN.behind || 0) * 0.3 * (1 - bW / Math.max(1e-9, bA))) * (1 - bk * bf * (PLN.back[0] + PLN.back[1] * nf)) * (1 - bk * bf * PLN.back[3] * (1 - sF / Math.max(1e-9, bW))), K = Math.max(0.2 * T2, T2 - f * ef * gn) / Math.max(gn, 0.05);
-+    const way = (o, az, el) => { const a = az / 57.2958, e = el / 57.2958, c = Math.cos(e); o.set((vx * Math.cos(a) - vz * Math.sin(a)) * c, Math.sin(e), (vz * Math.cos(a) + vx * Math.sin(a)) * c); };
-+    for (let i = 0; i < 2; i++) { const S = _pls[i], sg = i ? 1 : -1, D = i ? U.d1.value : U.d0.value, L = i ? U.l1.value : U.l0.value, sh = X0 + X1 > 1e-12 ? (i ? X1 : X0) / (X0 + X1) : 0, w = Math.max(S.W, 1e-9);
-+      const az = Math.max(plAz(S, sg, bt), PLN.glass[4] * gl), el = PLN.glass[5] * gl + 6 * Math.log(Math.exp(Math.min(75, S.e / w) / 6) + Math.exp(PLN.up / 6)); way(D, S.W > 1e-9 ? sg * az : sg * 60, S.W > 1e-9 ? Math.min(el, 48) : PLN.up); L.set(S.c[0] / w, S.c[1] / w, S.c[2] / w).multiplyScalar(K * sh * wS);
-+      const g = Math.max(S.B, 1e-9); way(U.bd.value[i], sg * (S.B > 1e-9 ? S.b / g : 140), S.B > 1e-9 ? S.f / g : 10); U.bc.value[i].set(S.q[0] / g, S.q[1] / g, S.q[2] / g).multiplyScalar(PLN.rim[0] * (P.who.rim == null ? 1 : P.who.rim) * 2 * T * S.B / (S.B + PLN.rim[1]) / Math.max(gn, 0.05) * wS); }
-+    return nr;
-+  }
-+  const PLFLOOR = { geo: null, vs: 'uniform vec4 uC;\nuniform vec2 uG;\nvarying vec2 vP;\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + dot(vP, uG), uC.z + vP.y, 1.0); }',
-+    fs: 'uniform vec4 uC;\nuniform vec4 uJ[7];\nuniform vec4 uT[4];\nuniform vec4 uL;\nuniform float uS;\nvarying vec2 vP;\n'
-+      + 'float plAo(vec4 a, vec4 b) { vec3 p = vec3(vP.x, 0.0, vP.y), ba = b.xyz - a.xyz, pa = p - a.xyz; float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0), r = mix(a.w, b.w, h); vec3 d = a.xyz + ba * h - p; float l2 = max(dot(d, d), 1e-5); return 1.0 - clamp(d.y / sqrt(l2), 0.0, 1.0) * min(1.0, r * r / l2); }\n'
-+      + 'float plSh(vec4 a, vec4 b) { vec3 p = vec3(vP.x, 0.0, vP.y), ba = b.xyz - a.xyz, oa = p - a.xyz; float k = dot(uL.xyz, ba), bb = max(dot(ba, ba), 1e-5), ob = dot(oa, ba), od = dot(oa, uL.xyz), t = (k * ob - bb * od) / max(bb - k * k, 1e-4), s = clamp((ob + t * k) / bb, 0.0, 1.0); t = max(0.0, s * k - od); float w = 0.02 + 0.20 * t, d = length(oa + uL.xyz * t - ba * s) - mix(a.w, b.w, s); return smoothstep(-w, w, d); }\n'
-+      + 'void main() { float f = length(vP) / uC.w; if (f >= 1.0) discard; float ao = plAo(uJ[0], uJ[1]) * plAo(uJ[2], uJ[3]) * plAo(uJ[1], uJ[4]) * plAo(uJ[3], uJ[4]) * plAo(uJ[4], uJ[5]); ao *= ao * plAo(uT[0], uT[1]) * plAo(uT[2], uT[3]); float sh = min(min(plSh(uJ[0], uJ[1]), plSh(uJ[2], uJ[3])), min(min(plSh(uJ[1], uJ[4]), plSh(uJ[3], uJ[4])), min(plSh(uJ[4], uJ[5]), plSh(uJ[5], uJ[6]))));\n'
-+      + '  gl_FragColor = vec4(vec3(mix(1.0, ao * (1.0 - uL.w * (1.0 - sh)), uS * (1.0 - smoothstep(0.62, 1.0, f)))), 1.0); }' };
-+  const PLFJ = [['LeftFoot', 0.055], ['LeftLeg', 0.065], ['RightFoot', 0.055], ['RightLeg', 0.065], ['Hips', 0.15], ['neck', 0.13], ['Head', 0.10]];
-+  const _plj = new THREE.Vector3();
-+  function plFloor(P, U, cab, on, only) {
-+    if (!P.bone) return; let F = P.plF; if (!F) { const J = PLFJ.map(([n]) => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); if (J.some(b => !b)) { P.plF = { no: true }; return; }
-+      if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); own(PLFLOOR.geo); }
-+      const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
-+        uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uG: { value: new THREE.Vector2(0, 0) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uT: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 9, 0, 0.001)) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); own(m);
-+      const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; root.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); F = P.plF = { J, q, u: m.uniforms, toe, ank: P.ank || 0.13 }; }
-+    if (F.no || only) return; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
-+    const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
-+    const g_ = ground(P, x, z), y = g_[0], G = u.uG.value.set(g_[1], g_[2]); C.set(x, y + 0.014, z, 1.3); const yAt = (a, b) => y + (a - x) * G.x + (b - z) * G.y;
-+    const sh = u.uT.value; for (let i = 0; i < 2; i++) { const a = V[i * 2], A = sh[i * 2], B = sh[i * 2 + 1], up = Math.max(0, a.y - yAt(a.x, a.z) - F.ank); A.set(a.x - x, 0.045 + up, a.z - z, 0.046); if (F.toe[i]) { F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj); B.set(_plj.x - x, 0.04, _plj.z - z, 0.044); } else B.copy(A); }
-+    for (const v of V) { const y_ = yAt(v.x, v.z); v.x -= x; v.y = Math.max(0.03, v.y - y_ - (v === V[0] || v === V[2] ? F.ank - 0.045 : 0)); v.z -= z; }
-+    const d = U.d.value, fl = U.su, l = U.sl, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);
-+    u.uL.value.set(d.x * c, e, d.z * c, on > 0.02 ? Math.min(0.72, kl / Math.max(1e-3, fl) * 1.2) : 0.3); u.uS.value = PL.floor; }
-+  return { RLP, PL, PLM, PLMX, PLN, PLSHD1, PLWHITE, PLNECK, PLJAW, plV3, plU, PLGLSL, PLEYE, PLLID, PLNOSE, PLONE, PLEDGE, PLHAIRF, PLHAIR, PLWET, PLBLACK, PLBACK, plHook, plSS, _plh, _flC, plPl, plGo, plFill, plAz, plSee, PLFLOOR, PLFJ, plFloor };
-+}
 diff --git a/src/main.js b/src/main.js
 index cb558aca..49f86a5e 100644
 --- a/src/main.js
