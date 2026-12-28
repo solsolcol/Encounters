@@ -1,6 +1,6 @@
 # Master Z's Encounters — The Game
 
-**PAUSED AT CHAD'S WORD, 25 Dec 2026 (R260: 93 % of his week used, reset on Monday): docs/V35.0-RESUME.md SAYS WHERE EVERY PIECE STANDS AND WHAT COMES NEXT. READ IT FIRST** (this line goes out when all of it is taken up again).
+**THE OLDER CHAPTERS ARE BEING LIFTED TO THE FINALE'S LEVEL, BACKWARDS, NOTHING REMOVED (his R238 to R244; begun again 28 Dec 2026 at his R290): docs/V35.0-ALL-CHAPTERS-PLAN.md, THE TABLE in its section 3, SAYS WHERE EVERY CHAPTER STANDS. READ IT FIRST**; the pieces that wait and how each is picked up: docs/V35.0-RESUME.md; after a restart: docs/WORKFLOW.md, "WHEN THE MACHINE RESTARTS", and masters/v35.0/wip/START.md.
 
 A 3D first-person horror-education game from Master Z's Spiritual Encounters (encounters.triplegem.asia, Triple Gem
 Affiliation Consultancy, Singapore). Multi-chapter; each chapter: one small dense location, one supernatural encounter, one decision with
