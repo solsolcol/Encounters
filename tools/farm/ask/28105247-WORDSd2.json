@@ -1,0 +1,28 @@
+{
+ "id": "28105247-WORDSd2",
+ "by": "WORDSd2",
+ "commit": "843e17d45fa9216c22ca585d5c507d573ed2c5a1",
+ "rank": 2,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "net e5c1 with D",
+   "run": "node tools/net/net.mjs check e5c1 --build dist",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c3 with D",
+   "run": "node tools/net/net.mjs check e4c3 --build dist",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c1 without D",
+   "run": "node tools/net/net.mjs check e5c1 --build dist --allow none",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28105247-WORDSd2.patch"
+}
