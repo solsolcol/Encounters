@@ -1,0 +1,39 @@
+{
+ "id": "28121708-MAINB7",
+ "by": "MAINB7",
+ "commit": "a1198ca7d2c17e1f1500eb9ba971b59d3f48473f",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "motion phone",
+   "run": "node tools/filmcheck/plain.mjs --chapter e5c4 --frame phone",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "motion desk",
+   "run": "node tools/filmcheck/plain.mjs --chapter e5c4 --frame desk",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "net",
+   "run": "node tools/net/net.mjs check e5c4 e5c5 e5c3",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "inventory",
+   "run": "node tools/inventory.mjs e5c4 --run",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "walk",
+   "run": "node runtests.mjs walk",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28121708-MAINB7.patch"
+}
