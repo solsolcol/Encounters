@@ -15,3 +15,4 @@ Ending D: Uncle Benny sits at (10.81, 0.13); your own way in it stops 3.4 m shor
 - ENDINGS A, B, C, the road home: the film's eye now walks EVENLY from cut to cut, 1.4 metres a second at the first picture and at the last (it had set off as the picture came and stopped before it went). In A your body still begins from a stand at 22.47 (snap of the hips, 18.9): he may walk already at T.walk.
 - ENDING B, the altar, 47.3 to 66.7: he stands in the altar (x 295.7, z 0.3), 47 points of him.
 - ENDING D: he may stand at (296.25, -0.35) in the room: Auntie Rose comes to (295.86, -1.18).
+- ENDING D, the room in the morning: he may stand at (296.25, -0.35). `roadSoft(s, d)` (c_yhome.js) is roadPos without its hop of 4 to 13 mm at every step: for his walks beside the footway's middle.

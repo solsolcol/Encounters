@@ -14,7 +14,7 @@
     const LAMP = 0xffe0b0, MOON = 0xc9d8ff, PHONE = 0xe2ebff, lit = (L) => L.map(q => q.eyes ? q : Object.assign({ torch: 0 }, q));
     const FN_ = (a, d, y) => { const [x, z] = roadPos(RS.stair + a, d); return [x, y, z]; };      // (at the hospital: metres along the road from the stair's foot, across it, up)
     /* THE LIGHT IS DIRECTED, never lit (28 Dec 2026): every face at the hospital and under the tree has the thing that lights it in the story: what their phones throw up off the path (cool, from below: people lit by what they hold); the road's own lamp (sodium, from the side it stands); the boy's torch where he dropped it (warm, from the ground beside his foot). Side and height only: how strong is the people's own light's (src/light) */
-    const UPLIT = (side, up = -12) => ({ side, up, color: PHONE, wide: 70, far: 2.4 }), POST = (side, up = 22) => ({ side, up, color: LAMP, wide: 55, far: 3 }), FELL = (side, up = -16) => ({ side, up, color: 0xffe6b8, wide: 70, far: 2.4 });
+    const UPLIT = (side, up = -12) => ({ side, up, color: PHONE, wide: 70, far: 1.8 }), POST = (side, up = 22) => ({ side, up, color: LAMP, wide: 55, far: 3 }), FELL = (side, up = -16) => ({ side, up, color: 0xffe6b8, wide: 70, far: 2.4 });
     const SKY = { side: -115, up: 42, k: 2.2, color: MOON, wide: 60, far: 14 };
     const SHOTS = {
       /* ---------------------------------------------------------------- A GOOD EVENING. Ten people after supper talk themselves into a walk in the dark; and there is one among them nobody is watching.
@@ -49,8 +49,7 @@
       /* ---------------------------------------------------------------- NOTHING TO SEE. They came to see something, there is nothing to see, and that is when they stop being careful. Of the ten only two do not look at it: he, who stands with his back to it; and the boy, who looks back down the road */
       fence: (F) => [
         { t: 0, eyes: true, why: 'the place itself: his torch goes up the stair to the fence, the wall, the name' },
-        { t: F.js54f1 - 0.2, only: 'phone', wide: [1.0, 1.42, -166.35], at: [1.5, 1.4, -170.4], fov: 50, key: UPLIT(-30), focus: 'ryan', rack: [[2.4, ['lily', 'benny', 'rose']]], why: 'eight faces turned up to it, let down; and the ninth, nearest to us, who looks the other way: at the road home' },
-        { t: F.js54f1 - 0.2, only: 'desktop', wide: FN_(-5.4, -5.9, 2.7), at: FN_(-5.55, 0.6, 1.05), fov: 33, key: { side: -40, up: 10, k: 2.6, color: PHONE, wide: 75, far: 7 }, why: 'from the stair: faces turned up at it by twos and threes, let down. The boy is not looking at it' },
+        { t: F.js54f1 - 0.2, wide: [FN_(-10.9, -0.3, 1.45), FN_(-11.2, -1.3, 1.45)], at: [FN_(-8.03, 0.58, 1.22), FN_(-7.55, 0.33, 1.3)], fov: [42, 29], key: UPLIT(-30), focus: ['jason', 'rose', 'benny', 'lily'], rack: [[3.3, 'ryan']], why: 'faces one behind another, turned up to it, let down; and before them all, nearest to us, one who does not look at it: he looks back down the road they came by. As at the supper: they all look one way, and he the other' },
         { t: F.bn54f1 - 0.25, wide: [FN_(-4.1, -1.45, 1.36), FN_(-5.7, -2.0, 1.34)], at: [FN_(-5.75, 0.5, 1.4), FN_(-5.72, 0.5, 1.42)], fov: [31, 21], key: UPLIT(-32), focus: 'benny', push: 1.18, out: ['desmond'], why: 'the one kind move of the film: he sees a hospital, where people were looked after; and she, who knows all his stories, listens to this one' },
         { t: F.ml54f1 - 0.2, wide: [-3.7, 1.6, -174.4], at: [[-23.6, 11.6, -158.4], [-22.7, 12.4, -157.4]], fov: [10, 7], torch: 1, why: 'her look, answered: the board, the line they do not cross' },
         { t: F.zv54f1 - 0.15, wide: [[2.6, 1.4, -178.4], [2.6, 1.4, -178.4]], at: [-6.3, 2.75, -171.0], fov: [60, 48], key: SKY, why: 'he stands between them and it, small under it' },
@@ -66,25 +65,25 @@
       /* ---------------------------------------------------------------- THE BOY SAYS IT. His back; then from where it sits; then his face; then the face of the one who knows that look from the inside. Nothing moves in any of them */
       turn: (T) => [
         { t: 0, eyes: true, why: 'the boy\'s back on the path under the great limb: said without a face; then, the chapter\'s own cut, from above, through the leaves' },
-        { t: T.back, face: 'ryan', size: [0.28, 0.32], eye: BOY, hand: 0, key: FELL(38), why: 'at last his face, from in front: lifted past us' },
+        { t: T.back, face: 'ryan', size: [0.28, 0.32], x: [0.04, -0.26], eye: BOY, hand: 0, key: FELL(38), why: 'at last his face, from in front: lifted past us' },
         { t: T.zv54t1 + 2.3, face: 'zavier', size: [0.22, 0.27], side: 20, push: 1.35, key: POST(-40), why: 'he had that look himself once: so it falls on him' },
         { t: T.stop - 0.45, eyes: true, why: 'the question: the boy' }
       ],
       /* ---------------------------------------------------------------- A · DON'T LOOK. JUST WALK. Not knowing what it is, he knows what not to do; and he brings them home by keeping their eyes on the ground. Nobody in it looks back: we do, and see the tree behind them, and nothing happens */
       A: (T) => [
         { t: 0, eyes: true, why: 'he says it to the boy\'s back' },
-        { t: T.ry54A1 - 0.1, wide: BOY, at: [[10.95, 1.42, -19.25], [11.0, 1.4, -19.2]], fov: [52, 38], hand: 0, key: FELL(38), focus: 'ryan', rack: [[6.0, 'zavier']], why: 'ONE PICTURE: the boy\'s face, held by it; behind him, small, the man who said it comes up the path, is there, and turns him round. The boy\'s back is to us, and to it' },
+        { t: T.ry54A1 - 0.1, wide: BOY, at: [[10.95, 1.42, -19.25], [10.61, 1.4, -19.2]], fov: [52, 38], hand: 0, key: FELL(38), focus: 'ryan', rack: [[6.0, 'zavier']], why: 'ONE PICTURE: the boy\'s face, held by it; behind him, small, the man who said it comes up the path, is there, and turns him round. The boy\'s back is to us, and to it' },
         { t: T.hold - 0.25, eyes: true, why: 'the walk is the player\'s: his eyes, on the ground' },
-        { t: T.ds54A1 - 0.12, two: ['desmond', 'jason'], eye: [11.4, 1.6, -11.4], cut: 'waist', only: 'desktop', key: UPLIT(-25), out: ['ryan', 'zavier'], why: 'two ways to be afraid: one will not look, one cannot help wanting to' },
+        { t: T.ds54A1 - 0.12, two: ['desmond', 'jason'], eye: [11.4, 1.6, -11.4], cut: 'waist', only: 'desktop', key: UPLIT(-55, -18), out: ['ryan', 'zavier'], why: 'two ways to be afraid: one will not look, one cannot help wanting to' },
         { t: T.ds54A1 - 0.12, only: 'phone', face: 'desmond', eye: [11.35, 1.55, -10.9], size: 0.2, key: UPLIT(-25), out: ['ryan', 'zavier'], why: 'one way to be afraid: he will not look' },
         { t: T.js54A1 - 0.15, only: 'phone', face: 'jason', eye: [11.55, 1.55, -10.9], size: 0.2, key: UPLIT(-25), out: ['ryan', 'zavier'], why: 'and the other: he cannot help wanting to' },
         { t: T.zv54A3 - 0.15, only: 'desktop', two: ['zavier', 'ryan'], eye: [11.25, 1.5, -8.3], cut: 'waist', key: POST(-35), out: ['desmond', 'jason'], why: '"Walk first." Behind them, for us to see and not for them, the tree' },
         { t: T.zv54A3 - 0.15, only: 'phone', face: 'zavier', eye: [11.2, 1.5, -7.9], size: 0.2, key: POST(-35), out: ['desmond', 'jason', 'ryan'], why: '"Walk first." Behind him, for us to see and not for him, the tree' },
-        { t: T.walk, with: 'zavier', from: 'before', key: POST(-35), far: [3.3, 2.5], fov: [50, 40], x: [0.4, 0.3], aside: -0.35, out: ['desmond', 'jason'], why: 'we go home with the two of them, backwards, the tree behind them all the way: nobody looks round, and nothing comes' },
+        { t: T.walk, wide: [[11.35, 2.2, -1.2], [11.3, 2.15, -1.4]], at: [[11.6, 1.3, -9.0], [11.5, 1.35, -9.0]], fov: [44, 34], to: { eye: [[10.75, 1.6, 5.2], [10.7, 1.56, 4.9]], at: [[9.5, 1.3, -2.8], [10.6, 1.35, -3.0]], fov: [54, 34] }, starts: 2.2, ends: 9.2, focus: 'zavier', key: { side: -35, up: 22, color: LAMP, wide: 75, far: 6 }, out: ['desmond', 'jason'], why: 'from behind the backs of those who only looked: he comes out through them with the boy, and they fall in behind; and we go home before them, backwards, the tree behind them all the way: nobody looks round, and nothing comes' },
         { t: T.zv54A4 + 7.6, wide: [10.3, 1.2, -17.5], at: [9.7, 1.3, 8.0], fov: [24, 16], hand: 0, why: '"And most importantly, we left.": from where it stays. Ten backs going into the light' },
         { t: T.village, only: 'desktop', two: ['lily', 'ryan'], cut: 'chest', out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
         { t: T.village, only: 'phone', over: 'lily', on: 'ryan', size: 0.19, out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
-        { t: T.zv54A5 - 0.15, wide: [1.35, 1.72, 76.7], at: [[-0.65, 1.3, 83.4], [-0.35, 1.3, 83.4]], fov: [50, 34], why: 'past him, who still stands between them and the dark: all of them look at him, the boy too' },
+        { t: T.zv54A5 - 0.15, wide: [[1.35, 1.72, 76.7], [-1.9, 1.7, 76.6]], at: [[-0.65, 1.3, 83.4], [-0.03, 1.3, 83.14]], fov: [50, 31], why: 'past him, who still stands between them and the dark: all of them look at him, the boy too' },
         Object.assign({ t: T.morning, why: 'the morning after, one is ill: the door, who stands in it' }, DOOR),
         { t: T.ly54A2 - 0.2, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.5], cut: 'chest', focus: 'lily', rack: [[2.7, 'ryan'], [5.2, 'lily']], why: 'her worry before, his fever behind it' },
         { t: T.zv54A7 - 0.2, wide: [[296.85, 1.5, 0.6], [297.4, 1.5, 0.6]], at: [[296.4, 1.34, -2.3], [296.2, 1.36, -1.6]], fov: [44, 34], to: { at: [[296.72, 1.32, -2.0], [296.3, 1.35, -1.65]] }, starts: [1.1, 0.4], ends: [3.7, 3.0], focus: 'ryan', why: 'past his shoulder, they come in: the first thing he asks is a doctor' },
@@ -102,7 +101,7 @@
       B: (T) => [
         { t: 0, wide: [11.25, 1.8, -1.3], at: [11.3, 1.2, -12], fov: [50, 36], why: '"Stay where you are": from behind them all: he goes to the boy; and one after another they go after him' },
         { t: T.go + 4.75, over: 'zavier', on: 'ryan', eye: [[10.9, 1.62, -21.55], [11.25, 1.64, -21.35]], x: [-0.3, -0.18], size: [0.17, 0.22], key: FELL(30), focus: 'ryan', rack: [[7.0, 'ravi']], why: 'he stands between it and the boy, close, and sees only him: the breath, the gold, "...Brother?". It worked. And behind, soft, eight people come and stand; the focus goes to them as their faces tip up' },
-        { t: T.ml54B1 - 0.2, only: 'desktop', wide: [11.7, 1.5, -20.2], at: [8.67, 1.36, -19.56], fov: 36, key: FELL(-25, -20), focus: ['rose', 'benny', 'jason', 'meiling'], out: ['zavier', 'mala', 'ravi'], why: 'past the boy, who is himself again: the others are not. "Got something ah?" "Where? Where?"' },
+        { t: T.ml54B1 - 0.2, only: 'desktop', wide: [10.4, 1.42, -23.3], at: [9.17, 1.46, -19.92], fov: 34, key: FELL(-38, -14), focus: ['rose', 'benny', 'jason', 'meiling'], out: ['zavier', 'mala', 'ravi', 'ryan'], why: 'the boy is himself again: the others are not. Faces one behind another, tipped up at something over us. "Got something ah?" "Where? Where?"' },
         { t: T.ml54B1 - 0.2, only: 'phone', face: 'meiling', size: 0.2, side: 20, key: FELL(-25, -20), out: ['mala'], why: '"Got something ah?"' },
         { t: T.js54B1 - 0.15, only: 'phone', two: ['jason', 'rose'], cut: 'waist', key: FELL(-25, -20), why: '"Where? Where?"' },
         { t: T.zv54B3 - 0.1, wide: BRANCH, at: [9.7, 0.2, -18.6], fov: [36, 27], hand: 0, why: 'FROM ABOVE, once: what he had not seen: eight faces turned up to it, and two that are not' },
@@ -126,17 +125,17 @@
       ],
       /* ---------------------------------------------------------------- C · WHAT DO YOU SEE? A question is a pointing finger. Each word turns another face up, and the last is his own */
       C: (T) => [
-        { t: 0, wide: BOY, at: [[10.95, 1.42, -19.25], [11.0, 1.4, -19.2]], fov: [52, 38], to: { at: [[11.22, 1.42, -19.45], [11.0, 1.4, -19.2]] }, starts: 2.6, ends: 5.2, hand: 0, key: FELL(38), focus: 'ryan', rack: [[4.2, 'zavier']], why: 'the same picture of the boy; the man comes up behind him, stands beside him, and looks where he looks' },
-        { t: T.ry54C1 - 0.15, only: 'desktop', face: 'ryan', size: 0.31, eye: [10.35, 1.42, -21.0], hand: 0, key: FELL(38), why: 'he is asked, so he tells: "Like somebody sitting."' },
+        { t: 0, wide: BOY, at: [[10.95, 1.42, -19.25], [10.61, 1.4, -19.2]], fov: [52, 38], to: { at: [[11.22, 1.42, -19.45], [10.72, 1.4, -19.2]] }, starts: 2.6, ends: 5.2, hand: 0, key: FELL(38), focus: 'ryan', rack: [[4.2, 'zavier']], why: 'the same picture of the boy; the man comes up behind him, stands beside him, and looks where he looks' },
+        { t: T.ry54C1 - 0.15, only: 'desktop', face: 'ryan', size: 0.31, x: -0.1, eye: [10.35, 1.42, -21.0], hand: 0, key: FELL(38), why: 'he is asked, so he tells: "Like somebody sitting."' },
         { t: T.ry54C1 - 0.15, only: 'phone', face: 'ryan', size: 0.26, eye: [10.35, 1.42, -21.0], hand: 0, key: FELL(38), out: ['zavier'], why: 'he is asked, so he tells: "Like somebody sitting."' },
         { t: T.js54C1 - 0.2, wide: [11.3, 1.5, -13.6], at: [[11.92, 1.4, -9.05], [11.75, 1.4, -9.0]], fov: [46, 32], key: POST(-35), focus: 'jason', rack: [[2.0, 'lily']], why: 'the first face goes up: Jason comes to see. Behind him she calls him back, and it is too late' },
-        { t: T.zv54C2 - 0.15, face: 'zavier', size: [0.26, 0.31], side: 20, key: FELL(-30), why: 'he cannot leave it: "Sitting how?"' },
+        { t: T.zv54C2 - 0.15, face: 'zavier', size: [0.26, 0.31], side: 20, x: [0.12, 0.42], key: FELL(-30), why: 'he cannot leave it: "Sitting how?"' },
         { t: T.ry54C2 - 0.1, face: 'meiling', size: [0.21, 0.25], far: [1.9, 2.1], side: 12, key: UPLIT(-28), out: ['benny', 'ravi', 'mala', 'lily', 'desmond', 'rose'], why: '"Legs hanging down.": a word, and who hears it, and looks' },
         { t: T.ry54C2 + C2LONG, face: 'rose', size: [0.21, 0.25], far: [1.9, 2.1], side: -12, key: UPLIT(28), out: ['benny', 'ravi', 'mala', 'lily', 'desmond', 'meiling'], why: '"Long.": another word, another face' },
         { t: T.ry54C2 + C2HEAD, wide: [10.35, 1.4, -21.0], at: [11.05, 1.5, -19.6], fov: [34, 24], hand: 0, key: FELL(38), why: '"The head is like this.": he shows it' },
         { t: T.up - 0.12, eyes: true, why: 'and his own eyes go up' },
         { t: T.up + 1.36, wide: BRANCH, at: [11.0, 0.4, -16.2], fov: [48, 38], hand: 0, why: 'FROM ABOVE, once: "It\'s looking at me." All of them look into the lens' },
-        { t: T.zv54C3 - 0.12, face: 'zavier', size: [0.26, 0.31], side: 18, key: FELL(-30), why: 'he hears himself: "Eyes down."' },
+        { t: T.zv54C3 - 0.12, face: 'zavier', eye: [11.35, 1.5, -16.75], size: [0.26, 0.31], x: [0.08, 0.35], key: POST(-35), why: 'he hears himself; and he turns round to all of them: "Eyes down." Beside him the boy\'s back: he still looks' },
         { t: T.zv54C4 - 0.1, wide: [13.6, 0.22, -6.6], at: [11.2, 0.35, -6.2], fov: [52, 36], why: 'where eyes are safe: feet, going home' },
         { t: T.walk, with: 'zavier', from: 'before', key: POST(-35), far: [3.3, 2.5], fov: [50, 40], x: [0.4, 0.3], aside: -0.35, why: 'he does not look at any of them' },
         { t: T.village, face: 'jason', size: [0.15, 0.17], side: 14, far: [2.6, 2.9], out: ['meiling', 'desmond', 'ravi', 'mala', 'benny'], why: 'three who say what they saw, and with each of them it comes closer: he saw nothing' },
@@ -161,12 +160,12 @@
         { t: T.ry54D1 - 0.1, wide: BOY, at: [[11.14, 1.45, -19.3], [11.0, 1.43, -19.2]], fov: [52, 38], hand: 0, key: FELL(38), why: 'the same picture of the boy: nobody comes to him. Ten lights go over his head' },
         { t: T.ry54D2 - 0.12, face: 'ryan', size: [0.3, 0.35], eye: [10.4, 1.45, -21.1], hand: 0, key: FELL(38), why: '"It\'s not sitting anymore."' },
         { t: T.rs54D1 - 0.35, wide: [10.95, 1.4, -1.5], at: [[10.85, 1.3, -8.0], [11.1, 1.3, -8.0]], fov: [54, 40], hand: 0, why: 'AND WE ARE DOWN HERE, at their own height, behind their backs. Auntie Rose turns round' },
-        { t: T.zv54D2 - 0.1, wide: [10.1, 1.4, 4.4], at: [11.2, 1.3, -5.0], fov: [54, 40], why: 'they run past us, and when they are past he is there, too far off, calling' },
-        { t: T.walk + 0.26, with: 'jason', from: 'before', key: POST(-35), far: [2.1, 1.9], fov: [46, 34], out: ['benny'], why: 'a slipper on the road, a man\'s breath: he hears it, and he is the only one who stops' },
-        { t: T.walk + 1.52, wide: [8.5, 0.55, 3.4], at: [10.5, 0.75, 5.4], fov: [54, 42], key: UPLIT(-35, 6), why: 'Uncle Benny is down. The one who laughs at everything is the one who turns back' },
-        { t: T.zv54D3 - 0.1, wide: [10.35, 0.62, 7.3], at: [10.5, 0.95, 3.2], fov: [52, 40], key: UPLIT(-35, 6), out: ['mala', 'ravi', 'desmond'], why: 'the two on the ground; and over them, where he has stopped, the one who told them it was nothing' },
-        { t: T.village, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.17, 0.2], why: 'she calls him to account, before all of them' },
-        { t: T.zv54D4 - 0.15, over: 'lily', on: 'zavier', size: [0.21, 0.26], why: 'he meant well' },
+        { t: T.zv54D2 - 0.1, wide: [10.1, 1.4, 4.4], at: [11.2, 1.3, -5.0], fov: [54, 40], key: { side: -30, up: -6, color: PHONE, wide: 75, far: 5 }, why: 'they run past us, and when they are past he is there, too far off, calling' },
+        { t: T.walk + 0.26, with: 'jason', from: 'before', key: POST(60, 15), far: [2.1, 1.9], fov: [46, 34], out: ['benny'], why: 'a slipper on the road, a man\'s breath: he hears it, and he is the only one who stops' },
+        { t: T.walk + 1.52, wide: [[10.6, 0.62, -2.2], [9.9, 0.6, -1.7]], at: [[11.05, 0.86, 0.35], [10.51, 0.82, 0.3]], fov: [54, 40], key: UPLIT(-35, 6), focus: 'jason', out: ['zavier'], why: 'past Uncle Benny, who is down: they have all run on, and look back from far; and the one who laughs at everything is the one who turns round' },
+        { t: T.zv54D3 - 0.1, wide: [10.2, 0.78, 3.0], at: [[10.95, 0.98, 0.55], [10.29, 0.96, 0.4]], fov: [52, 37], key: UPLIT(-35, 6), focus: 'benny', rack: [[3.6, 'zavier']], out: ['mala', 'ravi', 'desmond', 'lily', 'rose', 'meiling'], why: 'the two on the ground; and over them, where he has stopped, the one who told them it was nothing' },
+        { t: T.village, over: 'zavier', on: 'lily', with: ['ryan'], size: [0.17, 0.19], y: [0.3, 0.14], why: 'she calls him to account, before all of them' },
+        { t: T.zv54D4 - 0.15, over: 'lily', on: 'zavier', size: [0.21, 0.26], aside: [-0.24, 0.72], why: 'he meant well' },
         { t: T.ly54D2 - 0.15, face: 'lily', size: [0.23, 0.28], side: -14, far: [1.8, 2.0], out: ['ryan'], why: '"Now all scared."' },
         Object.assign({ t: T.morning, stand: { rose: [-0.02, -0.25, 0], meiling: [0.12, 0.1, 0] }, why: 'the same door, and how many stand in it' }, DOOR),
         { t: T.zv54D6 - 0.15, wide: [299.6, 1.55, 1.9], at: [296.4, 1.15, -1.5], fov: [58, 44], why: 'the whole room full of what one word did' },

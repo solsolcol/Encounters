@@ -11,4 +11,5 @@ b='''    const OUTC = { n: 0, c: new THREE.Vector3(), r: 1, last: -9, key: '' };
     function f1Track(t, K) { f1Track0(t, K); outCam(t); }
     function f1Track0(t, K) {
 ''' % (fov,dx,dz)
+s=s.replace(', shots: SHOTS54.',', shotsOff: SHOTS54.').replace('{ shots: SHOTS54.','{ shotsOff: SHOTS54.')      # (a film shot again: its own lenses off, the outside one alone)
 open(out,'w',encoding='utf-8').write(s.replace(a,b)); print('laid',out)

@@ -23,3 +23,9 @@ NEXT: z_shots.js `open` (eleven pictures), c_yfilm.js picOpen, HIM's marks in tr
 - Everything of mine names its folder in full since the slip of 11:05 (told to MAIN).
 - HIM's marks as I want them: try/masters/v31.0/parts/c_zzahim.js, rows `open`, A, B (to be written into TO-HIM.md at the end).
 NEXT: look at r2; the silent folders by board.sh (no captions): `./boards.sh opening door lift A B C D`; hand over; then the motion check, saidtest, keep.mjs, my diff.
+
+## 11:55 UTC · NOW: all seven films shot in HOTEL's NEW PLACE (his b_world*.js under my lists): w/h1 (seen whole), w/h2 (after w/ends6.py), being taken on card 2
+- One round, new way (6 minutes, no build): `./layh.sh` (my parts + HIM's + HOTEL's newest b_* assembled apart into w/hot/e5c3.js.gz; try/ put back clean) → `w/send.sh w/hot/e5c3.js.gz` → on card 2 `(setsid nohup /root/dir3/uph.sh <link> <out> <films> > <out>.x 2>&1 &)` (copies HOTEL's newest dist-lab, lays my chapter in it, both pages, 209 pictures, sends home; `again.sh <out> <films>` = the same without a new chapter) → `./pics.sh <link> <name>`.
+- Addresses: media_upload for ten, then `python3 -I w/addr.py d3a` takes them out of my own record (10 left at 11:50).
+- Told: TO-HOTEL.md (seven points), TO-HIM.md (seven points: his marks for A, B, the door).
+NEXT: look at h2; silent2.py for all seven; message to MAIN; then motion check, saidtest, keep.mjs, diff.

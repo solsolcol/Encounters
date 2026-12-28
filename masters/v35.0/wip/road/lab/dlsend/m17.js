@@ -1,0 +1,1 @@
+[ { n: 'z1', film: 'opening', t: 29.5 }, { n: 'z2', film: 'opening', t: 32.5 }, { n: 'z3', film: 'opening', t: 46.4 }, { n: 'z3b', film: 'opening', t: 48.6 }, { n: 'z4', film: 'opening', t: 58.2 }, { n: 'z4b', film: 'opening', t: 60.0 }, { n: 'z4c', film: 'opening', t: 61.6 }, { n: 'z5', film: 'opening', t: 66.8 }, { n: 'z5b', film: 'opening', t: 69.0 } ]

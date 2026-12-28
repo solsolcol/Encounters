@@ -1,8 +1,7 @@
-# DIR (the director): where it stands, 28 Dec 2026, 11:00 UTC
-
-- Tree: ag/dir/tree on MAIN's 7eecf68e, the others' pieces laid in the index (road light, body, heads-0828, him-2wip), mine over them (git diff + z_shots.js untracked).
-- THE OPENING, third staging: Master Zavier begins AT THE OLD COUPLE'S TABLE (-2.4, 98.2), comes when Auntie Lily calls him (24.2 to 28.75) to (1.72, 97.55), crosses over 63.4 to 66.45 to (0.2, 94.1). Laid as a stand-in in my c_zzahim.js (marks.open, looks.open): written to HIM (TO-HIM.md), MOVE (TO-MOVE.md), LENS (TO-LENS.md).
-- ALL OTHER FILMS: the mends of my first full look are laid in z_shots.js (fence, turn, A to D).
-- Pictures: b8/opening (second staging), b9 (28105823-DIR on the card: every film, both screens) on its way.
-- NEXT: look at b9 full size, mend, wordless sheets (w/silent.py), hand over film by film to MAIN. Then docs section 7 (7.2 to 7.8), z_found.js (tools/films/keep.mjs --write) once MOVE and HIM have landed.
-- My own diff leaves OUT c_yfilm.js, c_yhome.js, c_cast.js (MOVE carries them).
+# DIR · STATE (28 Dec 2026, 12:00 UTC)
+MY COPY ag/dir/tree is rebuilt on 6810bff9 (build 266); its INDEX holds everybody's pieces (MOVE t3 + HEADS + HIM t3 + ROAD 11:12); `git diff` + z_shots.js are mine: z_shots.js, z_tail.js, docs; and stand-ins in c_yfilm.js (RINGFIRST, looks, level), b_zvillage.js (table turned), c_zzahim.js (marks/looks open), c_ymorning.js (stool), told to their owners in OUT/PLACES-OPENING.md.
+THE OPENING: fourth staging, b13 seen whole on both screens: handed over 12:00 (OUT/silent-opening, OUT/PLACES-OPENING.md) for the third pair of readers.
+FENCE, TURN, A to D: b12 (light by side and height, no strengths) seen whole; mends laid after it (z_shots of 11:52: fence 2 from the boy's side on both screens; poster out of A2 and C1, kept in D4; A7 the walk home from behind the others' backs; B3 four faces from in front; C10 he turns round to them; D9 and D10 where Uncle Benny now lies; D11, D12). NEXT: their numbers (plan/end*.txt), board b14, look, hand over film by film.
+NEWER THAN MY INDEX, to be taken in: ROAD light.diff 11:49; HIM t5 11:43; LENS OUT/lens-2.diff, lens-3.diff, village-table.diff; MOVE t2 11:42.
+SAVED: ag/dir/save/now/z_shots-*.js.
+THEN: docs 7.2 to 7.8; keep.mjs --write z_found.js after 4 and 5; e5c2 and e5c1 the same way.

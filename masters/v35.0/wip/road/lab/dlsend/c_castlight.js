@@ -28,7 +28,8 @@
       H.k *= Math.max(0, Math.min(1, (_ph.y - y0 - 0.28) / 0.25)); if (!(H.k > 0.004)) return; H.at[0] = _ph.x + dx * 0.05; H.at[1] = _ph.y - 0.10; H.at[2] = _ph.z + dz * 0.05; const far = 0.62 + 0.5 * Math.max(0, H.at[1] - y0) + 0.05 * Math.sin(t * 0.9 * H.w + H.ph); H.g[0] = _ph.x + dx * far; H.g[1] = y0 + 0.05; H.g[2] = _ph.z + dz * far; H.ry = ry; H.y0 = y0; H.on = 1 / (1 + 3.5 * lampOn54(H.g[0], H.g[2]));
     }
     function phonesLay54() {
-      const D = PHN54; if (!D.made) return; let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;
+      const D = PHN54; if (!D.made) return; D.turn = (D.turn || 0) + 1; if (D.turn & 1) return;          // (every other picture: a hand that hangs goes two millimetres in one)
+      if (!D.list.some(H => H.k > 0.004)) { if (D.n || D.dots.visible) { D.n = 0; D.dots.visible = false; for (const q of [...D.lit, D.hz]) { q.count = 0; q.visible = false; } } return; } let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;
       for (const H of D.list) { let k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue; { let o = 0; for (const G of D.list) if (G !== H && G.k > 0.004) { const d2 = (G.g[0] - H.g[0]) ** 2 + (G.g[2] - H.g[2]) ** 2; if (d2 < 4) o += G.k * Math.exp(-d2 / 0.7); } k *= H.on / (1 + 0.9 * o); } if (!(k > 0.02)) continue;
         _phE.set(0, H.ry + Math.PI, 0); _phM.compose(_ph.set(H.g[0], H.y0 + 0.045 + 0.0012 * H.i, H.g[2]), _phQ.setFromEuler(_phE), _phS.set(1.05, 1, 1.75)); for (const q of [...D.lit, D.hz]) q.setMatrixAt(n, _phM); for (const q of D.lit) q.setColorAt(n, _phC.setRGB(0.58 * k, 0.61 * k, 0.68 * k)); D.hz.setColorAt(n, _phC.setRGB(0.026 * k, 0.030 * k, 0.038 * k)); n++; }
       p.needsUpdate = c.needsUpdate = true; for (const q of [...D.lit, D.hz]) { q.count = n; q.visible = n > 0; if (n) { q.instanceMatrix.needsUpdate = true; q.instanceColor.needsUpdate = true; } } D.dots.visible = n > 0; D.n = n;
@@ -39,13 +40,13 @@
       /* (the hall is a wall of light, bay after bay between its pillars: the nearest is on the side of somebody where it stands, the far ones make it wide) */ ...HALL54.cols.slice(0, -1).map((x, i) => ({ name: 'hall' + i, at: [(x + HALL54.cols[i + 1]) / 2, 2.3, HALL54.z0 + 0.6], along: [1.6, 0, 0], c: 0xfbf4ea, k: 30, reach: 60 })), { name: 'sign', at: [-2.7, 5.9, HALL54.z0 - 2.95], along: [2.2, 0, 0], c: 0xfff2dc, k: 16, reach: 26 },
       { name: 'fore1', at: [-11, 5.3, 97.5], c: 0xfff0d8, k: 90, reach: 34 }, { name: 'fore2', at: [-33.6, 5.3, 98], c: 0xfff0d8, k: 90, reach: 34 },
       ...[roadPos(14, 24.18), [roadPos(0, 24.18)[0], VZ0 + 12]].map(([x, z], i) => ({ name: 'park' + i, at: [x, 6.7, z], c: 0xffa24a, k: 85, reach: 34 })),
-      ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xdfe8ff, k: () => (PHN54.list[i] ? 1.5 * PHN54.list[i].k : 0), reach: 5 })),
+      ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xdfe8ff, k: () => (PHN54.list[i] ? 1.5 * PHN54.list[i].k : 0), size: 0.6, reach: 5 })),
       /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
       { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
       { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
     const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54 }])), { zavier: { P: () => cast.zavier || null, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
       place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-      places: @PLACES@, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
+      places: @PLACES@, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, blobs: true, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
     if (LIGHT54) phonesMake54();
     /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
     const LITN54 = {}, litNight54 = (n) => (LITN54[n] || (LITN54[n] = { value: new THREE.Color(1, 1, 1) })).value;

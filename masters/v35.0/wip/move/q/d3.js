@@ -1,3 +1,0 @@
-const out = [], v = new THREE.Vector3(); await PLAY('endA', (t, W) => { if (out.length) return; const T0 = t; out.push('at ' + T0.toFixed(2)); for (const n in W) { const P = W[n]; if (!P || !P.group) continue; let on = P.group.visible; for (let o = P.group; o; o = o.parent) if (!o.visible) on = false; if (on) out.push(n + ' ' + [P.group.position.x, P.group.position.z].map(x => (+x).toFixed(2)) + ' ' + (P.cur || '')); }
- out.push('eye ' + camera.getWorldPosition(v).toArray().map(x => x.toFixed(2)) + ' yaw ' + YAW()); for (const m of hin.many.w3htabletstand) out.push('tablet auto ' + m.matrixAutoUpdate + ' parent ' + (m.parent && m.parent.matrixAutoUpdate) + ' pos ' + m.position.toArray()); }, 89.0, 89.2);
-return out.join('\n');

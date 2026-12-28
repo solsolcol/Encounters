@@ -1,0 +1,66 @@
+[
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the village: inland* < the village's edge|its number* < the village's edge|stock:w5shrub* < the village's edge|Buffer * < the village's edge|Plane * < the village's edge",
+  "sign": "new",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): what a supper leaves on the hall's tables, stools stacked, a mop in its pail; one clipped hedge where 49 copies of a round bush stood (five of the bushes still in it); behind the forecourt's trees two blocks of flats on their lit ground floors; the taxi's own number"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "output_unwrapped 36670 < the village's edge|Buffer 12 < the village's edge|Buffer 66 < the village's edge|Buffer 4 < the village's edge",
+  "sign": "changed",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the taxi painted (dark glass, black tyres, grey rims, a white plate, red lamps) where the whole of it was dipped in one blue, its sign lit green; the hall's pictures of its stalls, which can close now; the two forecourt tables' tops in the night's own light"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Buffer 16602 < the village's edge|Buffer 2112 < the village's edge|Buffer 32256 < the village's edge|stock:w5shrub 5931* < the village's edge",
+  "sign": "gone",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the same things in other batches: the hall's steel and stools as they were with the stacked stools and the pail beside them; the hedge's bushes in one drawing (five of them) and one hedge"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the far shore* < the night sky*",
+  "sign": "changed",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the strait beyond the car park: water, ships at anchor and the far side's lamps, where a black shape with four white points stood against a flat brown sky"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the far shore: its lamps' glow* < the night sky*",
+  "sign": "new",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): the glow round those lamps"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the lamps, their shade* < the road|Buffer * < the road|Plane * < the road|w54anghd* < w54anghd*",
+  "sign": "new",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each street lamp's block let into the ground: earth round it, the dark it stands in, grass against its sides in that lamp's own tufts; the taxi's red on the road behind it; the angsana over the taxi stand in its fuller body near by"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Buffer 360 < the road|Buffer 372 < the road|Buffer 408 < the road|Buffer 456 < the road|Buffer 492 < the road|Buffer 576 < the road|Buffer 684 < the road",
+  "sign": "gone",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): each lamp's tufts of grass, the same ones with fifteen more against its block"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "seen",
+  "who": "* < the village's edge|* < the road|* < the night sky*|* < w54ang*",
+  "sign": "new",
+  "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing): what is new or drawn otherwise there comes into sight and goes out of it as the lens turns; the angsana over the taxi stand changes to its fuller body within 19 m"
+ }
+]

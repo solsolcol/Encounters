@@ -1,0 +1,33 @@
+[
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the phones in their hands 9 < the road|the phones* light on the path 4x* < the road",
+  "sign": "new",
+  "why": "THE LAMPS ONE SEES, ON EVERYBODY (v35.0, 28 Dec 2026; docs/V35.0-E5C4.md 2.3): the phone each of the nine holds down at the path, a small cold light at the hand and what it lights before their feet (the plan's 8: \"lit by their own phones\"); off under the ten torches that point into the tree, off in the morning"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the fallen torch*s light 4 < the tree's hold on Ryan (the game's last*",
+  "sign": "new",
+  "why": "THE LAMPS ONE SEES, ON EVERYBODY (v35.0, 28 Dec 2026; docs/V35.0-E5C4.md 2.3): the light of the torch that fell at Ryan's feet, lying on the path and the grass as light on them"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Plane 4 < the tree's hold on Ryan (the game's last*",
+  "sign": "changed",
+  "why": "THE LAMPS ONE SEES, ON EVERYBODY (v35.0, 28 Dec 2026; docs/V35.0-E5C4.md 2.3): the white spindle that lay there and lit nothing (a judge, 28 Dec 2026): a breath of light in the air over the beam now, a ninth of what it was"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "seen",
+  "who": "the fallen torch*s light 4 < the tree's hold on Ryan (the game's last*",
+  "why": "THE LAMPS ONE SEES, ON EVERYBODY (v35.0, 28 Dec 2026; docs/V35.0-E5C4.md 2.3): it comes and goes with the torch, as the spindle did"
+ }
+]

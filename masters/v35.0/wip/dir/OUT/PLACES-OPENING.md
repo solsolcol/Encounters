@@ -1,10 +1,14 @@
-# THE SUPPER, where everybody is, the last word (DIR, 28 Dec 2026, 11:15 UTC; seen in pictures on both screens: ag/dir/b9/opening). MOVE, HIM, LENS: this one, not the earlier ones.
-- THE TABLE: one more of the forecourt's own tables, `setAt(-1.6, 98.2, 0)` (b_zvillage.js, after the two that stand there, which stay). LENS: what you laid on the table at (-7.2, 98.9) for the old couple belongs on THIS one: a kopi before each of them, the shared plate, one plate scraped clean on another, the tissue.
-- UNCLE BENNY sits on its stool (-1.24, 97.5), turned to Auntie Rose; AUNTIE ROSE on (-1.24, 98.9), turned to him.
-- MASTER ZAVIER 0 to 24.2 s: stands at the table's far end (-2.40, 98.20), facing them across it (heading 90). Looks: Benny to 11.8 (a small smile), Rose to 15.8, over to Lily and the boy to 24.1.
-  24.2 "Brother, this one my nephew": he comes, round behind Rose, in the light: (-2.2, 99.6) 25.25, (-0.3, 99.5) 26.65, (0.65, 98.25) 27.85, (1.72, 97.55) 28.75; there he turns to the boy (147): "Welcome, Ryan."
-  From there: Jason (31.7 to 37.6), the road, the boy, Desmond (41.8), JASON AND NO SMILE (46.4 to 50.6), Lily (50.6), the boy (54.4 to 58.1), Jason (58.1 to 61.8), the group (61.8 to 63.4: he makes up his mind, does not like it).
-  63.4 he goes, through them: (0.60, 96.95) 64.35, (0.35, 95.55) 65.4, (0.20, 94.10) 66.45, turned to them by 67.0.
-- AUNTIE LILY looks to the table as she calls him (24.1) and goes with him till he stands by them (28.8).
-- All the others as they were: Ryan (2.34, 96.58), Lily (1.49, 96.71), Desmond (1.11, 98.89), Jason (0.68, 100.89), Mei Ling (-0.12, 100.75), Ravi (-0.95, 102.2), Mala (-1.5, 102.4).
-- From 61.77 s nobody sees the table any more; at 65.9 the four from it stand: Benny (-2.11, 96.87), Rose (-1.90, 97.72), Ravi (-1.93, 99.97), Mala (-2.38, 99.27).
+# THE SUPPER, where everybody is: THE FOURTH AND LAST STAGING (DIR, 28 Dec 2026, 11:58 UTC; seen in pictures on both screens: ag/dir/b13/opening). MOVE, HIM, LENS: this one, not the page of 11:15.
+The rule of the film now: for 37 s the lens stands in the dark and looks at the light; the boy is always at the LEFT, the table at the right, the road behind him at the left.
+- THE TABLE IS TURNED: `setAt(-1.6, 98.2, Math.PI / 2)`: its long side to the road. LENS: your supper with it: Benny's kopi and scraped plate on his side (x -0.9), Rose's on hers (x -2.3), the shared plate between. In the desktop's second picture the lens stands at (-1.7, 1.26, 93.2) with a long lens on exactly that table top.
+- UNCLE BENNY sits at (-0.9, 97.84) facing 270 (to her); AUNTIE ROSE at (-2.3, 97.84) facing 90 (to him): they face each other along its near side.
+- MASTER ZAVIER from 0: he stands at the table's far long side, between them: (-1.6, 99.2) facing 180 (to them, and to us). Looks as before (Benny, Rose, Lily, the boy).
+  24.2 "Brother, this one my nephew": he comes, in the light: (-0.55, 99.25) at +1.14 of ly54o2, (0.45, 98.45) +2.42, (1.0, 97.9) +3.24, (1.72, 97.55) +4.1; there he turns to the boy (147).
+  46.35 (T.js54o3 - 0.16), ON THE CUT: he HAS ALREADY turned back to the boy: mark { x: 1.721, z: 97.55, ry: 2.57 } and the look 'ryan' from T.js54o3 - 0.17 to 50.6. (The mark needs another x than the one before it by a hair, or him.mjs takes it for no cut: he was seen from behind for a second.) He looks DOWN AT THE BOY.
+  50.6 to 54.6 Lily; 54.4 to 58.0 the dark, where the boy looks: [2.6, 1.3, 82].
+  58.02 ON THE CUT he has turned from them: { x: 1.72, z: 97.55, ry: 3.4 }: the boy for a second, then his eyes go round to them behind him: point [-0.2, 1.52, 96.8] from +0.95 to +2.5 of js54o4, then the dark [0.6, 1.5, 90]. HE DOES NOT SMILE, and his eyes are open.
+  63.4 he goes, as before: (0.60, 96.95), (0.35, 95.55), (0.20, 94.10) at 66.45.
+  66.8 (T.zv54o4 + 0.75) ON THE CUT: he HAS ALREADY turned round: { x: 0.20, z: 94.10, ry: 0.08 } until T.ds54o2 - 0.45.
+- LOOKS OF THE OTHERS (in my copy of c_yfilm.js, ringAims; MOVE, take them as they are): Mei Ling, Ravi, Mala look at the boy's back from about +1.5..2.2 of ly54o2, past Jason, while he laughs; the boy's head comes round a little at "No. No, no. After that hotel?" (to 'lily', soft .55, from +0.5 of ds54o1 to its end: he has heard that name); and it LIFTS (level: 1, a new small word in ringTurn and lookLevel) and goes after Master Zavier from +1.6 of zv54o3 to +2.6 of zv54o4: the first of them he has looked at.
+- All the others where they stand: Ryan (2.34, 96.58), Lily (1.49, 96.71), Desmond (1.11, 98.89), Jason (0.68, 100.89), Mei Ling (-0.12, 100.75), Ravi (-0.95, 102.2), Mala (-1.5, 102.4). From 61.77 s nobody sees the table any more; from there the two stand where they stood.
+- HIM, still seen: his eyes are nearly shut in the first tenth of 46.4 and at 46 s (a blink where a mark is a cut); at 58 to 61 his face is the darkest of the picture (60 of 255; the men behind him 110): that is ROAD's hall lamps `behind`, not yours.

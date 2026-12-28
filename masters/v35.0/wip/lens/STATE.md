@@ -1,5 +1,7 @@
-# LENS (28 Dec 2026, 10:37 UTC)
-THE ENGINE PIECE (lens-engine.diff) IS IN THE BRANCH since build 264, the same to the byte. LEFT TO LAY: OUT/lens-2.diff (small: the curtain says it when an opening shot again was not drawn there; motion check, chaptertest and the fixture ask for it), fits the tip of 10:26. PILOT: OUT/lens-pilot.diff (parts, list, the roll by its right name), cut on build 265.
-GREEN: SHOTS-PROOF with it (GitHub), motion check of the opening both frames 0 new, the old fault planted: red.
-RUNNING on the card: 28095619-LENS/02 (e5c2 pictures with and without), 28100142-LENS (the finale pictures), 28102849-LENS and 28102857-LENS (ways ch2 e2c3 ch5 before and with my piece), the roll at a quarter speed.
-THEN: final report.
+# LENS (28 Dec 2026, 12:00 UTC): where it stands
+- IN THE BRANCH: the engine (build 264); lens-2 laid by MAIN (goes with the next build).
+- READY, NOT YET SENT: OUT/lens-3.diff + COMMIT-lens-3.txt (the soft one in front, any shot): proof focusFront with two planted faults found, the finale's opening 680 pictures the same to the last point; the whole fixturetest running (28115322-LENS 01, card2; that run had the proof before `line`).
+- READY: OUT/village.diff + COMMIT-village.txt (all but the supper's table): motion check both frames 0 new, inventory nothing gone, net THE SAME with its reasons (tools/net/allow/e5c4-village.json), walk passed. OUT/village-table.diff + COMMIT-village-table.txt goes in WITH DIR's places (turned table, setAt(-1.6, 98.2, Math.PI / 2)).
+- WAITING: card1: 28115104 (what it costs, picture by picture, inside DIR's whole copy), 28115109 (a pair with the focus alone changed), 28115816 (the opening before / after with the turned table); github: 28115840 (net, walk with the table), 28115845 (net without it).
+- NEXT: look at 28115816 full size (desk 02, phone 02 03, 20 the taxi's number), pairs for the judge, message to main; then DIR's ask of 11:40 (press, edge, chill are what HE feels: nought on any picture that is not `eyes`).
+- Scripts: w/tip.sh (my copy onto the branch: lens-2 if owed, lens-3, village), w/split.sh (cuts the two village pieces), w/whole.sh (DIR's whole copy on card1; COSTS=1, FOCUS=1), w/allow.py (reasons), w/ftest.mjs + plant3.sh (the focus's proof alone).
