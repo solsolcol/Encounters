@@ -1,0 +1,8 @@
+{
+ "e4c1/endA": { "turn": 3.8, "why": "the lens looks at a man's face, as he directed it; since build 262 that face goes to its look instead of being thrown there in one picture, so the lens that follows it arrives as much later (up to 3.6 degrees, 3.9 s of the film in all). The shot, its place, its width and its cuts are his" },
+ "e4c1/endB": { "turn": 5.6, "move": 0.06, "why": "the same: the lens on a living face, which is eased now (up to 5.4 degrees, 3.7 s in all; 5 cm where the lens stands by that head)" },
+ "e4c1/endD": { "turn": 5.2, "why": "the same: the lens on a living face, which is eased now (up to 5.0 degrees, 7.6 s in all)" },
+ "e4c2/intro": { "turn": 4.9, "why": "the same: the lens on a living face, which is eased now (up to 4.7 degrees)" },
+ "e4c2/call": { "lens": 1.0, "why": "the lens holds the woman as she goes, and she no longer slides sideways as she walks off (womanGoes): it is 0.9 of a degree wider for part of a second" },
+ "e4c5/devotee": { "turn": 2.4, "why": "the lens follows the devotee and Koh; Koh no longer walks through the gate's post: 2.2 degrees for part of a second" }
+}
