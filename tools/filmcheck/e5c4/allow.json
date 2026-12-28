@@ -258,5 +258,25 @@
   "t1": 21.2,
   "worst": 367,
   "why": "A scream turns Desmond round in half a second, 367 degrees a second at the most, the first step in the turn: a fright (MAIN, 25 Dec 2026, on the word of a judge who was not told which game was which, of the same turn at 165: \"a calm drill ... people told to go home\"). Looked at picture by picture on 25 Dec 2026, phone and desktop"
+ },
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "ravi",
+  "note": "footL",
+  "t0": 20.77,
+  "t1": 20.83,
+  "worst": 76,
+  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his left foot is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
+ },
+ {
+  "film": "endD",
+  "kind": "snap",
+  "who": "ravi",
+  "note": "handR",
+  "t0": 20.83,
+  "t1": 20.9,
+  "worst": 56,
+  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his right hand is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
  }
 ]

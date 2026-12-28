@@ -1,0 +1,8 @@
+#!/bin/sh
+# cloth.sh [<out folder, or none: into assets> [<the folder the near bodies are in: assets>]] : THE CLOTH OF THE PEOPLE OF EPISODE 5 CHAPTERS 3 AND 4, SEEN NEAR (28 Dec 2026, v35.0). Auntie Lily's blouse stood open at both armpits whenever she talked, collars went into a V (Mei Ling's square), Mei Ling's, Desmond's and Uncle Benny's collars ended in a
+# ragged fringe of the other's paint, and the cloth's paint ran down everybody's arm under the sleeve. tools/cloth.py says what is done, and why nothing else of a body moves. The full body and the near one of each person alike (they are one person at two distances). Run once, on files as they came, after arms.sh. PY: a python with numpy, scipy and cv2.
+# A HEAD THAT MOVES (p5*hf, heads.sh) is made from the full body, so it is made after this, or worked by the same command itself:  $PY tools/cloth.py assets/p54meilinghf.glb assets/p54meilinghf.glb
+set -e; cd "$(dirname "$0")/../../.."; O=${1:-assets}; N=${2:-assets}; mkdir -p "$O"; T=$(mktemp -d)
+for k in p53lilyh p53desmondh p53pimh p54ryanh p54jasonh p54bennyh p54roseh p54meilingh; do ${PY:-python3} tools/cloth.py assets/$k.glb "$T/$k.glb"; done      # (all of them before any goes into its place: the near bodies ask the full ones as they came where the line runs)
+for q in p53lily:p53lilyh p53desmond:p53desmondh p53pim:p53pimh p54lily:p53lilyh p54desmond:p53desmondh p54ryan:p54ryanh p54jason:p54jasonh p54benny:p54bennyh p54rose:p54roseh p54meiling:p54meilingh; do ${PY:-python3} tools/cloth.py "$N/${q%%:*}.glb" "$T/${q%%:*}.glb" --like assets/${q##*:}.glb; done
+for f in "$T"/*.glb; do mv "$f" "$O/$(basename "$f")"; done
