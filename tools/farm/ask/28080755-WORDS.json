@@ -1,0 +1,47 @@
+{
+ "id": "28080755-WORDS",
+ "by": "WORDS",
+ "commit": "a32ee7366e10728c80185eedeb88a18ba2b1ffc1",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e2c1 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e2c1 phone 2 intro=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c1 as it is, phone 2",
+   "run": "bash farm-with/filmjob.sh e2c1 phone 2 endA=0-#1 endB=0-#1 endC=0-#1 endD=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c1 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e2c1 desk 2 intro=41-#2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c1 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e2c1 desk 2 intro=0-41#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c1 as it is, desk 3",
+   "run": "bash farm-with/filmjob.sh e2c1 desk 2 endA=0-#1 endD=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c1 as it is, desk 4",
+   "run": "bash farm-with/filmjob.sh e2c1 desk 2 endB=0-#1 endC=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28080755-WORDS.patch"
+}
