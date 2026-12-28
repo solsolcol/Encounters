@@ -699,6 +699,7 @@
         S.forEach((R, j) => { R.M[name] = new THREE.Quaternion(acc[j][0], acc[j][1], acc[j][2], acc[j][3]).normalize(); }); }
       P.shd = { S, take: Object.assign({}, D), on: false };
     }
+    const _sdm = new THREE.Quaternion();
     function shouldersLay(P) {
       const H = P.shd; if (!H) return;
       let best = null, bw = 0, k = 0;
@@ -708,7 +709,10 @@
       for (const R of H.S) {
         R.scl.copy(R.cl.quaternion); R.sup.copy(R.up.quaternion);
         /* the collar bone: its bind pose, with the take's motion about its middle laid on it; k of the way there */
-        _sdq.copy(R.M[best]).invert().premultiply(R.cl.quaternion); _sdq2.copy(R.qb).multiply(_sdq);
+        /* (v35.0: between two takes the middle is between theirs, by their weights: the heavier one's was taken, and as Ton began and ended a line
+           his hands leapt 7 to 9 cm in the picture where the two weights crossed) */
+        _sdm.copy(R.M[best]); let sw = bw; for (const n in H.take) { const w = P.w[n] || 0; if (n === best || !(w > 0) || !R.M[n]) continue; sw += w; _sdm.slerp(R.M[n], w / sw); }
+        _sdq.copy(_sdm).invert().premultiply(R.cl.quaternion); _sdq2.copy(R.qb).multiply(_sdq);
         R.cl.quaternion.slerp(_sdq2, k);
         /* the upper arm: the same turn against the collar bone's parent as before (old collar * old arm = new collar * new arm) */
         R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);
@@ -832,13 +836,13 @@
       if (!P) return;
       whenReady(P, () => { if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return; }
         if (P.win && P.win[name]) delete P.win[name];
-        P.span = { name, t0, t1, secs: Math.max(0.05, secs), u: 0, hold: o.hold != null ? o.hold : 0, holdSecs: o.holdSecs > 0 ? o.holdSecs : 0, then: o.then || null, n: ++P.actN };
+        P.span = { name, t0, t1, secs: Math.max(0.05, secs), u: 0, hold: o.hold != null ? o.hold : 0, holdSecs: o.holdSecs > 0 ? o.holdSecs : 0, then: o.then || null, curve: o.curve || null, n: ++P.actN };
         take(P, name, o.fade != null ? o.fade : 0.4); P.acts[name].time = t0; P.acts[name].timeScale = 0; });
     }
     function spanTick(P, wdt) {
       const Sp = P.span, A = P.acts[Sp.name]; if (!A) { P.span = null; return; }
       Sp.u = Math.min(1, Sp.u + wdt / Sp.secs);                                 // (wall seconds, whatever the person's own rate: a bow is in time with the ground)
-      const d = A.getClip().duration; A.time = Math.max(0, Math.min(d - 1e-3, Sp.t0 + (Sp.t1 - Sp.t0) * smo(Sp.u))); A.timeScale = 0;
+      const d = A.getClip().duration; A.time = Math.max(0, Math.min(d - 1e-3, Sp.curve ? Sp.curve(Sp.u * Sp.secs) : Sp.t0 + (Sp.t1 - Sp.t0) * smo(Sp.u))); A.timeScale = 0;      // (v35.0, `curve`: the take's moment by the seconds since it began)
       if (Sp.u < 1) return;
       P.span = null;
       if (Sp.hold) { (P.win = P.win || {})[Sp.name] = Sp.holdSecs > 0 ? [Sp.t1, Sp.hold, Sp.holdSecs] : [Sp.t1, Sp.hold]; P.clock = 0; }

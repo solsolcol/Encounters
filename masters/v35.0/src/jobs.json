@@ -4,6 +4,18 @@
   "expires_at": 1798708194525,
   "image": "masters/v35.0/src/people/refs/recruit-y1w.png",
   "image_to_3d": "01a2bbe8-42d1-77c1-8369-7eed74938b4b",
+  "rig": "01a2bbea-bbdc-7209-b52f-f1f7373ca5e2",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.72,
+   "include_fingers": false,
+   "input_task_id": "01a2bbe8-42d1-77c1-8369-7eed74938b4b",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 56901724,
+   "walk": 56882472
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,

@@ -301,6 +301,10 @@
     /* how many of the five rows of white mats lie on the floor, counted from the dais (ending A: the two at the back are
        already taken up) */
     function hallMats(rows) { hin.matRows = rows; for (const im of hin.many.w3hmat || []) im.count = Math.min(20, rows * 4); }
+    /* (v35.0) THE TABLET'S STAND, PUT ASIDE FOR ONE PICTURE (y_stage.js closeFrame): as the woman who serves him stands at the altar with his bai sri, the black back of the tablet stood over her head, a third of a phone's picture. Put in the black before it to the altar's far end, where a wide screen still has it, and back at its place
+       (his photograph 4's) in every other picture and in play: every mesh of it is moved by the same step, nothing else touched */
+    const TABLET_BY = [-3.86, -0.2];
+    function hallTablet(aside) { for (const im of hin.many.w3htabletstand || []) im.position.set(aside ? TABLET_BY[0] : 0, 0, aside ? TABLET_BY[1] : 0); }
     /* THE GLASS BY THE HOUR: bright with the morning, yellow with the afternoon, dark at dusk (his photographs' own look) */
     /* (the fourth number: the light on the room's own pictures, the banner's print and the framed photograph, that hour) */
     const HGLASS = { MORNING: [0xe8eef2, 0xffffff, 0.09, 0xffffff], OPEN: [0xfff6e0, 0xfffaf0, 0.09, 0xfffaf0], NOON: [0xf6e2a8, 0xfff0c8, 0.09, 0xfff6e2], DUSK: [0x0c0e12, 0x4a5456, 0.22, 0xe4e0e4], SHUT: [0xdfe2e2, 0xf4f6f4, 0.09, 0xd6d6da] };
