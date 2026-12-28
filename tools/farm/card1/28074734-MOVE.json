@@ -1,0 +1,33 @@
+{
+ "id": "28074734-MOVE",
+ "by": "MOVE",
+ "commit": "f0ac3e2b71cc9e46897b0bdcda24b3991f3ce6af",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "e4c4 27 phone",
+   "run": "mkdir -p /root/move/films/27; OUTW=0 SHOT=400 node tools/gpu/recany.mjs /root/move/films/27 e4c4:endB",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "moves e4c4 27",
+   "run": "for f in desk phone; do FRAME=$f CH=e4c4 PLAIN=1 PAGES=6 node tools/filmcheck/filmcheck.mjs 2>&1 | grep \" NEW \\|NOTHING NEW\\|NOT PASSED\" | cut -c1-230; done",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c4 27",
+   "run": "node tools/net/net.mjs check e4c4 --words 600 --moments 2>&1 | tail -n 6 | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "gone e4c4 27",
+   "run": "node tools/inventory.mjs e4c4 --run | tail -n 1; node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 1; python3 -I tools/assemble.py --same e4c4 | tail -n 1; node tools/clashscan.mjs | tail -n 1; python3 -I tools/mergegate.py HEAD --chapters e4c4 2>&1 | tail -n 3 | cut -c1-400",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28074734-MOVE.patch"
+}
