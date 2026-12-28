@@ -1,0 +1,14 @@
+{
+ "id": "28135604-LENS",
+ "by": "LENS",
+ "commit": "994e1c7ebf28f8e470969ec797cffbef232af4d1",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "net e5c4",
+   "run": "",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
