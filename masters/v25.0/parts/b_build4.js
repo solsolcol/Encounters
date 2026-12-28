@@ -620,7 +620,7 @@
            by his phone both stay out of the frame on every screen (from his own place the laptop filled half a phone's) */
         const e1 = [HIS.x - 0.2, 1.56, HIS.z + 0.28];
         const face = faceOf(Wm, [O_WOMAN.x, 1.44, O_WOMAN.z]);
-        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.3, O.q2o2b + 0.95)));
+        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.25, O.q2o2b + 0.75)));
         const kOut = smo(sgk(t, O.q2o2 - 0.3, O.q2o2 + 2.4));
         /* (a point of her that rides no step once she walks: her head's bone bobs) */
         const gone = Wm && Wm.ready && t > tGo ? [Wm.group.position.x, 1.36, Wm.group.position.z] : face;
@@ -687,7 +687,7 @@
       /* bent over it: a third of a metre back along its own length (its screen upright in the picture), his eye lowered */
       const lean = [ph[0] - ax[0] * 0.3, 1.44, ph[2] - ax[1] * 0.3];
       const up = smo(sgk(t, C.ans + 0.9, C.ans + 2.4));                 // straightening as Pong's first words come
-      const back = smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.3)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
+      const back = smo(sgk(t, C.q2c2 - 0.5, C.q2c2 + 0.9)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
       const eye = lp3(lean, CALL_STAND, Math.min(up, 1 - 0.7 * back));
       /* while they talk: the shop in the dark — the stand by the door (flowers now), then round by the shop's left to his
          altar's lamp under Pong's offer, back round and down to the phone at "trust me", up to the door at "I was there
@@ -944,7 +944,7 @@
       handFree();
       if (t < X.still) {
         /* the wrist taken (his hands out of the frame's foot) while the questions are asked (his body: examBody) */
-        const down = smo(sgk(t, X.q2e3 - 0.2, X.q2e3 + 0.6)) * (1 - smo(sgk(t, X.lc2e5 - 0.35, X.lc2e5 + 0.45)));   // "...Yes." — his eyes drop
+        const down = smo(sgk(t, X.q2e3 - 0.1, X.q2e3 + 0.3)) * (1 - smo(sgk(t, X.lc2e5 - 0.3, X.lc2e5 + 0.3)));   // "...Yes." — his eyes drop
         const at = LC_HEAD(); at[1] -= 0.25 * down;
         const hold = smo(sgk(t, X.lc2e1 + 0.3, X.lc2e1 + 1.6)) * (1 - smo(sgk(t, X.lc2e6 - 0.2, X.lc2e6 + 1.0)));   // while he has the wrist
         at[1] += EXH.up * hold;
@@ -1468,7 +1468,7 @@
          at "This one?" his eyes go down to it, bent to it, the lens close (a phone's screen holds it whole: fit); and at
          "I had enough to decide." up, past her, to the shop's open front, the mall going by in clear morning light */
       const face = faceOf(Wm, [D_WOMAN.x, 1.44, D_WOMAN.z]);
-      const dn = smo(sgk(t, T.q2D2 - 0.4, T.q2D2 + 1.15)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.55)));
+      const dn = smo(sgk(t, T.q2D2 - 0.35, T.q2D2 + 1.0)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.2)));
       const out = smo(sgk(t, T.last - 0.2, T.last + 3.0));
       const e = lp3(eye, [AMU_AT[0] + 0.03, 1.4, AMU_AT[2] - 0.38], dn);
       /* (v25.5, the woman in green) ON A PHONE HIS EYES STOP SHORT OF PASSING HER. The look up and out ends on the

@@ -477,7 +477,7 @@
       else P = driveAt([[-1.2 + 4.86 * 0, 19.6], [-1.2, 19.6], [0.6, 18.6], [1.7, 17.0], [2.0, 15.4], [CMP.PICKUP.x, CMP.PICKUP.z]], O.o7, O.stop, t, { easeOut: true });
       if (t < O.o7) {
         /* along the road: the windscreen; Pong talking; the spirit house sliding past on his side */
-        const tk = smo(sgk(t, O.o6 + 3.1, O.o6 + 4.75)) * (1 - smo(sgk(t, O.o6 + 6.3, O.o6 + 7.95)));      // (v35.0: a turn of ninety degrees by its angle, over the time a head takes; slid from point to point it went round at 220 degrees a second)
+        const tk = (t >= O.o6 + 3.4 && t < O.o6 + 7.4) ? smo(sgk(t, O.o6 + 3.4, O.o6 + 4.4)) * (1 - smo(sgk(t, O.o6 + 6.4, O.o6 + 7.4))) : 0;
         fLens(cabLens());
         /* the turn to Pong lands on his face (his head beside the lens, not the windscreen's corner ahead of it — CP9) */
         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);                                     // (a glance across at him on "brother")
