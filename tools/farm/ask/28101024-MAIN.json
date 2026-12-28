@@ -1,0 +1,16 @@
+{
+ "id": "28101024-MAIN",
+ "by": "MAIN",
+ "commit": "bc9b3664968cc9986925af2c13176f035ba26868",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "sound on the tip",
+   "run": "node runtests.mjs sound",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
