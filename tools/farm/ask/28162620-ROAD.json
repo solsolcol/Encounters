@@ -1,0 +1,21 @@
+{
+ "id": "28162620-ROAD",
+ "by": "ROAD",
+ "commit": "a9caa619a4bc4d299678d36069953d98084e1355",
+ "rank": 2,
+ "stay": 1,
+ "parts": [
+  "net light",
+  "net e5c4"
+ ],
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "net light + net e5c4",
+   "run": "d=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c \"$2\" > $d/$1.txt 2>&1; echo \"$? $(( $(date +%s) - t ))\" > $d/$1.end; }; part 1 'node tools/net/net.mjs check e5c3 --build dist --words 500' & part 2 'node tools/net/net.mjs check e5c4 --build dist --words 60' & wait; x=0; for i in $(seq 2); do read e s < $d/$i.end; [ \"$e\" = 0 ] || x=1; echo \"=== part $i $e $s\"; cat $d/$i.txt; echo; done; exit $x",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28162620-ROAD.patch"
+}
