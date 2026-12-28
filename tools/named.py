@@ -36,7 +36,7 @@ def named(s, told=None):
         if z < 0 or z - a > 4000: continue
         t = s[z:z + 1]
         if t in '.[(': continue      # (something is asked of it at once: `.clone()`)
-        if m[1] in ('default', 'case', 'return', 'color', 'emissive', 'map', 'material'): continue
+        if len(m[1]) < 3 or m[1] in ('default', 'case', 'return', 'color', 'emissive', 'map', 'material', 'mat', 'lit', 'metal', 'tint', 'made', 'out', 'res', 'own', 'one', 'base', 'std', 'args', 'opts', 'opt', 'pic'): continue      # (a helper's own word for whatever it makes: who asked for it has the name)
         out += [s[at:a], 'window.__nm(', s[a:z], ", '%s')" % m[1]]; at = z
         if told is not None: told.append(m[1])
     out.append(s[at:]); return ''.join(out)
