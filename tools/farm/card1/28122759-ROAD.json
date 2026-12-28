@@ -1,0 +1,15 @@
+{
+ "id": "28122759-ROAD",
+ "by": "ROAD",
+ "commit": "fa3a9e110e6dbb2da8589581d1dfbcc37a9eab9a",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry the lab's files",
+   "run": "mkdir -p /root/road/dl/lib; for f in farm-with/*; do n=$(basename $f | tr = /); cp $f /root/road/dl/$n; done; date +%s > /root/road/dl/at; sha1sum /root/road/dl/lib/index.mjs | cut -c1-8 > /root/road/dl/is",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28122759-ROAD.patch"
+}
