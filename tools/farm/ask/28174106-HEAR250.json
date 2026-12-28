@@ -1,0 +1,27 @@
+{
+ "id": "28174106-HEAR250",
+ "by": "HEAR25.0",
+ "commit": "33b7a572627f0341ae5183f67eaab128baba64ce",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "heard 1 of 3",
+   "run": "git sparse-checkout add '/masters/v25.0/voices/raw/*.mp3' && ls masters/v25.0/voices/raw | wc -l && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part v25.0 cu2a3 cu2a5 q2sh2 q2c5 q2v2 lc2s1 pg2e2 q2k1 q2A4 cu2b2 q2B3 q2C4 pg2D2",
+   "mins": 20,
+   "want": "assets"
+  },
+  {
+   "name": "heard 2 of 3",
+   "run": "git sparse-checkout add '/masters/v25.0/voices/raw/*.mp3' && ls masters/v25.0/voices/raw | wc -l && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part v25.0 cu2a4 q2fr2 pg2c4 pg2c6 lc2v2 pg2e1 lc2e11 pg2k1 pg2A3 q2A6 q2B4 pg2C3 cu2a6",
+   "mins": 20,
+   "want": "assets"
+  },
+  {
+   "name": "heard 3 of 3",
+   "run": "git sparse-checkout add '/masters/v25.0/voices/raw/*.mp3' && ls masters/v25.0/voices/raw | wc -l && pip install -q faster-whisper numpy && python3 tools/hearfarm.py part v25.0 q2o5 q2sh1 q2c4 pg2v2 q2s1 q2e7 pg2k2 q2k2 q2A5 cu2b3 pg2C2 q2D4",
+   "mins": 20,
+   "want": "assets"
+  }
+ ]
+}
