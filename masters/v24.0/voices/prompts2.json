@@ -1,0 +1,202 @@
+{
+ "q1o1": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[amused] You always say very strong.",
+  "say": "You always say very strong.",
+  "where": "film, open: beside Pong in the pickup"
+ },
+ "pg1o1": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "open",
+  "prompt": "[cheerful] No, no! This one really strong.",
+  "say": "No, no! This one really strong.",
+  "where": "film, open: Pong, both hands off the wheel"
+ },
+ "q1y2": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[curious] What lady?",
+  "say": "What lady?",
+  "where": "play, the yard: his hands behind him now"
+ },
+ "pg1y2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[serious] Spirit. She stay there long time. People give her dress.",
+  "say": "Spirit. She stay there long time. People give her dress.",
+  "where": "play, the yard: Pong, low"
+ },
+ "q1y1": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[disbelieving] You said you knew him!",
+  "say": "You said you knew him!",
+  "where": "play, at the door"
+ },
+ "pg1y1": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "yard",
+  "prompt": "[sheepish] Same same, brother. Family!",
+  "say": "Same same, brother. Family!",
+  "where": "play, at the door: Pong"
+ },
+ "pg1r1": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[evasive] Later, later. All good thing!",
+  "say": "Later, later. All good thing!",
+  "where": "play, the room: Pong, smiling at the master"
+ },
+ "q1r2": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[curious] So what was the rest?",
+  "say": "So what was the rest?",
+  "where": "play, the room: leaning to Pong, while the master puts the tray away"
+ },
+ "pg1r2": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "room",
+  "prompt": "[casual] Ah. He say must make merit, all the time. And keep your heart calm.",
+  "say": "Ah. He say must make merit, all the time. And keep your heart calm.",
+  "where": "play, the room: Pong"
+ },
+ "pg1A3": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[puzzled] Why you so quiet?",
+  "say": "Why you so quiet?",
+  "where": "ending A: Pong, in the pickup, looking across at him"
+ },
+ "q1A5": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[hesitant] Just now, inside... never mind.",
+  "say": "Just now, inside... never mind.",
+  "where": "ending A: he looks out of the window"
+ },
+ "pg1B8": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[frightened] Brother, where? I don't see anybody!",
+  "say": "Brother, where? I don't see anybody!",
+  "where": "ending B: Pong, not moving his head"
+ },
+ "q1B5": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[tired] I never tell anyone. Don't tell your cousin.",
+  "say": "I never tell anyone. Don't tell your cousin.",
+  "where": "ending B: in the pickup"
+ },
+ "q1B6": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[amused] I can't see the future, Pong. Drive.",
+  "say": "I can't see the future, Pong. Drive.",
+  "where": "ending B: in the pickup"
+ },
+ "pg1C3": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[hurt] She only want to give you umbrella.",
+  "say": "She only want to give you umbrella.",
+  "where": "ending C: Pong, starting the engine"
+ },
+ "q1C4": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[tense] I don't want anything from them.",
+  "say": "I don't want anything from them.",
+  "where": "ending C: his shirt wet through"
+ },
+ "pg1D4": {
+  "who": "pg",
+  "voice": "bcdIY58WBBzAMmef52NW",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[puzzled] Why? You don't like him?",
+  "say": "Why? You don't like him?",
+  "where": "ending D: Pong, at the roadside shelter"
+ },
+ "q1D6": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[calm] He's okay. I just don't know him.",
+  "say": "He's okay. I just don't know him.",
+  "where": "ending D"
+ },
+ "tx1k1": {
+  "who": "tx",
+  "voice": "HxkJ72rJ50z9kcGPPnG7",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "coda",
+  "prompt": "[concerned] No hurry, boss. You okay or not?",
+  "say": "No hurry, boss. You okay or not?",
+  "where": "coda: the taxi uncle, his eyes in the mirror"
+ },
+ "q1K4": {
+  "who": "q1",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "coda",
+  "prompt": "[lost] It's my own shop, uncle. I can't remember the address.",
+  "say": "It's my own shop, uncle. I can't remember the address.",
+  "where": "coda: his forehead on the glass"
+ }
+}

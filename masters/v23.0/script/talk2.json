@@ -1,0 +1,815 @@
+[
+ {
+  "scene": "counter",
+  "head": "THE COUNTER (the opening film): the owner's shop at closing time, three small ones in a red bundle",
+  "lines": [
+   {
+    "key": "z5pro1",
+    "who": "z5",
+    "text": "While I was still searching for answers... I began keeping Kumanthong.",
+    "today": true,
+    "secs": 5.33
+   },
+   {
+    "key": "ow5hello",
+    "who": "ow",
+    "text": "Ah, you came. Come, come... I want you to meet three small ones.",
+    "today": true,
+    "secs": 5.15
+   },
+   {
+    "key": "z5yinq",
+    "who": "z5",
+    "text": "Uncle... aren't these yin? Baby ghosts... the kind people trap with black magic, feed with blood... that turn on you if you ever stop?",
+    "today": true,
+    "secs": 11.31
+   },
+   {
+    "key": "ow5yin",
+    "who": "ow",
+    "text": "Children, yes. Ghosts to be afraid of, no. What you're thinking of — trapped with black magic, fed with blood, sent to hurt people — that's something else. These three came from a temple. A Luang Phor gave them a home there... out of compassion.",
+    "today": true,
+    "secs": 17.63
+   },
+   {
+    "key": "ow5monk",
+    "who": "ow",
+    "text": "Small ones who passed on young, with nowhere to go yet. Nobody forces them to stay... they come of their own free will. They help a kind person a little. And they can't make merit for themselves, so you make it, and you give it to them. We believe it helps them on, toward a better birth.",
+    "today": true,
+    "secs": 22.6
+   },
+   {
+    "key": "ow5red",
+    "who": "ow",
+    "text": "This one... a family took him home for luck. When the luck didn't come fast enough, they brought him back. Didn't want him any more.",
+    "today": true,
+    "secs": 7.39
+   },
+   {
+    "key": "z5k3",
+    "who": "z5",
+    "tag": "sad",
+    "text": "They just gave him back?",
+    "where": "film, counter: of the red one",
+    "today": false
+   },
+   {
+    "key": "ow5shy",
+    "who": "ow",
+    "text": "This one, an old auntie looked after him for twenty years. When she passed on, her family brought him back to me... with her music box.",
+    "today": true,
+    "secs": 9.72
+   },
+   {
+    "key": "ow5little",
+    "who": "ow",
+    "text": "And this small one... somebody left him at a temple gate. Nobody knows where he came from.",
+    "today": true,
+    "secs": 7.24
+   },
+   {
+    "key": "ow5give",
+    "who": "ow",
+    "text": "So think of them like small children... with nowhere to go. You give them drink, you make merit for them... you are giving them something they never had.",
+    "today": true,
+    "secs": 13.17
+   },
+   {
+    "key": "z5children",
+    "who": "z5",
+    "text": "Children... with nowhere to go.",
+    "today": true,
+    "secs": 3.08
+   },
+   {
+    "key": "ow5never",
+    "who": "ow",
+    "text": "But listen, ah. Never keep them for greed. Not for money, not for lottery numbers... if that is why you want them, don't take them.",
+    "today": true,
+    "secs": 10.76
+   },
+   {
+    "key": "ow5wrong",
+    "who": "ow",
+    "text": "And never ask them to do anything wrong. Children grow like the one who raises them... so you keep the precepts yourself.",
+    "today": true,
+    "secs": 9.38
+   },
+   {
+    "key": "ow5promise",
+    "who": "ow",
+    "text": "Every day you look after them, you keep making merit for them... as long as you live. If one day you really cannot, you bring them back to me, or to a temple. Never just leave them. Can or not?",
+    "today": true,
+    "secs": 17.03
+   },
+   {
+    "key": "z5promise",
+    "who": "z5",
+    "text": "Every day. I promise.",
+    "today": true,
+    "secs": 2.51
+   },
+   {
+    "key": "ow5careful",
+    "who": "ow",
+    "text": "Look after them like your own, ah. But don't play-play with them.",
+    "today": true,
+    "secs": 3.71
+   },
+   {
+    "key": "z5k5",
+    "who": "z5",
+    "tag": "puzzled",
+    "text": "Like what, Uncle?",
+    "where": "film, counter: the bundle in his arms",
+    "today": false
+   },
+   {
+    "key": "ow5k3",
+    "who": "ow",
+    "tag": "serious",
+    "text": "Some people like to test, see what happens. You don't go and try, ah.",
+    "where": "film, counter: the owner, putting out the lamp",
+    "today": false
+   }
+  ]
+ },
+ {
+  "scene": "home",
+  "head": "HOME (the film): the first dusk, the weeks, tonight",
+  "lines": [
+   {
+    "key": "z5pro2",
+    "who": "z5",
+    "text": "I saw it as another way of making merit... and showing compassion.",
+    "today": true,
+    "secs": 4.68
+   },
+   {
+    "key": "z5pro3",
+    "who": "z5",
+    "text": "So I took them home... and made offerings to them, every day.",
+    "today": true,
+    "secs": 8.83
+   },
+   {
+    "key": "z5h0",
+    "who": "z5",
+    "tag": "hurried",
+    "text": "Wait, wait. It's my ma.",
+    "where": "film, home: one evening of the weeks, to the three; his telephone rings on the desk",
+    "today": false
+   },
+   {
+    "key": "ma5h1",
+    "who": "ma",
+    "tag": "warm",
+    "text": "Boy, you home already?",
+    "where": "film, home: one evening of the weeks; his telephone on the desk, on its speaker, while he pours their water",
+    "today": false
+   },
+   {
+    "key": "z5h1",
+    "who": "z5",
+    "tag": "distracted",
+    "text": "Home, Ma. Just now.",
+    "where": "film, home: he sets the bottle down before the little one",
+    "today": false
+   },
+   {
+    "key": "ma5h2",
+    "who": "ma",
+    "tag": "puzzled",
+    "text": "Then you talking to who?",
+    "where": "film, home: Ma",
+    "today": false
+   },
+   {
+    "key": "z5h2",
+    "who": "z5",
+    "tag": "embarrassed",
+    "text": "...Nobody. TV.",
+    "where": "film, home: the three before him, and no television on",
+    "today": false
+   },
+   {
+    "key": "ma5h3",
+    "who": "ma",
+    "tag": "warm",
+    "text": "Eat already or not?",
+    "where": "film, home: Ma",
+    "today": false
+   },
+   {
+    "key": "z5pro4",
+    "who": "z5",
+    "text": "Then one night, after everything else I had been through... I wanted to know something.",
+    "today": true,
+    "secs": 6.77
+   }
+  ]
+ },
+ {
+  "scene": "night",
+  "head": "TONIGHT (play): the water, the drinks, the incense, the question",
+  "lines": [
+   {
+    "key": "z5water",
+    "who": "z5",
+    "text": "Water first... never let it run dry.",
+    "today": true,
+    "secs": 3
+   },
+   {
+    "key": "z5bag",
+    "who": "z5",
+    "text": "Three red drinks. Three straws. Same as every night, since the day I promised.",
+    "today": true,
+    "secs": 6.43
+   },
+   {
+    "key": "z5red",
+    "who": "z5",
+    "text": "There you go, big boss. Your favourite.",
+    "today": true,
+    "secs": 3.08
+   },
+   {
+    "key": "z5shy",
+    "who": "z5",
+    "text": "This one's yours. Don't be shy.",
+    "today": true,
+    "secs": 2.19
+   },
+   {
+    "key": "z5little",
+    "who": "z5",
+    "text": "And this one's for you, little one.",
+    "today": true,
+    "secs": 2.12
+   },
+   {
+    "key": "z5stiff",
+    "who": "z5",
+    "text": "Come on... open...",
+    "today": true,
+    "secs": 3.24
+   },
+   {
+    "key": "z5incense",
+    "who": "z5",
+    "text": "One stick each.",
+    "today": true,
+    "secs": 1.07
+   },
+   {
+    "key": "z5eat",
+    "who": "z5",
+    "text": "Come... eat. This is for you three.",
+    "today": true,
+    "secs": 4.13
+   },
+   {
+    "key": "z5dedic",
+    "who": "z5",
+    "text": "May the merit I make reach you three... and one day, may you go on to a better birth.",
+    "today": true,
+    "secs": 8.2
+   },
+   {
+    "key": "z5wonder",
+    "who": "z5",
+    "text": "Every night they just sit here... I wonder what they feel.",
+    "today": true,
+    "secs": 5.38
+   },
+   {
+    "key": "z5ask",
+    "who": "z5",
+    "text": "What would happen... if I deliberately opened myself to my own Kumanthong?",
+    "today": true,
+    "secs": 6.19
+   },
+   {
+    "key": "z5n1",
+    "who": "z5",
+    "tag": "guilty",
+    "text": "Uncle said don't play-play. ...Five minutes only.",
+    "where": "play, tonight: before he lets his mind loosen",
+    "today": false
+   },
+   {
+    "key": "z5loose",
+    "who": "z5",
+    "text": "Just... let my mind loosen.",
+    "today": true,
+    "secs": 3
+   }
+  ]
+ },
+ {
+  "scene": "open3",
+  "head": "THE THREE OPENINGS (play and film): the children's voices exactly as they are",
+  "lines": [
+   {
+    "key": "z5b1",
+    "who": "z5",
+    "text": "Mine! These are all MINE!",
+    "today": true,
+    "secs": 2.69
+   },
+   {
+    "key": "z5b2",
+    "who": "z5",
+    "text": "Nobody touches my things! Nobody!",
+    "today": true,
+    "secs": 2.93
+   },
+   {
+    "key": "z5b3",
+    "who": "z5",
+    "text": "More! I want MORE!",
+    "today": true,
+    "secs": 2.35
+   },
+   {
+    "key": "z5b4",
+    "who": "z5",
+    "text": "...They didn't want me any more.",
+    "today": true,
+    "secs": 2.19
+   },
+   {
+    "key": "z5back1",
+    "who": "z5",
+    "text": "That wasn't me... That was him.",
+    "today": true,
+    "secs": 3.24
+   },
+   {
+    "key": "z5back1b",
+    "who": "z5",
+    "text": "He wasn't angry. He just wanted someone to want him.",
+    "today": true,
+    "secs": 4.99
+   },
+   {
+    "key": "z5again1",
+    "who": "z5",
+    "text": "...One more.",
+    "today": true,
+    "secs": 2.04
+   },
+   {
+    "key": "z5s1",
+    "who": "z5",
+    "text": "Hehe... you can't see me...",
+    "today": true,
+    "secs": 3.4
+   },
+   {
+    "key": "z5s2",
+    "who": "z5",
+    "text": "Shhh... hide... hide...",
+    "today": true,
+    "secs": 3.79
+   },
+   {
+    "key": "z5s3",
+    "who": "z5",
+    "text": "Mine... my secret...",
+    "today": true,
+    "secs": 2.35
+   },
+   {
+    "key": "z5s4",
+    "who": "z5",
+    "text": "Come and find me... ...Nobody ever comes.",
+    "today": true,
+    "secs": 3.87
+   },
+   {
+    "key": "z5back2",
+    "who": "z5",
+    "text": "Ow—!",
+    "today": true,
+    "secs": 0.91
+   },
+   {
+    "key": "z5back2b",
+    "who": "z5",
+    "text": "I was hiding under my own desk... waiting for someone to find me.",
+    "today": true,
+    "secs": 5.72
+   },
+   {
+    "key": "z5again2",
+    "who": "z5",
+    "text": "One more. Just one more.",
+    "today": true,
+    "secs": 2.43
+   },
+   {
+    "key": "z5l1",
+    "who": "z5",
+    "text": "Everyone goes away...",
+    "today": true,
+    "secs": 1.96
+   },
+   {
+    "key": "z5l2",
+    "who": "z5",
+    "text": "You won't go... right?",
+    "today": true,
+    "secs": 2.35
+   },
+   {
+    "key": "z5l3",
+    "who": "z5",
+    "text": "Stay... stay with me...",
+    "today": true,
+    "secs": 2.77
+   },
+   {
+    "key": "z5sob",
+    "who": "z5",
+    "text": "Hhh... hhh...",
+    "today": true,
+    "secs": 3.08
+   },
+   {
+    "key": "z5out",
+    "who": "z5",
+    "text": "His incense had burnt out... but he held on to me. He didn't want to be left alone again.",
+    "today": true,
+    "secs": 7.63
+   },
+   {
+    "key": "z5come",
+    "who": "z5",
+    "text": "I'm sorry... I have to go back...",
+    "today": true,
+    "secs": 3.68
+   },
+   {
+    "key": "z5gasp",
+    "who": "z5",
+    "text": "Haaah... hhh... hhh...",
+    "today": true,
+    "secs": 5.07
+   },
+   {
+    "key": "z5time",
+    "who": "z5",
+    "text": "Almost three hours... gone.",
+    "today": true,
+    "secs": 3.4
+   },
+   {
+    "key": "z5felt",
+    "who": "z5",
+    "text": "To be wanted... to be found... to not be left alone. That's all they ever wanted.",
+    "today": true,
+    "secs": 8.99
+   },
+   {
+    "key": "z5fasc",
+    "who": "z5",
+    "text": "And at that moment... I was fascinated by it.",
+    "today": true,
+    "secs": 4.13
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · HE GOES BACK EVERY NIGHT",
+  "lines": [
+   {
+    "key": "z5A1",
+    "who": "z5",
+    "text": "He asked me to stay... Tomorrow night, I will.",
+    "today": true,
+    "secs": 4.99
+   },
+   {
+    "key": "z5A2",
+    "who": "z5",
+    "text": "Every night, it was easier to go...",
+    "today": true,
+    "secs": 3.32
+   },
+   {
+    "key": "ma5vm",
+    "who": "ma",
+    "text": "Boy... why you never pick up? Ma worried, you know. Call me back, okay?",
+    "today": true,
+    "secs": 5.51
+   },
+   {
+    "key": "z5A3",
+    "who": "z5",
+    "text": "...and harder to come back.",
+    "today": true,
+    "secs": 1.8
+   },
+   {
+    "key": "ma5A1",
+    "who": "ma",
+    "tag": "worried",
+    "text": "Boy! It's Ma. You inside or not? Open the door!",
+    "where": "ending A: through his own shut door; a shadow in the light under it",
+    "today": false
+   },
+   {
+    "key": "z5Agig",
+    "who": "z5",
+    "text": "Hehe...",
+    "today": true,
+    "secs": 2.35
+   },
+   {
+    "key": "ma5A2",
+    "who": "ma",
+    "tag": "frightened",
+    "text": "...Whose child is that?",
+    "where": "ending A: through the door, after the giggle",
+    "today": false
+   },
+   {
+    "key": "z5A4",
+    "who": "z5",
+    "text": "That... wasn't me.",
+    "today": true,
+    "secs": 2.27
+   },
+   {
+    "key": "ma5A3",
+    "who": "ma",
+    "tag": "pleading",
+    "text": "Boy, Ma not angry. You open the door first.",
+    "where": "ending A: through the door; he does not get up",
+    "today": false
+   },
+   {
+    "key": "z5A5",
+    "who": "z5",
+    "text": "I stopped being sure where they ended... and where I began.",
+    "today": true,
+    "secs": 4.75
+   },
+   {
+    "key": "z5A6",
+    "who": "z5",
+    "text": "They needed someone to look after them... and I couldn't do it any more.",
+    "today": true,
+    "secs": 5.33
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE TELLS EVERYBODY",
+  "lines": [
+   {
+    "key": "z5B1",
+    "who": "z5",
+    "text": "Nobody would believe this... unless I told them.",
+    "today": true,
+    "secs": 3.79
+   },
+   {
+    "key": "z5B2",
+    "who": "z5",
+    "text": "I wrote it all down. Every child... every voice.",
+    "today": true,
+    "secs": 5.33
+   },
+   {
+    "key": "z5B3",
+    "who": "z5",
+    "text": "Two hundred replies... by morning.",
+    "today": true,
+    "secs": 3.47
+   },
+   {
+    "key": "st5B1",
+    "who": "st",
+    "tag": "panicking",
+    "text": "Bro, your post... now got a kid crying in my room. How to stop it?",
+    "where": "ending B: a stranger's voice message, out of his telephone's small speaker",
+    "today": false
+   },
+   {
+    "key": "z5B4",
+    "who": "z5",
+    "text": "Someone had tried it... because of me. And I didn't know what to tell them.",
+    "today": true,
+    "secs": 7
+   },
+   {
+    "key": "z5B5",
+    "who": "z5",
+    "text": "The shy one hid from everyone... and I showed him to everyone.",
+    "today": true,
+    "secs": 4.75
+   },
+   {
+    "key": "z5B6",
+    "who": "z5",
+    "text": "I wanted someone to believe me. Instead I made them a horror story... and showed strangers the way in.",
+    "today": true,
+    "secs": 7.24
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE ASKS THEM FOR LUCK",
+  "lines": [
+   {
+    "key": "z5C1",
+    "who": "z5",
+    "text": "If they're real... then they can help me.",
+    "today": true,
+    "secs": 3.47
+   },
+   {
+    "key": "z5C2",
+    "who": "z5",
+    "text": "Bring me luck. Bring me orders... please.",
+    "today": true,
+    "secs": 3.97
+   },
+   {
+    "key": "z5C3",
+    "who": "z5",
+    "text": "The orders came. Maybe it was them... maybe it wasn't. I didn't care. I only wanted more.",
+    "today": true,
+    "secs": 9.25
+   },
+   {
+    "key": "dl5C1",
+    "who": "dl",
+    "tag": "amused",
+    "text": "Boss, every day like this, my van cannot fit already.",
+    "where": "ending C: a delivery man at his door, a morning of those days",
+    "today": false
+   },
+   {
+    "key": "z5C8",
+    "who": "z5",
+    "tag": "impatient",
+    "text": "Then tomorrow you come two times.",
+    "where": "ending C: the door already closing",
+    "today": false
+   },
+   {
+    "key": "z5C4",
+    "who": "z5",
+    "text": "More orders. More money. A bigger place... a little more luck. Just a little more.",
+    "today": true,
+    "secs": 8.75
+   },
+   {
+    "key": "z5Clotto",
+    "who": "z5",
+    "text": "And the lottery... just give me the numbers. Just this once.",
+    "today": true,
+    "secs": 6.48
+   },
+   {
+    "key": "z5Claugh",
+    "who": "z5",
+    "text": "Heh... hehe... heh...",
+    "today": true,
+    "secs": 3.87
+   },
+   {
+    "key": "z5C5",
+    "who": "z5",
+    "text": "If I stop asking... will it all go away?",
+    "today": true,
+    "secs": 4.05
+   },
+   {
+    "key": "z5C6",
+    "who": "z5",
+    "text": "They were only children... and I had turned them into a wishing well.",
+    "today": true,
+    "secs": 4.68
+   },
+   {
+    "key": "z5C7",
+    "who": "z5",
+    "text": "Nothing answered. They would never feed my greed... no matter how much I asked.",
+    "today": true,
+    "secs": 6.27
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · HE KEEPS THE DOOR SHUT, AND STAYS",
+  "lines": [
+   {
+    "key": "z5D1",
+    "who": "z5",
+    "text": "I'm sorry. That was my mistake... not yours.",
+    "today": true,
+    "secs": 4.05
+   },
+   {
+    "key": "z5D2",
+    "who": "z5",
+    "text": "I won't open that door again. But I'm not going anywhere.",
+    "today": true,
+    "secs": 4.52
+   },
+   {
+    "key": "z5D3",
+    "who": "z5",
+    "text": "In the morning, I went to the temple... and made merit in their names.",
+    "today": true,
+    "secs": 4.36
+   },
+   {
+    "key": "z5D4",
+    "who": "z5",
+    "text": "For the three children in my care... may this merit reach you. May you be well... and one day, may you go on to a better birth.",
+    "today": true,
+    "secs": 12.75
+   },
+   {
+    "key": "z5D7",
+    "who": "z5",
+    "tag": "earnest",
+    "text": "Luang Phor, how do I make it up to them?",
+    "where": "ending D: to the monk",
+    "today": false
+   },
+   {
+    "key": "mk5teach",
+    "who": "mk",
+    "text": "Give without bargaining. Keep your precepts. Then dedicate the merit. That is what you can do for them.",
+    "today": true,
+    "secs": 10.37
+   },
+   {
+    "key": "mk5metta",
+    "who": "mk",
+    "text": "Dit-taa waa yay ja a-dit-taa... yay ja doo-ray wa-san-tee a-wi-doo-ray... poo-taa waa sam-pa-way-see waa... sab-bay sat-taa pa-wan-too su-khi-tat-taa...",
+    "today": true,
+    "secs": 17.79
+   },
+   {
+    "key": "z5D5",
+    "who": "z5",
+    "text": "I kept caring for them every day, and making merit in their names, for years. And I never opened that door again.",
+    "today": true,
+    "secs": 9.56
+   },
+   {
+    "key": "z5D6",
+    "who": "z5",
+    "text": "If one day I can't look after them... someone will. I made sure of it.",
+    "today": true,
+    "secs": 7.24
+   }
+  ]
+ },
+ {
+  "scene": "epi",
+  "head": "THE EPILOGUE (every ending's last scene: the case file's own words)",
+  "lines": [
+   {
+    "key": "z5epi0",
+    "who": "z5",
+    "text": "They were never something to fear. Only children with nowhere to go... and what they needed from me was care, merit and kindness, for as long as I live.",
+    "today": true,
+    "secs": 12.2
+   },
+   {
+    "key": "z5epi1",
+    "who": "z5",
+    "text": "Looking back today, I can see clearly how dangerous... and how completely unnecessary that experiment was.",
+    "today": true,
+    "secs": 8.15
+   },
+   {
+    "key": "z5epi2",
+    "who": "z5",
+    "text": "Some lessons are only learned by living them.",
+    "today": true,
+    "secs": 2.27
+   },
+   {
+    "key": "z5epi3",
+    "who": "z5",
+    "text": "This is the one experiment I would tell everybody never to repeat.",
+    "today": true,
+    "secs": 3.87
+   }
+  ]
+ }
+]

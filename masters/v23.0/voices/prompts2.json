@@ -1,0 +1,172 @@
+{
+ "z5k3": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "counter",
+  "prompt": "[sad] They just gave him back?",
+  "say": "They just gave him back?",
+  "where": "film, counter: of the red one"
+ },
+ "z5k5": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "counter",
+  "prompt": "[puzzled] Like what, Uncle?",
+  "say": "Like what, Uncle?",
+  "where": "film, counter: the bundle in his arms"
+ },
+ "ow5k3": {
+  "who": "ow",
+  "voice": "rTCcr5snLtTho4KbH96N",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "counter",
+  "prompt": "[serious] Some people like to test, see what happens. You don't go and try, ah.",
+  "say": "Some people like to test, see what happens. You don't go and try, ah.",
+  "where": "film, counter: the owner, putting out the lamp"
+ },
+ "z5h0": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[hurried] Wait, wait. It's my ma.",
+  "say": "Wait, wait. It's my ma.",
+  "where": "film, home: one evening of the weeks, to the three; his telephone rings on the desk"
+ },
+ "ma5h1": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[warm] Boy, you home already?",
+  "say": "Boy, you home already?",
+  "where": "film, home: one evening of the weeks; his telephone on the desk, on its speaker, while he pours their water"
+ },
+ "z5h1": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[distracted] Home, Ma. Just now.",
+  "say": "Home, Ma. Just now.",
+  "where": "film, home: he sets the bottle down before the little one"
+ },
+ "ma5h2": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[puzzled] Then you talking to who?",
+  "say": "Then you talking to who?",
+  "where": "film, home: Ma"
+ },
+ "z5h2": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[embarrassed] ...Nobody. TV.",
+  "say": "...Nobody. TV.",
+  "where": "film, home: the three before him, and no television on"
+ },
+ "ma5h3": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "home",
+  "prompt": "[warm] Eat already or not?",
+  "say": "Eat already or not?",
+  "where": "film, home: Ma"
+ },
+ "z5n1": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "night",
+  "prompt": "[guilty] Uncle said don't play-play. ...Five minutes only.",
+  "say": "Uncle said don't play-play. ...Five minutes only.",
+  "where": "play, tonight: before he lets his mind loosen"
+ },
+ "ma5A1": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[worried] Boy! It's Ma. You inside or not? Open the door!",
+  "say": "Boy! It's Ma. You inside or not? Open the door!",
+  "where": "ending A: through his own shut door; a shadow in the light under it"
+ },
+ "ma5A2": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[frightened] ...Whose child is that?",
+  "say": "...Whose child is that?",
+  "where": "ending A: through the door, after the giggle"
+ },
+ "ma5A3": {
+  "who": "ma",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endA",
+  "prompt": "[pleading] Boy, Ma not angry. You open the door first.",
+  "say": "Boy, Ma not angry. You open the door first.",
+  "where": "ending A: through the door; he does not get up"
+ },
+ "st5B1": {
+  "who": "st",
+  "voice": "xDM73lGN1cPZSG4X87cj",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endB",
+  "prompt": "[panicking] Bro, your post... now got a kid crying in my room. How to stop it?",
+  "say": "Bro, your post... now got a kid crying in my room. How to stop it?",
+  "where": "ending B: a stranger's voice message, out of his telephone's small speaker"
+ },
+ "dl5C1": {
+  "who": "dl",
+  "voice": "FXMPPfJPpDj0GSwJ6ASO",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[amused] Boss, every day like this, my van cannot fit already.",
+  "say": "Boss, every day like this, my van cannot fit already.",
+  "where": "ending C: a delivery man at his door, a morning of those days"
+ },
+ "z5C8": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endC",
+  "prompt": "[impatient] Then tomorrow you come two times.",
+  "say": "Then tomorrow you come two times.",
+  "where": "ending C: the door already closing"
+ },
+ "z5D7": {
+  "who": "z5",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "settings": {},
+  "at": "endD",
+  "prompt": "[earnest] Luang Phor, how do I make it up to them?",
+  "say": "Luang Phor, how do I make it up to them?",
+  "where": "ending D: to the monk"
+ }
+}

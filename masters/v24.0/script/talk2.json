@@ -1,0 +1,847 @@
+[
+ {
+  "scene": "open",
+  "head": "THE SHUTTER (the opening film): his new shop; then Pong's pickup, in the rice country",
+  "lines": [
+   {
+    "key": "q1pro1",
+    "who": "q1",
+    "text": "Not long after, my interest in amulets became more than curiosity. It grew into a serious pursuit.",
+    "today": true,
+    "secs": 7.45
+   },
+   {
+    "key": "q1pro2",
+    "who": "q1",
+    "text": "Eventually I opened an amulet shop of my own... though I was still very much a student of this world.",
+    "today": true,
+    "secs": 6.01
+   },
+   {
+    "key": "q1pro3",
+    "who": "q1",
+    "text": "Business was slow. I wanted guidance about the fortune... and the future of my shop.",
+    "today": true,
+    "secs": 6.01
+   },
+   {
+    "key": "q1pro4",
+    "who": "q1",
+    "text": "A dealer I bought from said he knew a very strong master in Thailand.",
+    "today": true,
+    "secs": 4.01
+   },
+   {
+    "key": "pg1car",
+    "who": "pg",
+    "text": "This Ajahn very strong one, brother. Business, family, everything... you will see!",
+    "today": true,
+    "secs": 5.29
+   },
+   {
+    "key": "q1o1",
+    "who": "q1",
+    "tag": "amused",
+    "text": "You always say very strong.",
+    "where": "film, open: beside Pong in the pickup",
+    "today": false
+   },
+   {
+    "key": "pg1o1",
+    "who": "pg",
+    "tag": "cheerful",
+    "text": "No, no! This one really strong.",
+    "where": "film, open: Pong, both hands off the wheel",
+    "today": false
+   },
+   {
+    "key": "q1pro5",
+    "who": "q1",
+    "text": "A Thai master... I did not know very well.",
+    "today": true,
+    "secs": 3.29
+   },
+   {
+    "key": "pg1here",
+    "who": "pg",
+    "text": "Here, here! This is Ajahn's samnak.",
+    "today": true,
+    "secs": 2.4
+   }
+  ]
+ },
+ {
+  "scene": "yard",
+  "head": "THE YARD (play)",
+  "lines": [
+   {
+    "key": "pg1come",
+    "who": "pg",
+    "text": "Come, come. That is Pa Noi, Ajahn's wife.",
+    "today": true,
+    "secs": 2.62
+   },
+   {
+    "key": "pn1ready",
+    "who": "pn",
+    "text": "สวัสดีค่ะ... Ajahn is waiting for you, na kha.",
+    "today": true,
+    "secs": 4.25
+   },
+   {
+    "key": "pn1water",
+    "who": "pn",
+    "text": "ดื่มน้ำก่อนนะคะ... drink water first, na kha. Very hot today, ka.",
+    "today": true,
+    "secs": 6.41
+   },
+   {
+    "key": "q1water",
+    "who": "q1",
+    "text": "Khop khun krap.",
+    "today": true,
+    "secs": 0.89
+   },
+   {
+    "key": "q1tree",
+    "who": "q1",
+    "text": "Dresses... hanging on a tree?",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "pg1tree",
+    "who": "pg",
+    "text": "For the lady who stay in the tree. Don't point, ah.",
+    "today": true,
+    "secs": 3.01
+   },
+   {
+    "key": "q1y2",
+    "who": "q1",
+    "tag": "curious",
+    "text": "What lady?",
+    "where": "play, the yard: his hands behind him now",
+    "today": false
+   },
+   {
+    "key": "pg1y2",
+    "who": "pg",
+    "tag": "serious",
+    "text": "Spirit. She stay there long time. People give her dress.",
+    "where": "play, the yard: Pong, low",
+    "today": false
+   },
+   {
+    "key": "q1pg1",
+    "who": "q1",
+    "text": "Pong... how long have you known him?",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "pg1me",
+    "who": "pg",
+    "text": "Me? Actually... first time I come also. My cousin know him. She say very good.",
+    "today": true,
+    "secs": 6.87
+   },
+   {
+    "key": "q1y1",
+    "who": "q1",
+    "tag": "disbelieving",
+    "text": "You said you knew him!",
+    "where": "play, at the door",
+    "today": false
+   },
+   {
+    "key": "pg1y1",
+    "who": "pg",
+    "tag": "sheepish",
+    "text": "Same same, brother. Family!",
+    "where": "play, at the door: Pong",
+    "today": false
+   },
+   {
+    "key": "q1nobody",
+    "who": "q1",
+    "text": "So even Pong doesn't really know who he is.",
+    "today": true,
+    "secs": 2.81
+   },
+   {
+    "key": "pg1go",
+    "who": "pg",
+    "text": "Our turn! Come, come — shoes off.",
+    "today": true,
+    "secs": 2.46
+   }
+  ]
+ },
+ {
+  "scene": "room",
+  "head": "THE ROOM (play and film): the master, his questions, the tray; the chant and its four signs exactly as they are",
+  "lines": [
+   {
+    "key": "fm1hello",
+    "who": "fm",
+    "text": "สวัสดีครับ... นั่งเลย นั่งเลย ตามสบายนะครับ",
+    "today": true,
+    "secs": 4.21
+   },
+   {
+    "key": "q1wai",
+    "who": "q1",
+    "text": "Sawasdee krap, Ajahn.",
+    "today": true,
+    "secs": 1.21
+   },
+   {
+    "key": "fm1shop",
+    "who": "fm",
+    "text": "เปิดร้านอะไรอยู่ครับ",
+    "today": true,
+    "secs": 1.25
+   },
+   {
+    "key": "pg1shop",
+    "who": "pg",
+    "text": "Ajahn ask what shop you have.",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "q1shop",
+    "who": "q1",
+    "text": "An amulet shop. A small one... it just opened, in Singapore.",
+    "today": true,
+    "secs": 5.45
+   },
+   {
+    "key": "pg1th1",
+    "who": "pg",
+    "text": "ร้านพระเครื่องครับอาจารย์ เพิ่งเปิดที่สิงคโปร์",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "fm1good",
+    "who": "fm",
+    "text": "ดีครับ ดี... ร้านพระ ได้ทำบุญไปด้วย ได้ทำมาหากินไปด้วย",
+    "today": true,
+    "secs": 4.49
+   },
+   {
+    "key": "pg1good",
+    "who": "pg",
+    "text": "He say good, good! Amulet shop — make merit and make money, same time.",
+    "today": true,
+    "secs": 5.77
+   },
+   {
+    "key": "fm1hm",
+    "who": "fm",
+    "text": "อืม...",
+    "today": true,
+    "secs": 1.21
+   },
+   {
+    "key": "fm1read",
+    "who": "fm",
+    "text": "ร้านเขาเป็นที่ดีนะ... แต่ยังใหม่อยู่ คนยังไม่ค่อยรู้จัก เงินเลยมาช้า เหมือนบ่อน้ำใหม่ ต้องรอให้น้ำซึมเข้ามา ถ้าอยากให้มาเร็วขึ้น ผมช่วยได้... แต่ต้องหมั่นทำบุญด้วยนะ แล้วก็ทำใจให้นิ่งๆ",
+    "today": true,
+    "secs": 14.81
+   },
+   {
+    "key": "pg1read",
+    "who": "pg",
+    "text": "He say your shop is good place... but still new, people don't know yet. So money come slow. He can help it come faster.",
+    "today": true,
+    "secs": 7.81
+   },
+   {
+    "key": "q1short",
+    "who": "q1",
+    "text": "He said a lot more than that.",
+    "today": true,
+    "secs": 2.01
+   },
+   {
+    "key": "pg1r1",
+    "who": "pg",
+    "tag": "evasive",
+    "text": "Later, later. All good thing!",
+    "where": "play, the room: Pong, smiling at the master",
+    "today": false
+   },
+   {
+    "key": "pn1tray",
+    "who": "pn",
+    "text": "เชิญค่ะ",
+    "today": true,
+    "secs": 0.83
+   },
+   {
+    "key": "pg1items",
+    "who": "pg",
+    "text": "He has many thing for business. You take one is enough.",
+    "today": true,
+    "secs": 3.2
+   },
+   {
+    "key": "fm1items",
+    "who": "fm",
+    "text": "ชอบชิ้นไหนก็เลือกเอานะ ไม่ต้องเกรงใจ",
+    "today": true,
+    "secs": 2.25
+   },
+   {
+    "key": "pg1nk",
+    "who": "pg",
+    "text": "Phra Ngan! Very strong — he pull the customer to you.",
+    "today": true,
+    "secs": 3.13
+   },
+   {
+    "key": "pg1tk",
+    "who": "pg",
+    "text": "Takrut! You wear it on a cord — at your waist, or round your neck.",
+    "today": true,
+    "secs": 5.26
+   },
+   {
+    "key": "pg1py",
+    "who": "pg",
+    "text": "Pha yant! Frame it on the wall facing your shop door — under your Buddha shelf.",
+    "today": true,
+    "secs": 4.89
+   },
+   {
+    "key": "pg1offer",
+    "who": "pg",
+    "text": "And the teacher offering — kha khru — you put what you want, up to you.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "fm1anu",
+    "who": "fm",
+    "text": "ขอบคุณครับ",
+    "today": true,
+    "secs": 1
+   },
+   {
+    "key": "q1r2",
+    "who": "q1",
+    "tag": "curious",
+    "text": "So what was the rest?",
+    "where": "play, the room: leaning to Pong, while the master puts the tray away",
+    "today": false
+   },
+   {
+    "key": "pg1r2",
+    "who": "pg",
+    "tag": "casual",
+    "text": "Ah. He say must make merit, all the time. And keep your heart calm.",
+    "where": "play, the room: Pong",
+    "today": false
+   },
+   {
+    "key": "fm1eyes",
+    "who": "fm",
+    "text": "หลับตาก็ได้นะ ทำใจสบายๆ",
+    "today": true,
+    "secs": 3.33
+   },
+   {
+    "key": "pg1eyes",
+    "who": "pg",
+    "text": "He say close your eyes also can. Relax.",
+    "today": true,
+    "secs": 3.72
+   },
+   {
+    "key": "q1smoke",
+    "who": "q1",
+    "text": "The smoke... it's leaning toward that jar. But the fan's blowing the other way.",
+    "today": true,
+    "secs": 7.13
+   },
+   {
+    "key": "q1cloth",
+    "who": "q1",
+    "text": "That cloth... did it just move?",
+    "today": true,
+    "secs": 2.89
+   },
+   {
+    "key": "q1shadow",
+    "who": "q1",
+    "text": "His shadow... it moved after he did.",
+    "today": true,
+    "secs": 3.77
+   },
+   {
+    "key": "q1her",
+    "who": "q1",
+    "text": "Someone's standing behind him— No. There's no one.",
+    "today": true,
+    "secs": 5.61
+   },
+   {
+    "key": "pg1power",
+    "who": "pg",
+    "text": "Power cut. Normal, normal... every time rain, like this.",
+    "today": true,
+    "secs": 3.67
+   }
+  ]
+ },
+ {
+  "scene": "endA",
+  "head": "A · HE STAYS, AND TAKES THE BLESSING",
+  "lines": [
+   {
+    "key": "fm1blessA",
+    "who": "fm",
+    "text": "ขอให้ค้าขายดี ร่ำรวยๆ นะครับ",
+    "today": true,
+    "secs": 2.33
+   },
+   {
+    "key": "pg1Ank",
+    "who": "pg",
+    "text": "He say may your shop do well, may you get rich. And the Phra Ngan, ah — keep him low, away from your Buddha.",
+    "today": true,
+    "secs": 7.08
+   },
+   {
+    "key": "fm1Abye",
+    "who": "fm",
+    "text": "ไปดีมาดีนะครับ",
+    "today": true,
+    "secs": 1.85
+   },
+   {
+    "key": "q1A1",
+    "who": "q1",
+    "text": "I don't know what I saw.",
+    "today": true,
+    "secs": 1.83
+   },
+   {
+    "key": "pn1guava",
+    "who": "pn",
+    "text": "เอาฝรั่งไปด้วยนะคะ... take guava, na kha! From our tree. Very sweet, ka.",
+    "today": true,
+    "secs": 6.49
+   },
+   {
+    "key": "q1A2",
+    "who": "q1",
+    "text": "Khop khun krap.",
+    "today": true,
+    "secs": 0.65
+   },
+   {
+    "key": "pg1A1",
+    "who": "pg",
+    "text": "See? I tell you. Very good one. My cousin never lie.",
+    "today": true,
+    "secs": 3.61
+   },
+   {
+    "key": "pg1A2",
+    "who": "pg",
+    "text": "Strong, right?",
+    "today": true,
+    "secs": 0.94
+   },
+   {
+    "key": "q1A3",
+    "who": "q1",
+    "text": "...Maybe.",
+    "today": true,
+    "secs": 0.81
+   },
+   {
+    "key": "pg1A3",
+    "who": "pg",
+    "tag": "puzzled",
+    "text": "Why you so quiet?",
+    "where": "ending A: Pong, in the pickup, looking across at him",
+    "today": false
+   },
+   {
+    "key": "q1A5",
+    "who": "q1",
+    "tag": "hesitant",
+    "text": "Just now, inside... never mind.",
+    "where": "ending A: he looks out of the window",
+    "today": false
+   },
+   {
+    "key": "q1A4",
+    "who": "q1",
+    "text": "I didn't know what I'd seen in that room. So I let it stay unknown.",
+    "today": true,
+    "secs": 5.61
+   }
+  ]
+ },
+ {
+  "scene": "endB",
+  "head": "B · HE ASKS WHO IS STANDING THERE",
+  "lines": [
+   {
+    "key": "q1B1",
+    "who": "q1",
+    "text": "Pong... ask him who's standing behind him.",
+    "today": true,
+    "secs": 3.29
+   },
+   {
+    "key": "pg1B1",
+    "who": "pg",
+    "text": "Behind? ...Okay. I ask.",
+    "today": true,
+    "secs": 3.73
+   },
+   {
+    "key": "pg1B2",
+    "who": "pg",
+    "text": "อาจารย์ครับ... เขาถามว่า ใครยืนอยู่ข้างหลังอาจารย์ครับ",
+    "today": true,
+    "secs": 4.3
+   },
+   {
+    "key": "fm1B1",
+    "who": "fm",
+    "text": "เขาอยู่บ้านนี้มานานกว่าผมอีกนะ... ไม่ค่อยมีใครเห็นเขาหรอก",
+    "today": true,
+    "secs": 3.77
+   },
+   {
+    "key": "pg1B3",
+    "who": "pg",
+    "text": "He say... that one stay in this house longer than him. He say not many people can see.",
+    "today": true,
+    "secs": 6.84
+   },
+   {
+    "key": "pg1B8",
+    "who": "pg",
+    "tag": "frightened",
+    "text": "Brother, where? I don't see anybody!",
+    "where": "ending B: Pong, not moving his head",
+    "today": false
+   },
+   {
+    "key": "fm1B2",
+    "who": "fm",
+    "text": "ใครสอนเขาครับ",
+    "today": true,
+    "secs": 1.69
+   },
+   {
+    "key": "pg1B4",
+    "who": "pg",
+    "text": "He ask... who teach you?",
+    "today": true,
+    "secs": 1.65
+   },
+   {
+    "key": "q1B2",
+    "who": "q1",
+    "text": "...Nobody.",
+    "today": true,
+    "secs": 0.93
+   },
+   {
+    "key": "fm1B3",
+    "who": "fm",
+    "text": "ถ้าอยากเรียนก็กลับมานะ ผมสอนให้ใช้ได้",
+    "today": true,
+    "secs": 2.57
+   },
+   {
+    "key": "pg1B5",
+    "who": "pg",
+    "text": "He say if you want to learn, come back. He can teach you how to use it.",
+    "today": true,
+    "secs": 4.21
+   },
+   {
+    "key": "q1B3",
+    "who": "q1",
+    "text": "Thank you, Ajahn. Maybe another time.",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "pn1bye",
+    "who": "pn",
+    "text": "กลับดีๆ นะคะ... Go home safe, na kha. Bye bye!",
+    "today": true,
+    "secs": 4.78
+   },
+   {
+    "key": "pg1B6",
+    "who": "pg",
+    "text": "Brother! You can SEE? Why you never tell me!",
+    "today": true,
+    "secs": 2.99
+   },
+   {
+    "key": "q1B5",
+    "who": "q1",
+    "tag": "tired",
+    "text": "I never tell anyone. Don't tell your cousin.",
+    "where": "ending B: in the pickup",
+    "today": false
+   },
+   {
+    "key": "pg1B7",
+    "who": "pg",
+    "text": "Next time you look for me also, okay? I want to know my future!",
+    "today": true,
+    "secs": 4.01
+   },
+   {
+    "key": "q1B6",
+    "who": "q1",
+    "tag": "amused",
+    "text": "I can't see the future, Pong. Drive.",
+    "where": "ending B: in the pickup",
+    "today": false
+   },
+   {
+    "key": "q1B4",
+    "who": "q1",
+    "text": "I'd asked to understand... and shown a man I didn't know what I could see.",
+    "today": true,
+    "secs": 6.21
+   }
+  ]
+ },
+ {
+  "scene": "endC",
+  "head": "C · HE RUNS",
+  "lines": [
+   {
+    "key": "q1C0",
+    "who": "q1",
+    "text": "The jar... the shadow... her. It's all him.",
+    "today": true,
+    "secs": 6.25
+   },
+   {
+    "key": "q1C1",
+    "who": "q1",
+    "text": "He's doing something to me.",
+    "today": true,
+    "secs": 1.77
+   },
+   {
+    "key": "fm1C1",
+    "who": "fm",
+    "text": "อ้าว... ไม่เป็นไร ไม่เป็นไรครับ",
+    "today": true,
+    "secs": 2.09
+   },
+   {
+    "key": "fm1C2",
+    "who": "fm",
+    "text": "ข้างนอกยังลื่นอยู่นะ ไปดีๆ",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "pg1C1",
+    "who": "pg",
+    "text": "He say... go carefully. Outside still slippery.",
+    "today": true,
+    "secs": 3.35
+   },
+   {
+    "key": "pn1C1",
+    "who": "pn",
+    "text": "เดี๋ยวๆ ร่มค่ะ! Wait — umbrella, na kha! Rain coming again, ka!",
+    "today": true,
+    "secs": 6.03
+   },
+   {
+    "key": "pg1C2",
+    "who": "pg",
+    "text": "Brother, what happen? He is a good man!",
+    "today": true,
+    "secs": 2.49
+   },
+   {
+    "key": "q1C2",
+    "who": "q1",
+    "text": "Just drive.",
+    "today": true,
+    "secs": 1.29
+   },
+   {
+    "key": "pg1C3",
+    "who": "pg",
+    "tag": "hurt",
+    "text": "She only want to give you umbrella.",
+    "where": "ending C: Pong, starting the engine",
+    "today": false
+   },
+   {
+    "key": "q1C4",
+    "who": "q1",
+    "tag": "tense",
+    "text": "I don't want anything from them.",
+    "where": "ending C: his shirt wet through",
+    "today": false
+   },
+   {
+    "key": "q1C3",
+    "who": "q1",
+    "text": "I was certain before I knew anything. And the certainty came home with me.",
+    "today": true,
+    "secs": 5.13
+   }
+  ]
+ },
+ {
+  "scene": "endD",
+  "head": "D · ENOUGH FOR TODAY",
+  "lines": [
+   {
+    "key": "q1D1",
+    "who": "q1",
+    "text": "Pong... please tell him thank you. This is enough for me today.",
+    "today": true,
+    "secs": 5.45
+   },
+   {
+    "key": "pg1D1",
+    "who": "pg",
+    "text": "อาจารย์ครับ เขาบอกว่าขอบคุณมากครับ วันนี้พอแค่นี้ก่อน",
+    "today": true,
+    "secs": 3.87
+   },
+   {
+    "key": "fm1D1",
+    "who": "fm",
+    "text": "ได้ครับ ได้ ไม่เป็นไร ตามสบาย",
+    "today": true,
+    "secs": 2.73
+   },
+   {
+    "key": "pg1D2",
+    "who": "pg",
+    "text": "Finish already? He haven't even done the full one!",
+    "today": true,
+    "secs": 3
+   },
+   {
+    "key": "q1D2",
+    "who": "q1",
+    "text": "It's okay. Let's sit for a bit. The road's still flooded.",
+    "today": true,
+    "secs": 4.17
+   },
+   {
+    "key": "pg1D4",
+    "who": "pg",
+    "tag": "puzzled",
+    "text": "Why? You don't like him?",
+    "where": "ending D: Pong, at the roadside shelter",
+    "today": false
+   },
+   {
+    "key": "q1D6",
+    "who": "q1",
+    "tag": "calm",
+    "text": "He's okay. I just don't know him.",
+    "where": "ending D",
+    "today": false
+   },
+   {
+    "key": "pg1D3",
+    "who": "pg",
+    "text": "You know... I also never actually ask who is his teacher.",
+    "today": true,
+    "secs": 4.37
+   },
+   {
+    "key": "q1D3",
+    "who": "q1",
+    "text": "Next time... we ask first.",
+    "today": true,
+    "secs": 2.97
+   },
+   {
+    "key": "q1D4",
+    "who": "q1",
+    "text": "Some things I don't need to understand today.",
+    "today": true,
+    "secs": 3.21
+   },
+   {
+    "key": "q1D5",
+    "who": "q1",
+    "text": "I didn't need to understand it to know it was time to go.",
+    "today": true,
+    "secs": 3.29
+   }
+  ]
+ },
+ {
+  "scene": "coda",
+  "head": "SINGAPORE (every ending's last scene): a taxi at the airport",
+  "lines": [
+   {
+    "key": "tx1where",
+    "who": "tx",
+    "text": "Where to, boss?",
+    "today": true,
+    "secs": 1.17
+   },
+   {
+    "key": "q1K1",
+    "who": "q1",
+    "text": "It's... the shop's at... sorry, uncle. Give me a second.",
+    "today": true,
+    "secs": 6.25
+   },
+   {
+    "key": "tx1k1",
+    "who": "tx",
+    "tag": "concerned",
+    "text": "No hurry, boss. You okay or not?",
+    "where": "coda: the taxi uncle, his eyes in the mirror",
+    "today": false
+   },
+   {
+    "key": "q1K4",
+    "who": "q1",
+    "tag": "lost",
+    "text": "It's my own shop, uncle. I can't remember the address.",
+    "where": "coda: his forehead on the glass",
+    "today": false
+   },
+   {
+    "key": "q1K2",
+    "who": "q1",
+    "text": "When I got back to Singapore...",
+    "today": true,
+    "secs": 1.61
+   },
+   {
+    "key": "q1K3",
+    "who": "q1",
+    "text": "...I stopped feeling like myself.",
+    "today": true,
+    "secs": 2.09
+   }
+  ]
+ }
+]
