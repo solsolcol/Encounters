@@ -1,0 +1,15 @@
+{
+ "id": "28122413-MOVE",
+ "by": "MOVE",
+ "commit": "f55524f5c118fc7d589709c128dd7a29febc2cb0",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "move e5c4 net and motion",
+   "run": "(node tools/net/net.mjs check e5c4 --words 600 --moments > /tmp/mv.net.txt 2>&1; tail -c 200 /tmp/mv.net.txt) ; mkdir -p out-files; cp /tmp/mv.net.txt out-files/net.txt; node tools/inventory.mjs e5c4 --run > out-files/inv.txt 2>&1; CH=e5c4 PLAIN=1 node tools/filmcheck/filmcheck.mjs > out-files/mo.d.txt 2>&1; CH=e5c4 PLAIN=1 FRAME=phone node tools/filmcheck/filmcheck.mjs > out-files/mo.p.txt 2>&1; tail -3 out-files/*.txt | cut -c1-200",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28122413-MOVE.patch"
+}
