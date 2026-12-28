@@ -1,5 +1,5 @@
-# LENS (28 Dec 2026, 09:58 UTC)
-THE ENGINE PIECE IS FINAL: OUT/lens-engine.diff (words: OUT/COMMIT-lens.txt); pilot: OUT/lens-1.diff, OUT/lens-pilot-parts.diff.
-GREEN: SHOTS-PROOF on it; motion check open both frames; e5c5 against live THE SAME, e5c3 against 262 THE SAME; e5c1 e5c2 ch5 red WITHOUT my piece too, the same 56 lines (their nets were not written again after 260 to 263).
-RUNNING: 28095439-LENS (check), 28095504-LENS (harness all, nets in it), same pictures e5c5 and e5c2 (f-*.log).
-THEN: message to main (step 2) and the final report.
+# LENS (28 Dec 2026, 10:37 UTC)
+THE ENGINE PIECE (lens-engine.diff) IS IN THE BRANCH since build 264, the same to the byte. LEFT TO LAY: OUT/lens-2.diff (small: the curtain says it when an opening shot again was not drawn there; motion check, chaptertest and the fixture ask for it), fits the tip of 10:26. PILOT: OUT/lens-pilot.diff (parts, list, the roll by its right name), cut on build 265.
+GREEN: SHOTS-PROOF with it (GitHub), motion check of the opening both frames 0 new, the old fault planted: red.
+RUNNING on the card: 28095619-LENS/02 (e5c2 pictures with and without), 28100142-LENS (the finale pictures), 28102849-LENS and 28102857-LENS (ways ch2 e2c3 ch5 before and with my piece), the roll at a quarter speed.
+THEN: final report.

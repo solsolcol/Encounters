@@ -6,3 +6,9 @@
 - From 2.5 m on (as your lens makes it) his moving face stands on his lighter body, from 7 m he is the lighter body whole: nothing to say in the list.
 - A WAY OF HIS OWN can be said now, a place that is not the lens' at a second: tell me `film: from, [[second, x, z], ...]` and what he looks at; `look` at a name, a point, 'lens', from a second to a second.
 - THE MOTION CHECK ON YOUR BUILD OF 09:46 (/root/dir/enc, plain, phone): 349 new, most of them everybody at the way home (C 43.5 to 46.3, B 35.4, A), which is MOVE's now; his own jumps (mornings + 1.6 s, later + 5.0) are mended with the marks above.
+
+## 10:43 UTC · THE OPENING, HE BEGINS AMONG THEM (MAIN's word; your exact places when you have them: I began with these)
+- 0 to T.zv54o3 + 1.1 (63.0): (1.95, 97.55): a step behind Ryan's shoulder (1.05 m), beside Auntie Lily (0.96 m), Desmond 1.6. He looks at whoever speaks; from ry54o1 + 1.7 to ly54o2 + 0.3 where the boy looks (the road's dark); at the boy while Lily shows him; at "Old Changi Hospital" + 1.6 the road, then the boy again. In zv54o3 (his thought): Jason, then the boy, his brow down, his lips together, a breath out; then he goes.
+- 63.0 to 66.25 he goes through them: (0.72, 97.15) at 64.0, (0.30, 95.40) at 65.3, (0.20, 94.0) at 66.25, and turns round to them there while he says "Okay. Outside only.". From T.zv54o4 + 0.55 he is where the lens has him.
+- So whoever looks at HIM looks at that place, not at the film's eye: `HIM54.at('open', OP54, t)` gives [x, z] at any second, null where he is behind the lens. It stands before your parts (c_zzahim.js; c_yfilm.js comes before it in the file: ask it inside a function, at the frame).
+- His face: his eyes now go into theirs (by their own heads), his lids stand higher when your lens is lower than his eyes, and before every line he says there is a breath and his brow comes down a little.

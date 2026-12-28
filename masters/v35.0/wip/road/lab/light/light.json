@@ -1,0 +1,29 @@
+{
+ "about": "the light on episode 5 chapter 4's people, for tools/light/shade.sh (v35.0): the nine of the walk, near and full, and Master Zavier, each traced in the take it stands in and then in more poses it moves through, its arms and legs away from it in some of them. Run again whenever one of these files is made again",
+ "shade": {
+  "file": "p54sky",
+  "spots": {},
+  "bodies": [
+   ["p54ryan", "p54ryan", "Idle_4:1.0", "Walking:0.27 Walking:0.81 Stand_and_Chat:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54ryanhf", "p54ryan", "Idle_4:1.0", "Walking:0.27 Walking:0.81 Stand_and_Chat:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54jason", "p54jason", "Long_Breathe_and_Look_Around:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54jasonhf", "p54jason", "Long_Breathe_and_Look_Around:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54lily", "p54lily", "Idle_3:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Stand_and_Chat:2.0 Running:0.2"],
+   ["p53lilyhf", "p54lily", "Idle_3:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Stand_and_Chat:2.0 Running:0.2"],
+   ["p54desmond", "p54desmond", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p53desmondhf", "p54desmond", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54benny", "p54benny", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Idle_3:4.0 Running:0.2"],
+   ["p54bennyhf", "p54benny", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Hands_Open:2.0 Idle_3:4.0 Running:0.2"],
+   ["p54rose", "p54rose", "Idle_3:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Hands_Pockets:2.0 Running:0.2"],
+   ["p54rosehf", "p54rose", "Idle_3:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Hands_Pockets:2.0 Running:0.2"],
+   ["p54meiling", "p54meiling", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Idle_3:4.0 Running:0.2"],
+   ["p54meilinghf", "p54meiling", "Hands_Pockets:1.0", "Walking:0.27 Walking:0.81 Talk_with_Right_Hand_Open:2.0 Idle_3:4.0 Running:0.2"],
+   ["p54ravi", "p54ravi", "Idle_3:1.0", "Walking:0.26 Walking:0.77 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p4ravihf", "p54ravi", "Idle_3:1.0", "Walking:0.26 Walking:0.77 Talk_with_Hands_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p54mala", "p54mala", "Idle_3:1.0", "Walking:0.26 Walking:0.77 Talk_with_Right_Hand_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p4malahf", "p54mala", "Idle_3:1.0", "Walking:0.26 Walking:0.77 Talk_with_Right_Hand_Open:2.0 Listening_Gesture:4.0 Running:0.2"],
+   ["p55zav", "p55zav", "Rest:1.0", "Walk_Even:0.26 Walk_Even:0.79 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"],
+   ["p55zavh", "p55zav", "Rest:1.0", "Walk_Even:0.26 Walk_Even:0.79 Listening_Gesture:4.0 Catching_Breath:3.0 Step_Back:0.4"]
+  ]
+ }
+}

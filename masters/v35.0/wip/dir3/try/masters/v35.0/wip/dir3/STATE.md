@@ -7,3 +7,13 @@ NEXT: assemble, plan.mjs, board on the card, every picture looked at; OUT/silent
 NOW (10:10 UTC): z_shots.js stands with the OPENING's ten shots (`SHOTS53`, `LIGHT53`); joined in z_tail.js (`intro.shots`) and c_yfilm.js (stubFilm: a shot's own `light`, `shotF`/`ownF`; picOpen: 304's door, w508's light). TRIAL BUILD WITH ZAVIER on the card: /root/dir3/enc (HIM's tree hard linked, my parts over it: `/root/dir3/in.sh <link> fresh`), `/root/dir3/board.sh <out> opening` = LENS' storyboard; sheets at home in w/b1/opening (looked at whole: list of faults in w/B1.md).
 SENDING: w/pack.sh makes w/x.tgz (mix = my tree's parts + HIM's two lines of main.js + w/test/mix.py, his places in the opening until HIM lays them himself); w/send.sh <file> uses one of the addresses in w/up (5 left).
 NEXT: the faults of b1 mended (z_shots.js), board b2, then MAIN gets the sheets.
+NOW (10:25 UTC): my tree made anew at build 265 (LENS' engine is in it); try/ = the same with HIM's him-2wip.diff laid for this chapter (his places of all seven films from my page), `lay.sh` puts my parts over it and writes w/try.diff. THE CARD'S DOOR HAS A QUEUE OF 30: storyboards go to GitHub's machines: `python3 -I tools/farm/farm.py ask "<name>" "bash tools/films/board.sh e5c3 <film> one=phone" ... --patch w/try.diff --by DIR3 --on github --mins 25` (from /home/user/Encounters); then `farm.py files <ask>`. First ask: 28101908-DIR3 (opening, door, lift; phone and desktop; log w/farm1.log). On the card my lab waits at the door too (/root/dir3/lab.log), and board b2.
+LISTS WRITTEN in tree/masters/v31.0/parts/z_shots.js: open, door, lift. NEXT: endA to endD (docs 7.5 to 7.8), the staging they need in c_yfilm.js.
+
+## 10:50 UTC 28 Dec · NOW: THE OPENING SHOT AGAIN by MAIN's five decisions (IN/reader-phone.txt)
+Seen in b3 (phones), to mend after the opening:
+- B: 3 he is cut at the right at its start; 5 the wall turns from orange to grey as the door opens (light); 7 Zavier cut at the right edge; 8 a dark thing in the top left corner; 10 the four people hide behind the plant (HOTEL: right plant x 1.75 to 2.95) ; 11 his shoulder covers half of Lily; 12 his face dark.
+- C: 2 begins with the back of his hair filling the picture (in the car): begin on the number over the doors, follow when they open; 3 the wall turns orange at 22.6 (light); 6 his head cut at the left by the end.
+- D: 13 both men cut by the phone's edges: over Desmond's shoulder on the pale face; 16 the window's light does not go out (83.4).
+- good as they are: B 13, C 3, C 5, C 7, D 2, D 3, D 4, D 8, D 14, D 15.
+NEXT: z_shots.js `open` (eleven pictures), c_yfilm.js picOpen, HIM's marks in try/, ./lay.sh, dist on card 2, look, silent.py, message to MAIN.
