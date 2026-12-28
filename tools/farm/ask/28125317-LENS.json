@@ -1,0 +1,17 @@
+{
+ "id": "28125317-LENS",
+ "by": "LENS",
+ "commit": "05f88320bb44a250134849dd8fb16b9d07403bdd",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "depth proofs",
+   "run": "bash farm-with/fts.sh",
+   "mins": 15,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28125317-LENS.patch"
+}
