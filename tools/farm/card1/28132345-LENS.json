@@ -1,0 +1,15 @@
+{
+ "id": "28132345-LENS",
+ "by": "LENS",
+ "commit": "0aab4e86356a3a95c5fcc51ca101a73b5b71e2f3",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "shots proof",
+   "run": "bash farm-with/sts.sh",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28132345-LENS.patch"
+}
