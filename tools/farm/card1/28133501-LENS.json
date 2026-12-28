@@ -1,0 +1,15 @@
+{
+ "id": "28133501-LENS",
+ "by": "LENS",
+ "commit": "fe94d861dd1a75bac8c2af09842f8cb89ba4205c",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "sight e5c3",
+   "run": "bash farm-with/sight.sh",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28133501-LENS.patch"
+}
