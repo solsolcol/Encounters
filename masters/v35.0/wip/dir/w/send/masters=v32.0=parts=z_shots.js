@@ -36,7 +36,7 @@
         { t: O.ds54o1 - 0.1, only: 'phone', over: 'jason', on: 'desmond', size: 0.16, out: ['lily', 'zavier'], why: 'fear is allowed here, and it is funny' },
         { t: O.js54o3 - 0.15, wide: [-0.36, 1.55, 98.75], at: [[1.72, 1.46, 97.5], [1.62, 1.46, 97.32]], fov: [32, 24], focus: 'zavier', out: ['desmond'], why: '"Just see see.": how the laugh lands. All teeth, off the picture; the one who does not laugh; and behind him, soft, the boy' },
         { t: O.ly54o3 - 0.15, face: 'lily', eye: [0.75, 1.4, 98.35], size: [0.26, 0.33], out: ['desmond', 'ryan', 'zavier'], why: 'THE RULE, to Jason and to us: an old woman, stern now, with the dark behind her' },
-        { t: O.ly54o3 + 3.85, wide: [2.5, 1.5, 94.3], at: [[2.16, 1.44, 96.6], [2.02, 1.44, 96.6]], fov: [36, 22], focus: 'ryan', out: ['ravi', 'mala'], why: '"Don\'t anyhow point, don\'t anyhow say.": said behind his back. The one who should hear it looks straight at us, at the dark; and Master Zavier looks at him' },
+        { t: O.ly54o3 + 3.85, wide: [2.5, 1.5, 94.3], at: [[2.16, 1.44, 96.6], [2.02, 1.44, 96.6]], fov: [36, 22], focus: 'ryan', soft: 2.5, out: ['ravi', 'mala'], why: '"Don\'t anyhow point, don\'t anyhow say.": said behind his back. The one who should hear it looks straight at us, at the dark; and Master Zavier looks at him' },
         { t: O.js54o4 - 0.15, only: 'desktop', wide: [3.35, 1.7, 97.05], at: [0.55, 1.38, 99.15], fov: 38, focus: ['desmond', 'jason', 'meiling'], out: ['rose', 'benny', 'ryan', 'lily'], why: '"Brother is here what.": past his shoulder, their heads come round to him, one after another' },
         { t: O.js54o4 - 0.15, only: 'phone', wide: [2.6, 1.7, 96.5], at: [1.08, 1.44, 99.1], fov: 42, focus: ['desmond', 'jason'], out: ['rose', 'ryan', 'lily'], why: '"Brother is here what.": past his shoulder, their heads come round to him, one after another' },
         { t: O.js54o4 + 2.45, wide: [1.55, 1.62, 97.85], at: [2.42, 1.47, 96.3], fov: [44, 26], focus: 'ryan', out: ['zavier', 'lily'], why: 'and one that does not' },
@@ -46,14 +46,13 @@
         { t: O.turn - 0.15, face: 'ryan', eye: [1.69, 1.47, 94.79], size: [0.34, 0.4], push: 1.06, why: 'the nearest of the film, still, from where Master Zavier stands; her voice from outside it. His eyes come to her for as long as the lie takes, and go back' },
         { t: O.road + 0.35, eyes: true, why: 'his own eyes go where the boy\'s were: the road. Where the lens stood in the first picture there is nothing' }
       ],
-      /* (where they stand in it: a stand-in till the people's own piece has them there; degrees are added to what the film gives) */
-      marks: (O) => ({ benny: [-1.24, 97.5, -75], rose: [-1.24, 98.9, 50], ravi: [-0.95, 102.2, 0], mala: [-1.5, 102.4, 0], until: 61.9, over: 3.5 }),
       /* ---------------------------------------------------------------- NOTHING TO SEE. They came to see something, there is nothing to see, and that is when they stop being careful. Of the ten only two do not look at it: he, who stands with his back to it; and the boy, who looks back down the road */
       fence: (F) => [
         { t: 0, eyes: true, why: 'the place itself: his torch goes up the stair to the fence, the wall, the name' },
-        { t: F.js54f1 - 0.2, wide: [FN_(-5.4, -7.6, 3.0), FN_(-5.4, -5.9, 2.7)], at: [FN_(-6.0, 0.6, 1.1), FN_(-5.55, 0.6, 1.05)], fov: [50, 33], key: { side: -40, up: 10, k: 2.6, color: PHONE, wide: 75, far: 7 }, why: 'from the stair: faces turned up at it by twos and threes, let down. The boy is not looking at it' },
+        { t: F.js54f1 - 0.2, only: 'phone', wide: [1.0, 1.42, -166.35], at: [0.42, 1.4, -170.4], fov: 50, focus: 'ryan', rack: [[2.4, ['lily', 'benny', 'rose']]], why: 'eight faces turned up to it, let down; and the ninth, nearest to us, who looks the other way: at the road home' },
+        { t: F.js54f1 - 0.2, only: 'desktop', wide: FN_(-5.4, -5.9, 2.7), at: FN_(-5.55, 0.6, 1.05), fov: 33, key: { side: -40, up: 10, k: 2.6, color: PHONE, wide: 75, far: 7 }, why: 'from the stair: faces turned up at it by twos and threes, let down. The boy is not looking at it' },
         { t: F.bn54f1 - 0.25, wide: [FN_(-4.1, -1.45, 1.36), FN_(-5.7, -2.0, 1.34)], at: [FN_(-5.75, 0.5, 1.4), FN_(-5.72, 0.5, 1.42)], fov: [31, 21], focus: 'benny', push: 1.18, out: ['desmond'], why: 'the one kind move of the film: he sees a hospital, where people were looked after; and she, who knows all his stories, listens to this one' },
-        { t: F.ml54f1 - 0.2, wide: [-3.7, 1.6, -174.4], at: [-22.7, 12.4, -157.4], fov: [10, 7], torch: 1, why: 'her look, answered: the board, the line they do not cross' },
+        { t: F.ml54f1 - 0.2, wide: [-3.7, 1.6, -174.4], at: [[-23.6, 11.6, -158.4], [-22.7, 12.4, -157.4]], fov: [10, 7], torch: 1, why: 'her look, answered: the board, the line they do not cross' },
         { t: F.zv54f1 - 0.15, wide: [[2.6, 1.4, -178.4], [2.6, 1.4, -178.4]], at: [-6.3, 2.75, -171.0], fov: [60, 48], key: SKY, why: 'he stands between them and it, small under it' },
         { t: F.js54f2 - 0.15, wide: [-22.9, 13.7, -157.7], at: [-0.2, 0.4, -172.3], fov: [30, 20], hand: 0, key: Object.assign({}, SKY, { side: 150, far: 18 }), why: 'FROM UP THERE: small lights at the bottom of a dark slope, a thin voice. Dead still. Nobody answers' },
         { t: F.zv54f2 - 0.15, face: 'zavier', size: [0.2, 0.24], side: 18, push: 1.5, why: 'eleven seconds on one face: he feels it, and does not tell them' },
@@ -83,18 +82,19 @@
         { t: T.zv54A3 - 0.15, only: 'phone', face: 'zavier', eye: [11.2, 1.5, -7.9], size: 0.2, out: ['desmond', 'jason', 'ryan'], why: '"Walk first." Behind him, for us to see and not for him, the tree' },
         { t: T.walk, with: 'zavier', from: 'before', far: [3.3, 2.5], fov: [50, 40], x: [0.4, 0.3], aside: -0.35, out: ['desmond', 'jason'], why: 'we go home with the two of them, backwards, the tree behind them all the way: nobody looks round, and nothing comes' },
         { t: T.zv54A4 + 7.6, wide: [10.3, 1.2, -17.5], at: [9.7, 1.3, 8.0], fov: [24, 16], hand: 0, why: '"And most importantly, we left.": from where it stays. Ten backs going into the light' },
-        { t: T.village, two: ['lily', 'ryan'], cut: 'chest', out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
+        { t: T.village, only: 'desktop', two: ['lily', 'ryan'], cut: 'chest', out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
+        { t: T.village, only: 'phone', over: 'lily', on: 'ryan', size: 0.19, out: ['meiling', 'jason', 'desmond'], why: 'she asks him again; and this time he looks at her' },
         { t: T.zv54A5 - 0.15, wide: [1.35, 1.72, 76.7], at: [[-0.65, 1.3, 83.4], [-0.35, 1.3, 83.4]], fov: [50, 34], why: 'past him, who still stands between them and the dark: all of them look at him, the boy too' },
         Object.assign({ t: T.morning, why: 'the morning after, one is ill: the door, who stands in it' }, DOOR),
         { t: T.ly54A2 - 0.2, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.5], cut: 'chest', focus: 'lily', rack: [[2.7, 'ryan'], [5.2, 'lily']], why: 'her worry before, his fever behind it' },
-        { t: T.zv54A7 - 0.2, wide: [[296.85, 1.5, 0.6], [297.4, 1.5, 0.6]], at: [[296.4, 1.34, -2.3], [296.2, 1.36, -1.6]], fov: [44, 34], to: { at: [[296.72, 1.32, -2.0], [296.3, 1.35, -1.65]] }, starts: 0.4, ends: 3.0, focus: 'ryan', why: 'past his shoulder, they come in: the first thing he asks is a doctor' },
+        { t: T.zv54A7 - 0.2, wide: [[296.85, 1.5, 0.6], [297.4, 1.5, 0.6]], at: [[296.4, 1.34, -2.3], [296.2, 1.36, -1.6]], fov: [44, 34], to: { at: [[296.72, 1.32, -2.0], [296.3, 1.35, -1.65]] }, starts: [1.1, 0.4], ends: [3.7, 3.0], focus: 'ryan', why: 'past his shoulder, they come in: the first thing he asks is a doctor' },
         { t: T.zv54A8 - 0.15, face: 'zavier', eye: ATDOOR, size: [0.19, 0.23], why: 'and he means it' },
         Object.assign({ t: T.altar, why: 'what he does because he was taught it: the bowl and the candle before him, his face over them' }, ALTAR),
         Object.assign({ t: T.balcony, out: ['lily', 'zavier'], why: 'the boy\'s face under the water; his eyes open on "I really saw something". Held through "I know.": he is believed' }, WATER),
         Object.assign({ t: T.zv54A11 - 0.15, why: 'his face over the boy\'s wet head: he does not know, and says so' }, OVERHIM),
-        { t: T.ry54A6 - 0.15, wide: [300.2, 1.4, -0.9], at: [[300.25, 1.2, 3.0], [300.3, 1.22, 3.0]], fov: [44, 28], out: ['lily'], push: 0.94, why: 'the two of them, and the morning between them: where the night had put the dark. It asks nothing more' },
+        { t: T.ry54A6 - 0.15, wide: [299.22, 1.4, -0.9], at: [300.03, 1.2, 3.0], fov: [44, 28], out: ['lily'], push: 0.94, why: 'the two of them in one pane of the glass, and the morning behind them: where the night had put the dark. It asks nothing more' },
         Object.assign({ t: T.later, why: 'the same door: he stands in it upright, and looks back to say thank you' }, DOOR),
-        { t: T.zv54A13 - 0.3, wide: [299.35, 1.5, -2.15], at: [[299.12, 1.25, 1.8], [299.1, 1.27, 1.8]], fov: [60, 34], focus: null, why: 'the picture of the two of them again, from behind him: the morning, the stool, and nobody on it' },
+        { t: T.zv54A13 - 0.3, wide: [300.3, 1.5, -2.2], at: [[299.0, 1.2, 1.4], [299.1, 1.25, 1.4]], fov: [60, 36], focus: null, why: 'the picture of the two of them again, from behind him: the morning, the stool, and nobody on it' },
         { t: T.zv54A13 + 5.0, face: 'zavier', eye: [299.6, 1.55, 1.2], size: [0.2, 0.25], push: 1.12, why: 'what it left on him' },
         { t: T.zv54A14 - 0.25, eyes: true, why: 'what he looks at: trees, by daylight, and nothing in them' }
       ],
@@ -118,8 +118,9 @@
         Object.assign({ t: T.altar, why: 'the same bowl: now for two' }, ALTAR),
         Object.assign({ t: T.balcony, out: ['lily', 'rose', 'zavier'], why: 'the boy under the water, and her voice over him: why is he still ill?' }, WATER),
         { t: T.ly54B2 + 2.3, face: 'lily', eye: [300.95, 1.35, 4.2], size: [0.19, 0.24], out: ['ryan'], why: 'she has a right to ask it; and his answer begins on her face' },
-        Object.assign({ t: T.balcony + 7.62, push: 1.1, why: 'he answers her, not himself: "I should have got all of you out first."' }, OVERHIM),
-        { t: T.zv54B8 - 0.2, wide: [300.0, 1.5, 4.95], at: [299.9, 1.0, 1.6], fov: [54, 42], focus: null, why: 'all four of them, the day going on: what one good act in the wrong place costs' },
+        Object.assign({ t: T.balcony + 7.74, push: 1.1, why: 'he answers her, not himself: "I should have got all of you out first."' }, OVERHIM),
+        { t: T.zv54B8 - 0.2, wide: [299.93, 1.62, 0.1], at: [300.02, 1.2, 3.4], fov: [48, 32], focus: 'zavier', push: 1.08, why: 'past the two women who wait: he sees to the one who is ill, by day, away from it: how it should have been done' },
+        { t: T.zv54B8 + 8.0, face: 'zavier', eye: [299.3, 1.42, 4.1], size: [0.2, 0.25], out: ['ryan', 'lily', 'rose'], why: '"Next time we walk away first": he says it to himself, and means it' },
         Object.assign({ t: T.later, why: 'the same door; three go' }, DOOR),
         { t: T.zv54B10 - 0.2, eyes: true, why: 'the trees, by daylight' }
       ],
@@ -134,21 +135,20 @@
         { t: T.ry54C2 + C2LONG, face: 'rose', size: [0.21, 0.25], far: [1.9, 2.1], side: -12, out: ['benny', 'ravi', 'mala', 'lily', 'desmond', 'meiling'], why: '"Long.": another word, another face' },
         { t: T.ry54C2 + C2HEAD, wide: [10.35, 1.4, -21.0], at: [11.05, 1.5, -19.6], fov: [34, 24], hand: 0, why: '"The head is like this.": he shows it' },
         { t: T.up - 0.12, eyes: true, why: 'and his own eyes go up' },
-        { t: T.up + 1.36, wide: BRANCH, at: [11.3, 0.4, -15.0], fov: [46, 34], hand: 0, why: 'FROM ABOVE, once: "It\'s looking at me." All of them look into the lens' },
+        { t: T.up + 1.36, wide: BRANCH, at: [11.0, 0.4, -16.2], fov: [48, 38], hand: 0, why: 'FROM ABOVE, once: "It\'s looking at me." All of them look into the lens' },
         { t: T.zv54C3 - 0.12, face: 'zavier', size: [0.26, 0.31], side: 18, why: 'he hears himself: "Eyes down."' },
         { t: T.zv54C4 - 0.1, wide: [13.6, 0.22, -6.6], at: [11.2, 0.35, -6.2], fov: [52, 36], why: 'where eyes are safe: feet, going home' },
         { t: T.walk, with: 'zavier', from: 'before', far: [3.3, 2.5], fov: [50, 40], x: [0.4, 0.3], aside: -0.35, why: 'he does not look at any of them' },
-        { t: T.village, only: 'desktop', wide: [2.6, 1.45, 81.0], at: [0.12, 1.38, 83.75], fov: 28, focus: 'jason', rack: [[T.ml54C1 - T.village - 0.1, 'meiling'], [T.rs54C1 - T.village - 0.1, 'rose']], out: ['benny', 'ravi', 'mala'], why: 'ONE PICTURE, three who say what they saw: he nothing, she the legs, and then the nearest of them, the hair. It comes closer with each of them' },
-        { t: T.village, only: 'phone', over: 'meiling', on: 'jason', size: 0.18, why: 'he saw nothing' },
-        { t: T.ml54C1 - 0.12, only: 'phone', face: 'meiling', size: 0.21, side: -16, far: 2, why: 'she saw the legs' },
-        { t: T.rs54C1 - 0.12, only: 'phone', face: 'rose', size: 0.25, side: -16, far: 2, out: ['jason', 'meiling'], why: 'she saw the hair' },
+        { t: T.village, face: 'jason', size: [0.15, 0.17], side: 14, far: [2.6, 2.9], out: ['meiling', 'desmond', 'ravi', 'mala', 'benny'], why: 'three who say what they saw, and with each of them it comes closer: he saw nothing' },
+        { t: T.ml54C1 - 0.12, face: 'meiling', size: [0.21, 0.25], side: -16, far: 2, out: ['jason', 'ravi', 'mala'], why: 'she saw the legs' },
+        { t: T.rs54C1 - 0.12, face: 'rose', size: [0.27, 0.34], side: -16, far: [1.8, 1.9], out: ['jason', 'meiling'], why: 'she saw the hair' },
         { t: T.zv54C5 - 0.15, two: ['rose', 'meiling'], eye: [0.1, 1.45, 79.8], fov: [36, 24], out: ['ryan', 'lily', 'jason', 'benny', 'ravi', 'mala', 'desmond'], push: 1.12, why: 'the two who only heard it. Now they are the ones who look back down the road; and nothing shows us what is there' },
         Object.assign({ t: T.morning, why: 'the same door' }, DOOR),
         { t: T.ly54C2 + 1.4, two: ['lily', 'ryan'], eye: [296.35, 1.42, -1.5], cut: 'chest', focus: 'ryan', rack: [[2.6, 'lily']], why: 'he has gone on saying it all night; it has her now too' },
         { t: T.zv54C6 - 0.15, face: 'zavier', eye: ATDOOR, size: [0.19, 0.23], why: 'a doctor, today' },
         Object.assign({ t: T.altar, why: 'the bowl, the candle, his face over them' }, ALTAR),
         Object.assign({ t: T.balcony, out: ['lily', 'zavier'], why: 'the boy under the water; "Last night I asked you what you saw."' }, WATER),
-        { t: T.zv54C7 + 5.4, over: 'ryan', on: 'zavier', eye: [299.1, 1.24, 2.98], fov: [44, 36], push: 1.12, out: ['lily'], why: '"I should not have asked.": he says it to the boy, at the boy\'s own height' },
+        { t: T.zv54C7 + 5.4, over: 'ryan', on: 'zavier', eye: [298.98, 1.28, 3.78], fov: [42, 30], push: 1.1, out: ['lily'], why: '"I should not have asked.": he says it to the boy, at the boy\'s own height' },
         Object.assign({ t: T.zv54C7 + 11.2, out: ['lily', 'zavier'], why: 'and the boy takes it in: "Not even me. You walk." "Okay, Brother."' }, WATER),
         { t: T.later, wide: [299.95, 1.5, 4.9], at: [299.1, 1.3, -0.7], fov: [50, 38], to: { eye: [299.45, 1.52, 2.4], at: [299.02, 1.46, -0.7], fov: [44, 32] }, starts: 2.2, ends: 7.7, focus: 'zavier', why: 'alone, with what he had not known; and we come in to him' },
         { t: T.zv54C9 - 0.2, eyes: true, why: 'the trees, by daylight' }
@@ -174,9 +174,9 @@
         Object.assign({ t: T.balcony, out: ['lily', 'benny', 'rose', 'meiling', 'zavier'], why: '"Is it my fault?" And "No." is on the boy\'s face too' }, WATER),
         Object.assign({ t: T.zv54D7 + 1.2, out: ['benny', 'rose', 'meiling'], why: 'he takes it off the boy and puts it on himself' }, OVERHIM),
         Object.assign({ t: T.zv54D7 + 5.0, out: ['lily', 'benny', 'rose', 'meiling', 'zavier'], why: 'and we see it leave the boy\'s face' }, WATER),
-        { t: T.later, wide: [300.0, 1.5, 4.95], at: [299.3, 1.2, 0.2], fov: [50, 38], push: 1.12, why: 'evening before they are all seen to; the stool is empty' },
-        { t: T.zv54D9 - 0.2, face: 'zavier', size: [0.24, 0.3], side: 20, far: [1.8, 2.0], push: 1.1, why: '"because I could not see it"' }
+        { t: T.later, eyes: true, why: 'evening before they are all seen to: the stool, and nobody on it' },
+        { t: T.zv54D9 - 0.2, face: 'zavier', eye: [300.32, 1.5, 2.2], size: [0.2, 0.25], push: 1.1, why: '"because I could not see it"' }
       ]
     };
-    return { marks: SHOTS.marks, open: (O) => lit(SHOTS.open(O)), fence: (F) => lit(SHOTS.fence(F)), turn: (T) => lit(SHOTS.turn(T)), A: (T) => lit(SHOTS.A(T)), B: (T) => lit(SHOTS.B(T)), C: (T) => lit(SHOTS.C(T)), D: (T) => lit(SHOTS.D(T)) };
+    return { open: (O) => lit(SHOTS.open(O)), fence: (F) => lit(SHOTS.fence(F)), turn: (T) => lit(SHOTS.turn(T)), A: (T) => lit(SHOTS.A(T)), B: (T) => lit(SHOTS.B(T)), C: (T) => lit(SHOTS.C(T)), D: (T) => lit(SHOTS.D(T)) };
   })();

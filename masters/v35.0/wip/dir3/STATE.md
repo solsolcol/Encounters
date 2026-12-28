@@ -17,3 +17,9 @@ Seen in b3 (phones), to mend after the opening:
 - D: 13 both men cut by the phone's edges: over Desmond's shoulder on the pale face; 16 the window's light does not go out (83.4).
 - good as they are: B 13, C 3, C 5, C 7, D 2, D 3, D 4, D 8, D 14, D 15.
 NEXT: z_shots.js `open` (eleven pictures), c_yfilm.js picOpen, HIM's marks in try/, ./lay.sh, dist on card 2, look, silent.py, message to MAIN.
+
+## 11:20 UTC · NOW: the opening is shot again by MAIN's five decisions and stands (w/r1/open-*.jpg); door and lift stand (w/r1/door-*, lift-*); the four endings mended once more (w/ends4.py), their pictures being taken (card 2, /root/dir3/r2)
+- One round = `./round.sh` (home: lay, assemble, check, build on card 2) → on card 2: wait for a new enc/dist/assets/e5c3.*.js, lists in w/<film>.json from T2.json, `./all.sh <out> <films>` → home: `./pics.sh <link> <name>` lays w/<name>/<film>-phone-N.jpg and -desk-N.jpg (every picture without its bars). About 5 minutes for all seven films on both screens.
+- Everything of mine names its folder in full since the slip of 11:05 (told to MAIN).
+- HIM's marks as I want them: try/masters/v31.0/parts/c_zzahim.js, rows `open`, A, B (to be written into TO-HIM.md at the end).
+NEXT: look at r2; the silent folders by board.sh (no captions): `./boards.sh opening door lift A B C D`; hand over; then the motion check, saidtest, keep.mjs, my diff.

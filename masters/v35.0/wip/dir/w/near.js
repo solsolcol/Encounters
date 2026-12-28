@@ -1,0 +1,5 @@
+let root=cast.lily.group; while(root.parent) root=root.parent; const v=new THREE.Vector3(), out=[], m=new THREE.Matrix4(), B=new THREE.Box3();
+root.traverse(o=>{ if(!o.visible||!(o.isMesh||o.isInstancedMesh)||o.isSkinnedMesh) return; o.updateWorldMatrix(true,false); const nm=(o.name||(o.parent&&o.parent.name)||'?').slice(0,34);
+ if(o.isInstancedMesh){ const L=[]; for(let i=0;i<o.count;i++){ o.getMatrixAt(i,m); v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld); if(v.x>-9&&v.x<6&&v.z>93&&v.z<106) L.push([+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)]); } if(L.length) out.push([nm,'x'+o.count,L.slice(0,24)]); }
+ else { if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); B.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); const w=B.max.x-B.min.x,d=B.max.z-B.min.z; const cx=(B.max.x+B.min.x)/2, cz=(B.max.z+B.min.z)/2; if(cx>-9&&cx<6&&cz>93&&cz<106&&w<4&&d<4) out.push([nm,[+cx.toFixed(2),+((B.max.y+B.min.y)/2).toFixed(2),+cz.toFixed(2)],[+w.toFixed(2),+(B.max.y-B.min.y).toFixed(2),+d.toFixed(2)]]); } });
+return JSON.stringify(out);

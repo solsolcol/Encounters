@@ -1,9 +1,9 @@
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
 new file mode 100644
-index 00000000..d311449f
+index 00000000..d121986d
 --- /dev/null
 +++ b/masters/v32.0/parts/b_worldv_village.js
-@@ -0,0 +1,237 @@
+@@ -0,0 +1,258 @@
 +    /* ================================================================ THE VILLAGE, LIVED IN (masters/v32.0/parts/b_worldv_village.js; 28 Dec 2026, Chad's R291, "a total upgrade", and R295, "bring the story to life").
 +       Two readers saw the opening's pictures without a word of it and said what they took for card: "an eating place where nobody eats, sits, cooks or holds anything"; "hedges of identical green balls throughout"; "sky in flat pinkish patches, like painted card"
 +       behind the old couple; "a toy taxi, blue to the wheels, no lights, no driver". One function answers each, called by one line from the village, the sky or the opening film:
@@ -72,7 +72,7 @@ index 00000000..d311449f
 +    /* (o: { H, night, lit }: the hall, and the village's own two ways to tone a thing) */
 +    function supper54v(o) {
 +      const H = o.H, q = rng(54720), sheet = tex(done(THREE, wTable54v(54721), false)); sheet.anisotropy = 4;
-+      const mIn = lit54v({ map: sheet, roughness: 0.34 }, 0.25, 0.85), mOut = lit54v({ map: sheet, roughness: 0.34 }, 0.075, 0.46);
++      const mIn = lit54v({ map: sheet, roughness: 0.34 }, 0.25, 0.85), mOut = lit54v({ map: sheet, roughness: 0.34 }, 0.075, 0.46), mMid = lit54v({ map: sheet, roughness: 0.34 }, 0.125, 0.62);
 +      /* (the shade under a dish: whole to two thirds of the way out, then gone by the edge) */
 +      const mSh = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(64, 64), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.52, 'rgba(255,255,255,0.9)'); g.addColorStop(0.72, 'rgba(255,255,255,0.36)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c; })(), false)), color: 0x0c0906, transparent: true, opacity: 0.55, depthWrite: false }); mSh.polygonOffset = true; mSh.polygonOffsetFactor = -1;
 +      const Y = 0.7728, tab = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry); return (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; }, z1 = H.z0 + 1.7, z2 = H.z0 + 4.3, X = (k) => 0.4 - k * 2.85;
@@ -88,8 +88,11 @@ index 00000000..d311449f
 +      { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
 +        const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
 +      dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
-+      /* THE TWO OUT ON THE FORECOURT, in the dark of it: the old couple's, two kopi, a plate shared; the far one a cup nobody took back */
-+      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.30, 0.20, 0.8).cup(0.33, 0.21, 2.6).plate(0.02, 0.06, 0, true).spoon(0.02, 0.05, 1.1).pack(-0.06, -0.20, 0.7).tissue(0.18, -0.06); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10);
++      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): a kopi before Uncle Benny (its -z side) and one before Auntie Rose (its +z side), the plate they shared, one scraped clean on another, the packet of tissue; and at its far end, where Master Zavier stands as the film begins, his own, finished.
++         Nothing on it higher than 7.3 cm: their hands move over it as they talk */
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, 0), Y, q).cup(0.20, -0.21, 5.2).cup(0.19, 0.22, 0.9).plate(0.45, 0.01, 0, true).spoon(0.45, 0.0, 2.2).plate(-0.13, -0.05).plate(-0.128, -0.046, 0.0128).spoon(-0.13, -0.05, 0.5, 0.034).pack(-0.12, 0.24, 0.35).tissue(0.04, 0.06).tissue(0.47, 0.05, 0.02).cup(-0.46, 0.02, 3.6).bowl(-0.36, -0.23).sticks(-0.36, -0.23, 0.7, 0.062);
++      /* the two further out, in the dark: a cup nobody took back, a plate */
++      dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
 +      /* wet arcs under a cloth: light laid on the laminate, nothing else */
 +      { const [c, x] = wCanvas(256, 160), r = rng(54722); x.clearRect(0, 0, 256, 160); x.lineCap = 'round'; for (let i = 0; i < 46; i++) { const y = 20 + r() * 120, a = r() * 0.5, w = 60 + r() * 80; x.strokeStyle = `rgba(255,252,240,${0.03 + r() * 0.10})`; x.lineWidth = 2 + r() * 9; x.beginPath(); x.ellipse(128 + (r() - 0.5) * 60, y + 60, w, 62, a - 0.25, Math.PI * 1.15, Math.PI * (1.6 + r() * 0.3)); x.stroke(); }
 +        for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,252,240,${0.05 + r() * 0.2})`; x.beginPath(); x.ellipse(20 + r() * 216, 16 + r() * 128, 1 + r() * 3, 0.8 + r() * 2, r() * 3, 0, 6.2832); x.fill(); }
@@ -141,25 +144,24 @@ index 00000000..d311449f
 +      { const was = mL.onBeforeCompile, key = mL.customProgramCacheKey; mL.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `{ float a = sin(vLw.z * 1.31 + 1.7 * sin(vLw.z * 0.47)) * 0.5 + 0.5, b = sin(vLw.z * 4.1 + vLw.y * 5.3 + 2.0 * sin(vLw.z * 1.9)) * 0.5 + 0.5; diffuseColor.rgb *= mix(mix(vec3(0.72, 0.86, 0.95), vec3(1.38, 1.20, 0.66), a * a), vec3(1.0), 0.35 + 0.4 * b) * mix(0.34, 1.12, smoothstep(0.05, 0.75, vLw.y)) * (1.0 + 0.8 * smoothstep(26.0, 9.0, distance(vLw.xz, vec2(-3.0, 105.0))) * smoothstep(12.75, 12.2, vLw.x)); }\n#include <normal_fragment_maps>`); }; mL.customProgramCacheKey = () => 'hedge54v|' + key.call(mL); }
 +      const mS = B({ map: wPic(wShoots54(54731), 2.4, 0.6), alphaTest: 0.4, side: THREE.DoubleSide, color: 0x5d6b52 });      // (unlit: a shoot has light through it from every side; lit by the sky alone they stood as black flies over the leaves)
 +      mS.map.wrapT = THREE.ClampToEdgeWrapping; mS.map.needsUpdate = true;
++      mS.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSh54;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSh54 = (modelMatrix * vec4(transformed, 1.0)).xyz;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSh54;').replace('#include <map_fragment>', `#include <map_fragment>
++        { float a = sin(vSh54.z * 1.31 + 1.7 * sin(vSh54.z * 0.47)) * 0.5 + 0.5; diffuseColor.rgb *= mix(vec3(0.92, 0.96, 0.94), vec3(1.75, 1.22, 0.72), a * a); }`); }; mS.customProgramCacheKey = () => 'shoots54v';      // (the same patches of older and younger leaves as the hedge under them)
 +      const mSoil = M({ color: 0x0b0c08, roughness: 1 }), D0 = 12.6, SEC = [[-0.45, 0], [-0.49, 0.24], [-0.50, 0.52], [-0.485, 0.76], [-0.40, 0.915], [-0.15, 0.965], [0.15, 0.965], [0.40, 0.915], [0.485, 0.76], [0.50, 0.52], [0.49, 0.24], [0.45, 0]];
 +      const n1 = (t, a, b) => Math.sin(t * a + b + 1.4 * Math.sin(t * a * 0.37 + b * 2.1)), spots = [];
-+      for (const [ta, tb, tall] of runs) { const N = Math.max(3, Math.round((tb - ta) / 0.27)), G = [], len = [0];
-+        for (let i = 0; i <= N; i++) { const t = ta + (tb - ta) * i / N, e = Math.min(1, (t - ta) / 0.55, (tb - t) / 0.55), end = 0.84 + 0.16 * Math.sqrt(Math.max(0, e)), h = tall * end * (1 + 0.030 * n1(t, 0.9, 0.6) + 0.034 * n1(t, 5.3, 2.2) + 0.042 * n1(t, 11.0, 4.0)), w = end * (1 + 0.045 * n1(t, 1.3, 3.1) + 0.045 * n1(t, 6.1, 1.0)), lean = 0.04 * n1(t, 0.9, 5.0);
-+          G.push(SEC.map(([o, y], k) => { const j = 1 + 0.085 * n1(t * 1.0 + k * 0.71, 4.7, k * 1.9) + 0.06 * n1(t + k, 13.0, k * 0.8), d = D0 + (o * w * j + lean * y), [x, z] = VP(t + (e < 0.3 ? 0 : 0.05 * n1(t + k * 1.3, 7.0, k)), d); return [x, y * h * (y > 0.7 ? j : 1), z, t]; })); }
++      for (const [ta, tb, tall] of runs) { const G = [];
++        const M0 = Math.max(3, Math.round((tb - ta) / 0.27)), TS = []; for (const a of [88, 70, 50, 30, 14]) TS.push([ta - 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]); for (let i = 0; i <= M0; i++) TS.push([ta + (tb - ta) * i / M0, 1]); for (const a of [14, 30, 50, 70, 88]) TS.push([tb + 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]);
++        const N = TS.length - 1;
++        for (const [t, f] of TS) { const e = Math.min(1, (t - ta) / 0.55, (tb - t) / 0.55), end = 0.93 + 0.07 * Math.sqrt(Math.max(0, e)), h = tall * end * (0.80 + 0.20 * f) * (1 + 0.030 * n1(t, 0.9, 0.6) + 0.034 * n1(t, 5.3, 2.2) + 0.042 * n1(t, 11.0, 4.0)), w = end * f * (1 + 0.045 * n1(t, 1.3, 3.1) + 0.045 * n1(t, 6.1, 1.0)), lean = 0.04 * n1(t, 0.9, 5.0);
++          G.push(SEC.map(([o, y], k) => { const j = 1 + 0.085 * n1(t * 1.0 + k * 0.71, 4.7, k * 1.9) + 0.06 * n1(t + k, 13.0, k * 0.8), d = D0 + (o * w * j + lean * y), [x, z] = VP(t + (f < 1 ? 0.03 : 0.05) * n1(t + k * 1.3, 7.0, k), d); return [x, y * h * (y > 0.7 ? j : 1), z, t]; })); }
 +        /* (each corner's own lean, from its neighbours) */
 +        const nm = (i, k) => { const a = G[Math.max(0, i - 1)][k], b = G[Math.min(N, i + 1)][k], c = G[i][Math.max(0, k - 1)], d = G[i][Math.min(SEC.length - 1, k + 1)], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
 +        const mid = nm(N >> 1, 5), sg = mid[1] < 0 ? -1 : 1, Bt = batchOf(mL), vv = [0]; for (let k = 1; k < SEC.length; k++) vv.push(vv[k - 1] + Math.hypot(SEC[k][0] - SEC[k - 1][0], SEC[k][1] - SEC[k - 1][1]));
 +        const put = (i, k) => { const p = G[i][k], n = nm(i, k); Bt.p.push(p[0], p[1], p[2]); Bt.n.push(n[0] * sg, n[1] * sg, n[2] * sg); Bt.u.push(p[3], vv[k]); };
 +        for (let i = 0; i < N; i++) for (let k = 0; k < SEC.length - 1; k++) for (const [a, b] of sg > 0 ? [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] : [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) put(i + a, k + b);
-+        /* its two ends rounded over: the last section drawn in twice, a little further out each time, to a middle */
-+        for (const i of [0, N]) { const g = G[i], n = g.length, cx = g.reduce((s, p) => s + p[0], 0) / n, cz = g.reduce((s, p) => s + p[2], 0) / n, cy = 0.44 * tall, o = G[i ? N - 1 : 1], ex = cx - o.reduce((s, p) => s + p[0], 0) / n, ez = cz - o.reduce((s, p) => s + p[2], 0) / n, l = Math.hypot(ex, ez) || 1, nx = ex / l, nz = ez / l;
-+          const R0 = g.map(p => [p[0], p[1], p[2]]), at = (f, out) => g.map((p, k) => { const j = 1 + 0.10 * n1(k * 1.3 + i, 2.1, 0.4); return [cx + (p[0] - cx) * f * j + nx * out, cy + (p[1] - cy) * f * j, cz + (p[2] - cz) * f * j + nz * out]; }), R1 = at(0.80, 0.15), R2 = at(0.42, 0.24), C = [cx + nx * 0.27, cy, cz + nz * 0.27];
-+          const pt = (p, f) => { const vx = (p[0] - cx) * f + nx * (1.15 - f), vy = (p[1] - cy) * f + 0.42, vz = (p[2] - cz) * f + nz * (1.15 - f), q1 = Math.hypot(vx, vy, vz) || 1; Bt.p.push(p[0], p[1], p[2]); Bt.n.push(vx / q1, vy / q1, vz / q1); Bt.u.push(p[2] + p[0] * 0.7, p[1]); }, T3 = (a, b, c, fa, fb, fc) => { for (const L of [[a, b, c], [a, c, b]]) { const F = L[1] === b ? [fa, fb, fc] : [fa, fc, fb]; L.forEach((p, j) => pt(p, F[j])); } };
-+          for (let k = 0; k < n - 1; k++) { T3(R0[k], R0[k + 1], R1[k + 1], 1, 1, 0.8); T3(R0[k], R1[k + 1], R1[k], 1, 0.8, 0.8); T3(R1[k], R1[k + 1], R2[k + 1], 0.8, 0.8, 0.4); T3(R1[k], R2[k + 1], R2[k], 0.8, 0.4, 0.4); T3(R2[k], R2[k + 1], C, 0.4, 0.4, 0); } }
 +        /* what stands up out of it: short shoots along the front of its top, its middle, its back */
-+        for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]]) for (let i = 0; i < N; i++) { const a = G[i][k], b = G[i + 1][k], up = 0.10 + 0.05 * n1(a[3], 3.3, k); const y0 = a[1] + dy, y1 = b[1] + dy; const S = batchOf(mS), P = [[a[0], y0, a[2]], [b[0], y1, b[2]], [b[0], b[1] + up, b[2]], [a[0], a[1] + up, a[2]]], u0 = a[3] + sh, u1 = b[3] + sh, V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]], nn = nm(i, k); for (const j of [0, 1, 2, 0, 2, 3]) { S.p.push(...P[j]); S.n.push(nn[0] * sg * 0.5, 0.8, nn[2] * sg * 0.5); S.u.push(V[j][0], V[j][1]); } }
-+        for (let i = 0; i < N; i++) { const [x0, z0] = VP(G[i][0][3], D0 - 0.62), [x1, z1] = VP(G[i][0][3], D0 + 0.62), [x2, z2] = VP(G[i + 1][0][3], D0 + 0.62), [x3, z3] = VP(G[i + 1][0][3], D0 - 0.62); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
-+        for (let i = 2; i < N - 2; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
++        for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]]) for (let i = 3; i < N - 3; i++) { const a = G[i][k], b = G[i + 1][k], up = 0.10 + 0.05 * n1(a[3], 3.3, k); const y0 = a[1] + dy, y1 = b[1] + dy; const S = batchOf(mS), P = [[a[0], y0, a[2]], [b[0], y1, b[2]], [b[0], b[1] + up, b[2]], [a[0], a[1] + up, a[2]]], u0 = a[3] + sh, u1 = b[3] + sh, V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]], nn = nm(i, k); for (const j of [0, 1, 2, 0, 2, 3]) { S.p.push(...P[j]); S.n.push(nn[0] * sg * 0.5, 0.8, nn[2] * sg * 0.5); S.u.push(V[j][0], V[j][1]); } }
++        for (let i = 0; i < N; i++) { const so = (i, sd) => sd * (0.13 + 0.50 * TS[i][1] + 0.055 * n1(TS[i][0], 5.1, 1.7 + sd) + 0.03 * n1(TS[i][0], 13.0, sd)), [x0, z0] = VP(TS[i][0], D0 + so(i, -1)), [x1, z1] = VP(TS[i][0], D0 + so(i, 1)), [x2, z2] = VP(TS[i + 1][0], D0 + so(i + 1, 1)), [x3, z3] = VP(TS[i + 1][0], D0 + so(i + 1, -1)); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
++        for (let i = 6; i < N - 6; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
 +      /* the ixora's flowers: a head of small red-orange ones, thirty of them in the whole hedge */
 +      { const [c, x] = wCanvas(64, 64), r = rng(54732); x.clearRect(0, 0, 64, 64); for (let i = 0; i < 34; i++) { const a = r() * 6.2832, d = Math.sqrt(r()) * 25, px = 32 + Math.cos(a) * d, py = 32 + Math.sin(a) * d * 0.86, g = 90 + r() * 60; x.fillStyle = `rgb(${200 + r() * 40 | 0},${g * 0.62 | 0},${g * 0.26 | 0})`; for (let k = 0; k < 4; k++) { const b = k * 1.5708 + a; x.beginPath(); x.ellipse(px + Math.cos(b) * 2.6, py + Math.sin(b) * 2.6, 2.7, 1.7, b, 0, 6.2832); x.fill(); } }
 +        const mF = lampLit(M({ map: tex(done(THREE, c, false)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1 }), { k: 0.8, thin: 0.4, night: 0.8 }); mF.color.multiplyScalar(0.62);
@@ -236,13 +238,53 @@ index 00000000..d311449f
 +      m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
 +          sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 +float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
-+  float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.30) * step(0.56, vTx.y) * step(vTx.y, 0.86); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
++  float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
 +  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l), body); }`)
-+            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.012, 0.004) * txR * uTxL;'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
-+      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z, 0.34, 0xff2412, 0.20, 'lamps', gR); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
++      const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
++      /* its number: letters no car here can have (the last one is never given) */
++      { const [c, x] = wCanvas(256, 80); x.fillStyle = '#d9d8d0'; x.fillRect(0, 0, 256, 80); x.strokeStyle = 'rgba(30,30,28,0.5)'; x.lineWidth = 3; x.strokeRect(4, 4, 248, 72); x.fillStyle = '#17181a'; x.font = 'bold 50px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SHD 2714 N', 128, 43, 232); const gr = x.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(1, 'rgba(40,36,28,0.34)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 80);
++        const at = (u, v) => { const p = P(u, v, 2.099); return [p.x, p.y, p.z]; }; quadUV(M({ map: tex(done(THREE, c, false)), roughness: 0.5, color: 0xc9c9c4 }), at(-0.195, 0.703), at(0.195, 0.703), at(0.195, 0.825), at(-0.195, 0.825)); } { const p = P(0, 0, 3.0); pool(p.x, RY54 + 0.02, p.z, 3.0, 2.2, 0xff2412, 0.07, { look: 'lamps', parent: gR }); } }
++    /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
++       edge; the dark a block stands in; and grass against its four sides, the mower's leavings, in that lamp's own tufts (they die with it) */
++    function footing54v(night) {
++      const r = rng(54760), PM = 256 / 1.40, HB = 0.306, [c, x] = wCanvas(256, 256); x.clearRect(0, 0, 256, 256); x.fillStyle = '#4a3c2b'; x.beginPath();
++      for (let i = 0; i < 96; i++) { const a = i / 96 * 6.2832, sq = Math.min(1.30, 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)))), q = (HB * sq + 0.13 + 0.045 * Math.sin(a * 3 + 1) + 0.03 * Math.sin(a * 7 + 2.2) + (r() - 0.5) * 0.05) * PM; x[i ? 'lineTo' : 'moveTo'](128 + Math.cos(a) * q, 128 + Math.sin(a) * q); } x.closePath(); x.fill();
++      x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 900; i++) { const g = r(); x.fillStyle = g < 0.5 ? `rgba(28,22,15,${0.12 + r() * 0.3})` : g < 0.9 ? `rgba(112,94,68,${0.10 + r() * 0.26})` : `rgba(74,92,48,${0.3 + r() * 0.4})`; x.beginPath(); x.ellipse(r() * 256, r() * 256, 1 + r() * 4.5, 0.8 + r() * 2.6, r() * 3.14, 0, 6.2832); x.fill(); } x.globalCompositeOperation = 'source-over';
++      const mE = lampLit(night(M({ map: tex(done(THREE, c, false)), alphaTest: 0.5, roughness: 1 }), 0.7), { k: 0.45 });
++      const [c2, y] = wCanvas(64, 64), I = y.createImageData(64, 64); for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { const u = Math.abs((i + 0.5) / 64 - 0.5) * 1.40, v = Math.abs((j + 0.5) / 64 - 0.5) * 1.40, d = Math.hypot(Math.max(0, u - HB + 0.03), Math.max(0, v - HB + 0.03)), k = (j * 64 + i) * 4; I.data[k + 3] = 255 * Math.min(1, 0.92 * Math.exp(-d * d / 0.0075) + 0.40 * Math.exp(-d * d / 0.045)); } y.putImageData(I, 0, 0);
++      const mD = B({ map: tex(done(THREE, c2, false)), transparent: true, depthWrite: false, opacity: 0.86 }), pos = [], uv = [], ix = [];
++      for (const s of RS.lamps) { const o = roadPos(s, 1.956), A = roadAt(s), U = [A.tx, A.tz], W = [-A.tz, A.tx], at = (u, v, h) => [o[0] + U[0] * u + W[0] * v, h, o[1] + U[1] * u + W[1] * v], Q = (h) => [at(-0.7, -0.7, h), at(0.7, -0.7, h), at(0.7, 0.7, h), at(-0.7, 0.7, h)], e = Q(0.024), up = (e[1][2] - e[0][2]) * (e[2][0] - e[0][0]) - (e[1][0] - e[0][0]) * (e[2][2] - e[0][2]) > 0;
++        if (up) quadUV(mE, e[0], e[1], e[2], e[3]); else quadUV(mE, e[1], e[0], e[3], e[2]);
++        const n = pos.length / 3; for (const p of Q(0.037)) pos.push(...p); uv.push(0, 0, 1, 0, 1, 1, 0, 1); ix.push(...(up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]).map(i => n + i));
++        const mt = TUFT54[s]; if (!mt) continue; const Bt = batchOf(mt); for (let i = 0; i < 15; i++) { const k = i % 4, along = (r() - 0.5) * 0.70, off = HB + 0.015 + r() * 0.07, u = k < 2 ? along : (k === 2 ? off : -off), v = k < 2 ? (k ? off : -off) : along, w = 0.17 + r() * 0.17, h = 0.06 + r() * 0.10, a = (k < 2 ? 0 : 1.5708) + (r() - 0.5) * 0.9, cu = Math.cos(a) * w / 2, cv = Math.sin(a) * w / 2, u0 = Math.floor(r() * 4) / 4, lu = k < 2 ? 0 : Math.sign(u) * 0.03, lv = k < 2 ? Math.sign(v) * 0.03 : 0;
++          const P = [at(u - cu, v - cv, 0), at(u + cu, v + cv, 0), at(u + cu + lu, v + cv + lv, h), at(u - cu + lu, v - cv + lv, h)], T = [[u0, 0], [u0 + 0.25, 0], [u0 + 0.25, 1], [u0, 1]]; for (const j of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[j][0], P[j][1], P[j][2]); Bt.n.push(0, 1, 0); Bt.u.push(T[j][0], T[j][1]); } } }
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); const m = new THREE.Mesh(g, mD); m.name = 'the lamps, their shade'; m.renderOrder = 4; gR.add(m);
++    }
 +    function wTaxiSign54v() { const [c, x] = wCanvas(128, 40); x.fillStyle = '#0a0d0b'; x.fillRect(0, 0, 128, 40); const [d, y] = wCanvas(64, 20); y.fillStyle = '#fff'; y.font = 'bold 17px Arial, Helvetica, sans-serif'; y.textAlign = 'center'; y.textBaseline = 'middle'; y.fillText('TAXI', 32, 11); const I = y.getImageData(0, 0, 64, 20).data; for (let j = 0; j < 20; j++) for (let i = 0; i < 64; i++) { const a = I[(j * 64 + i) * 4 + 3]; if (a > 110) { x.fillStyle = '#58ff8c'; x.beginPath(); x.arc(i * 2 + 1, j * 2 + 1, 0.95, 0, 6.2832); x.fill(); } } return c; }
+diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
+index fa38299b..9c4eff35 100644
+--- a/masters/v32.0/parts/b_xroad.js
++++ b/masters/v32.0/parts/b_xroad.js
+@@ -683,6 +683,7 @@
+             for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
+       }
+ 
++      footing54v(night);      // (28 Dec 2026: each lamp's block let into the ground: b_worldv_village.js)
+       flush(gR);
+ 
+       /* ---- THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the kerbside verge, its arm over the road;
+@@ -769,7 +770,7 @@
+         for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
+       for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
+-        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
++        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand in its fuller body near by: the opening ends under it, and its leaves were torn shards)
+       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
+          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
+          before each now) */
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 8bdc80d3..9110ceb6 100644
+index 8bdc80d3..badf19c8 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
 @@ -275,6 +275,7 @@
@@ -262,27 +304,31 @@ index 8bdc80d3..9110ceb6 100644
        /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
        floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
        for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
-@@ -495,15 +496,16 @@
+@@ -495,15 +496,18 @@
        /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
           their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
           the forecourt */
 -      const setAt = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry);
 -        rbox(mTop, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
-+      const setAt = (x, z, ry, top = mTop) => { const c = Math.cos(ry), s = Math.sin(ry);
++      const setAt = (x, z, ry, top = mTop, hs = 0.482) => { const c = Math.cos(ry), s = Math.sin(ry);
 +        rbox(top, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
          lathe(mSteel, [[0.25, 0], [0.25, 0.018], [0.06, 0.05], [0.045, 0.3], [0.045, 0.7], [0.16, 0.74]], x, 0, z, 12);
          for (const [lx, lz] of [[-0.36, 0.7], [0.36, 0.7], [-0.36, -0.7], [0.36, -0.7]]) { const sx = x + lx * c + lz * s, sz = z - lx * s + lz * c;
-           lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
-           lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
+-          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
+-          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
++          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, hs - 0.482, sz, 14);
++          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, hs - 0.042]], sx, 0, sz, 8);
            bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
        for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
 -      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
 +      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
++      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand: DIR's places for the opening. The old couple sit at it, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
++      setAt(-1.6, 98.2, 0, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.24, 1.2, 1.76, -1.6, 0.6, 98.2);
 +      supper54v({ H });
        flush(gV);
        /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
        { const fan0 = new THREE.Group();
-@@ -624,7 +626,9 @@
+@@ -624,7 +628,9 @@
               brown disc, a row of balls set out on a lawn) */
            for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
            const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
@@ -293,7 +339,7 @@ index 8bdc80d3..9110ceb6 100644
          /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
             the far row's (the nearest 16 m from the footway) */
          for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
-@@ -632,6 +636,8 @@
+@@ -632,6 +638,8 @@
            const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
            stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
  
@@ -302,7 +348,7 @@ index 8bdc80d3..9110ceb6 100644
        /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
           shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
           game's sedan in a taxi's blue, its roof sign lit: no operator's name or mark, v9.3) */
-@@ -650,9 +656,8 @@
+@@ -650,9 +658,8 @@
          ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
          flush(gV);
          if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);

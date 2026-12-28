@@ -13,4 +13,12 @@ if '<<<<<<< ours' in s:
     m=re.search(r'<<<<<<< ours\n(.*?)=======\n(.*?)>>>>>>> theirs\n',s,re.S); t=m.group(2)
     if 'LIGHT.light' not in m.group(1): t=t.replace(' light: (T, K) => LIGHT.light(T, K),','').replace('(seams 112, 121; himself: the hundred-and-twenty-second)','(seam 112; himself: the hundred-and-twenty-second)')
     s=s[:m.start()]+t+s[m.end():]; open(f,'w',encoding='utf-8').write(s); print('main.js joined')
-for f in ('src/faces/cast.mjs','src/main.js'): assert '<<<<<<<' not in open(f,encoding='utf-8').read(); subprocess.run(['git','add',f],check=True)
+f='src/faces/mix.mjs'; s=open(f,encoding='utf-8').read()
+if '<<<<<<< ours' in s:
+    ms=list(re.finditer(r'<<<<<<< ours\n(.*?)=======\n(.*?)>>>>>>> theirs\n',s,re.S)); assert len(ms)==2, len(ms)
+    o1,t1=ms[0].group(1),ms[0].group(2); w=re.search(r"`fresh`, seconds: .*?it is nobody's; ",t1); assert w
+    a='`low`, 0 to 1: how far down'; assert o1.count(a)==1; o1=o1.replace(a,w.group(0)+a)
+    a='low = 1, side = 1'; assert o1.count(a)==1; o1=o1.replace(a,'low = 1, fresh = 0, side = 1'); a='without, low, side'; assert o1.count(a)==1; o1=o1.replace(a,'without, fresh, low, side')
+    o2,t2=ms[1].group(1),ms[1].group(2); ol,tl=o2.split('\n'),t2.split('\n'); assert 'P.fresh' in tl[0]; o2='\n'.join([tl[0]]+ol[1:])
+    s=s[:ms[0].start()]+o1+s[ms[0].end():ms[1].start()]+o2+s[ms[1].end():]; open(f,'w',encoding='utf-8').write(s); print('mix.mjs joined')
+for f in ('src/faces/cast.mjs','src/faces/mix.mjs','src/main.js'): assert '<<<<<<<' not in open(f,encoding='utf-8').read(); subprocess.run(['git','add',f],check=True)

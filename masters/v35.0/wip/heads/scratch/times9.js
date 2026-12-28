@@ -1,4 +1,0 @@
-const SAID = ['ryan','jason','lily','desmond','benny','rose','meiling','ravi','mala'], res = {};
-for (const N of ['open', 'fence', 'turn', 'endA', 'endB', 'endC', 'endD']) { const R = FILM(N), X = R[0], T = R[1]; if (X.begin) X.begin(F1.api, F1.s); const t = {}; for (const n in T) if (Number.isFinite(T[n])) t[n] = +T[n].toFixed(4); const end = T.end != null ? T.end : T.stop, segs = [], starts = [], vis = Object.fromEntries(SAID.map(w => [w, []])), looks = {}; let sg = null; t.end = end;
-  for (let u = 0; u < end; u += 0.1) { X.frame(u); if (F1.seg !== sg) { sg = F1.seg; segs.push([+u.toFixed(2), sg]); } for (const w in vis) { const P = cast[w], on = !!(P && P.ready && !P.hidden && P.group.visible), v = vis[w]; if (!v.length || v[v.length - 1][1] !== on) v.push([+u.toFixed(2), on]); } } if (X.end) { try { X.end(); } catch (e) { /* its own end */ } } res[N] = { T: t, end, segs, starts: [[0, 'null']], vis, looks }; }
-return res;

@@ -214,7 +214,7 @@
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
         const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
         /* (v35.0: the copy of them the lamps one sees are laid on takes none of the colour below, only the cold that holds him: his sodium light goes grey and sinks) */
-        { const q = Math.min(1, P.cold54 > 0.001 ? P.cold54 : 0); litNight54(n).setRGB(1 - 0.46 * q, 1 - 0.33 * q, 1 - 0.12 * q); }
+        { const q = Math.min(1, P.cold54 > 0.001 ? P.cold54 : 0); litNight54(n).setRGB(1 - 0.36 * q, 1 - 0.27 * q, 1 - 0.10 * q); }
         if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); if (n !== 'zavier') phoneAt54(P, NINE.indexOf(n), 0, true); continue; }
         let k = 0;
         for (const Lp of LAMPS) { if (Lp.st === 'dead') continue; const d = Math.hypot(x - Lp.x, z - Lp.z); if (d >= N.reach) continue;

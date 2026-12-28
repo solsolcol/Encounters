@@ -11,5 +11,8 @@ git apply --3way --whitespace=nowarn $M/w/heads-piece.diff 2>&1 | grep -i "confl
 git apply --3way --whitespace=nowarn $M/w/him.diff 2>&1 | grep -i "conflict\|error" || true
 git diff --name-only --diff-filter=U | sed 's/^/CONFLICT /'
 python3 -I $M/w/meet.py || true
-if [ -z "$NOKEEP" ] && [ -s $M/w/own.diff ]; then git apply --whitespace=nowarn $M/w/own.diff && echo "MINE LAID" || { git apply --3way --whitespace=nowarn $M/w/own.diff; echo "MINE: LOOK"; }; fi
+# (a_twins.js of e5c3 is written by assembling: the commit's own; everything of theirs is in the index now, mine goes over it in the working copy alone)
+git checkout -q HEAD -- masters/v31.0/parts/a_twins.js; git add -A -- . ':!node_modules' ':!src/chapters' 2>/dev/null || true
+[ -z "$(git diff --name-only --diff-filter=U)" ] || { echo "STILL IN CONFLICT"; exit 1; }
+if [ -z "$NOKEEP" ] && [ -s $M/w/own.diff ]; then git apply --whitespace=nowarn --exclude=masters/v31.0/parts/a_twins.js $M/w/own.diff && echo "MINE LAID" || { echo "MINE: BY HAND (git apply --reject)"; git apply --reject --whitespace=nowarn --exclude=masters/v31.0/parts/a_twins.js $M/w/own.diff 2>&1 | grep -i 'reject\|error' | head; }; fi
 git status --short | grep -v node_modules | awk '{print $1}' | sort | uniq -c

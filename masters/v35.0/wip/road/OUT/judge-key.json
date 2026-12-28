@@ -1,50 +1,74 @@
 {
  "01": {
-  "moment": "looking back to the old tree, 165 m, phone",
-  "new": "X"
- },
- "02": {
-  "moment": "walking in, 100 m, desktop",
-  "new": "X"
- },
- "03": {
-  "moment": "ending A 31.3 s, phone",
+  "moment": "the turn, 10.6 s, desktop",
   "new": "Y"
  },
+ "02": {
+  "moment": "ending A, 80 s, desktop: the morning",
+  "new": "Y"
+ },
+ "03": {
+  "moment": "the fence, 11.5 s, desktop",
+  "new": "X"
+ },
  "04": {
-  "moment": "ending B 23.9 s, desktop",
+  "moment": "the fence, 34 s, phone",
   "new": "X"
  },
  "05": {
-  "moment": "the turn 1.0 s, desktop",
+  "moment": "ending A, 14 s, phone",
   "new": "X"
  },
  "06": {
-  "moment": "the opening 81.5 s, desktop",
-  "new": "Y"
- },
- "07": {
-  "moment": "the fence 9.2 s, desktop",
+  "moment": "the opening, 43 s, desktop",
   "new": "X"
  },
+ "07": {
+  "moment": "the fence, 9.2 s, phone: a face under his torch",
+  "new": "Y"
+ },
  "08": {
-  "moment": "ending D 5.8 s, phone",
+  "moment": "ending C, 33 s, desktop",
   "new": "Y"
  },
  "09": {
-  "moment": "looking back, 105 m, desktop",
-  "new": "X"
- },
- "10": {
-  "moment": "the way back (the game), phone",
+  "moment": "ending A, 30 s, desktop",
   "new": "Y"
  },
+ "10": {
+  "moment": "the opening, 66 s, desktop: all of them before the hall",
+  "new": "X"
+ },
  "11": {
-  "moment": "walking in, 75 m, phone",
+  "moment": "the opening, 21.5 s, phone: a face before the stalls",
   "new": "Y"
  },
  "12": {
-  "moment": "ending D 28.9 s, desktop",
+  "moment": "play, the way back, looking round, phone",
+  "new": "Y"
+ },
+ "13": {
+  "moment": "ending B, 15.2 s, phone: a face under his torch",
+  "new": "Y"
+ },
+ "14": {
+  "moment": "ending D, 33 s, desktop",
+  "new": "X"
+ },
+ "15": {
+  "moment": "ending B, 32 s, phone",
+  "new": "Y"
+ },
+ "16": {
+  "moment": "the opening, 26 s, phone",
+  "new": "Y"
+ },
+ "17": {
+  "moment": "ending C, 20 s, phone",
+  "new": "X"
+ },
+ "18": {
+  "moment": "the turn, 14.5 s, phone",
   "new": "Y"
  }
 }

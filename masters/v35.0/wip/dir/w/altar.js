@@ -1,0 +1,2 @@
+const o={}; try{ o.altar=HIS.altar; }catch(e){ o.e1=String(e).slice(0,80); } try{ o.HIS=Object.fromEntries(Object.entries(HIS).filter(([k,v])=>typeof v!=='function'&&!(v&&v.isObject3D)).map(([k,v])=>[k,Array.isArray(v)||typeof v!=='object'?v:Object.fromEntries(Object.entries(v).filter(([a,b])=>typeof b==='number'||Array.isArray(b)).slice(0,14))])); }catch(e){ o.e2=String(e).slice(0,80); } try{ o.M=MORNAT; }catch(e){ o.e3=String(e).slice(0,80); }
+return JSON.stringify(o);
