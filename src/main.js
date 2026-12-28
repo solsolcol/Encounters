@@ -7,6 +7,7 @@ import LIGHT_SEEDS from './lightseeds.json';
 import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
 import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
 import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
+import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
 import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
@@ -3042,7 +3043,7 @@ function pressTick() {
   press.beat *= Math.exp(-dt * 5.5);
 }
 function pressFree() { if (press.tex) press.tex.dispose(); press.tex = null; press.w = press.h = 0; }
-function pressLive() { return CHILL_LIVE(state) || (press.cine && state === 'cine'); }
+function pressLive() { return CHILL_LIVE(state) || (press.cine && state === 'cine' && !lifeOut); }
 /* after both passes: the frame copied, then drawn back pressed. `band` is the letterbox's band while a film's passes are
    scissored to it (its edges are the edges it presses from) */
 function pressPass(band) {
@@ -3247,7 +3248,7 @@ const GRADE_FRAG = `
 uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
 uniform vec3 shadowC; uniform vec3 highC;
-uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform float fNear;
+uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform sampler2D nearTex; uniform vec2 nearUv;
 varying vec2 vUv;
 #include <packing>
 /* the grain, and the turn of the soft focus's gathering: one number a pixel. (24 Dec 2026, evening: two judges saw a faint WOVEN pattern in the darkest parts. The old number was made of the pixel's place times 123.34 and 456.21, so it came back every
@@ -3275,14 +3276,14 @@ void main() {
     vec4 f0 = texture2D(cocTex, uv);
     if (focusOn > 2.5) { vec2 tx = 0.75 / vec2(textureSize(cocTex, 0)); f0.r = max(f0.r, max(max(texture2D(cocTex, uv + vec2(tx.x, 0.0)).r, texture2D(cocTex, uv - vec2(tx.x, 0.0)).r), max(texture2D(cocTex, uv + vec2(0.0, tx.y)).r, texture2D(cocTex, uv - vec2(0.0, tx.y)).r))); }      // (28 Dec 2026: beside somebody soft in front the room's softness, read between two of its points, fell to nothing for one of the picture's: a light rim all round his head)
     float lone = smoothstep(0.35, 0.65, f0.b), rc = max(max(f0.r, f0.g), lone * f0.a / max(f0.b, 0.01)) * fBlur;
-    if (rc > 0.5) {
+    if (rc > 0.5 && (focusOn < 2.5 || f0.r >= f0.g)) {
       float L = max(0.0, log2(rc / 3.0)), sp = gh(floor(p), 11.0) * 6.2831853, own = 1.0 - lone, rm = max(rc, 4.0 * lone); bool beyond = f0.r >= f0.g;
       vec3 pic = col, acc = textureLod(map, uv, L).rgb * own; float wsum = own;
       for (int i = 0; i < 12; i++) {
         float fi = float(i), rr = rm * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
         vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi), s = texture2D(cocTex, su).rg * fBlur;
         float w = smoothstep(0.25, 1.0, max(s.r, s.g)) * (beyond && s.g > s.r ? smoothstep(rr - 1.0, rr + 1.0, s.g) : 1.0);
-        if (focusOn > 2.5 && fNear > 0.75 && s.g > s.r) w = 0.0;      // (whoever is soft in front is laid on by himself, below: gathered here too he would be there twice)
+        if (focusOn > 2.5 && s.g > s.r) w = 0.0;      // (whoever is soft in front is laid on by himself, below: gathered here too he would be there twice)
         acc += textureLod(map, su, L).rgb * w; wsum += w;
       }
       vec3 room = wsum > 0.01 ? acc / wsum : pic; float much = smoothstep(0.5, 2.0, rc);
@@ -3319,14 +3320,20 @@ void main() {
       col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
     }
   }
-  /* (28 Dec 2026, R291: the first shoulder a film shot again was taken over: his soft head ended in a hard line, like paper cut out and laid on the man behind him) SOMEBODY SOFT BEFORE WHOM IT IS SHARP ON. What stands nearer than the focus spreads over what is behind it, as a lens spreads it: at each point, how much of the circle he is blurred by (fNear, its radius) lies on him
-     is how much of him is seen there, all of him inside, half at his very outline, nothing a circle's radius off; and under his edge what stands behind is taken from round about, since no picture has it. Asked for by kit.focus's near (metres to him) with edge 2; six looks round about first, so that the rest of the picture pays for nothing. Without it, not a word of this is run */
-  if (focusOn > 2.5 && fNear > 0.75) {
-    float sp = gh(floor(p), 17.0) * 6.2831853, mine = smoothstep(0.15, 0.4, texture2D(cocTex, uv).g * fBlur / fNear), any = mine; for (int i = 0; i < 6; i++) { float aa = float(i) * 1.04719755 + sp; any += texture2D(cocTex, clamp(uv + vec2(cos(aa), sin(aa)) * (i % 2 == 0 ? 0.95 : 0.5) * fNear / res, lo, hi)).g; }
-    if (any > 0.0) {
-      float L = max(0.0, log2(fNear / 3.5)), A = 0.0, nb = 0.0; vec3 F = vec3(0.0), B = vec3(0.0);
-      for (int i = 0; i < 20; i++) { float fi = float(i), rr = fNear * sqrt((fi + 0.5) / 20.0), aa = fi * 2.39996323 + sp; vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi); float w = smoothstep(0.15, 0.4, texture2D(cocTex, su).g * fBlur / fNear); vec3 t = textureLod(map, su, L).rgb; F += t * w; A += w; B += t * (1.0 - w); nb += 1.0 - w; }
-      vec3 fore = F / max(A, 1e-3); col = mix(mix(col, nb > 0.01 ? B / nb : fore, mine), fore, A / 20.0);
+  /* (28 Dec 2026, R291: the first shoulder a film shot again was taken over: his soft head ended in a hard line, like paper cut out and laid on the man behind him; and the same day a reader of episode 5 chapter 4's opening: "a pale cut-out line round the boy's shirt", who stood in front of a man in focus in a picture over nobody's shoulder.) WHATEVER IS SOFT BEFORE WHAT IS SHARP, in any shot
+     of a film shot again (edge 2): what stands nearer than the focus spreads over what is behind it, as a lens spreads it. nearTex says how wide the widest circle is that can reach this point (FOCUS_NEAR); of twenty points in it, those whose own circle does come this far are how much of him is seen here, each by the share a circle of its size leaves in one place: all of him inside, half at his
+     very outline, nothing a circle's radius off; and under his edge what stands behind is taken from round about, since no picture has it. One look where nothing soft is near; without edge 2, not a word of this is run */
+  if (focusOn > 2.5) {
+    float R = texture2D(nearTex, uv * nearUv).g * fBlur;
+    if (R > 0.75) {
+      ivec2 cs = textureSize(cocTex, 0); vec2 tx = 0.75 / vec2(cs); float g0 = texelFetch(cocTex, clamp(ivec2(uv * vec2(cs)), ivec2(0), cs - 1), 0).g * fBlur, g1 = max(g0, fBlur * max(max(texture2D(cocTex, uv + vec2(tx.x, 0.0)).g, texture2D(cocTex, uv - vec2(tx.x, 0.0)).g), max(texture2D(cocTex, uv + vec2(0.0, tx.y)).g, texture2D(cocTex, uv - vec2(0.0, tx.y)).g)));      // (his outline is written at half the picture's size: a point beside it is his too, or a hair's breadth of him stays standing outside)
+      float mine = smoothstep(0.3, 0.9, g1), sp = gh(floor(p), 17.0) * 6.2831853, L = max(0.0, log2(R / 3.5)), A = 0.0, N = 1.0, nb = 0.0; vec3 F = vec3(0.0), B = vec3(0.0);
+      if (g0 > 0.3) { A = smoothstep(0.3, 0.9, g0) * min(R * R / (g0 * g0), 20.0); F = textureLod(map, uv, min(L, max(0.0, log2(g0 / 3.5)))).rgb * A; }
+      for (int i = 0; i < 20; i++) {
+        float fi = float(i), rr = R * sqrt((fi + 0.5) / 20.0), aa = fi * 2.39996323 + sp; vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi); float s = texelFetch(cocTex, clamp(ivec2(su * vec2(cs)), ivec2(0), cs - 1), 0).g * fBlur; vec3 t = textureLod(map, su, L).rgb;      // (point by point: read between two, his edge had a circle of its own, small, and so a great weight: a crisp line of the picture stood in the middle of what is soft)
+        float w = s > 0.3 ? smoothstep(rr - 1.0, rr + 1.0, s) * min(R * R / (s * s), 20.0) : 0.0, n = 1.0 - smoothstep(0.3, 0.9, s); F += t * w; A += w; N += smoothstep(rr - 1.0, rr + 1.0, R); B += t * n; nb += n;
+      }
+      if (A > 0.0) { vec3 fore = F / A; col = mix(mix(col, nb > 0.5 ? B / nb : fore, mine), fore, min(1.0, A / N)); }
     }
   }
   vec3 own = col;
@@ -3367,7 +3374,16 @@ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 
   cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } },
   him: (on, t) => { if (stage && typeof stage.filmHim === 'function') try { stage.filmHim(on, t); } catch (err) { console.warn('filmHim', err); } } });      // (v35.0, R291: his body, for a picture that is not his own eyes)
 let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
-function lifeLay() {
+/* (28 Dec 2026) WHOSE OPENING HAS BEEN DRAWN UNDER THE CURTAIN (ctx.rollShots, below). The first film shot again asked its own chapter for its frames by a wrong name, and a guard went by without a word: the curtain drew none of its 25 shots, and nothing said so until a probe asked. So an opening that is shot again and was
+   not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
+const LIFE_ROLLED = new WeakSet();
+function rollOwed(any) { return (any || OPT.preroll) && CH.filmLife && !LIFE_ROLLED.has(CH.filmLife) && (LIFE.list(CH.filmLife, 'intro') || []).length ? CH_KEY + ': its opening is shot again (filmLife.intro.shots) and none of its shots was drawn under the curtain: its stage\'s preroll, `yield* ctx.rollShots(\'intro\', <the film>, <its end>)`' : null; }
+/* (28 Dec 2026, DIR's ask) WHAT HE FEELS IS NOT SEEN FROM OUTSIDE HIM. The cold at the edges of his sight (kit.chill), the glow there (kit.edge) and the picture pressed in (kit.press) are his own senses; asked for in a film that is shot again, they lay over a picture of his face as well, and over one from high above him. In such a film, on any picture that is not his own eyes, they are not
+   drawn, and are there again with the next that is: their own numbers go on underneath, untouched. Written as the lens is laid, in the very frame of the cut. A film with no shots of its own never comes here with anything but `false` */
+let lifeOut = false;
+function lifeOutSet(on) { if (on === lifeOut) return; lifeOut = on; for (const id of ['chillBlur', 'chillTint', 'edgeGlow']) { const e = document.getElementById(id); if (e) e.style.visibility = on ? 'hidden' : ''; } }
+function lifeLay() { const r = lifeLaid(); lifeOutSet(state === 'cine' && !!cine && LIFE.outside()); return r; }
+function lifeLaid() {
   const now = performance.now() / 1000, L = CH.filmLife;
   if (state === 'cine' && cine) {
     if (lifeC !== cine) { lifeC = cine; LIFE.begin(cine.name || '', LIFE.declOf(L, cine.name), L.found && L.found[cine.name]); }
@@ -3394,7 +3410,7 @@ function gradeBuild() {
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                 vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
-                depthTex: { value: null }, cocTex: { value: null }, fNear: { value: 0 }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
+                depthTex: { value: null }, cocTex: { value: null }, nearTex: { value: null }, nearUv: { value: new THREE.Vector2(1, 1) }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
                 cNear: { value: 0.08 }, cFar: { value: 160 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
@@ -3458,7 +3474,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' || 
    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
 const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
-                hide: null, hideN: -1, turn: -1, drawn: 0, edge: false, edges: 0, calls: 0, cur: 2, lod: 0, skins: [] };
+                hide: null, hideN: -1, turn: -1, drawn: 0, edge: false, edges: 0, nears: 0, calls: 0, cur: 2, lod: 0, skins: [] };
 const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
 function kitFocus(o, opts = {}) {
   gradeSync();
@@ -3470,14 +3486,14 @@ function kitFocus(o, opts = {}) {
   if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
   if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
   if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
-  focus.near = Number.isFinite(o.near) ? o.near : 0; focus.edge = o.edge === 2 ? 2 : !!o.edge;      // (2: a film shot again, src/films/shots.mjs, whose longer lenses soften more: an outline is asked more strictly whose it is, below)
+  focus.edge = o.edge === 2 ? 2 : !!o.edge;      // (2: a film shot again, src/films/shots.mjs, whose longer lenses soften more: an outline is asked more strictly whose it is, below)
   focus.on = true; focus.to = 1; focus.secs = secs; if (secs <= 0) focus.k = 1; focus.last = performance.now();
   return true;
 }
 /* (24 Dec 2026, evening, the opening measured as a phone meets it: since a film lets the focus go between two shots and asks for it again at the next, its small picture was thrown away and made again eight times in the opening, 1.3 MB at a time, in the very
    frame a new shot begins. It is kept now until the chapter's look goes (gradeSync), or the page changes its size) */
 function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1; }
-function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } if (focus.er) { focus.er.dispose(); focus.er = null; } focus.w = focus.h = 0; focus.skins = []; }
+function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } if (focus.er) { focus.er.dispose(); focus.er = null; } if (focus.nr) { for (const t of focus.nr) t.dispose(); focus.nr = null; } focus.w = focus.h = 0; focus.skins = []; }
 /* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110, src/faces/skin.mjs) STANDS IN THE DEPTH WHERE THE PICTURE HAS IT: the one plain material laid over this drawing knows nothing of the list and drew every talking face with its mouth shut, and the city showed sharp in a strip along
    the chin and between the lips. Such a face is given its own depth material (fxDepth) while the pass draws, and its paint again after it. No such face in the world: nothing is swapped or made. `focusSkins(true)` returns what `focusSkins(false, that)` puts back. Proven by fixturetest (focusFace) */
 function focusSkins(on, was) {
@@ -3508,15 +3524,36 @@ function focusEdgeBuild() {
   if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
   focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
 }
-function focusEdgeDraw(rt) {
-  const prevT = renderer.getRenderTarget(), sc = renderer.getScissorTest(), ac = renderer.autoClear; try { renderer.setScissorTest(false); renderer.setRenderTarget(rt); renderer.autoClear = true; renderer.render(focus.es, grade.cam); } finally { renderer.autoClear = ac; renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); }
+function focusEdgeDraw(rt, sn = focus.es) {
+  const prevT = renderer.getRenderTarget(), sc = renderer.getScissorTest(), ac = renderer.autoClear; try { renderer.setScissorTest(false); renderer.setRenderTarget(rt); renderer.autoClear = true; renderer.render(sn, grade.cam); } finally { renderer.autoClear = ac; renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); }
 }
 /* its one small program, made under the cover by drawing it once into a picture of its own (a program made for the screen is not the one made for a picture) */
-function focusEdgeWarm() { const t = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false }); try { focusEdgeBuild(); focusEdgeDraw(t); } catch { /* it costs a hitch later, never the chapter */ } finally { t.dispose(); } }
+function focusEdgeWarm() { const t = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false }); try { focusEdgeBuild(); focusEdgeDraw(t); if (Object.values(CH.filmLife || {}).some(D => D && Array.isArray(D.shots))) { focusNearBuild(); focusEdgeDraw(t, focus.ns); } } catch { /* it costs a hitch later, never the chapter */ } finally { t.dispose(); } }
+/* (28 Dec 2026) HOW FAR WHAT IS SOFT IN FRONT REACHES: a map of the picture, one point to sixteen of it each way. First the widest circle of anything nearer than the focus in each such piece (`way` 0, read from what FOCUS_EDGE wrote down); then to each piece the widest of its row, and of its column, that comes that far (`most` pieces at the furthest; `per`, the largest circle's radius in pieces).
+   So the picture's own pass looks once at a point nobody soft is near, and knows how wide to look at one where somebody is, whoever he is and whatever the shot. A film shot again only (edge 2) */
+const FOCUS_NEAR = `
+uniform sampler2D tex; uniform int way; uniform int most; uniform float per;
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy), m = textureSize(tex, 0) - 1; float g = 0.0;
+  if (way == 0) { for (int j = 0; j < 8; j++) for (int i = 0; i < 8; i++) g = max(g, texelFetch(tex, min(p * 8 + ivec2(i, j), m), 0).g); }
+  else for (int i = -most; i <= most; i++) { float t = texelFetch(tex, clamp(p + (way == 1 ? ivec2(i, 0) : ivec2(0, i)), ivec2(0), m), 0).g; if (t * per > float(abs(i)) - 2.0) g = max(g, t); }
+  gl_FragColor = vec4(0.0, g, 0.0, 1.0);
+}`;
+function focusNearBuild() {
+  if (focus.nm) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { tex: { value: null }, way: { value: 0 }, most: { value: 2 }, per: { value: 1 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_NEAR, depthTest: false, depthWrite: false, toneMapped: false });
+  focus.nm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.nm.frustumCulled = false; focus.ns = new THREE.Scene(); focus.ns.add(focus.nm);
+}
+function focusNearPass(U) {
+  focusNearBuild(); const w = Math.ceil(focus.w / 8), h = Math.ceil(focus.h / 8), made = () => new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+  if (!focus.nr || focus.nr[0].width !== w || focus.nr[0].height !== h) { if (focus.nr) for (const t of focus.nr) t.dispose(); focus.nr = [made(), made()]; }
+  const N = focus.nm.material.uniforms, [a, b] = focus.nr; N.per.value = U.fBlur.value / 16; N.most.value = Math.min(9, Math.ceil(N.per.value) + 2);
+  for (const [way, from, to] of [[0, focus.er, a], [1, a, b], [2, b, a]]) { N.way.value = way; N.tex.value = from.texture; focusEdgeDraw(to, focus.ns); }
+  focus.nears++; U.nearTex.value = a.texture; U.nearUv.value.set(focus.w / (8 * w), focus.h / (8 * h));
+}
 function focusEdgePass(U) {
   focusEdgeBuild(); if (!focus.er || focus.er.width !== focus.w || focus.er.height !== focus.h) { if (focus.er) focus.er.dispose(); focus.er = new THREE.WebGLRenderTarget(focus.w, focus.h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
   const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value; E.strict.value = focus.edge === 2 ? 1 : 0;
-  focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture;
+  focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture; if (focus.edge === 2) focusNearPass(U);
 }
 function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
 /* the depth of the world as this frame's lens sees it, at half size: what is see-through, a sprite, or draws its own picture
@@ -3655,7 +3692,6 @@ function gradePass(band) {
       /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
          desktop soften alike, eased in and out by the pull */
       U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
-      U.fNear.value = focus.edge === 2 && focus.near > 0 ? Math.max(0, Math.min(1, 1 / Math.max(0.05, focus.near) - 1 / focus.cur - focus.range / (focus.cur * focus.cur))) * U.fBlur.value : 0;
       if (focus.edge) focusEdgePass(U);
     }
     U.focusOn.value = fl ? (focus.edge === 2 ? 3 : focus.edge ? 2 : 1) : 0;
@@ -3865,7 +3901,7 @@ function smearPass() {
   } catch (err) { smear.ok = false; smearFree(); console.warn('smear: off for this session', err); }
 }
 function coldOff() {
-  chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false);
+  chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false); lifeOutSet(false);
   kitPulse = null;
   smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree();
 }
@@ -14947,9 +14983,13 @@ function worldSfxKeep(s) {
    A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
    LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
 const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
+/* v35.0 · THE HUNDRED-AND-TWENTY-FIRST SEAM, `ctx.lib.light` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality"; R198: "bring everything up to until dawn's standard"): THE FINALE'S LIGHT ON ANYBODY. A chapter names who, and the lamps one can see (src/light/index.mjs:
+   every word of it is written there), and each of them has a lit side and a shaded one from those lamps, the edge from the lamp behind, the shade of nose and jaw, black hair that is black, and a soft shade under their shoes. JUST BEFORE THE PICTURE IS DRAWN each has the same paint in another light, RIGHT AFTER IT their own back:
+   no material, film, look or save of the chapter ever sees it. No light is added to any scene. `STUDIO`: what the grey studio every scene mirrors gives a body from the sides, from above and from below, at a strength of one (measured, 25 Dec 2026: a white ball in it alone; 3.2, 2.6, 6.0 and 2.2 from its four sides: their mean, since nothing in any place stands where its brightest wall is). A chapter that names nobody: one test of an empty list a frame */
+const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE, { scene, camera, studio: () => { const k = scene.environment ? scene.environmentIntensity : 0; for (let i = 0; i < 3; i++) studioNow[i] = STUDIO[i] * k; return studioNow; }, alien: (o) => LAMPS.others.has(o), tall: () => renderer.domElement.height });
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
-  lib: { people: (T, K) => PEOPLE.people(T, K) },      // v35.0 (seam 112)
+  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K) },      // v35.0 (seams 112 and 121)
   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
@@ -14973,7 +15013,7 @@ const CHCTX = {
     const at = yaw.position.clone(), own = camera.position.clone(), was = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z, camera.fov], F = { name, t: 0, dark: true };
     try {
       if (film.begin) film.begin(null, null); LIFE.begin(name, LIFE.declOf(CH.filmLife, name), CH.filmLife.found && CH.filmLife.found[name]); lifeFilm = F; gradeSync();
-      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
+      for (const q of L) { const c = { t: q.t0 + 0.04, dur: end, event: false, now: q.t0, black: true }; F.t = c.t; film.frame(c.t); if (name === 'intro') LIFE_ROLLED.add(CH.filmLife); gradeSync(); LIFE.lay(c); yield; LIFE.lay(c); yield 'all'; LIFE.off(); }
     } finally {
       LIFE.forget(); lifeFilm = null; gradeSync(); if (grade.film === 2) { grade.to = null; gradeSync(); } kitFocus(null, { secs: 0 });
       try { if (film.end) film.end(); } catch (err) { console.warn('rollShots: ' + name + ' could not be put back', err); }
@@ -15051,12 +15091,13 @@ if (typeof CH.build !== 'function') {
    the scene itself and never took it back: an orange lamp sixteen metres wide burned in every chapter a player came to from the title, on the ceiling of the finale's ninth floor among others, and every check of ours opened
    its chapter by its address, where that lamp never stood. A chapter that declares this has no lamp at the scene's top but the engine's three and what its own world lays there: whatever another world left is taken out
    before this one is built, and laid back for the next that does not declare it, so that no chapter is changed by a chapter played before it. Absent: nothing is touched */
-const LAMPS = { engine: new Set(scene.children.filter(o => o.isLight)), aside: [] };
+const LAMPS = { engine: new Set(scene.children.filter(o => o.isLight)), aside: [], others: new Set() };
 function ownLamps(ch) {
   while (LAMPS.aside.length) scene.add(LAMPS.aside.shift());
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
+  LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23726,7 +23767,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -24610,6 +24651,7 @@ function warmLightStates() {
          Metal does), so a compile alone can leave part of the stall in play */
       warmGeometry(renderer, scene, camera, true, true);   // with shadows: a light turned on may have no map yet
       focusWarm();                            // v33.0 (R40): the soft focus's programs in this light state too
+      if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); warmGeometry(renderer, scene, camera, true, true); });      // v35.0 (seam 121): and everybody in their other light
     } finally {
       for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
       for (const L of added) { scene.remove(L); L.dispose?.(); }
@@ -24638,6 +24680,7 @@ function aheadLook() {
       const st = Object.create(m), po = Object.create(o); Object.defineProperty(st, '_listeners', { value: {}, writable: true, configurable: true }); Object.defineProperty(po, 'material', { value: st, writable: true, configurable: true });
       S.set(k, st); ahead.list.push([po, vm]); } });
   add(scene, false); if (handsReady) add(vmScene, true);
+  if (ahead.bodies && LIGHT.any) for (const [o, t] of LIGHT.pairs()) { const k = aheadSig(o, t); let S = ahead.made.get(t); if (!S) ahead.made.set(t, S = new Map()); if (S.has(k)) continue; const st = Object.create(t), po = Object.create(o); Object.defineProperty(st, '_listeners', { value: {}, writable: true, configurable: true }); Object.defineProperty(po, 'material', { value: st, writable: true, configurable: true }); S.set(k, st); ahead.list.push([po, false]); }      // (seam 121)
 }
 function aheadStep(ms) {
   const L = ahead.list, t0 = performance.now(); if (ahead.i >= L.length) return false;
@@ -24734,6 +24777,9 @@ async function warmWorld(items) {
       vc.layers.set(VIS_LAYER);
       renderer.setRenderTarget(fx.state.spirit); scene.background = null;
       try { warmGeometry(renderer, scene, vc, true); } finally { scene.background = bg; renderer.setRenderTarget(prev); }
+      /* v35.0 (28 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; tools/probes/glstate.mjs): AND THE WORLD ITSELF, AND HIS HANDS, ONCE INTO THE TARGETS THE OPEN SIGHT DRAWS THEM INTO. Their programs for those targets were made above, but a phone whose browser draws through Vulkan builds what it needs for a program
+         in a target on the frame that first draws it there: with the sight opened in episode 5 chapter 4's film at the fence, thirty-one things at once. Into one pixel, whatever is hidden shown, like every drawing here */
+      try { renderer.setRenderTarget(fx.state.world); warmGeometry(renderer, scene, camera, true, true); renderer.setRenderTarget(fx.state.hands); warmGeometry(renderer, vmScene, vmCam, true); } finally { renderer.setRenderTarget(prev); }
     }
   } catch {}
   /* v33.0 (R40 of episode 5 chapter 5, 21 Dec 2026: "There is an extremely long pause and stutter at the opening intro
@@ -24755,6 +24801,7 @@ async function warmWorld(items) {
      the cover after it still draw the full frame) */
   warmGeometry(renderer, scene, camera, OPT.warmTiny, true);
   warmGeometry(renderer, vmScene, vmCam, OPT.warmTiny);
+  if (LIGHT.any) { try { LIGHT.warm(() => { renderer.compile(scene, camera); if (vis.decl) { const t = new THREE.WebGLRenderTarget(1, 1), was = renderer.getRenderTarget(); renderer.setRenderTarget(t); try { renderer.compile(scene, camera); } finally { renderer.setRenderTarget(was); t.dispose(); } } warmGeometry(renderer, scene, camera, OPT.warmTiny, true); }); } catch (err) { console.warn('light: warm', err); } }      // v35.0 (seam 121): everybody in their other light, in one breath: nothing of the chapter's runs while they wear it
   redoShadows();                             // v15: and true again on the covered frames below
   try { zavWarm(); } catch {}
   for (const id of items) {
@@ -25024,7 +25071,7 @@ function enterWorld(place, opts = {}) {
     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
        stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
     whenWorldReady(() => {
-      pre.intro = false;
+      pre.intro = false; { const w = rollOwed(); if (w) console.warn(w); }
       /* v14.16: and again once the world is ready. The pack wait above gives
          up at 12 s, and a chapter's LINES live in its own pack now (the bus
          tables no longer pin them to the shared one) — so on a slow
@@ -26273,6 +26320,7 @@ function tick(now = 0) {
   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
 
   if (PEOPLE.laid) PEOPLE.off();           // (seam 112: only after a picture that broke while it was drawn)
+  if (LIGHT.laid) LIGHT.off();             // (seam 121: the same)
   clock.update();
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.getElapsed();
@@ -26566,6 +26614,7 @@ function tick(now = 0) {
     scene.updateMatrixWorld();
     vmScene.updateMatrixWorld();
     if (PEOPLE.any) PEOPLE.covered();
+    if (LIGHT.any) LIGHT.covered();
     smear.at = -1;                         // v22.0: a smear never lays a frame from before a cover over one after it
     stallLog.ownMs = performance.now() - stallLog.t0;
     return;
@@ -26573,12 +26622,13 @@ function tick(now = 0) {
   const sD = performance.now();            // v33.0 (R109): the drawing's own time
   const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;
   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
-  if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
+  if (CH.filmLife) lifeLay(); else if (lifeOut) lifeOutSet(false);                // v35.0 (seam 111): a hand on the lens, for this one picture
   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
+  if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
@@ -26636,6 +26686,7 @@ function tick(now = 0) {
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
   } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
   if (PEOPLE.laid) PEOPLE.off();
+  if (LIGHT.laid) LIGHT.off();
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
@@ -27019,8 +27070,11 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+  light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
   /* (v35.0, R291) the picture a film's own shots would take at t, with nothing drawn: the film stands at t already. For whoever steps a film without painting it (tools/films/plan.mjs, the motion check). `off` puts the lens back */
+  rollOwed: (any) => rollOwed(any),
+  lifeAgain: () => { lifeC = null; },      // (the tests': a film's declaration read again while it plays)
   lifeShots: (name) => { LIFE.tellAll(true); return LIFE.list(CH.filmLife, name); },      // (asked by the tools alone: from then on what costs a second search is told too)
   lifeKept: (name) => LIFE.kept(CH.filmLife, name),
   lifeKey: (k) => LIFE.tryKey(k == null ? null : k),      // (the storyboard's measure of the light on a face: a strength tried, null: as it is written)
@@ -27094,7 +27148,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
-                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, edge: focus.edge, edges: focus.edges, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
+                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, edge: focus.edge, nears: focus.nears, edges: focus.edges, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),

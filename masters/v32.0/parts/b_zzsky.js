@@ -30,7 +30,7 @@
       for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
       const g = new THREE.BufferGeometry(); owned.push(g);
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); m.vertexColors = true;
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); m.vertexColors = true; sky54v(m);      // (28 Dec 2026: near the ground, the city's side and the sea's: b_worldv_village.js)
       const band = new THREE.Mesh(g, m); band.name = 'the night sky'; band.renderOrder = -999; band.frustumCulled = false; SKY54.g.add(band);
       /* the cap: the picture's top row's own colour (sky.py prints it: 9, 11, 20), drawn as the band is (unlit) */
       const cg = new THREE.SphereGeometry(R, 48, 8, 0, Math.PI * 2, 0, Math.PI / 2 - e1 + 0.004); owned.push(cg);
@@ -89,7 +89,7 @@
       const g = new THREE.BufferGeometry(); owned.push(g);
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
       m.side = THREE.DoubleSide;                                     // (seen from inside, whichever way it winds)
-      const far = new THREE.Mesh(g, m); far.name = 'the far shore'; far.renderOrder = -998; far.frustumCulled = false; SKY54.g.add(far); SKY54.far = far; }
+      const far = new THREE.Mesh(g, m); far.name = 'the far shore'; far.renderOrder = -998; far.frustumCulled = false; SKY54.g.add(far); SKY54.far = far; shore54v(far, SKY54.g); }
     const _skyC = new THREE.Color();
     function skyShare(k) { SKY54.k = k; if (SKY54.mat) SKY54.mat.color.setScalar(k);
       if (SKY54.cap) SKY54.cap.color.copy(_skyC.setRGB(9 / 255, 11 / 255, 20 / 255, THREE.SRGBColorSpace)).multiplyScalar(k); }

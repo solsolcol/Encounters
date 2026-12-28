@@ -263,7 +263,7 @@
       keys.push(keyAt(T.road, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 68, fd: 58, turn: true }));
       keys.push(keyAt(T.end, 'road', eye, P3(RS.ring + 30, 0.6, 1.2), { fp: 70, fd: 60 }));
       keys.sort((a, b) => a.t - b.t);
-      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); });
+      return stubFilm('open', keys, [[0, 'VILLAGE']], (t) => { ringF(t, T); stalls54v(t, T); }, null, () => stalls54v(null));
     }
 
     /* ================================================================ F1 · THE FENCE (the plan's 8; its clock FN54 is

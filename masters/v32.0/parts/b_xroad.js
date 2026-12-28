@@ -683,6 +683,7 @@
             for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(0, 1, 0); Bt.u.push(U[i][0], U[i][1]); } } }
       }
 
+      footing54v();      // (28 Dec 2026: each lamp's block let into the ground: b_worldv_village.js)
       flush(gR);
 
       /* ---- THE LAMPS (real models: episode 4 chapter 4's street lamp), each on the kerbside verge, its arm over the road;
@@ -767,9 +768,9 @@
         for (let t = 36; t <= 90; t += 12) one(t + (qc() - 0.5) * 4, 59 + (qc() - 0.5) * 4);
         /* (v35.0: and on before the wall's second stretch, past the gap: seen along the road its picture's crowns were drawn out into smooth humps with stepped sides) */
         for (let t = 124; t <= L1 - 4; t += 17) one(t + (qc() - 0.5) * 6, 38.5 + (qc() - 0.5) * 6); }
-      for (const [s, d, k] of [[20, 12.6, 'a'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
+      for (const [s, d, k] of [[20, 12.6, 'r'], [44, 14.6, 'r'], [70, 15.4, 'a'], [92, 14.4, 'r'], [118, 16, 'a'], [142, 14.8, 'r'], [164, 15.6, 'a'], [186, 14.6, 'r'], [206, 15.2, 'a'], [228, 15, 'r'], [250, 14.6, 'a'], [272, 15.4, 'r'],
                                [294, 14.8, 'a'], [316, 15.2, 'r'], [336, 14.6, 'a'], [356, 15.4, 'r']])
-        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0);
+        tree(RT[k], s, d, k === 'r' ? 12 + q() * 3 : 1.3 + q() * 0.3, 0, s === 20 ? RTHD[k] : null, 19);      // (28 Dec 2026: the one over the taxi stand a rain tree, in its fuller body near by: the opening ends under it, and the angsana's leaves hung there as torn shards)
       /* (four on the hill's two flanks, up on the bank, before the forest's walls' ends: a wall of trees is a picture, and
          seen end-on from the stair's foot on a desktop's wide frame its end was a spire 20 m high; a real crown stands
          before each now) */

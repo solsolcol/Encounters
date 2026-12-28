@@ -193,20 +193,6 @@
       { const px = 12.6 * pu; x.fillStyle = 'rgba(60,58,52,0.9)'; x.fillRect(px, 0, 6, H); x.fillStyle = 'rgba(40,38,34,0.14)'; x.fillRect(px - 8, 0, 22, H); }
       return c;
     }
-    /* ITS LIGHTS, on clear glass, laid a hand before the wall: a tube in the corridor's ceiling at most doors (a corridor
-       at night is a dotted line of them), the wash each throws down the wall behind it, and a few flats still awake */
-    function wBlockLit54(seed) {
-      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, fh = H / 3;
-      x.clearRect(0, 0, W, H);
-      for (let f = 0; f < 3; f++) { const y0 = f * fh;
-        for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm;
-          if (r() < 0.82) { const cx = px + 1.9 * pm, g = x.createRadialGradient(cx, y0 + fh * 0.14, 1, cx, y0 + fh * 0.3, 1.9 * pm);
-            g.addColorStop(0, 'rgba(226,236,224,0.5)'); g.addColorStop(1, 'rgba(226,236,224,0)'); x.fillStyle = g; x.fillRect(px, y0 + fh * 0.1, 3.8 * pm, fh * 0.55);
-            x.fillStyle = 'rgba(240,248,240,1)'; x.fillRect(cx - 0.55 * pm, y0 + fh * 0.115, 1.1 * pm, 2.4); }
-          if (r() < 0.24) { const warm = r() < 0.7; x.fillStyle = warm ? 'rgba(255,214,150,0.95)' : 'rgba(170,200,255,0.9)'; x.fillRect(px + 1.86 * pm, y0 + fh * 0.21, 1.38 * pm, fh * 0.26);
-            x.fillStyle = 'rgba(40,30,20,0.5)'; for (let k = 0; k < 5; k++) x.fillRect(px + 1.86 * pm, y0 + fh * (0.22 + k * 0.05), 1.38 * pm, 1.2); } } }
-      return c;
-    }
     /* ITS ROW OF SHOPS behind the covered way (76 m by 3.4 m): twenty fronts, most shuttered for the night, a board over
        each; and on clear glass the few still open, their boards lit (plain trade words, no real shop's name: v9.3) */
     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
@@ -267,7 +253,7 @@
          face's size in metres as their repeat, which is for a wall whose coordinates are metres: a 76th of each picture was
          stretched over the whole face. Each now repeats once) */
       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
-      const mBlockLit = B({ map: wPic(wBlockLit54(54320), 1, 1), transparent: true, depthWrite: false, toneMapped: false });
+      const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
       const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
       const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
@@ -275,6 +261,7 @@
       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
       const mAmber = B({ color: 0xffa21c, toneMapped: false });
       const pStallA = villagePic('w54stalla', 0.82), pStallB = villagePic('w54stallb', 0.82), pName = villagePic('w54hawkname', 0.8);
+      stallPic54v(pStallA, 0); stallPic54v(pStallB, 1); stalls54v(null);      // (28 Dec 2026: a stall can close, in its own picture: b_worldv_village.js)
 
       /* ================================================ THE GROUND
          the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
@@ -293,7 +280,7 @@
          showing beyond: lawn to 200 m every way the village is seen from, 3 cm under its floors) */
       floor(mLawnV, -200, 88, -44.02, 128, -0.03); floor(mLawnV, -200, -60, -95, 88, -0.03);
       floor(mLawnV, -200, 143.02, -26, 155, -0.03); floor(mLawnV, 50, 143.02, 200, 155, -0.03); floor(mLawnV, -200, 154.6, 200, 260, -0.03);
-      floor(mLawnV, 46.02, 60, 200, 106, -0.03); floor(mLawnV, 64.02, 106, 200, 127.8, -0.03);
+      floor(mLawnV, 46.02, 60, 78, 106, -0.03); floor(mLawnV, 64.02, 106, 78, 127.8, -0.03);      // (28 Dec 2026: it ends at the beach, 78 m off: beyond is the strait, b_worldv_village.js shore54v)
       /* THE ROAD GOING ON to the village's street: its surface, its kerbs, its lines; the crossing's stripes */
       floor(mRoadV, RD0, VZ0, RD1, 128, RY54);
       for (const [xa, xb, xf] of [[XS.kerb - 0.15, XS.kerb, RD0], [XS.far, XS.far + 0.15, RD1]]) {
@@ -495,15 +482,16 @@
       /* ---- THE TABLES: a long fixed table (a laminate top 1.2 m by 0.75 on one steel post) and its four round stools on
          their steel arms, as the photographs show the centre's, in two rows of seven in the food hall; two more out on
          the forecourt */
-      const setAt = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry);
-        rbox(mTop, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
+      const setAt = (x, z, ry, top = mTop, hs = 0.482) => { const c = Math.cos(ry), s = Math.sin(ry);
+        rbox(top, x, 0.755, z, 1.2, 0.035, 0.75, 0.012, ry);
         lathe(mSteel, [[0.25, 0], [0.25, 0.018], [0.06, 0.05], [0.045, 0.3], [0.045, 0.7], [0.16, 0.74]], x, 0, z, 12);
         for (const [lx, lz] of [[-0.36, 0.7], [0.36, 0.7], [-0.36, -0.7], [0.36, -0.7]]) { const sx = x + lx * c + lz * s, sz = z - lx * s + lz * c;
-          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, 0, sz, 14);
-          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, 0.44]], sx, 0, sz, 8);
+          lathe(mStool, [[0.001, 0.44], [0.15, 0.44], [0.172, 0.448], [0.176, 0.462], [0.168, 0.476], [0.14, 0.482], [0.001, 0.482]], sx, hs - 0.482, sz, 14);
+          lathe(mSteel, [[0.13, 0], [0.13, 0.014], [0.04, 0.04], [0.03, hs - 0.042]], sx, 0, sz, 8);
           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
-      setAt(-7.2, H.z0 - 5.6, 0.3); setAt(-12.4, H.z0 - 6.8, -0.2);
+      { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
+      supper54v({ H });
       flush(gV);
       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
       { const fan0 = new THREE.Group();
@@ -624,13 +612,17 @@
              brown disc, a row of balls set out on a lawn) */
           for (const [a, b] of [[-21.2, IN0 - 0.6], [IN1 + 0.6, P0 - 0.8]]) for (let t = a; t <= b + 1e-6; t += 0.95) { const [x, z] = VP(t, 12.6 + (qv() - 0.5) * 0.12); L.push({ x, y: -0.09, z, ry: qv() * 6.2832, s: 0.92 + qv() * 0.18 }); }
           const dimH = (ims) => { for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color) { mt.color.multiplyScalar(0.42); mt.roughness = 1; mt.metalness = 0; } };
-          for (let i = 0; i < L.length; i += 10) many('w5shrub', L.slice(i, i + 10), gV, 1, dimH); }
+          /* (28 Dec 2026, two readers of the opening: "hedges of identical green balls". They have grown into one hedge now, b_worldv_village.js; of the bushes themselves five still break its line, in the road's own living leaves, and a young one stands in the gap where one died) */
+          hedge54v(VP, [[-21.4, IN0 - 0.45, 0.92], [IN1 + 0.45, 18.75, 0.89], [20.0, P0 - 0.6, 0.95]], gV);
+          const own = [[4, 0.86], [13, 0.92], [21, 0.84], [34, 0.42], [41, 0.9]].filter(([i]) => L[i]).map(([i, s]) => Object.assign({}, L[i], { s, y: s < 0.5 ? -0.05 : -0.02 })); many('w5shrub', own, gV, 1, (ims) => { dimH(ims); for (const im of [].concat(ims)) leafy(im, { x: 12.6, z: 100 }); }); }
         /* the car park's near row: a car in some of its bays, as a car park by a hawker centre has at night; light bodies as
            the far row's (the nearest 16 m from the footway) */
         for (const [t, kind, tint] of [[-16.25, 's', [0.62, 0.62, 0.64]], [-8.75, 'c', [0.1, 0.1, 0.11]], [-3.75, 'c', [0.7, 0.7, 0.72]], [16.25, 'c', [0.42, 0.06, 0.05]], [23.75, 's', [0.2, 0.24, 0.3]], [31.25, 'c', [0.55, 0.56, 0.58]]]) {
           const key = kind === 'c' ? 'w54carfar' : 'w54suvfar', flip = qv() < 0.5; if (!have(key)) continue;
           const [x, z] = VP(t, 16.4), R = roadAt(Math.max(0, t));
           stand(key, x, 0.01, z, Math.atan2(-R.tz, R.tx) + (flip ? Math.PI : 0), { parent: gV, done: (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.setRGB(tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6); o.material.roughness = 0.5; o.material.metalness = 0.2; } }) }); } }
+
+      inland54v(gV);      // (28 Dec 2026: what stands behind the forecourt's trees)
 
       /* ================================================ THE TAXI STAND on the far kerb: its pole and board, a small
          shelter with a bench, the bay's yellow box on the road, and one taxi waiting in it, nose to the village (the
@@ -650,9 +642,8 @@
         ribbon(mLineYV, a, b, i0, i0 + 0.1, RY54 + 0.005); ribbon(mLineYV, a, a + 0.1, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 }); ribbon(mLineYV, b - 0.1, b, i0, i1, RY54 + 0.005, RY54 + 0.005, { step: 0.1 });
         flush(gV);
         if (have('e4sedanfar')) { const [x, z] = roadPos(s + 1.5, RD1 - 1.25), ry = Math.atan2(-t[0], -t[1]);
-          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m) => m.traverse(o => { if (!o.isMesh) return; for (const mt of [].concat(o.material)) if (mt && mt.color) mt.color.setRGB(0.1, 0.24, 0.62); }) });
-          const mTaxiSign = B({ map: tex(done(THREE, (() => { const [c, x2] = wCanvas(128, 48); x2.fillStyle = '#f2ecd2'; x2.fillRect(0, 0, 128, 48);
-            x2.fillStyle = '#1c1c1c'; x2.font = 'bold 30px Arial, Helvetica, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText('TAXI', 64, 26); return c; })(), false)), color: 0xd8d4c0 });
+          const g = stand('e4sedanfar', x, RY54 + 0.01, z, ry, { parent: gV, done: (m, g1) => taxi54v(g1, m) });      // (28 Dec 2026: painted, not dipped: b_worldv_village.js)
+          const mTaxiSign = B({ map: tex(done(THREE, wTaxiSign54v(), false)), toneMapped: false });
           const sg = new THREE.Group(); sg.position.set(0, 1.39, 0.15); g.add(sg);
           boxW(mWayDark, 0, 0.06, 0, 0.62, 0.12, 0.22, 63 & ~32);
           quadUV(mTaxiSign, [-0.29, 0.03, 0.115], [0.29, 0.03, 0.115], [0.29, 0.21, 0.115], [-0.29, 0.21, 0.115]);

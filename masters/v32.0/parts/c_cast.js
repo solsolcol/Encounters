@@ -213,7 +213,9 @@
            build 50's first pictures had the nine as bright as before, their middle bodies having landed after the patch) */
         { const nl = (P.lv[0] ? 1 : 0) + (P.lv[1] ? 2 : 0) + (P.lv[2] ? 4 : 0) + (P.lv[3] ? 8 : 0) + (P.model ? P.model.children.length * 16 : 0); if (nl !== P.ntL54 || (nightN54 & 63) === 0) { P.ntL54 = nl; nightOwn(P); } }
         const c = P.nt54.uNt54.value, x = P.group.position.x, z = P.group.position.z;
-        if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); continue; }
+        /* (v35.0: the copy of them the lamps one sees are laid on takes none of the colour below, only the cold that holds him: his sodium light goes grey and sinks) */
+        { const q = Math.min(1, P.cold54 > 0.001 ? P.cold54 : 0); litNight54(n).setRGB(1 - 0.36 * q, 1 - 0.27 * q, 1 - 0.10 * q); }
+        if (morning || x > 150 || !P.group.visible) { c.setRGB(1, 1, 1); if (n !== 'zavier') phoneAt54(P, NINE.indexOf(n), 0, true); continue; }
         let k = 0;
         for (const Lp of LAMPS) { if (Lp.st === 'dead') continue; const d = Math.hypot(x - Lp.x, z - Lp.z); if (d >= N.reach) continue;
           const q = Math.pow(1 - d / N.reach, N.pow) * (Lp.st === 'flick' ? Lp.fk : 1) * (Lp.k == null ? 1 : Lp.k); if (q > k) k = q; }
@@ -221,6 +223,7 @@
            a phase's placing or a film's, reads far off the road there and is looked for along its whole length) */
         let R = roadNear(x, z, P.ns54); if (Math.abs(R.d) > 16) R = roadNear(x, z); P.ns54 = R.s;
         const v0 = (R.s - N.village[0]) / (N.village[1] - N.village[0]), v1 = v0 < 0 ? 0 : v0 > 1 ? 1 : v0, v = v1 * v1 * (3 - 2 * v1);
+        if (n !== 'zavier') phoneAt54(P, NINE.indexOf(n), v, false);          // (v35.0: the phone he or she holds down at the path: c_castlight.js)
         /* (at the hill's foot no lamp stands and the sky over the hill is lit from below: its dark is a little lighter) */
         const h0 = (R.s - (RS.bend + 4)) / 16, h1 = h0 < 0 ? 0 : h0 > 1 ? 1 : h0, hf = h1 * h1 * (3 - 2 * h1);
         const d0 = N.dark[0] + (N.hill[0] - N.dark[0]) * hf, d1 = N.dark[1] + (N.hill[1] - N.dark[1]) * hf, d2 = N.dark[2] + (N.hill[2] - N.dark[2]) * hf;
@@ -228,7 +231,7 @@
         /* (his R52: ITS HOLD ON RYAN SHOWN ON RYAN: his colour drained toward a cold blue by `cold54`, 0 to 1, set by the fight and
            the films that hold him (c_zgame.js); nobody else is touched, and 0 changes nothing) */
         if (P.cold54 > 0.001) { const q = Math.min(1, P.cold54), L = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b, w = 0.65 * q, d = 1 - 0.28 * q;   // (R57's lesson, build 70's pictures: made bluer, his pale shirt went bright: drained now, toward a cold grey and darker)
-        c.setRGB((c.r + (L * 0.9 - c.r) * w) * d, (c.g + (L * 0.95 - c.g) * w) * d, (c.b + (L * 1.05 - c.b) * w) * d); } } }
+        c.setRGB((c.r + (L * 0.9 - c.r) * w) * d, (c.g + (L * 0.95 - c.g) * w) * d, (c.b + (L * 1.05 - c.b) * w) * d); } } nightLight54(); }
 
     /* ================================================================ THE LINE BEHIND HIM (the plan's 9.1: two by two, at his
        pace, never overtaking). Who walks where: on the way IN Auntie Lily keeps her nephew right behind the Brother, and

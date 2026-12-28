@@ -1713,7 +1713,7 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       place('rbTorch', 'flashlight', tx0, 0.05, tz0, gy, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return;
         for (const mt of [].concat(q.material)) { if (mt.color) mt.color.setScalar(2.2); if (mt.emissive && !mt.emissiveMap) { mt.emissive.setHex(0x1a1614); mt.emissiveIntensity = 1; } } }) });
       const lx = tx0 + dx * 0.105, lz = tz0 + dz * 0.105;
-      RB.torch = [pool(lx + dx * 1.25, 0.036, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.5, { parent: g, ry: gy }), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g)];
+      RB.torch = [beamLie54(g, lx, lz, gy, 3.4), glow(lx, 0.06, lz, 0.13, 0xfff0c8, 0.6, null, g), pool(lx + dx * 1.25, 0.034, lz + dz * 1.25, 1.05, 2.4, 0xffe6b0, 0.06, { parent: g, ry: gy })]; lampFall54.p = [lx + dx * 0.55, 0.07, lz + dz * 0.55];          // (v35.0: its light lies on the path and the grass as light on them, brighter than they are and no paler, where a white spindle lay on them and lit nothing; that card stays as the breath of light in the air over it)
     }
     /* a point of a trail's way at the share u of it, from the crown (0) to where it settles on him (1): it hangs and
        sways as it drifts, straight once it has him (`ph2` a phase of its own) */

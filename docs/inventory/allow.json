@@ -77,6 +77,14 @@
  ],
  "e5c4": [
   {
+   "what": "prop gone: file w5shrub 5931 many stock:w5shrub<the village's edge: 5 -> 1",
+   "his": "R291 of docs/V33.0-E5C5-PLAN.md (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: the car park's hedge was 49 copies of one round bush in five drawings (two readers of the opening, 28 Dec 2026: \"hedges of identical green balls\"). It has grown into one clipped hedge along the same line (hedge54v of masters/v32.0/parts/b_worldv_village.js), and five of the bushes themselves still stand in it, in one drawing"
+  },
+  {
+   "what": "space empty now: 121 x 1 x 67 m round 140.5, -0.5, 92.5, painted #b3b3b3",
+   "his": "R291 (\"All the improvements in graphics and more\") and R242 (\"improve, enhance, refine, upgrade\"): the two lawns behind the car park ran on for 122 m under the sea, to the horizon, and hid the water: they end at the beach, 78 m off, and the strait with its ships and the lights of the far side is seen where they were (shore54v). Nobody can walk there"
+  },
+  {
    "what": "shots gone from opening: 2 -> 1",
    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut. As they set off his eyes turn from the seven at the hawker centre round to the road, half a circle, and did it in three tenths of a second, which this list took for a cut at 81.4 s; they take two seconds now. The picture before it (80.6 s) and the one after it (83.6 s) are the same, laid beside each other on a desktop, build 235 and build 238"
   },

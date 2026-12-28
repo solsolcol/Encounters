@@ -165,7 +165,7 @@
        the lens drew to 160 m and the road is 305 m long, so the far bands of trees and the hawker centre were cut by the far
        plane, the cut moving as he walked. The lens draws 400 m here (the engine's ninetieth seam): the whole road and both
        its ends, every band whole; his flat, 300 m out, is never drawn from the road (worldTick shows one place at a time)) */
-    render: { freePictures: true, far: 400 },
+    render: { freePictures: true, far: 400, ownLamps: true },          // (v35.0: no lamp of another chapter's. Chapter 1's burner lamp, orange and sixteen metres wide, burned on in this one for whoever began it from the title: his R230 of the finale; the people here are lit by the lamps one sees: c_castlight.js)
     /* HIS TORCH (the plan's 7 and 9): its light only, no hand of his drawn (R17); on as play begins, his to switch (F or
        its button). The rule of the walk back reads it: a look held in the branches counts in half the time with it on */
     /* (14 Dec 2026, CP3.4: at the engine's own fall-off (1.6) and 22 the torch read 44 on a face 0.65 m off and burnt it
